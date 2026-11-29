@@ -1,0 +1,21 @@
+DELTA LM-001 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:171 · fp=a83143f792,283460c8db
+DELTA LM-002 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:172 · fp=b191d78ee8,0c7ac35ac9
+DELTA LM-012 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:173 · fp=a0cb53bca6
+DELTA LM-014 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:174 · fp=7494d8b0fc,218c70d61c
+DELTA LM-015 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:175 · fp=9a962bd0ab,8e673d8587
+DELTA LM-051 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:175 · fp=f7a9dcf5e1,03228fd136
+DELTA LM-017 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:176 · fp=017b0b7c1e
+DELTA LM-024 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:177 · fp=a9ef91b12c
+DELTA LM-029 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:178 · fp=d706db1268,359bbd59ef
+DELTA LM-033 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:179 · fp=923f75ffa6,afcff13775
+DELTA LM-037 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:180 · fp=fff9655734,cb241d9c0b
+DELTA LM-042 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:181 · fp=aab2319b46,7805b73f85
+DELTA LM-058 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:184 · fp=33982a578c,f0604290a4
+DELTA LM-048 ajudou+1 · conf=2026-11-29 · evidencia=DESIGN_F33_ROADMAP.md:187 · fp=3a4fd7412b
+CANDIDATO #1 → LM-061 · secao=Reviews / harness · sup=`adversarial-review.sh` `openrouter` `sem achados` `revisão rasa` · evidencia=sdd/reports/reviews/EXTERNAL_REVIEW_20261129-101258/reviewer.md; sdd/reports/evidence/F33_ROADMAP/REVISAO-CODIGO.antes.log · fp=4084e385ef
+   delta: ADD Reviews / harness :: sup: `adversarial-review.sh` `openrouter` `sem achados` `revisão rasa` :: Um revisor de modelo barato pode aprovar um diff grande "sem achados" em segundos, e a revisão sai `REVIEW COMPLETA`: na F33, o mesmo par aprovou o DESIGN (22 s) e o código (0 achados), e a revisão em contexto fresco achou 3+4 no DESIGN e 10 defeitos provados no código. **Do instead:** revisão sem achado nenhum num diff com código novo é tratada como rasa; peça uma segunda leitura que execute casos (contexto fresco ou outro vendor) antes de seguir. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-062 · secao=Reviews / harness · sup=`--before` `rev-list` `corte` `fuso` `TZ` · evidencia=tests/test_f33_roadmap.py RevisaoDoCodigo.test_c4_corte_por_data_no_fuso_do_commit; sdd/reports/evidence/F33_ROADMAP/REVISAO-CODIGO.antes.log · fp=3ef1e43934
+   delta: ADD Reviews / harness :: sup: `--before` `rev-list` `corte` `fuso` `TZ` :: `git rev-list --before=<data>` interpreta a data no fuso da máquina: o mesmo corte por data resolve num commit no Mac (-0300) e em nenhum no CI (UTC). **Do instead:** compare a data do commit no fuso dele (`git log --format=%H%x09%cs`) e teste com `TZ=UTC` e outro fuso. → ficha: — · promovido_para: —
+resumo: deltas=14 (ajudou=14 mordeu=0) candidatos=2 rejeitados=0 promocoes=0 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
