@@ -1,0 +1,8 @@
+$ bash sdd/bin/roadmap.sh lint
+⚠️  AVISO · F34 começou antes de F33 estar encerrada
+    → termine F33 primeiro, ou tire o "depois de" se a dependência não é real.
+
+Ignorados: 29 já na main · 3 anteriores ao corte · 0 consertos pequenos · 44 features anteriores ao corte
+1 aviso, 0 erros
+RESULTADO: OK
+[exit=0]

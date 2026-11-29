@@ -1,0 +1,15 @@
+$ bash sdd/bin/roadmap.sh estado
+Roadmap · fila lida da origin/main (b7b39db, 29/11) · corte v2.31.1 (21a0aeb, 29/11) · última busca há 0 dias
+
+▶ 1. F33 Roadmap — aberta · fase Release · worktree f33-s2-roadmap · último movimento 29/11
+       fatias: s1 v2.31.0 (parcial) · s1 v2.31.1 (parcial) · s2 v2.32.0 (parcial)
+       próxima: S3 (quadro, JSON, publicar, apetite; Anexo B do ESCOPO_F33_ROADMAP)
+  2. F34 Investigação da frente — aberta · fase Escopo · worktree f34-sdd-investigar · espera F33 · último movimento 29/11
+  3. F35 Smoke com Playwright — sem começar · espera F33
+  4. F23 Economia mensurável — aberta · fase Release · último movimento 18/11
+       fatias: s1 v2.18.0 (parcial) · b3 v2.19.0 (parcial) · b2 v2.21.0 (parcial)
+       próxima: Grupo A (A1 a A4)
+
+3 frentes abertas (F33, F34, F23) · 1 na fila sem começar (F35) · 0 encerradas
+RESULTADO: OK
+[exit=0]

@@ -24,7 +24,7 @@
 
 ## Falta
 
-1. ✨ **E7, fila real do Open**: gravar `sdd/ROADMAP.md` pelo `roadmap-gravar.sh criar` (corte `v2.31.1`; frentes F33,
+1. ✅ **E7, fila real do Open** (29/11, `b7b39db`, com o OK do Roberto; `E7_gravar.log`, 3,3 s; `roadmap.sh lint` sai 0 no Open, `OPEN_lint.log`): a F34 do plano é a Investigação da frente (outra sessão, 29/11), e o Smoke com Playwright virou **F35**. Era: gravar `sdd/ROADMAP.md` pelo `roadmap-gravar.sh criar` (corte `v2.31.1`; frentes F33,
    F34 Smoke com Playwright, F23 em espera), com o OK do push do Roberto, e congelar a tabela *Estado das frentes* e o
    *Cronograma recomendado* do `PLANO_F4_F15_CONSOLIDADO.md` com o ponteiro para a fila (critério B9).
 2. ✨ **S3** (Anexo B do `ESCOPO_F33_ROADMAP.md`): `roadmap.sh quadro` (K1, K8), `--json` (K2), slot

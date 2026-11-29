@@ -26,7 +26,7 @@
 
 1. ✅ **S2 (ligação)** publicada na `v2.32.0`: `roadmap-gravar.sh`, K5 e K6, skill `sdd-roadmap`, ligações nas 4 skills
    (detalhe e pendências na ficha da S2). Próximos passos da frente, nesta ordem:
-   1. ✨ **E7, fila real do Open** (fora de release, com o OK do push do Roberto): `sdd/ROADMAP.md` gravado pelo
+   1. ✅ **E7, fila real do Open** feita em 29/11 (`b7b39db`; ordem F33, F34 Investigação da frente, F35 Smoke com Playwright, F23; tabela e cronograma congelados com o ponteiro). Era: `sdd/ROADMAP.md` gravado pelo
       `roadmap-gravar.sh criar` (corte `v2.31.1`; frentes F33, F34 Smoke com Playwright e F23 em espera), e a tabela
       *Estado das frentes* e o *Cronograma recomendado* do `PLANO_F4_F15_CONSOLIDADO.md` congelados com o ponteiro.
    2. ✨ **S3** (Anexo B do `ESCOPO_F33_ROADMAP.md`): `roadmap.sh quadro` (K1, K8), `--json` (K2), slot

@@ -12,7 +12,12 @@
 
 ---
 
-## Estado das frentes — fonte única (atualizado em 2026-11-19)
+## Estado das frentes — congelada em 2026-11-29
+
+> **Congelada (F33 S2, `v2.32.0`, decisão D7 da F33).** A ordem e o estado das frentes moram agora na fila
+> `sdd/ROADMAP.md` da `main`: `bash sdd/bin/roadmap.sh estado` (o que está aberto, a fase, as fatias publicadas) e
+> `bash sdd/bin/roadmap.sh proximo` (o que fazer agora). A fila só muda por `bash sdd/bin/roadmap-gravar.sh` (skill
+> `sdd-roadmap`). Esta tabela fica como histórico até a F33; frente nova entra na fila, não aqui.
 
 **Regra.** Esta tabela é a **única** fonte do estado das frentes do programa. Desde a F26, ela mora na `main`,
 como os outros documentos das frentes (DEFINE, DESIGN, relatório, ficha, evidência leve): cada frente atualiza a
@@ -66,7 +71,10 @@ versões deste arquivo em 2026-11-10.
 Legenda: ✅ publicada · 🔨 em andamento · ⬜ só no plano. Ao publicar uma frente, troque a linha dela aqui no
 mesmo commit que registra a publicação na ficha.
 
-## Cronograma recomendado (atualizado em 2026-11-19)
+## Cronograma recomendado — congelado em 2026-11-29
+
+> **Congelado (F33 S2).** A ordem das próximas sessões é a da fila `sdd/ROADMAP.md` (`bash sdd/bin/roadmap.sh
+> estado`); o porquê de cada posição está na chave `por que` de cada frente. O que segue é histórico.
 
 Ordem das próximas sessões, com o motivo de cada posição. Uma frente por sessão (seção 10); a release é fast-forward na `main`,
 uma por vez. Mudou a ordem? Atualize esta seção e a tabela acima no mesmo commit, com a linha nos Eventos da ficha.

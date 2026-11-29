@@ -1,0 +1,7 @@
+$ bash sdd/bin/roadmap-gravar.sh criar --de <rascunho> --push
+ENVIADO: b7b39db na origin/main (roadmap: criar a fila)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+real 3.32
+user 0.21
+sys 0.20
