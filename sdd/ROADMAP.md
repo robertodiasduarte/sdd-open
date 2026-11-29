@@ -8,7 +8,7 @@ corte: v2.31.1
 
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO
-- branch: f33-s2-roadmap
+- branch: f33-s3-roadmap
 - proxima: S3 (quadro, JSON, publicar, apetite; Anexo B do ESCOPO_F33_ROADMAP)
 - por que: sem a fila, eu me perco na ordem das outras frentes
 
