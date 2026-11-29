@@ -1,0 +1,27 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT005_Bloqueio
+test_corte_que_nao_resolve_bloqueia (test_f33_roadmap.AT005_Bloqueio) ... FAIL
+test_depois_de_inexistente_bloqueia (test_f33_roadmap.AT005_Bloqueio) ... FAIL
+
+======================================================================
+FAIL: test_corte_que_nao_resolve_bloqueia (test_f33_roadmap.AT005_Bloqueio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 255, in test_corte_que_nao_resolve_bloqueia
+    self.assertEqual(rc, 20, corte + ": " + out)
+AssertionError: 127 != 20 : v9.9.9: /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_depois_de_inexistente_bloqueia (test_f33_roadmap.AT005_Bloqueio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 243, in test_depois_de_inexistente_bloqueia
+    self.assertEqual(rc, 20, out)
+AssertionError: 127 != 20 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.151s
+
+FAILED (failures=2)
+[exit=1]

@@ -1,0 +1,78 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_F33_ROADMAP.md
+▶ Verify Gate [test]: test -f tests/test_f33_roadmap.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && test -f $P/sdd/bin/roadmap.sh && test ! -e $P/sdd/ROADMAP.md && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f33_*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'
+   │ PASS: check-versions — 24 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+   │ publish-gate — tree: <tmp> — mode: ci
+   │ ──────────────────────────────────────────────────────────────────
+   │ G1 secrets (gitleaks)
+   │   ✅ no secrets detected
+   │ G2 forbidden patterns
+   │   ✅ no forbidden pattern matched
+   │ G3 allowlist (MANIFEST.txt)
+   │   ✅ tree and manifest match in both directions
+   │ G4 verify-gate exit contract
+   │   ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+   │   ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+   │   ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+   │ G5 documentation
+   │   ✅ docs present, cross-linked, attribution in place
+   │ ──────────────────────────────────────────────────────────────────
+   │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+   │ ..........................................
+   │ ----------------------------------------------------------------------
+   │ Ran 42 tests in 26.341s
+   │ 
+   │ OK
+   │ AT-001 fila só na worktree (PASS 3 · FAIL 0)
+   │ AT-001 sem fila (PASS 3 · FAIL 0)
+   │ AT-002 fase (PASS 3 · FAIL 0)
+   │ AT-002 movimento e contagem (PASS 3 · FAIL 0)
+   │ AT-003 próxima e ▶ iguais (PASS 3 · FAIL 0)
+   │ AT-003 nada a fazer (PASS 1 · FAIL 0)
+   │ AT-004 decisão com worktree (PASS 3 · FAIL 0)
+   │ AT-004 shipado com branch (PASS 2 · FAIL 0)
+   │ AT-005 corte (PASS 2 · FAIL 0)
+   │ AT-005 depois de inexistente (PASS 2 · FAIL 0)
+   │ AT-006 erros do leitor (PASS 9 · FAIL 0)
+   │ AT-006 fila fora da padrão (PASS 1 · FAIL 0)
+   │ AT-007 conserto pequeno (PASS 2 · FAIL 0)
+   │ AT-007 corte e worktree (PASS 2 · FAIL 0)
+   │ AT-007 worktree sem linha (PASS 2 · FAIL 0)
+   │ AT-008 feature e corte (PASS 2 · FAIL 0)
+   │ AT-009 as 4 telas (PASS 4 · FAIL 0)
+   │ AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+   │ ......................................s.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s..........................................................................⏱ 15.5 s: /bin/bash <tmp> --self-test (test_drive.SelfTest.test_fica_vermelho_num_script_quebrado_e_diz_o_caso)
+   │ .⏱ 11.7 s: /bin/bash ~/rdd-worktrees/sdd-open-f33-roadmap/sdd/bin/sdd-drive.sh --self-test (test_drive.SelfTest.test_nao_depende_da_configuracao_global_do_git)
+   │ .⏱ 13.0 s: /bin/bash ~/rdd-worktrees/sdd-open-f33-roadmap/sdd/bin/sdd-drive.sh --self-test (test_drive.SelfTest.test_verde_sem_git_e_sem_deixar_nada)
+   │ ........................................................................................................................................................................................................................................................................⏱ 14.5 s: /bin/bash ~/rdd-worktrees/sdd-open-f33-roadmap/bin/sdd-open.sh init --yes --vendors claude,codex (test_f16w2_processos.Contagem.test_init_lanca_no_maximo_3_programas_por_arquivo_gerado)
+   │ ...................................................................................................................................................................⏱ 18.5 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
+   │ ....................................................................................................................................................................................................................................................................................s.....................................................................................................................................⏱ 10.3 s: /bin/bash ~/rdd-worktrees/sdd-open-f33-roadmap/.agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh --testar (test_f28_revisores.Testar.test_R19_teto_de_10_s_pela_chamada_inteira)
+   │ .....................................................s.....s...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 3091 tests in 2644.405s
+   │ 
+   │ OK (skipped=6)
+   │ AT-001 fila só na worktree (PASS 3 · FAIL 0)
+   │ AT-001 sem fila (PASS 3 · FAIL 0)
+   │ AT-002 fase (PASS 3 · FAIL 0)
+   │ AT-002 movimento e contagem (PASS 3 · FAIL 0)
+   │ AT-003 próxima e ▶ iguais (PASS 3 · FAIL 0)
+   │ AT-003 nada a fazer (PASS 1 · FAIL 0)
+   │ AT-004 decisão com worktree (PASS 3 · FAIL 0)
+   │ AT-004 shipado com branch (PASS 2 · FAIL 0)
+   │ AT-005 corte (PASS 2 · FAIL 0)
+   │ AT-005 depois de inexistente (PASS 2 · FAIL 0)
+   │ AT-006 erros do leitor (PASS 9 · FAIL 0)
+   │ AT-006 fila fora da padrão (PASS 1 · FAIL 0)
+   │ AT-007 conserto pequeno (PASS 2 · FAIL 0)
+   │ AT-007 corte e worktree (PASS 2 · FAIL 0)
+   │ AT-007 worktree sem linha (PASS 2 · FAIL 0)
+   │ AT-008 feature e corte (PASS 2 · FAIL 0)
+   │ AT-009 as 4 telas (PASS 4 · FAIL 0)
+   │ AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]
+duração: 2679 s

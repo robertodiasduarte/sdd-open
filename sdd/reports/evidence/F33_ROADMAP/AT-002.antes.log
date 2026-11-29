@@ -1,0 +1,36 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT002_Estado
+test_fase_pela_padrao_pelo_archive_e_pela_branch (test_f33_roadmap.AT002_Estado) ... FAIL
+test_sem_origin_le_a_main_local (test_f33_roadmap.AT002_Estado) ... FAIL
+test_ultimo_movimento_contagem_e_copia_lida (test_f33_roadmap.AT002_Estado) ... FAIL
+
+======================================================================
+FAIL: test_fase_pela_padrao_pelo_archive_e_pela_branch (test_f33_roadmap.AT002_Estado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 128, in test_fase_pela_padrao_pelo_archive_e_pela_branch
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_sem_origin_le_a_main_local (test_f33_roadmap.AT002_Estado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 152, in test_sem_origin_le_a_main_local
+    self.assertIn("fila lida da main", out)
+AssertionError: 'fila lida da main' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+======================================================================
+FAIL: test_ultimo_movimento_contagem_e_copia_lida (test_f33_roadmap.AT002_Estado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 142, in test_ultimo_movimento_contagem_e_copia_lida
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.400s
+
+FAILED (failures=3)
+[exit=1]

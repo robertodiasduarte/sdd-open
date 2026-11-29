@@ -1,0 +1,37 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT001_SemFila
+test_com_fila_na_padrao_nao_sai_11 (test_f33_roadmap.AT001_SemFila) ... FAIL
+test_fila_so_na_worktree_tambem_sai_11 (test_f33_roadmap.AT001_SemFila) ... FAIL
+test_sem_fila_os_tres_saem_11_sem_aviso (test_f33_roadmap.AT001_SemFila) ... FAIL
+
+======================================================================
+FAIL: test_com_fila_na_padrao_nao_sai_11 (test_f33_roadmap.AT001_SemFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 113, in test_com_fila_na_padrao_nao_sai_11
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_fila_so_na_worktree_tambem_sai_11 (test_f33_roadmap.AT001_SemFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 107, in test_fila_so_na_worktree_tambem_sai_11
+    self.assertEqual(rc, 11, cmd + ": " + out)
+AssertionError: 127 != 11 : estado: /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_sem_fila_os_tres_saem_11_sem_aviso (test_f33_roadmap.AT001_SemFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 96, in test_sem_fila_os_tres_saem_11_sem_aviso
+    self.assertEqual(rc, 11, cmd + ": " + out)
+AssertionError: 127 != 11 : estado: /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.266s
+
+FAILED (failures=3)
+[exit=1]

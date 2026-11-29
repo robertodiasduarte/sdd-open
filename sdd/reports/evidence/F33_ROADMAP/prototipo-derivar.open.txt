@@ -1,0 +1,43 @@
+features distintas: 42 · worktrees abertas: 3
+    27  com documento e SEM ledger
+    11  publicada
+     3  parcial/pausa (tem mais por vir)
+     1  só ficha/prompt
+
+não publicadas (amostra):
+   com documento e SEM ledger · F10_REVISAO · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F11_GATE · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F12_CONTEXTO · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F13_UX_LLM · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F14_DRIVE · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F14_PLAYBOOK · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F15_SLOTS · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F15_SUBSTITUICAO · BRAINSTORM · 0 · SEM ficha · 
+   com documento e SEM ledger · F16W_WINDOWS · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F16_AMBIENTE · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F17B_STARTER_ETAPA2 · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F17C_STARTER_ETAPA3 · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F17_STARTER_GERADO · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F18_F20_SEGURANCA · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F19_CUSTO_REVISORES · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F1_MANUTENCAO · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F21_ENGENHARIA_REVERSA · BUILD · 0 · SEM ficha · 
+   parcial/pausa (tem mais por vir) · F23B2_MODELO_POR_PAPEL · BUILD · 1 · SEM ficha · 
+   parcial/pausa (tem mais por vir) · F23B3_CADEIA_REVISAO · BUILD · 1 · SEM ficha · 
+   parcial/pausa (tem mais por vir) · F23_ECONOMIA_MENSURAVEL · BUILD · 1 · ficha · 
+   com documento e SEM ledger · F2_TERRENO · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F3_BUILD_RELEASE · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F4_CONVERSA · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F5_CONHECIMENTO · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F6_DOCS · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F7_EVIDENCIA · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F8_HOOKS · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · F9_FLUXO · BUILD · 0 · SEM ficha · 
+   só ficha/prompt · INCORPORAR_STARTER · - · 0 · ficha · prompt
+   com documento e SEM ledger · M1 · BUILD · 0 · SEM ficha · 
+   com documento e SEM ledger · W0 · BUILD · 0 · SEM ficha · 
+
+worktrees cuja branch não casa com nenhuma feature de origin/main: 3 de 3
+   sdd-open-f32-kb-wiki [feat/f32-kb-wiki]
+   sdd-open-f32-publicar [f32-publicar]
+   sdd-open-f33-roadmap [feat/f33-roadmap]

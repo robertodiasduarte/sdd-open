@@ -1,0 +1,55 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33_roadmap.py
+# sabotagem: sdd/bin/roadmap.sh: «sys.exit(11)» → «sys.exit(0)» (cópia de HEAD 028f74d)
+# sem a sabotagem: exit 0
+.FF........................F.............
+======================================================================
+FAIL: test_fila_so_na_worktree_tambem_sai_11 (test_f33_roadmap.AT001_SemFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.N2zHkV/copia/tests/test_f33_roadmap.py", line 107, in test_fila_so_na_worktree_tambem_sai_11
+    self.assertEqual(rc, 11, cmd + ": " + out)
+AssertionError: 0 != 11 : estado: sem sdd/ROADMAP.md em main: o roadmap não está em uso neste projeto.
+RESULTADO: PULADO
+
+
+======================================================================
+FAIL: test_sem_fila_os_tres_saem_11_sem_aviso (test_f33_roadmap.AT001_SemFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.N2zHkV/copia/tests/test_f33_roadmap.py", line 96, in test_sem_fila_os_tres_saem_11_sem_aviso
+    self.assertEqual(rc, 11, cmd + ": " + out)
+AssertionError: 0 != 11 : estado: sem sdd/ROADMAP.md em main: o roadmap não está em uso neste projeto.
+RESULTADO: PULADO
+
+
+======================================================================
+FAIL: test_fila_de_ensaio_le_o_arquivo_e_nao_a_padrao (test_f33_roadmap.Ensaio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.N2zHkV/copia/tests/test_f33_roadmap.py", line 626, in test_fila_de_ensaio_le_o_arquivo_e_nao_a_padrao
+    self.assertEqual(rc, 11, out)
+AssertionError: 0 != 11 : sem sdd/ROADMAP.md em main: o roadmap não está em uso neste projeto.
+RESULTADO: PULADO
+
+
+----------------------------------------------------------------------
+Ran 41 tests in 19.197s
+
+FAILED (failures=3)
+AT-002 fase (PASS 3 · FAIL 0)
+AT-002 movimento e contagem (PASS 3 · FAIL 0)
+AT-003 próxima e ▶ iguais (PASS 3 · FAIL 0)
+AT-003 nada a fazer (PASS 1 · FAIL 0)
+AT-004 decisão com worktree (PASS 3 · FAIL 0)
+AT-004 shipado com branch (PASS 2 · FAIL 0)
+AT-005 corte (PASS 2 · FAIL 0)
+AT-005 depois de inexistente (PASS 2 · FAIL 0)
+AT-006 erros do leitor (PASS 9 · FAIL 0)
+AT-006 fila fora da padrão (PASS 1 · FAIL 0)
+AT-007 conserto pequeno (PASS 2 · FAIL 0)
+AT-007 corte e worktree (PASS 2 · FAIL 0)
+AT-007 worktree sem linha (PASS 2 · FAIL 0)
+AT-008 feature e corte (PASS 2 · FAIL 0)
+AT-009 as 4 telas (PASS 4 · FAIL 0)
+AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+[exit=1]

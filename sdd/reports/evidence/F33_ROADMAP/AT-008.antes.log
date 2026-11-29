@@ -1,0 +1,27 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT008_FeatureECorte
+test_feature_pos_corte_sem_frente_avisa_por_tag_e_por_data (test_f33_roadmap.AT008_FeatureECorte) ... FAIL
+test_trabalho_antes_da_dependencia_avisa (test_f33_roadmap.AT008_FeatureECorte) ... FAIL
+
+======================================================================
+FAIL: test_feature_pos_corte_sem_frente_avisa_por_tag_e_por_data (test_f33_roadmap.AT008_FeatureECorte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 382, in test_feature_pos_corte_sem_frente_avisa_por_tag_e_por_data
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_trabalho_antes_da_dependencia_avisa (test_f33_roadmap.AT008_FeatureECorte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 396, in test_trabalho_antes_da_dependencia_avisa
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.264s
+
+FAILED (failures=2)
+[exit=1]

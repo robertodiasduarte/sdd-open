@@ -1,0 +1,50 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33_roadmap.py
+# sabotagem: sdd/bin/roadmap.sh: «if dep not in ids:» → «if False:» (cópia de HEAD 028f74d)
+# sem a sabotagem: exit 0
+..............F..........F...............
+======================================================================
+FAIL: test_depois_de_inexistente_bloqueia (test_f33_roadmap.AT005_Bloqueio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.jkIhIm/copia/tests/test_f33_roadmap.py", line 243, in test_depois_de_inexistente_bloqueia
+    self.assertEqual(rc, 20, out)
+AssertionError: 10 != 20 : nenhuma frente a fazer: as da fila estão encerradas ou esperando outra.
+→ acrescente uma frente na fila, ou rode bash sdd/bin/roadmap.sh estado.
+RESULTADO: NADA A FAZER
+
+
+======================================================================
+FAIL: test_as_telas_do_open (test_f33_roadmap.AT009_SoLeituraETelas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.jkIhIm/copia/tests/test_f33_roadmap.py", line 515, in test_as_telas_do_open
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ⚠️  AVISO · worktree sem linha na fila: feat/f32-kb-wiki (pasta wt-f32-kb-wiki), último movimento 29/11, com trabalho fora da main
+    → inclua na fila ou feche a worktree.
+
+Ignorados: 1 já na main · 3 anteriores ao corte · 0 consertos pequenos · 5 features anteriores ao corte
+1 aviso, 0 erros
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 41 tests in 19.633s
+
+FAILED (failures=2)
+AT-001 fila só na worktree (PASS 3 · FAIL 0)
+AT-001 sem fila (PASS 3 · FAIL 0)
+AT-002 fase (PASS 3 · FAIL 0)
+AT-002 movimento e contagem (PASS 3 · FAIL 0)
+AT-003 próxima e ▶ iguais (PASS 3 · FAIL 0)
+AT-003 nada a fazer (PASS 1 · FAIL 0)
+AT-004 decisão com worktree (PASS 3 · FAIL 0)
+AT-004 shipado com branch (PASS 2 · FAIL 0)
+AT-005 corte (PASS 2 · FAIL 0)
+AT-006 erros do leitor (PASS 9 · FAIL 0)
+AT-006 fila fora da padrão (PASS 1 · FAIL 0)
+AT-007 conserto pequeno (PASS 2 · FAIL 0)
+AT-007 corte e worktree (PASS 2 · FAIL 0)
+AT-007 worktree sem linha (PASS 2 · FAIL 0)
+AT-008 feature e corte (PASS 2 · FAIL 0)
+AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+[exit=1]

@@ -1,0 +1,49 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33_roadmap.py
+# sabotagem: sdd/bin/roadmap.sh: «and not disco and not pausa» → «and not pausa» (cópia de HEAD 028f74d)
+# sem a sabotagem: exit 0
+.........F.F....................F........
+======================================================================
+FAIL: test_decisao_com_worktree_aberta_fica_aberta_e_avisa (test_f33_roadmap.AT004_ValeOMaisBaixo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nqB2KB/copia/tests/test_f33_roadmap.py", line 203, in test_decisao_com_worktree_aberta_fica_aberta_e_avisa
+    self.assertIn("F1 Um — aberta", out)
+AssertionError: 'F1 Um — aberta' not found in 'Roadmap · fila lida da main (fe5f6f6, 01/11)\n\n  1. F1 Um — encerrada · worktree feat/f1 · decisão: encerrada 2026-11-20, acabou · último movimento 01/11\n▶ 2. F2 Dois — sem começar\n\n0 frentes abertas · 1 na fila sem começar (F2) · 1 encerrada\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_todos_shipado_com_branch_aberta_fica_aberta (test_f33_roadmap.AT004_ValeOMaisBaixo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nqB2KB/copia/tests/test_f33_roadmap.py", line 216, in test_todos_shipado_com_branch_aberta_fica_aberta
+    self.assertIn("F1 Um — aberta", out)
+AssertionError: 'F1 Um — aberta' not found in 'Roadmap · fila lida da main (aa2335c, 01/11)\n\n  1. F1 Um — encerrada · fase Release · branch feat/f1 · último movimento 01/11\n       fatias: s1 v1.0.0\n\n0 frentes abertas · 0 na fila sem começar · 1 encerrada\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_c3_remota_aberta_com_local_ja_na_padrao (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nqB2KB/copia/tests/test_f33_roadmap.py", line 562, in test_c3_remota_aberta_com_local_ja_na_padrao
+    self.assertIn("F1 Um — aberta", out)
+AssertionError: 'F1 Um — aberta' not found in 'Roadmap · fila lida da main (5b56151, 01/11)\n\n  1. F1 Um — encerrada · fase Release · branch origin/feat/x · último movimento 01/11\n       fatias: s1 v1.0.0\n\n0 frentes abertas · 0 na fila sem começar · 1 encerrada\nRESULTADO: OK\n'
+
+----------------------------------------------------------------------
+Ran 41 tests in 18.884s
+
+FAILED (failures=3)
+AT-001 fila só na worktree (PASS 3 · FAIL 0)
+AT-001 sem fila (PASS 3 · FAIL 0)
+AT-002 fase (PASS 3 · FAIL 0)
+AT-002 movimento e contagem (PASS 3 · FAIL 0)
+AT-003 próxima e ▶ iguais (PASS 3 · FAIL 0)
+AT-003 nada a fazer (PASS 1 · FAIL 0)
+AT-005 corte (PASS 2 · FAIL 0)
+AT-005 depois de inexistente (PASS 2 · FAIL 0)
+AT-006 erros do leitor (PASS 9 · FAIL 0)
+AT-006 fila fora da padrão (PASS 1 · FAIL 0)
+AT-007 conserto pequeno (PASS 2 · FAIL 0)
+AT-007 corte e worktree (PASS 2 · FAIL 0)
+AT-007 worktree sem linha (PASS 2 · FAIL 0)
+AT-008 feature e corte (PASS 2 · FAIL 0)
+AT-009 as 4 telas (PASS 4 · FAIL 0)
+AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+[exit=1]

@@ -1,0 +1,52 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT006_LeitorEstrito
+test_cada_erro_reprova_com_linha_e_conserto (test_f33_roadmap.AT006_LeitorEstrito) ... FAIL
+test_fila_alterada_fora_da_padrao_reprova (test_f33_roadmap.AT006_LeitorEstrito) ... FAIL
+test_fila_mudada_sem_commit_na_worktree_reprova (test_f33_roadmap.AT006_LeitorEstrito) ... FAIL
+test_fila_valida_passa (test_f33_roadmap.AT006_LeitorEstrito) ... FAIL
+
+======================================================================
+FAIL: test_cada_erro_reprova_com_linha_e_conserto (test_f33_roadmap.AT006_LeitorEstrito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 281, in test_cada_erro_reprova_com_linha_e_conserto
+    self.assertEqual(rc, 2, texto + "\n" + out)
+AssertionError: 127 != 2 : formato: 2
+
+## F1 Um
+- features: F1_UM
+
+/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_fila_alterada_fora_da_padrao_reprova (test_f33_roadmap.AT006_LeitorEstrito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 305, in test_fila_alterada_fora_da_padrao_reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 127 != 2 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_fila_mudada_sem_commit_na_worktree_reprova (test_f33_roadmap.AT006_LeitorEstrito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 315, in test_fila_mudada_sem_commit_na_worktree_reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 127 != 2 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_fila_valida_passa (test_f33_roadmap.AT006_LeitorEstrito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 296, in test_fila_valida_passa
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.391s
+
+FAILED (failures=4)
+[exit=1]

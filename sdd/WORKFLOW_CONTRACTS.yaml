@@ -203,6 +203,33 @@ slot:
     uso: "64"
   argumentos: "os arquivos vão no fim do comando, um por argumento"
 
+roadmap:
+  script: "`sdd/bin/roadmap.sh`"
+  fila: "sdd/ROADMAP.md do projeto (não vem no pacote), lida da branch padrão: origin/<project.default_branch>, ou a local"
+  molde: "`sdd/templates/ROADMAP_TEMPLATE.md`"
+  doc: "`docs/fronts-queue.md`"
+  comandos:
+    - "estado"
+    - "proximo"
+    - "lint"
+  chaves:
+    - "formato"
+    - "corte"
+    - "features"
+    - "depois de"
+    - "branch"
+    - "proxima"
+    - "por que"
+    - "decisao"
+  exits:
+    ok: "0"
+    reprovou: "2"
+    nada_a_fazer: "10"
+    pulado: "11"
+    bloqueado: "20"
+    uso: "64"
+  garantias: "só leitura, sem rede; sem a fila, os três saem 11 sem aviso"
+
 ledger_revisao:
   arquivo: "`sdd/reviews/LEDGER_REVISAO_{F}.md`"
   molde: "`sdd/templates/LEDGER_REVISAO_TEMPLATE.md`"

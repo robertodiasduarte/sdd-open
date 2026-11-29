@@ -1,0 +1,36 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT003_Proximo
+test_parcial_usa_a_proxima_da_fila (test_f33_roadmap.AT003_Proximo) ... FAIL
+test_primeira_nao_encerrada_com_dependencias_encerradas (test_f33_roadmap.AT003_Proximo) ... FAIL
+test_sem_candidata_sai_10 (test_f33_roadmap.AT003_Proximo) ... FAIL
+
+======================================================================
+FAIL: test_parcial_usa_a_proxima_da_fila (test_f33_roadmap.AT003_Proximo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 179, in test_parcial_usa_a_proxima_da_fila
+    self.assertIn("próxima ação: s2 relatório", out)
+AssertionError: 'próxima ação: s2 relatório' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+======================================================================
+FAIL: test_primeira_nao_encerrada_com_dependencias_encerradas (test_f33_roadmap.AT003_Proximo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 165, in test_primeira_nao_encerrada_com_dependencias_encerradas
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_sem_candidata_sai_10 (test_f33_roadmap.AT003_Proximo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 189, in test_sem_candidata_sai_10
+    self.assertEqual(rc, 10, out)
+AssertionError: 127 != 10 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.342s
+
+FAILED (failures=3)
+[exit=1]

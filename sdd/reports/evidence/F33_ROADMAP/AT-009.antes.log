@@ -1,0 +1,52 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT009_SoLeituraETelas test_f33_roadmap.R6_NomesDoDisco test_f33_roadmap.Ensaio
+test_as_telas_do_open (test_f33_roadmap.AT009_SoLeituraETelas) ... FAIL
+test_nao_grava_nem_usa_rede (test_f33_roadmap.AT009_SoLeituraETelas) ... FAIL
+test_intruso_nao_vira_feature_e_ledger_por_data_ordena (test_f33_roadmap.R6_NomesDoDisco) ... FAIL
+test_fila_de_ensaio_le_o_arquivo_e_nao_a_padrao (test_f33_roadmap.Ensaio) ... FAIL
+
+======================================================================
+FAIL: test_as_telas_do_open (test_f33_roadmap.AT009_SoLeituraETelas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 494, in test_as_telas_do_open
+    self.assertEqual((rc, out), (0, esperado_estado))
+AssertionError: Tuples differ: (127, '/bin/bash: /private/var/folders/_s/[95 chars]y\n') != (0, 'Roadmap · fila lida da origin/main (3[493 chars]K\n')
+
+First differing element 0:
+127
+0
+
+Diff is 784 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_nao_grava_nem_usa_rede (test_f33_roadmap.AT009_SoLeituraETelas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 466, in test_nao_grava_nem_usa_rede
+    self.assertIn(rc, (0, 10), cmd + ": " + out)
+AssertionError: 127 not found in (0, 10) : estado: /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_intruso_nao_vira_feature_e_ledger_por_data_ordena (test_f33_roadmap.R6_NomesDoDisco)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 533, in test_intruso_nao_vira_feature_e_ledger_por_data_ordena
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_fila_de_ensaio_le_o_arquivo_e_nao_a_padrao (test_f33_roadmap.Ensaio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 622, in test_fila_de_ensaio_le_o_arquivo_e_nao_a_padrao
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.097s
+
+FAILED (failures=4)
+[exit=1]

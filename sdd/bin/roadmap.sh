@@ -1,0 +1,862 @@
+#!/usr/bin/env bash
+# roadmap.sh — a ordem das frentes do projeto, por comando: o que fazer agora, o que está aberto e esquecido, e se a
+# fila escrita ainda bate com o repositório. Lê a fila sdd/ROADMAP.md da branch padrão (só a ordem e o que uma pessoa
+# decide) e deriva todo o resto, na hora, dos documentos, dos ledgers, das worktrees e das branches. Doc:
+# docs/fronts-queue.md. Desenho: DESIGN_F33_ROADMAP (Decisions 1 a 8).
+#
+# Por que existe: uma lista de frentes escrita à mão descola do repositório (status velho, frente sem linha, data
+# errada). A fila não guarda status; o status vem do disco, e o script nunca grava nada nem vai à rede.
+#
+# USO-INICIO
+#   roadmap.sh estado  [--raiz <pasta>]   a fila na ordem, com fase, fatias publicadas, onde está e último movimento
+#   roadmap.sh proximo [--raiz <pasta>]   uma frente só: a primeira não encerrada com as dependências encerradas
+#   roadmap.sh lint    [--raiz <pasta>]   erros de escrita na fila (reprova) e descolamento do disco (avisa)
+#       --fila <arquivo>: ensaio — lê a fila deste arquivo em vez da branch padrão (o disco continua o de verdade)
+#       A fila é sdd/ROADMAP.md lido de origin/<project.default_branch> (main sem o slot), ou da branch local de
+#       mesmo nome sem o remoto. Sem a fila lá, nada a fazer: os três saem 11, sem aviso.
+#       0 OK · 2 REPROVOU (fila malformada; no lint, também referência quebrada ou fila alterada fora da padrão)
+#       10 NADA A FAZER · 11 PULADO (sem sdd/ROADMAP.md na padrão) · 20 BLOQUEADO (proximo: "depois de" que não
+#       existe, ou corte que não resolve) · 64 ERRO DE USO (comando, fora de git, padrão que não existe, git falhou)
+#   Molde da fila: sdd/templates/ROADMAP_TEMPLATE.md
+# USO-FIM
+#
+# ⚠️ bash 3.2 (o /bin/bash do macOS) · núcleo em Python 3.9 stdlib · só leitura, sem rede.
+
+set -u
+_sdd_0="${0//\\//}"   # caminho do Windows (C:\…\x.sh) vira C:/…/x.sh
+if [ "${_sdd_0%/*}" = "${_sdd_0}" ]; then _sdd_bin=.; else _sdd_bin="${_sdd_0%/*}"; fi
+if [ -f "${_sdd_bin}/lib/python.sh" ]; then . "${_sdd_bin}/lib/python.sh"
+else sdd_python_pronto() { command -v python3 >/dev/null 2>&1; }; sdd_python_exigir() { :; }
+  export PYTHONIOENCODING="${PYTHONIOENCODING:-utf-8}"; fi
+
+case "${1:-}" in
+  -h|--help)
+    sed -n '/^# USO-INICIO$/,/^# USO-FIM$/p' "$0" | sed '1d;$d;s/^# \{0,1\}//'
+    exit 0 ;;
+esac
+
+if ! sdd_python_pronto; then
+  echo "🛑 roadmap: python3 não encontrado no PATH." >&2
+  printf 'RESULTADO: ERRO DE USO\n→ instale o Python 3 (3.9 ou mais novo) e rode de novo.\n' >&2
+  exit 64
+fi
+
+SDD_ROADMAP_BIN="$(cd "${_sdd_bin}" && { pwd -W 2>/dev/null || pwd; })"
+SDD_ROADMAP_BASH="${BASH}"   # LM-029: o trilha.sh roda com o mesmo bash, nunca o do WSL
+GIT_OPTIONAL_LOCKS=0         # leitura: o git não refresca o índice por conta própria
+export SDD_ROADMAP_BIN SDD_ROADMAP_BASH GIT_OPTIONAL_LOCKS
+
+exec python3 -B - "$@" <<'PY'
+import sys as _sdd_sys  # LM-015: saída em UTF-8 e "\n" também no Windows
+for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
+    try:
+        _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+    except (AttributeError, ValueError):
+        pass
+import datetime, os, re, subprocess, sys
+
+FILA = "sdd/ROADMAP.md"
+CHAVES = ("features", "depois de", "branch", "proxima", "por que", "decisao")
+NOME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*$")
+ID = re.compile(r"^[A-Za-z0-9_]+$")
+DECISAO = re.compile(r"^(encerrada|descartada) (\d{4}-\d{2}-\d{2}), (\S.*)$")
+FASES = ["Escopo", "Brainstorm", "Define", "Design", "Build", "Release"]
+PREFIXO = {"ESCOPO": "Escopo", "BRAINSTORM": "Brainstorm", "DEFINE": "Define", "DESIGN": "Design",
+           "BUILD_REPORT": "Build"}
+RE_DOC = re.compile(r"^sdd/features/(ESCOPO|BRAINSTORM|DEFINE|DESIGN)_(.+)\.md$")
+RE_ARQ = re.compile(r"^sdd/archive/([^/]+)/(ESCOPO|BRAINSTORM|DEFINE|DESIGN|BUILD_REPORT)_(.+)\.md$")
+RE_REL = re.compile(r"^sdd/reports/BUILD_REPORT_(.+)\.md$")
+RE_LED = re.compile(r"^sdd/releases/([^/]+)/([^/]+)\.yaml$")
+RE_LED_NOME = re.compile(r"^(.+)_(v?\d+(?:\.\d+)+|\d{4}-\d{2}-\d{2})$")
+PASTAS = ["sdd/features", "sdd/archive", "sdd/reports", "sdd/releases"]
+
+
+def fim(codigo, palavra, seta=None):
+    if seta:
+        print("→ " + seta)
+    print("RESULTADO: " + palavra)
+    sys.exit(codigo)
+
+
+def uso(motivo, seta):
+    print("🛑 roadmap: " + motivo)
+    fim(64, "ERRO DE USO", seta)
+
+
+def git(*args, cwd=None, entrada=None):
+    p = subprocess.run(["git", "-c", "color.ui=never", "-c", "core.quotePath=false"] + list(args),
+                       cwd=cwd or RAIZ, input=entrada, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       stdin=None if entrada is not None else subprocess.DEVNULL,
+                       encoding="utf-8", errors="replace")
+    return p.returncode, p.stdout, p.stderr
+
+
+def git_ok(*args, cwd=None, entrada=None):
+    rc, out, err = git(*args, cwd=cwd, entrada=entrada)
+    if rc != 0:
+        uso("git %s falhou: %s" % (args[0], (err.strip().splitlines() or ["sem mensagem"])[0]),
+            "confira o repositório e rode de novo; nenhum estado foi inventado.")
+    return out
+
+
+def plural(n, um, varios):
+    return "%d %s" % (n, um if n == 1 else varios)
+
+
+# --- argumentos e repositório -----------------------------------------------------------------------------------
+args = sys.argv[1:]
+if not args or args[0] not in ("estado", "proximo", "lint"):
+    uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"), "use estado, proximo ou lint (-h mostra o uso).")
+CMD = args[0]
+RAIZ = os.getcwd()
+ENSAIO = None
+resto = args[1:]
+while resto:
+    if resto[0] == "--raiz" and len(resto) > 1:
+        RAIZ = resto[1]; resto = resto[2:]
+    elif resto[0] == "--fila" and len(resto) > 1:
+        ENSAIO = os.path.abspath(resto[1]); resto = resto[2:]
+    else:
+        uso("opção desconhecida: %s" % resto[0], "as opções são --raiz <pasta> e --fila <arquivo>.")
+if not os.path.isdir(RAIZ):
+    uso("a pasta %s não existe" % RAIZ, "passe em --raiz a pasta do projeto.")
+rc, top, _ = git("rev-parse", "--show-toplevel", cwd=RAIZ)
+if rc != 0:
+    uso("fora de um repositório git", "rode dentro da pasta do projeto.")
+RAIZ = top.strip()
+
+
+def ler_padrao():
+    try:
+        linhas = open(os.path.join(RAIZ, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+    except OSError:
+        return "main"
+    dentro = False
+    for l in linhas:
+        if not l.strip() or l.lstrip().startswith("#"):
+            continue
+        if re.match(r"^\S", l):
+            dentro = l.split("#", 1)[0].strip() == "project:"
+            continue
+        m = re.match(r"^\s+default_branch:\s*(.*)$", l) if dentro else None
+        if m:
+            v = re.split(r"\s#", m.group(1), maxsplit=1)[0].strip().strip("\"'")
+            return v or "main"
+    return "main"
+
+
+PADRAO = ler_padrao()
+if not NOME.match(PADRAO):
+    uso("project.default_branch fora do molde: %s" % PADRAO, "corrija o slot em sdd/config.yaml.")
+if git("rev-parse", "--verify", "-q", "refs/remotes/origin/" + PADRAO + "^{commit}")[0] == 0:
+    REF, REF_NOME = "refs/remotes/origin/" + PADRAO, "origin/" + PADRAO
+elif git("rev-parse", "--verify", "-q", "refs/heads/" + PADRAO + "^{commit}")[0] == 0:
+    REF, REF_NOME = "refs/heads/" + PADRAO, PADRAO
+else:
+    uso("a branch padrão %s não existe (nem origin/%s)" % (PADRAO, PADRAO),
+        "confira project.default_branch em sdd/config.yaml ou crie a branch.")
+
+if ENSAIO:
+    try:
+        rc, TEXTO = 0, open(ENSAIO, encoding="utf-8", errors="replace").read()
+    except OSError:
+        uso("não consegui ler a fila de ensaio %s" % ENSAIO, "confira o caminho do --fila.")
+else:
+    rc, TEXTO, _ = git("show", REF + ":" + FILA)
+if rc != 0:
+    print("sem %s em %s: o roadmap não está em uso neste projeto." % (FILA, REF_NOME))
+    print("RESULTADO: PULADO")
+    sys.exit(11)
+
+
+# --- leitor estrito da fila (Decision 3) --------------------------------------------------------------------------
+class Frente:
+    def __init__(self, fid, nome, linha):
+        self.id, self.nome, self.linha = fid, nome, linha
+        self.features, self.depois = [], []     # depois: [(id, linha)]
+        self.branch = self.proxima = self.porque = self.decisao = None
+        self.vistas = {}
+
+
+ERROS = []        # (linha, motivo, conserto)
+REFERENCIAS = []  # erros de referência: também bloqueiam o proximo
+
+
+def erro(n, motivo, conserto, referencia=False):
+    (REFERENCIAS if referencia else ERROS).append((n, motivo, conserto))
+
+
+def ler_fila(texto):
+    formato, corte, frentes, atual = None, None, [], None
+    if texto.startswith("\ufeff"):
+        texto = texto[1:]   # BOM de editor do Windows: não faz parte da fila
+    for n, cru in enumerate(texto.splitlines(), 1):
+        s = cru.rstrip("\r")
+        t = s.strip()
+        if not t:
+            continue
+        if t.startswith("<!--") and t.endswith("-->"):
+            continue
+        if atual is None and formato is None and (t == "#" or t.startswith("# ") or t.startswith(">")):
+            continue
+        if atual is None and t.startswith(">"):
+            continue
+        m = re.match(r"^formato:\s*(.*)$", t)
+        if formato is None:
+            if not m:
+                erro(n, 'falta "formato: 1" antes da primeira frente', 'escreva "formato: 1" na primeira linha depois do título.')
+                formato = "?"
+            else:
+                formato = m.group(1).strip()
+                if formato != "1":
+                    erro(n, 'formato "%s" desconhecido' % formato, 'use "formato: 1", o único que esta versão lê.')
+                continue
+        elif m:
+            erro(n, '"formato:" repetido', "deixe uma linha de formato só, no topo.")
+            continue
+        m = re.match(r"^corte:\s*(.*)$", t)
+        if m and atual is None:
+            if corte:
+                erro(n, '"corte:" repetido', "deixe uma linha de corte só.")
+            corte = (m.group(1).strip(), n)
+            if not corte[0]:
+                erro(n, '"corte:" sem valor', "escreva uma tag (v2.30.0) ou uma data (AAAA-MM-DD), ou apague a linha.")
+            continue
+        m = re.match(r"^##\s+(\S+)\s*(.*)$", s)
+        if m:
+            fid, nome = m.group(1), m.group(2).strip()
+            if not ID.match(fid):
+                erro(n, 'id de frente fora do molde: "%s"' % fid, "use só letras, números e _ no id (ex.: F33).")
+            elif any(f.id == fid for f in frentes):
+                erro(n, 'frente %s repetida' % fid, "cada frente aparece uma vez; junte as duas linhas.")
+            atual = Frente(fid, nome or fid, n)
+            frentes.append(atual)
+            continue
+        m = re.match(r"^-\s+([^:]+):\s*(.*)$", s)
+        if m and atual is not None:
+            chave, valor = m.group(1), m.group(2).strip()
+            if not s.startswith("- ") or chave != chave.strip():
+                erro(n, 'linha de chave fora do formato: "%s"' % t[:60],
+                     'escreva "- <chave>: <valor>": hífen, um espaço, a chave em minúsculas e os dois-pontos colados.')
+                continue
+            if chave not in CHAVES:
+                erro(n, 'chave "%s" desconhecida' % chave,
+                     "as chaves são features, depois de, branch, proxima, por que e decisao; o estado não se escreve, "
+                     "o roadmap.sh estado o mostra.")
+                continue
+            if chave in atual.vistas:
+                erro(n, 'chave "%s" repetida na frente %s' % (chave, atual.id), "deixe uma linha só por chave.")
+                continue
+            atual.vistas[chave] = n
+            if not valor:
+                erro(n, 'chave "%s" sem valor' % chave, "preencha o valor ou apague a linha.")
+                continue
+            if chave == "features":
+                for x in [i.strip() for i in valor.split(",") if i.strip()]:
+                    if NOME.match(x):
+                        atual.features.append((x, n))
+                    else:
+                        erro(n, 'nome de feature fora do molde: "%s"' % x,
+                             "use só letras, números, _, ., / e -, separando as features por vírgula.")
+            elif chave == "depois de":
+                for x in [i.strip() for i in valor.split(",") if i.strip()]:
+                    if ID.match(x):
+                        atual.depois.append((x, n))
+                    else:
+                        erro(n, 'id fora do molde em "depois de": "%s"' % x, "use o id de uma frente da fila (ex.: F33).")
+            elif chave == "branch":
+                if NOME.match(valor) and ".." not in valor:
+                    atual.branch = valor
+                else:
+                    erro(n, 'nome de branch fora do molde: "%s"' % valor,
+                         "use o nome da branch como o git mostra, sem espaço e sem começar por -.")
+            elif chave == "decisao":
+                d = DECISAO.match(valor)
+                ok = False
+                if d:
+                    try:
+                        datetime.date.fromisoformat(d.group(2)); ok = True
+                    except ValueError:
+                        pass
+                if ok:
+                    atual.decisao = valor
+                else:
+                    erro(n, 'decisao fora do molde: "%s"' % valor,
+                         'escreva "decisao: encerrada AAAA-MM-DD, motivo" ou "decisao: descartada AAAA-MM-DD, motivo"; '
+                         "em espera é posição na fila, não decisão.")
+            elif chave == "proxima":
+                atual.proxima = valor
+            elif chave == "por que":
+                atual.porque = valor
+            continue
+        erro(n, 'linha fora do formato: "%s"' % t[:60],
+             'use "## <ID> <nome>" para abrir uma frente e "- <chave>: <valor>" dentro dela.')
+    if formato is None:
+        erro(1, 'falta "formato: 1"', 'escreva "formato: 1" no topo da fila.')
+    dono = {}
+    for f in frentes:
+        if not f.features:
+            erro(f.linha, 'a frente %s não tem "features:"' % f.id,
+                 'liste as features da frente: "- features: F33_ROADMAP" (uma ao menos).')
+        for x, n in f.features:
+            if x in dono and dono[x] != f.id:
+                erro(n, "a feature %s já está na frente %s" % (x, dono[x]), "uma feature pertence a uma frente só.")
+            dono.setdefault(x, f.id)
+    ids = {f.id for f in frentes}
+    for f in frentes:
+        for dep, n in f.depois:
+            if dep not in ids:
+                erro(n, '"depois de: %s" aponta para uma frente que não está na fila.' % dep,
+                     "corrija para uma frente existente ou apague a linha.", referencia=True)
+    deps = {f.id: [d for d, _ in f.depois if d in ids] for f in frentes}
+    linha_dep = {(f.id, d): n for f in frentes for d, n in f.depois}
+    for f in frentes:
+        caminho, vistos, pilha = None, set(), [(f.id, [f.id])]
+        while pilha and caminho is None:
+            no, rota = pilha.pop()
+            for d in deps.get(no, []):
+                if d == f.id:
+                    caminho = rota + [d]
+                    break
+                if d not in vistos:
+                    vistos.add(d)
+                    pilha.append((d, rota + [d]))
+        if caminho:
+            erro(linha_dep[(f.id, caminho[1])], 'dependência circular: %s' % " → ".join(caminho),
+                 'tire um dos "depois de": uma fila em círculo nunca anda.', referencia=True)
+    return corte, frentes
+
+
+CORTE, FRENTES = ler_fila(TEXTO)
+
+
+def imprimir_erros(lista):
+    for n, motivo, conserto in lista:
+        if motivo.endswith("."):
+            print("🛑 ERRO · %s, linha %d: %s" % (FILA, n, motivo))
+        else:
+            print("🛑 ERRO · %s, linha %d: %s." % (FILA, n, motivo))
+        print("    → " + conserto)
+
+
+if ERROS:
+    imprimir_erros(ERROS + REFERENCIAS)
+    print("")
+    print(plural(len(ERROS) + len(REFERENCIAS), "erro", "erros"))
+    fim(2, "REPROVOU", None if CMD == "lint" else "rode bash sdd/bin/roadmap.sh lint e corrija a fila na branch %s." % PADRAO)
+
+
+# --- leitura do disco (Decisions 4 a 7) ---------------------------------------------------------------------------
+def info_commit(ref):
+    out = git_ok("log", "-1", "--format=%ct%x09%cd", "--date=format:%d/%m", ref)
+    ts, d = out.strip().split("\t")
+    return int(ts), d
+
+
+def resolver_corte():
+    if not CORTE or not CORTE[0]:
+        return None, None
+    valor = CORTE[0]
+    sha = ""
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", valor):
+        try:
+            datetime.date.fromisoformat(valor)
+            for l in git_ok("log", "--format=%H%x09%cs", REF).splitlines():   # %cs: a data no fuso do commit
+                h, dia_c = l.split("\t")
+                if dia_c <= valor:
+                    sha = h
+                    break
+        except ValueError:
+            sha = ""
+    else:
+        rc, out, _ = git("rev-parse", "--verify", "-q", "refs/tags/" + valor + "^{commit}")
+        sha = out.strip() if rc == 0 else ""
+        if sha and git("merge-base", "--is-ancestor", sha, REF)[0] != 0:
+            sha = ""
+    if not sha:
+        erro(CORTE[1], 'corte "%s" não resolve num commit da %s' % (valor, PADRAO),
+             "use uma tag da %s ou uma data (AAAA-MM-DD) a partir do 1º commit." % PADRAO, referencia=True)
+        return None, None
+    return sha, set(git_ok("rev-list", sha).split())
+
+
+CORTE_SHA, ANTES = resolver_corte()
+
+
+class Feat:
+    def __init__(self):
+        self.fases = {}      # fase -> caminho
+        self.ledgers = {}    # caminho -> dict
+
+
+def feature_do_caminho(p):
+    m = RE_DOC.match(p)
+    if m:
+        return m.group(2), PREFIXO[m.group(1)]
+    m = RE_ARQ.match(p)
+    if m and m.group(3) == m.group(1):
+        return m.group(1), PREFIXO[m.group(2)]
+    m = RE_REL.match(p)
+    if m:
+        return m.group(1), "Build"
+    m = RE_LED.match(p)
+    if m and not m.group(2).startswith("CURATOR"):
+        return m.group(1), "Release"
+    return None, None
+
+
+def arvore(ref):
+    feats = {}
+    for p in git_ok("ls-tree", "-r", "--name-only", ref, "--", *PASTAS).splitlines():
+        f, fase = feature_do_caminho(p)
+        if not f:
+            continue
+        x = feats.setdefault(f, Feat())
+        if fase == "Release":
+            x.ledgers[p] = None
+        elif fase not in x.fases or p.startswith("sdd/features/") or p.startswith("sdd/reports/"):
+            x.fases[fase] = p
+    return feats
+
+
+def ler_ledgers(ref, feats, quais):
+    pedidos = [(f, p) for f in quais if f in feats for p in feats[f].ledgers]
+    if not pedidos:
+        return
+    entrada = "".join("%s:%s\n" % (ref, p) for _, p in pedidos).encode("utf-8")
+    r = subprocess.run(["git", "cat-file", "--batch"], cwd=RAIZ, input=entrada, stdout=subprocess.PIPE,
+                       stderr=subprocess.PIPE)
+    if r.returncode != 0:
+        uso("git cat-file falhou ao ler os ledgers", "confira o repositório e rode de novo.")
+    out, i = r.stdout, 0
+    for f, p in pedidos:
+        fim_cab = out.index(b"\n", i)
+        cab = out[i:fim_cab].split()
+        i = fim_cab + 1
+        campos = {}
+        if len(cab) == 3 and cab[1] == b"blob":
+            tam = int(cab[2])
+            corpo = out[i:i + tam].decode("utf-8", errors="replace")
+            i += tam + 1
+            for l in corpo.splitlines():
+                m = re.match(r"^(estado|slice_id|versao|data):\s*(.*?)\s*(#.*)?$", l)
+                if m:
+                    campos[m.group(1)] = m.group(2).strip("\"'")
+        nome = os.path.basename(p)[:-5]
+        mn = RE_LED_NOME.match(nome)
+        campos.setdefault("slice_id", mn.group(1) if mn else nome)
+        rotulo = campos.get("versao") or (mn.group(2) if mn else "")
+        if rotulo and re.match(r"^\d+(\.\d+)+$", rotulo):
+            rotulo = "v" + rotulo
+        if not rotulo or rotulo == "v":
+            rotulo = campos.get("data", "")
+        campos["rotulo"] = rotulo
+        numeros = tuple(int(x) for x in re.findall(r"\d+", campos.get("versao") or (mn.group(2) if mn else "")))
+        data = campos.get("data") or (mn.group(2) if mn and re.match(r"^\d{4}-\d{2}-\d{2}$", mn.group(2)) else "")
+        campos["chave"] = (data, numeros, nome)   # data de dentro, senão a do nome (revisão rodada 2, R1)
+        feats[f].ledgers[p] = campos
+
+
+PRINCIPAL = arvore(REF)
+
+# branches (Decision 7)
+merged = set(git_ok("for-each-ref", "--format=%(refname)", "--merged=" + REF, "refs/heads", "refs/remotes/origin").split())
+BRANCHES = {}   # nome curto (sem origin/) -> dict
+for l in git_ok("for-each-ref", "--format=%(refname)%09%(objectname)%09%(committerdate:unix)%09"
+                "%(committerdate:format:%d/%m)", "refs/heads", "refs/remotes/origin").splitlines():
+    ref, sha, ts, d = l.split("\t")
+    if ref.endswith("/HEAD") or ref == REF or ref == "refs/heads/" + PADRAO:
+        continue
+    if ref.startswith("refs/heads/"):
+        curto, mostra = ref[len("refs/heads/"):], ref[len("refs/heads/"):]
+    else:
+        curto = ref[len("refs/remotes/origin/"):]
+        mostra = "origin/" + curto
+        if curto in BRANCHES:
+            b = BRANCHES[curto]
+            if ref not in merged and not b["aberta"]:   # a local já está na padrão, a remota não: vale a aberta
+                b.update({"ref": ref, "sha": sha, "ts": int(ts or 0), "dia": d, "mostra": mostra, "aberta": True})
+            continue
+    if curto == PADRAO:
+        continue
+    BRANCHES[curto] = {"ref": ref, "sha": sha, "ts": int(ts or 0), "dia": d, "mostra": mostra,
+                       "aberta": ref not in merged, "wt": None}
+WORKTREES = []
+bloco = {}
+for l in git_ok("worktree", "list", "--porcelain").splitlines() + [""]:
+    if not l.strip():
+        if bloco:
+            WORKTREES.append(bloco)
+        bloco = {}
+        continue
+    k, _, v = l.partition(" ")
+    bloco[k] = v
+WT = []
+for w in WORKTREES:
+    if "prunable" in w or "bare" in w:
+        continue
+    b = w.get("branch", "")
+    b = b[len("refs/heads/"):] if b.startswith("refs/heads/") else ""
+    if b == PADRAO:
+        continue
+    w["curto"] = b
+    if b and b in BRANCHES:
+        BRANCHES[b]["wt"] = w["worktree"]
+    WT.append(w)
+
+
+def aberta_no_disco(f):
+    if not f.branch:
+        return None
+    b = BRANCHES.get(f.branch)
+    if not b:
+        return None
+    if b["wt"]:
+        return "worktree", b
+    if b["aberta"]:
+        return "branch", b
+    return None
+
+
+# feature por frente: árvore da branch aberta (M3) unida à da padrão
+ARV_BRANCH = {}
+
+
+def feats_da_frente(f):
+    disco = aberta_no_disco(f)
+    base = {x: PRINCIPAL[x] for x, _ in f.features if x in PRINCIPAL}
+    if disco:
+        ref = disco[1]["ref"]
+        if ref not in ARV_BRANCH:
+            ARV_BRANCH[ref] = arvore(ref)
+            ler_ledgers(ref, ARV_BRANCH[ref], [x for x, _ in f.features])
+        for x, _ in f.features:
+            if x in ARV_BRANCH[ref]:
+                y = ARV_BRANCH[ref][x]
+                z = base.setdefault(x, Feat())
+                if z is not y:
+                    for fase, p in y.fases.items():
+                        z.fases.setdefault(fase, p)
+                    for p, c in y.ledgers.items():
+                        if c is not None:
+                            z.ledgers.setdefault(p, c)
+                        else:
+                            z.ledgers.setdefault(p, None)
+    return base
+
+
+ler_ledgers(REF, PRINCIPAL, [x for f in FRENTES for x, _ in f.features])
+
+
+def ultimo(feat):
+    vals = [c for c in feat.ledgers.values() if c]
+    return max(vals, key=lambda c: c["chave"]) if vals else None
+
+
+DER = {}
+
+
+def derivar(f):
+    feats = feats_da_frente(f)
+    disco = aberta_no_disco(f)
+    ults = {x: ultimo(feats[x]) for x, _ in f.features if x in feats}
+    tem_algo = any(feats[x].fases or feats[x].ledgers for x in feats)
+    pausa = any(u and u.get("estado") != "shipado" and u.get("estado") != "parcial" for u in ults.values())
+    todos_ship = bool(f.features) and all(ults.get(x) and ults[x].get("estado") == "shipado" for x, _ in f.features)
+    encerrada = bool(f.decisao or todos_ship) and not disco and not pausa
+    comecada = tem_algo or bool(disco)
+    estado = "encerrada" if encerrada else ("aberta" if comecada else "sem começar")
+    # feature corrente (Decision 5): a mais avançada sem ledger; senão a de ledger mais recente
+    corrente, fase = None, None
+    for x, _ in f.features:
+        if x not in feats or feats[x].ledgers or not feats[x].fases:
+            continue
+        fx = max(feats[x].fases, key=FASES.index)
+        if fase is None or FASES.index(fx) >= FASES.index(fase):
+            corrente, fase = x, fx
+    pendente = [x for x, _ in f.features if x not in feats or not (feats[x].fases or feats[x].ledgers)]
+    if corrente is None and pendente and tem_algo:
+        corrente, fase = pendente[-1], None   # feature listada sem nada no disco: a frente não acabou
+    elif corrente is None:
+        melhor = None
+        for x, _ in f.features:
+            u = ults.get(x)
+            if u and (melhor is None or u["chave"] >= melhor[1]["chave"]):
+                melhor = (x, u)
+        if melhor:
+            corrente, fase = melhor[0], "Release"
+    ledgers = sorted([c for x in feats for c in feats[x].ledgers.values() if c], key=lambda c: c["chave"])
+    caminhos = [p for x in feats for p in list(feats[x].fases.values()) + list(feats[x].ledgers.keys())]
+    ts, d = 0, None
+    if caminhos:
+        out = git_ok("log", "-1", "--format=%ct%x09%cd", "--date=format:%d/%m", REF, "--", *sorted(set(caminhos))).strip()
+        if out:
+            t, dd = out.split("\t")
+            ts, d = int(t), dd
+    if disco and disco[1]["ts"] >= ts:
+        ts, d = disco[1]["ts"], disco[1]["dia"]
+    DER[f.id] = {"estado": estado, "fase": fase, "corrente": corrente, "feats": feats, "ults": ults,
+                 "ledgers": ledgers, "disco": disco, "dia": d, "comecada": comecada}
+
+
+for f in FRENTES:
+    derivar(f)
+POR_ID = {f.id: f for f in FRENTES}
+
+
+def proxima_frente():
+    """A única regra da próxima (P7): a primeira não encerrada cujas dependências estão encerradas."""
+    for f in FRENTES:
+        if DER[f.id]["estado"] == "encerrada":
+            continue
+        if all(dep in DER and DER[dep]["estado"] == "encerrada" for dep, _ in f.depois):
+            return f
+    return None
+
+
+def espera(f):
+    return [dep for dep, _ in f.depois if not (dep in DER and DER[dep]["estado"] == "encerrada")]
+
+
+def onde(f):
+    disco = DER[f.id]["disco"]
+    if not disco:
+        return None
+    return "%s %s" % (disco[0], disco[1]["mostra"])
+
+
+def proxima_acao(f):
+    d = DER[f.id]
+    fase, x = d["fase"], d["corrente"]
+    caminho = d["feats"][x].fases.get(fase) if x and fase and fase != "Release" else None
+    if fase is None:
+        return "Brainstorm", "/sdd-brainstorm"
+    if fase == "Escopo":
+        return "Brainstorm", "/sdd-brainstorm " + caminho
+    seguinte = {"Brainstorm": ("Define", "/sdd-define"), "Define": ("Design", "/sdd-design"),
+                "Design": ("Build", "/sdd-build")}
+    if fase in seguinte:
+        acao, cmd = seguinte[fase]
+        return acao, cmd + " " + caminho
+    if fase == "Build":
+        return "Release", "/sdd-release"
+    if any(u and u.get("estado") != "shipado" for u in d["ults"].values()):
+        return (f.proxima or "decidir a próxima fatia"), "/sdd-new-session"
+    disco = d["disco"]
+    if disco:
+        if disco[0] == "worktree":
+            return "fechar a worktree %s" % disco[1]["mostra"], "git worktree remove %s" % disco[1]["wt"]
+        if disco[1]["mostra"].startswith("origin/"):
+            return "apagar a branch remota %s" % disco[1]["mostra"], "git push origin --delete %s" % f.branch
+        return ("apagar a branch %s (ela tem commits fora da %s: confira antes)" % (disco[1]["mostra"], PADRAO),
+                "git branch -D %s" % disco[1]["mostra"])
+    return "decidir: nova fatia ou encerrar a frente", "bash sdd/bin/roadmap.sh estado"
+
+
+# --- comandos -----------------------------------------------------------------------------------------------------
+if CMD == "estado":
+    if not FRENTES:
+        print("a fila não tem frentes.")
+        fim(10, "NADA A FAZER", "acrescente a primeira frente em %s, na branch %s." % (FILA, PADRAO))
+    sha = git_ok("rev-parse", "--short=7", REF).strip()
+    cab = "Roadmap · fila lida da %s (%s, %s)" % (REF_NOME, sha, info_commit(REF)[1])
+    if ENSAIO:
+        cab = "Roadmap · ensaio: fila lida de %s · disco da %s (%s, %s)" % (ENSAIO, REF_NOME, sha, info_commit(REF)[1])
+    if CORTE and CORTE[0]:
+        if CORTE_SHA:
+            cab += " · corte %s (%s, %s)" % (CORTE[0], git_ok("rev-parse", "--short=7", CORTE_SHA).strip(),
+                                              info_commit(CORTE_SHA)[1])
+        else:
+            cab += " · corte %s (não resolve)" % CORTE[0]
+    fh = os.path.join(git_ok("rev-parse", "--git-common-dir").strip(), "FETCH_HEAD")
+    fh = fh if os.path.isabs(fh) else os.path.join(RAIZ, fh)
+    if REF_NOME.startswith("origin/") and os.path.exists(fh):
+        dias = int((datetime.datetime.now().timestamp() - os.path.getmtime(fh)) // 86400)
+        cab += " · última busca há %s" % plural(dias, "dia", "dias")
+    print(cab)
+    print("")
+    p = None if REFERENCIAS else proxima_frente()
+    if REFERENCIAS:
+        print("⚠️  a fila aponta para o que não existe: nenhuma frente é a próxima (rode roadmap.sh lint).")
+        print("")
+    for i, f in enumerate(FRENTES, 1):
+        d = DER[f.id]
+        partes = [d["estado"]]
+        if d["estado"] != "sem começar" and d["fase"]:
+            partes.append("fase " + d["fase"])
+        if onde(f):
+            partes.append(onde(f))
+        if d["estado"] != "encerrada" and espera(f):
+            partes.append("espera " + ", ".join(espera(f)))
+        if f.decisao:
+            partes.append("decisão: " + f.decisao)
+        if d["dia"] and d["estado"] != "sem começar":
+            partes.append("último movimento " + d["dia"])
+        print("%s%d. %s %s — %s" % ("▶ " if f is p else "  ", i, f.id, f.nome, " · ".join(partes)))
+        if d["ledgers"]:
+            print("       fatias: " + " · ".join(
+                "%s %s%s" % (c["slice_id"], c["rotulo"], "" if c.get("estado") == "shipado" else
+                             " (%s)" % (c.get("estado") or "sem estado")) for c in d["ledgers"]))
+        if f.proxima and d["estado"] != "encerrada":
+            print("       próxima: " + f.proxima)
+    print("")
+    ab = [f.id for f in FRENTES if DER[f.id]["estado"] == "aberta"]
+    sc = [f.id for f in FRENTES if DER[f.id]["estado"] == "sem começar"]
+    en = [f.id for f in FRENTES if DER[f.id]["estado"] == "encerrada"]
+    txt = plural(len(ab), "frente aberta", "frentes abertas") + (" (%s)" % ", ".join(ab) if ab else "")
+    txt += " · %d na fila sem começar" % len(sc) + (" (%s)" % ", ".join(sc) if sc else "")
+    txt += " · " + plural(len(en), "encerrada", "encerradas")
+    print(txt)
+    fim(0, "OK")
+
+if CMD == "proximo":
+    if REFERENCIAS:
+        for n, motivo, conserto in REFERENCIAS:
+            print("🛑 BLOQUEADO · %s, linha %d: %s" % (FILA, n, motivo.rstrip(".") + "."))
+            print("    → " + conserto)
+        fim(20, "BLOQUEADO", "nenhuma frente é a próxima enquanto a fila apontar para o que não existe.")
+    f = proxima_frente()
+    if f is None:
+        print("nenhuma frente a fazer: as da fila estão encerradas ou esperando outra.")
+        fim(10, "NADA A FAZER", "acrescente uma frente na fila, ou rode bash sdd/bin/roadmap.sh estado.")
+    acao, cmd = proxima_acao(f)
+    linha = "PROXIMO: %s %s · próxima ação: %s" % (f.id, f.nome, acao)
+    disco = DER[f.id]["disco"]
+    if disco:
+        linha += " · na %s %s" % (disco[0], disco[1]["mostra"])
+    print(linha)
+    print("→ " + cmd)
+    print("RESULTADO: OK")
+    sys.exit(0)
+
+# lint
+FORA = []
+for curto, b in sorted(BRANCHES.items()):
+    if not b["aberta"]:
+        continue
+    mb = git("merge-base", b["sha"], REF)[1].strip()
+    if mb and git_ok("diff", "--name-only", mb, b["sha"], "--", FILA).strip():
+        FORA.append(b["mostra"])
+atual = git("symbolic-ref", "-q", "--short", "HEAD")[1].strip()
+if atual and atual != PADRAO:
+    mb = git("merge-base", "HEAD", REF)[1].strip()
+    if mb and git_ok("diff", "--name-only", mb, "--", FILA).strip() and atual not in FORA:
+        FORA.append("%s (a pasta atual)" % atual)
+ALTERADA = ["%s alterada fora da branch padrão: na branch %s" % (FILA, x) for x in FORA]
+if REFERENCIAS or ALTERADA:
+    imprimir_erros(REFERENCIAS)
+    for a in ALTERADA:
+        print("🛑 ERRO · " + a + ".")
+        print("    → desfaça a mudança nessa branch; a fila só muda na %s." % PADRAO)
+    print("")
+    print(plural(len(REFERENCIAS) + len(ALTERADA), "erro", "erros"))
+    fim(2, "REPROVOU")
+
+AVISOS = []
+cont = {"main": 0, "corte": 0, "conserto": 0}
+branches_da_fila = {f.branch for f in FRENTES if f.branch}
+DOC_FASE = re.compile(r"^sdd/features/(ESCOPO|BRAINSTORM|DEFINE|DESIGN)_")
+
+
+def conserto_pequeno(pasta):
+    mb = git("merge-base", "HEAD", REF, cwd=pasta)[1].strip()
+    if not mb:
+        return False
+    mudados = git("diff", "--name-only", mb, cwd=pasta)[1].splitlines()
+    mudados += git("ls-files", "--others", "--exclude-standard", "--", "sdd/features", cwd=pasta)[1].splitlines()
+    if any(DOC_FASE.match(p) for p in mudados):
+        return False
+    trilha = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "trilha.sh")
+    bash = os.environ.get("SDD_ROADMAP_BASH") or "bash"
+    try:
+        p = subprocess.run([bash, trilha, "ROADMAPSONDA", "--base", REF_NOME], cwd=pasta, stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
+    except OSError:
+        return False   # sem trilha.sh ou sem bash: não é conserto pequeno (vale o aviso; revisão rodada 2, R2)
+    return p.returncode == 0
+
+
+com_wt = set()
+for w in WT:
+    b = w["curto"]
+    pasta = w["worktree"]
+    if b:
+        com_wt.add(b)
+        if b in branches_da_fila:
+            continue
+        info = BRANCHES.get(b)
+        if info and not info["aberta"]:
+            cont["main"] += 1
+            continue
+        if conserto_pequeno(pasta):
+            cont["conserto"] += 1
+            continue
+        AVISOS.append(("worktree sem linha na fila: %s (pasta %s), último movimento %s, com trabalho fora da %s"
+                       % (b, os.path.basename(pasta.rstrip("/")), info["dia"] if info else "?", PADRAO),
+                       "inclua na fila ou feche a worktree."))
+    else:
+        head = w.get("HEAD", "")
+        if head and git("merge-base", "--is-ancestor", head, REF)[0] != 0:
+            AVISOS.append(("worktree destacada (sem branch) com trabalho fora da %s: pasta %s"
+                           % (PADRAO, os.path.basename(pasta.rstrip("/"))),
+                           "crie uma branch nela e inclua na fila, ou feche a worktree."))
+corte_ts = info_commit(CORTE_SHA)[0] if CORTE_SHA else None
+for curto, b in sorted(BRANCHES.items()):
+    if curto in com_wt or curto in branches_da_fila:
+        continue
+    if not b["aberta"]:
+        cont["main"] += 1
+        continue
+    if corte_ts is not None and b["ts"] <= corte_ts:
+        cont["corte"] += 1
+        continue
+    AVISOS.append(("branch sem linha na fila: %s, último movimento %s" % (b["mostra"], b["dia"]),
+                   "inclua na fila, ou apague a branch se ela não serve mais."))
+
+listadas = {x for f in FRENTES for x, _ in f.features}
+primeiro = {}
+if PRINCIPAL:
+    atual_sha = None
+    for l in git_ok("log", "--no-renames", "--diff-filter=A", "--name-only", "--format=@%H", REF, "--", *PASTAS).splitlines():
+        if l.startswith("@"):
+            atual_sha = l[1:]
+            continue
+        x, _ = feature_do_caminho(l.strip())
+        if x:
+            primeiro[x] = atual_sha   # o log vem do mais novo para o mais velho: fica o mais antigo
+pre_corte = 0
+for x in sorted(PRINCIPAL):
+    if ANTES is not None and primeiro.get(x) in ANTES:
+        pre_corte += 1
+        continue
+    if x not in listadas:
+        AVISOS.append(("feature sem frente na fila: %s" % x,
+                       "ponha a feature numa frente (features:), ou ajuste o corte se ela é passado."))
+
+for f in FRENTES:
+    d = DER[f.id]
+    if d["comecada"]:
+        for dep in espera(f):
+            if dep in DER:
+                AVISOS.append(("%s começou antes de %s estar encerrada" % (f.id, dep),
+                               "termine %s primeiro, ou tire o \"depois de\" se a dependência não é real." % dep))
+    if f.decisao and d["disco"]:
+        AVISOS.append(("%s %s: decisao %s com a %s %s aberta" % (f.id, f.nome, f.decisao.split(" ")[0],
+                                                                  d["disco"][0], d["disco"][1]["mostra"]),
+                       "feche a worktree e apague a branch, ou tire a decisao."))
+    for x, u in d["ults"].items():
+        if u and not u.get("estado"):
+            AVISOS.append(("ledger sem estado: feature %s" % x, "o ledger da release precisa de estado: shipado, parcial ou pausa."))
+
+for motivo, conserto in AVISOS:
+    print("⚠️  AVISO · " + motivo)
+    print("    → " + conserto)
+if AVISOS:
+    print("")
+print("Ignorados: %d já na %s · %s · %s · %s" % (
+    cont["main"], PADRAO, plural(cont["corte"], "anterior ao corte", "anteriores ao corte"),
+    plural(cont["conserto"], "conserto pequeno", "consertos pequenos"),
+    plural(pre_corte, "feature anterior ao corte", "features anteriores ao corte")))
+print("%s, 0 erros" % plural(len(AVISOS), "aviso", "avisos"))
+fim(0, "OK")
+PY

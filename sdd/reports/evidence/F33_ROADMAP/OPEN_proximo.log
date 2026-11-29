@@ -1,0 +1,5 @@
+$ bash sdd/bin/roadmap.sh proximo --fila <rascunho fora do git>
+PROXIMO: F33 Roadmap · próxima ação: Build · na worktree feat/f33-roadmap
+→ /sdd-build sdd/features/DESIGN_F33_ROADMAP.md
+RESULTADO: OK
+[exit=0] [tempo=0.3 s]

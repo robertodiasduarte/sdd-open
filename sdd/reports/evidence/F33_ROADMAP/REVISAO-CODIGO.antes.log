@@ -1,0 +1,133 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.RevisaoDoCodigo test_f33_roadmap.AT009_SoLeituraETelas.test_nao_grava_nem_usa_rede  # script de 1e792f8, antes dos consertos C1 a C10
+test_c10_estado_sem_seta_quando_o_proximo_bloqueia (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_c1_raiz_inexistente_sai_64 (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_c2_feature_pendente_nao_deixa_a_frente_sem_acao (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_c3_remota_aberta_com_local_ja_na_padrao (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_c4_corte_por_data_no_fuso_do_commit (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_c5_dependencia_circular_bloqueia (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_c6_features_vazia_reprova (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_c7_bom_aceito_e_chave_fora_do_formato_recusada (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_c8_corte_fora_da_padrao_ou_expressao_recusado (test_f33_roadmap.RevisaoDoCodigo) ... FAIL
+test_nao_grava_nem_usa_rede (test_f33_roadmap.AT009_SoLeituraETelas) ... ok
+
+======================================================================
+FAIL: test_c10_estado_sem_seta_quando_o_proximo_bloqueia (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 614, in test_c10_estado_sem_seta_quando_o_proximo_bloqueia
+    self.assertFalse([l for l in out.splitlines() if l.startswith("▶")], out)
+AssertionError: ['▶ 1. F1 Um — sem começar'] is not false : Roadmap · fila lida da main (4e43437, 01/11) · corte v9 (não resolve)
+
+▶ 1. F1 Um — sem começar
+
+0 frentes abertas · 1 na fila sem começar (F1) · 0 encerradas
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_c1_raiz_inexistente_sai_64 (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 545, in test_c1_raiz_inexistente_sai_64
+    self.assertEqual(rc, 64, out)
+AssertionError: 1 != 64 : Traceback (most recent call last):
+  File "<stdin>", line 72, in <module>
+  File "<stdin>", line 38, in git
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 669, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 1213, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 2156, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-0bf7fl8s/nao-existe'
+
+
+======================================================================
+FAIL: test_c2_feature_pendente_nao_deixa_a_frente_sem_acao (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 552, in test_c2_feature_pendente_nao_deixa_a_frente_sem_acao
+    self.assertIn("PROXIMO: F1 Um · próxima ação: Brainstorm", out)
+AssertionError: 'PROXIMO: F1 Um · próxima ação: Brainstorm' not found in 'PROXIMO: F1 Um · próxima ação: decidir: nova fatia ou encerrar a frente\n→ bash sdd/bin/roadmap.sh estado\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_c3_remota_aberta_com_local_ja_na_padrao (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 562, in test_c3_remota_aberta_com_local_ja_na_padrao
+    self.assertIn("F1 Um — aberta", out)
+AssertionError: 'F1 Um — aberta' not found in 'Roadmap · fila lida da main (5b56151, 01/11)\n\n  1. F1 Um — encerrada · fase Release · último movimento 01/11\n       fatias: s1 v1.0.0\n\n0 frentes abertas · 0 na fila sem começar · 1 encerrada\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_c4_corte_por_data_no_fuso_do_commit (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 576, in test_c4_corte_por_data_no_fuso_do_commit
+    self.assertIn("1 feature anterior ao corte", out)
+AssertionError: '1 feature anterior ao corte' not found in '⚠️  AVISO · feature sem frente na fila: F0_ANTIGA\n    → ponha a feature numa frente (features:), ou ajuste o corte se ela é passado.\n\nIgnorados: 0 já na main · 0 anteriores ao corte · 0 consertos pequenos · 0 features anteriores ao corte\n1 aviso, 0 erros\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_c5_dependencia_circular_bloqueia (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 583, in test_c5_dependencia_circular_bloqueia
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : Ignorados: 0 já na main · 0 anteriores ao corte · 0 consertos pequenos · 0 features anteriores ao corte
+0 avisos, 0 erros
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_c6_features_vazia_reprova (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 591, in test_c6_features_vazia_reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : Ignorados: 0 já na main · 0 anteriores ao corte · 0 consertos pequenos · 0 features anteriores ao corte
+0 avisos, 0 erros
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_c7_bom_aceito_e_chave_fora_do_formato_recusada (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 597, in test_c7_bom_aceito_e_chave_fora_do_formato_recusada
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : 🛑 ERRO · sdd/ROADMAP.md, linha 1: falta "formato: 1" antes da primeira frente.
+    → escreva "formato: 1" na primeira linha depois do título.
+🛑 ERRO · sdd/ROADMAP.md, linha 1: linha fora do formato: "﻿# Roadmap".
+    → use "## <ID> <nome>" para abrir uma frente e "- <chave>: <valor>" dentro dela.
+🛑 ERRO · sdd/ROADMAP.md, linha 3: "formato:" repetido.
+    → deixe uma linha de formato só, no topo.
+
+3 erros
+RESULTADO: REPROVOU
+
+
+======================================================================
+FAIL: test_c8_corte_fora_da_padrao_ou_expressao_recusado (test_f33_roadmap.RevisaoDoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33c.woszxN/w/tests/test_f33_roadmap.py", line 609, in test_c8_corte_fora_da_padrao_ou_expressao_recusado
+    self.assertEqual(rc, 20, corte + ": " + out)
+AssertionError: 0 != 20 : v-lateral: PROXIMO: F1 Um · próxima ação: Brainstorm
+→ /sdd-brainstorm
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.739s
+
+FAILED (failures=9)
+AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+[exit=1]

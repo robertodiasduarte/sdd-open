@@ -220,6 +220,7 @@ docs/chained-flow.md
 docs/cli-conventions.md
 docs/comparison.md
 docs/context-and-governance.md
+docs/fronts-queue.md
 docs/hooks.md
 docs/llm-in-code.md
 docs/model-per-role.md
@@ -230,6 +231,7 @@ docs/pt-BR/adversarial-review.md
 docs/pt-BR/chained-flow.md
 docs/pt-BR/comparison.md
 docs/pt-BR/context-and-governance.md
+docs/pt-BR/fronts-queue.md
 docs/pt-BR/guia-do-aluno.md
 docs/pt-BR/hooks.md
 docs/pt-BR/llm-in-code.md
@@ -372,6 +374,7 @@ sdd/bin/playbook-lint.sh
 sdd/bin/prompt-drift-scan.sh
 sdd/bin/qualidade-regras.sh
 sdd/bin/report-lint.py
+sdd/bin/roadmap.sh
 sdd/bin/sabotagem.sh
 sdd/bin/sdd-archive.py
 sdd/bin/sdd-decisoes-lint.sh
@@ -661,6 +664,7 @@ sdd/templates/DEFINE_TEMPLATE.md
 sdd/templates/DESIGN_TEMPLATE.md
 sdd/templates/HANDOFF_TEMPLATE.md
 sdd/templates/LEDGER_REVISAO_TEMPLATE.md
+sdd/templates/ROADMAP_TEMPLATE.md
 sdd/templates/UX_REVIEW_TEMPLATE.md
 sdd/templates/fragments/ADVISOR_CONSULT.md
 sdd/templates/fragments/CLARIFY.md
@@ -748,6 +752,7 @@ tests/test_f30_textos_s2.py
 tests/test_f30_vermelho_antes.py
 tests/test_f31_vermelho_avaliado.py
 tests/test_f32_kb_wiki.py
+tests/test_f33_roadmap.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

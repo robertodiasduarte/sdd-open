@@ -1,0 +1,44 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT007_WorktreeEBranch
+test_branch_ja_na_padrao_e_ignorada (test_f33_roadmap.AT007_WorktreeEBranch) ... FAIL
+test_conserto_pequeno_nao_avisa_e_so_documentos_avisa (test_f33_roadmap.AT007_WorktreeEBranch) ... FAIL
+test_corte_ignora_branch_antiga_mas_nao_worktree_antiga (test_f33_roadmap.AT007_WorktreeEBranch) ... FAIL
+test_worktree_sem_linha_avisa_e_com_linha_nao (test_f33_roadmap.AT007_WorktreeEBranch) ... FAIL
+
+======================================================================
+FAIL: test_branch_ja_na_padrao_e_ignorada (test_f33_roadmap.AT007_WorktreeEBranch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 365, in test_branch_ja_na_padrao_e_ignorada
+    self.assertIn("1 já na main", out)
+AssertionError: '1 já na main' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+======================================================================
+FAIL: test_conserto_pequeno_nao_avisa_e_so_documentos_avisa (test_f33_roadmap.AT007_WorktreeEBranch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 340, in test_conserto_pequeno_nao_avisa_e_so_documentos_avisa
+    self.assertIn("worktree sem linha na fila: feat/nova", out)
+AssertionError: 'worktree sem linha na fila: feat/nova' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+======================================================================
+FAIL: test_corte_ignora_branch_antiga_mas_nao_worktree_antiga (test_f33_roadmap.AT007_WorktreeEBranch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 356, in test_corte_ignora_branch_antiga_mas_nao_worktree_antiga
+    self.assertIn("worktree sem linha na fila: feat/velha-wt", out)
+AssertionError: 'worktree sem linha na fila: feat/velha-wt' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+======================================================================
+FAIL: test_worktree_sem_linha_avisa_e_com_linha_nao (test_f33_roadmap.AT007_WorktreeEBranch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 327, in test_worktree_sem_linha_avisa_e_com_linha_nao
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.613s
+
+FAILED (failures=4)
+[exit=1]

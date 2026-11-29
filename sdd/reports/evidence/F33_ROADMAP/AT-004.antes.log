@@ -1,0 +1,43 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f33_roadmap.AT004_ValeOMaisBaixo
+test_decisao_com_worktree_aberta_fica_aberta_e_avisa (test_f33_roadmap.AT004_ValeOMaisBaixo) ... FAIL
+test_pausa_fica_aberta (test_f33_roadmap.AT004_ValeOMaisBaixo) ... FAIL
+test_todos_shipado_com_branch_aberta_fica_aberta (test_f33_roadmap.AT004_ValeOMaisBaixo) ... FAIL
+test_versao_comparada_como_numero (test_f33_roadmap.AT004_ValeOMaisBaixo) ... FAIL
+
+======================================================================
+FAIL: test_decisao_com_worktree_aberta_fica_aberta_e_avisa (test_f33_roadmap.AT004_ValeOMaisBaixo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 203, in test_decisao_com_worktree_aberta_fica_aberta_e_avisa
+    self.assertIn("F1 Um — aberta", out)
+AssertionError: 'F1 Um — aberta' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+======================================================================
+FAIL: test_pausa_fica_aberta (test_f33_roadmap.AT004_ValeOMaisBaixo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 227, in test_pausa_fica_aberta
+    self.assertIn("F1 Um — aberta", out)
+AssertionError: 'F1 Um — aberta' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+======================================================================
+FAIL: test_todos_shipado_com_branch_aberta_fica_aberta (test_f33_roadmap.AT004_ValeOMaisBaixo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 216, in test_todos_shipado_com_branch_aberta_fica_aberta
+    self.assertIn("F1 Um — aberta", out)
+AssertionError: 'F1 Um — aberta' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+======================================================================
+FAIL: test_versao_comparada_como_numero (test_f33_roadmap.AT004_ValeOMaisBaixo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/tests/test_f33_roadmap.py", line 235, in test_versao_comparada_como_numero
+    self.assertIn("F1 Um — encerrada", out)
+AssertionError: 'F1 Um — encerrada' not found in '/bin/bash: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/f33antes.3Y03g1/w/sdd/bin/roadmap.sh: No such file or directory\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.525s
+
+FAILED (failures=4)
+[exit=1]
