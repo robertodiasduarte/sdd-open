@@ -1,0 +1,29 @@
+# Roadmap do SDD Open
+
+> A ordem das frentes. Posição = ordem; o estado não se escreve: `bash sdd/bin/roadmap.sh estado` o mostra.
+> A fila só muda por `bash sdd/bin/roadmap-gravar.sh` (skill sdd-roadmap), com OK antes do envio.
+
+formato: 1
+corte: v2.31.1
+
+## F33 Roadmap
+- features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO
+- branch: f33-s2-roadmap
+- proxima: S3 (quadro, JSON, publicar, apetite; Anexo B do ESCOPO_F33_ROADMAP)
+- por que: sem a fila, eu me perco na ordem das outras frentes
+
+## F34 Investigação da frente
+- depois de: F33
+- features: F34_SDD_INVESTIGAR
+- branch: f34-sdd-investigar
+- por que: aberta em 29/11; só as fases de papel correm agora, o Build espera o fim da F33
+
+## F35 Smoke com Playwright
+- depois de: F33
+- features: F35_SMOKE_PLAYWRIGHT
+- por que: decisão R2 de 29/11, vem depois do roadmap (anexo A do ESCOPO_F33_ROADMAP)
+
+## F23 Economia mensurável
+- features: F23_ECONOMIA_MENSURAVEL, F23B2_MODELO_POR_PAPEL, F23B3_CADEIA_REVISAO
+- proxima: Grupo A (A1 a A4)
+- por que: em espera desde 17/11 ("talvez nem precise"); reavaliar antes de abrir
