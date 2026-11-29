@@ -1,0 +1,15 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT005 -v
+test_dependente_de_descartada_nao_e_indicada (test_f33s2_roadmap_ligacao.AT005_K5) ... ok
+test_descartada_com_worktree_aberta_continua_bloqueando (test_f33s2_roadmap_ligacao.AT005_K5) ... ok
+test_encerrada_continua_liberando (test_f33s2_roadmap_ligacao.AT005_K5) ... ok
+test_so_a_dependente_sai_20 (test_f33s2_roadmap_ligacao.AT005_K5) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.169s
+
+OK
+AT-005 dependente pulada (PASS 4 · FAIL 0)
+AT-005 descartada com worktree (PASS 4 · FAIL 0)
+AT-005 encerrada libera (PASS 2 · FAIL 0)
+AT-005 só a dependente (PASS 3 · FAIL 0)
+[exit=0]

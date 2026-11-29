@@ -41,7 +41,7 @@ use the network, and exit `11` with no warning when the queue does not exist.
 | Command | Answers | Exit codes |
 |---|---|---|
 | `bash sdd/bin/roadmap.sh estado` | the queue in order: state, phase, slices, where it is, last movement, open count | `0` · `2` malformed queue · `10` empty |
-| `bash sdd/bin/roadmap.sh proximo` | one front: the first not closed whose dependencies are closed, with the next action and the command that starts it | `0` · `10` nothing to do · `20` blocked (unknown `depois de`, unresolved `corte`) · `2` |
+| `bash sdd/bin/roadmap.sh proximo` | one front: the first not closed whose dependencies are closed, with the next action and the command that starts it | `0` · `10` nothing to do · `20` blocked (unknown `depois de`, unresolved `corte`, only fronts that depend on a dropped one) · `2` |
 | `bash sdd/bin/roadmap.sh lint` | writing errors in the queue (fail) and drift from the disk (warn) | `0` · `2` |
 
 **A front is closed** when it has `decisao:`, or the last ledger of each of its features is `shipado`, and no worktree
@@ -54,3 +54,47 @@ fix on the short track, with no phase document, is skipped), a feature after the
 before its dependency is closed, and a `decisao` with the worktree still open.
 
 `--fila <file>` reads the queue from a draft file instead of the default branch, to try a queue before committing it.
+
+**Next front rules.** A dropped front (`decisao: descartada`) does not release the fronts that depend on it: they are
+never the next one, `estado` shows `espera <ID> (descartada)`, `lint` warns, and when nothing else is left `proximo`
+exits `20` naming the `depois de` line. When the first candidate has not started and an open candidate sits below it,
+`proximo` returns the open one with the line "há frente aberta abaixo de <ID>: retome-a, ou desça <ID> na fila."
+
+`lint --so-fila` checks only the queue text and the cut, without reading the disk (the writer validates this way).
+
+## Writing the queue: `roadmap-gravar.sh`
+
+The queue changes only through `bash sdd/bin/roadmap-gravar.sh <verb> … [--push]`: it fetches `origin/<default
+branch>`, applies the change in memory, validates it with `roadmap.sh lint --so-fila`, and builds a one-line commit on
+top of the fetched branch without touching any working folder, index or local branch. Without `--push` it shows the
+change and sends nothing; with `--push` it pushes, and if the push is rejected it fetches again, re-applies the verb on
+the new queue and tries once more (if another session changed the same front meanwhile, it stops instead). It never
+forces.
+
+| Verb | Does |
+|---|---|
+| `criar --de <file>` | creates the queue (only when it does not exist) |
+| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--antes-de <ID>]` | adds a front (no position: at the end) |
+| `feature <ID> <FEATURE>` | adds a feature to a front |
+| `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
+| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que <value>]` | changes a key (`""` removes it) |
+| `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | records the decision (date: today, unless given) |
+
+Exit codes: `0` OK · `2` the queue would be invalid (also unknown front, repeated id, second decision) · `10` nothing
+changes · `11` no queue (use `criar`) · `20` fetch failed or push rejected twice · `64` usage (no `origin`, no git
+identity). The `sdd-roadmap` skill drives the conversation and asks for one OK before `--push`; `sdd-new-session`
+records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end with the `proximo` line, and
+`sdd-checar-ambiente` flags open worktrees with no line. Without the queue, none of them changes.
+
+## Using the queue
+
+- **Pull the next one.** Start the front `proximo` names; keep the open fronts at the top, so finishing comes before
+  starting.
+- **Few open fronts.** `estado` ends with the open count. There is no hard limit; two or three is a good reference for
+  one person.
+- **Appetite.** Decide beforehand how many hours and until which date a front is worth it (for now, in `por que`).
+  When it runs out, stop and decide: cut scope, move it down, or drop it (the circuit breaker).
+- **Weekly review.** `lint` → `estado` → reorder → `proximo`, one decision at a time.
+- **Dropping a front** means reviewing who depends on it: they stay blocked until someone removes the `depois de`.
+- **A worktree isolates files, not the database or external services:** two open fronts touching the same database
+  can still collide.

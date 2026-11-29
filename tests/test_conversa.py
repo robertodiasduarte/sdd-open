@@ -26,7 +26,8 @@ F4 = ("sdd-auditoria-harness", "sdd-brainstorm", "sdd-build", "sdd-checar-ambien
       "sdd-engenharia-reversa-saas",  # F21
       "sdd-seguranca",  # F18/F20
       "sdd-desempenho-banco",  # F27
-      "sdd-configurar-revisores")  # F28
+      "sdd-configurar-revisores",  # F28
+      "sdd-roadmap")  # F33 S2
 # Frases do bloco comum de regras: iguais nas 16 (DESIGN_F4_CONVERSA, Code Pattern 1).
 FRASES = (
     "sdd/templates/fragments/PERGUNTA_DECISAO.md",
@@ -57,7 +58,7 @@ def todas():
 
 class Identificacao(unittest.TestCase):
     def test_sao_18_e_as_16_da_camada_existem(self):
-        self.assertEqual(len(todas()), 24)  # F18/F20: sdd-seguranca · F17b: ux-review-builder · F27: sdd-desempenho-banco · F28: sdd-configurar-revisores
+        self.assertEqual(len(todas()), 25)  # F33 S2: sdd-roadmap · F18/F20: sdd-seguranca · F17b: ux-review-builder · F27: sdd-desempenho-banco · F28: sdd-configurar-revisores
         for s in F4:
             with self.subTest(skill=s):
                 self.assertTrue((SKILLS / s / "SKILL.md").is_file())

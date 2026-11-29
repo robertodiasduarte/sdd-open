@@ -229,6 +229,30 @@ roadmap:
     bloqueado: "20"
     uso: "64"
   garantias: "só leitura, sem rede; sem a fila, os três saem 11 sem aviso"
+  so_fila: "lint --so-fila: só o texto da fila e o corte, sem o disco; 0 ou 2 (o gravador valida assim)"
+  descartada: "dependência descartada não libera: a dependente nunca é a próxima; sem outra candidata, proximo sai 20"
+  retomar: "a 1ª candidata sem começar com candidata aberta abaixo: proximo devolve a aberta e a nota 'há frente aberta abaixo de <ID>'"
+  linha_da_checar: "worktree sem linha na fila: <branch> (   (trecho ASCII que o checar.sh da sdd-checar-ambiente procura)"
+  gravador:
+    script: "`sdd/bin/roadmap-gravar.sh`"
+    verbos:
+      - "criar"
+      - "incluir"
+      - "feature"
+      - "mover"
+      - "editar"
+      - "encerrar"
+      - "descartar"
+    envio: "só com --push; recusado ⇒ busca e reaplica o verbo uma vez; a mesma frente mudada em outra sessão ⇒ 20; nunca força"
+    exits:
+      ok: "0"
+      reprovou: "2"
+      nada_a_fazer: "10"
+      pulado: "11"
+      bloqueado: "20"
+      uso: "64"
+    garantias: "só sdd/ROADMAP.md muda, num commit sobre origin/<padrão> buscada; nenhuma pasta, índice ou branch local muda"
+  skill: "`.agents/skills/sdd-roadmap/SKILL.md`"
 
 ledger_revisao:
   arquivo: "`sdd/reviews/LEDGER_REVISAO_{F}.md`"

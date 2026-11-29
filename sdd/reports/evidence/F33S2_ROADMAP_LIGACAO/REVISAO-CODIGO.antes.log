@@ -1,0 +1,10 @@
+$ (código de 187015b, testes da revisão do código) SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py
+FAIL: test_mover_concorrente_nao_apaga_a_ordem_da_outra_sessao AT003_PushRecusado)
+FAIL: test_feature_repetida_na_mesma_frente_o_leitor_reprova AT004_Validacao)
+FAIL: test_fila_fora_de_utf8_sai_2_sem_estragar AT004_Validacao)
+FAIL: test_valores_invalidos AT004_Validacao) (args=('incluir', 'F3', '--nome', ' ', '--features', 'F3_X'))
+FAIL: test_valores_invalidos AT004_Validacao) (args=('feature', 'F1', 'F1_A,Z'))
+FAIL: test_valores_invalidos AT004_Validacao) (args=('editar', 'F1', '--nome', '--push'))
+FAIL: test_descartada_com_worktree_aberta_continua_bloqueando AT005_K5)
+FAIL: test_starter_gerado_nao_cita_o_roadmap AT008_Starter)
+[exit=1]

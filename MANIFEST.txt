@@ -166,6 +166,8 @@
 .agents/skills/sdd-release/references/seguranca.md
 .agents/skills/sdd-release/scripts/deploy-espera-testes.py
 .agents/skills/sdd-release/scripts/push-de-papel.py
+.agents/skills/sdd-roadmap/SKILL.md
+.agents/skills/sdd-roadmap/references/como-falar.md
 .agents/skills/sdd-seguranca/SKILL.md
 .agents/skills/sdd-seguranca/evals/cases.json
 .agents/skills/sdd-seguranca/manifest.json
@@ -374,6 +376,7 @@ sdd/bin/playbook-lint.sh
 sdd/bin/prompt-drift-scan.sh
 sdd/bin/qualidade-regras.sh
 sdd/bin/report-lint.py
+sdd/bin/roadmap-gravar.sh
 sdd/bin/roadmap.sh
 sdd/bin/sabotagem.sh
 sdd/bin/sdd-archive.py
@@ -753,6 +756,7 @@ tests/test_f30_vermelho_antes.py
 tests/test_f31_vermelho_avaliado.py
 tests/test_f32_kb_wiki.py
 tests/test_f33_roadmap.py
+tests/test_f33s2_roadmap_ligacao.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

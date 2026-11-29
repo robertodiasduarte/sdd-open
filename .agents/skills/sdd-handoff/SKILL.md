@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Não depende de memória propri
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.3.2"
+  version: "2.4.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "transversal"
@@ -14,7 +14,7 @@ metadata:
 # sdd-handoff — ficha da feature + passar o bastão
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-handoff v2.3.2 · nov/2026`
+`sdd-handoff v2.4.0 · nov/2026`
 
 Duas responsabilidades, sempre nesta ordem:
 
@@ -140,6 +140,10 @@ com Objetivo, Status e Verify Gate, prompt de retomada em bloco de código (só 
 continuação o dispensa), slice datado no histórico, nenhum placeholder, nenhum "como discutimos". Vermelho ⇒ corrija a ficha e rode de novo antes de
 entregar.
 Sem terminal, ou sem esse script no projeto: a conferência é a releitura do checklist de **Sem terminal**.
+
+**Fila de frentes:** com `sdd/bin/roadmap.sh` no projeto, o fecho termina com a linha `PROXIMO:` de
+`bash sdd/bin/roadmap.sh proximo` (exit 0); 11 (sem a fila) ou outro exit ⇒ nada. Chamada pela `sdd-release`, pule: o
+relatório final dela já traz a linha.
 
 ### 4. Oferecer limpeza
 

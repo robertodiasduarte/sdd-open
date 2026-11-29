@@ -1,0 +1,13 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT007 -v
+test_fila_malformada_vira_item (test_f33s2_roadmap_ligacao.AT007_Checar) ... ok
+test_sem_fila_saida_igual_a_sem_script (test_f33s2_roadmap_ligacao.AT007_Checar) ... ok
+test_worktree_sem_linha_ganha_item_e_fila_malformada_tambem (test_f33s2_roadmap_ligacao.AT007_Checar) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.525s
+
+OK
+AT-007 fila malformada (PASS 2 · FAIL 0)
+AT-007 sem fila (PASS 2 · FAIL 0)
+AT-007 worktree sem linha (PASS 3 · FAIL 0)
+[exit=0]

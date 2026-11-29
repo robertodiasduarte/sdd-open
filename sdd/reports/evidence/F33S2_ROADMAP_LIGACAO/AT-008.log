@@ -1,0 +1,11 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT008 -v
+test_toda_frase_nova_e_condicional_ao_script_e_ao_11 (test_f33s2_roadmap_ligacao.AT008_SemFilaNadaMuda) ... ok
+test_starter_gerado_nao_cita_o_roadmap (test_f33s2_roadmap_ligacao.AT008_Starter) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.863s
+
+OK
+AT-008 frases condicionais (PASS 17 · FAIL 0)
+AT-008 starter sem roadmap (PASS 2 · FAIL 0)
+[exit=0]

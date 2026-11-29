@@ -1,0 +1,29 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT005
+# sabotagem: sdd/bin/roadmap.sh: « and not descartada(POR_ID[dep])» → «» (cópia de HEAD 11c4064)
+# sem a sabotagem: exit 0
+F.F
+======================================================================
+FAIL: test_dependente_de_descartada_nao_e_indicada (test_f33s2_roadmap_ligacao.AT005_K5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ptNaPB/copia/tests/test_f33s2_roadmap_ligacao.py", line 363, in test_dependente_de_descartada_nao_e_indicada
+    self.assertIn("PROXIMO: F3 Tres", out)
+AssertionError: 'PROXIMO: F3 Tres' not found in 'PROXIMO: F2 Dois · próxima ação: Brainstorm\n→ /sdd-brainstorm\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_so_a_dependente_sai_20 (test_f33s2_roadmap_ligacao.AT005_K5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ptNaPB/copia/tests/test_f33s2_roadmap_ligacao.py", line 375, in test_so_a_dependente_sai_20
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : PROXIMO: F2 Dois · próxima ação: Brainstorm
+→ /sdd-brainstorm
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.146s
+
+FAILED (failures=2)
+AT-005 encerrada libera (PASS 2 · FAIL 0)
+[exit=1]

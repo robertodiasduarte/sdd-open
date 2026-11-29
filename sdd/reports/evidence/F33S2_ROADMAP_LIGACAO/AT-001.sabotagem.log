@@ -1,0 +1,119 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT001
+# sabotagem: sdd/bin/roadmap-gravar.sh: «        if rc_valida != 0:» → «        if False:» (cópia de HEAD 11c4064)
+# sem a sabotagem: exit 0
+.
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('incluir', 'F3', '--nome', 'Tres', '--features', 'F3_TRES', '--depois-de', 'F9'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 154, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 8581ca3 na origin/main (roadmap: incluir F3)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('incluir', 'F1', '--nome', 'De novo', '--features', 'F1_B'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 154, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 140, in _recusa
+    self.assertEqual(self.no_bare(), self.antes, "a fila mudou no remoto")
+AssertionError: '# Ro[137 chars] F2_DOIS\n\n## F3 Tres\n- features: F3_TRES\n- depois de: F9\n' != '# Ro[137 chars] F2_DOIS\n'
+  # Roadmap
+  
+  > Posição = ordem.
+  
+  formato: 1
+  
+  ## F1 Um
+  - features: F1_UM
+  - por que: primeiro
+  
+  ## F2 Dois
+  - depois de: F1
+  - features: F2_DOIS
+- 
+- ## F3 Tres
+- - features: F3_TRES
+- - depois de: F9
+ : a fila mudou no remoto
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('feature', 'F9', 'F9_X'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 154, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 140, in _recusa
+    self.assertEqual(self.no_bare(), self.antes, "a fila mudou no remoto")
+AssertionError: '# Ro[137 chars] F2_DOIS\n\n## F3 Tres\n- features: F3_TRES\n- depois de: F9\n' != '# Ro[137 chars] F2_DOIS\n'
+  # Roadmap
+  
+  > Posição = ordem.
+  
+  formato: 1
+  
+  ## F1 Um
+  - features: F1_UM
+  - por que: primeiro
+  
+  ## F2 Dois
+  - depois de: F1
+  - features: F2_DOIS
+- 
+- ## F3 Tres
+- - features: F3_TRES
+- - depois de: F9
+ : a fila mudou no remoto
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('feature', 'F2', 'F1_UM'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 154, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 0d6760e na origin/main (roadmap: feature F2)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('editar', 'F1', '--depois-de', 'F2'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 154, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 25cd4ba na origin/main (roadmap: editar F1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('editar', 'F1', '--branch', '-ruim'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 154, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0ddIPP/copia/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 3724894 na origin/main (roadmap: editar F1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.234s
+
+FAILED (failures=6)
+AT-001 decisão dupla (PASS 1 · FAIL 0)
+AT-001 mudanças inválidas (PASS 6 · FAIL 0)
+[exit=1]

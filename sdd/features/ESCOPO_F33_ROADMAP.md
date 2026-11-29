@@ -266,3 +266,55 @@ Playwright do **Node** (`npx playwright`), não o do Python.
 - `sdd-checar-ambiente` acusa a falta de Node ou do Playwright; o guia de adaptação ganha "como trocar o smoke" e
   a dica do navegador com janela quando há WAF na frente do site.
 - Motivo de o Chromium ser o padrão: é o padrão do Playwright e o único que ele baixa sem pedir.
+
+## Anexo B — Quadro Kanban e ligação com a plataforma (insumo do DEFINE da S2; adendo de 29/11)
+
+**Contexto.** Depois do build da S1, o Roberto perguntou se o Open deve ter um quadro Kanban e se ele pode ser ligado
+à plataforma de ensino (um quadro por aluno). Comparando os métodos, o que serve ao aluno é o Kanban pessoal (puxar o
+próximo, trabalho em andamento visível) mais o apetite do Shape Up. O Scrum não serve: as cerimônias e a sprint de
+tamanho fixo pressupõem um time e uma agenda regular, e o aluno trabalha sozinho, em horário irregular. A S1 já
+entrega metade disso: o `estado` mostra a fase e o último movimento de cada frente e termina com "N frentes
+abertas" (G2), e o `proximo` é o "puxar".
+
+**Decisão de encaixe (recomendação aceita para registro, a confirmar no DEFINE da S2).** A S1 é publicada como está,
+sem reabrir o DEFINE 1.1 nem o DESIGN 1.3. O que segue entra no DEFINE da S2.
+
+| ID | O que | Regra |
+|---|---|---|
+| K1 | `roadmap.sh quadro`: as mesmas frentes do `estado`, agrupadas em colunas **Depois · Próximo · Em andamento · Publicado** | Só outra forma de mostrar o mesmo cálculo do `estado`: nenhuma fonte nova e nenhum status escrito à mão (P1). Sem `sdd/ROADMAP.md`, sai 11 como os outros comandos |
+| K2 | `--json` no `estado` e no `quadro`, com `"formato": 1` | Vira contrato: teste de formato, e campo novo só por acréscimo. Id da frente estável (o da fila, D1); nenhum caminho absoluto nem nome de máquina na saída |
+| K3 | Slot `roadmap.publicar_cmd` no `sdd/config.yaml`, vazio por padrão | Recebe o JSON pelo stdin. Vazio = nada muda (P11). Falha do comando avisa em 1 linha e nunca para a release nem a ficha. O Open não conhece nenhuma plataforma: quem preenche o slot é o projeto que usa o pacote |
+| K4 | Chamada do slot no fim da `sdd-new-session`, da `sdd-release` e da `sdd-handoff`, por script com exit code (P12) | Só se o slot estiver preenchido |
+
+**Continua fora (decisões do brainstorm mantidas: YAGNI, D6, G2).** Limite de frentes abertas e coluna "Parada" por N
+dias. Só voltam se o Roberto reverter a decisão; nesse caso, como slot vazio por padrão, com o número calibrado pelo
+A11.
+
+**Fora do Open: frente própria no projeto privado, depois da F33.** Edge que recebe o JSON com o token pessoal do
+aluno; tabela com RLS por dono e limite de envios; tela "Meu quadro" e a visão do mentor. Passa pela `sdd-governanca`
+(dado pessoal, consentimento, apagar) e pela `sdd-seguranca`. Por padrão envia só fase, coluna, datas e o id opaco;
+título só se o aluno ativar (risco de nome de cliente do contador no título). Decisões em aberto lá: quem vê o quadro
+(só o aluno, o mentor do Bravo, o Roberto) e se ela vem antes ou depois da F34.
+
+**Adendo ao Anexo B (29/11, revisão externa do ebook "Uma frente de cada vez", conferida no código):**
+
+| ID | Achado | Conferido em `sdd/bin/roadmap.sh` | Destino |
+|---|---|---|---|
+| K5 | **Dependência descartada libera quem depende dela.** `decisao: descartada` deixa a frente `encerrada` (linha 566), e o `proximo` aceita como dependência satisfeita (linhas 608–618). Descartar não é entregar: o portal que depende da autenticação descartada passaria a ser indicado | confirmado | **Decidir antes da release da S1**: (a) `descartada` bloqueia quem depende (código 20 no `proximo`, aviso no `lint`), ou (b) manter e documentar. O ebook já avisa o aluno (cap. 8) |
+| K6 | **O `proximo` pode recomendar abrir uma frente nova com outras abertas** (a primeira não encerrada, aberta ou não). Contradiz o limite de frentes abertas | confirmado | S2: dar preferência a retomar a frente aberta mais alta; frente nova só quando a pessoa decidir. O ebook ensina a manter as abertas no topo (cap. 5) |
+| K7 | **Apetite sem chave na fila.** Chave desconhecida reprova (linha 242) | confirmado | S2: chave `apetite` opcional (horas de dedicação e data). Até lá o ebook manda escrever na linha `por que` |
+| K8 | **Fronteira entre Próximo e Depois no `quadro`** | regra adotada no ebook (cap. 10): Próximo = a frente do `proximo`, se ainda não começou; Depois = as demais sem começar | Vira AT do K1 |
+
+**Adendo 2 ao Anexo B (29/11): o que o ebook "Uma frente de cada vez" devolve à F33.** O ebook (complemento para alunos,
+fora deste repositório) ensina o método sobre a fila e expôs o que ainda falta ao pacote.
+
+| ID | O que | Quando | Regra |
+|---|---|---|---|
+| K9 | **Testes a partir dos cenários do ebook:** (a) frente que depende de outra descartada não é indicada pelo `proximo` (prova do K5); (b) frente sem começar posta acima de frentes abertas: o `proximo` indica retomar a aberta (prova do K6); (c) frente pausada com worktree aberta continua contando como aberta no `estado`; (d) branch de conserto pequeno sem linha na fila não gera aviso do `lint` | (a) antes da release da S1, junto com a decisão do K5; (b) a (d) na S2 | (c) e (d) já são comportamento da S1: o teste trava o que o ebook promete ao aluno |
+| K10 | **Roteiro da skill `sdd-roadmap`:** modo **adoção** (lista worktrees e branches abertas, monta o rascunho da fila, pede ordem e apetite, ensaia com `--fila` antes da padrão); modo **revisão semanal** (`lint` → `estado` → disjuntor → reordenar → `proximo`); perguntas de **ordem** (valor, urgência, risco, dependência, apetite; uma decisão por vez); regra de **entrada da ideia nova** (urgente e pequena → trilha curta; urgente e grande ou arriscada → topo da fila com Define e Verify Gate; incidente → `sdd-seguranca` modo incidente; o resto → fim da fila) | DEFINE da S2 | Toda gravação da fila continua por script com exit code (P12); a skill só conduz a decisão |
+| K11 | **Seção "Como usar a fila" em `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`:** puxar o próximo, frentes abertas no topo, limite de frentes abertas como referência (não regra), apetite em horas e data, disjuntor, revisão semanal, descartar uma frente pede rever quem depende dela, a worktree não isola banco nem serviços externos | S2 | Mesmos termos do ebook (frente, feature, fatia, apetite, disjuntor). Repositório público: sem link para o ebook, que é conteúdo de plataforma com login |
+| K12 | **Mensagens do `roadmap.sh` por código de saída**, conferidas contra o Anexo E do ebook: 11 (como criar a fila), 20 (rodar o `lint` para achar a linha), e a mensagem nova do K6 ("há frente aberta abaixo desta; retome-a ou desça esta") | Junto com o K6 (S2); 11 e 20 só conferir na S1 | Cada mensagem diz o que fazer, não só o que deu errado |
+
+**Fora (avaliado e recusado):** métricas de fluxo, apetite vencido calculado a partir da linha `por que`, aviso de duas
+frentes no mesmo banco e "publicado não é resolvido" como campo do ledger. Ou pedem dado que o Open não tem, ou repetem o
+erro de ler texto livre (P1, P12). Voltam só com dado e decisão.

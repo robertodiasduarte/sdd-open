@@ -10,7 +10,10 @@
 # USO-INICIO
 #   roadmap.sh estado  [--raiz <pasta>]   a fila na ordem, com fase, fatias publicadas, onde está e último movimento
 #   roadmap.sh proximo [--raiz <pasta>]   uma frente só: a primeira não encerrada com as dependências encerradas
+#                                         (descartada não libera quem depende dela; com uma aberta abaixo de uma que
+#                                         não começou, a aberta)
 #   roadmap.sh lint    [--raiz <pasta>]   erros de escrita na fila (reprova) e descolamento do disco (avisa)
+#       --so-fila (só no lint): confere só o texto da fila e o corte, sem olhar o disco (o roadmap-gravar.sh valida assim)
 #       --fila <arquivo>: ensaio — lê a fila deste arquivo em vez da branch padrão (o disco continua o de verdade)
 #       A fila é sdd/ROADMAP.md lido de origin/<project.default_branch> (main sem o slot), ou da branch local de
 #       mesmo nome sem o remoto. Sem a fila lá, nada a fazer: os três saem 11, sem aviso.
@@ -110,14 +113,17 @@ if not args or args[0] not in ("estado", "proximo", "lint"):
 CMD = args[0]
 RAIZ = os.getcwd()
 ENSAIO = None
+SO_FILA = False
 resto = args[1:]
 while resto:
     if resto[0] == "--raiz" and len(resto) > 1:
         RAIZ = resto[1]; resto = resto[2:]
     elif resto[0] == "--fila" and len(resto) > 1:
         ENSAIO = os.path.abspath(resto[1]); resto = resto[2:]
+    elif resto[0] == "--so-fila" and CMD == "lint":
+        SO_FILA = True; resto = resto[1:]
     else:
-        uso("opção desconhecida: %s" % resto[0], "as opções são --raiz <pasta> e --fila <arquivo>.")
+        uso("opção desconhecida: %s" % resto[0], "as opções são --raiz <pasta>, --fila <arquivo> e, no lint, --so-fila.")
 if not os.path.isdir(RAIZ):
     uso("a pasta %s não existe" % RAIZ, "passe em --raiz a pasta do projeto.")
 rc, top, _ = git("rev-parse", "--show-toplevel", cwd=RAIZ)
@@ -301,6 +307,8 @@ def ler_fila(texto):
         for x, n in f.features:
             if x in dono and dono[x] != f.id:
                 erro(n, "a feature %s já está na frente %s" % (x, dono[x]), "uma feature pertence a uma frente só.")
+            elif x in dono:
+                erro(n, "a feature %s aparece duas vezes na frente %s" % (x, f.id), "deixe uma vez só.")
             dono.setdefault(x, f.id)
     ids = {f.id for f in frentes}
     for f in frentes:
@@ -381,6 +389,14 @@ def resolver_corte():
 
 
 CORTE_SHA, ANTES = resolver_corte()
+if SO_FILA:
+    if REFERENCIAS:
+        imprimir_erros(REFERENCIAS)
+        print("")
+        print(plural(len(REFERENCIAS), "erro", "erros"))
+        fim(2, "REPROVOU")
+    print("fila válida: %s, nada do disco conferido (--so-fila)." % plural(len(FRENTES), "frente", "frentes"))
+    fim(0, "OK")
 
 
 class Feat:
@@ -604,18 +620,49 @@ for f in FRENTES:
 POR_ID = {f.id: f for f in FRENTES}
 
 
+def descartada(f):
+    return bool(f.decisao) and f.decisao.startswith("descartada")
+
+
+def satisfeita(dep):
+    """Dependência satisfeita: encerrada e não descartada (K5: descartar não é entregar)."""
+    return dep in DER and DER[dep]["estado"] == "encerrada" and not descartada(POR_ID[dep])
+
+
+def candidatas():
+    # a descartada com a worktree ainda aberta continua "aberta", mas não é trabalho a fazer (revisão D2, item 3)
+    return [f for f in FRENTES if DER[f.id]["estado"] != "encerrada" and not descartada(f)
+            and all(satisfeita(dep) for dep, _ in f.depois)]
+
+
 def proxima_frente():
-    """A única regra da próxima (P7): a primeira não encerrada cujas dependências estão encerradas."""
+    """A única regra da próxima (P7): a primeira candidata (não encerrada, dependências satisfeitas); se ela não
+    começou e há candidata aberta abaixo, a aberta (K6). Devolve (frente, nota)."""
+    c = candidatas()
+    if not c:
+        return None, None
+    if DER[c[0].id]["estado"] == "sem começar":
+        for f in c[1:]:
+            if DER[f.id]["estado"] == "aberta":
+                return f, "há frente aberta abaixo de %s: retome-a, ou desça %s na fila." % (c[0].id, c[0].id)
+    return c[0], None
+
+
+def presas_por_descarte():
+    """(frente, dependência, linha) de cada frente não encerrada que depende de uma descartada (K5)."""
+    out = []
     for f in FRENTES:
         if DER[f.id]["estado"] == "encerrada":
             continue
-        if all(dep in DER and DER[dep]["estado"] == "encerrada" for dep, _ in f.depois):
-            return f
-    return None
+        for dep, n in f.depois:
+            if dep in POR_ID and descartada(POR_ID[dep]):   # aberta ou não: descartada não libera (revisão, item 2)
+                out.append((f, dep, n))
+    return out
 
 
 def espera(f):
-    return [dep for dep, _ in f.depois if not (dep in DER and DER[dep]["estado"] == "encerrada")]
+    return [dep + (" (descartada)" if dep in POR_ID and descartada(POR_ID[dep]) else "")
+            for dep, _ in f.depois if not satisfeita(dep)]
 
 
 def onde(f):
@@ -657,7 +704,7 @@ def proxima_acao(f):
 if CMD == "estado":
     if not FRENTES:
         print("a fila não tem frentes.")
-        fim(10, "NADA A FAZER", "acrescente a primeira frente em %s, na branch %s." % (FILA, PADRAO))
+        fim(10, "NADA A FAZER", "acrescente a primeira frente pela skill sdd-roadmap (bash sdd/bin/roadmap-gravar.sh incluir).")
     sha = git_ok("rev-parse", "--short=7", REF).strip()
     cab = "Roadmap · fila lida da %s (%s, %s)" % (REF_NOME, sha, info_commit(REF)[1])
     if ENSAIO:
@@ -675,7 +722,7 @@ if CMD == "estado":
         cab += " · última busca há %s" % plural(dias, "dia", "dias")
     print(cab)
     print("")
-    p = None if REFERENCIAS else proxima_frente()
+    p, nota = (None, None) if REFERENCIAS else proxima_frente()
     if REFERENCIAS:
         print("⚠️  a fila aponta para o que não existe: nenhuma frente é a próxima (rode roadmap.sh lint).")
         print("")
@@ -700,6 +747,9 @@ if CMD == "estado":
         if f.proxima and d["estado"] != "encerrada":
             print("       próxima: " + f.proxima)
     print("")
+    if nota:
+        print("▶ " + nota)
+        print("")
     ab = [f.id for f in FRENTES if DER[f.id]["estado"] == "aberta"]
     sc = [f.id for f in FRENTES if DER[f.id]["estado"] == "sem começar"]
     en = [f.id for f in FRENTES if DER[f.id]["estado"] == "encerrada"]
@@ -715,7 +765,12 @@ if CMD == "proximo":
             print("🛑 BLOQUEADO · %s, linha %d: %s" % (FILA, n, motivo.rstrip(".") + "."))
             print("    → " + conserto)
         fim(20, "BLOQUEADO", "nenhuma frente é a próxima enquanto a fila apontar para o que não existe.")
-    f = proxima_frente()
+    f, nota = proxima_frente()
+    if f is None and presas_por_descarte():
+        for g, dep, n in presas_por_descarte():
+            print("🛑 BLOQUEADO · %s, linha %d: %s depende de %s, que foi descartada." % (FILA, n, g.id, dep))
+            print('    → tire o "depois de: %s" de %s, ou descarte %s também.' % (dep, g.id, g.id))
+        fim(20, "BLOQUEADO", "nenhuma frente é a próxima: as que sobram dependem de uma frente descartada.")
     if f is None:
         print("nenhuma frente a fazer: as da fila estão encerradas ou esperando outra.")
         fim(10, "NADA A FAZER", "acrescente uma frente na fila, ou rode bash sdd/bin/roadmap.sh estado.")
@@ -725,6 +780,8 @@ if CMD == "proximo":
     if disco:
         linha += " · na %s %s" % (disco[0], disco[1]["mostra"])
     print(linha)
+    if nota:
+        print(nota)
     print("→ " + cmd)
     print("RESULTADO: OK")
     sys.exit(0)
@@ -833,10 +890,13 @@ for x in sorted(PRINCIPAL):
         AVISOS.append(("feature sem frente na fila: %s" % x,
                        "ponha a feature numa frente (features:), ou ajuste o corte se ela é passado."))
 
+for g, dep, n in presas_por_descarte():
+    AVISOS.append(("%s depende de %s, que foi descartada (linha %d)" % (g.id, dep, n),
+                   'tire o "depois de: %s" de %s, ou descarte %s também.' % (dep, g.id, g.id)))
 for f in FRENTES:
     d = DER[f.id]
     if d["comecada"]:
-        for dep in espera(f):
+        for dep in [x for x, _ in f.depois if not satisfeita(x) and not (x in POR_ID and descartada(POR_ID[x]))]:
             if dep in DER:
                 AVISOS.append(("%s começou antes de %s estar encerrada" % (f.id, dep),
                                "termine %s primeiro, ou tire o \"depois de\" se a dependência não é real." % dep))

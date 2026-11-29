@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos s
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.19.1"
+  version: "2.20.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,7 +15,7 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.19.1 · nov/2026`
+`sdd-release v2.20.0 · nov/2026`
 
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
@@ -93,6 +93,8 @@ diff-base (`git merge-base origin/{default_branch} HEAD`). Rode `bash sdd/bin/ve
 exit 10 ⇒ a frase de versão nova (`references/como-falar.md`) no relatório e no bloco do OK, sem abortar; senão, nada.
 Rode `bash sdd/bin/trilha.sh {F}` (base `origin/{default_branch}`): `TRILHA: curta` (sem DEFINE, até 3 arquivos e 100 linhas
 fora dos documentos do SDD) ou `completa` (exit 1); o resultado vai para o ledger (`trilha:`). Exit 2 ou 64 (o script não decidiu) ⇒ grave `completa`, com o motivo.
+Com `sdd/bin/roadmap.sh`, rode `bash sdd/bin/roadmap.sh lint` (11, sem a fila ⇒ nada): exit 2 ⇒ aviso no bloco do OK ("a fila
+de frentes tem erro; `roadmap.sh lint` mostra a linha"), nunca aborta; 0 ⇒ o número de avisos vai para o relatório final.
 
 **0a. Determinístico**, sobre `origin/{default_branch}...HEAD`, em paralelo:
 
@@ -370,7 +372,9 @@ Toda mensagem daqui em diante diz que a publicação já terminou: uma espera se
     commit de papel (enviado ou o comando de envio), o recibo **Decidi sozinho** (uma linha por coisa feita sem
     pergunta, com o comando que desfaz: arquivamento, branch remota, papel), a linha 🧹 da fila se houve, o comando
     de limpeza local e a ficha **pelo caminho**, sem imprimi-la. O resumo de etapa do encerramento não repete essas
-    linhas: ele diz onde estamos e o que vem depois. A ficha já tem o "Prompt de retomada"; não ofereça outro.
+    linhas: ele diz onde estamos e o que vem depois. A ficha já tem o "Prompt de retomada"; não ofereça outro. Com
+    `sdd/bin/roadmap.sh`, o relatório termina com a linha de `bash sdd/bin/roadmap.sh proximo` (0, 10 ou 20; 11, sem a
+    fila ⇒ nada) e os avisos do `lint` do pré-voo.
 
 ## Gates de ABORTAR (parar e reportar, nunca pushar)
 

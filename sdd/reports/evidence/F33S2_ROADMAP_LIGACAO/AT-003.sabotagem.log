@@ -1,0 +1,47 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT003
+# sabotagem: sdd/bin/roadmap-gravar.sh: «for tentativa in (1, 2):» → «for tentativa in (1,):» (cópia de HEAD 11c4064)
+# sem a sabotagem: exit 0
+F.F.F
+======================================================================
+FAIL: test_duas_gravacoes_concorrentes_ficam_as_duas (test_f33s2_roadmap_ligacao.AT003_PushRecusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B7ItJ7/copia/tests/test_f33s2_roadmap_ligacao.py", line 228, in test_duas_gravacoes_concorrentes_ficam_as_duas
+    self.assertEqual(rc, 0, out)
+AssertionError: 20 != 0 : ⚠️  push recusado (tentativa 1 de 2): ! [remote rejected] 80f0b5e23bb2ea5e2231277fd631a19269780056 -> main (pre-receive hook declined)
+🛑 roadmap-gravar: o push foi recusado duas vezes; nada foi enviado.
+→ rode bash sdd/bin/roadmap.sh estado para ver a fila atual e tente de novo; nunca force o push da fila.
+RESULTADO: BLOQUEADO
+
+
+======================================================================
+FAIL: test_envio_que_ja_tinha_entrado_sai_0 (test_f33s2_roadmap_ligacao.AT003_PushRecusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B7ItJ7/copia/tests/test_f33s2_roadmap_ligacao.py", line 241, in test_envio_que_ja_tinha_entrado_sai_0
+    self.assertEqual(rc, 0, out)
+AssertionError: 20 != 0 : ⚠️  push recusado (tentativa 1 de 2): ! [remote rejected] 5def3d0df2d13fa367403c91f452eaa8a002fb8a -> main (pre-receive hook declined)
+🛑 roadmap-gravar: o push foi recusado duas vezes; nada foi enviado.
+→ rode bash sdd/bin/roadmap.sh estado para ver a fila atual e tente de novo; nunca force o push da fila.
+RESULTADO: BLOQUEADO
+
+
+======================================================================
+FAIL: test_uma_recusa_refaz_e_grava (test_f33s2_roadmap_ligacao.AT003_PushRecusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B7ItJ7/copia/tests/test_f33s2_roadmap_ligacao.py", line 207, in test_uma_recusa_refaz_e_grava
+    self.assertEqual(rc, 0, out)
+AssertionError: 20 != 0 : ⚠️  push recusado (tentativa 1 de 2): ! [remote rejected] d4fa4daef4f7257efde35089c8e4a230a2940378 -> main (pre-receive hook declined)
+🛑 roadmap-gravar: o push foi recusado duas vezes; nada foi enviado.
+→ rode bash sdd/bin/roadmap.sh estado para ver a fila atual e tente de novo; nunca force o push da fila.
+RESULTADO: BLOQUEADO
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.674s
+
+FAILED (failures=3)
+AT-003 duas recusas (PASS 3 · FAIL 0)
+AT-003 mesma frente (PASS 2 · FAIL 0)
+[exit=1]

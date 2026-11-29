@@ -1,0 +1,42 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT005 -v
+test_dependente_de_descartada_nao_e_indicada (test_f33s2_roadmap_ligacao.AT005_K5) ... FAIL
+test_descartada_com_worktree_aberta_continua_bloqueando (test_f33s2_roadmap_ligacao.AT005_K5) ... FAIL
+test_encerrada_continua_liberando (test_f33s2_roadmap_ligacao.AT005_K5) ... ok
+test_so_a_dependente_sai_20 (test_f33s2_roadmap_ligacao.AT005_K5) ... FAIL
+
+======================================================================
+FAIL: test_dependente_de_descartada_nao_e_indicada (test_f33s2_roadmap_ligacao.AT005_K5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 417, in test_dependente_de_descartada_nao_e_indicada
+    self.assertIn("PROXIMO: F3 Tres", out)
+AssertionError: 'PROXIMO: F3 Tres' not found in 'PROXIMO: F2 Dois · próxima ação: Brainstorm\n→ /sdd-brainstorm\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_descartada_com_worktree_aberta_continua_bloqueando (test_f33s2_roadmap_ligacao.AT005_K5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 433, in test_descartada_com_worktree_aberta_continua_bloqueando
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : PROXIMO: F1 Um · próxima ação: Design · na worktree feat/um
+→ /sdd-design sdd/features/DEFINE_F1_UM.md
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_so_a_dependente_sai_20 (test_f33s2_roadmap_ligacao.AT005_K5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 444, in test_so_a_dependente_sai_20
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : PROXIMO: F2 Dois · próxima ação: Brainstorm
+→ /sdd-brainstorm
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.678s
+
+FAILED (failures=3)
+AT-005 encerrada libera (PASS 2 · FAIL 0)
+[exit=1]

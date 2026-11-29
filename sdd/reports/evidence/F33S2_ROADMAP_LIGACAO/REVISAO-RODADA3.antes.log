@@ -1,0 +1,6 @@
+$ (código de 4cd8be5) SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k test_editar_com_frente_incluida
+FAIL: test_editar_com_frente_incluida_por_outra_sessao_grava_as_duas (test_f33s2_roadmap_ligacao.AT003_PushRecusado)
+AssertionError: 20 != 0 : ⚠️  push recusado (tentativa 1 de 2): ! [remote rejected] 5def3d0df2d13fa367403c91f452eaa8a002fb8a -> main (pre-receive hook declined)
+Ran 1 test in 1.021s
+FAILED (failures=1)
+[exit=1]

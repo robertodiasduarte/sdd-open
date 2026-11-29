@@ -318,6 +318,17 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **O que produz** | A escolha gravada nas preferências **deste computador** (`git config`, nunca vai para o GitHub) e a prova de que funciona, sem gastar. A chave do OpenRouter fica no perfil do seu terminal, gravada por você. |
 | **O que vai perguntar** | Primeiro, o caminho: com dois agentes de IA instalados, usar os que você já tem (sem custo extra); com um só, o **OpenRouter** (pago por uso, centavos de dólar por revisão), uma engine só ou agora não. No OpenRouter, ela mostra o site passo a passo (conta, crédito, chave com limite de gasto), para enquanto você grava a chave e reabre o agente, e pede o OK antes de gravar os dois modelos, dizendo o custo e o que sai do computador. **Nunca cole a chave na conversa**: se colar, ela manda apagar aquela chave e criar outra. |
 
+#### sdd-roadmap
+
+| | |
+|---|---|
+| **Para que serve** | Cuida da **fila de frentes** (`sdd/ROADMAP.md`): a ordem em que as frentes de trabalho vão ser feitas. Responde "onde estou?" e "o que faço agora?", e muda a fila quando você decide. |
+| **Quando usar** | Quando o projeto tem mais de uma frente ao mesmo tempo; para pôr uma ideia nova na fila, mudar a ordem, encerrar ou descartar uma frente; na revisão semanal. A `sdd-new-session` a chama sozinha ao abrir uma frente num projeto com a fila. |
+| **Quando não usar** | Num projeto com uma feature só (sem a fila, nada muda em nenhuma skill); para mudar o que uma feature faz — isso é o Define. |
+| **Como pedir** | *"use a skill sdd-roadmap — onde estou?"*; *"põe o relatório mensal no fim da fila"*; *"quero começar a usar a fila"* |
+| **O que produz** | Um commit de uma linha no `sdd/ROADMAP.md` da branch padrão, depois do seu OK; o estado de cada frente (fase, publicado, aberta) é calculado na hora, nunca escrito. |
+| **O que vai perguntar** | A decisão (onde a frente entra, o que muda, por quê) e, antes de gravar, um OK só, com a mudança resumida. Ao descartar, quem depende da frente descartada. |
+
 ### Bloco 2 — Criar (o fluxo SDD)
 
 #### sdd-kb

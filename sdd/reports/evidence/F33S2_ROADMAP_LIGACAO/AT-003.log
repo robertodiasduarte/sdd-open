@@ -1,0 +1,21 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT003 -v
+test_duas_gravacoes_concorrentes_ficam_as_duas (test_f33s2_roadmap_ligacao.AT003_PushRecusado) ... ok
+test_duas_recusas_saem_20 (test_f33s2_roadmap_ligacao.AT003_PushRecusado) ... ok
+test_editar_com_frente_incluida_por_outra_sessao_grava_as_duas (test_f33s2_roadmap_ligacao.AT003_PushRecusado) ... ok
+test_envio_que_ja_tinha_entrado_sai_0 (test_f33s2_roadmap_ligacao.AT003_PushRecusado) ... ok
+test_mesma_frente_mudada_por_outra_sessao_sai_20 (test_f33s2_roadmap_ligacao.AT003_PushRecusado) ... ok
+test_mover_concorrente_nao_apaga_a_ordem_da_outra_sessao (test_f33s2_roadmap_ligacao.AT003_PushRecusado) ... ok
+test_uma_recusa_refaz_e_grava (test_f33s2_roadmap_ligacao.AT003_PushRecusado) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.484s
+
+OK
+AT-003 concorrência (PASS 6 · FAIL 0)
+AT-003 duas recusas (PASS 3 · FAIL 0)
+AT-003 editar com outra frente nova (PASS 3 · FAIL 0)
+AT-003 já gravado (PASS 2 · FAIL 0)
+AT-003 mesma frente (PASS 2 · FAIL 0)
+AT-003 mover concorrente (PASS 2 · FAIL 0)
+AT-003 uma recusa (PASS 3 · FAIL 0)
+[exit=0]

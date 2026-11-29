@@ -1,0 +1,13 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT006 -v
+test_descartada_com_worktree_aberta_nao_e_a_proxima (test_f33s2_roadmap_ligacao.AT006_K6) ... ok
+test_prefere_a_aberta_e_estado_marca_a_mesma (test_f33s2_roadmap_ligacao.AT006_K6) ... ok
+test_primeira_aberta_sem_nota (test_f33s2_roadmap_ligacao.AT006_K6) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.539s
+
+OK
+AT-006 descartada com worktree (PASS 3 · FAIL 0)
+AT-006 prefere a aberta (PASS 4 · FAIL 0)
+AT-006 primeira aberta (PASS 2 · FAIL 0)
+[exit=0]

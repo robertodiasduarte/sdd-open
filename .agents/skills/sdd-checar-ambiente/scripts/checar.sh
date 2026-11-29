@@ -750,6 +750,7 @@ fi
 # A 1ª entrada de `git worktree list` é o checkout principal — NÃO é frente.
 FRENTES=0
 PRIMEIRA=1
+FRENTES_LISTA=""   # "<pasta>\t<branch>" de cada frente que existe no disco (lida no 4b)
 wt=""; br=""; prunable=0
 fecha_entrada() {
   if [ -n "${wt}" ]; then
@@ -757,6 +758,10 @@ fecha_entrada() {
       PRIMEIRA=0
     else
       FRENTES=$((FRENTES + 1))
+      if [ "${prunable}" -eq 0 ] && [ -d "${wt}" ] && [ -n "${br}" ]; then
+        FRENTES_LISTA="${FRENTES_LISTA}${wt}	${br}
+"
+      fi
       if [ "${prunable}" -eq 1 ] || [ ! -d "${wt}" ]; then
         add_arrumar "A frente ${wt} não existe mais no disco (a pasta foi apagada à mão)." "git worktree prune"
       elif [ -n "${br}" ] && [ -n "${PRINCIPAL}" ] && [ "${br}" != "${PRINCIPAL}" ] \
@@ -777,6 +782,28 @@ while IFS= read -r l; do
   esac
 done < <(git worktree list --porcelain)
 fecha_entrada
+
+# ── 4b. frentes sem linha na fila de frentes (F33 S2) ────────────────────────
+# Só em projeto com o sdd/bin/roadmap.sh do SDD Open. Sem a fila (sdd/ROADMAP.md na branch padrão) o lint sai 11 e nada
+# muda aqui. A linha do lint é procurada pelo trecho ASCII "worktree sem linha na fila: <branch> (" (LM-059: emoji no
+# grep do Git Bash do Windows); o contrato da linha está em sdd/WORKFLOW_CONTRACTS.yaml (roadmap › linha_da_checar).
+if [ -f "${RAIZ}/sdd/bin/roadmap.sh" ]; then
+  RM_SAIDA="$("${BASH}" "${RAIZ}/sdd/bin/roadmap.sh" lint --raiz "${RAIZ}" 2>&1 </dev/null)"; RM_RC=$?
+  if [ "${RM_RC}" -eq 2 ]; then
+    add_arrumar "A fila de frentes (sdd/ROADMAP.md) tem erro de escrita — sem ela certa, o roadmap não diz a ordem das frentes." \
+                "bash sdd/bin/roadmap.sh lint (mostra a linha e o conserto)"
+  elif [ "${RM_RC}" -eq 0 ]; then
+    while IFS='	' read -r rm_wt rm_br; do
+      [ -n "${rm_br}" ] || continue
+      if printf '%s\n' "${RM_SAIDA}" | LC_ALL=C grep -qF "worktree sem linha na fila: ${rm_br} ("; then
+        add_arrumar "A frente ${rm_wt} (branch ${rm_br}) está sem linha no roadmap (sdd/ROADMAP.md)." \
+                    "peça ao agente: use a skill sdd-roadmap para incluir a frente na fila (ou feche a worktree)"
+      fi
+    done <<EOF_RM
+${FRENTES_LISTA}
+EOF_RM
+  fi
+fi
 
 # ── 5. ferramentas do projeto (na raiz desta pasta de trabalho) ──────────────
 if [ -f "${RAIZ}/package.json" ] && [ ! -d "${RAIZ}/node_modules" ]; then

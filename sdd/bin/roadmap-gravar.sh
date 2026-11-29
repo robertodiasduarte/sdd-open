@@ -1,0 +1,533 @@
+#!/usr/bin/env bash
+# roadmap-gravar.sh — o único jeito de mudar a fila de frentes (sdd/ROADMAP.md): um commit de uma linha sobre a
+# branch padrão do remoto, recém-buscada, sem tocar em nenhuma pasta de trabalho. Valida o texto novo com o leitor
+# estrito (roadmap.sh lint --so-fila) e só envia com --push, que a skill sdd-roadmap passa depois do OK da pessoa.
+# Doc: docs/fronts-queue.md. Desenho: DESIGN_F33S2_ROADMAP_LIGACAO (Decisions 1 a 4).
+#
+# Por que existe: a fila só vale se houver uma cópia, a da branch padrão (D3 da F33). Editada à mão numa worktree,
+# ela some no merge ou briga com a de outra frente; aqui ela muda num commit próprio, empurrado sem --force.
+#
+# USO-INICIO
+#   roadmap-gravar.sh criar --de <arquivo>                              cria a fila (só quando ela não existe)
+#   roadmap-gravar.sh incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>] [--branch <b>]
+#                     [--proxima <texto>] [--por-que <texto>] [--antes-de <ID>]     frente nova (sem posição: no fim)
+#   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
+#   roadmap-gravar.sh mover <ID> (--antes-de <ID> | --topo | --fim)     muda a posição
+#   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que <valor>]   valor "" apaga a chave
+#   roadmap-gravar.sh encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]   decisão (a data: hoje)
+#       --push: envia o commit para origin/<padrão>. Sem ele, mostra a mudança e não envia nada.
+#       --raiz <pasta>: o projeto (padrão: a pasta atual).
+#       Busca origin/<project.default_branch> (main sem o slot); push recusado ⇒ busca e refaz uma vez; nunca força.
+#       0 OK (enviado, ou mostrado sem --push) · 2 REPROVOU (a fila ficaria inválida, frente que não existe, id
+#       repetido, decisão dupla) · 10 NADA A FAZER (nada muda) · 11 PULADO (sem sdd/ROADMAP.md na padrão; use criar)
+#       20 BLOQUEADO (busca falhou, ou push recusado duas vezes) · 64 ERRO DE USO (verbo, opção, sem origin, sem
+#       identidade do git, criar com a fila já existente)
+# USO-FIM
+#
+# ⚠️ bash 3.2 (o /bin/bash do macOS) · núcleo em Python 3.9 stdlib · rede só no fetch e no push do git.
+
+set -u
+_sdd_0="${0//\\//}"   # caminho do Windows (C:\…\x.sh) vira C:/…/x.sh
+if [ "${_sdd_0%/*}" = "${_sdd_0}" ]; then _sdd_bin=.; else _sdd_bin="${_sdd_0%/*}"; fi
+if [ -f "${_sdd_bin}/lib/python.sh" ]; then . "${_sdd_bin}/lib/python.sh"
+else sdd_python_pronto() { command -v python3 >/dev/null 2>&1; }; sdd_python_exigir() { :; }
+  export PYTHONIOENCODING="${PYTHONIOENCODING:-utf-8}"; fi
+
+case "${1:-}" in
+  -h|--help)
+    sed -n '/^# USO-INICIO$/,/^# USO-FIM$/p' "$0" | sed '1d;$d;s/^# \{0,1\}//'
+    exit 0 ;;
+esac
+
+if ! sdd_python_pronto; then
+  echo "🛑 roadmap-gravar: python3 não encontrado no PATH." >&2
+  printf 'RESULTADO: ERRO DE USO\n→ instale o Python 3 (3.9 ou mais novo) e rode de novo.\n' >&2
+  exit 64
+fi
+
+SDD_ROADMAP_BIN="$(cd "${_sdd_bin}" && { pwd -W 2>/dev/null || pwd; })"
+SDD_ROADMAP_BASH="${BASH}"   # LM-029: o roadmap.sh roda com o mesmo bash, nunca o do WSL
+export SDD_ROADMAP_BIN SDD_ROADMAP_BASH
+
+exec python3 -B - "$@" <<'PY'
+import sys as _sdd_sys  # LM-015: saída em UTF-8 e "\n" também no Windows
+for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
+    try:
+        _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+    except (AttributeError, ValueError):
+        pass
+import datetime, difflib, os, re, subprocess, sys, tempfile
+
+FILA = "sdd/ROADMAP.md"
+ID = re.compile(r"^[A-Za-z0-9_]+$")
+NOME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*$")
+CHAVE = re.compile(r"^-\s+([^:]+):\s*(.*)$")
+CABECALHO = re.compile(r"^##\s+(\S+)")
+ORDEM = ("features", "depois de", "branch", "proxima", "por que", "decisao")
+PALAVRA = {0: "OK", 2: "REPROVOU", 10: "NADA A FAZER", 11: "PULADO", 20: "BLOQUEADO", 64: "ERRO DE USO"}
+
+
+def fim(codigo, seta=None):
+    if seta:
+        print("→ " + seta)
+    print("RESULTADO: " + PALAVRA[codigo])
+    sys.exit(codigo)
+
+
+def recusa(motivo, seta):
+    print("🛑 roadmap-gravar: " + motivo)
+    fim(2, seta)
+
+
+def uso(motivo, seta):
+    print("🛑 roadmap-gravar: " + motivo)
+    fim(64, seta)
+
+
+def git(*args, entrada=None, env=None):
+    p = subprocess.run(["git", "-c", "color.ui=never", "-c", "core.quotePath=false"] + list(args), cwd=RAIZ,
+                       input=entrada, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       stdin=None if entrada is not None else subprocess.DEVNULL,
+                       encoding="utf-8", errors="replace", env=env)
+    return p.returncode, p.stdout, p.stderr
+
+
+def git_ok(*args, entrada=None, env=None):
+    rc, out, err = git(*args, entrada=entrada, env=env)
+    if rc != 0:
+        uso("git %s falhou: %s" % (args[0], (err.strip().splitlines() or ["sem mensagem"])[0]),
+            "confira o repositório e rode de novo; nada foi enviado.")
+    return out
+
+
+def primeira(err):
+    """A linha que explica a recusa: "! [rejected] …", "! [remote rejected] …" ou o último "error:"/"fatal:"; a 1ª
+    linha do git costuma ser só "To <url>" (revisão D2, item 10)."""
+    linhas = [l.strip() for l in err.strip().splitlines() if l.strip()]
+    for l in linhas:
+        if l.startswith("!"):
+            return l
+    for l in reversed(linhas):
+        if l.startswith(("error:", "fatal:", "remote:")):
+            return l
+    return linhas[-1] if linhas else "sem mensagem do git"
+
+
+def git_bytes(*args, entrada=None, env=None):
+    """I/O em bytes: o modo texto troca \r\n por \n na leitura e escreve \r\n no Windows (revisão D2, item 2)."""
+    p = subprocess.run(["git", "-c", "color.ui=never", "-c", "core.quotePath=false"] + list(args), cwd=RAIZ,
+                       input=entrada, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       stdin=None if entrada is not None else subprocess.DEVNULL, env=env)
+    return p.returncode, p.stdout, p.stderr.decode("utf-8", errors="replace")
+
+
+# --- argumentos ---------------------------------------------------------------------------------------------------
+VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar")
+COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--antes-de",
+             "--motivo", "--data", "--raiz")
+args = sys.argv[1:]
+if not args or args[0] not in VERBOS:
+    uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
+        "use criar, incluir, feature, mover, editar, encerrar ou descartar (-h mostra o uso).")
+VERBO = args[0]
+POS, OPC, PUSH = [], {}, False
+resto = args[1:]
+while resto:
+    a = resto.pop(0)
+    if a == "--push":
+        PUSH = True
+    elif a in ("--topo", "--fim"):
+        OPC[a] = True
+    elif a in COM_VALOR:
+        if not resto or (resto[0].startswith("--") and resto[0] != "--"):
+            uso("%s sem valor" % a, "passe o valor logo depois da opção (um valor não começa por --).")
+        if a in OPC:
+            uso("%s repetida" % a, "passe cada opção uma vez.")
+        OPC[a] = resto.pop(0)
+    elif a.startswith("--"):
+        uso("opção desconhecida: %s" % a, "veja as opções com -h.")
+    else:
+        POS.append(a)
+for k, v in OPC.items():
+    if isinstance(v, str) and ("\n" in v or "\r" in v):
+        uso("o valor de %s tem quebra de linha" % k, "cada chave da fila cabe numa linha só.")
+
+RAIZ = OPC.pop("--raiz", os.getcwd())
+if not os.path.isdir(RAIZ):
+    uso("a pasta %s não existe" % RAIZ, "passe em --raiz a pasta do projeto.")
+rc, top, _ = git("rev-parse", "--show-toplevel")
+if rc != 0:
+    uso("fora de um repositório git", "rode dentro da pasta do projeto.")
+RAIZ = top.strip()
+
+
+def ler_padrao():
+    try:
+        linhas = open(os.path.join(RAIZ, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+    except OSError:
+        return "main"
+    dentro = False
+    for l in linhas:
+        if not l.strip() or l.lstrip().startswith("#"):
+            continue
+        if re.match(r"^\S", l):
+            dentro = l.split("#", 1)[0].strip() == "project:"
+            continue
+        m = re.match(r"^\s+default_branch:\s*(.*)$", l) if dentro else None
+        if m:
+            v = re.split(r"\s#", m.group(1), maxsplit=1)[0].strip().strip("\"'")
+            return v or "main"
+    return "main"
+
+
+PADRAO = ler_padrao()
+if not NOME.match(PADRAO) or ".." in PADRAO:
+    uso("project.default_branch fora do molde: %s" % PADRAO, "corrija o slot em sdd/config.yaml.")
+if git("remote", "get-url", "origin")[0] != 0:
+    uso("o projeto não tem o remoto origin", "a fila só muda por push na %s do remoto; configure o origin "
+        "(git remote add origin <url>) e rode de novo." % PADRAO)
+
+# os argumentos de cada verbo, conferidos antes de ir à rede
+def exige(n, como):
+    if len(POS) != n:
+        uso("%s pede %s" % (VERBO, como), "veja o uso com -h.")
+
+
+PERMITIDAS = {
+    "criar": ("--de",), "incluir": ("--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que",
+                                    "--antes-de"),
+    "feature": (), "mover": ("--antes-de", "--topo", "--fim"),
+    "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que"),
+    "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
+}
+for k in OPC:
+    if k not in PERMITIDAS[VERBO]:
+        uso("%s não vale para %s" % (k, VERBO), "veja o uso com -h.")
+if VERBO == "criar":
+    exige(0, "--de <arquivo> e nenhum outro argumento")
+    if "--de" not in OPC:
+        uso("criar pede --de <arquivo>", "escreva o rascunho num arquivo e passe o caminho.")
+    try:
+        RASCUNHO = open(OPC["--de"], encoding="utf-8", errors="replace").read()
+    except OSError:
+        uso("não consegui ler %s" % OPC["--de"], "confira o caminho do --de.")
+elif VERBO == "feature":
+    exige(2, "<ID> <FEATURE>")
+    POS[1] = POS[1].strip()
+    if not POS[1] or "," in POS[1]:
+        uso("feature pede uma feature só, sem vírgula", "rode o verbo uma vez para cada feature.")
+else:
+    exige(1, "o <ID> da frente")
+if VERBO == "incluir" and not ("--nome" in OPC and "--features" in OPC):
+    uso("incluir pede --nome e --features", "ex.: incluir F35 --nome \"Relatório\" --features F35_RELATORIO")
+if VERBO == "mover" and sum(1 for k in ("--antes-de", "--topo", "--fim") if k in OPC) != 1:
+    uso("mover pede uma posição: --antes-de <ID>, --topo ou --fim", "passe uma das três.")
+if VERBO == "editar" and not OPC:
+    uso("editar pede ao menos uma chave", "ex.: editar F33 --branch feat/f33-roadmap")
+if VERBO in ("encerrar", "descartar"):
+    if not OPC.get("--motivo", "").strip():
+        uso("%s pede --motivo" % VERBO, "diga em poucas palavras por que a frente %s." %
+            ("acabou" if VERBO == "encerrar" else "saiu"))
+    DATA = OPC.get("--data") or datetime.date.today().isoformat()
+    try:
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", DATA):
+            raise ValueError
+        datetime.date.fromisoformat(DATA)
+    except ValueError:
+        uso("data fora do molde: %s" % DATA, "use AAAA-MM-DD.")
+
+
+# --- o texto da fila em cabeça e blocos (Decision 4) ---------------------------------------------------------------
+class Fila:
+    def __init__(self, texto):
+        self.bom = texto.startswith("\ufeff")
+        if self.bom:
+            texto = texto[1:]
+        self.eol = "\r\n" if "\r\n" in texto else "\n"
+        linhas = [l.rstrip("\r") for l in texto.split("\n")]
+        if linhas and linhas[-1] == "":
+            linhas.pop()
+        self.cabeca, self.blocos = [], []
+        for l in linhas:
+            m = CABECALHO.match(l)
+            if m:
+                self.blocos.append([m.group(1), [l]])
+            elif self.blocos:
+                self.blocos[-1][1].append(l)
+            else:
+                self.cabeca.append(l)
+
+    def texto(self):
+        """As linhas como estão; só garante uma linha vazia entre um trecho e o bloco seguinte, e nenhuma vazia no fim
+        do arquivo (o bloco movido para o fim não arrasta a vazia dele). O fim de linha é o do arquivo."""
+        trechos = [list(self.cabeca)] + [list(ls) for _, ls in self.blocos]
+        saida = []
+        for i, ls in enumerate(trechos):
+            if i == len(trechos) - 1:
+                while ls and not ls[-1].strip():
+                    ls.pop()
+            elif ls and ls[-1].strip():
+                ls.append("")
+            saida.extend(ls)
+        t = self.eol.join(saida) + self.eol
+        return ("\ufeff" if self.bom else "") + t
+
+    def ids(self):
+        return [b[0] for b in self.blocos]
+
+    def bloco(self, fid):
+        for b in self.blocos:
+            if b[0] == fid:
+                return b
+        recusa("a frente %s não está na fila" % fid, "confira o id com bash sdd/bin/roadmap.sh estado.")
+
+    @staticmethod
+    def achar(ls, chave):
+        for i, l in enumerate(ls):
+            m = CHAVE.match(l)
+            if m and m.group(1).strip() == chave:
+                return i, m.group(2).strip()
+        return None, None
+
+    def ler(self, fid, chave):
+        return self.achar(self.bloco(fid)[1], chave)[1]
+
+    def por_chave(self, fid, chave, valor):
+        ls = self.bloco(fid)[1]
+        i, atual = self.achar(ls, chave)
+        if i is not None:
+            if valor == "":
+                del ls[i]
+            else:
+                ls[i] = "- %s: %s" % (chave, valor)
+            return
+        if valor == "":
+            return
+        ultimo = 0
+        for j, l in enumerate(ls):
+            if CHAVE.match(l):
+                ultimo = j
+        ls.insert(ultimo + 1, "- %s: %s" % (chave, valor))
+
+
+def lista(v):
+    return ", ".join(x.strip() for x in v.split(",") if x.strip())
+
+
+def aplicar(texto):
+    """Devolve o texto novo, ou sai 2 / 10 / 64 / 11. texto None = sem fila na padrão."""
+    if VERBO == "criar":
+        if texto is not None:
+            uso("a fila já existe na %s" % PADRAO, "use os outros verbos (incluir, mover, editar…) para mudá-la.")
+        return RASCUNHO
+    if texto is None:
+        print("sem %s na origin/%s: não há fila para mudar." % (FILA, PADRAO))
+        fim(11, "crie a fila com: bash sdd/bin/roadmap-gravar.sh criar --de <rascunho> (a skill sdd-roadmap conduz).")
+    f = Fila(texto)
+    fid = POS[0]
+    if VERBO == "incluir":
+        if not ID.match(fid):
+            recusa('id de frente fora do molde: "%s"' % fid, "use só letras, números e _ (ex.: F35).")
+        if not OPC["--nome"].strip():
+            recusa("nome vazio", "toda frente tem nome; passe um em --nome.")
+        if fid in f.ids():
+            recusa("a frente %s já está na fila" % fid, "escolha outro id, ou use editar para mudar a que existe.")
+        ls = ["## %s %s" % (fid, OPC["--nome"].strip())]
+        valores = {"features": lista(OPC["--features"]), "depois de": lista(OPC.get("--depois-de", "")),
+                   "branch": OPC.get("--branch", "").strip(), "proxima": OPC.get("--proxima", "").strip(),
+                   "por que": OPC.get("--por-que", "").strip()}
+        ls += ["- %s: %s" % (k, valores[k]) for k in ORDEM if valores.get(k)]
+        pos = len(f.blocos)
+        if "--antes-de" in OPC:
+            f.bloco(OPC["--antes-de"])
+            pos = f.ids().index(OPC["--antes-de"])
+        f.blocos.insert(pos, [fid, ls])
+        return f.texto()
+    f.bloco(fid)
+    if VERBO == "feature":
+        atual = [x.strip() for x in (f.ler(fid, "features") or "").split(",") if x.strip()]
+        if POS[1] in atual:
+            print("a feature %s já está na frente %s." % (POS[1], fid))
+            fim(10)
+        f.por_chave(fid, "features", ", ".join(atual + [POS[1]]))
+        return f.texto()
+    if VERBO == "mover":
+        ids = f.ids()
+        i = ids.index(fid)
+        bloco = f.blocos.pop(i)
+        if "--topo" in OPC:
+            j = 0
+        elif "--fim" in OPC:
+            j = len(f.blocos)
+        else:
+            alvo = OPC["--antes-de"]
+            if alvo == fid:
+                recusa("mover %s antes dela mesma" % fid, "passe outra frente em --antes-de.")
+            f.bloco(alvo)
+            j = f.ids().index(alvo)
+        f.blocos.insert(j, bloco)
+        if f.ids() == ids:
+            print("a frente %s já está nessa posição." % fid)
+            fim(10)
+        return f.texto()
+    if VERBO == "editar":
+        antes = f.texto()
+        cab = f.bloco(fid)[1]
+        if "--nome" in OPC:
+            if not OPC["--nome"].strip():
+                recusa("nome vazio", "toda frente tem nome; passe um.")
+            cab[0] = "## %s %s" % (fid, OPC["--nome"].strip())
+        mapa = {"--branch": "branch", "--depois-de": "depois de", "--proxima": "proxima", "--por-que": "por que"}
+        for opc, chave in mapa.items():
+            if opc in OPC:
+                v = OPC[opc].strip()
+                f.por_chave(fid, chave, lista(v) if chave == "depois de" else v)
+        if f.texto() == antes:
+            print("nada muda na frente %s." % fid)
+            fim(10)
+        return f.texto()
+    # encerrar | descartar
+    if f.ler(fid, "decisao") is not None:
+        recusa("a frente %s já tem decisao: %s" % (fid, f.ler(fid, "decisao")),
+               "uma decisão por frente; para trocá-la, apague a atual com a pessoa e grave de novo.")
+    tipo = "encerrada" if VERBO == "encerrar" else "descartada"
+    f.por_chave(fid, "decisao", "%s %s, %s" % (tipo, DATA, OPC["--motivo"].strip()))
+    return f.texto()
+
+
+def validar(novo):
+    """O leitor estrito é o juiz (Decision 4): qualquer erro dele ⇒ 2, com as linhas dele."""
+    d = tempfile.mkdtemp(prefix="sdd-roadmap-")
+    try:
+        caminho = os.path.join(d, "ROADMAP.md")
+        with open(caminho, "w", encoding="utf-8", newline="") as h:
+            h.write(novo)
+        leitor = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "roadmap.sh")
+        bash = os.environ.get("SDD_ROADMAP_BASH") or "bash"
+        try:
+            p = subprocess.run([bash, leitor, "lint", "--so-fila", "--fila", caminho, "--raiz", RAIZ],
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                               encoding="utf-8", errors="replace")
+        except OSError:
+            uso("não consegui rodar o leitor %s" % leitor, "confira se sdd/bin/roadmap.sh existe ao lado deste script.")
+        rc_valida = p.returncode
+        if rc_valida != 0 and rc_valida != 2:
+            uso("o leitor saiu %d ao validar: %s" % (rc_valida, (p.stdout.strip().splitlines() or ["?"])[0]),
+                "confira o sdd/bin/roadmap.sh ao lado deste script.")
+        if rc_valida != 0:
+            for l in p.stdout.splitlines():
+                if l.startswith("RESULTADO:") or l.startswith("→ rode"):
+                    continue
+                print(l.replace(caminho, FILA))
+            recusa("a fila ficaria inválida; nada foi enviado", "corrija o pedido (os erros acima dizem a linha).")
+    finally:
+        for n in os.listdir(d):
+            os.remove(os.path.join(d, n))
+        os.rmdir(d)
+
+
+def montar_commit(base, novo, msg):
+    rc, blob, err = git_bytes("hash-object", "-w", "--stdin", entrada=novo.encode("utf-8"))
+    if rc != 0:
+        uso("git hash-object falhou: %s" % primeira(err), "confira o repositório e rode de novo; nada foi enviado.")
+    blob = blob.decode("ascii").strip()
+    d = tempfile.mkdtemp(prefix="sdd-roadmap-indice-")
+    try:
+        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(d, "index"))
+        git_ok("read-tree", base, env=env)
+        git_ok("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob, FILA), env=env)
+        arvore = git_ok("write-tree", env=env).strip()
+    finally:
+        for n in os.listdir(d):
+            os.remove(os.path.join(d, n))
+        os.rmdir(d)
+    # useConfigOnly: sem user.name/user.email (no config ou no ambiente), o git inventaria um autor com o nome da
+    # máquina e o commit iria para a padrão assim (revisão D2, item 1)
+    rc, out, err = git("-c", "user.useConfigOnly=true", "commit-tree", arvore, "-p", base, "-m", msg)
+    if rc != 0:
+        uso("o git não sabe quem você é (%s)" % primeira(err),
+            'rode git config user.name "Seu Nome" e git config user.email "seu e-mail" e tente de novo; '
+            "nada foi enviado.")
+    return out.strip()
+
+
+REMOTA = "refs/remotes/origin/" + PADRAO
+REDE = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+
+
+def buscar():
+    rc, _, err = git("fetch", "-q", "origin", "+refs/heads/%s:%s" % (PADRAO, REMOTA), env=REDE)
+    if rc != 0 and "couldn't find remote ref" in err:
+        uso("a branch %s não existe no origin" % PADRAO,
+            "confira project.default_branch em sdd/config.yaml, ou envie a %s ao remoto antes de criar a fila." % PADRAO)
+    if rc != 0:
+        print("🛑 roadmap-gravar: não consegui buscar a %s do origin: %s" % (PADRAO, primeira(err)))
+        fim(20, "confira a rede e o acesso ao remoto (git fetch origin) e rode de novo; nada foi enviado.")
+    base = git_ok("rev-parse", "--verify", REMOTA + "^{commit}").strip()
+    rc, texto, _ = git_bytes("show", base + ":" + FILA)
+    if rc != 0:
+        return base, None
+    try:
+        return base, texto.decode("utf-8")
+    except UnicodeDecodeError:
+        # regravar com "replace" estragaria em silêncio linhas que ninguém pediu para mudar (revisão do código, item 3)
+        recusa("a fila na origin/%s não está em UTF-8" % PADRAO,
+               "salve o sdd/ROADMAP.md em UTF-8 (com a pessoa, na branch padrão) e rode de novo; nada foi enviado.")
+
+
+MSG = "roadmap: criar a fila" if VERBO == "criar" else "roadmap: %s %s" % (VERBO, POS[0])
+
+
+def bloco_de(texto, fid):
+    """As linhas com conteúdo do bloco da frente (a vazia do fim não conta)."""
+    if texto is None:
+        return None
+    for b in Fila(texto).blocos:
+        if b[0] == fid:
+            return [l for l in b[1] if l.strip()]
+    return None
+
+
+primeiro = None   # (texto, novo) da 1ª tentativa
+for tentativa in (1, 2):
+    base, texto = buscar()
+    if primeiro is not None:
+        if texto is not None and texto == primeiro[1]:
+            # o 1º push entrou e só a resposta se perdeu (revisão D2, item 4b)
+            print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
+            fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
+        # editar, feature, encerrar e descartar: o bloco da frente mudou ⇒ para; uma frente incluída ou movida por outra
+        # sessão não importa a eles. mover: qualquer mudança de ordem ⇒ para, porque reaplicar a posição apagaria a
+        # ordem da outra sessão (revisão do código, item 1; rodada 3, N1). incluir: o leitor confere o --antes-de.
+        mudou = []
+        if VERBO not in ("criar", "incluir", "mover") and bloco_de(texto, POS[0]) != bloco_de(primeiro[0], POS[0]):
+            mudou = [POS[0]]
+        if VERBO == "mover" and texto is not None and Fila(texto).ids() != Fila(primeiro[0]).ids():
+            mudou = [POS[0]]
+        if mudou:
+            # outra sessão mexeu na mesma frente: reaplicar apagaria a mudança dela sem avisar (revisão D2, item 4a)
+            print("🛑 roadmap-gravar: a frente %s mudou na origin/%s enquanto esta gravação era enviada; nada foi enviado."
+                  % (mudou[0], PADRAO))
+            fim(20, "rode bash sdd/bin/roadmap.sh estado, veja a fila nova e peça a mudança de novo se ela ainda vale.")
+    novo = aplicar(texto)
+    if primeiro is None:
+        primeiro = (texto, novo)
+    validar(novo)
+    commit = montar_commit(base, novo, MSG)
+    if not PUSH:
+        for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
+                                      lineterm=""):
+            print(l)
+        print("")
+        print("não enviado: a fila nova está pronta sobre a origin/%s (%s)." % (PADRAO, base[:7]))
+        fim(0, "para gravar, rode o mesmo comando com --push (a skill sdd-roadmap pede o OK antes).")
+    rc, _, err = git("push", "-q", "origin", "%s:refs/heads/%s" % (commit, PADRAO), env=REDE)
+    if rc == 0:
+        if git("rev-parse", REMOTA)[1].strip() != commit:
+            git("update-ref", REMOTA, commit, base)
+        print("ENVIADO: %s na origin/%s (%s)" % (commit[:7], PADRAO, MSG))
+        fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
+    print("⚠️  push recusado (tentativa %d de 2): %s" % (tentativa, primeira(err)))
+print("🛑 roadmap-gravar: o push foi recusado duas vezes; nada foi enviado.")
+fim(20, "rode bash sdd/bin/roadmap.sh estado para ver a fila atual e tente de novo; nunca force o push da fila.")
+PY

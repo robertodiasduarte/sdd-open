@@ -1,0 +1,18 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT008 -v
+test_toda_frase_nova_e_condicional_ao_script_e_ao_11 (test_f33s2_roadmap_ligacao.AT008_SemFilaNadaMuda) ... FAIL
+test_starter_gerado_nao_cita_o_roadmap (test_f33s2_roadmap_ligacao.AT008_Starter) ... ok
+
+======================================================================
+FAIL: test_toda_frase_nova_e_condicional_ao_script_e_ao_11 (test_f33s2_roadmap_ligacao.AT008_SemFilaNadaMuda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 597, in test_toda_frase_nova_e_condicional_ao_script_e_ao_11
+    self.assertGreaterEqual(n, 4)
+AssertionError: 0 not greater than or equal to 4
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.873s
+
+FAILED (failures=1)
+AT-008 starter sem roadmap (PASS 2 · FAIL 0)
+[exit=1]

@@ -1,0 +1,11 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_F33S2_ROADMAP_LIGACAO.md
+# HEAD ba226a3, 2026-11-29 17:45
+# 3 falhas: 2 versões fixadas em testes (consertadas em 9aa1508) e test_checar.TestRemoto por tempo (12,10 s, teto 12 s; passou isolado 3 vezes)
+   │ Ran 79 tests in 51.096s
+   │ Ran 34 tests in 102.222s
+   │ FAIL: test_rede_pendurada_inteira_api_e_remoto (test_checar.TestRemoto)
+   │ FAIL: test_skill_md_tem_a_excecao_unica_e_a_etapa_limpar (test_f25_skills_duplicadas.AT010Textos)
+   │ FAIL: test_versao (test_matriz_new_session.ContratoDaNewSession)
+   │ Ran 3128 tests in 2165.315s
+   │ FAILED (failures=3, skipped=6)
+[exit=1]

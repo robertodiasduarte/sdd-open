@@ -1,0 +1,84 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT001 -v
+test_decisao_dupla_sai_2 (test_f33s2_roadmap_ligacao.AT001_Recusa) ... FAIL
+test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) ... 
+======================================================================
+FAIL: test_decisao_dupla_sai_2 (test_f33s2_roadmap_ligacao.AT001_Recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 161, in test_decisao_dupla_sai_2
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('incluir', 'F3', '--nome', 'Tres', '--features', 'F3_TRES', '--depois-de', 'F9'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 155, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 127 != 2 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('incluir', 'F1', '--nome', 'De novo', '--features', 'F1_B'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 155, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 127 != 2 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('feature', 'F9', 'F9_X'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 155, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 127 != 2 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('feature', 'F2', 'F1_UM'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 155, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 127 != 2 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('editar', 'F1', '--depois-de', 'F2'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 155, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 127 != 2 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_mudancas_invalidas_saem_2_sem_push (test_f33s2_roadmap_ligacao.AT001_Recusa) (caso=('editar', 'F1', '--branch', '-ruim'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 155, in test_mudancas_invalidas_saem_2_sem_push
+    self._recusa(*c)
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 138, in _recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 127 != 2 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.572s
+
+FAILED (failures=7)
+AT-001 mudanças inválidas (PASS 0 · FAIL 6)
+[exit=1]

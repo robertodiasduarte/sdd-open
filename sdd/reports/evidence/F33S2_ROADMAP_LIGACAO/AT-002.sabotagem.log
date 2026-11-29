@@ -1,0 +1,18 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT002
+# sabotagem: sdd/bin/roadmap-gravar.sh: «    if not PUSH:» → «    if False:» (cópia de HEAD 11c4064)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_nenhuma_pasta_muda_e_sem_push_nada_e_enviado (test_f33s2_roadmap_ligacao.AT002_SoAFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.iAwYBt/copia/tests/test_f33s2_roadmap_ligacao.py", line 177, in test_nenhuma_pasta_muda_e_sem_push_nada_e_enviado
+    self.assertIn("não enviado", out)
+AssertionError: 'não enviado' not found in 'ENVIADO: 4cef727 na origin/main (roadmap: incluir F3)\n→ nas outras pastas, git fetch origin para ver a fila nova.\nRESULTADO: OK\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.305s
+
+FAILED (failures=1)
+AT-002 com --push (PASS 5 · FAIL 0)
+[exit=1]

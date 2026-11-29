@@ -1,0 +1,27 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s2_roadmap_ligacao.py -k AT002 -v
+test_com_push_o_commit_tem_a_padrao_por_pai_e_so_a_fila (test_f33s2_roadmap_ligacao.AT002_SoAFila) ... FAIL
+test_nenhuma_pasta_muda_e_sem_push_nada_e_enviado (test_f33s2_roadmap_ligacao.AT002_SoAFila) ... FAIL
+
+======================================================================
+FAIL: test_com_push_o_commit_tem_a_padrao_por_pai_e_so_a_fila (test_f33s2_roadmap_ligacao.AT002_SoAFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 191, in test_com_push_o_commit_tem_a_padrao_por_pai_e_so_a_fila
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_nenhuma_pasta_muda_e_sem_push_nada_e_enviado (test_f33s2_roadmap_ligacao.AT002_SoAFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/tests/test_f33s2_roadmap_ligacao.py", line 178, in test_nenhuma_pasta_muda_e_sem_push_nada_e_enviado
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s2-roadmap/6a42c0bf-4b1c-45f3-bfe7-54ae82bcd751/scratchpad/antes-main5/sdd/bin/roadmap-gravar.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.686s
+
+FAILED (failures=2)
+[exit=1]

@@ -86,3 +86,13 @@ Estado do gate: `sdd/bin/verify-gate.sh sdd/features/DEFINE_CONTROLE_HONORARIOS.
 ====
 - 2026-03-04 · etapa 1 · cadastro de clientes e lançamentos mensais · commit 3f9a1c2
 >>>> depois
+
+## SKILL.md
+<<<< antes
+
+**Fila de frentes:** com `sdd/bin/roadmap.sh` no projeto, o fecho termina com a linha `PROXIMO:` de
+`bash sdd/bin/roadmap.sh proximo` (exit 0); 11 (sem a fila) ou outro exit ⇒ nada. Chamada pela `sdd-release`, pule: o
+relatório final dela já traz a linha.
+
+====
+>>>> depois
