@@ -170,7 +170,7 @@ class AT003_Proximo(Base):
         marcada = [l for l in est.splitlines() if l.startswith("▶")]
         self.assertEqual(len(marcada), 1, est)
         self.assertIn("F3 Tres", marcada[0])
-        print("AT-003 próxima e ▶ iguais (PASS 3 · FAIL 0)")
+        print("AT-003 próxima e seta iguais (PASS 3 · FAIL 0)")
 
     def test_parcial_usa_a_proxima_da_fila(self):
         self.ledger("F1_UM", "s1", "v1.0.0", "parcial")

@@ -1,0 +1,16 @@
+feature_id: F33_ROADMAP
+slice_id: s1
+versao: 2.31.1
+data: 2026-11-29
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "A S1 da v2.31.0 publicada de fato: a tag v2.31.0 ficou sem Release (fatia 14 do CI no Windows: um print de teste com ▶, que o console cp1252 não escreve). Conserto de 1 linha no teste; a suíte do roadmap passa com a saída em cp1252 (42 testes); o roadmap.sh não mudou"
+descricao: "Mesmo conteúdo da s1 v2.31.0 (roadmap.sh estado, proximo, lint; molde, docs, contrato), com o print do teste AT-003 sem o caractere ▶"
+deploy: release automática pelo workflow release.yml (tag v2.31.1 posta à mão no commit; o conserto só toca tests/, fora dos filtros do push)
+trilha: completa
+review_externo: "dispensado — diff de 1 linha, no print de um teste (o ▶ que o console cp1252 do Windows não escreve); o código do roadmap.sh foi revisado nas rodadas 1 a 3 (EXTERNAL_REVIEW_20261129-115442 confere com a v2.31.0); a rodada 4 saiu rasa (decisão do Roberto, 2026-11-29)"
+avisos:
+  - "a tag v2.31.0 ficou sem Release (CI vermelho no Windows), como as v2.27.0 a v2.27.2 da F30"
+  - "revisão da rodada 4 sem achados num diff de 1 linha (o script avisa que isso não conta como revisão; o diff é o print de um teste)"
+  - "os avisos da s1 v2.31.0 continuam valendo (revisão externa rasa, avaliador N.A., métricas não medidas, slots pulados)"

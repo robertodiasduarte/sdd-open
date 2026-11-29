@@ -32,3 +32,8 @@ Rodada 3 (código final): revisor sem achados; o auditor trouxe 1 novo, medido e
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=3 | medido: commit às 23:30 -0300, `git log --format=%cd --date=format:%d/%m` dá `06/11` com TZ=UTC, Asia/Tokyo e America/Sao_Paulo (o `format:` usa o fuso do commit; só o `format-local:` usa o da máquina) | nao | EXTERNAL_REVIEW_20261129-115442 |
 
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))
+
+Rodada 4 (o conserto do print do teste, depois do CI vermelho da v2.31.0): mesmo par, US$ 0,39.
+
+sem achados: rodada=4 EXTERNAL_REVIEW_20261129-142732
+revisor2: dispensado rodada=4 — sem superfície de risco
