@@ -1,0 +1,49 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT004Orfao test_f32_kb_wiki.AT004OrfaoNormativo
+test_alcancado_por_outro_arquivo_passa (test_f32_kb_wiki.AT004Orfao) ... ok
+test_conceito_sem_link_reprova_nomeando_o_arquivo (test_f32_kb_wiki.AT004Orfao) ... FAIL
+test_fontes_e_raiz_ficam_fora (test_f32_kb_wiki.AT004Orfao) ... ok
+test_link_de_referencia_alcanca (test_f32_kb_wiki.AT004Orfao) ... ok
+test_link_quebrado_em_duas_linhas_alcanca (test_f32_kb_wiki.AT004Orfao) ... ok
+test_mencao_so_em_codigo_nao_alcanca (test_f32_kb_wiki.AT004Orfao) ... FAIL
+test_referencia_em_subpasta_sem_link_reprova (test_f32_kb_wiki.AT004Orfao) ... FAIL
+test_regras_sem_link_a_partir_do_index_passam (test_f32_kb_wiki.AT004OrfaoNormativo) ... ok
+
+======================================================================
+FAIL: test_conceito_sem_link_reprova_nomeando_o_arquivo (test_f32_kb_wiki.AT004Orfao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 161, in test_conceito_sem_link_reprova_nomeando_o_arquivo
+    self.reprova("orphan", "concepts/solto.md", "index.md")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 96, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (2 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_mencao_so_em_codigo_nao_alcanca (test_f32_kb_wiki.AT004Orfao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 185, in test_mencao_so_em_codigo_nao_alcanca
+    self.reprova("orphan", "concepts/solto.md")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 96, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (2 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_referencia_em_subpasta_sem_link_reprova (test_f32_kb_wiki.AT004Orfao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 165, in test_referencia_em_subpasta_sem_link_reprova
+    self.reprova("orphan", "reference/tabelas/tabela.md")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 96, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.294s
+
+FAILED (failures=3)
+AT-004 (PASS 5 · FAIL 3)
+[exit=1]

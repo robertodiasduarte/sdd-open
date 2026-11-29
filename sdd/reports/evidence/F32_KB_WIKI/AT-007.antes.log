@@ -1,0 +1,48 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT007Prazo test_f32_kb_wiki.AT007PrazoNormativo
+test_geral_acima_de_180_dias_avisa (test_f32_kb_wiki.AT007Prazo) ... FAIL
+test_geral_em_180_dias_nao_avisa (test_f32_kb_wiki.AT007Prazo) ... ok
+test_hoje_invalido_e_uso_errado (test_f32_kb_wiki.AT007Prazo) ... FAIL
+test_lint_tambem_zera_o_prazo (test_f32_kb_wiki.AT007Prazo) ... ok
+test_sem_revisar_conta_da_primeira_entrada (test_f32_kb_wiki.AT007Prazo) ... FAIL
+test_normativo_acima_de_90_dias_avisa_e_strict_nao_reprova (test_f32_kb_wiki.AT007PrazoNormativo) ... FAIL
+test_normativo_em_90_dias_nao_avisa (test_f32_kb_wiki.AT007PrazoNormativo) ... ok
+
+======================================================================
+FAIL: test_geral_acima_de_180_dias_avisa (test_f32_kb_wiki.AT007Prazo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 294, in test_geral_acima_de_180_dias_avisa
+    self.assertRegex(out, r"WARN: log\.md: last revisar/lint .*181 days")
+AssertionError: Regex didn't match: 'WARN: log\\.md: last revisar/lint .*181 days' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s))\n'
+
+======================================================================
+FAIL: test_hoje_invalido_e_uso_errado (test_f32_kb_wiki.AT007Prazo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 314, in test_hoje_invalido_e_uso_errado
+    self.assertEqual(rc, 64, out)
+AssertionError: 0 != 64 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_sem_revisar_conta_da_primeira_entrada (test_f32_kb_wiki.AT007Prazo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 305, in test_sem_revisar_conta_da_primeira_entrada
+    self.assertIn("last revisar/lint", out)
+AssertionError: 'last revisar/lint' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s))\n'
+
+======================================================================
+FAIL: test_normativo_acima_de_90_dias_avisa_e_strict_nao_reprova (test_f32_kb_wiki.AT007PrazoNormativo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 325, in test_normativo_acima_de_90_dias_avisa_e_strict_nao_reprova
+    self.assertRegex(out, r"WARN: log\.md: last revisar/lint .*91 days")
+AssertionError: Regex didn't match: 'WARN: log\\.md: last revisar/lint .*91 days' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))\n'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.272s
+
+FAILED (failures=4)
+AT-007 (PASS 3 · FAIL 4)
+[exit=1]

@@ -1,0 +1,15 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT007Prazo test_f32_kb_wiki.AT007PrazoNormativo
+test_geral_acima_de_180_dias_avisa (test_f32_kb_wiki.AT007Prazo) ... ok
+test_geral_em_180_dias_nao_avisa (test_f32_kb_wiki.AT007Prazo) ... ok
+test_hoje_invalido_e_uso_errado (test_f32_kb_wiki.AT007Prazo) ... ok
+test_lint_tambem_zera_o_prazo (test_f32_kb_wiki.AT007Prazo) ... ok
+test_sem_revisar_conta_da_primeira_entrada (test_f32_kb_wiki.AT007Prazo) ... ok
+test_normativo_acima_de_90_dias_avisa_e_strict_nao_reprova (test_f32_kb_wiki.AT007PrazoNormativo) ... ok
+test_normativo_em_90_dias_nao_avisa (test_f32_kb_wiki.AT007PrazoNormativo) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.294s
+
+OK
+AT-007 (PASS 7 · FAIL 0)
+[exit=0]

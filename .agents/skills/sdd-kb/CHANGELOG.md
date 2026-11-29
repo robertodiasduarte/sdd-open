@@ -1,5 +1,23 @@
 # Changelog — sdd-kb
 
+## 2.3.0 — nov/2026
+
+Ciclo de manutenção da base (F32), inspirado no "LLM Wiki" de Andrej Karpathy, sem o modelo de autoria dele: a IA
+propõe e redige, o profissional aprova antes de gravar.
+
+- **Check novo que pode reprovar uma base que passava:** arquivo de `concepts/`, `patterns/` ou `reference/` que nenhum
+  link alcança a partir do `index.md` (órfão) e link relativo para arquivo que não existe agora saem com `FAIL`.
+  Conserto: um link no `index.md` (ou num arquivo que ele alcança), corrigir o caminho, ou tirar o arquivo da base.
+  `rules/` e `fontes/` ficam fora do órfão; o modo Adotar lista cada um.
+- `log.md` só de acréscimo (`assets/LOG_TEMPLATE.md`): o validador confere o formato e que as datas não descem; log
+  ausente é só aviso.
+- Seção "Alterado desde a última revisão" nos dois moldes de índice: itens são aviso; `--strict` reprova a base normativa.
+- Revisão vencida (90 dias no normativo, 180 no geral, sem `revisar` nem `lint` no log) é aviso. `SDD_KB_HOJE`
+  fixa a data de hoje para testes.
+- Modos Ingerir, Arquivar, Revisar e Adotar em `references/manutencao.md`; `fontes/` opcional no perfil geral, sem dado
+  de cliente; cenários em `evals/cases.json`.
+- `gate.sh`: 7 aceitas e 17 rejeitadas (eram 4 e 12).
+
 ## 2.2.2 — nov/2026
 
 - `scripts/gate.sh` volta a ter o bit de execução (o starter o tinha até a v1.5.16; a cópia gerada pega o modo

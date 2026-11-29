@@ -1,0 +1,15 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT001LogFormato
+test_data_que_nao_e_do_calendario_reprova (test_f32_kb_wiki.AT001LogFormato) ... ok
+test_entrada_dentro_de_cerca_nao_conta (test_f32_kb_wiki.AT001LogFormato) ... ok
+test_entradas_todas_fora_do_formato_nao_dizem_que_o_log_esta_vazio (test_f32_kb_wiki.AT001LogFormato) ... ok
+test_log_sem_nenhuma_entrada_reprova (test_f32_kb_wiki.AT001LogFormato) ... ok
+test_operacao_fora_das_seis_reprova_nomeando_a_linha (test_f32_kb_wiki.AT001LogFormato) ... ok
+test_seis_operacoes_validas_com_crlf_passam (test_f32_kb_wiki.AT001LogFormato) ... ok
+test_sem_titulo_reprova (test_f32_kb_wiki.AT001LogFormato) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.329s
+
+OK
+AT-001 (PASS 7 · FAIL 0)
+[exit=0]

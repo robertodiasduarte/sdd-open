@@ -28,6 +28,7 @@ Para "o que vale numa data", vá direto ao [RULE_MAP.md](RULE_MAP.md): cada linh
 - [fontes/CATALOGO.md](fontes/CATALOGO.md) — NT 2025.002 v1.51, LC 214/2025, reportagens e o registro da captura (arquivo local com SHA-256 conferido pelo validador)
 - [tabelas/2026-01-01/aliquotas-referencia.json](tabelas/2026-01-01/aliquotas-referencia.json) — alíquotas do ano-teste
 - [casos/ub12-crt3-2026-09.json](casos/ub12-crt3-2026-09.json) — NF-e de CRT 3 sem `IBSCBS` em setembro/2026
+- `log.md` — o histórico da base, só de acréscimo (o que mudou, quando e por qual fonte)
 
 ## Consulta rápida
 
@@ -37,6 +38,10 @@ Para "o que vale numa data", vá direto ao [RULE_MAP.md](RULE_MAP.md): cada linh
 
 - **ALIQ-REF-2026** — reportagens especializadas (REPORT-2026) citavam "cerca de 0,1% de cada" para CBS e IBS em 2026; a NT 2025.002 v1.51 (p. 45, 47 e 49) fixa CBS 0,90%, IBS da UF 0,10% e IBS do município 0,00%. Esta base adota a NT, de degrau superior. O artigo da LC 214/2025 que fixa esses percentuais ainda não foi localizado aqui — por isso a regra cita a NT, não a lei.
 - **UB12-10-EXC1** — no texto da Exceção 1 da UB12-10 (NT 2025.002 v1.51, p. 42), o ano "2026" aparece riscado e "2027" escrito no lugar. Esta base usa 2027 como premissa até a publicação de versão sem rasura.
+
+## Alterado desde a última revisão
+
+Nenhum arquivo alterado desde a última revisão.
 
 ## O que este domínio NÃO cobre
 

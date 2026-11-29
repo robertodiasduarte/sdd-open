@@ -1,0 +1,22 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT005LinkQuebrado test_f32_kb_wiki.AT005LinkQuebradoNormativo
+test_ancora_e_titulo_saem_do_alvo (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_cerca_dentro_de_citacao_esconde_o_link_de_exemplo (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_cerquilha_codificada_no_nome_do_arquivo_passa (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_colchetes_no_texto_do_link_alcancam (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_definicao_de_referencia_quebrada_reprova (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_dois_niveis_de_parenteses_no_nome_do_arquivo_passam (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_espaco_codificado_e_forma_com_angulos_passam (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_link_antigo_no_log_nao_reprova (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_link_para_arquivo_que_nao_existe_reprova (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_link_quebrado_dentro_de_fontes_nao_conta (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_link_quebrado_em_citacao_fora_de_cerca_reprova (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_o_que_nao_e_link_relativo_passa (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_parenteses_no_nome_do_arquivo_passam (test_f32_kb_wiki.AT005LinkQuebrado) ... ok
+test_link_quebrado_numa_regra_reprova (test_f32_kb_wiki.AT005LinkQuebradoNormativo) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.602s
+
+OK
+AT-005 (PASS 14 · FAIL 0)
+[exit=0]

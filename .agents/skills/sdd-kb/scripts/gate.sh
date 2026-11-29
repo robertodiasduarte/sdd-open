@@ -138,6 +138,20 @@ mkdir -p "$T/strict-teste-ok/tests" && echo "# teste do caso" > "$T/strict-teste
 regera strict-teste-ok
 aceita strict-teste-ok "rule(s)" "$(dom strict-teste-ok)" --strict
 
+projeto sem-log example-kb geral   # base de antes da 2.3.0: sem log.md, só o aviso
+rm -f "$T/sem-log/sdd/kb/dom/log.md"
+aceita sem-log "log.md missing" "$(dom sem-log)"
+
+projeto adotada example-kb geral   # modo Adotar: uma entrada adotar, sem histórico inventado
+printf '# Log\n\n## [2026-11-28] adotar | dom\n\n- observado: 4 arquivos\n' > "$T/adotada/sdd/kb/dom/log.md"
+aceita adotada "" "$(dom adotada)"
+
+projeto fontes-geral example-kb geral   # fontes/ no perfil geral: opcional, sem catálogo, fora do órfão e do link
+mkdir -p "$T/fontes-geral/sdd/kb/dom/fontes"
+anexa fontes-geral fontes/manual-erp.md '# Manual do ERP\n\nVeja [o anexo](anexo-que-nao-veio.pdf).\n'
+anexa fontes-geral fontes/planilha-modelo.csv 'conta;valor\n'
+aceita fontes-geral "" "$(dom fontes-geral)"
+
 # ── rejeitadas: perfil geral ──────────────────────────────────────────────────
 projeto limite-conceito example-kb geral
 estica limite-conceito concepts/regime-de-competencia.md 151
@@ -193,6 +207,28 @@ troca teste-inexistente-strict rules/UB12-10-CRT3.md "implementacao: null" "impl
 troca teste-inexistente-strict rules/UB12-10-CRT3.md "teste: null" "teste: tests/test_engine.py::test_vbc"
 regera teste-inexistente-strict
 rejeita teste-inexistente-strict "not found from the project root" "$(dom teste-inexistente-strict)" --strict
+
+# ── rejeitadas: manutenção (os dois perfis) ───────────────────────────────────
+projeto orfao example-kb geral
+anexa orfao concepts/solto.md '# Solto\n\nNenhum link chega aqui.\n'
+rejeita orfao "orphan" "$(dom orfao)"
+
+projeto link-quebrado example-kb geral
+anexa link-quebrado quick-reference.md '\nVeja [o conceito](concepts/nao-existe.md).\n'
+rejeita link-quebrado "broken link" "$(dom link-quebrado)"
+
+projeto log-formato example-kb geral
+anexa log-formato log.md '\n## [2026-11-28] apagar | operação que não existe\n'
+rejeita log-formato "expected" "$(dom log-formato)"
+
+projeto log-data-desce example-kb geral
+anexa log-data-desce log.md '\n## [2026-01-01] ingerir | data anterior à última\n'
+rejeita log-data-desce "goes back" "$(dom log-data-desce)"
+
+projeto alterado-strict example-kb-normativo normativo
+revisa alterado-strict
+troca alterado-strict index.md "Nenhum arquivo alterado desde a última revisão." "- rules/UB12-10-EXC1.md — 2026-11-28 (ingerir)"
+rejeita alterado-strict "refuses a normative KB with unreviewed changes" "$(dom alterado-strict)" --strict
 
 echo "RESULTADO: VERDE — $ACEITAS aceitas, $REJEITADAS rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia"
 exit 0

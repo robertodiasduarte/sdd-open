@@ -1,0 +1,42 @@
+$ cd tests && /usr/bin/python3 -B -m unittest test_f32_kb_wiki.AT004Orfao
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if _id(p) not in vistos:» → «if False:» (cópia de HEAD b640d90)
+# sem a sabotagem: exit 0
+.F...FF
+======================================================================
+FAIL: test_conceito_sem_link_reprova_nomeando_o_arquivo (test_f32_kb_wiki.AT004Orfao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WyN5LU/copia/tests/test_f32_kb_wiki.py", line 177, in test_conceito_sem_link_reprova_nomeando_o_arquivo
+    self.reprova("orphan", "concepts/solto.md", "index.md")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WyN5LU/copia/tests/test_f32_kb_wiki.py", line 100, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (2 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_mencao_so_em_codigo_nao_alcanca (test_f32_kb_wiki.AT004Orfao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WyN5LU/copia/tests/test_f32_kb_wiki.py", line 201, in test_mencao_so_em_codigo_nao_alcanca
+    self.reprova("orphan", "concepts/solto.md")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WyN5LU/copia/tests/test_f32_kb_wiki.py", line 100, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (2 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_referencia_em_subpasta_sem_link_reprova (test_f32_kb_wiki.AT004Orfao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WyN5LU/copia/tests/test_f32_kb_wiki.py", line 181, in test_referencia_em_subpasta_sem_link_reprova
+    self.reprova("orphan", "reference/tabelas/tabela.md")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WyN5LU/copia/tests/test_f32_kb_wiki.py", line 100, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.300s
+
+FAILED (failures=3)
+[exit=1]

@@ -1,0 +1,31 @@
+$ cd tests && /usr/bin/python3 -B -m unittest test_f32_kb_wiki.AT002DataDesce
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if anterior and data < anterior[0]:» → «if False:» (cópia de HEAD b640d90)
+# sem a sabotagem: exit 0
+FF.
+======================================================================
+FAIL: test_data_menor_que_a_anterior_reprova_com_as_duas_linhas (test_f32_kb_wiki.AT002DataDesce)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.3oNET7/copia/tests/test_f32_kb_wiki.py", line 144, in test_data_menor_que_a_anterior_reprova_com_as_duas_linhas
+    out = self.reprova("goes back")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.3oNET7/copia/tests/test_f32_kb_wiki.py", line 100, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_data_que_desce_depois_de_outra_que_desceu_tambem_e_nomeada (test_f32_kb_wiki.AT002DataDesce)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.3oNET7/copia/tests/test_f32_kb_wiki.py", line 151, in test_data_que_desce_depois_de_outra_que_desceu_tambem_e_nomeada
+    out = self.reprova("goes back")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.3oNET7/copia/tests/test_f32_kb_wiki.py", line 100, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.119s
+
+FAILED (failures=2)
+[exit=1]

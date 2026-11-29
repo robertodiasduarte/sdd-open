@@ -26,6 +26,11 @@ Depois vá para `patterns/conferir-antes-de-fechar.md`, que é a sequência de c
 ## Consulta rápida
 
 - [quick-reference.md](quick-reference.md) — prazos, ordem das etapas e os erros que mais aparecem
+- `log.md` — o histórico da base, só de acréscimo (o que mudou, quando e por qual fonte)
+
+## Alterado desde a última revisão
+
+Nenhum arquivo alterado desde a última revisão.
 
 ## O que este domínio NÃO cobre
 

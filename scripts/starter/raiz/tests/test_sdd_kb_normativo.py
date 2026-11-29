@@ -7,6 +7,7 @@ never drift away from what the skill actually ships.
 
 Run: python3 -B -m unittest discover -s tests -p 'test_sdd_kb_*.py'
 """
+import os
 import re
 import shutil
 import subprocess
@@ -21,6 +22,9 @@ VALIDATOR = SKILL / "scripts" / "validate_kb.py"
 RULEMAP = SKILL / "scripts" / "kb_normativo.py"
 EXAMPLE = SKILL / "assets" / "example-kb-normativo"
 NAME = "kb_norm"
+# sdd-kb 2.3.0: a revisão vencida é WARN; os testes que exigem saída sem WARN fixam hoje na última entrada do
+# log do exemplo geral
+HOJE_EXEMPLO = dict(os.environ, SDD_KB_HOJE="2026-03-11")
 
 
 def registry(perfil):
@@ -78,6 +82,11 @@ class NormativeKB(unittest.TestCase):
     def test_optional_dirs_absent_still_passes(self):
         shutil.rmtree(self.kb / "tabelas")
         shutil.rmtree(self.kb / "casos")
+        # sdd-kb 2.3.0: link para arquivo que não existe reprova; a base sem as pastas também não as linka
+        for rel in ("index.md", "rules/ALIQ-REF-2026.md"):
+            p = self.kb / rel
+            p.write_text("\n".join(l for l in p.read_text(encoding="utf-8").splitlines()
+                                   if "tabelas/" not in l and "casos/" not in l) + "\n", encoding="utf-8")
         rc, out = self.run_validator()
         self.assertEqual(rc, 0, out)
         self.assertIn("0 table(s), 0 case(s)", out)
@@ -400,6 +409,8 @@ class GeralNonUtf8(unittest.TestCase):
             shutil.copytree(SKILL / "assets" / "example-kb", kb)
             (kb / "reference").mkdir()
             (kb / "reference" / "tabela-antiga.md").write_bytes("al\xedquota antiga\n".encode("latin-1"))
+            with open(str(kb / "index.md"), "a", encoding="utf-8") as idx:   # 2.3.0: arquivo sem link é órfão
+                idx.write("\n- [reference/tabela-antiga.md](reference/tabela-antiga.md)\n")
             (tmp / "_index.yaml").write_text(registry(None), encoding="utf-8")
             r = subprocess.run([sys.executable, str(VALIDATOR), str(kb), str(tmp / "_index.yaml")],
                                capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -426,7 +437,7 @@ class GeralNormativeMarkers(unittest.TestCase):
         concept = self.kb / "concepts" / "regime-de-competencia.md"
         concept.write_text(concept.read_text(encoding="utf-8") + "\n" + line + "\n", encoding="utf-8")
         r = subprocess.run([sys.executable, str(VALIDATOR), str(self.kb), str(self.tmp / "_index.yaml")],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", env=HOJE_EXEMPLO)
         return r.returncode, r.stdout + r.stderr
 
     def test_lc_ec_aliquota_without_digit_right_after_warns(self):
@@ -474,7 +485,7 @@ class RuleMapCheckArgOrder(unittest.TestCase):
 class GeralUntouched(unittest.TestCase):
     def test_v1_example_still_passes_without_warning(self):
         r = subprocess.run([sys.executable, str(VALIDATOR), str(SKILL / "assets" / "example-kb")],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", env=HOJE_EXEMPLO)
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertNotIn("WARN", r.stdout)
         self.assertTrue(re.match(r"PASS: KB lint passed \(1 concept\(s\), 1 pattern\(s\)\)\n$", r.stdout), r.stdout)

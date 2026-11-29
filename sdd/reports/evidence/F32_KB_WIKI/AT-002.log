@@ -1,0 +1,11 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT002DataDesce
+test_data_menor_que_a_anterior_reprova_com_as_duas_linhas (test_f32_kb_wiki.AT002DataDesce) ... ok
+test_data_que_desce_depois_de_outra_que_desceu_tambem_e_nomeada (test_f32_kb_wiki.AT002DataDesce) ... ok
+test_datas_iguais_passam (test_f32_kb_wiki.AT002DataDesce) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.137s
+
+OK
+AT-002 (PASS 3 · FAIL 0)
+[exit=0]

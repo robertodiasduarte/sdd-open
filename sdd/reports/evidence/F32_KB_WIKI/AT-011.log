@@ -1,0 +1,14 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT011RegrasDeTexto
+test_adotar_revisar_e_lint_nao_enchem_a_lista_de_alterados (test_f32_kb_wiki.AT011RegrasDeTexto) ... ok
+test_ingerir_prepara_o_catalogo_sem_gravar_antes_do_plano (test_f32_kb_wiki.AT011RegrasDeTexto) ... ok
+test_os_quatro_modos_no_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto) ... ok
+test_quatro_regras_no_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto) ... ok
+test_skill_aponta_o_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto) ... ok
+test_um_caso_negativo_por_item_de_seguranca (test_f32_kb_wiki.AT011RegrasDeTexto) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+AT-011 (PASS 6 · FAIL 0)
+[exit=0]

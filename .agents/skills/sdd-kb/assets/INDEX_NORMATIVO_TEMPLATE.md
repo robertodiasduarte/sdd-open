@@ -27,10 +27,15 @@
 - [RULE_MAP.md](RULE_MAP.md) — cada regra com vigência, fonte, status, implementação e teste (gerado; não editar à mão)
 - [fontes/CATALOGO.md](fontes/CATALOGO.md) — cada documento citado, com degrau normativo, versão, data de captura e SHA-256
 - `tabelas/` — valores por vigência (uma pasta por data de início) · `casos/` — entrada e resultado esperado por regra
+- `log.md` — o histórico da base, só de acréscimo (o que mudou, quando e por qual fonte)
 
 ## Conflitos entre fontes
 
 {Uma linha por conflito: as duas fontes, o que cada uma diz, qual regra é afetada (pelo id) e o que esta base adota até a próxima revisão. Sem conflito: "Nenhum conflito registrado até a data-base."}
+
+## Alterado desde a última revisão
+
+Nenhum arquivo alterado desde a última revisão. {Quando um modo grava (Ingerir, Arquivar), uma linha por arquivo: `- caminho — AAAA-MM-DD (operação)`; o profissional revisa, a lista esvazia e o log recebe `revisar`.}
 
 ## O que este domínio NÃO cobre
 

@@ -1,0 +1,40 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_F32_KB_WIKI.md
+▶ Verify Gate [test]: test -f tests/test_f32_kb_wiki.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && bash .agents/skills/sdd-kb/scripts/gate.sh && T=$(mktemp -d) && git archive HEAD | tar -x -C $T && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $T && cd $T && test -f tests/test_f32_kb_wiki.py && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f32_*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'
+   │ PASS: check-versions — 24 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+   │ RESULTADO: VERDE — 7 aceitas, 17 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+   │ publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.m9wTmFa7c7 — mode: ci
+   │ ──────────────────────────────────────────────────────────────────
+   │ G1 secrets (gitleaks)
+   │   ✅ no secrets detected
+   │ G2 forbidden patterns
+   │   ✅ no forbidden pattern matched
+   │ G3 allowlist (MANIFEST.txt)
+   │   ✅ tree and manifest match in both directions
+   │ G4 verify-gate exit contract
+   │   ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+   │   ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+   │   ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+   │ G5 documentation
+   │   ✅ docs present, cross-linked, attribution in place
+   │ ──────────────────────────────────────────────────────────────────
+   │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+   │ ......................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 54 tests in 2.124s
+   │ 
+   │ OK
+   │ ......................................s.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s..........................................................................⏱ 10.0 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-mkrh5nc4/copia/sdd/bin/sdd-drive.sh --self-test (test_drive.SelfTest.test_fica_vermelho_num_script_quebrado_e_diz_o_caso)
+   │ .⏱ 10.0 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.m9wTmFa7c7/sdd/bin/sdd-drive.sh --self-test (test_drive.SelfTest.test_nao_depende_da_configuracao_global_do_git)
+   │ .........................................................................................................................................................................................................................................................................⏱ 12.5 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.m9wTmFa7c7/bin/sdd-open.sh init --yes --vendors claude,codex (test_f16w2_processos.Contagem.test_init_lanca_no_maximo_3_programas_por_arquivo_gerado)
+   │ ...................................................................................................................................................................s...................................................................................................................................................................................................................................................................................s.....................................................................................................................................⏱ 10.2 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.m9wTmFa7c7/.agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh --testar (test_f28_revisores.Testar.test_R19_teto_de_10_s_pela_chamada_inteira)
+   │ .....................................................s.....s.................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 3049 tests in 2343.635s
+   │ 
+   │ OK (skipped=7)
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

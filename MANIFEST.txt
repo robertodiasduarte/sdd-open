@@ -109,6 +109,7 @@
 .agents/skills/sdd-kb/assets/INDEX_NORMATIVO_TEMPLATE.md
 .agents/skills/sdd-kb/assets/INDEX_TEMPLATE.md
 .agents/skills/sdd-kb/assets/KB_INDEX_TEMPLATE.yaml
+.agents/skills/sdd-kb/assets/LOG_TEMPLATE.md
 .agents/skills/sdd-kb/assets/PATTERN_TEMPLATE.md
 .agents/skills/sdd-kb/assets/QUICK_REFERENCE_TEMPLATE.md
 .agents/skills/sdd-kb/assets/RULE_TEMPLATE.md
@@ -120,6 +121,7 @@
 .agents/skills/sdd-kb/assets/example-kb-normativo/fontes/CATALOGO.md
 .agents/skills/sdd-kb/assets/example-kb-normativo/fontes/registro-captura-2026-09-27.txt
 .agents/skills/sdd-kb/assets/example-kb-normativo/index.md
+.agents/skills/sdd-kb/assets/example-kb-normativo/log.md
 .agents/skills/sdd-kb/assets/example-kb-normativo/patterns/conferir-vigencia-antes-de-usar.md
 .agents/skills/sdd-kb/assets/example-kb-normativo/quick-reference.md
 .agents/skills/sdd-kb/assets/example-kb-normativo/rules/ALIQ-REF-2026.md
@@ -128,10 +130,13 @@
 .agents/skills/sdd-kb/assets/example-kb-normativo/tabelas/2026-01-01/aliquotas-referencia.json
 .agents/skills/sdd-kb/assets/example-kb/concepts/regime-de-competencia.md
 .agents/skills/sdd-kb/assets/example-kb/index.md
+.agents/skills/sdd-kb/assets/example-kb/log.md
 .agents/skills/sdd-kb/assets/example-kb/patterns/conferir-antes-de-fechar.md
 .agents/skills/sdd-kb/assets/example-kb/quick-reference.md
+.agents/skills/sdd-kb/evals/cases.json
 .agents/skills/sdd-kb/references/como-falar.md
 .agents/skills/sdd-kb/references/kb-protocol.md
+.agents/skills/sdd-kb/references/manutencao.md
 .agents/skills/sdd-kb/references/normativo.md
 .agents/skills/sdd-kb/references/sourcing.md
 .agents/skills/sdd-kb/scripts/gate.sh
@@ -742,6 +747,7 @@ tests/test_f30_textos.py
 tests/test_f30_textos_s2.py
 tests/test_f30_vermelho_antes.py
 tests/test_f31_vermelho_avaliado.py
+tests/test_f32_kb_wiki.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

@@ -1,0 +1,58 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT001LogFormato
+test_data_que_nao_e_do_calendario_reprova (test_f32_kb_wiki.AT001LogFormato) ... FAIL
+test_entrada_dentro_de_cerca_nao_conta (test_f32_kb_wiki.AT001LogFormato) ... ok
+test_log_sem_nenhuma_entrada_reprova (test_f32_kb_wiki.AT001LogFormato) ... FAIL
+test_operacao_fora_das_seis_reprova_nomeando_a_linha (test_f32_kb_wiki.AT001LogFormato) ... FAIL
+test_seis_operacoes_validas_com_crlf_passam (test_f32_kb_wiki.AT001LogFormato) ... ok
+test_sem_titulo_reprova (test_f32_kb_wiki.AT001LogFormato) ... FAIL
+
+======================================================================
+FAIL: test_data_que_nao_e_do_calendario_reprova (test_f32_kb_wiki.AT001LogFormato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 109, in test_data_que_nao_e_do_calendario_reprova
+    self.reprova("FAIL: log.md:3:")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 96, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_log_sem_nenhuma_entrada_reprova (test_f32_kb_wiki.AT001LogFormato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 128, in test_log_sem_nenhuma_entrada_reprova
+    self.reprova("log.md has no entry")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 96, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_operacao_fora_das_seis_reprova_nomeando_a_linha (test_f32_kb_wiki.AT001LogFormato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 105, in test_operacao_fora_das_seis_reprova_nomeando_a_linha
+    self.reprova("FAIL: log.md:5:", "expected")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 96, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_sem_titulo_reprova (test_f32_kb_wiki.AT001LogFormato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 113, in test_sem_titulo_reprova
+    self.reprova("FAIL: log.md:3:")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 96, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.261s
+
+FAILED (failures=4)
+AT-001 (PASS 2 · FAIL 4)
+[exit=1]

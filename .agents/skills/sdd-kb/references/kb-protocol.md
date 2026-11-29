@@ -37,6 +37,8 @@ Quando o domínio cresce, três tipos de apoio aparecem — nenhum é necessári
 | `reference` | `reference/*.md` | Consulta exaustiva (lista completa, transcrição de norma, tabela longa). Sem limite de linhas: ninguém lê inteiro, consulta-se |
 | `spec` | `specs/*.yaml` | O mesmo conhecimento em formato que um programa lê (catálogo, critérios, enum), com `source` e data de validação no topo |
 | registro | bloco em `sdd/kb/_index.yaml` | Nome, descrição, caminho, perfil e data do domínio. Obrigatório — é o que torna o domínio encontrável |
+| `log` | `log.md` | Histórico só de acréscimo: `## [AAAA-MM-DD] <operação> \| <título>`, uma entrada por operação que grava. Sem limite de linhas: lê-se o fim (`grep '^## \[' log.md \| tail -5`) |
+| fontes de referência | `fontes/` (perfil geral, opcional) | Material de referência guardado como veio (manual, POP, política), sem SHA obrigatório; fica fora do check de órfão e de link. Dado de cliente não entra |
 
 No **perfil normativo** (`perfil: normativo` no registro), mais quatro, todos ligados a datas e fontes — detalhes em [normativo.md](normativo.md):
 
@@ -102,6 +104,19 @@ Detalhes em [sourcing.md](sourcing.md).
 
 ---
 
+## 6b. Manutenção: a base continua navegável
+
+Depois da primeira escrita, a base muda por quatro modos (Ingerir, Arquivar, Revisar, Adotar), descritos em
+[manutencao.md](manutencao.md). O validador confere o que dá para medir:
+
+- **órfão:** todo arquivo de `concepts/`, `patterns/` e `reference/` tem de ser alcançado por links a partir do
+  `index.md` (direto ou por outro arquivo alcançado). `rules/` fica fora: chega-se a uma regra pelo id, no `RULE_MAP.md`;
+- **link quebrado:** link relativo para arquivo que não existe reprova (texto em código e `fontes/` não contam);
+- **log:** entradas no formato, datas que nunca descem; log ausente é só aviso;
+- **alterado sem revisão:** a seção "Alterado desde a última revisão" do `index.md` com itens é aviso, e o `--strict`
+  reprova a base normativa;
+- **revisão vencida:** mais de 90 dias (normativo) ou 180 (geral) sem `revisar` nem `lint` no log é aviso.
+
 ## 7. Anti-padrões
 
 | ❌ Não faça | Por quê |
@@ -110,6 +125,8 @@ Detalhes em [sourcing.md](sourcing.md).
 | Colocar passo a passo dentro de `concept` | O leitor procura execução em `patterns/` e não encontra |
 | Estourar o limite "porque o assunto é grande" | O assunto grande são dois assuntos |
 | Criar o domínio e não registrar | Base invisível |
+| Arquivo que nenhum link alcança a partir do `index.md` | A IA entra pelo índice e nunca o lê; o validador reprova |
+| Reescrever ou apagar entrada do `log.md` | O histórico deixa de ser confiável; correção é entrada nova |
 | Copiar documentação inteira para dentro do KB | O KB é o que você aprendeu sobre aquilo, não uma cópia |
 | Deixar `{placeholder}` do template | Sinal de arquivo não terminado; o validador reprova |
 | Um `quick-reference` com explicação | Explicação pertence ao conceito; consulta rápida é lembrete |

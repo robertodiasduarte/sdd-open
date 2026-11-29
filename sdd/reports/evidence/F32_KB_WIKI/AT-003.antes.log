@@ -1,0 +1,26 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT003LogAusente
+test_sem_log_avisa_e_aponta_o_adotar (test_f32_kb_wiki.AT003LogAusente) ... FAIL
+test_sem_log_mantem_o_exit_das_outras_regras (test_f32_kb_wiki.AT003LogAusente) ... FAIL
+
+======================================================================
+FAIL: test_sem_log_avisa_e_aponta_o_adotar (test_f32_kb_wiki.AT003LogAusente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 147, in test_sem_log_avisa_e_aponta_o_adotar
+    self.assertIn("WARN: log.md missing", out)
+AssertionError: 'WARN: log.md missing' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s))\n'
+
+======================================================================
+FAIL: test_sem_log_mantem_o_exit_das_outras_regras (test_f32_kb_wiki.AT003LogAusente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 155, in test_sem_log_mantem_o_exit_das_outras_regras
+    self.assertIn("WARN: log.md missing", out)
+AssertionError: 'WARN: log.md missing' not found in 'FAIL: quick-reference.md has 101 lines, limit is 100\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.071s
+
+FAILED (failures=2)
+AT-003 (PASS 0 · FAIL 2)
+[exit=1]

@@ -1,0 +1,13 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT006AlteradoSemRevisao test_f32_kb_wiki.AT006AlteradoNormativoStrict
+test_geral_com_strict_so_avisa (test_f32_kb_wiki.AT006AlteradoSemRevisao) ... ok
+test_itens_na_secao_avisam_com_a_contagem (test_f32_kb_wiki.AT006AlteradoSemRevisao) ... ok
+test_secao_so_com_frase_nao_avisa (test_f32_kb_wiki.AT006AlteradoSemRevisao) ... ok
+test_sem_strict_no_normativo_so_avisa (test_f32_kb_wiki.AT006AlteradoNormativoStrict) ... ok
+test_strict_no_normativo_reprova (test_f32_kb_wiki.AT006AlteradoNormativoStrict) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.226s
+
+OK
+AT-006 (PASS 5 · FAIL 0)
+[exit=0]

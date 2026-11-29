@@ -1,0 +1,48 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT006AlteradoSemRevisao test_f32_kb_wiki.AT006AlteradoNormativoStrict
+test_geral_com_strict_so_avisa (test_f32_kb_wiki.AT006AlteradoSemRevisao) ... FAIL
+test_itens_na_secao_avisam_com_a_contagem (test_f32_kb_wiki.AT006AlteradoSemRevisao) ... FAIL
+test_secao_so_com_frase_nao_avisa (test_f32_kb_wiki.AT006AlteradoSemRevisao) ... ok
+test_sem_strict_no_normativo_so_avisa (test_f32_kb_wiki.AT006AlteradoNormativoStrict) ... FAIL
+test_strict_no_normativo_reprova (test_f32_kb_wiki.AT006AlteradoNormativoStrict) ... FAIL
+
+======================================================================
+FAIL: test_geral_com_strict_so_avisa (test_f32_kb_wiki.AT006AlteradoSemRevisao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 272, in test_geral_com_strict_so_avisa
+    self.assertIn("changed since the last review", out)
+AssertionError: 'changed since the last review' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s))\n'
+
+======================================================================
+FAIL: test_itens_na_secao_avisam_com_a_contagem (test_f32_kb_wiki.AT006AlteradoSemRevisao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 262, in test_itens_na_secao_avisam_com_a_contagem
+    self.assertRegex(out, r"WARN: index\.md: 2 file\(s\) changed since the last review")
+AssertionError: Regex didn't match: 'WARN: index\\.md: 2 file\\(s\\) changed since the last review' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s))\n'
+
+======================================================================
+FAIL: test_sem_strict_no_normativo_so_avisa (test_f32_kb_wiki.AT006AlteradoNormativoStrict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 287, in test_sem_strict_no_normativo_so_avisa
+    self.assertIn("WARN: index.md: 1 file(s) changed since the last review", out)
+AssertionError: 'WARN: index.md: 1 file(s) changed since the last review' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))\n'
+
+======================================================================
+FAIL: test_strict_no_normativo_reprova (test_f32_kb_wiki.AT006AlteradoNormativoStrict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 281, in test_strict_no_normativo_reprova
+    self.reprova("FAIL: index.md: 1 file(s) changed since the last review", extra=("--strict",))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 96, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.196s
+
+FAILED (failures=4)
+AT-006 (PASS 1 · FAIL 4)
+[exit=1]

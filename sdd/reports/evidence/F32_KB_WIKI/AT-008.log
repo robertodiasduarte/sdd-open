@@ -1,0 +1,9 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT008FontesGeral
+test_fontes_no_geral_nao_muda_o_exit (test_f32_kb_wiki.AT008FontesGeral) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.077s
+
+OK
+AT-008 (PASS 1 · FAIL 0)
+[exit=0]

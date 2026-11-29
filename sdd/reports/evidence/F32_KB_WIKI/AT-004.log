@@ -1,0 +1,17 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT004Orfao test_f32_kb_wiki.AT004OrfaoNormativo
+test_alcancado_por_outro_arquivo_passa (test_f32_kb_wiki.AT004Orfao) ... ok
+test_conceito_sem_link_reprova_nomeando_o_arquivo (test_f32_kb_wiki.AT004Orfao) ... ok
+test_fontes_e_raiz_ficam_fora (test_f32_kb_wiki.AT004Orfao) ... ok
+test_link_de_referencia_alcanca (test_f32_kb_wiki.AT004Orfao) ... ok
+test_link_quebrado_em_duas_linhas_alcanca (test_f32_kb_wiki.AT004Orfao) ... ok
+test_mencao_so_em_codigo_nao_alcanca (test_f32_kb_wiki.AT004Orfao) ... ok
+test_referencia_em_subpasta_sem_link_reprova (test_f32_kb_wiki.AT004Orfao) ... ok
+test_exemplo_normativo_sem_log_so_avisa (test_f32_kb_wiki.AT004OrfaoNormativo) ... ok
+test_regras_sem_link_a_partir_do_index_passam (test_f32_kb_wiki.AT004OrfaoNormativo) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.402s
+
+OK
+AT-004 (PASS 9 · FAIL 0)
+[exit=0]

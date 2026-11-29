@@ -1,0 +1,68 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -v test_f32_kb_wiki.AT011RegrasDeTexto
+test_os_quatro_modos_no_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto) ... ERROR
+test_quatro_regras_no_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto) ... ERROR
+test_skill_aponta_o_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto) ... ERROR
+test_um_caso_negativo_por_item_de_seguranca (test_f32_kb_wiki.AT011RegrasDeTexto) ... ERROR
+
+======================================================================
+ERROR: test_os_quatro_modos_no_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 349, in setUp
+    self.manut = (SKILL / "references" / "manutencao.md").read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/.agents/skills/sdd-kb/references/manutencao.md'
+
+======================================================================
+ERROR: test_quatro_regras_no_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 349, in setUp
+    self.manut = (SKILL / "references" / "manutencao.md").read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/.agents/skills/sdd-kb/references/manutencao.md'
+
+======================================================================
+ERROR: test_skill_aponta_o_manutencao (test_f32_kb_wiki.AT011RegrasDeTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 349, in setUp
+    self.manut = (SKILL / "references" / "manutencao.md").read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/.agents/skills/sdd-kb/references/manutencao.md'
+
+======================================================================
+ERROR: test_um_caso_negativo_por_item_de_seguranca (test_f32_kb_wiki.AT011RegrasDeTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/tests/test_f32_kb_wiki.py", line 349, in setUp
+    self.manut = (SKILL / "references" / "manutencao.md").read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/robertoduarte/rdd-worktrees/sdd-open-f32-kb-wiki/.agents/skills/sdd-kb/references/manutencao.md'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (errors=4)
+AT-011 (PASS 0 · FAIL 4)
+[exit=1]

@@ -17,6 +17,13 @@ marked PENDENTE DE REVISÃO and a rule whose `implementacao` has no `teste`, or 
 before the first ":") is missing from the project root — the folder above sdd/kb/ (run it before software
 consumes the KB).
 
+Maintenance (both profiles, sdd-kb 2.3.0): every relative markdown link outside code and outside fontes/ must
+resolve; every .md under concepts/, patterns/ and reference/ must be reachable by links from index.md (rules/ and
+fontes/ stay out); log.md, when present, has entries `## [AAAA-MM-DD] <criar|adotar|ingerir|arquivar|revisar|lint> |
+<title>` with dates that never go back (absent = WARN); items under "## Alterado desde a última revisão" are a WARN
+(--strict fails a normative KB); no revisar/lint for more than 90 days (normativo) or 180 (geral) is a WARN, never a
+FAIL. SDD_KB_HOJE=AAAA-MM-DD replaces today's date in the age checks (for reproducible tests).
+
 Exit codes: 0 pass, 2 fail, 64 usage error. WARN lines never change the exit code.
 """
 import datetime as _dt
@@ -24,6 +31,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ inside the skill: init and sync copy the whole folder
@@ -198,7 +206,7 @@ def check_normativo(root, concepts, patterns, strict):
         ok = fail("index.md: Data-base missing — add `> **Data-base:** AAAA-MM-DD` (the date the content was checked against the sources)") and ok
     else:
         try:
-            age = (_dt.date.today() - _dt.date.fromisoformat(m.group(1))).days
+            age = (hoje() - _dt.date.fromisoformat(m.group(1))).days
             if age > 365:
                 warn(f"index.md: Data-base {m.group(1)} is {age} days old — recheck the sources and update it")
         except ValueError:
@@ -394,6 +402,188 @@ def check_normativo(root, concepts, patterns, strict):
     return ok, summary
 
 
+# ── maintenance (sdd-kb 2.3.0): links, orphans, log, changed-since-review, review age ───────────────────────────
+_HOJE = None
+
+
+def hoje():
+    """Today, or SDD_KB_HOJE (AAAA-MM-DD) when set — main() checks the value before any check runs."""
+    return _HOJE or _dt.date.today()
+
+
+# the bare target may hold balanced parentheses: [regra](concepts/regra(2026).md)
+LINK = re.compile(r'!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\(\s*(?:<([^>]+)>|((?:[^()\s]|\((?:[^()\s]|\([^()\s]*\))*\))+))(?:\s+"[^"]*")?\s*\)')
+ESQUEMA = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+# [id]: target — not a footnote [^1]:, the line ends at the target (or a quoted title) and the target looks like a
+# path (ends with "/" or with an extension that starts with a letter): "[Atenção]: confirmar", "[Vigência]: 2026-01-01",
+# "[Vigência]: 01/01/2026", "[Versão]: 1.51" and "[Status]: pendente" are not links
+REFERENCIA = re.compile(r'^\s{0,3}\[(?!\^)[^\]]+\]:\s*(?:<([^>]+)>|(\S+))(?:\s+"[^"]*")?\s*$')
+CAMINHO = re.compile(r"(?:/|\.[A-Za-z][A-Za-z0-9]{0,4})$")
+ABRE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+CITACAO = re.compile(r"^(?: {0,3}> ?)+")   # a fence inside a block quote (> ~~~) is still a fence
+ENTRADA = re.compile(r"^## \[(\d{4}-\d{2}-\d{2})\] (criar|adotar|ingerir|arquivar|revisar|lint) \| \S.*$")
+ITEM = re.compile(r"^\s*([-*+]|\d+[.)])\s+\S")
+ALTERADO = re.compile(r"^##\s+Alterado desde a última revisão\s*$")
+PRAZO = {"normativo": 90, "geral": 180}
+ORFAO_DIRS = ("concepts", "patterns", "reference")
+
+
+def _linhas_fora_de_cerca(path):
+    """(number, line, inside_fence) — a fence closes only with the same character and at least the same length."""
+    fence = None
+    for num, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        corpo = CITACAO.sub("", line)
+        m = ABRE.match(corpo)
+        if fence is not None:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) \
+                    and not corpo.strip()[len(m.group(1)):].strip():
+                fence = None
+            yield num, line, True
+            continue
+        if m:
+            fence = m.group(1)
+            yield num, line, True
+            continue
+        yield num, line, False
+
+
+def links_em_prosa(path):
+    """(first line of the paragraph, relative target decoded, without anchor or query) of each link outside code.
+
+    Read by paragraph, so a link split across two lines still counts."""
+    par, ini = [], 0
+
+    def fecha():
+        prosa = INLINE_CODE.sub(" ", " ".join(par))
+        alvos = [a or b for a, b in LINK.findall(prosa)]
+        for linha in par:
+            m = REFERENCIA.match(INLINE_CODE.sub(" ", linha))
+            alvo_ref = (m.group(1) or m.group(2)).split("#", 1)[0].split("?", 1)[0] if m else ""
+            # an e-mail or a bare www. domain is a label value, not a file ("[Contato]: fulano@example.com")
+            if m and CAMINHO.search(alvo_ref) and "@" not in alvo_ref and not alvo_ref.lower().startswith("www."):
+                alvos.append(m.group(1) or m.group(2))
+        for alvo in alvos:
+            alvo = alvo.strip()
+            if ESQUEMA.match(alvo) or alvo.startswith("#"):
+                continue
+            # anchor and query come off BEFORE decoding: %23 and %3F are part of a file name
+            alvo = urllib.parse.unquote(alvo.split("#", 1)[0].split("?", 1)[0])
+            if alvo:
+                yield ini, alvo
+
+    for num, line, cerca in _linhas_fora_de_cerca(path):
+        if cerca or not line.strip():
+            yield from fecha()
+            par = []
+            continue
+        if not par:
+            ini = num
+        par.append(line)
+    yield from fecha()
+
+
+def _id(p):
+    st = p.stat()
+    return (st.st_dev, st.st_ino)
+
+
+def _rel(root, p):
+    try:
+        return p.relative_to(root).as_posix()
+    except ValueError:
+        return str(p)
+
+
+def alcancados(root):
+    """File identities reachable by links from index.md (same file under another case or Unicode form counts once)."""
+    raiz = root.resolve()
+    vistos, fila = set(), [root / "index.md"]
+    while fila:
+        f = fila.pop()
+        if not f.is_file() or _id(f) in vistos:
+            continue
+        vistos.add(_id(f))
+        for _num, alvo in links_em_prosa(f):
+            t = f.parent / alvo
+            if t.suffix.lower() == ".md" and t.is_file() and raiz in t.resolve().parents:
+                fila.append(t)
+    return vistos
+
+
+def check_manutencao(root, perfil, strict):
+    ok = True
+    fora = root / "fontes"
+    # log.md is append-only history: a link to a file that later left the base cannot be fixed there
+    mds = sorted(p for p in root.rglob("*.md") if fora not in p.parents and p != root / "log.md")
+    for path in mds:
+        for num, alvo in links_em_prosa(path):
+            if not (path.parent / alvo).exists():
+                ok = fail(f"{_rel(root, path)}:{num}: broken link to {alvo!r} — fix the path or remove the link") and ok
+
+    if (root / "index.md").is_file():
+        vistos = alcancados(root)
+        for d in ORFAO_DIRS:
+            for p in sorted((root / d).rglob("*.md")) if (root / d).is_dir() else []:
+                if _id(p) not in vistos:
+                    ok = fail(f"{_rel(root, p)}: orphan — no link reaches it from index.md; link it from index.md "
+                              "(or from a file it reaches), or remove it from the base") and ok
+
+    log = root / "log.md"
+    if not log.is_file():
+        warn("log.md missing — the base has no history; create it with the Adotar mode "
+             "(references/manutencao.md), from assets/LOG_TEMPLATE.md")
+    else:
+        entradas, anterior, malformadas = [], None, 0
+        for num, line, cerca in _linhas_fora_de_cerca(log):
+            if cerca or not line.startswith("## ["):
+                continue
+            m = ENTRADA.match(line)
+            if not m or not kn.valid_date(m.group(1)):
+                ok = fail(f"log.md:{num}: entry {line.strip()!r} — expected "
+                          "`## [AAAA-MM-DD] <criar|adotar|ingerir|arquivar|revisar|lint> | <title>`") and ok
+                malformadas += 1
+                continue
+            data = m.group(1)
+            if anterior and data < anterior[0]:
+                ok = fail(f"log.md:{num}: date {data} goes back from log.md:{anterior[1]} ({anterior[0]}) — "
+                          "the log only grows: add new entries at the end, with today's date") and ok
+            else:
+                anterior = (data, num)   # the latest date seen: a 2nd entry that goes back is named too
+            entradas.append((data, m.group(2)))
+        if not entradas and not malformadas:   # the malformed lines were already named, with the fix
+            ok = fail("log.md has no entry — start it with `## [AAAA-MM-DD] criar | <title>` (or adotar)") and ok
+        elif entradas:
+            revs = [d for d, op in entradas if op in ("revisar", "lint")]
+            base = max(revs) if revs else entradas[0][0]
+            dias = (hoje() - _dt.date.fromisoformat(base)).days
+            limite = PRAZO["normativo" if perfil == "normativo" else "geral"]
+            if dias > limite:
+                warn(f"log.md: last revisar/lint (or first entry) on {base}, {dias} days ago (limit {limite}) — "
+                     "offer the Revisar mode (references/manutencao.md)")
+
+    idx = root / "index.md"
+    if idx.is_file():
+        n, dentro = 0, False
+        for _num, line, cerca in _linhas_fora_de_cerca(idx):
+            if cerca:
+                continue
+            if ALTERADO.match(line):
+                dentro = True
+                continue
+            if dentro and re.match(r"^##\s", line):
+                break
+            if dentro and ITEM.match(line):
+                n += 1
+        if n:
+            msg = (f"index.md: {n} file(s) changed since the last review (## Alterado desde a última revisão) — "
+                   "the professional reviews them, empties the list and logs `revisar`")
+            if strict and perfil == "normativo":
+                ok = fail(msg + "; --strict refuses a normative KB with unreviewed changes") and ok
+            else:
+                warn(msg)
+    return ok
+
+
 def main():
     argv = sys.argv[1:]
     strict = "--strict" in argv
@@ -401,6 +591,14 @@ def main():
     if len(args) not in (1, 2) or any(a.startswith("--") for a in args):
         print("Usage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]")
         return 64
+
+    global _HOJE
+    env_hoje = os.environ.get("SDD_KB_HOJE", "").strip()
+    if env_hoje:
+        if not kn.valid_date(env_hoje):
+            print(f"FAIL: SDD_KB_HOJE={env_hoje!r} is not a real date AAAA-MM-DD")
+            return 64
+        _HOJE = _dt.date.fromisoformat(env_hoje)
 
     root = Path(args[0])
     if not root.is_dir():
@@ -486,6 +684,13 @@ def main():
         summary = f"; {nsum}"
     else:
         warn_looks_normative(root)
+
+    if perfil in (None, "geral", "normativo"):
+        try:
+            ok = check_manutencao(root, perfil or "geral", strict) and ok
+        except Exception as e:  # noqa: BLE001 — a lint must answer FAIL + exit 2, never a traceback
+            ok = fail(f"maintenance check stopped on unexpected content ({type(e).__name__}: {e}) — "
+                      "report this message") and ok
 
     if ok:
         print(

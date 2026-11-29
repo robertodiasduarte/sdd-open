@@ -1,0 +1,33 @@
+$ cd tests && /usr/bin/python3 -B -m unittest test_f32_kb_wiki.AT007Prazo test_f32_kb_wiki.AT007PrazoNormativo
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «PRAZO = {"normativo": 90, "geral": 180}» → «PRAZO = {"normativo": 9000, "geral": 9000}» (cópia de HEAD b640d90)
+# sem a sabotagem: exit 0
+F...FF.
+======================================================================
+FAIL: test_geral_acima_de_180_dias_avisa (test_f32_kb_wiki.AT007Prazo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.v5Io3r/copia/tests/test_f32_kb_wiki.py", line 345, in test_geral_acima_de_180_dias_avisa
+    self.assertRegex(out, r"WARN: log\.md: last revisar/lint .*181 days")
+AssertionError: Regex didn't match: 'WARN: log\\.md: last revisar/lint .*181 days' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s))\n'
+
+======================================================================
+FAIL: test_sem_revisar_conta_da_primeira_entrada (test_f32_kb_wiki.AT007Prazo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.v5Io3r/copia/tests/test_f32_kb_wiki.py", line 356, in test_sem_revisar_conta_da_primeira_entrada
+    self.assertIn("last revisar/lint", out)
+AssertionError: 'last revisar/lint' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s))\n'
+
+======================================================================
+FAIL: test_normativo_acima_de_90_dias_avisa_e_strict_nao_reprova (test_f32_kb_wiki.AT007PrazoNormativo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.v5Io3r/copia/tests/test_f32_kb_wiki.py", line 376, in test_normativo_acima_de_90_dias_avisa_e_strict_nao_reprova
+    self.assertRegex(out, r"WARN: log\.md: last revisar/lint .*91 days")
+AssertionError: Regex didn't match: 'WARN: log\\.md: last revisar/lint .*91 days' not found in 'PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))\n'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.322s
+
+FAILED (failures=3)
+[exit=1]

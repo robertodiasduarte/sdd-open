@@ -19,7 +19,7 @@ GATE = SKILL / "scripts/gate.sh"
 VALIDATOR = SKILL / "scripts/validate_kb.py"
 RULEMAP = SKILL / "scripts/kb_normativo.py"
 EXEMPLO_NORM = SKILL / "assets/example-kb-normativo"
-VERDE = "RESULTADO: VERDE — 4 aceitas, 12 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia"
+VERDE = "RESULTADO: VERDE — 7 aceitas, 17 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia"
 REVISOR_PENDENTE = "PENDENTE DE REVISÃO (exemplo didático da skill — conferir na NT antes de qualquer uso)"
 REGRA = "rules/UB12-10-CRT3.md"
 

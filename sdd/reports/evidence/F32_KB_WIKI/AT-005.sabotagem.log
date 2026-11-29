@@ -1,0 +1,31 @@
+$ cd tests && /usr/bin/python3 -B -m unittest test_f32_kb_wiki.AT005LinkQuebrado
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if not (path.parent / alvo).exists():» → «if False:» (cópia de HEAD b640d90)
+# sem a sabotagem: exit 0
+...F..F...
+======================================================================
+FAIL: test_definicao_de_referencia_quebrada_reprova (test_f32_kb_wiki.AT005LinkQuebrado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.XxLQvP/copia/tests/test_f32_kb_wiki.py", line 231, in test_definicao_de_referencia_quebrada_reprova
+    self.reprova("broken link", "concepts/nao-existe.md")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.XxLQvP/copia/tests/test_f32_kb_wiki.py", line 100, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+======================================================================
+FAIL: test_link_para_arquivo_que_nao_existe_reprova (test_f32_kb_wiki.AT005LinkQuebrado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.XxLQvP/copia/tests/test_f32_kb_wiki.py", line 227, in test_link_para_arquivo_que_nao_existe_reprova
+    self.reprova("broken link", "quick-reference.md:", "concepts/nao-existe.md")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.XxLQvP/copia/tests/test_f32_kb_wiki.py", line 100, in reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : PASS: KB lint passed (1 concept(s), 1 pattern(s))
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.424s
+
+FAILED (failures=2)
+[exit=1]

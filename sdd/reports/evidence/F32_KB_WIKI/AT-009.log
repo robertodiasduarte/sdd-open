@@ -1,0 +1,4 @@
+$ bash .agents/skills/sdd-kb/scripts/gate.sh
+RESULTADO: VERDE — 7 aceitas, 17 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+AT-009 (PASS 24 · FAIL 0)
+[exit=0]

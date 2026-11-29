@@ -24,6 +24,11 @@
 ## Consulta rápida
 
 - [quick-reference.md](quick-reference.md) — tabelas de decisão e lembretes
+- `log.md` — o histórico da base, só de acréscimo (o que mudou, quando e por qual fonte)
+
+## Alterado desde a última revisão
+
+Nenhum arquivo alterado desde a última revisão. {Quando um modo grava (Ingerir, Arquivar), uma linha por arquivo: `- caminho — AAAA-MM-DD (operação)`; o profissional revisa, a lista esvazia e o log recebe `revisar`.}
 
 ## O que este domínio NÃO cobre
 
