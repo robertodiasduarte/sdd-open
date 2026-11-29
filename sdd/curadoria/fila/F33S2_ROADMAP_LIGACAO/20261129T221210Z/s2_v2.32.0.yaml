@@ -1,0 +1,20 @@
+feature_id: F33S2_ROADMAP_LIGACAO
+slice_id: s2
+versao: 2.32.0
+data: 2026-11-29
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "Verify Gate --strict verde em 9aa1508 (3.128 testes, 6 pulados; GATE.log); 10 de 10 ATs com log de antes vermelho e depois verde; 4 sabotagens pegas; 11 achados da revisão fresca do DESIGN e 8 defeitos da revisão fresca do código consertados, cada um com teste que falhava antes; N1 da rodada 3 aplicado com teste; revisão externa conferida (rodada 7)"
+descricao: "roadmap-gravar.sh: muda a fila sdd/ROADMAP.md num commit sobre origin/<padrão> sem tocar em pasta nenhuma, valida pelo leitor estrito, envia só com --push, refaz uma vez com push recusado e nunca força; roadmap.sh: dependência descartada bloqueia (K5), o proximo prefere retomar a frente aberta (K6), lint --so-fila; skill sdd-roadmap 1.0.0; ligações condicionais na sdd-new-session 1.9.0, sdd-release 2.20.0, sdd-handoff 2.4.0 e sdd-checar-ambiente 1.9.0, fora do starter; docs com Como usar a fila. A S3 (quadro, JSON, publicar, apetite) vem depois"
+deploy: release automática pelo workflow release.yml (tag v2.32.0 posta à mão no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261129-183114 sha256=3f1fb7b3da1686a8f0694af7400b39852be453d9375242bd79a010c536b34a10 diversidade=vendor"
+avisos:
+  - "revisão externa: o par deepseek/qwen foi raso no DESIGN (1 achado fora de foco), deu 1 achado médio rebatido e 1 grave rebatido no código, e o auditor qwen passou do teto 2 vezes; a rodada conferida (7) usou o auditor claude, o mesmo vendor da sessão que construiu; a leitura de verdade veio das revisões em contexto fresco (mesmo vendor; diversidade nenhuma)"
+  - "avaliador N.A. (1 camada); o layers: do sdd/config.yaml não existe no Open"
+  - "lint, drift, landmines, smoke e test-baseline pulados (o Open não tem sdd/config.yaml; a suíte inteira rodou no Verify Gate e roda no CI)"
+  - "métricas de complexidade e duplicação não medidas: lizard e jscpd ausentes"
+  - "1º Verify Gate vermelho: 2 versões fixadas em testes (consertadas) e test_checar.TestRemoto por tempo (12,10 s, teto 12 s; passou isolado 3 vezes); o 2º passou"
+  - "a ficha da S2 é própria (HANDOFF_F33S2_ROADMAP_LIGACAO.md): o ficha-publicado.py lê os ledgers de uma feature só, e a ficha da F33 aponta para ela"
+  - "custo das revisões: US$ 0,46 na OpenRouter (8 rodadas; saldo de US$ 0,56 para US$ 0,08) e o auditor claude da rodada 7 pela assinatura (US$ 1,20 nominal)"

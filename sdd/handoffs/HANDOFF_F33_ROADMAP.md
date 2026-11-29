@@ -8,7 +8,7 @@
 |-----------|-------|
 | **Feature** | F33_ROADMAP |
 | **Objetivo** | Controle da ordem de execução acima de uma feature (frentes, features, fatias): `sdd/bin/roadmap.sh estado|proximo|lint` sobre uma fila curta e sem status, `sdd/ROADMAP.md`, lida da branch padrão |
-| **Status** | 🚢 S1 (só leitura) publicada na **`v2.31.1`** (2026-11-29, `21a0aeb`; Release conferida: `shasum -c` OK, `VERSION` = `v2.31.1`); a tag `v2.31.0` (`23e725d`) ficou sem Release; S2 (ligação) por fazer |
+| **Status** | 🚢 S1 (só leitura) publicada na **`v2.31.1`** (2026-11-29, `21a0aeb`; Release conferida: `shasum -c` OK, `VERSION` = `v2.31.1`); a tag `v2.31.0` (`23e725d`) ficou sem Release · 🚢 **S2 (ligação) publicada na `v2.32.0`** (2026-11-29, `3a831c2`; Release conferida; ficha própria: `sdd/handoffs/HANDOFF_F33S2_ROADMAP_LIGACAO.md`) · faltam a E7 (fila real do Open) e a S3 |
 | **Última sessão** | 2026-11-29 |
 | **Branch / pasta** | `feat/f33-roadmap` em `~/rdd-worktrees/sdd-open-f33-roadmap` (nunca enviada; publicada por commit único na `main`) |
 | **Artefatos** | `sdd/features/` ESCOPO, PESQUISA, BRAINSTORM, DEFINE (1.1), DESIGN (1.3) · `sdd/reports/BUILD_REPORT_F33_ROADMAP.md` · `sdd/reviews/LEDGER_REVISAO_F33_ROADMAP.md` · `sdd/releases/F33_ROADMAP/s1_v2.31.0.yaml` · evidência em `sdd/reports/evidence/F33_ROADMAP/` |
@@ -24,12 +24,14 @@
 
 ## Falta
 
-1. ✨ **S2 (ligação)**, próxima fatia: skill `sdd-roadmap` (incluir, reordenar, encerrar, descartar), verbo que grava a
-   fila só na branch padrão com o OK de push e refaz uma vez com push recusado (G3), `- branch:` gravado pela
-   `sdd-new-session` na abertura (D9), `proximo` e contagem de avisos no fecho da `sdd-release` e da `sdd-handoff`,
-   `lint` na `sdd-checar-ambiente`, geração para o starter, e a troca da tabela *Estado das frentes* e do cronograma do
-   `PLANO_F4_F15_CONSOLIDADO.md` pelo `sdd/ROADMAP.md` do Open (D7). Rascunho da fila do Open:
-   `sdd/reports/evidence/F33_ROADMAP/OPEN_estado.log` (as frentes F33, F34 e F23).
+1. ✅ **S2 (ligação)** publicada na `v2.32.0`: `roadmap-gravar.sh`, K5 e K6, skill `sdd-roadmap`, ligações nas 4 skills
+   (detalhe e pendências na ficha da S2). Próximos passos da frente, nesta ordem:
+   1. ✨ **E7, fila real do Open** (fora de release, com o OK do push do Roberto): `sdd/ROADMAP.md` gravado pelo
+      `roadmap-gravar.sh criar` (corte `v2.31.1`; frentes F33, F34 Smoke com Playwright e F23 em espera), e a tabela
+      *Estado das frentes* e o *Cronograma recomendado* do `PLANO_F4_F15_CONSOLIDADO.md` congelados com o ponteiro.
+   2. ✨ **S3** (Anexo B do `ESCOPO_F33_ROADMAP.md`): `roadmap.sh quadro` (K1, K8), `--json` (K2), slot
+      `roadmap.publicar_cmd` e as chamadas (K3, K4), chave `apetite` (K7). Recarregar a OpenRouter antes (saldo US$ 0,08).
+   3. Encerrar a frente F33 (`roadmap-gravar.sh encerrar F33`, ou o ledger `shipado` da S3) e seguir para a F34.
 2. ⚠️ Revisão externa rasa: o par deepseek/qwen aprovou o DESIGN e o código sem achados nas rodadas D1 e 1; a leitura de
    verdade veio de revisões em contexto fresco do mesmo vendor da sessão (R1 a R8 no DESIGN, C1 a C10 no código, todos
    aplicados). Na S2, que mexe em skills, vale um revisor de outro vendor.
@@ -63,10 +65,12 @@ Curadoria: na fila (`sdd/curadoria/fila/F33_ROADMAP/20261129T163107Z`, 14 deltas
   cp1252) e a Release não saiu; com o OK do Roberto, `v2.31.1` com o conserto de 1 linha e a revisão dispensada; a
   fatia 13 estourou o tempo (lentidão do runner) e passou ao repetir os jobs que falharam; Release conferida.
 
+- 2026-11-29 — S2: ver a ficha `HANDOFF_F33S2_ROADMAP_LIGACAO.md` (K5 e K6 decididos pelo Roberto; `v2.32.0`).
+
 ## Prompt de retomada
 
 ```text
-F33 S1 publicada na v2.31.1 (sdd-open; a v2.31.0 ficou sem Release). Leia sdd/handoffs/HANDOFF_F33_ROADMAP.md, seção Falta, item 1 (a S2),
-e sdd/features/BRAINSTORM_F33_ROADMAP.md (D3, D7, D9, G3). Abra a S2 como fatia nova da F33 (DEFINE próprio),
-na worktree ~/rdd-worktrees/sdd-open-f33-roadmap ou numa nova pela sdd-new-session.
+F33 Roadmap: S1 na v2.31.1, S2 na v2.32.0 (sdd-open). Leia sdd/handoffs/HANDOFF_F33S2_ROADMAP_LIGACAO.md (Falta e o
+prompt de retomada dela, que traz os passos da E7) e esta ficha (Falta, item 1). Ordem: E7 (fila real do Open, OK de
+push do Roberto) → S3 (Anexo B do ESCOPO_F33_ROADMAP.md) numa frente nova pela sdd-new-session → encerrar a F33.
 ```

@@ -1,0 +1,5 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33_roadmap.py
+AT-008 feature e corte (PASS 2 · FAIL 0)
+AT-009 as 4 telas (PASS 4 · FAIL 0)
+AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+[exit=0]
