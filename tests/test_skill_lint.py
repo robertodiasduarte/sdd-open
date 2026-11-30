@@ -41,7 +41,7 @@ class SkillLint(Sandbox):
 
     def test_as_18_skills_reais_passam(self):
         skills = sorted(list((RAIZ / ".agents/skills").glob("sdd-*/SKILL.md")) + [RAIZ / ".agents/skills/ux-review-builder/SKILL.md"])
-        self.assertEqual(len(skills), 25, [s.parent.name for s in skills])  # F33 S2: sdd-roadmap · F17b: ux-review-builder · F27: sdd-desempenho-banco · F28: sdd-configurar-revisores
+        self.assertEqual(len(skills), 26, [s.parent.name for s in skills])  # F34: sdd-investigar · F33 S2: sdd-roadmap · F17b: ux-review-builder · F27: sdd-desempenho-banco · F28: sdd-configurar-revisores
         rc, out, err = self.roda([PYTHON, "-B", SCRIPT, *skills], RAIZ)
         self.assertEqual(rc, 0, out + err)
 
@@ -72,7 +72,7 @@ class SkillLint(Sandbox):
 
     def test_as_18_skills_reais_passam_com_conversa(self):
         skills = sorted(list((RAIZ / ".agents/skills").glob("sdd-*/SKILL.md")) + [RAIZ / ".agents/skills/ux-review-builder/SKILL.md"])
-        self.assertEqual(len(skills), 25)   # F27 · F28 · F33 S2
+        self.assertEqual(len(skills), 26)   # F34 · F27 · F28 · F33 S2
         rc, out, err = self.roda([PYTHON, "-B", SCRIPT, "--conversa", *skills], RAIZ)
         self.assertEqual(rc, 0, out + err)
 

@@ -1,0 +1,19 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT003
+# sabotagem: .agents/skills/sdd-investigar/scripts/investigacao_lint.py: «vencida = bool(saida.strip())» → «vencida = False» (cópia de HEAD 032ab6a)
+# sem a sabotagem: exit 0
+F....
+======================================================================
+FAIL: test_arquivo_citado_mudou_vence_so_ele (test_f34_sdd_investigar.AT003_Validade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.V91dWx/copia/tests/test_f34_sdd_investigar.py", line 259, in test_arquivo_citado_mudou_vence_so_ele
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : RESULTADO: VALIDO
+→ nada venceu; siga.
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.242s
+
+FAILED (failures=1)
+[exit=1]

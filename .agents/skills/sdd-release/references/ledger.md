@@ -19,6 +19,7 @@ dod: "PIX aparece como opção no checkout e o webhook confirma em <10 s"
 descricao: "Botão PIX no checkout + webhook de confirmação + reconciliação noturna"
 deploy: no-op                      # no-op | real (o que subiu para produção)
 trilha: completa                   # curta | completa — do sdd/bin/trilha.sh no pré-voo; ausente = completa
+# aviso_investigacao: "AVISO: investigação: …"   # só na curta que toca o banco sem INVESTIGACAO_{F}.md (a linha do trilha.sh); opcional
 review_externo: sdd/reports/reviews/EXTERNAL_REVIEW_20260905-101500 sha256=<64 hex> diversidade=vendor
                                    # a linha que `adversarial-review.sh --conferir` imprime, ou:
                                    # review_externo: dispensado — <motivo em uma frase>

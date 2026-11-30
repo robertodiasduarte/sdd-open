@@ -1,0 +1,302 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k RevisaoCodigo
+FFFFF......F.
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='SELECT * INTO nova FROM t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='VACUUM FULL t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='REINDEX TABLE t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='REFRESH MATERIALIZED VIEW mv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql="COMMENT ON TABLE t IS 'x'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='LOCK TABLE t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='SET session_replication_role = replica')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='CLUSTER t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='select pg_terminate_backend(123)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql="select nextval('s')")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql="select setval('s', 1)")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql="select 'drop table t' \\gexec")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 565, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r2_cerca_sem_fechamento_e_aspas_que_nao_sao_literal (test_f34_sdd_investigar.RevisaoCodigo) (sql='select "it\'s" from t; delete from t; select \'x\'')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 580, in test_r2_cerca_sem_fechamento_e_aspas_que_nao_sao_literal
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r2_cerca_sem_fechamento_e_aspas_que_nao_sao_literal (test_f34_sdd_investigar.RevisaoCodigo) (sql="select $x$ ' $x$; delete from t; select '1'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 580, in test_r2_cerca_sem_fechamento_e_aspas_que_nao_sao_literal
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r3_data_impossivel_reprova_e_a_validade_nao_diz_vencido (test_f34_sdd_investigar.RevisaoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 585, in test_r3_data_impossivel_reprova_e_a_validade_nao_diz_vencido
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r4_linha_incompleta_ou_sem_classe_reprova (test_f34_sdd_investigar.RevisaoCodigo) (linha='| I-09 | dados | 300 alunos sem data |\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 595, in test_r4_linha_incompleta_ou_sem_classe_reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r4_linha_incompleta_ou_sem_classe_reprova (test_f34_sdd_investigar.RevisaoCodigo) (linha='| I-09 |  | 300 alunos | achismo |\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 595, in test_r4_linha_incompleta_ou_sem_classe_reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r4_linha_incompleta_ou_sem_classe_reprova (test_f34_sdd_investigar.RevisaoCodigo) (linha='| I-09 | 300 alunos |\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 595, in test_r4_linha_incompleta_ou_sem_classe_reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r5_caminhos_comuns_de_framework (test_f34_sdd_investigar.RevisaoCodigo) (caminho='app/[slug]/page.tsx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 606, in test_r5_caminhos_comuns_de_framework
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : FALHA evidencia: I-01 (linha 14): codigo pede caminho:linha
+RESULTADO: REPROVADO (1 falha(s))
+→ corrija cada linha acima e rode de novo.
+
+
+======================================================================
+FAIL: test_r5_caminhos_comuns_de_framework (test_f34_sdd_investigar.RevisaoCodigo) (caminho='app/(auth)/login.tsx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 606, in test_r5_caminhos_comuns_de_framework
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : FALHA evidencia: I-01 (linha 14): codigo pede caminho:linha
+RESULTADO: REPROVADO (1 falha(s))
+→ corrija cada linha acima e rode de novo.
+
+
+======================================================================
+FAIL: test_r5_caminhos_comuns_de_framework (test_f34_sdd_investigar.RevisaoCodigo) (caminho='src/routes/+page.svelte')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 606, in test_r5_caminhos_comuns_de_framework
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : FALHA validade: caminho desconhecido: page.svelte (I-01) não existe em 9ebe61b
+RESULTADO: NAO DECIDIDO
+→ corrija o cabeçalho ou o caminho citado; nada foi dado como válido.
+
+
+======================================================================
+FAIL: test_r5_caminhos_comuns_de_framework (test_f34_sdd_investigar.RevisaoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 608, in test_r5_caminhos_comuns_de_framework
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r6_telefone_sem_hifen (test_f34_sdd_investigar.RevisaoCodigo) (tel='11987654321')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 614, in test_r6_telefone_sem_hifen
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r6_telefone_sem_hifen (test_f34_sdd_investigar.RevisaoCodigo) (tel='(11) 9 8765-4321')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 614, in test_r6_telefone_sem_hifen
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r6_telefone_sem_hifen (test_f34_sdd_investigar.RevisaoCodigo) (tel='+55 11 98765 4321')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 614, in test_r6_telefone_sem_hifen
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r7_falsos_positivos_e_segredos_que_faltavam (test_f34_sdd_investigar.RevisaoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 620, in test_r7_falsos_positivos_e_segredos_que_faltavam
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : FALHA dado-pessoal: linha 8 tem e-mail; no documento entram só contagens
+FALHA dado-pessoal: linha 8 tem telefone; no documento entram só contagens
+RESULTADO: REPROVADO (2 falha(s))
+→ corrija cada linha acima e rode de novo.
+
+
+======================================================================
+FAIL: test_r8_trecho_sql_do_codigo_fora_de_consultas_so_avisa (test_f34_sdd_investigar.RevisaoCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 630, in test_r8_trecho_sql_do_codigo_fora_de_consultas_so_avisa
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : FALHA escrita: consulta da linha 16 tem UPDATE, CREATE; a investigação só lê
+RESULTADO: REPROVADO (1 falha(s))
+→ corrija cada linha acima e rode de novo.
+
+
+======================================================================
+FAIL: test_r10_movido_e_parecido_juntos_dizem_que_o_original_saiu (test_f34_sdd_investigar.RevisaoCodigoCopia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 656, in test_r10_movido_e_parecido_juntos_dizem_que_o_original_saiu
+    self.assertIn("agora só existe na frente", out.split("→")[-1])
+AssertionError: 'agora só existe na frente' not found in ' Se algum PARECIDO for desta frente, copie à mão para /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-h1d_0ze8/frente/sdd/features/ (ou sdd/reviews/); os demais ficam onde estão.\n'
+
+======================================================================
+FAIL: test_r9_rename_para_fora_de_migrations_e_sql_de_evidencia (test_f34_sdd_investigar.RevisaoCodigoTrilha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 639, in test_r9_rename_para_fora_de_migrations_e_sql_de_evidencia
+    self.git(self.r, "mv", "supabase/migrations/1.sql", "supabase/old/1.sql")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/apoio.py", line 227, in git
+    self.assertEqual(rc, 0, "git " + " ".join(args) + " falhou: " + err)
+AssertionError: 128 != 0 : git mv supabase/migrations/1.sql supabase/old/1.sql falhou: fatal: renaming 'supabase/migrations/1.sql' failed: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.543s
+
+FAILED (failures=29)
+[exit=1]

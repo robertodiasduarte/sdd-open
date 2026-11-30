@@ -99,6 +99,11 @@
 .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh
 .agents/skills/sdd-iniciar-repo/SKILL.md
 .agents/skills/sdd-iniciar-repo/scripts/inventario.sh
+.agents/skills/sdd-investigar/SKILL.md
+.agents/skills/sdd-investigar/assets/INVESTIGACAO_TEMPLATE.md
+.agents/skills/sdd-investigar/evals/cases.json
+.agents/skills/sdd-investigar/references/como-falar.md
+.agents/skills/sdd-investigar/scripts/investigacao_lint.py
 .agents/skills/sdd-iterate/SKILL.md
 .agents/skills/sdd-iterate/references/como-falar.md
 .agents/skills/sdd-kb/CHANGELOG.md
@@ -332,6 +337,7 @@ scripts/starter/trocas/sdd-engenharia-reversa-saas.md
 scripts/starter/trocas/sdd-governanca.md
 scripts/starter/trocas/sdd-handoff.md
 scripts/starter/trocas/sdd-iniciar-repo.md
+scripts/starter/trocas/sdd-investigar.md
 scripts/starter/trocas/sdd-kb.md
 scripts/starter/trocas/sdd-new-session.md
 scripts/starter/trocas/sdd-prompt-builder.md
@@ -363,6 +369,7 @@ sdd/bin/gate-shell-evidencia.sh
 sdd/bin/governanca-bloco.py
 sdd/bin/governanca-fronteira.sh
 sdd/bin/handoff-lint.py
+sdd/bin/investigacao-lint.sh
 sdd/bin/kb-dominios.py
 sdd/bin/ledger-revisao-lint.sh
 sdd/bin/lib/python.sh
@@ -759,6 +766,7 @@ tests/test_f32_kb_wiki.py
 tests/test_f33_roadmap.py
 tests/test_f33s2_roadmap_ligacao.py
 tests/test_f33s3_roadmap_quadro.py
+tests/test_f34_sdd_investigar.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

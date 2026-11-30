@@ -1,0 +1,312 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT002_SoLeituraEDadoPessoal
+.F.FF
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='cpf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='email')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='telefone celular')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='telefone fixo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='conexao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='bearer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='sk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='ghp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='aws')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (caso='jwt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 228, in test_dado_pessoal_e_segredo_reprovam_sem_mostrar_o_valor
+    self.assertTrue("dado-pessoal" in out or "segredo" in out, out)
+AssertionError: False is not true : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='DELETE FROM t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='delete from t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='DeLeTe from t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='DEL/**/ETE FROM t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='update t set a = 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='insert into t values (1)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='merge into t using s on true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='drop table t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='create table t (a int)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='alter table t add b int')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='truncate t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='grant select on t to x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='revoke all on t from x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='begin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='call p()')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='copy t to stdout')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql="SELECT 'a -- '; DELETE FROM t; --'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_escrita_reprova_em_qualquer_forma (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql="SELECT '/*'; DELETE FROM t; SELECT '*/'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 184, in test_escrita_reprova_em_qualquer_forma
+    self.assertIn("escrita", out)
+AssertionError: 'escrita' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_explain_analyze_avisa_sem_reprovar (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 201, in test_explain_analyze_avisa_sem_reprovar
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_leitura_passa (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='select count(*) from t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 197, in test_leitura_passa
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_leitura_passa (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='with x as (select 1) select * from x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 197, in test_leitura_passa
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_leitura_passa (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql='explain select * from t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 197, in test_leitura_passa
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_leitura_passa (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal) (sql="select 'delete' as palavra from t -- não apaga nada")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 197, in test_leitura_passa
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_palavra_de_escrita_em_prosa_nao_reprova (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 208, in test_palavra_de_escrita_em_prosa_nao_reprova
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_sem_falso_positivo (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 236, in test_sem_falso_positivo
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.611s
+
+FAILED (failures=36)
+[exit=1]

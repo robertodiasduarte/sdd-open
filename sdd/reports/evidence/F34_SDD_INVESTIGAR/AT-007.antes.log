@@ -1,0 +1,47 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT007_AvisoNoGate
+.
+======================================================================
+FAIL: test_sem_a_linha_avisa_e_o_exit_nao_muda (test_f34_sdd_investigar.AT007_AvisoNoGate) (cmd='true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 426, in test_sem_a_linha_avisa_e_o_exit_nao_muda
+    self.assertIn("investigação: linha ausente", out)
+AssertionError: 'investigação: linha ausente' not found in "▶ Verify Gate [test]: true\n   │ \n✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).\nRESULTADO: VERDE\n→ siga para o próximo passo.\n"
+
+======================================================================
+FAIL: test_sem_a_linha_avisa_e_o_exit_nao_muda (test_f34_sdd_investigar.AT007_AvisoNoGate) (cmd='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 426, in test_sem_a_linha_avisa_e_o_exit_nao_muda
+    self.assertIn("investigação: linha ausente", out)
+AssertionError: 'investigação: linha ausente' not found in "▶ Verify Gate [test]: false\n   │ \nRESULTADO: VERMELHO\n→ corrija o que o comando acima apontou e rode de novo.\n🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).\n"
+
+======================================================================
+FAIL: test_valor_que_nao_e_final_avisa (test_f34_sdd_investigar.AT007_AvisoNoGate) (valor='pendente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 441, in test_valor_que_nao_e_final_avisa
+    self.assertIn("investigação: linha ausente", out)
+AssertionError: 'investigação: linha ausente' not found in "▶ Verify Gate [test]: true\n   │ \n✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).\nRESULTADO: VERDE\n→ siga para o próximo passo.\n"
+
+======================================================================
+FAIL: test_valor_que_nao_e_final_avisa (test_f34_sdd_investigar.AT007_AvisoNoGate) (valor='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 441, in test_valor_que_nao_e_final_avisa
+    self.assertIn("investigação: linha ausente", out)
+AssertionError: 'investigação: linha ausente' not found in "▶ Verify Gate [test]: true\n   │ \n✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).\nRESULTADO: VERDE\n→ siga para o próximo passo.\n"
+
+======================================================================
+FAIL: test_valor_que_nao_e_final_avisa (test_f34_sdd_investigar.AT007_AvisoNoGate) (valor='pulada — <motivo>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 441, in test_valor_que_nao_e_final_avisa
+    self.assertIn("investigação: linha ausente", out)
+AssertionError: 'investigação: linha ausente' not found in "▶ Verify Gate [test]: true\n   │ \n✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).\nRESULTADO: VERDE\n→ siga para o próximo passo.\n"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.525s
+
+FAILED (failures=5)
+[exit=1]

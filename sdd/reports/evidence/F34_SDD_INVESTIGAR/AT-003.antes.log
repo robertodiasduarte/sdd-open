@@ -1,0 +1,51 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT003_Validade
+FFFFF
+======================================================================
+FAIL: test_arquivo_citado_mudou_vence_so_ele (test_f34_sdd_investigar.AT003_Validade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 257, in test_arquivo_citado_mudou_vence_so_ele
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_commit_ou_caminho_desconhecido_sai_2 (test_f34_sdd_investigar.AT003_Validade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 277, in test_commit_ou_caminho_desconhecido_sai_2
+    self.assertIn("commit desconhecido", out)
+AssertionError: 'commit desconhecido' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_dados_com_mais_de_7_dias_vence (test_f34_sdd_investigar.AT003_Validade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 265, in test_dados_com_mais_de_7_dias_vence
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_nada_mudou_e_dados_novos_sai_0 (test_f34_sdd_investigar.AT003_Validade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 251, in test_nada_mudou_e_dados_novos_sai_0
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_slot_do_config_muda_o_prazo (test_f34_sdd_investigar.AT003_Validade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 272, in test_slot_do_config_muda_o_prazo
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.450s
+
+FAILED (failures=5)
+[exit=1]

@@ -10,6 +10,7 @@ que ficou pronto**. O critério de aceite é um **comando com exit code**, não 
 | Antes | `sdd-checar-ambiente` · `sdd-iniciar-repo` · `sdd-higiene-dado` · `sdd-new-session` · `sdd-configurar-revisores` · `sdd-roadmap` | máquina conferida · projeto no git e no GitHub privado · alarme de commit contra dado de cliente · frente de trabalho isolada · revisores da revisão adversarial configurados neste computador · a fila de frentes (`sdd/ROADMAP.md`): a próxima, incluir, reordenar, encerrar |
 | KB | `sdd-kb` | `sdd/kb/<domínio>/` (opcional) — o que o agente consulta sobre o domínio |
 | ER | `sdd-engenharia-reversa-saas` | `sdd/features/ENGENHARIA_REVERSA_{SAAS}.md` (opcional) — estudo de um SaaS que já existe, com evidência e limites, antes do Brainstorm |
+| Inv | `sdd-investigar` | `sdd/features/INVESTIGACAO_{F}.md` (opcional) — como o sistema funciona hoje (código e dados, só leitura) antes de alterar um comportamento que já existe; temporário, morre na release |
 | 0 | `sdd-brainstorm` | `sdd/features/BRAINSTORM_{F}.md` (opcional) |
 | 1 | `sdd-define` | `sdd/features/DEFINE_{F}.md` — ATs em EARS + `## Verify Gate` executável; o KB Domains passa por `sdd/bin/kb-dominios.py` |
 | Gov | `sdd-governanca` | `sdd/reviews/GOVERNANCA_REVIEW_{F}.md` (quando o DEFINE trata dinheiro, tributo ou dado pessoal) |
@@ -40,6 +41,8 @@ que ficou pronto**. O critério de aceite é um **comando com exit code**, não 
 6. Feche toda fase com o resumo de etapa (`sdd/templates/fragments/RESUMO_ETAPA.md`).
 7. **Publicar pede um OK só.** A `sdd-release` mostra um bloco com o que sobe e se o push publica
    sozinho, e só segue com o sim de quem usa.
+8. **Antes de alterar um comportamento que já existe, ofereça `/sdd-investigar`** (opcional; pular é uma linha
+   `Investigação` no DEFINE, e o gate só avisa).
 
 ### Segurança ao construir
 

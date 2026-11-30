@@ -1,0 +1,25 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k RevisaoExterna1
+FF.
+======================================================================
+FAIL: test_r1_regras_do_agents_sem_numero_repetido (test_f34_sdd_investigar.RevisaoExterna1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 710, in test_r1_regras_do_agents_sem_numero_repetido
+    self.assertEqual(len(numeros), len(set(numeros)), numeros)
+AssertionError: 8 != 7 : ['1', '2', '3', '4', '5', '6', '7', '7']
+
+======================================================================
+FAIL: test_r2_secao_com_o_numero_certo_e_o_titulo_errado_reprova (test_f34_sdd_investigar.RevisaoExterna1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 716, in test_r2_secao_com_o_numero_certo_e_o_titulo_errado_reprova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.461s
+
+FAILED (failures=2)
+[exit=1]

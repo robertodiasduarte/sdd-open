@@ -1,0 +1,25 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT004_InformadoSemConferencia
+FF
+======================================================================
+FAIL: test_informado_base_de_decisao_sem_conferencia_avisa_e_sai_0 (test_f34_sdd_investigar.AT004_InformadoSemConferencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 293, in test_informado_base_de_decisao_sem_conferencia_avisa_e_sai_0
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_informado_conferido_nao_avisa (test_f34_sdd_investigar.AT004_InformadoSemConferencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 286, in test_informado_conferido_nao_avisa
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.166s
+
+FAILED (failures=2)
+[exit=1]

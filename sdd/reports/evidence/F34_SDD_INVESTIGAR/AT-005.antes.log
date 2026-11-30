@@ -1,0 +1,39 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT005_Travessia
+FFFF.
+======================================================================
+FAIL: test_frente_que_ja_tem_o_arquivo_nao_remove_o_original (test_f34_sdd_investigar.AT005_Travessia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 358, in test_frente_que_ja_tem_o_arquivo_nao_remove_o_original
+    self.assertIn("JA_EXISTE " + rel, out)
+AssertionError: 'JA_EXISTE sdd/features/INVESTIGACAO_RELATORIO_MENSAL.md' not found in 'RESULTADO: NADA A COPIAR\n→ nenhum documento com o nome desta frente estava fora do git; siga normalmente.\n'
+
+======================================================================
+FAIL: test_git_add_sem_commit_e_copiado_e_fica (test_f34_sdd_investigar.AT005_Travessia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 341, in test_git_add_sem_commit_e_copiado_e_fica
+    self.assertIn("COPIADO " + rel, out)
+AssertionError: 'COPIADO sdd/features/INVESTIGACAO_RELATORIO_MENSAL.md' not found in 'RESULTADO: NADA A COPIAR\n→ nenhum documento com o nome desta frente estava fora do git; siga normalmente.\n'
+
+======================================================================
+FAIL: test_investigacao_e_movida_e_engenharia_reversa_copiada (test_f34_sdd_investigar.AT005_Travessia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 320, in test_investigacao_e_movida_e_engenharia_reversa_copiada
+    self.assertIn("MOVIDO " + inv, out)
+AssertionError: 'MOVIDO sdd/features/INVESTIGACAO_RELATORIO_MENSAL.md' not found in 'RESULTADO: NADA A COPIAR\n→ nenhum documento com o nome desta frente estava fora do git; siga normalmente.\n'
+
+======================================================================
+FAIL: test_nome_parecido_nao_e_tocado (test_f34_sdd_investigar.AT005_Travessia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 331, in test_nome_parecido_nao_e_tocado
+    self.assertIn("PARECIDO " + rel, out)
+AssertionError: 'PARECIDO sdd/features/INVESTIGACAO_RELATORIO_MENSAL_V2.md' not found in 'RESULTADO: NADA A COPIAR\n→ nenhum documento com o nome desta frente estava fora do git; siga normalmente.\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.575s
+
+FAILED (failures=4)
+[exit=1]

@@ -1,0 +1,15 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT006_Arquivamento
+.F
+======================================================================
+FAIL: test_investigacao_e_engenharia_reversa_vao_com_a_feature (test_f34_sdd_investigar.AT006_Arquivamento)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 387, in test_investigacao_e_engenharia_reversa_vao_com_a_feature
+    self.assertIn("sdd/features/INVESTIGACAO_A.md  →  sdd/archive/A/INVESTIGACAO_A.md", out)
+AssertionError: 'sdd/features/INVESTIGACAO_A.md  →  sdd/archive/A/INVESTIGACAO_A.md' not found in '\n== Lote com-ledger: 1 arquivo(s) ==\n  sdd/features/DEFINE_A.md  →  sdd/archive/A/DEFINE_A.md\n\n== Lote sem-ledger: 0 arquivo(s) ==\n\n== Lote soltos: 0 arquivo(s) ==\n\n== Protegidos: 0 grupo(s) ==\n\n== Recentes (ficam): 0 grupo(s) ==\n\n== Sem classificação (decisão sua): 2 ==\n  sdd/features/ENGENHARIA_REVERSA_A.md\n  sdd/features/INVESTIGACAO_A.md\n\n== Subpastas (ficam): 0 ==\n\nTOTAIS: com-ledger=1 · sem-ledger=0 · soltos=0 · protegidos=0 · recentes=0 · sem classificação=2 · subpastas=0\nNada foi movido.\nRESULTADO: SIMULACAO\n→ para mover, rode com --lote <nome> --aplicar, um lote por vez.\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.497s
+
+FAILED (failures=1)
+[exit=1]

@@ -42,6 +42,7 @@ que mais precisam dele). Aqui ele vira contrato.
 | Etapa | ✅ quando existe no worktree |
 |---|---|
 | setup | worktree + branch (`git rev-parse --abbrev-ref HEAD`) |
+| /sdd-investigar | `sdd/features/INVESTIGACAO_{F}.md` (ou em `sdd/archive/{F}/`); ➖ quando a linha `Investigação` do DEFINE diz `N.A. — …` ou `pulada — …`; ⬜ no resto, e a casa só aparece no kanban quando é ✅ ou ➖ (entre `setup` e `/brainstorm`) |
 | /sdd-brainstorm | `sdd/features/BRAINSTORM_{F}.md` |
 | /sdd-define | `sdd/features/DEFINE_{F}.md` |
 | /sdd-ux-review | `sdd/reviews/UX_REVIEW_{F}.md` |

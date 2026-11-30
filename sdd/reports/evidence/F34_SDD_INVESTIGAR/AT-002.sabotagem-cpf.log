@@ -1,0 +1,20 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT002
+# sabotagem: .agents/skills/sdd-investigar/scripts/investigacao_lint.py: «if (s * 10 % 11) % 10 != int(d[n]):» → «if False:» (cópia de HEAD 032ab6a)
+# sem a sabotagem: exit 0
+.......F
+======================================================================
+FAIL: test_sem_falso_positivo (test_f34_sdd_investigar.AT002_SoLeituraEDadoPessoal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.zRwMYz/copia/tests/test_f34_sdd_investigar.py", line 238, in test_sem_falso_positivo
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : FALHA dado-pessoal: linha 8 tem CPF; no documento entram só contagens
+RESULTADO: REPROVADO (1 falha(s))
+→ corrija cada linha acima e rode de novo.
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.836s
+
+FAILED (failures=1)
+[exit=1]

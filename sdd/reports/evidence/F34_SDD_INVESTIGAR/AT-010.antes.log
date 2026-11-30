@@ -1,0 +1,7 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_copiar_docs test_sdd_archive test_verify_gate test_governanca_gate test_f24_release_enxuta test_gerar_starter
+.............................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 205 tests in 191.032s
+
+OK
+[exit=0]

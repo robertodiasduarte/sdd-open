@@ -354,6 +354,18 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **O que vai perguntar** | Qual é o sistema (nome e site); até onde vai o estudo quando as fontes públicas não mostram algo; e, daí em diante, as perguntas do Brainstorm e do Define. |
 | **Limite** | Usa fontes públicas e a sua própria conta, só lendo; não copia marca nem código. Sem pesquisa na internet, o levantamento sai parcial e diz o que faltou. |
 
+#### sdd-investigar
+
+| | |
+|---|---|
+| **Para que serve** | Mostra, com prova, como o **seu** sistema funciona hoje na parte que você quer mudar, antes do Brainstorm. Só lê o código e os dados; nunca muda nada. É opcional. |
+| **Quando usar** | Você vai mudar uma regra que já existe, ou chegou com uma pergunta como "hoje os alunos acessam todas as gravações, certo?". |
+| **Quando não usar** | Para uma funcionalidade nova, que não mexe em nada existente; para estudar um sistema de outra empresa (é a `sdd-engenharia-reversa-saas`). |
+| **Como pedir** | *"use a skill sdd-investigar — quero mudar a regra de acesso às gravações; hoje todo aluno vê tudo, certo?"* |
+| **O que produz** | `sdd/features/INVESTIGACAO_{F}.md`, com 7 perguntas fixas (como funciona hoje, quantos casos, todas as variantes, todos os caminhos, o que já existe parecido, dados faltantes, decisões) e cada afirmação com a prova. Vale só para esta frente e é arquivado na publicação. |
+| **O que vai perguntar** | A sua pergunta, como você a diria; e, se o agente não tiver acesso ao banco, se você roda as consultas prontas (só leitura) e cola os números. |
+| **Limite** | Do banco entram só contagens: nunca nome, CPF, e-mail ou telefone. Pular é sempre possível e fica registrado no DEFINE. |
+
 #### sdd-brainstorm
 
 | | |

@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/verify-gate.sh --p
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.9.2"
+  version: "2.10.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "1"
@@ -14,7 +14,7 @@ metadata:
 # sdd-define — Fase 1
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-define v2.9.2 · nov/2026`
+`sdd-define v2.10.0 · nov/2026`
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -85,6 +85,12 @@ de `sdd/playbook.md`.
 **Sem acesso, não finja:** não diga que leu, inspecionou, escreveu, gravou ou rodou o que não leu, inspecionou,
 escreveu, gravou ou rodou; sem o código à vista, não invente caminho, comando nem biblioteca: o que falta vira
 pergunta ou suposição rotulada.
+
+**Algo que já existe vai mudar?** Com `sdd/features/INVESTIGACAO_{F}.md` (skill `sdd-investigar`), leia-o e cite os
+`I-nn` em vez de investigar de novo. Sem ele: pista clara de que a entrada altera um comportamento que já existe (cita
+tabela, função ou tela do código, ou fala em "hoje", "atual", "mudar", "regra") ⇒ recomende `/sdd-investigar` numa
+linha, com a opção de pular; na dúvida, pergunte uma vez "Isso muda algo que já funciona hoje?"; ideia nova, sem
+pista ⇒ nada. Pular nunca trava: o DEFINE registra a linha `Investigação`.
 
 ### 1.5. Contexto de domínio (cartógrafo)
 
@@ -238,8 +244,9 @@ precisa de **baseline vermelho**: rode contra a árvore antes da mudança; se j�
 ### 9. Gravar
 
 `sdd/features/DEFINE_{FEATURE}.md` com o template preenchido, Status `Ready for Design` (ou
-`Ready for UX Review` se há interface), a linha `CONTEXTO de domínio` do passo 1.5 e a linha
-`Governança` = `pendente` (o passo 11 escreve a final).
+`Ready for UX Review` se há interface), a linha `CONTEXTO de domínio` do passo 1.5, a linha
+`Governança` = `pendente` (o passo 11 escreve a final) e a linha **Investigação**: `INVESTIGACAO_{F}.md · conferida em
+AAAA-MM-DD`, `N.A. — <motivo>` ou `pulada — <motivo>` (sem ela, o `verify-gate.sh` só avisa).
 
 ### 10. Conferir o KB Domains
 

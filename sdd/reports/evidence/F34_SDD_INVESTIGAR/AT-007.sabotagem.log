@@ -1,0 +1,59 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT007
+# sabotagem: sdd/bin/verify-gate.sh: «echo "⚠️  investigação: linha ausente» → «finalizar 5; echo "⚠️  investigação: linha ausente» (cópia de HEAD 032ab6a)
+# sem a sabotagem: exit 0
+.
+======================================================================
+FAIL: test_sem_a_linha_avisa_e_o_exit_nao_muda (test_f34_sdd_investigar.AT007_AvisoNoGate) (cmd='true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yPTaVN/copia/tests/test_f34_sdd_investigar.py", line 427, in test_sem_a_linha_avisa_e_o_exit_nao_muda
+    self.assertEqual(rc, esperado, out)
+AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+→ resolva os marcadores de ambiguidade no DEFINE e volte ao Define.
+
+
+======================================================================
+FAIL: test_sem_a_linha_avisa_e_o_exit_nao_muda (test_f34_sdd_investigar.AT007_AvisoNoGate) (cmd='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yPTaVN/copia/tests/test_f34_sdd_investigar.py", line 427, in test_sem_a_linha_avisa_e_o_exit_nao_muda
+    self.assertEqual(rc, esperado, out)
+AssertionError: 5 != 2 : RESULTADO: CLARIFICAR
+→ resolva os marcadores de ambiguidade no DEFINE e volte ao Define.
+
+
+======================================================================
+FAIL: test_valor_que_nao_e_final_avisa (test_f34_sdd_investigar.AT007_AvisoNoGate) (valor='pendente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yPTaVN/copia/tests/test_f34_sdd_investigar.py", line 442, in test_valor_que_nao_e_final_avisa
+    self.assertEqual(rc, 0, out)
+AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+→ resolva os marcadores de ambiguidade no DEFINE e volte ao Define.
+
+
+======================================================================
+FAIL: test_valor_que_nao_e_final_avisa (test_f34_sdd_investigar.AT007_AvisoNoGate) (valor='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yPTaVN/copia/tests/test_f34_sdd_investigar.py", line 442, in test_valor_que_nao_e_final_avisa
+    self.assertEqual(rc, 0, out)
+AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+→ resolva os marcadores de ambiguidade no DEFINE e volte ao Define.
+
+
+======================================================================
+FAIL: test_valor_que_nao_e_final_avisa (test_f34_sdd_investigar.AT007_AvisoNoGate) (valor='pulada — <motivo>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yPTaVN/copia/tests/test_f34_sdd_investigar.py", line 442, in test_valor_que_nao_e_final_avisa
+    self.assertEqual(rc, 0, out)
+AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+→ resolva os marcadores de ambiguidade no DEFINE e volte ao Define.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.430s
+
+FAILED (failures=5)
+[exit=1]

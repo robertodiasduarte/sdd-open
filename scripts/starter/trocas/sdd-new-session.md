@@ -25,8 +25,10 @@ Ofereça a skill `sdd-iniciar-repo` (vem com o starter):
 
 ## SKILL.md
 <<<< antes
-**O que esta skill NÃO faz:** não commita, não faz push, não apaga, não integra. Só cria (a exceção é a linha
+**O que esta skill NÃO faz:** não commita, não faz push, não apaga (salvo a investigação `MOVIDO` do passo 4, já
+copiada e conferida), não integra. Só cria (a exceção é a linha
 da fila de frentes do Passo 3, com `sdd/bin/roadmap.sh`, o seu OK, e 11 sem a fila ⇒ nada). Fechar a frente
 ====
-**O que esta skill NÃO faz:** não commita, não faz push, não apaga, não integra. Só cria. Fechar a frente
+**O que esta skill NÃO faz:** não commita, não faz push, não apaga (salvo a investigação `MOVIDO` do passo 4, já
+copiada e conferida), não integra. Só cria. Fechar a frente
 >>>> depois

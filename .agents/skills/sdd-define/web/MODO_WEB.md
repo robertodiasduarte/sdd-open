@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Define
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-define v2.9.2 · nov/2026`
+`sdd-define v2.10.0 · nov/2026`
 
 ## Quick start
 
@@ -116,6 +116,11 @@ Extrair:
 - TBDs, limitações e perguntas pendentes.
 
 Tratar decisões validadas no Brainstorm como contexto pré-validado. Não reabrir perguntas de descoberta sem motivo concreto.
+
+**Algo que já existe vai mudar?** Com um `INVESTIGACAO_{F}.md` (skill `sdd-investigar`), leia-o e cite os `I-nn`. Sem
+ele: pista clara de que a entrada altera um comportamento que já existe ⇒ recomende `/sdd-investigar` numa linha, com a
+opção de pular; na dúvida, pergunte uma vez "Isso muda algo que já funciona hoje?"; ideia nova ⇒ nada. Registre no
+Technical Context a linha `Investigação` (o documento, `N.A. — <motivo>` ou `pulada — <motivo>`); ela nunca trava.
 
 ### 2. Criar o rascunho a partir do asset
 

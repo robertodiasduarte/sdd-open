@@ -1,0 +1,17 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT005
+# sabotagem: .agents/skills/sdd-new-session/scripts/copiar-docs.sh: «if ! git -C "${PRINCIPAL}" ls-files --error-unmatch -- "${rel}" >/dev/null 2>&1; then» → «if true; then» (cópia de HEAD 032ab6a)
+# sem a sabotagem: exit 0
+.F...
+======================================================================
+FAIL: test_git_add_sem_commit_e_copiado_e_fica (test_f34_sdd_investigar.AT005_Travessia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.v2EnNY/copia/tests/test_f34_sdd_investigar.py", line 343, in test_git_add_sem_commit_e_copiado_e_fica
+    self.assertIn("COPIADO " + rel, out)
+AssertionError: 'COPIADO sdd/features/INVESTIGACAO_RELATORIO_MENSAL.md' not found in 'MOVIDO sdd/features/INVESTIGACAO_RELATORIO_MENSAL.md\nRESULTADO: 1 COPIADO(S)\n→ Os documentos da feature já estão na frente; a investigação (MOVIDO) saiu do checkout principal e agora só existe na frente.\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.475s
+
+FAILED (failures=1)
+[exit=1]

@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 (report-lint.py). Roda 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.17.1"
+  version: "2.18.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "3"
@@ -14,7 +14,7 @@ metadata:
 # sdd-build — Fase 3
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-build v2.17.1 · nov/2026`
+`sdd-build v2.18.0 · nov/2026`
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -105,6 +105,10 @@ Confira a flag `LLM Prompts` do DEFINE contra o DESIGN: `true` sem a seção `LL
 ou `false` com ela, ⇒ pare e itere o DESIGN antes de codar. O drift do passo 4 continua armado nos
 dois casos. Script de `sdd/bin/` que não existir (instalação antiga) ⇒ rode o `init` de novo: ele
 completa o que falta em `sdd/`.
+
+Com `sdd/features/INVESTIGACAO_{F}.md`, rode `bash sdd/bin/investigacao-lint.sh --validade sdd/features/INVESTIGACAO_{F}.md`
+antes da 1ª tarefa: exit 1 ⇒ diga ao aluno quais afirmações venceram e refaça só essas com a `sdd-investigar` antes de
+codar o que depende delas; nunca trava o Build. Sem o documento, nada.
 
 Repita a varredura de landmines por superfície (o manifest cresce no build):
 `sdd/bin/playbook-lint.sh --grep "<termo>" sdd/playbook.md`. Registre **só os IDs** em

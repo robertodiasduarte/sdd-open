@@ -1,0 +1,79 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT002 -k RevisaoCodigo
+# sabotagem: .agents/skills/sdd-investigar/scripts/investigacao_lint.py: «if comando and not comando.startswith(INICIO_LEITURA):» → «if False:» (cópia de HEAD 032ab6a)
+# sem a sabotagem: exit 0
+........................
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='VACUUM FULL t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x93klo/copia/tests/test_f34_sdd_investigar.py", line 567, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='REINDEX TABLE t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x93klo/copia/tests/test_f34_sdd_investigar.py", line 567, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='REFRESH MATERIALIZED VIEW mv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x93klo/copia/tests/test_f34_sdd_investigar.py", line 567, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql="COMMENT ON TABLE t IS 'x'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x93klo/copia/tests/test_f34_sdd_investigar.py", line 567, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='LOCK TABLE t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x93klo/copia/tests/test_f34_sdd_investigar.py", line 567, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='SET session_replication_role = replica')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x93klo/copia/tests/test_f34_sdd_investigar.py", line 567, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+======================================================================
+FAIL: test_r1_so_leitura_por_lista_do_que_pode (test_f34_sdd_investigar.RevisaoCodigo) (sql='CLUSTER t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x93klo/copia/tests/test_f34_sdd_investigar.py", line 567, in test_r1_so_leitura_por_lista_do_que_pode
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : RESULTADO: OK
+→ o documento pode ser lido pelo Brainstorm e pelo Define.
+
+
+----------------------------------------------------------------------
+Ran 25 tests in 10.908s
+
+FAILED (failures=7)
+[exit=1]

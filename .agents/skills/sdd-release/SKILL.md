@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos s
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.21.0"
+  version: "2.22.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,7 +15,7 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.21.0 · nov/2026`
+`sdd-release v2.22.0 · nov/2026`
 
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
@@ -93,6 +93,8 @@ diff-base (`git merge-base origin/{default_branch} HEAD`). Rode `bash sdd/bin/ve
 exit 10 ⇒ a frase de versão nova (`references/como-falar.md`) no relatório e no bloco do OK, sem abortar; senão, nada.
 Rode `bash sdd/bin/trilha.sh {F}` (base `origin/{default_branch}`): `TRILHA: curta` (sem DEFINE, até 3 arquivos e 100 linhas
 fora dos documentos do SDD) ou `completa` (exit 1); o resultado vai para o ledger (`trilha:`). Exit 2 ou 64 (o script não decidiu) ⇒ grave `completa`, com o motivo.
+Linha `AVISO: investigação:` na saída (curta que toca o banco sem `INVESTIGACAO_{F}.md`) ⇒ repita-a no bloco do OK e grave
+`aviso_investigacao: "<a linha>"` no ledger; não aborta nem muda a trilha.
 Com `sdd/bin/roadmap.sh`, rode `bash sdd/bin/roadmap.sh lint` (11, sem a fila ⇒ nada): exit 2 ⇒ aviso no bloco do OK ("a fila
 de frentes tem erro; `roadmap.sh lint` mostra a linha"), nunca aborta; 0 ⇒ o número de avisos vai para o relatório final.
 
@@ -343,7 +345,8 @@ Toda mensagem daqui em diante diz que a publicação já terminou: uma espera se
     bloco Publicado se repete no "Histórico de slices". Ledger com `trilha: curta` ⇒ **ficha curta**: Ficha, Publicado e Falta, até 20 linhas.
     `python3 sdd/bin/handoff-lint.py sdd/handoffs/HANDOFF_{F}.md` sai 0 (na trilha curta, com `--curta`, que reprova
     acima de 20 linhas fora do prompt de retomada).
-15. **Arquivamento.** Ledger desta release com `estado: shipado` ⇒ mova os artefatos SDD da família para
+15. **Arquivamento.** Ledger desta release com `estado: shipado` ⇒ mova os artefatos SDD da família (inclusive
+    `INVESTIGACAO_{F}.md` e `ENGENHARIA_REVERSA_{F}.md`, quando existem com o nome da feature) para
     `sdd/archive/{F}/` com `git mv`, um a um, nunca glob que arraste features de nome parecido (o Status ✅ da ficha já
     veio no item 14). `parcial` ou `pausa` ⇒ pule (slices seguintes ainda leem os arquivos). A faxina retroativa do passivo é outra
     operação, deliberada: `python3 sdd/bin/sdd-archive.py` (simulação por padrão; depois, `--lote <nome> --aplicar`,

@@ -5,7 +5,8 @@ O item 15 (Arquivamento) da sdd-release arquiva só a feature que acabou de fech
 Tudo é `git mv`: o histórico fica (`git log --follow`). Nunca apaga, nunca commita, nunca toca sdd/releases/,
 sdd/archive/ nem subpasta nenhuma (sdd/reports/evidence/ inclusive).
 
-Lotes (uma feature = grupo pelo nome depois do prefixo BRAINSTORM_, DEFINE_, DESIGN_, BUILD_REPORT_, UX_REVIEW_ …):
+Lotes (uma feature = grupo pelo nome depois do prefixo BRAINSTORM_, DEFINE_, DESIGN_, BUILD_REPORT_, UX_REVIEW_,
+INVESTIGACAO_, ENGENHARIA_REVERSA_ …; um grupo só de ENGENHARIA_REVERSA_ não forma lote):
   com-ledger  o grupo tem sdd/releases/<F>/, quieto há --dias-a (30)        → sdd/archive/<F>/
   sem-ledger  sem ledger, com documento em sdd/features/, quieto há --dias-b (60) → sdd/archive/<F>/
   soltos      report ou review sem esse grupo, quieto há --dias-b           → sdd/archive/_REPORTS_<AAAA-MM>/
@@ -33,7 +34,8 @@ PASTAS = ("features", "reports", "reviews")
 # O mais longo primeiro: com FIX antes de FIX_REPORT, FIX_REPORT_F14 viraria a feature REPORT_F14 e escaparia da ficha aberta.
 PREFIXOS = "|".join(sorted(("BRAINSTORM", "DEFINE", "DESIGN", "UX_REVIEW", "GOVERNANCA_REVIEW", "BUILD_REPORT", "DRIVE_REPORT", "AVALIACAO",
                             "REVISAO_DESIGN", "REVISAO", "RUNBOOK", "PLANO", "SPEC", "EVIDENCIA", "RELEASE", "CHECKLIST", "ANALISE", "AUDITORIA",
-                            "PROPOSTA", "BUILD_PLAN", "FIX", "FIX_REPORT", "SMOKE"), key=len, reverse=True))
+                            "PROPOSTA", "BUILD_PLAN", "FIX", "FIX_REPORT", "SMOKE", "INVESTIGACAO",
+                            "ENGENHARIA_REVERSA"), key=len, reverse=True))
 SUFIXOS = r"(?:_FIX\d*|_AUDITORIA.*|_\d{4}-\d{2}-\d{2}.*|_\d{8}.*)?"
 # Só o slice minúsculo (_s2, _s3b) sai do nome; _V2 e _S4 maiúsculos são nome de feature.
 RX = re.compile(r"^(?:" + PREFIXOS + r")_([A-Za-z0-9][A-Za-z0-9_-]*?)(?:_s\d+[a-z]?)?" + SUFIXOS + r"\.md$")
@@ -197,6 +199,12 @@ def main():
                 nomes[g].update((g, inteiro))
             else:
                 sem_grupo.append(p)
+    # Estudo de engenharia reversa leva o nome do SaaS e pode servir a mais de uma frente (F34, Decision 7): só vai
+    # com uma feature quando divide o grupo com outro documento dela; sozinho, fica como estava (sem classificação).
+    for g in [g for g, arqs in grupos.items() if all(os.path.basename(p).startswith("ENGENHARIA_REVERSA_") for p in arqs)]:
+        sem_grupo.extend(grupos.pop(g))
+        nomes.pop(g, None)
+    sem_grupo.sort()
 
     def ficha_do_nome(nome):
         """A ficha aberta cujo nome aparece no nome do arquivo, como palavra inteira, em qualquer caixa: `F1` não casa `F14`,

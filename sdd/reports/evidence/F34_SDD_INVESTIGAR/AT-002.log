@@ -1,0 +1,7 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT002_SoLeituraEDadoPessoal
+........
+----------------------------------------------------------------------
+Ran 8 tests in 4.875s
+
+OK
+[exit=0]

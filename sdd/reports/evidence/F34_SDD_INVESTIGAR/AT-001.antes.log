@@ -1,0 +1,194 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT001_Estrutura
+FFFF
+======================================================================
+FAIL: test_cabecalho_incompleto_reprova (test_f34_sdd_investigar.AT001_Estrutura) (campo='Conferido em')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 122, in test_cabecalho_incompleto_reprova
+    self.assertIn("cabecalho-ausente", out)
+AssertionError: 'cabecalho-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cabecalho_incompleto_reprova (test_f34_sdd_investigar.AT001_Estrutura) (campo='Commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 122, in test_cabecalho_incompleto_reprova
+    self.assertIn("cabecalho-ausente", out)
+AssertionError: 'cabecalho-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cabecalho_incompleto_reprova (test_f34_sdd_investigar.AT001_Estrutura) (campo='Pergunta de partida')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 122, in test_cabecalho_incompleto_reprova
+    self.assertIn("cabecalho-ausente", out)
+AssertionError: 'cabecalho-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cada_secao_ausente_reprova_nomeando (test_f34_sdd_investigar.AT001_Estrutura) (secao='## 1. Como funciona hoje')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 112, in test_cada_secao_ausente_reprova_nomeando
+    self.assertIn("secao-ausente", out)
+AssertionError: 'secao-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cada_secao_ausente_reprova_nomeando (test_f34_sdd_investigar.AT001_Estrutura) (secao='## 2. Quantos casos reais')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 112, in test_cada_secao_ausente_reprova_nomeando
+    self.assertIn("secao-ausente", out)
+AssertionError: 'secao-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cada_secao_ausente_reprova_nomeando (test_f34_sdd_investigar.AT001_Estrutura) (secao='## 3. Todas as variantes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 112, in test_cada_secao_ausente_reprova_nomeando
+    self.assertIn("secao-ausente", out)
+AssertionError: 'secao-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cada_secao_ausente_reprova_nomeando (test_f34_sdd_investigar.AT001_Estrutura) (secao='## 4. Todos os caminhos')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 112, in test_cada_secao_ausente_reprova_nomeando
+    self.assertIn("secao-ausente", out)
+AssertionError: 'secao-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cada_secao_ausente_reprova_nomeando (test_f34_sdd_investigar.AT001_Estrutura) (secao='## 5. O que já existe parecido')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 112, in test_cada_secao_ausente_reprova_nomeando
+    self.assertIn("secao-ausente", out)
+AssertionError: 'secao-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cada_secao_ausente_reprova_nomeando (test_f34_sdd_investigar.AT001_Estrutura) (secao='## 6. Dados faltantes ou sujos')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 112, in test_cada_secao_ausente_reprova_nomeando
+    self.assertIn("secao-ausente", out)
+AssertionError: 'secao-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_cada_secao_ausente_reprova_nomeando (test_f34_sdd_investigar.AT001_Estrutura) (secao='## 7. Decisões, perguntas abertas e fora do escopo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 112, in test_cada_secao_ausente_reprova_nomeando
+    self.assertIn("secao-ausente", out)
+AssertionError: 'secao-ausente' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_comentario_html_do_sync_antes_do_cabecalho_e_aceito (test_f34_sdd_investigar.AT001_Estrutura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 160, in test_comentario_html_do_sync_antes_do_cabecalho_e_aceito
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dados_que_cita_consulta_inexistente_reprova (test_f34_sdd_investigar.AT001_Estrutura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 156, in test_dados_que_cita_consulta_inexistente_reprova
+    self.assertIn("Q-01", out)
+AssertionError: 'Q-01' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_documento_valido_sai_0 (test_f34_sdd_investigar.AT001_Estrutura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 104, in test_documento_valido_sai_0
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_evidencia_que_nao_casa_com_a_classe_reprova (test_f34_sdd_investigar.AT001_Estrutura) (classe='codigo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 150, in test_evidencia_que_nao_casa_com_a_classe_reprova
+    self.assertIn("evidencia", out)
+AssertionError: 'evidencia' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_evidencia_que_nao_casa_com_a_classe_reprova (test_f34_sdd_investigar.AT001_Estrutura) (classe='dados')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 150, in test_evidencia_que_nao_casa_com_a_classe_reprova
+    self.assertIn("evidencia", out)
+AssertionError: 'evidencia' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_evidencia_que_nao_casa_com_a_classe_reprova (test_f34_sdd_investigar.AT001_Estrutura) (classe='documentado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 150, in test_evidencia_que_nao_casa_com_a_classe_reprova
+    self.assertIn("evidencia", out)
+AssertionError: 'evidencia' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_evidencia_que_nao_casa_com_a_classe_reprova (test_f34_sdd_investigar.AT001_Estrutura) (classe='informado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 150, in test_evidencia_que_nao_casa_com_a_classe_reprova
+    self.assertIn("evidencia", out)
+AssertionError: 'evidencia' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_evidencia_que_nao_casa_com_a_classe_reprova (test_f34_sdd_investigar.AT001_Estrutura) (classe='inferido')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 150, in test_evidencia_que_nao_casa_com_a_classe_reprova
+    self.assertIn("evidencia", out)
+AssertionError: 'evidencia' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_evidencia_que_nao_casa_com_a_classe_reprova (test_f34_sdd_investigar.AT001_Estrutura) (classe='nao_verificado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 150, in test_evidencia_que_nao_casa_com_a_classe_reprova
+    self.assertIn("evidencia", out)
+AssertionError: 'evidencia' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_linha_sem_id_classe_invalida_e_id_repetido (test_f34_sdd_investigar.AT001_Estrutura) (classe='sem-id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 135, in test_linha_sem_id_classe_invalida_e_id_repetido
+    self.assertIn(classe, out)
+AssertionError: 'sem-id' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_linha_sem_id_classe_invalida_e_id_repetido (test_f34_sdd_investigar.AT001_Estrutura) (classe='classe-invalida')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 135, in test_linha_sem_id_classe_invalida_e_id_repetido
+    self.assertIn(classe, out)
+AssertionError: 'classe-invalida' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_linha_sem_id_classe_invalida_e_id_repetido (test_f34_sdd_investigar.AT001_Estrutura) (classe='id-repetido')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 135, in test_linha_sem_id_classe_invalida_e_id_repetido
+    self.assertIn(classe, out)
+AssertionError: 'id-repetido' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_lint_de_200_linhas_em_menos_de_2_s (test_f34_sdd_investigar.AT001_Estrutura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/tests/test_f34_sdd_investigar.py", line 166, in test_lint_de_200_linhas_em_menos_de_2_s
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar/.agents/skills/sdd-investigar/scripts/investigacao_lint.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.085s
+
+FAILED (failures=23)
+[exit=1]

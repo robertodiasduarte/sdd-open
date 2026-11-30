@@ -35,7 +35,8 @@ Palavras usadas: `INSTALADO` · `SINCRONIZADO` · `ATUALIZADO` · `ATUALIZADO, N
 `ENTRADA CONFERIDA` · `ENTRADA RECUSADA` · `NADA A JULGAR` · `REGISTRADO` (playbook-curator.sh; ver
 [playbook-curation.md](playbook-curation.md)) · `CURTA` · `COMPLETA` · `GIT FALHOU` (trilha.sh) · `GRAVADO` · `SEM LEDGER` ·
 `LEDGER ILEGÍVEL` (ficha-publicado.py) · `PUBLICA` · `NAO_PUBLICA` · `NAO_SEI` (push-de-papel.py da `sdd-release`) ·
-`NADA A COPIAR` (copiar-docs.sh da `sdd-new-session`) · `CONCLUIDO` · `CONTINUAR` · `PARADA` · `FALHA` · `RECIBO GRAVADO`
+`NADA A COPIAR` (copiar-docs.sh da `sdd-new-session`) · `REPROVADO` · `VALIDO` · `VENCIDO` · `NAO DECIDIDO`
+(investigacao-lint.sh) · `CONCLUIDO` · `CONTINUAR` · `PARADA` · `FALHA` · `RECIBO GRAVADO`
 (sdd-drive.sh; ver [sdd-drive.md](sdd-drive.md)) · `NO AR` · `NAO ESTA NO AR` · `FALHOU` · `AINDA NAO SEI` (deploy-do-sha.sh) ·
 `SIMULACAO` · `MOVIDO` (sdd-archive.py) · `OK` · `REPROVOU` · `NADA A MEDIR` (slot.sh; ver
 [adaptation-guide.md](adaptation-guide.md)) · `NADA ACHADO` · `AVISOS` · `BLOQUEADO` (seguranca-varredura.sh; ver
@@ -105,7 +106,8 @@ RESULTADO: ERRO
 | `roadmap.sh` | `0` OK · `2` REPROVOU (fila malformada; no `lint`, também referência quebrada ou fila alterada fora da padrão) · `10` NADA A FAZER · `11` PULADO (sem `sdd/ROADMAP.md` na padrão) · `20` BLOQUEADO (`proximo` com `depois de` desconhecido, corte que não resolve, ou só frentes que dependem de uma descartada) · `64` ERRO DE USO ([fronts-queue.md](fronts-queue.md)) |
 | `roadmap-publicar.sh` | `0` OK (o comando do slot saiu 0) · `11` PULADO (slot vazio, sem fila ou fila sem frentes; nada roda) · `20` NAO PUBLICADO (o comando falhou, não existe, passou do teto de 60 s, aspas sem fechar no slot, ou fila ilegível; uma linha de aviso, sem o comando nem a saída dele) · `64` ERRO DE USO — nunca para quem chama ([fronts-queue.md](fronts-queue.md)) |
 | `roadmap-gravar.sh` | `0` OK (enviado, ou mostrado sem `--push`) · `2` REPROVOU (a fila ficaria inválida, frente que não existe, id repetido, decisão dupla) · `10` NADA A FAZER · `11` PULADO (sem fila; use `criar`) · `20` BLOQUEADO (a busca falhou, o envio foi recusado duas vezes, ou a mesma frente mudou em outra sessão) · `64` ERRO DE USO (sem `origin`, sem identidade do git) ([fronts-queue.md](fronts-queue.md)) |
-| `trilha.sh` | `0` TRILHA: curta · `1` TRILHA: completa (com o motivo) · `2` o git falhou · `64` uso |
+| `trilha.sh` | `0` TRILHA: curta (com a linha `AVISO: investigação:` quando o diff toca o banco sem `INVESTIGACAO_<F>.md`; o exit não muda) · `1` TRILHA: completa (com o motivo) · `2` o git falhou · `64` uso |
+| `investigacao-lint.sh` | `0` OK (lint) ou VALIDO (`--validade`) · `1` VENCIDO (`--validade`: linhas `VENCIDA I-nn (…)`) · `2` REPROVADO (linhas `FALHA <classe>: …`) ou NAO DECIDIDO (commit ou caminho desconhecido) · `64` uso, sem Python ou sem a skill `sdd-investigar` |
 | `ficha-publicado.py` | `0` GRAVADO · `1` SEM LEDGER (nada gravado) · `2` LEDGER ILEGÍVEL (a linha dele diz `n/d`; as outras são gravadas) ou ficha que não dá para ler ou gravar · `64` uso |
 | `push-de-papel.py` (em `.agents/skills/sdd-release/scripts/`) | `0` PUBLICA · `1` NAO_PUBLICA · `2` NAO_SEI · `64` uso, ou o `deploy-espera-testes.py` ausente ao lado |
 | `copiar-docs.sh` (em `.agents/skills/sdd-new-session/scripts/`) | `0` N COPIADO(S) ou NADA A COPIAR · `2` uma cópia falhou · `64` uso, pasta inexistente ou checkout principal fora de um repositório git |

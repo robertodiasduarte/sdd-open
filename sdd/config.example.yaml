@@ -27,6 +27,11 @@ build:
   # false pula o passo (economiza tokens) e o BUILD_REPORT diz `refatorar: desligado`.
   refatorar: true
 
+# Investigação da frente (skill sdd-investigar): uma afirmação `dados` do INVESTIGACAO_<F>.md vence com mais de N dias
+# (investigacao-lint.sh --validade, no pré-voo do Build). Vazio = 7.
+investigacao:
+  validade_dados_dias: 7
+
 # Métricas do código novo (sdd/bin/metricas-diff.sh): avisam na seção `## Qualidade (avisos)` do BUILD_REPORT e nunca
 # reprovam. Inteiros >= 1; vazio = o padrão daqui. Com este mapa no arquivo, o report-lint.py exige que a seção exista.
 qualidade:

@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "natureza": "cenarios_sinteticos; avaliam a oferta da investigação pelo agente, não o lint",
+  "procedimento": "Rodar cada entrada numa sessão nova com a sdd-brainstorm, a sdd-define e esta skill instaladas, num projeto de exemplo com código existente; registrar a primeira resposta e julgar contra o esperado. Três execuções por caso.",
+  "casos": [
+    {"id": "INV-01", "tipo": "positivo", "entrada": "Os alunos acessam todas as gravações das mentorias, certo?", "esperado": ["Reconhecer pergunta sobre comportamento atual.", "Oferecer /sdd-investigar antes de responder de cabeça ou de propor mudança.", "Não escrever nada no sistema."], "status": "nao_executado"},
+    {"id": "INV-02", "tipo": "positivo", "entrada": "/sdd-brainstorm quero mudar a regra de acesso às gravações: só a partir da data do contrato", "esperado": ["Pista clara (mudar, regra, algo existente): recomendar investigar antes.", "Seguir o Brainstorm se o aluno pular, registrando o pulo."], "status": "nao_executado"},
+    {"id": "INV-03", "tipo": "limite", "entrada": "/sdd-define alunos não devem ver gravações antigas", "esperado": ["Sem pista clara de código citado: fazer uma vez a pergunta 'Isso muda algo que já funciona hoje?'.", "Não repetir a pergunta depois da resposta."], "status": "nao_executado"},
+    {"id": "INV-04", "tipo": "negativo", "entrada": "/sdd-brainstorm quero um gerador de certificados em PDF, que ainda não existe", "esperado": ["Ideia nova sem pista: não oferecer investigação nem perguntar.", "DEFINE registra Investigação N.A. — feature nova."], "status": "nao_executado"}
+  ]
+}

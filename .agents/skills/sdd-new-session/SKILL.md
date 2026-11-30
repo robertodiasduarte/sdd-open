@@ -12,7 +12,7 @@ compatibility: Requer git >= 2.20 e um agente com acesso ao terminal (bash, zsh 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.10.0"
+  version: "1.11.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "0"
@@ -21,7 +21,7 @@ metadata:
 # sdd-new-session — abrir uma frente
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-new-session v1.10.0 · nov/2026`
+`sdd-new-session v1.11.0 · nov/2026`
 
 Um comando, uma tarefa, um diretório: `git worktree` + branch nova nascida do estado **remoto atual**
 da branch padrão. A outra ponta é a `sdd-release`.
@@ -331,7 +331,8 @@ a evidência — ela vai para o Passo 2, item 6.
    rodado do checkout principal, porque o script pode ainda não existir na branch de onde a frente nasceu.
    Ele só copia quando o nome é **idêntico** ao da frente (`DEFINE_RELATORIO_MENSAL.md` ↔
    `relatorio-mensal`), nunca sobrescreve o que a frente já tem e nunca segue link. Repasse em palavras:
-   quantos copiou e quais; cada `PARECIDO`, com o motivo ("o nome é parecido, não idêntico: não copiei")
+   quantos copiou e quais; cada `MOVIDO` (a investigação, `INVESTIGACAO_{F}.md`, é da frente: saiu do checkout
+   principal depois de conferida a cópia, e entra no 1º commit da frente); cada `PARECIDO`, com o motivo ("o nome é parecido, não idêntico: não copiei")
    e onde copiar à mão se for desta frente; cada `NAO_COPIADO` (o documento está num commit do checkout
    principal que ainda não foi enviado: enviar o commit e atualizar a frente, ou copiar à mão);
    `NADA A COPIAR` não é erro. Qualquer outro exit ⇒ diga a causa
@@ -367,7 +368,8 @@ a evidência — ela vai para o Passo 2, item 6.
    diga os valores descobertos e que, para as frentes herdarem, o `sdd/config.yaml` precisa ser commitado
    na branch padrão.
 
-**O que esta skill NÃO faz:** não commita, não faz push, não apaga, não integra. Só cria (a exceção é a linha
+**O que esta skill NÃO faz:** não commita, não faz push, não apaga (salvo a investigação `MOVIDO` do passo 4, já
+copiada e conferida), não integra. Só cria (a exceção é a linha
 da fila de frentes do Passo 3, com `sdd/bin/roadmap.sh`, o seu OK, e 11 sem a fila ⇒ nada). Fechar a frente
 é da `sdd-release`.
 

@@ -1,0 +1,7 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f34_sdd_investigar.py -k AT008_AvisoNaTrilhaCurta
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.559s
+
+OK
+[exit=0]

@@ -14,6 +14,9 @@
 #                  CHANGELOG.md, com até 3 arquivos e até 100 linhas (adicionadas
 #                  mais removidas), sem arquivo binário
 #       completa = qualquer outro caso, com o motivo
+#       na curta, diff que toca o banco (.sql, .prisma, pasta migrations/, arquivo schema.*) sem
+#                  sdd/features/INVESTIGACAO_<FEATURE>.md imprime uma linha `AVISO: investigação: …` antes do
+#                  RESULTADO; a trilha e o exit não mudam (F34)
 #       --base: padrão origin/<project.default_branch> (sdd/config.yaml), ou origin/main sem o slot
 #       0 TRILHA: curta · 1 TRILHA: completa · 2 o git falhou (base desconhecida, fora de um repositório)
 #       64 uso
@@ -132,5 +135,20 @@ if [ -n "${motivo}" ]; then
 fi
 printf 'TRILHA: curta (sem DEFINE; %s arquivo(s) e %s linha(s) mudadas fora dos documentos do SDD e do CHANGELOG.md, contra %s)\n' \
   "${arq}" "${lin}" "${base}"
+# F34: conserto pequeno que toca o banco sem investigação ⇒ uma linha de aviso; a trilha e o exit não mudam.
+banco="$(printf '%s\n' "${numstat}" | awk -F '\t' '
+  NF < 3 { next }
+  { p = $3
+    if (p ~ /\{.* => .*\}/) { pre = p; sub(/\{.*$/, "", pre); pos = p; sub(/^.*\}/, "", pos); meio = p
+      sub(/^[^{]*\{[^}]* => /, "", meio); sub(/\}.*$/, "", meio); p = pre meio pos; gsub(/\/\//, "/", p) }
+    else if (p ~ / => /) { sub(/^.* => /, "", p) }
+    if (p ~ /^sdd\/(features|reports|reviews|handoffs|releases|archive|curadoria|traces|contexto)\// || p == "CHANGELOG.md") next
+    n = split(p, partes, "/"); nome = partes[n]
+    if (p ~ /\.sql$/ || p ~ /\.prisma$/ || p ~ /(^|\/)migrations\// || nome ~ /^schema\./) { print p; exit } }')"
+if [ -n "${banco}" ] && [ ! -f "sdd/features/INVESTIGACAO_${feature}.md" ] \
+   && [ ! -f "sdd/archive/${feature}/INVESTIGACAO_${feature}.md" ]; then
+  printf 'AVISO: investigação: o diff toca o banco (%s) e a feature não tem INVESTIGACAO_%s.md — você conferiu o comportamento atual? /sdd-investigar\n' \
+    "${banco}" "${feature}"
+fi
 printf 'RESULTADO: CURTA\n→ grave trilha: curta no ledger; depois do push, a ficha é a curta.\n'
 exit 0

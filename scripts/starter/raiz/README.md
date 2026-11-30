@@ -19,6 +19,7 @@ Se você quer a versão avançada deste fluxo — com Verify Gate executável, c
 | Skill | Fase | Entrada | Saída |
 |---|---|---|---|
 | [`sdd-engenharia-reversa-saas`](skills/sdd-engenharia-reversa-saas/) | Estudar um sistema que já existe, antes do Brainstorm (opcional) | Um SaaS que você quer tomar como referência: fontes públicas e a sua própria conta | `ENGENHARIA_REVERSA_{SAAS}.md` (cada achado com a fonte e a classe, conferido por lint) |
+| [`sdd-investigar`](skills/sdd-investigar/) | Ver como o seu sistema funciona hoje antes de mudar uma regra (opcional, antes do Brainstorm) | A sua pergunta ("hoje isso faz X, certo?"), o código e, se der, os dados, só lendo | `INVESTIGACAO_{F}.md` (7 perguntas, cada afirmação com a classe e a prova; temporário, da frente) |
 | [`sdd-brainstorm`](skills/sdd-brainstorm/) | Explorar a ideia | Uma ideia, problema ou notas soltas | `BRAINSTORM_{FEATURE}.md` |
 | [`sdd-define`](skills/sdd-define/) | Formalizar requisitos | O arquivo de Brainstorm | `DEFINE_{FEATURE}.md` (testes de aceitação EARS, Clarity Score, Verify Gate) |
 | [`sdd-design`](skills/sdd-design/) | Arquitetar a solução | Brainstorm + Define | `DESIGN_{FEATURE}.md` (arquitetura, ADRs, File Manifest) |
@@ -52,7 +53,7 @@ Cada pasta de skill é autocontida: um `SKILL.md` com o procedimento completo, `
 
 ## De onde vêm estas skills
 
-As 19 skills deste repositório são **geradas** a partir do [SDD Open](https://github.com/robertodiasduarte/sdd-open): `sdd-checar-ambiente`, `sdd-iniciar-repo`, `sdd-higiene-dado`, `sdd-new-session`, `sdd-kb`, `sdd-seguranca`, `sdd-auditoria-harness`, `sdd-prompt-builder`, `sdd-engenharia-reversa-saas` e `sdd-loop-builder` (desde a 1ª geração, nov/2026), e `sdd-brainstorm`, `sdd-handoff`, `sdd-governanca`, `sdd-release` e `ux-review-builder` (desde a 2ª), e `sdd-define`, `sdd-design` e `sdd-build` (desde a 3ª), e `sdd-desempenho-banco` (desde a 12ª). Cada uma traz um `GERADO.txt` e não se edita aqui: quem melhora, melhora no Open, e a próxima geração traz a mudança. `docs/`, `exemplos/` e `tests/` também vêm do Open.
+As 20 skills deste repositório são **geradas** a partir do [SDD Open](https://github.com/robertodiasduarte/sdd-open): `sdd-checar-ambiente`, `sdd-iniciar-repo`, `sdd-higiene-dado`, `sdd-new-session`, `sdd-kb`, `sdd-seguranca`, `sdd-auditoria-harness`, `sdd-prompt-builder`, `sdd-engenharia-reversa-saas` e `sdd-loop-builder` (desde a 1ª geração, nov/2026), e `sdd-brainstorm`, `sdd-handoff`, `sdd-governanca`, `sdd-release` e `ux-review-builder` (desde a 2ª), e `sdd-define`, `sdd-design` e `sdd-build` (desde a 3ª), e `sdd-desempenho-banco` (desde a 12ª), e `sdd-investigar` (desde a geração da `v2.34.0`). Cada uma traz um `GERADO.txt` e não se edita aqui: quem melhora, melhora no Open, e a próxima geração traz a mudança. `docs/`, `exemplos/` e `tests/` também vêm do Open.
 
 O que a 2ª geração muda para você: brainstorm, handoff e governança funcionam igual na web (o documento sai no chat, dizendo que nada foi gravado); a `sdd-release` confere o deploy da **Vercel** ligada ao GitHub (pelo status do commit, com o endereço no fim), sem pedir token; as skills geradas guardam os documentos em `sdd/features/`, `sdd/handoffs/` e `sdd/reviews/`.
 
@@ -121,6 +122,7 @@ If you want the advanced version of this workflow — with an executable Verify 
 | Skill | Phase | Input | Output |
 |---|---|---|---|
 | [`sdd-engenharia-reversa-saas`](skills/sdd-engenharia-reversa-saas/) | Study a system that already exists, before the Brainstorm (optional) | A SaaS you want as a reference: public sources and your own account | `ENGENHARIA_REVERSA_{SAAS}.md` (each finding with its source and class, checked by a lint) |
+| [`sdd-investigar`](skills/sdd-investigar/) | See how your own system works today before changing a rule (optional, before the Brainstorm) | Your question ("today it does X, right?"), the code and, if possible, the data, read-only | `INVESTIGACAO_{F}.md` (7 questions, each claim with its class and evidence; temporary, belongs to the front) |
 | [`sdd-brainstorm`](skills/sdd-brainstorm/) | Explore the idea | An idea, problem, or rough notes | `BRAINSTORM_{FEATURE}.md` |
 | [`sdd-define`](skills/sdd-define/) | Formalize requirements | The Brainstorm file | `DEFINE_{FEATURE}.md` (EARS acceptance tests, Clarity Score, Verify Gate) |
 | [`sdd-design`](skills/sdd-design/) | Architect the solution | Brainstorm + Define | `DESIGN_{FEATURE}.md` (architecture, ADRs, File Manifest) |
@@ -154,7 +156,7 @@ Each skill folder is self-contained: a `SKILL.md` with the full procedure, `refe
 
 ## Where these skills come from
 
-All 19 skills in this repository are **generated** from [SDD Open](https://github.com/robertodiasduarte/sdd-open): `sdd-checar-ambiente`, `sdd-iniciar-repo`, `sdd-higiene-dado`, `sdd-new-session`, `sdd-kb`, `sdd-seguranca`, `sdd-auditoria-harness`, `sdd-prompt-builder`, `sdd-engenharia-reversa-saas` and `sdd-loop-builder` (since the first generation, Nov 2026), and `sdd-brainstorm`, `sdd-handoff`, `sdd-governanca`, `sdd-release` and `ux-review-builder` (since the second), and `sdd-define`, `sdd-design` and `sdd-build` (since the third), and `sdd-desempenho-banco` (since the twelfth). Each one carries a `GERADO.txt` and is not edited here: improvements go to SDD Open, and the next generation brings them. `docs/`, `exemplos/` and `tests/` also come from SDD Open.
+All 20 skills in this repository are **generated** from [SDD Open](https://github.com/robertodiasduarte/sdd-open): `sdd-checar-ambiente`, `sdd-iniciar-repo`, `sdd-higiene-dado`, `sdd-new-session`, `sdd-kb`, `sdd-seguranca`, `sdd-auditoria-harness`, `sdd-prompt-builder`, `sdd-engenharia-reversa-saas` and `sdd-loop-builder` (since the first generation, Nov 2026), and `sdd-brainstorm`, `sdd-handoff`, `sdd-governanca`, `sdd-release` and `ux-review-builder` (since the second), and `sdd-define`, `sdd-design` and `sdd-build` (since the third), and `sdd-desempenho-banco` (since the twelfth), and `sdd-investigar` (since the `v2.34.0` generation). Each one carries a `GERADO.txt` and is not edited here: improvements go to SDD Open, and the next generation brings them. `docs/`, `exemplos/` and `tests/` also come from SDD Open.
 
 What the second generation changes for you: brainstorm, handoff and governance work the same on the web (the document comes out in the chat, saying nothing was saved); `sdd-release` checks the deploy of **Vercel** connected to GitHub (through the commit status, with the address at the end), without asking for a token; the generated skills keep documents in `sdd/features/`, `sdd/handoffs/` and `sdd/reviews/`.
 

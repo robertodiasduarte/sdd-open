@@ -321,3 +321,33 @@ raio_de_impacto:
     - "invariantes"
     - "worktree"
   retorno: "<<<RAIO"
+
+investigacao:
+  skill: "`.agents/skills/sdd-investigar/`"
+  script: "`sdd/bin/investigacao-lint.sh` (invólucro) → `.agents/skills/sdd-investigar/scripts/investigacao_lint.py`"
+  documento: "sdd/features/INVESTIGACAO_<F>.md; molde `.agents/skills/sdd-investigar/assets/INVESTIGACAO_TEMPLATE.md`"
+  secoes:
+    - "1. Como funciona hoje"
+    - "2. Quantos casos reais"
+    - "3. Todas as variantes"
+    - "4. Todos os caminhos"
+    - "5. O que já existe parecido"
+    - "6. Dados faltantes ou sujos"
+    - "7. Decisões, perguntas abertas e fora do escopo"
+  classes:
+    - "codigo"
+    - "dados"
+    - "documentado"
+    - "informado"
+    - "inferido"
+    - "nao_verificado"
+  exits:
+    ok: "0"
+    vencido: "1"
+    reprovou: "2"
+    uso: "64"
+  linhas: "FALHA <classe>: … · AVISO <classe>: … · VENCIDA I-nn (…) · RESULTADO: · →"
+  validade: "codigo vence quando um arquivo citado muda entre o Commit do cabeçalho e --ref; dados, com mais de investigacao.validade_dados_dias dias (padrão 7)"
+  aviso_gate: "verify-gate.sh: linha com 'investigação: linha ausente' quando o DEFINE não tem | **Investigação** | com valor final; o exit não muda"
+  aviso_trilha: "trilha.sh: linha 'AVISO: investigação:' na curta que toca .sql, .prisma, migrations/ ou schema.* sem o documento; o exit não muda; a sdd-release grava aviso_investigacao no ledger"
+  travessia: "copiar-docs.sh: MOVIDO (copiado, conferido e removido do checkout principal, só fora do índice do git); no índice ⇒ COPIADO"

@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; funciona em qualquer agente que
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.5.2"
+  version: "2.6.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "0"
@@ -14,7 +14,7 @@ metadata:
 # sdd-brainstorm — Fase 0 (opcional)
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-brainstorm v2.5.2 · nov/2026`
+`sdd-brainstorm v2.6.0 · nov/2026`
 
 Explorar antes de especificar. O produto desta fase é **clareza**, não código: um documento
 que o `/sdd-define` consegue transformar em spec com pouca pergunta.
@@ -95,6 +95,12 @@ Como tratar cada tipo de entrada (o foco muda; as etapas obrigatórias, não):
 | feature | questione a necessidade: o que a pessoa faz hoje sem ela, e o que muda com ela |
 | comparação entre alternativas | o que se ganha e o que se perde em cada uma |
 | notas ou arquivo | leia tudo antes da primeira pergunta e cite o que já está respondido |
+
+**Algo que já existe vai mudar?** Com `sdd/features/INVESTIGACAO_{F}.md` (skill `sdd-investigar`), leia-o e cite os
+`I-nn` em vez de investigar de novo. Sem ele: pista clara de que a entrada altera um comportamento que já existe (cita
+tabela, função ou tela do código, ou fala em "hoje", "atual", "mudar", "regra") ⇒ recomende `/sdd-investigar` numa
+linha, com a opção de pular; na dúvida, pergunte uma vez "Isso muda algo que já funciona hoje?"; ideia nova, sem
+pista ⇒ nada. Pular nunca trava: o DEFINE registra a linha `Investigação`.
 
 ### 2. Perguntas de descoberta — UMA por vez
 

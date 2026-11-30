@@ -31,6 +31,7 @@
 #   4  = manual-ux: exige ASSINATURA HUMANA (não auto-passa)
 #   5  = CLARIFICAR: DEFINE tem marcador ativo de ambiguidade → voltar ao Define;
 #        ou não tem a linha `Governança` final no Technical Context (passo 11 do sdd-define não rodou)
+#   (a linha `Investigação` do Technical Context só AVISA quando falta: nunca muda o exit — F34)
 #   64 = erro de uso / bloco ausente ou malformado → DEFINE sem gate válido
 #
 # Toda saída termina em `RESULTADO: <PALAVRA>` + `→ <o que fazer>`. --strict remapeia 3/4/5 para 1, o que
@@ -204,6 +205,20 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
     CLARIFICAR_MOTIVO=governanca
     msg_governanca "${GOV:-ausente}"
     finalizar 5
+  fi
+  # ---- linha Investigação (F34): só AVISA, nunca muda o exit — a frente pode começar sem investigação ----------
+  INV="$(awk '
+    /^[[:space:]]*(```|~~~)/            { f=!f; next }
+    f                                   { next }
+    /^##[[:space:]]+Technical Context/  { sec=1; next }
+    sec && /^##[[:space:]]/             { sec=0 }
+    sec && /^[[:space:]]*\|[[:space:]]*(\*\*)?Investigação(\*\*)?[[:space:]]*\|/ {
+      n=split($0, c, "|"); v=c[3]; sub(/^[[:space:]]+/, "", v); sub(/[[:space:]]+$/, "", v)
+      if (v == "") v="(vazio)"; print v; exit }
+  ' "${DEFINE_ABS}")"
+  if ! printf '%s' "${INV}" | grep -qE '^(INVESTIGACAO_[^[:space:]<{]|(N\.A\.|pulada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{])'; then
+    echo "⚠️  investigação: linha ausente ou sem valor final (encontrado: ${INV:-ausente}); o gate segue."
+    echo "   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar)."
   fi
 fi
 
