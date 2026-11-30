@@ -8,7 +8,7 @@
 |-----------|-------|
 | **Feature** | F33_ROADMAP |
 | **Objetivo** | Controle da ordem de execução acima de uma feature (frentes, features, fatias): `sdd/bin/roadmap.sh estado|proximo|lint` sobre uma fila curta e sem status, `sdd/ROADMAP.md`, lida da branch padrão |
-| **Status** | 🚢 S1 (só leitura) publicada na **`v2.31.1`** (2026-11-29, `21a0aeb`; Release conferida: `shasum -c` OK, `VERSION` = `v2.31.1`); a tag `v2.31.0` (`23e725d`) ficou sem Release · 🚢 **S2 (ligação) publicada na `v2.32.0`** (2026-11-29, `3a831c2`; Release conferida; ficha própria: `sdd/handoffs/HANDOFF_F33S2_ROADMAP_LIGACAO.md`) · 🚢 **S3 (quadro, JSON, publicar, apetite) publicada na `v2.33.0`** (2026-11-29, `93b47cd`; ficha própria: `sdd/handoffs/HANDOFF_F33S3_ROADMAP_QUADRO.md`) · o Anexo B acabou; falta encerrar a frente na fila |
+| **Status** | 🚢 S1 (só leitura) publicada na **`v2.31.1`** (2026-11-29, `21a0aeb`; Release conferida: `shasum -c` OK, `VERSION` = `v2.31.1`); a tag `v2.31.0` (`23e725d`) ficou sem Release · 🚢 **S2 (ligação) publicada na `v2.32.0`** (2026-11-29, `3a831c2`; Release conferida; ficha própria: `sdd/handoffs/HANDOFF_F33S2_ROADMAP_LIGACAO.md`) · 🚢 **S3 (quadro, JSON, publicar, apetite) publicada na `v2.33.1`** (2026-11-30, `c5ecc56`; Release conferida; a tag `v2.33.0` ficou sem Release; ficha própria: `sdd/handoffs/HANDOFF_F33S3_ROADMAP_QUADRO.md`) · o Anexo B acabou; falta encerrar a frente na fila |
 | **Última sessão** | 2026-11-29 |
 | **Branch / pasta** | `feat/f33-roadmap` em `~/rdd-worktrees/sdd-open-f33-roadmap` (nunca enviada; publicada por commit único na `main`) |
 | **Artefatos** | `sdd/features/` ESCOPO, PESQUISA, BRAINSTORM, DEFINE (1.1), DESIGN (1.3) · `sdd/reports/BUILD_REPORT_F33_ROADMAP.md` · `sdd/reviews/LEDGER_REVISAO_F33_ROADMAP.md` · `sdd/releases/F33_ROADMAP/s1_v2.31.0.yaml` · evidência em `sdd/reports/evidence/F33_ROADMAP/` |
@@ -29,7 +29,7 @@
    1. ✅ **E7, fila real do Open** feita em 29/11 (`b7b39db`; ordem F33, F34 Investigação da frente, F35 Smoke com Playwright, F23; tabela e cronograma congelados com o ponteiro). Era: `sdd/ROADMAP.md` gravado pelo
       `roadmap-gravar.sh criar` (corte `v2.31.1`; frentes F33, F34 Smoke com Playwright e F23 em espera), e a tabela
       *Estado das frentes* e o *Cronograma recomendado* do `PLANO_F4_F15_CONSOLIDADO.md` congelados com o ponteiro.
-   2. ✅ **S3** publicada na `v2.33.0` (`93b47cd`): `roadmap.sh quadro` (K1, K8), `--json` (K2), `roadmap-publicar.sh`
+   2. ✅ **S3** publicada na `v2.33.1` (`c5ecc56`; a `v2.33.0` ficou sem Release pelo CI do Windows): `roadmap.sh quadro` (K1, K8), `--json` (K2), `roadmap-publicar.sh`
       e o slot `roadmap.publicar_cmd` com as chamadas (K3, K4), chave `apetite` (K7) e a fase da fatia aberta (detalhe
       e pendências na ficha da S3).
    3. ✨ Encerrar a frente F33 (`roadmap-gravar.sh encerrar F33`, com o OK do Roberto; o ledger `shipado` da S3 não
@@ -71,12 +71,13 @@ Curadoria: na fila (`sdd/curadoria/fila/F33_ROADMAP/20261129T163107Z`, 14 deltas
 - 2026-11-29 — S3 aberta (`F33S3_ROADMAP_QUADRO`, branch `f33-s3-roadmap`): quadro, `--json`, slot de publicar e
   apetite (Anexo B); a feature entrou na linha da F33 da fila (`6c989f7`, com o OK do Roberto); K7 decidido pelo
   Roberto: chave `apetite` no formato 1. Ficha própria: `sdd/handoffs/HANDOFF_F33S3_ROADMAP_QUADRO.md`.
-- 2026-11-29 — S3 publicada na `v2.33.0` (`93b47cd`), com o push autorizado antes pelo Roberto; o Anexo B acabou.
+- 2026-11-29 — S3 na `v2.33.0` (`93b47cd`), com o push autorizado antes pelo Roberto; o CI do Windows reprovou 1 teste.
+- 2026-11-30 — S3 publicada na `v2.33.1` (`c5ecc56`), Release conferida; o Anexo B acabou.
 
 ## Prompt de retomada
 
 ```text
-F33 Roadmap: S1 na v2.31.1, S2 na v2.32.0, S3 na v2.33.0 (sdd-open). Leia
+F33 Roadmap: S1 na v2.31.1, S2 na v2.32.0, S3 na v2.33.1 (sdd-open). Leia
 sdd/handoffs/HANDOFF_F33S3_ROADMAP_QUADRO.md (Falta e o prompt de retomada, com os passos de encerrar a F33 na fila,
 com o OK de push do Roberto, e fechar a worktree f33-s3-roadmap). Depois: bash sdd/bin/roadmap.sh proximo (F34).
 ```
