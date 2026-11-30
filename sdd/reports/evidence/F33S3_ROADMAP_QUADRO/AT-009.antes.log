@@ -1,0 +1,61 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT009 -v
+test_branch_que_mexe_num_ledger_da_frente_nao_e_fatia_nova (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_branch_que_produziu_o_ledger_continua_como_antes (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_documento_apagado_ou_arquivado_nao_e_da_fatia_nova (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... FAIL
+test_documento_arquivado_da_padrao_nao_vira_o_comando (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... FAIL
+test_documento_mudado_na_branch_da_a_fase (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... FAIL
+test_fatia_nova_sem_documento_da_brainstorm (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... test_feature_sem_ledger_em_curso_segue_o_calculo_de_antes (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_pausa_sem_documento_mantem_a_proxima_da_fila (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_worktree_sem_commit_continua_como_antes (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+
+======================================================================
+FAIL: test_documento_apagado_ou_arquivado_nao_e_da_fatia_nova (test_f33s3_roadmap_quadro.AT009_FatiaAberta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 664, in test_documento_apagado_ou_arquivado_nao_e_da_fatia_nova
+    self.assertIn("→ /sdd-brainstorm", out, err)
+AssertionError: '→ /sdd-brainstorm' not found in 'PROXIMO: F1 Um · próxima ação: decidir a próxima fatia · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n' : 
+
+======================================================================
+FAIL: test_documento_arquivado_da_padrao_nao_vira_o_comando (test_f33s3_roadmap_quadro.AT009_FatiaAberta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 628, in test_documento_arquivado_da_padrao_nao_vira_o_comando
+    self.assertIn("→ /sdd-design sdd/features/DEFINE_F1_UM.md", out, err)
+AssertionError: '→ /sdd-design sdd/features/DEFINE_F1_UM.md' not found in 'PROXIMO: F1 Um · próxima ação: decidir a próxima fatia · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n' : 
+
+======================================================================
+FAIL: test_documento_mudado_na_branch_da_a_fase (test_f33s3_roadmap_quadro.AT009_FatiaAberta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 589, in test_documento_mudado_na_branch_da_a_fase
+    self.assertIn("próxima ação: Design", out)
+AssertionError: 'próxima ação: Design' not found in 'PROXIMO: F1 Um · próxima ação: s2 relatório · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_fatia_nova_sem_documento_da_brainstorm (test_f33s3_roadmap_quadro.AT009_FatiaAberta) (pasta='repo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 578, in test_fatia_nova_sem_documento_da_brainstorm
+    self.assertIn("próxima ação: Brainstorm", out)
+AssertionError: 'próxima ação: Brainstorm' not found in 'PROXIMO: F1 Um · próxima ação: s2 relatório · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_fatia_nova_sem_documento_da_brainstorm (test_f33s3_roadmap_quadro.AT009_FatiaAberta) (pasta='f1-s2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 578, in test_fatia_nova_sem_documento_da_brainstorm
+    self.assertIn("próxima ação: Brainstorm", out)
+AssertionError: 'próxima ação: Brainstorm' not found in 'PROXIMO: F1 Um · próxima ação: s2 relatório · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n'
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.214s
+
+FAILED (failures=5)
+AT-009 branch que mexe no ledger (PASS 1 · FAIL 0)
+AT-009 branch da fatia publicada (PASS 2 · FAIL 0)
+AT-009 fatia sem documento (PASS 0 · FAIL 0)
+AT-009 frente com duas features (PASS 1 · FAIL 0)
+AT-009 pausa (PASS 1 · FAIL 0)
+AT-009 worktree sem commit (PASS 1 · FAIL 0)
+[exit=1]

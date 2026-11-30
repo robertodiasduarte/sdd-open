@@ -41,7 +41,7 @@ Palavras usadas: `INSTALADO` · `SINCRONIZADO` · `ATUALIZADO` · `ATUALIZADO, N
 [adaptation-guide.md](adaptation-guide.md)) · `NADA ACHADO` · `AVISOS` · `BLOQUEADO` (seguranca-varredura.sh; ver
 [security.md](security.md)) · `NADA NOVO` · `SEM BANCO` (desempenho-varredura.sh) · `RELATÓRIO PRONTO`
 (desempenho-diagnostico.sh; ver [performance.md](performance.md)) · `NÃO MEDIDO` (metricas-diff.sh) · `NADA A FAZER`
-(roadmap.sh; ver [fronts-queue.md](fronts-queue.md)).
+(roadmap.sh; ver [fronts-queue.md](fronts-queue.md)) · `NAO PUBLICADO` (roadmap-publicar.sh).
 
 Um estado que não é sucesso **nunca** termina em silêncio. É isto que impede o exit `3` do gate
 (inconclusivo: não é vermelho, e sem `--strict` não vira `1`) de parecer verde para quem lê.
@@ -103,6 +103,7 @@ RESULTADO: ERRO
 | `playbook-curator.sh` | `0` ok (há o que julgar, delta aplicado, par válido, bloco válido) · `1` NADA A COLHER, ou `--preparar` sem documentos · `2` playbook, delta, par ou bloco inválido, TRAVA, ou `--self-test` falhou · `3` `--cruzar` com aviso de invariante · `64` uso; no `--aplicar` e no `--aplicar-inv` o stdout é só o arquivo novo, e o `RESULTADO:` vai para stderr ([playbook-curation.md](playbook-curation.md)) |
 | `playbook-curator.sh` (fila) | `--enfileirar`: `0` ENFILEIRADO · `1` NADA A COLHER ou STAGING SEM DOCUMENTOS · `2` COLHEITA FALHOU (a entrada fica na fila, marcada) · `--fila`: `0` FILA OK · `10` FILA ACIMA DO LIMITE (mais de 5) · `--conferir-entrada`: `0` ENTRADA CONFERIDA · `1` NADA A JULGAR · `2` ENTRADA RECUSADA · `--registrar`: `0` REGISTRADO · `64` uso ([playbook-curation.md](playbook-curation.md)) |
 | `roadmap.sh` | `0` OK · `2` REPROVOU (fila malformada; no `lint`, também referência quebrada ou fila alterada fora da padrão) · `10` NADA A FAZER · `11` PULADO (sem `sdd/ROADMAP.md` na padrão) · `20` BLOQUEADO (`proximo` com `depois de` desconhecido, corte que não resolve, ou só frentes que dependem de uma descartada) · `64` ERRO DE USO ([fronts-queue.md](fronts-queue.md)) |
+| `roadmap-publicar.sh` | `0` OK (o comando do slot saiu 0) · `11` PULADO (slot vazio, sem fila ou fila sem frentes; nada roda) · `20` NAO PUBLICADO (o comando falhou, não existe, passou do teto de 60 s, aspas sem fechar no slot, ou fila ilegível; uma linha de aviso, sem o comando nem a saída dele) · `64` ERRO DE USO — nunca para quem chama ([fronts-queue.md](fronts-queue.md)) |
 | `roadmap-gravar.sh` | `0` OK (enviado, ou mostrado sem `--push`) · `2` REPROVOU (a fila ficaria inválida, frente que não existe, id repetido, decisão dupla) · `10` NADA A FAZER · `11` PULADO (sem fila; use `criar`) · `20` BLOQUEADO (a busca falhou, o envio foi recusado duas vezes, ou a mesma frente mudou em outra sessão) · `64` ERRO DE USO (sem `origin`, sem identidade do git) ([fronts-queue.md](fronts-queue.md)) |
 | `trilha.sh` | `0` TRILHA: curta · `1` TRILHA: completa (com o motivo) · `2` o git falhou · `64` uso |
 | `ficha-publicado.py` | `0` GRAVADO · `1` SEM LEDGER (nada gravado) · `2` LEDGER ILEGÍVEL (a linha dele diz `n/d`; as outras são gravadas) ou ficha que não dá para ler ou gravar · `64` uso |

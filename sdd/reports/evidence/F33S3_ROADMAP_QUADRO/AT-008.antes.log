@@ -1,0 +1,31 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT008 -v
+test_fora_do_molde_sai_2_sem_push (test_f33s3_roadmap_quadro.AT008_GravarApetite) ... FAIL
+test_incluir_editar_e_apagar (test_f33s3_roadmap_quadro.AT008_GravarApetite) ... FAIL
+
+======================================================================
+FAIL: test_fora_do_molde_sai_2_sem_push (test_f33s3_roadmap_quadro.AT008_GravarApetite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 554, in test_fora_do_molde_sai_2_sem_push
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: opção desconhecida: --apetite
+→ veja as opções com -h.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_incluir_editar_e_apagar (test_f33s3_roadmap_quadro.AT008_GravarApetite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 533, in test_incluir_editar_e_apagar
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: opção desconhecida: --apetite
+→ veja as opções com -h.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.624s
+
+FAILED (failures=2)
+[exit=1]

@@ -33,14 +33,15 @@ corte: v2.30.0
 - **`corte`** (a tag or a date) marks the past: whatever was published up to it does not ask for a line.
 - **One writer:** the queue changes only on the default branch.
 
-## The three commands
+## The commands
 
-All three read the queue from `origin/<default branch>` (or the local branch without the remote), never write, never
+All of them read the queue from `origin/<default branch>` (or the local branch without the remote), never write, never
 use the network, and exit `11` with no warning when the queue does not exist.
 
 | Command | Answers | Exit codes |
 |---|---|---|
 | `bash sdd/bin/roadmap.sh estado` | the queue in order: state, phase, slices, where it is, last movement, open count | `0` · `2` malformed queue · `10` empty |
+| `bash sdd/bin/roadmap.sh quadro` | the same fronts as `estado`, in the board columns DEPOIS (not started) · PRÓXIMO (the `proximo` front, if it has not started) · EM ANDAMENTO (open) · PUBLICADO (closed); dropped fronts sit outside the columns | same as `estado` |
 | `bash sdd/bin/roadmap.sh proximo` | one front: the first not closed whose dependencies are closed, with the next action and the command that starts it | `0` · `10` nothing to do · `20` blocked (unknown `depois de`, unresolved `corte`, only fronts that depend on a dropped one) · `2` |
 | `bash sdd/bin/roadmap.sh lint` | writing errors in the queue (fail) and drift from the disk (warn) | `0` · `2` |
 
@@ -62,6 +63,20 @@ exits `20` naming the `depois de` line. When the first candidate has not started
 
 `lint --so-fila` checks only the queue text and the cut, without reading the disk (the writer validates this way).
 
+**An open slice.** When a front is open on a branch that has commits outside the default branch and was born after the
+front's last ledger (still `parcial` or `pausa`), the phase comes from the phase documents that branch added or changed;
+with none, the next action is the Brainstorm. Until the new worktree has its first commit, the old next action shows.
+
+**`--json`** (with `estado` and `quadro`): stdout is only one JSON document, the same for both commands (`"comando"`
+tells which), with `"formato": 1`; messages and the `RESULTADO:` line go to stderr, and outside exit `0` stdout stays
+empty. Top level: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio`), `corte`, `proximo` (`id`, `acao`,
+`nota`), `referencias_quebradas`, `resumo` (`abertas`, `sem_comecar`, `encerradas`), `frentes`. Each front: `id`,
+`nome`, `posicao`, `estado`, `coluna` (`depois`, `proximo`, `em_andamento`, `publicado`, `descartada`), `fase`,
+`features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`,
+`por_que`, `decisao`, `apetite` (`horas`, `ate`). Keys only get added, never renamed or removed. No path, command,
+machine name or person name goes in it; the queue texts do (front names, `por que`, `proxima`, the decision reason),
+so mind what you write there if the board leaves your computer.
+
 ## Writing the queue: `roadmap-gravar.sh`
 
 The queue changes only through `bash sdd/bin/roadmap-gravar.sh <verb> … [--push]`: it fetches `origin/<default
@@ -74,10 +89,10 @@ forces.
 | Verb | Does |
 |---|---|
 | `criar --de <file>` | creates the queue (only when it does not exist) |
-| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--antes-de <ID>]` | adds a front (no position: at the end) |
+| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>]` | adds a front (no position: at the end) |
 | `feature <ID> <FEATURE>` | adds a feature to a front |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
-| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que <value>]` | changes a key (`""` removes it) |
+| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite <value>]` | changes a key (`""` removes it) |
 | `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | records the decision (date: today, unless given) |
 
 Exit codes: `0` OK · `2` the queue would be invalid (also unknown front, repeated id, second decision) · `10` nothing
@@ -92,9 +107,30 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   starting.
 - **Few open fronts.** `estado` ends with the open count. There is no hard limit; two or three is a good reference for
   one person.
-- **Appetite.** Decide beforehand how many hours and until which date a front is worth it (for now, in `por que`).
-  When it runs out, stop and decide: cut scope, move it down, or drop it (the circuit breaker).
+- **Appetite.** Decide beforehand how many hours and until which date a front is worth it: `- apetite: 20 h`,
+  `- apetite: até 2026-12-15` or both (`20 h até 2026-12-15`). `estado`, `quadro` and the JSON show it; nothing is
+  computed from it. When it runs out, stop and decide: cut scope, move it down, or drop it (the circuit breaker). A
+  queue that uses `apetite` needs the package `v2.33.0` or newer in every worktree: an older `roadmap.sh` rejects the
+  key until that worktree is updated.
 - **Weekly review.** `lint` → `estado` → reorder → `proximo`, one decision at a time.
 - **Dropping a front** means reviewing who depends on it: they stay blocked until someone removes the `depois de`.
 - **A worktree isolates files, not the database or external services:** two open fronts touching the same database
   can still collide.
+
+## Publishing the board: `roadmap-publicar.sh`
+
+To show the board somewhere else (a learning platform, a team page), put a command of yours in the
+`roadmap.publicar_cmd` slot of `sdd/config.yaml`. `bash sdd/bin/roadmap-publicar.sh` runs it at the end of
+`sdd-new-session`, `sdd-release` and `sdd-handoff`, with `bash -c` at the repository root, the `quadro --json`
+document on stdin and a 60 s limit. The SDD Open knows no platform: the command decides what to send and where.
+
+| Exit | Meaning |
+|---|---|
+| `0` | the command exited `0` (one line: "publicado") |
+| `11` | nothing to do: empty slot, no `sdd/config.yaml`, no queue, or a queue with no fronts; nothing runs |
+| `20` | not published: the command failed, was not found, passed the limit (it is killed), the slot has an unclosed quote, or the queue could not be read; one warning line |
+| `64` | usage |
+
+It never stops the skill that calls it, and it never shows the command or its output, so a token cannot leak to the
+terminal or a report. Keep the token in an environment variable the command reads, never in `sdd/config.yaml` (it goes
+to git). To see what the command receives: `bash sdd/bin/roadmap.sh quadro --json`.

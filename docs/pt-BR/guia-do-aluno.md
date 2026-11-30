@@ -325,7 +325,7 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **Para que serve** | Cuida da **fila de frentes** (`sdd/ROADMAP.md`): a ordem em que as frentes de trabalho vão ser feitas. Responde "onde estou?" e "o que faço agora?", e muda a fila quando você decide. |
 | **Quando usar** | Quando o projeto tem mais de uma frente ao mesmo tempo; para pôr uma ideia nova na fila, mudar a ordem, encerrar ou descartar uma frente; na revisão semanal. A `sdd-new-session` a chama sozinha ao abrir uma frente num projeto com a fila. |
 | **Quando não usar** | Num projeto com uma feature só (sem a fila, nada muda em nenhuma skill); para mudar o que uma feature faz — isso é o Define. |
-| **Como pedir** | *"use a skill sdd-roadmap — onde estou?"*; *"põe o relatório mensal no fim da fila"*; *"quero começar a usar a fila"* |
+| **Como pedir** | *"use a skill sdd-roadmap — onde estou?"*; *"mostra o quadro"*; *"põe o relatório mensal no fim da fila, com apetite de 20 horas"*; *"quero começar a usar a fila"* |
 | **O que produz** | Um commit de uma linha no `sdd/ROADMAP.md` da branch padrão, depois do seu OK; o estado de cada frente (fase, publicado, aberta) é calculado na hora, nunca escrito. |
 | **O que vai perguntar** | A decisão (onde a frente entra, o que muda, por quê) e, antes de gravar, um OK só, com a mudança resumida. Ao descartar, quem depende da frente descartada. |
 

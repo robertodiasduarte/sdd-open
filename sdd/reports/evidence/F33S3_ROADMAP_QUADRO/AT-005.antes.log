@@ -1,0 +1,111 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT005 -v
+test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... test_fila_malformada_avisa_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... FAIL
+test_fila_sem_frentes_sai_11_sem_aviso (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... FAIL
+test_teto_mata_o_comando (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... FAIL
+test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... 
+======================================================================
+FAIL: test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='sai 3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 381, in test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida
+    self.assertEqual(rc, 20, out)
+AssertionError: 127 != 20 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='não existe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 381, in test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida
+    self.assertEqual(rc, 20, out)
+AssertionError: 127 != 20 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='aspas sem fechar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 381, in test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida
+    self.assertEqual(rc, 20, out)
+AssertionError: 127 != 20 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='bloco do YAML')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 381, in test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida
+    self.assertEqual(rc, 20, out)
+AssertionError: 127 != 20 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_fila_malformada_avisa_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 396, in test_fila_malformada_avisa_sem_rodar
+    self.assertEqual(rc, 20, out)
+AssertionError: 127 != 20 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_fila_sem_frentes_sai_11_sem_aviso (test_f33s3_roadmap_quadro.AT005_NuncaPara)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 407, in test_fila_sem_frentes_sai_11_sem_aviso
+    self.assertEqual(rc, 11, out)
+AssertionError: 127 != 11 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_teto_mata_o_comando (test_f33s3_roadmap_quadro.AT005_NuncaPara)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 418, in test_teto_mata_o_comando
+    self.assertEqual(rc, 20, out)
+AssertionError: 127 != 20 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='sem config')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 365, in test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar
+    self.assertEqual(rc, 11, out)
+AssertionError: 127 != 11 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 365, in test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar
+    self.assertEqual(rc, 11, out)
+AssertionError: 127 != 11 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 365, in test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar
+    self.assertEqual(rc, 11, out)
+AssertionError: 127 != 11 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='sem fila')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 365, in test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar
+    self.assertEqual(rc, 11, out)
+AssertionError: 127 != 11 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.473s
+
+FAILED (failures=11)
+AT-005 falha em 1 linha (PASS 0 · FAIL 4)
+AT-005 pulado (PASS 0 · FAIL 4)
+[exit=1]

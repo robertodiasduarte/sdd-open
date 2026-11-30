@@ -10,10 +10,13 @@
 # USO-INICIO
 #   roadmap-gravar.sh criar --de <arquivo>                              cria a fila (só quando ela não existe)
 #   roadmap-gravar.sh incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>] [--branch <b>]
-#                     [--proxima <texto>] [--por-que <texto>] [--antes-de <ID>]     frente nova (sem posição: no fim)
+#                     [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
+#                                                                       frente nova (sem posição: no fim)
 #   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
 #   roadmap-gravar.sh mover <ID> (--antes-de <ID> | --topo | --fim)     muda a posição
-#   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que <valor>]   valor "" apaga a chave
+#   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que|--apetite <valor>]
+#                                                                       valor "" apaga a chave
+#       --apetite: "20 h", "até 2026-12-15" ou "20 h até 2026-12-15" (o roadmap.sh confere o molde)
 #   roadmap-gravar.sh encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]   decisão (a data: hoje)
 #       --push: envia o commit para origin/<padrão>. Sem ele, mostra a mudança e não envia nada.
 #       --raiz <pasta>: o projeto (padrão: a pasta atual).
@@ -63,7 +66,7 @@ ID = re.compile(r"^[A-Za-z0-9_]+$")
 NOME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*$")
 CHAVE = re.compile(r"^-\s+([^:]+):\s*(.*)$")
 CABECALHO = re.compile(r"^##\s+(\S+)")
-ORDEM = ("features", "depois de", "branch", "proxima", "por que", "decisao")
+ORDEM = ("features", "depois de", "branch", "proxima", "por que", "apetite", "decisao")
 PALAVRA = {0: "OK", 2: "REPROVOU", 10: "NADA A FAZER", 11: "PULADO", 20: "BLOQUEADO", 64: "ERRO DE USO"}
 
 
@@ -123,8 +126,8 @@ def git_bytes(*args, entrada=None, env=None):
 
 # --- argumentos ---------------------------------------------------------------------------------------------------
 VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar")
-COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--antes-de",
-             "--motivo", "--data", "--raiz")
+COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
+             "--antes-de", "--motivo", "--data", "--raiz")
 args = sys.argv[1:]
 if not args or args[0] not in VERBOS:
     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
@@ -195,9 +198,9 @@ def exige(n, como):
 
 PERMITIDAS = {
     "criar": ("--de",), "incluir": ("--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que",
-                                    "--antes-de"),
+                                    "--apetite", "--antes-de"),
     "feature": (), "mover": ("--antes-de", "--topo", "--fim"),
-    "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que"),
+    "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite"),
     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
 }
 for k in OPC:
@@ -335,7 +338,7 @@ def aplicar(texto):
         ls = ["## %s %s" % (fid, OPC["--nome"].strip())]
         valores = {"features": lista(OPC["--features"]), "depois de": lista(OPC.get("--depois-de", "")),
                    "branch": OPC.get("--branch", "").strip(), "proxima": OPC.get("--proxima", "").strip(),
-                   "por que": OPC.get("--por-que", "").strip()}
+                   "por que": OPC.get("--por-que", "").strip(), "apetite": OPC.get("--apetite", "").strip()}
         ls += ["- %s: %s" % (k, valores[k]) for k in ORDEM if valores.get(k)]
         pos = len(f.blocos)
         if "--antes-de" in OPC:
@@ -377,7 +380,8 @@ def aplicar(texto):
             if not OPC["--nome"].strip():
                 recusa("nome vazio", "toda frente tem nome; passe um.")
             cab[0] = "## %s %s" % (fid, OPC["--nome"].strip())
-        mapa = {"--branch": "branch", "--depois-de": "depois de", "--proxima": "proxima", "--por-que": "por que"}
+        mapa = {"--branch": "branch", "--depois-de": "depois de", "--proxima": "proxima", "--por-que": "por que",
+                "--apetite": "apetite"}
         for opc, chave in mapa.items():
             if opc in OPC:
                 v = OPC[opc].strip()

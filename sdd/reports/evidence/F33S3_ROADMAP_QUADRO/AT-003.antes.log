@@ -1,0 +1,41 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT003 -v
+test_nada_da_pasta_da_maquina_nem_da_pessoa (test_f33s3_roadmap_quadro.AT003_JsonSemDadoDoComputador) ... FAIL
+test_sem_fila_ou_malformada_stdout_vazio (test_f33s3_roadmap_quadro.AT003_JsonSemDadoDoComputador) ... 
+======================================================================
+FAIL: test_nada_da_pasta_da_maquina_nem_da_pessoa (test_f33s3_roadmap_quadro.AT003_JsonSemDadoDoComputador)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 265, in test_nada_da_pasta_da_maquina_nem_da_pessoa
+    self.assertEqual(rc, 0, err)
+AssertionError: 64 != 0 : 
+
+======================================================================
+FAIL: test_sem_fila_ou_malformada_stdout_vazio (test_f33s3_roadmap_quadro.AT003_JsonSemDadoDoComputador) (caso='sem fila')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 291, in test_sem_fila_ou_malformada_stdout_vazio
+    self.assertEqual(rc, esperado, err)
+AssertionError: 64 != 11 : 
+
+======================================================================
+FAIL: test_sem_fila_ou_malformada_stdout_vazio (test_f33s3_roadmap_quadro.AT003_JsonSemDadoDoComputador) (caso='malformada')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 291, in test_sem_fila_ou_malformada_stdout_vazio
+    self.assertEqual(rc, esperado, err)
+AssertionError: 64 != 2 : 
+
+======================================================================
+FAIL: test_sem_fila_ou_malformada_stdout_vazio (test_f33s3_roadmap_quadro.AT003_JsonSemDadoDoComputador) (caso='sem frentes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 291, in test_sem_fila_ou_malformada_stdout_vazio
+    self.assertEqual(rc, esperado, err)
+AssertionError: 64 != 10 : 
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.520s
+
+FAILED (failures=4)
+AT-003 stdout vazio fora do 0 (PASS 1 · FAIL 3)
+[exit=1]

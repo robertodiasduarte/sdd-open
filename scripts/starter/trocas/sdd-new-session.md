@@ -12,6 +12,8 @@ Ofereça a skill `sdd-iniciar-repo` (vem com o starter):
 5. **Fila de frentes:** se a frente tem `sdd/bin/roadmap.sh`, siga de dentro dela o modo **Abrir frente** da skill
    `sdd-roadmap`: o `roadmap.sh estado` saindo 11 (projeto sem a fila) ⇒ nada, nenhuma frase; senão, uma pergunta só,
    que já é o OK de gravar a linha `branch:` na fila (o único envio desta skill: 1 commit na branch padrão, pelo gravador).
+   Depois, com `sdd/bin/roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem
+   parar.
 6. **Versão nova do SDD Open:** se a frente tem `sdd/bin/versao-nova.sh`, rode `bash sdd/bin/versao-nova.sh` de dentro
    dela. Exit 10 ⇒ uma frase, com as 2 versões da linha que ele imprimiu: "Saiu a versão v2.18.0 do SDD Open (este
    projeto está na v2.17.0). Não precisa parar agora; quando quiser, peça ao agente para atualizar." Qualquer outro exit,

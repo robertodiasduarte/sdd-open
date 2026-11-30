@@ -66,6 +66,9 @@ Curadoria: na fila (`sdd/curadoria/fila/F33_ROADMAP/20261129T163107Z`, 14 deltas
   fatia 13 estourou o tempo (lentidão do runner) e passou ao repetir os jobs que falharam; Release conferida.
 
 - 2026-11-29 — S2: ver a ficha `HANDOFF_F33S2_ROADMAP_LIGACAO.md` (K5 e K6 decididos pelo Roberto; `v2.32.0`).
+- 2026-11-29 — S3 aberta (`F33S3_ROADMAP_QUADRO`, branch `f33-s3-roadmap`): quadro, `--json`, slot de publicar e
+  apetite (Anexo B); a feature entrou na linha da F33 da fila (`6c989f7`, com o OK do Roberto); K7 decidido pelo
+  Roberto: chave `apetite` no formato 1. Ficha própria: `sdd/handoffs/HANDOFF_F33S3_ROADMAP_QUADRO.md`.
 
 ## Prompt de retomada
 

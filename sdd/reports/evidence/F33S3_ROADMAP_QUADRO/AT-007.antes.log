@@ -1,0 +1,83 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT007 -v
+test_chave_desconhecida_fala_da_versao_do_pacote (test_f33s3_roadmap_quadro.AT007_Apetite) ... FAIL
+test_fora_do_molde_reprova_com_linha_e_conserto (test_f33s3_roadmap_quadro.AT007_Apetite) ... ok
+test_molde_aceito_e_mostrado (test_f33s3_roadmap_quadro.AT007_Apetite) ... ERROR
+
+======================================================================
+ERROR: test_molde_aceito_e_mostrado (test_f33s3_roadmap_quadro.AT007_Apetite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 494, in test_molde_aceito_e_mostrado
+    self.assertIsNone(doc["frentes"][0]["apetite"])
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_chave_desconhecida_fala_da_versao_do_pacote (test_f33s3_roadmap_quadro.AT007_Apetite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 516, in test_chave_desconhecida_fala_da_versao_do_pacote
+    self.assertIn("versão mais nova do SDD Open", out)
+AssertionError: 'versão mais nova do SDD Open' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 5: chave "prazo" desconhecida.\n    → as chaves são features, depois de, branch, proxima, por que e decisao; o estado não se escreve, o roadmap.sh estado o mostra.\n\n1 erro\nRESULTADO: REPROVOU\n'
+
+======================================================================
+FAIL: test_molde_aceito_e_mostrado (test_f33s3_roadmap_quadro.AT007_Apetite) (linha='- apetite: 20 h até 2026-12-15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 485, in test_molde_aceito_e_mostrado
+    self.assertEqual(rc, 0, est + err)
+AssertionError: 2 != 0 : 🛑 ERRO · sdd/ROADMAP.md, linha 5: chave "apetite" desconhecida.
+    → as chaves são features, depois de, branch, proxima, por que e decisao; o estado não se escreve, o roadmap.sh estado o mostra.
+
+1 erro
+→ rode bash sdd/bin/roadmap.sh lint e corrija a fila na branch main.
+RESULTADO: REPROVOU
+
+
+======================================================================
+FAIL: test_molde_aceito_e_mostrado (test_f33s3_roadmap_quadro.AT007_Apetite) (linha='- apetite: 20 h')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 485, in test_molde_aceito_e_mostrado
+    self.assertEqual(rc, 0, est + err)
+AssertionError: 2 != 0 : 🛑 ERRO · sdd/ROADMAP.md, linha 5: chave "apetite" desconhecida.
+    → as chaves são features, depois de, branch, proxima, por que e decisao; o estado não se escreve, o roadmap.sh estado o mostra.
+
+1 erro
+→ rode bash sdd/bin/roadmap.sh lint e corrija a fila na branch main.
+RESULTADO: REPROVOU
+
+
+======================================================================
+FAIL: test_molde_aceito_e_mostrado (test_f33s3_roadmap_quadro.AT007_Apetite) (linha='- apetite: até 2026-12-15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 485, in test_molde_aceito_e_mostrado
+    self.assertEqual(rc, 0, est + err)
+AssertionError: 2 != 0 : 🛑 ERRO · sdd/ROADMAP.md, linha 5: chave "apetite" desconhecida.
+    → as chaves são features, depois de, branch, proxima, por que e decisao; o estado não se escreve, o roadmap.sh estado o mostra.
+
+1 erro
+→ rode bash sdd/bin/roadmap.sh lint e corrija a fila na branch main.
+RESULTADO: REPROVOU
+
+
+======================================================================
+FAIL: test_molde_aceito_e_mostrado (test_f33s3_roadmap_quadro.AT007_Apetite) (linha='- apetite: ate 2026-12-15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 485, in test_molde_aceito_e_mostrado
+    self.assertEqual(rc, 0, est + err)
+AssertionError: 2 != 0 : 🛑 ERRO · sdd/ROADMAP.md, linha 5: chave "apetite" desconhecida.
+    → as chaves são features, depois de, branch, proxima, por que e decisao; o estado não se escreve, o roadmap.sh estado o mostra.
+
+1 erro
+→ rode bash sdd/bin/roadmap.sh lint e corrija a fila na branch main.
+RESULTADO: REPROVOU
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.867s
+
+FAILED (failures=5, errors=1)
+AT-007 apetite recusado (PASS 10 · FAIL 0)
+[exit=1]

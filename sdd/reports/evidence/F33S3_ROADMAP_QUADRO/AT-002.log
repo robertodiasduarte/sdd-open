@@ -1,0 +1,15 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT002 -v
+test_datas_sem_placeholder_do_git_novo (test_f33s3_roadmap_quadro.AT002_Json) ... ok
+test_documento_unico_formato_1 (test_f33s3_roadmap_quadro.AT002_Json) ... ok
+test_formato_fixo_so_cresce (test_f33s3_roadmap_quadro.AT002_Json) ... ok
+test_referencia_quebrada_aparece_no_documento (test_f33s3_roadmap_quadro.AT002_Json) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.038s
+
+OK
+AT-002 datas no git 2.20 (PASS 1 · FAIL 0)
+AT-002 documento (PASS 22 · FAIL 0)
+AT-002 chaves fixas (PASS 6 · FAIL 0)
+AT-002 referência quebrada (PASS 1 · FAIL 0)
+[exit=0]

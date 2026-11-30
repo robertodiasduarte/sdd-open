@@ -377,6 +377,7 @@ sdd/bin/prompt-drift-scan.sh
 sdd/bin/qualidade-regras.sh
 sdd/bin/report-lint.py
 sdd/bin/roadmap-gravar.sh
+sdd/bin/roadmap-publicar.sh
 sdd/bin/roadmap.sh
 sdd/bin/sabotagem.sh
 sdd/bin/sdd-archive.py
@@ -757,6 +758,7 @@ tests/test_f31_vermelho_avaliado.py
 tests/test_f32_kb_wiki.py
 tests/test_f33_roadmap.py
 tests/test_f33s2_roadmap_ligacao.py
+tests/test_f33s3_roadmap_quadro.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

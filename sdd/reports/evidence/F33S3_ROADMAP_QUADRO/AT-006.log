@@ -1,0 +1,13 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT006 -v
+test_abrir_frente_grava_a_feature_nova (test_f33s3_roadmap_quadro.AT006_Ligacoes) ... ok
+test_chamadas_condicionais_que_nunca_param (test_f33s3_roadmap_quadro.AT006_Ligacoes) ... ok
+test_starter_nao_cita_o_publicador (test_f33s3_roadmap_quadro.AT006_Starter) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.861s
+
+OK
+AT-006 abrir frente com feature (PASS 2 · FAIL 0)
+AT-006 chamadas (PASS 5 · FAIL 0)
+AT-006 starter sem o publicador (PASS 1 · FAIL 0)
+[exit=0]

@@ -1,0 +1,19 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT001 -v
+test_aberta_pelo_k6_fica_em_andamento_e_proximo_vazio (test_f33s3_roadmap_quadro.AT001_Quadro) ... ok
+test_cada_frente_no_estado_que_o_estado_da (test_f33s3_roadmap_quadro.AT001_Quadro) ... ok
+test_colunas_e_fronteira_do_proximo (test_f33s3_roadmap_quadro.AT001_Quadro) ... ok
+test_descartada_com_worktree_aberta_aparece_no_rodape (test_f33s3_roadmap_quadro.AT001_Quadro) ... ok
+test_exits_iguais_ao_estado (test_f33s3_roadmap_quadro.AT001_Quadro) ... ok
+test_json_antes_do_comando_nao_vaza (test_f33s3_roadmap_quadro.AT001_Quadro) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.367s
+
+OK
+AT-001 aberta pelo K6 (PASS 4 · FAIL 0)
+AT-001 quadro = estado (PASS 4 · FAIL 0)
+AT-001 colunas sem aberta (PASS 4 · FAIL 0)
+AT-001 descartada com worktree (PASS 1 · FAIL 0)
+AT-001 exits (PASS 3 · FAIL 0)
+AT-001 --json antes do comando (PASS 3 · FAIL 0)
+[exit=0]

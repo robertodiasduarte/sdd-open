@@ -1,0 +1,51 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT006 -v
+test_abrir_frente_grava_a_feature_nova (test_f33s3_roadmap_quadro.AT006_Ligacoes) ... FAIL
+test_chamadas_condicionais_que_nunca_param (test_f33s3_roadmap_quadro.AT006_Ligacoes) ... FAIL
+test_starter_nao_cita_o_publicador (test_f33s3_roadmap_quadro.AT006_Starter) ... ok
+
+======================================================================
+FAIL: test_abrir_frente_grava_a_feature_nova (test_f33s3_roadmap_quadro.AT006_Ligacoes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 455, in test_abrir_frente_grava_a_feature_nova
+    self.assertIn("feature <ID> <FEATURE>", abrir)
+AssertionError: 'feature <ID> <FEATURE>' not found in ' (chamado pela sdd-new-session)\n\nA `sdd-new-session` acabou de criar a worktree da frente (branch `<b>`). De dentro dela, `roadmap.sh estado`:\n`11` ⇒ nada, nenhuma frase (o projeto não usa a fila); `2` ou `64` ⇒ uma frase ("a fila de frentes tem erro: peça a\nsdd-roadmap depois") e nenhuma pergunta. Com `0`, **uma** pergunta só, que já é o OK do envio, com as opções montadas\nda fila: cada frente sem `branch:` que ainda não começou, **nova, no fim da fila** (pede só o nome da frente; o id é o\npróximo número livre e a feature é a da branch), **nova, antes de <frente>**, **não gravar agora** e **não sei**\n(explico o que cada opção muda e repito as opções). A recomendada: a frente que o `proximo` indica, se ela não tem\n`branch:`; senão, **nova, no fim** (a posição mais conservadora; o `lint` deixa de acusar a worktree). Frente\nexistente ⇒ `editar <ID> --branch <b> --push`; nova ⇒ `incluir … --branch <b> --push`. Saída `20` ⇒ uma frase ("a\nfila não foi gravada: <motivo>; peça a sdd-roadmap depois") e a frente segue aberta.\n'
+
+======================================================================
+FAIL: test_chamadas_condicionais_que_nunca_param (test_f33s3_roadmap_quadro.AT006_Ligacoes) (skill='sdd-new-session')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 439, in test_chamadas_condicionais_que_nunca_param
+    self.assertGreater(i, 0, s)
+AssertionError: -1 not greater than 0 : sdd-new-session
+
+======================================================================
+FAIL: test_chamadas_condicionais_que_nunca_param (test_f33s3_roadmap_quadro.AT006_Ligacoes) (skill='sdd-release')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 439, in test_chamadas_condicionais_que_nunca_param
+    self.assertGreater(i, 0, s)
+AssertionError: -1 not greater than 0 : sdd-release
+
+======================================================================
+FAIL: test_chamadas_condicionais_que_nunca_param (test_f33s3_roadmap_quadro.AT006_Ligacoes) (skill='sdd-handoff')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 439, in test_chamadas_condicionais_que_nunca_param
+    self.assertGreater(i, 0, s)
+AssertionError: -1 not greater than 0 : sdd-handoff
+
+======================================================================
+FAIL: test_chamadas_condicionais_que_nunca_param (test_f33s3_roadmap_quadro.AT006_Ligacoes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 447, in test_chamadas_condicionais_que_nunca_param
+    self.assertIn("roadmap-publicar.sh", final)
+AssertionError: 'roadmap-publicar.sh' not found in ' Versão, SHAs, deploy, drift, os 3 smokes (resultado de cada um), o que foi para produção, o\n    commit de papel (enviado ou o comando de envio), o recibo **Decidi sozinho** (uma linha por coisa feita sem\n    pergunta, com o comando que desfaz: arquivamento, branch remota, papel), a linha 🧹 da fila se houve, o comando\n    de limpeza local e a ficha **pelo caminho**, sem imprimi-la. O resumo de etapa do encerramento não repete essas\n    linhas: ele diz onde estamos e o que vem depois. A ficha já tem o "Prompt de retomada"; não ofereça outro. Com\n    `sdd/bin/roadmap.sh`, o relatório termina com a linha de `bash sdd/bin/roadmap.sh proximo` (0, 10 ou 20; 11, sem a\n    fila ⇒ nada) e os avisos do `lint` do pré-voo.\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.841s
+
+FAILED (failures=5)
+AT-006 starter sem o publicador (PASS 1 · FAIL 0)
+[exit=1]

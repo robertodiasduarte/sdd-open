@@ -1,0 +1,30 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k AT005 test_f33s3_roadmap_quadro
+# sabotagem: sdd/bin/roadmap-publicar.sh: «stderr=subprocess.DEVNULL, start_new_session=True)» → «stderr=None, start_new_session=True)» (cópia de HEAD 6a74dbe)
+# sem a sabotagem: exit 0
+....
+======================================================================
+FAIL: test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='sai 3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rxrDwM/copia/tests/test_f33s3_roadmap_quadro.py", line 382, in test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida
+    self.assertNotIn(isca, out)
+AssertionError: 'ISCASEGREDO' unexpectedly found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o comando saiu 3; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ confira o comando em sdd/config.yaml (roadmap.publicar_cmd); nada mais foi afetado.\nISCASEGREDO\n'
+
+======================================================================
+FAIL: test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida (test_f33s3_roadmap_quadro.AT005_NuncaPara) (caso='não existe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rxrDwM/copia/tests/test_f33s3_roadmap_quadro.py", line 383, in test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida
+    self.assertNotIn(isca.lower(), out)
+AssertionError: 'iscasegredo' unexpectedly found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o comando não foi encontrado (saiu 127); a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ confira o comando em sdd/config.yaml (roadmap.publicar_cmd); nada mais foi afetado.\n/bin/bash: comando_que_nao_existe_iscasegredo: command not found\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.194s
+
+FAILED (failures=2)
+AT-005 falha em 1 linha (PASS 2 · FAIL 2)
+AT-005 fila malformada (PASS 3 · FAIL 0)
+AT-005 fila sem frentes (PASS 3 · FAIL 0)
+AT-005 teto (PASS 3 · FAIL 0)
+AT-005 pulado (PASS 4 · FAIL 0)
+[exit=1]

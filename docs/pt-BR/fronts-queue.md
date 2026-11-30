@@ -33,14 +33,15 @@ corte: v2.30.0
 - **`corte`** (tag ou data) marca o passado: o que foi publicado até ali não pede linha.
 - **Um escritor só:** a fila só muda na branch padrão.
 
-## Os três comandos
+## Os comandos
 
-Os três leem a fila de `origin/<branch padrão>` (ou da branch local, sem o remoto), nunca gravam, nunca vão à rede e
+Todos leem a fila de `origin/<branch padrão>` (ou da branch local, sem o remoto), nunca gravam, nunca vão à rede e
 saem `11` sem aviso quando a fila não existe.
 
 | Comando | Responde | Exit codes |
 |---|---|---|
 | `bash sdd/bin/roadmap.sh estado` | a fila na ordem: estado, fase, fatias, onde está, último movimento, quantas abertas | `0` · `2` fila malformada · `10` vazia |
+| `bash sdd/bin/roadmap.sh quadro` | as mesmas frentes do `estado`, nas colunas do quadro DEPOIS (sem começar) · PRÓXIMO (a frente do `proximo`, se ainda não começou) · EM ANDAMENTO (abertas) · PUBLICADO (encerradas); as descartadas ficam fora das colunas | os mesmos do `estado` |
 | `bash sdd/bin/roadmap.sh proximo` | uma frente: a primeira não encerrada com as dependências encerradas, com a próxima ação e o comando que a começa | `0` · `10` nada a fazer · `20` bloqueado (`depois de` desconhecido, `corte` que não resolve, só frentes que dependem de uma descartada) · `2` |
 | `bash sdd/bin/roadmap.sh lint` | erros de escrita na fila (reprova) e descolamento do disco (avisa) | `0` · `2` |
 
@@ -63,6 +64,20 @@ nomeando a linha do `depois de`. Quando a primeira candidata não começou e há
 
 `lint --so-fila` confere só o texto da fila e o corte, sem ler o disco (o gravador valida assim).
 
+**Fatia aberta.** Quando a frente está aberta numa branch com commits fora da padrão e nascida depois do último ledger
+da frente (ainda `parcial` ou `pausa`), a fase vem dos documentos de fase que essa branch acrescentou ou mudou; sem
+nenhum, a próxima ação é o Brainstorm. Até o 1º commit da worktree nova, aparece a próxima ação de antes.
+
+**`--json`** (no `estado` e no `quadro`): o stdout é só um documento JSON, o mesmo nos dois comandos (o `"comando"`
+diz qual), com `"formato": 1`; as mensagens e a linha `RESULTADO:` vão para o stderr, e fora do exit `0` o stdout fica
+vazio. No topo: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio`), `corte`, `proximo` (`id`, `acao`,
+`nota`), `referencias_quebradas`, `resumo` (`abertas`, `sem_comecar`, `encerradas`), `frentes`. Cada frente: `id`,
+`nome`, `posicao`, `estado`, `coluna` (`depois`, `proximo`, `em_andamento`, `publicado`, `descartada`), `fase`,
+`features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`,
+`por_que`, `decisao`, `apetite` (`horas`, `ate`). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando,
+nome de máquina ou de pessoa entra nele; os textos da fila entram (nome da frente, `por que`, `proxima`, o motivo da
+decisão): cuidado com o que escreve neles se o quadro sair do computador.
+
 ## Gravar a fila: `roadmap-gravar.sh`
 
 A fila só muda por `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]`: ele busca a `origin/<branch padrão>`, aplica a
@@ -74,10 +89,10 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | Verbo | Faz |
 |---|---|
 | `criar --de <arquivo>` | cria a fila (só quando ela não existe) |
-| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--antes-de <ID>]` | frente nova (sem posição: no fim) |
+| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>]` | frente nova (sem posição: no fim) |
 | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
-| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que <valor>]` | muda uma chave (`""` apaga) |
+| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite <valor>]` | muda uma chave (`""` apaga) |
 | `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | grava a decisão (a data: hoje, salvo a passada) |
 
 Exit codes: `0` OK · `2` a fila ficaria inválida (também frente que não existe, id repetido, segunda decisão) · `10`
@@ -91,9 +106,29 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
 - **Puxe a próxima.** Comece a frente que o `proximo` indica; deixe as abertas no topo, para terminar antes de começar.
 - **Poucas frentes abertas.** O `estado` termina com a contagem de abertas. Não há limite fixo; duas ou três é uma boa
   referência para uma pessoa.
-- **Apetite.** Decida antes quantas horas e até que data a frente vale (por enquanto, no `por que`). Acabou o apetite,
-  pare e decida: cortar escopo, descer na fila ou descartar (o disjuntor).
+- **Apetite.** Decida antes quantas horas e até que data a frente vale: `- apetite: 20 h`, `- apetite: até 2026-12-15`
+  ou os dois (`20 h até 2026-12-15`). O `estado`, o `quadro` e o JSON mostram; nada é calculado a partir dele. Acabou o
+  apetite, pare e decida: cortar escopo, descer na fila ou descartar (o disjuntor). Fila com `apetite` pede o pacote
+  `v2.33.0` ou mais novo em todas as worktrees: um `roadmap.sh` mais velho recusa a chave até a worktree ser atualizada.
 - **Revisão semanal.** `lint` → `estado` → reordenar → `proximo`, uma decisão por vez.
 - **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`.
 - **A worktree isola arquivos, não o banco nem os serviços externos:** duas frentes abertas no mesmo banco ainda podem
   se atropelar.
+
+## Publicar o quadro: `roadmap-publicar.sh`
+
+Para mostrar o quadro em outro lugar (uma plataforma de ensino, uma página do time), ponha um comando seu no slot
+`roadmap.publicar_cmd` do `sdd/config.yaml`. O `bash sdd/bin/roadmap-publicar.sh` o roda no fim da `sdd-new-session`,
+da `sdd-release` e da `sdd-handoff`, por `bash -c` na raiz do repositório, com o documento do `quadro --json` no stdin
+e teto de 60 s. O SDD Open não conhece plataforma nenhuma: o comando decide o que envia e para onde.
+
+| Exit | Significa |
+|---|---|
+| `0` | o comando saiu `0` (uma linha: "publicado") |
+| `11` | nada a fazer: slot vazio, sem `sdd/config.yaml`, sem fila, ou fila sem frentes; nada roda |
+| `20` | não publicado: o comando falhou, não foi encontrado, passou do teto (é interrompido), o slot tem aspas sem fechar, ou a fila não pôde ser lida; uma linha de aviso |
+| `64` | uso |
+
+Ele nunca para a skill que o chama e nunca mostra o comando nem a saída dele, para um token não vazar no terminal nem
+no relatório. Guarde o token numa variável de ambiente que o comando lê, nunca no `sdd/config.yaml` (ele vai para o
+git). Para ver o que o comando recebe: `bash sdd/bin/roadmap.sh quadro --json`.

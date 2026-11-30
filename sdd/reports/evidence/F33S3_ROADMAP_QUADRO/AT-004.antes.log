@@ -1,0 +1,32 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT004 -v
+test_comando_que_nao_le_o_stdin_tambem_publica (test_f33s3_roadmap_quadro.AT004_Publica) ... FAIL
+test_entrega_o_json_do_quadro_no_stdin_uma_vez_na_raiz (test_f33s3_roadmap_quadro.AT004_Publica) ... ERROR
+
+======================================================================
+ERROR: test_entrega_o_json_do_quadro_no_stdin_uma_vez_na_raiz (test_f33s3_roadmap_quadro.AT004_Publica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 327, in test_entrega_o_json_do_quadro_no_stdin_uma_vez_na_raiz
+    doc = json.loads(Path(recebido).read_text(encoding="utf-8"))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-leqpmn16/recebido.json'
+
+======================================================================
+FAIL: test_comando_que_nao_le_o_stdin_tambem_publica (test_f33s3_roadmap_quadro.AT004_Publica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/tests/test_f33s3_roadmap_quadro.py", line 342, in test_comando_que_nao_le_o_stdin_tambem_publica
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f33-s3-roadmap/28561aaf-5b2d-425a-be00-ec480e7a6954/scratchpad/antes-codigo/sdd/bin/roadmap-publicar.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.156s
+
+FAILED (failures=1, errors=1)
+[exit=1]

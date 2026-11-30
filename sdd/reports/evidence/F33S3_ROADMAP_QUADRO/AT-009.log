@@ -1,0 +1,25 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT009 -v
+test_branch_que_mexe_num_ledger_da_frente_nao_e_fatia_nova (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_branch_que_produziu_o_ledger_continua_como_antes (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_documento_apagado_ou_arquivado_nao_e_da_fatia_nova (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_documento_arquivado_da_padrao_nao_vira_o_comando (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_documento_mudado_na_branch_da_a_fase (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_fatia_nova_sem_documento_da_brainstorm (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_feature_sem_ledger_em_curso_segue_o_calculo_de_antes (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_pausa_sem_documento_mantem_a_proxima_da_fila (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+test_worktree_sem_commit_continua_como_antes (test_f33s3_roadmap_quadro.AT009_FatiaAberta) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.686s
+
+OK
+AT-009 branch que mexe no ledger (PASS 1 · FAIL 0)
+AT-009 branch da fatia publicada (PASS 2 · FAIL 0)
+AT-009 apagado ou arquivado (PASS 1 · FAIL 0)
+AT-009 caminho da branch (PASS 1 · FAIL 0)
+AT-009 fase pela branch (PASS 3 · FAIL 0)
+AT-009 fatia sem documento (PASS 2 · FAIL 0)
+AT-009 frente com duas features (PASS 1 · FAIL 0)
+AT-009 pausa (PASS 1 · FAIL 0)
+AT-009 worktree sem commit (PASS 1 · FAIL 0)
+[exit=0]

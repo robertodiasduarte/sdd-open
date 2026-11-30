@@ -1,0 +1,47 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k AT009 test_f33s3_roadmap_quadro
+# sabotagem: sdd/bin/roadmap.sh: «if not mb or git("cat-file", "-e", mb + ":" + ledgers[-1]["caminho"])[0] != 0:» → «if True:» (cópia de HEAD 554052c)
+# sem a sabotagem: exit 0
+..FF...
+======================================================================
+FAIL: test_documento_arquivado_da_padrao_nao_vira_o_comando (test_f33s3_roadmap_quadro.AT009_FatiaAberta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.8fnmRC/copia/tests/test_f33s3_roadmap_quadro.py", line 601, in test_documento_arquivado_da_padrao_nao_vira_o_comando
+    self.assertIn("→ /sdd-design sdd/features/DEFINE_F1_UM.md", out, err)
+AssertionError: '→ /sdd-design sdd/features/DEFINE_F1_UM.md' not found in 'PROXIMO: F1 Um · próxima ação: decidir a próxima fatia · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n' : 
+
+======================================================================
+FAIL: test_documento_mudado_na_branch_da_a_fase (test_f33s3_roadmap_quadro.AT009_FatiaAberta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.8fnmRC/copia/tests/test_f33s3_roadmap_quadro.py", line 562, in test_documento_mudado_na_branch_da_a_fase
+    self.assertIn("próxima ação: Design", out)
+AssertionError: 'próxima ação: Design' not found in 'PROXIMO: F1 Um · próxima ação: s2 relatório · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_fatia_nova_sem_documento_da_brainstorm (test_f33s3_roadmap_quadro.AT009_FatiaAberta) (pasta='repo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.8fnmRC/copia/tests/test_f33s3_roadmap_quadro.py", line 551, in test_fatia_nova_sem_documento_da_brainstorm
+    self.assertIn("próxima ação: Brainstorm", out)
+AssertionError: 'próxima ação: Brainstorm' not found in 'PROXIMO: F1 Um · próxima ação: s2 relatório · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_fatia_nova_sem_documento_da_brainstorm (test_f33s3_roadmap_quadro.AT009_FatiaAberta) (pasta='f1-s2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.8fnmRC/copia/tests/test_f33s3_roadmap_quadro.py", line 551, in test_fatia_nova_sem_documento_da_brainstorm
+    self.assertIn("próxima ação: Brainstorm", out)
+AssertionError: 'próxima ação: Brainstorm' not found in 'PROXIMO: F1 Um · próxima ação: s2 relatório · na worktree f1-s2\n→ /sdd-new-session\nRESULTADO: OK\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.749s
+
+FAILED (failures=4)
+AT-009 branch que mexe no ledger (PASS 1 · FAIL 0)
+AT-009 branch da fatia publicada (PASS 2 · FAIL 0)
+AT-009 fatia sem documento (PASS 0 · FAIL 0)
+AT-009 frente com duas features (PASS 1 · FAIL 0)
+AT-009 pausa (PASS 1 · FAIL 0)
+AT-009 worktree sem commit (PASS 1 · FAIL 0)
+[exit=1]

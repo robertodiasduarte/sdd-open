@@ -210,6 +210,7 @@ roadmap:
   doc: "`docs/fronts-queue.md`"
   comandos:
     - "estado"
+    - "quadro"
     - "proximo"
     - "lint"
   chaves:
@@ -220,6 +221,7 @@ roadmap:
     - "branch"
     - "proxima"
     - "por que"
+    - "apetite"
     - "decisao"
   exits:
     ok: "0"
@@ -233,6 +235,19 @@ roadmap:
   descartada: "dependência descartada não libera: a dependente nunca é a próxima; sem outra candidata, proximo sai 20"
   retomar: "a 1ª candidata sem começar com candidata aberta abaixo: proximo devolve a aberta e a nota 'há frente aberta abaixo de <ID>'"
   linha_da_checar: "worktree sem linha na fila: <branch> (   (trecho ASCII que o checar.sh da sdd-checar-ambiente procura)"
+  quadro: "colunas Depois · Próximo (a frente do proximo, se não começou) · Em andamento (abertas) · Publicado (encerradas); descartada fora das colunas"
+  apetite: "- apetite: <N> h | até AAAA-MM-DD | <N> h até AAAA-MM-DD; N de 1 a 9999; só mostrado, nada é calculado"
+  json: "--json no estado e no quadro: o mesmo documento, formato 1, campos só por acréscimo; stdout só com o JSON, RESULTADO no stderr; nenhum caminho, comando, nome de máquina ou de pessoa"
+  publicador:
+    script: "`sdd/bin/roadmap-publicar.sh`"
+    slot: "roadmap.publicar_cmd (sdd/config.yaml; vazio por padrão)"
+    entrada: "o JSON do quadro no stdin; bash -c na raiz; teto de 60 s"
+    exits:
+      ok: "0"
+      pulado: "11"
+      nao_publicado: "20"
+      uso: "64"
+    garantias: "nunca para quem chama; nunca mostra o comando nem a saída dele; slot vazio, sem fila ou fila sem frentes ⇒ 11 sem rodar nada"
   gravador:
     script: "`sdd/bin/roadmap-gravar.sh`"
     verbos:

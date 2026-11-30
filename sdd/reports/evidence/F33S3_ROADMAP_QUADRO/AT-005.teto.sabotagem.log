@@ -1,0 +1,17 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_teto test_f33s3_roadmap_quadro
+# sabotagem: sdd/bin/roadmap-publicar.sh: «        os.killpg(proc.pid, signal.SIGKILL)   # o bash e o que ele abriu (curl, sleep…)» → «        proc.kill()» (cópia de HEAD 6a74dbe)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_teto_mata_o_comando (test_f33s3_roadmap_quadro.AT005_NuncaPara)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.5xo4KP/copia/tests/test_f33s3_roadmap_quadro.py", line 424, in test_teto_mata_o_comando
+    os.kill(int(Path(pid).read_text(encoding="utf-8").strip()), 0)
+AssertionError: OSError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 2.612s
+
+FAILED (failures=1)
+[exit=1]

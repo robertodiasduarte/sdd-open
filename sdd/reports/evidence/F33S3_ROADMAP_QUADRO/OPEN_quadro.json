@@ -1,0 +1,167 @@
+{
+  "formato": 1,
+  "comando": "quadro",
+  "fila": {
+    "ref": "origin/main",
+    "commit": "6c989f7f1ef017a3c595bacb68e762185bab8c89",
+    "data": "2026-11-29",
+    "ensaio": false
+  },
+  "corte": {
+    "valor": "v2.31.1",
+    "commit": "21a0aebddb8b71aff774914a4de673fa03789606"
+  },
+  "proximo": {
+    "id": "F33",
+    "acao": "Build",
+    "nota": null
+  },
+  "referencias_quebradas": 0,
+  "resumo": {
+    "abertas": 3,
+    "sem_comecar": 1,
+    "encerradas": 0
+  },
+  "frentes": [
+    {
+      "id": "F33",
+      "nome": "Roadmap",
+      "posicao": 1,
+      "estado": "aberta",
+      "coluna": "em_andamento",
+      "fase": "design",
+      "features": [
+        "F33_ROADMAP",
+        "F33S2_ROADMAP_LIGACAO",
+        "F33S3_ROADMAP_QUADRO"
+      ],
+      "depois_de": [],
+      "espera": [],
+      "branch": "f33-s3-roadmap",
+      "onde": {
+        "tipo": "worktree",
+        "remota": false
+      },
+      "ultimo_movimento": "2026-11-29",
+      "fatias": [
+        {
+          "slice": "s1",
+          "rotulo": "v2.31.0",
+          "estado": "parcial"
+        },
+        {
+          "slice": "s1",
+          "rotulo": "v2.31.1",
+          "estado": "parcial"
+        },
+        {
+          "slice": "s2",
+          "rotulo": "v2.32.0",
+          "estado": "parcial"
+        }
+      ],
+      "proxima": "S3 (quadro, JSON, publicar, apetite; Anexo B do ESCOPO_F33_ROADMAP)",
+      "por_que": "sem a fila, eu me perco na ordem das outras frentes",
+      "decisao": null,
+      "apetite": null
+    },
+    {
+      "id": "F34",
+      "nome": "Investigação da frente",
+      "posicao": 2,
+      "estado": "aberta",
+      "coluna": "em_andamento",
+      "fase": "brainstorm",
+      "features": [
+        "F34_SDD_INVESTIGAR"
+      ],
+      "depois_de": [
+        "F33"
+      ],
+      "espera": [
+        {
+          "id": "F33",
+          "descartada": false
+        }
+      ],
+      "branch": "f34-sdd-investigar",
+      "onde": {
+        "tipo": "worktree",
+        "remota": false
+      },
+      "ultimo_movimento": "2026-11-29",
+      "fatias": [],
+      "proxima": null,
+      "por_que": "aberta em 29/11; só as fases de papel correm agora, o Build espera o fim da F33",
+      "decisao": null,
+      "apetite": null
+    },
+    {
+      "id": "F35",
+      "nome": "Smoke com Playwright",
+      "posicao": 3,
+      "estado": "sem_comecar",
+      "coluna": "depois",
+      "fase": null,
+      "features": [
+        "F35_SMOKE_PLAYWRIGHT"
+      ],
+      "depois_de": [
+        "F33"
+      ],
+      "espera": [
+        {
+          "id": "F33",
+          "descartada": false
+        }
+      ],
+      "branch": null,
+      "onde": null,
+      "ultimo_movimento": null,
+      "fatias": [],
+      "proxima": null,
+      "por_que": "decisão R2 de 29/11, vem depois do roadmap (anexo A do ESCOPO_F33_ROADMAP)",
+      "decisao": null,
+      "apetite": null
+    },
+    {
+      "id": "F23",
+      "nome": "Economia mensurável",
+      "posicao": 4,
+      "estado": "aberta",
+      "coluna": "em_andamento",
+      "fase": "release",
+      "features": [
+        "F23_ECONOMIA_MENSURAVEL",
+        "F23B2_MODELO_POR_PAPEL",
+        "F23B3_CADEIA_REVISAO"
+      ],
+      "depois_de": [],
+      "espera": [],
+      "branch": null,
+      "onde": null,
+      "ultimo_movimento": "2026-11-18",
+      "fatias": [
+        {
+          "slice": "s1",
+          "rotulo": "v2.18.0",
+          "estado": "parcial"
+        },
+        {
+          "slice": "b3",
+          "rotulo": "v2.19.0",
+          "estado": "parcial"
+        },
+        {
+          "slice": "b2",
+          "rotulo": "v2.21.0",
+          "estado": "parcial"
+        }
+      ],
+      "proxima": "Grupo A (A1 a A4)",
+      "por_que": "em espera desde 17/11 (\"talvez nem precise\"); reavaliar antes de abrir",
+      "decisao": null,
+      "apetite": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT003 -v
+test_nada_da_pasta_da_maquina_nem_da_pessoa (test_f33s3_roadmap_quadro.AT003_JsonSemDadoDoComputador) ... ok
+test_sem_fila_ou_malformada_stdout_vazio (test_f33s3_roadmap_quadro.AT003_JsonSemDadoDoComputador) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.595s
+
+OK
+AT-003 nada do computador (PASS 21 · FAIL 0)
+AT-003 stdout vazio fora do 0 (PASS 4 · FAIL 0)
+[exit=0]

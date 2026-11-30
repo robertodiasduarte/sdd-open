@@ -1,0 +1,11 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT008 -v
+test_fora_do_molde_sai_2_sem_push (test_f33s3_roadmap_quadro.AT008_GravarApetite) ... ok
+test_incluir_editar_e_apagar (test_f33s3_roadmap_quadro.AT008_GravarApetite) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.822s
+
+OK
+AT-008 recusado (PASS 2 · FAIL 0)
+AT-008 --apetite (PASS 4 · FAIL 0)
+[exit=0]

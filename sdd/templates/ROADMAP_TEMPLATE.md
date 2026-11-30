@@ -13,6 +13,8 @@ corte: v1.0.0
 - features: F1_NOME_DA_FEATURE
 - branch: feat/f1-nome
 - por que: uma linha com o motivo desta posição
+- apetite: 20 h até 2026-12-15
+<!-- apetite (opcional): quanto tempo você aceita gastar na frente: "20 h", "até 2026-12-15" ou os dois -->
 
 ## F2 Outra frente
 - depois de: F1

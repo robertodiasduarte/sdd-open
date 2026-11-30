@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,7 +14,7 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.0.0 · nov/2026`
+`sdd-roadmap v1.1.0 · nov/2026`
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -62,13 +62,14 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 | Comando | Faz | Exit codes |
 |---|---|---|
-| `bash sdd/bin/roadmap.sh estado\|proximo\|lint` | lê a fila da branch padrão; nunca grava, nunca vai à rede | `0` · `2` fila malformada · `10` nada a fazer · `11` sem fila · `20` bloqueado · `64` uso |
+| `bash sdd/bin/roadmap.sh estado\|quadro\|proximo\|lint` | lê a fila da branch padrão; nunca grava, nunca vai à rede | `0` · `2` fila malformada · `10` nada a fazer · `11` sem fila · `20` bloqueado · `64` uso |
 | `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]` | muda a fila num commit sobre `origin/<padrão>`; sem `--push`, só mostra | `0` · `2` mudança inválida · `10` nada muda · `11` sem fila · `20` push recusado duas vezes ou sem rede · `64` uso |
 
 Verbos do gravador: `criar --de <arquivo>` · `incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>]
-[--branch <b>] [--proxima <texto>] [--por-que <texto>] [--antes-de <ID>]` · `feature <ID> <FEATURE>` ·
-`mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que
-<valor>]` (valor `""` apaga) · `encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]`.
+[--branch <b>] [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]` ·
+`feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
+[--nome|--branch|--depois-de|--proxima|--por-que|--apetite <valor>]` (valor `""` apaga; apetite: `20 h`,
+`até 2026-12-15` ou os dois) · `encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]`.
 
 **Antes do `git fetch`**, as três leituras mostram a cópia que este computador tem da padrão; o `estado` diz de
 quando é. Para a fila fresca: `GIT_TERMINAL_PROMPT=0 git fetch origin` antes.
@@ -97,7 +98,8 @@ Nunca escreva no `sdd/ROADMAP.md` com editor nem por um envio feito da pasta: a 
 
 ### Onde estou
 
-`roadmap.sh estado` e `proximo`, traduzidos: a próxima frente e a ação dela (com o comando que a começa), quantas
+`roadmap.sh estado` (ou `quadro`, as mesmas frentes nas colunas Depois · Próximo · Em andamento · Publicado) e
+`proximo`, traduzidos: a próxima frente e a ação dela (com o comando que a começa), quantas
 frentes estão abertas e quais, e o que espera o quê. Uma nota "há frente aberta abaixo de …" vira a frase: "Há
 trabalho começado mais abaixo na fila; o roadmap sugere terminar esse antes de abrir outro." Rode também o `lint`:
 cada aviso vira uma linha com o conserto (o modo que resolve). Sem gravação.
@@ -111,7 +113,9 @@ da fila: cada frente sem `branch:` que ainda não começou, **nova, no fim da fi
 próximo número livre e a feature é a da branch), **nova, antes de <frente>**, **não gravar agora** e **não sei**
 (explico o que cada opção muda e repito as opções). A recomendada: a frente que o `proximo` indica, se ela não tem
 `branch:`; senão, **nova, no fim** (a posição mais conservadora; o `lint` deixa de acusar a worktree). Frente
-existente ⇒ `editar <ID> --branch <b> --push`; nova ⇒ `incluir … --branch <b> --push`. Saída `20` ⇒ uma frase ("a
+existente ⇒ `editar <ID> --branch <b> --push` e, se a feature da branch não está na linha `features` dela (fatia com
+id próprio), também `feature <ID> <FEATURE> --push`, com o mesmo OK (a pergunta diz "2 commits"); nova ⇒
+`incluir … --branch <b> --push`. Saída `20` ⇒ uma frase ("a
 fila não foi gravada: <motivo>; peça a sdd-roadmap depois") e a frente segue aberta.
 
 ### Incluir
@@ -147,7 +151,8 @@ deixa de indicá-las até alguém tirar a dependência ou descartá-las também.
 
 ### Revisão semanal
 
-`lint` (consertar os erros e os avisos) → `estado` (alguma frente parada há tempo? apetite estourado? decida:
+`lint` (consertar os erros e os avisos) → `estado` (alguma frente parada há tempo? passou do apetite, a linha
+`- apetite: 20 h até 2026-12-15` que `editar <ID> --apetite` grava? decida:
 continuar, reordenar, encerrar ou descartar) → reordenar se preciso → `proximo`. Uma decisão por vez.
 
 ### Ideia nova

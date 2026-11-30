@@ -1,0 +1,13 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT007 -v
+test_chave_desconhecida_fala_da_versao_do_pacote (test_f33s3_roadmap_quadro.AT007_Apetite) ... ok
+test_fora_do_molde_reprova_com_linha_e_conserto (test_f33s3_roadmap_quadro.AT007_Apetite) ... ok
+test_molde_aceito_e_mostrado (test_f33s3_roadmap_quadro.AT007_Apetite) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.401s
+
+OK
+AT-007 chave desconhecida (PASS 2 · FAIL 0)
+AT-007 apetite recusado (PASS 10 · FAIL 0)
+AT-007 apetite aceito (PASS 5 · FAIL 0)
+[exit=0]

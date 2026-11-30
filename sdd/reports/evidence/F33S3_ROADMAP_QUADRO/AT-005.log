@@ -1,0 +1,17 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f33s3_roadmap_quadro.py -k AT005 -v
+test_falha_vira_uma_linha_de_aviso_sem_o_comando_nem_a_saida (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... ok
+test_fila_malformada_avisa_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... ok
+test_fila_sem_frentes_sai_11_sem_aviso (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... ok
+test_teto_mata_o_comando (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... ok
+test_vazio_ausente_sem_config_e_sem_fila_saem_11_sem_rodar (test_f33s3_roadmap_quadro.AT005_NuncaPara) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.989s
+
+OK
+AT-005 falha em 1 linha (PASS 4 · FAIL 0)
+AT-005 fila malformada (PASS 3 · FAIL 0)
+AT-005 fila sem frentes (PASS 3 · FAIL 0)
+AT-005 teto (PASS 3 · FAIL 0)
+AT-005 pulado (PASS 4 · FAIL 0)
+[exit=0]

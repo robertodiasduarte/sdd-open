@@ -12,7 +12,11 @@
 #   roadmap.sh proximo [--raiz <pasta>]   uma frente só: a primeira não encerrada com as dependências encerradas
 #                                         (descartada não libera quem depende dela; com uma aberta abaixo de uma que
 #                                         não começou, a aberta)
+#   roadmap.sh quadro  [--raiz <pasta>]   as mesmas frentes do estado em colunas: Depois · Próximo · Em andamento ·
+#                                         Publicado (descartadas fora das colunas)
 #   roadmap.sh lint    [--raiz <pasta>]   erros de escrita na fila (reprova) e descolamento do disco (avisa)
+#       --json (só no estado e no quadro): o stdout é só um documento JSON ("formato": 1, o mesmo nos dois, sem caminho
+#       nem comando); avisos e RESULTADO vão ao stderr; fora do exit 0, o stdout fica vazio
 #       --so-fila (só no lint): confere só o texto da fila e o corte, sem olhar o disco (o roadmap-gravar.sh valida assim)
 #       --fila <arquivo>: ensaio — lê a fila deste arquivo em vez da branch padrão (o disco continua o de verdade)
 #       A fila é sdd/ROADMAP.md lido de origin/<project.default_branch> (main sem o slot), ou da branch local de
@@ -56,10 +60,12 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
         _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
     except (AttributeError, ValueError):
         pass
-import datetime, os, re, subprocess, sys
+import datetime, json, os, re, subprocess, sys, unicodedata
 
 FILA = "sdd/ROADMAP.md"
-CHAVES = ("features", "depois de", "branch", "proxima", "por que", "decisao")
+CHAVES = ("features", "depois de", "branch", "proxima", "por que", "apetite", "decisao")
+APETITE = re.compile(r"^(?:([1-9][0-9]{0,3}) h)?(?:(?:^| )at[ée] ([0-9]{4}-[0-9]{2}-[0-9]{2}))?$")
+NOVA = "se a linha veio de uma versão mais nova do SDD Open, atualize o pacote nesta pasta (bin/sdd-open.sh upgrade)."
 NOME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*$")
 ID = re.compile(r"^[A-Za-z0-9_]+$")
 DECISAO = re.compile(r"^(encerrada|descartada) (\d{4}-\d{2}-\d{2}), (\S.*)$")
@@ -108,13 +114,20 @@ def plural(n, um, varios):
 
 # --- argumentos e repositório -----------------------------------------------------------------------------------
 args = sys.argv[1:]
-if not args or args[0] not in ("estado", "proximo", "lint"):
-    uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"), "use estado, proximo ou lint (-h mostra o uso).")
+SAIDA = None      # --json: o stdout de verdade; o resto do script escreve no stderr (Decision 2 da S3)
+if "--json" in args:   # antes de qualquer mensagem, também a de comando desconhecido (revisão do código, item 4)
+    SAIDA, sys.stdout = sys.stdout, sys.stderr
+    args = [a for a in args if a != "--json"]
+if not args or args[0] not in ("estado", "quadro", "proximo", "lint"):
+    uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"),
+        "use estado, quadro, proximo ou lint (-h mostra o uso).")
 CMD = args[0]
 RAIZ = os.getcwd()
 ENSAIO = None
 SO_FILA = False
 resto = args[1:]
+if SAIDA and CMD not in ("estado", "quadro"):
+    uso("--json só vale com estado e quadro", "rode estado --json ou quadro --json.")
 while resto:
     if resto[0] == "--raiz" and len(resto) > 1:
         RAIZ = resto[1]; resto = resto[2:]
@@ -123,7 +136,8 @@ while resto:
     elif resto[0] == "--so-fila" and CMD == "lint":
         SO_FILA = True; resto = resto[1:]
     else:
-        uso("opção desconhecida: %s" % resto[0], "as opções são --raiz <pasta>, --fila <arquivo> e, no lint, --so-fila.")
+        uso("opção desconhecida: %s" % resto[0],
+            "as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro) e, no lint, --so-fila.")
 if not os.path.isdir(RAIZ):
     uso("a pasta %s não existe" % RAIZ, "passe em --raiz a pasta do projeto.")
 rc, top, _ = git("rev-parse", "--show-toplevel", cwd=RAIZ)
@@ -180,7 +194,7 @@ class Frente:
     def __init__(self, fid, nome, linha):
         self.id, self.nome, self.linha = fid, nome, linha
         self.features, self.depois = [], []     # depois: [(id, linha)]
-        self.branch = self.proxima = self.porque = self.decisao = None
+        self.branch = self.proxima = self.porque = self.decisao = self.apetite = None   # apetite: (horas, data)
         self.vistas = {}
 
 
@@ -215,7 +229,7 @@ def ler_fila(texto):
             else:
                 formato = m.group(1).strip()
                 if formato != "1":
-                    erro(n, 'formato "%s" desconhecido' % formato, 'use "formato: 1", o único que esta versão lê.')
+                    erro(n, 'formato "%s" desconhecido' % formato, 'use "formato: 1", o único que esta versão lê; ' + NOVA)
                 continue
         elif m:
             erro(n, '"formato:" repetido', "deixe uma linha de formato só, no topo.")
@@ -247,8 +261,8 @@ def ler_fila(texto):
                 continue
             if chave not in CHAVES:
                 erro(n, 'chave "%s" desconhecida' % chave,
-                     "as chaves são features, depois de, branch, proxima, por que e decisao; o estado não se escreve, "
-                     "o roadmap.sh estado o mostra.")
+                     "as chaves são features, depois de, branch, proxima, por que, apetite e decisao; o estado não se "
+                     "escreve, o roadmap.sh estado o mostra; " + NOVA)
                 continue
             if chave in atual.vistas:
                 erro(n, 'chave "%s" repetida na frente %s' % (chave, atual.id), "deixe uma linha só por chave.")
@@ -290,6 +304,20 @@ def ler_fila(texto):
                     erro(n, 'decisao fora do molde: "%s"' % valor,
                          'escreva "decisao: encerrada AAAA-MM-DD, motivo" ou "decisao: descartada AAAA-MM-DD, motivo"; '
                          "em espera é posição na fila, não decisão.")
+            elif chave == "apetite":
+                a = APETITE.match(unicodedata.normalize("NFC", valor))   # "até" com o acento separado também vale
+                ok = bool(a and (a.group(1) or a.group(2)) and (not a.group(1) or int(a.group(1)) >= 1))
+                if ok and a.group(2):
+                    try:
+                        datetime.date.fromisoformat(a.group(2))
+                    except ValueError:
+                        ok = False
+                if ok:
+                    atual.apetite = (int(a.group(1)) if a.group(1) else None, a.group(2))
+                else:
+                    erro(n, 'apetite fora do molde: "%s"' % valor,
+                         'escreva "apetite: 20 h", "apetite: até 2026-12-15" ou os dois ("apetite: 20 h até 2026-12-15"); '
+                         "horas de 1 a 9999, data que existe.")
             elif chave == "proxima":
                 atual.proxima = valor
             elif chave == "por que":
@@ -361,6 +389,10 @@ def info_commit(ref):
     return int(ts), d
 
 
+def dia_iso(ref):
+    return git_ok("log", "-1", "--format=%ci", ref).strip()[:10]   # %ci existe no git 2.20; o placeholder curto de data só no 2.25
+
+
 def resolver_corte():
     if not CORTE or not CORTE[0]:
         return None, None
@@ -369,8 +401,9 @@ def resolver_corte():
     if re.match(r"^\d{4}-\d{2}-\d{2}$", valor):
         try:
             datetime.date.fromisoformat(valor)
-            for l in git_ok("log", "--format=%H%x09%cs", REF).splitlines():   # %cs: a data no fuso do commit
+            for l in git_ok("log", "--format=%H%x09%ci", REF).splitlines():   # %ci: a data no fuso do commit
                 h, dia_c = l.split("\t")
+                dia_c = dia_c[:10]
                 if dia_c <= valor:
                     sha = h
                     break
@@ -470,6 +503,7 @@ def ler_ledgers(ref, feats, quais):
         numeros = tuple(int(x) for x in re.findall(r"\d+", campos.get("versao") or (mn.group(2) if mn else "")))
         data = campos.get("data") or (mn.group(2) if mn and re.match(r"^\d{4}-\d{2}-\d{2}$", mn.group(2)) else "")
         campos["chave"] = (data, numeros, nome)   # data de dentro, senão a do nome (revisão rodada 2, R1)
+        campos["caminho"] = p
         feats[f].ledgers[p] = campos
 
 
@@ -479,8 +513,8 @@ PRINCIPAL = arvore(REF)
 merged = set(git_ok("for-each-ref", "--format=%(refname)", "--merged=" + REF, "refs/heads", "refs/remotes/origin").split())
 BRANCHES = {}   # nome curto (sem origin/) -> dict
 for l in git_ok("for-each-ref", "--format=%(refname)%09%(objectname)%09%(committerdate:unix)%09"
-                "%(committerdate:format:%d/%m)", "refs/heads", "refs/remotes/origin").splitlines():
-    ref, sha, ts, d = l.split("\t")
+                "%(committerdate:format:%d/%m)%09%(committerdate:short)", "refs/heads", "refs/remotes/origin").splitlines():
+    ref, sha, ts, d, iso = l.split("\t")
     if ref.endswith("/HEAD") or ref == REF or ref == "refs/heads/" + PADRAO:
         continue
     if ref.startswith("refs/heads/"):
@@ -491,11 +525,12 @@ for l in git_ok("for-each-ref", "--format=%(refname)%09%(objectname)%09%(committ
         if curto in BRANCHES:
             b = BRANCHES[curto]
             if ref not in merged and not b["aberta"]:   # a local já está na padrão, a remota não: vale a aberta
-                b.update({"ref": ref, "sha": sha, "ts": int(ts or 0), "dia": d, "mostra": mostra, "aberta": True})
+                b.update({"ref": ref, "sha": sha, "ts": int(ts or 0), "dia": d, "iso": iso, "mostra": mostra,
+                          "aberta": True})
             continue
     if curto == PADRAO:
         continue
-    BRANCHES[curto] = {"ref": ref, "sha": sha, "ts": int(ts or 0), "dia": d, "mostra": mostra,
+    BRANCHES[curto] = {"ref": ref, "sha": sha, "ts": int(ts or 0), "dia": d, "iso": iso, "mostra": mostra,
                        "aberta": ref not in merged, "wt": None}
 WORKTREES = []
 bloco = {}
@@ -570,6 +605,41 @@ def ultimo(feat):
 
 
 DER = {}
+CAMINHO_FATIA = {}   # frente -> documento da fase atual, lido da branch da fatia aberta
+
+
+def fatia_aberta(f, disco, ledgers, ults, atual):
+    """Decision 5 da S3: a branch aberta, com commits fora da padrão e nascida depois do último ledger da frente (ele já
+    está na base comum), é a fatia nova: a fase é a do documento de fase mais avançado que a branch acrescentou ou mudou
+    desde a base, entre as features da frente; sem nenhum, nenhuma fase (a ação é o Brainstorm). Só vale com a frente
+    por acabar (algum último ledger que não é shipado) e com a branch sem mexer em ledger da frente."""
+    if not disco or not disco[1]["aberta"] or not ledgers or atual[1] != "Release":
+        return atual   # com feature sem ledger em curso, o cálculo de hoje já acha a fase (revisão do DESIGN, item 2)
+    if all(u and u.get("estado") == "shipado" for u in ults.values()):
+        return atual   # tudo shipado: a branch que sobrou é para fechar, não uma fatia nova (S1, revisão C3)
+    mb = git("merge-base", disco[1]["sha"], REF)[1].strip()
+    if not mb or git("cat-file", "-e", mb + ":" + ledgers[-1]["caminho"])[0] != 0:
+        return atual
+    nomes = [x for x, _ in f.features]
+    mais = {}
+    for l in git_ok("diff", "--name-status", "--no-renames", mb, disco[1]["sha"], "--", *PASTAS).splitlines():
+        st, _, p = l.partition("\t")
+        x, fz = feature_do_caminho(p.strip())
+        if x in nomes and fz == "Release":
+            return atual   # a branch mexe num ledger da frente: é a que publica, não uma fatia nova (revisão D1, N1)
+        if st[:1] not in ("A", "M") or p.startswith("sdd/archive/"):
+            continue       # apagado ou arquivado não é documento da fatia nova (revisão do código, item 1)
+        if x in nomes and (x not in mais or FASES.index(fz) > FASES.index(mais[x][0])):
+            mais[x] = (fz, p.strip())
+    if not mais and any(u and u.get("estado") == "pausa" for u in ults.values()):
+        return atual   # fatia em pausa e nada escrito ainda: vale a próxima da fila (revisão do DESIGN, item 5)
+    corrente, fase = None, None
+    for x in nomes:   # empate: a listada por último na fila
+        if x in mais and (fase is None or FASES.index(mais[x][0]) >= FASES.index(fase)):
+            corrente, fase = x, mais[x][0]
+    if corrente:
+        CAMINHO_FATIA[f.id] = mais[corrente][1]   # o documento da branch, não o da padrão (revisão do DESIGN, item 1)
+    return corrente, fase
 
 
 def derivar(f):
@@ -603,16 +673,18 @@ def derivar(f):
             corrente, fase = melhor[0], "Release"
     ledgers = sorted([c for x in feats for c in feats[x].ledgers.values() if c], key=lambda c: c["chave"])
     caminhos = [p for x in feats for p in list(feats[x].fases.values()) + list(feats[x].ledgers.keys())]
-    ts, d = 0, None
+    corrente, fase = fatia_aberta(f, disco, ledgers, ults, (corrente, fase))
+    ts, d, iso = 0, None, None
     if caminhos:
-        out = git_ok("log", "-1", "--format=%ct%x09%cd", "--date=format:%d/%m", REF, "--", *sorted(set(caminhos))).strip()
+        out = git_ok("log", "-1", "--format=%ct%x09%cd%x09%ci", "--date=format:%d/%m", REF, "--",
+                     *sorted(set(caminhos))).strip()
         if out:
-            t, dd = out.split("\t")
-            ts, d = int(t), dd
+            t, dd, iso = out.split("\t")
+            ts, d, iso = int(t), dd, iso[:10]
     if disco and disco[1]["ts"] >= ts:
-        ts, d = disco[1]["ts"], disco[1]["dia"]
+        ts, d, iso = disco[1]["ts"], disco[1]["dia"], disco[1]["iso"]
     DER[f.id] = {"estado": estado, "fase": fase, "corrente": corrente, "feats": feats, "ults": ults,
-                 "ledgers": ledgers, "disco": disco, "dia": d, "comecada": comecada}
+                 "ledgers": ledgers, "disco": disco, "dia": d, "iso": iso, "comecada": comecada}
 
 
 for f in FRENTES:
@@ -676,6 +748,7 @@ def proxima_acao(f):
     d = DER[f.id]
     fase, x = d["fase"], d["corrente"]
     caminho = d["feats"][x].fases.get(fase) if x and fase and fase != "Release" else None
+    caminho = CAMINHO_FATIA.get(f.id, caminho)
     if fase is None:
         return "Brainstorm", "/sdd-brainstorm"
     if fase == "Escopo":
@@ -700,15 +773,53 @@ def proxima_acao(f):
     return "decidir: nova fatia ou encerrar a frente", "bash sdd/bin/roadmap.sh estado"
 
 
-# --- comandos -----------------------------------------------------------------------------------------------------
-if CMD == "estado":
-    if not FRENTES:
-        print("a fila não tem frentes.")
-        fim(10, "NADA A FAZER", "acrescente a primeira frente pela skill sdd-roadmap (bash sdd/bin/roadmap-gravar.sh incluir).")
+def dia_curto(iso):
+    return "%s/%s" % (iso[8:10], iso[5:7])
+
+
+def texto_apetite(f):
+    if not f.apetite:
+        return None
+    h, d = f.apetite
+    return "apetite " + " ".join(x for x in (("%d h" % h) if h else None, ("até " + dia_curto(d)) if d else None) if x)
+
+
+def partes(f):
+    """O que o estado e o quadro dizem de uma frente, na mesma ordem."""
+    d = DER[f.id]
+    ps = [d["estado"]]
+    if d["estado"] != "sem começar" and d["fase"]:
+        ps.append("fase " + d["fase"])
+    if onde(f):
+        ps.append(onde(f))
+    if d["estado"] != "encerrada" and espera(f):
+        ps.append("espera " + ", ".join(espera(f)))
+    if texto_apetite(f):
+        ps.append(texto_apetite(f))
+    if f.decisao:
+        ps.append("decisão: " + f.decisao)
+    if d["dia"] and d["estado"] != "sem começar":
+        ps.append("último movimento " + d["dia"])
+    return ps
+
+
+def coluna(f, p):
+    """K1, K8 (Decision 1 da S3): uma coluna por frente, do mesmo cálculo do estado e do proximo."""
+    if descartada(f):
+        return "descartada"
+    e = DER[f.id]["estado"]
+    if e == "encerrada":
+        return "publicado"
+    if e == "aberta":
+        return "em_andamento"
+    return "proximo" if f is p else "depois"
+
+
+def cabecalho(rotulo):
     sha = git_ok("rev-parse", "--short=7", REF).strip()
-    cab = "Roadmap · fila lida da %s (%s, %s)" % (REF_NOME, sha, info_commit(REF)[1])
+    cab = "%s · fila lida da %s (%s, %s)" % (rotulo, REF_NOME, sha, info_commit(REF)[1])
     if ENSAIO:
-        cab = "Roadmap · ensaio: fila lida de %s · disco da %s (%s, %s)" % (ENSAIO, REF_NOME, sha, info_commit(REF)[1])
+        cab = "%s · ensaio: fila lida de %s · disco da %s (%s, %s)" % (rotulo, ENSAIO, REF_NOME, sha, info_commit(REF)[1])
     if CORTE and CORTE[0]:
         if CORTE_SHA:
             cab += " · corte %s (%s, %s)" % (CORTE[0], git_ok("rev-parse", "--short=7", CORTE_SHA).strip(),
@@ -720,7 +831,98 @@ if CMD == "estado":
     if REF_NOME.startswith("origin/") and os.path.exists(fh):
         dias = int((datetime.datetime.now().timestamp() - os.path.getmtime(fh)) // 86400)
         cab += " · última busca há %s" % plural(dias, "dia", "dias")
-    print(cab)
+    return cab
+
+
+def resumo_texto():
+    ab = [f.id for f in FRENTES if DER[f.id]["estado"] == "aberta"]
+    sc = [f.id for f in FRENTES if DER[f.id]["estado"] == "sem começar"]
+    en = [f.id for f in FRENTES if DER[f.id]["estado"] == "encerrada"]
+    txt = plural(len(ab), "frente aberta", "frentes abertas") + (" (%s)" % ", ".join(ab) if ab else "")
+    txt += " · %d na fila sem começar" % len(sc) + (" (%s)" % ", ".join(sc) if sc else "")
+    txt += " · " + plural(len(en), "encerrada", "encerradas")
+    return txt
+
+
+def documento(cmd, p, nota):
+    """K2 (Decision 2 da S3): o mesmo documento para estado e quadro; nada de caminho, comando, máquina ou pessoa."""
+    frentes = []
+    for i, f in enumerate(FRENTES, 1):
+        d = DER[f.id]
+        dec = DECISAO.match(f.decisao) if f.decisao else None
+        frentes.append({
+            "id": f.id, "nome": f.nome, "posicao": i,
+            "estado": {"sem começar": "sem_comecar"}.get(d["estado"], d["estado"]),
+            "coluna": coluna(f, p),
+            "fase": d["fase"].lower() if d["fase"] else None,
+            "features": [x for x, _ in f.features],
+            "depois_de": [x for x, _ in f.depois],
+            "espera": [{"id": x, "descartada": bool(x in POR_ID and descartada(POR_ID[x]))}
+                       for x, _ in f.depois if not satisfeita(x)] if d["estado"] != "encerrada" else [],
+            "branch": f.branch,
+            "onde": {"tipo": d["disco"][0], "remota": d["disco"][1]["mostra"].startswith("origin/")} if d["disco"] else None,
+            "ultimo_movimento": d["iso"] if d["estado"] != "sem começar" else None,
+            "fatias": [{"slice": c["slice_id"], "rotulo": c["rotulo"], "estado": c.get("estado") or None}
+                       for c in d["ledgers"]],
+            "proxima": f.proxima, "por_que": f.porque,
+            "decisao": {"tipo": dec.group(1), "data": dec.group(2), "motivo": dec.group(3)} if dec else None,
+            "apetite": {"horas": f.apetite[0], "ate": f.apetite[1]} if f.apetite else None,
+        })
+    conta = lambda e: sum(1 for f in FRENTES if DER[f.id]["estado"] == e)
+    return {
+        "formato": 1, "comando": cmd,
+        "fila": {"ref": REF_NOME, "commit": git_ok("rev-parse", REF).strip(), "data": dia_iso(REF), "ensaio": bool(ENSAIO)},
+        "corte": {"valor": CORTE[0], "commit": CORTE_SHA} if CORTE and CORTE[0] else None,
+        "proximo": {"id": p.id, "acao": proxima_acao(p)[0], "nota": nota} if p else None,
+        "referencias_quebradas": len(REFERENCIAS),
+        "resumo": {"abertas": conta("aberta"), "sem_comecar": conta("sem começar"), "encerradas": conta("encerrada")},
+        "frentes": frentes,
+    }
+
+
+# --- comandos -----------------------------------------------------------------------------------------------------
+if CMD in ("estado", "quadro") and FRENTES and SAIDA:
+    p, nota = (None, None) if REFERENCIAS else proxima_frente()
+    SAIDA.write(json.dumps(documento(CMD, p, nota), ensure_ascii=False, indent=2) + "\n")
+    SAIDA.flush()
+    fim(0, "OK")
+
+if CMD == "quadro":
+    if not FRENTES:
+        print("a fila não tem frentes.")
+        fim(10, "NADA A FAZER", "acrescente a primeira frente pela skill sdd-roadmap (bash sdd/bin/roadmap-gravar.sh incluir).")
+    print(cabecalho("Quadro"))
+    print("")
+    p, nota = (None, None) if REFERENCIAS else proxima_frente()
+    if REFERENCIAS:
+        print("⚠️  a fila aponta para o que não existe: nenhuma frente é a próxima (rode roadmap.sh lint).")
+        print("")
+    for chave, titulo in (("depois", "DEPOIS"), ("proximo", "PRÓXIMO"), ("em_andamento", "EM ANDAMENTO"),
+                          ("publicado", "PUBLICADO")):
+        fs = [f for f in FRENTES if coluna(f, p) == chave]
+        print("%s (%d)" % (titulo, len(fs)))
+        for f in fs:
+            print("%s%s %s · %s" % ("▶ " if f is p else "  ", f.id, f.nome, " · ".join(partes(f)[1:] or [partes(f)[0]])))
+        if not fs:
+            print("  —")
+    desc = [f for f in FRENTES if coluna(f, p) == "descartada"]
+    if desc:
+        print("Descartadas: " + ", ".join("%s (%s%s)" % (
+            f.id, DECISAO.match(f.decisao).group(2),
+            ", %s %s ainda aberta: feche-a" % (DER[f.id]["disco"][0], DER[f.id]["disco"][1]["mostra"])
+            if DER[f.id]["disco"] else "") for f in desc))
+    print("")
+    if nota:
+        print("▶ " + nota)
+        print("")
+    print(resumo_texto())
+    fim(0, "OK")
+
+if CMD == "estado":
+    if not FRENTES:
+        print("a fila não tem frentes.")
+        fim(10, "NADA A FAZER", "acrescente a primeira frente pela skill sdd-roadmap (bash sdd/bin/roadmap-gravar.sh incluir).")
+    print(cabecalho("Roadmap"))
     print("")
     p, nota = (None, None) if REFERENCIAS else proxima_frente()
     if REFERENCIAS:
@@ -728,18 +930,7 @@ if CMD == "estado":
         print("")
     for i, f in enumerate(FRENTES, 1):
         d = DER[f.id]
-        partes = [d["estado"]]
-        if d["estado"] != "sem começar" and d["fase"]:
-            partes.append("fase " + d["fase"])
-        if onde(f):
-            partes.append(onde(f))
-        if d["estado"] != "encerrada" and espera(f):
-            partes.append("espera " + ", ".join(espera(f)))
-        if f.decisao:
-            partes.append("decisão: " + f.decisao)
-        if d["dia"] and d["estado"] != "sem começar":
-            partes.append("último movimento " + d["dia"])
-        print("%s%d. %s %s — %s" % ("▶ " if f is p else "  ", i, f.id, f.nome, " · ".join(partes)))
+        print("%s%d. %s %s — %s" % ("▶ " if f is p else "  ", i, f.id, f.nome, " · ".join(partes(f))))
         if d["ledgers"]:
             print("       fatias: " + " · ".join(
                 "%s %s%s" % (c["slice_id"], c["rotulo"], "" if c.get("estado") == "shipado" else
@@ -750,13 +941,7 @@ if CMD == "estado":
     if nota:
         print("▶ " + nota)
         print("")
-    ab = [f.id for f in FRENTES if DER[f.id]["estado"] == "aberta"]
-    sc = [f.id for f in FRENTES if DER[f.id]["estado"] == "sem começar"]
-    en = [f.id for f in FRENTES if DER[f.id]["estado"] == "encerrada"]
-    txt = plural(len(ab), "frente aberta", "frentes abertas") + (" (%s)" % ", ".join(ab) if ab else "")
-    txt += " · %d na fila sem começar" % len(sc) + (" (%s)" % ", ".join(sc) if sc else "")
-    txt += " · " + plural(len(en), "encerrada", "encerradas")
-    print(txt)
+    print(resumo_texto())
     fim(0, "OK")
 
 if CMD == "proximo":

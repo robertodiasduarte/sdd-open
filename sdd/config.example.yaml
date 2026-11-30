@@ -181,6 +181,15 @@ papeis:
   # SDD_PAPEL, SDD_CASO e SDD_REP. Vazio = passe --cmd. Exemplos em docs/model-per-role.md.
   serie_cmd: ""
 
+# Fila de frentes (docs/fronts-queue.md). publicar_cmd: um comando SEU que recebe no stdin o quadro em JSON (o de
+# bash sdd/bin/roadmap.sh quadro --json, "formato": 1) para mostrá-lo fora, numa plataforma, por exemplo. Roda por
+# sdd/bin/roadmap-publicar.sh no fim da sdd-new-session, da sdd-release e da sdd-handoff, por bash -c na raiz do
+# repositório, com teto de 60 s; sai 0 quando publicou. Falha só avisa em 1 linha, nunca para nada, e a saída dele não
+# é mostrada. Token de acesso: numa variável de ambiente que o comando lê, nunca escrito aqui (este arquivo vai para o
+# git). Vazio = nada é publicado. Exemplo: publicar_cmd: "bash scripts/publicar-quadro.sh"
+roadmap:
+  publicar_cmd: ""
+
 # Aviso de versão nova: o doctor, a abertura de frente (sdd-new-session) e a release (sdd-release) consultam, sem
 # token e com teto de 5 s, se saiu versão nova do SDD Open (git ls-remote do repositório público; nada do projeto é
 # enviado). false desliga aqui, para o projeto todo; SDD_OPEN_CHECK_UPDATES=0 desliga só naquele terminal.
