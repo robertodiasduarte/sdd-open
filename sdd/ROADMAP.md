@@ -11,6 +11,7 @@ corte: v2.31.1
 - branch: f33-s3-roadmap
 - proxima: S3 (quadro, JSON, publicar, apetite; Anexo B do ESCOPO_F33_ROADMAP)
 - por que: sem a fila, eu me perco na ordem das outras frentes
+- decisao: encerrada 2026-11-30, Anexo B entregue: S1 v2.31.1, S2 v2.32.0, S3 v2.33.1
 
 ## F34 Investigação da frente
 - depois de: F33
