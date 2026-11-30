@@ -5,7 +5,7 @@ compatibility: python3 >= 3.9 (só stdlib) e git para o lint e a validade do doc
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.0"
+  version: "1.0.1"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "antes do Brainstorm"
@@ -14,7 +14,7 @@ metadata:
 # sdd-investigar — Investigação da frente
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-investigar v1.0.0 · nov/2026`
+`sdd-investigar v1.0.1 · nov/2026`
 
 Antes de mudar uma regra, descobrir como o sistema se comporta **hoje**, com evidência, e entregar isso num documento
 que o Brainstorm e o Define leem: ninguém escreve prompt à mão nem cola texto. Opcional, com prazo curto: termina

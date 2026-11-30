@@ -58,6 +58,7 @@ RE_CONFERE = re.compile(r"\bconfere\s+(I-\d+(?:\s*,\s*I-\d+)*)", re.I)
 RE_CERCA = re.compile(r"^\s*(```+|~~~+)\s*([^\s`]*)")
 RE_COMENTARIO_HTML = re.compile(r"^\s*<!--.*?-->\s*", re.S)
 TOKEN_SQL = re.compile(r"\$(\w*)\$.*?\$\1\$|\"(?:[^\"]|\"\")*\"|'(?:[^']|'')*'|--[^\n]*|/\*.*?\*/", re.S)
+RE_ABRE_CHAMADA = re.compile(r"(?:\s|--[^\n]*|/\*.*?\*/)*\(", re.S)   # o "(" de uma chamada, depois de espaço ou comentário
 INICIO_LEITURA = ("SELECT", "WITH", "EXPLAIN", "SHOW", "VALUES", "TABLE", "(")
 RE_FUNCAO_QUE_GRAVA = re.compile(r"\b(NEXTVAL|SETVAL|PG_TERMINATE_BACKEND|PG_CANCEL_BACKEND|PG_RELOAD_CONF|SET_CONFIG|"
                                  r"DBLINK_EXEC|LO_[A-Z_]+)\s*\(")
@@ -70,6 +71,7 @@ RE_EMAIL_ANTES = re.compile(r"[A-Za-z0-9._%+-]{1,64}$")
 RE_EMAIL_DEPOIS = re.compile(r"^[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){0,8}\.[A-Za-z]{2,24}")
 DOMINIOS_DE_EXEMPLO = ("example.com", "example.org", "example.net")
 JANELA_EMAIL = 64
+LIMITE_VALOR_NA_MENSAGEM = 40   # caracteres de uma célula repetidos numa mensagem de erro
 SEGREDOS = (
     ("string de conexão com senha", re.compile(r"[a-z][a-z0-9+.-]{1,20}://[^:\s/@]{1,64}:[^@\s]{1,128}@", re.I)),
     ("Bearer", re.compile(r"\bBearer\s+[A-Za-z0-9._~+/=-]{16,}")),
@@ -178,8 +180,15 @@ def eh_separador(linha: str) -> bool:
 
 
 def limpa_sql(sql: str) -> str:
-    # uma passada, da esquerda para a direita: literal vira '', comentário some sem espaço (DEL/**/ETE -> DELETE)
-    return TOKEN_SQL.sub(lambda m: "''" if m.group(0)[0] in "'\"$" else "", sql).upper()
+    # uma passada, da esquerda para a direita: literal vira '', comentário some sem espaço (DEL/**/ETE -> DELETE);
+    # identificador entre aspas duplas seguido de "(" é chamada de função e volta sem aspas ("nextval"( -> NEXTVAL(),
+    # para a lista de funções que gravam enxergá-lo; fora disso vira '', como nome de coluna ou tabela
+    def troca(m: re.Match) -> str:
+        token = m.group(0)
+        if token[0] == '"' and RE_ABRE_CHAMADA.match(sql, m.end()):
+            return token[1:-1].replace('""', '"')
+        return "''" if token[0] in "'\"$" else ""
+    return TOKEN_SQL.sub(troca, sql).upper()
 
 
 def escrita_em(sql: str) -> list[str]:
@@ -241,6 +250,15 @@ def tem_telefone(linha: str) -> bool:
                                              (len(local) == 8 and local[0] in "2345")):
             return True
     return False
+
+
+def valor_para_mensagem(celula: str) -> str:
+    """O valor de uma célula para repetir numa mensagem: entre aspas e curto, ou omitido quando parece dado pessoal ou
+    segredo (a linha ainda reprova pela varredura de dados_sensiveis, que só diz o tipo)."""
+    sensiveis = dados_sensiveis(celula)
+    if sensiveis:
+        return "um valor omitido (parece %s)" % sensiveis[0][1]
+    return "'%s'" % celula[:LIMITE_VALOR_NA_MENSAGEM]
 
 
 def dados_sensiveis(linha: str) -> list[tuple[str, str]]:
@@ -348,8 +366,8 @@ def checar(doc: Documento) -> tuple[list[str], list[str]]:
                           "evidência |" % (a["id"], a["linha"], a["celulas"]))
             continue
         if a["classe"] not in CLASSES:
-            falhas.append("classe-invalida: %s (linha %d) tem '%s'; use uma de: %s"
-                          % (a["id"], a["linha"], a["classe"], ", ".join(CLASSES)))
+            falhas.append("classe-invalida: %s (linha %d) tem %s; use uma de: %s"
+                          % (a["id"], a["linha"], valor_para_mensagem(a["classe"]), ", ".join(CLASSES)))
             continue
         motivo = evidencia_ok(a, ids, doc.consultas)
         if motivo:

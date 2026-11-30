@@ -722,3 +722,33 @@ class RevisaoExterna1(Base):
                                            "## 7. DECISOES, perguntas abertas e fora do escopo")
         rc, out = self.lint(texto)
         self.assertEqual(rc, 0, out)
+
+
+class RevisaoExterna2(Base):
+    """Revisão externa na instalação da v2.34.0 num projeto (EXTERNAL_REVIEW_20261130-182341): R1 e R2."""
+
+    def test_r1_classe_invalida_nao_repete_o_segredo_da_celula(self):
+        token = "Bearer " + "abcDEF0123456789" + "xyzSEGREDO"
+        rc, out = self.lint(documento(self.c1, linhas={6: "| I-07 | %s | r | falta: x |\n" % token}))
+        self.assertEqual(rc, 2, out)
+        self.assertIn("classe-invalida", out)
+        self.assertNotIn("xyzSEGREDO", out, "a mensagem não mostra o valor")
+
+    def test_r1_classe_invalida_comum_ainda_mostra_o_valor(self):
+        rc, out = self.lint(documento(self.c1, linhas={6: "| I-07 | achismo | r | falta: x |\n"}))
+        self.assertEqual(rc, 2, out)
+        self.assertIn("'achismo'", out)
+
+    def test_r2_funcao_que_grava_entre_aspas_duplas_reprova(self):
+        for sql in ('SELECT "nextval"(\'s\')', 'select "setval" (\'s\', 1)', 'select pg_catalog."nextval"(\'s\')',
+                    'select "nextval"/**/(\'s\')', 'select "pg_terminate_backend"(1)'):
+            with self.subTest(sql=sql):
+                rc, out = self.lint(documento(self.c1, consultas="### Q-01\n\n```sql\n%s\n```\n" % sql))
+                self.assertEqual(rc, 2, out)
+                self.assertIn("escrita", out)
+
+    def test_r2_identificador_entre_aspas_que_nao_e_chamada_passa(self):
+        for sql in ('select "delete", "update" from "insert"', 'select count(*) from "nextval"'):
+            with self.subTest(sql=sql):
+                rc, out = self.lint(documento(self.c1, consultas="### Q-01\n\n```sql\n%s\n```\n" % sql))
+                self.assertEqual(rc, 0, out)
