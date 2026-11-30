@@ -1,0 +1,31 @@
+DELTA LM-001 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:316 · fp=d6a12085a6,5d5cc64adc
+DELTA LM-002 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:317 · fp=c99a5af567,e06ed7b9b2
+DELTA LM-003 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:318 · fp=effbcf4663,7af6795fbe
+DELTA LM-006 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:319 · fp=129c42550b,5d04c446af
+DELTA LM-007 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:320 · fp=29f27e0303,e08edc41ba
+DELTA LM-012 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:321 · fp=a75240bd96,6399cc6f9a
+DELTA LM-014 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:322 · fp=371dd77d77,731e407bb1
+DELTA LM-015 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:323 · fp=8068da23ea,745fc288b3
+DELTA LM-017 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:325 · fp=eaa5d44698,0b305a8702
+DELTA LM-021 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:326 · fp=c382b5611c
+DELTA LM-026 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:327 · fp=2500bc9e26
+DELTA LM-028 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:328 · fp=cf9a0d5c81,95c0d52bae
+DELTA LM-029 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:329 · fp=6cd7575ab3
+DELTA LM-030 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:330 · fp=ebaa95895e,0dff9fc6ff
+DELTA LM-035 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:332 · fp=5782b3443a,32860f0c93
+DELTA LM-037 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:333 · fp=e0bec585ea,189572f385
+DELTA LM-038 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:334 · fp=0c9b025f0b,a177e46a4a
+DELTA LM-042 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:335 · fp=e10fdaa7cf
+DELTA LM-044 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:336 · fp=c9e8d267f0,326407f115
+DELTA LM-046 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:338 · fp=a6044f3730,693aa222c5
+DELTA LM-048 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:339 · fp=d1662f5ffd
+DELTA LM-050 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:340 · fp=742a5b056e
+DELTA LM-053 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:341 · fp=bde414a934,d60fd38615
+DELTA LM-058 ajudou+1 · conf=2026-11-30 · evidencia=DESIGN_F34_SDD_INVESTIGAR.md:342 · fp=4dae6558ba,783fa7ae8a
+CANDIDATO #1 → LM-061 · secao=Reviews / harness · sup=`sabotagem.sh` `sabotagem` `lista do que pode` `defesa em camadas` · evidencia=sdd/reports/evidence/F34_SDD_INVESTIGAR/AT-002.sabotagem.log; DESIGN_F34_SDD_INVESTIGAR.md 1.2 · fp=0bb4c83ec2
+   delta: ADD Reviews / harness :: sup: `sabotagem.sh` `sabotagem` `lista do que pode` `defesa em camadas` :: Ao acrescentar uma 2ª camada de defesa (lista do que pode por cima da lista de proibidas), a sabotagem declarada para a 1ª camada deixa de derrubar o teste: a 2ª pega o mesmo caso (`DEL ETE` não começa por leitura), e o `sabotagem.sh` sai 2. **Do instead:** depois de cada conserto que acrescenta uma camada, rode de novo todas as sabotagens do AT e troque a que ficou muda por uma que tira a camada nova, registrando a troca no DESIGN. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-062 · secao=Reviews / harness · sup=`subTest` `assertEqual(rc, 2` `pelo motivo errado` · evidencia=tests/test_f34_sdd_investigar.py RevisaoCodigo.test_r2_cerca_sem_fechamento_e_aspas_que_nao_sao_literal · fp=fcc2c740dd
+   delta: ADD Reviews / harness :: sup: `subTest` `assertEqual(rc, 2` `pelo motivo errado` :: Uma asserção de "reprova" que confere só o exit passa pelo motivo errado: a cerca SQL sem fechamento saía 2 porque a consulta citada não era achada, não porque a escrita era vista (revisão do código da F34). **Do instead:** toda asserção de reprovação confere também a classe da falha na saída (`assertIn("escrita", out)`), não só o exit. → ficha: — · promovido_para: —
+resumo: deltas=24 (ajudou=24 mordeu=0) candidatos=2 rejeitados=0 promocoes=0 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

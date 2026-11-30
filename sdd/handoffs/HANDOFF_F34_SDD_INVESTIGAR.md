@@ -10,55 +10,45 @@
 |-----------|-------|
 | **Feature** | F34_SDD_INVESTIGAR |
 | **Objetivo** | Antes de alterar um comportamento que já existe, o aluno investiga o próprio sistema (código e dados, só leitura) num documento temporário da frente, `INVESTIGACAO_{F}.md`, que o Brainstorm e o Define leem |
-| **Status** | 🔨 em andamento — Build concluído (gate verde, BUILD_REPORT Complete); falta a A11 (OK do Roberto) e a release (`v2.34.0`) |
+| **Status** | ✅ DoD fechado — `v2.34.0` publicada em 2026-11-30 (`13654df`; Release conferida: `shasum -c` OK, `VERSION` = `v2.34.0`, skill no pacote, documentos fora); veredito 🟡 CONCERNS |
 | **Última sessão** | 2026-11-30 |
 | **Branch / pasta** | `f34-sdd-investigar` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar` (nunca enviada; base `origin/main` = `4239d6c`) |
-| **Artefatos** | `sdd/features/ESCOPO_F34_SDD_INVESTIGAR.md` · `BRAINSTORM_` · `DEFINE_` (1.1) · `DESIGN_` (1.2) · `sdd/reviews/GOVERNANCA_REVIEW_F34_SDD_INVESTIGAR.md` · `sdd/reviews/LEDGER_REVISAO_F34_SDD_INVESTIGAR.md` · `sdd/reports/BUILD_REPORT_F34_SDD_INVESTIGAR.md` (rascunho) · `sdd/reports/evidence/F34_SDD_INVESTIGAR/` |
-| **Verify Gate** | 🟢 0 em `2e71106` (2026-11-30; 3.226 testes, 6 pulados, 45 min; `evidence/F34_SDD_INVESTIGAR/GATE.log`) — `sdd/bin/verify-gate.sh sdd/features/DEFINE_F34_SDD_INVESTIGAR.md` |
+| **Artefatos** | `sdd/archive/F34_SDD_INVESTIGAR/` (ESCOPO, BRAINSTORM, DEFINE 1.2, DESIGN 1.3, BUILD_REPORT, governança, ledger da revisão) · ledger `sdd/releases/F34_SDD_INVESTIGAR/s1_v2.34.0.yaml` · evidência `sdd/reports/evidence/F34_SDD_INVESTIGAR/` |
+| **Verify Gate** | 🟢 0 com `--strict` no código final (3.232 testes, 6 pulados; `evidence/F34_SDD_INVESTIGAR/GATE-v2.34.0.log`) — `sdd/bin/verify-gate.sh sdd/features/DEFINE_F34_SDD_INVESTIGAR.md` |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-11-30 · s1 · 2.34.0 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.34.0 no commit) · trilha completa · 13654df
 <!-- publicado:fim -->
 
 ## Feito
 
-- **Papel:**
-  - escopo e brainstorm: D1 a D11 fechadas com o Roberto em 29/11;
-  - DEFINE 1.1: 11 ATs. A governança, revisada por um agente fresco, deu 0 lacunas; a segurança aplicou S18, S20, G14
-    e G16; desempenho N.A.;
-  - DESIGN 1.2: 12 decisões e 36 itens; 12 achados da revisão fresca aplicados.
-- **Código** (commits `a224ddc` a `033a8dd`; prova: `tests/test_f34_sdd_investigar.py`, 53 testes verdes):
-  - skill `sdd-investigar` 1.0.0: SKILL, como-falar, molde em `assets/`, `evals/cases.json` e o lint em `scripts/`;
-  - `sdd/bin/investigacao-lint.sh`;
-  - `copiar-docs.sh` (MOVIDO);
-  - `sdd-archive.py` (prefixos novos);
-  - `verify-gate.sh` (aviso);
-  - `trilha.sh` (aviso de banco);
-  - texto nas skills: brainstorm 2.6.0, define 2.10.0, build 2.18.0, release 2.22.0 e new-session 1.11.0;
-  - `AGENTS.md.tmpl` (linha `Inv`, regra 7), `DEFINE_TEMPLATE.md`, `RESUMO_ETAPA.md`, `config.example.yaml`;
-  - starter com 20 skills (lista, openai.tsv, raiz, troca nova), MANIFEST, READMEs, guia, cli-conventions,
-    WORKFLOW_CONTRACTS.
-- **Revisão do código** em contexto fresco: 10 defeitos, todos consertados com teste em `032ab6a`
-  (`REVISAO-CODIGO.antes.log` vermelho, `REVISAO-CODIGO.log` verde).
-- **Evidência:**
-  - `AT-nnn.antes.log` vermelhos e `AT-nnn.log` verdes para AT-001 a AT-009 e AT-011;
-  - 5 sabotagens pegas: `AT-002.sabotagem-cpf.log`, `AT-002.sabotagem.log`, `AT-003`, `AT-005` e `AT-007`;
-  - `check-versions` verde, publish-gate verde e `test_gerar_starter` verde.
+- Ver o bloco Publicado e o ledger; o detalhe está no BUILD_REPORT arquivado.
 
 ## Falta
 
-1. Esperar o Verify Gate verde sobre `8185db7` (o lint mudou com a varredura) e registrar a linha no BUILD_REPORT.
-2. Rodar a `/sdd-release` (minor `v2.34.0`, veredito CONCERNS pela A11), com 1 OK do Roberto antes do push.
-3. Incluir na fila (`sdd/ROADMAP.md`, pelo `roadmap-gravar.sh`) a próxima frente: o revisor contestador da investigação,
-   com a busca pelo nome da coluna sozinho, provado num outro caso do privado às cegas.
+🐛 bug fix
+- **A11 parcial na pergunta 4** (`evidence/F34_SDD_INVESTIGAR/A11.md`): a skill não achou um escritor indireto do
+  mesmo dado nem um contorno de gatilho por outro campo, mesmo com a varredura obrigatória. Vai para a **F37
+  Contestador da investigação** (na fila, depois da F34): contestador e busca pelo nome da coluna sozinho, provados num
+  outro caso às cegas.
+- Job do macOS (bash 3.2) do run da tag ainda rodava quando a Release saiu (run 46500020916); o push na `main` (run
+  46500016367) passou. Conferir o fim dele: `gh run view 46500020916`.
+
+✨ melhoria
+- `evals/cases.json` da skill: os 4 casos de oferta estão `nao_executado`; rodar numa sessão nova e marcar o resultado.
+- Slots vazios no repositório (`sdd/config.yaml` ausente): lint, landmines, drift, testes do diff e os 3 smokes ficam
+  pulados em toda release do Open.
+- Curadoria: na fila (`sdd/curadoria/fila/F34_SDD_INVESTIGAR/20261130T195300Z`, 24 deltas, 2 candidatos). A fila tem
+  8 publicações esperando julgamento: rode o lote da `sdd-playbook`.
 
 ## Definition of Done
 
-- [x] `sdd/bin/verify-gate.sh sdd/features/DEFINE_F34_SDD_INVESTIGAR.md` sai 0 (`2e71106`)
-- [x] `python3 sdd/bin/report-lint.py sdd/reports/BUILD_REPORT_F34_SDD_INVESTIGAR.md` sai 0
+- [x] `sdd/bin/verify-gate.sh sdd/features/DEFINE_F34_SDD_INVESTIGAR.md` sai 0 (`--strict`, 3.232 testes)
+- [x] `report-lint.py` sai 0
 - [x] A11 rodada (2 execuções às cegas; parcial na pergunta 4; registrada em `A11.md`, release CONCERNS)
-- [ ] `v2.34.0` publicada com a Release conferida e o papel na `main`; F34 encerrada na fila (`sdd/ROADMAP.md`)
+- [x] `v2.34.0` publicada com a Release conferida e o papel na `main`; F34 encerrada na fila (`8be1979`)
 
 ## ⛔ Landmines desta feature
 
@@ -86,70 +76,20 @@
 - 2026-11-30 — A revisão externa D1 não rodou (`OPENROUTER_API_KEY` ausente); revisões em contexto fresco no lugar.
 - 2026-11-30 — Sessão encerrada a pedido do Roberto durante a 2ª passada do gate (interrompida, log descartado).
 - 2026-11-30 — A11 autorizada pelo Roberto (só leitura, caso entre as 10 últimas frentes do privado); 1ª execução às cegas perdeu 2 caminhos na pergunta 4; por decisão dele, a pergunta 4 virou varredura obrigatória (`8185db7`); 2ª execução ainda perdeu os 2. Decisão: publicar a `v2.34.0` com CONCERNS e o contestador vira a próxima frente (`evidence/F34_SDD_INVESTIGAR/A11.md`).
+- 2026-11-30 — Publicada a `v2.34.0` (`13654df`), F37 incluída na fila (`a986e6d`), F34 encerrada (`8be1979`).
 - 2026-11-30 — Retomada: AT-010 gravado (205 testes, verde antes e depois), gate verde em `2e71106`, BUILD_REPORT Complete.
-
-## Recomendações
-
-- **Rodar o gate sozinho na máquina.** Ele leva ~36 min e tem testes com teto de tempo: sabotagem, AT-010 ou outra
-  suíte em paralelo podem estourar o teto.
-- **Gravar o AT-010 antes do gate** (leva ~2 min), assim o gate final já roda sobre a árvore com a evidência
-  commitada.
 
 ## Veredito
 
-- Sem release ainda.
-
-## Setup
-
-1. `cd /Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar && git status --short` — esperado: nada.
-2. `git fetch -q origin && git log --oneline -1 origin/main` — se não for `4239d6c`, rebasear (`git rebase origin/main`)
-   e rodar os testes da F34 de novo.
-
-## Ship
-
-- **Publicar:** `/sdd-release F34_SDD_INVESTIGAR` (`v2.34.0`), com 1 OK do Roberto antes do push.
-- **Limpar:** depois da release, a `sdd-release` arquiva os documentos e encerra a F34 na fila; a worktree sai com
-  `git worktree remove /Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar` (rodado fora dela).
-
----
-
-## Prompt de retomada
-
-```text
-Retomar a feature F34_SDD_INVESTIGAR (sdd-open, skill nova sdd-investigar: investigação do próprio sistema, só
-leitura, antes do Brainstorm; documento temporário INVESTIGACAO_{F}.md).
-
-Contexto: o Build terminou (gate verde em 2e71106, BUILD_REPORT Complete); faltam a A11 e a release. O código e 53 testes estão verdes e commitados (último commit 033a8dd), as
-revisões em contexto fresco foram aplicadas, o check-versions, o publish-gate e o test_gerar_starter estão verdes. Falta
-o Verify Gate final verde, o AT-010, o BUILD_REPORT final, a prova A11 e a release v2.34.0. O Roberto pediu o pipeline
-até a release; as decisões de rotina seguem a recomendação, mas o OK do push e o da A11 são dele.
-Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f34-sdd-investigar · branch f34-sdd-investigar (nunca enviada).
-Leia primeiro: sdd/handoffs/HANDOFF_F34_SDD_INVESTIGAR.md, depois sdd/features/DEFINE_F34_SDD_INVESTIGAR.md e
-sdd/features/DESIGN_F34_SDD_INVESTIGAR.md, e o rascunho sdd/reports/BUILD_REPORT_F34_SDD_INVESTIGAR.md.
-Estado do gate: a 1ª passada saiu 2 em 2026-11-30 (90c4c22: 2 falhas do test_f21_textos, consertadas em 033a8dd);
-a 2ª foi interrompida.
-
-Tarefas, em ordem:
-1. Setup: git status --short (vazio); git fetch -q origin; se origin/main != 4239d6c, git rebase origin/main.
-2-4. FEITO em 2026-11-30: AT-010 verde antes e depois; Verify Gate verde em 2e71106 (GATE.log); BUILD_REPORT
-   Complete e report-lint 0.
-5. Perguntar ao Roberto o OK para a A11 (DEFINE C9): refazer a investigação no projeto privado, só leitura, e conferir
-   se a skill acha os achados 1, 4 e 6 do ESCOPO §2.2 sem ajuda. Só contagens voltam para cá
-   (sdd/reports/evidence/F34_SDD_INVESTIGAR/A11.md). Se falhar no 4 ou no 6, o revisor contestador (D7) volta para esta
-   frente antes da release. Sem OK: pendência na ficha e release CONCERNS.
-6. /sdd-release F34_SDD_INVESTIGAR (minor v2.34.0), com 1 OK do Roberto antes do push.
-
-Não faça: escrever em banco de produção de ninguém; pôr no repositório nome, tabela, função ou caminho do projeto
-privado (só a forma e as contagens); usar a tabela "Estado das frentes" do PLANO (congelada: a fila é sdd/ROADMAP.md,
-só pelo roadmap-gravar.sh); rodar sabotagem ou outra suíte em paralelo com o gate.
-Landmines: amostras de telefone, e-mail, CPF ou dígitos longos são montadas em tempo de execução (publish-gate);
-skill ou versão nova derruba testes de contagem espalhados; a pasta temporária da sessão some, então grave no
-repositório o que importa.
-```
-
----
+- 🟡 CONCERNS: A11 parcial na pergunta 4 (vai para a F37); slots de lint, smoke e drift vazios no repositório;
+  avaliador N.A. (1 camada). Revisão externa conferida (`EXTERNAL_REVIEW_20261130-160456`, diversidade modelo;
+  rodada 1 com R1 e R2 aplicados e R3 rebatido, rodada 2 sem achados). Nenhum WAIVED.
 
 ## Histórico de slices
+
+### Release s1 (`v2.34.0`) — 2026-11-30
+
+- Revisão externa (2 rodadas, US$ 0,23), raio de impacto limpo, gate `--strict` verde; A11 parcial registrada; CONCERNS.
 
 ### Build (sessão 1) — 2026-11-30
 
