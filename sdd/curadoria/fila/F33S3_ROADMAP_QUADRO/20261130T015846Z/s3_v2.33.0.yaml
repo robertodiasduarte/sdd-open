@@ -1,0 +1,21 @@
+feature_id: F33S3_ROADMAP_QUADRO
+slice_id: s3
+versao: 2.33.0
+data: 2026-11-29
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "Verify Gate --strict verde em ba0a0ae (3.164 testes, 6 pulados; GATE.log); 10 de 10 ATs com log de antes (vermelho; o AT-010 verde por ser não regressão) e depois verde; 5 sabotagens pegas; 2 achados do auditor e 13 da revisão fresca do DESIGN, 1 do auditor e 6 da revisão fresca do código tratados com teste; revisão externa conferida (rodada 3)"
+descricao: "roadmap.sh quadro (colunas Depois · Próximo · Em andamento · Publicado, K1 e K8); --json no estado e no quadro (um documento, formato 1, sem caminho, comando, máquina nem pessoa; K2); chave apetite no leitor e no gravador (--apetite; K7, formato 1); a fatia aberta numa branch nova tem a fase dos documentos que a branch mudou (antes: Release e /sdd-new-session); roadmap-publicar.sh e o slot roadmap.publicar_cmd (K3), chamado no fim da sdd-new-session 1.10.0, sdd-release 2.21.0 e sdd-handoff 2.5.0, sem nunca parar (K4); sdd-roadmap 1.1.0 grava a feature nova ao abrir frente existente. Fecha o Anexo B da F33"
+deploy: release automática pelo workflow release.yml (tag v2.33.0 posta à mão no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261129-221131 sha256=a6ccb7d6bda9a68371279e588f274bdbbe9d10887ed29da1dbcf15d51e3c2ea5 diversidade=vendor"
+avisos:
+  - "revisão externa: o revisor deepseek não achou nada nas rodadas D1, 1 e 2 e deu 1 achado refutado na 3; o auditor claude achou 3 (aplicados); a leitura funda veio das revisões em contexto fresco que executaram casos (DESIGN 13, código 6; mesmo vendor da sessão)"
+  - "avaliador N.A. (1 camada); o layers: do sdd/config.yaml não existe no Open"
+  - "lint, drift, landmines, smoke e test-baseline pulados (o Open não tem sdd/config.yaml; a suíte inteira rodou no Verify Gate e roda no CI)"
+  - "métricas de complexidade e duplicação não medidas: lizard e jscpd ausentes"
+  - "1º Verify Gate vermelho por 1 teste de estilo da suíte (os.name no lugar de SEM_SINAL; consertado); o 2º passou"
+  - "README.md e README.pt-BR.md ainda listam só estado, proximo e lint (docs/fronts-queue.md tem quadro, --json e o publicador)"
+  - "no Windows, o teto do publicador mata só o bash, não o grupo de processos (A-001 do DEFINE; o teste confere a morte do filho só fora do Windows)"
+  - "custo das revisões: US$ 0,26 na OpenRouter (4 rodadas; saldo de US$ 10,08 para US$ 9,82) e o auditor claude pela assinatura (US$ 3,17 nominal)"

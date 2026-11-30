@@ -1,0 +1,18 @@
+TABELA_SEM_CABECALHO DESIGN_F33S3_ROADMAP_QUADRO.md:262 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-001 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:32 · fp=a9bd51a7f3
+DELTA LM-002 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:32 · fp=c91c85e43f
+DELTA LM-010 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:33 · fp=afbdcf6d2a
+DELTA LM-012 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:34 · fp=6b25567428
+DELTA LM-014 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:35 · fp=c18a7139d5
+DELTA LM-015 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:35 · fp=ab0ea0bd34
+DELTA LM-029 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:35 · fp=927a407bb9
+DELTA LM-035 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:36 · fp=63236fc940
+DELTA LM-037 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:37 · fp=664d7d41cd
+DELTA LM-038 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:38 · fp=b8c5c88bc5
+DELTA LM-053 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:39 · fp=ccf43db76b
+DELTA LM-058 ajudou+1 · conf=2026-11-29 · evidencia=BUILD_REPORT_F33S3_ROADMAP_QUADRO.md:40 · fp=7a0b912670
+CANDIDATO #1 → LM-061 · secao=Reviews / harness · sup=`revisão` `contexto fresco` `DESIGN` `cenário` `repositório temporário` · evidencia=sdd/features/DESIGN_F33S3_ROADMAP_QUADRO.md (Advisor Ledger, D2-1 a D2-13) · fp=8c2aba268b
+   delta: ADD Reviews / harness :: sup: `revisão` `contexto fresco` `DESIGN` `cenário` `repositório temporário` :: Na F33 (S1, S2 e S3), o par pago revisou o DESIGN em "sem achados" (o auditor achou 2 na S3); a leitura em contexto fresco que MONTA repositórios temporários e roda o script atual contra os cenários do DESIGN achou 13 defeitos, 4 deles provados na regra central (fase da fatia aberta). **Do instead:** além do par, peça a revisão fresca do DESIGN com a instrução explícita de executar cenários contra o código de hoje e de comparar "hoje × como o DESIGN manda", antes do build. → ficha: — · promovido_para: —
+resumo: deltas=12 (ajudou=12 mordeu=0) candidatos=1 rejeitados=0 promocoes=0 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
