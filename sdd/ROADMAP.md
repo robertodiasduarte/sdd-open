@@ -34,3 +34,8 @@ corte: v2.31.1
 - branch: f36-seguranca-app
 - proxima: Define a partir do BRAINSTORM_F36_SEGURANCA_APP (S1 + núcleo da S3; S2 na versão seguinte)
 - por que: escopo de 30/11: modo app publicado todo à mão e linha fixa como bug; a S1 independe da F35
+
+## F37 Contestador da investigação
+- features: F37_INVESTIGAR_CONTESTADOR
+- depois de: F34
+- por que: a A11 da F34 achou a pergunta 4 parcial (escritor indireto e contorno de gatilho por outro campo); contestador e busca pelo nome da coluna sozinho, provados num outro caso às cegas
