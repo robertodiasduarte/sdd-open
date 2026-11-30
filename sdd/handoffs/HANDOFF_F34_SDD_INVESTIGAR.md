@@ -33,8 +33,6 @@
   mesmo dado nem um contorno de gatilho por outro campo, mesmo com a varredura obrigatória. Vai para a **F37
   Contestador da investigação** (na fila, depois da F34): contestador e busca pelo nome da coluna sozinho, provados num
   outro caso às cegas.
-- Job do macOS (bash 3.2) do run da tag ainda rodava quando a Release saiu (run 46500020916); o push na `main` (run
-  46500016367) passou. Conferir o fim dele: `gh run view 46500020916`.
 
 ✨ melhoria
 - `evals/cases.json` da skill: os 4 casos de oferta estão `nao_executado`; rodar numa sessão nova e marcar o resultado.
@@ -76,6 +74,7 @@
 - 2026-11-30 — A revisão externa D1 não rodou (`OPENROUTER_API_KEY` ausente); revisões em contexto fresco no lugar.
 - 2026-11-30 — Sessão encerrada a pedido do Roberto durante a 2ª passada do gate (interrompida, log descartado).
 - 2026-11-30 — A11 autorizada pelo Roberto (só leitura, caso entre as 10 últimas frentes do privado); 1ª execução às cegas perdeu 2 caminhos na pergunta 4; por decisão dele, a pergunta 4 virou varredura obrigatória (`8185db7`); 2ª execução ainda perdeu os 2. Decisão: publicar a `v2.34.0` com CONCERNS e o contestador vira a próxima frente (`evidence/F34_SDD_INVESTIGAR/A11.md`).
+- 2026-11-30 — Run da tag (46500020916) verde, macOS inclusive; push na `main` (46500016367) verde.
 - 2026-11-30 — Publicada a `v2.34.0` (`13654df`), F37 incluída na fila (`a986e6d`), F34 encerrada (`8be1979`).
 - 2026-11-30 — Retomada: AT-010 gravado (205 testes, verde antes e depois), gate verde em `2e71106`, BUILD_REPORT Complete.
 
