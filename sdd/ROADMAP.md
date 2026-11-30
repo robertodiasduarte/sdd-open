@@ -18,6 +18,7 @@ corte: v2.31.1
 - features: F34_SDD_INVESTIGAR
 - branch: f34-sdd-investigar
 - por que: aberta em 29/11; só as fases de papel correm agora, o Build espera o fim da F33
+- decisao: encerrada 2026-11-30, v2.34.0 publicada (13654df); veredito CONCERNS, A11 parcial: o contestador vai para a F37
 
 ## F35 Smoke com Playwright
 - depois de: F33
