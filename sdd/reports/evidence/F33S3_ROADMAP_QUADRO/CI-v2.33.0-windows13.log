@@ -1,0 +1,5 @@
+$ gh run view 46338021669 --job 141582783701 --log-failed | grep -E 'FALHOU|FAIL '
+test_f33s3_roadmap_quadro.AT004_Publica      FALHOU testes=2    falhas=1   erros=0   pulados=0       1.7s
+    FAIL AT004_Publica.test_entrega_o_json_do_quadro_no_stdin_uma_vez_na_raiz
+unidades com problema: test_f33s3_roadmap_quadro.AT004_Publica (FALHOU)
+[exit=0]

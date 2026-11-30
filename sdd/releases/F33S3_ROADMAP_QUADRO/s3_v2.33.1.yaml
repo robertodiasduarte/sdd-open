@@ -1,0 +1,17 @@
+feature_id: F33S3_ROADMAP_QUADRO
+slice_id: s3
+versao: 2.33.1
+data: 2026-11-30
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "a v2.33.0 ficou sem Release: o CI do Windows (fatia 13/16) reprovou 1 teste que comparava a pasta em duas grafias; conserto só no teste; Verify Gate --strict verde em 10daba9 (3.164 testes, 6 pulados; GATE-v2.33.1.log); revisão externa conferida (rodada 5, sem achados; a rodada 4 teve 1 achado refutado)"
+descricao: "a mesma entrega da v2.33.0 (quadro, --json, apetite, fatia aberta, roadmap-publicar.sh), com o teste da raiz do publicador comparando o lugar, não a grafia, no Windows"
+deploy: release automática pelo workflow release.yml (tag v2.33.1 posta à mão no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261130-001928 sha256=659cb198436bbe8e51b03353c06094abeec6825e767b80ffe11e24cdbd08dac8 diversidade=vendor"
+avisos:
+  - "a tag v2.33.0 ficou sem Release (CI do Windows); a Release é a da v2.33.1"
+  - "os avisos da v2.33.0 continuam (READMEs com só 3 comandos; teto do publicador no Windows; avaliador N.A.; slots pulados)"
+  - "rodada 5 (sem achados) porque registrar a rodada 4 no ledger já arquivado (sdd/archive, fora da exclusão da revisão) mudou o diff revisado"
+  - "custo das rodadas 4 e 5: US$ 0,20 na OpenRouter e o auditor claude pela assinatura (US$ 1,98 nominal)"

@@ -15,7 +15,7 @@ import time
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, SEM_SINAL
+from apoio import BASH, RAIZ, SEM_SINAL, WINDOWS, caminho_neutro
 import test_f33_roadmap
 import test_f33s2_roadmap_ligacao
 import test_gerar_starter
@@ -33,6 +33,11 @@ SECAO = re.compile(r"^(DEPOIS|PRÓXIMO|EM ANDAMENTO|PUBLICADO) \((\d+)\)$")
 
 def ler(p: Path) -> str:
     return p.read_text(encoding="utf-8")
+
+
+def lugar(s: str) -> str:
+    """O lugar, não a grafia: no Windows o pwd do Git Bash dá /d/a/…, e o Python, D:\\a\\… (CI da v2.33.0)."""
+    return caminho_neutro(s) if WINDOWS else os.path.realpath(s)
 
 
 class Base(test_f33_roadmap.Base):
@@ -328,7 +333,7 @@ class AT004_Publica(Publicador):
         verificacoes = [(rc, 0), ("publicado" in out, True), ("RESULTADO: OK" in out, True),
                         (doc["comando"], "quadro"), (doc["formato"], 1),
                         (Path(conta).read_text(encoding="utf-8"), "x\n"),
-                        (os.path.realpath(Path(onde).read_text(encoding="utf-8").strip()), os.path.realpath(str(self.r)))]
+                        (lugar(Path(onde).read_text(encoding="utf-8").strip()), lugar(str(self.r)))]
         ok = 0
         for i, (achado, esperado) in enumerate(verificacoes):
             with self.subTest(i=i):

@@ -44,3 +44,17 @@ desempate `codex` (assinatura). Um achado do revisor, refutado pelo auditor e pe
 | R1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | a validação do apetite é do leitor (`roadmap.sh`, ramo `apetite` do `ler_fila`), chamado pelo gravador via `lint --so-fila` (DESIGN, Decision 3); `AT008_GravarApetite.test_fora_do_molde_sai_2_sem_push` prova exit 2 sem push | nao | EXTERNAL_REVIEW_20261129-221131 |
 
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 28 arquivos (limiar 8))
+
+O CI do Windows da `v2.33.0` (fatia 13/16) reprovou `AT004_Publica.test_entrega_o_json_do_quadro_no_stdin_uma_vez_na_raiz`
+(i=6): o teste comparava `D:\d\a\…` (o `pwd` do Git Bash passado ao `realpath` do Windows) com `D:\a\…`; o produto rodou
+na raiz certa. A tag ficou sem Release (`CI-v2.33.0-windows13.log`). Conserto só no teste (`lugar()`, com o
+`caminho_neutro` de `tests/apoio.py`), publicado na `v2.33.1`; gate verde de novo (`GATE-v2.33.1.log`).
+
+Rodada 4 (o conserto, `10daba9`): mesmo par, US$ 0,09 na OpenRouter e o auditor `claude` (US$ 0,96 nominal). Um achado
+do revisor, refutado pelo auditor.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | MED | REBATIDA_EVIDENCIA | rodada=4 | a chamada ao publicador está na `sdd-new-session` (item 5), o ponto da Decision 6; a `sdd-roadmap` não o chama (`grep roadmap-publicar .agents/skills/sdd-roadmap/SKILL.md` vazio): não há dupla execução | nao | EXTERNAL_REVIEW_20261129-234037 |
+
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 34 arquivos (limiar 8))
