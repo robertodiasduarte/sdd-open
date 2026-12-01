@@ -312,6 +312,16 @@ class AT005LinkQuebrado(Base):
         self.anexa("quick-reference.md", "- item da lista\n # Exemplo\n\n    [exemplo](concepts/nao-existe.md)\n\nFim.")
         self.passa()
 
+    def test_titulo_que_fecha_a_sublista_fica_no_item_pai(self):
+        # revisão externa do conserto, rodada 4, R1: o título sai da sublista mas continua no item pai
+        self.anexa("quick-reference.md", "- Pai\n  - Filho\n  ## Seção do pai\n\n    Veja [x](concepts/ausente.md).")
+        self.reprova("broken link to 'concepts/ausente.md'")
+
+    def test_paragrafo_com_recuo_menor_que_o_do_item_fecha_a_lista(self):
+        # revisão externa do conserto, rodada 4, R2: 1 espaço depois da linha em branco já está fora do item
+        self.anexa("quick-reference.md", "- Item\n\n Parágrafo fora da lista.\n\n    [exemplo](concepts/nao-existe.md)\n\nFim.")
+        self.passa()
+
     def test_continuacao_indentada_de_item_de_lista_ainda_confere(self):
         # o mesmo recuo dentro de uma lista é continuação do item: o link quebrado ali reprova
         self.anexa("quick-reference.md", "- item da lista\n\n    Veja [z](concepts/sumiu.md).")

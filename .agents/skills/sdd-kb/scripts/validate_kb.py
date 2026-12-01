@@ -433,11 +433,11 @@ ORFAO_DIRS = ("concepts", "patterns", "reference")
 
 def _linhas_fora_de_cerca(path):
     """(number, line, inside_code) — a fence closes only with the same character and at least the same length; an
-    indented block (4 spaces or a tab, after a blank line, outside a list) is code too. Inside a list the same indent
-    continues the item, so a link there is still checked."""
+    indented block (4 spaces or a tab, after a blank line, outside any list) is code too. Inside a list the same indent
+    continues the item, so a link there is still checked. Lists are a stack of content indents: a heading, a thematic
+    break, a fence or a paragraph after a blank line with less indent than an item closes that item (and only it)."""
     fence = None
-    em_lista = False
-    recuo_item = 0
+    itens: list[int] = []   # recuo do conteúdo de cada item aberto, do externo ao mais interno
     anterior_em_branco = True
     em_codigo_indentado = False
     for num, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
@@ -456,27 +456,24 @@ def _linhas_fora_de_cerca(path):
             yield num, line, True
             continue
         em_codigo_indentado = False
-        if not branco and INDENTADO.match(corpo) and anterior_em_branco and not em_lista:
+        if not branco and INDENTADO.match(corpo) and anterior_em_branco and not itens:
             em_codigo_indentado = True
             anterior_em_branco = False
             yield num, line, True
             continue
         recuo = len(line) - len(line.lstrip(" "))   # na linha crua: uma citação recuada pertence ao item
+        fecha = bool(m) or bool(FECHA_LISTA.match(line.lstrip(" "))) or (not branco and anterior_em_branco)
+        if fecha or ITEM.match(corpo):
+            while itens and recuo < itens[-1]:
+                itens.pop()   # sai só dos itens cujo conteúdo começa depois deste recuo
+        if ITEM.match(corpo) and not m:
+            mi = RECUO_DO_ITEM.match(corpo)
+            itens.append(len(mi.group(0)) if mi else recuo + 2)
         if m:
             fence = m.group(1)
-            if recuo < recuo_item or not em_lista:
-                em_lista = False   # cerca abaixo do conteúdo do item interrompe a lista
             anterior_em_branco = False
             yield num, line, True
             continue
-        if em_lista and recuo < recuo_item and FECHA_LISTA.match(line.lstrip(" ")):
-            em_lista = False   # título ou separador abaixo do conteúdo do item fecham a lista
-        elif ITEM.match(corpo):
-            em_lista = True
-            mi = RECUO_DO_ITEM.match(corpo)
-            recuo_item = len(mi.group(0)) if mi else recuo + 2
-        elif not branco and not corpo[:1].isspace() and anterior_em_branco:
-            em_lista = False   # parágrafo na margem depois de linha em branco fecha a lista
         anterior_em_branco = branco
         yield num, line, False
 
