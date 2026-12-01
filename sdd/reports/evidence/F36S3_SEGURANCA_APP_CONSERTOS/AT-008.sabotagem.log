@@ -1,15 +1,15 @@
 $ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s3_consertos.Ficha.test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo
-# sabotagem: sdd/bin/seguranca-app.sh: «commit or "-", VERSAO, motivo))» → «"-", VERSAO, motivo))» (cópia de HEAD 892c737)
+# sabotagem: sdd/bin/seguranca-app.sh: «commit or "-", VERSAO, motivo))» → «"-", VERSAO, motivo))» (cópia de HEAD 7cbad15)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo (test_f36s3_consertos.Ficha.test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tYAJJV/copia/tests/test_f36s3_consertos.py", line 160, in test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.bJuoSq/copia/tests/test_f36s3_consertos.py", line 166, in test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo
     self.assertRegex(rel, r"(?m)^data: \S+ · commit: abc1234def · seguranca-app ")
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Regex didn't match: '(?m)^data: \\S+ · commit: abc1234def · seguranca-app ' not found in '# Conferência do app publicado\n\nresultado: ERRO DE USO\ndata: 2026-12-01T22:02:04Z · commit: - · seguranca-app 1.2.1\nmotivo: a URL está fora dos domínios permitidos (security.app_url e security.app_dominios): http://fora.invalid/\n'
+AssertionError: Regex didn't match: '(?m)^data: \\S+ · commit: abc1234def · seguranca-app ' not found in '# Conferência do app publicado\n\nresultado: ERRO DE USO\ndata: 2026-12-01T23:15:51Z · commit: - · seguranca-app 1.2.1\nmotivo: a URL está fora dos domínios permitidos (security.app_url e security.app_dominios): http://fora.invalid/\n'
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.509s

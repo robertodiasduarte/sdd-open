@@ -1,15 +1,17 @@
-$ SDD_SEGURANCA_APP=<cópia de 27dc1f4:sdd/bin/seguranca-app.sh> python3 -B -m unittest test_f36s3_consertos.Isolamento.test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
-F
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Isolamento.test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+# árvore de 27dc1f4 (git archive) com o teste novo copiado: o script de antes da S3
+test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda (test_f36s3_consertos.Isolamento) ... FAIL
+
 ======================================================================
 FAIL: test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda (test_f36s3_consertos.Isolamento)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f36s3-consertos/tests/test_f36s3_consertos.py", line 61, in test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
-    self.assertFalse((outra / "base64.py.rodou").exists(), "o base64.py do PYTHONPATH rodou")
-AssertionError: True is not false : o base64.py do PYTHONPATH rodou
+  File "<arvore-27dc1f4>/tests/test_f36s3_consertos.py", line 63, in test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+    self.assertFalse((outra / "sitecustomize.py.rodou").exists(), "o sitecustomize.py do PYTHONPATH rodou")
+AssertionError: True is not false : o sitecustomize.py do PYTHONPATH rodou
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.517s
+Ran 1 test in 0.511s
 
 FAILED (failures=1)
 [exit=1]

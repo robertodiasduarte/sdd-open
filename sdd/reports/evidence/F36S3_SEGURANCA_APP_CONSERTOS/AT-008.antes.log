@@ -1,15 +1,17 @@
-$ SDD_SEGURANCA_APP=<cópia de 27dc1f4:sdd/bin/seguranca-app.sh> python3 -B -m unittest test_f36s3_consertos.Ficha.test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo
-F
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Ficha.test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo
+# árvore de 27dc1f4 (git archive) com o teste novo copiado: o script de antes da S3
+test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo (test_f36s3_consertos.Ficha) ... FAIL
+
 ======================================================================
 FAIL: test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo (test_f36s3_consertos.Ficha)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f36s3-consertos/tests/test_f36s3_consertos.py", line 160, in test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo
+  File "<arvore-27dc1f4>/tests/test_f36s3_consertos.py", line 166, in test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo
     self.assertRegex(rel, r"(?m)^data: \S+ · commit: abc1234def · seguranca-app ")
 AssertionError: Regex didn't match: '(?m)^data: \\S+ · commit: abc1234def · seguranca-app ' not found in '# Conferência do app publicado\n\nresultado: ERRO DE USO\nmotivo: a URL está fora dos domínios permitidos (security.app_url e security.app_dominios): http://fora.invalid/\n'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.512s
+Ran 1 test in 0.507s
 
 FAILED (failures=1)
 [exit=1]

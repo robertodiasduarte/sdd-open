@@ -1,18 +1,20 @@
-$ SDD_SEGURANCA_APP=<cópia de 27dc1f4:sdd/bin/seguranca-app.sh> python3 -B -m unittest test_f36s3_consertos.Ficha.test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0
-F
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Ficha.test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0
+# árvore de 27dc1f4 (git archive) com o teste novo copiado: o script de antes da S3
+test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0 (test_f36s3_consertos.Ficha) ... FAIL
+
 ======================================================================
 FAIL: test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0 (test_f36s3_consertos.Ficha)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f36s3-consertos/tests/test_f36s3_consertos.py", line 145, in test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0
+  File "<arvore-27dc1f4>/tests/test_f36s3_consertos.py", line 151, in test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0
     self.assertEqual(rc, 0, out)
-AssertionError: 64 != 0 : 🛑 seguranca-app: catálogo ausente ou ilegível: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-yqsm60ng/app1/.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md
+AssertionError: 64 != 0 : 🛑 seguranca-app: catálogo ausente ou ilegível: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-2h91be1y/app1/.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md
 RESULTADO: ERRO DE USO
 → instale a skill sdd-seguranca (o init do pacote copia) ou passe --catalogo <arquivo>.
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.603s
+Ran 1 test in 0.612s
 
 FAILED (failures=1)
 [exit=1]

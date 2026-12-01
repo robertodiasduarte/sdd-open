@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f36*.py'
+# árvore de 27dc1f4 (git archive), sem o teste novo da S3
+...............................................................................s
+----------------------------------------------------------------------
+Ran 80 tests in 67.145s
+
+OK (skipped=1)
+[exit=0]

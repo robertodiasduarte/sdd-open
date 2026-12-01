@@ -1,18 +1,18 @@
 $ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s3_consertos.SondasSemResposta.test_at006_sonda_de_arquivo_interno_sem_resposta_e_nao_conferida
-# sabotagem: sdd/bin/seguranca-app.sh: «if r is None and erro_s != "sem orçamento":    # sem resposta» → «if False:    # sem resposta» (cópia de HEAD 892c737)
+# sabotagem: sdd/bin/seguranca-app.sh: «if r is None and erro_s != "sem orçamento":    # sem resposta» → «if False:    # sem resposta» (cópia de HEAD 7cbad15)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_at006_sonda_de_arquivo_interno_sem_resposta_e_nao_conferida (test_f36s3_consertos.SondasSemResposta.test_at006_sonda_de_arquivo_interno_sem_resposta_e_nao_conferida)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mfp2Et/copia/tests/test_f36s3_consertos.py", line 131, in test_at006_sonda_de_arquivo_interno_sem_resposta_e_nao_conferida
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.uaDTu6/copia/tests/test_f36s3_consertos.py", line 137, in test_at006_sonda_de_arquivo_interno_sem_resposta_e_nao_conferida
     self.assertIn("- A23-env: a sonda não teve resposta", rel)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: '- A23-env: a sonda não teve resposta' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-01T22:02:00Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:57821/ ` · requisições: 18 de 30\nnota: A+ (parcial) · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\n- A15-map: a sonda não teve resposta\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+AssertionError: '- A23-env: a sonda não teve resposta' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-01T23:15:47Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:58024/ ` · requisições: 18 de 30\nnota: A+ (parcial) · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\n- A15-map ` http://127.0.0.1:58024/app.js.map `: a sonda não teve resposta\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.660s
+Ran 1 test in 0.615s
 
 FAILED (failures=1)
 [exit=1]
