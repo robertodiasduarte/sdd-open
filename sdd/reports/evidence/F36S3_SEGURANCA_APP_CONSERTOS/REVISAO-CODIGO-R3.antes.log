@@ -1,0 +1,35 @@
+$ SDD_SEGURANCA_APP=<cópia de 69dd71f:sdd/bin/seguranca-app.sh e lib/python.sh> python3 -B -m unittest -v test_f36s3_consertos.Isolamento test_f36s3_consertos.Cabecalhos
+test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda (test_f36s3_consertos.Isolamento) ... FAIL
+test_at003_script_src_elem_e_attr_frouxos_sao_achado (test_f36s3_consertos.Cabecalhos) ... ok
+test_at004_hsts_malformado_e_achado (test_f36s3_consertos.Cabecalhos) ... FAIL
+test_at005_referrer_policy_pelo_ultimo_valor_conhecido (test_f36s3_consertos.Cabecalhos) ... FAIL
+
+======================================================================
+FAIL: test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda (test_f36s3_consertos.Isolamento)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s3-consertos/tests/test_f36s3_consertos.py", line 63, in test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+    self.assertFalse((outra / "sitecustomize.py.rodou").exists(), "o sitecustomize.py do PYTHONPATH rodou")
+AssertionError: True is not false : o sitecustomize.py do PYTHONPATH rodou
+
+======================================================================
+FAIL: test_at004_hsts_malformado_e_achado (test_f36s3_consertos.Cabecalhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s3-consertos/tests/test_f36s3_consertos.py", line 108, in test_at004_hsts_malformado_e_achado
+    self.assertIn("### S13 · A13-hsts", rel, valor)
+AssertionError: '### S13 · A13-hsts' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-01T22:29:29Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:50750/ ` · requisições: 8 de 30\nnota: A+ · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n' : max-age=31536000; includeSubDomains=true
+
+======================================================================
+FAIL: test_at005_referrer_policy_pelo_ultimo_valor_conhecido (test_f36s3_consertos.Cabecalhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s3-consertos/tests/test_f36s3_consertos.py", line 122, in test_at005_referrer_policy_pelo_ultimo_valor_conhecido
+    self.assertIn("### S13 · A13-referrer", rel, valores)
+AssertionError: '### S13 · A13-referrer' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-01T22:29:31Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:50798/ ` · requisições: 8 de 30\nnota: A+ · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n' : ('unsafe-url, NO-REFERRER',)
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.668s
+
+FAILED (failures=3)
+[exit=1]

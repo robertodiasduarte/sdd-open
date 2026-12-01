@@ -640,6 +640,8 @@ def idade_hsts(valor):
             return None
         pos = m.end()
         vistas.add(m.group(1).lower())
+        if m.group(1).lower() == "includesubdomains" and m.group(2) is not None:
+            return None                            # diretiva sem valor na RFC 6797, 6.1.2 (revisão S3, rodada 3, R1@codex)
         if m.group(1).lower() == "max-age":       # a diretiva, não x-max-age (rodada 3, R2)
             n = re.fullmatch(r'(\d+)|"(\d+)"', m.group(2) or "")
             if not n:
@@ -668,8 +670,9 @@ def julgar_cabecalhos(r):
     nos = (r.um("x-content-type-options") or "").strip().lower()
     if nos != "nosniff":
         marca("A13-nosniff", escrever_valor("texto", "X-Content-Type-Options: %s" % (nos or "(ausente)")))
-    ref = ", ".join(v.strip() for v in r.todos("referrer-policy")).strip().lower()
-    # vale o último valor conhecido; o navegador ignora o desconhecido, e sem nenhum conhecido é como ausente (F36S3, AT-005)
+    ref = ", ".join(v.strip() for v in r.todos("referrer-policy")).strip()
+    # vale o último valor conhecido; o navegador ignora o desconhecido, e sem nenhum conhecido é como ausente (F36S3, AT-005);
+    # o valor é comparado como veio: `NO-REFERRER` não é um valor conhecido (revisão S3, rodada 3, R2@codex)
     politicas = [x.strip() for x in ref.split(",") if x.strip() in REFERRER]
     if not politicas or politicas[-1] in ("unsafe-url", "no-referrer-when-downgrade"):
         marca("A13-referrer", escrever_valor("texto", "Referrer-Policy: %s" % (ref or "(ausente)")))

@@ -24,7 +24,8 @@ SDD_PYTHON_DITO=""
 # Versão X.Y que o candidato imprime (vazio se não roda). Funciona também no Python 2.
 sdd_python_versao() {   # vazio se não roda: rc diferente de 0, ou saída fora do formato X.Y
   local v
-  v="$("$@" -c 'import sys; sys.stdout.write("%d.%d" % sys.version_info[:2])' 2>/dev/null </dev/null)" || return 0
+  # -E -s: nem PYTHONPATH nem o site do usuário; um sitecustomize.py plantado não roda na sondagem (F36S3, rodada 3)
+  v="$("$@" -E -s -c 'import sys; sys.stdout.write("%d.%d" % sys.version_info[:2])' 2>/dev/null </dev/null)" || return 0
   case "${v}" in [0-9]*.[0-9]*) case "${v}" in *[!0-9.]*) ;; *) printf '%s' "${v}" ;; esac ;; esac
 }
 

@@ -55,10 +55,12 @@ class Isolamento(Base):
         self.escreve(p, "json.py", plantado)
         outra = self.tmp / "outra"
         self.escreve(outra, "base64.py", plantado)
+        self.escreve(outra, "sitecustomize.py", plantado)   # a sondagem da versão também não o roda (revisão S3, rodada 3)
         env = dict(self.env, PYTHONPATH=str(outra))
         rc, out, rel = self.confere(p, env=env)
         self.assertFalse((p / "json.py.rodou").exists(), "o json.py da pasta atual rodou")
         self.assertFalse((outra / "base64.py.rodou").exists(), "o base64.py do PYTHONPATH rodou")
+        self.assertFalse((outra / "sitecustomize.py.rodou").exists(), "o sitecustomize.py do PYTHONPATH rodou")
         self.assertEqual(rc, 0, out)
         self.assertIn("RESULTADO: SEM ACHADO", out)
 
@@ -99,7 +101,8 @@ class Cabecalhos(Base):
     def test_at004_hsts_malformado_e_achado(self):
         for valor in ("max-age=31536000abc", "max-age=31536000; max-age=0", 'max-age="31536000',
                       "max-age=31536000; includeSubDomains; includeSubDomains", "max-age=; includeSubDomains",
-                      'max-age=31536000; includeSubDomains="'):        # revisão S3, R1@codex
+                      'max-age=31536000; includeSubDomains="',        # revisão S3, R1@codex
+                      "max-age=31536000; includeSubDomains=true"):     # rodada 3, R1@codex
             d = com_cabecalho(s1.caso("correto"), "Strict-Transport-Security", valor)
             rc, out, rel, _, _ = self.rodada("correto", d)
             self.assertIn("### S13 · A13-hsts", rel, valor)
@@ -112,7 +115,8 @@ class Cabecalhos(Base):
 
     def test_at005_referrer_policy_pelo_ultimo_valor_conhecido(self):
         for valores in (("strict-orign",), ("same-origin unsafe-url",), ("no-referrer", "unsafe-url"),
-                        ("strict-origin, futuro-valor, unsafe-url",)):
+                        ("strict-origin, futuro-valor, unsafe-url",),
+                        ("unsafe-url, NO-REFERRER",)):                 # rodada 3, R2@codex: o valor vale como veio
             d = com_cabecalho(s1.caso("correto"), "Referrer-Policy", *valores)
             rc, out, rel, _, _ = self.rodada("correto", d)
             self.assertIn("### S13 · A13-referrer", rel, valores)
