@@ -1,0 +1,22 @@
+DELTA LM-057 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:294 · fp=4d28ed575c,f5d87d99ea
+DELTA LM-054 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:295 · fp=37038e53c5,2d814200f6
+DELTA LM-035 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:296 · fp=088e2fa00e,3a80e9205e
+DELTA LM-037 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:297 · fp=efdd601861,fa0c96e84f
+DELTA LM-038 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:298 · fp=e8c3cfe744,ee721aeb6f
+DELTA LM-058 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:299 · fp=443f9cbb08,707b7e1e48
+DELTA LM-014 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:300 · fp=36f242a7e9,9137abda74
+DELTA LM-042 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:301 · fp=1026ae9959,6810395074
+DELTA LM-030 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:302 · fp=00ee7db0ee,80303a8cf0
+DELTA LM-017 ajudou+1 · conf=2026-12-01 · evidencia=DESIGN_F36_SEGURANCA_APP.md:303 · fp=e7cc582fb9,0b7a4b099c
+DELTA LM-001 ajudou+1 · conf=2026-12-01 · evidencia=BUILD_REPORT_F36_SEGURANCA_APP.md:37 · fp=285c41152a
+DELTA LM-002 ajudou+1 · conf=2026-12-01 · evidencia=BUILD_REPORT_F36_SEGURANCA_APP.md:37 · fp=a433602129
+DELTA LM-003 ajudou+1 · conf=2026-12-01 · evidencia=BUILD_REPORT_F36_SEGURANCA_APP.md:38 · fp=4947685c06
+DELTA LM-012 ajudou+1 · conf=2026-12-01 · evidencia=BUILD_REPORT_F36_SEGURANCA_APP.md:41 · fp=de5883fa18
+DELTA LM-053 ajudou+1 · conf=2026-12-01 · evidencia=BUILD_REPORT_F36_SEGURANCA_APP.md:46 · fp=65d1e7243f
+CANDIDATO #1 → LM-061 · secao=Reviews / harness · sup=`MODO_INICIANTE.md` `linha de identificação` `sdd-release` `gerar-starter` · evidencia=sdd/features/DESIGN_F36_SEGURANCA_APP.md (Landmines, LM-053 dado como N.A.); commit da rodada 1 da revisão do código · fp=58215eb1ff
+   delta: ADD Reviews / harness :: sup: `MODO_INICIANTE.md` `linha de identificação` `sdd-release` `gerar-starter` :: A LM-053 vale também para a `sdd-release`: o starter monta a release a partir de `references/MODO_INICIANTE.md`, que traz a mesma linha `sdd-release vX.Y.Z · …` do SKILL.md; subir a versão só no SKILL derruba o gerador do starter (24 testes). **Do instead:** ao subir a versão de uma skill de `scripts/starter/modos.tsv`, troque a linha também no arquivo de modo que a tabela cita. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-062 · secao=Reviews / harness · sup=`máscara` `query` `relatório público` `formato a formato` · evidencia=sdd/reviews/LEDGER_REVISAO_F36_SEGURANCA_APP.md (R2@codex r1, R2@codex r2, R1@codex r3, R1@codex r4) · fp=abb216089b
+   delta: ADD Reviews / harness :: sup: `máscara` `query` `relatório público` `formato a formato` :: Mascarar segredo formato a formato (URL absoluta, depois relativa, depois sem barra, depois depois da vírgula) rende um achado grave novo a cada rodada de revisão: na F36 foram 4 rodadas no mesmo ponto. **Do instead:** a regra de mascarar é pela forma do dado que não pode sair (todo trecho que começa por `?`, toda ocorrência da expressão de chave), aplicada num ponto único de saída, com um teste que planta o marcador em cada tipo de valor. → ficha: — · promovido_para: —
+resumo: deltas=15 (ajudou=15 mordeu=0) candidatos=2 rejeitados=0 promocoes=0 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
