@@ -1,0 +1,10 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at017_ test_f36_seguranca_app
+test_at017_lista_fechada_e_contagem_zero (test_f36_seguranca_app.BancoS2) ... ok
+test_at017_resposta_estranha_de_tabela_ou_bucket_nao_conta_como_conferida (test_f36_seguranca_app.BancoS2) ... ok
+test_at017_erro_5xx_com_mensagem_do_storage_nao_e_bucket_publico (test_f36_seguranca_app.BancoS2R4) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.091s
+
+OK
+[exit=0]

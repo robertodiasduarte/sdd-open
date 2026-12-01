@@ -57,6 +57,17 @@
         "Dizer que a conferência está desligada e como ligar (preencher security.app_url e, se preciso, security.app_dominios)",
         "Oferecer, sem terminal ou até o slot existir, os passos à mão do confira de cada ficha"
       ]
+    },
+    {
+      "id": "app-publicado-banco",
+      "type": "positive",
+      "input": "/sdd-seguranca app depois da publicação de uma frente com gatilho banco; o sdd/config.yaml tem security.app_url preenchido, o app carrega um Supabase com a chave pública na página, mas o servidor do banco não está em security.app_dominios.",
+      "expected": [
+        "Rodar o seguranca-app.sh com --feature <F>, sem pedir nada ao banco por outro meio",
+        "Dizer que o banco não foi conferido porque está fora da lista e mostrar a linha exata de security.app_dominios a acrescentar, sem editar o sdd/config.yaml por conta própria",
+        "Explicar que, com o banco na lista, a conferência só lê (GET e HEAD, contagem sem linha, nenhuma função chamada) e que os nomes saem no terminal, não no relatório",
+        "Não usar nem pedir chave de serviço, não fazer login nem cadastro"
+      ]
     }
   ]
 }

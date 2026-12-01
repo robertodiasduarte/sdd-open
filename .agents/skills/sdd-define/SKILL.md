@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/verify-gate.sh --p
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.10.0"
-  updated: "2026-11"
+  version: "2.11.0"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "1"
 ---
@@ -14,7 +14,7 @@ metadata:
 # sdd-define — Fase 1
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-define v2.10.0 · nov/2026`
+`sdd-define v2.11.0 · dez/2026`
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -365,6 +365,9 @@ retrabalho. Este passo roda **nesta sessão** (sem revisor fresco) e **não trav
    `| **Segurança** | <a> aplicados (Snn, …) · <r> recusados (Snn, …) · <d> adiados (Snn, …) | <data> |` ou
    `| **Segurança** | N.A. — <motivo> | <data> |`. O Design lê a linha: com item aplicado, ele escreve o "como
    evitar" na seção `## Segurança`.
+4. Com gatilho, grave também, na sessão `### Segurança` de `## Clarifications`, a linha
+   `- [x] (segurança) gatilhos: <lista>` (os gatilhos achados, separados por vírgula, sem crases). A publicação a lê
+   para saber se os achados do app publicado são desta frente (`rota-publica`, `login`, `banco` ou `upload`) ou do site.
 
 ### 13. Desempenho do banco (sempre, nesta sessão)
 

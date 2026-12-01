@@ -70,7 +70,7 @@ Os outros modos leem o mesmo catálogo: `--stack`, `--regras`, `--checklist`, `-
 ## A conferência do app publicado
 
 ```text
-bash sdd/bin/seguranca-app.sh --feature F [--commit SHA]
+bash sdd/bin/seguranca-app.sh --feature F [--commit SHA] [--nomes]
 bash sdd/bin/seguranca-app.sh --ficha --define sdd/features/DEFINE_F.md --feature F
 ```
 
@@ -85,11 +85,22 @@ reflete um `Origin` falso com credenciais (S14), rastro de pilha na rota inexist
 `Server`/`X-Powered-By` (S15), chave secreta num script servido (S11), `/.env` e `/.git/HEAD` (S23) e cookie sem
 `Secure`/`HttpOnly` (S24).
 
+**O banco visto de fora.** Quando a página traz o endereço de um Supabase e a chave pública dele (um JWT `anon` ou uma
+chave `sb_publishable_`), e o servidor do banco está em `security.app_dominios`, a conferência pergunta também ao banco
+o que essa chave pública consegue ler, só com GET e HEAD, no máximo 10 dos 30 pedidos, sem seguir redirecionamento e
+sem nunca chamar função: tabela que responde contagem maior que 0 (S01, HEAD com `Prefer: count=exact`, nenhuma linha é
+lida), função que a chave pública executa na lista que o banco publica (S03, nunca chamada), bucket público (S04) e
+cadastro aberto sem confirmação de e-mail (S08; aberto com confirmação é informativo). Os nomes vêm dessa lista e dos
+scripts da página; o que não é um identificador simples nunca vira pedido. Chave de serviço servida na página é saída
+2, mascarada e nunca usada. Sem Supabase, um link de cadastro na página com campo de senha é informativo (S08). Os nomes
+de tabela, função e bucket saem no terminal; o relatório, que pode ir para um repositório público, traz só as
+contagens, salvo com `--nomes`.
+
 `sdd/reports/evidence/<F>/APP_PUBLICADO.md` guarda a prova, com valor de cookie, corpo de resposta e chave mascarados.
 Ele mostra a nossa nota (A+ a F, pelo valor) ao lado da nota que um verificador público de cabeçalhos daria pela
 presença, e uma seção "verde enganoso": um verificador público deu A a `Strict-Transport-Security: max-age=0`, que
 desliga o HSTS. O `--ficha` imprime a linha única que a publicação copia para a ficha, em `## Falta`, nunca como 🐛 e
-nunca em `## Alertas`: os achados viram pendência só quando o Define registrou o gatilho `rota-publica` ou `login`.
+nunca em `## Alertas`: os achados viram pendência só quando o Define registrou o gatilho `rota-publica`, `login`, `banco` ou `upload`.
 
 | Exit | Significado |
 |---|---|

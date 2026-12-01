@@ -16,12 +16,12 @@ def skill(nome: str) -> str:
 
 class Versoes(unittest.TestCase):
     def test_versoes_e_linha_de_identificacao(self):
-        for nome, versao in (("sdd-seguranca", "1.1.0"), ("sdd-brainstorm", "2.6.0"), ("sdd-define", "2.10.0"),
-                             ("sdd-design", "2.12.0"), ("sdd-build", "2.18.0"), ("sdd-release", "2.23.0")):
+        for nome, versao in (("sdd-seguranca", "1.2.0"), ("sdd-brainstorm", "2.6.0"), ("sdd-define", "2.11.0"),
+                             ("sdd-design", "2.12.0"), ("sdd-build", "2.18.0"), ("sdd-release", "2.24.0")):
             texto = skill(nome)
             with self.subTest(skill=nome):
                 self.assertIn('version: "%s"' % versao, texto)
-                self.assertIn("`%s v%s · nov/2026" % (nome, versao), texto)
+                self.assertIn("`%s v%s · %s/2026" % (nome, versao, {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez"}.get(nome, "nov")), texto)   # F36 S2
 
 
 class Seguranca(unittest.TestCase):

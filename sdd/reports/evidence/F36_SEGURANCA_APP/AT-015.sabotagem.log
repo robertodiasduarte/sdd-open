@@ -1,0 +1,21 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at015_ test_f36_seguranca_app
+# sabotagem: sdd/bin/seguranca-app.sh: «            if dominio_permitido(a):        # vale o primeiro» → «            if True:        # vale o primeiro» (árvore final da S2)
+# chave de teste montada em tempo de execução e mascarada neste log
+FF.
+======================================================================
+FAIL: test_at015_banco_fora_da_lista_nao_recebe_nada (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: 'fora dos domínios permitidos: nada foi pedido a ele' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-01T14:48:17Z · commit: - · seguranca-app 1.2.0\nurl: ` http://127.0.0.1:61132/ ` · requisições: 8 de 30\nnota: A+ (parcial) · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- banco: ` 127.0.0.1:61131 ` · chave pública ` …anon `\n- lista da raiz: fechada (cobertura parcial)\n- tabelas conferidas: 0 (vazias ou protegidas: 0) · buckets conferidos: 0\n- pedidos ao banco: 5 de 10\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\n- A08-cadastro: a configuração de login não respondeu\n- A03-funcao: a lista da raiz está fechada: cobertura parcial (tabelas e buckets pelo JS)\n- A01-tabela: 1 tabela(s) sem resposta reconhecível ou sem orçamento\n- A04-bucket: 2 bucket(s) sem resposta reconhecível ou sem orçamento\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+======================================================================
+FAIL: test_at015_o_primeiro_de_fora_nao_impede_o_de_dentro (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: [] is not true : o banco da lista não foi conferido
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.401s
+
+FAILED (failures=2)
+[exit=1]

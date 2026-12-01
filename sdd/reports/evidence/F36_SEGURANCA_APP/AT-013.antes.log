@@ -1,0 +1,30 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at013_ test_f36_seguranca_app
+# rodado na árvore c18a5df (base da S2, antes do código), só com o teste e a fixture da S2
+test_at013_barra_no_fim_e_tabela_com_nome_de_bucket (test_f36_seguranca_app.BancoS2) ... FAIL
+test_at013_tabela_funcao_bucket_e_cadastro (test_f36_seguranca_app.BancoS2) ... FAIL
+
+======================================================================
+FAIL: test_at013_barra_no_fim_e_tabela_com_nome_de_bucket (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<árvore c18a5df>/tests/test_f36_seguranca_app.py", line 666, in test_at013_barra_no_fim_e_tabela_com_nome_de_bucket
+    self.assertIn(("HEAD", "/rest/v1/avatares?select=*"), [(m, c) for m, c, _ in b.log])
+AssertionError: ('HEAD', '/rest/v1/avatares?select=*') not found in []
+
+======================================================================
+FAIL: test_at013_tabela_funcao_bucket_e_cadastro (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<árvore c18a5df>/tests/test_f36_seguranca_app.py", line 644, in test_at013_tabela_funcao_bucket_e_cadastro
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : nota: A+ · por presença: A · requisições: 8 de 30
+relatório: sdd/reports/evidence/F99_TESTE/APP_PUBLICADO.md
+RESULTADO: SEM ACHADO
+→ nada a corrigir no que um visitante vê; o que continua à mão está no relatório.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.255s
+
+FAILED (failures=2)
+[exit=1]

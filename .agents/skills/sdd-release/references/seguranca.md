@@ -33,7 +33,8 @@ achado: vão para a linha **Segurança:** do bloco do OK.
 
 Quando o smoke depois do deploy roda (deploy confirmado), roda também, da pasta da frente:
 `bash sdd/bin/seguranca-app.sh --feature {F} --commit <SHA publicado>`. Ele lê a página de `security.app_url` como
-qualquer visitante (só GET, HEAD e OPTIONS, no máximo 30 requisições, só nos domínios do slot) e grava
+qualquer visitante (só GET, HEAD e OPTIONS, no máximo 30 requisições, só nos domínios do slot; com Supabase na
+página e o servidor do banco na lista, também o banco, com a chave pública que a página entrega) e grava
 `sdd/reports/evidence/{F}/APP_PUBLICADO.md`, com a nota A+ a F pelo valor e a nota por presença ao lado. Só lê: não
 pede OK.
 
@@ -52,8 +53,8 @@ entra **uma vez**, em `## Falta`, nunca 🐛 e nunca em `## Alertas`, pela linha
 `bash sdd/bin/seguranca-app.sh --ficha --define sdd/features/DEFINE_{F}.md --feature {F} --commit <SHA publicado>` (sem
 rede; com o SHA, um relatório de outra publicação vira "não rodou nesta publicação"). Copie a linha como está. Ela já vem mascarada e diz se os achados são desta frente:
 
-- com gatilho `rota-publica` ou `login` (a linha `(segurança) gatilhos:` do DEFINE) ⇒ `🔒 App publicado: nota …`, os
-  achados como pendência;
+- com gatilho `rota-publica`, `login`, `banco` ou `upload` (a linha `(segurança) gatilhos:` do DEFINE) ⇒ `🔒 App
+  publicado: nota …`, os achados como pendência (os do banco também: tabela, função, bucket e cadastro);
 - sem gatilho ⇒ `ℹ️ Site: nota …, não vêm desta frente`;
 - sem achado ⇒ `✅ App publicado: nota …` (com gatilho) ou a linha `ℹ️ Site` (sem);
 - chave secreta servida ⇒ `🛑 App publicado: …` (a parada do item 10 já aconteceu);

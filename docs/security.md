@@ -70,7 +70,7 @@ Other modes read the same catalog: `--stack`, `--regras`, `--checklist`, `--agen
 ## The published-app check
 
 ```text
-bash sdd/bin/seguranca-app.sh --feature F [--commit SHA]
+bash sdd/bin/seguranca-app.sh --feature F [--commit SHA] [--nomes]
 bash sdd/bin/seguranca-app.sh --ficha --define sdd/features/DEFINE_F.md --feature F
 ```
 
@@ -85,11 +85,22 @@ reflects a fake `Origin` with credentials (S14), a stack trace on a missing rout
 in `Server`/`X-Powered-By` (S15), a secret key in a served script (S11), `/.env` and `/.git/HEAD` (S23) and cookies
 without `Secure`/`HttpOnly` (S24).
 
+**The database seen from outside.** When the page carries a Supabase address and its public key (an `anon` JWT or a
+`sb_publishable_` key), and the database server is listed in `security.app_dominios`, the check also asks the database
+what that public key can read, with GET and HEAD only, at most 10 of the 30 requests, no redirects and never a function
+call: a table that answers a row count above 0 (S01, HEAD with `Prefer: count=exact`, no row is read), a function the
+public key may execute in the list the database publishes (S03, never called), a public bucket (S04) and sign-up open
+without e-mail confirmation (S08; open with confirmation is informational). Names come from that list and from the
+page's scripts; anything that is not a plain identifier is never requested. A service key served in the page is exit 2,
+masked and never used. Without Supabase, a sign-up link on the page with a password field is informational (S08).
+Table, function and bucket names are printed on the terminal; the report, which may land in a public repository, keeps
+only the counts unless `--nomes` is passed.
+
 `sdd/reports/evidence/<F>/APP_PUBLICADO.md` keeps the proof, with cookie values, response bodies and keys masked. It
 shows our grade (A+ to F, by value) next to the grade a public header checker would give by presence, and a
 "misleading green" section: a public checker gave an A to `Strict-Transport-Security: max-age=0`, which turns HSTS
 off. `--ficha` prints the single line the release copies to the handoff, in `## Falta`, never as a bug and never in
-`## Alertas`: findings count as pending only when the Define recorded the `rota-publica` or `login` trigger.
+`## Alertas`: findings count as pending only when the Define recorded the `rota-publica`, `login`, `banco` or `upload` trigger.
 
 | Exit | Meaning |
 |---|---|

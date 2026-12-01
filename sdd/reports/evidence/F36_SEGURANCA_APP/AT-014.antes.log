@@ -1,0 +1,17 @@
+$ cd tests && SDD_SUPABASE_LOCAL=1 SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f36_supabase_local
+# rodado na árvore c18a5df (base da S2, antes do código), só com o teste da S2; Supabase local com Docker
+test_at014_quatro_problemas_plantados_e_quatro_casos_certos (test_f36_supabase_local.SupabaseLocal) ... FAIL
+
+======================================================================
+FAIL: test_at014_quatro_problemas_plantados_e_quatro_casos_certos (test_f36_supabase_local.SupabaseLocal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<árvore c18a5df>/tests/test_f36_supabase_local.py", line 119, in test_at014_quatro_problemas_plantados_e_quatro_casos_certos
+    self.assertEqual(rel.count(titulo), 1, titulo)
+AssertionError: 0 != 1 : ### S01 · A01-tabela
+
+----------------------------------------------------------------------
+Ran 1 test in 30.230s
+
+FAILED (failures=1)
+[exit=1]

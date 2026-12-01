@@ -146,8 +146,8 @@ security:
   # app_url: a página do app publicado que sdd/bin/seguranca-app.sh confere depois do deploy, como qualquer visitante
   # (só GET, HEAD e OPTIONS, no máximo 30 requisições). Vazio = conferência desligada (a ficha diz como ligar).
   app_url: ""
-  # app_dominios: outros domínios seus que o app usa (JS, redirecionamento), separados por vírgula: host ou host:porta.
-  # O de app_url já vale. Nada fora desta lista é pedido.
+  # app_dominios: outros domínios seus que o app usa (JS, redirecionamento, o servidor do banco, como
+  # <ref>.supabase.co), separados por vírgula: host ou host:porta. O de app_url já vale. Nada fora desta lista é pedido.
   app_dominios: ""
 
 # Preenchido pelo sdd-open (`init`): agentes para os quais os adaptadores são gerados.

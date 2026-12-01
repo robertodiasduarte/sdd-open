@@ -1,0 +1,12 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at020_ test_f36_seguranca_app
+test_at020_chave_de_servico_sai_2_e_nunca_e_usada (test_f36_seguranca_app.BancoS2) ... ok
+test_at020_chave_de_servico_achada_pelo_s11_nao_vira_dois_achados (test_f36_seguranca_app.BancoS2R2) ... ok
+test_at020_role_que_nao_e_texto_nao_derruba_o_incidente (test_f36_seguranca_app.BancoS2R2) ... ok
+test_at020_chave_de_servico_depois_de_outra_chave_nao_some (test_f36_seguranca_app.BancoS2R4) ... ok
+test_at020_erro_na_descoberta_nao_troca_o_incidente_por_inconclusivo (test_f36_seguranca_app.BancoS2R4) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.200s
+
+OK
+[exit=0]

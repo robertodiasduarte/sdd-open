@@ -654,6 +654,7 @@ sdd/fixtures/seguranca-app/forjado.json
 sdd/fixtures/seguranca-app/map-env-git.json
 sdd/fixtures/seguranca-app/origem.json
 sdd/fixtures/seguranca-app/rastro-404.json
+sdd/fixtures/seguranca-app/supabase.json
 sdd/hooks/pre-commit
 sdd/hooks/pre-push
 sdd/invariants.md
@@ -778,6 +779,7 @@ tests/test_f33s2_roadmap_ligacao.py
 tests/test_f33s3_roadmap_quadro.py
 tests/test_f34_sdd_investigar.py
 tests/test_f36_seguranca_app.py
+tests/test_f36_supabase_local.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

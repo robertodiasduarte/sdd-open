@@ -37,6 +37,12 @@ def versao(texto: str) -> str:
     return re.search(r'^  version:\s*"([^"]+)"', texto, re.M).group(1)
 
 
+def mes_do_open(skill: str) -> str:
+    """O mês da linha de identificação da skill no Open (F36 S2: as que sobem mudam de mês)."""
+    texto = (RAIZ / ".agents/skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r"^`%s v[^`]* · ([a-z]{3}/\d{4})`" % re.escape(skill), texto, re.M).group(1)
+
+
 class Marca(Base):
     def setUp(self):
         super().setUp()
@@ -59,7 +65,7 @@ class Marca(Base):
                 self.assertIn("SDD Starter", d[:60])
                 self.assertNotIn("SDD Open", d)
                 self.assertLessEqual(len(d), 1024)
-                linha = "\n`%s v%s · SDD Starter · nov/2026`\n" % (skill, versao(s))
+                linha = "\n`%s v%s · SDD Starter · %s`\n" % (skill, versao(s), mes_do_open(skill))
                 self.assertEqual(s.count(linha), 1, linha)
                 self.assertEqual(len(re.findall(r"^`%s v" % re.escape(skill), s, re.M)), 1)
 

@@ -1,0 +1,9 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at016_ test_f36_seguranca_app
+test_at016_redirecionamento_do_banco_nao_leva_a_chave (test_f36_seguranca_app.BancoS2) ... ok
+test_at016_so_get_e_head_nunca_rpc_teto_e_chave_so_no_banco (test_f36_seguranca_app.BancoS2) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.869s
+
+OK
+[exit=0]

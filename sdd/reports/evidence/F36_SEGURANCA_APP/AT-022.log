@@ -1,0 +1,51 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f36_seguranca_app.Cabecalhos test_f36_seguranca_app.Cors test_f36_seguranca_app.Vazamento test_f36_seguranca_app.ChaveArquivoCookie test_f36_seguranca_app.Fronteira test_f36_seguranca_app.Sigilo test_f36_seguranca_app.Catalogo test_f36_seguranca_app.Ficha
+# os testes da S1 na árvore final da S2; a parte nova do AT-022 (linhas de ## Sondas, passo 12 da sdd-define, web/MODO_WEB.md) é coberta pelos test_at022_* do Verify Gate
+test_at001_caso_de_origem_hsts_zero_e_csp_vazia (test_f36_seguranca_app.Cabecalhos) ... ok
+test_at001_nonce_vazio_nao_protege_script_inline (test_f36_seguranca_app.Cabecalhos) ... ok
+test_at002_app_correto_sai_0_com_a_mais (test_f36_seguranca_app.Cabecalhos) ... ok
+test_at003_origem_refletida_com_credenciais_e_estrela (test_f36_seguranca_app.Cors) ... ok
+test_at003_reflexo_so_no_get_tambem_e_achado (test_f36_seguranca_app.Cors) ... ok
+test_at004_app_de_pagina_unica_nao_acusa_rastro_falso (test_f36_seguranca_app.Vazamento) ... ok
+test_at004_caminho_do_windows_no_erro (test_f36_seguranca_app.Vazamento) ... ok
+test_at004_endereco_de_script_malformado_nao_derruba_a_conferencia (test_f36_seguranca_app.Vazamento) ... ok
+test_at004_rastro_forte_conta_mesmo_com_200_e_map_do_2o_script (test_f36_seguranca_app.Vazamento) ... ok
+test_at004_rastro_map_e_versao (test_f36_seguranca_app.Vazamento) ... ok
+test_at005_chave_em_js_redirecionado_dentro_da_lista (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at005_chave_no_caminho_do_js_sai_mascarada (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at005_chave_no_js_sai_2_mascarada (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at005_env_atras_de_redirecionamento_na_lista (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at005_env_git_e_cookie (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at006_app_url_com_porta_invalida_sai_64 (test_f36_seguranca_app.Fronteira) ... ok
+test_at006_location_malformado_ou_redirecionamento_sem_fim_sai_3 (test_f36_seguranca_app.Fronteira) ... ok
+test_at006_pagina_com_erro_sai_3_sem_nota (test_f36_seguranca_app.Fronteira) ... ok
+test_at006_pagina_que_nao_responde_sai_3 (test_f36_seguranca_app.Fronteira) ... ok
+test_at006_pagina_que_redireciona_para_fora_sai_3_sem_julgar_o_3xx (test_f36_seguranca_app.Fronteira) ... ok
+test_at006_raiz_inexistente_nao_cria_pastas (test_f36_seguranca_app.Fronteira) ... ok
+test_at006_redirecionamento_para_fora_nao_e_seguido (test_f36_seguranca_app.Fronteira) ... ok
+test_at006_slot_vazio_e_url_fora_nao_pedem_nada (test_f36_seguranca_app.Fronteira) ... ok
+test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira) ... ok
+test_at008_js_fora_da_lista_torna_a_nota_parcial (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_query_com_virgula_sai_inteira (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_query_de_endereco_sem_barra_tambem_sai (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_relatorio_sem_cookie_corpo_nem_chave (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_url_com_query_dentro_de_um_cabecalho_sai_sem_a_query (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_url_relativa_com_query_e_max_age_de_outra_diretiva (test_f36_seguranca_app.Sigilo) ... ok
+test_at011_chave_e_env_mascarados_na_tela_no_relatorio_e_na_ficha (test_f36_seguranca_app.Sigilo) ... ok
+test_at012_texto_do_app_nao_forja_linha_nem_fecha_o_codigo (test_f36_seguranca_app.Sigilo) ... ok
+test_at009_a_varredura_e_o_script_novo_veem_as_mesmas_fichas_e_a_mesma_ordem (test_f36_seguranca_app.Catalogo) ... ok
+test_at009_os_dois_leitores_veem_as_mesmas_fichas (test_f36_seguranca_app.Catalogo) ... ok
+test_at009_sonda_com_ficha_inexistente_ou_sem_regra_sai_64 (test_f36_seguranca_app.Catalogo) ... ok
+test_at010_erro_de_argumento_tambem_regrava_o_relatorio (test_f36_seguranca_app.Ficha) ... ok
+test_at010_erro_de_uso_e_conferencia_parcial_nao_viram_aprovacao (test_f36_seguranca_app.Ficha) ... ok
+test_at010_ficha_de_outra_publicacao_e_erro_antes_do_ficha (test_f36_seguranca_app.Ficha) ... ok
+test_at010_gatilho_entre_crases_ou_negrito_tambem_vale (test_f36_seguranca_app.Ficha) ... ok
+test_at010_gatilho_so_vale_na_sessao_seguranca (test_f36_seguranca_app.Ficha) ... ok
+test_at010_linha_da_ficha_pelo_gatilho_do_define (test_f36_seguranca_app.Ficha) ... ok
+test_at010_rodada_nova_inconclusiva_ou_desligada_nao_repete_nota_velha (test_f36_seguranca_app.Ficha) ... ok
+test_at010_textos_da_release_e_da_skill (test_f36_seguranca_app.Ficha) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 27.891s
+
+OK
+[exit=0]

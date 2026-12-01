@@ -398,7 +398,8 @@ do slot `security.app_url`/`security.app_dominios`). Cada linha cita a ficha; a 
 o "como provar" (`confira`) vêm dela. `tipo`: `achado` conta na nota e na saída; `limpeza` tira só o "+" da nota;
 `informativo` não muda a nota. A coluna "verde enganoso" diz o que um verificador público de cabeçalhos, que confere só
 a presença, aprovaria e esta conferência não aprova. Sonda nova precisa de linha aqui **e** de regra no script (sem
-uma das duas, o script para).
+uma das duas, o script para). As sondas A01, A03, A04 e A08 leem o banco Supabase do app com a chave pública que a
+própria página entrega, só com GET e HEAD, sem chamar função, e só quando o servidor do banco está na lista de domínios.
 
 | sonda | ficha | tipo | reprova quando | verde enganoso |
 |---|---|---|---|---|
@@ -421,3 +422,8 @@ uma das duas, o script para).
 | A23-env | S23 | achado | `/.env` responde 200 com linhas `NOME=valor` | — |
 | A23-git | S23 | achado | `/.git/HEAD` responde 200 com `ref: refs/` ou um commit | — |
 | A24-cookie | S24 | achado | um `Set-Cookie` da página sem `Secure` ou sem `HttpOnly` | — |
+| A01-tabela | S01 | achado | com a chave pública que a página entrega, uma tabela do banco responde contagem maior que 0 (HEAD com `Prefer: count=exact`; nenhuma linha é lida) | o painel do banco mostra a tabela "com política", e a política é `true` para qualquer um |
+| A03-funcao | S03 | achado | a lista que o banco publica na raiz mostra uma função que a chave pública pode executar (a função nunca é chamada) | — |
+| A04-bucket | S04 | achado | um bucket responde como público a um arquivo que não existe, 3 vezes seguidas (o storage às vezes erra uma); confirme que ele só guarda arquivo feito para ser público | — |
+| A08-cadastro | S08 | achado | a configuração de login aceita cadastro sem convite e sem confirmação de e-mail | — |
+| A08-aberto | S08 | informativo | o cadastro está aberto com confirmação de e-mail, ou a página aponta um formulário de cadastro com senha: confirme que é de propósito | — |

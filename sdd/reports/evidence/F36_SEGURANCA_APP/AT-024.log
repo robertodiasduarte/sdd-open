@@ -1,0 +1,10 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at024_ test_f36_seguranca_app
+test_at024_chave_de_servico_num_endereco_fora_da_lista_sai_mascarada (test_f36_seguranca_app.BancoS2) ... ok
+test_at024_chaves_mascaradas_no_terminal_no_relatorio_e_na_ficha (test_f36_seguranca_app.BancoS2) ... ok
+test_at024_nome_com_forma_de_chave_sai_mascarado_no_terminal (test_f36_seguranca_app.BancoS2R3) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.785s
+
+OK
+[exit=0]

@@ -44,8 +44,8 @@ class Release(unittest.TestCase):
         cls.fase2 = entre(cls.txt, "## FASE 2", "## FASE 3")
 
     def test_versao(self):
-        self.assertIn('version: "2.23.0"', self.txt)
-        self.assertIn("`sdd-release v2.23.0 · nov/2026", self.txt)
+        self.assertIn('version: "2.24.0"', self.txt)
+        self.assertIn("`sdd-release v2.24.0 · dez/2026", self.txt)
 
     def test_slots_listados(self):
         slots = entre(self.txt, "## Slots do config", "## FASE 0")
@@ -211,7 +211,9 @@ class SemProjetoPrivado(unittest.TestCase):
                 "tests/test_f14_drive_textos.py", "tests/test_decisoes_lint.py", "tests/test_f13_textos.py",
                 "tests/test_f15_slots_textos.py")
     # arquivo → termos (em minúsculas) que já estavam nele antes desta frente, pelo motivo da docstring
-    ANTERIORES = {"sdd/bin/test-baseline.sh": {"deno"}, "MANIFEST.txt": {"deno"},
+    # F36 S2: o MANIFEST lista a fixture e a prova do banco visto de fora (supabase.json, test_f36_supabase_local.py),
+    # pela mesma razão do slot security.stack abaixo: o Supabase é a stack pública do catálogo de segurança
+    ANTERIORES = {"sdd/bin/test-baseline.sh": {"deno"}, "MANIFEST.txt": {"deno", "supabase"},
                   "tests/test_test_baseline.py": {"deno"}, "tests/test_contrato_build_release.py": {"supabase"},
                   # F18/F20: supabase é valor do slot security.stack (a stack pública do catálogo de segurança)
                   "sdd/config.example.yaml": {"supabase"}}

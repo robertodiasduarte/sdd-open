@@ -19,6 +19,12 @@ def versao_do_open(skill: str) -> str:
     return re.search(r'version: "([^"]+)"', texto).group(1)
 
 
+def mes_do_open(skill: str) -> str:
+    """O mês da linha de identificação da skill no Open (F36 S2: as que sobem mudam de mês)."""
+    texto = (RAIZ / ".agents/skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r"^`%s v[^`]* · ([a-z]{3}/\d{4})`" % re.escape(skill), texto, re.M).group(1)
+
+
 class ModoWeb(Base):
     def test_at002_as_3_saem_so_do_modo_web(self):
         rc, out, err = self.gerar()
@@ -51,7 +57,7 @@ class ModoWeb(Base):
                 self.assertIn('version: "%s"' % versao_do_open(skill), fm)
                 self.assertNotIn("SDD Open —", fm)                      # a description do Open nunca vai
                 self.assertIn("compatibility:", fm)
-                self.assertEqual(s.count("\n`%s v%s · SDD Starter · nov/2026`\n" % (skill, versao_do_open(skill))), 1)
+                self.assertEqual(s.count("\n`%s v%s · SDD Starter · %s`\n" % (skill, versao_do_open(skill), mes_do_open(skill))), 1)
                 self.assertIn("## Como falar com o aluno", s)
                 self.assertNotIn("web/MODO_WEB.md", s)
         # o aplicar-migration do build é o do modo (o do Open cita evidence/ e o report-lint)

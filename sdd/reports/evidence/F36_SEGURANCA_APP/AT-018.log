@@ -1,0 +1,10 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at018_ test_f36_seguranca_app
+test_at018_cadastro_aberto_com_confirmacao_e_formulario_sem_supabase (test_f36_seguranca_app.BancoS2) ... ok
+test_at018_sem_login_por_email_nao_ha_cadastro_por_email (test_f36_seguranca_app.BancoS2R2) ... ok
+test_at018_sem_mailer_autoconfirm_nada_se_afirma_da_confirmacao (test_f36_seguranca_app.BancoS2R2) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.511s
+
+OK
+[exit=0]

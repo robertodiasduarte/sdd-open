@@ -1,0 +1,21 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at023_ test_f36_seguranca_app
+# sabotagem: sdd/bin/seguranca-app.sh: «        if not NOME.fullmatch(nome):» → «        if False:» (árvore final da S2)
+# chave de teste montada em tempo de execução e mascarada neste log
+FF
+======================================================================
+FAIL: test_at023_nome_com_quebra_de_linha_no_fim_e_recusado (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: ['/rest/v1/clientes?select=*'] is not false : [('GET', '/auth/v1/settings', None), ('GET', '/rest/v1/', None), ('HEAD', '/rest/v1/clientes?select=*', None)]
+
+======================================================================
+FAIL: test_at023_nome_que_nao_e_identificador_nao_vira_pedido (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: '/a/b' unexpectedly found in '/storage/v1/object/public/a/b/sdd-seguranca-app-sonda'
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.233s
+
+FAILED (failures=2)
+[exit=1]

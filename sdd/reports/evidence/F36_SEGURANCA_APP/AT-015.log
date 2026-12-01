@@ -1,0 +1,10 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at015_ test_f36_seguranca_app
+test_at015_banco_fora_da_lista_nao_recebe_nada (test_f36_seguranca_app.BancoS2) ... ok
+test_at015_o_primeiro_de_fora_nao_impede_o_de_dentro (test_f36_seguranca_app.BancoS2) ... ok
+test_at015_segundo_banco_dentro_da_lista_vira_nao_conferido (test_f36_seguranca_app.BancoS2R2) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.868s
+
+OK
+[exit=0]

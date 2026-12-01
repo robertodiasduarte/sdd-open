@@ -1,0 +1,145 @@
+{
+ "descricao": "app correto (os 6 cabeçalhos certos) que usa um Supabase imitado. `app` é a página; `banco` é o servidor do banco, em outra porta. Plantados: 1 tabela aberta, 1 função liberada, 1 bucket público e cadastro sem confirmação; certos: 1 tabela vazia ou protegida, 1 tabela recusada, 1 bucket privado e nenhuma função revogada na lista. {{BANCO}}, {{ANON}} e {{SERVICO}} são montados no teste.",
+ "app": {
+  "rotas": {
+   "/": {
+    "status": 200,
+    "cabecalhos": [
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains"
+     ],
+     [
+      "Content-Security-Policy",
+      "default-src 'self'; script-src 'self'; frame-ancestors 'self'"
+     ],
+     [
+      "X-Frame-Options",
+      "DENY"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Referrer-Policy",
+      "no-referrer"
+     ],
+     [
+      "Permissions-Policy",
+      "geolocation=()"
+     ]
+    ],
+    "corpo": "<!doctype html><html><head><title>app</title><script src=\"/app.js\"></script></head><body>ok</body></html>"
+   },
+   "/app.js": {
+    "status": 200,
+    "cabecalhos": [
+     [
+      "Content-Type",
+      "application/javascript"
+     ]
+    ],
+    "corpo": "const db = createClient(\"{{BANCO}}\", \"{{ANON}}\");\ndb.from(\"pedidos\").select(\"*\");\ndb.storage.from(\"avatares\");\ndb.storage.from(\"notas\");\n"
+   }
+  },
+  "padrao": {
+   "status": 404,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "text/html"
+    ]
+   ],
+   "corpo": "<html><body>não encontrado</body></html>"
+  }
+ },
+ "banco": {
+  "rotas": {
+   "/auth/v1/settings": {
+    "status": 200,
+    "cabecalhos": [
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "corpo": "{\"disable_signup\": false, \"mailer_autoconfirm\": true, \"external\": {\"email\": true}}"
+   },
+   "/rest/v1/": {
+    "status": 200,
+    "cabecalhos": [
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "corpo": "{\"swagger\": \"2.0\", \"paths\": {\"/\": {}, \"/pedidos\": {}, \"/clientes\": {}, \"/auditoria\": {}, \"/rpc/fechar_pedido\": {}}}"
+   },
+   "/rest/v1/pedidos": {
+    "status": 200,
+    "cabecalhos": [
+     [
+      "Content-Range",
+      "0-0/3"
+     ]
+    ],
+    "corpo": ""
+   },
+   "/rest/v1/clientes": {
+    "status": 200,
+    "cabecalhos": [
+     [
+      "Content-Range",
+      "*/0"
+     ]
+    ],
+    "corpo": ""
+   },
+   "/rest/v1/auditoria": {
+    "status": 401,
+    "cabecalhos": [
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "corpo": "{\"message\": \"permission denied\"}"
+   },
+   "/storage/v1/object/public/avatares/sdd-seguranca-app-sonda": {
+    "status": 400,
+    "cabecalhos": [
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "corpo": "{\"statusCode\": \"404\", \"error\": \"not_found\", \"message\": \"Object not found\"}"
+   },
+   "/storage/v1/object/public/notas/sdd-seguranca-app-sonda": {
+    "status": 400,
+    "cabecalhos": [
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "corpo": "{\"statusCode\": \"404\", \"error\": \"not_found\", \"message\": \"Bucket not found\"}"
+   }
+  },
+  "padrao": {
+   "status": 404,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "application/json"
+    ]
+   ],
+   "corpo": "{\"message\": \"not found\"}"
+  }
+ }
+}

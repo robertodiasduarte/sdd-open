@@ -1,0 +1,8 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at021_ test_f36_seguranca_app
+test_at021_gatilho_banco_ou_upload_faz_da_frente (test_f36_seguranca_app.BancoS2) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.101s
+
+OK
+[exit=0]

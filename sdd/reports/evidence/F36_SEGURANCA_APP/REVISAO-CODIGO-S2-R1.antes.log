@@ -1,0 +1,108 @@
+# árvore: seguranca-app.sh e o pulo do docker de 9b7a94e (antes da revisão S2, rodada 1); testes de 6d82686
+# chave de teste montada em tempo de execução e mascarada neste log (JWT trocado por <JWT mascarado>)
+
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at024_chave_de_servico test_f36_seguranca_app test_f36_supabase_local
+test_at024_chave_de_servico_num_endereco_fora_da_lista_sai_mascarada (test_f36_seguranca_app.BancoS2) ... FAIL
+
+======================================================================
+FAIL: test_at024_chave_de_servico_num_endereco_fora_da_lista_sai_mascarada (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: '<JWT mascarado>' unexpectedly found in '# Conferência do app publicado — F99_TESTE\n\nresultado: CHAVE EXPOSTA\ndata: 2026-12-01T13:17:15Z · commit: - · seguranca-app 1.2.0\nurl: ` http://127.0.0.1:53223/ ` · requisições: 15 de 30\nnota: F (parcial) · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- banco: ` 127.0.0.1:53222 ` · chave pública ` …anon `\n- lista da raiz: aberta\n- tabelas conferidas: 3 (vazias ou protegidas: 1) · buckets conferidos: 2\n- pedidos ao banco: 7 de 10\n\n## Achados (5)\n\n### S01 · A01-tabela — Tabela sem RLS (gravidade alta)\n- **O que é:** com a chave pública que a página entrega, uma tabela do banco responde contagem maior que 0 (HEAD com `Prefer: count=exact`; nenhuma linha é lida)\n- **O risco neste app:** lido: ` 1 tabela(s) legível(is) com a chave pública `\n- **Como consertar:** Para cada tabela, decida quem é o dono de cada linha (o usuário, a empresa dele, ou só a equipe interna) e escreva a política a partir dessa resposta, na mesma migração que cria a tabela.\n- **Como provar:** No painel do banco, cada tabela mostra se a segurança por linha está ligada; abra cada política e leia a condição: `true`, ou condição que não cita o usuário logado, é aberta. Depois, numa janela anônima, chame a API da tabela com a chave pública: tem de voltar vazio.\n\n### S03 · A03-funcao — Função de banco que qualquer um chama (gravidade alta)\n- **O que é:** a lista que o banco publica na raiz mostra uma função que a chave pública pode executar (a função nunca é chamada)\n- **O risco neste app:** lido: ` 1 função(ões) que a chave pública executa `\n- **Como consertar:** Liste as funções que o app expõe, decida quem pode chamar cada uma e revogue a execução de todos os outros papéis na mesma migração.\n- **Como provar:** Para cada função: quem pode chamá-la sem login? Ela confere quem está chamando antes de agir? Ela roda com mais poder que quem chamou? Uma resposta errada é falha.\n\n### S08 · A08-cadastro — Cadastro aberto e e-mail sem confirmação (gravidade alta)\n- **O que é:** a configuração de login aceita cadastro sem convite e sem confirmação de e-mail\n- **O risco neste app:** lido: ` cadastro aberto, sem convite e sem confirmação de e-mail `\n- **Como consertar:** Decida quem pode criar conta (convite, lista de e-mails, ou aberto com motivo escrito) e ligue a confirmação de e-mail no provedor de login.\n- **Como provar:** Numa janela anônima, tente criar conta e entrar: não pode conseguir. Peça a troca de senha 10 vezes seguidas: tem de limitar.\n\n### S11 · A11-js — Chave secreta no código (gravidade alta)\n- **O que é:** a expressão do S11 casa num JS servido pela página ou no HTML dela (saída 2: é incidente)\n- **O risco neste app:** lido: chave de serviço do banco ` …role ` em ` http://127.0.0.1:53223/ `\n- **Como consertar:** Toda chamada que precisa de chave secreta passa por uma função de servidor; o código lê a chave pelo nome da variável, nunca pelo valor.\n- **Como provar:** Procure no código e no histórico do repositório por `sk-`, `sk_live_`, `service_role`, `PRIVATE KEY` e `secret`: nada pode aparecer com valor. Achou uma chave real? Ela vazou: troque-a antes de qualquer outra coisa (modo incidente).\n\n### S04 · A04-bucket — Arquivo privado com link público (gravidade media)\n- **O que é:** um bucket responde como público a um arquivo que não existe; confirme que ele só guarda arquivo feito para ser público\n- **O risco neste app:** lido: ` 2 bucket(s) público(s) `\n- **Como consertar:** Pastas de arquivos privadas por padrão, política por pasta do dono e link assinado gerado no servidor, com minutos de validade.\n- **Como provar:** Copie o endereço de um documento, abra numa janela anônima: não pode abrir. Tente enviar um arquivo enorme ou de tipo estranho: tem de ser recusado.\n\n## Verde enganoso\n\n- A01-tabela: o painel do banco mostra a tabela "com política", e a política é `true` para qualquer um; aqui é achado.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\n- fora dos domínios permitidos, não lido: ` http://127.0.0.1:9/<JWT mascarado>.js `\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 1.183s
+
+FAILED (failures=1)
+[exit=0]
+
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at015_o_primeiro_de_fora test_f36_seguranca_app test_f36_supabase_local
+test_at015_o_primeiro_de_fora_nao_impede_o_de_dentro (test_f36_seguranca_app.BancoS2) ... FAIL
+
+======================================================================
+FAIL: test_at015_o_primeiro_de_fora_nao_impede_o_de_dentro (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: [] is not true : o banco da lista não foi conferido
+
+----------------------------------------------------------------------
+Ran 1 test in 0.610s
+
+FAILED (failures=1)
+[exit=0]
+
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at023_nome_com_quebra test_f36_seguranca_app test_f36_supabase_local
+test_at023_nome_com_quebra_de_linha_no_fim_e_recusado (test_f36_seguranca_app.BancoS2) ... FAIL
+
+======================================================================
+FAIL: test_at023_nome_com_quebra_de_linha_no_fim_e_recusado (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: ['/rest/v1/clientes?select=*'] is not false : [('GET', '/auth/v1/settings', None), ('GET', '/rest/v1/', None), ('HEAD', '/rest/v1/clientes?select=*', None)]
+
+----------------------------------------------------------------------
+Ran 1 test in 1.127s
+
+FAILED (failures=1)
+[exit=0]
+
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at017_resposta_estranha test_f36_seguranca_app test_f36_supabase_local
+test_at017_resposta_estranha_de_tabela_ou_bucket_nao_conta_como_conferida (test_f36_seguranca_app.BancoS2) ... FAIL
+
+======================================================================
+FAIL: test_at017_resposta_estranha_de_tabela_ou_bucket_nao_conta_como_conferida (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: 'tabelas conferidas: 2 (vazias ou protegidas: 2) · buckets conferidos: 1' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: ACHADOS\ndata: 2026-12-01T13:17:18Z · commit: - · seguranca-app 1.2.0\nurl: ` http://127.0.0.1:53266/ ` · requisições: 15 de 30\nnota: F · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- banco: ` 127.0.0.1:53265 ` · chave pública ` …anon `\n- lista da raiz: aberta\n- tabelas conferidas: 3 (vazias ou protegidas: 1) · buckets conferidos: 2\n- pedidos ao banco: 7 de 10\n\n## Achados (3)\n\n### S03 · A03-funcao — Função de banco que qualquer um chama (gravidade alta)\n- **O que é:** a lista que o banco publica na raiz mostra uma função que a chave pública pode executar (a função nunca é chamada)\n- **O risco neste app:** lido: ` 1 função(ões) que a chave pública executa `\n- **Como consertar:** Liste as funções que o app expõe, decida quem pode chamar cada uma e revogue a execução de todos os outros papéis na mesma migração.\n- **Como provar:** Para cada função: quem pode chamá-la sem login? Ela confere quem está chamando antes de agir? Ela roda com mais poder que quem chamou? Uma resposta errada é falha.\n\n### S08 · A08-cadastro — Cadastro aberto e e-mail sem confirmação (gravidade alta)\n- **O que é:** a configuração de login aceita cadastro sem convite e sem confirmação de e-mail\n- **O risco neste app:** lido: ` cadastro aberto, sem convite e sem confirmação de e-mail `\n- **Como consertar:** Decida quem pode criar conta (convite, lista de e-mails, ou aberto com motivo escrito) e ligue a confirmação de e-mail no provedor de login.\n- **Como provar:** Numa janela anônima, tente criar conta e entrar: não pode conseguir. Peça a troca de senha 10 vezes seguidas: tem de limitar.\n\n### S04 · A04-bucket — Arquivo privado com link público (gravidade media)\n- **O que é:** um bucket responde como público a um arquivo que não existe; confirme que ele só guarda arquivo feito para ser público\n- **O risco neste app:** lido: ` 1 bucket(s) público(s) `\n- **Como consertar:** Pastas de arquivos privadas por padrão, política por pasta do dono e link assinado gerado no servidor, com minutos de validade.\n- **Como provar:** Copie o endereço de um documento, abra numa janela anônima: não pode abrir. Tente enviar um arquivo enorme ou de tipo estranho: tem de ser recusado.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 1.102s
+
+FAILED (failures=1)
+[exit=0]
+
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at022_endereco_sem_chave test_f36_seguranca_app test_f36_supabase_local
+test_at022_endereco_sem_chave_nao_reserva_orcamento (test_f36_seguranca_app.BancoS2) ... FAIL
+
+======================================================================
+FAIL: test_at022_endereco_sem_chave_nao_reserva_orcamento (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: 'não feitos' unexpectedly found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-01T13:17:19Z · commit: - · seguranca-app 1.2.0\nurl: ` http://127.0.0.1:53288/ ` · requisições: 20 de 30\nnota: A+ (parcial) · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\n- 6 pedido(s) não feitos: teto de 30 requisições atingido\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.618s
+
+FAILED (failures=1)
+[exit=0]
+
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at016_so_get test_f36_seguranca_app test_f36_supabase_local
+test_at016_so_get_e_head_nunca_rpc_teto_e_chave_so_no_banco (test_f36_seguranca_app.BancoS2) ... FAIL
+
+======================================================================
+FAIL: test_at016_so_get_e_head_nunca_rpc_teto_e_chave_so_no_banco (test_f36_seguranca_app.BancoS2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: 'sem resposta reconhecível ou sem orçamento' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: ACHADOS\ndata: 2026-12-01T13:17:20Z · commit: - · seguranca-app 1.2.0\nurl: ` http://127.0.0.1:53327/ ` · requisições: 18 de 30\nnota: D (parcial) · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- banco: ` 127.0.0.1:53326 ` · chave pública ` …anon `\n- lista da raiz: aberta\n- tabelas conferidas: 6 (vazias ou protegidas: 0) · buckets conferidos: 2\n- pedidos ao banco: 10 de 10\n\n## Achados (2)\n\n### S08 · A08-cadastro — Cadastro aberto e e-mail sem confirmação (gravidade alta)\n- **O que é:** a configuração de login aceita cadastro sem convite e sem confirmação de e-mail\n- **O risco neste app:** lido: ` cadastro aberto, sem convite e sem confirmação de e-mail `\n- **Como consertar:** Decida quem pode criar conta (convite, lista de e-mails, ou aberto com motivo escrito) e ligue a confirmação de e-mail no provedor de login.\n- **Como provar:** Numa janela anônima, tente criar conta e entrar: não pode conseguir. Peça a troca de senha 10 vezes seguidas: tem de limitar.\n\n### S04 · A04-bucket — Arquivo privado com link público (gravidade media)\n- **O que é:** um bucket responde como público a um arquivo que não existe; confirme que ele só guarda arquivo feito para ser público\n- **O risco neste app:** lido: ` 2 bucket(s) público(s) `\n- **Como consertar:** Pastas de arquivos privadas por padrão, política por pasta do dono e link assinado gerado no servidor, com minutos de validade.\n- **Como provar:** Copie o endereço de um documento, abra numa janela anônima: não pode abrir. Tente enviar um arquivo enorme ou de tipo estranho: tem de ser recusado.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\n- A01-tabela: 10 tabela(s) ou bucket(s) sem resposta ou sem orçamento\n- 10 pedido(s) não feitos: teto de 30 requisições atingido\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 1.735s
+
+FAILED (failures=1)
+[exit=0]
+
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at014_sem_o_binario test_f36_seguranca_app test_f36_supabase_local
+test_at014_sem_o_binario_docker_pula_em_vez_de_quebrar (test_f36_supabase_local.Pulo) ... FAIL
+
+======================================================================
+FAIL: test_at014_sem_o_binario_docker_pula_em_vez_de_quebrar (test_f36_supabase_local.Pulo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: '' != 'o Docker não está no ar'
++ o Docker não está no ar
+
+----------------------------------------------------------------------
+Ran 1 test in 0.884s
+
+FAILED (failures=1)
+[exit=0]

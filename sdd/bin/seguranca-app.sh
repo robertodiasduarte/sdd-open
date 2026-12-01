@@ -7,11 +7,14 @@
 # ## Sondas) e a release roda isto depois do deploy, sem OK novo, porque só lê.
 #
 # USO-INICIO
-#   seguranca-app.sh [--raiz DIR] [--catalogo ARQ] [--url URL] [--feature F] [--saida ARQ] [--commit SHA]
+#   seguranca-app.sh [--raiz DIR] [--catalogo ARQ] [--url URL] [--feature F] [--saida ARQ] [--commit SHA] [--nomes]
 #       confere a URL do slot security.app_url (ou --url, que precisa estar nos domínios permitidos: o de app_url e os
 #       de security.app_dominios). Só GET, HEAD e OPTIONS, no máximo 30 requisições, sem cookie, redirecionamento
 #       seguido só dentro da lista. Grava o relatório em --saida (padrão, com --feature:
 #       sdd/reports/evidence/<F>/APP_PUBLICADO.md); toda rodada regrava o relatório, inclusive a 3 e a 64 de slot vazio.
+#       Supabase achado na página (endereço e chave pública): o banco, se estiver na lista, é conferido com a chave
+#       pública, só GET e HEAD, no máximo 10 dos 30 pedidos, sem chamar função. Os nomes de tabela, função e bucket
+#       saem no terminal; no relatório, só a contagem, salvo com --nomes.
 #       0 SEM ACHADO · 1 ACHADOS · 2 CHAVE EXPOSTA (S11 num JS servido: modo incidente) · 3 INCONCLUSIVO (a página não
 #       respondeu) · 64 ERRO DE USO (slot vazio, URL fora da lista, catálogo ilegível, sonda sem regra)
 #   seguranca-app.sh --ficha --define DEFINE [--feature F | --saida ARQ] [--commit SHA]
@@ -49,14 +52,16 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
     except (AttributeError, ValueError):
         pass
 import sys
-import datetime, html.parser, http.client, os, re, ssl, subprocess, urllib.parse
+import base64, datetime, html.parser, http.client, json, os, re, ssl, subprocess, urllib.parse
 
-VERSAO = "1.1.0"
+VERSAO = "1.2.0"
 CAMPOS = ["stack", "fase", "gravidade", "bloqueia", "agents", "gatilho", "padrao", "arquivos",
           "frase", "evitar", "at", "confira", "ref"]
 CATALOGO_REL = ".agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md"
 METODOS = ("GET", "HEAD", "OPTIONS")
 TETO = 30
+TETO_BANCO = 10              # dos 30, os pedidos ao banco (S2)
+REPETE_BUCKET = 3            # respostas seguidas de "Object not found" para dizer que um bucket é público
 ESPERA_S = 10
 MAX_CORPO = 512 * 1024
 MAX_REDIRECIONAMENTOS = 5
@@ -109,7 +114,7 @@ def uso(msg, seta="rode com --help para ver o uso; nada foi pedido ao app.", reg
 
 # ── argumentos ─────────────────────────────────────────────────────────────
 op = {"modo": None, "--raiz": None, "--catalogo": None, "--url": None, "--feature": None, "--saida": None,
-      "--commit": None, "--define": None}
+      "--commit": None, "--define": None, "--nomes": False}
 args = sys.argv[1:]
 i = 0
 while i < len(args):
@@ -118,6 +123,9 @@ while i < len(args):
         if op["modo"]:
             uso("dois modos na mesma chamada: %s e %s" % (op["modo"], a))
         op["modo"] = a
+        i += 1
+    elif a == "--nomes":
+        op["--nomes"] = True
         i += 1
     elif a in op:
         if i + 1 >= len(args) or not args[i + 1]:
@@ -241,7 +249,8 @@ SONDAS = {s["id"]: s for s in SONDAS_LISTA}
 # As regras que este script sabe julgar; o catálogo e o script andam juntos (sonda sem regra, ou regra sem linha, para).
 REGRAS = {"A13-hsts", "A13-csp", "A13-moldura", "A13-nosniff", "A13-referrer", "A13-permissions", "A13-xss-obsoleto",
           "A13-coop", "A13-coep", "A13-corp", "A14-reflexo", "A14-estrela", "A15-rastro", "A15-map", "A15-versao",
-          "A11-js", "A23-env", "A23-git", "A24-cookie"}
+          "A11-js", "A23-env", "A23-git", "A24-cookie",
+          "A01-tabela", "A03-funcao", "A04-bucket", "A08-cadastro", "A08-aberto"}
 if set(SONDAS) != REGRAS:
     sem_regra, sem_linha = sorted(set(SONDAS) - REGRAS), sorted(REGRAS - set(SONDAS))
     uso("o catálogo e o script não batem: %s" % "; ".join(
@@ -304,6 +313,8 @@ def escrever_valor(tipo, valor):
     texto = URL_COM_QUERY.sub(r"\1", str(valor))
     s11 = expressao_s11()
     texto = s11.sub(lambda m: mascarar(m.group(0)), texto) if s11 else texto   # chave no caminho (rodada 2, R1)
+    for forma in (JWT, SB):     # chave do Supabase em qualquer valor (revisão S2, R1@codex e N1)
+        texto = forma.sub(lambda m: mascarar(m.group(0)), texto)
     texto = limpar_md(texto)
     return em_codigo(texto[:MAX_VALOR])
 
@@ -392,7 +403,7 @@ def linha_ficha():
                 "da sdd-seguranca) → APP_PUBLICADO.md")
     gat, registrado = gatilhos_do_define(op["--define"])
     ressalva = "" if registrado else " (o DEFINE não registra os gatilhos)"
-    com_gatilho = bool(set(gat) & {"rota-publica", "login"})
+    com_gatilho = bool(set(gat) & {"rota-publica", "login", "banco", "upload"})   # banco e upload: S2
     if not snn and "parcial" in nota:
         return "- ℹ️ App publicado: nota %s, nenhum achado no que foi conferido (APP_PUBLICADO.md)%s" % (nota, ressalva)
     if not snn and not com_gatilho:
@@ -476,7 +487,7 @@ if alvo(URL) is None or not dominio_permitido(alvo(URL)):
 
 
 # ── cliente HTTP passivo ───────────────────────────────────────────────────
-ESTADO = {"n": 0, "sem_orcamento": 0, "fora": []}
+ESTADO = {"n": 0, "sem_orcamento": 0, "fora": [], "banco": 0, "recusados": 0, "banco_teto": 0, "reserva": 0}
 
 
 class Resposta:
@@ -647,6 +658,307 @@ def procurar_chave(texto, onde):
         return
 
 
+# ── S2: o banco visto de fora, com a chave pública que a página entrega ────
+TEXTOS = []           # o texto da página e de cada JS lido
+BANCO = {"base": None, "host": None, "chave": None, "fora": None, "achado": False, "outros": []}
+BANCO_NC = []         # sondas do banco não conferidas, com o motivo
+BANCO_INFO = []       # linhas da seção ## Banco (sem nome nenhum)
+TELA = {}             # (sonda, texto do relatório) → texto do terminal, com os nomes
+NOME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,62}$")   # só identificador vira pedido (S05, AT-023)
+JWT = re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}")
+SB = re.compile(r"\bsb_(?:publishable|secret)_[A-Za-z0-9_-]{10,}")
+ENDERECO = (re.compile(r"createClient\(\s*[\"'`](https?://[^\"'`\s]+)[\"'`]"),
+            re.compile(r"SUPABASE_URL[\"']?\s*[:=]\s*[\"'`](https?://[^\"'`\s]+)[\"'`]"),
+            re.compile(r"https://[a-z0-9]{10,40}\.supabase\.(?:co|in)\b"))
+SONDA_BANCO = ("A08-cadastro", "A03-funcao", "A04-bucket", "A01-tabela")
+CADASTRO = re.compile(r"cadastr|sign[\s_-]?up|regist|criar[\s-]+conta|create[\s-]+account", re.I)
+
+
+def papel(chave):
+    if chave.startswith("sb_publishable_"):
+        return "publica"
+    if chave.startswith("sb_secret_"):
+        return "servico"
+    try:
+        carga = json.loads(base64.urlsafe_b64decode(chave.split(".")[1] + "=="))
+    except (ValueError, IndexError):
+        return None
+    if not isinstance(carga, dict):
+        return None
+    role = carga.get("role")
+    if not isinstance(role, str):        # lista ou objeto no role não derruba a leitura (revisão S2 r2, R1@codex)
+        return None
+    return {"anon": "publica", "service_role": "servico"}.get(role)
+
+
+def olhar_banco(texto, onde):
+    """Endereço e chaves no texto já lido (nenhum pedido). A chave de serviço é incidente e nunca é usada."""
+    publicas = []               # (posição, chave)
+    s11 = expressao_s11()      # onde o S11 já achou a chave (ele casa só o começo do JWT): não vira 2º achado (r2, R2@claude)
+    ja = {m.start() + m.group(0).find("eyJ") for m in (s11.finditer(texto) if s11 else [])
+          if "eyJ" in m.group(0) and m.group(0) in CHAVE}    # só o que o S11 registrou (r4, R1@claude)
+    for m in list(JWT.finditer(texto)) + list(SB.finditer(texto)):
+        chave = m.group(0)
+        tipo = papel(chave)
+        if tipo == "servico" and chave not in CHAVE and m.start() not in ja:
+            CHAVE.append(chave)
+            marca("A11-js", "chave de serviço do banco %s em %s" % (escrever_valor("chave", chave), escrever_valor("url", onde)))
+        elif tipo == "publica":
+            publicas.append((m.start(), chave))
+            if not BANCO["chave"]:
+                BANCO["chave"] = chave
+    marcos = sorted({x.start() for f in ENDERECO for x in f.finditer(texto)})
+    for forma in ENDERECO:
+        for m in forma.finditer(texto):
+            url = m.group(1) if forma.groups else m.group(0)
+            a = alvo(url)
+            if a is None:
+                continue
+            p = urllib.parse.urlsplit(url)
+            if BANCO["base"]:
+                if p.netloc != BANCO["host"] and p.netloc not in BANCO["outros"]:
+                    BANCO["outros"].append(p.netloc)   # os outros vão para não conferido (Decision 1; r2, R3@codex)
+                continue
+            if dominio_permitido(a):        # vale o primeiro dentro da lista, mesmo depois de um de fora (revisão S2, R3@codex)
+                BANCO["base"], BANCO["host"] = "%s://%s" % (p.scheme, p.netloc), p.netloc
+                if publicas:                # a chave do próprio cliente (r2, r3 e r4, R2@codex)
+                    prox = min([x for x in marcos if x > m.start()] or [len(texto)])
+                    ante = max([x for x in marcos if x < m.start()] or [-1])
+                    dentro = [c for pos, c in sorted(publicas) if m.start() < pos < prox]
+                    antes = [c for pos, c in sorted(publicas) if ante < pos < m.start()]
+                    if dentro or antes:
+                        BANCO["chave"] = dentro[0] if dentro else antes[-1]
+                if BANCO["fora"]:
+                    BANCO["outros"].append(BANCO["fora"])
+            elif not BANCO["fora"]:
+                BANCO["fora"] = p.netloc
+    BANCO["achado"] = bool(BANCO["chave"] and (BANCO["base"] or BANCO["fora"]))
+
+
+def olhar_seguro(texto, onde):
+    """A descoberta do banco nunca troca um incidente já achado por inconclusivo (r4, R1@codex)."""
+    try:
+        olhar_banco(texto, onde)
+    except Exception as e:
+        BANCO["erro"] = type(e).__name__
+
+
+def pedir_banco(metodo, caminho, extra=None):
+    """O único caminho até o banco: só GET e HEAD, nunca /rpc/, sem seguir 3xx (LM-057), no máximo TETO_BANCO."""
+    if metodo not in ("GET", "HEAD"):
+        raise RuntimeError("método fora do conjunto do banco")
+    if "/rpc/" in caminho:
+        raise RuntimeError("o script nunca chama função do banco")
+    if ESTADO["banco"] >= TETO_BANCO:
+        ESTADO["banco_teto"] += 1
+        return None
+    ESTADO["banco"] += 1
+    cab = {"apikey": BANCO["chave"], "Authorization": "Bearer " + BANCO["chave"], "Accept": "application/json"}
+    cab.update(extra or {})
+    try:
+        return pedir(metodo, BANCO["base"] + caminho, cab)
+    except (OSError, http.client.HTTPException, ValueError):
+        return None
+
+
+def json_de(r):
+    if r is None or r.status != 200:
+        return None
+    try:
+        return json.loads(r.texto())
+    except ValueError:
+        return None
+
+
+def validos(nomes):
+    vistos = []
+    for nome in nomes:
+        if not NOME.fullmatch(nome):     # match + $ aceitaria "nome\n" (revisão S2, R4@codex)
+            ESTADO["recusados"] += 1
+            continue
+        if nome not in vistos:
+            vistos.append(nome)
+    return vistos
+
+
+def sonda_bucket(b):
+    """'publico', 'privado' ou None (não conferido). O código "not_found" vem nos dois casos; só a mensagem distingue."""
+    for _ in range(REPETE_BUCKET):
+        r = pedir_banco("GET", "/storage/v1/object/public/%s/sdd-seguranca-app-sonda" % b)
+        if r is None:
+            return None
+        texto = r.texto()
+        if r.status == 200:
+            return "publico"
+        if r.status not in (400, 404):          # 3xx ou 5xx, mesmo com a mensagem do storage (r4, R4@codex)
+            return None
+        if "Bucket not found" in texto:
+            return "privado"
+        if "Object not found" not in texto:
+            return None
+    return "publico"
+
+
+def marca_banco(sid, nomes, coisa):
+    arquivo = escrever_valor("texto", "%d %s" % (len(nomes), coisa))
+    tela = "%d %s: %s" % (len(nomes), coisa, ", ".join(nomes))   # nomes já validados; inteira no terminal (r2, R4@claude)
+    for forma in (JWT, SB):     # um nome com forma de chave sai mascarado também no terminal (r3, R1@codex)
+        tela = forma.sub(lambda m: mascarar(m.group(0)), tela)
+    # com --nomes, a lista inteira e escapada: os nomes são identificadores e o teto do banco limita a conta (r3, R2@claude)
+    lido = em_codigo(limpar_md(tela)) if op["--nomes"] else arquivo
+    marca(sid, lido)
+    TELA[(sid, lido)] = tela
+
+
+def conferir_banco():
+    js = "\n".join(TEXTOS)
+    # 1. configuração de login
+    conf = json_de(pedir_banco("GET", "/auth/v1/settings"))
+    if not isinstance(conf, dict):
+        BANCO_NC.append(("A08-cadastro", "a configuração de login não respondeu"))
+    elif conf.get("disable_signup") is not False:
+        pass                                     # cadastro fechado (ou não informado como aberto)
+    elif isinstance(conf.get("external"), dict) and conf["external"].get("email") is False:
+        pass                                     # sem login por e-mail, não há cadastro por e-mail (r2, R6@claude)
+    elif conf.get("mailer_autoconfirm") is True:
+        marca("A08-cadastro", escrever_valor("texto", "cadastro aberto, sem convite e sem confirmação de e-mail"))
+    elif conf.get("mailer_autoconfirm") is False:
+        marca("A08-aberto", escrever_valor("texto", "cadastro aberto, com confirmação de e-mail"))
+    else:                                        # sem o campo, nada se afirma sobre a confirmação (r2, R4@codex)
+        marca("A08-aberto", escrever_valor("texto", "cadastro aberto; a configuração não diz se o e-mail é confirmado"))
+        BANCO_NC.append(("A08-cadastro", "a configuração de login não diz se o e-mail é confirmado"))
+    # 2. a lista que o banco publica na raiz
+    raiz = json_de(pedir_banco("GET", "/rest/v1/"))
+    caminhos = raiz.get("paths") if isinstance(raiz, dict) else None
+    tabelas, funcoes = [], []
+    if isinstance(caminhos, dict):
+        for k in caminhos:
+            if k.startswith("/rpc/"):
+                funcoes.append(k[len("/rpc/"):])
+            elif k.startswith("/") and len(k) > 1:
+                tabelas.append(k[1:])
+        BANCO_INFO.append("lista da raiz: aberta")
+    else:
+        BANCO_NC.append(("A03-funcao", "a lista da raiz está fechada: cobertura parcial (tabelas e buckets pelo JS)"))
+        BANCO_INFO.append("lista da raiz: fechada (cobertura parcial)")
+    funcoes = validos(funcoes)
+    if funcoes:
+        marca_banco("A03-funcao", funcoes, "função(ões) que a chave pública executa")
+    # nomes do JS
+    buckets = re.findall(r"\.storage\s*\.from\(\s*[\"'`]([^\"'`]{1,100})[\"'`]", js) + \
+        re.findall(r"/storage/v1/object/public/([^/\"'`?#\s]{1,100})/", js)
+    buckets = validos(buckets)
+    # tabela é o .from( que não vem de .storage: pelo contexto da chamada, não pelo nome (revisão D1, R4)
+    do_js = [m.group(1) for m in re.finditer(r"\.from\(\s*[\"'`]([^\"'`]{1,100})[\"'`]\s*\)", js)
+             if not re.search(r"storage\s*$", js[max(0, m.start() - 20):m.start()])]
+    tabelas = validos(tabelas + do_js)
+    # 3. buckets: um arquivo que não existe distingue público ("Object not found") de privado ("Bucket not found")
+    # o storage às vezes responde "Object not found" a um bucket privado (medido no Supabase local: 9 de 60);
+    # "Bucket not found" é prova de privado, e público só com REPETE_BUCKET respostas seguidas de "Object not found"
+    publicos, conferidos = [], 0
+    for b in buckets:
+        veredito = sonda_bucket(b)
+        if veredito is None:
+            continue                # 3xx, 5xx, corpo estranho ou sem orçamento: não conferido (revisão S2, R2@codex)
+        conferidos += 1
+        if veredito == "publico":
+            publicos.append(b)
+    if publicos:
+        marca_banco("A04-bucket", publicos, "bucket(s) público(s)")
+    # 4. tabelas: HEAD com contagem; o corpo nunca vem
+    abertas, vazias, lidas = [], 0, 0
+    for t in tabelas:
+        r = pedir_banco("HEAD", "/rest/v1/%s?select=*" % t, {"Prefer": "count=exact"})
+        m = re.search(r"/(\d+)\s*$", r.um("content-range") or "") if r is not None else None
+        if r is not None and r.status in (200, 206) and m:
+            lidas += 1
+            if int(m.group(1)) > 0:
+                abertas.append(t)
+            else:
+                vazias += 1
+        elif r is not None and r.status in (401, 403, 404):
+            lidas += 1              # recusada: protegida (revisão S2, R2@codex: sem contagem não é "vazia")
+            vazias += 1
+    if abertas:
+        marca_banco("A01-tabela", abertas, "tabela(s) legível(is) com a chave pública")
+    if len(tabelas) - lidas:     # tabela e bucket, cada um na sua sonda (r2, R5@claude)
+        BANCO_NC.append(("A01-tabela", "%d tabela(s) sem resposta reconhecível ou sem orçamento" % (len(tabelas) - lidas)))
+    if len(buckets) - conferidos:
+        BANCO_NC.append(("A04-bucket", "%d bucket(s) sem resposta reconhecível ou sem orçamento" % (len(buckets) - conferidos)))
+    BANCO_INFO.append("tabelas conferidas: %d (vazias ou protegidas: %d) · buckets conferidos: %d" % (lidas, vazias, conferidos))
+    if ESTADO["recusados"]:
+        BANCO_INFO.append("nomes recusados (fora de letra, número e _): %d" % ESTADO["recusados"])
+
+
+class Links(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self._href = [], None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._href = dict(attrs).get("href")
+            if self._href and CADASTRO.search(self._href):
+                self.links.append(self._href)
+
+    def handle_data(self, data):
+        if self._href and CADASTRO.search(data) and self._href not in self.links:
+            self.links.append(self._href)
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self._href = None
+
+
+def cadastro_web(pagina):
+    """Sem Supabase: um GET no link de cadastro que a página aponta (dentro da lista); só informativo."""
+    leitor = Links()
+    try:
+        leitor.feed(pagina.texto())
+    except Exception:
+        return
+    if ESTADO["n"] >= TETO:      # sem orçamento, não pede: a S1 sem Supabase fica como era (r2, R3@claude)
+        return
+    for href in leitor.links[:1]:
+        u = juntar(pagina.url, href)
+        if alvo(u) is None or not dominio_permitido(alvo(u)):
+            continue
+        antes = (len(ESTADO["fora"]), ESTADO["sem_orcamento"])
+        r, _ = seguir(u)
+        # só informativo: um redirecionamento para fora ou o teto aqui não deixam a S1 parcial (r3, R1@claude)
+        del ESTADO["fora"][antes[0]:]
+        ESTADO["sem_orcamento"] = antes[1]
+        if r is not None and r.status == 200 and re.search(r"<input[^>]+type\s*=\s*[\"']?password", r.texto(), re.I):
+            marca("A08-aberto", "a página aponta um formulário de cadastro com senha: %s" % escrever_valor("url", u))
+
+
+def banco(pagina):
+    if BANCO.get("erro"):
+        for sid in SONDA_BANCO:
+            BANCO_NC.append((sid, "erro interno na descoberta do banco (%s)" % BANCO["erro"]))
+    if not BANCO["achado"]:
+        BANCO_INFO.append("Supabase não achado na página (endereço e chave pública)")
+        cadastro_web(pagina)
+        return
+    if BANCO["fora"] and not BANCO["base"]:
+        host = escrever_valor("texto", BANCO["fora"])
+        BANCO_INFO.append("banco %s fora dos domínios permitidos: nada foi pedido a ele" % host)
+        for sid in SONDA_BANCO:
+            BANCO_NC.append((sid, "o banco está fora da lista; acrescente %s a security.app_dominios" % host))
+        return
+    BANCO_INFO.insert(0, "banco: %s · chave pública %s" % (escrever_valor("texto", BANCO["host"]),
+                                                          escrever_valor("chave", BANCO["chave"])))
+    if BANCO["outros"]:          # vale o primeiro dentro da lista; os outros ficam como não conferidos (Decision 1)
+        BANCO_NC.append(("A01-tabela", "outro(s) banco(s) na página, não conferido(s): %s"
+                         % escrever_valor("texto", ", ".join(BANCO["outros"]))))
+    try:
+        conferir_banco()
+    except Exception as e:       # o bloco do banco nunca derruba a conferência da S1
+        for sid in SONDA_BANCO:   # todas as sondas do banco, não só a de tabela (revisão S2, R5@claude)
+            BANCO_NC.append((sid, "erro interno no bloco do banco (%s)" % type(e).__name__))
+    BANCO_INFO.append("pedidos ao banco: %d de %d" % (ESTADO["banco"], TETO_BANCO))
+
+
 def conferir(url):
     pagina, erro = seguir(url)
     if pagina is None:
@@ -660,6 +972,8 @@ def conferir(url):
     julgar_cabecalhos(pagina)
     base = pagina.url
     procurar_chave(pagina.texto(), base)
+    TEXTOS.append(pagina.texto())
+    olhar_seguro(pagina.texto(), base)
     try:
         r = pedir("GET", juntar(base, ROTA_INEXISTENTE))
         # só resposta de erro: um app de página única devolve o index.html com 200 (revisão do código, R5@claude)
@@ -704,12 +1018,18 @@ def conferir(url):
         except (OSError, http.client.HTTPException, ValueError):
             NAO_CONFERIDO.append("A15-map")
     for u in dentro:
+        if BANCO["base"] and BANCO["chave"] and ESTADO["n"] >= TETO - TETO_BANCO:
+            ESTADO["reserva"] += 1            # com o banco achado (endereço e chave), sobra orçamento para ele (S2; R3@claude)
+            continue
         # redirecionamento seguido dentro da lista: a chave pode estar no destino (revisão do código, R1@codex)
         r, erro_js = seguir(u)
-        if r is None and erro_js != "sem orçamento":
-            NAO_CONFERIDO.append("A11-js")
+        if (r is None and erro_js != "sem orçamento") or (r is not None and r.status != 200):
+            NAO_CONFERIDO.append("A11-js")    # JS que não veio (erro ou 3xx sem fim) não foi lido (r4, R3@codex)
         if r is not None and r.status == 200:
             procurar_chave(r.texto(), r.url)
+            TEXTOS.append(r.texto())
+            olhar_seguro(r.texto(), r.url)
+    banco(pagina)
     return None
 
 
@@ -753,7 +1073,8 @@ limpeza = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "limpeza"]
 info = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "informativo"]
 NOTA = nota(ACHADOS)
 PRESENCA = presenca(CAB_PAGINA)
-parcial = " (parcial)" if NAO_CONFERIDO or ESTADO["sem_orcamento"] or ESTADO["fora"] else ""   # JS não lido (rodada 3, R4)
+parcial = " (parcial)" if NAO_CONFERIDO or ESTADO["sem_orcamento"] or ESTADO["reserva"] or ESTADO["banco_teto"] \
+    or ESTADO["fora"] or BANCO_NC else ""   # JS não lido (rodada 3, R4)
 resultado = "CHAVE EXPOSTA" if CHAVE else ("ACHADOS" if achados else "SEM ACHADO")
 ordem = sorted(achados, key=lambda a: (GRAV[FICHAS[SONDAS[a[0]]["ficha"]]["c"]["gravidade"]], SONDAS[a[0]]["ficha"], a[0]))
 
@@ -763,6 +1084,7 @@ L = cabecalho(resultado, [
     "", "A nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.",
     "Escada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + "
     "baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.", ""])
+L += ["## Banco", ""] + ["- %s" % x for x in BANCO_INFO] + [""]
 L.append("## Achados (%d)" % len(ordem))
 L.append("")
 if not ordem:
@@ -783,8 +1105,13 @@ L += ["", "## Informativos (%d)" % len(info), ""]
 L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in info] or ["Nenhum."]
 L += ["", "## Não conferido", ""]
 nc = ["- %s: a sonda não teve resposta" % s for s in NAO_CONFERIDO]
+nc += ["- %s: %s" % (sid, motivo) for sid, motivo in BANCO_NC]
 if ESTADO["sem_orcamento"]:
     nc.append("- %d pedido(s) não feitos: teto de %d requisições atingido" % (ESTADO["sem_orcamento"], TETO))
+if ESTADO["reserva"]:
+    nc.append("- %d JS não lido(s): os últimos %d pedidos ficam para o banco" % (ESTADO["reserva"], TETO_BANCO))
+if ESTADO["banco_teto"]:
+    nc.append("- %d pedido(s) ao banco não feitos: teto de %d do banco atingido" % (ESTADO["banco_teto"], TETO_BANCO))
 nc += ["- fora dos domínios permitidos, não lido: %s" % escrever_valor("url", u) for u in ESTADO["fora"]]
 L += nc or ["Nada."]
 L += ["", "## O que continua à mão", "",
@@ -793,7 +1120,8 @@ L += ["", "## O que continua à mão", "",
 destino = grava(L)
 
 for sid, lido in ordem:
-    print("⚠️ %s %s %s — %s" % (SONDAS[sid]["ficha"], sid, FICHAS[SONDAS[sid]["ficha"]]["c"]["gravidade"], lido))
+    print("⚠️ %s %s %s — %s" % (SONDAS[sid]["ficha"], sid, FICHAS[SONDAS[sid]["ficha"]]["c"]["gravidade"],
+                               TELA.get((sid, lido), lido)))
 print("nota: %s%s · por presença: %s · requisições: %d de %d" % (NOTA, parcial, PRESENCA, ESTADO["n"], TETO))
 if destino:
     print("relatório: %s" % os.path.relpath(destino, RAIZ))

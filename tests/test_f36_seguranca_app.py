@@ -6,6 +6,7 @@ montados aqui, na hora (LM-054): nenhum arquivo do repositório traz uma chave c
 """
 from __future__ import annotations
 
+import base64
 import http.server
 import json
 import re
@@ -25,6 +26,17 @@ CHAVE = "sk" + "_live_" + "Zx9Qw7" * 4          # casa a expressão do S11; mont
 MARCADOR = "MARCADOR" + "f36" + "x7q"
 
 
+def jwt(papel: str) -> str:
+    """Uma chave com a forma de JWT do Supabase, montada aqui (LM-054); a assinatura não vale nada."""
+    b64 = lambda o: base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip("=")
+    return "%s.%s.%s" % (b64({"alg": "HS256", "typ": "JWT"}), b64({"iss": "teste-sdd", "role": papel}),
+                         "assinatura" + "DeTeste" + papel.replace("_", ""))
+
+
+ANON = jwt("anon")
+SERVICO = jwt("service" + "_role")
+
+
 def caso(nome: str) -> dict:
     return json.loads((CASOS / ("%s.json" % nome)).read_text(encoding="utf-8"))
 
@@ -32,8 +44,9 @@ def caso(nome: str) -> dict:
 class Servidor:
     """Serve um caso gravado; anota (método, caminho, Cookie) de cada requisição."""
 
-    def __init__(self, dados: dict, fora: str = ""):
-        self.dados, self.log, self.fora = dados, [], fora
+    def __init__(self, dados: dict, fora: str = "", banco: str = ""):
+        self.dados, self.log, self.fora, self.banco, self.cab = dados, [], fora, banco, []
+        self.vezes = {}           # rota com "sequencia": uma resposta por pedido, na ordem (o storage instável)
         dono = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -47,6 +60,7 @@ class Servidor:
 
             def _servir(self):
                 dono.log.append((self.command, self.path, self.headers.get("Cookie")))
+                dono.cab.append({k.lower(): v for k, v in self.headers.items()})
                 if self.command == "OPTIONS" and dono.dados.get("options"):
                     o = dono.dados["options"]
                     self.send_response(204)
@@ -58,6 +72,10 @@ class Servidor:
                     self.end_headers()
                     return
                 r = dono.rota(self.path)
+                if "sequencia" in r:
+                    i = dono.vezes.get(self.path, 0)
+                    dono.vezes[self.path] = i + 1
+                    r = r["sequencia"][min(i, len(r["sequencia"]) - 1)]
                 corpo = dono.troca(r["corpo"]).encode("utf-8")
                 self.send_response(r["status"])
                 o = dono.dados.get("options") or {}
@@ -84,7 +102,8 @@ class Servidor:
         return self.dados["rotas"].get(urllib.parse.unquote(caminho.split("?", 1)[0])) or self.dados["padrao"]
 
     def troca(self, texto: str) -> str:
-        return texto.replace("{{CHAVE}}", CHAVE).replace("{{MARCADOR}}", MARCADOR).replace("{{FORA}}", self.fora)
+        return (texto.replace("{{CHAVE}}", CHAVE).replace("{{MARCADOR}}", MARCADOR).replace("{{FORA}}", self.fora)
+                .replace("{{BANCO}}", self.banco).replace("{{ANON}}", ANON).replace("{{SERVICO}}", SERVICO))
 
     def fecha(self):
         self.srv.shutdown()
@@ -110,8 +129,8 @@ class Base(Sandbox):
             s.fecha()
         super().tearDown()
 
-    def servidor(self, dados: dict, fora: str = "") -> Servidor:
-        s = Servidor(dados, fora)
+    def servidor(self, dados: dict, fora: str = "", banco: str = "") -> Servidor:
+        s = Servidor(dados, fora, banco)
         self.servidores.append(s)
         return s
 
@@ -612,6 +631,452 @@ class Ficha(Base):
         self.assertNotIn("Uma parada só depois do OK", release)   # raio de impacto da release
         self.assertNotIn("A skill não acessa a URL por conta própria", skill)
         self.assertIn("(segurança) gatilhos:", skill)
+
+
+class BancoS2(Base):
+    """S2: o banco visto de fora (AT-013 a AT-024), contra um Supabase imitado em outra porta."""
+
+    def com_banco(self, dados: dict | None = None, na_lista: bool = True, *extra: str):
+        d = dados or caso("supabase")
+        b = self.servidor(d["banco"])
+        a = self.servidor(d["app"], banco=b.base)
+        p = self.projeto(a.base + "/", "127.0.0.1:%d" % b.porta if na_lista else "")
+        rc, out, rel = self.confere(p, *extra)
+        return rc, out, rel, a, b, p
+
+    def test_at013_tabela_funcao_bucket_e_cadastro(self):
+        rc, out, rel, a, b, _ = self.com_banco()
+        self.assertEqual(rc, 1, out)
+        for titulo in ("### S01 · A01-tabela", "### S03 · A03-funcao", "### S04 · A04-bucket", "### S08 · A08-cadastro"):
+            self.assertEqual(rel.count(titulo), 1, titulo)
+        self.assertIn("1 tabela(s) legível(is) com a chave pública", rel)
+        self.assertIn("1 bucket(s) público(s)", rel)
+        self.assertIn("tabelas conferidas: 3 (vazias ou protegidas: 2) · buckets conferidos: 2", rel)   # a recusada (401) é protegida
+        d = caso("supabase")
+        d["banco"]["rotas"]["/auth/v1/settings"]["corpo"] = json.dumps({"disable_signup": True, "mailer_autoconfirm": True})
+        d["banco"]["rotas"]["/rest/v1/"]["corpo"] = json.dumps({"paths": {"/": {}, "/clientes": {}}})
+        d["app"]["rotas"]["/app.js"]["corpo"] = 'createClient("{{BANCO}}", "{{ANON}}"); db.storage.from("notas")'
+        rc, out, rel, _, _, _ = self.com_banco(d)
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("### S0", rel)
+
+    def test_at013_barra_no_fim_e_tabela_com_nome_de_bucket(self):
+        # revisão D2: R2@claude (barra dupla) e R4@claude (tabela e bucket com o mesmo nome)
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] = ('const db = createClient("{{BANCO}}/", "{{ANON}}");\n'
+                                                 'db.from("avatares"); db.storage.from("avatares");\n')
+        d["banco"]["rotas"]["/rest/v1/avatares"] = {"status": 200, "cabecalhos": [["Content-Range", "0-0/2"]], "corpo": ""}
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertTrue(all("//" not in c for _, c, _ in b.log), b.log)
+        self.assertIn(("HEAD", "/rest/v1/avatares?select=*"), [(m, c) for m, c, _ in b.log])
+        self.assertIn("### S01 · A01-tabela", rel)
+        self.assertIn("### S04 · A04-bucket", rel)
+
+    def test_at015_banco_fora_da_lista_nao_recebe_nada(self):
+        rc, out, rel, a, b, _ = self.com_banco(na_lista=False)
+        self.assertEqual(b.log, [])
+        self.assertIn("fora dos domínios permitidos: nada foi pedido a ele", rel)
+        for sid in ("A01-tabela", "A03-funcao", "A04-bucket", "A08-cadastro"):
+            self.assertIn("- %s: o banco está fora da lista; acrescente" % sid, rel)
+        self.assertIn("a security.app_dominios", rel)
+        self.assertRegex(rel, r"(?m)^nota: A\+ \(parcial\)")      # a S1 seguiu
+
+    def test_at016_so_get_e_head_nunca_rpc_teto_e_chave_so_no_banco(self):
+        rc, out, rel, a, b, _ = self.com_banco()
+        self.assertTrue(b.log)
+        self.assertTrue(all(m in ("GET", "HEAD") for m, _, _ in b.log), b.log)
+        self.assertTrue(all("/rpc/" not in c for _, c, _ in b.log), b.log)
+        self.assertTrue(all(h.get("apikey") == ANON for h in b.cab), "a chave pública vai em todo pedido ao banco")
+        self.assertTrue(all("apikey" not in h and "authorization" not in h for h in a.cab), "a chave foi ao app")
+        d = caso("supabase")
+        d["banco"]["rotas"]["/rest/v1/"]["corpo"] = json.dumps({"paths": {"/t%02d" % k: {} for k in range(15)}})
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertLessEqual(len(b.log), 10, b.log)
+        self.assertLessEqual(len(a.log) + len(b.log), 30)
+        self.assertIn("pedidos ao banco: 10 de 10", rel)
+        self.assertIn("sem resposta reconhecível ou sem orçamento", rel)
+        self.assertIn("teto de 10 do banco atingido", rel)          # revisão S2, R6@claude
+        self.assertNotIn("teto de 30 requisições atingido", rel)
+
+    def test_at016_redirecionamento_do_banco_nao_leva_a_chave(self):
+        # revisão D1, R2@claude (LM-057): um 302 do banco para o app, que está na lista
+        d = caso("supabase")
+        d["banco"]["rotas"]["/auth/v1/settings"] = {"status": 302, "cabecalhos": [["Location", "{{FORA}}/roubo"]], "corpo": ""}
+        b = self.servidor(d["banco"])
+        a = self.servidor(d["app"], banco=b.base)
+        b.fora = a.base
+        p = self.projeto(a.base + "/", "127.0.0.1:%d" % b.porta)
+        rc, out, rel = self.confere(p)
+        self.assertNotIn("/roubo", [c for _, c, _ in a.log])
+        self.assertTrue(all("apikey" not in h and "authorization" not in h for h in a.cab))
+        self.assertIn("- A08-cadastro: a configuração de login não respondeu", rel)
+
+    def test_at017_lista_fechada_e_contagem_zero(self):
+        d = caso("supabase")
+        d["banco"]["rotas"]["/rest/v1/"] = {"status": 401, "cabecalhos": [], "corpo": "{}"}
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertIn("- A03-funcao: a lista da raiz está fechada: cobertura parcial", rel)
+        self.assertIn("lista da raiz: fechada (cobertura parcial)", rel)
+        self.assertIn("### S01 · A01-tabela", rel)          # pelo nome no JS
+        self.assertNotIn("### S03", rel)
+        self.assertRegex(rel, r"(?m)^nota: .* \(parcial\)")
+        d = caso("supabase")
+        d["banco"]["rotas"]["/rest/v1/pedidos"]["cabecalhos"] = [["Content-Range", "*/0"]]
+        rc, out, rel, _, _, _ = self.com_banco(d)
+        self.assertNotIn("A01-tabela —", rel)
+        self.assertIn("(vazias ou protegidas: 3)", rel)
+
+    def test_at018_cadastro_aberto_com_confirmacao_e_formulario_sem_supabase(self):
+        d = caso("supabase")
+        d["banco"]["rotas"]["/auth/v1/settings"]["corpo"] = json.dumps({"disable_signup": False, "mailer_autoconfirm": False})
+        rc, out, rel, _, _, _ = self.com_banco(d)
+        self.assertNotIn("### S08", rel)
+        self.assertIn("- A08-aberto (S08):", rel)
+        c = caso("correto")
+        c["rotas"]["/"]["corpo"] = c["rotas"]["/"]["corpo"].replace("<body>ok", '<body><a href="/entrar/novo">Criar conta</a>')
+        c["rotas"]["/entrar/novo"] = {"status": 200, "cabecalhos": [], "corpo": '<form><input name="e"><input type="password"></form>'}
+        rc, out, rel, _, _ = self.rodada("correto", c)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("- A08-aberto (S08): a página aponta um formulário de cadastro com senha", rel)
+        self.assertRegex(rel, r"(?m)^nota: A\+ ")
+
+    def test_at019_nomes_so_no_terminal_salvo_com_nomes(self):
+        d = caso("supabase")
+        d["banco"]["rotas"]["/rest/v1/"]["corpo"] = json.dumps({"paths": {"/{{MARCADOR}}": {}, "/rpc/{{MARCADOR}}_fn": {}}})
+        d["banco"]["rotas"]["/rest/v1/{{MARCADOR}}"] = {"status": 200, "cabecalhos": [["Content-Range", "0-9/10"]], "corpo": ""}
+        for k, v in list(d["banco"]["rotas"].items()):
+            d["banco"]["rotas"][k.replace("{{MARCADOR}}", MARCADOR)] = v
+        rc, out, rel, _, _, _ = self.com_banco(d)
+        self.assertIn("### S01 · A01-tabela", rel)
+        self.assertNotIn(MARCADOR, rel)
+        self.assertIn(MARCADOR, out)
+        self.assertIn("2 tabela(s) legível(is)", rel)
+        rc, out, rel, _, _, _ = self.com_banco(d, True, "--nomes")
+        self.assertIn(MARCADOR, rel)
+        for onde in (out, rel):
+            self.assertNotIn(ANON, onde)
+            self.assertIn("…" + ANON[-4:], rel)
+
+    def test_at020_chave_de_servico_sai_2_e_nunca_e_usada(self):
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] += 'const admin = "{{SERVICO}}";\n'
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertEqual(rc, 2, out)
+        self.assertIn("RESULTADO: CHAVE EXPOSTA", out)
+        self.assertIn("chave de serviço do banco", rel)
+        self.assertTrue(all(SERVICO not in " ".join(h.values()) for h in a.cab + b.cab), "a chave de serviço foi usada")
+        d["app"]["rotas"]["/app.js"]["corpo"] = 'const x = "{{SERVICO}}";'    # só a de serviço: nada vai ao banco
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertEqual(rc, 2, out)
+        self.assertEqual(b.log, [])
+
+    def test_at021_gatilho_banco_ou_upload_faz_da_frente(self):
+        rc, out, rel, a, b, p = self.com_banco()
+        for gat in ("banco", "upload"):
+            linha = self.ficha(p, "### Segurança\n\n- [x] (segurança) gatilhos: dado-de-terceiros, %s\n" % gat)
+            self.assertTrue(linha.startswith("- 🔒 App publicado"), linha)
+            self.assertIn("S01", linha)
+        linha = self.ficha(p, "### Segurança\n\n- [x] (segurança) gatilhos: dado-de-terceiros\n")
+        self.assertTrue(linha.startswith("- ℹ️ Site:"), linha)
+        ref = (RAIZ / ".agents/skills/sdd-release/references/seguranca.md").read_text(encoding="utf-8")
+        self.assertIn("`rota-publica`, `login`, `banco` ou `upload`", ref)
+
+    def test_at022_sem_supabase_a_s1_nao_muda_e_os_textos(self):
+        rc, out, rel, s, _ = self.rodada("correto")
+        self.assertEqual(rc, 0, out)
+        self.assertRegex(rel, r"(?m)^nota: A\+ · por presença")
+        self.assertIn("- Supabase não achado na página (endereço e chave pública)", rel)
+        self.assertTrue(all("apikey" not in h for h in s.cab))
+        define = (RAIZ / ".agents/skills/sdd-define/SKILL.md").read_text(encoding="utf-8")
+        web = (RAIZ / ".agents/skills/sdd-define/web/MODO_WEB.md").read_text(encoding="utf-8")
+        passo12 = define.split("### 12. Segurança", 1)[1].split("### 13.", 1)[0]
+        self.assertIn("(segurança) gatilhos:", passo12)
+        self.assertIn("(segurança) gatilhos:", web)
+        sondas = CATALOGO.read_text(encoding="utf-8").split("\n## Sondas\n", 1)[1]
+        for sid in ("A01-tabela", "A03-funcao", "A04-bucket", "A08-cadastro", "A08-aberto"):
+            self.assertIn("| %s |" % sid, sondas)
+
+    def test_at023_nome_que_nao_e_identificador_nao_vira_pedido(self):
+        d = caso("supabase")
+        d["banco"]["rotas"]["/rest/v1/"]["corpo"] = json.dumps({"paths": {"/x?select=*": {}, "/rpc/../apagar": {}}})
+        d["app"]["rotas"]["/app.js"]["corpo"] += 'db.from("../rpc/f"); db.storage.from("a/b");\n'
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        for _, caminho, _ in b.log:
+            self.assertNotIn("..", caminho)
+            self.assertNotIn("select=*&", caminho)
+            self.assertNotIn("/x", caminho)
+            self.assertNotIn("/a/b", caminho)
+        self.assertIn("nomes recusados (fora de letra, número e _): 4", rel)
+
+    def test_at024_chaves_mascaradas_no_terminal_no_relatorio_e_na_ficha(self):
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] += 'const admin = "{{SERVICO}}";\n'
+        for dados in (None, d):
+            with self.subTest(servico=dados is not None):
+                rc, out, rel, a, b, p = self.com_banco(dados)
+                linha = self.ficha(p, "### Segurança\n\n- [x] (segurança) gatilhos: banco\n")
+                for onde in (out, rel, linha):
+                    self.assertNotIn(ANON, onde)
+                    self.assertNotIn(SERVICO, onde)
+                self.assertIn("…" + ANON[-4:], rel)
+
+    # ── revisão externa da S2 (EXTERNAL_REVIEW_20261201-092726) ──────────────
+    def test_at024_chave_de_servico_num_endereco_fora_da_lista_sai_mascarada(self):
+        # R1@codex e N1: o endereço fora da lista é escrito no relatório; a chave no caminho dele sai mascarada
+        d = caso("supabase")
+        d["app"]["rotas"]["/"]["corpo"] = d["app"]["rotas"]["/"]["corpo"].replace(
+            "</head>", '<script src="http://127.0.0.1:9/{{SERVICO}}.js"></script></head>')
+        rc, out, rel, a, b, p = self.com_banco(d)
+        self.assertEqual(rc, 2, out)
+        for onde in (out, rel):
+            self.assertNotIn(SERVICO, onde)
+
+    def test_at015_o_primeiro_de_fora_nao_impede_o_de_dentro(self):
+        # R3@codex e R1@claude: vale o primeiro endereço dentro da lista (Decision 1)
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] = ('const velho = createClient("http://127.0.0.1:9", "{{ANON}}");\n'
+                                                 + d["app"]["rotas"]["/app.js"]["corpo"])
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertTrue(b.log, "o banco da lista não foi conferido")
+        self.assertIn("### S01 · A01-tabela", rel)
+        self.assertIn("outro(s) banco(s) na página, não conferido(s)", rel)
+
+    def test_at023_nome_com_quebra_de_linha_no_fim_e_recusado(self):
+        # R4@codex: match + $ aceitava "nome\n"
+        d = caso("supabase")
+        d["banco"]["rotas"]["/rest/v1/"]["corpo"] = json.dumps({"paths": {"/": {}, "/clientes\n": {}}})
+        d["app"]["rotas"]["/app.js"]["corpo"] = 'createClient("{{BANCO}}", "{{ANON}}");'
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertFalse([c for _, c, _ in b.log if "clientes" in c], b.log)
+        self.assertIn("nomes recusados (fora de letra, número e _): 1", rel)
+
+    def test_at017_resposta_estranha_de_tabela_ou_bucket_nao_conta_como_conferida(self):
+        # R2@codex e R4@claude: 500 numa tabela e 302 num bucket viram não conferido, e a nota fica parcial
+        d = caso("supabase")
+        d["banco"]["rotas"]["/rest/v1/pedidos"] = {"status": 500, "cabecalhos": [], "corpo": ""}
+        d["banco"]["rotas"]["/storage/v1/object/public/avatares/sdd-seguranca-app-sonda"] = {
+            "status": 302, "cabecalhos": [["Location", "http://127.0.0.1:9/"]], "corpo": ""}
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertIn("tabelas conferidas: 2 (vazias ou protegidas: 2) · buckets conferidos: 1", rel)
+        self.assertIn("- A01-tabela: 1 tabela(s) sem resposta reconhecível", rel)
+        self.assertIn("- A04-bucket: 1 bucket(s) sem resposta reconhecível", rel)   # r2, R5@claude: cada um na sua sonda
+        self.assertRegex(rel, r"(?m)^nota: \S+ \(parcial\)")
+
+    def test_at022_endereco_sem_chave_nao_reserva_orcamento(self):
+        # R3@claude: sem chave pública não há banco; a leitura de JS segue a da S1
+        d = caso("supabase")
+        tags = "".join('<script src="/j%02d.js"></script>' % k for k in range(16))
+        d["app"]["rotas"]["/"]["corpo"] = d["app"]["rotas"]["/"]["corpo"].replace("</head>", tags + "</head>")
+        for k in range(16):
+            d["app"]["rotas"]["/j%02d.js" % k] = {"status": 200, "cabecalhos": [["Content-Type", "application/javascript"]],
+                                                  "corpo": "var x%d = 1;" % k}
+        d["app"]["rotas"]["/app.js"]["corpo"] = 'createClient("{{BANCO}}", montar());'
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertEqual(b.log, [])
+        self.assertNotIn("ficam para o banco", rel)
+        self.assertNotIn("não feitos", rel)
+        self.assertTrue(all(("GET", "/j%02d.js" % k) in [(m, c) for m, c, _ in a.log] for k in range(16)), a.log)
+        self.assertIn("Supabase não achado", rel)
+
+
+class BancoS2R2(Base):
+    """Revisão externa da S2, rodada 2 (EXTERNAL_REVIEW_20261201-101644)."""
+
+    com_banco = BancoS2.com_banco
+
+    @staticmethod
+    def chave(carga: dict) -> str:
+        b64 = lambda o: base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip("=")
+        return "%s.%s.%s" % (b64({"alg": "HS256", "typ": "JWT"}), b64(carga), "assinatura" + "OutraDeTeste")
+
+    def test_at020_role_que_nao_e_texto_nao_derruba_o_incidente(self):
+        # R1@codex: role em lista levantava TypeError e trocava a saída 2 por 3
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] += 'const x = "%s"; const k = "{{CHAVE}}";\n' % self.chave({"role": ["anon"]})
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertEqual(rc, 2, out)
+
+    def test_at013_a_chave_vai_com_o_endereco_do_mesmo_texto(self):
+        # R2@codex: a primeira chave pública da página não pode ir para o banco de outro texto
+        outra = self.chave({"iss": "outro", "role": "anon"})
+        d = caso("supabase")
+        d["app"]["rotas"]["/"]["corpo"] = d["app"]["rotas"]["/"]["corpo"].replace(
+            "</head>", '<script>createClient("http://127.0.0.1:9", "%s")</script></head>' % outra)
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertTrue(b.log, "o banco da lista não foi conferido")
+        self.assertTrue(all(h.get("apikey") == ANON for h in b.cab), "foi a chave do outro banco")
+
+    def test_at015_segundo_banco_dentro_da_lista_vira_nao_conferido(self):
+        # R3@codex: os outros bancos, mesmo na lista, vão para não conferido
+        d = caso("supabase")
+        outra = porta_fechada()
+        d["app"]["rotas"]["/app.js"]["corpo"] += 'const b2 = createClient("http://127.0.0.1:%d", "{{ANON}}");\n' % outra
+        b = self.servidor(d["banco"])
+        a = self.servidor(d["app"], banco=b.base)
+        p = self.projeto(a.base + "/", "127.0.0.1:%d,127.0.0.1:%d" % (b.porta, outra))
+        rc, out, rel = self.confere(p)
+        self.assertIn("outro(s) banco(s) na página, não conferido(s): ` 127.0.0.1:%d `" % outra, rel)
+        self.assertRegex(rel, r"(?m)^nota: \S+ \(parcial\)")
+
+    def test_at018_sem_mailer_autoconfirm_nada_se_afirma_da_confirmacao(self):
+        # R4@codex: sem o campo, não é "com confirmação de e-mail"
+        d = caso("supabase")
+        d["banco"]["rotas"]["/auth/v1/settings"]["corpo"] = json.dumps({"disable_signup": False})
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertNotIn("com confirmação de e-mail", rel)
+        self.assertIn("não diz se o e-mail é confirmado", rel)
+        self.assertNotIn("### S08 · A08-cadastro", rel)
+
+    def test_at018_sem_login_por_email_nao_ha_cadastro_por_email(self):
+        # R6@claude: external.email desligado
+        d = caso("supabase")
+        d["banco"]["rotas"]["/auth/v1/settings"]["corpo"] = json.dumps(
+            {"disable_signup": False, "mailer_autoconfirm": True, "external": {"email": False}})
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertNotIn("A08-cadastro", rel)
+        self.assertNotIn("cadastro aberto", rel)
+
+    def test_at020_chave_de_servico_achada_pelo_s11_nao_vira_dois_achados(self):
+        # R2@claude: o S11 casa só o começo do JWT; a leitura do banco não repete o achado
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] += 'const SERVICE_ROLE_KEY = "{{SERVICO}}";\n'
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertEqual(rc, 2, out)
+        self.assertNotIn("chave de serviço do banco", rel)
+        self.assertNotIn(SERVICO, out + rel)
+
+    def test_at019_o_terminal_mostra_todos_os_nomes(self):
+        # R4@claude: a lista do terminal era cortada em 200 caracteres
+        d = caso("supabase")
+        nomes = ["tabela_%02d_" % k + "x" * 50 for k in range(4)]   # 4 cabem no teto do banco; juntos passam de 200 caracteres
+        d["banco"]["rotas"]["/rest/v1/"]["corpo"] = json.dumps({"paths": {"/" + n: {} for n in nomes}})
+        for n in nomes:
+            d["banco"]["rotas"]["/rest/v1/" + n] = {"status": 200, "cabecalhos": [["Content-Range", "0-0/1"]], "corpo": ""}
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        for n in nomes:
+            self.assertIn(n, out)
+            self.assertNotIn(n, rel)
+
+
+class BancoS2R3(Base):
+    """Revisão externa da S2, rodada 3 (EXTERNAL_REVIEW_20261201-103054)."""
+
+    com_banco = BancoS2.com_banco
+    chave = staticmethod(BancoS2R2.chave)
+
+    def test_at024_nome_com_forma_de_chave_sai_mascarado_no_terminal(self):
+        # R1@codex: o terminal imprimia o nome sem a máscara
+        segredo = "sb_" + "secret_" + "Qw7" * 8
+        d = caso("supabase")
+        d["banco"]["rotas"]["/rest/v1/"]["corpo"] = json.dumps({"paths": {"/" + segredo: {}}})
+        d["banco"]["rotas"]["/rest/v1/" + segredo] = {"status": 200, "cabecalhos": [["Content-Range", "0-0/1"]], "corpo": ""}
+        d["app"]["rotas"]["/app.js"]["corpo"] = 'createClient("{{BANCO}}", "{{ANON}}");'
+        for extra in ((), ("--nomes",)):
+            with self.subTest(extra=extra):
+                rc, out, rel, a, b, _ = self.com_banco(d, True, *extra)
+                self.assertIn("### S01 · A01-tabela", rel)
+                self.assertNotIn(segredo, out + rel)
+
+    def test_at013_a_chave_mais_perto_depois_do_endereco_no_mesmo_texto(self):
+        # R2@codex: dois clientes no mesmo texto; vale a chave que acompanha o endereço da lista
+        outra = self.chave({"iss": "outro", "role": "anon"})
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] = (
+            'const velho = createClient("http://127.0.0.1:9", "%s");\n' % outra + d["app"]["rotas"]["/app.js"]["corpo"])
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertTrue(b.log)
+        self.assertTrue(all(h.get("apikey") == ANON for h in b.cab), "foi a chave do outro cliente")
+
+    def test_at022_cadastro_que_redireciona_para_fora_nao_deixa_a_s1_parcial(self):
+        # R1@claude: o GET informativo do cadastro não muda a cobertura da S1
+        c = caso("correto")
+        c["rotas"]["/"]["corpo"] = c["rotas"]["/"]["corpo"].replace("<body>ok", '<body><a href="/entrar/novo">Criar conta</a>')
+        c["rotas"]["/entrar/novo"] = {"status": 302, "cabecalhos": [["Location", "http://127.0.0.1:%d/x" % porta_fechada()]],
+                                      "corpo": ""}
+        rc, out, rel, _, _ = self.rodada("correto", c)
+        self.assertEqual(rc, 0, out)
+        self.assertRegex(rel, r"(?m)^nota: A\+ ·")
+
+    def test_at019_com_nomes_o_relatorio_traz_a_lista_inteira(self):
+        # R2@claude: com --nomes a lista era cortada em 200 caracteres sem aviso
+        d = caso("supabase")
+        nomes = ["tabela_%02d_" % k + "x" * 50 for k in range(4)]   # 4 cabem no teto do banco; juntos passam de 200 caracteres
+        d["banco"]["rotas"]["/rest/v1/"]["corpo"] = json.dumps({"paths": {"/" + n: {} for n in nomes}})
+        for n in nomes:
+            d["banco"]["rotas"]["/rest/v1/" + n] = {"status": 200, "cabecalhos": [["Content-Range", "0-0/1"]], "corpo": ""}
+        rc, out, rel, a, b, _ = self.com_banco(d, True, "--nomes")
+        for n in nomes:
+            self.assertIn(n, rel)
+
+
+class BancoS2R4(Base):
+    """Revisão externa da S2, rodada extra (EXTERNAL_REVIEW_20261201-110510; decisão D4 de 01/12)."""
+
+    com_banco = BancoS2.com_banco
+    chave = staticmethod(BancoS2R2.chave)
+
+    def test_at020_erro_na_descoberta_nao_troca_o_incidente_por_inconclusivo(self):
+        # R1@codex: endereço malformado derrubava a rodada com a chave secreta já achada
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] = 'const k = "{{CHAVE}}"; createClient("http://[x", "{{ANON}}");'
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertEqual(rc, 2, out)
+
+    def test_at013_a_chave_do_proprio_cliente_e_nao_a_do_seguinte(self):
+        # R2@codex: chave em variável; a 1ª chave depois do endereço era a do cliente seguinte
+        outra = self.chave({"iss": "outro", "role": "anon"})
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] = (
+            'const k = "{{ANON}}";\nconst db = createClient("{{BANCO}}", k);\n'
+            'const velho = createClient("http://127.0.0.1:9", "%s");\ndb.from("pedidos");\n' % outra)
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertTrue(b.log)
+        self.assertTrue(all(h.get("apikey") == ANON for h in b.cab), "foi a chave do cliente seguinte")
+
+    def test_at022_js_que_responde_erro_deixa_a_nota_parcial(self):
+        # R3@codex: JS com 404 ou 500 não foi lido; a nota não pode sair completa
+        c = caso("correto")
+        c["rotas"]["/"]["corpo"] = c["rotas"]["/"]["corpo"].replace("</head>", '<script src="/sumiu.js"></script></head>')
+        rc, out, rel, _, _ = self.rodada("correto", c)
+        self.assertRegex(rel, r"(?m)^nota: \S+ \(parcial\)")
+        self.assertIn("A11-js", rel.split("## Não conferido")[1])
+
+    def test_at017_erro_5xx_com_mensagem_do_storage_nao_e_bucket_publico(self):
+        # R4@codex: 500 com "Object not found" no corpo virava bucket público
+        d = caso("supabase")
+        d["banco"]["rotas"]["/storage/v1/object/public/avatares/sdd-seguranca-app-sonda"]["status"] = 500
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertNotIn("### S04 · A04-bucket", rel)
+        self.assertIn("- A04-bucket: 1 bucket(s) sem resposta reconhecível", rel)
+
+    def test_at020_chave_de_servico_depois_de_outra_chave_nao_some(self):
+        # R1@claude: o S11 registra só a 1ª chave do texto; a de serviço depois dela sumia dos dois leitores
+        d = caso("supabase")
+        d["app"]["rotas"]["/app.js"]["corpo"] += 'const k = "{{CHAVE}}";\nconst SERVICE_ROLE_KEY = "{{SERVICO}}";\n'
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertEqual(rc, 2, out)
+        self.assertIn("chave de serviço do banco", rel)
+        self.assertNotIn(SERVICO, out + rel)
+
+
+
+class Storage(Base):
+    """O storage do Supabase às vezes responde "Object not found" a um bucket privado (medido no Supabase local:
+    9 de 60 pedidos). Público só com 3 respostas seguidas; "Bucket not found" é prova de privado."""
+
+    com_banco = BancoS2.com_banco
+
+    def test_at013_privado_que_responde_como_publico_uma_vez_nao_e_achado(self):
+        d = caso("supabase")
+        rota = "/storage/v1/object/public/notas/sdd-seguranca-app-sonda"
+        privado = d["banco"]["rotas"][rota]
+        publico = d["banco"]["rotas"]["/storage/v1/object/public/avatares/sdd-seguranca-app-sonda"]
+        d["banco"]["rotas"][rota] = {"sequencia": [publico, privado], "status": 400, "cabecalhos": [], "corpo": ""}
+        rc, out, rel, a, b, _ = self.com_banco(d)
+        self.assertIn("1 bucket(s) público(s)", rel)                 # só o avatares
+        self.assertNotIn("notas", out)
+        self.assertEqual(sum(1 for _, c, _ in b.log if "/avatares/" in c), 3)   # público confirmado 3 vezes
+        self.assertEqual(sum(1 for _, c, _ in b.log if "/notas/" in c), 2)
 
 
 if __name__ == "__main__":

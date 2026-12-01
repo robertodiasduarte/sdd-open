@@ -1,0 +1,129 @@
+$ supabase start -x studio,imgproxy,mailpit,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta (projeto temporário, API na porta 55321)
+⚠️ S01 A01-tabela alta — 1 tabela(s) legível(is) com a chave pública: sdd_lida
+⚠️ S03 A03-funcao alta — 1 função(ões) que a chave pública executa: liberada
+⚠️ S08 A08-cadastro alta — ` cadastro aberto, sem convite e sem confirmação de e-mail `
+⚠️ S04 A04-bucket media — 1 bucket(s) público(s): publico
+⚠️ S13 A13-csp media — ` Content-Security-Policy: (ausente) `
+⚠️ S13 A13-hsts media — ` Strict-Transport-Security: (ausente) `
+⚠️ S13 A13-moldura media — ` X-Frame-Options: (ausente) `
+⚠️ S13 A13-nosniff media — ` X-Content-Type-Options: (ausente) `
+⚠️ S13 A13-permissions media — ` Permissions-Policy: (ausente) `
+⚠️ S13 A13-referrer media — ` Referrer-Policy: (ausente) `
+⚠️ S15 A15-versao baixa — ` server: SimpleHTTP/0.6 Python/3.9.6 `
+nota: F · por presença: F · requisições: 17 de 30
+relatório: sdd/reports/evidence/F99_SUPABASE/APP_PUBLICADO.md
+RESULTADO: ACHADOS
+→ cada achado tem o como consertar e o como provar no relatório; a ficha recebe a linha de --ficha.
+
+[exit=1]
+
+# Conferência do app publicado — F99_SUPABASE
+
+resultado: ACHADOS
+data: 2026-12-01T14:43:40Z · commit: - · seguranca-app 1.2.0
+url: ` http://127.0.0.1:58865/ ` · requisições: 17 de 30
+nota: F · por presença (o que um verificador público de cabeçalhos daria): F
+
+A nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.
+Escada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.
+
+## Banco
+
+- banco: ` 127.0.0.1:55321 ` · chave pública ` …n_I0 `
+- lista da raiz: aberta
+- tabelas conferidas: 3 (vazias ou protegidas: 2) · buckets conferidos: 2
+- pedidos ao banco: 9 de 10
+
+## Achados (11)
+
+### S01 · A01-tabela — Tabela sem RLS (gravidade alta)
+- **O que é:** com a chave pública que a página entrega, uma tabela do banco responde contagem maior que 0 (HEAD com `Prefer: count=exact`; nenhuma linha é lida)
+- **O risco neste app:** lido: ` 1 tabela(s) legível(is) com a chave pública `
+- **Como consertar:** Para cada tabela, decida quem é o dono de cada linha (o usuário, a empresa dele, ou só a equipe interna) e escreva a política a partir dessa resposta, na mesma migração que cria a tabela.
+- **Como provar:** No painel do banco, cada tabela mostra se a segurança por linha está ligada; abra cada política e leia a condição: `true`, ou condição que não cita o usuário logado, é aberta. Depois, numa janela anônima, chame a API da tabela com a chave pública: tem de voltar vazio.
+
+### S03 · A03-funcao — Função de banco que qualquer um chama (gravidade alta)
+- **O que é:** a lista que o banco publica na raiz mostra uma função que a chave pública pode executar (a função nunca é chamada)
+- **O risco neste app:** lido: ` 1 função(ões) que a chave pública executa `
+- **Como consertar:** Liste as funções que o app expõe, decida quem pode chamar cada uma e revogue a execução de todos os outros papéis na mesma migração.
+- **Como provar:** Para cada função: quem pode chamá-la sem login? Ela confere quem está chamando antes de agir? Ela roda com mais poder que quem chamou? Uma resposta errada é falha.
+
+### S08 · A08-cadastro — Cadastro aberto e e-mail sem confirmação (gravidade alta)
+- **O que é:** a configuração de login aceita cadastro sem convite e sem confirmação de e-mail
+- **O risco neste app:** lido: ` cadastro aberto, sem convite e sem confirmação de e-mail `
+- **Como consertar:** Decida quem pode criar conta (convite, lista de e-mails, ou aberto com motivo escrito) e ligue a confirmação de e-mail no provedor de login.
+- **Como provar:** Numa janela anônima, tente criar conta e entrar: não pode conseguir. Peça a troca de senha 10 vezes seguidas: tem de limitar.
+
+### S04 · A04-bucket — Arquivo privado com link público (gravidade media)
+- **O que é:** um bucket responde como público a um arquivo que não existe; confirme que ele só guarda arquivo feito para ser público
+- **O risco neste app:** lido: ` 1 bucket(s) público(s) `
+- **Como consertar:** Pastas de arquivos privadas por padrão, política por pasta do dono e link assinado gerado no servidor, com minutos de validade.
+- **Como provar:** Copie o endereço de um documento, abra numa janela anônima: não pode abrir. Tente enviar um arquivo enorme ou de tipo estranho: tem de ser recusado.
+
+### S13 · A13-csp — Cabeçalhos de segurança ausentes (gravidade media)
+- **O que é:** `Content-Security-Policy` ausente, sem `script-src` nem `default-src`, ou com `unsafe-inline` sem nonce nem hash
+- **O risco neste app:** lido: ` Content-Security-Policy: (ausente) `
+- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.
+- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.
+
+### S13 · A13-hsts — Cabeçalhos de segurança ausentes (gravidade media)
+- **O que é:** `Strict-Transport-Security` ausente, ou `max-age` menor que 15552000 (180 dias); `max-age=0` desliga o HSTS
+- **O risco neste app:** lido: ` Strict-Transport-Security: (ausente) `
+- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.
+- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.
+
+### S13 · A13-moldura — Cabeçalhos de segurança ausentes (gravidade media)
+- **O que é:** nem `X-Frame-Options` (DENY ou SAMEORIGIN) nem `frame-ancestors` na CSP
+- **O risco neste app:** lido: ` X-Frame-Options: (ausente) `
+- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.
+- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.
+
+### S13 · A13-nosniff — Cabeçalhos de segurança ausentes (gravidade media)
+- **O que é:** `X-Content-Type-Options` diferente de `nosniff`
+- **O risco neste app:** lido: ` X-Content-Type-Options: (ausente) `
+- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.
+- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.
+
+### S13 · A13-permissions — Cabeçalhos de segurança ausentes (gravidade media)
+- **O que é:** `Permissions-Policy` ausente ou vazio
+- **O risco neste app:** lido: ` Permissions-Policy: (ausente) `
+- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.
+- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.
+
+### S13 · A13-referrer — Cabeçalhos de segurança ausentes (gravidade media)
+- **O que é:** `Referrer-Policy` ausente, ou `unsafe-url`, ou `no-referrer-when-downgrade`
+- **O risco neste app:** lido: ` Referrer-Policy: (ausente) `
+- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.
+- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.
+
+### S15 · A15-versao — Código-fonte e detalhes vazando em produção (gravidade baixa)
+- **O que é:** `Server` ou `X-Powered-By` traz número de versão
+- **O risco neste app:** lido: ` server: SimpleHTTP/0.6 Python/3.9.6 `
+- **Como consertar:** Separe a configuração de produção da de desenvolvimento e decida o texto de erro que o usuário vê.
+- **Como provar:** No navegador, ferramentas, aba de fontes: a pasta do código original não pode aparecer. Provoque um erro (endereço que não existe, campo inválido): a mensagem não pode citar tabela nem arquivo.
+
+## Verde enganoso
+
+- A01-tabela: o painel do banco mostra a tabela "com política", e a política é `true` para qualquer um; aqui é achado.
+- A13-csp: uma CSP só com `upgrade-insecure-requests` conta como verde e não limita nenhum script; aqui é achado.
+- A13-hsts: o cabeçalho presente conta como verde, mesmo com `max-age=0`; aqui é achado.
+- A13-referrer: o cabeçalho presente conta como verde, mesmo com `unsafe-url`; aqui é achado.
+
+## Avisos de limpeza (0)
+
+Nenhum.
+
+## Informativos (3)
+
+- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `
+- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `
+- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `
+
+## Não conferido
+
+Nada.
+
+## O que continua à mão
+
+1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.
+2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.

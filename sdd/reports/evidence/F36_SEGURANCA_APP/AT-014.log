@@ -1,0 +1,11 @@
+$ cd tests && SDD_SUPABASE_LOCAL=1 SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f36_supabase_local
+# com SDD_SUPABASE_LOCAL_LOG=../sdd/reports/evidence/F36_SEGURANCA_APP/SUPABASE_LOCAL-s2.log exportado antes (só diz onde gravar o log do Supabase; não muda os testes)
+# 3ª de 3 execuções seguidas (o storage responde 'Object not found' a um bucket privado em ~15% dos pedidos)
+test_at014_sem_o_binario_docker_pula_em_vez_de_quebrar (test_f36_supabase_local.Pulo) ... ok
+test_at014_quatro_problemas_plantados_e_quatro_casos_certos (test_f36_supabase_local.SupabaseLocal) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 31.126s
+
+OK
+[exit=0]

@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Define
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-define v2.10.0 · nov/2026`
+`sdd-define v2.11.0 · dez/2026`
 
 ## Quick start
 
@@ -36,6 +36,8 @@ Usar quando:
 - for necessário formalizar critérios de sucesso, acceptance tests, escopo e Verify Gate.
 
 O app trata dinheiro, tributo ou dado pessoal? Depois deste DEFINE e antes do Design, rode a skill complementar `sdd-governanca`: ela recomenda os requisitos de governança que faltam, e a decisão de cada um é sua.
+
+O app tem login, rota pública, dado de terceiros, envio de arquivo ou banco? Rode também a skill `sdd-seguranca` (modo Define) sobre este DEFINE e grave, na sessão `### Segurança` de `## Clarifications`, a linha `- [x] (segurança) gatilhos: <lista>` com os gatilhos achados: a publicação a lê para saber se os achados do app publicado são desta frente.
 
 Não usar quando:
 - o usuário ainda estiver explorando o problema, público ou direção da solução; nesse caso, executar primeiro o SDD Brainstorm by RDD;
