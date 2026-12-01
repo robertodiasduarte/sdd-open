@@ -1,0 +1,155 @@
+# lote-delta.txt (131 linhas, ordem da fila):
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-014 ajudou+1
+LM-021 ajudou+1
+LM-028 ajudou+1
+LM-031 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+ADD Reviews / harness :: sup: `version` `SKILL.md` `check-versions` `testes de versão` :: Subir a versão de uma skill no `SKILL.md` quebra os testes que fixam o número exato (`version: "2.17.0"`), e o `check-versions` verde não os vê: na F31, 3 módulos ficaram vermelhos e o avaliador reprovou o AT-008 e o Verify Gate. **Do instead:** antes do gate, `grep -rnF '<versão antiga>' tests` sem cortar a saída, troque cada número achado e rode os módulos que o grep achou. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-011 ajudou+1
+LM-014 ajudou+1
+LM-016 ajudou+1
+LM-017 ajudou+1
+LM-030 ajudou+1
+LM-034 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-048 ajudou+1
+LM-054 ajudou+1
+LM-031 ajudou+1
+ADD Reviews / harness :: sup: `validate_kb.py` `link` `regex` `markdown` :: Leitor de links Markdown por regex cresce um caso por vez: na F32, cada uma das 5 rodadas de revisão do código achou uma forma que o regex não previa (data e versão lidas como caminho, `%23` antes da âncora, parênteses e colchetes aninhados, e-mail e `www.` como alvo, cerca dentro de citação). **Do instead:** antes da 1ª rodada, liste as formas da sintaxe (inline, referência, rodapé, âncora, consulta, `%`, `<…>`, parênteses e colchetes aninhados, cerca de crase ou til também dentro de citação, e-mail, `www.`, data, versão), com um teste vermelho por forma, e só então escreva o regex; forma nova achada em revisão entra na lista e no teste antes do conserto. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-004 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-051 ajudou+1
+LM-017 ajudou+1
+LM-029 ajudou+1
+LM-030 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-042 ajudou+1
+LM-044 ajudou+1
+LM-048 ajudou+1
+LM-053 ajudou+1
+LM-058 ajudou+1
+LM-059 ajudou+1
+ADD Reviews / harness :: sup: `sdd-decisoes-lint` `pergunta(s) em` `?**` `Sua decisão` :: Uma pergunta `[Dn · …]` cujo negrito não termina em `?**` (ex.: `**Gravo? (1 commit)**`) não é contada nem conferida pelo `sdd-decisoes-lint --sites`: a contagem fixa do `test_decisoes_lint` (LM-044) fica verde com o número velho e a pergunta escapa do formato, calada. **Do instead:** termine o negrito da pergunta em `?**` e ponha o detalhe no efeito da opção recomendada; depois de acrescentar a pergunta, rode `bash sdd/bin/sdd-decisoes-lint.sh --sites` e confira que a contagem subiu antes de mexer na asserção. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `subprocess` `encoding=` `CRLF` `hash-object` `git show` :: Ler um arquivo versionado com `git show` e regravá-lo com `hash-object` por `subprocess` em modo texto (`encoding="utf-8"`) troca `\r\n` por `\n` na leitura e escreve `\r\n` no Windows: o arquivo CRLF volta reescrito inteiro (na F33 S2, a fila; a LM-014 vale para ler saída, não para regravar conteúdo). **Do instead:** I/O do conteúdo em bytes (`git show` e `hash-object` sem `encoding=` nem `text=`), decodificar UTF-8 estrito, preservar o fim de linha do arquivo e testar com um arquivo CRLF lido de volta byte a byte. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-010 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-029 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-053 ajudou+1
+LM-058 ajudou+1
+ADD Reviews / harness :: sup: `revisão` `contexto fresco` `DESIGN` `cenário` `repositório temporário` :: Revisão do DESIGN só pela leitura deixa passar o que a execução mostra: na F33 S3, o par pago deu 2 notas e a leitura em contexto fresco, que montou repositórios temporários e rodou o script atual contra os cenários do DESIGN, achou 13, 2 de prioridade alta (o comando apontava o documento da branch padrão; o `MANIFEST.txt` não listava os testes). **Do instead:** antes do build, peça também a revisão fresca do DESIGN com a instrução explícita de rodar cada cenário contra o código de hoje num repositório temporário e de comparar, cenário a cenário, "hoje × como o DESIGN manda". → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-051 ajudou+1
+LM-017 ajudou+1
+LM-024 ajudou+1
+LM-029 ajudou+1
+LM-033 ajudou+1
+LM-037 ajudou+1
+LM-042 ajudou+1
+LM-058 ajudou+1
+LM-048 ajudou+1
+ADD Reviews / harness :: sup: `adversarial-review.sh` `openrouter` `sem achados` `revisão rasa` :: O `adversarial-review.sh` só marca como rasa a revisão com 0 achados em menos de 30 s (`RASO_SEGUNDOS`); um revisor de modelo barato que aprova "sem achados" um diff grande com código novo, em mais tempo, sai `REVIEW COMPLETA`: na F33 o par aprovou o código com 0 achados e a revisão em contexto fresco provou 10 defeitos. **Do instead:** revisão com 0 achados num diff com código novo é rasa, seja qual for o tempo; registre `sem achados: rodada=N` no ledger e peça uma segunda leitura que execute casos (contexto fresco ou outro vendor) antes de seguir. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `--before` `rev-list` `corte` `fuso` `TZ` :: `git rev-list --before=<data>` lê a data no fuso da máquina: o mesmo corte por data acha um commit no Mac (-0300) e nenhum no CI (UTC) (F33, defeito C4). **Do instead:** compare a data do commit no fuso do próprio commit (`git log --format=%H%x09%cs`, não `format-local:`) e teste com `TZ=UTC`, `America/Sao_Paulo` e `Asia/Tokyo`. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-006 ajudou+1
+LM-007 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-017 ajudou+1
+LM-021 ajudou+1
+LM-026 ajudou+1
+LM-028 ajudou+1
+LM-029 ajudou+1
+LM-030 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-042 ajudou+1
+LM-044 ajudou+1
+LM-046 ajudou+1
+LM-048 ajudou+1
+LM-050 ajudou+1
+LM-053 ajudou+1
+LM-058 ajudou+1
+ADD Reviews / harness :: sup: `sabotagem.sh` `sabotagem` `lista do que pode` `defesa em camadas` :: Um conserto que acrescenta uma camada de defesa pode silenciar a sabotagem feita para a camada antiga: a camada nova pega o mesmo caso e o teste fica verde com o mutante (na F34, depois que a lista do que pode entrou por cima da lista de proibidas, a sabotagem do comentário sem espaço deixou de derrubar o teste, porque `DEL ETE` também não começa por leitura). **Do instead:** depois de cada conserto que acrescenta uma camada, rode de novo todas as sabotagens do AT e troque a que ficou muda por uma que tira a camada nova, registrando a troca no DESIGN. → ficha: — · promovido_para: —
+REFINE LM-006 :: Script que só roda dentro de um repositório git passa no teste local e falha no gate, que roda numa cópia sem `.git`; e uma asserção de "bloqueou" que confere só o exit fica verde pelo motivo errado: aceitando qualquer exit diferente de 0, quando a ferramenta nem rodou, ou conferindo o exit exato, quando outra falha dá o mesmo código (na F34, a cerca SQL sem fechamento saía 2 porque a consulta citada não era achada, não porque a escrita era vista). **Do instead:** rode o self-test novo numa cópia sem `.git` (extraída com `git archive`) antes do gate e, no que deve reprovar, confira o exit exato **e** a classe da falha na saída (`assertIn("escrita", out)`).
+LM-057 ajudou+1
+LM-054 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-058 ajudou+1
+LM-014 ajudou+1
+LM-042 ajudou+1
+LM-030 ajudou+1
+LM-017 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-012 ajudou+1
+LM-053 ajudou+1
+REFINE LM-053 :: Subir a versão de uma skill de `scripts/starter/modos.tsv` só no `SKILL.md` derruba o gerador do starter (sai 65) e os testes de `test_gerar_starter`, porque o arquivo de modo que a tabela cita tem de trazer a mesma linha `sdd-<skill> vX.Y.Z · …`: o `web/MODO_WEB.md` da `sdd-define`, `sdd-design` e `sdd-build`, e o `references/MODO_INICIANTE.md` da `sdd-release` (F36, 24 testes). **Do instead:** ao subir a versão, troque a linha no `SKILL.md` e no arquivo de modo que `modos.tsv` cita, no mesmo commit, e rode `python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py'` antes do gate.
+ADD Reviews / harness :: sup: `máscara` `query` `relatório público` `formato a formato` :: Mascarar segredo formato a formato (URL absoluta, depois relativa, depois sem barra, depois depois da vírgula) rende um achado grave novo a cada rodada de revisão: na F36 foram 4 rodadas no mesmo ponto. **Do instead:** mascare pela forma do dado que não pode sair (todo trecho que começa por `?`, toda ocorrência da expressão de chave), num ponto único de saída, com um teste que planta o marcador em cada tipo de valor. → ficha: — · promovido_para: —
+LM-057 ajudou+1
+LM-020 ajudou+1
+LM-054 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-053 ajudou+1
+LM-011 ajudou+1
+LM-058 ajudou+1
+LM-014 ajudou+1
+ADD Reviews / harness :: sup: `suíte` `segundo plano` `edição durante o teste` `falso vermelho` :: Editar script ou teste enquanto a suíte completa roda em segundo plano faz testes lerem a árvore pela metade e falharem sem defeito na árvore final (na F36 S2, 2 dos 8 vermelhos da suíte de 3.313 testes). **Do instead:** edite, ou troque o script pela versão antiga para provar um vermelho, só com a suíte parada, ou rode a suíte numa cópia da árvore; o gate roda numa árvore que ninguém mexe até ele terminar. → ficha: — · promovido_para: —
+REFINE LM-010 :: Engine da OpenRouter que passa do teto de tempo do registry é cobrada mesmo sem devolver resposta, e o ledger só mostra `custo $?` (na F15_SLOTS, o 2º revisor estourou 900 s e o saldo caiu de US$ 2,39 para 1,32); vale também para o auditor: na F36 S2, o mesmo auditor passou do teto nas rodadas 3 e 4 seguidas, e as 2 rodadas ficaram sem a voz dele. **Do instead:** no papel de 2º revisor ou de auditor, use um modelo cujo tempo já foi medido abaixo do teto; anote no ledger o saldo de `/credits` antes e depois da rodada e não repita na rodada seguinte o modelo que estourou (troque por um de reserva, ou revise só o que mudou desde a rodada anterior, `--base` no commit dela).
+
+$ bash sdd/bin/playbook-curator.sh --aplicar "${TMPDIR:-/tmp}/lote-delta.txt" sdd/playbook.md > "${TMPDIR:-/tmp}/novo.md"
+RESULTADO: DELTA APLICADO (131 linha(s))
+→ o stdout é o playbook novo: rode o playbook-lint.sh nele antes de copiar por cima.
+[exit=0]
+
+$ bash sdd/bin/playbook-lint.sh "${TMPDIR:-/tmp}/novo.md"
+🟢 ${TMPDIR:-/tmp}/novo.md: formato OK — 70 ativos, 0 tombstones, Sempre=4 bullets/322 palavras, 0 aviso(s)
+[exit=0]
+
+$ bash sdd/bin/playbook-lint.sh --anti-collapse sdd/playbook.md "${TMPDIR:-/tmp}/novo.md"
+anti-collapse OK: 60 IDs em HEAD, 0 sumiram, 3 (5%) alterados (limite 20%)
+[exit=0]
+
+$ cp sdd/invariants.md "${TMPDIR:-/tmp}/inv.md"  # nenhuma linha inv aprovada
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --validar-inv "${TMPDIR:-/tmp}/novo.md" "${TMPDIR:-/tmp}/inv.md"
+🟢 trava INV: par válido (2 invariante(s), 3 descartado(s), pendentes=0)
+RESULTADO: PAR VÁLIDO
+→ copie os 2 arquivos por cima dos originais.
+[exit=0]
+
