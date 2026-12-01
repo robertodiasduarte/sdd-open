@@ -538,7 +538,7 @@ class Resposta:
         return corpo_de(self.corpo)
 
 
-def pedir(metodo, url, extra=None):
+def pedir(metodo, url, extra=None, rotulo=None):
     if metodo not in METODOS:
         raise RuntimeError("método fora do conjunto")
     host = alvo(url)
@@ -564,8 +564,9 @@ def pedir(metodo, url, extra=None):
         corpo = r.read(MAX_CORPO + 1) if metodo != "HEAD" else b""
         if len(corpo) > MAX_CORPO:     # um byte a mais diz que havia mais: a leitura foi parcial (F36S3, AT-002)
             corpo = corpo[:MAX_CORPO]
-            if sem_query(url) not in ESTADO["cortados"]:
-                ESTADO["cortados"].append(sem_query(url))
+            nome = rotulo or sem_query(url)    # o caminho do banco traz o nome da tabela: sai só o rótulo (S3, R1@claude)
+            if nome not in ESTADO["cortados"]:
+                ESTADO["cortados"].append(nome)
         return Resposta(url, r.status, list(r.getheaders()), corpo)
     finally:
         con.close()
@@ -620,7 +621,8 @@ def diretivas(csp):
 
 
 # nome=valor com o valor token ou quoted-string inteiro, em toda diretiva, não só no max-age (revisão S3, R1@codex)
-DIRETIVA = re.compile(r"^([A-Za-z0-9!#$%&'*+.^_`|~-]+)\s*(?:=\s*([A-Za-z0-9!#$%&'*+.^_`|~-]+|\"(?:[^\"\\]|\\.)*\"))?\s*$")
+# uma diretiva lida a partir de uma posição, até o `;` seguinte ou o fim: o `;` dentro de aspas não corta (S3, R2)
+DIRETIVA = re.compile(r"\s*([A-Za-z0-9!#$%&'*+.^_`|~-]+)\s*(?:=\s*([A-Za-z0-9!#$%&'*+.^_`|~-]+|\"(?:[^\"\\]|\\.)*\"))?\s*(?:;|\Z)")
 REFERRER = ("no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin",
             "origin-when-cross-origin", "strict-origin-when-cross-origin", "unsafe-url")
 
@@ -628,13 +630,15 @@ REFERRER = ("no-referrer", "no-referrer-when-downgrade", "same-origin", "origin"
 def idade_hsts(valor):
     """O max-age de um HSTS bem formado (RFC 6797, 6.1), ou None: diretiva repetida, max-age ausente ou com algo além
     de dígitos (com ou sem aspas fechadas) faz o navegador ignorar o cabeçalho inteiro (F36S3, AT-004)."""
-    vistas, idade = set(), None
-    for parte in (valor or "").split(";"):
-        if not parte.strip():
+    vistas, idade, s, pos = set(), None, valor or "", 0
+    while pos < len(s):
+        if s[pos] in " \t;":                       # diretiva vazia entre dois `;`
+            pos += 1
             continue
-        m = DIRETIVA.match(parte.strip())
+        m = DIRETIVA.match(s, pos)
         if not m or m.group(1).lower() in vistas:
             return None
+        pos = m.end()
         vistas.add(m.group(1).lower())
         if m.group(1).lower() == "max-age":       # a diretiva, não x-max-age (rodada 3, R2)
             n = re.fullmatch(r'(\d+)|"(\d+)"', m.group(2) or "")
@@ -818,7 +822,7 @@ def pedir_banco(metodo, caminho, extra=None):
     cab = {"apikey": BANCO["chave"], "Authorization": "Bearer " + BANCO["chave"], "Accept": "application/json"}
     cab.update(extra or {})
     try:
-        return pedir(metodo, BANCO["base"] + caminho, cab)
+        return pedir(metodo, BANCO["base"] + caminho, cab, rotulo="uma resposta do banco")
     except (OSError, http.client.HTTPException, ValueError):
         return None
 
@@ -1076,11 +1080,10 @@ def conferir(url):
     for u in dentro[:MAX_MAPAS]:          # o .map dos primeiros JS, não só do 1º (rodada 2, R4)
         try:
             r, erro_s = seguir(sem_query(u) + ".map")
-            if r is None and erro_s != "sem orçamento":    # F36S3, AT-006
-                NAO_CONFERIDO.append("A15-map")
+            if r is None and erro_s != "sem orçamento":    # F36S3, AT-006; o endereço diz qual .map (S3, R1@codex)
+                NAO_CONFERIDO.append("A15-map %s" % escrever_valor("url", sem_query(u) + ".map"))
             if r is not None and r.status == 200 and re.search(r'"mappings"\s*:', r.texto()):
                 marca("A15-map", "%s responde 200" % escrever_valor("url", sem_query(u) + ".map"))
-                NAO_CONFERIDO[:] = [x for x in NAO_CONFERIDO if x != "A15-map"]   # achado responde à sonda (S3, R1@claude)
                 break
         except (OSError, http.client.HTTPException, ValueError):
             NAO_CONFERIDO.append("A15-map")

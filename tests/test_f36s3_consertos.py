@@ -103,7 +103,8 @@ class Cabecalhos(Base):
             d = com_cabecalho(s1.caso("correto"), "Strict-Transport-Security", valor)
             rc, out, rel, _, _ = self.rodada("correto", d)
             self.assertIn("### S13 · A13-hsts", rel, valor)
-        for valor in ('max-age="31536000"; includeSubDomains', "includeSubDomains; MAX-AGE = 31536000 ; preload"):
+        for valor in ('max-age="31536000"; includeSubDomains', "includeSubDomains; MAX-AGE = 31536000 ; preload",
+                      'max-age=31536000; ext="a;b"'):            # `;` dentro de aspas não corta (revisão S3, R2)
             d = com_cabecalho(s1.caso("correto"), "Strict-Transport-Security", valor)
             rc, out, rel, _, _ = self.rodada("correto", d)
             self.assertNotIn("A13-hsts", rel, valor)
@@ -128,10 +129,10 @@ class SondasSemResposta(Base):
         laco = lambda c: {"status": 302, "cabecalhos": [["Location", c]], "corpo": ""}
         d["rotas"]["/.env"] = laco("/.env")              # redirecionamentos demais: seguir() devolve (None, motivo)
         d["rotas"]["/app.js.map"] = laco("/app.js.map")
-        rc, out, rel, _, _ = self.rodada("correto", d)
+        rc, out, rel, s, _ = self.rodada("correto", d)
         self.assertIn("- A23-env: a sonda não teve resposta", rel)
-        self.assertIn("- A15-map: a sonda não teve resposta", rel)
-        self.assertEqual(rel.count("- A15-map: a sonda não teve resposta"), 1)
+        self.assertIn("- A15-map ` %s/app.js.map `: a sonda não teve resposta" % s.base, rel)
+        self.assertEqual(rel.count("a sonda não teve resposta"), 2)
         self.assertRegex(rel, r"(?m)^nota: A\+ \(parcial\) · ")
         self.assertNotIn("A23-git:", rel)               # a que respondeu (404) não entra
 
@@ -185,13 +186,28 @@ class Ficha(Base):
 class RevisaoDoCodigo(Base):
     """Revisão externa do código, rodada 1 (EXTERNAL_REVIEW_20261201-190437)."""
 
-    def test_r1_claude_map_achado_depois_de_outro_sem_resposta_nao_fica_nao_conferido(self):
+    def test_r1_claude_map_achado_depois_de_outro_sem_resposta_diz_qual_map_ficou_sem_resposta(self):
         d = s1.caso("correto")
         d["rotas"]["/"]["corpo"] = '<html><script src="/a.js"></script><script src="/b.js"></script></html>'
         d["rotas"]["/a.js"] = d["rotas"]["/app.js"]
         d["rotas"]["/b.js"] = d["rotas"]["/app.js"]
         d["rotas"]["/a.js.map"] = {"status": 302, "cabecalhos": [["Location", "/a.js.map"]], "corpo": ""}
         d["rotas"]["/b.js.map"] = {"status": 200, "cabecalhos": [], "corpo": "{\"version\":3,\"mappings\":\"AAAA\"}"}
-        rc, out, rel, _, _ = self.rodada("correto", d)
+        rc, out, rel, s, _ = self.rodada("correto", d)
         self.assertIn("### S15 · A15-map", rel)
+        # rodada 2 (R1@codex, N1): o .map sem resposta continua listado, com o endereço, e a nota continua parcial
+        self.assertIn("- A15-map ` %s/a.js.map `: a sonda não teve resposta" % s.base, rel)
         self.assertNotIn("- A15-map: a sonda não teve resposta", rel)
+        self.assertRegex(rel, r"(?m)^nota: \S+ \(parcial\) · ")
+
+    def test_r2_claude_corte_de_resposta_do_banco_nao_grava_o_nome(self):
+        d = s1.caso("supabase")
+        rota = "/storage/v1/object/public/avatares/sdd-seguranca-app-sonda"
+        d["banco"]["rotas"][rota] = {"status": 404, "cabecalhos": [["Content-Type", "application/json"]],
+                                     "corpo": '{"error":"Bucket not found"}' + " " * (600 * 1024)}
+        b = self.servidor(d["banco"])
+        a = self.servidor(d["app"], banco=b.base)
+        p = self.projeto(a.base + "/", "127.0.0.1:%d" % b.porta)
+        rc, out, rel = self.confere(p)
+        self.assertIn("- maior que 512 KiB, lido só o começo: ` uma resposta do banco `", rel)
+        self.assertNotIn("avatares", rel)
