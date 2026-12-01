@@ -31,7 +31,7 @@ corte: v2.31.1
 - por que: em espera desde 17/11 ("talvez nem precise"); reavaliar antes de abrir
 
 ## F36 Conferência automática do app publicado
-- features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO
+- features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO, F36S6_SEGURANCA_APP_CONTINUO
 - branch: f36-seguranca-app
 - proxima: S2 (o banco visto de fora) em build; depois S3: 8 defeitos do seguranca-app.sh achados na revisão de 01/12 (python3 sem -I; corpo truncado em 512 KiB sem marcar parcial; CSP sem script-src-elem; HSTS max-age e Referrer-Policy malformados aceitos; erro das sondas de arquivo interno descartado; --ficha sai 64 sem app_url e diz 'outro commit' no ERRO DE USO); S4: auditor de segurança de skills de terceiros (porte do auditar-harness)
 - por que: escopo de 30/11: modo app publicado todo à mão e linha fixa como bug; a S1 independe da F35
