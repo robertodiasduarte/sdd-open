@@ -31,7 +31,7 @@ corte: v2.31.1
 - por que: em espera desde 17/11 ("talvez nem precise"); reavaliar antes de abrir
 
 ## F36 Conferência automática do app publicado
-- features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS
+- features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS
 - branch: f36-seguranca-app
 - proxima: Define a partir do BRAINSTORM_F36_SEGURANCA_APP (S1 + núcleo da S3; S2 na versão seguinte)
 - por que: escopo de 30/11: modo app publicado todo à mão e linha fixa como bug; a S1 independe da F35
