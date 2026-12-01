@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.SondasSemResposta.test_at006_sonda_de_arquivo_interno_sem_resposta_e_nao_conferida
+test_at006_sonda_de_arquivo_interno_sem_resposta_e_nao_conferida (test_f36s3_consertos.SondasSemResposta) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.612s
+
+OK
+[exit=0]

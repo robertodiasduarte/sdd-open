@@ -1,0 +1,15 @@
+$ SDD_SEGURANCA_APP=<cópia de 27dc1f4:sdd/bin/seguranca-app.sh> python3 -B -m unittest test_f36s3_consertos.Ficha.test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos
+F
+======================================================================
+FAIL: test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos (test_f36s3_consertos.Ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s3-consertos/tests/test_f36s3_consertos.py", line 172, in test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos
+    self.assertTrue(linha.startswith("- 🔒 App publicado: nota C · 2 achado(s): S13"), linha)
+AssertionError: False is not true : - ℹ️ Site: nota C, 2 aviso(s), não vêm desta frente (APP_PUBLICADO.md)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.610s
+
+FAILED (failures=1)
+[exit=1]

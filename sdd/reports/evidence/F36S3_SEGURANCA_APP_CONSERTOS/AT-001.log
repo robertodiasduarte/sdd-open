@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Isolamento.test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda (test_f36s3_consertos.Isolamento) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.641s
+
+OK
+[exit=0]

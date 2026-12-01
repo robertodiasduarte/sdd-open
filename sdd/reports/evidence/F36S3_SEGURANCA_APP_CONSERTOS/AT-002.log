@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Corte.test_at002_corpo_maior_que_512_kib_e_leitura_parcial
+test_at002_corpo_maior_que_512_kib_e_leitura_parcial (test_f36s3_consertos.Corte) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.785s
+
+OK
+[exit=0]

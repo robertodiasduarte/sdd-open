@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Cabecalhos.test_at003_script_src_elem_e_attr_frouxos_sao_achado
+test_at003_script_src_elem_e_attr_frouxos_sao_achado (test_f36s3_consertos.Cabecalhos) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.635s
+
+OK
+[exit=0]

@@ -1,0 +1,180 @@
+"""F36S3 — consertos do sdd/bin/seguranca-app.sh (DEFINE_F36S3_SEGURANCA_APP_CONSERTOS).
+
+Um teste por AT (test_at00N_*), com o servidor local da S1/S2 (tests/test_f36_seguranca_app.py). A variável
+SDD_SEGURANCA_APP troca o script testado: é como o Build roda a mesma bateria contra o script de antes (baseline
+vermelho) e contra as sabotagens, sem tocar no arquivo do repositório (LM-009).
+"""
+from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+
+import test_f36_seguranca_app as s1   # só o módulo: importar as classes faria o unittest rodar os testes da S1 duas vezes
+from apoio import BASH, RAIZ
+
+SCRIPT = Path(os.environ.get("SDD_SEGURANCA_APP") or (RAIZ / "sdd/bin/seguranca-app.sh"))
+F = s1.F
+
+
+def com_cabecalho(dados: dict, nome: str, *valores: str) -> dict:
+    """Troca o cabeçalho `nome` da página por um ou mais valores (vários = várias linhas do mesmo cabeçalho)."""
+    cab = [c for c in dados["rotas"]["/"]["cabecalhos"] if c[0].lower() != nome.lower()]
+    dados["rotas"]["/"]["cabecalhos"] = cab + [[nome, v] for v in valores]
+    return dados
+
+
+class Base(s1.Base):
+    def confere(self, p, *extra: str, env: dict | None = None) -> tuple[int, str, str]:
+        rc, out, err = self.roda([BASH, SCRIPT, "--catalogo", s1.CATALOGO, "--feature", F, *extra], p, env=env)
+        rel = p / "sdd/reports/evidence" / F / "APP_PUBLICADO.md"
+        return rc, out + err, rel.read_text(encoding="utf-8") if rel.exists() else ""
+
+    def rodada(self, nome: str, dados: dict | None = None, caminho: str = "/", env: dict | None = None):
+        s = self.servidor(dados or s1.caso(nome))
+        p = self.projeto(s.base + caminho)
+        rc, out, rel = self.confere(p, env=env)
+        return rc, out, rel, s, p
+
+    def ficha(self, p, define_texto: str) -> str:
+        d = self.escreve(p, "sdd/features/DEFINE_%s.md" % F, define_texto)
+        rc, out, err = self.roda([BASH, SCRIPT, "--catalogo", s1.CATALOGO, "--feature", F, "--ficha", "--define", d], p)
+        self.assertEqual(rc, 0, out + err)
+        return out.strip()
+
+    def ficha_sem_catalogo(self, p, *extra: str) -> tuple[int, str]:
+        rc, out, err = self.roda([BASH, SCRIPT, "--feature", F, "--ficha", *extra], p)
+        return rc, out + err
+
+
+class Isolamento(Base):
+    def test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda(self):
+        s = self.servidor(s1.caso("correto"))
+        p = self.projeto(s.base + "/")
+        plantado = "open(__file__ + '.rodou', 'w').write('x')\nraise SystemExit(99)\n"
+        self.escreve(p, "json.py", plantado)
+        outra = self.tmp / "outra"
+        self.escreve(outra, "base64.py", plantado)
+        env = dict(self.env, PYTHONPATH=str(outra))
+        rc, out, rel = self.confere(p, env=env)
+        self.assertFalse((p / "json.py.rodou").exists(), "o json.py da pasta atual rodou")
+        self.assertFalse((outra / "base64.py.rodou").exists(), "o base64.py do PYTHONPATH rodou")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("RESULTADO: SEM ACHADO", out)
+
+
+class Corte(Base):
+    def test_at002_corpo_maior_que_512_kib_e_leitura_parcial(self):
+        d = s1.caso("correto")
+        d["rotas"]["/"]["corpo"] = d["rotas"]["/"]["corpo"].replace(
+            "<script src=\"/app.js\">", "<script src=\"/grande.js?v=7\">")
+        d["rotas"]["/grande.js"] = {"status": 200, "cabecalhos": [["Content-Type", "application/javascript"]],
+                                    "corpo": "var a = 1;\n" + "/" * (600 * 1024)}
+        rc, out, rel, s, _ = self.rodada("correto", d)
+        self.assertRegex(rel, r"(?m)^nota: A\+ \(parcial\) · ")
+        self.assertIn("- maior que 512 KiB, lido só o começo: ` %s/grande.js `" % s.base, rel)
+        self.assertNotIn("v=7", rel)
+        # abaixo do limite, nada muda
+        rc, out, rel, _, _ = self.rodada("correto")
+        self.assertRegex(rel, r"(?m)^nota: A\+ · ")
+        self.assertNotIn("maior que 512 KiB", rel)
+
+
+class Cabecalhos(Base):
+    CSP_BASE = "default-src 'self'; script-src 'self'; frame-ancestors 'self'"
+
+    def test_at003_script_src_elem_e_attr_frouxos_sao_achado(self):
+        for extra in ("script-src-elem 'self' 'unsafe-inline'", "script-src-attr 'unsafe-inline'"):
+            d = com_cabecalho(s1.caso("correto"), "Content-Security-Policy", "%s; %s" % (self.CSP_BASE, extra))
+            rc, out, rel, _, _ = self.rodada("correto", d)
+            self.assertIn("### S13 · A13-csp", rel, extra)
+            self.assertEqual(rc, 1, extra)
+        for extra in ("script-src-elem 'self'", "script-src-elem 'self' 'unsafe-inline' 'nonce-abcdefgh12'",
+                      "script-src-attr 'none'"):
+            d = com_cabecalho(s1.caso("correto"), "Content-Security-Policy", "%s; %s" % (self.CSP_BASE, extra))
+            rc, out, rel, _, _ = self.rodada("correto", d)
+            self.assertNotIn("A13-csp", rel, extra)
+            self.assertEqual(rc, 0, extra)
+
+    def test_at004_hsts_malformado_e_achado(self):
+        for valor in ("max-age=31536000abc", "max-age=31536000; max-age=0", 'max-age="31536000',
+                      "max-age=31536000; includeSubDomains; includeSubDomains", "max-age=; includeSubDomains"):
+            d = com_cabecalho(s1.caso("correto"), "Strict-Transport-Security", valor)
+            rc, out, rel, _, _ = self.rodada("correto", d)
+            self.assertIn("### S13 · A13-hsts", rel, valor)
+        for valor in ('max-age="31536000"; includeSubDomains', "includeSubDomains; MAX-AGE = 31536000 ; preload"):
+            d = com_cabecalho(s1.caso("correto"), "Strict-Transport-Security", valor)
+            rc, out, rel, _, _ = self.rodada("correto", d)
+            self.assertNotIn("A13-hsts", rel, valor)
+            self.assertEqual(rc, 0, valor)
+
+    def test_at005_referrer_policy_pelo_ultimo_valor_conhecido(self):
+        for valores in (("strict-orign",), ("same-origin unsafe-url",), ("no-referrer", "unsafe-url"),
+                        ("strict-origin, futuro-valor, unsafe-url",)):
+            d = com_cabecalho(s1.caso("correto"), "Referrer-Policy", *valores)
+            rc, out, rel, _, _ = self.rodada("correto", d)
+            self.assertIn("### S13 · A13-referrer", rel, valores)
+        for valores in (("no-referrer, futuro-valor",), ("futuro-valor, strict-origin",), ("unsafe-url", "same-origin")):
+            d = com_cabecalho(s1.caso("correto"), "Referrer-Policy", *valores)
+            rc, out, rel, _, _ = self.rodada("correto", d)
+            self.assertNotIn("A13-referrer", rel, valores)
+            self.assertEqual(rc, 0, valores)
+
+
+class SondasSemResposta(Base):
+    def test_at006_sonda_de_arquivo_interno_sem_resposta_e_nao_conferida(self):
+        d = s1.caso("correto")
+        laco = lambda c: {"status": 302, "cabecalhos": [["Location", c]], "corpo": ""}
+        d["rotas"]["/.env"] = laco("/.env")              # redirecionamentos demais: seguir() devolve (None, motivo)
+        d["rotas"]["/app.js.map"] = laco("/app.js.map")
+        rc, out, rel, _, _ = self.rodada("correto", d)
+        self.assertIn("- A23-env: a sonda não teve resposta", rel)
+        self.assertIn("- A15-map: a sonda não teve resposta", rel)
+        self.assertEqual(rel.count("- A15-map: a sonda não teve resposta"), 1)
+        self.assertRegex(rel, r"(?m)^nota: A\+ \(parcial\) · ")
+        self.assertNotIn("A23-git:", rel)               # a que respondeu (404) não entra
+
+
+class Ficha(Base):
+    def test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0(self):
+        rc, out, rel, s, p = self.rodada("origem")      # relatório com achados, gravado com o catálogo
+        self.assertEqual(rc, 1, out)
+        d = self.escreve(p, "sdd/features/DEFINE_%s.md" % F,
+                         "# D\n\n| **Segurança** | 1 aplicados (S13) · 0 recusados · 0 adiados | 2026-12-01 |\n")
+        rc, out = self.ficha_sem_catalogo(p, "--define", d)     # o projeto não tem .agents/: sem catálogo
+        self.assertEqual(rc, 0, out)
+        self.assertRegex(out.strip(), r"^- ℹ️ Site: nota C, 2 aviso\(s\), não vêm desta frente \(APP_PUBLICADO.md\) "
+                                      r"\(o DEFINE não registra os gatilhos, e sem o catálogo .*\)$")
+        rc, out = self.ficha_sem_catalogo(p, "--define", p / "sdd/features/NAO_EXISTE.md")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("(DEFINE ilegível: os gatilhos da frente não foram lidos)", out)
+        rc, out = self.ficha_sem_catalogo(p)                       # chamada errada continua 64
+        self.assertEqual(rc, 64, out)
+        self.assertIn("--ficha precisa de --define", out)
+
+    def test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo(self):
+        s = self.servidor(s1.caso("correto"))
+        p = self.projeto(s.base + "/")
+        rc, out, rel = self.confere(p, "--url", "http://fora.invalid/", "--commit", "abc1234def")
+        self.assertEqual(rc, 64, out)
+        self.assertRegex(rel, r"(?m)^data: \S+ · commit: abc1234def · seguranca-app ")
+        d = self.escreve(p, "sdd/features/DEFINE_%s.md" % F, "# D\n")
+        args = [BASH, SCRIPT, "--catalogo", s1.CATALOGO, "--feature", F, "--ficha", "--define", d]
+        rc, out, err = self.roda(args + ["--commit", "abc1234"], p)
+        self.assertEqual(rc, 0, out + err)
+        self.assertRegex(out.strip(), r"^- ℹ️ Conferência do app publicado não rodou: a URL está fora dos domínios permitidos")
+        rc, out, err = self.roda(args + ["--commit", "9999999"], p)
+        self.assertIn("(o relatório é de outro commit)", out)
+
+    def test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos(self):
+        rc, out, rel, s, p = self.rodada("origem")
+        linha = self.ficha(p, "# D\n\n## Clarifications\n\n### Segurança\n\n- [x] (segurança) gatilhos: Rota pública, **Banco**\n")
+        self.assertTrue(linha.startswith("- 🔒 App publicado: nota C · 2 achado(s): S13"), linha)
+        self.assertNotIn("não registra", linha)
+        seg = (RAIZ / ".agents/skills/sdd-release/references/seguranca.md").read_text(encoding="utf-8")
+        self.assertIn("nenhum achado no que foi conferido", seg)
+        self.assertIn("nunca sai 64 por estado do projeto", seg)
+        web = (RAIZ / ".agents/skills/sdd-define/web/MODO_WEB.md").read_text(encoding="utf-8")
+        trecho = web[web.index("(segurança) gatilhos:"):][:900]
+        for nome in ("login", "rota-publica", "dado-de-terceiros", "upload", "ia", "banco"):
+            self.assertRegex(trecho, r"`%s`" % re.escape(nome))

@@ -100,7 +100,11 @@ only the counts unless `--nomes` is passed.
 shows our grade (A+ to F, by value) next to the grade a public header checker would give by presence, and a
 "misleading green" section: a public checker gave an A to `Strict-Transport-Security: max-age=0`, which turns HSTS
 off. `--ficha` prints the single line the release copies to the handoff, in `## Falta`, never as a bug and never in
-`## Alertas`: findings count as pending only when the Define recorded the `rota-publica`, `login`, `banco` or `upload` trigger.
+`## Alertas`: findings count as pending only when the Define recorded the `rota-publica`, `login`, `banco` or `upload` trigger
+(case, accents and spaces do not matter). `--ficha` never exits 64 because of the project's state: a missing catalog or
+an unreadable DEFINE becomes a note on the line. The grade says "(parcial)" whenever something was not read: a JS or a
+probe without an answer, a server outside the allowed list, or a page or script larger than 512 KiB (only its start
+is judged).
 
 | Exit | Meaning |
 |---|---|

@@ -44,7 +44,8 @@ if ! sdd_python_pronto; then
   exit 64
 fi
 
-exec python3 -B - "$@" <<'PY'
+# -I: nem a pasta atual nem PYTHON* entram no caminho de módulos; um json.py plantado no projeto não roda (F36S3)
+exec python3 -I -B - "$@" <<'PY'
 import sys as _sdd_sys  # F16W2: saída em UTF-8 e "\n" também no Windows (cp1252 e "\r\n" no pipe do Git Bash)
 for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
     try:
@@ -52,9 +53,9 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
     except (AttributeError, ValueError):
         pass
 import sys
-import base64, datetime, html.parser, http.client, json, os, re, ssl, subprocess, urllib.parse
+import base64, datetime, html.parser, http.client, json, os, re, ssl, subprocess, unicodedata, urllib.parse
 
-VERSAO = "1.2.0"
+VERSAO = "1.2.1"
 CAMPOS = ["stack", "fase", "gravidade", "bloqueia", "agents", "gatilho", "padrao", "arquivos",
           "frase", "evitar", "at", "confira", "ref"]
 CATALOGO_REL = ".agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md"
@@ -97,10 +98,17 @@ def registra_erro(msg):
         return            # não cria a pasta que a mensagem diz não existir (rodada 4, R4@claude)
     destino = o.get("--saida") or os.path.join(raiz, "sdd", "reports", "evidence", o["--feature"], "APP_PUBLICADO.md")
     motivo = re.sub(r"[\x00-\x1f\x7f]", " ", msg).replace("|", "\\|")[:300]
+    # a linha data/commit deixa o --ficha da mesma publicação dizer o motivo, não "outro commit" (F36S3, AT-008)
+    commit = re.sub(r"[^0-9A-Za-z]", "", o.get("--commit") or "")[:12]
+    if not commit and g.get("git"):
+        rc, out = g["git"](raiz, "rev-parse", "--short", "HEAD")
+        commit = out if rc == 0 and re.fullmatch(r"[0-9a-f]{4,40}", out or "") else ""
+    data = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         os.makedirs(os.path.dirname(os.path.abspath(destino)), exist_ok=True)
         with open(destino, "w", encoding="utf-8", newline="\n") as f:
-            f.write("# Conferência do app publicado\n\nresultado: ERRO DE USO\nmotivo: %s\n" % motivo)
+            f.write("# Conferência do app publicado\n\nresultado: ERRO DE USO\ndata: %s · commit: %s · seguranca-app %s\n"
+                    "motivo: %s\n" % (data, commit or "-", VERSAO, motivo))
     except OSError:
         pass
 
@@ -183,7 +191,13 @@ SEC = ler_mapa(RAIZ, "security")
 
 
 # ── catálogo: fichas (a mesma gramática da varredura) e ## Sondas ──────────
+class CatalogoIlegivel(Exception):
+    """Só no --ficha: o modo de leitura segue sem o catálogo e diz o que não leu (F36S3, AT-007)."""
+
+
 def ilegivel(caminho, n, motivo):
+    if op["modo"] == "--ficha":
+        raise CatalogoIlegivel("catálogo ilegível")
     uso("catálogo ilegível: %s:%d — %s" % (caminho, n, motivo),
         "o catálogo vem do pacote: rode o upgrade do pacote (o doctor aponta a skill velha).")
 
@@ -192,6 +206,8 @@ def ler_catalogo(caminho):
     try:
         linhas = open(caminho, encoding="utf-8").read().splitlines()
     except (OSError, UnicodeDecodeError):
+        if op["modo"] == "--ficha":
+            raise CatalogoIlegivel("catálogo ausente")
         uso("catálogo ausente ou ilegível: %s" % caminho,
             "instale a skill sdd-seguranca (o init do pacote copia) ou passe --catalogo <arquivo>.")
     fichas, sondas, atual, secao = {}, [], None, None
@@ -244,14 +260,18 @@ def ler_catalogo(caminho):
 
 
 CATALOGO = op["--catalogo"] or os.path.join(RAIZ, CATALOGO_REL)
-FICHAS, SONDAS_LISTA = ler_catalogo(CATALOGO)
+CATALOGO_FALTA = ""
+try:
+    FICHAS, SONDAS_LISTA = ler_catalogo(CATALOGO)
+except CatalogoIlegivel as e:      # só no --ficha; nos outros modos ler_catalogo já saiu 64
+    FICHAS, SONDAS_LISTA, CATALOGO_FALTA = {}, [], str(e)
 SONDAS = {s["id"]: s for s in SONDAS_LISTA}
 # As regras que este script sabe julgar; o catálogo e o script andam juntos (sonda sem regra, ou regra sem linha, para).
 REGRAS = {"A13-hsts", "A13-csp", "A13-moldura", "A13-nosniff", "A13-referrer", "A13-permissions", "A13-xss-obsoleto",
           "A13-coop", "A13-coep", "A13-corp", "A14-reflexo", "A14-estrela", "A15-rastro", "A15-map", "A15-versao",
           "A11-js", "A23-env", "A23-git", "A24-cookie",
           "A01-tabela", "A03-funcao", "A04-bucket", "A08-cadastro", "A08-aberto"}
-if set(SONDAS) != REGRAS:
+if op["modo"] != "--ficha" and set(SONDAS) != REGRAS:      # o --ficha não julga sonda nenhuma
     sem_regra, sem_linha = sorted(set(SONDAS) - REGRAS), sorted(REGRAS - set(SONDAS))
     uso("o catálogo e o script não batem: %s" % "; ".join(
         x for x in ("sonda sem regra: " + ", ".join(sem_regra) if sem_regra else "",
@@ -357,24 +377,34 @@ def cabecalho(resultado, extra=None):
 
 
 # ── --ficha: a linha pronta para a ficha, sem rede ─────────────────────────
+def nome_gatilho(g):
+    """`Rota pública`, `**Banco**` e `rota_publica` viram o nome do catálogo (F36S3, AT-009): caixa, acento e espaço."""
+    g = unicodedata.normalize("NFKD", g).encode("ascii", "ignore").decode("ascii").strip(" `*_").lower()
+    return re.sub(r"[\s_]+", "-", g)
+
+
 def gatilhos_do_define(caminho):
+    """(gatilhos, ressalva): a ressalva diz o que não foi lido; vazia quando a linha de gatilhos existe."""
     try:
         texto = open(caminho, encoding="utf-8").read()
     except (OSError, UnicodeDecodeError):
-        uso("DEFINE ilegível: %s" % caminho)
+        return [], " (DEFINE ilegível: os gatilhos da frente não foram lidos)"   # o fecho segue (F36S3, AT-007)
     secao = re.search(r"(?ms)^### Segurança\s*$(.*?)(?=^#{1,3} |\Z)", texto)   # só a sessão da skill (rodada 3, R5)
     m = re.search(r"(?m)^- \[x\] \(segurança\) gatilhos:\s*(.+?)\s*$", secao.group(1) if secao else "")
     if m:
         # o agente pode escrever os nomes entre crases ou em negrito, como no passo 1 da skill (raio de impacto da release)
-        return [g.strip(" `*_") for g in m.group(1).split(",") if g.strip(" `*_")], True
+        return [nome_gatilho(g) for g in m.group(1).split(",") if nome_gatilho(g)], ""
     m = re.search(r"(?m)^\|\s*\*\*Segurança\*\*\s*\|([^|\n]*)\|", texto)
     if m and m.group(1).strip().startswith("N.A."):
-        return [], True       # o modo Define não achou gatilho: registrado como nenhum
+        return [], ""         # o modo Define não achou gatilho: registrado como nenhum
+    sids = re.findall(r"\bS\d\d\b", m.group(1) if m else "")
+    if sids and CATALOGO_FALTA:
+        return [], " (o DEFINE não registra os gatilhos, e sem o catálogo eles não foram deduzidos das fichas)"
     vistos = []
-    for sid in re.findall(r"\bS\d\d\b", m.group(1) if m else ""):
+    for sid in sids:
         if sid in FICHAS:
             vistos += FICHAS[sid]["gatilhos"]
-    return vistos, False
+    return vistos, " (o DEFINE não registra os gatilhos)"
 
 
 def linha_ficha():
@@ -401,8 +431,7 @@ def linha_ficha():
     if resultado == "CHAVE EXPOSTA":
         return ("- 🛑 App publicado: chave secreta servida a qualquer visitante: troque-a antes de tudo (modo incidente "
                 "da sdd-seguranca) → APP_PUBLICADO.md")
-    gat, registrado = gatilhos_do_define(op["--define"])
-    ressalva = "" if registrado else " (o DEFINE não registra os gatilhos)"
+    gat, ressalva = gatilhos_do_define(op["--define"])
     com_gatilho = bool(set(gat) & {"rota-publica", "login", "banco", "upload"})   # banco e upload: S2
     if not snn and "parcial" in nota:
         return "- ℹ️ App publicado: nota %s, nenhum achado no que foi conferido (APP_PUBLICADO.md)%s" % (nota, ressalva)
@@ -487,7 +516,8 @@ if alvo(URL) is None or not dominio_permitido(alvo(URL)):
 
 
 # ── cliente HTTP passivo ───────────────────────────────────────────────────
-ESTADO = {"n": 0, "sem_orcamento": 0, "fora": [], "banco": 0, "recusados": 0, "banco_teto": 0, "reserva": 0}
+ESTADO = {"n": 0, "sem_orcamento": 0, "fora": [], "banco": 0, "recusados": 0, "banco_teto": 0, "reserva": 0,
+          "cortados": []}   # corpo maior que MAX_CORPO: julgado só pelo começo (F36S3, AT-002)
 
 
 class Resposta:
@@ -531,7 +561,11 @@ def pedir(metodo, url, extra=None):
         cab.update(extra or {})
         con.request(metodo, caminho, headers=cab)
         r = con.getresponse()
-        corpo = r.read(MAX_CORPO) if metodo != "HEAD" else b""
+        corpo = r.read(MAX_CORPO + 1) if metodo != "HEAD" else b""
+        if len(corpo) > MAX_CORPO:     # um byte a mais diz que havia mais: a leitura foi parcial (F36S3, AT-002)
+            corpo = corpo[:MAX_CORPO]
+            if sem_query(url) not in ESTADO["cortados"]:
+                ESTADO["cortados"].append(sem_query(url))
         return Resposta(url, r.status, list(r.getheaders()), corpo)
     finally:
         con.close()
@@ -585,16 +619,42 @@ def diretivas(csp):
     return d
 
 
+DIRETIVA = re.compile(r"^([A-Za-z0-9!#$%&'*+.^_`|~-]+)\s*(?:=\s*(.*?))?\s*$")
+REFERRER = ("no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin",
+            "origin-when-cross-origin", "strict-origin-when-cross-origin", "unsafe-url")
+
+
+def idade_hsts(valor):
+    """O max-age de um HSTS bem formado (RFC 6797, 6.1), ou None: diretiva repetida, max-age ausente ou com algo além
+    de dígitos (com ou sem aspas fechadas) faz o navegador ignorar o cabeçalho inteiro (F36S3, AT-004)."""
+    vistas, idade = set(), None
+    for parte in (valor or "").split(";"):
+        if not parte.strip():
+            continue
+        m = DIRETIVA.match(parte.strip())
+        if not m or m.group(1).lower() in vistas:
+            return None
+        vistas.add(m.group(1).lower())
+        if m.group(1).lower() == "max-age":       # a diretiva, não x-max-age (rodada 3, R2)
+            n = re.fullmatch(r'(\d+)|"(\d+)"', m.group(2) or "")
+            if not n:
+                return None
+            idade = int(n.group(1) or n.group(2))
+    return idade
+
+
 def julgar_cabecalhos(r):
     hsts = r.um("strict-transport-security")
-    m = re.search(r"(?:^|;)\s*max-age\s*=\s*\"?(\d+)", hsts or "", re.I)   # a diretiva, não x-max-age (rodada 3, R2)
-    if not hsts or not m or int(m.group(1)) < HSTS_MIN:
+    idade = idade_hsts(hsts)
+    if idade is None or idade < HSTS_MIN:
         marca("A13-hsts", escrever_valor("texto", "Strict-Transport-Security: %s" % (hsts or "(ausente)")))
     csp = r.um("content-security-policy")
     d = diretivas(csp)
     script = d.get("script-src", d.get("default-src"))
-    inseguro = script is not None and "'unsafe-inline'" in script and not any(
-        NONCE_OU_HASH.match(x) for x in script)   # nonce ou hash vazio não protege (rodada 4, R2)
+    # script-src-elem e script-src-attr, quando existem, valem no lugar do script-src para <script> e para onclick=:
+    # um script-src restrito não fecha o 'unsafe-inline' deles (F36S3, AT-003)
+    inseguro = any(lista is not None and "'unsafe-inline'" in lista and not any(NONCE_OU_HASH.match(x) for x in lista)
+                   for lista in (script, d.get("script-src-elem"), d.get("script-src-attr")))   # nonce vazio (rodada 4, R2)
     if not csp or script is None or inseguro:
         marca("A13-csp", escrever_valor("texto", "Content-Security-Policy: %s" % (csp or "(ausente)")))
     xfo = (r.um("x-frame-options") or "").strip().upper()
@@ -603,8 +663,9 @@ def julgar_cabecalhos(r):
     nos = (r.um("x-content-type-options") or "").strip().lower()
     if nos != "nosniff":
         marca("A13-nosniff", escrever_valor("texto", "X-Content-Type-Options: %s" % (nos or "(ausente)")))
-    ref = (r.um("referrer-policy") or "").strip().lower()
-    politicas = [x.strip() for x in ref.split(",") if x.strip()]
+    ref = ", ".join(v.strip() for v in r.todos("referrer-policy")).strip().lower()
+    # vale o último valor conhecido; o navegador ignora o desconhecido, e sem nenhum conhecido é como ausente (F36S3, AT-005)
+    politicas = [x.strip() for x in ref.split(",") if x.strip() in REFERRER]
     if not politicas or politicas[-1] in ("unsafe-url", "no-referrer-when-downgrade"):
         marca("A13-referrer", escrever_valor("texto", "Referrer-Policy: %s" % (ref or "(ausente)")))
     if not (r.um("permissions-policy") or "").strip():
@@ -984,7 +1045,9 @@ def conferir(url):
     for sid, caminho, forma in (("A23-env", "/.env", re.compile(r"(?m)^\s*[A-Z_][A-Z0-9_]*\s*=")),
                                 ("A23-git", "/.git/HEAD", re.compile(r"^(ref: refs/|[0-9a-f]{40})"))):
         try:
-            r, _ = seguir(juntar(base, caminho))   # o destino de um redirecionamento na lista também conta (rodada 4, R3)
+            r, erro_s = seguir(juntar(base, caminho))   # o destino de um redirecionamento na lista também conta (r4, R3)
+            if r is None and erro_s != "sem orçamento":    # sem resposta não é "sem achado" (F36S3, AT-006)
+                NAO_CONFERIDO.append(sid)
             if r is not None and r.status == 200 and not r.texto().lstrip().startswith("<") and forma.search(r.texto()):
                 marca(sid, "%s respondeu 200 com %s" % (caminho, escrever_valor("arquivo", r.corpo)))
         except (OSError, http.client.HTTPException, ValueError):
@@ -1011,7 +1074,9 @@ def conferir(url):
     ESTADO["fora"] += [u for u in js if u not in dentro]
     for u in dentro[:MAX_MAPAS]:          # o .map dos primeiros JS, não só do 1º (rodada 2, R4)
         try:
-            r, _ = seguir(sem_query(u) + ".map")
+            r, erro_s = seguir(sem_query(u) + ".map")
+            if r is None and erro_s != "sem orçamento":    # F36S3, AT-006
+                NAO_CONFERIDO.append("A15-map")
             if r is not None and r.status == 200 and re.search(r'"mappings"\s*:', r.texto()):
                 marca("A15-map", "%s responde 200" % escrever_valor("url", sem_query(u) + ".map"))
                 break
@@ -1074,7 +1139,7 @@ info = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "informativo"]
 NOTA = nota(ACHADOS)
 PRESENCA = presenca(CAB_PAGINA)
 parcial = " (parcial)" if NAO_CONFERIDO or ESTADO["sem_orcamento"] or ESTADO["reserva"] or ESTADO["banco_teto"] \
-    or ESTADO["fora"] or BANCO_NC else ""   # JS não lido (rodada 3, R4)
+    or ESTADO["fora"] or BANCO_NC or ESTADO["cortados"] else ""   # JS não lido (rodada 3, R4); corpo cortado (F36S3)
 resultado = "CHAVE EXPOSTA" if CHAVE else ("ACHADOS" if achados else "SEM ACHADO")
 ordem = sorted(achados, key=lambda a: (GRAV[FICHAS[SONDAS[a[0]]["ficha"]]["c"]["gravidade"]], SONDAS[a[0]]["ficha"], a[0]))
 
@@ -1104,7 +1169,7 @@ L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in limpe
 L += ["", "## Informativos (%d)" % len(info), ""]
 L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in info] or ["Nenhum."]
 L += ["", "## Não conferido", ""]
-nc = ["- %s: a sonda não teve resposta" % s for s in NAO_CONFERIDO]
+nc = ["- %s: a sonda não teve resposta" % s for s in dict.fromkeys(NAO_CONFERIDO)]   # uma vez por sonda
 nc += ["- %s: %s" % (sid, motivo) for sid, motivo in BANCO_NC]
 if ESTADO["sem_orcamento"]:
     nc.append("- %d pedido(s) não feitos: teto de %d requisições atingido" % (ESTADO["sem_orcamento"], TETO))
@@ -1113,6 +1178,7 @@ if ESTADO["reserva"]:
 if ESTADO["banco_teto"]:
     nc.append("- %d pedido(s) ao banco não feitos: teto de %d do banco atingido" % (ESTADO["banco_teto"], TETO_BANCO))
 nc += ["- fora dos domínios permitidos, não lido: %s" % escrever_valor("url", u) for u in ESTADO["fora"]]
+nc += ["- maior que %d KiB, lido só o começo: %s" % (MAX_CORPO // 1024, escrever_valor("url", u)) for u in ESTADO["cortados"]]
 L += nc or ["Nada."]
 L += ["", "## O que continua à mão", "",
       "1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.",

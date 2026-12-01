@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Cabecalhos.test_at004_hsts_malformado_e_achado
+test_at004_hsts_malformado_e_achado (test_f36s3_consertos.Cabecalhos) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.873s
+
+OK
+[exit=0]

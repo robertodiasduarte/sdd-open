@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Ficha.test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo
+test_at008_erro_de_uso_da_mesma_publicacao_diz_o_motivo (test_f36s3_consertos.Ficha) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.514s
+
+OK
+[exit=0]

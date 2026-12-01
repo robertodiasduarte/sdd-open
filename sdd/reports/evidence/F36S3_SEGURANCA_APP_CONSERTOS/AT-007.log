@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Ficha.test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0
+test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0 (test_f36s3_consertos.Ficha) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.627s
+
+OK
+[exit=0]

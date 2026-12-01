@@ -100,7 +100,10 @@ contagens, salvo com `--nomes`.
 Ele mostra a nossa nota (A+ a F, pelo valor) ao lado da nota que um verificador público de cabeçalhos daria pela
 presença, e uma seção "verde enganoso": um verificador público deu A a `Strict-Transport-Security: max-age=0`, que
 desliga o HSTS. O `--ficha` imprime a linha única que a publicação copia para a ficha, em `## Falta`, nunca como 🐛 e
-nunca em `## Alertas`: os achados viram pendência só quando o Define registrou o gatilho `rota-publica`, `login`, `banco` ou `upload`.
+nunca em `## Alertas`: os achados viram pendência só quando o Define registrou o gatilho `rota-publica`, `login`, `banco` ou `upload`
+(maiúscula, acento e espaço não importam). O `--ficha` nunca sai 64 pelo estado do projeto: catálogo ausente ou DEFINE
+ilegível viram ressalva na linha. A nota diz "(parcial)" sempre que algo não foi lido: JS ou sonda sem resposta,
+servidor fora da lista, ou página ou script maior que 512 KiB (só o começo é julgado).
 
 | Exit | Significado |
 |---|---|

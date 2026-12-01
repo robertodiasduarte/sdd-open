@@ -57,7 +57,13 @@ rede; com o SHA, um relatório de outra publicação vira "não rodou nesta publ
   publicado: nota …`, os achados como pendência (os do banco também: tabela, função, bucket e cadastro);
 - sem gatilho ⇒ `ℹ️ Site: nota …, não vêm desta frente`;
 - sem achado ⇒ `✅ App publicado: nota …` (com gatilho) ou a linha `ℹ️ Site` (sem);
+- sem achado numa conferência parcial (banco fora da lista, JS ou sonda sem resposta, página maior que 512 KiB) ⇒
+  `ℹ️ App publicado: nota … (parcial), nenhum achado no que foi conferido`, nunca ✅;
 - chave secreta servida ⇒ `🛑 App publicado: …` (a parada do item 10 já aconteceu);
-- slot vazio, inconclusiva, outro commit ou sem relatório ⇒ uma linha `ℹ️` com o motivo.
+- slot vazio, inconclusiva, erro de uso, outro commit ou sem relatório ⇒ uma linha `ℹ️` com o motivo.
+
+O `--ficha` nunca sai 64 por estado do projeto (catálogo ausente, DEFINE ilegível): a linha sai com a ressalva do que
+não foi lido; 64 é só chamada errada (sem `--define`, opção desconhecida). Os gatilhos valem com maiúscula, acento ou
+espaço (`Rota pública` é `rota-publica`).
 
 Se algo vazar: modo incidente da `sdd-seguranca`.

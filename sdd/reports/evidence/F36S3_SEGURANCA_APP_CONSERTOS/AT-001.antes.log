@@ -1,0 +1,15 @@
+$ SDD_SEGURANCA_APP=<cópia de 27dc1f4:sdd/bin/seguranca-app.sh> python3 -B -m unittest test_f36s3_consertos.Isolamento.test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+F
+======================================================================
+FAIL: test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda (test_f36s3_consertos.Isolamento)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s3-consertos/tests/test_f36s3_consertos.py", line 61, in test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+    self.assertFalse((outra / "base64.py.rodou").exists(), "o base64.py do PYTHONPATH rodou")
+AssertionError: True is not false : o base64.py do PYTHONPATH rodou
+
+----------------------------------------------------------------------
+Ran 1 test in 0.517s
+
+FAILED (failures=1)
+[exit=1]
