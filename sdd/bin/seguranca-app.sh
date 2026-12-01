@@ -619,7 +619,8 @@ def diretivas(csp):
     return d
 
 
-DIRETIVA = re.compile(r"^([A-Za-z0-9!#$%&'*+.^_`|~-]+)\s*(?:=\s*(.*?))?\s*$")
+# nome=valor com o valor token ou quoted-string inteiro, em toda diretiva, não só no max-age (revisão S3, R1@codex)
+DIRETIVA = re.compile(r"^([A-Za-z0-9!#$%&'*+.^_`|~-]+)\s*(?:=\s*([A-Za-z0-9!#$%&'*+.^_`|~-]+|\"(?:[^\"\\]|\\.)*\"))?\s*$")
 REFERRER = ("no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin",
             "origin-when-cross-origin", "strict-origin-when-cross-origin", "unsafe-url")
 
@@ -1079,6 +1080,7 @@ def conferir(url):
                 NAO_CONFERIDO.append("A15-map")
             if r is not None and r.status == 200 and re.search(r'"mappings"\s*:', r.texto()):
                 marca("A15-map", "%s responde 200" % escrever_valor("url", sem_query(u) + ".map"))
+                NAO_CONFERIDO[:] = [x for x in NAO_CONFERIDO if x != "A15-map"]   # achado responde à sonda (S3, R1@claude)
                 break
         except (OSError, http.client.HTTPException, ValueError):
             NAO_CONFERIDO.append("A15-map")

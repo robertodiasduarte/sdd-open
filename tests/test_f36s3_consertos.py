@@ -98,7 +98,8 @@ class Cabecalhos(Base):
 
     def test_at004_hsts_malformado_e_achado(self):
         for valor in ("max-age=31536000abc", "max-age=31536000; max-age=0", 'max-age="31536000',
-                      "max-age=31536000; includeSubDomains; includeSubDomains", "max-age=; includeSubDomains"):
+                      "max-age=31536000; includeSubDomains; includeSubDomains", "max-age=; includeSubDomains",
+                      'max-age=31536000; includeSubDomains="'):        # revisão S3, R1@codex
             d = com_cabecalho(s1.caso("correto"), "Strict-Transport-Security", valor)
             rc, out, rel, _, _ = self.rodada("correto", d)
             self.assertIn("### S13 · A13-hsts", rel, valor)
@@ -179,3 +180,18 @@ class Ficha(Base):
         trecho = web[web.index("(segurança) gatilhos:"):][:900]
         for nome in ("login", "rota-publica", "dado-de-terceiros", "upload", "ia", "banco"):
             self.assertRegex(trecho, r"`%s`" % re.escape(nome))
+
+
+class RevisaoDoCodigo(Base):
+    """Revisão externa do código, rodada 1 (EXTERNAL_REVIEW_20261201-190437)."""
+
+    def test_r1_claude_map_achado_depois_de_outro_sem_resposta_nao_fica_nao_conferido(self):
+        d = s1.caso("correto")
+        d["rotas"]["/"]["corpo"] = '<html><script src="/a.js"></script><script src="/b.js"></script></html>'
+        d["rotas"]["/a.js"] = d["rotas"]["/app.js"]
+        d["rotas"]["/b.js"] = d["rotas"]["/app.js"]
+        d["rotas"]["/a.js.map"] = {"status": 302, "cabecalhos": [["Location", "/a.js.map"]], "corpo": ""}
+        d["rotas"]["/b.js.map"] = {"status": 200, "cabecalhos": [], "corpo": "{\"version\":3,\"mappings\":\"AAAA\"}"}
+        rc, out, rel, _, _ = self.rodada("correto", d)
+        self.assertIn("### S15 · A15-map", rel)
+        self.assertNotIn("- A15-map: a sonda não teve resposta", rel)
