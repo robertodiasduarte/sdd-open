@@ -1,0 +1,17 @@
+feature_id: REVISAO_EXTERNA_V2_34_0
+slice_id: s1
+versao: 2.34.1
+data: 2026-11-30
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "os 7 achados da revisão externa de uma instalação da v2.34.0 e a linha printf|grep -q do verify-gate.sh consertados, cada um com teste vermelho no código antigo (R3 do roadmap ficou como no AT-004 da F33, com aviso novo no lint); suíte inteira verde (1.512 + 1.731 testes; módulos tocados de novo no código final); 5 rodadas de revisão externa, a última conferida; sdd-investigar 1.0.1, sdd-kb 2.3.1"
+descricao: "sdd-investigar: o lint não repete segredo na mensagem de classe inválida, recusa função que grava escrita entre aspas (\"nextval\"(…)), não dá validade com --ref inexistente e volta a ver e-mail seguido de dois-pontos; sdd-kb: link de exemplo em bloco de código indentado não reprova a base; roadmap: aviso de decisão com ledger em pausa e conserto pequeno só com a lista do que mudou; verify-gate.sh sem printf|grep -q sob pipefail"
+deploy: release automática pelo workflow release.yml (push na main; next-version.sh calcula v2.34.1)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261130-214531 sha256=1870bf30b1974c30f47ad9ec6582de56c28cf45f4d2f4600037d0daa22a051bc diversidade=vendor"
+avisos:
+  - "filtro de código indentado da sdd-kb é heurística, não parser CommonMark: 2 falsos positivos de borda da rodada 5 (citação na margem logo depois do item; item numerado de 5 colunas) seguem reprovando um link de exemplo; nenhum caso conhecido esconde link quebrado"
+  - "investigacao_lint: segredo fora dos padrões de dados_sensiveis (senha solta) ainda aparece na mensagem de classe inválida, cortado em 40 caracteres"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório não tem sdd/config.yaml)"
+  - "custo das 5 rodadas externas: US$ 0,05 na OpenRouter (deepseek-v4-flash) + codex"
