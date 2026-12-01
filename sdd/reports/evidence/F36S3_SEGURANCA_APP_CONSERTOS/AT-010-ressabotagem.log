@@ -1,0 +1,14 @@
+# LM-068: as sabotagens da S1 e da S2 de novo sobre a árvore da S3 (só o exit de cada uma; os logs completos têm a chave de teste e não ficam)
+AT-001 «HSTS_MIN = 15552000» → «HSTS_MIN = 0»: exit=0
+AT-005 «return "…" + valor[-4:]» → «return valor»: exit=0
+AT-006 «return host in PERMITIDOS» → «return True»: exit=0
+AT-007 «TETO = 30» → «TETO = 300»: exit=0
+AT-008 «valor = so_nome_cookie(valor)» → «valor = valor»: exit=0
+AT-011 «resumo = "%d bytes" % len(corpo_de(valor))» → «resumo = corpo_de(valor)[:80]»: exit=0
+AT-012 «cerca = "`" * (maior + 1)» → «cerca = "`"»: exit=0
+AT-015 «            if dominio_permitido(a):        # vale o primeiro» → «            if True:        # vale o primeiro»: exit=0
+AT-016 «TETO_BANCO = 10 » → «TETO_BANCO = 100 »: exit=0
+AT-019 «    lido = em_codigo(limpar_md(tela)) if op["--nomes"] else arquivo» → «    lido = em_codigo(limpar_md(tela))»: exit=0
+AT-020 «"service_role": "servico"» → «"service_role": "publica"»: exit=0
+AT-023 «        if not NOME.fullmatch(nome):» → «        if False:»: exit=0
+AT-024 «return "…" + valor[-4:]» → «return valor»: exit=0
