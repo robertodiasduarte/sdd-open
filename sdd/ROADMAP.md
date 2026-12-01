@@ -33,7 +33,7 @@ corte: v2.31.1
 ## F36 Conferência automática do app publicado
 - features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO, F36S6_SEGURANCA_APP_CONTINUO
 - branch: f36-seguranca-app
-- proxima: S3 (consertos: 8 defeitos do seguranca-app.sh da revisão de 01/12 e a revisão externa dispensada na v2.36.0) e S4 (auditor de segurança de skills de terceiros, escopo a definir em brainstorm) em paralelo; depois S5 (didático: achado em 4 linhas do catálogo, verde enganoso, nota A a F, comparação com a rodada anterior, o que sobra à mão em passos); S6 (contínuo: rodada periódica do site, S07 ativo opcional, consultas a terceiros opcionais) pendente, sem data
+- proxima: S3 (consertos: 8 defeitos do seguranca-app.sh da revisão de 01/12 e a revisão externa dispensada na v2.36.0) em andamento; depois S5 (didático: achado em 4 linhas do catálogo, verde enganoso, nota A a F, comparação com a rodada anterior, o que sobra à mão em passos); S4 (auditor de skills de terceiros) adiada sem data em 01/12, com o brainstorm parado na 2ª pergunta: riscos 1 a 4 (ler segredos, mandar dados para fora, comando perigoso, ordem escondida ao agente; permissão demais e mudança depois de instalada ficam de fora), auditor por script de regras fixas (nunca o agente julgando), quem roda ainda aberto (recomendado: o aluno antes de instalar e aviso leve da sdd-checar-ambiente para skill nova ou alterada); S6 (contínuo: rodada periódica do site, S07 ativo opcional, consultas a terceiros opcionais) pendente, sem data
 - por que: escopo de 30/11: modo app publicado todo à mão e linha fixa como bug; a S1 independe da F35
 
 ## F37 Contestador da investigação
