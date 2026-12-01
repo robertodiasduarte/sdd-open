@@ -159,6 +159,7 @@ cada teste novo roda contra o script de `27dc1f4` e falha (log `AT-00N.antes.log
 | **IaC Impact** | None | — |
 | **LLM Prompts** | false | nenhum prompt de runtime |
 | **CONTEXTO de domínio** | nenhum (pulado: sem `sdd/patterns/dominio.md`) | — |
+| **Investigação** | pulada — os 8 defeitos estão nomeados com a função onde moram; o Design leu cada uma | 2026-12-01 |
 | **Governança** | GOVERNANCA_REVIEW_F36S3_SEGURANCA_APP_CONSERTOS.md · 0 aplicadas · 0 recusadas · 0 adiadas | revisor fresco (sessão nova `claude -p`), 2026-12-01: gatilho dado-de-terceiros levou à revisão item a item; 20 N.A., 0 lacunas |
 | **Segurança** | 0 aplicados · 0 recusados · 0 adiados | 2026-12-01 — gatilho dado-de-terceiros; S10 e S17 já atendidos pela escrita única; o próprio AT-001 é conserto de segurança |
 | **Desempenho** | N.A. — sem banco da feature | 2026-12-01 |
