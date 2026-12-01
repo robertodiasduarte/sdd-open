@@ -287,6 +287,11 @@ class AT005LinkQuebrado(Base):
         self.anexa("quick-reference.md", "Sintaxe de link:\n\n    [exemplo](concepts/nao-existe.md)\n\nFim.")
         self.passa()
 
+    def test_titulo_logo_depois_da_lista_fecha_a_lista(self):
+        # revisão externa do conserto, R1: o título interrompe a lista mesmo sem linha em branco antes dele
+        self.anexa("quick-reference.md", "- item da lista\n## Exemplo\n\n    [exemplo](concepts/nao-existe.md)\n\nFim.")
+        self.passa()
+
     def test_continuacao_indentada_de_item_de_lista_ainda_confere(self):
         # o mesmo recuo dentro de uma lista é continuação do item: o link quebrado ali reprova
         self.anexa("quick-reference.md", "- item da lista\n\n    Veja [z](concepts/sumiu.md).")

@@ -420,6 +420,7 @@ ESQUEMA = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 REFERENCIA = re.compile(r'^\s{0,3}\[(?!\^)[^\]]+\]:\s*(?:<([^>]+)>|(\S+))(?:\s+"[^"]*")?\s*$')
 CAMINHO = re.compile(r"(?:/|\.[A-Za-z][A-Za-z0-9]{0,4})$")
 ABRE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+TITULO = re.compile(r"^ {0,3}#{1,6}(?:\s|$)")   # ATX heading
 INDENTADO = re.compile(r"^(?: {4}|\t)")   # indented code block: 4 spaces or a tab
 CITACAO = re.compile(r"^(?: {0,3}> ?)+")   # a fence inside a block quote (> ~~~) is still a fence
 ENTRADA = re.compile(r"^## \[(\d{4}-\d{2}-\d{2})\] (criar|adotar|ingerir|arquivar|revisar|lint) \| \S.*$")
@@ -460,13 +461,15 @@ def _linhas_fora_de_cerca(path):
             continue
         if m:
             fence = m.group(1)
+            if not corpo[:1].isspace():
+                em_lista = False   # cerca na margem interrompe a lista
             anterior_em_branco = False
             yield num, line, True
             continue
         if ITEM.match(corpo):
             em_lista = True
-        elif not branco and not corpo[:1].isspace() and anterior_em_branco:
-            em_lista = False   # parágrafo na margem depois de linha em branco fecha a lista
+        elif TITULO.match(corpo) or (not branco and not corpo[:1].isspace() and anterior_em_branco):
+            em_lista = False   # título fecha a lista; parágrafo na margem também, depois de linha em branco
         anterior_em_branco = branco
         yield num, line, False
 
