@@ -208,7 +208,9 @@ DEFINE ilegível. A release copia a linha no fecho: um 64 tira a conferência da
 `FICHAS = {}` e o motivo guardado. A conferência "catálogo e script batem" (`REGRAS`) não roda no `--ficha`.
 `gatilhos_do_define` devolve `(gatilhos, ressalva)`: DEFINE ilegível ⇒ `[]` e
 " (DEFINE ilegível: os gatilhos da frente não foram lidos)"; sem a linha de gatilhos e sem catálogo ⇒ ressalva dizendo
-que o catálogo faltou. 64 fica para chamada errada (sem `--define`, dois modos, opção desconhecida, `--feature` inválido).
+que o catálogo faltou. Com a linha `(segurança) gatilhos:` no DEFINE, o catálogo não é lido para nada
+(os gatilhos vêm da linha, os achados vêm do relatório): a linha sai sem ressalva, porque nada do que ela usa faltou
+(revisão D1, R1@claude). 64 fica para chamada errada (sem `--define`, dois modos, opção desconhecida, `--feature` inválido).
 
 **Rationale:** o modo de leitura descreve o estado; quem decide o que fazer é a release, com a linha na mão.
 
@@ -440,11 +442,24 @@ N.A. — sem banco da feature.
 
 ---
 
+## Advisor Ledger
+
+| # | Nota | Severidade | Status | Resolução |
+|---|------|------------|--------|-----------|
+| 1 | R1@claude: Decision 7 não dizia a ressalva com catálogo ausente e linha de gatilhos presente | MED | APLICADA | Decision 7 e AT-007: a ressalva diz o que a linha usou e faltou; com a linha de gatilhos, nada faltou |
+| 2 | N1 (auditor): "redirecionamentos demais" geraria "sem orçamento" e sairia do "não conferido" | HIGH | REBATIDA_EVIDENCIA | `seguir()` devolve `"redirecionamentos demais (mais de 5)"`, motivo diferente de `"sem orçamento"` (`sdd/bin/seguranca-app.sh`, fim de `seguir`); o caso de laço está no AT-006 e entra em "não conferido" |
+
+Rodada D1: revisor `codex` (24 s sem achados: não conta), 2º revisor `claude`, auditor
+`openrouter:deepseek/deepseek-v4-flash`; ledger em `sdd/reviews/LEDGER_REVISAO_F36S3_SEGURANCA_APP_CONSERTOS.md`.
+
+---
+
 ## Revision History
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-01 | design-agent | Decisions 1 a 9 para os 8 defeitos e as ressalvas da S2 |
+| 1.1 | 2026-12-01 | design-agent | revisão D1 (`EXTERNAL_REVIEW_20261201-185238`): Decision 7 diz que, com a linha de gatilhos, o catálogo ausente não gera ressalva (R1@claude, aplicada); N1 rebatido (Advisor Ledger) |
 
 ---
 

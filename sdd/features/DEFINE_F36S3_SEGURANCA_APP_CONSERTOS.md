@@ -76,7 +76,7 @@ seria executado. Fonte: `sdd/ROADMAP.md` (F36, `proxima`) e `sdd/handoffs/HANDOF
 | AT-004 | Unwanted | **If** o `Strict-Transport-Security` tem `max-age` repetido, valor com algo além de dígitos (`31536000abc`, aspas sem fechar) ou outra diretiva repetida, **then** the system **shall** registrar A13-hsts; `max-age="31536000"; includeSubDomains` continua sem achado | test |
 | AT-005 | Unwanted | **If** o `Referrer-Policy` não tem nenhum valor conhecido (`strict-orign`, `same-origin unsafe-url` separado por espaço), **then** the system **shall** registrar A13-referrer; **When** a lista traz um valor desconhecido seguido ou precedido de um conhecido seguro, vale o último conhecido e não há achado | test |
 | AT-006 | Unwanted | **If** o pedido de `/.env`, `/.git/HEAD` ou de um `.map` não tem resposta (conexão perdida, redirecionamentos demais), **then** the system **shall** listar a sonda em "Não conferido" e pôr "(parcial)" na nota | test |
-| AT-007 | Unwanted | **If** o `--ficha` roda num projeto sem o catálogo da `sdd-seguranca` ou com o `--define` apontando um arquivo ilegível, **then** the system **shall** sair 0 com a linha da ficha e uma ressalva que diz o que não foi lido; 64 continua só para chamada errada (sem `--define`, dois modos, opção desconhecida) | test |
+| AT-007 | Unwanted | **If** o `--ficha` roda num projeto sem o catálogo da `sdd-seguranca` ou com o `--define` apontando um arquivo ilegível, **then** the system **shall** sair 0 com a linha da ficha e, quando a linha dependia do que faltou, uma ressalva que diz o que não foi lido; 64 continua só para chamada errada (sem `--define`, dois modos, opção desconhecida) | test |
 | AT-008 | Event-driven | **When** a rodada da publicação sai 64 e grava ERRO DE USO, the `--ficha` com o mesmo `--commit` **shall** dizer "não rodou: <motivo>"; com outro SHA, "outro commit" | test |
 | AT-009 | Optional | **Where** a linha `(segurança) gatilhos:` traz um gatilho com maiúscula, acento ou espaço (`Rota pública`, `Banco`), the `--ficha` **shall** reconhecê-lo como o nome do catálogo; o `seguranca.md` da `sdd-release` cita o caso parcial (banco fora da lista ⇒ `ℹ️`, não `✅`) e o `web/MODO_WEB.md` da `sdd-define` lista os 6 nomes exatos | test (texto e comportamento) |
 | AT-010 | Non-regression | The system **shall continue to** passar os testes da S1 e da S2 (`tests/test_f36_seguranca_app.py`, `tests/test_f36_supabase_local.py`) e a suíte inteira, com as mesmas saídas (0, 1, 2, 3, 64) | test |
@@ -199,6 +199,7 @@ None - ready for Design.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-01 | define-agent | AT-001 a AT-010 dos 8 defeitos da revisão de 01/12 e das ressalvas da S2 |
+| 1.1 | 2026-12-01 | design-agent | AT-007: a ressalva sai quando a linha dependia do que faltou (revisão D1, R1@claude) |
 
 ---
 
