@@ -420,7 +420,8 @@ ESQUEMA = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 REFERENCIA = re.compile(r'^\s{0,3}\[(?!\^)[^\]]+\]:\s*(?:<([^>]+)>|(\S+))(?:\s+"[^"]*")?\s*$')
 CAMINHO = re.compile(r"(?:/|\.[A-Za-z][A-Za-z0-9]{0,4})$")
 ABRE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-FECHA_LISTA = re.compile(r"^(?:#{1,6}(?:\s|$)|(?:\*[ \t]*){3,}$|(?:-[ \t]*){3,}$|(?:_[ \t]*){3,}$)")   # título ou separador na margem
+FECHA_LISTA = re.compile(r"^(?:#{1,6}(?:\s|$)|(?:\*[ \t]*){3,}$|(?:-[ \t]*){3,}$|(?:_[ \t]*){3,}$)")   # título ou separador (sem o recuo)
+RECUO_DO_ITEM = re.compile(r"^( *)([-*+]|\d+[.)])( {1,4})")   # onde começa o conteúdo de um item de lista
 INDENTADO = re.compile(r"^(?: {4}|\t)")   # indented code block: 4 spaces or a tab
 CITACAO = re.compile(r"^(?: {0,3}> ?)+")   # a fence inside a block quote (> ~~~) is still a fence
 ENTRADA = re.compile(r"^## \[(\d{4}-\d{2}-\d{2})\] (criar|adotar|ingerir|arquivar|revisar|lint) \| \S.*$")
@@ -436,6 +437,7 @@ def _linhas_fora_de_cerca(path):
     continues the item, so a link there is still checked."""
     fence = None
     em_lista = False
+    recuo_item = 0
     anterior_em_branco = True
     em_codigo_indentado = False
     for num, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
@@ -459,17 +461,20 @@ def _linhas_fora_de_cerca(path):
             anterior_em_branco = False
             yield num, line, True
             continue
+        recuo = len(line) - len(line.lstrip(" "))   # na linha crua: uma citação recuada pertence ao item
         if m:
             fence = m.group(1)
-            if not corpo[:1].isspace():
-                em_lista = False   # cerca na margem interrompe a lista
+            if recuo < recuo_item or not em_lista:
+                em_lista = False   # cerca abaixo do conteúdo do item interrompe a lista
             anterior_em_branco = False
             yield num, line, True
             continue
-        if FECHA_LISTA.match(corpo):
-            em_lista = False   # título ou separador na margem fecham a lista (recuados pertencem ao item)
+        if em_lista and recuo < recuo_item and FECHA_LISTA.match(line.lstrip(" ")):
+            em_lista = False   # título ou separador abaixo do conteúdo do item fecham a lista
         elif ITEM.match(corpo):
             em_lista = True
+            mi = RECUO_DO_ITEM.match(corpo)
+            recuo_item = len(mi.group(0)) if mi else recuo + 2
         elif not branco and not corpo[:1].isspace() and anterior_em_branco:
             em_lista = False   # parágrafo na margem depois de linha em branco fecha a lista
         anterior_em_branco = branco
