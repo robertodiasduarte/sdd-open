@@ -6,7 +6,7 @@ F
 FAIL: test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos (test_f36s3_consertos.Ficha.test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.5yghVT/copia/tests/test_f36s3_consertos.py", line 179, in test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos
+  File "<tmp>/sdd-sabotagem.5yghVT/copia/tests/test_f36s3_consertos.py", line 179, in test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos
     self.assertTrue(linha.startswith("- 🔒 App publicado: nota C · 2 achado(s): S13"), "%s → %s" % (gatilhos, linha))
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: False is not true : Rota pública → - ℹ️ Site: nota C, 2 aviso(s), não vêm desta frente (APP_PUBLICADO.md)

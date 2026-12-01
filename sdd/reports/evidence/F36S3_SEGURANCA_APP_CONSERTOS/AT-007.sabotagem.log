@@ -6,7 +6,7 @@ F
 FAIL: test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0 (test_f36s3_consertos.Ficha.test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tRyLnp/copia/tests/test_f36s3_consertos.py", line 151, in test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0
+  File "<tmp>/sdd-sabotagem.tRyLnp/copia/tests/test_f36s3_consertos.py", line 151, in test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 64 != 0 : 🛑 seguranca-app: catálogo ausente

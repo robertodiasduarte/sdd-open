@@ -6,7 +6,7 @@ F
 FAIL: test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda (test_f36s3_consertos.Isolamento.test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ruTK8C/copia/tests/test_f36s3_consertos.py", line 63, in test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+  File "<tmp>/sdd-sabotagem.ruTK8C/copia/tests/test_f36s3_consertos.py", line 63, in test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
     self.assertFalse((outra / "sitecustomize.py.rodou").exists(), "o sitecustomize.py do PYTHONPATH rodou")
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: True is not false : o sitecustomize.py do PYTHONPATH rodou

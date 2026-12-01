@@ -8,7 +8,7 @@ FAIL: test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0 (test_f36s3_con
 Traceback (most recent call last):
   File "<arvore-27dc1f4>/tests/test_f36s3_consertos.py", line 151, in test_at007_ficha_sem_catalogo_ou_com_define_ilegivel_sai_0
     self.assertEqual(rc, 0, out)
-AssertionError: 64 != 0 : 🛑 seguranca-app: catálogo ausente ou ilegível: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-2h91be1y/app1/.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md
+AssertionError: 64 != 0 : 🛑 seguranca-app: catálogo ausente ou ilegível: <tmp>/sdd-open-2h91be1y/app1/.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md
 RESULTADO: ERRO DE USO
 → instale a skill sdd-seguranca (o init do pacote copia) ou passe --catalogo <arquivo>.
 
