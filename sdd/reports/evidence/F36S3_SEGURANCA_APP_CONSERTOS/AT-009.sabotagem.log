@@ -1,0 +1,9 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s3_consertos.Ficha.test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos
+# sabotagem: sdd/bin/seguranca-app.sh: «return re.sub(r"[\s_]+", "-", g)» → «return g» (cópia de HEAD 892c737)
+# sem a sabotagem: exit 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.614s
+
+OK
+[exit=0]

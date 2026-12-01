@@ -1,0 +1,18 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s3_consertos.Isolamento.test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+# sabotagem: sdd/bin/seguranca-app.sh: «exec python3 -I -B -» → «exec python3 -B -» (cópia de HEAD 892c737)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda (test_f36s3_consertos.Isolamento.test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ApkBbN/copia/tests/test_f36s3_consertos.py", line 61, in test_at001_modulo_plantado_na_pasta_ou_no_pythonpath_nao_roda
+    self.assertFalse((outra / "base64.py.rodou").exists(), "o base64.py do PYTHONPATH rodou")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : o base64.py do PYTHONPATH rodou
+
+----------------------------------------------------------------------
+Ran 1 test in 0.517s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,18 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s3_consertos.Cabecalhos.test_at005_referrer_policy_pelo_ultimo_valor_conhecido
+# sabotagem: sdd/bin/seguranca-app.sh: «if x.strip() in REFERRER]» → «if x.strip()]» (cópia de HEAD 892c737)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at005_referrer_policy_pelo_ultimo_valor_conhecido (test_f36s3_consertos.Cabecalhos.test_at005_referrer_policy_pelo_ultimo_valor_conhecido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HZmak9/copia/tests/test_f36s3_consertos.py", line 116, in test_at005_referrer_policy_pelo_ultimo_valor_conhecido
+    self.assertIn("### S13 · A13-referrer", rel, valores)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '### S13 · A13-referrer' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-01T22:01:57Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:57793/ ` · requisições: 8 de 30\nnota: A+ · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n' : ('strict-orign',)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.628s
+
+FAILED (failures=1)
+[exit=1]

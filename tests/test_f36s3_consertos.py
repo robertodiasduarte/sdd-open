@@ -168,9 +168,10 @@ class Ficha(Base):
 
     def test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos(self):
         rc, out, rel, s, p = self.rodada("origem")
-        linha = self.ficha(p, "# D\n\n## Clarifications\n\n### Segurança\n\n- [x] (segurança) gatilhos: Rota pública, **Banco**\n")
-        self.assertTrue(linha.startswith("- 🔒 App publicado: nota C · 2 achado(s): S13"), linha)
-        self.assertNotIn("não registra", linha)
+        for gatilhos in ("Rota pública", "**Banco**", "dado de terceiros, rota_publica"):   # um gatilho da frente por vez
+            linha = self.ficha(p, "# D\n\n## Clarifications\n\n### Segurança\n\n- [x] (segurança) gatilhos: %s\n" % gatilhos)
+            self.assertTrue(linha.startswith("- 🔒 App publicado: nota C · 2 achado(s): S13"), "%s → %s" % (gatilhos, linha))
+            self.assertNotIn("não registra", linha)
         seg = (RAIZ / ".agents/skills/sdd-release/references/seguranca.md").read_text(encoding="utf-8")
         self.assertIn("nenhum achado no que foi conferido", seg)
         self.assertIn("nunca sai 64 por estado do projeto", seg)

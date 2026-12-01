@@ -2,7 +2,7 @@ $ cd tests && python3 -B -m unittest -v test_f36s3_consertos.Ficha.test_at009_ga
 test_at009_gatilhos_com_maiuscula_acento_ou_espaco_e_textos (test_f36s3_consertos.Ficha) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.611s
+Ran 1 test in 0.625s
 
 OK
 [exit=0]
