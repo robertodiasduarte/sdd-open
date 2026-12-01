@@ -24,8 +24,11 @@ class Curadoria(unittest.TestCase):
                 linha = next((ln for ln in pb.split("\n") if ln.startswith("- [%s]" % lm)), "")
                 self.assertIn(trecho, linha)
                 self.assertIn("**Do instead:**", linha)
-                # o conf= nasceu 2026-11-14; uma curadoria que conta a lição o atualiza (F23B3: LM-028 em 2026-11-16)
-                self.assertRegex(linha, r"conf=2026-11-(1[4-9]|[23]\d)")
+                # o conf= nasceu 2026-11-14; uma curadoria que conta a lição o atualiza (F23B3: LM-028 em 2026-11-16;
+                # lote de 2026-12-01): confere a data mínima, não o mês, para o próximo lote não derrubar o teste
+                m = re.search(r"conf=(\d{4}-\d{2}-\d{2})", linha)
+                self.assertIsNotNone(m, linha)
+                self.assertGreaterEqual(m.group(1), "2026-11-14")
 
     def test_as_contagens_da_f17c_nao_foram_aplicadas(self):
         # Roberto, 2026-11-14: só as 2 lições entram; nenhuma lição antiga ganhou conf=2026-11-14
