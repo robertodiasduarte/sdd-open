@@ -1,19 +1,19 @@
 # Custo — F36_SEGURANCA_APP
 
-> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-01 04:32 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).
+> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-01 19:30 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).
 
 | Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| brainstorm | 1 | 50 | 23997 | 1633892 | 29216 | 0.0000 | n/d | 0h02m26s |
-| define | 1 | 78 | 37110 | 4793471 | 156870 | 0.0000 | n/d | 0h04m52s |
-| design | 1 | 136 | 49938 | 15600848 | 98181 | 0.0000 | n/d | 0h07m27s |
-| build | 1 | 334 | 164558 | 73861923 | 682792 | 0.0000 | 0.0000 + n/d | 0h55m06s |
-| release | 1 | 252 | 75435 | 41441454 | 392007 | 0.0000 | n/d | 0h13m23s |
-| ↳ papel revisor-governanca · claude-opus-5-5 | 1 | 24 | 11220 | 1145979 | 110956 | 0.0000 | n/d | 0h00m00s |
-| sem fase | 0 | 106 | 22908 | 8483149 | 274360 | 0.0000 | n/d | 0h03m38s |
-| revisão | 6 | 1165392 | 150172 | 41088 | 0 | 0.0286 + n/d | 6.4583 + n/d | 0h44m48s |
-| **total** | 11 | 1166348 | 524118 | 145855825 | 1633426 | 0.0286 + n/d | 6.4583 + n/d | 1h26m55s |
+| brainstorm | 1 | 44 | 24029 | 1290344 | 4670 | 0.0000 | n/d | 0h02m26s |
+| define | 1 | 94 | 40114 | 5257979 | 204685 | 0.0000 | n/d | 0h05m23s |
+| design | 1 | 40 | 33435 | 5128268 | 90611 | 0.0000 | n/d | 0h05m04s |
+| build | 1 | 734 | 263720 | 79132323 | 1764228 | 0.0000 | n/d | 2h30m29s |
+| release | 1 | 240 | 53482 | 15942887 | 278810 | 0.0000 | n/d | 0h10m10s |
+| ↳ papel revisor-governanca · claude-opus-5-5 | 2 | 50 | 16808 | 2326375 | 171869 | 0.0000 | n/d | 0h00m00s |
+| sem fase | 0 | 26 | 5219 | 1481150 | 62465 | 0.0000 | n/d | 0h01m04s |
+| revisão | 6 | 1092215 | 161826 | 85888 | 0 | 0.0225 + n/d | 6.4658 + n/d | 1h04m00s |
+| **total** | 11 | 1093393 | 581825 | 108318839 | 2405469 | 0.0225 + n/d | 6.4658 + n/d | 2h54m37s |
 
-Voltas do Verify Gate: 13 (verde na 4ª).
+Voltas do Verify Gate: 3 (verde na 3ª).
 Leitores de sessão: claude LIDO · codex SEM REGISTRO.
-Fora da conta: 2 (sem preço: claude · claude-opus-5-5 (cache, precos-cache.tsv); sem preço: claude · claude-opus-5-5 (entrada e saída, precos.tsv)).
+Fora da conta: 6 (marca: fase sem fim: design (fechada no início de build); marca: fim sem início: design; sem preço: claude · claude-opus-5-5 (cache, precos-cache.tsv); sem preço: claude · claude-opus-5-5 (entrada e saída, precos.tsv); sem preço: claude · claude-sonnet-5-5 (cache, precos-cache.tsv); sem preço: claude · claude-sonnet-5-5 (entrada e saída, precos.tsv)).
