@@ -1,5 +1,11 @@
 # Changelog — sdd-kb
 
+## 2.3.1 — nov/2026
+
+- O check de link quebrado deixa de ler como prosa o bloco de código indentado (4 espaços ou tab, depois de linha em
+  branco, fora de lista): um link de exemplo ali não reprova mais a base. Dentro de uma lista o mesmo recuo continua o
+  item, e o link ali segue conferido.
+
 ## 2.3.0 — nov/2026
 
 Ciclo de manutenção da base (F32), inspirado no "LLM Wiki" de Andrej Karpathy, sem o modelo de autoria dele: a IA

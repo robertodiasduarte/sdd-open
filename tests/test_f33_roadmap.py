@@ -227,6 +227,16 @@ class AT004_ValeOMaisBaixo(Base):
         self.assertIn("F1 Um — aberta", out)
         self.assertIn("s2 v1.1.0 (pausa)", out)
 
+    def test_decisao_com_ledger_em_pausa_fica_aberta_e_avisa(self):
+        # revisão externa da v2.34.0, R3: vale o mais baixo (AT-004), mas o lint diz por que a frente não fecha
+        self.ledger("F1_UM", "s1", "v1.0.0", "pausa")
+        self.fila(self.frentes("## F1 Um\n- features: F1_UM\n- decisao: encerrada 2026-11-20, acabou\n"))
+        rc, out = self.rm("estado")
+        self.assertIn("F1 Um — aberta", out)
+        rc, out = self.rm("lint")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("decisao encerrada com o ledger de F1_UM em pausa", out)
+
     def test_versao_comparada_como_numero(self):
         self.ledger("F1_UM", "s1", "v1.10.0", "shipado")
         self.ledger("F1_UM", "s1", "v1.9.0", "parcial")
@@ -340,6 +350,28 @@ class AT007_WorktreeEBranch(Base):
         self.assertIn("worktree sem linha na fila: feat/nova", out)
         self.assertIn("1 conserto pequeno", out)
         print("AT-007 conserto pequeno (PASS 2 · FAIL 0)")
+
+    def test_git_diff_que_falha_nao_vira_conserto_pequeno(self):
+        # revisão externa da v2.34.0, N2: sem a lista de mudados, a worktree não pode passar por conserto pequeno
+        import shutil
+        bin_falso = self.tmp / "bin-falso"
+        bin_falso.mkdir()
+        falso = bin_falso / "git"
+        falso.write_text("#!/bin/sh\ndiff=0; nome=0\nfor a in \"$@\"; do\n  [ \"$a\" = diff ] && diff=1\n"
+                         "  [ \"$a\" = --name-only ] && nome=1\n  [ \"$a\" = -- ] && nome=0\ndone\n"
+                         "[ $diff = 1 ] && [ $nome = 1 ] && exit 128\n"   # só o diff sem "--" (o do conserto_pequeno)
+                         "exec %s \"$@\"\n" % shutil.which("git"), encoding="utf-8")
+        falso.chmod(0o755)
+        self.fila(self.frentes("## F1 Um\n- features: F1_UM\n"))
+        wt = self.worktree("feat/nova", "wt-nova")
+        self.doc("sdd/features/BRAINSTORM_NOVA.md", repo=wt)
+        path_antes = self.env.get("PATH", "")
+        self.env["PATH"] = str(bin_falso) + os.pathsep + path_antes
+        try:
+            rc, out = self.rm("lint")
+        finally:
+            self.env["PATH"] = path_antes
+        self.assertIn("worktree sem linha na fila: feat/nova", out)
 
     def test_corte_ignora_branch_antiga_mas_nao_worktree_antiga(self):
         self.quando("2026-11-05T10:00:00")

@@ -1004,8 +1004,11 @@ def conserto_pequeno(pasta):
     mb = git("merge-base", "HEAD", REF, cwd=pasta)[1].strip()
     if not mb:
         return False
-    mudados = git("diff", "--name-only", mb, cwd=pasta)[1].splitlines()
-    mudados += git("ls-files", "--others", "--exclude-standard", "--", "sdd/features", cwd=pasta)[1].splitlines()
+    rc_diff, diff, _ = git("diff", "--name-only", mb, cwd=pasta)
+    rc_novos, novos, _ = git("ls-files", "--others", "--exclude-standard", "--", "sdd/features", cwd=pasta)
+    if rc_diff != 0 or rc_novos != 0:
+        return False   # sem a lista do que mudou, não dá para dizer que é conserto pequeno (vale o aviso)
+    mudados = diff.splitlines() + novos.splitlines()
     if any(DOC_FASE.match(p) for p in mudados):
         return False
     trilha = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "trilha.sh")
@@ -1089,6 +1092,11 @@ for f in FRENTES:
         AVISOS.append(("%s %s: decisao %s com a %s %s aberta" % (f.id, f.nome, f.decisao.split(" ")[0],
                                                                   d["disco"][0], d["disco"][1]["mostra"]),
                        "feche a worktree e apague a branch, ou tire a decisao."))
+    for x, u in d["ults"].items():
+        if f.decisao and u and u.get("estado") == "pausa":
+            AVISOS.append(("%s %s: decisao %s com o ledger de %s em pausa" % (f.id, f.nome, f.decisao.split(" ")[0], x),
+                           "a frente fica aberta (vale o estado mais baixo): publique a fatia (shipado ou parcial) "
+                           "ou tire a decisao."))
     for x, u in d["ults"].items():
         if u and not u.get("estado"):
             AVISOS.append(("ledger sem estado: feature %s" % x, "o ledger da release precisa de estado: shipado, parcial ou pausa."))

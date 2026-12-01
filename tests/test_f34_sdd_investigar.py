@@ -752,3 +752,23 @@ class RevisaoExterna2(Base):
             with self.subTest(sql=sql):
                 rc, out = self.lint(documento(self.c1, consultas="### Q-01\n\n```sql\n%s\n```\n" % sql))
                 self.assertEqual(rc, 0, out)
+
+    def test_r4_validade_com_ref_inexistente_reprova(self):
+        rc, out = self.lint(documento(self.c1), "--validade", "--hoje", "2026-11-10", "--ref", "nao-existe")
+        self.assertEqual(rc, 2, out)
+        self.assertIn("referência desconhecida", out)
+        self.assertNotIn("VALIDO", out)
+
+    def test_n1_email_seguido_de_dois_pontos_reprova(self):
+        for trecho in ("contato " + "fulano" + "@" + "empresa.com.br: ligar depois",
+                       "acesso " + "fulano" + "@" + "empresa.com.br:segredo"):
+            with self.subTest(trecho=trecho):
+                rc, out = self.lint(documento(self.c1).replace("As gravações não têm data.", trecho))
+                self.assertEqual(rc, 2, out)
+                self.assertIn("dado-pessoal", out)
+
+    def test_n1_remoto_ssh_continua_passando(self):
+        for trecho in ("remoto git" + "@" + "github.com:org/repo.git", "remoto git" + "@" + "gitlab.com:grupo/sub/projeto"):
+            with self.subTest(trecho=trecho):
+                rc, out = self.lint(documento(self.c1).replace("As gravações não têm data.", trecho))
+                self.assertEqual(rc, 0, out)

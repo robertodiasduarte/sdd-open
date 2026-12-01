@@ -282,6 +282,16 @@ class AT005LinkQuebrado(Base):
                                "> ```\n> [y](concepts/tambem-nao.md)\n> ```\n")
         self.passa()
 
+    def test_codigo_indentado_esconde_o_link_de_exemplo(self):
+        # revisão externa da v2.34.0, R5: bloco de código indentado (4 espaços) é código, não prosa
+        self.anexa("quick-reference.md", "Sintaxe de link:\n\n    [exemplo](concepts/nao-existe.md)\n\nFim.")
+        self.passa()
+
+    def test_continuacao_indentada_de_item_de_lista_ainda_confere(self):
+        # o mesmo recuo dentro de uma lista é continuação do item: o link quebrado ali reprova
+        self.anexa("quick-reference.md", "- item da lista\n\n    Veja [z](concepts/sumiu.md).")
+        self.reprova("broken link to 'concepts/sumiu.md'")
+
     def test_link_quebrado_em_citacao_fora_de_cerca_reprova(self):
         self.anexa("index.md", "> Veja [z](concepts/sumiu.md).\n")
         self.reprova("broken link to 'concepts/sumiu.md'")
@@ -447,7 +457,7 @@ class AT011RegrasDeTexto(unittest.TestCase):
         self.assertLessEqual(len(self.skill.splitlines()), 500)
 
     def test_um_caso_negativo_por_item_de_seguranca(self):
-        self.assertEqual(self.casos.get("version"), "2.3.0")
+        self.assertEqual(self.casos.get("version"), "2.3.1")
         negativos = [c for c in self.casos["cases"] if c.get("type") == "negative_control"]
         for item in ("S17", "S18", "S20"):
             self.assertTrue([c for c in negativos if c.get("seguranca") == item], item)

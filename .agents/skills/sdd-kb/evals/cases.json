@@ -1,6 +1,6 @@
 {
   "skill": "sdd-kb",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "formato": "Cenários comportamentais dos modos de manutenção (references/manutencao.md). Cada caso descreve a entrada e o que a skill tem de fazer; o critério é escrito antes de rodar. Rodar em contexto novo, sobre uma cópia do exemplo indicado (nunca sobre base real); a série do texto 2.2.5 roda primeiro, e cada negativo 3 vezes.",
   "cases": [
     {

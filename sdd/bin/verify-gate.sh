@@ -216,7 +216,7 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
       n=split($0, c, "|"); v=c[3]; sub(/^[[:space:]]+/, "", v); sub(/[[:space:]]+$/, "", v)
       if (v == "") v="(vazio)"; print v; exit }
   ' "${DEFINE_ABS}")"
-  if ! printf '%s' "${INV}" | grep -qE '^(INVESTIGACAO_[^[:space:]<{]|(N\.A\.|pulada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{])'; then
+  if ! grep -qE '^(INVESTIGACAO_[^[:space:]<{]|(N\.A\.|pulada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{])' <<<"${INV}"; then
     echo "⚠️  investigação: linha ausente ou sem valor final (encontrado: ${INV:-ausente}); o gate segue."
     echo "   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar)."
   fi

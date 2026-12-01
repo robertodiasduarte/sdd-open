@@ -71,6 +71,7 @@ RE_EMAIL_ANTES = re.compile(r"[A-Za-z0-9._%+-]{1,64}$")
 RE_EMAIL_DEPOIS = re.compile(r"^[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){0,8}\.[A-Za-z]{2,24}")
 DOMINIOS_DE_EXEMPLO = ("example.com", "example.org", "example.net")
 JANELA_EMAIL = 64
+RE_CAMINHO_DE_REMOTO = re.compile(r"[^\s:@]*(?:/|\.git\b)")   # o caminho de um remoto ssh tem / ou .git
 LIMITE_VALOR_NA_MENSAGEM = 40   # caracteres de uma célula repetidos numa mensagem de erro
 SEGREDOS = (
     ("string de conexão com senha", re.compile(r"[a-z][a-z0-9+.-]{1,20}://[^:\s/@]{1,64}:[^@\s]{1,128}@", re.I)),
@@ -235,7 +236,7 @@ def tem_email(linha: str) -> bool:
         antes = RE_EMAIL_ANTES.search(linha[max(0, i - JANELA_EMAIL):i])
         depois = RE_EMAIL_DEPOIS.match(linha[i + 1:i + 1 + 600])
         fim = i + 1 + (depois.end() if depois else 0)
-        remoto_ssh = linha[fim:fim + 1] == ":"   # remoto ssh (usuário, arroba, host, dois-pontos) não é e-mail
+        remoto_ssh = linha[fim:fim + 1] == ":" and bool(RE_CAMINHO_DE_REMOTO.match(linha, fim + 1))   # git@host:org/repo
         if antes and depois and not remoto_ssh and depois.group(0).lower() not in DOMINIOS_DE_EXEMPLO:
             return True
         i = linha.find("@", i + 1)
@@ -431,6 +432,8 @@ def validade(doc: Documento, arquivo: Path, ref: str, hoje: datetime.date) -> tu
     commit = m.group(1) if m else ""
     if not commit or git(raiz, "rev-parse", "--verify", "-q", commit + "^{commit}").returncode != 0:
         return 2, ["FALHA validade: commit desconhecido: %s" % (commit or "(sem Commit no cabeçalho)")]
+    if git(raiz, "rev-parse", "--verify", "-q", ref + "^{commit}").returncode != 0:
+        return 2, ["FALHA validade: referência desconhecida: %s (confira o --ref)" % ref]
     linhas: list[str] = []
     for a in doc.afirmacoes:
         if a["classe"] != "codigo":
@@ -438,8 +441,10 @@ def validade(doc: Documento, arquivo: Path, ref: str, hoje: datetime.date) -> tu
         for caminho in caminhos_de(a["evidencia"]):
             if git(raiz, "cat-file", "-e", "%s:%s" % (commit, caminho)).returncode != 0:
                 return 2, ["FALHA validade: caminho desconhecido: %s (%s) não existe em %s" % (caminho, a["id"], commit)]
-            saida = git(raiz, "diff", "--name-only", "--no-renames", commit, ref, "--", caminho).stdout
-            vencida = bool(saida.strip())
+            diff = git(raiz, "diff", "--name-only", "--no-renames", commit, ref, "--", caminho)
+            if diff.returncode != 0:
+                return 2, ["FALHA validade: git diff %s %s falhou para %s (%s)" % (commit, ref, caminho, a["id"])]
+            vencida = bool(diff.stdout.strip())
             if vencida:
                 linhas.append("VENCIDA %s (codigo: %s mudou desde %s)" % (a["id"], caminho, commit))
                 break

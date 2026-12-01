@@ -420,6 +420,7 @@ ESQUEMA = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 REFERENCIA = re.compile(r'^\s{0,3}\[(?!\^)[^\]]+\]:\s*(?:<([^>]+)>|(\S+))(?:\s+"[^"]*")?\s*$')
 CAMINHO = re.compile(r"(?:/|\.[A-Za-z][A-Za-z0-9]{0,4})$")
 ABRE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+INDENTADO = re.compile(r"^(?: {4}|\t)")   # indented code block: 4 spaces or a tab
 CITACAO = re.compile(r"^(?: {0,3}> ?)+")   # a fence inside a block quote (> ~~~) is still a fence
 ENTRADA = re.compile(r"^## \[(\d{4}-\d{2}-\d{2})\] (criar|adotar|ingerir|arquivar|revisar|lint) \| \S.*$")
 ITEM = re.compile(r"^\s*([-*+]|\d+[.)])\s+\S")
@@ -429,21 +430,44 @@ ORFAO_DIRS = ("concepts", "patterns", "reference")
 
 
 def _linhas_fora_de_cerca(path):
-    """(number, line, inside_fence) — a fence closes only with the same character and at least the same length."""
+    """(number, line, inside_code) — a fence closes only with the same character and at least the same length; an
+    indented block (4 spaces or a tab, after a blank line, outside a list) is code too. Inside a list the same indent
+    continues the item, so a link there is still checked."""
     fence = None
+    em_lista = False
+    anterior_em_branco = True
+    em_codigo_indentado = False
     for num, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         corpo = CITACAO.sub("", line)
         m = ABRE.match(corpo)
+        branco = not corpo.strip()
         if fence is not None:
             if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) \
                     and not corpo.strip()[len(m.group(1)):].strip():
                 fence = None
+            anterior_em_branco = False
+            yield num, line, True
+            continue
+        if em_codigo_indentado and (branco or INDENTADO.match(corpo)):
+            anterior_em_branco = branco
+            yield num, line, True
+            continue
+        em_codigo_indentado = False
+        if not branco and INDENTADO.match(corpo) and anterior_em_branco and not em_lista:
+            em_codigo_indentado = True
+            anterior_em_branco = False
             yield num, line, True
             continue
         if m:
             fence = m.group(1)
+            anterior_em_branco = False
             yield num, line, True
             continue
+        if ITEM.match(corpo):
+            em_lista = True
+        elif not branco and not corpo[:1].isspace() and anterior_em_branco:
+            em_lista = False   # parágrafo na margem depois de linha em branco fecha a lista
+        anterior_em_branco = branco
         yield num, line, False
 
 

@@ -5,7 +5,7 @@ compatibility: Requer python3 >= 3.9 (só stdlib) para o validador e bash >= 3.2
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.3.0"
+  version: "2.3.1"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
 ---
@@ -13,7 +13,7 @@ metadata:
 # SDD KB
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-kb v2.3.0 · nov/2026`
+`sdd-kb v2.3.1 · nov/2026`
 
 ## Quick start
 
