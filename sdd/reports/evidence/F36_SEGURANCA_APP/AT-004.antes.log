@@ -1,0 +1,14 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at004_ test_f36_seguranca_app
+# rodado na árvore dfd3c24 (base da F36, antes do código), só com o teste e as fixtures da F36
+test_at004_app_de_pagina_unica_nao_acusa_rastro_falso (test_f36_seguranca_app.Vazamento) ... ok
+test_at004_caminho_do_windows_no_erro (test_f36_seguranca_app.Vazamento) ... FAIL
+test_at004_endereco_de_script_malformado_nao_derruba_a_conferencia (test_f36_seguranca_app.Vazamento) ... FAIL
+test_at004_rastro_forte_conta_mesmo_com_200_e_map_do_2o_script (test_f36_seguranca_app.Vazamento) ... FAIL
+test_at004_rastro_map_e_versao (test_f36_seguranca_app.Vazamento) ... FAIL
+FAIL: test_at004_caminho_do_windows_no_erro (test_f36_seguranca_app.Vazamento)
+FAIL: test_at004_endereco_de_script_malformado_nao_derruba_a_conferencia (test_f36_seguranca_app.Vazamento)
+FAIL: test_at004_rastro_forte_conta_mesmo_com_200_e_map_do_2o_script (test_f36_seguranca_app.Vazamento)
+FAIL: test_at004_rastro_map_e_versao (test_f36_seguranca_app.Vazamento)
+Ran 5 tests in 2.583s
+FAILED (failures=4)
+[exit=1]

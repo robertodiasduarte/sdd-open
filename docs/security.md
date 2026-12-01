@@ -3,7 +3,7 @@
 # Security built into the flow: `sdd-seguranca`
 
 AI builds the happy path and forgets the lock. SDD Open asks for the lock in the phase where it costs least, from
-one catalog of the 22 most common security failures of AI-built apps (table without row-level security, secret key
+one catalog of the 24 most common security failures of AI-built apps (table without row-level security, secret key
 in the code, another user's record by id, open CORS, user HTML rendered raw, missing security headers, hidden
 instructions in a document, an agent with too much power, and more). Each catalog item carries, in one place:
 
@@ -34,7 +34,7 @@ stack). A project without Supabase never gets a Supabase rule.
 | Define, step 12 | `sdd-seguranca` in Define mode: without login, public route, third-party data, upload, database or paid AI, it answers N.A. in one line; otherwise it proposes up to 5 items per round, one decision each (apply · refuse with reason · defer). Applied items become acceptance tests in the Verify Gate. It warns, it does not lock |
 | Design | the `## Segurança` section: where each secret lives, who sees and changes each table, each agent's credential, host headers and CORS, and the "how to avoid" of each applied item as a decision. `design-lint.py` warns (exit 0) if it is missing |
 | Build | `seguranca-varredura.sh --regras` before the first task; the BUILD_REPORT lists refused and deferred items once |
-| Release | the scan on every release (item 10 of 0a) and the model pass 0c against the fixed checklist |
+| Release | the scan on every release (item 10 of 0a), the model pass 0c against the fixed checklist and, after the deploy, the published-app check (item 10) |
 | Any time | incident mode: "the key leaked", "the table was open" — close the door first, then preserve evidence, size it, fix, notify, record |
 
 ## The scan
@@ -66,3 +66,35 @@ that line or the line above. Without a reason it does not count, and the scan sa
 already leaked, and incident mode starts by rotating it.
 
 Other modes read the same catalog: `--stack`, `--regras`, `--checklist`, `--agents`.
+
+## The published-app check
+
+```text
+bash sdd/bin/seguranca-app.sh --feature F [--commit SHA]
+bash sdd/bin/seguranca-app.sh --ficha --define sdd/features/DEFINE_F.md --feature F
+```
+
+It reads what **any visitor** gets from the app that is live, and only that: GET, HEAD and OPTIONS, at most 30
+requests, no cookie, no login, no form, and only on the domains of the `security.app_url` and `security.app_dominios`
+slots (a redirect out of that list is not followed). An empty `security.app_url` turns it off. The release runs it after
+the deploy, next to the smoke, without a new OK, because it only reads.
+
+The probes live in the `## Sondas` table of the catalog, each one citing its item: headers judged by **value** (S13:
+HSTS of 180 days or more, a CSP that limits scripts, framing, `nosniff`, Referrer-Policy, Permissions-Policy), CORS that
+reflects a fake `Origin` with credentials (S14), a stack trace on a missing route, a downloadable `.map` and a version
+in `Server`/`X-Powered-By` (S15), a secret key in a served script (S11), `/.env` and `/.git/HEAD` (S23) and cookies
+without `Secure`/`HttpOnly` (S24).
+
+`sdd/reports/evidence/<F>/APP_PUBLICADO.md` keeps the proof, with cookie values, response bodies and keys masked. It
+shows our grade (A+ to F, by value) next to the grade a public header checker would give by presence, and a
+"misleading green" section: a public checker gave an A to `Strict-Transport-Security: max-age=0`, which turns HSTS
+off. `--ficha` prints the single line the release copies to the handoff, in `## Falta`, never as a bug and never in
+`## Alertas`: findings count as pending only when the Define recorded the `rota-publica` or `login` trigger.
+
+| Exit | Meaning |
+|---|---|
+| `0` | `RESULTADO: SEM ACHADO` |
+| `1` | `RESULTADO: ACHADOS` |
+| `2` | `RESULTADO: CHAVE EXPOSTA` — the release stops: incident mode, rotate the key first |
+| `3` | `RESULTADO: INCONCLUSIVO` — the page did not answer; never ✅ |
+| `64` | `RESULTADO: ERRO DE USO` — empty slot, URL outside the list, unreadable catalog, probe without a rule |

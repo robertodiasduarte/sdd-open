@@ -5,7 +5,8 @@
 # Por que existe: as duas falhas mais caras de app feito com IA (chave secreta no código e tabela sem RLS) passam
 # por qualquer revisão apressada; aqui elas param a publicação, e o resto vira aviso com a prova à mão.
 # O catálogo (.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md) é a fonte única: este script é o
-# único leitor dele, e serve também o bloco do AGENTS.md (init/sync), as regras do build e a lista do release.
+# leitor das fichas (sdd/bin/seguranca-app.sh lê as fichas e a seção ## Sondas, depois do deploy), e serve também
+# o bloco do AGENTS.md (init/sync), as regras do build e a lista do release.
 #
 # USO-INICIO
 #   seguranca-varredura.sh [--raiz DIR] [--catalogo ARQ] [--base REF] [--saida ARQ]

@@ -3,7 +3,8 @@
 > Fonte única das falhas de segurança mais comuns em app feito com IA. Um item serve a todas as fases:
 > a **frase** previne (o agente a lê ao construir), o **at** vira teste de aceitação no Define, o **evitar**
 > vira decisão no Design, o **padrao** alimenta a varredura da publicação e o **confira** é a prova à mão
-> para quem não roda script. Quem lê este arquivo por máquina é só `sdd/bin/seguranca-varredura.sh`.
+> para quem não roda script. Quem lê este arquivo por máquina são `sdd/bin/seguranca-varredura.sh` (as fichas) e
+> `sdd/bin/seguranca-app.sh` (as fichas e a seção `## Sondas`, que confere o app publicado).
 
 ## Como ler uma ficha
 
@@ -359,3 +360,64 @@ Dispensa de um achado da varredura: na linha dele, ou na de cima, um comentário
 - at: When uma alteração é entregue, the system shall vir com a lista das proteções que ela toca e a confirmação de que nenhuma foi afrouxada sem OK.
 - confira: Em cada entrega, pergunte: alguma política, limite, cabeçalho ou checagem foi removida ou afrouxada? Leia o diff procurando por isso.
 - ref: OWASP A04:2021 · CWE-1188
+
+### S23 — Arquivo interno exposto no site
+- stack: web
+- fase: release
+- gravidade: alta
+- bloqueia: nao
+- agents: nao
+- gatilho: rota-publica
+- padrao: só à mão
+- arquivos: *
+- frase: A pasta publicada contém só o que o visitante precisa: nada de `.env`, `.git`, cópia de banco nem arquivo de configuração com senha.
+- evitar: Publique a partir da pasta gerada pelo build (não da raiz do projeto) e bloqueie no host todo caminho que começa por ponto.
+- at: If um visitante pede `/.env` ou `/.git/HEAD` no app publicado, then the system shall responder sem o conteúdo do arquivo (404 ou a página comum).
+- confira: No navegador, abra o endereço do app seguido de `/.env` e depois de `/.git/HEAD`: tem de aparecer a página de "não encontrado", nunca linhas como `CHAVE=valor` ou `ref: refs/heads/main`.
+- ref: OWASP A05:2021 · CWE-538
+
+### S24 — Cookie sem as travas Secure e HttpOnly
+- stack: web
+- fase: release
+- gravidade: media
+- bloqueia: nao
+- agents: nao
+- gatilho: login, rota-publica
+- padrao: só à mão
+- arquivos: *
+- frase: Todo cookie que o app grava sai com `Secure` (só por https) e `HttpOnly` (o JavaScript da página não lê), e o de sessão também com `SameSite`.
+- evitar: Configure as travas no ponto único que grava o cookie (o provedor de login ou o servidor), não em cada página.
+- at: When o app publicado grava um cookie, the system shall enviá-lo com `Secure` e `HttpOnly`.
+- confira: No navegador, ferramentas, aba de aplicação (ou armazenamento), cookies do site: cada um tem de mostrar as colunas Secure e HttpOnly marcadas.
+- ref: OWASP A05:2021 · CWE-614 · CWE-1004
+
+## Sondas
+
+O que o script `seguranca-app.sh` confere no app publicado, como qualquer visitante (GET, HEAD e OPTIONS, só nos domínios
+do slot `security.app_url`/`security.app_dominios`). Cada linha cita a ficha; a gravidade, o "como consertar" (`evitar`) e
+o "como provar" (`confira`) vêm dela. `tipo`: `achado` conta na nota e na saída; `limpeza` tira só o "+" da nota;
+`informativo` não muda a nota. A coluna "verde enganoso" diz o que um verificador público de cabeçalhos, que confere só
+a presença, aprovaria e esta conferência não aprova. Sonda nova precisa de linha aqui **e** de regra no script (sem
+uma das duas, o script para).
+
+| sonda | ficha | tipo | reprova quando | verde enganoso |
+|---|---|---|---|---|
+| A13-hsts | S13 | achado | `Strict-Transport-Security` ausente, ou `max-age` menor que 15552000 (180 dias); `max-age=0` desliga o HSTS | o cabeçalho presente conta como verde, mesmo com `max-age=0` |
+| A13-csp | S13 | achado | `Content-Security-Policy` ausente, sem `script-src` nem `default-src`, ou com `unsafe-inline` sem nonce nem hash | uma CSP só com `upgrade-insecure-requests` conta como verde e não limita nenhum script |
+| A13-moldura | S13 | achado | nem `X-Frame-Options` (DENY ou SAMEORIGIN) nem `frame-ancestors` na CSP | — |
+| A13-nosniff | S13 | achado | `X-Content-Type-Options` diferente de `nosniff` | — |
+| A13-referrer | S13 | achado | `Referrer-Policy` ausente, ou `unsafe-url`, ou `no-referrer-when-downgrade` | o cabeçalho presente conta como verde, mesmo com `unsafe-url` |
+| A13-permissions | S13 | achado | `Permissions-Policy` ausente ou vazio | — |
+| A13-xss-obsoleto | S13 | limpeza | `X-XSS-Protection` presente (obsoleto; navegadores atuais ignoram) | — |
+| A13-coop | S13 | informativo | `Cross-Origin-Opener-Policy` ausente | — |
+| A13-coep | S13 | informativo | `Cross-Origin-Embedder-Policy` ausente | — |
+| A13-corp | S13 | informativo | `Cross-Origin-Resource-Policy` ausente | — |
+| A14-reflexo | S14 | achado | um `Origin` falso volta em `Access-Control-Allow-Origin` junto com `Access-Control-Allow-Credentials: true` | só o `*` é apontado; o reflexo da origem, que é pior, passa |
+| A14-estrela | S14 | limpeza | `Access-Control-Allow-Origin: *` na página (sem credenciais) | — |
+| A15-rastro | S15 | achado | a rota inexistente devolve rastro de pilha, erro de SQL ou caminho de arquivo do servidor | — |
+| A15-map | S15 | achado | o `.map` de um JS da página responde 200 com o mapa do código | — |
+| A15-versao | S15 | achado | `Server` ou `X-Powered-By` traz número de versão | — |
+| A11-js | S11 | achado | a expressão do S11 casa num JS servido pela página ou no HTML dela (saída 2: é incidente) | — |
+| A23-env | S23 | achado | `/.env` responde 200 com linhas `NOME=valor` | — |
+| A23-git | S23 | achado | `/.git/HEAD` responde 200 com `ref: refs/` ou um commit | — |
+| A24-cookie | S24 | achado | um `Set-Cookie` da página sem `Secure` ou sem `HttpOnly` | — |

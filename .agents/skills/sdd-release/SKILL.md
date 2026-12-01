@@ -1,12 +1,12 @@
 ---
 name: sdd-release
 description: >-
-  Fase 4 do SDD Open — pipeline de publicação protegido em 4 fases: gate determinístico (lint, landmines, drift, Verify Gate), passadas de regressão e segurança, commit atômico com ledger em sdd/releases/, UMA aprovação humana antes do push/deploy e, depois dele, só papel: colheita do playbook para o lote, ficha por acréscimo e um commit só, sem nova pergunta (a única parada possível é o smoke vermelho depois do deploy). Use quando o usuário disser /sdd-release, "publica", "sobe pra produção" ou "faz o deploy".
+  Fase 4 do SDD Open — pipeline de publicação protegido em 4 fases: gate determinístico (lint, landmines, drift, Verify Gate), passadas de regressão e segurança, commit atômico com ledger em sdd/releases/, UMA aprovação humana antes do push/deploy e, depois dele, só papel: colheita do playbook para o lote, ficha por acréscimo e um commit só, sem nova pergunta (as únicas paradas possíveis, depois do deploy, são o smoke vermelho e a chave secreta servida no app publicado). Use quando o usuário disser /sdd-release, "publica", "sobe pra produção" ou "faz o deploy".
 compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos slots de sdd/config.yaml; slot vazio é pulado e declarado.
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.22.0"
+  version: "2.23.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,7 +15,7 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.22.0 · nov/2026`
+`sdd-release v2.23.0 · nov/2026`
 
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
@@ -266,7 +266,7 @@ nenhuma superfície: declare a passada pulada, não "revisada sem achados".
 Ao entrar aqui, diga à pessoa, **uma frase por etapa**, o que vem e se é obrigatório agora ou pode esperar: a
 coluna "Para que serve" da tabela `## Depois do push — o que é cada etapa` de `references/como-falar.md`, sem
 número de passo. A linha inteira (o que acontece sem a etapa) só quando ela pedir ou responder "não sei". Daqui
-até o fim há **uma parada possível**: o smoke vermelho depois do deploy (item 10). O resto roda sem pergunta e
+até o fim há **duas paradas possíveis**, as duas no item 10: o smoke vermelho e a chave secreta servida no app publicado. O resto roda sem pergunta e
 vai para o recibo **Decidi sozinho** do relatório final.
 
 7b. **Smoke antes do push** (a produção ainda tem o código velho), com os argumentos do 6b:
@@ -306,6 +306,10 @@ vai para o recibo **Decidi sozinho** do relatório final.
     do commit, publicado por este mesmo fluxo), **corrigir** (volta ao build; pendência 🐛), **seguir com motivo** (falso
     positivo; o motivo vai para a ficha) ou **não sei** · `3` e `64` ⇒ pendência 🐛 na ficha, nunca ✅ · `10` e `11` declarados.
 
+    **App publicado.** Quando o smoke depois do deploy roda, roda também `bash sdd/bin/seguranca-app.sh --feature {F} --commit <SHA publicado>`
+    (só lê, sem OK novo; `references/seguranca.md`, "Depois do deploy"). `2` ⇒ pare: a chave já foi servida a qualquer visitante, e o
+    modo incidente da `sdd-seguranca` vem antes de qualquer outra coisa, sem reverter. `0`, `1`, `3` e `64` seguem.
+
     **Evidência bruta.** Com a Release desta publicação no ar, `bash .agents/skills/sdd-release/scripts/anexar-bruto.sh {F} <tag>`
     anexa `sdd/reports/evidence/{F}/bruto/` (fora do git), varrido antes; sem parada: a frase e o 🐛 em `references/bruto.md`.
 
@@ -339,7 +343,7 @@ Toda mensagem daqui em diante diz que a publicação já terminou: uma espera se
     o do commit publicado, não o da frente) grava o bloco `## Publicado` da ficha a partir dos ledgers
     (exit 2 ⇒ um ledger ilegível: a linha dele diz `n/d`; cite-o no relatório). Depois, pela `sdd-handoff`, você escreve
     **só** o que o ledger não diz: `## Falta` (pendências em 🐛 bug fix e ✨ melhoria, os avisos da Fase 0 que não
-    abortaram), os alertas (as de segurança e a linha fixa `/sdd-seguranca app <URL>`: `references/seguranca.md`), a
+    abortaram), os alertas de segurança, a linha do app publicado (`seguranca-app.sh --ficha`, em `## Falta`, nunca 🐛 nem em Alertas: `references/seguranca.md`), a
     linha `Curadoria:` do item 13, o veredito 0d (WAIVED com registro completo) e, com `PUBLICA` no item 7, a pendência
     ✨ de tirar os documentos do gatilho do deploy, e o Status (✅ com `estado: shipado`; senão 🚢). Nada do que está no
     bloco Publicado se repete no "Histórico de slices". Ledger com `trilha: curta` ⇒ **ficha curta**: Ficha, Publicado e Falta, até 20 linhas.
@@ -437,7 +441,7 @@ até 20 linhas) e a colheita, que sem DESIGN nem BUILD_REPORT dá `0 deltas (sem
   As garantias (conferidor, fronteira de escrita, pergunta para toda mudança de regra) foram junto para o lote.
 - **Um commit de papel, coberto pelo OK** — 28 de 49 deploys medidos não tinham arquivo publicável; um commit só, com
   a pessoa sabendo antes se ele publica, troca várias paradas e vários deploys por nenhuma.
-- **Uma parada só depois do OK** — o que está no ar e quebrou pede decisão na hora; o resto (arquivar, apagar a
+- **Duas paradas depois do OK, as duas no item 10** — o que está no ar e quebrou pede decisão na hora, e uma chave secreta servida já vazou; o resto (arquivar, apagar a
   branch remota já integrada, colher) se desfaz com um comando, que vai no recibo.
 - **A ficha cresce por acréscimo** — a mesma publicação escrita 6 vezes (ficha, histórico, ledger, changelog,
   relatório, resumo) deixa fichas de 140 a 234 linhas; o bloco Publicado sai do ledger por script, e o agente

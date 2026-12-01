@@ -1,0 +1,10 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at009_ test_f36_seguranca_app
+test_at009_a_varredura_e_o_script_novo_veem_as_mesmas_fichas_e_a_mesma_ordem (test_f36_seguranca_app.Catalogo) ... ok
+test_at009_os_dois_leitores_veem_as_mesmas_fichas (test_f36_seguranca_app.Catalogo) ... ok
+test_at009_sonda_com_ficha_inexistente_ou_sem_regra_sai_64 (test_f36_seguranca_app.Catalogo) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.906s
+
+OK
+[exit=0]

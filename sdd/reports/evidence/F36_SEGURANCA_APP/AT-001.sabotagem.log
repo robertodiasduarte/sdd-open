@@ -1,0 +1,17 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at001_ test_f36_seguranca_app
+# sabotagem: sdd/bin/seguranca-app.sh: «HSTS_MIN = 15552000» → «HSTS_MIN = 0» (cópia de HEAD 2641e30)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_at001_caso_de_origem_hsts_zero_e_csp_vazia (test_f36_seguranca_app.Cabecalhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RwqV0l/copia/tests/test_f36_seguranca_app.py", line 148, in test_at001_caso_de_origem_hsts_zero_e_csp_vazia
+    self.assertIn("## Achados (2)", rel)
+AssertionError: '## Achados (2)' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: ACHADOS\ndata: 2026-12-01T01:44:35Z · commit: - · seguranca-app 1.1.0\nurl: ` http://127.0.0.1:63233/ ` · requisições: 6 de 30\nnota: B · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Achados (1)\n\n### S13 · A13-csp — Cabeçalhos de segurança ausentes (gravidade media)\n- **O que é:** `Content-Security-Policy` ausente, sem `script-src` nem `default-src`, ou com `unsafe-inline` sem nonce nem hash\n- **O risco neste app:** lido: ` Content-Security-Policy: upgrade-insecure-requests `\n- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.\n- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.\n\n## Verde enganoso\n\n- A13-csp: uma CSP só com `upgrade-insecure-requests` conta como verde e não limita nenhum script; aqui é achado.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.215s
+
+FAILED (failures=1)
+[exit=1]

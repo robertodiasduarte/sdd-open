@@ -1,7 +1,7 @@
 """Contrato do catálogo da sdd-seguranca (F18/F20, AT-008).
 
 O catálogo é a fonte única: a gramática é conferida pelo próprio leitor (sdd/bin/seguranca-varredura.sh, LM-005:
-um parser só); aqui ficam o conteúdo (22 itens, quem bloqueia, quem vai para o AGENTS.md), a cobertura de cada
+um parser só); aqui ficam o conteúdo (24 itens, quem bloqueia, quem vai para o AGENTS.md), a cobertura de cada
 padrão por um caso que acusa e um que não acusa, e a regra de não citar o material de origem.
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ TESTE_VARREDURA = RAIZ / "tests/test_seguranca_varredura.py"
 
 
 def fichas() -> dict:
-    texto = CATALOGO.read_text(encoding="utf-8").split("\n## Itens\n", 1)[1]
+    texto = CATALOGO.read_text(encoding="utf-8").split("\n## Itens\n", 1)[1].split("\n## ", 1)[0]   # F36: ## Sondas vem depois
     saida = {}
     for bloco in re.split(r"(?m)^### ", texto)[1:]:
         cab, *linhas = bloco.strip().splitlines()
@@ -34,9 +34,9 @@ class Catalogo(Sandbox):
         rc, out, err = self.roda([BASH, SCRIPT, "--catalogo", CATALOGO, "--stack"], p)
         self.assertEqual(rc, 0, out + err)
 
-    def test_22_itens_em_sequencia_com_os_13_campos(self):
+    def test_24_itens_em_sequencia_com_os_13_campos(self):
         f = fichas()
-        self.assertEqual(list(f), ["S%02d" % k for k in range(1, 23)])
+        self.assertEqual(list(f), ["S%02d" % k for k in range(1, 25)])
         for sid, c in f.items():
             with self.subTest(item=sid):
                 self.assertEqual(len(c), 14, c)   # 13 campos + o nome da falha

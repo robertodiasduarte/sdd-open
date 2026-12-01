@@ -1,0 +1,7 @@
+$ (árvore 6078fa8, antes dos consertos da rodada 2, com o teste novo) cd tests && python3 -B -m unittest -k <teste> test_f36_seguranca_app
+test_at004_rastro_forte: FAILED (failures=1)
+test_at005_chave_no_caminho: FAILED (failures=1)
+test_at006_location_malformado: FAILED (failures=2)
+test_at006_app_url_com_porta: FAILED (failures=1)
+test_at008_query_com_virgula: FAILED (failures=1)
+test_at010_rodada_nova_inconclusiva: FAILED (failures=1)

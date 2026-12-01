@@ -1,0 +1,9 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at003_ test_f36_seguranca_app
+# rodado na árvore dfd3c24 (base da F36, antes do código), só com o teste e as fixtures da F36
+test_at003_origem_refletida_com_credenciais_e_estrela (test_f36_seguranca_app.Cors) ... FAIL
+test_at003_reflexo_so_no_get_tambem_e_achado (test_f36_seguranca_app.Cors) ... FAIL
+FAIL: test_at003_origem_refletida_com_credenciais_e_estrela (test_f36_seguranca_app.Cors)
+FAIL: test_at003_reflexo_so_no_get_tambem_e_achado (test_f36_seguranca_app.Cors)
+Ran 2 tests in 1.027s
+FAILED (failures=2)
+[exit=1]

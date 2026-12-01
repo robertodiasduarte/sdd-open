@@ -1,0 +1,19 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at010_ test_f36_seguranca_app
+# rodado na árvore dfd3c24 (base da F36, antes do código), só com o teste e as fixtures da F36
+test_at010_erro_de_argumento_tambem_regrava_o_relatorio (test_f36_seguranca_app.Ficha) ... FAIL
+test_at010_erro_de_uso_e_conferencia_parcial_nao_viram_aprovacao (test_f36_seguranca_app.Ficha) ... FAIL
+test_at010_ficha_de_outra_publicacao_e_erro_antes_do_ficha (test_f36_seguranca_app.Ficha) ... ERROR
+test_at010_gatilho_so_vale_na_sessao_seguranca (test_f36_seguranca_app.Ficha) ... FAIL
+test_at010_linha_da_ficha_pelo_gatilho_do_define (test_f36_seguranca_app.Ficha) ... FAIL
+test_at010_rodada_nova_inconclusiva_ou_desligada_nao_repete_nota_velha (test_f36_seguranca_app.Ficha) ... FAIL
+test_at010_textos_da_release_e_da_skill (test_f36_seguranca_app.Ficha) ... FAIL
+ERROR: test_at010_ficha_de_outra_publicacao_e_erro_antes_do_ficha (test_f36_seguranca_app.Ficha)
+FAIL: test_at010_erro_de_argumento_tambem_regrava_o_relatorio (test_f36_seguranca_app.Ficha)
+FAIL: test_at010_erro_de_uso_e_conferencia_parcial_nao_viram_aprovacao (test_f36_seguranca_app.Ficha)
+FAIL: test_at010_gatilho_so_vale_na_sessao_seguranca (test_f36_seguranca_app.Ficha)
+FAIL: test_at010_linha_da_ficha_pelo_gatilho_do_define (test_f36_seguranca_app.Ficha)
+FAIL: test_at010_rodada_nova_inconclusiva_ou_desligada_nao_repete_nota_velha (test_f36_seguranca_app.Ficha)
+FAIL: test_at010_textos_da_release_e_da_skill (test_f36_seguranca_app.Ficha)
+Ran 7 tests in 3.097s
+FAILED (failures=6, errors=1)
+[exit=1]

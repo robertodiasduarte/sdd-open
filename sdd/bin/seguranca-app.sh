@@ -1,0 +1,806 @@
+#!/usr/bin/env bash
+# seguranca-app.sh — confere o app publicado como qualquer visitante o vê (GET, HEAD e OPTIONS), só nos domínios do
+# slot, e grava a prova com a nossa nota (A+ a F, pelo valor) ao lado da nota "por presença" de um verificador público.
+#
+# Por que existe: um verificador público de cabeçalhos aprova a presença (nota A com HSTS max-age=0 e uma CSP que não
+# limita script). Aqui cada regra julga o valor, o texto didático vem do catálogo da sdd-seguranca (fichas e a seção
+# ## Sondas) e a release roda isto depois do deploy, sem OK novo, porque só lê.
+#
+# USO-INICIO
+#   seguranca-app.sh [--raiz DIR] [--catalogo ARQ] [--url URL] [--feature F] [--saida ARQ] [--commit SHA]
+#       confere a URL do slot security.app_url (ou --url, que precisa estar nos domínios permitidos: o de app_url e os
+#       de security.app_dominios). Só GET, HEAD e OPTIONS, no máximo 30 requisições, sem cookie, redirecionamento
+#       seguido só dentro da lista. Grava o relatório em --saida (padrão, com --feature:
+#       sdd/reports/evidence/<F>/APP_PUBLICADO.md); toda rodada regrava o relatório, inclusive a 3 e a 64 de slot vazio.
+#       0 SEM ACHADO · 1 ACHADOS · 2 CHAVE EXPOSTA (S11 num JS servido: modo incidente) · 3 INCONCLUSIVO (a página não
+#       respondeu) · 64 ERRO DE USO (slot vazio, URL fora da lista, catálogo ilegível, sonda sem regra)
+#   seguranca-app.sh --ficha --define DEFINE [--feature F | --saida ARQ] [--commit SHA]
+#       sem rede: a linha da ficha, a partir do relatório desta feature e dos gatilhos do DEFINE. Sai 0, ou 64.
+#   seguranca-app.sh --fichas      as fichas que este leitor viu (id, gravidade, gatilhos), para o teste dos dois leitores
+#   Slots (sdd/config.yaml): security.app_url (vazio = desligada) · security.app_dominios (vírgulas; host ou host:porta).
+# USO-FIM
+#
+# ⚠️ bash 3.2 (o /bin/bash do macOS) · núcleo em Python 3.9 stdlib.
+
+set -u
+_sdd_0="${0//\\//}"   # caminho do Windows (C:\…\x.sh) vira C:/…/x.sh
+if [ "${_sdd_0%/*}" = "${_sdd_0}" ]; then _sdd_bin=.; else _sdd_bin="${_sdd_0%/*}"; fi
+if [ -f "${_sdd_bin}/lib/python.sh" ]; then . "${_sdd_bin}/lib/python.sh"
+else sdd_python_pronto() { command -v python3 >/dev/null 2>&1; }; sdd_python_exigir() { :; }
+  export PYTHONIOENCODING="${PYTHONIOENCODING:-utf-8}"; fi
+
+case "${1:-}" in
+  -h|--help)
+    sed -n '/^# USO-INICIO$/,/^# USO-FIM$/p' "$0" | sed '1d;$d;s/^# \{0,1\}//'
+    exit 0 ;;
+esac
+
+if ! sdd_python_pronto; then
+  echo "🛑 seguranca-app: python3 não encontrado no PATH." >&2
+  printf 'RESULTADO: PAROU\n→ instale o Python 3 (3.9 ou mais novo) e rode de novo; nada foi pedido ao app.\n' >&2
+  exit 64
+fi
+
+exec python3 -B - "$@" <<'PY'
+import sys as _sdd_sys  # F16W2: saída em UTF-8 e "\n" também no Windows (cp1252 e "\r\n" no pipe do Git Bash)
+for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
+    try:
+        _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+    except (AttributeError, ValueError):
+        pass
+import sys
+import datetime, html.parser, http.client, os, re, ssl, subprocess, urllib.parse
+
+VERSAO = "1.1.0"
+CAMPOS = ["stack", "fase", "gravidade", "bloqueia", "agents", "gatilho", "padrao", "arquivos",
+          "frase", "evitar", "at", "confira", "ref"]
+CATALOGO_REL = ".agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md"
+METODOS = ("GET", "HEAD", "OPTIONS")
+TETO = 30
+ESPERA_S = 10
+MAX_CORPO = 512 * 1024
+MAX_REDIRECIONAMENTOS = 5
+MAX_VALOR = 200
+MAX_MAPAS = 3
+HSTS_MIN = 15552000          # 180 dias
+ORIGEM_FALSA = "https://sonda-sdd.invalid"
+ROTA_INEXISTENTE = "/sdd-seguranca-app-rota-inexistente"
+TIPOS = ("achado", "limpeza", "informativo")
+GRAV = {"alta": 0, "media": 1, "baixa": 2}
+SEIS = ("strict-transport-security", "content-security-policy", "x-frame-options", "x-content-type-options",
+        "referrer-policy", "permissions-policy")
+
+
+def fim(rc, palavra, seta, para=sys.stdout):
+    print("RESULTADO: %s" % palavra, file=para)
+    print("→ %s" % seta, file=para)
+    sys.exit(rc)
+
+
+def registra_erro(msg):
+    """Toda rodada regrava o relatório (revisão do código, R4/R2): um 64 não deixa a ficha copiar uma nota antiga."""
+    g = globals()
+    o = g.get("op")
+    if not o or o.get("modo") or not (o.get("--feature") or o.get("--saida")):
+        return
+    if "--ficha" in sys.argv or "--fichas" in sys.argv:
+        return            # modo de leitura: o relatório da rodada não é dele (rodada 4, R5@claude)
+    if not o.get("--saida") and not re.match(r"^[A-Za-z0-9_-]+$", o["--feature"]):
+        return            # nome de feature inválido nunca vira caminho
+    raiz = g.get("RAIZ") or os.path.abspath(o.get("--raiz") or os.getcwd())   # erro antes da RAIZ (rodada 3, R1@claude)
+    if not os.path.isdir(raiz):
+        return            # não cria a pasta que a mensagem diz não existir (rodada 4, R4@claude)
+    destino = o.get("--saida") or os.path.join(raiz, "sdd", "reports", "evidence", o["--feature"], "APP_PUBLICADO.md")
+    motivo = re.sub(r"[\x00-\x1f\x7f]", " ", msg).replace("|", "\\|")[:300]
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(destino)), exist_ok=True)
+        with open(destino, "w", encoding="utf-8", newline="\n") as f:
+            f.write("# Conferência do app publicado\n\nresultado: ERRO DE USO\nmotivo: %s\n" % motivo)
+    except OSError:
+        pass
+
+
+def uso(msg, seta="rode com --help para ver o uso; nada foi pedido ao app.", registrar=True):
+    if registrar:
+        registra_erro(msg)
+    print("🛑 seguranca-app: %s" % msg, file=sys.stderr)
+    fim(64, "ERRO DE USO", seta, sys.stderr)
+
+
+# ── argumentos ─────────────────────────────────────────────────────────────
+op = {"modo": None, "--raiz": None, "--catalogo": None, "--url": None, "--feature": None, "--saida": None,
+      "--commit": None, "--define": None}
+args = sys.argv[1:]
+i = 0
+while i < len(args):
+    a = args[i]
+    if a in ("--ficha", "--fichas"):
+        if op["modo"]:
+            uso("dois modos na mesma chamada: %s e %s" % (op["modo"], a))
+        op["modo"] = a
+        i += 1
+    elif a in op:
+        if i + 1 >= len(args) or not args[i + 1]:
+            uso("%s precisa de um valor" % a)
+        op[a] = args[i + 1]
+        i += 2
+    else:
+        uso("opção desconhecida: %s" % a)
+if op["modo"] == "--ficha" and not op["--define"]:
+    uso("--ficha precisa de --define <DEFINE da frente>")
+if op["--feature"] and not re.match(r"^[A-Za-z0-9_-]+$", op["--feature"]):
+    uso("--feature só com letras, números, _ e -: %s" % op["--feature"])
+
+
+def git(raiz, *a):
+    try:
+        r = subprocess.run(["git", "-C", raiz, *a], capture_output=True)
+    except OSError:
+        return 127, ""
+    return r.returncode, r.stdout.decode("utf-8", "replace").strip()
+
+
+if op["--raiz"]:
+    RAIZ = os.path.abspath(op["--raiz"])
+    if not os.path.isdir(RAIZ):
+        uso("a pasta de --raiz não existe: %s" % op["--raiz"])
+else:
+    rc, out = git(os.getcwd(), "rev-parse", "--show-toplevel")
+    RAIZ = out if rc == 0 and out else os.getcwd()
+
+
+# ── sdd/config.yaml: mapa de 1 nível (a mesma leitura da varredura) ────────
+def ler_mapa(root, mapa):
+    try:
+        linhas = open(os.path.join(root, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+    except OSError:
+        return {}
+    dentro, valores = False, {}
+    for linha in linhas:
+        if re.match(r"^\S", linha):
+            dentro = linha.split("#", 1)[0].strip() == mapa + ":"
+            continue
+        m = re.match(r"^\s+([A-Za-z0-9_-]+):\s*(.*)$", linha) if dentro else None
+        if m and m.group(1) not in valores:
+            v = m.group(2).strip()
+            if v[:1] in "\"'":
+                v = v[1:].split(v[0], 1)[0].strip()
+            else:
+                v = v.split("#", 1)[0].strip()
+            valores[m.group(1)] = v
+    return valores
+
+
+SEC = ler_mapa(RAIZ, "security")
+
+
+# ── catálogo: fichas (a mesma gramática da varredura) e ## Sondas ──────────
+def ilegivel(caminho, n, motivo):
+    uso("catálogo ilegível: %s:%d — %s" % (caminho, n, motivo),
+        "o catálogo vem do pacote: rode o upgrade do pacote (o doctor aponta a skill velha).")
+
+
+def ler_catalogo(caminho):
+    try:
+        linhas = open(caminho, encoding="utf-8").read().splitlines()
+    except (OSError, UnicodeDecodeError):
+        uso("catálogo ausente ou ilegível: %s" % caminho,
+            "instale a skill sdd-seguranca (o init do pacote copia) ou passe --catalogo <arquivo>.")
+    fichas, sondas, atual, secao = {}, [], None, None
+
+    def fecha(f):
+        if f is None:
+            return
+        if len(f["c"]) != len(CAMPOS):
+            ilegivel(caminho, f["n"], "%s tem %d de %d campos" % (f["id"], len(f["c"]), len(CAMPOS)))
+        fichas[f["id"]] = f
+
+    for n, ln in enumerate(linhas, 1):
+        if ln.startswith("## "):
+            fecha(atual)
+            atual = None
+            secao = ln.strip()[3:]
+            continue
+        if secao == "Itens":
+            if not ln.strip():
+                continue
+            m = re.match(r"^### (S\d\d) — (\S.*)$", ln)
+            if m:
+                fecha(atual)
+                atual = {"id": m.group(1), "falha": m.group(2).strip(), "n": n, "c": {}}
+                continue
+            m = re.match(r"^- ([a-z]+): (\S.*)$", ln)
+            if m and atual is not None:
+                esperado = CAMPOS[len(atual["c"])] if len(atual["c"]) < len(CAMPOS) else None
+                if m.group(1) != esperado:
+                    ilegivel(caminho, n, "campo `%s` fora da ordem em %s" % (m.group(1), atual["id"]))
+                atual["c"][m.group(1)] = m.group(2).strip()
+                continue
+            ilegivel(caminho, n, "linha fora da gramática da ficha")
+        elif secao == "Sondas" and ln.startswith("| ") and not ln.startswith("| sonda ") and not ln.startswith("|---"):
+            cel = [c.strip() for c in re.split(r"(?<!\\)\|", ln.strip())[1:-1]]
+            if len(cel) != 5:
+                ilegivel(caminho, n, "linha de ## Sondas com %d células (são 5)" % len(cel))
+            sondas.append({"id": cel[0], "ficha": cel[1], "tipo": cel[2], "reprova": cel[3], "enganoso": cel[4], "n": n})
+    fecha(atual)
+    if not fichas:
+        ilegivel(caminho, len(linhas) or 1, "nenhuma ficha em `## Itens`")
+    for f in fichas.values():
+        f["gatilhos"] = [g.strip() for g in f["c"]["gatilho"].split(",") if g.strip()]
+    for s in sondas:
+        if s["ficha"] not in fichas:
+            ilegivel(caminho, s["n"], "a sonda %s cita %s, que não existe" % (s["id"], s["ficha"]))
+        if s["tipo"] not in TIPOS:
+            ilegivel(caminho, s["n"], "a sonda %s tem tipo `%s` (vale %s)" % (s["id"], s["tipo"], ", ".join(TIPOS)))
+    return fichas, sondas
+
+
+CATALOGO = op["--catalogo"] or os.path.join(RAIZ, CATALOGO_REL)
+FICHAS, SONDAS_LISTA = ler_catalogo(CATALOGO)
+SONDAS = {s["id"]: s for s in SONDAS_LISTA}
+# As regras que este script sabe julgar; o catálogo e o script andam juntos (sonda sem regra, ou regra sem linha, para).
+REGRAS = {"A13-hsts", "A13-csp", "A13-moldura", "A13-nosniff", "A13-referrer", "A13-permissions", "A13-xss-obsoleto",
+          "A13-coop", "A13-coep", "A13-corp", "A14-reflexo", "A14-estrela", "A15-rastro", "A15-map", "A15-versao",
+          "A11-js", "A23-env", "A23-git", "A24-cookie"}
+if set(SONDAS) != REGRAS:
+    sem_regra, sem_linha = sorted(set(SONDAS) - REGRAS), sorted(REGRAS - set(SONDAS))
+    uso("o catálogo e o script não batem: %s" % "; ".join(
+        x for x in ("sonda sem regra: " + ", ".join(sem_regra) if sem_regra else "",
+                    "regra sem linha em ## Sondas: " + ", ".join(sem_linha) if sem_linha else "") if x),
+        "atualize o catálogo e o script juntos (o upgrade do pacote traz os dois).")
+
+if op["modo"] == "--fichas":
+    for sid in sorted(FICHAS):
+        f = FICHAS[sid]
+        print("%s %s %s" % (sid, f["c"]["gravidade"], ",".join(f["gatilhos"])))
+    sys.exit(0)
+
+
+# ── saída única: mascarar → limpar → cortar → código com cerca ─────────────
+# endereço absoluto ou relativo (rodada 3, R1); a vírgula fica na query (rodada 2, R2)
+URL_COM_QUERY = re.compile(r"(\S)\?[^\s;'\"]*")   # qualquer query, de endereço absoluto, relativo ou solto (rodada 4)
+
+
+def mascarar(valor):
+    return "…" + valor[-4:]
+
+
+def so_nome_cookie(valor):
+    nome = valor.split("=", 1)[0].strip()
+    flags = [p.strip().split("=", 1)[0].lower() for p in valor.split(";")[1:]]
+    marcas = [x for x in ("secure", "httponly", "samesite") if x in flags]
+    return "%s (%s)" % (nome, ", ".join(marcas) if marcas else "sem travas")
+
+
+def sem_query(url):
+    return url.split("#", 1)[0].split("?", 1)[0]
+
+
+def corpo_de(valor):
+    return valor.decode("utf-8", "replace") if isinstance(valor, bytes) else str(valor)
+
+
+def limpar_md(texto):
+    texto = re.sub(r"[\x00-\x1f\x7f\u2028\u2029]", " ", texto)
+    return texto.replace("|", "\\|")
+
+
+def em_codigo(texto):
+    maior = max([len(m) for m in re.findall(r"`+", texto)] or [0])
+    cerca = "`" * (maior + 1)
+    return "%s %s %s" % (cerca, texto, cerca)
+
+
+def escrever_valor(tipo, valor):
+    if tipo == "chave":
+        return em_codigo(mascarar(valor))
+    if tipo == "cookie":
+        valor = so_nome_cookie(valor)
+    elif tipo == "arquivo":
+        resumo = "%d bytes" % len(corpo_de(valor))
+        return em_codigo(resumo)
+    elif tipo == "url":
+        valor = sem_query(valor)
+    texto = URL_COM_QUERY.sub(r"\1", str(valor))
+    s11 = expressao_s11()
+    texto = s11.sub(lambda m: mascarar(m.group(0)), texto) if s11 else texto   # chave no caminho (rodada 2, R1)
+    texto = limpar_md(texto)
+    return em_codigo(texto[:MAX_VALOR])
+
+
+# ── relatório ──────────────────────────────────────────────────────────────
+def caminho_relatorio():
+    if op["--saida"]:
+        return op["--saida"]
+    if op["--feature"]:
+        return os.path.join(RAIZ, "sdd", "reports", "evidence", op["--feature"], "APP_PUBLICADO.md")
+    return None
+
+
+def agora():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def commit_publicado():
+    if op["--commit"]:
+        return op["--commit"][:12]
+    rc, out = git(RAIZ, "rev-parse", "--short", "HEAD")
+    return out if rc == 0 and out else "-"
+
+
+def grava(linhas):
+    destino = caminho_relatorio()
+    if not destino:
+        return None
+    os.makedirs(os.path.dirname(os.path.abspath(destino)), exist_ok=True)
+    with open(destino, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(linhas).rstrip("\n") + "\n")
+    return destino
+
+
+def cabecalho(resultado, extra=None):
+    titulo = "# Conferência do app publicado" + (" — %s" % op["--feature"] if op["--feature"] else "")
+    linhas = [titulo, "", "resultado: %s" % resultado,
+              "data: %s · commit: %s · seguranca-app %s" % (agora(), commit_publicado(), VERSAO)]
+    return linhas + (extra or [])
+
+
+# ── --ficha: a linha pronta para a ficha, sem rede ─────────────────────────
+def gatilhos_do_define(caminho):
+    try:
+        texto = open(caminho, encoding="utf-8").read()
+    except (OSError, UnicodeDecodeError):
+        uso("DEFINE ilegível: %s" % caminho)
+    secao = re.search(r"(?ms)^### Segurança\s*$(.*?)(?=^#{1,3} |\Z)", texto)   # só a sessão da skill (rodada 3, R5)
+    m = re.search(r"(?m)^- \[x\] \(segurança\) gatilhos:\s*(.+?)\s*$", secao.group(1) if secao else "")
+    if m:
+        # o agente pode escrever os nomes entre crases ou em negrito, como no passo 1 da skill (raio de impacto da release)
+        return [g.strip(" `*_") for g in m.group(1).split(",") if g.strip(" `*_")], True
+    m = re.search(r"(?m)^\|\s*\*\*Segurança\*\*\s*\|([^|\n]*)\|", texto)
+    if m and m.group(1).strip().startswith("N.A."):
+        return [], True       # o modo Define não achou gatilho: registrado como nenhum
+    vistos = []
+    for sid in re.findall(r"\bS\d\d\b", m.group(1) if m else ""):
+        if sid in FICHAS:
+            vistos += FICHAS[sid]["gatilhos"]
+    return vistos, False
+
+
+def linha_ficha():
+    destino = caminho_relatorio()
+    try:
+        rel = open(destino, encoding="utf-8").read() if destino else ""
+    except (OSError, UnicodeDecodeError):
+        rel = ""
+    if not rel:
+        return "- ℹ️ Conferência do app publicado não rodou nesta publicação (sem APP_PUBLICADO.md)."
+    campo = lambda nome: (re.search(r"(?m)^%s: (.*)$" % nome, rel) or [None, ""])[1].strip()
+    feito = re.search(r"(?m)^data: .* · commit: (\S+) · ", rel)
+    if op["--commit"] and not (feito and op["--commit"].startswith(feito.group(1)[:7]) or
+                               feito and feito.group(1).startswith(op["--commit"][:7])):
+        return "- ℹ️ Conferência do app publicado não rodou nesta publicação (o relatório é de outro commit)."
+    resultado, nota = campo("resultado"), campo("nota").split(" · ", 1)[0]
+    if resultado == "DESLIGADA":
+        return "- ℹ️ Conferência do app publicado desligada: preencha security.app_url em sdd/config.yaml."
+    if resultado == "ERRO DE USO":
+        return "- ℹ️ Conferência do app publicado não rodou: %s." % (campo("motivo") or "erro de uso")
+    if resultado == "INCONCLUSIVO":
+        return "- ℹ️ Conferência do app publicado inconclusiva: %s." % (campo("motivo") or "a página não respondeu")
+    snn = sorted(set(re.findall(r"(?m)^### (S\d\d) · ", rel)))
+    if resultado == "CHAVE EXPOSTA":
+        return ("- 🛑 App publicado: chave secreta servida a qualquer visitante: troque-a antes de tudo (modo incidente "
+                "da sdd-seguranca) → APP_PUBLICADO.md")
+    gat, registrado = gatilhos_do_define(op["--define"])
+    ressalva = "" if registrado else " (o DEFINE não registra os gatilhos)"
+    com_gatilho = bool(set(gat) & {"rota-publica", "login"})
+    if not snn and "parcial" in nota:
+        return "- ℹ️ App publicado: nota %s, nenhum achado no que foi conferido (APP_PUBLICADO.md)%s" % (nota, ressalva)
+    if not snn and not com_gatilho:
+        return "- ℹ️ Site: nota %s, nenhum aviso, não vêm desta frente (APP_PUBLICADO.md)%s" % (nota, ressalva)
+    if not snn:
+        return "- ✅ App publicado: nota %s, nenhum achado (APP_PUBLICADO.md)%s" % (nota, ressalva)
+    if com_gatilho:
+        return "- 🔒 App publicado: nota %s · %d achado(s): %s → APP_PUBLICADO.md%s" % (
+            nota, len(re.findall(r"(?m)^### S\d\d · ", rel)), ", ".join(snn), ressalva)
+    return "- ℹ️ Site: nota %s, %d aviso(s), não vêm desta frente (APP_PUBLICADO.md)%s" % (
+        nota, len(re.findall(r"(?m)^### S\d\d · ", rel)), ressalva)
+
+
+if op["modo"] == "--ficha":
+    print(linha_ficha())
+    sys.exit(0)
+
+
+# ── domínios permitidos ────────────────────────────────────────────────────
+def chave_host(netloc, esquema):
+    netloc = netloc.lower().rsplit("@", 1)[-1]
+    if ":" in netloc and not netloc.endswith("]"):
+        host, porta = netloc.rsplit(":", 1)
+    else:
+        host, porta = netloc, ""
+    return host, porta or ("443" if esquema == "https" else "80")
+
+
+APP_URL = (SEC.get("app_url") or "").strip()
+if not APP_URL:
+    grava(cabecalho("DESLIGADA", ["motivo: security.app_url vazio em sdd/config.yaml"]))
+    uso("security.app_url está vazio em sdd/config.yaml: a conferência do app publicado está desligada",
+        "preencha security.app_url (e, se o app carrega JS de outro domínio seu, security.app_dominios); nada foi pedido.",
+        registrar=False)
+try:
+    _app = urllib.parse.urlsplit(APP_URL)
+    _ = _app.port
+except ValueError:
+    uso("security.app_url não é um endereço válido (porta ou IPv6): %s" % sem_query(APP_URL))
+if _app.scheme not in ("http", "https") or not _app.netloc:
+    uso("security.app_url não é um endereço http(s): %s" % sem_query(APP_URL))
+PERMITIDOS = [chave_host(_app.netloc, _app.scheme)]
+if _app.port is None:          # http → https no mesmo host não é "fora da lista"
+    PERMITIDOS += [(_app.hostname.lower(), "443"), (_app.hostname.lower(), "80")]
+for d in (SEC.get("app_dominios") or "").split(","):
+    d = d.strip().lower()
+    if not d:
+        continue
+    if "/" in d:
+        uso("security.app_dominios leva só host ou host:porta, separados por vírgula: %s" % d)
+    if ":" in d:
+        PERMITIDOS.append(tuple(d.rsplit(":", 1)))
+    else:
+        PERMITIDOS += [(d, "443"), (d, "80")]
+
+
+def dominio_permitido(host):
+    return host in PERMITIDOS
+
+
+def alvo(url):
+    try:
+        p = urllib.parse.urlsplit(url)
+        _ = p.port                 # porta inválida levanta ValueError aqui, não no meio da conferência
+    except ValueError:
+        return None
+    return chave_host(p.netloc, p.scheme) if p.scheme in ("http", "https") and p.netloc else None
+
+
+def juntar(base, rel):
+    try:
+        return urllib.parse.urljoin(base, rel)
+    except ValueError:
+        return ""
+
+
+URL = op["--url"] or APP_URL
+if alvo(URL) is None or not dominio_permitido(alvo(URL)):
+    uso("a URL está fora dos domínios permitidos (security.app_url e security.app_dominios): %s" % sem_query(URL),
+        "confira o endereço ou acrescente o domínio a security.app_dominios; nada foi pedido.")
+
+
+# ── cliente HTTP passivo ───────────────────────────────────────────────────
+ESTADO = {"n": 0, "sem_orcamento": 0, "fora": []}
+
+
+class Resposta:
+    def __init__(self, url, status, cabecalhos, corpo):
+        self.url, self.status, self.corpo = url, status, corpo
+        self.cab = cabecalhos
+
+    def um(self, nome):
+        for k, v in self.cab:
+            if k.lower() == nome:
+                return v
+        return None
+
+    def todos(self, nome):
+        return [v for k, v in self.cab if k.lower() == nome]
+
+    def texto(self):
+        return corpo_de(self.corpo)
+
+
+def pedir(metodo, url, extra=None):
+    if metodo not in METODOS:
+        raise RuntimeError("método fora do conjunto")
+    host = alvo(url)
+    if host is None:
+        return None
+    if not dominio_permitido(host):
+        return None          # nunca sai da lista
+    if ESTADO["n"] >= TETO:
+        ESTADO["sem_orcamento"] += 1
+        return None
+    ESTADO["n"] += 1
+    p = urllib.parse.urlsplit(url)
+    caminho = urllib.parse.quote(p.path or "/", safe="/%:@!$&'()*+,;=-._~") + ("?" + p.query if p.query else "")
+    if p.scheme == "https":
+        con = http.client.HTTPSConnection(p.hostname, p.port, timeout=ESPERA_S, context=ssl.create_default_context())
+    else:
+        con = http.client.HTTPConnection(p.hostname, p.port, timeout=ESPERA_S)
+    try:
+        cab = {"User-Agent": "sdd-seguranca-app/%s" % VERSAO, "Accept": "*/*"}
+        cab.update(extra or {})
+        con.request(metodo, caminho, headers=cab)
+        r = con.getresponse()
+        corpo = r.read(MAX_CORPO) if metodo != "HEAD" else b""
+        return Resposta(url, r.status, list(r.getheaders()), corpo)
+    finally:
+        con.close()
+
+
+def seguir(url):
+    """GET com redirecionamento à mão, só dentro da lista. Devolve a última resposta (ou None) e o erro."""
+    atual = url
+    for _ in range(MAX_REDIRECIONAMENTOS + 1):
+        try:
+            r = pedir("GET", atual)
+        except (OSError, http.client.HTTPException, ValueError) as e:
+            return None, "%s" % type(e).__name__
+        if r is None:
+            return None, "sem orçamento"
+        loc = r.um("location")
+        if r.status in (301, 302, 303, 307, 308) and loc:
+            prox = juntar(atual, loc)
+            if alvo(prox) is None or not dominio_permitido(alvo(prox)):
+                ESTADO["fora"].append(prox)
+                return r, None
+            atual = prox
+            continue
+        return r, None
+    return None, "redirecionamentos demais (mais de %d)" % MAX_REDIRECIONAMENTOS   # o 3xx não é a página (rodada 2, R4)
+
+
+# ── sondas ─────────────────────────────────────────────────────────────────
+ACHADOS = []          # (sonda, valor lido já escrito com escrever_valor)
+CAB_PAGINA = {}       # os cabeçalhos da página, para a nota por presença
+NAO_CONFERIDO = []
+CHAVE = []
+
+
+def marca(sid, lido):
+    if sid not in SONDAS:
+        uso("o script tem a regra %s, mas o catálogo não tem a linha dela em ## Sondas" % sid,
+            "atualize o catálogo e o script juntos (o upgrade do pacote traz os dois).")
+    ACHADOS.append((sid, lido))
+
+
+NONCE_OU_HASH = re.compile(r"^'(nonce-[a-z0-9+/=_-]{8,}|sha(256|384|512)-[a-z0-9+/=_-]{20,})'$")   # já em minúsculas
+
+
+def diretivas(csp):
+    d = {}
+    for parte in (csp or "").split(";"):
+        partes = parte.strip().split()
+        if partes:
+            d.setdefault(partes[0].lower(), [x.lower() for x in partes[1:]])
+    return d
+
+
+def julgar_cabecalhos(r):
+    hsts = r.um("strict-transport-security")
+    m = re.search(r"(?:^|;)\s*max-age\s*=\s*\"?(\d+)", hsts or "", re.I)   # a diretiva, não x-max-age (rodada 3, R2)
+    if not hsts or not m or int(m.group(1)) < HSTS_MIN:
+        marca("A13-hsts", escrever_valor("texto", "Strict-Transport-Security: %s" % (hsts or "(ausente)")))
+    csp = r.um("content-security-policy")
+    d = diretivas(csp)
+    script = d.get("script-src", d.get("default-src"))
+    inseguro = script is not None and "'unsafe-inline'" in script and not any(
+        NONCE_OU_HASH.match(x) for x in script)   # nonce ou hash vazio não protege (rodada 4, R2)
+    if not csp or script is None or inseguro:
+        marca("A13-csp", escrever_valor("texto", "Content-Security-Policy: %s" % (csp or "(ausente)")))
+    xfo = (r.um("x-frame-options") or "").strip().upper()
+    if xfo not in ("DENY", "SAMEORIGIN") and "frame-ancestors" not in d:
+        marca("A13-moldura", escrever_valor("texto", "X-Frame-Options: %s" % (xfo or "(ausente)")))
+    nos = (r.um("x-content-type-options") or "").strip().lower()
+    if nos != "nosniff":
+        marca("A13-nosniff", escrever_valor("texto", "X-Content-Type-Options: %s" % (nos or "(ausente)")))
+    ref = (r.um("referrer-policy") or "").strip().lower()
+    politicas = [x.strip() for x in ref.split(",") if x.strip()]
+    if not politicas or politicas[-1] in ("unsafe-url", "no-referrer-when-downgrade"):
+        marca("A13-referrer", escrever_valor("texto", "Referrer-Policy: %s" % (ref or "(ausente)")))
+    if not (r.um("permissions-policy") or "").strip():
+        marca("A13-permissions", escrever_valor("texto", "Permissions-Policy: (ausente)"))
+    if r.um("x-xss-protection") is not None:
+        marca("A13-xss-obsoleto", escrever_valor("texto", "X-XSS-Protection: %s" % r.um("x-xss-protection")))
+    for sid, nome in (("A13-coop", "cross-origin-opener-policy"), ("A13-coep", "cross-origin-embedder-policy"),
+                      ("A13-corp", "cross-origin-resource-policy")):
+        if r.um(nome) is None:
+            marca(sid, escrever_valor("texto", "%s: (ausente)" % nome))
+    if (r.um("access-control-allow-origin") or "").strip() == "*":
+        marca("A14-estrela", escrever_valor("texto", "Access-Control-Allow-Origin: *"))
+    for nome in ("server", "x-powered-by"):
+        v = r.um(nome)
+        if v and re.search(r"\d+\.\d+", v):
+            marca("A15-versao", escrever_valor("texto", "%s: %s" % (nome, v)))
+    for c in r.todos("set-cookie"):
+        flags = [p.strip().split("=", 1)[0].lower() for p in c.split(";")[1:]]
+        if "secure" not in flags or "httponly" not in flags:
+            marca("A24-cookie", escrever_valor("cookie", c))
+
+
+RASTRO = re.compile(r"Traceback \(most recent call last\)|\bat [\w$.<>]+ \([^)\n]*:\d+:\d+\)|Exception in thread|"
+                    r"Stack trace:|SQLSTATE|syntax error at or near|\bORA-\d{5}\b|mysql_fetch|PG::|psycopg2", re.I)
+# caminho do servidor só conta em resposta de erro: um app de página única cita node_modules/ no index.html (rodada 2, R5)
+CAMINHO = re.compile(r"/usr/src/app/|/var/www/|/home/[\w.-]+/|[A-Za-z]:\\Users\\|node_modules/", re.I)
+
+
+class Scripts(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.src = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            for k, v in attrs:
+                if k == "src" and v:
+                    self.src.append(v)
+
+
+def expressao_s11():
+    m = re.match(r"^re:`(.+)`$", FICHAS["S11"]["c"]["padrao"]) if "S11" in FICHAS else None
+    return re.compile(m.group(1)) if m else None
+
+
+def procurar_chave(texto, onde):
+    s11 = expressao_s11()
+    for m in (s11.finditer(texto) if s11 else []):
+        CHAVE.append(m.group(0))
+        marca("A11-js", "%s em %s" % (escrever_valor("chave", m.group(0)), escrever_valor("url", onde)))
+        return
+
+
+def conferir(url):
+    pagina, erro = seguir(url)
+    if pagina is None:
+        return "a página não respondeu (%s)" % (erro or "sem resposta")
+    if pagina.status >= 400:
+        return "a página respondeu %d: o que ela serve não é o app (rodada 4, R1@claude)" % pagina.status
+    if pagina.status in (301, 302, 303, 307, 308) and ESTADO["fora"]:
+        # o 3xx não é a página: julgá-lo inventaria achados (revisão do código, R1@claude)
+        return "a página redireciona para fora dos domínios permitidos, não lido: %s" % escrever_valor("url", ESTADO["fora"][-1])
+    CAB_PAGINA.update({k.lower(): v for k, v in pagina.cab})
+    julgar_cabecalhos(pagina)
+    base = pagina.url
+    procurar_chave(pagina.texto(), base)
+    try:
+        r = pedir("GET", juntar(base, ROTA_INEXISTENTE))
+        # só resposta de erro: um app de página única devolve o index.html com 200 (revisão do código, R5@claude)
+        if r is not None and (RASTRO.search(r.texto()) or (r.status >= 400 and CAMINHO.search(r.texto()))):
+            marca("A15-rastro", escrever_valor("texto", "rota inexistente %d: rastro de pilha, SQL ou caminho" % r.status))
+    except (OSError, http.client.HTTPException, ValueError):
+        NAO_CONFERIDO.append("A15-rastro")
+    for sid, caminho, forma in (("A23-env", "/.env", re.compile(r"(?m)^\s*[A-Z_][A-Z0-9_]*\s*=")),
+                                ("A23-git", "/.git/HEAD", re.compile(r"^(ref: refs/|[0-9a-f]{40})"))):
+        try:
+            r, _ = seguir(juntar(base, caminho))   # o destino de um redirecionamento na lista também conta (rodada 4, R3)
+            if r is not None and r.status == 200 and not r.texto().lstrip().startswith("<") and forma.search(r.texto()):
+                marca(sid, "%s respondeu 200 com %s" % (caminho, escrever_valor("arquivo", r.corpo)))
+        except (OSError, http.client.HTTPException, ValueError):
+            NAO_CONFERIDO.append(sid)
+    # o reflexo pode vir só no OPTIONS (pré-voo) ou só no GET (revisão do código, R3@codex)
+    for metodo, extra in (("OPTIONS", {"Origin": ORIGEM_FALSA, "Access-Control-Request-Method": "GET"}),
+                          ("GET", {"Origin": ORIGEM_FALSA})):
+        try:
+            r = pedir(metodo, base, extra)
+        except (OSError, http.client.HTTPException, ValueError):
+            NAO_CONFERIDO.append("A14-reflexo")
+            continue
+        if r is not None and (r.um("access-control-allow-origin") or "").strip() == ORIGEM_FALSA and \
+                (r.um("access-control-allow-credentials") or "").strip().lower() == "true":
+            marca("A14-reflexo", escrever_valor("texto", "Origin falso refletido com credenciais (%s)" % metodo))
+            break
+    leitor = Scripts()
+    try:
+        leitor.feed(pagina.texto())
+    except Exception:          # HTML quebrado não para a conferência
+        pass
+    js = [u for u in (juntar(base, s) for s in leitor.src) if u]
+    dentro = [u for u in js if alvo(u) is not None and dominio_permitido(alvo(u))]
+    ESTADO["fora"] += [u for u in js if u not in dentro]
+    for u in dentro[:MAX_MAPAS]:          # o .map dos primeiros JS, não só do 1º (rodada 2, R4)
+        try:
+            r, _ = seguir(sem_query(u) + ".map")
+            if r is not None and r.status == 200 and re.search(r'"mappings"\s*:', r.texto()):
+                marca("A15-map", "%s responde 200" % escrever_valor("url", sem_query(u) + ".map"))
+                break
+        except (OSError, http.client.HTTPException, ValueError):
+            NAO_CONFERIDO.append("A15-map")
+    for u in dentro:
+        # redirecionamento seguido dentro da lista: a chave pode estar no destino (revisão do código, R1@codex)
+        r, erro_js = seguir(u)
+        if r is None and erro_js != "sem orçamento":
+            NAO_CONFERIDO.append("A11-js")
+        if r is not None and r.status == 200:
+            procurar_chave(r.texto(), r.url)
+    return None
+
+
+def presenca(r_cab):
+    n = sum(1 for nome in SEIS if nome in r_cab)
+    return {6: "A", 5: "B", 4: "C", 3: "D"}.get(n, "F")
+
+
+def nota(achados):
+    grav = [FICHAS[SONDAS[s]["ficha"]]["c"]["gravidade"] for s, _ in achados if SONDAS[s]["tipo"] == "achado"]
+    altos, medios, baixos = grav.count("alta"), grav.count("media"), grav.count("baixa")
+    if CHAVE or altos >= 2:
+        return "F"
+    if altos == 1 or medios >= 4:
+        return "D"
+    if medios in (2, 3) or (medios == 1 and baixos >= 1) or baixos >= 3:
+        return "C"
+    if medios == 1 or baixos in (1, 2):
+        return "B"
+    if any(SONDAS[s]["tipo"] == "limpeza" for s, _ in achados):
+        return "A"
+    return "A+"
+
+
+# ── rodada ─────────────────────────────────────────────────────────────────
+try:
+    erro = conferir(URL)
+except Exception as e:        # nenhuma exceção sai como 1 (ACHADOS): a rodada fica inconclusiva e registrada
+    erro = "erro interno do script (%s)" % type(e).__name__
+if erro:
+    destino = grava(cabecalho("INCONCLUSIVO", ["motivo: %s" % erro,
+                                               "url: %s" % escrever_valor("url", URL),
+                                               "requisições: %d de %d" % (ESTADO["n"], TETO)]))
+    print("⚠️ %s: conferência inconclusiva, sem nota." % erro)
+    if destino:
+        print("relatório: %s" % os.path.relpath(destino, RAIZ))
+    fim(3, "INCONCLUSIVO", "confira se o app está no ar (o smoke diz); a ficha registra a conferência como inconclusiva.")
+
+achados = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "achado"]
+limpeza = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "limpeza"]
+info = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "informativo"]
+NOTA = nota(ACHADOS)
+PRESENCA = presenca(CAB_PAGINA)
+parcial = " (parcial)" if NAO_CONFERIDO or ESTADO["sem_orcamento"] or ESTADO["fora"] else ""   # JS não lido (rodada 3, R4)
+resultado = "CHAVE EXPOSTA" if CHAVE else ("ACHADOS" if achados else "SEM ACHADO")
+ordem = sorted(achados, key=lambda a: (GRAV[FICHAS[SONDAS[a[0]]["ficha"]]["c"]["gravidade"]], SONDAS[a[0]]["ficha"], a[0]))
+
+L = cabecalho(resultado, [
+    "url: %s · requisições: %d de %d" % (escrever_valor("url", URL), ESTADO["n"], TETO),
+    "nota: %s%s · por presença (o que um verificador público de cabeçalhos daria): %s" % (NOTA, parcial, PRESENCA),
+    "", "A nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.",
+    "Escada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + "
+    "baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.", ""])
+L.append("## Achados (%d)" % len(ordem))
+L.append("")
+if not ordem:
+    L += ["Nenhum.", ""]
+for sid, lido in ordem:
+    s, f = SONDAS[sid], FICHAS[SONDAS[sid]["ficha"]]
+    L += ["### %s · %s — %s (gravidade %s)" % (s["ficha"], sid, f["falha"], f["c"]["gravidade"]),
+          "- **O que é:** %s" % s["reprova"],
+          "- **O risco neste app:** lido: %s" % lido,
+          "- **Como consertar:** %s" % f["c"]["evitar"],
+          "- **Como provar:** %s" % f["c"]["confira"], ""]
+enganosos = [(sid, SONDAS[sid]["enganoso"]) for sid, _ in ordem if SONDAS[sid]["enganoso"] not in ("", "—")]
+L += ["## Verde enganoso", ""]
+L += ["- %s: %s; aqui é achado." % (sid, e) for sid, e in enganosos] or ["- Nenhum achado que um verificador por presença aprovaria."]
+L += ["", "## Avisos de limpeza (%d)" % len(limpeza), ""]
+L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in limpeza] or ["Nenhum."]
+L += ["", "## Informativos (%d)" % len(info), ""]
+L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in info] or ["Nenhum."]
+L += ["", "## Não conferido", ""]
+nc = ["- %s: a sonda não teve resposta" % s for s in NAO_CONFERIDO]
+if ESTADO["sem_orcamento"]:
+    nc.append("- %d pedido(s) não feitos: teto de %d requisições atingido" % (ESTADO["sem_orcamento"], TETO))
+nc += ["- fora dos domínios permitidos, não lido: %s" % escrever_valor("url", u) for u in ESTADO["fora"]]
+L += nc or ["Nada."]
+L += ["", "## O que continua à mão", "",
+      "1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.",
+      "2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.", ""]
+destino = grava(L)
+
+for sid, lido in ordem:
+    print("⚠️ %s %s %s — %s" % (SONDAS[sid]["ficha"], sid, FICHAS[SONDAS[sid]["ficha"]]["c"]["gravidade"], lido))
+print("nota: %s%s · por presença: %s · requisições: %d de %d" % (NOTA, parcial, PRESENCA, ESTADO["n"], TETO))
+if destino:
+    print("relatório: %s" % os.path.relpath(destino, RAIZ))
+if CHAVE:
+    print("🛑 chave secreta servida a qualquer visitante (%s): ela já vazou." % escrever_valor("chave", CHAVE[0]))
+    fim(2, "CHAVE EXPOSTA", "troque a chave antes de qualquer outra coisa: modo incidente da sdd-seguranca (references/INCIDENTE.md).")
+if ordem:
+    fim(1, "ACHADOS", "cada achado tem o como consertar e o como provar no relatório; a ficha recebe a linha de --ficha.")
+fim(0, "SEM ACHADO", "nada a corrigir no que um visitante vê; o que continua à mão está no relatório.")
+PY

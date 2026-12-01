@@ -1,0 +1,5 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_seguranca_varredura test_seguranca_catalogo
+Ran 69 tests in 17.929s
+
+OK
+[exit=0]

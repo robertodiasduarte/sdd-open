@@ -1,0 +1,8 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at011_ test_f36_seguranca_app
+# rodado na árvore dfd3c24 (base da F36, antes do código), só com o teste e as fixtures da F36
+test_at011_chave_e_env_mascarados_na_tela_no_relatorio_e_na_ficha (test_f36_seguranca_app.Sigilo) ... 
+FAIL: test_at011_chave_e_env_mascarados_na_tela_no_relatorio_e_na_ficha (test_f36_seguranca_app.Sigilo) (caso='forjado')
+FAIL: test_at011_chave_e_env_mascarados_na_tela_no_relatorio_e_na_ficha (test_f36_seguranca_app.Sigilo) (caso='map-env-git')
+Ran 1 test in 0.546s
+FAILED (failures=2)
+[exit=1]

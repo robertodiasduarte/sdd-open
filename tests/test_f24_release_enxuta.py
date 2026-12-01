@@ -287,7 +287,7 @@ class AT006_CommitDePapel(Sandbox):
 class AT007_UmaParadaSo(unittest.TestCase):
     def test_uma_pergunta_depois_do_ok(self):
         marcas = re.findall(r"\[D\d", POS_PUSH)
-        self.assertEqual(marcas, ["[D1"], "depois do OK só pode haver a pergunta do smoke vermelho")
+        self.assertEqual(marcas, ["[D1"], "depois do OK só pode haver a pergunta do smoke vermelho (a parada da chave servida, F36, não é pergunta)")
         self.assertIn("`2` ⇒ pare e pergunte `[D1 · não se desfaz]`", POS_PUSH)
         for oferta in ("oferecer", "Oferecer", "ofereça", "quer que eu", "Prompt da próxima sessão", "com 1 OK"):
             with self.subTest(oferta=oferta):

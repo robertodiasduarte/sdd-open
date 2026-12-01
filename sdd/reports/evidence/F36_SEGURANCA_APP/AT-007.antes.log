@@ -1,0 +1,13 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at007_ test_f36_seguranca_app
+# rodado na árvore dfd3c24 (base da F36, antes do código), só com o teste e as fixtures da F36
+test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira) ... FAIL
+FAIL: test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira) (caso='origem')
+FAIL: test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira) (caso='correto')
+FAIL: test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira) (caso='cors-refletido')
+FAIL: test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira) (caso='map-env-git')
+FAIL: test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira) (caso='cookie')
+FAIL: test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira) (caso='forjado')
+FAIL: test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira)
+Ran 1 test in 0.655s
+FAILED (failures=7)
+[exit=1]

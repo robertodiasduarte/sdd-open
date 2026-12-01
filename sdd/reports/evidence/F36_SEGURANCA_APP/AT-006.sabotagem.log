@@ -1,0 +1,38 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at006_ test_f36_seguranca_app
+# trechos com a chave e o marcador inventados pelo teste foram mascarados depois da execução (varredura S11)
+# sabotagem: sdd/bin/seguranca-app.sh: «return host in PERMITIDOS» → «return True» (cópia de HEAD 2641e30)
+# sem a sabotagem: exit 0
+......F⏱ 10.1 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yITjR3/copia/sdd/bin/seguranca-app.sh --catalogo /private/var/folders/_s/_r8ph5 (test_f36_seguranca_app.Fronteira.test_at006_slot_vazio_e_url_fora_nao_pedem_nada)
+F
+======================================================================
+FAIL: test_at006_redirecionamento_para_fora_nao_e_seguido (test_f36_seguranca_app.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yITjR3/copia/tests/test_f36_seguranca_app.py", line 317, in test_at006_redirecionamento_para_fora_nao_e_seguido
+    self.assertEqual(fora.log, [])
+AssertionError: Lists differ: [('GET', '/x?token=<marcador de teste>&c=`', None)] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+('GET', '/x?token=<marcador de teste>&c=`', None)
+
+- [('GET', '/x?token=<marcador de teste>&c=`', None)]
++ []
+
+======================================================================
+FAIL: test_at006_slot_vazio_e_url_fora_nao_pedem_nada (test_f36_seguranca_app.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yITjR3/copia/tests/test_f36_seguranca_app.py", line 309, in test_at006_slot_vazio_e_url_fora_nao_pedem_nada
+    self.assertEqual(rc, 64, out)
+AssertionError: 3 != 64 : ⚠️ a página não respondeu (TimeoutError): conferência inconclusiva, sem nota.
+relatório: sdd/reports/evidence/F99_TESTE/APP_PUBLICADO.md
+RESULTADO: INCONCLUSIVO
+→ confira se o app está no ar (o smoke diz); a ficha registra a conferência como inconclusiva.
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 14.385s
+
+FAILED (failures=2)
+[exit=1]

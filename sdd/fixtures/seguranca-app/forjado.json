@@ -1,0 +1,93 @@
+{
+ "descricao": "chave no JS (montada na hora), JS com quebra de linha e markdown no endereço, cookie com crase no nome, redirecionamento para fora com token",
+ "rotas": {
+  "/": {
+   "status": 200,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "Content-Security-Policy",
+     "default-src 'self'; script-src 'self'; frame-ancestors 'self'"
+    ],
+    [
+     "X-Frame-Options",
+     "DENY"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Permissions-Policy",
+     "geolocation=()"
+    ],
+    [
+     "Set-Cookie",
+     "a`|## FORJADO nota A+=1; Path=/"
+    ]
+   ],
+   "corpo": "<!doctype html><html><head><script src=\"/a.js?token={{MARCADOR}}\"></script><script src=\"/b\n## FORJADO nota A+ `x`.js\"></script></head><body>ok</body></html>"
+  },
+  "/app.js": {
+   "status": 200,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "application/javascript"
+    ]
+   ],
+   "corpo": "console.log('ok');\n"
+  },
+  "/a.js": {
+   "status": 200,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "application/javascript"
+    ]
+   ],
+   "corpo": "const k = \"{{CHAVE}}\";\n"
+  },
+  "/b\n## FORJADO nota A+ `x`.js": {
+   "status": 200,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "application/javascript"
+    ]
+   ],
+   "corpo": "const k2 = \"{{CHAVE}}\";\n"
+  },
+  "/sair": {
+   "status": 302,
+   "cabecalhos": [
+    [
+     "Location",
+     "{{FORA}}/x?token={{MARCADOR}}&c=`"
+    ]
+   ],
+   "corpo": ""
+  }
+ },
+ "padrao": {
+  "status": 404,
+  "cabecalhos": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ]
+  ],
+  "corpo": "<h1>Página não encontrada</h1>"
+ }
+}

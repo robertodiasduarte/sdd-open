@@ -1,0 +1,9 @@
+$ (árvore 92fa98f, antes dos consertos da revisão, com o teste novo) cd tests && python3 -B -m unittest -k <9 testes> test_f36_seguranca_app
+test_at003_reflexo_so_no_get: FAILED (failures=1)
+test_at004_app_de_pagina_unica: FAILED (failures=1)
+test_at004_endereco_de_script_malformado: FAILED (failures=1)
+test_at005_chave_em_js_redirecionado: FAILED (failures=1)
+test_at006_pagina_que_redireciona_para_fora_sai_3: FAILED (failures=1)
+test_at008_url_com_query: FAILED (failures=1)
+test_at009_a_varredura_e_o_script_novo: OK
+test_at010_erro_de_uso_e_conferencia_parcial: FAILED (failures=1)

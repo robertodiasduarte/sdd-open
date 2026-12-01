@@ -1,0 +1,6 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_seguranca_varredura test_seguranca_catalogo
+# rodado na árvore dfd3c24 (base da F36, antes do código): a varredura e o catálogo como eram
+Ran 69 tests in 17.745s
+
+OK
+[exit=0]

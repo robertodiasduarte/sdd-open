@@ -1,0 +1,15 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at010_ test_f36_seguranca_app
+test_at010_erro_de_argumento_tambem_regrava_o_relatorio (test_f36_seguranca_app.Ficha) ... ok
+test_at010_erro_de_uso_e_conferencia_parcial_nao_viram_aprovacao (test_f36_seguranca_app.Ficha) ... ok
+test_at010_ficha_de_outra_publicacao_e_erro_antes_do_ficha (test_f36_seguranca_app.Ficha) ... ok
+test_at010_gatilho_entre_crases_ou_negrito_tambem_vale (test_f36_seguranca_app.Ficha) ... ok
+test_at010_gatilho_so_vale_na_sessao_seguranca (test_f36_seguranca_app.Ficha) ... ok
+test_at010_linha_da_ficha_pelo_gatilho_do_define (test_f36_seguranca_app.Ficha) ... ok
+test_at010_rodada_nova_inconclusiva_ou_desligada_nao_repete_nota_velha (test_f36_seguranca_app.Ficha) ... ok
+test_at010_textos_da_release_e_da_skill (test_f36_seguranca_app.Ficha) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.618s
+
+OK
+[exit=0]

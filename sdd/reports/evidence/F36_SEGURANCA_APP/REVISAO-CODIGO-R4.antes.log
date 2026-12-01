@@ -1,0 +1,8 @@
+$ (árvore a8ef7de, antes dos consertos da rodada 4, com o teste novo) cd tests && python3 -B -m unittest -k <teste> test_f36_seguranca_app
+test_at008_query_de_endereco_sem_barra: FAILED (failures=1)
+test_at001_nonce_vazio: FAILED (failures=1)
+test_at005_env_atras_de_redirecionamento: FAILED (failures=1)
+test_at004_caminho_do_windows: FAILED (failures=1)
+test_at006_pagina_com_erro: FAILED (failures=1)
+test_at006_raiz_inexistente: FAILED (failures=1)
+test_at010_ficha_de_outra_publicacao: FAILED (failures=1)

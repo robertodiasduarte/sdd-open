@@ -1,0 +1,9 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at001_ test_f36_seguranca_app
+test_at001_caso_de_origem_hsts_zero_e_csp_vazia (test_f36_seguranca_app.Cabecalhos) ... ok
+test_at001_nonce_vazio_nao_protege_script_inline (test_f36_seguranca_app.Cabecalhos) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.212s
+
+OK
+[exit=0]

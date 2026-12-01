@@ -16,8 +16,8 @@ def skill(nome: str) -> str:
 
 class Versoes(unittest.TestCase):
     def test_versoes_e_linha_de_identificacao(self):
-        for nome, versao in (("sdd-seguranca", "1.0.4"), ("sdd-brainstorm", "2.6.0"), ("sdd-define", "2.10.0"),
-                             ("sdd-design", "2.12.0"), ("sdd-build", "2.18.0"), ("sdd-release", "2.22.0")):
+        for nome, versao in (("sdd-seguranca", "1.1.0"), ("sdd-brainstorm", "2.6.0"), ("sdd-define", "2.10.0"),
+                             ("sdd-design", "2.12.0"), ("sdd-build", "2.18.0"), ("sdd-release", "2.23.0")):
             texto = skill(nome)
             with self.subTest(skill=nome):
                 self.assertIn('version: "%s"' % versao, texto)
@@ -89,7 +89,7 @@ class Fases(unittest.TestCase):
                       "**0c. Segurança (modelo — em toda publicação, com a lista fixa).**",
                       "`bash sdd/bin/seguranca-varredura.sh --checklist`",
                       "bloqueio da varredura de segurança (S01, S11)", "**Segurança:** <varredura:",
-                      "`/sdd-seguranca app <URL>`", "Fase 0a.10: varredura de segurança `2` · `64`"):
+                      "`seguranca-app.sh --ficha`", "Fase 0a.10: varredura de segurança `2` · `64`"):
             with self.subTest(termo=termo):
                 self.assertIn(termo, t)
         self.assertNotIn("só se o diff toca auth, dados, permissões, rota pública", t)

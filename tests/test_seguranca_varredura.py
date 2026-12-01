@@ -563,7 +563,7 @@ class Stack(Base):
         rc, out = self.varre(p, "--checklist")
         self.assertEqual(rc, 0, out)
         ids = [ln.split("[", 1)[1][:3] for ln in out.splitlines() if ln[:1].isdigit()]
-        self.assertEqual(len(ids), 20, out)
+        self.assertEqual(len(ids), 22, out)   # F36: S23 e S24 (web)
         self.assertEqual(sorted(ids[:5]), ["S01", "S07", "S08", "S11", "S13"])
         self.assertNotIn("S21", ids)
         self.assertNotIn("S22", ids)

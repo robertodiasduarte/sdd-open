@@ -1,0 +1,17 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at007_ test_f36_seguranca_app
+# sabotagem: sdd/bin/seguranca-app.sh: «TETO = 30» → «TETO = 300» (cópia de HEAD 2641e30)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30 (test_f36_seguranca_app.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ULj8iB/copia/tests/test_f36_seguranca_app.py", line 378, in test_at007_so_metodos_de_leitura_sem_cookie_e_teto_de_30
+    self.assertLessEqual(len(s.log), 30)
+AssertionError: 49 not less than or equal to 30
+
+----------------------------------------------------------------------
+Ran 1 test in 1.714s
+
+FAILED (failures=1)
+[exit=1]

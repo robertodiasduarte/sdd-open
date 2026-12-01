@@ -2,9 +2,9 @@
 
 ## SKILL.md
 <<<< antes
-compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. Com bash e Python 3.9, sdd/bin/seguranca-varredura.sh lê o mesmo catálogo e varre o repositório (só leitura, sem rede)."
+compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. Com bash e Python 3.9, sdd/bin/seguranca-varredura.sh lê o mesmo catálogo e varre o repositório (só leitura, sem rede), e sdd/bin/seguranca-app.sh confere o app publicado (só GET, HEAD e OPTIONS, só nos domínios do slot)."
 ====
-compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. No SDD Open, um script lê o mesmo catálogo e varre o repositório a cada publicação."
+compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. No SDD Open, um script lê o mesmo catálogo e varre o repositório a cada publicação, e outro confere o app publicado depois do deploy."
 >>>> depois
 
 ## SKILL.md
@@ -33,9 +33,11 @@ em que o app é feito e anote. Item com
 
 ## references/CATALOGO_SEGURANCA.md
 <<<< antes
-> para quem não roda script. Quem lê este arquivo por máquina é só `sdd/bin/seguranca-varredura.sh`.
+> para quem não roda script. Quem lê este arquivo por máquina são `sdd/bin/seguranca-varredura.sh` (as fichas) e
+> `sdd/bin/seguranca-app.sh` (as fichas e a seção `## Sondas`, que confere o app publicado).
 ====
-> para quem não roda script. No SDD Open, um script lê este arquivo por máquina: não mude a forma dos campos.
+> para quem não roda script. No SDD Open, dois scripts leem este arquivo por máquina: não mude a forma dos campos
+> nem a tabela de `## Sondas`.
 >>>> depois
 
 ## references/INCIDENTE.md
@@ -44,3 +46,67 @@ prove pelo "confira" e pelo teste do item. Rode `bash sdd/bin/seguranca-varredur
 ====
 prove pelo "confira" e pelo teste do item antes de publicar a correção.
 >>>> depois
+
+## SKILL.md
+<<<< antes
+1. Com terminal: `bash sdd/bin/seguranca-app.sh --feature {F}` (a publicação já roda sozinha depois do deploy).
+   Ele lê a página do slot `security.app_url` só com GET, HEAD e OPTIONS, no máximo 30 requisições, só nos
+   domínios do slot (`security.app_url` e `security.app_dominios`), sem login, cadastro nem formulário, e grava
+   `sdd/reports/evidence/{F}/APP_PUBLICADO.md`. Slot vazio (saída 64): diga como preencher e pare; nunca leia
+   uma URL fora do slot.
+2. Explique o relatório: a nota (A+ a F, pelo valor de cada cabeçalho) ao lado da nota por presença (o que um
+   verificador público daria), cada achado em 4 linhas (o que é, o risco neste app, como consertar, como provar)
+   e o "verde enganoso". Saída 2 (chave servida no JS): é incidente, `references/INCIDENTE.md`, passo 1. Saída 3:
+   o app não respondeu; nunca ✅.
+3. O que continua à mão, em passos numerados, um por vez, com o que a pessoa deve ver: S07 (limites) e a tela
+   do S08 (cadastro). Sem terminal: o "confira" de cada ficha em passos numerados, como estes.
+====
+1. Para cada item, o "confira" da ficha em passos numerados, um por vez, com o que a pessoa deve ver na tela:
+   S13 (cabeçalhos), S14 (CORS), S15 (código e erro vazando), S23 (arquivo interno exposto), S24 (cookie), S08
+   (cadastro) e S07 (limites). No SDD Open, um script faz a parte que um visitante vê depois do deploy.
+2. Um verificador público de cabeçalhos aprova a presença: confira o valor (HSTS com `max-age` de 180 dias ou
+   mais; CSP com `script-src` ou `default-src`), não só a nota dele.
+>>>> depois
+
+## manifest.json
+<<<< antes
+    "conferência do app publicado depois do deploy (sdd/bin/seguranca-app.sh), com a seção ## Sondas do catálogo",
+====
+    "conferência do app publicado depois do deploy, no SDD Open, com a seção ## Sondas do catálogo",
+>>>> depois
+
+## manifest.json
+<<<< antes
+    "Modo app publicado: sdd/bin/seguranca-app.sh lê o que qualquer visitante recebe (só GET, HEAD e OPTIONS, só nos domínios do slot), dá a nota A+ a F pelo valor ao lado da nota por presença e deixa à mão só S07 e a tela do S08",
+====
+    "Modo app publicado: o confira de cada ficha à mão; no SDD Open, um script lê o que qualquer visitante recebe e dá a nota A+ a F pelo valor",
+>>>> depois
+
+## SKILL.md
+<<<< antes
+checklist antes de publicar, app publicado (conferência automática, só de leitura, do que qualquer visitante recebe) e incidente
+====
+checklist antes de publicar, app publicado (a conferência à mão do que qualquer visitante recebe) e incidente
+>>>> depois
+
+## SKILL.md
+<<<< antes
+- **O app publicado é lido só como um visitante, só nos domínios do slot** — o verificador público de cabeçalhos
+  aprova a presença (nota A com HSTS desligado); ler o valor pega o erro, e o slot impede que a ferramenta vire
+  ponte para outro endereço. A prova fica no repositório, e quem decide sobre ela é quem responde pelo app.
+====
+- **A pessoa confere o app publicado pelo valor, não pela nota de um site** — o verificador público de cabeçalhos
+  aprova a presença (nota A com HSTS desligado); ler o valor pega o erro, e a prova fica com quem responde pelo app.
+>>>> depois
+
+## SKILL.md
+<<<< antes
+Confere o que **qualquer visitante** recebe do app no ar: cabeçalhos (S13), CORS (S14), código e erro vazando
+(S15), chave secreta no JS (S11), arquivo interno exposto (S23) e cookie sem travas (S24). A skill lê só o que um
+visitante vê; quem decide sobre cada achado, e responde por ele, é a pessoa.
+====
+Confere o que **qualquer visitante** recebe do app no ar: cabeçalhos (S13), CORS (S14), código e erro vazando
+(S15), chave secreta no JS (S11), arquivo interno exposto (S23) e cookie sem travas (S24). Quem confere é a pessoa,
+no navegador dela, e quem decide sobre cada achado também.
+>>>> depois
+

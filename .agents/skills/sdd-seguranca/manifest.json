@@ -3,6 +3,7 @@
   "formas_de_prova": [
     "teste de aceitação em EARS com o lado negativo, no Verify Gate do DEFINE, quando o item é aplicado",
     "varredura determinística da publicação (sdd/bin/seguranca-varredura.sh), para os itens com padrão",
+    "conferência do app publicado depois do deploy (sdd/bin/seguranca-app.sh), com a seção ## Sondas do catálogo",
     "conferência à mão de cada item, para quem não roda script"
   ],
   "nucleo": [
@@ -15,7 +16,7 @@
   "caminhos_implementados": [
     "Modo Define: gatilhos pelo sentido, N.A. em 1 linha, até 5 itens por rodada, uma decisão por item",
     "Modo checklist antes de publicar: itens da stack, os de maior risco primeiro",
-    "Modo app publicado: conferência à mão do que só se vê com o app no ar",
+    "Modo app publicado: sdd/bin/seguranca-app.sh lê o que qualquer visitante recebe (só GET, HEAD e OPTIONS, só nos domínios do slot), dá a nota A+ a F pelo valor ao lado da nota por presença e deixa à mão só S07 e a tela do S08",
     "Modo incidente: fechar, preservar, dimensionar, corrigir, comunicar, registrar",
     "Stack detectada pelo projeto ou pelo slot security.stack; item de outra stack nunca dispara"
   ],
@@ -25,7 +26,8 @@
     "incidente-chave: 2 séries de 3 execuções em contexto novo; na 1ª, 2 de 3 (uma pediu para anotar o horário antes de trocar a chave); com o roteiro consertado (nada se pede antes de fechar), 3 de 3 (fecha primeiro, apagar o print não basta, sem parecer jurídico, sem pedir a chave)"
   ],
   "pending": [
-    "Executar os cenários em outros agentes além do que construiu a skill"
+    "Executar os cenários em outros agentes além do que construiu a skill",
+    "Executar os cenários app-publicado-automatico e app-publicado-slot-vazio em contexto novo"
   ],
   "o_que_ainda_nao_prova": [
     "Que a varredura por texto acha toda ocorrência: o que não tem padrão fica só na conferência à mão",

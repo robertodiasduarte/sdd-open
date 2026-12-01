@@ -444,7 +444,7 @@ PERFIL
 
 CORPO_AGENTS="$(mktemp)"; trap 'rm -f "${CORPO_AGENTS}"' EXIT
 # F18/F20: a linha {{SEGURANCA}} do template vira as regras de maior risco da stack do projeto, lidas do catálogo do
-# PACOTE pelo único leitor dele (seguranca-varredura.sh --agents), mais o ponteiro para a sdd-seguranca. Sem Python,
+# PACOTE pelo leitor das fichas (seguranca-varredura.sh --agents), mais o ponteiro para a sdd-seguranca. Sem Python,
 # sem o catálogo ou com o leitor falhando, fica só o ponteiro, e o ⚠️ diz por quê (o caminho reserva nunca é calado).
 SEG_PONTEIRO='- Antes de construir, rode `bash sdd/bin/seguranca-varredura.sh --regras` e siga as regras de segurança da stack deste projeto; a skill `sdd-seguranca` explica cada uma, tem a lista de conferência antes de publicar e o modo incidente (chave vazou, tabela ficou aberta).'
 gerar_corpo_agents() {

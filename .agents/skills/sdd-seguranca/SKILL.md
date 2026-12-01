@@ -1,11 +1,11 @@
 ---
 name: sdd-seguranca
-description: "Segurança do app feito com IA, do SDD Open, a partir de um catálogo de 22 falhas comuns (tabela sem RLS, chave secreta no código, registro de outra pessoa pelo id, CORS aberto, HTML do usuário sem escapar, cabeçalhos ausentes, instrução escondida em documento, agente com poder demais e outras), cada uma com a regra que previne, o teste de aceitação, a decisão de design e a conferência à mão. Quatro modos: Define (o sdd-define chama; propõe testes de aceitação em EARS, um item por vez, e responde N.A. em uma linha sem login, rota pública, dado de terceiros, upload, banco nem IA paga), checklist antes de publicar, app publicado e incidente (chave vazou, tabela ficou aberta, cliente reclamou). Use quando o sdd-define chegar ao passo de segurança, quando o usuário pedir para conferir a segurança antes de publicar, quando disser /sdd-seguranca, ou quando algo já vazou."
-compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. Com bash e Python 3.9, sdd/bin/seguranca-varredura.sh lê o mesmo catálogo e varre o repositório (só leitura, sem rede)."
+description: "Segurança do app feito com IA, do SDD Open, a partir de um catálogo de 24 falhas comuns (tabela sem RLS, chave secreta no código, registro de outra pessoa pelo id, CORS aberto, HTML do usuário sem escapar, cabeçalhos ausentes, instrução escondida em documento, agente com poder demais e outras), cada uma com a regra que previne, o teste de aceitação, a decisão de design e a conferência à mão. Quatro modos: Define (o sdd-define chama; propõe testes de aceitação em EARS, um item por vez, e responde N.A. em uma linha sem login, rota pública, dado de terceiros, upload, banco nem IA paga), checklist antes de publicar, app publicado (conferência automática, só de leitura, do que qualquer visitante recebe) e incidente (chave vazou, tabela ficou aberta, cliente reclamou). Use quando o sdd-define chegar ao passo de segurança, quando o usuário pedir para conferir a segurança antes de publicar, quando disser /sdd-seguranca, ou quando algo já vazou."
+compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. Com bash e Python 3.9, sdd/bin/seguranca-varredura.sh lê o mesmo catálogo e varre o repositório (só leitura, sem rede), e sdd/bin/seguranca-app.sh confere o app publicado (só GET, HEAD e OPTIONS, só nos domínios do slot)."
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.4"
+  version: "1.1.0"
   updated: "2026-11"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Seg"
@@ -14,7 +14,7 @@ metadata:
 # sdd-seguranca — segurança do app, da ideia à publicação
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-seguranca v1.0.4 · nov/2026`
+`sdd-seguranca v1.1.0 · nov/2026`
 
 A IA constrói o caminho feliz e esquece a tranca. Esta skill lembra a tranca na fase em que ela custa menos:
 pergunta no Define, decide no Design, previne no Build e confere antes de publicar. A fonte de tudo é
@@ -98,6 +98,9 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
    - A linha da tabela do `## Technical Context`, sempre esta:
      `| **Segurança** | <a> aplicados (Snn, …) · <r> recusados (Snn, …) · <d> adiados (Snn, …) | <data> |`, ou
      `| **Segurança** | N.A. — <motivo> | <data> |`. A linha é registro, não trava: o Verify Gate não a lê.
+   - Com gatilho, uma linha na sessão `### Segurança` de `## Clarifications`: `- [x] (segurança) gatilhos: <lista>`
+     (os do passo 1, separados por vírgula, sem crases). A publicação a lê para saber se os achados do app publicado são
+     desta frente (`rota-publica` ou `login`) ou do site.
 
 ### Modo checklist antes de publicar
 
@@ -112,9 +115,21 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 ### Modo app publicado
 
-Itens que só se conferem com o app no ar (S13 cabeçalhos, S14 CORS, S15 código e erro vazando, S08 cadastro
-aberto, S07 limites): para cada um, o "confira" da ficha em passos numerados, um por vez, com o que a pessoa deve
-ver na tela. A skill não acessa a URL por conta própria: quem confere é a pessoa, no navegador dela.
+Confere o que **qualquer visitante** recebe do app no ar: cabeçalhos (S13), CORS (S14), código e erro vazando
+(S15), chave secreta no JS (S11), arquivo interno exposto (S23) e cookie sem travas (S24). A skill lê só o que um
+visitante vê; quem decide sobre cada achado, e responde por ele, é a pessoa.
+
+1. Com terminal: `bash sdd/bin/seguranca-app.sh --feature {F}` (a publicação já roda sozinha depois do deploy).
+   Ele lê a página do slot `security.app_url` só com GET, HEAD e OPTIONS, no máximo 30 requisições, só nos
+   domínios do slot (`security.app_url` e `security.app_dominios`), sem login, cadastro nem formulário, e grava
+   `sdd/reports/evidence/{F}/APP_PUBLICADO.md`. Slot vazio (saída 64): diga como preencher e pare; nunca leia
+   uma URL fora do slot.
+2. Explique o relatório: a nota (A+ a F, pelo valor de cada cabeçalho) ao lado da nota por presença (o que um
+   verificador público daria), cada achado em 4 linhas (o que é, o risco neste app, como consertar, como provar)
+   e o "verde enganoso". Saída 2 (chave servida no JS): é incidente, `references/INCIDENTE.md`, passo 1. Saída 3:
+   o app não respondeu; nunca ✅.
+3. O que continua à mão, em passos numerados, um por vez, com o que a pessoa deve ver: S07 (limites) e a tela
+   do S08 (cadastro). Sem terminal: o "confira" de cada ficha em passos numerados, como estes.
 
 ### Modo incidente
 
@@ -153,8 +168,9 @@ evidência, dimensionar, corrigir a causa, comunicar e registrar.
   pular a próxima, que pode ser a de verdade.
 - **Até 5 por rodada, do mais grave** — dez perguntas seguidas viram "sim, sim, sim" sem leitura.
 - **Chave real nunca se dispensa** — a chave já vazou no momento em que foi salva; tirar o aviso não a troca.
-- **A pessoa confere o app publicado no navegador dela** — a skill não abre a URL sozinha: o que se confere é
-  o que qualquer visitante vê, e a prova fica com quem vai responder por ela.
+- **O app publicado é lido só como um visitante, só nos domínios do slot** — o verificador público de cabeçalhos
+  aprova a presença (nota A com HSTS desligado); ler o valor pega o erro, e o slot impede que a ferramenta vire
+  ponte para outro endereço. A prova fica no repositório, e quem decide sobre ela é quem responde pelo app.
 
 ## Encerramento (obrigatório)
 

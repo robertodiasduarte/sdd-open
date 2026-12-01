@@ -1,0 +1,13 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at008_ test_f36_seguranca_app
+test_at008_js_fora_da_lista_torna_a_nota_parcial (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_query_com_virgula_sai_inteira (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_query_de_endereco_sem_barra_tambem_sai (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_relatorio_sem_cookie_corpo_nem_chave (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_url_com_query_dentro_de_um_cabecalho_sai_sem_a_query (test_f36_seguranca_app.Sigilo) ... ok
+test_at008_url_relativa_com_query_e_max_age_de_outra_diretiva (test_f36_seguranca_app.Sigilo) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.949s
+
+OK
+[exit=0]

@@ -1,0 +1,12 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at005_ test_f36_seguranca_app
+test_at005_chave_em_js_redirecionado_dentro_da_lista (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at005_chave_no_caminho_do_js_sai_mascarada (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at005_chave_no_js_sai_2_mascarada (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at005_env_atras_de_redirecionamento_na_lista (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+test_at005_env_git_e_cookie (test_f36_seguranca_app.ChaveArquivoCookie) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.210s
+
+OK
+[exit=0]

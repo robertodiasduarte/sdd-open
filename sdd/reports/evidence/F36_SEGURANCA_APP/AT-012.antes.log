@@ -1,0 +1,7 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at012_ test_f36_seguranca_app
+# rodado na árvore dfd3c24 (base da F36, antes do código), só com o teste e as fixtures da F36
+test_at012_texto_do_app_nao_forja_linha_nem_fecha_o_codigo (test_f36_seguranca_app.Sigilo) ... FAIL
+FAIL: test_at012_texto_do_app_nao_forja_linha_nem_fecha_o_codigo (test_f36_seguranca_app.Sigilo)
+Ran 1 test in 0.519s
+FAILED (failures=1)
+[exit=1]

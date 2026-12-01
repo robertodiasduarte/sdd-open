@@ -1,0 +1,18 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at011_ test_f36_seguranca_app
+# trechos com a chave e o marcador inventados pelo teste foram mascarados depois da execução (varredura S11)
+# sabotagem: sdd/bin/seguranca-app.sh: «resumo = "%d bytes" % len(corpo_de(valor))» → «resumo = corpo_de(valor)[:80]» (cópia de HEAD 2641e30)
+# sem a sabotagem: exit 0
+
+======================================================================
+FAIL: test_at011_chave_e_env_mascarados_na_tela_no_relatorio_e_na_ficha (test_f36_seguranca_app.Sigilo) (caso='map-env-git')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Wpd4E5/copia/tests/test_f36_seguranca_app.py", line 449, in test_at011_chave_e_env_mascarados_na_tela_no_relatorio_e_na_ficha
+    self.assertNotIn(MARCADOR, onde)
+AssertionError: '<marcador de teste>' unexpectedly found in '⚠️ S23 A23-env alta — /.env respondeu 200 com ` DB_PASSWORD=<valor de teste mascarado> de teste>\nAPP_ENV=producao\n `\n⚠️ S23 A23-git alta — /.git/HEAD respondeu 200 com ` ref: refs/heads/main\n `\n⚠️ S15 A15-map baixa — ` http://127.0.0.1:63781/app.js.map ` responde 200\nnota: F · por presença: A · requisições: 8 de 30\nrelatório: sdd/reports/evidence/F99_TESTE/APP_PUBLICADO.md\nRESULTADO: ACHADOS\n→ cada achado tem o como consertar e o como provar no relatório; a ficha recebe a linha de --ficha.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.792s
+
+FAILED (failures=1)
+[exit=1]

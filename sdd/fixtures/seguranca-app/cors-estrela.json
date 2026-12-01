@@ -1,0 +1,63 @@
+{
+ "descricao": "Access-Control-Allow-Origin: * na página, sem credenciais",
+ "rotas": {
+  "/": {
+   "status": 200,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "Content-Security-Policy",
+     "default-src 'self'; script-src 'self'; frame-ancestors 'self'"
+    ],
+    [
+     "X-Frame-Options",
+     "DENY"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Permissions-Policy",
+     "geolocation=()"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "*"
+    ]
+   ],
+   "corpo": "<!doctype html><html><head><title>app</title><script src=\"/app.js\"></script></head><body>ok</body></html>"
+  },
+  "/app.js": {
+   "status": 200,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "application/javascript"
+    ]
+   ],
+   "corpo": "console.log('ok');\n"
+  }
+ },
+ "padrao": {
+  "status": 404,
+  "cabecalhos": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ]
+  ],
+  "corpo": "<h1>Página não encontrada</h1>"
+ }
+}

@@ -1,7 +1,8 @@
 # Segurança na publicação — varredura (0a, item 10), passada 0c e fecho
 
 Lido pelos itens da `sdd-release` que citam este arquivo. A fonte dos itens é o catálogo da skill `sdd-seguranca`
-(`.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md`); o único leitor dele é `sdd/bin/seguranca-varredura.sh`.
+(`.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md`); quem o lê por máquina são `sdd/bin/seguranca-varredura.sh`
+(antes do OK) e `sdd/bin/seguranca-app.sh` (depois do deploy).
 
 ## 0a, item 10 — varredura (em toda publicação)
 
@@ -28,8 +29,34 @@ tanto quanto o que ele põe). Não cumprido que expõe dado ou credencial é **s
 resto é aviso. Os itens recusados ou adiados no Define (sessão `### Segurança` das Clarifications do DEFINE) não são
 achado: vão para a linha **Segurança:** do bloco do OK.
 
+## Depois do deploy (item 10) — o app publicado
+
+Quando o smoke depois do deploy roda (deploy confirmado), roda também, da pasta da frente:
+`bash sdd/bin/seguranca-app.sh --feature {F} --commit <SHA publicado>`. Ele lê a página de `security.app_url` como
+qualquer visitante (só GET, HEAD e OPTIONS, no máximo 30 requisições, só nos domínios do slot) e grava
+`sdd/reports/evidence/{F}/APP_PUBLICADO.md`, com a nota A+ a F pelo valor e a nota por presença ao lado. Só lê: não
+pede OK.
+
+| Exit | Ação |
+|---|---|
+| `2` | **pare**: chave secreta servida a qualquer visitante. Ela já vazou: modo incidente da `sdd-seguranca` (trocar a chave antes de qualquer outra coisa). Não reverta: voltar a versão não desvaza a chave |
+| `1` | siga; os achados vão para a ficha pela linha do `--ficha` |
+| `0` | siga |
+| `3` | siga; o app não respondeu: a ficha diz "inconclusiva", nunca ✅ (o smoke ao lado diz se o app caiu) |
+| `64` | siga; slot vazio ou chamada errada: a ficha diz como ligar |
+
 ## Fecho (ficha, item 14)
 
-Os avisos da varredura e os itens recusados ou adiados no Define entram como pendências. A ficha termina com a linha:
-"Confira no app publicado (cabeçalhos, CORS, cadastro, limites): `/sdd-seguranca app <URL>`. Se algo vazar: modo
-incidente da `sdd-seguranca`."
+Os avisos da varredura e os itens recusados ou adiados no Define entram como pendências. A conferência do app publicado
+entra **uma vez**, em `## Falta`, nunca 🐛 e nunca em `## Alertas`, pela linha que o script imprime pronta:
+`bash sdd/bin/seguranca-app.sh --ficha --define sdd/features/DEFINE_{F}.md --feature {F} --commit <SHA publicado>` (sem
+rede; com o SHA, um relatório de outra publicação vira "não rodou nesta publicação"). Copie a linha como está. Ela já vem mascarada e diz se os achados são desta frente:
+
+- com gatilho `rota-publica` ou `login` (a linha `(segurança) gatilhos:` do DEFINE) ⇒ `🔒 App publicado: nota …`, os
+  achados como pendência;
+- sem gatilho ⇒ `ℹ️ Site: nota …, não vêm desta frente`;
+- sem achado ⇒ `✅ App publicado: nota …` (com gatilho) ou a linha `ℹ️ Site` (sem);
+- chave secreta servida ⇒ `🛑 App publicado: …` (a parada do item 10 já aconteceu);
+- slot vazio, inconclusiva, outro commit ou sem relatório ⇒ uma linha `ℹ️` com o motivo.
+
+Se algo vazar: modo incidente da `sdd-seguranca`.

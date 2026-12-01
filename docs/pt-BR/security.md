@@ -3,7 +3,7 @@
 # Segurança embutida no fluxo: `sdd-seguranca`
 
 A IA constrói o caminho feliz e esquece a tranca. O SDD Open pede a tranca na fase em que ela custa menos, a partir de
-um catálogo das 22 falhas de segurança mais comuns em app feito com IA (tabela sem segurança por linha, chave secreta
+um catálogo das 24 falhas de segurança mais comuns em app feito com IA (tabela sem segurança por linha, chave secreta
 no código, registro de outra pessoa pelo id, CORS aberto, HTML do usuário exibido sem escapar, cabeçalhos de segurança
 ausentes, instrução escondida num documento, agente com poder demais e outras). Cada item do catálogo traz, num lugar só:
 
@@ -34,7 +34,7 @@ Projeto sem Supabase nunca recebe regra de Supabase.
 | Define, passo 12 | a `sdd-seguranca` no modo Define: sem login, rota pública, dado de terceiros, envio de arquivo, banco nem IA paga, responde N.A. em uma linha; senão, propõe até 5 itens por rodada, uma decisão por item (aplicar · recusar com motivo · adiar). O aplicado vira teste de aceitação no Verify Gate. Avisa, não trava |
 | Design | a seção `## Segurança`: onde mora cada segredo, quem vê e quem muda cada tabela, a credencial de cada agente, cabeçalhos e CORS do host, e o "como evitar" de cada item aplicado como decisão. O `design-lint.py` avisa (exit 0) se ela faltar |
 | Build | `seguranca-varredura.sh --regras` antes da 1ª tarefa; o BUILD_REPORT lista uma vez os itens recusados e adiados |
-| Release | a varredura em toda publicação (item 10 da 0a) e a passada 0c do modelo contra a lista fixa |
+| Release | a varredura em toda publicação (item 10 da 0a), a passada 0c do modelo contra a lista fixa e, depois do deploy, a conferência do app publicado (item 10) |
 | A qualquer hora | o modo incidente: "vazou a chave", "a tabela ficou aberta" — primeiro fechar a porta, depois preservar a evidência, dimensionar, corrigir, comunicar e registrar |
 
 ## A varredura
@@ -66,3 +66,35 @@ linha ou da de cima. Sem motivo não vale, e a varredura diz isso. Chave real nu
 incidente começa por trocá-la.
 
 Os outros modos leem o mesmo catálogo: `--stack`, `--regras`, `--checklist`, `--agents`.
+
+## A conferência do app publicado
+
+```text
+bash sdd/bin/seguranca-app.sh --feature F [--commit SHA]
+bash sdd/bin/seguranca-app.sh --ficha --define sdd/features/DEFINE_F.md --feature F
+```
+
+Lê o que **qualquer visitante** recebe do app no ar, e só isso: GET, HEAD e OPTIONS, no máximo 30 requisições, sem
+cookie, sem login, sem formulário, e só nos domínios dos slots `security.app_url` e `security.app_dominios` (um
+redirecionamento para fora da lista não é seguido). Com `security.app_url` vazio, fica desligada. A publicação a roda
+depois do deploy, ao lado do smoke, sem OK novo, porque só lê.
+
+As sondas moram na tabela `## Sondas` do catálogo, cada uma citando a ficha: cabeçalhos julgados pelo **valor** (S13:
+HSTS de 180 dias ou mais, CSP que limita script, moldura, `nosniff`, Referrer-Policy, Permissions-Policy), CORS que
+reflete um `Origin` falso com credenciais (S14), rastro de pilha na rota inexistente, `.map` baixável e versão em
+`Server`/`X-Powered-By` (S15), chave secreta num script servido (S11), `/.env` e `/.git/HEAD` (S23) e cookie sem
+`Secure`/`HttpOnly` (S24).
+
+`sdd/reports/evidence/<F>/APP_PUBLICADO.md` guarda a prova, com valor de cookie, corpo de resposta e chave mascarados.
+Ele mostra a nossa nota (A+ a F, pelo valor) ao lado da nota que um verificador público de cabeçalhos daria pela
+presença, e uma seção "verde enganoso": um verificador público deu A a `Strict-Transport-Security: max-age=0`, que
+desliga o HSTS. O `--ficha` imprime a linha única que a publicação copia para a ficha, em `## Falta`, nunca como 🐛 e
+nunca em `## Alertas`: os achados viram pendência só quando o Define registrou o gatilho `rota-publica` ou `login`.
+
+| Exit | Significado |
+|---|---|
+| `0` | `RESULTADO: SEM ACHADO` |
+| `1` | `RESULTADO: ACHADOS` |
+| `2` | `RESULTADO: CHAVE EXPOSTA` — a publicação para: modo incidente, trocar a chave antes de tudo |
+| `3` | `RESULTADO: INCONCLUSIVO` — a página não respondeu; nunca ✅ |
+| `64` | `RESULTADO: ERRO DE USO` — slot vazio, URL fora da lista, catálogo ilegível, sonda sem regra |

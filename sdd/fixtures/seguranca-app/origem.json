@@ -1,0 +1,49 @@
+{
+ "descricao": "caso de origem: HSTS max-age=0 e CSP só com upgrade-insecure-requests; o resto correto (sem domínio)",
+ "rotas": {
+  "/": {
+   "status": 200,
+   "cabecalhos": [
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=0"
+    ],
+    [
+     "Content-Security-Policy",
+     "upgrade-insecure-requests"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "Referrer-Policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "Permissions-Policy",
+     "camera=(), microphone=(), geolocation=()"
+    ]
+   ],
+   "corpo": "<!doctype html><html><body>ok</body></html>"
+  }
+ },
+ "padrao": {
+  "status": 404,
+  "cabecalhos": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ]
+  ],
+  "corpo": "<h1>Página não encontrada</h1>"
+ }
+}

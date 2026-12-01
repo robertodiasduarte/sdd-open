@@ -1,0 +1,7 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v -k test_at002_ test_f36_seguranca_app
+# rodado na árvore dfd3c24 (base da F36, antes do código), só com o teste e as fixtures da F36
+test_at002_app_correto_sai_0_com_a_mais (test_f36_seguranca_app.Cabecalhos) ... FAIL
+FAIL: test_at002_app_correto_sai_0_com_a_mais (test_f36_seguranca_app.Cabecalhos)
+Ran 1 test in 0.516s
+FAILED (failures=1)
+[exit=1]

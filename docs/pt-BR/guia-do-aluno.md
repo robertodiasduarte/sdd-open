@@ -403,7 +403,7 @@ está começando não sabe o nome da skill, sabe em que momento está.
 
 | | |
 |---|---|
-| **Para que serve** | Lembra as trancas de segurança que a IA esquece (tabela que qualquer um lê, chave no código, registro de outra pessoa pelo id, CORS aberto…), a partir de um catálogo de 22 falhas, cada uma com a regra que previne, o teste, a decisão de design e a conferência à mão. |
+| **Para que serve** | Lembra as trancas de segurança que a IA esquece (tabela que qualquer um lê, chave no código, registro de outra pessoa pelo id, CORS aberto…), a partir de um catálogo de 24 falhas, cada uma com a regra que previne, o teste, a decisão de design e a conferência à mão. |
 | **Quando usar** | Ela roda dentro de todo Define (o passo 12, Segurança). Chame-a à parte para conferir antes de publicar (*"use a skill sdd-seguranca: checklist"*), para conferir o app já no ar, ou quando algo vazou. |
 | **Quando não usar** | Projeto sem login, rota pública, dado de terceiros, envio de arquivo, banco nem IA paga — no Define ela responde "não se aplica" em uma linha. |
 | **Como pedir** | *"use a skill sdd-seguranca com sdd/features/DEFINE_PORTAL.md"* · *"vazou a chave do banco"* |

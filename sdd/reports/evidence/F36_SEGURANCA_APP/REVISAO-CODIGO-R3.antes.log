@@ -1,0 +1,5 @@
+$ (árvore 298b468, antes dos consertos da rodada 3, com o teste novo) cd tests && python3 -B -m unittest -k <teste> test_f36_seguranca_app
+test_at008_url_relativa: FAILED (failures=1)
+test_at008_js_fora_da_lista: FAILED (failures=1)
+test_at010_gatilho_so_vale: FAILED (failures=1)
+test_at010_erro_de_argumento: FAILED (failures=1)
