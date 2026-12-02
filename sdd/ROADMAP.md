@@ -31,7 +31,7 @@ corte: v2.31.1
 - por que: em espera desde 17/11 ("talvez nem precise"); reavaliar antes de abrir
 
 ## F36 Conferência automática do app publicado
-- features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO, F36S6_SEGURANCA_APP_CONTINUO
+- features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO, F36S6_SEGURANCA_APP_CONTINUO, F36S7_SKILLS_ALERTAS_SNYK
 - branch: f36s5-seguranca-app-didatico
 - proxima: S5 (didático: achado em 4 linhas do catálogo, verde enganoso, nota A a F, comparação com a rodada anterior, o que sobra à mão em passos); S3 saiu na v2.36.2 (02/12) e S4 (auditor de skills de terceiros) na v2.37.2 (02/12); S6 (contínuo: rodada periódica do site, S07 ativo opcional, consultas a terceiros opcionais) pendente, sem data
 - por que: escopo de 30/11: modo app publicado todo à mão e linha fixa como bug; a S1 independe da F35
