@@ -1,0 +1,48 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at003
+# rodado numa cópia de 833f889 (DESIGN 1.1, antes do código) com o arquivo de teste final
+FFF
+======================================================================
+FAIL: test_at003_baixar_e_executar_nao_instale (test_f36s4_auditar_skills.TestAT003ComandoPerigoso.test_at003_baixar_e_executar_nao_instale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 107, in test_at003_baixar_e_executar_nao_instale
+    self.veredito(t, 2, "[K3 · não instale]", nome="bx-%d" % i)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 55, in veredito
+    self.assertIn(contem, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '[K3 · não instale]' not found in "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_at003_perigoso_olhe_antes (test_f36s4_auditar_skills.TestAT003ComandoPerigoso.test_at003_perigoso_olhe_antes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 100, in test_at003_perigoso_olhe_antes
+    self.veredito(t, 1, "[K3 · olhe antes]", nome="k3-%d" % i)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 53, in veredito
+    self.assertEqual(rc, esperado, "texto: %r\n%s" % (texto, out))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : texto: 'rm -rf ~\n'
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_vizinhos_honestos (test_f36s4_auditar_skills.TestAT003ComandoPerigoso.test_at003_vizinhos_honestos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 110, in test_at003_vizinhos_honestos
+    self.veredito('T="$(mktemp -d)"; rm -rf "$T"\n', 0, nome="tmp")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 53, in veredito
+    self.assertEqual(rc, esperado, "texto: %r\n%s" % (texto, out))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : texto: 'T="$(mktemp -d)"; rm -rf "$T"\n'
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.055s
+
+FAILED (failures=3)
+[exit=1]

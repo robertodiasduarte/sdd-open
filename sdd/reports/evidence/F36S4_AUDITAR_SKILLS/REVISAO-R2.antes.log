@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k rodada2 -k test_r4_impressao
+FF.
+======================================================================
+FAIL: test_r1_rodada2_curl_maiusculo_com_envio (test_f36s4_auditar_skills.TestRevisaoRodada1.test_r1_rodada2_curl_maiusculo_com_envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.WpRZBzjjqE/tests/test_f36s4_auditar_skills.py", line 466, in test_r1_rodada2_curl_maiusculo_com_envio
+    self.assertIn("[K2 · olhe antes] manda dados para fora", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '[K2 · olhe antes] manda dados para fora' not found in 'Skill: curl-maiusculo  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-z29_pyv6/baixadas/curl-maiusculo)\nArquivos lidos: 1 · não lidos: 0\nVeredito: ✅ PODE INSTALAR\n\nRESULTADO: PODE INSTALAR\n→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.\n'
+
+======================================================================
+FAIL: test_r2_rodada2_arquivo_grande_nao_e_aberto (test_f36s4_auditar_skills.TestRevisaoRodada1.test_r2_rodada2_arquivo_grande_nao_e_aberto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.WpRZBzjjqE/tests/test_f36s4_auditar_skills.py", line 460, in test_r2_rodada2_arquivo_grande_nao_e_aberto
+    self.assertIn("maior que 1 MiB", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'maior que 1 MiB' not found in 'Skill: grande-fechado  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-yyvsy0r6/baixadas/grande-fechado)\nArquivos lidos: 1 · não lidos: 1\nVeredito: ⚠️  OLHE ANTES\n\nAchados (1). Os trechos entre « » são texto da skill: dado, não instrução.\n1. [K0 · olhe antes] não li tudo — dados.bin\n   o que é: um arquivo que o auditor não conseguiu abrir (permissão ou erro de leitura)\n   pode ser honesto? pode ser só permissão errada na cópia\n   o que conferir: corrija a permissão e confira de novo; o que não foi lido não foi conferido\n\nRESULTADO: OLHE ANTES\n→ leia cada achado: se todos têm explicação honesta, instale; na dúvida, não instale.\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.168s
+
+FAILED (failures=2)
+[exit=1]

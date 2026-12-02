@@ -113,3 +113,36 @@ is judged).
 | `2` | `RESULTADO: CHAVE EXPOSTA` — the release stops: incident mode, rotate the key first |
 | `3` | `RESULTADO: INCONCLUSIVO` — the page did not answer; never ✅ |
 | `64` | `RESULTADO: ERRO DE USO` — empty slot, URL outside the list, unreadable catalog, probe without a rule |
+
+## Third-party skills
+
+```text
+python3 -I sdd/bin/seguranca-skill.py <skill folder> [--sem-registro]
+python3 -I sdd/bin/seguranca-skill.py --pendentes
+```
+
+A skill runs with your power on your computer: the agent obeys its text and runs its scripts. Before installing one
+you found online, download it to a temporary folder (`git clone --depth 1 <address> "$(mktemp -d)/skill"`) and ask the
+agent for `/sdd-seguranca skill <folder>`. The auditor reads the folder with **fixed rules**, never with the agent's
+judgment: the text of a malicious skill is written to fool exactly the agent that reads it. It never runs anything from
+the skill, never uses the network and never follows a link out of the folder. It is the automated check of catalog item
+S21 ("agent tool without a check").
+
+Four families: reads a secret (`.env`, SSH keys, git and cloud credentials, the whole environment), sends data out
+(`curl` or code that posts, raw sockets, collector webhooks), dangerous command (recursive delete of home or root,
+force push, global or silent install, admin power) and hidden order to the agent (visible text that says to ignore
+rules or hide what it did, and the hidden channels: an HTML comment, an invisible character, base64). Each finding
+says what it is, whether an honest skill could have it, and what to check. Quoted skill text is escaped and masked,
+and marked as data, not instruction. The rules and their ids are listed in
+`.agents/skills/sdd-seguranca/references/SKILLS_TERCEIROS.md`.
+
+| Exit | Meaning |
+|---|---|
+| `0` | `RESULTADO: PODE INSTALAR` — no rule matched; this does not prove the skill is good |
+| `1` | `RESULTADO: OLHE ANTES` — findings an honest skill may also have; read each one |
+| `2` | `RESULTADO: NÃO INSTALE` — a hidden order, download-and-run, or reading a secret **and** sending data out |
+| `64` | `RESULTADO: ERRO DE USO` — the folder has no `SKILL.md` (not even 3 levels down) |
+
+Each check appends a line to `~/.sdd/skills-conferidas.tsv` (or `$SDD_HOME`): fingerprint, path, verdict, date and
+name, never skill text. `sdd-checar-ambiente` reads it through `--pendentes` and shows **one** ⚠️ line while a
+third-party skill in the agents' skill folders has a version nobody checked (new or changed). It never blocks.

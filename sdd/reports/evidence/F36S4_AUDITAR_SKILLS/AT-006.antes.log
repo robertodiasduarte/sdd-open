@@ -1,0 +1,47 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at006
+# rodado numa cópia de 833f889 (DESIGN 1.1, antes do código) com o arquivo de teste final
+FFFF
+======================================================================
+FAIL: test_at006_atalho_para_fora (test_f36s4_auditar_skills.TestAT006Limites.test_at006_atalho_para_fora)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 159, in test_at006_atalho_para_fora
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 1 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_binario_grande_e_demais (test_f36s4_auditar_skills.TestAT006Limites.test_at006_binario_grande_e_demais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 167, in test_at006_binario_grande_e_demais
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 1 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_node_modules_e_lido_e_a_git_e_dita (test_f36s4_auditar_skills.TestAT006Limites.test_at006_node_modules_e_lido_e_a_git_e_dita)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 190, in test_at006_node_modules_e_lido_e_a_git_e_dita
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 1 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_uso_errado_e_pacote (test_f36s4_auditar_skills.TestAT006Limites.test_at006_uso_errado_e_pacote)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 201, in test_at006_uso_errado_e_pacote
+    self.assertEqual(self.audita(self.tmp / "nao-existe")[0], 64)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 64
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.068s
+
+FAILED (failures=4)
+[exit=1]

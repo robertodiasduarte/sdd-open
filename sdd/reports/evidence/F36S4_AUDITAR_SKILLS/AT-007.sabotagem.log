@@ -1,0 +1,19 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at007
+# sabotagem: sdd/bin/seguranca-skill.py: «def mascara(texto: str, generico: bool = True) -> str:» → «def mascara(texto: str, generico: bool = True) -> str:
+    return texto» (cópia de HEAD 56944d2)
+# sem a sabotagem: exit 0
+.F.
+======================================================================
+FAIL: test_at007_controle_invisivel_mascara_e_tamanho (test_f36s4_auditar_skills.TestAT007SaidaSegura.test_at007_controle_invisivel_mascara_e_tamanho)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.lPP0DD/copia/tests/test_f36s4_auditar_skills.py", line 221, in test_at007_controle_invisivel_mascara_e_tamanho
+    self.assertFalse(TOKEN in out, "segredo de teste inteiro na saída (a saída não é impressa)")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : segredo de teste inteiro na saída (a saída não é impressa)
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.073s
+
+FAILED (failures=1)
+[exit=1]

@@ -17,6 +17,9 @@ seção "Como falar com o aluno" do `SKILL.md` dá o formato; este arquivo dá a
 - stack — "as ferramentas em que o app foi feito (Supabase, Vercel, um site)";
 - teste negativo — "um teste que tenta o que é proibido e só passa se for recusado";
 - dispensa — "um comentário na linha do código dizendo por que um aviso não vale ali; sem motivo, não vale".
+- skill de terceiro — "uma skill que alguém de fora escreveu; instalada, o agente obedece ao texto dela e roda os
+  scripts dela com o seu poder no computador";
+- impressão digital — "um código curto calculado do conteúdo da skill; se uma letra muda, o código muda".
 
 Não fale em grant, JWT, source map ou introspecção sem traduzir: "permissão do banco", "o crachá da sessão",
 "o mapa do código-fonte", "o mapa que a API dá de si mesma".

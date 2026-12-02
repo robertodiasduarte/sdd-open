@@ -1,0 +1,31 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at009
+# sabotagem: .agents/skills/sdd-checar-ambiente/scripts/checar.sh: «[ "${PEND_RC}" -eq 1 ]» → «[ "${PEND_RC}" -eq 9 ]» (cópia de HEAD 56944d2)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_at009_uma_linha_ate_conferir_e_nada_gravado (test_f36s4_auditar_skills.TestAT009Checar.test_at009_uma_linha_ate_conferir_e_nada_gravado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.hlFhHe/copia/tests/test_f36s4_auditar_skills.py", line 362, in test_at009_uma_linha_ate_conferir_e_nada_gravado
+    self.assertEqual(len(linhas), 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 🔴 Impede o trabalho
+- O git não tem nome configurado — o primeiro commit vai falhar.
+  git config --global user.name "Seu Nome"
+- O git não tem e-mail configurado — o primeiro commit vai falhar.
+  git config --global user.email "voce@example.com"
+
+⚠️ Vale arrumar
+- O repositório não tem remoto — nada que você fizer sai desta máquina, e as frentes nascem dele.
+  git remote add origin <url do repositório>   (projeto ainda sem repositório no GitHub? a skill sdd-iniciar-repo cria um privado e envia)
+- O programa do GitHub para o terminal (gh) não está instalado — sem ele, publicar o projeto e logar no GitHub ficam manuais.
+  brew install gh   (sem Homebrew: instalador em https://cli.github.com); depois feche e abra o terminal
+
+✅ Repo meu-app, branch master, nenhuma frente aberta, Claude Code claude, Codex 9.9.9 · sdd-checar-ambiente v1.10.0 · dez/2026
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.298s
+
+FAILED (failures=1)
+[exit=1]

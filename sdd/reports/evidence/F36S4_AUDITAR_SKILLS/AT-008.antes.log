@@ -1,0 +1,38 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at008
+# rodado numa cópia de 833f889 (DESIGN 1.1, antes do código) com o arquivo de teste final
+FFF
+======================================================================
+FAIL: test_at008_atalho_do_npx_conta_uma_vez (test_f36s4_auditar_skills.TestAT008Registro.test_at008_atalho_do_npx_conta_uma_vez)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 314, in test_at008_atalho_do_npx_conta_uma_vez
+    self.assertEqual(out.count("pendente: y "), 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at008_pendentes_nova_conferida_e_alterada (test_f36s4_auditar_skills.TestAT008Registro.test_at008_pendentes_nova_conferida_e_alterada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 287, in test_at008_pendentes_nova_conferida_e_alterada
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 1 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at008_registro_sem_trecho_e_sem_segredo (test_f36s4_auditar_skills.TestAT008Registro.test_at008_registro_sem_trecho_e_sem_segredo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 270, in test_at008_registro_sem_trecho_e_sem_segredo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 1 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.054s
+
+FAILED (failures=3)
+[exit=1]

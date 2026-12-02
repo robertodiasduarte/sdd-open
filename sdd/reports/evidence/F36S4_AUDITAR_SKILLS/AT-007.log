@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at007
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.070s
+
+OK
+[exit=0]

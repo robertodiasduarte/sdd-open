@@ -112,3 +112,36 @@ servidor fora da lista, ou página ou script maior que 512 KiB (só o começo é
 | `2` | `RESULTADO: CHAVE EXPOSTA` — a publicação para: modo incidente, trocar a chave antes de tudo |
 | `3` | `RESULTADO: INCONCLUSIVO` — a página não respondeu; nunca ✅ |
 | `64` | `RESULTADO: ERRO DE USO` — slot vazio, URL fora da lista, catálogo ilegível, sonda sem regra |
+
+## Skills de terceiros
+
+```text
+python3 -I sdd/bin/seguranca-skill.py <pasta da skill> [--sem-registro]
+python3 -I sdd/bin/seguranca-skill.py --pendentes
+```
+
+Uma skill roda com o seu poder no computador: o agente obedece ao texto dela e roda os scripts dela. Antes de instalar
+uma que você achou na internet, baixe numa pasta temporária (`git clone --depth 1 <endereço> "$(mktemp -d)/skill"`) e
+peça ao agente `/sdd-seguranca skill <pasta>`. O auditor lê a pasta com **regras fixas**, nunca com o julgamento do
+agente: o texto de uma skill maliciosa é escrito para enganar justamente o agente que o lê. Ele nunca executa nada da
+skill, não usa a rede e não segue atalho para fora da pasta. É a conferência do item S21 do catálogo ("ferramenta do
+agente sem conferência"), automatizada.
+
+Quatro famílias: lê segredo (`.env`, chaves SSH, credencial do git e da nuvem, o ambiente inteiro), manda dados para
+fora (`curl` ou código que envia, canal direto, webhook de coleta), comando perigoso (apagar a pasta pessoal ou a raiz,
+push forçado, instalação global ou calada, poder de administrador) e ordem escondida ao agente (texto visível que manda
+ignorar regras ou esconder o que fez, e os canais escondidos: comentário HTML, caractere invisível, base64). Cada achado
+diz o que é, se uma skill honesta pode ter, e o que conferir. O trecho da skill sai escapado, mascarado e marcado como
+dado, não instrução. As regras e os ids estão em `.agents/skills/sdd-seguranca/references/SKILLS_TERCEIROS.md`.
+
+| Saída | Significado |
+|---|---|
+| `0` | `RESULTADO: PODE INSTALAR` — nenhuma regra casou; isso não prova que a skill é boa |
+| `1` | `RESULTADO: OLHE ANTES` — achados que skill honesta também pode ter; leia cada um |
+| `2` | `RESULTADO: NÃO INSTALE` — ordem escondida, baixar e executar, ou ler segredo **e** mandar para fora |
+| `64` | `RESULTADO: ERRO DE USO` — a pasta não tem `SKILL.md` (nem até 3 níveis abaixo) |
+
+Cada conferência acrescenta uma linha a `~/.sdd/skills-conferidas.tsv` (ou `$SDD_HOME`): impressão digital, caminho,
+veredito, data e nome, nunca trecho da skill. A `sdd-checar-ambiente` lê o registro pelo `--pendentes` e mostra **uma**
+linha ⚠️ enquanto houver skill de terceiro, nas pastas de skills dos agentes, numa versão que ninguém conferiu (nova ou
+alterada). Nunca bloqueia.

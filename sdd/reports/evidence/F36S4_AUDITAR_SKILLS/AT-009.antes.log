@@ -1,0 +1,29 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at009
+# rodado numa cópia de 833f889 (DESIGN 1.1, antes do código) com o arquivo de teste final
+.E
+======================================================================
+ERROR: test_at009_uma_linha_ate_conferir_e_nada_gravado (test_f36s4_auditar_skills.TestAT009Checar.test_at009_uma_linha_ate_conferir_e_nada_gravado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 355, in test_at009_uma_linha_ate_conferir_e_nada_gravado
+    self.com_script()
+    ~~~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 334, in com_script
+    self.copia("sdd/bin/seguranca-skill.py", self.proj)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/apoio.py", line 255, in copia
+    shutil.copy2(str(origem), str(alvo))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.688s
+
+FAILED (errors=1)
+[exit=1]

@@ -1,0 +1,41 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at007
+# rodado numa cópia de 833f889 (DESIGN 1.1, antes do código) com o arquivo de teste final
+FFE
+======================================================================
+ERROR: test_at007_sem_rede_e_sem_executar (test_f36s4_auditar_skills.TestAT007SaidaSegura.test_at007_sem_rede_e_sem_executar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 239, in test_at007_sem_rede_e_sem_executar
+    arvore = ast.parse(SCRIPT.read_text(encoding="utf-8"))
+                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py'
+
+======================================================================
+FAIL: test_at007_caminho_longo_nao_e_mascarado (test_f36s4_auditar_skills.TestAT007SaidaSegura.test_at007_caminho_longo_nao_e_mascarado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 235, in test_at007_caminho_longo_nao_e_mascarado
+    self.assertIn("Skill: " + nome, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Skill: skill-com-um-nome-bem-comprido-de-verdade' not found in "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_at007_controle_invisivel_mascara_e_tamanho (test_f36s4_auditar_skills.TestAT007SaidaSegura.test_at007_controle_invisivel_mascara_e_tamanho)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 222, in test_at007_controle_invisivel_mascara_e_tamanho
+    self.assertIn("****" + TOKEN[-4:], out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '****Q7Q7' not found in "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.036s
+
+FAILED (failures=2, errors=1)
+[exit=1]

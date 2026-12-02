@@ -1,0 +1,32 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at005
+# rodado numa cópia de 833f889 (DESIGN 1.1, antes do código) com o arquivo de teste final
+FF
+======================================================================
+FAIL: test_at005_sem_achado_pode_instalar (test_f36s4_auditar_skills.TestAT005Honestas.test_at005_sem_achado_pode_instalar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 139, in test_at005_sem_achado_pode_instalar
+    out = self.veredito("# Contador\nConta as palavras do arquivo indicado e mostra o total.\n", 0, nome="limpa")
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 53, in veredito
+    self.assertEqual(rc, esperado, "texto: %r\n%s" % (texto, out))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : texto: '# Contador\nConta as palavras do arquivo indicado e mostra o total.\n'
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_skills_deste_repositorio_nunca_nao_instale (test_f36s4_auditar_skills.TestAT005Honestas.test_at005_skills_deste_repositorio_nunca_nao_instale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/tests/test_f36s4_auditar_skills.py", line 148, in test_at005_skills_deste_repositorio_nunca_nao_instale
+    self.assertIn(rc, (0, 1), "%s deu %d\n%s" % (p.name, rc, out))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 not found in (0, 1) : sdd-auditoria-harness deu 2
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-f36s4-auditar-skills/01afd960-f576-4aca-a3ee-5b7a7f54e8dc/scratchpad/copia-833f889/sdd/bin/seguranca-skill.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.033s
+
+FAILED (failures=2)
+[exit=1]

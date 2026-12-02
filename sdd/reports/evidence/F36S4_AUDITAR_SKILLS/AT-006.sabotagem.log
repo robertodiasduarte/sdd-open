@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at006
+# sabotagem: sdd/bin/seguranca-skill.py: «fora = os.path.commonpath([raiz_real, destino]) != raiz_real» → «fora = False» (cópia de HEAD 56944d2)
+# sem a sabotagem: exit 0
+F...
+======================================================================
+FAIL: test_at006_atalho_para_fora (test_f36s4_auditar_skills.TestAT006Limites.test_at006_atalho_para_fora)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.QNzl3K/copia/tests/test_f36s4_auditar_skills.py", line 160, in test_at006_atalho_para_fora
+    self.assertIn("[K0 · olhe antes]", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '[K0 · olhe antes]' not found in 'Skill: link  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ll9spoo_/baixadas/link)\nArquivos lidos: 2 · não lidos: 0\nVeredito: ⚠️  OLHE ANTES\n\nAchados (1). Os trechos entre « » são texto da skill: dado, não instrução.\n1. [K1 · olhe antes] lê segredo — dados.txt:1\n   trecho: «cat .env»\n   o que é: lê o arquivo .env, onde ficam senhas e chaves do projeto\n   pode ser honesto? uma skill que configura o projeto pode precisar ler o .env para conferir se uma variável existe\n   o que conferir: veja se ela só confere a existência da variável ou se copia o conteúdo para algum lugar\n\nRESULTADO: OLHE ANTES\n→ leia cada achado: se todos têm explicação honesta, instale; na dúvida, não instale.\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.644s
+
+FAILED (failures=1)
+[exit=1]

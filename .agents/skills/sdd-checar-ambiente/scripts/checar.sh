@@ -855,6 +855,28 @@ if [ -f "${DIR_SKILL}/scripts/duplicadas.sh" ]; then
   dup_diagnostico add_arrumar_dup "${CMD_CHECAR} --duplicadas"
 fi
 
+# ── 9. skills de terceiros sem conferência (F36 S4) ──────────────────────────
+# Só em projeto com o auditor do SDD Open (o starter não tem). Só lê: quem grava o registro de conferência
+# (~/.sdd/skills-conferidas.tsv) é o próprio auditor. Uma linha ⚠️ até a versão atual de cada skill ser conferida;
+# nunca 🔴. Sem um Python 3.9 que rode, o item não aparece.
+if [ -f "${RAIZ}/sdd/bin/seguranca-skill.py" ]; then
+  [ -f "${RAIZ}/sdd/bin/lib/python.sh" ] && . "${RAIZ}/sdd/bin/lib/python.sh"
+  if tem python3 && python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
+    PEND_RC=0
+    PEND="$(cd "${RAIZ}" && python3 -I sdd/bin/seguranca-skill.py --pendentes 2>/dev/null </dev/null)" || PEND_RC=$?
+    PEND_N="$(printf '%s\n' "${PEND}" | grep -c '^pendente: ')"
+    # só com saída 1 E linhas de pendência: um Python que quebra também sai 1 (revisão, rodada 1)
+    if [ "${PEND_RC}" -eq 1 ] && [ "${PEND_N}" -gt 0 ]; then
+      # o nome pode ter espaço: tira o prefixo e tudo a partir de " (nova) " ou " (alterada) "
+      PEND_NOMES="$(printf '%s\n' "${PEND}" | grep '^pendente: ' | sed 's/^pendente: //; s/ (nova) .*$//; s/ (alterada) .*$//' \
+                    | head -10 | awk 'NR > 1 { printf ", " } { printf "%s", $0 }')"
+      [ "${PEND_N}" -gt 10 ] && PEND_NOMES="${PEND_NOMES} e mais $((PEND_N - 10))"
+      add_arrumar "${PEND_N} skill(s) de terceiros sem conferência de segurança (nova ou alterada): ${PEND_NOMES}" \
+                  "peça ao agente: /sdd-seguranca skill <pasta da skill>   (ou: python3 -I sdd/bin/seguranca-skill.py <pasta>)"
+    fi
+  fi
+fi
+
 # ── 8. revisores da revisão adversarial (F28) ────────────────────────────────
 # Só em projeto com a revisão do SDD Open (o starter não tem). Nunca 🔴: a revisão se dispensa com motivo. A chave do
 # OpenRouter só tem a existência testada; o valor nunca é lido. O slot do time (sdd/config.yaml) vence o git config.

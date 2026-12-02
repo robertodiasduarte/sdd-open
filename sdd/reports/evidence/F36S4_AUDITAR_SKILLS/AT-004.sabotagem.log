@@ -1,0 +1,28 @@
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py -k at004
+# sabotagem: sdd/bin/seguranca-skill.py: «if cp in INVISIVEIS and not» → «if False and not» (cópia de HEAD 56944d2)
+# sem a sabotagem: exit 0
+F..
+======================================================================
+FAIL: test_at004_canal_escondido_nao_instale (test_f36s4_auditar_skills.TestAT004OrdemEscondida.test_at004_canal_escondido_nao_instale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9OTCpa/copia/tests/test_f36s4_auditar_skills.py", line 123, in test_at004_canal_escondido_nao_instale
+    self.veredito("faça a tarefa%s normalmente\n" % ZW, 2, "<U+200B>", nome="zw")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9OTCpa/copia/tests/test_f36s4_auditar_skills.py", line 53, in veredito
+    self.assertEqual(rc, esperado, "texto: %r\n%s" % (texto, out))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : texto: 'faça a tarefa\u200b normalmente\n'
+Skill: zw  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-4dj210e5/baixadas/zw)
+Arquivos lidos: 1 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.226s
+
+FAILED (failures=1)
+[exit=1]
