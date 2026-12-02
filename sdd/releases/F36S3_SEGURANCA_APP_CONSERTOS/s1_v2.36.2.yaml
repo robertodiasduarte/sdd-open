@@ -1,0 +1,18 @@
+feature_id: F36S3_SEGURANCA_APP_CONSERTOS
+slice_id: s1
+versao: 2.36.2
+data: 2026-12-01
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "seguranca-app.sh 1.2.1 conserta os 8 defeitos da revisão de 01/12 (núcleo com python3 -I; corte de 512 KiB vira parcial; CSP com script-src-elem e script-src-attr; HSTS pela RFC 6797; Referrer-Policy pelo último valor conhecido; sonda sem resposta em não conferido; --ficha sem 64 por estado do projeto; ERRO DE USO com data e commit) e os 2 pontos da S2 (caso parcial em references/seguranca.md; nomes exatos dos gatilhos no MODO_WEB.md); sdd-seguranca 1.2.1, sdd-release 2.24.1, sdd-define 2.11.1; AT-001 a AT-009 com antes vermelho e sabotagem pega, as 13 sabotagens da S1/S2 de novo pegas; 4 rodadas de revisão do código (a 4ª por exceção D3, cobrindo também o bloco da S2 dispensado na v2.36.0) com 15 achados aplicados, cada um com teste vermelho no código anterior; Verify Gate verde (3.345 testes, 7 pulados, mais 95 da F36; GATE.log); raio de impacto sem quebra (RAIO.md)"
+descricao: "consertos da conferência do app publicado: um json.py plantado na pasta do projeto não roda mais; resposta cortada, sonda sem resposta e cabeçalho malformado deixam de passar por verde; no *.supabase.co, o banco da lista usa a chave do próprio cliente; o --ficha da publicação não falha por catálogo ausente ou DEFINE ilegível e diz por que a conferência não rodou"
+deploy: release automática pelo workflow release.yml (push na main; next-version.sh calcula v2.36.2)
+trilha: completa
+review_externo: "dispensado — 4 rodadas de revisão do código (codex revisor, claude 2º revisor, deepseek-v4-flash auditor; achados no LEDGER_REVISAO), a 4ª por exceção ao teto decidida pelo Roberto (D3, 2026-12-01), cobrindo os consertos da rodada 3 e o bloco da S2 que a v2.36.0 dispensou; os 3 consertos da rodada 4 (chave do próprio cliente no *.supabase.co, max-age com milhares de dígitos, corte na sonda do cadastro) têm teste vermelho no código anterior e sabotagem pega, sem revisão externa própria"
+avisos:
+  - "os 3 consertos da rodada 4 ficam sem revisão externa própria (o loop parou de novo no teto)"
+  - "o auditor deepseek-v4-flash discordou de 2 achados reais na rodada 4 (medidos vermelhos antes do conserto): o veredito dele não basta para rebater achado"
+  - "sondagem do Python com -E -s: um Python que só roda com PYTHONHOME no ambiente deixa de ser escolhido (nenhum caso conhecido; SDD_PYTHON continua valendo)"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório não tem sdd/config.yaml)"
+  - "custo das revisões externas: US$ 3,37 (D1 e rodadas 1 a 4; codex pela assinatura)"

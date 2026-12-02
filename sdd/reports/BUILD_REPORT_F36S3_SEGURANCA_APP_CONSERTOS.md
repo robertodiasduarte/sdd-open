@@ -100,14 +100,19 @@ lint: slot vazio
   `MANIFEST.txt` (LM-037, que o DESIGN não listou). Consertado em `9069ba4`.
 - **2ª passada** (`7cbad15`, árvore depois da rodada 3 da revisão): exit 0 — `check-versions` verde (26 skills),
   publish-gate verde, 91 testes da F36 (1 pulado: o Supabase local, à parte) e 3.341 da suíte inteira (7 pulados) ·
+  `GATE.log` daquela passada, trocado pelo da 3ª.
+- **3ª passada** (`86995ce`, árvore depois da rodada 4): exit 0 — `check-versions` verde (26 skills), publish-gate
+  verde, 95 testes da F36 (1 pulado) e 3.345 da suíte inteira (7 pulados) ·
   `evidence/F36S3_SEGURANCA_APP_CONSERTOS/GATE.log`.
 
 **Suíte, antes do gate:** um vermelho que não era da frente: `tests/test_f16w_passo0.py` fixava a data `conf=` da
 LM-028 em novembro, e o lote de curadoria de 2026-12-01 (`09acdb4`, na `main`) a mudou para dezembro. O teste passou a
-aceitar qualquer data desde 2026-11-14. Sem o conserto, a `main` está com esse teste vermelho.
+aceitar qualquer data desde 2026-11-14. A `v2.36.1` levou à `main` o mesmo conserto (`ac33e11`); no rebase, ficou a
+versão da `main`.
 
 **Sabotagens:** as 9 da S3 refeitas na árvore final (`7cbad15`), todas pegas (`AT-00N.sabotagem.log`); as 13 da S1 e
-da S2 na árvore do build, todas pegas (`AT-010-ressabotagem.log`).
+da S2 na árvore do build, todas pegas (`AT-010-ressabotagem.log`); as 3 dos consertos da rodada 4, pegas
+(`REVISAO-CODIGO-R4.sabotagem.log`).
 
 ---
 
@@ -147,7 +152,7 @@ N.A. (1 camada): só `sdd/bin`, skills, testes e textos do método; o repositór
 | AT-010 | The system **shall continue to** passar os testes da S1 e da S2 (`tests/test_f36_seguranca_app.py`, `tests/test_f36_supabase_local.py`) e a suíte inteira, com as mesmas saídas (0, 1, 2, 3, 64) | `evidence/F36S3_SEGURANCA_APP_CONSERTOS/AT-010.antes.log` (verde: shall continue to) | true | `evidence/F36S3_SEGURANCA_APP_CONSERTOS/AT-010.log` · `evidence/F36S3_SEGURANCA_APP_CONSERTOS/AT-010-ressabotagem.log` · `evidence/F36S3_SEGURANCA_APP_CONSERTOS/GATE.log` |
 
 Os testes da revisão do código reforçam os ATs; os logs que mostram cada um vermelho no código anterior à rodada são
-`evidence/F36S3_SEGURANCA_APP_CONSERTOS/REVISAO-CODIGO-R1.antes.log` a `REVISAO-CODIGO-R3.antes.log`.
+`evidence/F36S3_SEGURANCA_APP_CONSERTOS/REVISAO-CODIGO-R1.antes.log` a `REVISAO-CODIGO-R4.antes.log`.
 
 ---
 
@@ -169,11 +174,16 @@ AT e as sabotagens.
 | 1 | EXTERNAL_REVIEW_20261201-190437 | 2 | 2 | 0 | US$ 0,71 |
 | 2 | EXTERNAL_REVIEW_20261201-191356 | 6 | 6 | 0 | US$ 0,56 |
 | 3 | EXTERNAL_REVIEW_20261201-192024 (com desempate) | 3 | 3 | 0 | US$ 1,04 |
+| 4 (exceção D3) | EXTERNAL_REVIEW_20261201-230419 | 6 | 4 | 2 | US$ 0,63 |
 
-Depois da rodada 3, o `sdd-fluxo.sh loop` parou no teto de 3 rodadas (D4): os consertos da rodada 3 têm teste que
-falha no código anterior, mas **ainda não têm revisão externa**. A revisão que a `v2.36.0` dispensou (o bloco da
-rodada 4 da S2 e a regra das 3 respostas seguidas do bucket) **não rodou**: ela é mais uma rodada e espera a mesma
-decisão.
+Depois da rodada 3, o `sdd-fluxo.sh loop` parou no teto de 3 rodadas (D4). O Roberto decidiu uma 4ª rodada como
+exceção (D3, 2026-12-01: código de segurança, e cada rodada achou defeito real), sobre `seguranca-app.sh`,
+`lib/python.sh` e o teste novo contra `d2bcf54` (antes da S2): cobre os consertos da rodada 3 e o bloco da S2 que a
+`v2.36.0` dispensou (consertos da rodada 4 da S2 e a regra das 3 respostas seguidas do bucket). Achou 3 defeitos reais,
+os três medidos vermelhos antes do conserto (`REVISAO-CODIGO-R4.antes.log`); em dois o auditor discordou e a medida
+o desmentiu: no `*.supabase.co`, o banco da lista recebia a chave pública do cliente anterior; `max-age` com milhares
+de dígitos derrubava a conferência no Python 3.11+; e a sonda do cadastro deixava a S1 parcial por corte de 512 KiB.
+Os consertos da rodada 4 têm teste e sabotagem, mas não têm revisão externa própria: o `loop` parou de novo no teto.
 
 ---
 
@@ -185,9 +195,8 @@ nenhum
 
 ## Final Status
 
-Pronto para publicar quanto ao código, com o Verify Gate verde em `7cbad15`. Pendente de decisão (D4): uma 4ª rodada
-de revisão sobre os consertos da rodada 3, junto com a revisão do bloco da S2 que a `v2.36.0` dispensou, ou publicar
-registrando que esses consertos ficam sem revisão externa.
+Pronto para publicar, com o Verify Gate verde em `86995ce`. Os consertos da rodada 4 ficam sem revisão externa
+própria (registrado no ledger da release).
 
 ---
 
