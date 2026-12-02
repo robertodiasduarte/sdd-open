@@ -1,0 +1,12 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at006
+test_at006_achado_antes_e_conferido_agora_e_resolvido (test_f36s5_didatico.Comparacao.test_at006_achado_antes_e_conferido_agora_e_resolvido) ... ok
+test_at006_formato_antigo_compara_so_os_achados (test_f36s5_didatico.Comparacao.test_at006_formato_antigo_compara_so_os_achados) ... ok
+test_at006_primeira_rodada (test_f36s5_didatico.Comparacao.test_at006_primeira_rodada) ... ok
+test_at006_rodada_inconclusiva_guarda_o_anterior (test_f36s5_didatico.Comparacao.test_at006_rodada_inconclusiva_guarda_o_anterior) ... ok
+test_at006_sem_conferir_nunca_vira_resolvido (test_f36s5_didatico.Comparacao.test_at006_sem_conferir_nunca_vira_resolvido) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.957s
+
+OK
+[exit=0]

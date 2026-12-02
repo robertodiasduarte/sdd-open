@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at004
+test_at004_mesmas_notas_e_o_porque (test_f36s5_didatico.NotaExplicada.test_at004_mesmas_notas_e_o_porque) ... ok
+test_at004_rodada_parcial_avisa_que_vale_so_para_o_conferido (test_f36s5_didatico.NotaExplicada.test_at004_rodada_parcial_avisa_que_vale_so_para_o_conferido) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.606s
+
+OK
+[exit=0]

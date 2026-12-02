@@ -55,7 +55,7 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
 import sys
 import base64, datetime, html.parser, http.client, json, os, re, ssl, subprocess, unicodedata, urllib.parse
 
-VERSAO = "1.2.1"
+VERSAO = "1.3.0"
 CAMPOS = ["stack", "fase", "gravidade", "bloqueia", "agents", "gatilho", "padrao", "arquivos",
           "frase", "evitar", "at", "confira", "ref"]
 CATALOGO_REL = ".agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md"
@@ -83,6 +83,28 @@ def fim(rc, palavra, seta, para=sys.stdout):
     sys.exit(rc)
 
 
+COM_NOTA = ("SEM ACHADO", "ACHADOS", "CHAVE EXPOSTA")
+GUARDA = "APP_PUBLICADO.anterior.md"
+
+
+def guarda_anterior(destino):
+    """Uma rodada sem nota (inconclusiva, erro, desligada) não apaga a referência da comparação (F36S5, revisão D1)."""
+    try:
+        if os.path.islink(destino) or not os.path.isfile(destino) or os.path.getsize(destino) > 256 * 1024:
+            return
+        with open(destino, encoding="utf-8", errors="replace") as f:
+            texto = f.read()
+        if not re.search(r"(?m)^resultado: (%s)$" % "|".join(COM_NOTA), texto):
+            return
+        copia = os.path.join(os.path.dirname(os.path.abspath(destino)), GUARDA)
+        if os.path.islink(copia):
+            return
+        with open(copia, "w", encoding="utf-8", newline="\n") as f:
+            f.write(texto)
+    except OSError:
+        pass
+
+
 def registra_erro(msg):
     """Toda rodada regrava o relatório (revisão do código, R4/R2): um 64 não deixa a ficha copiar uma nota antiga."""
     g = globals()
@@ -106,6 +128,7 @@ def registra_erro(msg):
     data = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         os.makedirs(os.path.dirname(os.path.abspath(destino)), exist_ok=True)
+        guarda_anterior(destino)
         with open(destino, "w", encoding="utf-8", newline="\n") as f:
             f.write("# Conferência do app publicado\n\nresultado: ERRO DE USO\ndata: %s · commit: %s · seguranca-app %s\n"
                     "motivo: %s\n" % (data, commit or "-", VERSAO, motivo))
@@ -211,6 +234,7 @@ def ler_catalogo(caminho):
         uso("catálogo ausente ou ilegível: %s" % caminho,
             "instale a skill sdd-seguranca (o init do pacote copia) ou passe --catalogo <arquivo>.")
     fichas, sondas, atual, secao = {}, [], None, None
+    limites, passos = [], {}         # F36S5: o que nunca é olhado e os passos à mão, por ficha
 
     def fecha(f):
         if f is None:
@@ -243,9 +267,21 @@ def ler_catalogo(caminho):
             ilegivel(caminho, n, "linha fora da gramática da ficha")
         elif secao == "Sondas" and ln.startswith("| ") and not ln.startswith("| sonda ") and not ln.startswith("|---"):
             cel = [c.strip() for c in re.split(r"(?<!\\)\|", ln.strip())[1:-1]]
-            if len(cel) != 5:
-                ilegivel(caminho, n, "linha de ## Sondas com %d células (são 5)" % len(cel))
-            sondas.append({"id": cel[0], "ficha": cel[1], "tipo": cel[2], "reprova": cel[3], "enganoso": cel[4], "n": n})
+            if len(cel) != 7:
+                ilegivel(caminho, n, "linha de ## Sondas com %d células (são 7)" % len(cel))
+            for i, nome in ((5, "o que é"), (6, "por que importa")):    # o texto para leigo (F36S5, AT-002)
+                if cel[i] in ("", "—", "-"):
+                    ilegivel(caminho, n, "a sonda %s está sem o texto \"%s\"" % (cel[0], nome))
+            sondas.append({"id": cel[0], "ficha": cel[1], "tipo": cel[2], "reprova": cel[3], "enganoso": cel[4],
+                           "oque": cel[5], "importa": cel[6], "n": n})
+        elif secao == "Limites da conferência" and ln.startswith("- "):
+            limites.append(ln[2:].strip())
+        elif secao == "Passos à mão" and ln.startswith("| ") and not ln.startswith("| ficha ") \
+                and not ln.startswith("|---"):
+            cel = [c.strip() for c in re.split(r"(?<!\\)\|", ln.strip())[1:-1]]
+            if len(cel) != 3 or not re.fullmatch(r"S\d\d", cel[0]) or not cel[1] or not cel[2]:
+                ilegivel(caminho, n, "linha de ## Passos à mão fora do formato (ficha, passo, o que você deve ver)")
+            passos[cel[0]] = {"passo": cel[1], "ver": cel[2]}
     fecha(atual)
     if not fichas:
         ilegivel(caminho, len(linhas) or 1, "nenhuma ficha em `## Itens`")
@@ -256,15 +292,20 @@ def ler_catalogo(caminho):
             ilegivel(caminho, s["n"], "a sonda %s cita %s, que não existe" % (s["id"], s["ficha"]))
         if s["tipo"] not in TIPOS:
             ilegivel(caminho, s["n"], "a sonda %s tem tipo `%s` (vale %s)" % (s["id"], s["tipo"], ", ".join(TIPOS)))
-    return fichas, sondas
+    if sondas and not limites:
+        ilegivel(caminho, len(linhas) or 1, "falta a seção ## Limites da conferência (o que a conferência nunca olha)")
+    for sid in sorted({"S07", "S08"} | {s["ficha"] for s in sondas}):
+        if sid not in passos:
+            ilegivel(caminho, len(linhas) or 1, "falta o passo de %s em ## Passos à mão" % sid)
+    return fichas, sondas, limites, passos
 
 
 CATALOGO = op["--catalogo"] or os.path.join(RAIZ, CATALOGO_REL)
 CATALOGO_FALTA = ""
 try:
-    FICHAS, SONDAS_LISTA = ler_catalogo(CATALOGO)
+    FICHAS, SONDAS_LISTA, LIMITES, PASSOS = ler_catalogo(CATALOGO)
 except CatalogoIlegivel as e:      # só no --ficha; nos outros modos ler_catalogo já saiu 64
-    FICHAS, SONDAS_LISTA, CATALOGO_FALTA = {}, [], str(e)
+    FICHAS, SONDAS_LISTA, LIMITES, PASSOS, CATALOGO_FALTA = {}, [], [], {}, str(e)
 SONDAS = {s["id"]: s for s in SONDAS_LISTA}
 # As regras que este script sabe julgar; o catálogo e o script andam juntos (sonda sem regra, ou regra sem linha, para).
 REGRAS = {"A13-hsts", "A13-csp", "A13-moldura", "A13-nosniff", "A13-referrer", "A13-permissions", "A13-xss-obsoleto",
@@ -364,6 +405,8 @@ def grava(linhas):
     if not destino:
         return None
     os.makedirs(os.path.dirname(os.path.abspath(destino)), exist_ok=True)
+    if not any(ln == "resultado: %s" % r for ln in linhas for r in COM_NOTA):
+        guarda_anterior(destino)
     with open(destino, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(linhas).rstrip("\n") + "\n")
     return destino
@@ -1117,19 +1160,162 @@ def presenca(r_cab):
 
 
 def nota(achados):
-    grav = [FICHAS[SONDAS[s]["ficha"]]["c"]["gravidade"] for s, _ in achados if SONDAS[s]["tipo"] == "achado"]
-    altos, medios, baixos = grav.count("alta"), grav.count("media"), grav.count("baixa")
-    if CHAVE or altos >= 2:
-        return "F"
-    if altos == 1 or medios >= 4:
-        return "D"
-    if medios in (2, 3) or (medios == 1 and baixos >= 1) or baixos >= 3:
-        return "C"
-    if medios == 1 or baixos in (1, 2):
-        return "B"
-    if any(SONDAS[s]["tipo"] == "limpeza" for s, _ in achados):
-        return "A"
-    return "A+"
+    """(letra, motivo): a escada de sempre; o motivo diz o degrau que casou e as sondas que contaram (F36S5, AT-004)."""
+    por = {"alta": [], "media": [], "baixa": []}
+    for s, _ in achados:
+        if SONDAS[s]["tipo"] == "achado":
+            por[FICHAS[SONDAS[s]["ficha"]]["c"]["gravidade"]].append(s)
+    altos, medios, baixos = (sorted(set(por[g])) for g in ("alta", "media", "baixa"))
+    na, nm, nb = len(por["alta"]), len(por["media"]), len(por["baixa"])
+    lista = lambda ids: ", ".join(ids)
+    if CHAVE:
+        return "F", "chave secreta servida a qualquer visitante (A11-js)"
+    if na >= 2:
+        return "F", "%d achados de gravidade alta: %s" % (na, lista(altos))
+    if na == 1:
+        return "D", "1 achado de gravidade alta: %s" % lista(altos)
+    if nm >= 4:
+        return "D", "%d achados de gravidade média: %s" % (nm, lista(medios))
+    if nm in (2, 3):
+        return "C", "%d achados de gravidade média: %s" % (nm, lista(medios))
+    if nm == 1 and nb >= 1:
+        return "C", "1 achado de gravidade média e %d de gravidade baixa: %s" % (nb, lista(medios + baixos))
+    if nb >= 3:
+        return "C", "%d achados de gravidade baixa: %s" % (nb, lista(baixos))
+    if nm == 1:
+        return "B", "1 achado de gravidade média: %s" % lista(medios)
+    if nb in (1, 2):
+        return "B", "%d achado(s) de gravidade baixa: %s" % (nb, lista(baixos))
+    limpa = sorted({s for s, _ in achados if SONDAS[s]["tipo"] == "limpeza"})
+    if limpa:
+        return "A", "nenhum achado, só limpeza: %s" % lista(limpa)
+    return "A+", "nenhum achado nem limpeza"
+
+
+# ── rodada anterior (F36S5): o relatório de outra rodada é dado não confiável ─
+ID_SONDA = re.compile(r"^A\d\d-[a-z0-9-]+$")
+MAX_ANTERIORES = 200
+MAX_ANTERIOR = 256 * 1024
+
+
+def sem_conferir():
+    """As sondas que esta rodada não conferiu por inteiro; "*" = qualquer uma (faltou orçamento)."""
+    if ESTADO["sem_orcamento"]:
+        return "*"
+    nc = {x.split(" ", 1)[0] for x in NAO_CONFERIDO} | {sid for sid, _ in BANCO_NC}
+    if ESTADO["reserva"] or ESTADO["fora"] or ESTADO["cortados"]:
+        nc |= {"A11-js", "A15-map"}
+    if ESTADO["banco_teto"]:
+        nc |= {"A01-tabela", "A03-funcao", "A04-bucket", "A08-cadastro"}
+    return {s for s in nc if s in SONDAS}
+
+
+def ids_lista(texto):
+    if texto.strip() == "*":
+        return "*"
+    return {x for x in (p.strip() for p in texto.split(",")) if ID_SONDA.match(x) and x in SONDAS}
+
+
+def sem_atalho(arq):
+    """Nenhum atalho (symlink) no caminho, do arquivo até a raiz do projeto (R2@codex, rodada 1)."""
+    a, raiz = os.path.abspath(arq), os.path.abspath(RAIZ)
+    try:
+        dentro = os.path.commonpath([a, raiz]) == raiz
+    except ValueError:            # outro disco no Windows
+        dentro = False
+    if not dentro:                # fora do projeto, o caminho acima não é conferível: nunca vale (rodada 2, R1@codex)
+        return False
+    while a != raiz:
+        if os.path.islink(a):
+            return False
+        a = os.path.dirname(a)
+    return True
+
+
+def ler_anterior(arq, url_escrita):
+    """Um relatório anterior aceito, ou None. Só sai dele: data, commit e ids de sonda conhecida (S17, S12)."""
+    try:
+        if not sem_atalho(arq) or not os.path.isfile(arq):
+            return None
+        if os.path.getsize(arq) > MAX_ANTERIOR:
+            return None
+        texto = open(arq, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return None
+    linhas = texto.splitlines()
+    campo = lambda nome: next((ln[len(nome) + 2:] for ln in linhas if ln.startswith(nome + ": ")), None)
+    if campo("resultado") not in COM_NOTA:
+        return None
+    m = re.fullmatch(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) · commit: ([0-9A-Za-z]{1,12}|-) · seguranca-app [0-9.]{1,12}",
+                     campo("data") or "")
+    u = campo("url") or ""
+    if not m or u.split(" · requisições:", 1)[0].lower() != url_escrita.lower():   # N1 da revisão D1
+        return None
+    limite = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if m.group(1) > limite:
+        return None       # data no futuro nunca vira "a anterior" para sempre (R2 da revisão D1)
+    ant = {"data": m.group(1), "commit": m.group(2), "arquivo": arq}
+    c = re.fullmatch(r"v1 · achados=([^·]*) · limpeza=([^·]*) · sem-conferir=([^·]*)", campo("conferencia") or "")
+    if c:
+        ant["achados"], ant["limpeza"], ant["nc"] = ids_lista(c.group(1)), ids_lista(c.group(2)), ids_lista(c.group(3))
+        if "*" in (ant["achados"], ant["limpeza"]):
+            return None
+        ant["antigo"] = False
+    else:          # relatório de antes da 1.3.0: só os títulos dos achados; o não conferido é desconhecido
+        ant["achados"] = {m2.group(1) for m2 in (re.match(r"^### S\d\d · (A\d\d-[a-z0-9-]+) — ", ln) for ln in linhas)
+                          if m2 and m2.group(1) in SONDAS}
+        ant["limpeza"], ant["nc"], ant["antigo"] = set(), "*", True
+    return ant
+
+
+def anterior(url_escrita, destino):
+    pasta = os.path.join(RAIZ, "sdd", "reports", "evidence")
+    try:
+        nomes = os.listdir(pasta) if os.path.isdir(pasta) and not os.path.islink(pasta) else []
+    except OSError:
+        nomes = []
+    proprios = [destino, os.path.join(os.path.dirname(os.path.abspath(destino)), GUARDA)] if destino else []
+    outros = []
+    for n in nomes:
+        for nome in ("APP_PUBLICADO.md", GUARDA):
+            arq = os.path.join(pasta, n, nome)
+            try:
+                outros.append((os.stat(arq).st_mtime, arq))
+            except OSError:
+                pass
+    vistos = {os.path.abspath(a) for a in proprios}
+    # os desta rodada primeiro, depois os mais novos pelo relógio do arquivo: o teto não corta o recente (R3, D1)
+    arquivos = proprios + [a for _, a in sorted(outros, reverse=True) if os.path.abspath(a) not in vistos]
+    melhor = None
+    for arq in arquivos[:MAX_ANTERIORES]:
+        ant = ler_anterior(arq, url_escrita)
+        if ant and (melhor is None or ant["data"] > melhor["data"]):
+            melhor = ant
+    return melhor
+
+
+def comparar(ant, achados_ids, limpeza_ids, nc_atual):
+    """[(categoria, sid)]: novo · resolvido · continua · sem comparação (AT-005, AT-006)."""
+    antes, agora = ant["achados"] | ant["limpeza"], achados_ids | limpeza_ids
+    if ant["antigo"]:
+        agora = set(achados_ids)      # o formato antigo só tem os títulos dos achados (R4 da revisão D1)
+    nc_antes = ant["nc"]
+    linhas = []
+    for sid in sorted(antes | agora, key=lambda s: (SONDAS[s]["ficha"], s)):
+        if sid in antes and sid in agora:
+            cat = "continua"
+        elif sid in agora:
+            cat = "sem comparação" if (not ant["antigo"] and (nc_antes == "*" or sid in nc_antes)) else "novo"
+        else:
+            cat = "resolvido"
+            if sid in nc_atual or nc_atual == "*":
+                cat = "sem comparação"
+        linhas.append((cat, sid))
+    return linhas
+
+
+def texto_catalogo(texto):
+    return limpar_md(texto).strip()
 
 
 # ── rodada ─────────────────────────────────────────────────────────────────
@@ -1149,39 +1335,38 @@ if erro:
 achados = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "achado"]
 limpeza = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "limpeza"]
 info = [a for a in ACHADOS if SONDAS[a[0]]["tipo"] == "informativo"]
-NOTA = nota(ACHADOS)
+NOTA, MOTIVO = nota(ACHADOS)
 PRESENCA = presenca(CAB_PAGINA)
 parcial = " (parcial)" if NAO_CONFERIDO or ESTADO["sem_orcamento"] or ESTADO["reserva"] or ESTADO["banco_teto"] \
     or ESTADO["fora"] or BANCO_NC or ESTADO["cortados"] else ""   # JS não lido (rodada 3, R4); corpo cortado (F36S3)
 resultado = "CHAVE EXPOSTA" if CHAVE else ("ACHADOS" if achados else "SEM ACHADO")
 ordem = sorted(achados, key=lambda a: (GRAV[FICHAS[SONDAS[a[0]]["ficha"]]["c"]["gravidade"]], SONDAS[a[0]]["ficha"], a[0]))
+URL_ESCRITA = escrever_valor("url", URL)
+NC_ATUAL = sem_conferir()
+ACHADOS_IDS = {s for s, _ in achados}
+LIMPEZA_IDS = {s for s, _ in limpeza}
+lista_ids = lambda ids: ",".join(sorted(ids)) or "-"
+por_que = MOTIVO + (" · vale só para o que foi conferido (rodada parcial: veja o verde enganoso)" if parcial else "")
+try:
+    ANTERIOR = anterior(URL_ESCRITA, caminho_relatorio())
+    COMPARA = comparar(ANTERIOR, ACHADOS_IDS, LIMPEZA_IDS, NC_ATUAL) if ANTERIOR else None
+    ERRO_COMPARA = None
+except Exception as e:        # a comparação nunca muda a nota nem a saída
+    ANTERIOR, COMPARA, ERRO_COMPARA = None, None, type(e).__name__
 
 L = cabecalho(resultado, [
-    "url: %s · requisições: %d de %d" % (escrever_valor("url", URL), ESTADO["n"], TETO),
+    "url: %s · requisições: %d de %d" % (URL_ESCRITA, ESTADO["n"], TETO),
     "nota: %s%s · por presença (o que um verificador público de cabeçalhos daria): %s" % (NOTA, parcial, PRESENCA),
+    "por que esta nota: %s — %s" % (NOTA, por_que),
+    "conferencia: v1 · achados=%s · limpeza=%s · sem-conferir=%s" % (
+        lista_ids(ACHADOS_IDS), lista_ids(LIMPEZA_IDS), NC_ATUAL if NC_ATUAL == "*" else lista_ids(NC_ATUAL)),
     "", "A nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.",
     "Escada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + "
     "baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.", ""])
-L += ["## Banco", ""] + ["- %s" % x for x in BANCO_INFO] + [""]
-L.append("## Achados (%d)" % len(ordem))
-L.append("")
-if not ordem:
-    L += ["Nenhum.", ""]
-for sid, lido in ordem:
-    s, f = SONDAS[sid], FICHAS[SONDAS[sid]["ficha"]]
-    L += ["### %s · %s — %s (gravidade %s)" % (s["ficha"], sid, f["falha"], f["c"]["gravidade"]),
-          "- **O que é:** %s" % s["reprova"],
-          "- **O risco neste app:** lido: %s" % lido,
-          "- **Como consertar:** %s" % f["c"]["evitar"],
-          "- **Como provar:** %s" % f["c"]["confira"], ""]
-enganosos = [(sid, SONDAS[sid]["enganoso"]) for sid, _ in ordem if SONDAS[sid]["enganoso"] not in ("", "—")]
-L += ["## Verde enganoso", ""]
-L += ["- %s: %s; aqui é achado." % (sid, e) for sid, e in enganosos] or ["- Nenhum achado que um verificador por presença aprovaria."]
-L += ["", "## Avisos de limpeza (%d)" % len(limpeza), ""]
-L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in limpeza] or ["Nenhum."]
-L += ["", "## Informativos (%d)" % len(info), ""]
-L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in info] or ["Nenhum."]
-L += ["", "## Não conferido", ""]
+
+# Verde enganoso (F36S5, AT-003): o que a nota não diz, antes de qualquer achado
+L += ["## Verde enganoso", "", "Uma nota boa vale só para o que foi conferido. Leia isto antes de comemorar.", "",
+      "### Não conferido nesta rodada", ""]
 nc = ["- %s: a sonda não teve resposta" % s for s in dict.fromkeys(NAO_CONFERIDO)]   # uma vez por sonda
 nc += ["- %s: %s" % (sid, motivo) for sid, motivo in BANCO_NC]
 if ESTADO["sem_orcamento"]:
@@ -1192,22 +1377,75 @@ if ESTADO["banco_teto"]:
     nc.append("- %d pedido(s) ao banco não feitos: teto de %d do banco atingido" % (ESTADO["banco_teto"], TETO_BANCO))
 nc += ["- fora dos domínios permitidos, não lido: %s" % escrever_valor("url", u) for u in ESTADO["fora"]]
 nc += ["- maior que %d KiB, lido só o começo: %s" % (MAX_CORPO // 1024, escrever_valor("url", u)) for u in ESTADO["cortados"]]
-L += nc or ["Nada."]
-L += ["", "## O que continua à mão", "",
-      "1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.",
-      "2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.", ""]
+L += nc or ["- Nada ficou sem conferir: todas as sondas tiveram resposta."]
+L += ["", "### O que esta conferência nunca olha", ""] + ["- %s" % texto_catalogo(x) for x in LIMITES]
+enganosos = [(sid, SONDAS[sid]["enganoso"]) for sid, _ in ordem if SONDAS[sid]["enganoso"] not in ("", "—")]
+if enganosos:
+    L += ["", "### Um verificador por presença aprovaria", ""]
+    L += ["- %s: %s; aqui é achado." % (sid, e) for sid, e in enganosos]
+
+# Comparação com a rodada anterior (F36S5, AT-005 a AT-007)
+L += ["", "## Comparação com a rodada anterior", ""]
+if ERRO_COMPARA:
+    L += ["Comparação não feita (erro interno: %s); a nota e o resultado não mudam." % ERRO_COMPARA]
+    RESUMO_COMPARA = "comparação não feita (erro interno)"
+elif not ANTERIOR:
+    L += ["Primeira rodada para este endereço: nada para comparar."]
+    RESUMO_COMPARA = "primeira rodada para este endereço: nada para comparar"
+else:
+    L += ["Rodada anterior: %s · commit %s." % (ANTERIOR["data"], ANTERIOR["commit"]), ""]
+    if ANTERIOR["antigo"]:
+        L += ["- A rodada anterior é de uma versão que não registrava o que ficou sem conferir; um \"novo\" pode ser "
+              "só algo que ela não conferiu.", ""]
+    L += ["- **%s** · %s · %s — %s" % (cat, SONDAS[sid]["ficha"], sid, FICHAS[SONDAS[sid]["ficha"]]["falha"])
+          for cat, sid in COMPARA] or ["- Nada mudou: nenhum achado nem limpeza nas duas rodadas."]
+    conta = lambda c: sum(1 for cat, _ in COMPARA if cat == c)
+    RESUMO_COMPARA = "desde a rodada anterior (%s): %d novo(s) · %d resolvido(s) · %d continua · %d sem comparação" % (
+        ANTERIOR["data"], conta("novo"), conta("resolvido"), conta("continua"), conta("sem comparação"))
+    L += ["", RESUMO_COMPARA[0].upper() + RESUMO_COMPARA[1:] + "."]
+
+L += ["", "## Banco", ""] + ["- %s" % x for x in BANCO_INFO] + [""]
+L.append("## Achados (%d)" % len(ordem))
+L.append("")
+if not ordem:
+    L += ["Nenhum.", ""]
+for sid, lido in ordem:      # 4 linhas, todas do catálogo (F36S5, AT-001)
+    s, f = SONDAS[sid], FICHAS[SONDAS[sid]["ficha"]]
+    L += ["### %s · %s — %s (gravidade %s)" % (s["ficha"], sid, f["falha"], f["c"]["gravidade"]),
+          "- **O que é:** %s Neste app: %s." % (texto_catalogo(s["oque"]), lido),
+          "- **Por que importa:** %s" % texto_catalogo(s["importa"]),
+          "- **Como confirmar:** %s" % f["c"]["confira"],
+          "- **O que fazer:** %s" % f["c"]["evitar"], ""]
+L += ["## Avisos de limpeza (%d)" % len(limpeza), ""]
+L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in limpeza] or ["Nenhum."]
+L += ["", "## Informativos (%d)" % len(info), ""]
+L += ["- %s (%s): %s" % (sid, SONDAS[sid]["ficha"], lido) for sid, lido in info] or ["Nenhum."]
+
+# O que sobra à mão (F36S5, AT-008): S07 e S08 sempre, mais a ficha de cada sonda sem conferir
+fichas_mao = ["S07", "S08"]
+extras = {SONDAS[s]["ficha"] for s in SONDAS} if NC_ATUAL == "*" else {SONDAS[s]["ficha"] for s in NC_ATUAL}
+fichas_mao += sorted(extras - set(fichas_mao))
+L += ["", "## O que sobra à mão", "",
+      "A conferência automática não faz isto; faça um passo por vez, na ordem.", ""]
+for i, sid in enumerate(fichas_mao, 1):
+    falha = FICHAS[sid]["falha"] if sid in FICHAS else sid
+    L.append("%d. **%s — %s:** %s Você deve ver: %s" % (
+        i, sid, falha, texto_catalogo(PASSOS[sid]["passo"]), texto_catalogo(PASSOS[sid]["ver"])))
+L.append("")
 destino = grava(L)
 
 for sid, lido in ordem:
     print("⚠️ %s %s %s — %s" % (SONDAS[sid]["ficha"], sid, FICHAS[SONDAS[sid]["ficha"]]["c"]["gravidade"],
                                TELA.get((sid, lido), lido)))
 print("nota: %s%s · por presença: %s · requisições: %d de %d" % (NOTA, parcial, PRESENCA, ESTADO["n"], TETO))
+print("por que: %s" % por_que)
+print(RESUMO_COMPARA)
 if destino:
     print("relatório: %s" % os.path.relpath(destino, RAIZ))
 if CHAVE:
     print("🛑 chave secreta servida a qualquer visitante (%s): ela já vazou." % escrever_valor("chave", CHAVE[0]))
     fim(2, "CHAVE EXPOSTA", "troque a chave antes de qualquer outra coisa: modo incidente da sdd-seguranca (references/INCIDENTE.md).")
 if ordem:
-    fim(1, "ACHADOS", "cada achado tem o como consertar e o como provar no relatório; a ficha recebe a linha de --ficha.")
-fim(0, "SEM ACHADO", "nada a corrigir no que um visitante vê; o que continua à mão está no relatório.")
+    fim(1, "ACHADOS", "cada achado tem o como confirmar e o que fazer no relatório; a ficha recebe a linha de --ficha.")
+fim(0, "SEM ACHADO", "nada a corrigir no que um visitante vê; o que a nota não cobre e o que sobra à mão estão no relatório.")
 PY

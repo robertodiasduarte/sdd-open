@@ -168,7 +168,7 @@ class Cabecalhos(Base):
         self.assertIn("### S13 · A13-hsts — Cabeçalhos de segurança ausentes (gravidade media)", rel)
         self.assertIn("### S13 · A13-csp — Cabeçalhos de segurança ausentes (gravidade media)", rel)
         self.assertRegex(rel, r"(?m)^nota: C · por presença \(.*\): A$")
-        for rotulo in ("- **O que é:**", "- **O risco neste app:**", "- **Como consertar:**", "- **Como provar:**"):
+        for rotulo in ("- **O que é:**", "- **Por que importa:**", "- **Como confirmar:**", "- **O que fazer:**"):   # F36S5
             self.assertEqual(rel.count(rotulo), 2, rotulo)
         self.assertIn("max-age=0", rel)
         self.assertIn("## Verde enganoso", rel)

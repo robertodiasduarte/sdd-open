@@ -1,0 +1,226 @@
+$ SDD_SEGURANCA_APP=<1.2.1> SDD_SEGURANCA_CATALOGO=<catálogo de 41d33c6> SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico
+test_at001_cada_achado_em_4_linhas_do_catalogo (test_f36s5_didatico.Achado4Linhas.test_at001_cada_achado_em_4_linhas_do_catalogo) ... FAIL
+test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados) ... FAIL
+test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior) ... ERROR
+test_at002_secoes_novas_obrigatorias (test_f36s5_didatico.CatalogoCompleto.test_at002_secoes_novas_obrigatorias) ... FAIL
+test_at002_sonda_sem_texto_para_leigo_para_o_script (test_f36s5_didatico.CatalogoCompleto.test_at002_sonda_sem_texto_para_leigo_para_o_script) ... FAIL
+test_at005_anterior_de_outra_frente_e_url_com_maiusculas (test_f36s5_didatico.Comparacao.test_at005_anterior_de_outra_frente_e_url_com_maiusculas) ... ERROR
+test_at005_resolvido_novo_e_continua (test_f36s5_didatico.Comparacao.test_at005_resolvido_novo_e_continua) ... ERROR
+test_at006_formato_antigo_compara_so_os_achados (test_f36s5_didatico.Comparacao.test_at006_formato_antigo_compara_so_os_achados) ... ERROR
+test_at006_primeira_rodada (test_f36s5_didatico.Comparacao.test_at006_primeira_rodada) ... FAIL
+test_at006_rodada_inconclusiva_guarda_o_anterior (test_f36s5_didatico.Comparacao.test_at006_rodada_inconclusiva_guarda_o_anterior) ... FAIL
+test_at006_sem_conferir_nunca_vira_resolvido (test_f36s5_didatico.Comparacao.test_at006_sem_conferir_nunca_vira_resolvido) ... ERROR
+test_at009_inconclusiva_continua_so_com_o_cabecalho (test_f36s5_didatico.ContratosQueFicam.test_at009_inconclusiva_continua_so_com_o_cabecalho) ... ok
+test_at009_saidas_requisicoes_metodos_e_ficha_iguais (test_f36s5_didatico.ContratosQueFicam.test_at009_saidas_requisicoes_metodos_e_ficha_iguais) ... ok
+test_at004_mesmas_notas_e_o_porque (test_f36s5_didatico.NotaExplicada.test_at004_mesmas_notas_e_o_porque) ... FAIL
+test_at004_rodada_parcial_avisa_que_vale_so_para_o_conferido (test_f36s5_didatico.NotaExplicada.test_at004_rodada_parcial_avisa_que_vale_so_para_o_conferido) ... FAIL
+test_at008_s07_e_s08_sempre_mais_a_ficha_sem_conferir (test_f36s5_didatico.PassosAMao.test_at008_s07_e_s08_sempre_mais_a_ficha_sem_conferir) ... ERROR
+test_at010_skills_glossario_versoes_e_pacote (test_f36s5_didatico.Textos.test_at010_skills_glossario_versoes_e_pacote) ... FAIL
+test_at003_parcial_e_presenca_ficam_no_verde_enganoso (test_f36s5_didatico.VerdeEnganoso.test_at003_parcial_e_presenca_ficam_no_verde_enganoso) ... FAIL
+test_at003_sem_achado_traz_o_limite_antes_dos_achados (test_f36s5_didatico.VerdeEnganoso.test_at003_sem_achado_traz_o_limite_antes_dos_achados) ... FAIL
+
+======================================================================
+ERROR: test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 263, in test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior
+    comp = secao(rel, "Comparação com a rodada anterior")
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at005_anterior_de_outra_frente_e_url_com_maiusculas (test_f36s5_didatico.Comparacao.test_at005_anterior_de_outra_frente_e_url_com_maiusculas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 204, in test_at005_anterior_de_outra_frente_e_url_com_maiusculas
+    self.assertEqual(sorted(self.linhas(rel)), [("resolvido", "A13-csp"), ("resolvido", "A13-hsts")])
+                            ~~~~~~~~~~~^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at005_resolvido_novo_e_continua (test_f36s5_didatico.Comparacao.test_at005_resolvido_novo_e_continua)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 186, in test_at005_resolvido_novo_e_continua
+    self.assertEqual(sorted(self.linhas(rel)), [("resolvido", "A13-csp"), ("resolvido", "A13-hsts")])
+                            ~~~~~~~~~~~^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at006_formato_antigo_compara_so_os_achados (test_f36s5_didatico.Comparacao.test_at006_formato_antigo_compara_so_os_achados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 227, in test_at006_formato_antigo_compara_so_os_achados
+    self.assertEqual(sorted(self.linhas(rel)), [("resolvido", "A13-csp"), ("resolvido", "A13-hsts")])
+                            ~~~~~~~~~~~^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at006_sem_conferir_nunca_vira_resolvido (test_f36s5_didatico.Comparacao.test_at006_sem_conferir_nunca_vira_resolvido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 209, in test_at006_sem_conferir_nunca_vira_resolvido
+    self.assertIn(("sem comparação", "A23-env"), self.linhas(rel))
+                                                 ~~~~~~~~~~~^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at008_s07_e_s08_sempre_mais_a_ficha_sem_conferir (test_f36s5_didatico.PassosAMao.test_at008_s07_e_s08_sempre_mais_a_ficha_sem_conferir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 303, in test_at008_s07_e_s08_sempre_mais_a_ficha_sem_conferir
+    passos = self.passos()
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 294, in passos
+    texto = CATALOGO.read_text(encoding="utf-8").split("\n## Passos à mão\n", 1)[1].split("\n## ", 1)[0]
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_at001_cada_achado_em_4_linhas_do_catalogo (test_f36s5_didatico.Achado4Linhas.test_at001_cada_achado_em_4_linhas_do_catalogo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 88, in test_at001_cada_achado_em_4_linhas_do_catalogo
+    self.assertEqual(rel.count(r), 2, r)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : - **Por que importa:**
+
+======================================================================
+FAIL: test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 279, in test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados
+    self.assertIn("Primeira rodada para este endereço", rel, texto[:120])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Primeira rodada para este endereço' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-02T19:06:17Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:51916/ ` · requisições: 8 de 30\nnota: A+ · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n' : # Conferência
+
+resultado: ACHADOS
+data: 2099-01-01T00:00:00Z · commit: abc1234 · seguranca-app 1.3.0
+url: ` http://127.0
+
+======================================================================
+FAIL: test_at002_secoes_novas_obrigatorias (test_f36s5_didatico.CatalogoCompleto.test_at002_secoes_novas_obrigatorias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 125, in test_at002_secoes_novas_obrigatorias
+    self.falha(lambda t: t.replace("## Limites da conferência", "## Outra coisa"), "Limites da conferência")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 108, in falha
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : nota: A+ · por presença: A · requisições: 8 de 30
+relatório: sdd/reports/evidence/F99_TESTE/APP_PUBLICADO.md
+RESULTADO: SEM ACHADO
+→ nada a corrigir no que um visitante vê; o que continua à mão está no relatório.
+
+
+======================================================================
+FAIL: test_at002_sonda_sem_texto_para_leigo_para_o_script (test_f36s5_didatico.CatalogoCompleto.test_at002_sonda_sem_texto_para_leigo_para_o_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 121, in test_at002_sonda_sem_texto_para_leigo_para_o_script
+    self.falha(vazia, "A13-csp", "o que é")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 108, in falha
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : nota: A+ · por presença: A · requisições: 8 de 30
+relatório: sdd/reports/evidence/F99_TESTE/APP_PUBLICADO.md
+RESULTADO: SEM ACHADO
+→ nada a corrigir no que um visitante vê; o que continua à mão está no relatório.
+
+
+======================================================================
+FAIL: test_at006_primeira_rodada (test_f36s5_didatico.Comparacao.test_at006_primeira_rodada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 215, in test_at006_primeira_rodada
+    self.assertIn("Primeira rodada para este endereço: nada para comparar.", rel)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Primeira rodada para este endereço: nada para comparar.' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: ACHADOS\ndata: 2026-12-02T19:06:25Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:51996/ ` · requisições: 6 de 30\nnota: C · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (2)\n\n### S13 · A13-csp — Cabeçalhos de segurança ausentes (gravidade media)\n- **O que é:** `Content-Security-Policy` ausente, sem `script-src` nem `default-src`, ou com `unsafe-inline` sem nonce nem hash\n- **O risco neste app:** lido: ` Content-Security-Policy: upgrade-insecure-requests `\n- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.\n- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.\n\n### S13 · A13-hsts — Cabeçalhos de segurança ausentes (gravidade media)\n- **O que é:** `Strict-Transport-Security` ausente, ou `max-age` menor que 15552000 (180 dias); `max-age=0` desliga o HSTS\n- **O risco neste app:** lido: ` Strict-Transport-Security: max-age=0 `\n- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.\n- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.\n\n## Verde enganoso\n\n- A13-csp: uma CSP só com `upgrade-insecure-requests` conta como verde e não limita nenhum script; aqui é achado.\n- A13-hsts: o cabeçalho presente conta como verde, mesmo com `max-age=0`; aqui é achado.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+======================================================================
+FAIL: test_at006_rodada_inconclusiva_guarda_o_anterior (test_f36s5_didatico.Comparacao.test_at006_rodada_inconclusiva_guarda_o_anterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 239, in test_at006_rodada_inconclusiva_guarda_o_anterior
+    self.assertTrue(guarda.exists())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_at004_mesmas_notas_e_o_porque (test_f36s5_didatico.NotaExplicada.test_at004_mesmas_notas_e_o_porque)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 167, in test_at004_mesmas_notas_e_o_porque
+    self.assertTrue(m, nome)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: None is not true : origem
+
+======================================================================
+FAIL: test_at004_rodada_parcial_avisa_que_vale_so_para_o_conferido (test_f36s5_didatico.NotaExplicada.test_at004_rodada_parcial_avisa_que_vale_so_para_o_conferido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 176, in test_at004_rodada_parcial_avisa_que_vale_so_para_o_conferido
+    self.assertRegex(rel, r"(?m)^por que esta nota: A\+ — .* · vale só para o que foi conferido")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?m)^por que esta nota: A\\+ — .* · vale só para o que foi conferido' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-02T19:06:33Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:52125/ ` · requisições: 13 de 30\nnota: A+ (parcial) · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\n- A23-env: a sonda não teve resposta\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+======================================================================
+FAIL: test_at010_skills_glossario_versoes_e_pacote (test_f36s5_didatico.Textos.test_at010_skills_glossario_versoes_e_pacote)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 355, in test_at010_skills_glossario_versoes_e_pacote
+    self.assertIn(t, modo, t)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 'por que importa' not found in '\n\nConfere o que **qualquer visitante** recebe do app no ar: cabeçalhos (S13), CORS (S14), código e erro vazando\n(S15), chave secreta no JS (S11), arquivo interno exposto (S23) e cookie sem travas (S24). Com Supabase, também o\nbanco visto de fora, com a chave pública que a própria página entrega: tabela legível (S01), função exposta (S03),\nbucket público (S04) e cadastro aberto sem confirmação (S08). A skill lê só o que um visitante vê; quem decide sobre\ncada achado, e responde por ele, é a pessoa.\n\n1. Com terminal: `bash sdd/bin/seguranca-app.sh --feature {F}` (a publicação já roda sozinha depois do deploy).\n   Ele lê a página do slot `security.app_url` só com GET, HEAD e OPTIONS, no máximo 30 requisições, só nos\n   domínios do slot (`security.app_url` e `security.app_dominios`), sem login, cadastro nem formulário, e grava\n   `sdd/reports/evidence/{F}/APP_PUBLICADO.md`. Slot vazio (saída 64): diga como preencher e, até o slot existir,\n   ofereça o passo 3 sem terminal; nunca leia uma URL fora do slot. O banco só é lido se o servidor dele estiver em\n   `security.app_dominios`; fora da lista, nada é pedido a ele: mostre a linha exata a acrescentar\n   (`app_dominios: "<servidor>"`), sem editar o `sdd/config.yaml` por conta própria, e diga o que a leitura faria (as quatro coisas abaixo,\n   inclusive onde os nomes aparecem). Com o banco, só GET e HEAD, no máximo 10 dos 30 pedidos,\n   nenhuma função chamada, nenhuma linha lida (só a contagem). Os nomes de tabela, função e bucket aparecem no\n   terminal; o relatório, que pode ir para um repositório público, traz só a contagem, salvo com `--nomes`.\n2. Explique o relatório: a nota (A+ a F, pelo valor de cada cabeçalho) ao lado da nota por presença (o que um\n   verificador público daria), cada achado em 4 linhas (o que é, o risco neste app, como consertar, como provar)\n   e o "verde enganoso". Saída 2 (chave servida no JS): é incidente, `references/INCIDENTE.md`, passo 1. Saída 3:\n   o app não respondeu; nunca ✅. Achado do banco é saída 1: diga o que ficou aberto pelo nome que o terminal\n   mostrou e o "como consertar" da ficha; chave de serviço do banco servida na página é saída 2 (incidente).\n3. O que continua à mão, em passos numerados, um por vez, com o que a pessoa deve ver: S07 (limites) e a tela\n   do S08 (cadastro). Sem terminal: o "confira" de cada ficha em passos numerados, como estes.\n' : por que importa
+
+======================================================================
+FAIL: test_at003_parcial_e_presenca_ficam_no_verde_enganoso (test_f36s5_didatico.VerdeEnganoso.test_at003_parcial_e_presenca_ficam_no_verde_enganoso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 148, in test_at003_parcial_e_presenca_ficam_no_verde_enganoso
+    self.assertIn("- A23-env: a sonda não teve resposta", secao(rel, "Verde enganoso"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '- A23-env: a sonda não teve resposta' not found in '\n\n- Nenhum achado que um verificador por presença aprovaria.\n'
+
+======================================================================
+FAIL: test_at003_sem_achado_traz_o_limite_antes_dos_achados (test_f36s5_didatico.VerdeEnganoso.test_at003_sem_achado_traz_o_limite_antes_dos_achados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 134, in test_at003_sem_achado_traz_o_limite_antes_dos_achados
+    self.assertLess(rel.index("## Verde enganoso"), rel.index("## Achados"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 680 not less than 655
+
+----------------------------------------------------------------------
+Ran 19 tests in 18.045s
+
+FAILED (failures=11, errors=6)
+[exit=1]

@@ -521,7 +521,7 @@ class TestAT010Textos(Base):
         self.assertIn("references/SKILLS_TERCEIROS.md", skill)
         self.assertIn("git clone --depth 1", skill)
         self.assertIn("nunca abra os arquivos da skill", skill)
-        self.assertIn('version: "1.3.0"', skill)
+        self.assertIn('version: "1.4.0"', skill)
         self.assertLessEqual(len(skill.splitlines()), 500)
 
     def test_at010_referencia_cita_todo_id_do_script(self):

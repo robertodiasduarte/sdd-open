@@ -1,0 +1,18 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at001
+# rodado numa cópia de 24ac99f (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at001_cada_achado_em_4_linhas_do_catalogo (test_f36s5_didatico.Achado4Linhas.test_at001_cada_achado_em_4_linhas_do_catalogo) ... FAIL
+
+======================================================================
+FAIL: test_at001_cada_achado_em_4_linhas_do_catalogo (test_f36s5_didatico.Achado4Linhas.test_at001_cada_achado_em_4_linhas_do_catalogo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 88, in test_at001_cada_achado_em_4_linhas_do_catalogo
+    self.assertEqual(rel.count(r), 2, r)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : - **Por que importa:**
+
+----------------------------------------------------------------------
+Ran 1 test in 0.652s
+
+FAILED (failures=1)
+[exit=1]

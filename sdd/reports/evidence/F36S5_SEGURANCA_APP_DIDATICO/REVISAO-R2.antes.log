@@ -1,0 +1,17 @@
+$ SDD_SEGURANCA_APP=<seguranca-app.sh de HEAD> python3 -B -m unittest -v test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior
+test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior) ... FAIL
+
+======================================================================
+FAIL: test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f36s5-seguranca-app-didatico/tests/test_f36s5_didatico.py", line 326, in test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior
+    self.assertIn("primeira rodada para este endereço", out + err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'primeira rodada para este endereço' not found in 'nota: A+ · por presença: A · requisições: 8 de 30\npor que: nenhum achado nem limpeza\ndesde a rodada anterior (2026-01-01T00:00:00Z): 0 novo(s) · 1 resolvido(s) · 0 continua · 0 sem comparação\nrelatório: ../atalho/rodada/APP_PUBLICADO.md\nRESULTADO: SEM ACHADO\n→ nada a corrigir no que um visitante vê; o que a nota não cobre e o que sobra à mão estão no relatório.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.681s
+
+FAILED (failures=1)
+[exit=1]

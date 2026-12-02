@@ -1,0 +1,40 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at005
+# rodado numa cópia de 24ac99f (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at005_anterior_de_outra_frente_e_url_com_maiusculas (test_f36s5_didatico.Comparacao.test_at005_anterior_de_outra_frente_e_url_com_maiusculas) ... ERROR
+test_at005_resolvido_novo_e_continua (test_f36s5_didatico.Comparacao.test_at005_resolvido_novo_e_continua) ... ERROR
+
+======================================================================
+ERROR: test_at005_anterior_de_outra_frente_e_url_com_maiusculas (test_f36s5_didatico.Comparacao.test_at005_anterior_de_outra_frente_e_url_com_maiusculas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 204, in test_at005_anterior_de_outra_frente_e_url_com_maiusculas
+    self.assertEqual(sorted(self.linhas(rel)), [("resolvido", "A13-csp"), ("resolvido", "A13-hsts")])
+                            ~~~~~~~~~~~^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at005_resolvido_novo_e_continua (test_f36s5_didatico.Comparacao.test_at005_resolvido_novo_e_continua)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 186, in test_at005_resolvido_novo_e_continua
+    self.assertEqual(sorted(self.linhas(rel)), [("resolvido", "A13-csp"), ("resolvido", "A13-hsts")])
+                            ~~~~~~~~~~~^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.850s
+
+FAILED (errors=2)
+[exit=1]

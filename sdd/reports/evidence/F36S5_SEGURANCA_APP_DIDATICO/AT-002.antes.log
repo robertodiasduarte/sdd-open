@@ -1,0 +1,42 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at002
+# rodado numa cópia de 24ac99f (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at002_secoes_novas_obrigatorias (test_f36s5_didatico.CatalogoCompleto.test_at002_secoes_novas_obrigatorias) ... FAIL
+test_at002_sonda_sem_texto_para_leigo_para_o_script (test_f36s5_didatico.CatalogoCompleto.test_at002_sonda_sem_texto_para_leigo_para_o_script) ... FAIL
+
+======================================================================
+FAIL: test_at002_secoes_novas_obrigatorias (test_f36s5_didatico.CatalogoCompleto.test_at002_secoes_novas_obrigatorias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 125, in test_at002_secoes_novas_obrigatorias
+    self.falha(lambda t: t.replace("## Limites da conferência", "## Outra coisa"), "Limites da conferência")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 108, in falha
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : nota: A+ · por presença: A · requisições: 8 de 30
+relatório: sdd/reports/evidence/F99_TESTE/APP_PUBLICADO.md
+RESULTADO: SEM ACHADO
+→ nada a corrigir no que um visitante vê; o que continua à mão está no relatório.
+
+
+======================================================================
+FAIL: test_at002_sonda_sem_texto_para_leigo_para_o_script (test_f36s5_didatico.CatalogoCompleto.test_at002_sonda_sem_texto_para_leigo_para_o_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 121, in test_at002_sonda_sem_texto_para_leigo_para_o_script
+    self.falha(vazia, "A13-csp", "o que é")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 108, in falha
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : nota: A+ · por presença: A · requisições: 8 de 30
+relatório: sdd/reports/evidence/F99_TESTE/APP_PUBLICADO.md
+RESULTADO: SEM ACHADO
+→ nada a corrigir no que um visitante vê; o que continua à mão está no relatório.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.359s
+
+FAILED (failures=2)
+[exit=1]

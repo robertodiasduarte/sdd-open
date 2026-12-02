@@ -1,0 +1,11 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at007 -k r2_
+test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados) ... ok
+test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior) ... ok
+test_r2_codex_pasta_de_evidencia_simbolica_nao_e_lida (test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_codex_pasta_de_evidencia_simbolica_nao_e_lida) ... ok
+test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.199s
+
+OK
+[exit=0]

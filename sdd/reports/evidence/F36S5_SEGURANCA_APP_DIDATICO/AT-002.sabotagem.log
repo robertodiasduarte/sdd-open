@@ -1,0 +1,27 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s5_didatico.CatalogoCompleto
+# sabotagem: sdd/bin/seguranca-app.sh: «if cel[i] in ("", "—", "-"):» → «if False:» (cópia de HEAD 6c25948)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_at002_sonda_sem_texto_para_leigo_para_o_script (test_f36s5_didatico.CatalogoCompleto.test_at002_sonda_sem_texto_para_leigo_para_o_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.5rgc8N/copia/tests/test_f36s5_didatico.py", line 121, in test_at002_sonda_sem_texto_para_leigo_para_o_script
+    self.falha(vazia, "A13-csp", "o que é")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.5rgc8N/copia/tests/test_f36s5_didatico.py", line 108, in falha
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : nota: A+ · por presença: A · requisições: 8 de 30
+por que: nenhum achado nem limpeza
+primeira rodada para este endereço: nada para comparar
+relatório: sdd/reports/evidence/F99_TESTE/APP_PUBLICADO.md
+RESULTADO: SEM ACHADO
+→ nada a corrigir no que um visitante vê; o que a nota não cobre e o que sobra à mão estão no relatório.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.023s
+
+FAILED (failures=1)
+[exit=1]

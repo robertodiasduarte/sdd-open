@@ -97,9 +97,16 @@ Table, function and bucket names are printed on the terminal; the report, which 
 only the counts unless `--nomes` is passed.
 
 `sdd/reports/evidence/<F>/APP_PUBLICADO.md` keeps the proof, with cookie values, response bodies and keys masked. It
-shows our grade (A+ to F, by value) next to the grade a public header checker would give by presence, and a
-"misleading green" section: a public checker gave an A to `Strict-Transport-Security: max-age=0`, which turns HSTS
-off. `--ficha` prints the single line the release copies to the handoff, in `## Falta`, never as a bug and never in
+shows our grade (A+ to F, by value) next to the grade a public header checker would give by presence, with a "why this
+grade" line (the step of the fixed ladder that matched and the probes that counted). Right after the grade comes the
+"misleading green" section: what was not checked in this run, what the check never looks at (a fixed list in the
+catalog: other pages, anything behind the login, anything that writes, usage limits) and the findings a public checker
+would pass by presence (it gave an A to `Strict-Transport-Security: max-age=0`, which turns HSTS off). Then the
+comparison with the previous run of the same address (the newest `APP_PUBLICADO.md` under `sdd/reports/evidence/`):
+new, solved, still there, and "no comparison" when one of the runs did not check the probe, which is never counted as
+solved. A run without a grade keeps the report it would overwrite in `APP_PUBLICADO.anterior.md`. Each finding comes in
+4 lines written for a non-technical reader, all from the catalog (what it is, why it matters, how to confirm, what to
+do), and the report ends with the manual steps, numbered: S07, S08 and the item of every probe left unchecked. `--ficha` prints the single line the release copies to the handoff, in `## Falta`, never as a bug and never in
 `## Alertas`: findings count as pending only when the Define recorded the `rota-publica`, `login`, `banco` or `upload` trigger
 (case, accents and spaces do not matter). `--ficha` never exits 64 because of the project's state: a missing catalog or
 an unreadable DEFINE becomes a note on the line. The grade says "(parcial)" whenever something was not read: a JS or a

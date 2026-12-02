@@ -1,0 +1,18 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s5_didatico.Comparacao.test_at006_sem_conferir_nunca_vira_resolvido
+# sabotagem: sdd/bin/seguranca-app.sh: «if sid in nc_atual or nc_atual == "*":» → «if False:» (cópia de HEAD 6c25948)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at006_sem_conferir_nunca_vira_resolvido (test_f36s5_didatico.Comparacao.test_at006_sem_conferir_nunca_vira_resolvido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.pmRKsJ/copia/tests/test_f36s5_didatico.py", line 209, in test_at006_sem_conferir_nunca_vira_resolvido
+    self.assertIn(("sem comparação", "A23-env"), self.linhas(rel))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('sem comparação', 'A23-env') not found in [('resolvido', 'A15-map'), ('resolvido', 'A23-env'), ('resolvido', 'A23-git')]
+
+----------------------------------------------------------------------
+Ran 1 test in 1.939s
+
+FAILED (failures=1)
+[exit=1]

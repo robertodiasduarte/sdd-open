@@ -6,7 +6,7 @@ compatibility: "Requer git; para conferir o deploy, o gh (GitHub CLI) com o logi
 # Release — fechar a frente com um OK
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-release v2.24.1 · dez/2026`
+`sdd-release v2.24.2 · dez/2026`
 
 Verificar o que vai subir, mostrar **uma vez** o que vai para produção e — só depois do OK — integrar e
 publicar.

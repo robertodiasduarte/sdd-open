@@ -784,6 +784,7 @@ tests/test_f36_seguranca_app.py
 tests/test_f36_supabase_local.py
 tests/test_f36s3_consertos.py
 tests/test_f36s4_auditar_skills.py
+tests/test_f36s5_didatico.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

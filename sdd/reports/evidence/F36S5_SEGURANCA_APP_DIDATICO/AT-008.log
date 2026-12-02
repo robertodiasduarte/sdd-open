@@ -1,0 +1,8 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at008
+test_at008_s07_e_s08_sempre_mais_a_ficha_sem_conferir (test_f36s5_didatico.PassosAMao.test_at008_s07_e_s08_sempre_mais_a_ficha_sem_conferir) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.847s
+
+OK
+[exit=0]

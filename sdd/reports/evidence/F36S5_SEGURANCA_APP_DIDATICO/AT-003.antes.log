@@ -1,0 +1,28 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at003
+# rodado numa cópia de 24ac99f (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at003_parcial_e_presenca_ficam_no_verde_enganoso (test_f36s5_didatico.VerdeEnganoso.test_at003_parcial_e_presenca_ficam_no_verde_enganoso) ... FAIL
+test_at003_sem_achado_traz_o_limite_antes_dos_achados (test_f36s5_didatico.VerdeEnganoso.test_at003_sem_achado_traz_o_limite_antes_dos_achados) ... FAIL
+
+======================================================================
+FAIL: test_at003_parcial_e_presenca_ficam_no_verde_enganoso (test_f36s5_didatico.VerdeEnganoso.test_at003_parcial_e_presenca_ficam_no_verde_enganoso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 148, in test_at003_parcial_e_presenca_ficam_no_verde_enganoso
+    self.assertIn("- A23-env: a sonda não teve resposta", secao(rel, "Verde enganoso"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '- A23-env: a sonda não teve resposta' not found in '\n\n- Nenhum achado que um verificador por presença aprovaria.\n'
+
+======================================================================
+FAIL: test_at003_sem_achado_traz_o_limite_antes_dos_achados (test_f36s5_didatico.VerdeEnganoso.test_at003_sem_achado_traz_o_limite_antes_dos_achados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 134, in test_at003_sem_achado_traz_o_limite_antes_dos_achados
+    self.assertLess(rel.index("## Verde enganoso"), rel.index("## Achados"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 680 not less than 655
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.408s
+
+FAILED (failures=2)
+[exit=1]

@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at009
+test_at009_inconclusiva_continua_so_com_o_cabecalho (test_f36s5_didatico.ContratosQueFicam.test_at009_inconclusiva_continua_so_com_o_cabecalho) ... ok
+test_at009_saidas_requisicoes_metodos_e_ficha_iguais (test_f36s5_didatico.ContratosQueFicam.test_at009_saidas_requisicoes_metodos_e_ficha_iguais) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.760s
+
+OK
+[exit=0]

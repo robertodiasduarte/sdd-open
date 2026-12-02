@@ -35,8 +35,12 @@ Quando o smoke depois do deploy roda (deploy confirmado), roda também, da pasta
 `bash sdd/bin/seguranca-app.sh --feature {F} --commit <SHA publicado>`. Ele lê a página de `security.app_url` como
 qualquer visitante (só GET, HEAD e OPTIONS, no máximo 30 requisições, só nos domínios do slot; com Supabase na
 página e o servidor do banco na lista, também o banco, com a chave pública que a página entrega) e grava
-`sdd/reports/evidence/{F}/APP_PUBLICADO.md`, com a nota A+ a F pelo valor e a nota por presença ao lado. Só lê: não
-pede OK.
+`sdd/reports/evidence/{F}/APP_PUBLICADO.md`, com a nota A+ a F pelo valor e a nota por presença ao lado, a linha
+"por que esta nota", o "verde enganoso" (o que ficou sem conferir e o que a conferência nunca olha), a comparação com a
+rodada anterior do mesmo endereço (novo, resolvido, continua, sem comparação), cada achado em 4 linhas do catálogo e o
+que sobra à mão em passos numerados. Uma rodada sem nota (inconclusiva, erro de uso, desligada) guarda antes o relatório
+com nota que ela substituiria em `APP_PUBLICADO.anterior.md`, na mesma pasta, para a próxima comparação. Só lê o app:
+não pede OK.
 
 | Exit | Ação |
 |---|---|

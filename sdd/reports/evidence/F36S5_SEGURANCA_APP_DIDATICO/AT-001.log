@@ -1,0 +1,8 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at001
+test_at001_cada_achado_em_4_linhas_do_catalogo (test_f36s5_didatico.Achado4Linhas.test_at001_cada_achado_em_4_linhas_do_catalogo) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.905s
+
+OK
+[exit=0]

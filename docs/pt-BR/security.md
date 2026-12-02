@@ -98,8 +98,15 @@ contagens, salvo com `--nomes`.
 
 `sdd/reports/evidence/<F>/APP_PUBLICADO.md` guarda a prova, com valor de cookie, corpo de resposta e chave mascarados.
 Ele mostra a nossa nota (A+ a F, pelo valor) ao lado da nota que um verificador público de cabeçalhos daria pela
-presença, e uma seção "verde enganoso": um verificador público deu A a `Strict-Transport-Security: max-age=0`, que
-desliga o HSTS. O `--ficha` imprime a linha única que a publicação copia para a ficha, em `## Falta`, nunca como 🐛 e
+presença, com a linha "por que esta nota" (o degrau da escada fixa que casou e as sondas que contaram). Logo depois da
+nota vem o "verde enganoso": o que ficou sem conferir nesta rodada, o que a conferência nunca olha (uma lista fixa do
+catálogo: outras páginas, nada atrás do login, nada que grave, limites de uso) e os achados que um verificador público
+aprovaria pela presença (ele deu A a `Strict-Transport-Security: max-age=0`, que desliga o HSTS). Depois, a comparação
+com a rodada anterior do mesmo endereço (o `APP_PUBLICADO.md` mais novo em `sdd/reports/evidence/`): novo, resolvido,
+continua e "sem comparação" quando uma das rodadas não conferiu a sonda, o que nunca conta como resolvido. Uma rodada
+sem nota guarda o relatório que ela substituiria em `APP_PUBLICADO.anterior.md`. Cada achado vem em 4 linhas escritas
+para quem não é técnico, todas do catálogo (o que é, por que importa, como confirmar, o que fazer), e o relatório termina
+com os passos à mão, numerados: S07, S08 e a ficha de cada sonda que ficou sem conferir. O `--ficha` imprime a linha única que a publicação copia para a ficha, em `## Falta`, nunca como 🐛 e
 nunca em `## Alertas`: os achados viram pendência só quando o Define registrou o gatilho `rota-publica`, `login`, `banco` ou `upload`
 (maiúscula, acento e espaço não importam). O `--ficha` nunca sai 64 pelo estado do projeto: catálogo ausente ou DEFINE
 ilegível viram ressalva na linha. A nota diz "(parcial)" sempre que algo não foi lido: JS ou sonda sem resposta,

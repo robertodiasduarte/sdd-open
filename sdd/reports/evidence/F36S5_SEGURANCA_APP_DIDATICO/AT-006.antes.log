@@ -1,0 +1,76 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at006
+# rodado numa cópia de 24ac99f (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at006_achado_antes_e_conferido_agora_e_resolvido (test_f36s5_didatico.Comparacao.test_at006_achado_antes_e_conferido_agora_e_resolvido) ... ERROR
+test_at006_formato_antigo_compara_so_os_achados (test_f36s5_didatico.Comparacao.test_at006_formato_antigo_compara_so_os_achados) ... ERROR
+test_at006_primeira_rodada (test_f36s5_didatico.Comparacao.test_at006_primeira_rodada) ... FAIL
+test_at006_rodada_inconclusiva_guarda_o_anterior (test_f36s5_didatico.Comparacao.test_at006_rodada_inconclusiva_guarda_o_anterior) ... FAIL
+test_at006_sem_conferir_nunca_vira_resolvido (test_f36s5_didatico.Comparacao.test_at006_sem_conferir_nunca_vira_resolvido) ... ERROR
+
+======================================================================
+ERROR: test_at006_achado_antes_e_conferido_agora_e_resolvido (test_f36s5_didatico.Comparacao.test_at006_achado_antes_e_conferido_agora_e_resolvido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 222, in test_at006_achado_antes_e_conferido_agora_e_resolvido
+    self.assertEqual(self.linhas(rel), [("resolvido", "A15-map")])
+                     ~~~~~~~~~~~^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at006_formato_antigo_compara_so_os_achados (test_f36s5_didatico.Comparacao.test_at006_formato_antigo_compara_so_os_achados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 238, in test_at006_formato_antigo_compara_so_os_achados
+    self.assertEqual(sorted(self.linhas(rel)), [("resolvido", "A13-csp"), ("resolvido", "A13-hsts")])
+                            ~~~~~~~~~~~^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at006_sem_conferir_nunca_vira_resolvido (test_f36s5_didatico.Comparacao.test_at006_sem_conferir_nunca_vira_resolvido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 209, in test_at006_sem_conferir_nunca_vira_resolvido
+    self.assertIn(("sem comparação", "A23-env"), self.linhas(rel))
+                                                 ~~~~~~~~~~~^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 182, in linhas
+    secao(rel, "Comparação com a rodada anterior"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_at006_primeira_rodada (test_f36s5_didatico.Comparacao.test_at006_primeira_rodada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 226, in test_at006_primeira_rodada
+    self.assertIn("Primeira rodada para este endereço: nada para comparar.", rel)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Primeira rodada para este endereço: nada para comparar.' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: ACHADOS\ndata: 2026-12-02T19:32:53Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:58674/ ` · requisições: 6 de 30\nnota: C · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (2)\n\n### S13 · A13-csp — Cabeçalhos de segurança ausentes (gravidade media)\n- **O que é:** `Content-Security-Policy` ausente, sem `script-src` nem `default-src`, ou com `unsafe-inline` sem nonce nem hash\n- **O risco neste app:** lido: ` Content-Security-Policy: upgrade-insecure-requests `\n- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.\n- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.\n\n### S13 · A13-hsts — Cabeçalhos de segurança ausentes (gravidade media)\n- **O que é:** `Strict-Transport-Security` ausente, ou `max-age` menor que 15552000 (180 dias); `max-age=0` desliga o HSTS\n- **O risco neste app:** lido: ` Strict-Transport-Security: max-age=0 `\n- **Como consertar:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.\n- **Como provar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.\n\n## Verde enganoso\n\n- A13-csp: uma CSP só com `upgrade-insecure-requests` conta como verde e não limita nenhum script; aqui é achado.\n- A13-hsts: o cabeçalho presente conta como verde, mesmo com `max-age=0`; aqui é achado.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+======================================================================
+FAIL: test_at006_rodada_inconclusiva_guarda_o_anterior (test_f36s5_didatico.Comparacao.test_at006_rodada_inconclusiva_guarda_o_anterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 250, in test_at006_rodada_inconclusiva_guarda_o_anterior
+    self.assertTrue(guarda.exists())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.730s
+
+FAILED (failures=2, errors=3)
+[exit=1]

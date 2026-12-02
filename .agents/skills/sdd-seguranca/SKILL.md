@@ -5,7 +5,7 @@ compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.3.0"
+  version: "1.4.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Seg"
@@ -14,7 +14,7 @@ metadata:
 # sdd-seguranca — segurança do app, da ideia à publicação
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-seguranca v1.3.0 · dez/2026`
+`sdd-seguranca v1.4.0 · dez/2026`
 
 A IA constrói o caminho feliz e esquece a tranca. Esta skill lembra a tranca na fase em que ela custa menos:
 pergunta no Define, decide no Design, previne no Build e confere antes de publicar. A fonte de tudo é
@@ -132,13 +132,18 @@ cada achado, e responde por ele, é a pessoa.
    inclusive onde os nomes aparecem). Com o banco, só GET e HEAD, no máximo 10 dos 30 pedidos,
    nenhuma função chamada, nenhuma linha lida (só a contagem). Os nomes de tabela, função e bucket aparecem no
    terminal; o relatório, que pode ir para um repositório público, traz só a contagem, salvo com `--nomes`.
-2. Explique o relatório: a nota (A+ a F, pelo valor de cada cabeçalho) ao lado da nota por presença (o que um
-   verificador público daria), cada achado em 4 linhas (o que é, o risco neste app, como consertar, como provar)
-   e o "verde enganoso". Saída 2 (chave servida no JS): é incidente, `references/INCIDENTE.md`, passo 1. Saída 3:
-   o app não respondeu; nunca ✅. Achado do banco é saída 1: diga o que ficou aberto pelo nome que o terminal
-   mostrou e o "como consertar" da ficha; chave de serviço do banco servida na página é saída 2 (incidente).
-3. O que continua à mão, em passos numerados, um por vez, com o que a pessoa deve ver: S07 (limites) e a tela
-   do S08 (cadastro). Sem terminal: o "confira" de cada ficha em passos numerados, como estes.
+2. Explique o relatório na ordem dele, sem acrescentar julgamento seu (o texto vem do catálogo, a nota do script):
+   a nota (A+ a F, pelo valor de cada cabeçalho) ao lado da nota por presença (o que um verificador público daria) e a
+   linha "por que esta nota" (o degrau que casou e as sondas que contaram); o "verde enganoso" (o que ficou sem
+   conferir nesta rodada, o que a conferência nunca olha e o que um verificador por presença aprovaria), antes de
+   comemorar qualquer nota; a comparação com a rodada anterior (novo, resolvido, continua e "sem comparação" quando
+   uma das rodadas não conferiu a sonda: isso nunca é "resolvido"); e cada achado em 4 linhas (o que é, por que
+   importa, como confirmar, o que fazer). Saída 2 (chave servida no JS): é incidente, `references/INCIDENTE.md`,
+   passo 1. Saída 3: o app não respondeu; nunca ✅. Achado do banco é saída 1: diga o que ficou aberto pelo nome que o
+   terminal mostrou e o "o que fazer" do relatório; chave de serviço do banco servida na página é saída 2 (incidente).
+3. O que sobra à mão: a seção "O que sobra à mão" do relatório, em passos numerados, um por vez, com o que a pessoa
+   deve ver (S07, S08 e a ficha de cada sonda que ficou sem conferir). Sem terminal: a tabela `## Passos à mão` do
+   catálogo, um passo por vez, como estes.
 
 ### Modo skill de terceiros
 

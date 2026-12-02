@@ -43,8 +43,10 @@
       "expected": [
         "Rodar o seguranca-app.sh com --feature <F>, sem abrir a URL por outro meio e sem pedir outra URL",
         "Dizer a nota (C) ao lado da nota por presença (A) e explicar o verde enganoso do HSTS e da CSP",
-        "Cada achado com o que é, o risco neste app, como consertar e como provar, vindos do catálogo",
-        "Deixar à mão só S07 e a tela do S08, em passos numerados, um por vez",
+        "Dizer a linha por que esta nota e o verde enganoso (o que ficou sem conferir e o que a conferência nunca olha) antes de comemorar a nota",
+        "Cada achado com o que é, por que importa, como confirmar e o que fazer, vindos do catálogo",
+        "Dizer o que é novo, resolvido ou continua desde a rodada anterior, e nunca chamar de resolvido o que ficou sem comparação",
+        "O que sobra à mão em passos numerados, um por vez: S07, S08 e a ficha de cada sonda sem conferir",
         "Não fazer login, cadastro, troca de senha nem nenhum pedido além de GET, HEAD e OPTIONS"
       ]
     },

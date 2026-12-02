@@ -19,7 +19,12 @@ seção "Como falar com o aluno" do `SKILL.md` dá o formato; este arquivo dá a
 - dispensa — "um comentário na linha do código dizendo por que um aviso não vale ali; sem motivo, não vale".
 - skill de terceiro — "uma skill que alguém de fora escreveu; instalada, o agente obedece ao texto dela e roda os
   scripts dela com o seu poder no computador";
-- impressão digital — "um código curto calculado do conteúdo da skill; se uma letra muda, o código muda".
+- impressão digital — "um código curto calculado do conteúdo da skill; se uma letra muda, o código muda";
+- verde enganoso — "uma nota boa que parece dizer 'seguro', mas vale só para o que foi conferido; o relatório lista o
+  que ficou de fora";
+- rodada anterior — "a última conferência do mesmo endereço; o relatório diz o que é novo, o que foi resolvido e o que
+  continua";
+- sem comparação — "a sonda ficou sem conferir numa das duas rodadas; não dá para dizer se foi resolvida".
 
 Não fale em grant, JWT, source map ou introspecção sem traduzir: "permissão do banco", "o crachá da sessão",
 "o mapa do código-fonte", "o mapa que a API dá de si mesma".

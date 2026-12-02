@@ -1,0 +1,55 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s5_didatico -k at007 -k r2_
+# rodado numa cópia de 24ac99f (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados) ... FAIL
+test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior) ... ERROR
+test_r2_codex_pasta_de_evidencia_simbolica_nao_e_lida (test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_codex_pasta_de_evidencia_simbolica_nao_e_lida) ... FAIL
+test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior) ... FAIL
+
+======================================================================
+ERROR: test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 274, in test_at007_so_ids_conhecidos_data_e_commit_saem_do_anterior
+    comp = secao(rel, "Comparação com a rodada anterior")
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 41, in secao
+    return rel.split("\n## %s" % titulo, 1)[1].split("\n## ", 1)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados (test_f36s5_didatico.AnteriorNaoConfiavel.test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 290, in test_at007_data_no_futuro_commit_estranho_grande_e_atalho_sao_ignorados
+    self.assertIn("Primeira rodada para este endereço", rel, texto[:120])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Primeira rodada para este endereço' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-02T19:32:57Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:58716/ ` · requisições: 8 de 30\nnota: A+ · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n' : # Conferência
+
+resultado: ACHADOS
+data: 2099-01-01T00:00:00Z · commit: abc1234 · seguranca-app 1.3.0
+url: ` http://127.0
+
+======================================================================
+FAIL: test_r2_codex_pasta_de_evidencia_simbolica_nao_e_lida (test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_codex_pasta_de_evidencia_simbolica_nao_e_lida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 313, in test_r2_codex_pasta_de_evidencia_simbolica_nao_e_lida
+    self.assertIn("Primeira rodada para este endereço", rel)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Primeira rodada para este endereço' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-02T19:32:58Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:58737/ ` · requisições: 8 de 30\nnota: A+ · por presença (o que um verificador público de cabeçalhos daria): A\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (0)\n\nNenhum.\n\n## Verde enganoso\n\n- Nenhum achado que um verificador por presença aprovaria.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## Não conferido\n\nNada.\n\n## O que continua à mão\n\n1. S07 (limites): erre a senha 20 vezes seguidas; tem de bloquear. Clique 30 vezes em um minuto no botão que chama a IA; tem de recusar.\n2. S08 (cadastro): numa janela anônima, tente criar conta e entrar; não pode conseguir sem convite.\n'
+
+======================================================================
+FAIL: test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior (test_f36s5_didatico.AnteriorNaoConfiavel.test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-24ac99f>/tests/test_f36s5_didatico.py", line 327, in test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior
+    self.assertIn("primeira rodada para este endereço", out + err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'primeira rodada para este endereço' not found in 'nota: A+ · por presença: A · requisições: 8 de 30\nrelatório: ../atalho/rodada/APP_PUBLICADO.md\nRESULTADO: SEM ACHADO\n→ nada a corrigir no que um visitante vê; o que continua à mão está no relatório.\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.684s
+
+FAILED (failures=3, errors=1)
+[exit=1]
