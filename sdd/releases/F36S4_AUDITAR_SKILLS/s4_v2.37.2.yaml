@@ -1,0 +1,16 @@
+feature_id: F36S4_AUDITAR_SKILLS
+slice_id: s4
+versao: 2.37.2
+data: 2026-12-02
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "as tags v2.37.0 e v2.37.1 não viraram Release: o job release espera os testes de Linux, macOS (piso) e Windows, e eles seguraram 2 defeitos da F36S4. bd0b303 (Windows): o Python resolve ~ pelo USERPROFILE e ignora o HOME do Git Bash e do checar.sh; a pasta pessoal agora vem do HOME primeiro. 68560ab (piso, Python 3.9 da Apple): o item 9 do checar rodava python3 sem -B e gravava cache em ~/Library/Caches; agora com -B (sdd-checar-ambiente 1.10.1). Cada conserto com teste vermelho antes; suíte inteira verde no piso local (3.390 testes) e o CI da v2.37.2 verde em todos os jobs"
+descricao: "auditor de skills de terceiros (o conteúdo da v2.37.0), com a pasta pessoal pelo HOME no Windows e o aviso da sdd-checar-ambiente sem gravar cache do Python"
+deploy: release automática pelo workflow release.yml (tag v2.37.2 no commit)
+trilha: completa
+review_externo: "dispensado — 2 consertos pequenos depois do OK (o Roberto escolheu publicar como v2.37.1 e depois v2.37.2, 2026-12-02), cada um com teste que falha no código anterior e conferido pelo CI de Linux, macOS e Windows; o resto do código é o da v2.37.0, revisado nas rodadas 1 a 3 e na da release"
+avisos:
+  - "as tags v2.37.0 e v2.37.1 ficaram sem Release (o CI segurou); o pacote publicado é a v2.37.2"
+  - "um run da main (merge 8dc1c82, que juntou um commit de custo da S2 entrado no meio) publicaria uma v2.37.3 igual; o Roberto mandou cancelar"
+  - "os avisos da v2.37.0 continuam: codex sem achados em 3 revisões, revisão da release só sobre o delta, slots vazios, limites declarados"
