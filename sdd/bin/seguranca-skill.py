@@ -440,8 +440,14 @@ def achar_skills(alvo: str):
 
 
 # ── registro de conferência ────────────────────────────────────────────────────────────────────────────────────────
+def casa() -> str:
+    """A pasta pessoal como o shell a vê: HOME primeiro. No Windows o Python resolve ~ pelo USERPROFILE e ignora o HOME
+    que o Git Bash (e o checar.sh) usam; sem isto, o registro e as pastas de skills poderiam ser outros."""
+    return os.environ.get("HOME") or os.path.expanduser("~")
+
+
 def arquivo_registro() -> str:
-    base = os.environ.get("SDD_HOME") or os.path.join(os.path.expanduser("~"), ".sdd")
+    base = os.environ.get("SDD_HOME") or os.path.join(casa(), ".sdd")
     return os.path.join(base, "skills-conferidas.tsv")
 
 
@@ -535,7 +541,7 @@ def auditar(alvos, gravar: bool) -> int:
 
 
 def pastas_de_skills():
-    home = os.path.expanduser("~")
+    home = casa()
     claude = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(home, ".claude")
     codex = os.environ.get("CODEX_HOME") or os.path.join(home, ".codex")
     proj = os.getcwd()

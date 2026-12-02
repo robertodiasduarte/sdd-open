@@ -542,5 +542,29 @@ class TestAT010Textos(Base):
         self.assertIn('version: "1.10.0"', checar)
 
 
+class TestReleaseWindowsHome(unittest.TestCase):
+    """CI no Windows (release v2.37.0): o Python resolve ~ pelo USERPROFILE e ignora o HOME que o Git Bash e o checar.sh
+    usam. Aqui o expanduser é forçado para outra pasta, como no Windows: registro e pastas de skills seguem o HOME."""
+
+    def test_home_vem_do_HOME_e_nao_do_expanduser(self):
+        import importlib.util
+        import tempfile
+        from unittest import mock
+        spec = importlib.util.spec_from_file_location("seguranca_skill_win", str(RAIZ / "sdd" / "bin" / "seguranca-skill.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        with tempfile.TemporaryDirectory() as d:
+            casa, perfil = os.path.join(d, "casa"), os.path.join(d, "perfil-do-windows")
+            env = {k: v for k, v in os.environ.items() if k not in ("SDD_HOME", "CLAUDE_CONFIG_DIR", "CODEX_HOME")}
+            env["HOME"] = casa
+            with mock.patch.dict(os.environ, env, clear=True), \
+                    mock.patch.object(mod.os.path, "expanduser", lambda p: p.replace("~", perfil, 1)):
+                self.assertEqual(mod.arquivo_registro(), os.path.join(casa, ".sdd", "skills-conferidas.tsv"))
+                pastas = mod.pastas_de_skills()
+                self.assertIn(os.path.join(casa, ".claude", "skills"), pastas)
+                self.assertIn(os.path.join(casa, ".agents", "skills"), pastas)
+                self.assertFalse(any(x.startswith(perfil) for x in pastas), pastas)
+
+
 if __name__ == "__main__":
     unittest.main()
