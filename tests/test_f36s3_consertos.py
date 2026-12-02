@@ -215,3 +215,58 @@ class RevisaoDoCodigo(Base):
         rc, out, rel = self.confere(p)
         self.assertIn("- maior que 512 KiB, lido só o começo: ` uma resposta do banco `", rel)
         self.assertNotIn("avatares", rel)
+
+
+def chave_publica(fim: str) -> str:
+    """Chave anon com a forma de JWT, montada aqui (LM-054), terminada em `fim` (a máscara mostra os 4 últimos)."""
+    b64 = lambda o: s1.base64.urlsafe_b64encode(s1.json.dumps(o).encode()).decode().rstrip("=")
+    return "%s.%s.%s" % (b64({"alg": "HS256", "typ": "JWT"}), b64({"iss": "teste-sdd", "role": "anon"}),
+                         "assinatura" + "DeTeste" + fim)
+
+
+class RevisaoRodada4(Base):
+    """Revisão externa, rodada 4 (exceção D3 ao teto; EXTERNAL_REVIEW_20261201-230419)."""
+
+    def test_r4_codex_banco_no_supabase_co_usa_a_chave_do_proprio_cliente(self):
+        # R1@codex: no endereço *.supabase.co, createClient( e o endereço eram dois marcos da mesma chamada
+        a, b = chave_publica("AAAA"), chave_publica("BBBB")
+        d = s1.caso("correto")
+        d["rotas"]["/app.js"] = {"status": 200, "cabecalhos": [["Content-Type", "application/javascript"]],
+                                 "corpo": 'const v = createClient("https://foradalistaxx.supabase.co", "%s");\n'
+                                          'const db = createClient("https://bancodalista.supabase.co", "%s");\n' % (a, b)}
+        s = self.servidor(d)
+        p = self.projeto(s.base + "/", "bancodalista.supabase.co")
+        # nenhum pedido sai da máquina: o proxy aponta para uma porta fechada
+        env = dict(self.env, https_proxy="http://127.0.0.1:9", HTTPS_PROXY="http://127.0.0.1:9", no_proxy="127.0.0.1",
+                   NO_PROXY="127.0.0.1")
+        rc, out, rel = self.confere(p, env=env)
+        self.assertIn("chave pública ` …BBBB `", rel, out)
+
+    def test_r4_codex_hsts_com_milhares_de_digitos_nao_derruba_a_conferencia(self):
+        # R2@codex: int() de mais de 4300 dígitos levanta ValueError no Python 3.11+
+        d = com_cabecalho(s1.caso("correto"), "Strict-Transport-Security", "max-age=" + "9" * 5000)
+        rc, out, rel, _, _ = self.rodada("correto", d)
+        self.assertNotIn("Traceback", out)
+        self.assertEqual(rc, 0, out[-2000:])
+        self.assertNotIn("A13-hsts", rel)
+
+    def test_r4_claude_cadastro_grande_nao_deixa_a_s1_parcial(self):
+        # R1@claude: a sonda informativa do cadastro restaurava fora e teto, mas não o corte de 512 KiB
+        d = s1.caso("correto")
+        d["rotas"]["/"]["corpo"] = d["rotas"]["/"]["corpo"].replace("</body>", '<a href="/cadastro">Criar conta</a></body>')
+        d["rotas"]["/cadastro"] = {"status": 200, "cabecalhos": [["Content-Type", "text/html"]],
+                                   "corpo": "<html>" + " " * (600 * 1024) + "</html>"}
+        rc, out, rel, _, _ = self.rodada("correto", d)
+        self.assertIn("Supabase não achado", rel)
+        self.assertRegex(rel, r"(?m)^nota: A\+ · ")
+        self.assertNotIn("maior que 512 KiB", rel)
+
+    def test_r4_claude_ficha_sem_catalogo_com_linha_de_gatilhos_e_achados(self):
+        # R2@claude: o caminho da Decision 7 sem teste (catálogo ausente, linha de gatilhos presente, com achados)
+        rc, out, rel, s, p = self.rodada("origem")
+        self.assertEqual(rc, 1, out)
+        d = self.escreve(p, "sdd/features/DEFINE_%s.md" % F,
+                         "# D\n\n### Segurança\n\n- [x] (segurança) gatilhos: rota-publica\n")
+        rc, out = self.ficha_sem_catalogo(p, "--define", d)
+        self.assertEqual(rc, 0, out)
+        self.assertRegex(out.strip(), r"^- 🔒 App publicado: nota C · 2 achado\(s\): S13 → APP_PUBLICADO.md$")

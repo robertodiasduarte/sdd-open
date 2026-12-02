@@ -1,0 +1,10 @@
+$ python3 -B -m unittest -v test_f36s3_consertos.RevisaoRodada4   # script de 3f344ee, antes do conserto
+test_r4_claude_cadastro_grande_nao_deixa_a_s1_parcial (test_f36s3_consertos.RevisaoRodada4.test_r4_claude_cadastro_grande_nao_deixa_a_s1_parcial) ... FAIL
+test_r4_claude_ficha_sem_catalogo_com_linha_de_gatilhos_e_achados (test_f36s3_consertos.RevisaoRodada4.test_r4_claude_ficha_sem_catalogo_com_linha_de_gatilhos_e_achados) ... ok
+test_r4_codex_banco_no_supabase_co_usa_a_chave_do_proprio_cliente (test_f36s3_consertos.RevisaoRodada4.test_r4_codex_banco_no_supabase_co_usa_a_chave_do_proprio_cliente) ... FAIL
+test_r4_codex_hsts_com_milhares_de_digitos_nao_derruba_a_conferencia (test_f36s3_consertos.RevisaoRodada4.test_r4_codex_hsts_com_milhares_de_digitos_nao_derruba_a_conferencia) ... FAIL
+AssertionError: Regex didn't match: '(?m)^nota: A\\+ · ' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-02T02:09:39Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.
+AssertionError: 'chave pública ` …BBBB `' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: SEM ACHADO\ndata: 2026-12-02T02:09:40Z · commit: - · seguranca-app 1.2.1\nurl: ` http://127.0.0.1:56357/ ` 
+AssertionError: 3 != 0 : ⚠️ erro interno do script (ValueError): conferência inconclusiva, sem nota.
+FAILED (failures=3)
+[exit=1]

@@ -646,7 +646,9 @@ def idade_hsts(valor):
             n = re.fullmatch(r'(\d+)|"(\d+)"', m.group(2) or "")
             if not n:
                 return None
-            idade = int(n.group(1) or n.group(2))
+            digitos = (n.group(1) or n.group(2)).lstrip("0") or "0"
+            # int() de mais de 4300 dígitos levanta ValueError no Python 3.11+ (rodada 4, R2@codex)
+            idade = int(digitos) if len(digitos) <= 18 else 10 ** 18
     return idade
 
 
@@ -776,7 +778,8 @@ def olhar_banco(texto, onde):
             publicas.append((m.start(), chave))
             if not BANCO["chave"]:
                 BANCO["chave"] = chave
-    marcos = sorted({x.start() for f in ENDERECO for x in f.finditer(texto)})
+    # um marco por chamada: no *.supabase.co, createClient( e o endereço dentro dele casam duas formas (rodada 4, R1@codex)
+    marcos = sorted({x.span() for f in ENDERECO for x in f.finditer(texto)})
     for forma in ENDERECO:
         for m in forma.finditer(texto):
             url = m.group(1) if forma.groups else m.group(0)
@@ -791,8 +794,8 @@ def olhar_banco(texto, onde):
             if dominio_permitido(a):        # vale o primeiro dentro da lista, mesmo depois de um de fora (revisão S2, R3@codex)
                 BANCO["base"], BANCO["host"] = "%s://%s" % (p.scheme, p.netloc), p.netloc
                 if publicas:                # a chave do próprio cliente (r2, r3 e r4, R2@codex)
-                    prox = min([x for x in marcos if x > m.start()] or [len(texto)])
-                    ante = max([x for x in marcos if x < m.start()] or [-1])
+                    prox = min([i for i, f in marcos if i >= m.end()] or [len(texto)])
+                    ante = max([f for i, f in marcos if f <= m.start()] or [-1])
                     dentro = [c for pos, c in sorted(publicas) if m.start() < pos < prox]
                     antes = [c for pos, c in sorted(publicas) if ante < pos < m.start()]
                     if dentro or antes:
@@ -992,11 +995,13 @@ def cadastro_web(pagina):
         u = juntar(pagina.url, href)
         if alvo(u) is None or not dominio_permitido(alvo(u)):
             continue
-        antes = (len(ESTADO["fora"]), ESTADO["sem_orcamento"])
+        antes = (len(ESTADO["fora"]), ESTADO["sem_orcamento"], len(ESTADO["cortados"]))
         r, _ = seguir(u)
-        # só informativo: um redirecionamento para fora ou o teto aqui não deixam a S1 parcial (r3, R1@claude)
+        # só informativo: um redirecionamento para fora, o teto ou o corte de 512 KiB aqui não deixam a S1 parcial
+        # (r3, R1@claude; rodada 4, R1@claude)
         del ESTADO["fora"][antes[0]:]
         ESTADO["sem_orcamento"] = antes[1]
+        del ESTADO["cortados"][antes[2]:]
         if r is not None and r.status == 200 and re.search(r"<input[^>]+type\s*=\s*[\"']?password", r.texto(), re.I):
             marca("A08-aberto", "a página aponta um formulário de cadastro com senha: %s" % escrever_valor("url", u))
 

@@ -1,0 +1,3 @@
+sabotagem marcos pela posição de início → test_r4_codex_banco_no_supabase_co_usa_a_chave_do_proprio_cliente: exit=1 (≠0 = pegou)
+sabotagem int sem teto de dígitos → test_r4_codex_hsts_com_milhares_de_digitos_nao_derruba_a_conferencia: exit=1 (≠0 = pegou)
+sabotagem cadastro não restaura o corte → test_r4_claude_cadastro_grande_nao_deixa_a_s1_parcial: exit=1 (≠0 = pegou)
