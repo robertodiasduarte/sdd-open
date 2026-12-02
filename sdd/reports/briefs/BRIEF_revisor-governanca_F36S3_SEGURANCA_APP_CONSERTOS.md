@@ -76,4 +76,4 @@ porque: <por que nesta feature, 1 frase>
 - Mexer na inversão ou na guarda de schema dos `prova_script`.
 
 ---
-define: /Users/robertoduarte/rdd-worktrees/sdd-open-f36s3-consertos/sdd/features/DEFINE_F36S3_SEGURANCA_APP_CONSERTOS.md · skill: /Users/robertoduarte/rdd-worktrees/sdd-open-f36s3-consertos/.agents/skills/sdd-governanca/ · padrao: /Users/robertoduarte/rdd-worktrees/sdd-open-f36s3-consertos/sdd/GOVERNANCA_PADRAO.md · worktree: /Users/robertoduarte/rdd-worktrees/sdd-open-f36s3-consertos · saida: /Users/robertoduarte/rdd-worktrees/sdd-open-f36s3-consertos/sdd/reviews/GOVERNANCA_REVIEW_F36S3_SEGURANCA_APP_CONSERTOS.md
+define: sdd/features/DEFINE_F36S3_SEGURANCA_APP_CONSERTOS.md · skill: .agents/skills/sdd-governanca/ · padrao: sdd/GOVERNANCA_PADRAO.md · worktree: ~/rdd-worktrees/sdd-open-f36s3-consertos · saida: sdd/reviews/GOVERNANCA_REVIEW_F36S3_SEGURANCA_APP_CONSERTOS.md
