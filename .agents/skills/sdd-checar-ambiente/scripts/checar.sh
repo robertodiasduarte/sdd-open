@@ -861,9 +861,9 @@ fi
 # nunca 🔴. Sem um Python 3.9 que rode, o item não aparece.
 if [ -f "${RAIZ}/sdd/bin/seguranca-skill.py" ]; then
   [ -f "${RAIZ}/sdd/bin/lib/python.sh" ] && . "${RAIZ}/sdd/bin/lib/python.sh"
-  if tem python3 && python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
+  if tem python3 && python3 -B -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
     PEND_RC=0
-    PEND="$(cd "${RAIZ}" && python3 -I sdd/bin/seguranca-skill.py --pendentes 2>/dev/null </dev/null)" || PEND_RC=$?
+    PEND="$(cd "${RAIZ}" && python3 -I -B sdd/bin/seguranca-skill.py --pendentes 2>/dev/null </dev/null)" || PEND_RC=$?
     PEND_N="$(printf '%s\n' "${PEND}" | grep -c '^pendente: ')"
     # só com saída 1 E linhas de pendência: um Python que quebra também sai 1 (revisão, rodada 1)
     if [ "${PEND_RC}" -eq 1 ] && [ "${PEND_N}" -gt 0 ]; then

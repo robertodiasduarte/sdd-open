@@ -539,7 +539,7 @@ class TestAT010Textos(Base):
             self.assertIn(arq, manifest)
         checar = (RAIZ / ".agents/skills/sdd-checar-ambiente/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("**9. Skills de terceiros sem conferência**", checar)
-        self.assertIn('version: "1.10.0"', checar)
+        self.assertIn('version: "1.10.1"', checar)
 
 
 class TestReleaseWindowsHome(unittest.TestCase):
