@@ -64,7 +64,7 @@ sabotagens pegas.
 
 ```text
 <<<CANDIDATO_PLAYBOOK
-secao: Segurança / arquivos lidos de volta
+secao: Reviews / harness
 sup: `relatório anterior` `symlink` `commonpath` `fora do projeto`
 regra: Um arquivo que o próprio script gravou e depois lê de volta (relatório anterior, cache) é dado de terceiro: na F36S5 a rodada 1 achou leitura por pasta-atalho acima do arquivo e a rodada 2 achou que um `--saida` fora do projeto valia como anterior. **Do instead:** só ler de volta o que está dentro da raiz do projeto, subindo do arquivo até a raiz e recusando qualquer atalho no caminho; fora da raiz, nunca vale.
 evidencia: sdd/reports/evidence/F36S5_SEGURANCA_APP_DIDATICO/REVISAO-R1.antes.log; REVISAO-R2.antes.log
@@ -75,7 +75,7 @@ mordeu_antes: —
 
 ```text
 <<<CANDIDATO_PLAYBOOK
-secao: Testes
+secao: Reviews / harness
 sup: `assertTrue(x.exists())` `arquivo criado pelo próprio teste`
 regra: Conferir que um arquivo existe, quando o próprio teste o criou antes, é sempre verdadeiro e não prova nada (rodada 3 da F36S5). **Do instead:** conferir o código de saída e um trecho que só a gravação nova escreve (a versão do script, a frase nova).
 evidencia: tests/test_f36s5_didatico.py (test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior)

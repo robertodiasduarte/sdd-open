@@ -1,0 +1,20 @@
+TABELA_SEM_CABECALHO DESIGN_F36S5_SEGURANCA_APP_DIDATICO.md:220 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-001 ajudou+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:53 · fp=4ef7878862
+DELTA LM-002 ajudou+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:53 · fp=39474d4d41
+DELTA LM-061 ajudou+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:54 · fp=0c09bc432c
+DELTA LM-053 ajudou+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:55 · fp=2b31ae0348
+DELTA LM-035 ajudou+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:56 · fp=2dd1c275d9
+DELTA LM-037 ajudou+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:57 · fp=8afce4e185
+DELTA LM-058 ajudou+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:58 · fp=6c4ee31a23
+DELTA LM-054 ajudou+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:59 · fp=72d910f635
+DELTA LM-001 mordeu+1 · conf=2026-12-02 · evidencia=BUILD_REPORT_F36S5_SEGURANCA_APP_DIDATICO.md:83 · fp=046c67d389,65f7ccf55a
+CANDIDATO #1 → LM-071 · secao=Reviews / harness · sup=`relatório anterior` `symlink` `commonpath` `fora do projeto` · evidencia=sdd/reports/evidence/F36S5_SEGURANCA_APP_DIDATICO/REVISAO-R1.antes.log; REVISAO-R2.antes.log · fp=d2946cdb89
+   delta: ADD Reviews / harness :: sup: `relatório anterior` `symlink` `commonpath` `fora do projeto` :: Um arquivo que o próprio script gravou e depois lê de volta (relatório anterior, cache) é dado de terceiro: na F36S5 a rodada 1 achou leitura por pasta-atalho acima do arquivo e a rodada 2 achou que um `--saida` fora do projeto valia como anterior. **Do instead:** só ler de volta o que está dentro da raiz do projeto, subindo do arquivo até a raiz e recusando qualquer atalho no caminho; fora da raiz, nunca vale. → ficha: S17 · promovido_para: —
+CANDIDATO #2 → LM-072 · secao=Reviews / harness · sup=`assertTrue(x.exists())` `arquivo criado pelo próprio teste` · evidencia=tests/test_f36s5_didatico.py (test_r2_rodada2_saida_fora_do_projeto_nao_vale_como_anterior) · fp=b2925f5893
+   delta: ADD Reviews / harness :: sup: `assertTrue(x.exists())` `arquivo criado pelo próprio teste` :: Conferir que um arquivo existe, quando o próprio teste o criou antes, é sempre verdadeiro e não prova nada (rodada 3 da F36S5). **Do instead:** conferir o código de saída e um trecho que só a gravação nova escreve (a versão do script, a frase nova). → ficha: — · promovido_para: —
+INV_PENDENTE LM-001 (mordeu 0→1) · delta: LM-001 mordeu+1
+   proposta A: - [INV-003] estado=<ok|auto|humano> origem=LM-001 :: <regra> · por quê: <…> · tarefa|motivo: <…>
+   proposta B: - [LM-001] descartado :: <motivo>
+resumo: deltas=9 (ajudou=8 mordeu=1) candidatos=2 rejeitados=0 promocoes=0 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
