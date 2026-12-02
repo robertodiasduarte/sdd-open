@@ -55,7 +55,7 @@
 - Slots vazios no repositório (`sdd/config.yaml` ausente): lint, landmines, drift, testes do diff e os 3 smokes
   pulados.
 - ℹ️ Conferência do app publicado não rodou nesta publicação (sem APP_PUBLICADO.md).
-- Curadoria: na fila (ver a linha `fila:` do commit de papel).
+- Curadoria: na fila (`sdd/curadoria/fila/F36S3_SEGURANCA_APP_CONSERTOS/20261202T025501Z`, 11 deltas, 0 candidatos, 1 sugestão).
 
 ## Veredito
 
