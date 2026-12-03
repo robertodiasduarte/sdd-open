@@ -26,6 +26,12 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
+## F41 Custo da frente
+- features: F41_CUSTO_DA_FRENTE
+- por que: cada frente registra tokens, modelos e custo teórico; hoje o custo é só por feature e sai n/d sem preço dos modelos 5.5
+- prioridade: média
+- esforco: girafa
+
 ## F35 Smoke com Playwright
 - depois de: F33
 - features: F35_SMOKE_PLAYWRIGHT
@@ -64,11 +70,5 @@ corte: v2.31.1
 - features: F40_QUADRO_DATAS_INVESTIGACAO
 - branch: f40-quadro-datas
 - por que: o quadro não mostra quando a frente entrou e terminou, nem a investigação feita antes de começar
-- prioridade: média
-- esforco: girafa
-
-## F41 Custo da frente
-- features: F41_CUSTO_DA_FRENTE
-- por que: cada frente registra tokens, modelos e custo teórico; hoje o custo é só por feature e sai n/d sem preço dos modelos 5.5
 - prioridade: média
 - esforco: girafa
