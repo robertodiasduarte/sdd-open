@@ -40,3 +40,8 @@ corte: v2.31.1
 - features: F37_INVESTIGAR_CONTESTADOR
 - depois de: F34
 - por que: a A11 da F34 achou a pergunta 4 parcial (escritor indireto e contorno de gatilho por outro campo); contestador e busca pelo nome da coluna sozinho, provados num outro caso às cegas
+
+## F38 Ficha da frente
+- features: F38_FICHA_DA_FRENTE
+- branch: aprimorar-kanban
+- por que: ficha por frente (objetivo, benefícios, funções), prioridade e esforço; o quadro publicado mostra só o resumo
