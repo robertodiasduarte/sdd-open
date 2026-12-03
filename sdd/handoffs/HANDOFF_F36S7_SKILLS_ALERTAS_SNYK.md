@@ -10,15 +10,16 @@
 |-----------|-------|
 | **Feature** | F36S7_SKILLS_ALERTAS_SNYK |
 | **Objetivo** | Fechar os alertas da auditoria do skills.sh (Snyk, 29/11): W007 HIGH na `sdd-release` e na `sdd-seguranca` (o agente lia chave e senha para conferir se iam subir) e W011 na `sdd-release` (o modo iniciante lia comentário de PR de qualquer pessoa) |
-| **Status** | ✅ DoD fechado — `v2.40.0` publicada (ledger `s1_v2.40.0.yaml`, veredito 🟡 CONCERNS) |
+| **Status** | ✅ DoD fechado — `v2.40.1` publicada (ledger `s1_v2.40.1.yaml`, veredito 🟡 CONCERNS); a tag `v2.40.0` ficou sem Release |
 | **Última sessão** | 2026-12-03 |
 | **Branch / pasta** | `correcoes-de-seguranca-nas-skills` · `~/rdd-worktrees/sdd-open-correcoes-de-seguranca-nas-skills` (aterrissada por squash sobre `e5222f2`) |
-| **Artefatos** | `sdd/archive/F36S7_SKILLS_ALERTAS_SNYK/` (DEFINE, DESIGN, BUILD_REPORT, ledger da revisão) · ledger `sdd/releases/F36S7_SKILLS_ALERTAS_SNYK/s1_v2.40.0.yaml` · evidência `sdd/reports/evidence/F36S7_SKILLS_ALERTAS_SNYK/` |
+| **Artefatos** | `sdd/archive/F36S7_SKILLS_ALERTAS_SNYK/` (DEFINE, DESIGN, BUILD_REPORT, ledger da revisão) · ledgers `sdd/releases/F36S7_SKILLS_ALERTAS_SNYK/s1_v2.40.0.yaml` e `s1_v2.40.1.yaml` · evidência `sdd/reports/evidence/F36S7_SKILLS_ALERTAS_SNYK/` |
 | **Verify Gate** | 🟢 0 (`--strict`) em `aaa352c`, sobre a v2.39.2: 75 testes da feature (1 pulado no macOS) e 3.570 da suíte, 9 pulados (`evidence/F36S7_SKILLS_ALERTAS_SNYK/GATE.log`) |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-03 · s1 · 2.40.1 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.40.1 no commit) · trilha completa · 73ab00d
 - 2026-12-03 · s1 · 2.40.0 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.40.0 no commit) · trilha completa · 03d365a
 <!-- publicado:fim -->
 
@@ -35,7 +36,10 @@
 ## Falta
 
 🐛 bug fix
-- Nenhum conhecido.
+- Nenhum conhecido no código das skills.
+- **Tag `v2.40.0` sem Release:** 4 testes ficaram vermelhos só no CI (o do curator lia o playbook real, mudado
+  pelo lote de curadoria; 3 da F36S7 criavam nomes que o Windows não aceita). Consertados em `73ab00d`, publicados na
+  v2.40.1 com o mesmo código. A tag v2.40.0 fica no remoto, sem Release; nada foi apagado (Roberto, 2026-12-03).
 
 ✨ melhoria
 - **Casos de borda do leitor:** cada revisão completa (rodadas 7, 10 e 12) achou um formato novo que passava, todos
@@ -56,6 +60,11 @@
 
 ## Histórico de slices
 
+### Release s1 (`v2.40.1`) — 2026-12-03
+
+- A release da v2.40.0 parou nos testes do CI (Windows e o teste do curator). O Roberto escolheu consertar os testes e
+  publicar a v2.40.1 em vez de mexer na tag. O código das skills é o mesmo da v2.40.0.
+
 ### Release s1 (`v2.40.0`) — 2026-12-03
 
 - Pipeline autônomo do Define à Release. Ia sair como v2.38.0; a F38, a F40, a F36S6 e a F39 publicaram antes, e cada
@@ -66,7 +75,7 @@
 ## Prompt de retomada
 
 ```text
-F36S7 publicada na v2.40.0. Se for retomar: leia sdd/handoffs/HANDOFF_F36S7_SKILLS_ALERTAS_SNYK.md, seção Falta.
+F36S7 publicada na v2.40.1 (a tag v2.40.0 ficou sem Release). Se for retomar: leia sdd/handoffs/HANDOFF_F36S7_SKILLS_ALERTAS_SNYK.md, seção Falta.
 O próximo passo útil é conferir na página do skills.sh se o HIGH da sdd-release e da sdd-seguranca sumiu depois da
 próxima auditoria, e abrir a frente dos casos de borda do leitor quando aparecer o próximo.
 ```
