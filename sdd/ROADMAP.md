@@ -20,6 +20,12 @@ corte: v2.31.1
 - por que: aberta em 29/11; só as fases de papel correm agora, o Build espera o fim da F33
 - decisao: encerrada 2026-11-30, v2.34.0 publicada (13654df); veredito CONCERNS, A11 parcial: o contestador vai para a F37
 
+## F42 Quadro publicado sem falha silenciosa
+- features: F42_QUADRO_TOKEN_ARQUIVO
+- por que: o quadro na plataforma ficou velho por várias releases sem aviso; o token no perfil do terminal falha e passa pela IA
+- prioridade: alta
+- esforco: girafa
+
 ## F35 Smoke com Playwright
 - depois de: F33
 - features: F35_SMOKE_PLAYWRIGHT
