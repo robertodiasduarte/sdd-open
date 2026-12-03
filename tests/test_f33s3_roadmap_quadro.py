@@ -27,7 +27,8 @@ SKILLS = RAIZ / ".agents" / "skills"
 TOPO = {"formato", "comando", "fila", "corte", "proximo", "referencias_quebradas", "resumo", "frentes"}
 FILA_CHAVES = {"ref", "commit", "data", "ensaio"}
 FRENTE = {"id", "nome", "posicao", "estado", "coluna", "fase", "features", "depois_de", "espera", "branch", "onde",
-          "ultimo_movimento", "fatias", "proxima", "por_que", "decisao", "apetite", "prioridade", "esforco", "ficha"}
+          "ultimo_movimento", "fatias", "proxima", "por_que", "decisao", "apetite", "prioridade", "esforco", "ficha",
+          "cadastro", "conclusao", "investigacao"}   # F40: só acréscimo
 SECAO = re.compile(r"^(NÃO INICIADO|PRÓXIMO|EM ANDAMENTO|PUBLICADO) \((\d+)\)$")
 
 

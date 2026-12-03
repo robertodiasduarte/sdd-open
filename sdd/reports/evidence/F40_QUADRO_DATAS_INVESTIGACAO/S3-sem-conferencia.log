@@ -1,0 +1,5 @@
+sabotagem: o gravador aceita investigação vazia, grande ou com byte nulo (sdd/bin/roadmap-gravar.sh, troca de uma linha, desfeita depois)
+$ python3 -B -m unittest test_f40_quadro_datas_investigacao.AT005_VerboInvestigacao
+Ran 3 tests in 2.780s
+FAILED (failures=1)
+[exit=1] MORDEU

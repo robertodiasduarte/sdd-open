@@ -1,0 +1,12 @@
+$ test -f tests/test_f40_quadro_datas_investigacao.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P="$(bash scripts/montar-pacote.sh)" && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh "$P" && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p "test_f40_*.py" && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p "test_f38_*.py" && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p "test_f33*.py" && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p "test_*.py"   # no commit 1ee5fec
+PASS: check-versions — 26 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+Ran 22 tests in 27.835s
+OK
+Ran 20 tests in 26.009s
+OK
+Ran 117 tests in 121.951s
+OK
+Ran 3454 tests in 3399.594s
+OK (skipped=8)
+[exit=0]

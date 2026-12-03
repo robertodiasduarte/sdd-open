@@ -75,7 +75,10 @@ empty. Top level: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio
 `features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`,
 `por_que`, `decisao`, `apetite` (`horas`, `ate`), `prioridade` (`alta`, `media`, `baixa` or `null`), `esforco`
 (`formiga`, `girafa`, `elefante` or `null`) and `ficha` (`null`, or `objetivo`, `beneficios` and `funcoes`, up to 600
-characters each; the rest of the card never goes in). Keys only get added, never renamed or removed. No path, command,
+characters each; the rest of the card never goes in), `cadastro` (`AAAA-MM-DD` of the commit that put the front in
+the queue; renaming does not change it), `conclusao` (only for a closed front: the `decisao` date, or the date of the
+most recent `shipado` ledger; otherwise `null`) and `investigacao` (`{"data": "AAAA-MM-DD"}` of the commit that created
+`sdd/investigacoes/<ID>.md`, or `null`; never the path nor the content). Keys only get added, never renamed or removed. No path, command,
 machine name or person name goes in it; the queue texts do (front names, `por que`, `proxima`, the decision reason),
 so mind what you write there if the board leaves your computer.
 
@@ -91,8 +94,9 @@ forces.
 | Verb | Does |
 |---|---|
 | `criar --de <file>` | creates the queue (only when it does not exist) |
-| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>]` | adds a front (no position: at the end); with `--ficha`, the queue and `sdd/frentes/<ID>.md` in the same commit |
+| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>] [--investigacao <file>]` | adds a front (no position: at the end); with `--ficha`, the queue and `sdd/frentes/<ID>.md` in the same commit; with `--investigacao`, also `sdd/investigacoes/<ID>.md` |
 | `ficha <ID> --de <file>` | writes or replaces the front's card (one commit with only it) |
+| `investigacao <ID> --de <file>` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB) |
 | `feature <ID> <FEATURE>` | adds a feature to a front |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
 | `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <value>]` | changes a key (`""` removes it) |
@@ -130,6 +134,12 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   started). `roadmap.sh ficha <ID>` shows it, `--prompt` only the Prompt de início (`sdd-new-session` hands it over
   when opening the front), and `roadmap.sh ficha --checar <file>` checks a draft. Only Objetivo, Benefícios and
   Principais funções go into the JSON; do not write third parties' personal data in the card: it stays in git history.
+- **Initial investigation.** `sdd/investigacoes/<ID>.md`: what was researched **before** starting the front (how the
+  system works today, how many cases, what already exists). It is permanent: unlike the `sdd-investigar`
+  `INVESTIGACAO_<F>.md`, it is not retired at release. It only changes through the writer (`incluir … --investigacao`
+  or `investigacao <ID> --de`), does not count as a phase document, and the JSON carries only the date it came in;
+  `lint` warns about an investigation with no front in the queue. No third-party personal data: it stays in git
+  history. Needs package `v2.39.0` or newer.
 
 ## Publishing the board: `roadmap-publicar.sh`
 

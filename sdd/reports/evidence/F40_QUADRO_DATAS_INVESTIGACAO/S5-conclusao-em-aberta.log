@@ -1,0 +1,5 @@
+sabotagem: frente aberta ou sem começar ganha data de conclusão (sdd/bin/roadmap.sh, troca de uma linha, desfeita depois)
+$ python3 -B -m unittest test_f40_quadro_datas_investigacao.AT002_Conclusao
+Ran 5 tests in 5.044s
+FAILED (failures=1)
+[exit=1] MORDEU

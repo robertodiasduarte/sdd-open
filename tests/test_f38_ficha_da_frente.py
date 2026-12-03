@@ -312,7 +312,9 @@ class AT009_Compatibilidade(Base):
         self.assertEqual((rc_v, rc_n), (0, 0), out_v + out_n)
         for fv, fn in zip(doc_v["frentes"], doc_n["frentes"]):
             self.assertTrue(self.ANTIGAS <= set(fn), fn)
-            self.assertLessEqual(set(fn) - set(fv), {"prioridade", "esforco", "ficha"}, "só as 3 chaves novas entram")
+            # F40 acrescentou cadastro, conclusao e investigacao (o contrato é só acréscimo)
+            self.assertLessEqual(set(fn) - set(fv), {"prioridade", "esforco", "ficha", "cadastro", "conclusao",
+                                                     "investigacao"}, "só chaves novas entram")
             for k in self.ANTIGAS & set(fv):
                 self.assertEqual(fv[k], fn[k], k)
             self.assertEqual((fn.get("prioridade"), fn.get("esforco"), fn.get("ficha")), (None, None, None))

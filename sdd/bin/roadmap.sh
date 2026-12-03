@@ -21,7 +21,10 @@
 #                                         sdd/templates/FICHA_FRENTE_TEMPLATE.md); 0 válida · 2 reprovou
 #       --json (só no estado e no quadro): o stdout é só um documento JSON ("formato": 1, o mesmo nos dois, sem caminho
 #       nem comando); avisos e RESULTADO vão ao stderr; fora do exit 0, o stdout fica vazio. Da ficha, só saem
-#       objetivo, benefícios e principais funções (até 600 caracteres cada); o resto da ficha nunca sai
+#       objetivo, benefícios e principais funções (até 600 caracteres cada); o resto da ficha nunca sai.
+#       F40: cada frente traz também "cadastro" (data do commit que pôs a frente na fila), "conclusao" (só encerrada:
+#       a data da decisão, ou a do ledger shipado mais recente) e "investigacao" ({"data": …} quando existe
+#       sdd/investigacoes/<ID>.md na padrão; nunca o caminho nem o conteúdo); sem o dado, null
 #       --so-fila (só no lint): confere só o texto da fila e o corte, sem olhar o disco (o roadmap-gravar.sh valida assim)
 #       --fila <arquivo>: ensaio — lê a fila deste arquivo em vez da branch padrão (o disco continua o de verdade)
 #       A fila é sdd/ROADMAP.md lido de origin/<project.default_branch> (main sem o slot), ou da branch local de
@@ -74,6 +77,7 @@ PRIORIDADE = {"alta": "alta", "média": "media", "media": "media", "baixa": "bai
 ROTULO_PRIORIDADE = {"alta": "alta", "media": "média", "baixa": "baixa"}
 ESFORCO = {"formiga": "até 1 dia", "girafa": "2 a 5 dias", "elefante": "mais de 1 semana"}
 FICHAS = "sdd/frentes"
+INVESTIGACOES = "sdd/investigacoes"   # F40: a investigação inicial da frente, permanente (<ID>.md)
 SECOES = ("Objetivo", "Benefícios", "Principais funções", "Diagnóstico", "Decisões", "Perguntas abertas",
           "Prompt de início")
 PUBLICAS = (("Objetivo", "objetivo"), ("Benefícios", "beneficios"), ("Principais funções", "funcoes"))
@@ -857,6 +861,58 @@ def fichas_da_padrao():
 
 FICHA, FICHAS_RUINS, FICHAS_SOLTAS = fichas_da_padrao()
 
+ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def data_valida(texto):
+    """F40: 'AAAA-MM-DD' de uma data que existe, senão None (o JSON nunca leva data fora do molde)."""
+    if not texto or not ISO.match(texto):
+        return None
+    try:
+        datetime.date.fromisoformat(texto)
+    except ValueError:
+        return None
+    return texto
+
+
+def primeiro_commit(*args):
+    """F40: a data (commit date, AAAA-MM-DD) do commit mais antigo da padrão que casa com os filtros, ou None."""
+    out = git_ok("log", "--reverse", "--format=%ci", REF, *args).splitlines()   # %ci: a data no fuso do commit (o placeholder curto só existe no git 2.25)
+    return data_valida(out[0].strip()[:10]) if out else None
+
+
+def cadastro(fid):
+    """F40: o primeiro commit da padrão em que a fila ganhou o título "## <ID> " (renomear a frente não muda a data)."""
+    return primeiro_commit("-G", "^## " + fid + "( |$)", "--", FILA)
+
+
+def investigacoes_da_padrao():
+    """F40: {id: data} das investigações iniciais em <REF>:sdd/investigacoes/<ID>.md, e as soltas (para o lint).
+    Só a data sai no JSON: nunca o caminho nem o conteúdo (K2 da F33S3); o caminho é a convenção documentada."""
+    nomes = git_ok("ls-tree", "-r", "--name-only", REF, "--", INVESTIGACOES + "/").splitlines()
+    datas, soltas = {}, []
+    for nome in sorted(nomes):
+        m = re.match(r"^" + re.escape(INVESTIGACOES) + r"/([A-Za-z0-9_]+)\.md$", nome)
+        if not m or m.group(1) not in POR_ID:
+            soltas.append(nome)
+            continue
+        datas[m.group(1)] = primeiro_commit("--diff-filter=A", "--", nome)
+    return datas, soltas
+
+
+INVESTIGACAO, INVESTIGACOES_SOLTAS = investigacoes_da_padrao()
+
+
+def conclusao(f, d):
+    """F40: só na frente encerrada — a data da decisão; sem decisão, a do ledger shipado mais recente."""
+    if d["estado"] != "encerrada":
+        return None
+    dec = DECISAO.match(f.decisao) if f.decisao else None
+    if dec:
+        return data_valida(dec.group(2))
+    datas = [c["chave"][0] for c in d["ledgers"] if c.get("estado") == "shipado" and data_valida(c["chave"][0])]
+    return max(datas) if datas else None
+
 
 def descartada(f):
     return bool(f.decisao) and f.decisao.startswith("descartada")
@@ -1038,6 +1094,8 @@ def documento(cmd, p, nota):
             "decisao": {"tipo": dec.group(1), "data": dec.group(2), "motivo": dec.group(3)} if dec else None,
             "apetite": {"horas": f.apetite[0], "ate": f.apetite[1]} if f.apetite else None,
             "prioridade": f.prioridade, "esforco": f.esforco, "ficha": FICHA.get(f.id),
+            "cadastro": cadastro(f.id), "conclusao": conclusao(f, d),
+            "investigacao": {"data": INVESTIGACAO[f.id]} if INVESTIGACAO.get(f.id) else None,
         })
     conta = lambda e: sum(1 for f in FRENTES if DER[f.id]["estado"] == e)
     return {
@@ -1288,6 +1346,10 @@ for nome, erros in FICHAS_RUINS:
 for nome in FICHAS_SOLTAS:
     AVISOS.append(("ficha sem frente na fila: %s" % nome,
                    "o nome da ficha é o id de uma frente (%s/<ID>.md); inclua a frente ou apague a ficha." % FICHAS))
+for nome in INVESTIGACOES_SOLTAS:
+    AVISOS.append(("investigação sem frente na fila: %s" % nome,
+                   "o nome da investigação é o id de uma frente (%s/<ID>.md); inclua a frente ou apague o arquivo."
+                   % INVESTIGACOES))
 
 for motivo, conserto in AVISOS:
     print("⚠️  AVISO · " + motivo)

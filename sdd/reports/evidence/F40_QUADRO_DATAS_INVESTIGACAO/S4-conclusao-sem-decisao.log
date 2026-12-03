@@ -1,0 +1,5 @@
+sabotagem: a data da decisão é ignorada (sdd/bin/roadmap.sh, troca de uma linha, desfeita depois)
+$ python3 -B -m unittest test_f40_quadro_datas_investigacao.AT002_Conclusao
+Ran 5 tests in 3.991s
+FAILED (failures=2)
+[exit=1] MORDEU

@@ -1,0 +1,5 @@
+sabotagem: o JSON passa a levar o caminho da investigação (sdd/bin/roadmap.sh, troca de uma linha, desfeita depois)
+$ python3 -B -m unittest test_f40_quadro_datas_investigacao.AT003_Investigacao
+Ran 2 tests in 1.790s
+FAILED (failures=1)
+[exit=1] MORDEU

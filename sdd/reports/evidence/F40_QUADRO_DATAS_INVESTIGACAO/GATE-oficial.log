@@ -1,0 +1,13 @@
+$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_F40_QUADRO_DATAS_INVESTIGACAO.md   # no commit 020ecaf
+   │ PASS: check-versions — 26 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ Ran 22 tests in 20.009s
+   │ OK
+   │ Ran 20 tests in 16.721s
+   │ OK
+   │ Ran 117 tests in 114.340s
+   │ OK
+   │ Ran 3454 tests in 3198.163s
+   │ OK (skipped=8)
+RESULTADO: VERDE
+[exit=0]

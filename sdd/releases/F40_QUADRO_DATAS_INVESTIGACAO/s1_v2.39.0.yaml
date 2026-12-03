@@ -1,0 +1,18 @@
+feature_id: F40_QUADRO_DATAS_INVESTIGACAO
+slice_id: s1
+versao: 2.39.0
+data: 2026-12-03
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "roadmap.sh estado|quadro --json ganha 3 chaves por frente, sempre presentes (formato 1, chaves antigas iguais): cadastro (data do 1º commit que pôs a frente na fila, AAAA-MM-DD, ou null), conclusao (frente encerrada ou descartada: a data da decisão ou do ledger shipado mais recente; aberta: null) e investigacao ({\"data\": AAAA-MM-DD} da criação de sdd/investigacoes/<ID>.md, ou null; nunca o caminho nem o conteúdo); roadmap-gravar.sh incluir --investigacao <arquivo> e o verbo investigacao <ID> --de <arquivo> (texto UTF-8, não vazio, até 100 KB; conflito no remoto ⇒ 20; repetir ⇒ 10); lint avisa a investigação sem frente na fila; sdd-roadmap 1.3.0 pergunta pela investigação e avisa sobre dado pessoal; AT-001 a AT-009 com antes vermelho (AT-008, compatibilidade, verde nos dois lados); 5 sabotagens pegas; Verify Gate verde (verify-gate.sh, GATE-oficial.log) no 020ecaf: 22 testes da F40, 20 da F38, 117 da F33 e 3.454 da suíte (8 pulados)"
+descricao: "o quadro mostra quando cada frente entrou na fila e quando terminou, e se ela tem uma investigação inicial registrada (só a data); a investigação feita antes de começar ganha um lugar permanente, gravado pelo roadmap-gravar.sh"
+deploy: release automática pelo workflow release.yml (tag v2.39.0 no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261203-082721 sha256=ab96c20f4b62df3a6c5c630ab112419cf0dbfe617469161a20a54d0d2cc1d439 diversidade=vendor"
+avisos:
+  - "lint, landmines, drift, testes do diff e os smokes pulados: slots vazios (o repositório não tem sdd/config.yaml)"
+  - "numa fila adotada depois das frentes, o cadastro é a data da adoção e sai depois da conclusão (ex.: cadastro 02/12, conclusão 01/12): certo pelo contrato, mas na tela parece erro. ✨ próxima versão: cadastro = a data mais antiga entre a entrada na fila e o primeiro documento ou ledger das features da frente"
+  - "as datas saem só no JSON; o texto do estado e do quadro não mudou"
+  - "dois testes antigos ampliados para aceitar as chaves novas: tests/test_f33s3_roadmap_quadro.py (conjunto FRENTE) e tests/test_f38_ficha_da_frente.py (AT009)"
+  - "governança em contexto fresco pelo Codex CLI (a sessão não tinha subagente): REVISADO, 0 lacunas"

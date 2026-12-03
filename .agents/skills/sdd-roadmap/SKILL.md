@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.2.0"
+  version: "1.3.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,7 +14,7 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.2.0 · dez/2026`
+`sdd-roadmap v1.3.0 · dez/2026`
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -67,8 +67,9 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 Verbos do gravador: `criar --de <arquivo>` · `incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>]
 [--branch <b>] [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
-[--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>]` · `ficha <ID> --de <arquivo>`
-(grava ou troca a ficha da frente) ·
+[--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>] [--investigacao <arquivo>]` ·
+`ficha <ID> --de <arquivo>` (grava ou troca a ficha da frente) · `investigacao <ID> --de <arquivo>` (grava ou troca a
+investigação inicial) ·
 `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
 [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]` (valor `""` apaga; apetite: `20 h`,
 `até 2026-12-15` ou os dois) · `encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]`.
@@ -140,8 +141,17 @@ gravar, avise numa linha: **só Objetivo, Benefícios e Principais funções apa
 repositório. E não ponha **dado pessoal** de terceiros (nome, CPF, e-mail, telefone de cliente) na ficha: ela fica no
 histórico do git, e regravá-la não apaga o que já foi gravado.
 
-Grave num arquivo temporário e rode `incluir <ID> … [--prioridade <p>] [--esforco <e>] --ficha <arquivo>` (a fila e a
-ficha no mesmo commit, com o mesmo OK da regra de toda gravação). Frente que já existe: `ficha <ID> --de <arquivo>`
+**A investigação inicial** (`sdd/investigacoes/<ID>.md`) é o que se pesquisou **antes** de começar a frente: como o
+sistema funciona hoje, quantos casos, o que já existe. Pergunte uma vez: "Já existe uma investigação feita antes de
+começar esta frente (um documento ou notas)?" Sim ⇒ grave-a como está, em markdown; não ou **não sei** ⇒ siga sem.
+Ela é permanente (não sai na release, ao contrário do `INVESTIGACAO_<F>.md` da `sdd-investigar`), o quadro publicado
+mostra só a data em que ela entrou, e o resto fica no repositório. Avise antes de gravar: sem **dado pessoal** de
+terceiros (nome, CPF, e-mail, telefone de cliente; só contagens), porque ela fica no histórico do git; e, num
+repositório público, o texto fica visível para qualquer pessoa.
+
+Grave num arquivo temporário e rode `incluir <ID> … [--prioridade <p>] [--esforco <e>] --ficha <arquivo>
+[--investigacao <arquivo>]` (a fila, a ficha e a investigação no mesmo commit, com o mesmo OK da regra de toda
+gravação). Investigação de uma frente que já existe: `investigacao <ID> --de <arquivo>`. Frente que já existe: `ficha <ID> --de <arquivo>`
 para criar ou trocar a ficha, `editar <ID> --prioridade <p> --esforco <e>` para as etiquetas. O `lint` avisa quando uma
 frente de prioridade alta está abaixo de uma baixa: a saída é `mover` ou mudar a etiqueta, nunca reordenar sozinho.
 

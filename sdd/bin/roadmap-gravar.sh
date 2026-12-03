@@ -12,9 +12,13 @@
 #   roadmap-gravar.sh incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>] [--branch <b>]
 #                     [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
 #                     [--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>]
+#                     [--investigacao <arquivo>]
 #                                                                       frente nova (sem posição: no fim); com --ficha,
-#                                                                       a fila e sdd/frentes/<ID>.md no mesmo commit
+#                                                                       a fila e sdd/frentes/<ID>.md no mesmo commit;
+#                                                                       com --investigacao, sdd/investigacoes/<ID>.md junto
 #   roadmap-gravar.sh ficha <ID> --de <arquivo>                         grava ou troca a ficha da frente (só ela)
+#   roadmap-gravar.sh investigacao <ID> --de <arquivo>                  grava ou troca a investigação inicial (só ela):
+#                                                                       texto em UTF-8, não vazio, até 100 KB
 #   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
 #   roadmap-gravar.sh mover <ID> (--antes-de <ID> | --topo | --fim)     muda a posição
 #   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]
@@ -27,7 +31,7 @@
 #       --raiz <pasta>: o projeto (padrão: a pasta atual).
 #       Busca origin/<project.default_branch> (main sem o slot); push recusado ⇒ busca e refaz uma vez; nunca força.
 #       0 OK (enviado, ou mostrado sem --push) · 2 REPROVOU (a fila ou a ficha ficaria inválida, frente que não
-#       existe, id repetido, decisão dupla, ficha que já existe no incluir) · 10 NADA A FAZER (nada muda) · 11 PULADO (sem sdd/ROADMAP.md na padrão; use criar)
+#       existe, id repetido, decisão dupla, ficha ou investigação que já existe no incluir, investigação vazia, grande ou fora de UTF-8) · 10 NADA A FAZER (nada muda) · 11 PULADO (sem sdd/ROADMAP.md na padrão; use criar)
 #       20 BLOQUEADO (busca falhou, ou push recusado duas vezes) · 64 ERRO DE USO (verbo, opção, sem origin, sem
 #       identidade do git, criar com a fila já existente)
 # USO-FIM
@@ -74,6 +78,8 @@ CABECALHO = re.compile(r"^##\s+(\S+)")
 ORDEM = ("features", "depois de", "branch", "proxima", "por que", "apetite", "prioridade", "esforco", "decisao")
 SINONIMO = {"esforço": "esforco"}
 FICHAS = "sdd/frentes"
+INVESTIGACOES = "sdd/investigacoes"   # F40: a investigação inicial, permanente
+TETO_INVESTIGACAO = 100 * 1024     # bytes: texto de pesquisa, não anexo
 PALAVRA = {0: "OK", 2: "REPROVOU", 10: "NADA A FAZER", 11: "PULADO", 20: "BLOQUEADO", 64: "ERRO DE USO"}
 
 
@@ -132,13 +138,13 @@ def git_bytes(*args, entrada=None, env=None):
 
 
 # --- argumentos ---------------------------------------------------------------------------------------------------
-VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha")
+VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao")
 COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
-             "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha")
+             "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha", "--investigacao")
 args = sys.argv[1:]
 if not args or args[0] not in VERBOS:
     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use criar, incluir, feature, mover, editar, encerrar, descartar ou ficha (-h mostra o uso).")
+        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha ou investigacao (-h mostra o uso).")
 VERBO = args[0]
 POS, OPC, PUSH = [], {}, False
 resto = args[1:]
@@ -205,10 +211,11 @@ def exige(n, como):
 
 PERMITIDAS = {
     "criar": ("--de",), "incluir": ("--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que",
-                                    "--apetite", "--antes-de", "--prioridade", "--esforco", "--ficha"),
+                                    "--apetite", "--antes-de", "--prioridade", "--esforco", "--ficha",
+                                    "--investigacao"),
     "feature": (), "mover": ("--antes-de", "--topo", "--fim"),
     "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite", "--prioridade", "--esforco"),
-    "ficha": ("--de",),
+    "ficha": ("--de",), "investigacao": ("--de",),
     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
 }
 for k in OPC:
@@ -226,6 +233,10 @@ elif VERBO == "ficha":
     exige(1, "o <ID> da frente e --de <arquivo>")
     if "--de" not in OPC:
         uso("ficha pede --de <arquivo>", "escreva a ficha num arquivo (molde sdd/templates/FICHA_FRENTE_TEMPLATE.md).")
+elif VERBO == "investigacao":
+    exige(1, "o <ID> da frente e --de <arquivo>")
+    if "--de" not in OPC:
+        uso("investigacao pede --de <arquivo>", "escreva a investigação inicial num arquivo de texto (markdown).")
 elif VERBO == "feature":
     exige(2, "<ID> <FEATURE>")
     POS[1] = POS[1].strip()
@@ -254,16 +265,21 @@ if VERBO in ("encerrar", "descartar"):
 
 
 
-def ler_ficha_arquivo(caminho):
+def ler_ficha_arquivo(caminho, o_que="a ficha"):
     try:
         with open(caminho, "rb") as h:
             dados = h.read()
     except OSError:
-        uso("não consegui ler %s" % caminho, "confira o caminho da ficha.")
+        uso("não consegui ler %s (%s)" % (caminho, o_que), "confira o caminho do arquivo.")
     try:
         return dados.decode("utf-8")
     except UnicodeDecodeError:
-        uso("a ficha %s não está em UTF-8" % caminho, "salve a ficha em UTF-8 e rode de novo.")
+        uso("%s %s não está em UTF-8" % (o_que, caminho), "salve o arquivo em UTF-8 e rode de novo.")
+
+
+def normalizar(texto):
+    texto = texto.replace("\r\n", "\n")
+    return texto if texto.endswith("\n") else texto + "\n"
 
 
 # F38: a ficha da frente (sdd/frentes/<ID>.md) vai no mesmo commit da linha da fila
@@ -273,9 +289,16 @@ if VERBO == "ficha":
 elif VERBO == "incluir" and "--ficha" in OPC:
     FICHA_NOVA = ler_ficha_arquivo(OPC["--ficha"])
 if FICHA_NOVA is not None:
-    FICHA_NOVA = FICHA_NOVA.replace("\r\n", "\n")
-    if not FICHA_NOVA.endswith("\n"):
-        FICHA_NOVA += "\n"
+    FICHA_NOVA = normalizar(FICHA_NOVA)
+
+# F40: a investigação inicial (sdd/investigacoes/<ID>.md) vai no mesmo commit, como a ficha
+INVEST_NOVA = None
+if VERBO == "investigacao":
+    INVEST_NOVA = ler_ficha_arquivo(OPC["--de"], "a investigação")
+elif VERBO == "incluir" and "--investigacao" in OPC:
+    INVEST_NOVA = ler_ficha_arquivo(OPC["--investigacao"], "a investigação")
+if INVEST_NOVA is not None:
+    INVEST_NOVA = normalizar(INVEST_NOVA)
 if "--prioridade" in OPC and OPC["--prioridade"].strip().lower() == "media":
     OPC["--prioridade"] = "média"   # a fila guarda com acento; o leitor aceita os dois
 
@@ -388,8 +411,8 @@ def aplicar(texto):
         f.blocos.insert(pos, [fid, ls])
         return f.texto()
     f.bloco(fid)
-    if VERBO == "ficha":
-        return texto   # a fila não muda; a ficha vai no commit (FICHA_NOVA)
+    if VERBO in ("ficha", "investigacao"):
+        return texto   # a fila não muda; o documento vai no commit (FICHA_NOVA ou INVEST_NOVA)
     if VERBO == "feature":
         atual = [x.strip() for x in (f.ler(fid, "features") or "").split(",") if x.strip()]
         if POS[1] in atual:
@@ -556,14 +579,32 @@ def buscar():
 
 MSG = "roadmap: criar a fila" if VERBO == "criar" else "roadmap: %s %s" % (VERBO, POS[0])
 CAMINHO_FICHA = "%s/%s.md" % (FICHAS, POS[0]) if POS else None
+CAMINHO_INVEST = "%s/%s.md" % (INVESTIGACOES, POS[0]) if POS else None
+
+
+def doc_em(base, caminho):
+    """O texto do documento da frente em <base>, ou None."""
+    if not caminho:
+        return None
+    rc, dados, _ = git_bytes("show", base + ":" + caminho)
+    return dados.decode("utf-8", errors="replace") if rc == 0 else None
 
 
 def ficha_em(base):
-    """O texto da ficha da frente em <base>, ou None."""
-    if not CAMINHO_FICHA:
-        return None
-    rc, dados, _ = git_bytes("show", base + ":" + CAMINHO_FICHA)
-    return dados.decode("utf-8", errors="replace") if rc == 0 else None
+    return doc_em(base, CAMINHO_FICHA)
+
+
+def validar_investigacao(texto):
+    """F40: conferência mínima — texto, não vazio, até TETO_INVESTIGACAO bytes (o conteúdo nunca sai no quadro)."""
+    if not texto.strip():
+        recusa("a investigação está vazia; nada foi enviado", "escreva a investigação inicial e rode de novo.")
+    if "\x00" in texto:
+        recusa("a investigação não é texto (tem byte nulo); nada foi enviado",
+               "grave a investigação como texto (markdown); anexo binário não entra.")
+    tam = len(texto.encode("utf-8"))
+    if tam > TETO_INVESTIGACAO:
+        recusa("a investigação tem %d bytes, acima do teto de %d; nada foi enviado" % (tam, TETO_INVESTIGACAO),
+               "resuma a investigação (o detalhe bruto fica fora do repositório) e rode de novo.")
 
 
 def bloco_de(texto, fid):
@@ -579,11 +620,15 @@ def bloco_de(texto, fid):
 primeiro = None   # (texto, novo) da 1ª tentativa
 if FICHA_NOVA is not None:
     validar_ficha(FICHA_NOVA)
+if INVEST_NOVA is not None:
+    validar_investigacao(INVEST_NOVA)
 for tentativa in (1, 2):
     base, texto = buscar()
     ficha_atual = ficha_em(base) if FICHA_NOVA is not None else None
+    invest_atual = doc_em(base, CAMINHO_INVEST) if INVEST_NOVA is not None else None
     if primeiro is not None:
-        if texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_NOVA):
+        if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_NOVA)
+                and (INVEST_NOVA is None or invest_atual == INVEST_NOVA)):
             # o 1º push entrou e só a resposta se perdeu (revisão D2, item 4b)
             print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
             fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
@@ -597,6 +642,8 @@ for tentativa in (1, 2):
             mudou = [POS[0]]
         if FICHA_NOVA is not None and ficha_atual != primeiro[2]:
             mudou = [POS[0]]   # F38: outra sessão gravou a ficha desta frente; regravar apagaria a dela
+        if INVEST_NOVA is not None and invest_atual != primeiro[3]:
+            mudou = [POS[0]]   # F40: idem para a investigação inicial
         if mudou:
             # outra sessão mexeu na mesma frente: reaplicar apagaria a mudança dela sem avisar (revisão D2, item 4a)
             print("🛑 roadmap-gravar: a frente %s mudou na origin/%s enquanto esta gravação era enviada; nada foi enviado."
@@ -604,7 +651,7 @@ for tentativa in (1, 2):
             fim(20, "rode bash sdd/bin/roadmap.sh estado, veja a fila nova e peça a mudança de novo se ela ainda vale.")
     novo = aplicar(texto)
     if primeiro is None:
-        primeiro = (texto, novo, ficha_atual)
+        primeiro = (texto, novo, ficha_atual, invest_atual)
     validar(novo)
     arquivos = {FILA: novo}
     if FICHA_NOVA is not None:
@@ -615,8 +662,16 @@ for tentativa in (1, 2):
             print("a ficha de %s já está assim na origin/%s." % (POS[0], PADRAO))
             fim(10)
         arquivos[CAMINHO_FICHA] = FICHA_NOVA
-    if VERBO == "ficha":
-        del arquivos[FILA]   # a fila não muda: o commit leva só a ficha
+    if INVEST_NOVA is not None:
+        if VERBO == "incluir" and invest_atual is not None:
+            recusa("já existe a investigação %s na origin/%s" % (CAMINHO_INVEST, PADRAO),
+                   "inclua sem --investigacao e troque com: roadmap-gravar.sh investigacao %s --de <arquivo>." % POS[0])
+        if VERBO == "investigacao" and invest_atual == INVEST_NOVA:
+            print("a investigação de %s já está assim na origin/%s." % (POS[0], PADRAO))
+            fim(10)
+        arquivos[CAMINHO_INVEST] = INVEST_NOVA
+    if VERBO in ("ficha", "investigacao"):
+        del arquivos[FILA]   # a fila não muda: o commit leva só o documento
     commit = montar_commit(base, arquivos, MSG)
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
@@ -625,6 +680,10 @@ for tentativa in (1, 2):
         if FICHA_NOVA is not None:
             for l in difflib.unified_diff((ficha_atual or "").splitlines(), FICHA_NOVA.splitlines(),
                                           "a/" + CAMINHO_FICHA, "b/" + CAMINHO_FICHA, lineterm=""):
+                print(l)
+        if INVEST_NOVA is not None:
+            for l in difflib.unified_diff((invest_atual or "").splitlines(), INVEST_NOVA.splitlines(),
+                                          "a/" + CAMINHO_INVEST, "b/" + CAMINHO_INVEST, lineterm=""):
                 print(l)
         print("")
         print("não enviado: a fila nova está pronta sobre a origin/%s (%s)." % (PADRAO, base[:7]))

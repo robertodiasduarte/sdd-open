@@ -76,7 +76,10 @@ vazio. No topo: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio`)
 `features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`,
 `por_que`, `decisao`, `apetite` (`horas`, `ate`), `prioridade` (`alta`, `media`, `baixa` ou `null`), `esforco`
 (`formiga`, `girafa`, `elefante` ou `null`) e `ficha` (`null`, ou `objetivo`, `beneficios` e `funcoes`, até 600
-caracteres cada; o resto da ficha nunca entra). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando,
+caracteres cada; o resto da ficha nunca entra), `cadastro` (`AAAA-MM-DD` do commit que pôs a frente na fila; renomear
+não muda), `conclusao` (só na frente encerrada: a data da `decisao`, ou a do ledger `shipado` mais recente; senão
+`null`) e `investigacao` (`{"data": "AAAA-MM-DD"}` do commit que criou `sdd/investigacoes/<ID>.md`, ou `null`; nunca o
+caminho nem o conteúdo). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando,
 nome de máquina ou de pessoa entra nele; os textos da fila entram (nome da frente, `por que`, `proxima`, o motivo da
 decisão): cuidado com o que escreve neles se o quadro sair do computador.
 
@@ -91,8 +94,9 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | Verbo | Faz |
 |---|---|
 | `criar --de <arquivo>` | cria a fila (só quando ela não existe) |
-| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>]` | frente nova (sem posição: no fim); com `--ficha`, a fila e `sdd/frentes/<ID>.md` no mesmo commit |
+| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim); com `--ficha`, a fila e `sdd/frentes/<ID>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/<ID>.md` |
 | `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |
+| `investigacao <ID> --de <arquivo>` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB) |
 | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
 | `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <valor>]` | muda uma chave (`""` apaga) |
@@ -123,6 +127,11 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   mostra a ficha, `--prompt` só o Prompt de início (a `sdd-new-session` o entrega ao abrir a frente), e
   `roadmap.sh ficha --checar <arquivo>` confere um rascunho. Só Objetivo, Benefícios e Principais funções saem no
   JSON; não escreva dado pessoal de terceiros na ficha: ela fica no histórico do git.
+- **Investigação inicial.** `sdd/investigacoes/<ID>.md`: o que se pesquisou **antes** de começar a frente (como o
+  sistema funciona hoje, quantos casos, o que já existe). É permanente: ao contrário do `INVESTIGACAO_<F>.md` da
+  `sdd-investigar`, não sai na release. Só muda pelo gravador (`incluir … --investigacao` ou `investigacao <ID> --de`),
+  não conta como documento de fase, e o JSON leva só a data em que ela entrou; o `lint` avisa a investigação sem
+  frente na fila. Sem dado pessoal de terceiros: ela fica no histórico do git. Pede o pacote `v2.39.0` ou mais novo.
 - **Revisão semanal.** `lint` → `estado` → reordenar → `proximo`, uma decisão por vez.
 - **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`.
 - **A worktree isola arquivos, não o banco nem os serviços externos:** duas frentes abertas no mesmo banco ainda podem

@@ -1,0 +1,5 @@
+sabotagem: o título de F30 conta como cadastro de F3 (sdd/bin/roadmap.sh, troca de uma linha, desfeita depois)
+$ python3 -B -m unittest test_f40_quadro_datas_investigacao.AT001_Cadastro
+Ran 4 tests in 4.117s
+FAILED (failures=1)
+[exit=1] MORDEU

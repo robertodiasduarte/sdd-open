@@ -1,0 +1,5 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f40_quadro_datas_investigacao.AT008_Compatibilidade
+# código de origin/main (78de241), mesmo teste
+Ran 1 test in 1.193s
+OK
+[exit=0]
