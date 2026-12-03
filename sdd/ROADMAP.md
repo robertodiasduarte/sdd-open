@@ -32,7 +32,7 @@ corte: v2.31.1
 
 ## F36 Conferência automática do app publicado
 - features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO, F36S6_SEGURANCA_APP_CONTINUO, F36S7_SKILLS_ALERTAS_SNYK
-- proxima: S6 (contínuo: rodada periódica do site, S07 ativo opcional, consultas a terceiros opcionais); S3 saiu na v2.36.2 (02/12), S4 (auditor de skills de terceiros) na v2.37.2 (02/12) e S5 (relatório didático: achado em 4 linhas, verde enganoso, nota A a F, comparação com a rodada anterior) na v2.37.3 (02/12); depois S7 (alertas Snyk das skills)
+- proxima: S7 (alertas Snyk das skills); S3 saiu na v2.36.2 (02/12), S4 (auditor de skills de terceiros) na v2.37.2 (02/12), S5 (relatório didático) na v2.37.3 (02/12) e S6 (conferência semanal numa Action, aviso por issue só quando piora) na v2.39.1 (03/12); S07 ativo e consultas a terceiros ficaram fora da S6
 - por que: escopo de 30/11: modo app publicado todo à mão e linha fixa como bug; a S1 independe da F35
 
 ## F37 Contestador da investigação
