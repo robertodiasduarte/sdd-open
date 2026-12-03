@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk.Revisao12)   # com o segredos.py e o redigir de bf50726 (antes da rodada 12); o teste do nome fora do UTF-8 é pulado no macOS (APFS recusa o nome)
+ERROR: test_r3_claude_redigir_com_aspas_simples (test_f36s7_skills_alertas_snyk.Revisao12)
+FAIL: test_r1_dispensa_no_commit_novo_nao_esconde_o_antigo (test_f36s7_skills_alertas_snyk.Revisao12)
+FAIL: test_r2_aspa_escapada_dentro_do_valor (test_f36s7_skills_alertas_snyk.Revisao12) (caso='dupla')
+FAIL: test_r2_aspa_escapada_dentro_do_valor (test_f36s7_skills_alertas_snyk.Revisao12) (caso='simples')
+Ran 4 tests in 0.811s
+FAILED (failures=3, errors=1, skipped=1)
+[exit=1]

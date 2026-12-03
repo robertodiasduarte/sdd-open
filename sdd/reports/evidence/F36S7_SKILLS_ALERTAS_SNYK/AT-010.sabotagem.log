@@ -1,0 +1,20 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk
+# sabotagem: sdd/bin/seguranca-varredura.sh: «"--catalogo", os.path.abspath(CATALOGO),» → «» (cópia de HEAD 18a6492)
+# sem a sabotagem: exit 0
+.......................................F...............s...................
+======================================================================
+FAIL: test_at010_o_catalogo_manda_quando_passado (test_f36s7_skills_alertas_snyk.AT010FonteUnica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.lDT0AJ/copia/tests/test_f36s7_skills_alertas_snyk.py", line 992, in test_at010_o_catalogo_manda_quando_passado
+    self.assertEqual(rc, 2, out)            # só a expressão do catálogo acha a marca
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (f763c29) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+----------------------------------------------------------------------
+Ran 75 tests in 21.584s
+
+FAILED (failures=1, skipped=1)
+[exit=1]

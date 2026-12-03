@@ -394,7 +394,7 @@ class Textos(Base):
                   "rodada anterior", "sem comparação", "O que sobra à mão"):
             self.assertIn(t, modo, t)
         self.assertNotIn("o risco neste app, como consertar, como provar", modo)
-        self.assertIn('version: "1.5.1"', skill)
+        self.assertIn('version: "1.6.0"', skill)   # F36S6, F36S7
         falar = " ".join((RAIZ / ".agents/skills/sdd-seguranca/references/como-falar.md").read_text(encoding="utf-8").split())
         for t in ("verde enganoso", "rodada anterior", "sem comparação"):
             self.assertIn(t, falar)
@@ -402,7 +402,7 @@ class Textos(Base):
         for t in ("por que esta nota", "rodada anterior", "APP_PUBLICADO.anterior.md"):
             self.assertIn(t, ref)
         release = (RAIZ / ".agents/skills/sdd-release/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "2.24.3"', release)
+        self.assertIn('version: "2.25.0"', release)   # F36S7
         self.assertIn('VERSAO = "1.4.1"', SCRIPT.read_text(encoding="utf-8"))
         manifesto = (RAIZ / "MANIFEST.txt").read_text(encoding="utf-8").splitlines()
         for arq in ("tests/test_f36s5_didatico.py", "sdd/bin/seguranca-app.sh",

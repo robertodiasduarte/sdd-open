@@ -1,0 +1,49 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk
+# sabotagem: .agents/skills/sdd-release/scripts/segredos.py: «        texto = self.rx.sub(» → «        return texto; texto = self.rx.sub(» (cópia de HEAD 18a6492)
+# sem a sabotagem: exit 0
+..........F..............................FFF...........s...................
+======================================================================
+FAIL: test_at004_chave_no_nome_do_arquivo (test_f36s7_skills_alertas_snyk.AT004Mascara)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.en7Gqc/copia/tests/test_f36s7_skills_alertas_snyk.py", line 657, in test_at004_chave_no_nome_do_arquivo
+    self.sem_vazar(out, "Z9y8X7w6V5" * 3)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.en7Gqc/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: '<segredo de teste>V5<segredo de teste>V5<segredo de teste>V5' unexpectedly found in '▶ segredos — base: origin/main (387aecd) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 segredo-<segredo de teste>.txt:1 · chave de acesso da AWS · AKIA…3456 · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r1_token_no_nome_seguido_de_reticencia_sai_mascarado (test_f36s7_skills_alertas_snyk.Revisao1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.en7Gqc/copia/tests/test_f36s7_skills_alertas_snyk.py", line 204, in test_r1_token_no_nome_seguido_de_reticencia_sai_mascarado
+    self.sem_vazar(out, token)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.en7Gqc/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'A1b2<segredo de teste>b2<segredo de teste>b2C<segredo de teste>' unexpectedly found in '▶ segredos — base: origin/main (1fe0d4d) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 <segredo de teste>….txt:1 · chave sk- (OpenAI e parecidas) · sk-proj-…c3D4 · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r2_erro_do_saida_sai_mascarado (test_f36s7_skills_alertas_snyk.Revisao1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.en7Gqc/copia/tests/test_f36s7_skills_alertas_snyk.py", line 214, in test_r2_erro_do_saida_sai_mascarado
+    self.sem_vazar(out, token)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.en7Gqc/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'A1b2<segredo de teste>b2<segredo de teste>b2C<segredo de teste>' unexpectedly found in "▶ segredos — base: origin/main (545bc43) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 a.txt:1 · token do GitHub · ghp_…5xyz · arquivo novo\n⚠️ não deu para gravar --saida /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-5xitu2ge/<segredo de teste> ([Errno 21] Is a directory: '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-5xitu2ge/<segredo de teste>')\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n"
+
+======================================================================
+FAIL: test_r3_motivo_longo_cortado_depois_da_mascara (test_f36s7_skills_alertas_snyk.Revisao1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.en7Gqc/copia/tests/test_f36s7_skills_alertas_snyk.py", line 224, in test_r3_motivo_longo_cortado_depois_da_mascara
+    self.sem_vazar(out, token)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.en7Gqc/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'A1b2<segredo de teste>b2<segredo de teste>b2C<segredo de teste>' unexpectedly found in '▶ segredos — base: origin/main (545bc43) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n✔ aceito S11 t.py:1 — xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx <segredo de teste>\n✔ aceito S11 t.py:2 — xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx <segredo de teste>\nRESULTADO: NADA ACHADO\n→ siga; nenhum valor de chave foi impresso.\n'
+
+----------------------------------------------------------------------
+Ran 75 tests in 21.619s
+
+FAILED (failures=4, skipped=1)
+[exit=1]

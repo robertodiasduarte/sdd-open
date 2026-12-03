@@ -1,0 +1,10 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk.Revisao7)   # com o segredos.py de a42dba0 (antes da revisão final)
+FAIL: test_r1_cabecalho_pem_acrescentado_sobre_corpo_que_ja_estava (test_f36s7_skills_alertas_snyk.Revisao7) (onde='diff')
+FAIL: test_r1_cabecalho_pem_acrescentado_sobre_corpo_que_ja_estava (test_f36s7_skills_alertas_snyk.Revisao7) (onde='commit')
+FAIL: test_r2_atribuicao_solta_com_referencia_e_literal_conta (test_f36s7_skills_alertas_snyk.Revisao7)
+FAIL: test_r2_claude_chamada_de_funcao_nao_e_segredo (test_f36s7_skills_alertas_snyk.Revisao7)
+FAIL: test_r3_utf16_com_bom_e_sem_nulo_no_comeco (test_f36s7_skills_alertas_snyk.Revisao7) (cod='utf-16-le')
+FAIL: test_r3_utf16_com_bom_e_sem_nulo_no_comeco (test_f36s7_skills_alertas_snyk.Revisao7) (cod='utf-16-be')
+Ran 5 tests in 2.269s
+FAILED (failures=6)
+[exit=1]

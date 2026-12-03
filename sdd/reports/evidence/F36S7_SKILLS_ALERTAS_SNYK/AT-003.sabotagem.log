@@ -1,0 +1,75 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk
+# sabotagem: .agents/skills/sdd-release/scripts/segredos.py: «faixa = ["%s..HEAD" % base] if base else ["HEAD"]» → «faixa = ["HEAD..HEAD"]» (cópia de HEAD 18a6492)
+# sem a sabotagem: exit 0
+..................................................F.s..................
+======================================================================
+FAIL: test_at003_chave_que_entrou_e_saiu_num_commit_da_frente (test_f36s7_skills_alertas_snyk.AT003Historico) (entrada='leitor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BU23eE/copia/tests/test_f36s7_skills_alertas_snyk.py", line 607, in test_at003_chave_que_entrou_e_saiu_num_commit_da_frente
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (5510563) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+======================================================================
+FAIL: test_at003_chave_que_entrou_e_saiu_num_commit_da_frente (test_f36s7_skills_alertas_snyk.AT003Historico) (entrada='varredura')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BU23eE/copia/tests/test_f36s7_skills_alertas_snyk.py", line 607, in test_at003_chave_que_entrou_e_saiu_num_commit_da_frente
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (8b1f93f) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+======================================================================
+FAIL: test_r2_textconv_nao_esconde_a_chave (test_f36s7_skills_alertas_snyk.Revisao10) (onde='commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BU23eE/copia/tests/test_f36s7_skills_alertas_snyk.py", line 497, in test_r2_textconv_nao_esconde_a_chave
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (c190fd9) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+======================================================================
+FAIL: test_r1_binario_com_and_no_nome (test_f36s7_skills_alertas_snyk.Revisao11) (caso='commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BU23eE/copia/tests/test_f36s7_skills_alertas_snyk.py", line 542, in test_r1_binario_com_and_no_nome
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (2321c6b) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+======================================================================
+FAIL: test_r1_dispensa_no_commit_novo_nao_esconde_o_antigo (test_f36s7_skills_alertas_snyk.Revisao12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BU23eE/copia/tests/test_f36s7_skills_alertas_snyk.py", line 560, in test_r1_dispensa_no_commit_novo_nao_esconde_o_antigo
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (45217b6) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+======================================================================
+FAIL: test_r1_cabecalho_pem_acrescentado_sobre_corpo_que_ja_estava (test_f36s7_skills_alertas_snyk.Revisao7) (onde='commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BU23eE/copia/tests/test_f36s7_skills_alertas_snyk.py", line 418, in test_r1_cabecalho_pem_acrescentado_sobre_corpo_que_ja_estava
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (4a56c3e) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+----------------------------------------------------------------------
+Ran 75 tests in 21.441s
+
+FAILED (failures=6, skipped=1)
+[exit=1]

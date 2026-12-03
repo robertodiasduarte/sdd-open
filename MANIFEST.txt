@@ -170,7 +170,9 @@
 .agents/skills/sdd-release/references/raio-de-impacto.md
 .agents/skills/sdd-release/references/seguranca.md
 .agents/skills/sdd-release/scripts/deploy-espera-testes.py
+.agents/skills/sdd-release/scripts/pr-comentarios.py
 .agents/skills/sdd-release/scripts/push-de-papel.py
+.agents/skills/sdd-release/scripts/segredos.py
 .agents/skills/sdd-roadmap/SKILL.md
 .agents/skills/sdd-roadmap/references/como-falar.md
 .agents/skills/sdd-seguranca/SKILL.md
@@ -789,6 +791,7 @@ tests/test_f36s3_consertos.py
 tests/test_f36s4_auditar_skills.py
 tests/test_f36s5_didatico.py
 tests/test_f36s6_continuo.py
+tests/test_f36s7_skills_alertas_snyk.py
 tests/test_f38_ficha_da_frente.py
 tests/test_f39_consertos.py
 tests/test_f40_quadro_datas_investigacao.py

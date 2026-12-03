@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk.Revisao5)   # com o segredos.py de 63badd9 (antes da rodada 5)
+FAIL: test_r1_corpo_e_rodape_acrescentados_com_o_cabecalho_fora_do_diff (test_f36s7_skills_alertas_snyk.Revisao5)
+FAIL: test_r2_referencias_concatenadas_nao_bloqueiam (test_f36s7_skills_alertas_snyk.Revisao5)
+Ran 2 tests in 0.369s
+FAILED (failures=2)
+[exit=1]

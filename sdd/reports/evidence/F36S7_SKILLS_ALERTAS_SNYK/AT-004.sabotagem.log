@@ -1,0 +1,204 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk
+# sabotagem: .agents/skills/sdd-release/scripts/segredos.py: «return prefixo + "…" + (resto[-4:] if len(resto) >= FIM4 else "")» → «return valor» (cópia de HEAD 18a6492)
+# sem a sabotagem: exit 0
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 483, in test_r1_token_no_nome_da_variavel_nao_vaza
+    self.sem_vazar(out, corpo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'Ab1Cd2Ef3Gh4Ij5Kl6Mn7Op8Qr9St0Uv1Wx2Yz34' unexpectedly found in '▶ segredos — base: origin/main (85eb92e) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 a.txt:1 · token do GitHub · <segredo de teste> · arquivo novo\n🛑 S11 a.txt:1 · atribuição de segredo (Gh4Ij5Kl6Mn7Op8Qr9St0Uv1Wx2Yz34_PASSWORD) · Gh4Ij5Kl6Mn7Op8Qr9St0Uv1Wx2Yz34_PASSWORD=<segredo de teste> · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r2_textconv_nao_esconde_a_chave (test_f36s7_skills_alertas_snyk.Revisao10) (onde='diff')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 499, in test_r2_textconv_nao_esconde_a_chave
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'a1B2c3<segredo de teste><segredo de teste><segredo de teste><segredo de teste>D4' unexpectedly found in '▶ segredos — base: origin/main (ac36a08) · olhei: 1 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.txt:2 · chave sk- (OpenAI e parecidas) · <segredo de teste> · no diff\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r2_textconv_nao_esconde_a_chave (test_f36s7_skills_alertas_snyk.Revisao10) (onde='commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 499, in test_r2_textconv_nao_esconde_a_chave
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'a1B2c3<segredo de teste><segredo de teste><segredo de teste><segredo de teste>D4' unexpectedly found in '▶ segredos — base: origin/main (ac36a08) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 2 commit(s) da frente\n🛑 S11 c.txt:2 · chave sk- (OpenAI e parecidas) · <segredo de teste> · no commit 97e566d\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r3_aspa_do_outro_tipo_dentro_do_valor (test_f36s7_skills_alertas_snyk.Revisao10) (caso='simples dentro de dupla')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 511, in test_r3_aspa_do_outro_tipo_dentro_do_valor
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: "abc'def12345" unexpectedly found in "▶ segredos — base: origin/main (2a3e895) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.txt:1 · atribuição de segredo (PASSWORD) · PASSWORD=<segredo de teste>'def12345 · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n"
+
+======================================================================
+FAIL: test_r3_aspa_do_outro_tipo_dentro_do_valor (test_f36s7_skills_alertas_snyk.Revisao10) (caso='dupla dentro de simples')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 511, in test_r3_aspa_do_outro_tipo_dentro_do_valor
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'abc"def12345' unexpectedly found in '▶ segredos — base: origin/main (2a3e895) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.txt:1 · atribuição de segredo (PASSWORD) · PASSWORD=<segredo de teste>"def12345 · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r4_utf16_rastreado_com_tab_no_nome (test_f36s7_skills_alertas_snyk.Revisao10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 522, in test_r4_utf16_rastreado_com_tab_no_nome
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'a1B2c3<segredo de teste><segredo de teste><segredo de teste><segredo de teste>D4' unexpectedly found in '▶ segredos — base: origin/main (889af73) · olhei: 1 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 co\tnf.txt:1 · chave sk- (OpenAI e parecidas) · <segredo de teste> · no diff\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r1_binario_com_and_no_nome (test_f36s7_skills_alertas_snyk.Revisao11) (caso='rastreado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 544, in test_r1_binario_com_and_no_nome
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'a1B2c3<segredo de teste><segredo de teste><segredo de teste><segredo de teste>D4' unexpectedly found in '▶ segredos — base: origin/main (6d360e9) · olhei: 1 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 notas and chaves.txt:1 · chave sk- (OpenAI e parecidas) · <segredo de teste> · no diff\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r1_binario_com_and_no_nome (test_f36s7_skills_alertas_snyk.Revisao11) (caso='commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 544, in test_r1_binario_com_and_no_nome
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'a1B2c3<segredo de teste><segredo de teste><segredo de teste><segredo de teste>D4' unexpectedly found in '▶ segredos — base: origin/main (b3c6bee) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 2 commit(s) da frente\n🛑 S11 notas and chaves.txt:1 · chave sk- (OpenAI e parecidas) · <segredo de teste> · no commit d38687c\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r1_binario_com_and_no_nome (test_f36s7_skills_alertas_snyk.Revisao11) (caso='com aspas')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 544, in test_r1_binario_com_and_no_nome
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'a1B2c3<segredo de teste><segredo de teste><segredo de teste><segredo de teste>D4' unexpectedly found in '▶ segredos — base: origin/main (600ac9d) · olhei: 1 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 notas and\tchaves.txt:1 · chave sk- (OpenAI e parecidas) · <segredo de teste> · no diff\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r1_dispensa_no_commit_novo_nao_esconde_o_antigo (test_f36s7_skills_alertas_snyk.Revisao12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 562, in test_r1_dispensa_no_commit_novo_nao_esconde_o_antigo
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'a1B2c3<segredo de teste><segredo de teste><segredo de teste><segredo de teste>D4' unexpectedly found in '▶ segredos — base: origin/main (019a662) · olhei: 0 arquivo(s) no diff, 0 arquivo(s) novo(s), 3 commit(s) da frente\n🛑 S11 c.txt:1 · chave sk- (OpenAI e parecidas) · <segredo de teste> · no commit 11e0c2b\n✔ aceito S11 c.txt:1 — fixture de teste\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r2_aspa_escapada_dentro_do_valor (test_f36s7_skills_alertas_snyk.Revisao12) (caso='dupla')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 574, in test_r2_aspa_escapada_dentro_do_valor
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'def12345' unexpectedly found in '▶ segredos — base: origin/main (019a662) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.txt:1 · atribuição de segredo (PASSWORD) · PASSWORD=<segredo de teste>"def12345 · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r2_aspa_escapada_dentro_do_valor (test_f36s7_skills_alertas_snyk.Revisao12) (caso='simples')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 574, in test_r2_aspa_escapada_dentro_do_valor
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'def12345' unexpectedly found in "▶ segredos — base: origin/main (87ac042) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.txt:1 · atribuição de segredo (PASSWORD) · PASSWORD=<segredo de teste>'def12345 · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n"
+
+======================================================================
+FAIL: test_r1_atalho_cujo_destino_e_um_token (test_f36s7_skills_alertas_snyk.Revisao2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 285, in test_r1_atalho_cujo_destino_e_um_token
+    self.sem_vazar(out, TIPOS["ghp_"][1])
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'A<segredo de teste>5A<segredo de teste>5A<segredo de teste>5xyz' unexpectedly found in '▶ segredos — base: origin/main (87ac042) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 link:1 · token do GitHub · <segredo de teste> · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r2_atribuicao_solta_com_referencia_e_literal_conta (test_f36s7_skills_alertas_snyk.Revisao7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 429, in test_r2_atribuicao_solta_com_referencia_e_literal_conta
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'Pr0dSenha2026' unexpectedly found in '▶ segredos — base: origin/main (021a0cb) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.txt:1 · atribuição de segredo (DB_PASSWORD) · DB_PASSWORD=<segredo de teste> · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r3_utf16_com_bom_e_sem_nulo_no_comeco (test_f36s7_skills_alertas_snyk.Revisao7) (cod='utf-16-le')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 447, in test_r3_utf16_com_bom_e_sem_nulo_no_comeco
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'Pr0dSenha2026xyz' unexpectedly found in '▶ segredos — base: origin/main (021a0cb) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 u16.txt:2 · atribuição de segredo (api_password) · api_password=<segredo de teste> · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r3_utf16_com_bom_e_sem_nulo_no_comeco (test_f36s7_skills_alertas_snyk.Revisao7) (cod='utf-16-be')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 447, in test_r3_utf16_com_bom_e_sem_nulo_no_comeco
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'Pr0dSenha2026xyz' unexpectedly found in '▶ segredos — base: origin/main (021a0cb) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 u16.txt:2 · atribuição de segredo (api_password) · api_password=<segredo de teste> · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta (test_f36s7_skills_alertas_snyk.Revisao8) (caso='começa com $')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 470, in test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: '$enhaF0rte-2026' unexpectedly found in '▶ segredos — base: origin/main (5de8573) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.yml:1 · atribuição de segredo (password) · password=<segredo de teste> · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta (test_f36s7_skills_alertas_snyk.Revisao8) (caso='$ no meio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 470, in test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'Sup3r$ecret99' unexpectedly found in '▶ segredos — base: origin/main (5de8573) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.yml:1 · atribuição de segredo (DB_PASSWORD) · DB_PASSWORD=<segredo de teste> · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta (test_f36s7_skills_alertas_snyk.Revisao8) (caso='$ no meio, outro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 470, in test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta
+    self.sem_vazar(out, segredo)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'Senha$up3rF0rte' unexpectedly found in '▶ segredos — base: origin/main (5de8573) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente\n🛑 S11 c.yml:1 · atribuição de segredo (api_secret) · api_secret=<segredo de teste> · arquivo novo\nRESULTADO: BLOQUEADO\n→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.\n'
+
+======================================================================
+FAIL: test_r3_erro_de_uso_sai_mascarado (test_f36s7_skills_alertas_snyk.RevisaoRelease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 329, in test_r3_erro_de_uso_sai_mascarado
+    self.sem_vazar(out, token)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kVzS7T/copia/tests/test_f36s7_skills_alertas_snyk.py", line 110, in sem_vazar
+    self.assertNotIn(segredo, texto)
+AssertionError: 'A<segredo de teste>5A<segredo de teste>5A<segredo de teste>5xyz' unexpectedly found in '🛑 segredos: a pasta de --raiz não existe: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-khafkd2b/<segredo de teste>\nRESULTADO: ERRO DE USO\n→ rode com --help para ver o uso; nada foi lido nem gravado.\n'
+
+----------------------------------------------------------------------
+Ran 75 tests in 21.052s
+
+FAILED (failures=53, skipped=1)
+[exit=1]

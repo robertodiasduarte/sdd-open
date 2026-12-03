@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk.Revisao2 test_f36s7_skills_alertas_snyk.AT008ComentarioDeQuemEDoRepo)   # com segredos.py e pr-comentarios.py de 28eede1 (antes da rodada 2)
+FAIL: test_r1_atalho_cujo_destino_e_um_token (test_f36s7_skills_alertas_snyk.Revisao2)
+FAIL: test_r2_pasta_com_espaco_no_fim_do_nome (test_f36s7_skills_alertas_snyk.Revisao2)
+Ran 5 tests in 1.007s
+FAILED (failures=2)
+[exit=1]

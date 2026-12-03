@@ -1,0 +1,31 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk
+# sabotagem: .agents/skills/sdd-release/scripts/segredos.py: «if dado[:2] in (b"\xff\xfe", b"\xfe\xff"):» → «if False:» (cópia de HEAD 18a6492)
+# sem a sabotagem: exit 0
+.......................................................s..................
+======================================================================
+FAIL: test_r3_utf16_com_bom_e_sem_nulo_no_comeco (test_f36s7_skills_alertas_snyk.Revisao7) (cod='utf-16-le')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.7wCsdJ/copia/tests/test_f36s7_skills_alertas_snyk.py", line 445, in test_r3_utf16_com_bom_e_sem_nulo_no_comeco
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (e946ea9) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+======================================================================
+FAIL: test_r3_utf16_com_bom_e_sem_nulo_no_comeco (test_f36s7_skills_alertas_snyk.Revisao7) (cod='utf-16-be')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.7wCsdJ/copia/tests/test_f36s7_skills_alertas_snyk.py", line 445, in test_r3_utf16_com_bom_e_sem_nulo_no_comeco
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ▶ segredos — base: origin/main (e946ea9) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente
+RESULTADO: NADA ACHADO
+→ siga; nenhum valor de chave foi impresso.
+
+
+----------------------------------------------------------------------
+Ran 75 tests in 21.570s
+
+FAILED (failures=2, skipped=1)
+[exit=1]

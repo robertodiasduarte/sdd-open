@@ -1,0 +1,2 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k at006 test_f36s7_skills_alertas_snyk)
+[exit=1]

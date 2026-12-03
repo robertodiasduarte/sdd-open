@@ -1,0 +1,13 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk.Revisao1 test_f36s7_skills_alertas_snyk.AT009FalhaDoGh)   # com segredos.py e pr-comentarios.py de 1553961 (antes da rodada 1)
+FAIL: test_n1_atalho_e_fifo_nao_travam (test_f36s7_skills_alertas_snyk.Revisao1)
+FAIL: test_r1_token_no_nome_seguido_de_reticencia_sai_mascarado (test_f36s7_skills_alertas_snyk.Revisao1)
+FAIL: test_r2_erro_do_saida_sai_mascarado (test_f36s7_skills_alertas_snyk.Revisao1)
+FAIL: test_r3_motivo_longo_cortado_depois_da_mascara (test_f36s7_skills_alertas_snyk.Revisao1)
+FAIL: test_r4_rodado_de_subpasta_olha_o_repositorio_inteiro (test_f36s7_skills_alertas_snyk.Revisao1)
+FAIL: test_r5_dispensa_so_na_arvore_nao_libera_chave_do_indice (test_f36s7_skills_alertas_snyk.Revisao1)
+FAIL: test_r6_sem_base_le_o_indice (test_f36s7_skills_alertas_snyk.Revisao1)
+FAIL: test_r7_binario_grande_nao_para (test_f36s7_skills_alertas_snyk.Revisao1)
+FAIL: test_at009_gh_falha_ou_resposta_ilegivel (test_f36s7_skills_alertas_snyk.AT009FalhaDoGh) (caso='vazio')
+Ran 11 tests in 14.998s
+FAILED (failures=9)
+[exit=1]

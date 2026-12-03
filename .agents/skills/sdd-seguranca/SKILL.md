@@ -5,7 +5,7 @@ compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.5.1"
+  version: "1.6.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Seg"
@@ -14,7 +14,7 @@ metadata:
 # sdd-seguranca — segurança do app, da ideia à publicação
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-seguranca v1.5.1 · dez/2026`
+`sdd-seguranca v1.6.0 · dez/2026`
 
 A IA constrói o caminho feliz e esquece a tranca. Esta skill lembra a tranca na fase em que ela custa menos:
 pergunta no Define, decide no Design, previne no Build e confere antes de publicar. A fonte de tudo é
@@ -107,7 +107,13 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 1. Com terminal: `bash sdd/bin/seguranca-varredura.sh --checklist` lista os itens da stack, os de maior risco
    primeiro, cada um com o "confira". Sem terminal: leia o catálogo, filtre pela stack e pela fase (sem
-   `bancada`) e ponha primeiro os itens com `agents: sim`.
+   `bancada`) e ponha primeiro os itens com `agents: sim`. No SDD Open, a lista e a varredura nunca imprimem o
+   trecho achado: só o item e `arquivo:linha`.
+   **Chave secreta (S11) não se confere lendo:** com terminal, `bash sdd/bin/seguranca-varredura.sh --segredos`
+   procura no diff, nos arquivos novos e nos commits da frente e mostra só `arquivo:linha`, o tipo e o valor
+   mascarado. A IA nunca abre, copia nem mostra o valor de uma chave (nem com `grep`, `git log -p` ou abrindo o
+   arquivo), porque ele iria para a conversa. Sem terminal, quem procura é a pessoa, no editor, e o valor não é
+   colado na conversa.
 2. Item a item, a pessoa confere à mão (ou pede à IA que mostre onde, no código, a regra é cumprida) e marca:
    **cumprido**, **não cumprido** (com o que falta) ou **não se aplica** (com o motivo). O que não der para
    conferir é pergunta, nunca ✅.

@@ -1,0 +1,10 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk.Revisao10)   # com o segredos.py de 2e4f1c8 (antes da rodada 10)
+FAIL: test_r1_token_no_nome_da_variavel_nao_vaza (test_f36s7_skills_alertas_snyk.Revisao10)
+FAIL: test_r2_textconv_nao_esconde_a_chave (test_f36s7_skills_alertas_snyk.Revisao10) (onde='diff')
+FAIL: test_r2_textconv_nao_esconde_a_chave (test_f36s7_skills_alertas_snyk.Revisao10) (onde='commit')
+FAIL: test_r3_aspa_do_outro_tipo_dentro_do_valor (test_f36s7_skills_alertas_snyk.Revisao10) (caso='simples dentro de dupla')
+FAIL: test_r3_aspa_do_outro_tipo_dentro_do_valor (test_f36s7_skills_alertas_snyk.Revisao10) (caso='dupla dentro de simples')
+FAIL: test_r4_utf16_rastreado_com_tab_no_nome (test_f36s7_skills_alertas_snyk.Revisao10)
+Ran 4 tests in 1.605s
+FAILED (failures=6)
+[exit=1]

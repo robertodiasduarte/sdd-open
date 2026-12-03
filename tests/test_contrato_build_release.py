@@ -33,7 +33,7 @@ def bloco_do_ok() -> str:
 
 class SddRelease(unittest.TestCase):
     def test_versao(self):
-        self.assertEqual(versao(RELEASE), "2.24.3")   # F17b: modo iniciante; F22: aviso de versão na FASE 0; F23B3: 2º revisor por risco; F24: release enxuta; F27: varredura de desempenho; F36: app publicado
+        self.assertEqual(versao(RELEASE), "2.25.0")   # F17b: modo iniciante; F22: aviso de versão na FASE 0; F23B3: 2º revisor por risco; F24: release enxuta; F27: varredura de desempenho; F36: app publicado; F36S7: segredo por script
 
     def test_item_7_roda_o_script(self):
         item = ler(RELEASE).split("7. **PARAR e mostrar (o 1 OK)", 1)[1].split("```markdown", 1)[0]

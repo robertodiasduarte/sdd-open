@@ -1,0 +1,33 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk
+# sabotagem: .agents/skills/sdd-release/scripts/segredos.py: «if VALOR_NAO.search(valor) or» → «if False and VALOR_NAO.search(valor) or» (cópia de HEAD 18a6492)
+# sem a sabotagem: exit 0
+..................F....................................s....F..............
+======================================================================
+FAIL: test_at005_referencia_e_exemplo_nao_bloqueiam (test_f36s7_skills_alertas_snyk.AT005Referencias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.uYeoSf/copia/tests/test_f36s7_skills_alertas_snyk.py", line 676, in test_at005_referencia_e_exemplo_nao_bloqueiam
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : ▶ segredos — base: origin/main (1288a32) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente
+🛑 S11 src/ok.py:3 · atribuição de segredo (api_key) · api_key=<segredo de teste> · arquivo novo
+RESULTADO: BLOQUEADO
+→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.
+
+
+======================================================================
+FAIL: test_r2_referencias_concatenadas_nao_bloqueiam (test_f36s7_skills_alertas_snyk.Revisao5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.uYeoSf/copia/tests/test_f36s7_skills_alertas_snyk.py", line 371, in test_r2_referencias_concatenadas_nao_bloqueiam
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : ▶ segredos — base: origin/main (66bf028) · olhei: 0 arquivo(s) no diff, 1 arquivo(s) novo(s), 0 commit(s) da frente
+🛑 S11 c.yml:1 · atribuição de segredo (DB_PASSWORD) · DB_PASSWORD=<segredo de teste>} · arquivo novo
+RESULTADO: BLOQUEADO
+→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.
+
+
+----------------------------------------------------------------------
+Ran 75 tests in 21.500s
+
+FAILED (failures=2, skipped=1)
+[exit=1]

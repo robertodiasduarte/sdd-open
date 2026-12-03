@@ -381,7 +381,7 @@ class TestAT007Continua(Base):
     def test_at008_versoes(self):
         self.assertIn('VERSAO = "1.0.1"', SKILL_PY.read_text(encoding="utf-8"))
         self.assertIn('VERSAO = "1.4.1"', APP_SH.read_text(encoding="utf-8"))
-        self.assertIn('version: "1.5.1"', (RAIZ / ".agents/skills/sdd-seguranca/SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn('version: "1.6.0"', (RAIZ / ".agents/skills/sdd-seguranca/SKILL.md").read_text(encoding="utf-8"))
         self.assertIn('version: "1.10.2"', (RAIZ / ".agents/skills/sdd-checar-ambiente/SKILL.md").read_text(encoding="utf-8"))
 
     def test_at008_referencia_cita_os_ids_novos(self):

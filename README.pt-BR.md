@@ -127,6 +127,16 @@ As skills, templates e mensagens dos comandos estão em **português do Brasil**
 comunidade de onde isto vem. A mecânica (gate, exit codes, layout) é neutra. README e
 quickstart existem em inglês.
 
+## Alertas de segurança no skills.sh
+
+A auditoria do skills.sh de 29/11/2026 (Snyk) marcou a `sdd-release` e a `sdd-seguranca` com **W007** (o agente procurava
+chave lendo o diff, e o valor podia chegar ao modelo) e a `sdd-release` com **W011** (ela lia comentário de PR que
+qualquer pessoa escreve). Os dois estão corrigidos: um script procura e mostra só `arquivo:linha`, o tipo e o valor
+mascarado, e o comentário de PR só é lido de quem é do repositório, como dado ([security.md](docs/pt-BR/security.md)).
+Os alertas de risco baixo que ficam são de propósito: **W013** nas skills que publicam, fazem deploy ou trocam chave
+(sempre com o seu OK e um caminho de volta) e **W011** na `sdd-kb` e na `ux-review-builder`, que leem os documentos e
+as páginas que você entrega a elas.
+
 ## Contribuindo, licença e atribuição
 
 Releases são curadas; abra uma issue antes de um PR — [CONTRIBUTING.md](CONTRIBUTING.md).

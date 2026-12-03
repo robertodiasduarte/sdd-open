@@ -126,6 +126,15 @@ Skills, templates and command messages are in **Brazilian Portuguese** — the l
 community this comes from. The mechanics (gate, exit codes, layout) are language-neutral.
 README and quickstart exist in English.
 
+## Security alerts on skills.sh
+
+The skills.sh audit of Nov 29, 2026 (Snyk) flagged `sdd-release` and `sdd-seguranca` for **W007** (the agent searched
+for keys by reading the diff, so a key's value could reach the model) and `sdd-release` for **W011** (it read pull-request
+comments anyone can write). Both are fixed: a script searches and prints only `file:line`, the type and a masked value,
+and PR comments are read only from repository members, as data ([security.md](docs/security.md)). The low-risk alerts
+that remain are by design: **W013** in skills that publish, deploy or rotate keys (always with your approval and a way
+back) and **W011** in `sdd-kb` and `ux-review-builder`, which read the documents and pages you give them.
+
 ## Contributing, license and attribution
 
 Releases are curated; open an issue before a PR — [CONTRIBUTING.md](CONTRIBUTING.md).

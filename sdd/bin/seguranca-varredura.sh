@@ -19,6 +19,10 @@
 #   seguranca-varredura.sh --checklist  a lista de conferência antes de publicar (os 5 de maior risco primeiro)
 #   seguranca-varredura.sh --agents     só as linhas do bloco de segurança do AGENTS.md (o init/sync usa)
 #       os 4 modos saem 0, ou 64 com a causa.
+#   seguranca-varredura.sh --segredos [--base REF] [--saida ARQ]
+#       chave e senha em tudo o que vai subir (diff contra a base, arquivos novos e commits da frente), só com
+#       arquivo:linha, o tipo e o valor mascarado: roda o leitor da sdd-release (.agents/skills/sdd-release/scripts/
+#       segredos.py) com a expressão do S11 deste catálogo. 0 NADA ACHADO · 1 NÃO LI TUDO · 2 BLOQUEADO · 64 ERRO DE USO
 #   Dispensa de um achado: na linha dele, ou na de cima, `sdd-seguranca: aceito Snn — <motivo>` (motivo obrigatório).
 #   Slots (sdd/config.yaml): security.stack (vazio = detectar; supabase, vercel, web, ou nenhuma) ·
 #   security.max_warnings (vazio = 5): avisos na tela; a lista inteira vai para --saida.
@@ -115,7 +119,7 @@ def uso(msg, seta="rode com --help para ver o uso; nada foi lido nem gravado."):
 
 
 # ── argumentos ─────────────────────────────────────────────────────────────
-MODOS = ("--stack", "--regras", "--checklist", "--agents")
+MODOS = ("--stack", "--regras", "--checklist", "--agents", "--segredos")
 op = {"modo": None, "--raiz": None, "--catalogo": None, "--base": None, "--saida": None}
 args = sys.argv[1:]
 i = 0
@@ -133,7 +137,7 @@ while i < len(args):
         i += 2
     else:
         uso("opção desconhecida: %s" % a)
-if op["modo"] and (op["--base"] or op["--saida"]):
+if op["modo"] and op["modo"] != "--segredos" and (op["--base"] or op["--saida"]):
     uso("--base e --saida valem só para a varredura, não para %s" % op["modo"])
 
 
@@ -155,7 +159,7 @@ else:
         uso("esta pasta não está num repositório git", "rode dentro do projeto (ou passe --raiz <pasta do projeto>).")
     RAIZ = out.decode("utf-8", "replace").strip()
 EH_GIT = git(RAIZ, "rev-parse", "--is-inside-work-tree")[0] == 0
-if not op["modo"] and not EH_GIT:
+if op["modo"] in (None, "--segredos") and not EH_GIT:
     uso("a varredura precisa de um repositório git em %s" % RAIZ,
         "rode dentro do projeto com git (a sdd-iniciar-repo põe o projeto no git).")
 
@@ -271,6 +275,21 @@ def ler_catalogo(caminho):
 
 CATALOGO = op["--catalogo"] or os.path.join(RAIZ, CATALOGO_REL)
 ITENS = ler_catalogo(CATALOGO)
+
+# ── --segredos: o leitor mora na sdd-release (o modo iniciante dela roda sem sdd/bin/); daqui vai a expressão do S11
+if op["modo"] == "--segredos":
+    leitor = os.path.join(RAIZ, ".agents", "skills", "sdd-release", "scripts", "segredos.py")
+    if not os.path.isfile(leitor):
+        uso("a sdd-release não está em .agents/skills/ deste projeto (falta %s)" % os.path.relpath(leitor, RAIZ),
+            "instale as skills (o init do pacote copia) e rode de novo; nada foi lido.")
+    base = op["--base"] or "origin/" + ((PROJ.get("default_branch") or "").strip() or "main")
+    extra = ["--saida", os.path.abspath(op["--saida"])] if op["--saida"] else []
+    try:
+        r = subprocess.run([sys.executable, "-B", "-I", leitor, "--raiz", RAIZ, "--catalogo", os.path.abspath(CATALOGO),
+                            "--base", base] + extra)
+    except OSError as e:
+        uso("o leitor de segredos não rodou (%s)" % e)
+    sys.exit(r.returncode)
 
 
 # ── arquivos do projeto ────────────────────────────────────────────────────

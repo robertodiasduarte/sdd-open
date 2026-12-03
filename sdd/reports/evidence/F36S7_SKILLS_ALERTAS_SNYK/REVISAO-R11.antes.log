@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk.Revisao11)   # com o segredos.py de ab17d0f (antes da rodada 11)
+FAIL: test_r1_binario_com_and_no_nome (test_f36s7_skills_alertas_snyk.Revisao11) (caso='rastreado')
+FAIL: test_r1_binario_com_and_no_nome (test_f36s7_skills_alertas_snyk.Revisao11) (caso='commit')
+Ran 1 test in 2.319s
+FAILED (failures=2)
+[exit=1]

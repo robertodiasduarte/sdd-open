@@ -459,7 +459,8 @@ class SkillDeModo(Base):
         self.assertEqual(rc, 0, out + err)
         self.assertIn("de modo (references/MODO_INICIANTE.md)", out)
         d = self.starter / "skills/sdd-release"
-        self.assertEqual(sorted(arvore(d)), ["GERADO.txt", "SKILL.md", "agents/openai.yaml"])
+        self.assertEqual(sorted(arvore(d)), ["GERADO.txt", "SKILL.md", "agents/openai.yaml",   # F36S7: os 2 scripts
+                                             "scripts/pr-comentarios.py", "scripts/segredos.py"])
         s = (d / "SKILL.md").read_text(encoding="utf-8")
         fm = s[:s.index("\n---\n", 4)]
         self.assertIn("name: sdd-release", fm)

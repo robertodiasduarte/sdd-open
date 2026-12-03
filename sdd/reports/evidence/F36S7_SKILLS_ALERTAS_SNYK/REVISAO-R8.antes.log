@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f36s7_skills_alertas_snyk.Revisao8)   # com o segredos.py de a60a60f (antes da rodada 8)
+FAIL: test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta (test_f36s7_skills_alertas_snyk.Revisao8) (caso='começa com $')
+FAIL: test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta (test_f36s7_skills_alertas_snyk.Revisao8) (caso='$ no meio')
+FAIL: test_r1_senha_solta_com_cifrao_no_meio_ou_no_comeco_conta (test_f36s7_skills_alertas_snyk.Revisao8) (caso='$ no meio, outro')
+Ran 1 test in 0.905s
+FAILED (failures=3)
+[exit=1]

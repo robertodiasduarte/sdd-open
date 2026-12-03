@@ -1,0 +1,8 @@
+$ bash compara.sh <origin/main 2a9b882> <frente>   # script e catálogo de cada lado; só o "confira" do S11 pode mudar
+== --stack: exit antes=0 depois=0 · linhas antes=       3 depois=       3
+== --regras: exit antes=0 depois=0 · linhas antes=      13 depois=      13
+== --checklist: exit antes=0 depois=0 · linhas antes=      11 depois=      11
+< 1. [S11] Chave secreta no código — confira: Procure no código e no histórico do repositório por `sk-`, `sk_live_`, `service_role`, `PRIVATE KEY` e `secret`: n
+> 1. [S11] Chave secreta no código — confira: Com terminal, `bash sdd/bin/seguranca-varredura.sh --segredos` procura no diff, nos arquivos novos e nos commits d
+== --agents: exit antes=0 depois=0 · linhas antes=       2 depois=       2
+[exit=0]

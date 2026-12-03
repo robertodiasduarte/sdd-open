@@ -1,0 +1,4 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k at002 test_f36s7_skills_alertas_snyk)
+Ran 3 tests in 1.091s
+OK
+[exit=0]

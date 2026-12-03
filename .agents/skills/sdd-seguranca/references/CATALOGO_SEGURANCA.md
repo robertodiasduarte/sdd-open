@@ -193,7 +193,7 @@ Dispensa de um achado da varredura: na linha dele, ou na de cima, um comentário
 - frase: Nenhuma chave secreta aparece no código nem no repositório: ela mora em variável de ambiente do servidor, o `.env` fica no `.gitignore`, e o navegador só vê a chave pública do serviço.
 - evitar: Toda chamada que precisa de chave secreta passa por uma função de servidor; o código lê a chave pelo nome da variável, nunca pelo valor.
 - at: If o pacote publicado do navegador, ou o repositório, é examinado, then the system shall não conter nenhuma chave secreta.
-- confira: Procure no código e no histórico do repositório por `sk-`, `sk_live_`, `service_role`, `PRIVATE KEY` e `secret`: nada pode aparecer com valor. Achou uma chave real? Ela vazou: troque-a antes de qualquer outra coisa (modo incidente).
+- confira: Com terminal, `bash sdd/bin/seguranca-varredura.sh --segredos` procura no diff, nos arquivos novos e nos commits da frente e mostra só arquivo:linha, o tipo e o valor mascarado; a IA nunca abre, copia nem mostra o valor de uma chave (nem com `grep` ou `git log -p`), porque ele iria para a conversa. Sem terminal, a pessoa procura no editor por `sk-`, `sk_live_`, `service_role`, `PRIVATE KEY` e `secret` e não cola o valor na conversa. Achou uma chave real? Ela vazou: troque-a antes de qualquer outra coisa (modo incidente).
 - ref: OWASP A07:2021 · CWE-798
 
 ### S12 — HTML vindo do usuário sem escapar

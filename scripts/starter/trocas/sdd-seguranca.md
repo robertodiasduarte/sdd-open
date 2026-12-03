@@ -259,6 +259,22 @@ Open, um registro guarda a impressão digital de cada skill conferida e a checag
 
 ## SKILL.md
 <<<< antes
+   **Chave secreta (S11) não se confere lendo:** com terminal, `bash sdd/bin/seguranca-varredura.sh --segredos`
+   procura no diff, nos arquivos novos e nos commits da frente e mostra só `arquivo:linha`, o tipo e o valor
+====
+   **Chave secreta (S11) não se confere lendo:** com terminal, `python3 -I .agents/skills/sdd-release/scripts/segredos.py`
+   (no Windows, `py -3 -I`) procura no diff, nos arquivos novos e nos commits da frente e mostra só `arquivo:linha`, o tipo e o valor
+>>>> depois
+
+## references/CATALOGO_SEGURANCA.md
+<<<< antes
+- confira: Com terminal, `bash sdd/bin/seguranca-varredura.sh --segredos` procura no diff, nos arquivos novos
+====
+- confira: Com terminal, `python3 -I .agents/skills/sdd-release/scripts/segredos.py` (no Windows, `py -3 -I`) procura no diff, nos arquivos novos
+>>>> depois
+
+## SKILL.md
+<<<< antes
 4. Rodada semanal: com `security.app_url` preenchido e o projeto no GitHub, sem
    `.github/workflows/seguranca-semanal.yml`, ofereça numa linha, com OK: "Quer que o GitHub confira o app toda semana e
    abra uma issue só quando ele piorar?". Com o sim: `bash sdd/bin/seguranca-semanal.sh instalar` (nunca sobrescreve) e
