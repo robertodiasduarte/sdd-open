@@ -1,0 +1,90 @@
+# lote-delta.txt (59 linhas, ordem da fila):
+LM-061 ajudou+1
+LM-053 ajudou+1
+LM-038 ajudou+1
+LM-035 ajudou+1
+LM-054 ajudou+1
+LM-069 ajudou+1
+LM-009 ajudou+1
+LM-068 ajudou+1
+LM-070 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-038 ajudou+1
+LM-061 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-035 ajudou+1
+LM-043 ajudou+1
+LM-020 mordeu+1
+ADD Reviews / harness :: sup: `rodada` `revisão` `conserto que contradiz` `teto de leitura` :: Conserto pedido por uma rodada da revisão pode furar uma regra do DEFINE que a rodada seguinte defende: na F36S4, a rodada 1 pediu a impressão digital sobre o conteúdo inteiro de todo arquivo e a rodada 2 acusou que isso abria arquivos acima do teto de leitura do AT-006, e o conserto foi refeito. **Do instead:** antes de aplicar um conserto da revisão, procure no DEFINE o AT que fala do mesmo recurso; se colidir, a regra escrita vence, o conserto se ajusta a ela e o limite que sobra vai para "Limites conhecidos". → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-061 ajudou+1
+LM-053 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-058 ajudou+1
+LM-054 ajudou+1
+LM-001 mordeu+1
+ADD Reviews / harness :: sup: `relatório anterior` `sem_atalho` `commonpath` `fora do projeto` `symlink` :: Arquivo que o próprio script gravou e depois lê de volta (relatório anterior, cache) é dado de terceiro: na F36S5 a revisão achou leitura por pasta-atalho acima do arquivo (rodada 1) e um `--saida` fora do projeto aceito como anterior (rodada 2). **Do instead:** só ler de volta o que está dentro da raiz real do projeto (`os.path.commonpath` com a raiz), recusando atalho em cada pasta do arquivo até a raiz, e nunca o que está fora dela; teste com pasta-atalho acima do arquivo e com destino fora do projeto. → ficha: S17 · promovido_para: —
+ADD Reviews / harness :: sup: `assertTrue(x.exists())` `.exists()` `arquivo criado pelo próprio teste` :: Conferir que um arquivo existe, quando o próprio teste o criou antes, é sempre verdadeiro; e o vermelho do teste na árvore antiga não desmascara essa asserção, porque é outra dele que falha (F36S5, rodada 3 da revisão). **Do instead:** conferir o código de saída e um trecho que só a gravação nova escreve (a versão do script, a frase nova); com o teste vermelho antes, confira qual asserção falhou. → ficha: — · promovido_para: —
+LM-029 ajudou+1
+LM-015 ajudou+1
+LM-061 ajudou+1
+LM-035 ajudou+1
+LM-037 mordeu+1
+LM-058 ajudou+1
+REFINE LM-037 :: Arquivo novo no pacote (prompt, teste, script) sem a linha dele no `MANIFEST.txt` derruba o Verify Gate inteiro no `publish-gate` ("undeclared file"), e só depois de montar a cópia limpa; e a cópia sai do COMMIT (`montar-pacote.sh` faz `git archive HEAD`): arquivo ou linha do MANIFEST ainda não commitados também derrubam o `publish-gate` e o `test -f "$P/…"` do gate, mesmo presentes no disco. Na F23B3 custou um gate (+50 min); na F38 o publish-gate acusou o teste novo. **Do instead:** ao criar arquivo no pacote (teste novo inclusive), acrescente-o ao `MANIFEST.txt` no mesmo commit, commite o build antes de rodar o gate e rode `PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh "$(bash scripts/montar-pacote.sh)"` antes do gate inteiro.
+LM-037 ajudou+1
+ADD Reviews / harness :: sup: `codex exec` `contexto fresco` `stdin` `Reading additional input` :: `codex exec "<prompt>"` chamado por uma ferramenta sem terminal (sessão de agente, script) espera o stdin fechar: para em "Reading additional input from stdin..." e nunca responde (na F40, a governança em contexto fresco ficou 3 min parada até ser interrompida). **Do instead:** ao despachar um revisor fresco pelo CLI, feche o stdin (`codex exec … "<prompt>" </dev/null`) ou mande o brief por ele (`codex exec … - < <brief>`, como em `docs/model-per-role.md`). → ficha: — · promovido_para: —
+LM-069 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-035 ajudou+1
+LM-053 ajudou+1
+LM-061 ajudou+1
+LM-014 ajudou+1
+LM-042 ajudou+1
+LM-061 mordeu+1
+ADD Reviews / harness :: sup: `return` `exit` `--publico` `opção que acrescenta texto` :: Uma opção que acrescenta uma linha ao relatório (`--publico`) aplicada só no caminho principal some nas saídas antecipadas (desligada, inconclusiva): na F36S6 a primeira versão só a aplicava no caminho do aviso, e a rodada 1 da revisão pegou. **Do instead:** aplique a opção logo depois de ler o resultado, antes de qualquer `return` ou `exit` cedo, e tenha um teste por código de saída (0, 10, 64) que confere a linha. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-006 ajudou+1
+LM-009 ajudou+1
+LM-008 ajudou+1
+LM-010 ajudou+1
+LM-020 ajudou+1
+LM-035 ajudou+1
+LM-070 ajudou+1
+
+# lote-inv.txt (3 linhas; a linha da F36S5 renumerada de INV-003 para INV-004, o ID que o --cruzar propôs, porque a da F36S4 também era INV-003):
+- [INV-003] estado=auto origem=LM-020 :: Log de evidência que vai para o git nunca traz segredo por extenso, nem o de teste: a chave é montada em tempo de execução, o teste não ecoa a saída que a contém e as evidências passam por varredura de segredos antes do commit · por quê: o log é commitado e publicado como prova; na F18/F20 a chave falsa da sonda travou a varredura do pacote e na F36S4 a mensagem de falha do unittest ecoou o token de teste em 2 logs · tarefa: estender a regra H3 do `sdd/hooks/pre-commit` aos arquivos staged em `sdd/reports/evidence/` (hoje ela só olha arquivos de configuração e o gitleaks é opcional), com teste que commita um log com token e espera a recusa
+- [INV-004] estado=humano origem=LM-001 :: Teste de aceite prova o comportamento executando o código, e cada asserção que sustenta o AT faz o teste falhar quando o comportamento é tirado (sabotagem registrada com `sdd/bin/sabotagem.sh`); conferir só que o texto, a chamada ou o arquivo existe não conta como prova · por quê: asserção de presença fica verde com o comportamento quebrado; na F36S5 um teste que conferia só a existência de um arquivo criado pelo próprio teste só foi pego na 3ª rodada da revisão · motivo: saber se uma asserção prova o comportamento exige ler o que o próprio teste montou antes; a sabotagem só cobre o trecho que alguém escolheu sabotar
+- [LM-061] descartado :: regra de manutenção deste pacote (a versão das skills no SKILL.md, o scripts/check-versions.py e os testes de tests/ que fixam o número), que não é instalada no projeto do aluno; não é regra do sistema que o aluno constrói (mesmo motivo do descarte da LM-012)
+
+$ bash sdd/bin/playbook-curator.sh --aplicar "${TMPDIR:-/tmp}/lote-delta.txt" sdd/playbook.md > "${TMPDIR:-/tmp}/novo.md"
+RESULTADO: DELTA APLICADO (59 linha(s))
+→ o stdout é o playbook novo: rode o playbook-lint.sh nele antes de copiar por cima.
+[exit=0]
+
+$ bash sdd/bin/playbook-lint.sh "${TMPDIR:-/tmp}/novo.md"
+🟢 ${TMPDIR:-/tmp}/novo.md: formato OK — 75 ativos, 0 tombstones, Sempre=4 bullets/322 palavras, 0 aviso(s)
+[exit=0]
+
+$ bash sdd/bin/playbook-lint.sh --anti-collapse sdd/playbook.md "${TMPDIR:-/tmp}/novo.md"
+anti-collapse OK: 70 IDs em HEAD, 0 sumiram, 1 (1%) alterados (limite 20%)
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --aplicar-inv "${TMPDIR:-/tmp}/lote-inv.txt" sdd/invariants.md > "${TMPDIR:-/tmp}/inv.md"
+RESULTADO: INVARIANTES APLICADAS
+→ o stdout é o arquivo novo: rode --validar-inv com o playbook novo antes de copiar por cima.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --validar-inv "${TMPDIR:-/tmp}/novo.md" "${TMPDIR:-/tmp}/inv.md"
+🟢 trava INV: par válido (4 invariante(s), 4 descartado(s), pendentes=0)
+RESULTADO: PAR VÁLIDO
+→ copie os 2 arquivos por cima dos originais.
+[exit=0]
+

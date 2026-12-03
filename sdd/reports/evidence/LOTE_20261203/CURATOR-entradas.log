@@ -1,0 +1,56 @@
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F36S3_SEGURANCA_APP_CONSERTOS/20261202T025501Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F36S3_SEGURANCA_APP_CONSERTOS_20261202T025501Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F36S4_AUDITAR_SKILLS/20261202T083603Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F36S4_AUDITAR_SKILLS_20261202T083603Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F36S5_SEGURANCA_APP_DIDATICO/20261202T222150Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F36S5_SEGURANCA_APP_DIDATICO_20261202T222150Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F36S6_SEGURANCA_APP_CONTINUO/20261203T135127Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F36S6_SEGURANCA_APP_CONTINUO_20261203T135127Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F38_FICHA_DA_FRENTE/20261203T014826Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F38_FICHA_DA_FRENTE_20261203T014826Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F39_CONSERTOS_SEGURANCA/20261203T160041Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F39_CONSERTOS_SEGURANCA_20261203T160041Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F40_QUADRO_DATAS_INVESTIGACAO/20261203T133220Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F40_QUADRO_DATAS_INVESTIGACAO_20261203T133220Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+
+# refeito antes do redespacho da 2ª tentativa (a fronteira acusou o brief da F39, gravado pelo lote durante a 1ª)
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F36S4_AUDITAR_SKILLS/20261202T083603Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F36S4_AUDITAR_SKILLS_20261202T083603Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+# refeito antes do redespacho da 2ª tentativa (a fronteira acusou o brief da F39, gravado pelo lote durante a 1ª)
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada "sdd/curadoria/fila/F36S6_SEGURANCA_APP_CONTINUO/20261203T135127Z" sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-070bad6e3cef/LOTE_F36S6_SEGURANCA_APP_CONTINUO_20261203T135127Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]

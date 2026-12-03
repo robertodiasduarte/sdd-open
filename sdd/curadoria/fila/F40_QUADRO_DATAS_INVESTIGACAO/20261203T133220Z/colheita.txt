@@ -1,8 +1,0 @@
-DELTA LM-015 ajudou+1 · conf=2026-12-03 · evidencia=BUILD_REPORT_F40_QUADRO_DATAS_INVESTIGACAO.md:36 · fp=b2f3d1a97c
-DELTA LM-037 ajudou+1 · conf=2026-12-03 · evidencia=BUILD_REPORT_F40_QUADRO_DATAS_INVESTIGACAO.md:37 · fp=44ba05dd18
-DELTA LM-061 ajudou+1 · conf=2026-12-03 · evidencia=BUILD_REPORT_F40_QUADRO_DATAS_INVESTIGACAO.md:38 · fp=d8e221570a
-CANDIDATO #1 → LM-071 · secao=Reviews / harness · sup=`codex exec` `contexto fresco` `stdin` · evidencia=sdd/reports/evidence/F40_QUADRO_DATAS_INVESTIGACAO/GOV-codex-stdin.log · fp=7e7a202b0b
-   delta: ADD Reviews / harness :: sup: `codex exec` `contexto fresco` `stdin` :: `codex exec "<prompt>"` chamado por uma ferramenta sem terminal fica parado em "Reading additional input from stdin..." e nunca responde. **Do instead:** `codex exec … "<prompt>" </dev/null` (ou `-` com o prompt no stdin) ao despachar um revisor fresco pelo CLI. → ficha: — · promovido_para: —
-resumo: deltas=3 (ajudou=3 mordeu=0) candidatos=1 rejeitados=0 promocoes=0 sugestoes=0
-RESULTADO: HÁ O QUE JULGAR
-→ despache o curador com esta colheita; nada foi aplicado.
