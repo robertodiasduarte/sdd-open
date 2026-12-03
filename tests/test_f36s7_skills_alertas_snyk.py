@@ -284,6 +284,7 @@ class Revisao2(Base):
         self.assertIn("🛑 S11 link:1 · ", out)
         self.sem_vazar(out, TIPOS["ghp_"][1])
 
+    @unittest.skipIf(WINDOWS, "o Windows tira o espaço do fim do nome da pasta")
     def test_r2_pasta_com_espaco_no_fim_do_nome(self):
         self.n_repo = getattr(self, "n_repo", 0) + 1
         p = self.repo("app%d " % self.n_repo)
@@ -510,6 +511,7 @@ class Revisao10(Base):
                 self.assertIn("🛑 S11 c.txt:1 · atribuição de segredo (PASSWORD)", out)
                 self.sem_vazar(out, segredo)
 
+    @unittest.skipIf(WINDOWS, "o Windows não aceita TAB no nome de arquivo")
     def test_r4_utf16_rastreado_com_tab_no_nome(self):
         linha, segredo, _ = TIPOS["sk-"]
         nome = "co\tnf.txt"
@@ -530,6 +532,8 @@ class Revisao11(Base):
         dado = (linha + "\r\n").encode("utf-16")
         for caso in ("rastreado", "commit", "com aspas"):
             with self.subTest(caso=caso):
+                if caso == "com aspas" and WINDOWS:
+                    self.skipTest("o Windows não aceita TAB no nome de arquivo")
                 nome = "notas and chaves.txt" if caso != "com aspas" else "notas and\tchaves.txt"
                 p = self.projeto({nome: "a\n"})
                 (p / nome).write_bytes(dado)

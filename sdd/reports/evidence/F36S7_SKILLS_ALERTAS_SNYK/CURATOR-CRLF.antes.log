@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_windows.FimDeLinha.test_stdout_do_curator_sem_crlf)   # em 74a44f4, com o playbook real depois do lote de curadoria (3e28ef1)
+FAIL: test_stdout_do_curator_sem_crlf (test_windows.FimDeLinha)
+Ran 1 test in 0.110s
+FAILED (failures=1)
+[exit=1]

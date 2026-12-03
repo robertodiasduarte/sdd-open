@@ -165,7 +165,9 @@ class FimDeLinha(Sandbox):
         vazio = self.tmp / "colher"
         vazio.mkdir()
         r = subprocess.run([BASH, str(RAIZ / "sdd/bin/playbook-curator.sh"), "--colher", str(vazio),
-                            str(RAIZ / "sdd/playbook.md")], cwd=str(self.tmp), env=dict(self.env, SDD_TRACE="off"),
+                            # o playbook de fixture, estável: o real muda a cada lote de curadoria e pode trazer
+                            # promoção pendente, que faz a colheita sair 0 (lote de 2026-12-03, LM-037 mordeu=2)
+                            str(RAIZ / "sdd/fixtures/contexto/playbook.md")], cwd=str(self.tmp), env=dict(self.env, SDD_TRACE="off"),
                            capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn(b"RESULTADO: NADA A COLHER", r.stdout)
