@@ -25,6 +25,7 @@ corte: v2.31.1
 - por que: o quadro na plataforma ficou velho por várias releases sem aviso; o token no perfil do terminal falha e passa pela IA
 - prioridade: alta
 - esforco: girafa
+- branch: f42-quadro-token-arquivo
 
 ## F41 Custo da frente
 - features: F41_CUSTO_DA_FRENTE
