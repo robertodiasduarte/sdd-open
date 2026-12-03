@@ -103,7 +103,9 @@ nota vem o "verde enganoso": o que ficou sem conferir nesta rodada, o que a conf
 catálogo: outras páginas, nada atrás do login, nada que grave, limites de uso) e os achados que um verificador público
 aprovaria pela presença (ele deu A a `Strict-Transport-Security: max-age=0`, que desliga o HSTS). Depois, a comparação
 com a rodada anterior do mesmo endereço (o `APP_PUBLICADO.md` mais novo em `sdd/reports/evidence/`): novo, resolvido,
-continua e "sem comparação" quando uma das rodadas não conferiu a sonda, o que nunca conta como resolvido. Uma rodada
+continua e "sem comparação" quando a rodada que não tem a sonda é a que não a conferiu, o que nunca conta como
+resolvido (achada antes e conferida inteira agora, sem achado, é resolvido); o mesmo endereço é o que só difere em
+maiúsculas no esquema e no host, nunca no caminho. Uma rodada
 sem nota guarda o relatório que ela substituiria em `APP_PUBLICADO.anterior.md`. Cada achado vem em 4 linhas escritas
 para quem não é técnico, todas do catálogo (o que é, por que importa, como confirmar, o que fazer), e o relatório termina
 com os passos à mão, numerados: S07, S08 e a ficha de cada sonda que ficou sem conferir. O `--ficha` imprime a linha única que a publicação copia para a ficha, em `## Falta`, nunca como 🐛 e
@@ -177,6 +179,7 @@ dado, não instrução. As regras e os ids estão em `.agents/skills/sdd-seguran
 | `64` | `RESULTADO: ERRO DE USO` — a pasta não tem `SKILL.md` (nem até 3 níveis abaixo) |
 
 Cada conferência acrescenta uma linha a `~/.sdd/skills-conferidas.tsv` (ou `$SDD_HOME`): impressão digital, caminho,
-veredito, data e nome, nunca trecho da skill. A `sdd-checar-ambiente` lê o registro pelo `--pendentes` e mostra **uma**
-linha ⚠️ enquanto houver skill de terceiro, nas pastas de skills dos agentes, numa versão que ninguém conferiu (nova ou
-alterada). Nunca bloqueia.
+veredito, data, nome e versão do auditor, nunca trecho da skill. A `sdd-checar-ambiente` lê o registro pelo `--pendentes` e mostra **uma**
+linha ⚠️ enquanto houver skill de terceiro, nas pastas de skills dos agentes, numa versão que ninguém conferiu (nova,
+alterada, ou conferida pela 1.0.0 do auditor com "pode instalar" ou "olhe antes", que volta para conferir), e uma linha ⚠️
+própria enquanto uma skill que recebeu "não instale" continuar instalada. Nunca bloqueia.

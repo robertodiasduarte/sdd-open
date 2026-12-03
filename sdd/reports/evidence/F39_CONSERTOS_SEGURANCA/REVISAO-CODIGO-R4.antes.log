@@ -1,0 +1,17 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k TestRevisaoCodigoRodada4
+F
+======================================================================
+FAIL: test_r2_claude_olhe_antes_da_versao_antiga_nao_vale (test_f39_consertos.TestRevisaoCodigoRodada4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f39-consertos-seguranca/tests/test_f39_consertos.py", line 266, in test_r2_claude_olhe_antes_da_versao_antiga_nao_vale
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : RESULTADO: NENHUMA PENDENTE
+→ todas as skills de terceiros instaladas foram conferidas nesta versão.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.331s
+
+FAILED (failures=1)
+[exit=1]

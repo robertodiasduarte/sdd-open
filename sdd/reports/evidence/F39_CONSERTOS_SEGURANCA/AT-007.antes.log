@@ -1,0 +1,8 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k at007
+# árvore: git archive 78de241 (código de origem) + tests/test_f39_consertos.py deste commit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.097s
+
+OK
+[exit=0]

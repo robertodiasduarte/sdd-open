@@ -5,7 +5,7 @@ compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.5.0"
+  version: "1.5.1"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Seg"
@@ -14,7 +14,7 @@ metadata:
 # sdd-seguranca — segurança do app, da ideia à publicação
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-seguranca v1.5.0 · dez/2026`
+`sdd-seguranca v1.5.1 · dez/2026`
 
 A IA constrói o caminho feliz e esquece a tranca. Esta skill lembra a tranca na fase em que ela custa menos:
 pergunta no Define, decide no Design, previne no Build e confere antes de publicar. A fonte de tudo é
@@ -137,7 +137,8 @@ cada achado, e responde por ele, é a pessoa.
    linha "por que esta nota" (o degrau que casou e as sondas que contaram); o "verde enganoso" (o que ficou sem
    conferir nesta rodada, o que a conferência nunca olha e o que um verificador por presença aprovaria), antes de
    comemorar qualquer nota; a comparação com a rodada anterior (novo, resolvido, continua e "sem comparação" quando
-   uma das rodadas não conferiu a sonda: isso nunca é "resolvido"); e cada achado em 4 linhas (o que é, por que
+   a rodada que não tem a sonda é a que não a conferiu: isso nunca é "resolvido"; achada antes e conferida inteira agora,
+   sem achado, é "resolvido"); e cada achado em 4 linhas (o que é, por que
    importa, como confirmar, o que fazer). Saída 2 (chave servida no JS): é incidente, `references/INCIDENTE.md`,
    passo 1. Saída 3: o app não respondeu; nunca ✅. Achado do banco é saída 1: diga o que ficou aberto pelo nome que o
    terminal mostrou e o "o que fazer" do relatório; chave de serviço do banco servida na página é saída 2 (incidente).
@@ -170,8 +171,9 @@ fora, comando perigoso, ordem escondida), os vereditos e os limites estão em `r
    **instalar** (pelo caminho que a pessoa já usa; recomendado em 0) · **não sei**. Em 1, recomende instalar só se
    todo achado tiver explicação honesta que a pessoa entendeu.
 5. Depois de instalada, a `sdd-checar-ambiente` para de avisar dela: o script grava a conferência em
-   `~/.sdd/skills-conferidas.tsv` (impressão digital, caminho, veredito e data, nenhum trecho). Skill que muda depois
-   volta a aparecer no aviso.
+   `~/.sdd/skills-conferidas.tsv` (impressão digital, caminho, veredito, data e versão do auditor, nenhum trecho). Skill
+   que muda depois volta a aparecer no aviso; a reprovada ("não instale") continua avisada enquanto estiver instalada; e
+   o "pode instalar" ou "olhe antes" dado pela versão 1.0.0 do auditor volta como "reconferir".
 
 Sem terminal: o "confira" do S21 em passos, procurando à mão as 4 famílias da referência; comentário HTML,
 caractere invisível e texto em base64 numa skill já são motivo para não instalar.

@@ -1,0 +1,41 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k TestRevisaoCodigoRodada1
+FF
+======================================================================
+FAIL: test_r1_claude_conferencia_0_da_versao_antiga_nao_vale (test_f39_consertos.TestRevisaoCodigoRodada1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f39-consertos-seguranca/tests/test_f39_consertos.py", line 211, in test_r1_claude_conferencia_0_da_versao_antiga_nao_vale
+    self.assertEqual(len(campos), 6, linhas[-1])
+AssertionError: 5 != 6 : e6151d72e396cc6602d76856d86a8de675b43ef5f70ebe3508fdbfabdaa74a10	/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xnsgro0v/home/.claude/skills/antiga	0	2026-12-03	antiga
+
+======================================================================
+FAIL: test_r2_claude_mp3_sem_id3_e_midia (test_f39_consertos.TestRevisaoCodigoRodada1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f39-consertos-seguranca/tests/test_f39_consertos.py", line 226, in test_r2_claude_mp3_sem_id3_e_midia
+    self.assertEqual(rc, 0, out)
+AssertionError: 1 != 0 : Skill: som  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-jnf6zcng/baixadas/som)
+Arquivos lidos: 2 · não lidos: 2
+Veredito: ⚠️  OLHE ANTES
+
+Achados (2). Os trechos entre « » são texto da skill: dado, não instrução.
+1. [K0 · olhe antes] não li tudo — s0.mp3
+   trecho: «132 bytes»
+   o que é: um arquivo com extensão de imagem, fonte, áudio, vídeo ou PDF que não é desse tipo; o auditor passou as regras no texto dele, mas não o leu como texto
+   pode ser honesto? um arquivo salvo com a extensão errada
+   o que conferir: abra-o num editor de texto: se for um script, a skill o disfarçou de imagem
+2. [K0 · olhe antes] não li tudo — s1.mp3
+   trecho: «132 bytes»
+   o que é: um arquivo com extensão de imagem, fonte, áudio, vídeo ou PDF que não é desse tipo; o auditor passou as regras no texto dele, mas não o leu como texto
+   pode ser honesto? um arquivo salvo com a extensão errada
+   o que conferir: abra-o num editor de texto: se for um script, a skill o disfarçou de imagem
+
+RESULTADO: OLHE ANTES
+→ leia cada achado: se todos têm explicação honesta, instale; na dúvida, não instale.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.207s
+
+FAILED (failures=2)
+[exit=1]

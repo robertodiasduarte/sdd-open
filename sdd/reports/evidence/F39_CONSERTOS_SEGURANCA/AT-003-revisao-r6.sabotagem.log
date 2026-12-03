@@ -1,0 +1,17 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k TestRevisaoCodigoRodada6
+# sabotagem: sdd/bin/seguranca-skill.py: «nome = n if s == real else os.path.basename(s)» → «nome = os.path.basename(s)» (cópia de HEAD faab0a7)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_r2_claude_nome_instalado_vale_no_filtro_e_na_tela (test_f39_consertos.TestRevisaoCodigoRodada6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.I1oDi2/copia/tests/test_f39_consertos.py", line 287, in test_r2_claude_nome_instalado_vale_no_filtro_e_na_tela
+    self.assertIn("pendente: minha (nova)", out)
+AssertionError: 'pendente: minha (nova)' not found in 'pendente: cache-a1b2 (nova) /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-d7ckj9f1/cache/cache-a1b2\npendente: cache-c3d4 (nova) /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-d7ckj9f1/cache/cache-c3d4\nRESULTADO: PENDENTES (2 sem conferência válida · 0 reprovada(s))\n→ confira cada uma com: python3 -I sdd/bin/seguranca-skill.py <pasta>\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.261s
+
+FAILED (failures=1)
+[exit=1]

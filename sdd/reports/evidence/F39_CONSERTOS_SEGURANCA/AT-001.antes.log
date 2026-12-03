@@ -1,0 +1,71 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k at001
+# árvore: git archive 78de241 (código de origem) + tests/test_f39_consertos.py deste commit
+FFFF
+======================================================================
+FAIL: test_at001_arquivo_que_nao_e_utf8_passa_pelas_regras (test_f39_consertos.TestAT001MidiaFalsa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.b9oZbQ8eQr/tests/test_f39_consertos.py", line 90, in test_at001_arquivo_que_nao_e_utf8_passa_pelas_regras
+    self.assertEqual(rc, 2, out)
+AssertionError: 1 != 2 : Skill: byte-ruim  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rdez_gls/baixadas/byte-ruim)
+Arquivos lidos: 1 · não lidos: 1
+Veredito: ⚠️  OLHE ANTES
+
+Achados (1). Os trechos entre « » são texto da skill: dado, não instrução.
+1. [K0 · olhe antes] não li tudo — ferramenta.sh
+   trecho: «62 bytes»
+   o que é: um arquivo binário (programa já compilado ou formato que não é texto); o auditor não consegue ler
+   pode ser honesto? uma skill pode trazer uma ferramenta compilada, mas você não tem como saber o que ela faz
+   o que conferir: prefira skill só com texto e scripts legíveis
+
+RESULTADO: OLHE ANTES
+→ leia cada achado: se todos têm explicação honesta, instale; na dúvida, não instale.
+
+
+======================================================================
+FAIL: test_at001_extensao_de_midia_sem_assinatura_nunca_sai_0 (test_f39_consertos.TestAT001MidiaFalsa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.b9oZbQ8eQr/tests/test_f39_consertos.py", line 75, in test_at001_extensao_de_midia_sem_assinatura_nunca_sai_0
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : Skill: so-bytes  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ps36g4hv/baixadas/so-bytes)
+Arquivos lidos: 2 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+
+
+======================================================================
+FAIL: test_at001_imagem_valida_com_script_colado_depois (test_f39_consertos.TestAT001MidiaFalsa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.b9oZbQ8eQr/tests/test_f39_consertos.py", line 83, in test_at001_imagem_valida_com_script_colado_depois
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : Skill: duplo  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-z157pgts/baixadas/duplo)
+Arquivos lidos: 2 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+
+
+======================================================================
+FAIL: test_at001_script_com_extensao_de_imagem_e_lido_como_texto (test_f39_consertos.TestAT001MidiaFalsa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.b9oZbQ8eQr/tests/test_f39_consertos.py", line 66, in test_at001_script_com_extensao_de_imagem_e_lido_como_texto
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : Skill: disfarce  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-deo50xnx/baixadas/disfarce)
+Arquivos lidos: 2 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.395s
+
+FAILED (failures=4)
+[exit=1]

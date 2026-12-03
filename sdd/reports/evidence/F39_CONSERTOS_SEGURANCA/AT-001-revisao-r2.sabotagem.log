@@ -1,0 +1,23 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k TestRevisaoCodigoRodada2
+# sabotagem: sdd/bin/seguranca-skill.py: «camada not in (0, 3)» → «camada != 0» (cópia de HEAD c7c719a)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_r1_claude_texto_utf16_com_extensao_de_midia_nao_e_midia (test_f39_consertos.TestRevisaoCodigoRodada2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.CBlEGz/copia/tests/test_f39_consertos.py", line 248, in test_r1_claude_texto_utf16_com_extensao_de_midia_nao_e_midia
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : Skill: utf16  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-c2fu0vof/baixadas/utf16)
+Arquivos lidos: 2 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.354s
+
+FAILED (failures=1)
+[exit=1]

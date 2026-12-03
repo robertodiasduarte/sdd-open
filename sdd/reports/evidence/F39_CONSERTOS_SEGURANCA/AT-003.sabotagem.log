@@ -1,0 +1,17 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k at003
+# sabotagem: sdd/bin/seguranca-skill.py: «for s in achar_skills(real):» → «for s in [real]:» (cópia de HEAD 49809c7)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at003_skill_em_subpasta_e_pendente_ate_conferir (test_f39_consertos.TestAT003Aninhada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.6Kv7rt/copia/tests/test_f39_consertos.py", line 129, in test_at003_skill_em_subpasta_e_pendente_ate_conferir
+    self.assertIn("pendente: minha-skill (nova)", out)
+AssertionError: 'pendente: minha-skill (nova)' not found in 'pendente: repo (nova) /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-nus0fchh/home/.claude/skills/repo\nRESULTADO: PENDENTES (1 sem conferência · 0 reprovada(s))\n→ confira cada uma com: python3 -I sdd/bin/seguranca-skill.py <pasta>\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.095s
+
+FAILED (failures=1)
+[exit=1]

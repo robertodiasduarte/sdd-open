@@ -1,0 +1,36 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k at002
+# árvore: git archive 78de241 (código de origem) + tests/test_f39_consertos.py deste commit
+FF
+======================================================================
+FAIL: test_at002_pasta_que_nao_lista_vira_achado (test_f39_consertos.TestAT002PastaNaoLida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.SxRFDC6yXY/tests/test_f39_consertos.py", line 109, in test_at002_pasta_que_nao_lista_vira_achado
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : Skill: trancada  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-n0qki57z/baixadas/trancada)
+Arquivos lidos: 1 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+
+
+======================================================================
+FAIL: test_at002_pasta_sem_permissao_de_busca_vira_achado (test_f39_consertos.TestAT002PastaNaoLida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.SxRFDC6yXY/tests/test_f39_consertos.py", line 116, in test_at002_pasta_sem_permissao_de_busca_vira_achado
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : Skill: trancada  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wvndqws7/baixadas/trancada)
+Arquivos lidos: 1 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.296s
+
+FAILED (failures=2)
+[exit=1]

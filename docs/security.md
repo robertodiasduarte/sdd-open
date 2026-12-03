@@ -103,8 +103,9 @@ grade" line (the step of the fixed ladder that matched and the probes that count
 catalog: other pages, anything behind the login, anything that writes, usage limits) and the findings a public checker
 would pass by presence (it gave an A to `Strict-Transport-Security: max-age=0`, which turns HSTS off). Then the
 comparison with the previous run of the same address (the newest `APP_PUBLICADO.md` under `sdd/reports/evidence/`):
-new, solved, still there, and "no comparison" when one of the runs did not check the probe, which is never counted as
-solved. A run without a grade keeps the report it would overwrite in `APP_PUBLICADO.anterior.md`. Each finding comes in
+new, solved, still there, and "no comparison" when the run that lacks the probe is the one that did not check it,
+which is never counted as solved (found before and fully checked now with no finding is solved); the same address is
+one that differs only in the case of the scheme and host, never of the path. A run without a grade keeps the report it would overwrite in `APP_PUBLICADO.anterior.md`. Each finding comes in
 4 lines written for a non-technical reader, all from the catalog (what it is, why it matters, how to confirm, what to
 do), and the report ends with the manual steps, numbered: S07, S08 and the item of every probe left unchecked. `--ficha` prints the single line the release copies to the handoff, in `## Falta`, never as a bug and never in
 `## Alertas`: findings count as pending only when the Define recorded the `rota-publica`, `login`, `banco` or `upload` trigger
@@ -179,6 +180,8 @@ and marked as data, not instruction. The rules and their ids are listed in
 | `2` | `RESULTADO: NÃO INSTALE` — a hidden order, download-and-run, or reading a secret **and** sending data out |
 | `64` | `RESULTADO: ERRO DE USO` — the folder has no `SKILL.md` (not even 3 levels down) |
 
-Each check appends a line to `~/.sdd/skills-conferidas.tsv` (or `$SDD_HOME`): fingerprint, path, verdict, date and
-name, never skill text. `sdd-checar-ambiente` reads it through `--pendentes` and shows **one** ⚠️ line while a
-third-party skill in the agents' skill folders has a version nobody checked (new or changed). It never blocks.
+Each check appends a line to `~/.sdd/skills-conferidas.tsv` (or `$SDD_HOME`): fingerprint, path, verdict, date,
+name and auditor version, never skill text. `sdd-checar-ambiente` reads it through `--pendentes` and shows **one** ⚠️ line while a
+third-party skill in the agents' skill folders has a version nobody checked (new, changed, or checked by the auditor's
+1.0.0 with "can install" or "look first", which is checked again), and its own ⚠️ line while a skill that got "do not
+install" is still installed. It never blocks.

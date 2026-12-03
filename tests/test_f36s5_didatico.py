@@ -325,7 +325,7 @@ class AnteriorNaoConfiavel(Base):
         rc, out, err = self.roda([BASH, SCRIPT, "--catalogo", CATALOGO, "--saida", atalho / "rodada/APP_PUBLICADO.md"], p)
         self.assertEqual(rc, 0, out + err)
         self.assertIn("primeira rodada para este endereço", out + err)
-        self.assertIn("seguranca-app 1.4.0", saida.read_text(encoding="utf-8"))   # gravou pelo atalho
+        self.assertIn("seguranca-app 1.4.1", saida.read_text(encoding="utf-8"))   # gravou pelo atalho
         self.assertIn("Primeira rodada para este endereço", saida.read_text(encoding="utf-8"))
 
 
@@ -394,7 +394,7 @@ class Textos(Base):
                   "rodada anterior", "sem comparação", "O que sobra à mão"):
             self.assertIn(t, modo, t)
         self.assertNotIn("o risco neste app, como consertar, como provar", modo)
-        self.assertIn('version: "1.5.0"', skill)
+        self.assertIn('version: "1.5.1"', skill)
         falar = " ".join((RAIZ / ".agents/skills/sdd-seguranca/references/como-falar.md").read_text(encoding="utf-8").split())
         for t in ("verde enganoso", "rodada anterior", "sem comparação"):
             self.assertIn(t, falar)
@@ -403,7 +403,7 @@ class Textos(Base):
             self.assertIn(t, ref)
         release = (RAIZ / ".agents/skills/sdd-release/SKILL.md").read_text(encoding="utf-8")
         self.assertIn('version: "2.24.3"', release)
-        self.assertIn('VERSAO = "1.4.0"', SCRIPT.read_text(encoding="utf-8"))
+        self.assertIn('VERSAO = "1.4.1"', SCRIPT.read_text(encoding="utf-8"))
         manifesto = (RAIZ / "MANIFEST.txt").read_text(encoding="utf-8").splitlines()
         for arq in ("tests/test_f36s5_didatico.py", "sdd/bin/seguranca-app.sh",
                     ".agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md"):

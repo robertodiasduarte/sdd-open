@@ -64,7 +64,8 @@ prove pelo "confira" e pelo teste do item antes de publicar a correção.
    linha "por que esta nota" (o degrau que casou e as sondas que contaram); o "verde enganoso" (o que ficou sem
    conferir nesta rodada, o que a conferência nunca olha e o que um verificador por presença aprovaria), antes de
    comemorar qualquer nota; a comparação com a rodada anterior (novo, resolvido, continua e "sem comparação" quando
-   uma das rodadas não conferiu a sonda: isso nunca é "resolvido"); e cada achado em 4 linhas (o que é, por que
+   a rodada que não tem a sonda é a que não a conferiu: isso nunca é "resolvido"; achada antes e conferida inteira agora,
+   sem achado, é "resolvido"); e cada achado em 4 linhas (o que é, por que
    importa, como confirmar, o que fazer). Saída 2 (chave servida no JS): é incidente, `references/INCIDENTE.md`,
    passo 1. Saída 3: o app não respondeu; nunca ✅. Achado do banco é saída 1: diga o que ficou aberto pelo nome que o
    terminal mostrou e o "o que fazer" do relatório; chave de serviço do banco servida na página é saída 2 (incidente).
@@ -150,8 +151,9 @@ decide sobre cada achado também.
 ## SKILL.md
 <<<< antes
 5. Depois de instalada, a `sdd-checar-ambiente` para de avisar dela: o script grava a conferência em
-   `~/.sdd/skills-conferidas.tsv` (impressão digital, caminho, veredito e data, nenhum trecho). Skill que muda depois
-   volta a aparecer no aviso.
+   `~/.sdd/skills-conferidas.tsv` (impressão digital, caminho, veredito, data e versão do auditor, nenhum trecho). Skill
+   que muda depois volta a aparecer no aviso; a reprovada ("não instale") continua avisada enquanto estiver instalada; e
+   o "pode instalar" ou "olhe antes" dado pela versão 1.0.0 do auditor volta como "reconferir".
 ====
 5. Anote de onde a skill veio e a data da conferência: skill que muda depois precisa de outra conferência.
 >>>> depois
@@ -225,10 +227,12 @@ Com várias skills na pasta (um repositório inteiro), cada uma é conferida e a
 
 Cada conferência acrescenta uma linha a `~/.sdd/skills-conferidas.tsv` (ou `$SDD_HOME`): impressão digital (sha256 dos
 caminhos e do conteúdo inteiro de cada arquivo lido; o que passou do teto de leitura entra só com caminho e tamanho,
-sem ser aberto; fica de fora a `.git` da raiz), caminho, veredito, data e nome. Nenhum trecho da skill.
+sem ser aberto; a pasta que não pôde ser listada e o arquivo que não pôde ser consultado entram pelo caminho; fica de
+fora a `.git` da raiz), caminho, veredito, data, nome e versão do auditor. Nenhum trecho da skill.
 `--sem-registro` desliga. A `sdd-checar-ambiente` roda `--pendentes`, que olha as pastas de skills dos agentes
 (`~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills` e as do projeto) e mostra uma linha ⚠️ enquanto houver skill de
-terceiro cuja versão atual não foi conferida. A mesma skill baixada numa pasta temporária e depois copiada na instalação
+terceiro cuja versão atual não foi conferida (o "pode instalar" e o "olhe antes" da 1.0.0 do auditor voltam como
+"reconferir"), e outra linha ⚠️ enquanto uma skill que recebeu "não instale" continuar instalada. A mesma skill baixada numa pasta temporária e depois copiada na instalação
 tem a mesma impressão.
 ====
 ## Depois de instalar

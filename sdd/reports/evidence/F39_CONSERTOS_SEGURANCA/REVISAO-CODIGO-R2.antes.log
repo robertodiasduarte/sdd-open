@@ -1,0 +1,31 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k TestRevisaoCodigoRodada2
+FF
+======================================================================
+FAIL: test_r1_claude_texto_utf16_com_extensao_de_midia_nao_e_midia (test_f39_consertos.TestRevisaoCodigoRodada2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f39-consertos-seguranca/tests/test_f39_consertos.py", line 248, in test_r1_claude_texto_utf16_com_extensao_de_midia_nao_e_midia
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : Skill: utf16  (/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-vxkmg61g/baixadas/utf16)
+Arquivos lidos: 2 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+
+
+======================================================================
+FAIL: test_r1_codex_aprovacao_antiga_mais_recente_vence (test_f39_consertos.TestRevisaoCodigoRodada2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f39-consertos-seguranca/tests/test_f39_consertos.py", line 241, in test_r1_codex_aprovacao_antiga_mais_recente_vence
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : RESULTADO: NENHUMA PENDENTE
+→ todas as skills de terceiros instaladas foram conferidas nesta versão.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.471s
+
+FAILED (failures=2)
+[exit=1]

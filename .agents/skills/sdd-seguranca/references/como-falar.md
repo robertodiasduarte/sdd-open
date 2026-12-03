@@ -24,7 +24,8 @@ seção "Como falar com o aluno" do `SKILL.md` dá o formato; este arquivo dá a
   que ficou de fora";
 - rodada anterior — "a última conferência do mesmo endereço; o relatório diz o que é novo, o que foi resolvido e o que
   continua";
-- sem comparação — "a sonda ficou sem conferir numa das duas rodadas; não dá para dizer se foi resolvida";
+- sem comparação — "a sonda falta numa das rodadas e foi essa rodada que não a conferiu; não dá para dizer se foi
+  resolvida" (achada antes e conferida inteira agora, sem achado, é resolvido).
 - rodada semanal — "o GitHub confere o app sozinho toda segunda, compara com a última publicação e só avisa se piorou";
 - issue — "um cartão de 'problema' no repositório do GitHub; quando ele é aberto, chega um e-mail para você".
 

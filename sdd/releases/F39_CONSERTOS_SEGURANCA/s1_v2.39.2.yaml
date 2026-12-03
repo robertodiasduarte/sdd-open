@@ -1,0 +1,19 @@
+feature_id: F39_CONSERTOS_SEGURANCA
+slice_id: s1
+versao: 2.39.2
+data: 2026-12-03
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "seguranca-skill.py 1.0.1: arquivo com extensão de mídia só conta como visto com a assinatura do formato (sem ela, K0-midia), todo arquivo que não é UTF-8 passa pelas regras visíveis, pasta que não pôde ser listada vira K0-pasta e entra na impressão digital; --pendentes acha a skill em subpasta, pelo nome instalado, avisa a reprovada ainda instalada e devolve como reconferir o pode instalar e o olhe antes gravados pela 1.0.0 (registro com a versão do auditor); seguranca-app.sh 1.4.1: o relatório anterior é o do mesmo endereço com esquema e host sem diferença de maiúsculas e o resto exato; sdd-seguranca 1.5.1 e sdd-checar-ambiente 1.10.2 com o texto exato do sem comparação e a linha da reprovada; AT-001 a AT-008 (AT-006 e AT-007 regressão, verdes nos dois lados, os outros vermelhos antes); 11 sabotagens pegas; Verify Gate --strict verde em 51249dd: 24 testes da F39 e 3.495 da suíte (8 pulados)"
+descricao: "o auditor de skills de terceiros deixa de contar como lido o que não leu (arquivo disfarçado de imagem, pasta que não abre) e continua avisando a skill reprovada que ficou instalada; a conferência do app acha a rodada anterior do mesmo endereço sem confundir páginas diferentes"
+deploy: release automática pelo workflow release.yml (tag v2.39.2 no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261203-120936 sha256=1a73534ad158c3e43568b8cba70bc5cb5b619f4fe173e69b99fa7620a6fc0840 diversidade=vendor"
+avisos:
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório não tem sdd/config.yaml)"
+  - "defeito 7 (chave publicável também como Bearer) registrado e fechado por decisão do Roberto: medido só num Supabase local descartável (a leitura não mudou); o Supabase hospedado não foi medido"
+  - "o registro de conferência é do computador, não do projeto: um projeto ainda com o auditor 1.0.0 grava linha sem a versão, que o 1.0.1 mostra como reconferir (o aviso pode ir e voltar até todos atualizarem; erra para o lado de avisar)"
+  - "caminho que só difere em %2f e %2F conta como outro endereço: a rodada sai sem comparação, nunca resolvido por engano"
+  - "mídia com assinatura não passa pelos canais escondidos (comentário HTML, invisível, base64), só pelas regras visíveis (DESIGN Decision 2); ✨ examinar esses canais na mídia com limiar de falso positivo"
+  - "revisão do código em 8 rodadas, acima do teto de 3: duas mudanças de base (v2.39.0 e v2.39.1, a F36S6 mexeu nos mesmos arquivos) e achados reais nas rodadas 4, 6 e 7; a 8ª sem nada a aplicar"

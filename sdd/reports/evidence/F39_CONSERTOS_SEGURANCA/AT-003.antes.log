@@ -1,0 +1,18 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k at003
+# árvore: git archive 78de241 (código de origem) + tests/test_f39_consertos.py deste commit
+F
+======================================================================
+FAIL: test_at003_skill_em_subpasta_e_pendente_ate_conferir (test_f39_consertos.TestAT003Aninhada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.YsukrZF9td/tests/test_f39_consertos.py", line 128, in test_at003_skill_em_subpasta_e_pendente_ate_conferir
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : RESULTADO: NENHUMA PENDENTE
+→ todas as skills de terceiros instaladas foram conferidas nesta versão.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.097s
+
+FAILED (failures=1)
+[exit=1]

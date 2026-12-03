@@ -55,7 +55,7 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
 import sys
 import base64, datetime, html.parser, http.client, json, os, re, ssl, subprocess, unicodedata, urllib.parse
 
-VERSAO = "1.4.0"
+VERSAO = "1.4.1"
 CAMPOS = ["stack", "fase", "gravidade", "bloqueia", "agents", "gatilho", "padrao", "arquivos",
           "frase", "evitar", "at", "confira", "ref"]
 CATALOGO_REL = ".agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md"
@@ -1232,6 +1232,15 @@ def sem_atalho(arq):
     return True
 
 
+def chave_url(u):
+    """O endereço para achar a rodada anterior: esquema e host sem diferença de maiúsculas, o caminho exato (/App e
+    /app são páginas diferentes) — F39, AT-005. O que vem antes do esquema (a marca de código) vai junto."""
+    m = re.match(r"([^A-Za-z]*[A-Za-z][A-Za-z0-9+.-]*://)([^/?#\s`@]*@)?([^/?#\s`]*)(.*)", u, re.S)
+    if not m:
+        return u
+    return m.group(1).lower() + (m.group(2) or "") + m.group(3).lower() + m.group(4)   # usuário e senha como estão
+
+
 def ler_anterior(arq, url_escrita):
     """Um relatório anterior aceito, ou None. Só sai dele: data, commit e ids de sonda conhecida (S17, S12)."""
     try:
@@ -1249,7 +1258,7 @@ def ler_anterior(arq, url_escrita):
     m = re.fullmatch(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) · commit: ([0-9A-Za-z]{1,12}|-) · seguranca-app [0-9.]{1,12}",
                      campo("data") or "")
     u = campo("url") or ""
-    if not m or u.split(" · requisições:", 1)[0].lower() != url_escrita.lower():   # N1 da revisão D1
+    if not m or chave_url(u.split(" · requisições:", 1)[0]) != chave_url(url_escrita):   # N1 da revisão D1; F39
         return None
     limite = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
     if m.group(1) > limite:

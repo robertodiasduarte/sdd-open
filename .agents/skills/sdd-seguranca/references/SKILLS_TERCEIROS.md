@@ -50,9 +50,13 @@ largura zero, de direção ou de tag; o texto das tags é decodificado no relat�
 casa uma regra). `K4-base64-texto` (base64 que decodifica para texto comum) dá "olhe antes".
 
 **K0 — não li tudo.** `K0-atalho` (atalho para fora da pasta, ou para qualquer pasta, que não é seguido),
-`K0-binario` (programa compilado, pacote `.zip` ou `.gz`, ou outro formato que não é texto; imagem, fonte, áudio, vídeo e
-PDF contam como vistos), `K0-grande` (acima de 1 MiB), `K0-demais` (acima de 2.000 arquivos) e `K0-ilegivel` (arquivo
-que não abriu) dão "olhe antes": nunca "pode instalar" sobre o que não foi lido.
+`K0-binario` (programa compilado, pacote `.zip` ou `.gz`, ou outro formato que não é texto), `K0-midia` (extensão de
+imagem, fonte, áudio, vídeo ou PDF sem a assinatura de nenhum desses formatos nos primeiros bytes), `K0-grande` (acima de
+1 MiB), `K0-demais` (acima de 2.000 arquivos), `K0-ilegivel` (arquivo que não abriu ou não pôde ser consultado) e
+`K0-pasta` (pasta que não pôde ser listada) dão "olhe antes": nunca "pode instalar" sobre o que não foi lido. Só a mídia
+com assinatura de verdade conta como vista. Todo arquivo que não é texto UTF-8 (mídia de verdade inclusive) passa pelas
+regras visíveis de K1 a K4: um script com um byte inválido, ou colado depois de uma imagem válida, ainda dá "não
+instale"; os canais escondidos ficam só para texto, porque dado binário os imita por acaso.
 
 ## O que o auditor nunca faz
 
@@ -66,10 +70,12 @@ que não abriu) dão "olhe antes": nunca "pode instalar" sobre o que não foi li
 
 Cada conferência acrescenta uma linha a `~/.sdd/skills-conferidas.tsv` (ou `$SDD_HOME`): impressão digital (sha256 dos
 caminhos e do conteúdo inteiro de cada arquivo lido; o que passou do teto de leitura entra só com caminho e tamanho,
-sem ser aberto; fica de fora a `.git` da raiz), caminho, veredito, data e nome. Nenhum trecho da skill.
+sem ser aberto; a pasta que não pôde ser listada e o arquivo que não pôde ser consultado entram pelo caminho; fica de
+fora a `.git` da raiz), caminho, veredito, data, nome e versão do auditor. Nenhum trecho da skill.
 `--sem-registro` desliga. A `sdd-checar-ambiente` roda `--pendentes`, que olha as pastas de skills dos agentes
 (`~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills` e as do projeto) e mostra uma linha ⚠️ enquanto houver skill de
-terceiro cuja versão atual não foi conferida. A mesma skill baixada numa pasta temporária e depois copiada na instalação
+terceiro cuja versão atual não foi conferida (o "pode instalar" e o "olhe antes" da 1.0.0 do auditor voltam como
+"reconferir"), e outra linha ⚠️ enquanto uma skill que recebeu "não instale" continuar instalada. A mesma skill baixada numa pasta temporária e depois copiada na instalação
 tem a mesma impressão.
 
 ## Limites conhecidos

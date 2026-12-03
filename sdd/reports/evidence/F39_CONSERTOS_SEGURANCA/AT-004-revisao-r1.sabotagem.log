@@ -1,0 +1,19 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k TestRevisaoCodigoRodada1
+# sabotagem: sdd/bin/seguranca-skill.py: «                        ver = "reconferir"» → «                        pass» (cópia de HEAD c7c719a)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_r1_claude_conferencia_0_da_versao_antiga_nao_vale (test_f39_consertos.TestRevisaoCodigoRodada1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mQzF3Q/copia/tests/test_f39_consertos.py", line 218, in test_r1_claude_conferencia_0_da_versao_antiga_nao_vale
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : RESULTADO: NENHUMA PENDENTE
+→ todas as skills de terceiros instaladas foram conferidas nesta versão.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.484s
+
+FAILED (failures=1)
+[exit=1]

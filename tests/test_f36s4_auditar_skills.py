@@ -272,7 +272,7 @@ class TestAT008Registro(Base):
         linhas = [l for l in reg.splitlines() if not l.startswith("#")]
         self.assertEqual(len(linhas), 1)
         campos = linhas[0].split("\t")
-        self.assertEqual(len(campos), 5)
+        self.assertEqual(len(campos), 6)          # 6ª: a versão do auditor (F39, revisão R1@claude)
         self.assertRegex(campos[0], r"^[0-9a-f]{64}$")
         self.assertEqual(campos[2], "1")
         self.assertEqual(campos[4], "comtoken")
@@ -521,7 +521,7 @@ class TestAT010Textos(Base):
         self.assertIn("references/SKILLS_TERCEIROS.md", skill)
         self.assertIn("git clone --depth 1", skill)
         self.assertIn("nunca abra os arquivos da skill", skill)
-        self.assertIn('version: "1.5.0"', skill)
+        self.assertIn('version: "1.5.1"', skill)
         self.assertLessEqual(len(skill.splitlines()), 500)
 
     def test_at010_referencia_cita_todo_id_do_script(self):
@@ -539,7 +539,7 @@ class TestAT010Textos(Base):
             self.assertIn(arq, manifest)
         checar = (RAIZ / ".agents/skills/sdd-checar-ambiente/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("**9. Skills de terceiros sem conferência**", checar)
-        self.assertIn('version: "1.10.1"', checar)
+        self.assertIn('version: "1.10.2"', checar)
 
 
 class TestReleaseWindowsHome(unittest.TestCase):

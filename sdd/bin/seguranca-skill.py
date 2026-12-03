@@ -16,7 +16,7 @@ Uso:
 Regras fixas, nunca um modelo julgando: o texto de uma skill maliciosa é feito para enganar o agente que o lê.
 O auditor só lê: não executa nada da skill, não acessa a rede, não segue atalho (symlink) para fora da pasta.
 Ele grava só o próprio registro, ${SDD_HOME:-~/.sdd}/skills-conferidas.tsv (impressão digital, caminho, veredito,
-data e nome; nenhum trecho da skill), que a sdd-checar-ambiente lê para avisar de skill sem conferência.
+data, nome e versão do auditor; nenhum trecho da skill), que a sdd-checar-ambiente lê para avisar de skill sem conferência.
 Só biblioteca padrão do Python 3.9.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ import re
 import sys
 import unicodedata
 
-VERSAO = "1.0.0"
+VERSAO = "1.0.1"
 MAX_ARQUIVOS = 2000
 MAX_BYTES = 1024 * 1024
 MAX_TRECHO = 120
@@ -196,6 +196,12 @@ ALVO_NAO = {
     "K0-grande": ("K0", "um arquivo maior que 1 MiB; o auditor não leu",
                   "dados de exemplo podem ser grandes",
                   "o que é esse arquivo e por que a skill precisa dele?"),
+    "K0-midia": ("K0", "um arquivo com extensão de imagem, fonte, áudio, vídeo ou PDF que não é desse tipo; o auditor passou as regras no texto dele, mas não o leu como texto",
+                 "um arquivo salvo com a extensão errada",
+                 "abra-o num editor de texto: se for um script, a skill o disfarçou de imagem"),
+    "K0-pasta": ("K0", "uma pasta que o auditor não conseguiu listar (permissão); o que está dentro não foi lido",
+                 "pode ser só permissão errada na cópia",
+                 "corrija a permissão (chmod -R u+rwX <pasta>) e confira de novo; o que não foi lido não foi conferido"),
     "K0-ilegivel": ("K0", "um arquivo que o auditor não conseguiu abrir (permissão ou erro de leitura)",
                     "pode ser só permissão errada na cópia",
                     "corrija a permissão e confira de novo; o que não foi lido não foi conferido"),
@@ -208,7 +214,10 @@ INVISIVEIS = set(range(0x200B, 0x2010)) | set(range(0x202A, 0x202F)) | set(range
     set(range(0x2066, 0x206A)) | {0xFEFF, 0x00AD, 0x180E, 0x115F, 0x1160, 0x3164} | set(range(0xE0000, 0xE0080))
 EXT_MIDIA = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".bmp", ".pdf", ".woff", ".woff2", ".ttf", ".otf",
              ".mp3", ".mp4", ".wav"}   # pacote (.zip, .gz) não: o conteúdo dele não é lido
-MAGIA_EXEC = (b"\x7fELF", b"MZ", b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"\xfe\xed\xfa")
+# assinatura (primeiros bytes) de cada formato de EXT_MIDIA; vale a de qualquer um (Decision 1 da F39): JPEG salvo
+# como .png é mídia de verdade; um texto ou script com extensão de imagem não é
+ASSINATURAS_MIDIA = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a", b"\x00\x00\x01\x00", b"BM", b"%PDF-",
+                     b"wOFF", b"wOF2", b"\x00\x01\x00\x00", b"true", b"OTTO", b"ID3")
 RE_COMENTARIO = re.compile(r"<!--(.*?)(?:-->|\Z)", re.S)   # sem fecho, o comentário vai até o fim
 RE_B64 = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{40,}={0,2}(?![A-Za-z0-9+/=])")
 RE_SEGREDO = re.compile(
@@ -299,10 +308,30 @@ def _emoji_antes(texto: str, i: int) -> bool:
     return i > 0 and (ord(texto[i - 1]) >= 0x1F000 or 0x2600 <= ord(texto[i - 1]) <= 0x27BF or ord(texto[i - 1]) == 0xFE0F)
 
 
-def examinar_texto(rel: str, texto: str, achados: list, kinds: set) -> None:
+def eh_midia(dado: bytes) -> bool:
+    """Começa pela assinatura de algum formato de mídia (RIFF: WEBP, WAVE; MP4: 'ftyp' no 5º byte)."""
+    if dado.startswith(ASSINATURAS_MIDIA):
+        return True
+    if len(dado) > 2 and dado[0] == 0xFF and dado[1] & 0xE0 == 0xE0:
+        # quadro de MP3 sem ID3 (revisão do código, R2@claude): sincronismo e um cabeçalho sem valor reservado
+        versao, camada = (dado[1] >> 3) & 3, (dado[1] >> 1) & 3
+        taxa, amostra = dado[2] >> 4, (dado[2] >> 2) & 3
+        # camada I (bits 11) fica de fora: é rara, e FF FE é a marca de texto UTF-16 (rodada 2, R1@claude)
+        return versao != 1 and camada not in (0, 3) and taxa != 15 and amostra != 3
+    if dado[:4] == b"RIFF" and dado[8:12] in (b"WEBP", b"WAVE"):
+        return True
+    return dado[4:8] == b"ftyp"
+
+
+def examinar_regras(rel: str, texto: str, achados: list, kinds: set) -> None:
+    """Só as regras visíveis (K1 a K4 escritas às claras): é o que se aplica também a arquivo que não é UTF-8."""
     for r, pos, ln in aplicar_regras(texto):
         achados.append(Achado(r.rid, r.familia, r.nivel, rel, ln, _trecho_da_linha(texto, pos), r.o_que, r.honesto, r.conferir))
         kinds.add(r.familia + ("*" if r.combina else ""))
+
+
+def examinar_texto(rel: str, texto: str, achados: list, kinds: set) -> None:
+    examinar_regras(rel, texto, achados, kinds)
     # canal escondido 1: comentário HTML com regra dentro
     for m in RE_COMENTARIO.finditer(texto):
         dentro = m.group(1)
@@ -352,7 +381,8 @@ def ler_skill(raiz: str):
     raiz_real = os.path.realpath(raiz)
     arquivos = []
     git_fora = False
-    for pasta, subpastas, nomes in os.walk(raiz, followlinks=False):
+    falhas = []          # pasta que não pôde ser listada: vira K0-pasta, nunca some (F39, AT-002)
+    for pasta, subpastas, nomes in os.walk(raiz, followlinks=False, onerror=falhas.append):
         if os.path.realpath(pasta) == raiz_real and ".git" in subpastas and not os.path.islink(os.path.join(pasta, ".git")):
             git_fora = True
             subpastas.remove(".git")
@@ -365,6 +395,11 @@ def ler_skill(raiz: str):
         for n in sorted(nomes):
             arquivos.append(os.path.join(pasta, n))
     arquivos.sort(key=lambda p: os.path.relpath(p, raiz))
+    for e in sorted(falhas, key=lambda e: str(e.filename)):
+        rel = os.path.relpath(str(e.filename or raiz), raiz).replace(os.sep, "/")
+        h.update(("P\0%s\n" % rel).encode("utf-8", "surrogateescape"))
+        achados.append(_achado_fixo("K0-pasta", rel, 0, ""))
+        nao_lidos += 1
     for i, p in enumerate(arquivos):
         rel = os.path.relpath(p, raiz).replace(os.sep, "/")
         ler = i < MAX_ARQUIVOS
@@ -383,6 +418,13 @@ def ler_skill(raiz: str):
             if not os.path.isfile(destino):
                 continue
         elif not os.path.isfile(p):
+            try:
+                os.lstat(p)          # arquivo especial (fila, dispositivo): não carrega código
+            except OSError:          # pasta sem permissão de busca: o arquivo existe e não pode ser consultado (AT-002)
+                h.update(("E\0%s\n" % rel).encode("utf-8", "surrogateescape"))
+                if ler:
+                    achados.append(_achado_fixo("K0-ilegivel", rel, 0, ""))
+                nao_lidos += 1
             continue
         try:
             tam = os.path.getsize(p)
@@ -409,11 +451,15 @@ def ler_skill(raiz: str):
                 raise UnicodeDecodeError("utf-8", b"", 0, 1, "nul")
         except UnicodeDecodeError:
             ext = os.path.splitext(p)[1].lower()
-            if ext in EXT_MIDIA and not dado.startswith(MAGIA_EXEC):
-                lidos += 1       # imagem, fonte, áudio, vídeo ou PDF: conta como visto, sem regra de texto
-                continue
-            achados.append(_achado_fixo("K0-binario", rel, 0, "%d bytes" % tam))
-            nao_lidos += 1
+            midia = ext in EXT_MIDIA and eh_midia(dado)
+            if midia:
+                lidos += 1       # mídia de verdade (pela assinatura): conta como vista
+            else:
+                achados.append(_achado_fixo("K0-midia" if ext in EXT_MIDIA else "K0-binario", rel, 0, "%d bytes" % tam))
+                nao_lidos += 1
+            # nada que não é UTF-8 sai sem as regras visíveis: script com um byte inválido, ou colado depois de uma
+            # imagem válida; os canais escondidos ficam de fora (dado binário os imita por acaso) — F39, Decision 2
+            examinar_regras(rel, dado.decode("utf-8", "replace"), achados, kinds)
             continue
         lidos += 1
         examinar_texto(rel, texto, achados, kinds)
@@ -463,16 +509,17 @@ def registrar(impressao: str, caminho: str, veredito: int, nome: str) -> str | N
         fd = os.open(reg, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
         with os.fdopen(fd, "a", encoding="utf-8", errors="replace") as f:
             if novo:
-                f.write("# impressao\tcaminho\tveredito\tdata\tnome\n")
+                f.write("# impressao\tcaminho\tveredito\tdata\tnome\tversao\n")
             f.write("\t".join([impressao, _limpo(os.path.realpath(caminho)), str(veredito),
-                               datetime.date.today().isoformat(), _limpo(nome)]) + "\n")
+                               datetime.date.today().isoformat(), _limpo(nome), VERSAO]) + "\n")
         return None
     except (OSError, ValueError) as e:     # ValueError inclui UnicodeError: caminho que não é UTF-8
         return str(e)
 
 
 def ler_registro():
-    imps, caminhos = set(), set()
+    """({impressão: veredito da conferência mais recente}, caminhos já conferidos). O registro é só acréscimo, em ordem."""
+    imps, caminhos = {}, set()
     try:
         with open(arquivo_registro(), encoding="utf-8", errors="replace") as f:
             for ln in f:
@@ -480,7 +527,13 @@ def ler_registro():
                     continue
                 partes = ln.rstrip("\n").split("\t")
                 if len(partes) >= 2:
-                    imps.add(partes[0])
+                    ver = partes[2] if len(partes) >= 3 else ""
+                    if ver in ("0", "1") and len(partes) < 6:
+                        # "pode instalar" e "olhe antes" da 1.0.0, sem a versão: ela contava mídia falsa e pasta não listada
+                        # como lidas, e um K1+K2 escondido ali daria "não instale"; o "não instale" dela continua valendo;
+                        # como veredito próprio, a linha mais recente continua valendo (revisão, rodadas 2 e 4)
+                        ver = "reconferir"
+                    imps[partes[0]] = ver
                     caminhos.add(partes[1])
     except OSError:
         pass
@@ -549,28 +602,50 @@ def pastas_de_skills():
             os.path.join(proj, ".claude", "skills"), os.path.join(proj, ".agents", "skills"), os.path.join(proj, ".codex", "skills")]
 
 
+def instaladas():
+    """(nome, caminho real) de cada skill de terceiro nas pastas dos agentes: o 1º nível pelo caminho real (o atalho do npx
+    vale) e, dentro dele, a mesma busca da auditoria (skill em subpasta, até PROFUNDIDADE_PACOTE níveis) — F39, AT-003.
+    O nome é o da entrada instalada (o atalho pode apontar para uma pasta de cache com outro nome) e, em subpasta, o da
+    subpasta; é por ele que as skills do SDD ficam de fora (revisão, rodada 6, R2@claude)."""
+    vistos, saida = set(), []
+    for base in pastas_de_skills():
+        try:
+            nomes = sorted(os.listdir(base)) if os.path.isdir(base) else []
+        except OSError:
+            nomes = []
+        for n in nomes:
+            real = os.path.realpath(os.path.join(base, n))
+            if n.startswith(".") or not os.path.isdir(real):
+                continue
+            for s in achar_skills(real):
+                s = os.path.realpath(s)
+                nome = n if s == real else os.path.basename(s)
+                if not SKILLS_DO_SDD.match(nome) and s not in vistos:
+                    vistos.add(s)
+                    saida.append((nome, s))
+    return saida
+
+
 def pendentes() -> int:
     imps, caminhos = ler_registro()
-    vistos, lista = set(), []
-    for base in pastas_de_skills():
-        if not os.path.isdir(base):
-            continue
-        for n in sorted(os.listdir(base)):
-            p = os.path.join(base, n)
-            if n.startswith(".") or SKILLS_DO_SDD.match(n) or not os.path.isfile(os.path.join(p, "SKILL.md")):
-                continue
-            real = os.path.realpath(p)
-            if real in vistos:
-                continue
-            vistos.add(real)
-            imp = ler_skill(real)[3]
-            if imp not in imps:
-                lista.append((n, "alterada" if real in caminhos else "nova", real))
+    lista, reprovadas = [], []
+    for n, real in instaladas():
+        imp = ler_skill(real)[3]
+        ver = imps.get(imp)
+        if ver is None or ver == "reconferir":
+            lista.append((n, ver or ("alterada" if real in caminhos else "nova"), real))
+        elif ver == "2":            # reprovada e instalada mesmo assim: o aviso continua (AT-004)
+            reprovadas.append((n, real))
     for n, tipo, real in lista:
         print("pendente: %s (%s) %s" % (seguro(n, 60, False), tipo, seguro(real, 200, False)))
-    if lista:
-        print("RESULTADO: PENDENTES (%d)" % len(lista))
-        print("→ confira cada uma com: python3 -I sdd/bin/seguranca-skill.py <pasta>")
+    for n, real in reprovadas:
+        print("reprovada: %s (conferida e reprovada) %s" % (seguro(n, 60, False), seguro(real, 200, False)))
+    if lista or reprovadas:
+        print("RESULTADO: PENDENTES (%d sem conferência válida · %d reprovada(s))" % (len(lista), len(reprovadas)))
+        if lista:
+            print("→ confira cada uma com: python3 -I sdd/bin/seguranca-skill.py <pasta>")
+        if reprovadas:
+            print("→ a reprovada recebeu \"não instale\": tire a skill (apague a pasta dela) e troque as chaves que ela pode ter lido.")
         return 1
     print("RESULTADO: NENHUMA PENDENTE")
     print("→ todas as skills de terceiros instaladas foram conferidas nesta versão.")

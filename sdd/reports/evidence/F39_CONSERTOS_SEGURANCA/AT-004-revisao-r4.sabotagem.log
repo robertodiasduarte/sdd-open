@@ -1,0 +1,19 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f39_consertos.py -k TestRevisaoCodigoRodada4
+# sabotagem: sdd/bin/seguranca-skill.py: «if ver in ("0", "1") and len(partes) < 6:» → «if ver == "0" and len(partes) < 6:» (cópia de HEAD 35bf294)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_r2_claude_olhe_antes_da_versao_antiga_nao_vale (test_f39_consertos.TestRevisaoCodigoRodada4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.gxX1rw/copia/tests/test_f39_consertos.py", line 266, in test_r2_claude_olhe_antes_da_versao_antiga_nao_vale
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : RESULTADO: NENHUMA PENDENTE
+→ todas as skills de terceiros instaladas foram conferidas nesta versão.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.328s
+
+FAILED (failures=1)
+[exit=1]

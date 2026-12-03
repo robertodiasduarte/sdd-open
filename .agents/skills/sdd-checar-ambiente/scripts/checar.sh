@@ -867,12 +867,22 @@ if [ -f "${RAIZ}/sdd/bin/seguranca-skill.py" ]; then
     PEND_N="$(printf '%s\n' "${PEND}" | grep -c '^pendente: ')"
     # só com saída 1 E linhas de pendência: um Python que quebra também sai 1 (revisão, rodada 1)
     if [ "${PEND_RC}" -eq 1 ] && [ "${PEND_N}" -gt 0 ]; then
-      # o nome pode ter espaço: tira o prefixo e tudo a partir de " (nova) " ou " (alterada) "
-      PEND_NOMES="$(printf '%s\n' "${PEND}" | grep '^pendente: ' | sed 's/^pendente: //; s/ (nova) .*$//; s/ (alterada) .*$//' \
+      # o nome pode ter espaço: tira o prefixo e tudo a partir de " (nova) ", " (alterada) " ou " (reconferir) "
+      PEND_NOMES="$(printf '%s\n' "${PEND}" | grep '^pendente: ' \
+                    | sed 's/^pendente: //; s/ (nova) .*$//; s/ (alterada) .*$//; s/ (reconferir) .*$//' \
                     | head -10 | awk 'NR > 1 { printf ", " } { printf "%s", $0 }')"
       [ "${PEND_N}" -gt 10 ] && PEND_NOMES="${PEND_NOMES} e mais $((PEND_N - 10))"
-      add_arrumar "${PEND_N} skill(s) de terceiros sem conferência de segurança (nova ou alterada): ${PEND_NOMES}" \
+      add_arrumar "${PEND_N} skill(s) de terceiros sem conferência de segurança válida (nova, alterada ou conferida por versão antiga do auditor): ${PEND_NOMES}" \
                   "peça ao agente: /sdd-seguranca skill <pasta da skill>   (ou: python3 -I sdd/bin/seguranca-skill.py <pasta>)"
+    fi
+    # conferida e reprovada ("não instale") e instalada mesmo assim: linha própria, até ser tirada (F39, AT-004)
+    REPR_N="$(printf '%s\n' "${PEND}" | grep -c '^reprovada: ')"
+    if [ "${PEND_RC}" -eq 1 ] && [ "${REPR_N}" -gt 0 ]; then
+      REPR_NOMES="$(printf '%s\n' "${PEND}" | grep '^reprovada: ' | sed 's/^reprovada: //; s/ (conferida e reprovada) .*$//' \
+                    | head -10 | awk 'NR > 1 { printf ", " } { printf "%s", $0 }')"
+      [ "${REPR_N}" -gt 10 ] && REPR_NOMES="${REPR_NOMES} e mais $((REPR_N - 10))"
+      add_arrumar "${REPR_N} skill(s) de terceiros conferida(s) e reprovada(s) (o auditor disse \"não instale\") ainda instalada(s): ${REPR_NOMES}" \
+                  "tire a skill (apague a pasta dela) e troque as chaves que ela pode ter lido"
     fi
   fi
 fi
