@@ -52,6 +52,7 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 - branch: f39-consertos-seguranca
+- decisao: encerrada 2026-12-03, v2.39.2 publicada: consertos do auditor de skills e da conferência do app; veredito CONCERNS, pendências na ficha da frente
 
 ## F40 Datas da frente e investigação inicial no quadro
 - features: F40_QUADRO_DATAS_INVESTIGACAO
