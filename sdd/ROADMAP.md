@@ -51,3 +51,10 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 - branch: f39-consertos-seguranca
+
+## F40 Datas da frente e investigação inicial no quadro
+- features: F40_QUADRO_DATAS_INVESTIGACAO
+- branch: f40-quadro-datas
+- por que: o quadro não mostra quando a frente entrou e terminou, nem a investigação feita antes de começar
+- prioridade: média
+- esforco: girafa
