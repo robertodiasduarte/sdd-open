@@ -1,0 +1,10 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at003
+test_at003_desligada_sem_pedido (test_f36s6_continuo.DesligadaInconclusivaErro.test_at003_desligada_sem_pedido) ... ok
+test_at003_erro_de_verdade_sai_64 (test_f36s6_continuo.DesligadaInconclusivaErro.test_at003_erro_de_verdade_sai_64) ... ok
+test_at003_inconclusiva_sem_aviso (test_f36s6_continuo.DesligadaInconclusivaErro.test_at003_inconclusiva_sem_aviso) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.719s
+
+OK
+[exit=0]

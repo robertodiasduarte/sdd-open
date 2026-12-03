@@ -5,7 +5,7 @@ compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.4.0"
+  version: "1.5.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Seg"
@@ -14,7 +14,7 @@ metadata:
 # sdd-seguranca — segurança do app, da ideia à publicação
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-seguranca v1.4.0 · dez/2026`
+`sdd-seguranca v1.5.0 · dez/2026`
 
 A IA constrói o caminho feliz e esquece a tranca. Esta skill lembra a tranca na fase em que ela custa menos:
 pergunta no Define, decide no Design, previne no Build e confere antes de publicar. A fonte de tudo é
@@ -144,6 +144,12 @@ cada achado, e responde por ele, é a pessoa.
 3. O que sobra à mão: a seção "O que sobra à mão" do relatório, em passos numerados, um por vez, com o que a pessoa
    deve ver (S07, S08 e a ficha de cada sonda que ficou sem conferir). Sem terminal: a tabela `## Passos à mão` do
    catálogo, um passo por vez, como estes.
+4. Rodada semanal: com `security.app_url` preenchido e o projeto no GitHub, sem
+   `.github/workflows/seguranca-semanal.yml`, ofereça numa linha, com OK: "Quer que o GitHub confira o app toda semana e
+   abra uma issue só quando ele piorar?". Com o sim: `bash sdd/bin/seguranca-semanal.sh instalar` (nunca sobrescreve) e
+   o arquivo entra no commit da frente. A Action só lê o código e abre issue; a issue traz só a nota e quantos problemas
+   novos, e o relatório fica anexado à execução. Em repositório público, o GitHub desliga o agendamento depois de 60
+   dias sem atividade: religa-se na aba Actions.
 
 ### Modo skill de terceiros
 

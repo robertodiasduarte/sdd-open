@@ -50,6 +50,12 @@ não pede OK.
 | `3` | siga; o app não respondeu: a ficha diz "inconclusiva", nunca ✅ (o smoke ao lado diz se o app caiu) |
 | `64` | siga; slot vazio ou chamada errada: a ficha diz como ligar |
 
+**Rodada semanal (depois do item 10).** Com `security.app_url` preenchido, o projeto no GitHub e sem
+`.github/workflows/seguranca-semanal.yml`, ofereça numa linha, com OK, fora do bloco do OK da publicação: "Quer que o
+GitHub confira o app toda semana e abra uma issue só quando ele piorar?". Com o sim:
+`bash sdd/bin/seguranca-semanal.sh instalar` (0 instalado · 10 já existe, nada mudou · 64 sem git) e o arquivo vai num
+commit de papel da frente. Com o não, nada; a pergunta não volta na mesma frente.
+
 ## Fecho (ficha, item 14)
 
 Os avisos da varredura e os itens recusados ou adiados no Define entram como pendências. A conferência do app publicado

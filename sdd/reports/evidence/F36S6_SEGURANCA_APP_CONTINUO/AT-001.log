@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at001
+test_at001_nota_caiu_avisa_e_o_resto_nao (test_f36s6_continuo.RegraPiorou.test_at001_nota_caiu_avisa_e_o_resto_nao) ... ok
+test_at001_regra_fixa_nas_combinacoes (test_f36s6_continuo.RegraPiorou.test_at001_regra_fixa_nas_combinacoes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.022s
+
+OK
+[exit=0]

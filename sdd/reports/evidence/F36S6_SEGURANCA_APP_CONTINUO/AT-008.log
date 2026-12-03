@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at008
+test_at008_atalho_nao_e_seguido (test_f36s6_continuo.Instalar.test_at008_atalho_nao_e_seguido) ... ok
+test_at008_instala_e_nunca_sobrescreve (test_f36s6_continuo.Instalar.test_at008_instala_e_nunca_sobrescreve) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.429s
+
+OK
+[exit=0]

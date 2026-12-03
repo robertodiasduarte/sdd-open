@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at009
+test_at009_ficha_igual (test_f36s6_continuo.ContinuaIgual.test_at009_ficha_igual) ... ok
+test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.297s
+
+OK
+[exit=0]

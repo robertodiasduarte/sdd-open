@@ -1,0 +1,36 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s6_continuo.TextoDaIssue
+# sabotagem: sdd/bin/seguranca-semanal.sh: «return "\n".join(corpo)» → «return "\n".join(corpo + [achados])» (cópia da árvore de trabalho sobre 8d5075f)
+# sem a sabotagem: exit 0
+FFF.
+======================================================================
+FAIL: test_at004_issue_curta_sem_nomes_nem_chave (test_f36s6_continuo.TextoDaIssue.test_at004_issue_curta_sem_nomes_nem_chave) (nome='A11-js')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 191, in test_at004_issue_curta_sem_nomes_nem_chave
+    self.assertNotIn(nome, titulo + corpo + out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'A11-js' unexpectedly found in 'Segurança do app: chave secreta exposta no site (nota F)\n🛑 A conferência semanal achou uma **chave secreta** no código que o site entrega a qualquer visitante. Ela já vazou: troque a chave antes de qualquer outra coisa (peça ao agente: `/sdd-seguranca incidente`).\n\n| | |\n|---|---|\n| Nota na última publicação | sem relatório |\n| Nota agora | F |\n| Problemas novos | 5 (gravidade alta: 4 · média: 1 · baixa: 0) |\n\n**O que fazer**\n\n1. Abra o relatório anexado a esta execução (seção Artifacts): https://github.com/aluno-exemplo/app-exemplo/actions/runs/123\n2. Peça ao agente: `/sdd-seguranca app` e siga o "o que fazer" de cada achado.\n3. Depois de consertar e publicar, feche esta issue.\n\nEsta issue diz só a nota e quantos problemas: os detalhes ficam no relatório, que só tem a contagem do que foi lido do banco.\n\n<!-- sdd-seguranca-semanal:b0dbac44b9f8bc16 -->\nA01-tabela,A03-funcao,A04-bucket,A08-cadastro,A11-js\nnota: F · na última publicação: sem relatório para comparar · problemas novos: 5\naviso: Segurança do app: chave secreta exposta no site (nota F)\nRESULTADO: AVISO\n→ abra a issue com o título de TITULO.txt e o corpo de ISSUE.md.\n'
+
+======================================================================
+FAIL: test_at004_issue_curta_sem_nomes_nem_chave (test_f36s6_continuo.TextoDaIssue.test_at004_issue_curta_sem_nomes_nem_chave) (nome='A01-tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 191, in test_at004_issue_curta_sem_nomes_nem_chave
+    self.assertNotIn(nome, titulo + corpo + out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'A01-tabela' unexpectedly found in 'Segurança do app: chave secreta exposta no site (nota F)\n🛑 A conferência semanal achou uma **chave secreta** no código que o site entrega a qualquer visitante. Ela já vazou: troque a chave antes de qualquer outra coisa (peça ao agente: `/sdd-seguranca incidente`).\n\n| | |\n|---|---|\n| Nota na última publicação | sem relatório |\n| Nota agora | F |\n| Problemas novos | 5 (gravidade alta: 4 · média: 1 · baixa: 0) |\n\n**O que fazer**\n\n1. Abra o relatório anexado a esta execução (seção Artifacts): https://github.com/aluno-exemplo/app-exemplo/actions/runs/123\n2. Peça ao agente: `/sdd-seguranca app` e siga o "o que fazer" de cada achado.\n3. Depois de consertar e publicar, feche esta issue.\n\nEsta issue diz só a nota e quantos problemas: os detalhes ficam no relatório, que só tem a contagem do que foi lido do banco.\n\n<!-- sdd-seguranca-semanal:b0dbac44b9f8bc16 -->\nA01-tabela,A03-funcao,A04-bucket,A08-cadastro,A11-js\nnota: F · na última publicação: sem relatório para comparar · problemas novos: 5\naviso: Segurança do app: chave secreta exposta no site (nota F)\nRESULTADO: AVISO\n→ abra a issue com o título de TITULO.txt e o corpo de ISSUE.md.\n'
+
+======================================================================
+FAIL: test_at004_issue_curta_sem_nomes_nem_chave (test_f36s6_continuo.TextoDaIssue.test_at004_issue_curta_sem_nomes_nem_chave)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 196, in test_at004_issue_curta_sem_nomes_nem_chave
+    self.assertTrue(corpo.rstrip().endswith("-->"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.630s
+
+FAILED (failures=3)
+[exit=1]

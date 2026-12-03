@@ -1,0 +1,30 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at004
+# rodado numa cópia de 4547bfb (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at004_issue_curta_sem_nomes_nem_chave (test_f36s6_continuo.TextoDaIssue.test_at004_issue_curta_sem_nomes_nem_chave) ... FAIL
+test_at004_link_e_marca (test_f36s6_continuo.TextoDaIssue.test_at004_link_e_marca) ... FAIL
+
+======================================================================
+FAIL: test_at004_issue_curta_sem_nomes_nem_chave (test_f36s6_continuo.TextoDaIssue.test_at004_issue_curta_sem_nomes_nem_chave)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 186, in test_at004_issue_curta_sem_nomes_nem_chave
+    self.assertEqual(rc, 10, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 127 != 10 : /bin/bash: <cópia-4547bfb>/sdd/bin/seguranca-semanal.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at004_link_e_marca (test_f36s6_continuo.TextoDaIssue.test_at004_link_e_marca)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 200, in test_at004_link_e_marca
+    self.assertEqual(rc, 10, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 127 != 10 : /bin/bash: <cópia-4547bfb>/sdd/bin/seguranca-semanal.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.542s
+
+FAILED (failures=2)
+[exit=1]

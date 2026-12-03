@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at004
+test_at004_issue_curta_sem_nomes_nem_chave (test_f36s6_continuo.TextoDaIssue.test_at004_issue_curta_sem_nomes_nem_chave) ... ok
+test_at004_link_e_marca (test_f36s6_continuo.TextoDaIssue.test_at004_link_e_marca) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.628s
+
+OK
+[exit=0]

@@ -120,6 +120,34 @@ servidor fora da lista, ou página ou script maior que 512 KiB (só o começo é
 | `3` | `RESULTADO: INCONCLUSIVO` — a página não respondeu; nunca ✅ |
 | `64` | `RESULTADO: ERRO DE USO` — slot vazio, URL fora da lista, catálogo ilegível, sonda sem regra |
 
+## A rodada semanal do app publicado
+
+```text
+bash sdd/bin/seguranca-semanal.sh instalar
+bash sdd/bin/seguranca-semanal.sh rodada --dir PASTA [--abertas ARQ] [--execucao URL] [--publico]
+```
+
+A conferência acima roda na publicação; um projeto parado nunca seria conferido de novo. O `instalar` copia o modelo
+`sdd/templates/workflows/seguranca-semanal.yml` para `.github/workflows/` (nunca sobrescreve). Toda segunda de manhã, e
+pelo botão "Run workflow" da aba Actions, a Action roda a `rodada`: confere o app com o `seguranca-app.sh`, compara com o
+último `APP_PUBLICADO.md` versionado (o da última publicação) e decide por regra fixa se piorou: nota menor (A+ > A > B
+> C > D > F) ou pelo menos um problema novo; sem relatório publicado, qualquer achado; chave secreta exposta, sempre. Só
+então abre uma issue, que chega por e-mail, com a nota anterior, a nota atual, quantos problemas novos por gravidade e o
+link da execução, nunca nomes de tabela, rotas ou o endereço; uma issue igual aberta pela própria Action não se repete
+(issue aberta por outra conta não conta). Sem `security.app_url`, a rodada fica desligada; app fora do ar não avisa e
+não deixa a execução vermelha.
+
+A Action tem só duas permissões (ler o código e abrir issue), as peças de terceiros presas por SHA e nenhum valor do
+evento dentro de `run:`. O relatório fica anexado à execução por 90 dias; em repositório público, ele diz que é visível
+a todos. Em repositório público, o GitHub desliga agendamentos depois de 60 dias sem atividade no repositório (avisa
+por e-mail antes): religue na aba Actions.
+
+| Exit (`rodada`) | Significado |
+|---|---|
+| `0` | `SEM AVISO`, `DESLIGADA` ou `INCONCLUSIVO` |
+| `10` | `AVISO` — `TITULO.txt` e `ISSUE.md` gravados na pasta |
+| `64` | `ERRO` — config ou relatório: a execução fica vermelha |
+
 ## Skills de terceiros
 
 ```text

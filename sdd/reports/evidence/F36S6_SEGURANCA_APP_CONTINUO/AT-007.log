@@ -1,0 +1,8 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at007
+test_at007_permissao_gatilhos_e_pecas_presas (test_f36s6_continuo.ModeloDeAction.test_at007_permissao_gatilhos_e_pecas_presas) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+[exit=0]

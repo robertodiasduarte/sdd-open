@@ -1,0 +1,62 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at009
+# rodado numa cópia de 4547bfb (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at009_ficha_igual (test_f36s6_continuo.ContinuaIgual.test_at009_ficha_igual) ... ok
+test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) ... 
+  test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) (caso='origem') ... FAIL
+  test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) (caso='correto') ... FAIL
+  test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) (caso='forjado') ... FAIL
+  test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) (caso='cors-refletido') ... FAIL
+test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) ... FAIL
+
+======================================================================
+FAIL: test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) (caso='origem')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 331, in test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova
+    self.assertEqual(len(re.findall(r"(?m)^comparacao: ", rel)), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) (caso='correto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 331, in test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova
+    self.assertEqual(len(re.findall(r"(?m)^comparacao: ", rel)), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) (caso='forjado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 331, in test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova
+    self.assertEqual(len(re.findall(r"(?m)^comparacao: ", rel)), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova) (caso='cors-refletido')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 331, in test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova
+    self.assertEqual(len(re.findall(r"(?m)^comparacao: ", rel)), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova (test_f36s6_continuo.ContinuaIgual.test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 343, in test_at009_saidas_pedidos_e_ficha_iguais_com_a_linha_nova
+    self.assertRegex(rel, r"(?m)^comparacao: v1 · anterior=\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ · nota-anterior=(A\+|A|B) · "
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          r"novos=A13-csp,A13-hsts · novos-gravidade=alta:0,media:2,baixa:0$")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?m)^comparacao: v1 · anterior=\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ · nota-anterior=(A\\+|A|B) · novos=A13-csp,A13-hsts · novos-gravidade=alta:0,media:2,baixa:0$' not found in '# Conferência do app publicado — F99_TESTE\n\nresultado: ACHADOS\ndata: 2026-12-03T12:20:15Z · commit: - · seguranca-app 1.3.0\nurl: ` http://127.0.0.1:60237/ ` · requisições: 6 de 30\nnota: C · por presença (o que um verificador público de cabeçalhos daria): A\npor que esta nota: C — 2 achados de gravidade média: A13-csp, A13-hsts\nconferencia: v1 · achados=A13-csp,A13-hsts · limpeza=- · sem-conferir=-\n\nA nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.\nEscada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.\n\n## Verde enganoso\n\nUma nota boa vale só para o que foi conferido. Leia isto antes de comemorar.\n\n### Não conferido nesta rodada\n\n- Nada ficou sem conferir: todas as sondas tiveram resposta.\n\n### O que esta conferência nunca olha\n\n- Só a página do endereço do slot e o que ela carrega; as outras páginas do app não são abertas.\n- Nada atrás do login: o que um usuário logado vê e faz não é conferido.\n- Nada que grave: formulário, cadastro, compra e envio de arquivo não são testados.\n- Limites de uso (S07): tentativas de senha e cliques que chamam a IA não são testados.\n- Quem vê cada linha do banco depois do login: só se confere com duas contas de teste.\n- O código do repositório: isso é com a varredura da publicação (as fichas de `## Itens`).\n\n### Um verificador por presença aprovaria\n\n- A13-csp: uma CSP só com `upgrade-insecure-requests` conta como verde e não limita nenhum script; aqui é achado.\n- A13-hsts: o cabeçalho presente conta como verde, mesmo com `max-age=0`; aqui é achado.\n\n## Comparação com a rodada anterior\n\nRodada anterior: 2026-12-03T12:20:14Z · commit -.\n\n- **novo** · S13 · A13-csp — Cabeçalhos de segurança ausentes\n- **novo** · S13 · A13-hsts — Cabeçalhos de segurança ausentes\n\nDesde a rodada anterior (2026-12-03T12:20:14Z): 2 novo(s) · 0 resolvido(s) · 0 continua · 0 sem comparação.\n\n## Banco\n\n- Supabase não achado na página (endereço e chave pública)\n\n## Achados (2)\n\n### S13 · A13-csp — Cabeçalhos de segurança ausentes (gravidade media)\n- **O que é:** O site não limita de onde pode vir o código que roda nas páginas dele. Neste app: ` Content-Security-Policy: upgrade-insecure-requests `.\n- **Por que importa:** Se alguém conseguir pôr um texto malicioso numa página (num comentário, num nome), esse texto vira código e age como o usuário que está logado.\n- **Como confirmar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.\n- **O que fazer:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.\n\n### S13 · A13-hsts — Cabeçalhos de segurança ausentes (gravidade media)\n- **O que é:** O site não manda o navegador usar sempre a conexão com cadeado (HTTPS), ou manda por pouco tempo. Neste app: ` Strict-Transport-Security: max-age=0 `.\n- **Por que importa:** Num Wi-Fi público, alguém pode desviar o primeiro acesso para uma versão sem cadeado e ler ou trocar o que passa, inclusive a senha.\n- **Como confirmar:** Abra a página publicada, ferramentas do navegador, aba de rede, clique no documento HTML e leia os cabeçalhos de resposta; um verificador público de cabeçalhos dá a nota.\n- **O que fazer:** Configure os cabeçalhos no host (no arquivo de configuração da hospedagem), não página a página, e teste antes de publicar.\n\n## Avisos de limpeza (0)\n\nNenhum.\n\n## Informativos (3)\n\n- A13-coop (S13): ` cross-origin-opener-policy: (ausente) `\n- A13-coep (S13): ` cross-origin-embedder-policy: (ausente) `\n- A13-corp (S13): ` cross-origin-resource-policy: (ausente) `\n\n## O que sobra à mão\n\nA conferência automática não faz isto; faça um passo por vez, na ordem.\n\n1. **S07 — Sem limite de tentativas nem de uso:** Na tela de login, erre a senha 20 vezes seguidas; depois clique 30 vezes, em um minuto, no botão que chama a IA. Você deve ver: O app bloqueia as tentativas de senha e recusa os cliques a mais com um aviso.\n2. **S08 — Cadastro aberto e e-mail sem confirmação:** Numa janela anônima do navegador, tente criar uma conta e entrar sem convite. Você deve ver: O app não deixa entrar sem convite, ou pede para confirmar o e-mail antes de mostrar qualquer coisa.\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.778s
+
+FAILED (failures=5)
+[exit=1]

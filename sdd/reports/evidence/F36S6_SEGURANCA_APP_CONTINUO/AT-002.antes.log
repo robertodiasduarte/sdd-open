@@ -1,0 +1,30 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at002
+# rodado numa cópia de 4547bfb (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at002_chave_exposta_sempre_avisa (test_f36s6_continuo.PrimeiraEChave.test_at002_chave_exposta_sempre_avisa) ... FAIL
+test_at002_sem_anterior_avisa_so_com_achado (test_f36s6_continuo.PrimeiraEChave.test_at002_sem_anterior_avisa_so_com_achado) ... FAIL
+
+======================================================================
+FAIL: test_at002_chave_exposta_sempre_avisa (test_f36s6_continuo.PrimeiraEChave.test_at002_chave_exposta_sempre_avisa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 137, in test_at002_chave_exposta_sempre_avisa
+    self.assertEqual(rc, 10, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 127 != 10 : /bin/bash: <cópia-4547bfb>/sdd/bin/seguranca-semanal.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_sem_anterior_avisa_so_com_achado (test_f36s6_continuo.PrimeiraEChave.test_at002_sem_anterior_avisa_so_com_achado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 123, in test_at002_sem_anterior_avisa_so_com_achado
+    self.assertEqual(rc, 10, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 127 != 10 : /bin/bash: <cópia-4547bfb>/sdd/bin/seguranca-semanal.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.194s
+
+FAILED (failures=2)
+[exit=1]

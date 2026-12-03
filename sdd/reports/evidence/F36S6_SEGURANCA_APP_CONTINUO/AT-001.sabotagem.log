@@ -1,0 +1,45 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s6_continuo.RegraPiorou
+# sabotagem: sdd/bin/seguranca-semanal.sh: «elif nota_ant != "-" and ESCADA[nota] < ESCADA[nota_ant]:» → «elif False:» (cópia da árvore de trabalho sobre 0ec2597)
+# sem a sabotagem: exit 0
+FFF
+======================================================================
+FAIL: test_at001_nota_caiu_avisa_e_o_resto_nao (test_f36s6_continuo.RegraPiorou.test_at001_nota_caiu_avisa_e_o_resto_nao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 90, in test_at001_nota_caiu_avisa_e_o_resto_nao
+    self.assertEqual(self.le(d, "TITULO.txt").strip(), "Segurança do app: a nota caiu de %s para C" % nota_base.group(1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Segurança do app: 2 problema(s) novo(s) desde a última publicação (nota C)' != 'Segurança do app: a nota caiu de A+ para C'
+- Segurança do app: 2 problema(s) novo(s) desde a última publicação (nota C)
++ Segurança do app: a nota caiu de A+ para C
+
+
+======================================================================
+FAIL: test_at001_regra_fixa_nas_combinacoes (test_f36s6_continuo.RegraPiorou.test_at001_regra_fixa_nas_combinacoes) (trecho='a nota caiu de B para C', esperado=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 113, in test_at001_regra_fixa_nas_combinacoes
+    self.assertEqual(rc, esperado, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 10 : nota: C · na última publicação: B · problemas novos: 0
+RESULTADO: SEM AVISO
+→ o app não piorou desde a última publicação; o relatório fica anexado à execução.
+
+
+======================================================================
+FAIL: test_at001_regra_fixa_nas_combinacoes (test_f36s6_continuo.RegraPiorou.test_at001_regra_fixa_nas_combinacoes) (trecho='a nota caiu de B para C', esperado=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 113, in test_at001_regra_fixa_nas_combinacoes
+    self.assertEqual(rc, esperado, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 10 : nota: C · na última publicação: B · problemas novos: 0
+RESULTADO: SEM AVISO
+→ o app não piorou desde a última publicação; o relatório fica anexado à execução.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.580s
+
+FAILED (failures=3)
+[exit=1]

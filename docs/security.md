@@ -121,6 +121,35 @@ is judged).
 | `3` | `RESULTADO: INCONCLUSIVO` — the page did not answer; never ✅ |
 | `64` | `RESULTADO: ERRO DE USO` — empty slot, URL outside the list, unreadable catalog, probe without a rule |
 
+## The weekly published-app round
+
+```text
+bash sdd/bin/seguranca-semanal.sh instalar
+bash sdd/bin/seguranca-semanal.sh rodada --dir FOLDER [--abertas FILE] [--execucao URL] [--publico]
+```
+
+The check above runs at release time; a project nobody touches would never be checked again. `instalar` copies the
+template `sdd/templates/workflows/seguranca-semanal.yml` into `.github/workflows/` (it never overwrites). Every Monday
+morning, and from the "Run workflow" button in the Actions tab, the Action runs `rodada`: it checks the app with
+`seguranca-app.sh`, compares with the last committed `APP_PUBLICADO.md` (the one from the last release) and decides by a
+fixed rule whether things got worse: a lower grade (A+ > A > B > C > D > F) or at least one new finding; with no
+released report, any finding; an exposed secret key, always. Only then it opens an issue, which arrives by e-mail, with
+the previous grade, the current grade, how many new findings per severity and the run link, never table names, routes or
+the address; an identical issue opened by the Action itself is not repeated (an issue opened by another account does
+not count). With `security.app_url` empty the round is off; an app that is down does not warn and does not turn the run
+red.
+
+The Action has two permissions only (read the code, open issues), third-party actions pinned by SHA and no event value
+inside `run:`. The report stays attached to the run for 90 days; in a public repository it says it is visible to
+everyone. In a public repository GitHub disables schedules after 60 days without repository activity (it e-mails you
+first): turn it back on in the Actions tab.
+
+| Exit (`rodada`) | Meaning |
+|---|---|
+| `0` | `SEM AVISO`, `DESLIGADA` or `INCONCLUSIVO` |
+| `10` | `AVISO` — `TITULO.txt` and `ISSUE.md` written to the folder |
+| `64` | `ERRO` — config or report: the run turns red |
+
 ## Third-party skills
 
 ```text

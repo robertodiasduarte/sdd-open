@@ -1,0 +1,63 @@
+# Segurança do app (semanal) — modelo do SDD Open (F36S6). Instale com: bash sdd/bin/seguranca-semanal.sh instalar
+#
+# Toda segunda de manhã (e pelo botão "Run workflow" da aba Actions), confere o app publicado como qualquer visitante
+# (sdd/bin/seguranca-app.sh: só GET, HEAD e OPTIONS, no máximo 30 pedidos, só nos domínios do sdd/config.yaml) e
+# compara com o último relatório publicado. Só abre uma issue quando o app piorou (nota menor ou problema novo), sem
+# repetir uma que já está aberta. Sem security.app_url no sdd/config.yaml, não faz nada.
+#
+# Permissão mínima: ler o código e abrir issue. Nada aqui grava no repositório nem publica.
+# Em repositório público, o GitHub desliga o agendamento depois de 60 dias sem atividade: religue na aba Actions.
+name: Segurança do app (semanal)
+
+on:
+  schedule:
+    - cron: "23 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: seguranca-semanal
+  cancel-in-progress: false
+
+jobs:
+  rodada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Conferência semanal do app publicado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SDD_EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SDD_PRIVADO: ${{ github.event.repository.private }}
+        run: |
+          if [ ! -f sdd/bin/seguranca-semanal.sh ]; then
+            echo "sdd/bin/seguranca-semanal.sh não está neste projeto: nada a conferir."
+            exit 0
+          fi
+          D="$RUNNER_TEMP/rodada"
+          mkdir -p "$D"
+          gh issue list --state open --limit 200 --json number,author,body > "$RUNNER_TEMP/abertas.json" \
+            || echo "⚠️ não deu para listar as issues abertas: a rodada segue como se não houvesse nenhuma."
+          PUB="--publico"
+          if [ "$SDD_PRIVADO" = "true" ]; then PUB=""; fi
+          rc=0
+          bash sdd/bin/seguranca-semanal.sh rodada --dir "$D" --abertas "$RUNNER_TEMP/abertas.json" \
+            --execucao "$SDD_EXECUCAO" $PUB || rc=$?
+          if [ "$rc" = 10 ]; then
+            gh issue create --title "$(cat "$D/TITULO.txt")" --body-file "$D/ISSUE.md"
+          elif [ "$rc" != 0 ]; then
+            exit "$rc"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: seguranca-semanal
+          path: ${{ runner.temp }}/rodada/APP_PUBLICADO.md
+          if-no-files-found: ignore
+          retention-days: 90

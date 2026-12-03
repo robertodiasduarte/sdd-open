@@ -1,0 +1,29 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s6_continuo.ModeloDeAction
+# sabotagem: sdd/templates/workflows/seguranca-semanal.yml: «  contents: read» → «  contents: write» (cópia da árvore de trabalho sobre 0ec2597)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at007_permissao_gatilhos_e_pecas_presas (test_f36s6_continuo.ModeloDeAction.test_at007_permissao_gatilhos_e_pecas_presas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 266, in test_at007_permissao_gatilhos_e_pecas_presas
+    self.assertEqual(sorted(ln.strip() for ln in bloco.splitlines()), ["contents: read", "issues: write"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['contents: write', 'issues: write'] != ['contents: read', 'issues: write']
+
+First differing element 0:
+'contents: write'
+'contents: read'
+
+- ['contents: write', 'issues: write']
+?             - --
+
++ ['contents: read', 'issues: write']
+?               ++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

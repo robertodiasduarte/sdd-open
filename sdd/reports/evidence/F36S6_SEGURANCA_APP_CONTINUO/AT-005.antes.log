@@ -1,0 +1,19 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at005
+# rodado numa cópia de 4547bfb (DESIGN revisado, antes do código) com o arquivo de teste final
+test_at005_nao_repete_so_pela_conta_da_action (test_f36s6_continuo.IssueAberta.test_at005_nao_repete_so_pela_conta_da_action) ... FAIL
+
+======================================================================
+FAIL: test_at005_nao_repete_so_pela_conta_da_action (test_f36s6_continuo.IssueAberta.test_at005_nao_repete_so_pela_conta_da_action)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia-4547bfb>/tests/test_f36s6_continuo.py", line 221, in test_at005_nao_repete_so_pela_conta_da_action
+    self.assertEqual(rc, 10, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 127 != 10 : /bin/bash: <cópia-4547bfb>/sdd/bin/seguranca-semanal.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.042s
+
+FAILED (failures=1)
+[exit=1]

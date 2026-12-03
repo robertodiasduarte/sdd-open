@@ -393,6 +393,7 @@ sdd/bin/sdd-decisoes-lint.sh
 sdd/bin/sdd-drive.sh
 sdd/bin/sdd-fluxo.sh
 sdd/bin/seguranca-app.sh
+sdd/bin/seguranca-semanal.sh
 sdd/bin/seguranca-skill.py
 sdd/bin/seguranca-varredura.sh
 sdd/bin/skill-lint.py
@@ -703,6 +704,7 @@ sdd/templates/fragments/PERGUNTA_DECISAO.md
 sdd/templates/fragments/RESUMO_ETAPA.md
 sdd/templates/fragments/VERIFY_GATE.md
 sdd/templates/fragments/WORKER_BRIEF.md
+sdd/templates/workflows/seguranca-semanal.yml
 tests/apoio.py
 tests/test_agnostico.py
 tests/test_alarme.py
@@ -786,6 +788,7 @@ tests/test_f36_supabase_local.py
 tests/test_f36s3_consertos.py
 tests/test_f36s4_auditar_skills.py
 tests/test_f36s5_didatico.py
+tests/test_f36s6_continuo.py
 tests/test_f38_ficha_da_frente.py
 tests/test_f40_quadro_datas_investigacao.py
 tests/test_fluxo.py

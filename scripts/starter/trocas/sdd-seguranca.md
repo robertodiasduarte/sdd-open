@@ -252,3 +252,16 @@ Open, um registro guarda a impressão digital de cada skill conferida e a checag
 ====
 - No Windows, o git pode trocar o fim de linha no download
 >>>> depois
+
+## SKILL.md
+<<<< antes
+4. Rodada semanal: com `security.app_url` preenchido e o projeto no GitHub, sem
+   `.github/workflows/seguranca-semanal.yml`, ofereça numa linha, com OK: "Quer que o GitHub confira o app toda semana e
+   abra uma issue só quando ele piorar?". Com o sim: `bash sdd/bin/seguranca-semanal.sh instalar` (nunca sobrescreve) e
+   o arquivo entra no commit da frente. A Action só lê o código e abre issue; a issue traz só a nota e quantos problemas
+   novos, e o relatório fica anexado à execução. Em repositório público, o GitHub desliga o agendamento depois de 60
+   dias sem atividade: religa-se na aba Actions.
+====
+4. Rodada semanal: no SDD Open, um modelo de Action do GitHub confere o app toda semana e abre uma issue só quando ele
+   piora; aqui, repita esta conferência à mão de tempos em tempos.
+>>>> depois

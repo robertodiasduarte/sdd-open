@@ -1,0 +1,35 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f36s6_continuo.IssueAberta
+# sabotagem: sdd/bin/seguranca-semanal.sh: «if autor not in AUTORES:» → «if False:» (cópia da árvore de trabalho sobre 0ec2597)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_at005_nao_repete_so_pela_conta_da_action (test_f36s6_continuo.IssueAberta.test_at005_nao_repete_so_pela_conta_da_action) (itens="[{'number': 8, 'author': {'login': 'atac")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 242, in test_at005_nao_repete_so_pela_conta_da_action
+    self.assertEqual(rc, 10, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 10 : nota: C · na última publicação: B · problemas novos: 0
+ℹ️ já existe a issue #8 aberta para este mesmo estado do app: não abro outra.
+RESULTADO: SEM AVISO
+→ feche a issue #8 depois de consertar e publicar.
+
+
+======================================================================
+FAIL: test_at005_nao_repete_so_pela_conta_da_action (test_f36s6_continuo.IssueAberta.test_at005_nao_repete_so_pela_conta_da_action) (itens="[{'number': 10, 'author': {'login': 'git")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia>/tests/test_f36s6_continuo.py", line 242, in test_at005_nao_repete_so_pela_conta_da_action
+    self.assertEqual(rc, 10, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 10 : nota: C · na última publicação: B · problemas novos: 0
+ℹ️ já existe a issue #10 aberta para este mesmo estado do app: não abro outra.
+RESULTADO: SEM AVISO
+→ feche a issue #10 depois de consertar e publicar.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.093s
+
+FAILED (failures=2)
+[exit=1]

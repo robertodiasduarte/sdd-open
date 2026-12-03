@@ -1,0 +1,8 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f36s6_continuo -k at005
+test_at005_nao_repete_so_pela_conta_da_action (test_f36s6_continuo.IssueAberta.test_at005_nao_repete_so_pela_conta_da_action) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.081s
+
+OK
+[exit=0]

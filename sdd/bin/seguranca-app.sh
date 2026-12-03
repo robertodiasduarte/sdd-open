@@ -55,7 +55,7 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
 import sys
 import base64, datetime, html.parser, http.client, json, os, re, ssl, subprocess, unicodedata, urllib.parse
 
-VERSAO = "1.3.0"
+VERSAO = "1.4.0"
 CAMPOS = ["stack", "fase", "gravidade", "bloqueia", "agents", "gatilho", "padrao", "arquivos",
           "frase", "evitar", "at", "confira", "ref"]
 CATALOGO_REL = ".agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md"
@@ -1255,6 +1255,8 @@ def ler_anterior(arq, url_escrita):
     if m.group(1) > limite:
         return None       # data no futuro nunca vira "a anterior" para sempre (R2 da revisão D1)
     ant = {"data": m.group(1), "commit": m.group(2), "arquivo": arq}
+    n = re.match(r"^(A\+|A|B|C|D|F)(?: \(parcial\))? · ", campo("nota") or "")   # F36S6: a nota anterior, por expressão
+    ant["nota"] = n.group(1) if n else None
     c = re.fullmatch(r"v1 · achados=([^·]*) · limpeza=([^·]*) · sem-conferir=([^·]*)", campo("conferencia") or "")
     if c:
         ant["achados"], ant["limpeza"], ant["nc"] = ids_lista(c.group(1)), ids_lista(c.group(2)), ids_lista(c.group(3))
@@ -1314,6 +1316,21 @@ def comparar(ant, achados_ids, limpeza_ids, nc_atual):
     return linhas
 
 
+def linha_comparacao(ant, compara, erro):
+    """A linha de máquina da comparação (F36S6, AT-009): a rodada semanal lê só ela, nunca a prosa."""
+    if erro or not ant:       # sem anterior (ou sem comparação), todo achado conta como novo
+        novos = sorted(s for s in ACHADOS_IDS)
+    else:
+        novos = sorted(s for c, s in compara if c == "novo" and SONDAS[s]["tipo"] == "achado")
+    g = {"alta": 0, "media": 0, "baixa": 0}
+    for s in novos:
+        g[FICHAS[SONDAS[s]["ficha"]]["c"]["gravidade"]] += 1
+    data = "erro" if erro else (ant["data"] if ant else "-")
+    nota_ant = (ant.get("nota") or "-") if ant and not erro else "-"
+    return "comparacao: v1 · anterior=%s · nota-anterior=%s · novos=%s · novos-gravidade=alta:%d,media:%d,baixa:%d" % (
+        data, nota_ant, ",".join(novos) or "-", g["alta"], g["media"], g["baixa"])
+
+
 def texto_catalogo(texto):
     return limpar_md(texto).strip()
 
@@ -1360,6 +1377,7 @@ L = cabecalho(resultado, [
     "por que esta nota: %s — %s" % (NOTA, por_que),
     "conferencia: v1 · achados=%s · limpeza=%s · sem-conferir=%s" % (
         lista_ids(ACHADOS_IDS), lista_ids(LIMPEZA_IDS), NC_ATUAL if NC_ATUAL == "*" else lista_ids(NC_ATUAL)),
+    linha_comparacao(ANTERIOR, COMPARA, ERRO_COMPARA),
     "", "A nossa nota julga o **valor** de cada cabeçalho; a nota por presença só conta se os 6 cabeçalhos existem.",
     "Escada (a primeira que casa vale): F chave no JS ou 2+ altos · D 1 alto ou 4+ médios · C 2–3 médios, 1 médio + "
     "baixos, ou 3+ baixos · B 1 médio ou 1–2 baixos · A só limpeza · A+ nada. Informativos não mudam a nota.", ""])
