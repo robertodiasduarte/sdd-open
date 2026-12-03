@@ -44,3 +44,9 @@ corte: v2.31.1
 - features: F38_FICHA_DA_FRENTE
 - branch: aprimorar-kanban
 - por que: ficha por frente (objetivo, benefícios, funções), prioridade e esforço; o quadro publicado mostra só o resumo
+
+## F39 Consertos do auditor de skills e da conferência do app
+- features: F39_CONSERTOS_SEGURANCA_SKILL_APP
+- por que: a revisão do upgrade v2.38.0 da plataforma achou 7 defeitos, 2 graves no auditor de skills de terceiros
+- prioridade: alta
+- esforco: girafa
