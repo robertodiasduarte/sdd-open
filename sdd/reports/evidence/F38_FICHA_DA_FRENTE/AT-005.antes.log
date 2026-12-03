@@ -1,0 +1,4 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f38_ficha_da_frente.AT005_FichaNaoEhFase
+Ran 1 test in 0.734s
+OK
+[exit=0]

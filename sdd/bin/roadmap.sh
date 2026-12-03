@@ -12,11 +12,16 @@
 #   roadmap.sh proximo [--raiz <pasta>]   uma frente só: a primeira não encerrada com as dependências encerradas
 #                                         (descartada não libera quem depende dela; com uma aberta abaixo de uma que
 #                                         não começou, a aberta)
-#   roadmap.sh quadro  [--raiz <pasta>]   as mesmas frentes do estado em colunas: Depois · Próximo · Em andamento ·
-#                                         Publicado (descartadas fora das colunas)
+#   roadmap.sh quadro  [--raiz <pasta>]   as mesmas frentes do estado em colunas: Não iniciado · Próximo ·
+#                                         Em andamento · Publicado (descartadas fora das colunas)
 #   roadmap.sh lint    [--raiz <pasta>]   erros de escrita na fila (reprova) e descolamento do disco (avisa)
+#   roadmap.sh ficha <ID> [--prompt] [--raiz <pasta>]   a ficha da frente (sdd/frentes/<ID>.md) lida da branch padrão;
+#                                         --prompt: só o "Prompt de início" (vazio: 10; sem ficha: 11)
+#   roadmap.sh ficha --checar <arquivo>   confere uma ficha: as 7 seções, nesta ordem (molde:
+#                                         sdd/templates/FICHA_FRENTE_TEMPLATE.md); 0 válida · 2 reprovou
 #       --json (só no estado e no quadro): o stdout é só um documento JSON ("formato": 1, o mesmo nos dois, sem caminho
-#       nem comando); avisos e RESULTADO vão ao stderr; fora do exit 0, o stdout fica vazio
+#       nem comando); avisos e RESULTADO vão ao stderr; fora do exit 0, o stdout fica vazio. Da ficha, só saem
+#       objetivo, benefícios e principais funções (até 600 caracteres cada); o resto da ficha nunca sai
 #       --so-fila (só no lint): confere só o texto da fila e o corte, sem olhar o disco (o roadmap-gravar.sh valida assim)
 #       --fila <arquivo>: ensaio — lê a fila deste arquivo em vez da branch padrão (o disco continua o de verdade)
 #       A fila é sdd/ROADMAP.md lido de origin/<project.default_branch> (main sem o slot), ou da branch local de
@@ -63,7 +68,16 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
 import datetime, json, os, re, subprocess, sys, unicodedata
 
 FILA = "sdd/ROADMAP.md"
-CHAVES = ("features", "depois de", "branch", "proxima", "por que", "apetite", "decisao")
+CHAVES = ("features", "depois de", "branch", "proxima", "por que", "apetite", "prioridade", "esforco", "decisao")
+SINONIMO = {"esforço": "esforco"}   # F38: a chave com cedilha é a mesma; o gravador escreve sem
+PRIORIDADE = {"alta": "alta", "média": "media", "media": "media", "baixa": "baixa"}   # escrito → código do JSON
+ROTULO_PRIORIDADE = {"alta": "alta", "media": "média", "baixa": "baixa"}
+ESFORCO = {"formiga": "até 1 dia", "girafa": "2 a 5 dias", "elefante": "mais de 1 semana"}
+FICHAS = "sdd/frentes"
+SECOES = ("Objetivo", "Benefícios", "Principais funções", "Diagnóstico", "Decisões", "Perguntas abertas",
+          "Prompt de início")
+PUBLICAS = (("Objetivo", "objetivo"), ("Benefícios", "beneficios"), ("Principais funções", "funcoes"))
+TETO_RESUMO = 600
 APETITE = re.compile(r"^(?:([1-9][0-9]{0,3}) h)?(?:(?:^| )at[ée] ([0-9]{4}-[0-9]{2}-[0-9]{2}))?$")
 NOVA = "se a linha veio de uma versão mais nova do SDD Open, atualize o pacote nesta pasta (bin/sdd-open.sh upgrade)."
 NOME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*$")
@@ -112,19 +126,84 @@ def plural(n, um, varios):
     return "%d %s" % (n, um if n == 1 else varios)
 
 
+def ler_ficha(texto):
+    """F38: (secoes, erros). secoes = {título: corpo aparado}; erros = [(linha, motivo, conserto)]. As 7 seções são
+    fixas, nesta ordem; antes da 1ª só cabem o título (# …), citação (>) e comentário."""
+    if texto.startswith("\ufeff"):
+        texto = texto[1:]
+    # comentário HTML (do molde) não é conteúdo: some, guardando as quebras de linha para a contagem das linhas
+    texto = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), texto, flags=re.S)
+    secoes, erros, atual, corpo = {}, [], None, []
+    molde = "o molde é sdd/templates/FICHA_FRENTE_TEMPLATE.md"
+
+    def fecha():
+        if atual is not None:
+            secoes[atual] = "\n".join(corpo).strip()
+
+    for n, cru in enumerate(texto.splitlines(), 1):
+        l = cru.rstrip("\r")
+        m = re.match(r"^##\s+(.+?)\s*$", l)
+        if m:
+            titulo = unicodedata.normalize("NFC", m.group(1))
+            if titulo not in SECOES:
+                erros.append((n, 'seção desconhecida: "%s"' % titulo[:60],
+                              "as seções são %s; %s." % (", ".join(SECOES), molde)))
+                continue
+            if titulo in secoes or titulo == atual:
+                erros.append((n, 'seção "%s" repetida' % titulo, "deixe uma seção só com esse título."))
+                continue
+            fecha()
+            esperada = len(secoes)
+            if SECOES.index(titulo) != esperada:
+                erros.append((n, 'seção "%s" fora de ordem' % titulo,
+                              "a ordem é %s; %s." % (", ".join(SECOES), molde)))
+            atual, corpo = titulo, []
+            continue
+        if atual is None:
+            t = l.strip()
+            if t and not (t.startswith("# ") or t == "#" or t.startswith(">") or t.startswith("<!--")):
+                erros.append((n, "texto antes da primeira seção", "comece pelo título (# …) e pela seção ## Objetivo."))
+            continue
+        corpo.append(l)
+    fecha()
+    for t in SECOES:
+        if t not in secoes:
+            erros.append((0, 'falta a seção "%s"' % t, 'escreva "## %s" (pode ficar vazia); %s.' % (t, molde)))
+    return secoes, erros
+
+
+def resumo_publico(secoes):
+    """Só as 3 seções públicas, aparadas e com teto; seção vazia vira None. As outras 4 nunca são lidas aqui."""
+    saida = {}
+    for titulo, chave in PUBLICAS:
+        v = (secoes.get(titulo) or "").strip()
+        if len(v) > TETO_RESUMO:
+            v = v[:TETO_RESUMO - 1].rstrip() + "…"
+        saida[chave] = v or None
+    return saida
+
+
+def imprimir_erros_ficha(origem, erros):
+    for n, motivo, conserto in erros:
+        print("🛑 ERRO · %s%s: %s." % (origem, (", linha %d" % n) if n else "", motivo.rstrip(".")))
+        print("    → " + conserto)
+
+
 # --- argumentos e repositório -----------------------------------------------------------------------------------
 args = sys.argv[1:]
 SAIDA = None      # --json: o stdout de verdade; o resto do script escreve no stderr (Decision 2 da S3)
 if "--json" in args:   # antes de qualquer mensagem, também a de comando desconhecido (revisão do código, item 4)
     SAIDA, sys.stdout = sys.stdout, sys.stderr
     args = [a for a in args if a != "--json"]
-if not args or args[0] not in ("estado", "quadro", "proximo", "lint"):
+if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha"):
     uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use estado, quadro, proximo ou lint (-h mostra o uso).")
+        "use estado, quadro, proximo, lint ou ficha (-h mostra o uso).")
 CMD = args[0]
 RAIZ = os.getcwd()
 ENSAIO = None
 SO_FILA = False
+FICHA_ID = CHECAR = None
+SO_PROMPT = False
 resto = args[1:]
 if SAIDA and CMD not in ("estado", "quadro"):
     uso("--json só vale com estado e quadro", "rode estado --json ou quadro --json.")
@@ -135,9 +214,32 @@ while resto:
         ENSAIO = os.path.abspath(resto[1]); resto = resto[2:]
     elif resto[0] == "--so-fila" and CMD == "lint":
         SO_FILA = True; resto = resto[1:]
+    elif resto[0] == "--checar" and CMD == "ficha" and len(resto) > 1:
+        CHECAR = resto[1]; resto = resto[2:]
+    elif resto[0] == "--prompt" and CMD == "ficha":
+        SO_PROMPT = True; resto = resto[1:]
+    elif CMD == "ficha" and FICHA_ID is None and not resto[0].startswith("-"):
+        FICHA_ID = resto[0]; resto = resto[1:]
     else:
         uso("opção desconhecida: %s" % resto[0],
-            "as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro) e, no lint, --so-fila.")
+            "as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro), no lint --so-fila e, na "
+            "ficha, <ID>, --prompt e --checar <arquivo>.")
+if CMD == "ficha" and CHECAR is not None:
+    if FICHA_ID or SO_PROMPT:
+        uso("--checar não se junta a <ID> nem a --prompt", "rode ficha --checar <arquivo> sozinho.")
+    try:
+        with open(CHECAR, "rb") as h:
+            texto_ficha = h.read().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        uso("não consegui ler %s em UTF-8 (%s)" % (CHECAR, e.__class__.__name__), "confira o caminho e salve em UTF-8.")
+    _, erros_ficha = ler_ficha(texto_ficha)
+    if erros_ficha:
+        imprimir_erros_ficha(CHECAR, erros_ficha)
+        fim(2, "REPROVOU", "corrija a ficha (as linhas acima dizem onde) e rode de novo.")
+    print("ficha válida: %s (as 7 seções, na ordem)." % CHECAR)
+    fim(0, "OK")
+if CMD == "ficha" and (not FICHA_ID or not ID.match(FICHA_ID)):
+    uso("ficha pede o <ID> de uma frente (ex.: F33) ou --checar <arquivo>", "veja o uso com -h.")
 if not os.path.isdir(RAIZ):
     uso("a pasta %s não existe" % RAIZ, "passe em --raiz a pasta do projeto.")
 rc, top, _ = git("rev-parse", "--show-toplevel", cwd=RAIZ)
@@ -176,6 +278,29 @@ else:
     uso("a branch padrão %s não existe (nem origin/%s)" % (PADRAO, PADRAO),
         "confira project.default_branch em sdd/config.yaml ou crie a branch.")
 
+if CMD == "ficha":
+    rc, texto_ficha, _ = git("show", REF + ":" + FICHAS + "/" + FICHA_ID + ".md")
+    if rc != 0:
+        print("a frente %s não tem ficha em %s (%s/%s.md)." % (FICHA_ID, REF_NOME, FICHAS, FICHA_ID))
+        fim(11, "PULADO", "para criar: bash sdd/bin/roadmap-gravar.sh ficha %s --de <arquivo> (a skill sdd-roadmap conduz)."
+            % FICHA_ID)
+    secoes_ficha, erros_ficha = ler_ficha(texto_ficha)
+    if not SO_PROMPT:
+        sys.stdout.write(texto_ficha if texto_ficha.endswith("\n") else texto_ficha + "\n")
+        if erros_ficha:
+            imprimir_erros_ficha("%s/%s.md" % (FICHAS, FICHA_ID), erros_ficha)
+            fim(2, "REPROVOU", "corrija a ficha pelo gravador (roadmap-gravar.sh ficha %s --de <arquivo>)." % FICHA_ID)
+        fim(0, "OK")
+    if erros_ficha:
+        imprimir_erros_ficha("%s/%s.md" % (FICHAS, FICHA_ID), erros_ficha)
+        fim(2, "REPROVOU", "corrija a ficha pelo gravador (roadmap-gravar.sh ficha %s --de <arquivo>)." % FICHA_ID)
+    prompt = secoes_ficha.get("Prompt de início", "")
+    if not prompt:
+        print("a ficha de %s está com o Prompt de início vazio." % FICHA_ID)
+        fim(10, "NADA A FAZER", "preencha a seção pela skill sdd-roadmap, se quiser um prompt pronto para a frente.")
+    print(prompt)
+    sys.exit(0)
+
 if ENSAIO:
     try:
         rc, TEXTO = 0, open(ENSAIO, encoding="utf-8", errors="replace").read()
@@ -195,6 +320,7 @@ class Frente:
         self.id, self.nome, self.linha = fid, nome, linha
         self.features, self.depois = [], []     # depois: [(id, linha)]
         self.branch = self.proxima = self.porque = self.decisao = self.apetite = None   # apetite: (horas, data)
+        self.prioridade = self.esforco = None   # F38: códigos do JSON (alta|media|baixa, formiga|girafa|elefante)
         self.vistas = {}
 
 
@@ -255,13 +381,15 @@ def ler_fila(texto):
         m = re.match(r"^-\s+([^:]+):\s*(.*)$", s)
         if m and atual is not None:
             chave, valor = m.group(1), m.group(2).strip()
+            chave = SINONIMO.get(unicodedata.normalize("NFC", chave), chave)
             if not s.startswith("- ") or chave != chave.strip():
                 erro(n, 'linha de chave fora do formato: "%s"' % t[:60],
                      'escreva "- <chave>: <valor>": hífen, um espaço, a chave em minúsculas e os dois-pontos colados.')
                 continue
             if chave not in CHAVES:
                 erro(n, 'chave "%s" desconhecida' % chave,
-                     "as chaves são features, depois de, branch, proxima, por que, apetite e decisao; o estado não se "
+                     "as chaves são features, depois de, branch, proxima, por que, apetite, prioridade, esforco e "
+                     "decisao; o estado não se "
                      "escreve, o roadmap.sh estado o mostra; " + NOVA)
                 continue
             if chave in atual.vistas:
@@ -318,6 +446,22 @@ def ler_fila(texto):
                     erro(n, 'apetite fora do molde: "%s"' % valor,
                          'escreva "apetite: 20 h", "apetite: até 2026-12-15" ou os dois ("apetite: 20 h até 2026-12-15"); '
                          "horas de 1 a 9999, data que existe.")
+            elif chave == "prioridade":
+                v = PRIORIDADE.get(unicodedata.normalize("NFC", valor).lower())
+                if v:
+                    atual.prioridade = v
+                else:
+                    erro(n, 'prioridade fora da lista: "%s"' % valor,
+                         'escreva "prioridade: alta", "prioridade: média" ou "prioridade: baixa"; a prioridade é '
+                         "etiqueta e não muda a ordem.")
+            elif chave == "esforco":
+                v = unicodedata.normalize("NFC", valor).lower()
+                if v in ESFORCO:
+                    atual.esforco = v
+                else:
+                    erro(n, 'esforço fora da lista: "%s"' % valor,
+                         'escreva "esforco: formiga" (até 1 dia), "esforco: girafa" (2 a 5 dias) ou '
+                         '"esforco: elefante" (mais de 1 semana).')
             elif chave == "proxima":
                 atual.proxima = valor
             elif chave == "por que":
@@ -692,6 +836,28 @@ for f in FRENTES:
 POR_ID = {f.id: f for f in FRENTES}
 
 
+def fichas_da_padrao():
+    """F38: {id: resumo público} das frentes com ficha válida em <REF>:sdd/frentes/<ID>.md, e a lista das ruins
+    (para o lint). Lida da padrão, como a fila; nunca entra na derivação do estado (não é documento de fase)."""
+    nomes = git_ok("ls-tree", "-r", "--name-only", REF, "--", FICHAS + "/").splitlines()
+    boas, ruins, soltas = {}, [], []
+    for nome in sorted(nomes):
+        m = re.match(r"^" + re.escape(FICHAS) + r"/([A-Za-z0-9_]+)\.md$", nome)
+        if not m or m.group(1) not in POR_ID:
+            soltas.append(nome)
+            continue
+        rc, texto, _ = git("show", REF + ":" + nome)
+        secoes, erros = ler_ficha(texto) if rc == 0 else ({}, [(0, "ilegível", "")])
+        if erros:
+            ruins.append((nome, erros))
+            continue
+        boas[m.group(1)] = resumo_publico(secoes)
+    return boas, ruins, soltas
+
+
+FICHA, FICHAS_RUINS, FICHAS_SOLTAS = fichas_da_padrao()
+
+
 def descartada(f):
     return bool(f.decisao) and f.decisao.startswith("descartada")
 
@@ -796,6 +962,10 @@ def partes(f):
         ps.append("espera " + ", ".join(espera(f)))
     if texto_apetite(f):
         ps.append(texto_apetite(f))
+    if f.prioridade:
+        ps.append("prioridade " + ROTULO_PRIORIDADE[f.prioridade])
+    if f.esforco:
+        ps.append("esforço %s (%s)" % (f.esforco, ESFORCO[f.esforco]))
     if f.decisao:
         ps.append("decisão: " + f.decisao)
     if d["dia"] and d["estado"] != "sem começar":
@@ -867,6 +1037,7 @@ def documento(cmd, p, nota):
             "proxima": f.proxima, "por_que": f.porque,
             "decisao": {"tipo": dec.group(1), "data": dec.group(2), "motivo": dec.group(3)} if dec else None,
             "apetite": {"horas": f.apetite[0], "ate": f.apetite[1]} if f.apetite else None,
+            "prioridade": f.prioridade, "esforco": f.esforco, "ficha": FICHA.get(f.id),
         })
     conta = lambda e: sum(1 for f in FRENTES if DER[f.id]["estado"] == e)
     return {
@@ -897,7 +1068,7 @@ if CMD == "quadro":
     if REFERENCIAS:
         print("⚠️  a fila aponta para o que não existe: nenhuma frente é a próxima (rode roadmap.sh lint).")
         print("")
-    for chave, titulo in (("depois", "DEPOIS"), ("proximo", "PRÓXIMO"), ("em_andamento", "EM ANDAMENTO"),
+    for chave, titulo in (("depois", "NÃO INICIADO"), ("proximo", "PRÓXIMO"), ("em_andamento", "EM ANDAMENTO"),
                           ("publicado", "PUBLICADO")):
         fs = [f for f in FRENTES if coluna(f, p) == chave]
         print("%s (%d)" % (titulo, len(fs)))
@@ -1100,6 +1271,23 @@ for f in FRENTES:
     for x, u in d["ults"].items():
         if u and not u.get("estado"):
             AVISOS.append(("ledger sem estado: feature %s" % x, "o ledger da release precisa de estado: shipado, parcial ou pausa."))
+
+ativas = [f for f in FRENTES if DER[f.id]["estado"] != "encerrada" and not descartada(f)]
+for i, f in enumerate(ativas):
+    if f.prioridade != "alta":
+        continue
+    baixas = [g.id for g in ativas[:i] if g.prioridade == "baixa"]
+    if baixas:
+        AVISOS.append(("%s (prioridade alta) está abaixo de %s (prioridade baixa)" % (f.id, ", ".join(baixas)),
+                       "a prioridade é etiqueta e não reordena: mova a frente (roadmap-gravar.sh mover %s --antes-de "
+                       "%s) ou mude a prioridade." % (f.id, baixas[0])))
+for nome, erros in FICHAS_RUINS:
+    AVISOS.append(("ficha fora do molde: %s (%s)" % (nome, erros[0][1]),
+                   "regrave a ficha pelo gravador (roadmap-gravar.sh ficha <ID> --de <arquivo>); até lá ela não "
+                   "aparece no quadro."))
+for nome in FICHAS_SOLTAS:
+    AVISOS.append(("ficha sem frente na fila: %s" % nome,
+                   "o nome da ficha é o id de uma frente (%s/<ID>.md); inclua a frente ou apague a ficha." % FICHAS))
 
 for motivo, conserto in AVISOS:
     print("⚠️  AVISO · " + motivo)

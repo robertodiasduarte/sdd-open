@@ -1,4 +1,4 @@
-# Trocas da sdd-new-session para o starter. A fila de frentes (F33 S2) e a versão nova (F22) só valem com o sdd/bin do
+# Trocas da sdd-new-session para o starter. A fila de frentes (F33 S2, com a ficha da F38) e a versão nova (F22) só valem com o sdd/bin do
 # SDD Open: saem as duas, e a última linha volta a ser o item 5.
 
 ## SKILL.md
@@ -14,6 +14,11 @@ Ofereça a skill `sdd-iniciar-repo` (vem com o starter):
    que já é o OK de gravar a linha `branch:` na fila (o único envio desta skill: 1 commit na branch padrão, pelo gravador).
    Depois, com `sdd/bin/roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem
    parar.
+   **Ficha da frente:** com a frente escolhida (existente ou nova), rode `bash sdd/bin/roadmap.sh ficha <ID> --prompt`
+   de dentro dela. `0` ⇒ entregue o texto na resposta final, num bloco de código, com a linha "Prompt de início da
+   ficha da frente: cole na janela nova"; `10` (prompt vazio) ou `11` (sem ficha) ⇒ nada; `2` ⇒ uma frase ("a ficha da
+   frente está fora do molde: peça a sdd-roadmap"), sem parar. Nunca mostre o Diagnóstico, as Decisões nem as
+   Perguntas abertas fora do Prompt de início.
 6. **Versão nova do SDD Open:** se a frente tem `sdd/bin/versao-nova.sh`, rode `bash sdd/bin/versao-nova.sh` de dentro
    dela. Exit 10 ⇒ uma frase, com as 2 versões da linha que ele imprimiu: "Saiu a versão v2.18.0 do SDD Open (este
    projeto está na v2.17.0). Não precisa parar agora; quando quiser, peça ao agente para atualizar." Qualquer outro exit,

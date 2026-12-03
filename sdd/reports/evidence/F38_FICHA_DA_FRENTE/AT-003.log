@@ -1,0 +1,4 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f38_ficha_da_frente.AT003_PrioridadeEhEtiqueta
+Ran 2 tests in 1.046s
+OK
+[exit=0]

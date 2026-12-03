@@ -1,0 +1,6 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f38_ficha_da_frente.AT007_FichaMudouNoMeio
+FAIL: test_ficha_da_outra_sessao_nao_e_sobrescrita (test_f38_ficha_da_frente.AT007_FichaMudouNoMeio)
+AssertionError: 64 != 20 : 🛑 roadmap-gravar: verbo desconhecido: ficha
+Ran 1 test in 0.580s
+FAILED (failures=1)
+[exit=1]

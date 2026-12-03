@@ -27,8 +27,8 @@ SKILLS = RAIZ / ".agents" / "skills"
 TOPO = {"formato", "comando", "fila", "corte", "proximo", "referencias_quebradas", "resumo", "frentes"}
 FILA_CHAVES = {"ref", "commit", "data", "ensaio"}
 FRENTE = {"id", "nome", "posicao", "estado", "coluna", "fase", "features", "depois_de", "espera", "branch", "onde",
-          "ultimo_movimento", "fatias", "proxima", "por_que", "decisao", "apetite"}
-SECAO = re.compile(r"^(DEPOIS|PRÓXIMO|EM ANDAMENTO|PUBLICADO) \((\d+)\)$")
+          "ultimo_movimento", "fatias", "proxima", "por_que", "decisao", "apetite", "prioridade", "esforco", "ficha"}
+SECAO = re.compile(r"^(NÃO INICIADO|PRÓXIMO|EM ANDAMENTO|PUBLICADO) \((\d+)\)$")
 
 
 def ler(p: Path) -> str:
@@ -100,7 +100,7 @@ class AT001_Quadro(Base):
         rc, out, err = self.le("quadro")
         self.assertEqual(rc, 0, out + err)
         q = self.quadro(out)
-        esperado = {"DEPOIS": [(False, "F2")], "PRÓXIMO": [(True, "F1")], "EM ANDAMENTO": [],
+        esperado = {"NÃO INICIADO": [(False, "F2")], "PRÓXIMO": [(True, "F1")], "EM ANDAMENTO": [],
                     "PUBLICADO": [(False, "F5")]}
         ok = 0
         for secao, itens in esperado.items():
@@ -109,7 +109,7 @@ class AT001_Quadro(Base):
                 self.assertEqual(q[secao]["itens"], itens, out)
                 self.assertEqual(q[secao]["n"], len(itens), out)
                 ok += 1
-        self.assertEqual(list(q), ["DEPOIS", "PRÓXIMO", "EM ANDAMENTO", "PUBLICADO"], "ordem das colunas")
+        self.assertEqual(list(q), ["NÃO INICIADO", "PRÓXIMO", "EM ANDAMENTO", "PUBLICADO"], "ordem das colunas")
         self.assertRegex(out, r"(?m)^Descartadas: F3 \(2026-11-20\)")
         self.assertIn("RESULTADO: OK", out)
         print("AT-001 colunas sem aberta (PASS %d · FAIL %d)" % (ok, len(esperado) - ok))
@@ -123,7 +123,7 @@ class AT001_Quadro(Base):
         q = self.quadro(out)
         self.assertEqual(q["PRÓXIMO"]["itens"], [], out)
         self.assertEqual(q["EM ANDAMENTO"]["itens"], [(True, "F4")], out)
-        self.assertEqual(q["DEPOIS"]["itens"], [(False, "F1"), (False, "F2")], out)
+        self.assertEqual(q["NÃO INICIADO"]["itens"], [(False, "F1"), (False, "F2")], out)
         self.assertIn("há frente aberta abaixo de F1", out)
         print("AT-001 aberta pelo K6 (PASS 4 · FAIL 0)")
 
@@ -135,7 +135,7 @@ class AT001_Quadro(Base):
         _, out, _ = self.le("quadro")
         q = self.quadro(out)
         coluna_de = {i: s for s, v in q.items() for _, i in v["itens"]}
-        por_estado = {"sem começar": ("DEPOIS", "PRÓXIMO"), "aberta": ("EM ANDAMENTO",), "encerrada": ("PUBLICADO",)}
+        por_estado = {"sem começar": ("NÃO INICIADO", "PRÓXIMO"), "aberta": ("EM ANDAMENTO",), "encerrada": ("PUBLICADO",)}
         ok = n = 0
         for m in re.finditer(r"(?m)^(?:▶ |  )\d+\. (\w+) \S+ — (sem começar|aberta|encerrada)", est):
             if m.group(1) == "F3":

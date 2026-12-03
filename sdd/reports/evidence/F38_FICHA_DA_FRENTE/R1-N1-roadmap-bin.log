@@ -1,0 +1,6 @@
+$ cd <repo-temporario>/sub && env -u SDD_ROADMAP_BIN bash -x <open>/sdd/bin/roadmap-gravar.sh ficha F1 --de ruim.md  # N1: o gravador fora da raiz, sem a variável no ambiente
++ SDD_ROADMAP_BIN=~/rdd-worktrees/sdd-open-aprimorar-kanban/sdd/bin
+🛑 roadmap-gravar: o projeto não tem o remoto origin
+→ a fila só muda por push na main do remoto; configure o origin (git remote add origin <url>) e rode de novo.
+RESULTADO: ERRO DE USO
+[exit=64]

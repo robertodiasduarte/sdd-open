@@ -15,6 +15,11 @@ corte: v1.0.0
 - por que: uma linha com o motivo desta posição
 - apetite: 20 h até 2026-12-15
 <!-- apetite (opcional): quanto tempo você aceita gastar na frente: "20 h", "até 2026-12-15" ou os dois -->
+- prioridade: alta
+- esforco: girafa
+<!-- prioridade (opcional): alta, média ou baixa; é etiqueta, não muda a ordem (o lint avisa "alta" abaixo de "baixa") -->
+<!-- esforco (opcional): formiga (até 1 dia), girafa (2 a 5 dias) ou elefante (mais de 1 semana) -->
+<!-- ficha (opcional): sdd/frentes/F1.md, molde sdd/templates/FICHA_FRENTE_TEMPLATE.md, gravada pelo roadmap-gravar.sh -->
 
 ## F2 Outra frente
 - depois de: F1

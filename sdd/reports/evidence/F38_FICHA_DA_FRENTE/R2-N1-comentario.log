@@ -1,0 +1,25 @@
+$ grep -n "FICHA_NOVA\|arquivos\[CAMINHO_FICHA\]" sdd/bin/roadmap-gravar.sh; grep -n "def resumo_publico\|<!--" sdd/bin/roadmap.sh  # N1 r2: o gravador guarda a ficha do aluno como veio (só CRLF→LF e o 
+ final); o leitor só ignora o comentário ao montar seções, sem regravar
+270:FICHA_NOVA = None
+272:    FICHA_NOVA = ler_ficha_arquivo(OPC["--de"])
+274:    FICHA_NOVA = ler_ficha_arquivo(OPC["--ficha"])
+275:if FICHA_NOVA is not None:
+276:    FICHA_NOVA = FICHA_NOVA.replace("\r\n", "\n")
+277:    if not FICHA_NOVA.endswith("\n"):
+278:        FICHA_NOVA += "\n"
+392:        return texto   # a fila não muda; a ficha vai no commit (FICHA_NOVA)
+580:if FICHA_NOVA is not None:
+581:    validar_ficha(FICHA_NOVA)
+584:    ficha_atual = ficha_em(base) if FICHA_NOVA is not None else None
+586:        if texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_NOVA):
+598:        if FICHA_NOVA is not None and ficha_atual != primeiro[2]:
+610:    if FICHA_NOVA is not None:
+614:        if VERBO == "ficha" and ficha_atual == FICHA_NOVA:
+617:        arquivos[CAMINHO_FICHA] = FICHA_NOVA
+625:        if FICHA_NOVA is not None:
+626:            for l in difflib.unified_diff((ficha_atual or "").splitlines(), FICHA_NOVA.splitlines(),
+135:    texto = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), texto, flags=re.S)
+164:            if t and not (t.startswith("# ") or t == "#" or t.startswith(">") or t.startswith("<!--")):
+175:def resumo_publico(secoes):
+344:        if t.startswith("<!--") and t.endswith("-->"):
+[exit=0]

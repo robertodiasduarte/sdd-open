@@ -1,0 +1,15 @@
+$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_F38_FICHA_DA_FRENTE.md
+# commit 9893df1
+▶ Verify Gate [test]: test -f tests/test_f38_ficha_da_frente.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P="$(bash scripts/montar-pacote.sh)" && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh "$P" && test -f "$
+   │ PASS: check-versions — 26 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+   │ Ran 20 tests in 11.901s
+   │ OK
+   │ Ran 117 tests in 75.919s
+   │ OK
+   │ Ran 3432 tests in 2415.582s
+   │ OK (skipped=8)
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+[exit=0]

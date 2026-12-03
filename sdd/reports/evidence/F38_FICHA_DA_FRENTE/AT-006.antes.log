@@ -1,0 +1,10 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f38_ficha_da_frente.AT006_GravadorUmCommit
+FAIL: test_ficha_invalida_ou_frente_inexistente_recusa (test_f38_ficha_da_frente.AT006_GravadorUmCommit)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: ficha
+FAIL: test_incluir_com_ficha_um_commit_com_os_dois_arquivos (test_f38_ficha_da_frente.AT006_GravadorUmCommit)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: opção desconhecida: --prioridade
+FAIL: test_verbo_ficha_um_commit_so_com_a_ficha (test_f38_ficha_da_frente.AT006_GravadorUmCommit)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: ficha
+Ran 3 tests in 0.974s
+FAILED (failures=3)
+[exit=1]

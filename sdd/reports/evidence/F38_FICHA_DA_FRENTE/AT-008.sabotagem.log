@@ -1,0 +1,4 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f38_*.py -k AT008  # sabotagem: roadmap.sh:302 volta a fim(0, "OK") depois do prompt
+AssertionError: 'PROMPT_SECRETO comece pelo editor.\nRESULTADO: OK' != 'PROMPT_SECRETO comece pelo editor.'
+FAILED (failures=1)
+[exit=1]

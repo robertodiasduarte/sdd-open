@@ -11,7 +11,18 @@ Quem chama a roadmap quer saber o que fazer agora, ou mudar a ordem das frentes.
 - fila (`sdd/ROADMAP.md`) — "a lista, em ordem, das frentes; a primeira é a próxima";
 - branch padrão — "a versão principal do projeto, de onde todas as frentes nascem (em geral, a main)";
 - aberta — "frente com trabalho começado e não terminado";
-- descartada — "frente que saiu da fila sem ser entregue: quem dependia dela fica bloqueado".
+- descartada — "frente que saiu da fila sem ser entregue: quem dependia dela fica bloqueado";
+- ficha — "uma página por frente com o objetivo, os benefícios, as funções e o que já se sabe dela";
+- prioridade — "uma etiqueta (alta, média, baixa) que não muda a ordem da fila";
+- esforço — "o tamanho: formiga até 1 dia, girafa de 2 a 5 dias, elefante mais de 1 semana".
+
+## Exemplo — pergunta curta da ficha (Incluir)
+
+**Sua decisão** — [D2 · muda o produto] **Qual é o esforço da F4 Relatório mensal?**
+- **girafa** (recomendado) — de 2 a 5 dias: o tamanho que você descreveu (2 telas e 1 relatório).
+- **formiga** — até 1 dia.
+- **elefante** — mais de 1 semana.
+- **não sei** — deixo em branco; dá para pôr depois, sem mexer na fila.
 
 Não fale em commit, push, refspec ou plumbing sem traduzir: "uma linha gravada na fila", "enviar para o GitHub".
 

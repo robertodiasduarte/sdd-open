@@ -1,0 +1,4 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f38_ficha_da_frente.AT010_SkillsEMolde
+Ran 3 tests in 0.002s
+OK
+[exit=0]

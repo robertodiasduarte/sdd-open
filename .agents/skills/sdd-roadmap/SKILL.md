@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.1.0"
-  updated: "2026-11"
+  version: "1.2.0"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
 ---
@@ -14,7 +14,7 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.1.0 · nov/2026`
+`sdd-roadmap v1.2.0 · dez/2026`
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -66,9 +66,11 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 | `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]` | muda a fila num commit sobre `origin/<padrão>`; sem `--push`, só mostra | `0` · `2` mudança inválida · `10` nada muda · `11` sem fila · `20` push recusado duas vezes ou sem rede · `64` uso |
 
 Verbos do gravador: `criar --de <arquivo>` · `incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>]
-[--branch <b>] [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]` ·
+[--branch <b>] [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
+[--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>]` · `ficha <ID> --de <arquivo>`
+(grava ou troca a ficha da frente) ·
 `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
-[--nome|--branch|--depois-de|--proxima|--por-que|--apetite <valor>]` (valor `""` apaga; apetite: `20 h`,
+[--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]` (valor `""` apaga; apetite: `20 h`,
 `até 2026-12-15` ou os dois) · `encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]`.
 
 **Antes do `git fetch`**, as três leituras mostram a cópia que este computador tem da padrão; o `estado` diz de
@@ -98,7 +100,7 @@ Nunca escreva no `sdd/ROADMAP.md` com editor nem por um envio feito da pasta: a 
 
 ### Onde estou
 
-`roadmap.sh estado` (ou `quadro`, as mesmas frentes nas colunas Depois · Próximo · Em andamento · Publicado) e
+`roadmap.sh estado` (ou `quadro`, as mesmas frentes nas colunas Não iniciado · Próximo · Em andamento · Publicado) e
 `proximo`, traduzidos: a próxima frente e a ação dela (com o comando que a começa), quantas
 frentes estão abertas e quais, e o que espera o quê. Uma nota "há frente aberta abaixo de …" vira a frase: "Há
 trabalho começado mais abaixo na fila; o roadmap sugere terminar esse antes de abrir outro." Rode também o `lint`:
@@ -122,6 +124,26 @@ fila não foi gravada: <motivo>; peça a sdd-roadmap depois") e a frente segue a
 
 Frente nova: nome, features (uma ao menos; a feature é o nome em CAIXA_ALTA dos documentos dela), dependência só se
 for real, por quê em uma linha, e a posição (sem posição: no fim). Feature nova numa frente que existe: `feature`.
+
+**A ficha da frente** (`sdd/frentes/<ID>.md`, molde `sdd/templates/FICHA_FRENTE_TEMPLATE.md`) é montada com o aluno,
+**uma pergunta curta por vez**, nesta ordem; a resposta **não sei** deixa a seção (ou a etiqueta) vazia e segue:
+
+1. **Objetivo** — "Em uma ou duas frases: o que esta frente entrega quando estiver pronta?"
+2. **Benefícios** — "Para quem é, e o que melhora para essa pessoa?"
+3. **Principais funções** — "O que ela faz? Uma linha por função."
+4. **Prioridade** — alta, média ou baixa. Diga que é etiqueta: não muda a ordem da fila.
+5. **Esforço** — formiga (até 1 dia), girafa (2 a 5 dias) ou elefante (mais de 1 semana).
+
+Diagnóstico, Decisões e Perguntas abertas entram quando o aluno já os trouxe na conversa (não pergunte de novo); o
+Prompt de início você escreve a partir do objetivo e das funções, para a sessão que vai abrir a frente. Antes de
+gravar, avise numa linha: **só Objetivo, Benefícios e Principais funções aparecem no quadro publicado**; o resto fica no
+repositório. E não ponha **dado pessoal** de terceiros (nome, CPF, e-mail, telefone de cliente) na ficha: ela fica no
+histórico do git, e regravá-la não apaga o que já foi gravado.
+
+Grave num arquivo temporário e rode `incluir <ID> … [--prioridade <p>] [--esforco <e>] --ficha <arquivo>` (a fila e a
+ficha no mesmo commit, com o mesmo OK da regra de toda gravação). Frente que já existe: `ficha <ID> --de <arquivo>`
+para criar ou trocar a ficha, `editar <ID> --prioridade <p> --esforco <e>` para as etiquetas. O `lint` avisa quando uma
+frente de prioridade alta está abaixo de uma baixa: a saída é `mover` ou mudar a etiqueta, nunca reordenar sozinho.
 
 ### Reordenar
 

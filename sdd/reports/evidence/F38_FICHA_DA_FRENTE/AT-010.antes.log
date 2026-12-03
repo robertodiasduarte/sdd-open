@@ -1,0 +1,10 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f38_ficha_da_frente.AT010_SkillsEMolde
+ERROR: test_molde_tem_as_sete_secoes_em_ordem (test_f38_ficha_da_frente.AT010_SkillsEMolde)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-aprimorar-kanban/dc39854f-e2b3-4c02-8f71-d326ebaefb24/scratchpad/open-antes/sdd/temp
+FAIL: test_sdd_new_session_entrega_o_prompt_de_inicio (test_f38_ficha_da_frente.AT010_SkillsEMolde)
+AssertionError: 'roadmap.sh ficha' not found in '---\nname: sdd-new-session\ndescription: >-\n  Abre uma frente de trabalho isolada do SDD Open: confere antes, pelo checar.sh da sdd-checar-ambiente\n 
+FAIL: test_sdd_roadmap_monta_a_ficha_com_o_aluno (test_f38_ficha_da_frente.AT010_SkillsEMolde)
+AssertionError: '--ficha' not found in '---\nname: sdd-roadmap\ndescription: Conduz a fila de frentes do projeto (sdd/ROADMAP.md, a ordem das frentes, features e fatias acima de uma feature) - "onde e
+Ran 3 tests in 0.002s
+FAILED (failures=2, errors=1)
+[exit=1]

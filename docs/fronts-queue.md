@@ -41,7 +41,7 @@ use the network, and exit `11` with no warning when the queue does not exist.
 | Command | Answers | Exit codes |
 |---|---|---|
 | `bash sdd/bin/roadmap.sh estado` | the queue in order: state, phase, slices, where it is, last movement, open count | `0` · `2` malformed queue · `10` empty |
-| `bash sdd/bin/roadmap.sh quadro` | the same fronts as `estado`, in the board columns DEPOIS (not started) · PRÓXIMO (the `proximo` front, if it has not started) · EM ANDAMENTO (open) · PUBLICADO (closed); dropped fronts sit outside the columns | same as `estado` |
+| `bash sdd/bin/roadmap.sh quadro` | the same fronts as `estado`, in the board columns NÃO INICIADO (not started) · PRÓXIMO (the `proximo` front, if it has not started) · EM ANDAMENTO (open) · PUBLICADO (closed); dropped fronts sit outside the columns | same as `estado` |
 | `bash sdd/bin/roadmap.sh proximo` | one front: the first not closed whose dependencies are closed, with the next action and the command that starts it | `0` · `10` nothing to do · `20` blocked (unknown `depois de`, unresolved `corte`, only fronts that depend on a dropped one) · `2` |
 | `bash sdd/bin/roadmap.sh lint` | writing errors in the queue (fail) and drift from the disk (warn) | `0` · `2` |
 
@@ -73,7 +73,9 @@ empty. Top level: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio
 `nota`), `referencias_quebradas`, `resumo` (`abertas`, `sem_comecar`, `encerradas`), `frentes`. Each front: `id`,
 `nome`, `posicao`, `estado`, `coluna` (`depois`, `proximo`, `em_andamento`, `publicado`, `descartada`), `fase`,
 `features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`,
-`por_que`, `decisao`, `apetite` (`horas`, `ate`). Keys only get added, never renamed or removed. No path, command,
+`por_que`, `decisao`, `apetite` (`horas`, `ate`), `prioridade` (`alta`, `media`, `baixa` or `null`), `esforco`
+(`formiga`, `girafa`, `elefante` or `null`) and `ficha` (`null`, or `objetivo`, `beneficios` and `funcoes`, up to 600
+characters each; the rest of the card never goes in). Keys only get added, never renamed or removed. No path, command,
 machine name or person name goes in it; the queue texts do (front names, `por que`, `proxima`, the decision reason),
 so mind what you write there if the board leaves your computer.
 
@@ -89,10 +91,11 @@ forces.
 | Verb | Does |
 |---|---|
 | `criar --de <file>` | creates the queue (only when it does not exist) |
-| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>]` | adds a front (no position: at the end) |
+| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>]` | adds a front (no position: at the end); with `--ficha`, the queue and `sdd/frentes/<ID>.md` in the same commit |
+| `ficha <ID> --de <file>` | writes or replaces the front's card (one commit with only it) |
 | `feature <ID> <FEATURE>` | adds a feature to a front |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
-| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite <value>]` | changes a key (`""` removes it) |
+| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <value>]` | changes a key (`""` removes it) |
 | `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | records the decision (date: today, unless given) |
 
 Exit codes: `0` OK · `2` the queue would be invalid (also unknown front, repeated id, second decision) · `10` nothing
@@ -116,6 +119,17 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
 - **Dropping a front** means reviewing who depends on it: they stay blocked until someone removes the `depois de`.
 - **A worktree isolates files, not the database or external services:** two open fronts touching the same database
   can still collide.
+
+- **Priority and effort.** `- prioridade: alta` (or `média`, `baixa`) is a label: it does not change the order, and
+  `lint` warns when an "alta" sits below a "baixa". `- esforco: girafa` is the size: `formiga` up to 1 day, `girafa` 2
+  to 5 days, `elefante` more than 1 week. It lives alongside `apetite` (the ceiling you accept to spend). Needs package
+  `v2.38.0` or newer in every worktree.
+- **The front's card.** `sdd/frentes/<ID>.md` (template `sdd/templates/FICHA_FRENTE_TEMPLATE.md`), with 7 fixed
+  sections: Objetivo, Benefícios, Principais funções, Diagnóstico, Decisões, Perguntas abertas and Prompt de início. It
+  only changes through the writer and does not count as a phase document (a front with only a card is still not
+  started). `roadmap.sh ficha <ID>` shows it, `--prompt` only the Prompt de início (`sdd-new-session` hands it over
+  when opening the front), and `roadmap.sh ficha --checar <file>` checks a draft. Only Objetivo, Benefícios and
+  Principais funções go into the JSON; do not write third parties' personal data in the card: it stays in git history.
 
 ## Publishing the board: `roadmap-publicar.sh`
 

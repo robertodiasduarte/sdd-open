@@ -1,0 +1,10 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f38_ficha_da_frente.AT004_ResumoNoJson
+FAIL: test_comentario_do_molde_nao_sai (test_f38_ficha_da_frente.AT004_ResumoNoJson)
+AssertionError: 2 != 0 : 🛑 ERRO · sdd/ROADMAP.md, linha 7: chave "prioridade" desconhecida.
+FAIL: test_so_as_tres_secoes_publicas_saem (test_f38_ficha_da_frente.AT004_ResumoNoJson)
+AssertionError: 2 != 0 : 🛑 ERRO · sdd/ROADMAP.md, linha 7: chave "prioridade" desconhecida.
+FAIL: test_teto_de_600_e_secao_vazia_vira_null (test_f38_ficha_da_frente.AT004_ResumoNoJson)
+AssertionError: 2 != 0 : 🛑 ERRO · sdd/ROADMAP.md, linha 7: chave "prioridade" desconhecida.
+Ran 3 tests in 1.383s
+FAILED (failures=3)
+[exit=1]

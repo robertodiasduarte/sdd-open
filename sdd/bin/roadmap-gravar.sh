@@ -11,18 +11,23 @@
 #   roadmap-gravar.sh criar --de <arquivo>                              cria a fila (só quando ela não existe)
 #   roadmap-gravar.sh incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>] [--branch <b>]
 #                     [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
-#                                                                       frente nova (sem posição: no fim)
+#                     [--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>]
+#                                                                       frente nova (sem posição: no fim); com --ficha,
+#                                                                       a fila e sdd/frentes/<ID>.md no mesmo commit
+#   roadmap-gravar.sh ficha <ID> --de <arquivo>                         grava ou troca a ficha da frente (só ela)
 #   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
 #   roadmap-gravar.sh mover <ID> (--antes-de <ID> | --topo | --fim)     muda a posição
-#   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que|--apetite <valor>]
+#   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]
 #                                                                       valor "" apaga a chave
 #       --apetite: "20 h", "até 2026-12-15" ou "20 h até 2026-12-15" (o roadmap.sh confere o molde)
+#       --prioridade é etiqueta (não reordena); --esforco: formiga até 1 dia, girafa 2 a 5 dias, elefante mais de
+#       1 semana. A ficha (molde sdd/templates/FICHA_FRENTE_TEMPLATE.md) passa por roadmap.sh ficha --checar antes
 #   roadmap-gravar.sh encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]   decisão (a data: hoje)
 #       --push: envia o commit para origin/<padrão>. Sem ele, mostra a mudança e não envia nada.
 #       --raiz <pasta>: o projeto (padrão: a pasta atual).
 #       Busca origin/<project.default_branch> (main sem o slot); push recusado ⇒ busca e refaz uma vez; nunca força.
-#       0 OK (enviado, ou mostrado sem --push) · 2 REPROVOU (a fila ficaria inválida, frente que não existe, id
-#       repetido, decisão dupla) · 10 NADA A FAZER (nada muda) · 11 PULADO (sem sdd/ROADMAP.md na padrão; use criar)
+#       0 OK (enviado, ou mostrado sem --push) · 2 REPROVOU (a fila ou a ficha ficaria inválida, frente que não
+#       existe, id repetido, decisão dupla, ficha que já existe no incluir) · 10 NADA A FAZER (nada muda) · 11 PULADO (sem sdd/ROADMAP.md na padrão; use criar)
 #       20 BLOQUEADO (busca falhou, ou push recusado duas vezes) · 64 ERRO DE USO (verbo, opção, sem origin, sem
 #       identidade do git, criar com a fila já existente)
 # USO-FIM
@@ -66,7 +71,9 @@ ID = re.compile(r"^[A-Za-z0-9_]+$")
 NOME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*$")
 CHAVE = re.compile(r"^-\s+([^:]+):\s*(.*)$")
 CABECALHO = re.compile(r"^##\s+(\S+)")
-ORDEM = ("features", "depois de", "branch", "proxima", "por que", "apetite", "decisao")
+ORDEM = ("features", "depois de", "branch", "proxima", "por que", "apetite", "prioridade", "esforco", "decisao")
+SINONIMO = {"esforço": "esforco"}
+FICHAS = "sdd/frentes"
 PALAVRA = {0: "OK", 2: "REPROVOU", 10: "NADA A FAZER", 11: "PULADO", 20: "BLOQUEADO", 64: "ERRO DE USO"}
 
 
@@ -125,13 +132,13 @@ def git_bytes(*args, entrada=None, env=None):
 
 
 # --- argumentos ---------------------------------------------------------------------------------------------------
-VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar")
+VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha")
 COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
-             "--antes-de", "--motivo", "--data", "--raiz")
+             "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha")
 args = sys.argv[1:]
 if not args or args[0] not in VERBOS:
     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use criar, incluir, feature, mover, editar, encerrar ou descartar (-h mostra o uso).")
+        "use criar, incluir, feature, mover, editar, encerrar, descartar ou ficha (-h mostra o uso).")
 VERBO = args[0]
 POS, OPC, PUSH = [], {}, False
 resto = args[1:]
@@ -198,9 +205,10 @@ def exige(n, como):
 
 PERMITIDAS = {
     "criar": ("--de",), "incluir": ("--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que",
-                                    "--apetite", "--antes-de"),
+                                    "--apetite", "--antes-de", "--prioridade", "--esforco", "--ficha"),
     "feature": (), "mover": ("--antes-de", "--topo", "--fim"),
-    "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite"),
+    "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite", "--prioridade", "--esforco"),
+    "ficha": ("--de",),
     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
 }
 for k in OPC:
@@ -214,6 +222,10 @@ if VERBO == "criar":
         RASCUNHO = open(OPC["--de"], encoding="utf-8", errors="replace").read()
     except OSError:
         uso("não consegui ler %s" % OPC["--de"], "confira o caminho do --de.")
+elif VERBO == "ficha":
+    exige(1, "o <ID> da frente e --de <arquivo>")
+    if "--de" not in OPC:
+        uso("ficha pede --de <arquivo>", "escreva a ficha num arquivo (molde sdd/templates/FICHA_FRENTE_TEMPLATE.md).")
 elif VERBO == "feature":
     exige(2, "<ID> <FEATURE>")
     POS[1] = POS[1].strip()
@@ -238,6 +250,34 @@ if VERBO in ("encerrar", "descartar"):
         datetime.date.fromisoformat(DATA)
     except ValueError:
         uso("data fora do molde: %s" % DATA, "use AAAA-MM-DD.")
+
+
+
+
+def ler_ficha_arquivo(caminho):
+    try:
+        with open(caminho, "rb") as h:
+            dados = h.read()
+    except OSError:
+        uso("não consegui ler %s" % caminho, "confira o caminho da ficha.")
+    try:
+        return dados.decode("utf-8")
+    except UnicodeDecodeError:
+        uso("a ficha %s não está em UTF-8" % caminho, "salve a ficha em UTF-8 e rode de novo.")
+
+
+# F38: a ficha da frente (sdd/frentes/<ID>.md) vai no mesmo commit da linha da fila
+FICHA_NOVA = None
+if VERBO == "ficha":
+    FICHA_NOVA = ler_ficha_arquivo(OPC["--de"])
+elif VERBO == "incluir" and "--ficha" in OPC:
+    FICHA_NOVA = ler_ficha_arquivo(OPC["--ficha"])
+if FICHA_NOVA is not None:
+    FICHA_NOVA = FICHA_NOVA.replace("\r\n", "\n")
+    if not FICHA_NOVA.endswith("\n"):
+        FICHA_NOVA += "\n"
+if "--prioridade" in OPC and OPC["--prioridade"].strip().lower() == "media":
+    OPC["--prioridade"] = "média"   # a fila guarda com acento; o leitor aceita os dois
 
 
 # --- o texto da fila em cabeça e blocos (Decision 4) ---------------------------------------------------------------
@@ -288,7 +328,7 @@ class Fila:
     def achar(ls, chave):
         for i, l in enumerate(ls):
             m = CHAVE.match(l)
-            if m and m.group(1).strip() == chave:
+            if m and SINONIMO.get(m.group(1).strip(), m.group(1).strip()) == chave:
                 return i, m.group(2).strip()
         return None, None
 
@@ -338,7 +378,8 @@ def aplicar(texto):
         ls = ["## %s %s" % (fid, OPC["--nome"].strip())]
         valores = {"features": lista(OPC["--features"]), "depois de": lista(OPC.get("--depois-de", "")),
                    "branch": OPC.get("--branch", "").strip(), "proxima": OPC.get("--proxima", "").strip(),
-                   "por que": OPC.get("--por-que", "").strip(), "apetite": OPC.get("--apetite", "").strip()}
+                   "por que": OPC.get("--por-que", "").strip(), "apetite": OPC.get("--apetite", "").strip(),
+                   "prioridade": OPC.get("--prioridade", "").strip(), "esforco": OPC.get("--esforco", "").strip()}
         ls += ["- %s: %s" % (k, valores[k]) for k in ORDEM if valores.get(k)]
         pos = len(f.blocos)
         if "--antes-de" in OPC:
@@ -347,6 +388,8 @@ def aplicar(texto):
         f.blocos.insert(pos, [fid, ls])
         return f.texto()
     f.bloco(fid)
+    if VERBO == "ficha":
+        return texto   # a fila não muda; a ficha vai no commit (FICHA_NOVA)
     if VERBO == "feature":
         atual = [x.strip() for x in (f.ler(fid, "features") or "").split(",") if x.strip()]
         if POS[1] in atual:
@@ -381,7 +424,7 @@ def aplicar(texto):
                 recusa("nome vazio", "toda frente tem nome; passe um.")
             cab[0] = "## %s %s" % (fid, OPC["--nome"].strip())
         mapa = {"--branch": "branch", "--depois-de": "depois de", "--proxima": "proxima", "--por-que": "por que",
-                "--apetite": "apetite"}
+                "--apetite": "apetite", "--prioridade": "prioridade", "--esforco": "esforco"}
         for opc, chave in mapa.items():
             if opc in OPC:
                 v = OPC[opc].strip()
@@ -430,16 +473,48 @@ def validar(novo):
         os.rmdir(d)
 
 
-def montar_commit(base, novo, msg):
-    rc, blob, err = git_bytes("hash-object", "-w", "--stdin", entrada=novo.encode("utf-8"))
-    if rc != 0:
-        uso("git hash-object falhou: %s" % primeira(err), "confira o repositório e rode de novo; nada foi enviado.")
-    blob = blob.decode("ascii").strip()
+def validar_ficha(texto):
+    """F38: a ficha passa pelo leitor (roadmap.sh ficha --checar), o mesmo que a lê para o quadro."""
+    d = tempfile.mkdtemp(prefix="sdd-roadmap-ficha-")
+    try:
+        caminho = os.path.join(d, "%s.md" % POS[0])
+        with open(caminho, "w", encoding="utf-8", newline="") as h:
+            h.write(texto)
+        leitor = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "roadmap.sh")
+        bash = os.environ.get("SDD_ROADMAP_BASH") or "bash"
+        try:
+            p = subprocess.run([bash, leitor, "ficha", "--checar", caminho], stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
+        except OSError:
+            uso("não consegui rodar o leitor %s" % leitor, "confira se sdd/bin/roadmap.sh existe ao lado deste script.")
+        if p.returncode not in (0, 2):
+            uso("o leitor saiu %d ao conferir a ficha: %s" % (p.returncode, (p.stdout.strip().splitlines() or ["?"])[0]),
+                "confira o sdd/bin/roadmap.sh ao lado deste script (ele precisa conhecer a ficha: v2.38 ou mais nova).")
+        if p.returncode == 2:
+            for l in p.stdout.splitlines():
+                if l.startswith("RESULTADO:") or l.startswith("→ corrija"):
+                    continue
+                print(l.replace(caminho, "a ficha"))
+            recusa("a ficha está fora do molde; nada foi enviado",
+                   "corrija a ficha (molde sdd/templates/FICHA_FRENTE_TEMPLATE.md) e rode de novo.")
+    finally:
+        for n in os.listdir(d):
+            os.remove(os.path.join(d, n))
+        os.rmdir(d)
+
+
+def montar_commit(base, arquivos, msg):
+    """arquivos: {caminho: texto}; todos no mesmo commit, por índice temporário (nenhuma pasta de trabalho muda)."""
     d = tempfile.mkdtemp(prefix="sdd-roadmap-indice-")
     try:
         env = dict(os.environ, GIT_INDEX_FILE=os.path.join(d, "index"))
         git_ok("read-tree", base, env=env)
-        git_ok("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob, FILA), env=env)
+        for caminho, texto in sorted(arquivos.items()):
+            rc, blob, err = git_bytes("hash-object", "-w", "--stdin", entrada=texto.encode("utf-8"))
+            if rc != 0:
+                uso("git hash-object falhou: %s" % primeira(err), "confira o repositório e rode de novo; nada foi enviado.")
+            git_ok("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob.decode("ascii").strip(), caminho),
+                   env=env)
         arvore = git_ok("write-tree", env=env).strip()
     finally:
         for n in os.listdir(d):
@@ -480,6 +555,15 @@ def buscar():
 
 
 MSG = "roadmap: criar a fila" if VERBO == "criar" else "roadmap: %s %s" % (VERBO, POS[0])
+CAMINHO_FICHA = "%s/%s.md" % (FICHAS, POS[0]) if POS else None
+
+
+def ficha_em(base):
+    """O texto da ficha da frente em <base>, ou None."""
+    if not CAMINHO_FICHA:
+        return None
+    rc, dados, _ = git_bytes("show", base + ":" + CAMINHO_FICHA)
+    return dados.decode("utf-8", errors="replace") if rc == 0 else None
 
 
 def bloco_de(texto, fid):
@@ -493,10 +577,13 @@ def bloco_de(texto, fid):
 
 
 primeiro = None   # (texto, novo) da 1ª tentativa
+if FICHA_NOVA is not None:
+    validar_ficha(FICHA_NOVA)
 for tentativa in (1, 2):
     base, texto = buscar()
+    ficha_atual = ficha_em(base) if FICHA_NOVA is not None else None
     if primeiro is not None:
-        if texto is not None and texto == primeiro[1]:
+        if texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_NOVA):
             # o 1º push entrou e só a resposta se perdeu (revisão D2, item 4b)
             print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
             fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
@@ -508,6 +595,8 @@ for tentativa in (1, 2):
             mudou = [POS[0]]
         if VERBO == "mover" and texto is not None and Fila(texto).ids() != Fila(primeiro[0]).ids():
             mudou = [POS[0]]
+        if FICHA_NOVA is not None and ficha_atual != primeiro[2]:
+            mudou = [POS[0]]   # F38: outra sessão gravou a ficha desta frente; regravar apagaria a dela
         if mudou:
             # outra sessão mexeu na mesma frente: reaplicar apagaria a mudança dela sem avisar (revisão D2, item 4a)
             print("🛑 roadmap-gravar: a frente %s mudou na origin/%s enquanto esta gravação era enviada; nada foi enviado."
@@ -515,13 +604,28 @@ for tentativa in (1, 2):
             fim(20, "rode bash sdd/bin/roadmap.sh estado, veja a fila nova e peça a mudança de novo se ela ainda vale.")
     novo = aplicar(texto)
     if primeiro is None:
-        primeiro = (texto, novo)
+        primeiro = (texto, novo, ficha_atual)
     validar(novo)
-    commit = montar_commit(base, novo, MSG)
+    arquivos = {FILA: novo}
+    if FICHA_NOVA is not None:
+        if VERBO == "incluir" and ficha_atual is not None:
+            recusa("já existe a ficha %s na origin/%s" % (CAMINHO_FICHA, PADRAO),
+                   "inclua sem --ficha e troque a ficha com: roadmap-gravar.sh ficha %s --de <arquivo>." % POS[0])
+        if VERBO == "ficha" and ficha_atual == FICHA_NOVA:
+            print("a ficha de %s já está assim na origin/%s." % (POS[0], PADRAO))
+            fim(10)
+        arquivos[CAMINHO_FICHA] = FICHA_NOVA
+    if VERBO == "ficha":
+        del arquivos[FILA]   # a fila não muda: o commit leva só a ficha
+    commit = montar_commit(base, arquivos, MSG)
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
                                       lineterm=""):
             print(l)
+        if FICHA_NOVA is not None:
+            for l in difflib.unified_diff((ficha_atual or "").splitlines(), FICHA_NOVA.splitlines(),
+                                          "a/" + CAMINHO_FICHA, "b/" + CAMINHO_FICHA, lineterm=""):
+                print(l)
         print("")
         print("não enviado: a fila nova está pronta sobre a origin/%s (%s)." % (PADRAO, base[:7]))
         fim(0, "para gravar, rode o mesmo comando com --push (a skill sdd-roadmap pede o OK antes).")

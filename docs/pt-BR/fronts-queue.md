@@ -41,7 +41,7 @@ saem `11` sem aviso quando a fila não existe.
 | Comando | Responde | Exit codes |
 |---|---|---|
 | `bash sdd/bin/roadmap.sh estado` | a fila na ordem: estado, fase, fatias, onde está, último movimento, quantas abertas | `0` · `2` fila malformada · `10` vazia |
-| `bash sdd/bin/roadmap.sh quadro` | as mesmas frentes do `estado`, nas colunas do quadro DEPOIS (sem começar) · PRÓXIMO (a frente do `proximo`, se ainda não começou) · EM ANDAMENTO (abertas) · PUBLICADO (encerradas); as descartadas ficam fora das colunas | os mesmos do `estado` |
+| `bash sdd/bin/roadmap.sh quadro` | as mesmas frentes do `estado`, nas colunas do quadro NÃO INICIADO (sem começar) · PRÓXIMO (a frente do `proximo`, se ainda não começou) · EM ANDAMENTO (abertas) · PUBLICADO (encerradas); as descartadas ficam fora das colunas | os mesmos do `estado` |
 | `bash sdd/bin/roadmap.sh proximo` | uma frente: a primeira não encerrada com as dependências encerradas, com a próxima ação e o comando que a começa | `0` · `10` nada a fazer · `20` bloqueado (`depois de` desconhecido, `corte` que não resolve, só frentes que dependem de uma descartada) · `2` |
 | `bash sdd/bin/roadmap.sh lint` | erros de escrita na fila (reprova) e descolamento do disco (avisa) | `0` · `2` |
 
@@ -74,7 +74,9 @@ vazio. No topo: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio`)
 `nota`), `referencias_quebradas`, `resumo` (`abertas`, `sem_comecar`, `encerradas`), `frentes`. Cada frente: `id`,
 `nome`, `posicao`, `estado`, `coluna` (`depois`, `proximo`, `em_andamento`, `publicado`, `descartada`), `fase`,
 `features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`,
-`por_que`, `decisao`, `apetite` (`horas`, `ate`). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando,
+`por_que`, `decisao`, `apetite` (`horas`, `ate`), `prioridade` (`alta`, `media`, `baixa` ou `null`), `esforco`
+(`formiga`, `girafa`, `elefante` ou `null`) e `ficha` (`null`, ou `objetivo`, `beneficios` e `funcoes`, até 600
+caracteres cada; o resto da ficha nunca entra). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando,
 nome de máquina ou de pessoa entra nele; os textos da fila entram (nome da frente, `por que`, `proxima`, o motivo da
 decisão): cuidado com o que escreve neles se o quadro sair do computador.
 
@@ -89,10 +91,11 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | Verbo | Faz |
 |---|---|
 | `criar --de <arquivo>` | cria a fila (só quando ela não existe) |
-| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>]` | frente nova (sem posição: no fim) |
+| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>]` | frente nova (sem posição: no fim); com `--ficha`, a fila e `sdd/frentes/<ID>.md` no mesmo commit |
+| `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |
 | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
-| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite <valor>]` | muda uma chave (`""` apaga) |
+| `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <valor>]` | muda uma chave (`""` apaga) |
 | `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | grava a decisão (a data: hoje, salvo a passada) |
 
 Exit codes: `0` OK · `2` a fila ficaria inválida (também frente que não existe, id repetido, segunda decisão) · `10`
@@ -110,6 +113,16 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   ou os dois (`20 h até 2026-12-15`). O `estado`, o `quadro` e o JSON mostram; nada é calculado a partir dele. Acabou o
   apetite, pare e decida: cortar escopo, descer na fila ou descartar (o disjuntor). Fila com `apetite` pede o pacote
   `v2.33.0` ou mais novo em todas as worktrees: um `roadmap.sh` mais velho recusa a chave até a worktree ser atualizada.
+- **Prioridade e esforço.** `- prioridade: alta` (ou `média`, `baixa`) é etiqueta: não muda a ordem, e o `lint` avisa
+  quando uma "alta" está abaixo de uma "baixa". `- esforco: girafa` diz o tamanho: `formiga` até 1 dia, `girafa` de 2 a
+  5 dias, `elefante` mais de 1 semana. Convive com o `apetite` (o teto que você aceita gastar). Pede o pacote `v2.38.0`
+  ou mais novo em todas as worktrees.
+- **Ficha da frente.** `sdd/frentes/<ID>.md` (molde `sdd/templates/FICHA_FRENTE_TEMPLATE.md`), com 7 seções fixas:
+  Objetivo, Benefícios, Principais funções, Diagnóstico, Decisões, Perguntas abertas e Prompt de início. Só muda pelo
+  gravador; não conta como documento de fase (a frente só com ficha continua sem começar). `roadmap.sh ficha <ID>`
+  mostra a ficha, `--prompt` só o Prompt de início (a `sdd-new-session` o entrega ao abrir a frente), e
+  `roadmap.sh ficha --checar <arquivo>` confere um rascunho. Só Objetivo, Benefícios e Principais funções saem no
+  JSON; não escreva dado pessoal de terceiros na ficha: ela fica no histórico do git.
 - **Revisão semanal.** `lint` → `estado` → reordenar → `proximo`, uma decisão por vez.
 - **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`.
 - **A worktree isola arquivos, não o banco nem os serviços externos:** duas frentes abertas no mesmo banco ainda podem

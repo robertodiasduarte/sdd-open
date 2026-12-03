@@ -1,0 +1,7 @@
+# sabotagem: o gravador faz um commit só com a fila (a ficha vai em outro)
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f38_ficha_da_frente.AT006_GravadorUmCommit
+FAIL: test_incluir_com_ficha_um_commit_com_os_dois_arquivos (test_f38_ficha_da_frente.AT006_GravadorUmCommit)
+AssertionError: Items in the second set but not the first:
+Ran 3 tests in 2.496s
+FAILED (failures=1)
+[exit=1]
