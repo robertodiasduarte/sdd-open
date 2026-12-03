@@ -50,3 +50,4 @@ corte: v2.31.1
 - por que: a revisão do upgrade v2.38.0 da plataforma achou 7 defeitos, 2 graves no auditor de skills de terceiros
 - prioridade: alta
 - esforco: girafa
+- branch: f39-consertos-seguranca
