@@ -60,3 +60,9 @@ corte: v2.31.1
 - por que: o quadro não mostra quando a frente entrou e terminou, nem a investigação feita antes de começar
 - prioridade: média
 - esforco: girafa
+
+## F41 Custo da frente
+- features: F41_CUSTO_DA_FRENTE
+- por que: cada frente registra tokens, modelos e custo teórico; hoje o custo é só por feature e sai n/d sem preço dos modelos 5.5
+- prioridade: média
+- esforco: girafa
