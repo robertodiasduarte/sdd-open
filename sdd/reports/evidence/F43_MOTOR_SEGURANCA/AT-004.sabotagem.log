@@ -1,18 +1,18 @@
 $ python3 -B -m unittest tests.test_seguranca_motor.Motor.test_at004_migration_sem_superusuario
-# sabotagem: sdd/bin/seguranca-motor/supabase-stub.sql: «nosuperuser» → «superuser» (cópia de HEAD 2db839b)
+# sabotagem: sdd/bin/seguranca-motor/supabase-stub.sql: «nosuperuser» → «superuser» (cópia de HEAD 6ae4ea9)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_at004_migration_sem_superusuario (tests.test_seguranca_motor.Motor.test_at004_migration_sem_superusuario)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.IxZxpj/copia/tests/test_seguranca_motor.py", line 601, in test_at004_migration_sem_superusuario
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RXE4Wo/copia/tests/test_seguranca_motor.py", line 601, in test_at004_migration_sem_superusuario
     self.assertIn("superusuário", falharam["002_programa.sql"])
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'superusuário' not found in 'erro do banco (código 38000)'
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.396s
+Ran 1 test in 1.390s
 
 FAILED (failures=1)
 [exit=1]

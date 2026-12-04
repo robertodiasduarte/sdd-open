@@ -1,12 +1,12 @@
 $ python3 -B -m unittest tests.test_seguranca_motor.Motor.test_at005_critico_ate_dois
-# sabotagem: sdd/bin/seguranca-motor.py: «cap = CAP_CRITICO if "critico" in sevs» → «cap = CAP_ALTO if "critico" in sevs» (cópia de HEAD 2db839b)
+# sabotagem: sdd/bin/seguranca-motor.py: «cap = CAP_CRITICO if "critico" in sevs» → «cap = CAP_ALTO if "critico" in sevs» (cópia de HEAD 6ae4ea9)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_at005_critico_ate_dois (tests.test_seguranca_motor.Motor.test_at005_critico_ate_dois)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.YRpAMr/copia/tests/test_seguranca_motor.py", line 617, in test_at005_critico_ate_dois
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.fYXMao/copia/tests/test_seguranca_motor.py", line 617, in test_at005_critico_ate_dois
     self.assertEqual(MOTOR.calcular_nota([achado("critico")], cob)["nota"], 2.0)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 5.0 != 2.0
