@@ -152,5 +152,39 @@ e teto de 60 s. O SDD Open não conhece plataforma nenhuma: o comando decide o q
 | `64` | uso |
 
 Ele nunca para a skill que o chama e nunca mostra o comando nem a saída dele, para um token não vazar no terminal nem
-no relatório. Guarde o token numa variável de ambiente que o comando lê, nunca no `sdd/config.yaml` (ele vai para o
-git). Para ver o que o comando recebe: `bash sdd/bin/roadmap.sh quadro --json`.
+no relatório. A skill que o chama repete a linha de aviso no resumo final: quadro não publicado fica velho até alguém
+fazer o conserto que a linha diz. Para ver o que o comando recebe: `bash sdd/bin/roadmap.sh quadro --json`.
+
+### Guardar o token: `quadro-token.sh`
+
+O token nunca vai no `sdd/config.yaml` (ele vai para o git), e um `export` no perfil do terminal não chega a toda sessão
+do agente (sessão aberta antes, app de janela, Windows) e faz a IA mexer no valor. Guarde-o num arquivo seu, gravado por
+você:
+
+1. Numa janela de terminal **sua** (nunca pelo agente): `bash sdd/bin/quadro-token.sh guardar <nome>`, em que `<nome>`
+   é o apelido do projeto na plataforma (`a-z`, `0-9`, `-`). Cole o token: ele não aparece. Ele fica em
+   `${XDG_CONFIG_HOME:-~/.config}/sdd/quadro/<nome>`, pasta `700`, arquivo `600`. Sem terminal, sai `64`.
+2. No `sdd/config.yaml`, na seção `roadmap:`, acrescente `publicar_token: "<nome>"`.
+3. No comando, use `$SDD_QUADRO_TOKEN`: o publicador lê o arquivo e entrega o valor só ao comando, nessa variável.
+   Exemplo: `publicar_cmd: 'curl -sf --max-time 20 -X POST -H "Authorization: Bearer $SDD_QUADRO_TOKEN"
+   -H "Content-Type: application/json" --data-binary @- https://<plataforma>/publicar'`.
+
+`bash sdd/bin/quadro-token.sh conferir <nome>` diz se o token está guardado (`0`), não guardado (`1`) ou legível por
+outros usuários (`2`: `chmod 600 <arquivo>`, ou `chmod 700` na pasta `sdd` ou `quadro`), sem nunca mostrá-lo. No Windows (Git Bash) a permissão não é conferida.
+
+**Sem o `sdd/config.yaml` no git** (cada pasta de frente nasceria sem o slot), use o git config local do repositório,
+que todas as worktrees enxergam e nada commita: `git config sdd.quadro-publicar-cmd '<comando>'` e
+`git config sdd.quadro-token <nome>`. O valor do `sdd/config.yaml` vence quando os dois existem.
+
+O jeito antigo, um comando que lê uma variável de ambiente sua, continua funcionando igual.
+
+| Aviso (exit `20`) | Conserto |
+|---|---|
+| o token do quadro não está guardado neste computador (o aviso nunca mostra o apelido: ele pode ser o próprio token posto ali por engano) | `bash sdd/bin/quadro-token.sh guardar <apelido>`, num terminal seu |
+| o arquivo do token pode ser lido por outros usuários | `chmod 600 <arquivo>` |
+| a pasta do token (`sdd` ou `quadro`) pode ser lida ou alterada por outros usuários | `chmod 700 <pasta>` |
+| o arquivo do token é um atalho para outro arquivo, ou a pasta é um atalho para outra pasta | apague o atalho e guarde de novo |
+| o caminho do token não é um arquivo comum, o arquivo passa de 4096 bytes, ou o token tem espaço, quebra de linha ou outro caractere que um token não tem | guarde de novo |
+| o nome do token em `publicar_token` não é válido (o valor não é mostrado: pode ser o próprio token) | ponha ali o apelido, não o token |
+| a fila não pôde ser lida (`roadmap.sh` saiu 2): ela tem erro, ou o SDD Open desta pasta é mais velho que ela | `bash sdd/bin/roadmap.sh lint`; com "chave desconhecida", atualize o SDD Open desta pasta (`bin/sdd-open.sh upgrade`) |
+| o comando saiu 22 (com `curl -f`, a plataforma recusou o envio: token errado, vencido ou de outro projeto) | guarde o token de novo, ou confira o comando |

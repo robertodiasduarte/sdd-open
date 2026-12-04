@@ -156,5 +156,39 @@ document on stdin and a 60 s limit. The SDD Open knows no platform: the command 
 | `64` | usage |
 
 It never stops the skill that calls it, and it never shows the command or its output, so a token cannot leak to the
-terminal or a report. Keep the token in an environment variable the command reads, never in `sdd/config.yaml` (it goes
-to git). To see what the command receives: `bash sdd/bin/roadmap.sh quadro --json`.
+terminal or a report. The calling skill repeats the warning line in its final summary: an unpublished board goes stale
+until someone applies the fix the line names. To see what the command receives: `bash sdd/bin/roadmap.sh quadro --json`.
+
+### Keeping the token: `quadro-token.sh`
+
+The token never goes in `sdd/config.yaml` (it goes to git), and an `export` in the shell profile does not reach every
+agent session (a session opened before, a desktop app, Windows) and makes the AI handle the value. Keep it in a file of
+yours instead, written by you:
+
+1. In **your own** terminal window (never through the agent): `bash sdd/bin/quadro-token.sh guardar <name>`, where
+   `<name>` is the project's nickname on the platform (`a-z`, `0-9`, `-`). Paste the token: it does not show. It is saved
+   to `${XDG_CONFIG_HOME:-~/.config}/sdd/quadro/<name>`, folder `700`, file `600`. Without a terminal it exits `64`.
+2. In `sdd/config.yaml`, under `roadmap:`, add `publicar_token: "<name>"`.
+3. In the command, use `$SDD_QUADRO_TOKEN`: the publisher reads the file and hands the value to the command only, in
+   that variable. Example: `publicar_cmd: 'curl -sf --max-time 20 -X POST -H "Authorization: Bearer $SDD_QUADRO_TOKEN"
+   -H "Content-Type: application/json" --data-binary @- https://<platform>/publish'`.
+
+`bash sdd/bin/quadro-token.sh conferir <name>` says whether the token is saved (`0`), missing (`1`) or readable by other
+users (`2`: `chmod 600 <file>`, or `chmod 700` on the `sdd` or `quadro` folder), never showing it. On Windows (Git Bash) the permission is not checked.
+
+**Without `sdd/config.yaml` in git** (each front folder would be born without the slot), use the repository's local git
+config, which every worktree sees and nothing commits: `git config sdd.quadro-publicar-cmd '<command>'` and
+`git config sdd.quadro-token <name>`. The value in `sdd/config.yaml` wins when both exist.
+
+The old way, a command that reads an environment variable of yours, keeps working as before.
+
+| Warning (exit `20`) | Fix |
+|---|---|
+| the board token is not saved on this computer (the warning never shows the nickname: it may be the token itself, put there by mistake) | `bash sdd/bin/quadro-token.sh guardar <nickname>`, in your own terminal |
+| the token file can be read by other users | `chmod 600 <file>` |
+| the token folder (`sdd` or `quadro`) can be read or changed by other users | `chmod 700 <folder>` |
+| the token file is a shortcut to another file, or the folder is a shortcut to another folder | delete the shortcut and save again |
+| the token path is not a regular file, the file is over 4096 bytes, or the token has a space, line break or another character a token does not have | save it again |
+| the token name in `publicar_token` is not valid (the value is not shown: it may be the token itself) | put the nickname there, not the token |
+| the queue could not be read (`roadmap.sh` exited 2): it has an error, or this folder's SDD Open is older than it | `bash sdd/bin/roadmap.sh lint`; on "unknown key", update the SDD Open in this folder (`bin/sdd-open.sh upgrade`) |
+| the command exited 22 (with `curl -f`, the platform refused: wrong, expired or other project's token) | save the token again, or check the command |

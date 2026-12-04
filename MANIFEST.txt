@@ -386,6 +386,7 @@ sdd/bin/playbook-curator.sh
 sdd/bin/playbook-lint.sh
 sdd/bin/prompt-drift-scan.sh
 sdd/bin/qualidade-regras.sh
+sdd/bin/quadro-token.sh
 sdd/bin/report-lint.py
 sdd/bin/roadmap-gravar.sh
 sdd/bin/roadmap-publicar.sh
@@ -803,6 +804,7 @@ tests/test_f36s7_skills_alertas_snyk.py
 tests/test_f38_ficha_da_frente.py
 tests/test_f39_consertos.py
 tests/test_f40_quadro_datas_investigacao.py
+tests/test_f42_quadro_token_arquivo.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

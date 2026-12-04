@@ -1,0 +1,17 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f42_quadro_token_arquivo.Revisao2)   # antes do conserto
+F
+======================================================================
+FAIL: test_r2_conferir_com_a_pasta_atalho_diz_atalho (test_f42_quadro_token_arquivo.Revisao2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 497, in test_r2_conferir_com_a_pasta_atalho_diz_atalho
+    self.assertEqual(rc, 1, out + err)
+AssertionError: 2 != 1 : ⚠️ a pasta do token pode ser lida ou alterada por outros usuários.
+→ rode: chmod 700 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-3ti8po3o/cfg/sdd/quadro
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.103s
+
+FAILED (failures=1)
+[exit=1]

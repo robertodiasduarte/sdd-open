@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos s
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.25.0"
+  version: "2.26.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,7 +15,7 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.25.0 · dez/2026`
+`sdd-release v2.26.0 · dez/2026`
 
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
@@ -382,7 +382,7 @@ Toda mensagem daqui em diante diz que a publicação já terminou: uma espera se
     linhas: ele diz onde estamos e o que vem depois. A ficha já tem o "Prompt de retomada"; não ofereça outro. Com
     `sdd/bin/roadmap.sh`, o relatório termina com a linha de `bash sdd/bin/roadmap.sh proximo` (0, 10 ou 20; 11, sem a
     fila ⇒ nada), os avisos do `lint` do pré-voo e a linha de `bash sdd/bin/roadmap-publicar.sh` (0 ou 11 ⇒ nada;
-    20 ou outro ⇒ a linha de aviso dele; nunca para).
+    20 ou outro ⇒ a linha de aviso dele, com a causa e o conserto, repetida no resumo final; nunca para).
 
 ## Gates de ABORTAR (parar e reportar, nunca pushar)
 

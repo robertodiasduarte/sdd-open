@@ -12,7 +12,7 @@ compatibility: Requer git >= 2.20 e um agente com acesso ao terminal (bash, zsh 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.12.0"
+  version: "1.13.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "0"
@@ -21,7 +21,7 @@ metadata:
 # sdd-new-session — abrir uma frente
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-new-session v1.12.0 · dez/2026`
+`sdd-new-session v1.13.0 · dez/2026`
 
 Um comando, uma tarefa, um diretório: `git worktree` + branch nova nascida do estado **remoto atual**
 da branch padrão. A outra ponta é a `sdd-release`.
@@ -387,7 +387,7 @@ da fila de frentes do Passo 3, com `sdd/bin/roadmap.sh`, o seu OK, e 11 sem a fi
    `sdd-roadmap`: o `roadmap.sh estado` saindo 11 (projeto sem a fila) ⇒ nada, nenhuma frase; senão, uma pergunta só,
    que já é o OK de gravar a linha `branch:` na fila (o único envio desta skill: 1 commit na branch padrão, pelo gravador).
    Depois, com `sdd/bin/roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem
-   parar.
+   parar, repetida no resumo final (o quadro publicado fica velho até o conserto que ela diz).
    **Ficha da frente:** com a frente escolhida (existente ou nova), rode `bash sdd/bin/roadmap.sh ficha <ID> --prompt`
    de dentro dela. `0` ⇒ entregue o texto na resposta final, num bloco de código, com a linha "Prompt de início da
    ficha da frente: cole na janela nova"; `10` (prompt vazio) ou `11` (sem ficha) ⇒ nada; `2` ⇒ uma frase ("a ficha da

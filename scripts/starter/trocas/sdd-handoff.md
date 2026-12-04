@@ -92,8 +92,9 @@ Estado do gate: `sdd/bin/verify-gate.sh sdd/features/DEFINE_CONTROLE_HONORARIOS.
 
 **Fila de frentes:** com `sdd/bin/roadmap.sh` no projeto, o fecho termina com a linha `PROXIMO:` de
 `bash sdd/bin/roadmap.sh proximo` (exit 0); 11 (sem a fila) ou outro exit ⇒ nada. Depois, com
-`sdd/bin/roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem parar. Chamada pela
-`sdd-release`, pule os dois: o relatório final dela já traz as linhas.
+`sdd/bin/roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem parar, repetida no
+resumo final (o quadro publicado fica velho até o conserto que ela diz). Chamada pela `sdd-release`, pule os dois: o
+relatório final dela já traz as linhas.
 
 ====
 >>>> depois

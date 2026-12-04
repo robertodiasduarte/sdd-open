@@ -1,0 +1,94 @@
+# rodada 5, antes do conserto (em 5c34fba + testes novos)
+FFFFFFFF.F
+======================================================================
+FAIL: test_at004_sem_arquivo_nao_roda_e_diz_o_conserto (test_f42_quadro_token_arquivo.AT004_Ausente.test_at004_sem_arquivo_nao_roda_e_diz_o_conserto) (caso='ausente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 230, in test_at004_sem_arquivo_nao_roda_e_diz_o_conserto
+    self.assertIn("quadro-token.sh guardar <apelido>", out)   # o nome não é ecoado (revisão N2, rodada 5)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'quadro-token.sh guardar <apelido>' not found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o token do quadro (p8) não está guardado neste computador; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ rode num terminal seu: bash sdd/bin/quadro-token.sh guardar p8\n'
+
+======================================================================
+FAIL: test_at004_sem_arquivo_nao_roda_e_diz_o_conserto (test_f42_quadro_token_arquivo.AT004_Ausente.test_at004_sem_arquivo_nao_roda_e_diz_o_conserto) (caso='vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 230, in test_at004_sem_arquivo_nao_roda_e_diz_o_conserto
+    self.assertIn("quadro-token.sh guardar <apelido>", out)   # o nome não é ecoado (revisão N2, rodada 5)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'quadro-token.sh guardar <apelido>' not found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o token do quadro (p8) não está guardado neste computador; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ rode num terminal seu: bash sdd/bin/quadro-token.sh guardar p8\n'
+
+======================================================================
+FAIL: test_n2_nome_com_cara_de_token_nunca_aparece (test_f42_quadro_token_arquivo.Revisao5.test_n2_nome_com_cara_de_token_nunca_aparece) (caso='ausente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 610, in test_n2_nome_com_cara_de_token_nunca_aparece
+    self.assertNotIn(nome, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9' unexpectedly found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o token do quadro (a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9) não está guardado neste computador; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ rode num terminal seu: bash sdd/bin/quadro-token.sh guardar a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9\n'
+
+======================================================================
+FAIL: test_n2_nome_com_cara_de_token_nunca_aparece (test_f42_quadro_token_arquivo.Revisao5.test_n2_nome_com_cara_de_token_nunca_aparece) (caso='aberto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 610, in test_n2_nome_com_cara_de_token_nunca_aparece
+    self.assertNotIn(nome, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9' unexpectedly found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o arquivo do token (a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9) pode ser lido por outros usuários; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ rode: chmod 600 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-m5qfc3bh/cfg/sdd/quadro/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9\n'
+
+======================================================================
+FAIL: test_n2_nome_com_cara_de_token_nunca_aparece (test_f42_quadro_token_arquivo.Revisao5.test_n2_nome_com_cara_de_token_nunca_aparece) (caso='caractere')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 610, in test_n2_nome_com_cara_de_token_nunca_aparece
+    self.assertNotIn(nome, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9' unexpectedly found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o token do quadro (a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9) tem espaço, quebra de linha ou outro caractere que um token não tem; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ rode num terminal seu: bash sdd/bin/quadro-token.sh guardar a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9\n'
+
+======================================================================
+FAIL: test_n2_nome_com_cara_de_token_nunca_aparece (test_f42_quadro_token_arquivo.Revisao5.test_n2_nome_com_cara_de_token_nunca_aparece) (caso='pasta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 610, in test_n2_nome_com_cara_de_token_nunca_aparece
+    self.assertNotIn(nome, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9' unexpectedly found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o caminho do token (a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9) não é um arquivo comum; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ apague-o e rode num terminal seu: bash sdd/bin/quadro-token.sh guardar a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9\n'
+
+======================================================================
+FAIL: test_n2_nome_com_cara_de_token_nunca_aparece (test_f42_quadro_token_arquivo.Revisao5.test_n2_nome_com_cara_de_token_nunca_aparece) (caso='atalho')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 610, in test_n2_nome_com_cara_de_token_nunca_aparece
+    self.assertNotIn(nome, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9' unexpectedly found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o arquivo do token (a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9) é um atalho para outro arquivo; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ apague o atalho e rode num terminal seu: bash sdd/bin/quadro-token.sh guardar a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9\n'
+
+======================================================================
+FAIL: test_r1_token_grande_demais_nao_e_cortado (test_f42_quadro_token_arquivo.Revisao5.test_r1_token_grande_demais_nao_e_cortado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 586, in test_r1_token_grande_demais_nao_e_cortado
+    self.assertEqual(rc, 20, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_r3c_conferir_acusa_o_valor_que_o_publicador_recusa (test_f42_quadro_token_arquivo.Revisao5.test_r3c_conferir_acusa_o_valor_que_o_publicador_recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 633, in test_r3c_conferir_acusa_o_valor_que_o_publicador_recusa
+    self.assertEqual(rc, 1, "%s: %s" % (nome, out + err))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : r3a: ✅ o token r3a está guardado (o valor não foi mostrado).
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.577s
+
+FAILED (failures=9)
+AT-004 ausente (PASS 0 · FAIL 2)
+N2 nome sem eco (PASS 20 · FAIL 0)
+R2 guardar fecha a pasta sdd (PASS 4 · FAIL 0)
+[exit=1]
