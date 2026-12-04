@@ -33,6 +33,7 @@ corte: v2.31.1
 - por que: cada frente registra tokens, modelos e custo teórico; hoje o custo é só por feature e sai n/d sem preço dos modelos 5.5
 - prioridade: média
 - esforco: girafa
+- branch: f41-custo-da-frente
 
 ## F35 Smoke com Playwright
 - depois de: F33
