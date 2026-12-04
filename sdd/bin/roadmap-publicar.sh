@@ -9,12 +9,16 @@
 #
 # USO-INICIO
 #   roadmap-publicar.sh [--raiz <pasta>]
-#       Lê roadmap.publicar_cmd do sdd/config.yaml; vazio, ausente, sem config, sem fila ou fila sem frentes ⇒ 11, sem
-#       rodar nada. Senão roda o comando por bash -c na raiz do repositório, com o JSON do quadro no stdin e teto de
+#       Lê roadmap.publicar_cmd do sdd/config.yaml (vazio ou ausente: o git config --local sdd.quadro-publicar-cmd);
+#       sem os dois, sem fila ou fila sem frentes ⇒ 11, sem rodar nada.
+#       F42: com roadmap.publicar_token (ou git config --local sdd.quadro-token) = <nome>, lê o token guardado pelo
+#       quadro-token.sh em ${XDG_CONFIG_HOME:-~/.config}/sdd/quadro/<nome> e o entrega só ao comando, na variável
+#       SDD_QUADRO_TOKEN; arquivo ausente, vazio, atalho ou com permissão aberta (fora do Windows) ⇒ 20, sem rodar. Senão roda o comando por bash -c na raiz do repositório, com o JSON do quadro no stdin e teto de
 #       60 s (SDD_ROADMAP_PUBLICAR_TETO muda o teto, em segundos). A saída do comando não é mostrada (um token que
 #       apareça nela não vaza para o terminal nem para o relatório).
 #       0 OK (o comando saiu 0) · 11 PULADO · 20 NAO PUBLICADO (o comando saiu ≠ 0, não existe, passou do teto, aspas
-#       sem fechar no slot, ou a fila não pôde ser lida: uma linha de aviso) · 64 ERRO DE USO
+#       sem fechar no slot, token não guardado ou aberto, ou a fila não pôde ser lida: uma linha de aviso, com a causa
+#       e o conserto) · 64 ERRO DE USO
 #   Para ver o que o comando recebe: bash sdd/bin/roadmap.sh quadro --json
 # USO-FIM
 #
@@ -50,7 +54,7 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
         _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
     except (AttributeError, ValueError):
         pass
-import json, os, re, signal, subprocess, sys
+import json, os, re, signal, stat, subprocess, sys
 
 SLOT = "roadmap.publicar_cmd"
 BASH = os.environ.get("SDD_ROADMAP_BASH") or "bash"
@@ -69,10 +73,13 @@ def uso(motivo, seta):
     fim(64, "ERRO DE USO", seta)
 
 
-def nao_publicou(motivo):
-    # G16: uma linha só, com o motivo; nunca o texto do comando nem a saída dele
+ONDE = ["sdd/config.yaml (%s)" % SLOT]   # onde o comando foi achado: muda para o git config (F42, Decision 3)
+
+
+def nao_publicou(motivo, seta=None):
+    # G16: uma linha só, com o motivo; nunca o texto do comando nem a saída dele. F42: a seta diz o conserto da causa.
     print("⚠️  AVISO · %s não publicou: %s; a fila e o fluxo seguem." % (SLOT, motivo))
-    fim(20, "NAO PUBLICADO", "confira o comando em sdd/config.yaml (%s); nada mais foi afetado." % SLOT)
+    fim(20, "NAO PUBLICADO", seta or "confira o comando em %s; nada mais foi afetado." % ONDE[0])
 
 
 args = sys.argv[1:]
@@ -91,10 +98,10 @@ if p.returncode != 0:
 RAIZ = p.stdout.strip()
 
 
-def ler_slot():
+def ler_slot(slot=SLOT):
     """O mesmo leitor do slot.sh: seção de 1º nível, chave com 2 espaços, aspas duplas ou simples, comentário #.
     Devolve (estado, valor): VALOR, AUSENTE ou ASPAS."""
-    secao, chave = SLOT.split(".", 1)
+    secao, chave = slot.split(".", 1)
     try:
         linhas = open(os.path.join(RAIZ, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
     except OSError:
@@ -132,7 +139,78 @@ def ler_slot():
     return "AUSENTE", ""
 
 
-estado, cmd = ler_slot()
+def do_git(chave):
+    """F42, Decision 3: o slot do git config do repositório (o mesmo em todas as worktrees; nunca o global)."""
+    g = subprocess.run(["git", "config", "--local", "--get", chave], cwd=RAIZ, stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
+    return g.stdout.strip() if g.returncode == 0 else ""
+
+
+def slot_ou_git(slot, chave):
+    estado, valor = ler_slot(slot)
+    if estado in ("ASPAS", "BLOCO") or valor:
+        return estado, valor, "sdd/config.yaml (%s)" % slot
+    valor = do_git(chave)
+    return ("VALOR" if valor else "AUSENTE"), valor, "git config %s" % chave
+
+
+# revisão N2 (rodada 5): o publicador nunca mostra o nome do slot, que pode ser o próprio token posto ali por engano
+GUARDAR = ("rode num terminal seu: bash sdd/bin/quadro-token.sh guardar <apelido>, com o apelido que está em "
+           "publicar_token (ou no git config sdd.quadro-token)")
+MAXIMO = 4096   # revisão R1@codex (rodada 5): um token maior que isso é recusado, nunca cortado
+
+
+def ler_token(nome):
+    """F42, Decision 2: o token que o quadro-token.sh gravou; nunca impresso."""
+    if not re.match(r"^[a-z0-9][a-z0-9-]{0,39}$", nome):
+        # revisão R1@claude (rodada 4): o valor não é mostrado, porque pode ser o próprio token posto no lugar do nome
+        nao_publicou("o nome do token em publicar_token (ou no git config sdd.quadro-token) não é válido: use a-z, 0-9 "
+                     "e hífen; o valor não foi mostrado",
+                     "ponha ali o apelido do token (não o token) e %s" % GUARDAR)
+    base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.environ.get("HOME") or os.path.expanduser("~"),
+                                                             ".config")
+    pasta = os.path.join(base, "sdd", "quadro")
+    caminho = os.path.join(pasta, nome)
+    for d in (os.path.join(base, "sdd"), pasta):   # revisão N1: um atalho na pasta levaria a leitura a outro arquivo
+        if os.path.islink(d):
+            nao_publicou("a pasta do token (%s) é um atalho para outra pasta" % d, "apague o atalho e %s" % GUARDAR)
+    for d in (os.path.join(base, "sdd"), pasta):   # revisão N3 e R1@codex (rodada 4): pasta aberta deixa trocar o caminho
+        if os.name != "nt" and os.path.isdir(d) and os.stat(d).st_mode & 0o077:
+            nao_publicou("a pasta do token (%s) pode ser lida ou alterada por outros usuários" % d, "rode: chmod 700 %s" % d)
+    if os.path.islink(caminho):
+        nao_publicou("o arquivo do token é um atalho para outro arquivo", "apague o atalho e %s" % GUARDAR)
+    # revisão R2@codex (rodada 4): abre sem seguir atalho e sem esperar (um FIFO travaria), e confere o que abriu
+    try:
+        fd = os.open(caminho, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+    except OSError:
+        nao_publicou("o token do quadro não está guardado neste computador", GUARDAR)
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            nao_publicou("o caminho do token não é um arquivo comum", "apague-o e %s" % GUARDAR)
+        if os.name != "nt" and st.st_mode & 0o077:
+            nao_publicou("o arquivo do token pode ser lido por outros usuários",
+                         "rode: chmod 600 %s, com o apelido que está em publicar_token" % os.path.join(pasta, "<apelido>"))
+        with os.fdopen(fd, "rb") as f:
+            fd = None
+            bruto = f.read(MAXIMO + 1)
+    except OSError:
+        nao_publicou("o token do quadro não está guardado neste computador", GUARDAR)
+    finally:
+        if fd is not None:
+            os.close(fd)
+    if len(bruto) > MAXIMO:
+        nao_publicou("o arquivo do token é grande demais para ser um token (mais de %d bytes)" % MAXIMO, GUARDAR)
+    valor = bruto.decode("utf-8", "replace").rstrip("\r\n")
+    if not valor:
+        nao_publicou("o token do quadro não está guardado neste computador", GUARDAR)
+    # revisão R3@codex (rodada 4): byte NUL ou caractere de fora quebraria o Popen; o valor nunca é mostrado
+    if not re.fullmatch(r"[A-Za-z0-9._~+/=-]+", valor):
+        nao_publicou("o token do quadro tem espaço, quebra de linha ou outro caractere que um token não tem", GUARDAR)
+    return valor
+
+
+estado, cmd, ONDE[0] = slot_ou_git(SLOT, "sdd.quadro-publicar-cmd")
 if estado == "ASPAS":
     nao_publicou("o valor do slot (sdd/config.yaml, linha %s) abre aspas e não fecha, ou tem texto depois delas" % cmd)
 if estado == "BLOCO":
@@ -140,11 +218,19 @@ if estado == "BLOCO":
                  "linha só, entre aspas, ou aponte para um script" % cmd)
 if not cmd:
     fim(11, "PULADO")
+e_tok, nome_tok, _ = slot_ou_git("roadmap.publicar_token", "sdd.quadro-token")
+if e_tok in ("ASPAS", "BLOCO"):
+    nao_publicou("o valor do slot roadmap.publicar_token (sdd/config.yaml, linha %s) não pôde ser lido" % nome_tok,
+                 "escreva o nome do token numa linha só, entre aspas.")
 
 r = subprocess.run([BASH, LER, "quadro", "--json", "--raiz", RAIZ], cwd=RAIZ, stdout=subprocess.PIPE,
                    stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
 if r.returncode in (10, 11):
     fim(11, "PULADO")   # sem fila, ou fila ainda sem frentes: nada a publicar (revisão D1, N2)
+if r.returncode == 2:
+    nao_publicou("a fila não pôde ser lida (roadmap.sh saiu 2): ela tem erro, ou o SDD Open desta pasta é mais velho "
+                 "que ela", "rode bash sdd/bin/roadmap.sh lint; se ele acusar chave desconhecida, atualize o SDD Open "
+                 "desta pasta (bin/sdd-open.sh upgrade).")
 if r.returncode != 0:
     nao_publicou("a fila não pôde ser lida (roadmap.sh saiu %d; rode bash sdd/bin/roadmap.sh lint)" % r.returncode)
 try:
@@ -159,9 +245,14 @@ try:
 except ValueError:
     uso("SDD_ROADMAP_PUBLICAR_TETO tem de ser um inteiro >= 1", "tire a variável ou passe um número de segundos.")
 
+env = dict(os.environ)
+if nome_tok:
+    token = ler_token(nome_tok)
+    env["SDD_QUADRO_TOKEN"] = token   # só no ambiente do comando; nunca impresso (F42, Decision 2)
+    del token
 try:
     proc = subprocess.Popen([BASH, "-c", cmd], cwd=RAIZ, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL, start_new_session=True)
+                            stderr=subprocess.DEVNULL, start_new_session=True, env=env)
 except OSError:
     nao_publicou("o bash não pôde ser iniciado")
 try:
@@ -185,5 +276,9 @@ if rc == 127:
     nao_publicou("o comando não foi encontrado (saiu 127)")
 if rc < 0 or rc > 128:
     nao_publicou("o comando morreu por um sinal (saiu %d)" % rc)
+if rc == 22:
+    nao_publicou("o comando saiu 22 (com curl -f, a plataforma recusou o envio: token errado, vencido ou de outro "
+                 "projeto)", "guarde o token de novo (bash sdd/bin/quadro-token.sh guardar <nome>, num terminal seu) "
+                 "ou confira o comando em %s." % ONDE[0])
 nao_publicou("o comando saiu %d" % rc)
 PY

@@ -1,0 +1,40 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at003 test_f42_quadro_token_arquivo)
+FFF
+======================================================================
+FAIL: test_at003_crlf_no_fim_sai (test_f42_quadro_token_arquivo.AT003_Entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-correcoes-de-seguranca-nas-skills/4c58d88d-76e2-4ae0-bdd1-c7501dcf0036/scratchpad/ev42/antes/tests/test_f42_quadro_token_arquivo.py", line 193, in test_at003_crlf_no_fim_sai
+    self.assertEqual(ler(Path(veredito)).strip(), "igual")
+AssertionError: 'diferente' != 'igual'
+- diferente
++ igual
+
+
+======================================================================
+FAIL: test_at003_o_comando_recebe_o_token_e_a_saida_nao_o_mostra (test_f42_quadro_token_arquivo.AT003_Entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-correcoes-de-seguranca-nas-skills/4c58d88d-76e2-4ae0-bdd1-c7501dcf0036/scratchpad/ev42/antes/tests/test_f42_quadro_token_arquivo.py", line 181, in test_at003_o_comando_recebe_o_token_e_a_saida_nao_o_mostra
+    self.assertEqual(ler(Path(veredito)).strip(), "igual")
+AssertionError: 'diferente' != 'igual'
+- diferente
++ igual
+
+
+======================================================================
+FAIL: test_at003_sem_xdg_usa_o_home (test_f42_quadro_token_arquivo.AT003_Entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-correcoes-de-seguranca-nas-skills/4c58d88d-76e2-4ae0-bdd1-c7501dcf0036/scratchpad/ev42/antes/tests/test_f42_quadro_token_arquivo.py", line 207, in test_at003_sem_xdg_usa_o_home
+    self.assertEqual(ler(Path(veredito)).strip(), "igual")
+AssertionError: 'diferente' != 'igual'
+- diferente
++ igual
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.280s
+
+FAILED (failures=3)
+[exit=1]

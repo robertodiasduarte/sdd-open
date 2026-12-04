@@ -1,0 +1,15 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at007 test_f42_quadro_token_arquivo)
+F
+======================================================================
+FAIL: test_at007_roadmap_saiu_2_diz_atualizar (test_f42_quadro_token_arquivo.AT007_FilaVelha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-correcoes-de-seguranca-nas-skills/4c58d88d-76e2-4ae0-bdd1-c7501dcf0036/scratchpad/ev42/antes/tests/test_f42_quadro_token_arquivo.py", line 318, in test_at007_roadmap_saiu_2_diz_atualizar
+    self.assertIn("mais velho", out)
+AssertionError: 'mais velho' not found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: a fila não pôde ser lida (roadmap.sh saiu 2; rode bash sdd/bin/roadmap.sh lint); a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ confira o comando em sdd/config.yaml (roadmap.publicar_cmd); nada mais foi afetado.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.269s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,30 @@
+# rodada 6, antes do conserto (em e1d09f6 + testes novos)
+FF
+======================================================================
+FAIL: test_r1_conferir_recusa_quebra_de_linha_no_meio (test_f42_quadro_token_arquivo.Revisao6.test_r1_conferir_recusa_quebra_de_linha_no_meio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 646, in test_r1_conferir_recusa_quebra_de_linha_no_meio
+    self.assertEqual(rc, 1, "%s: %s" % (nome, out + err))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : r1a: ✅ o token r1a está guardado (o valor não foi mostrado).
+
+
+======================================================================
+FAIL: test_r2_conferir_arquivo_ilegivel_nao_diz_guardado (test_f42_quadro_token_arquivo.Revisao6.test_r2_conferir_arquivo_ilegivel_nao_diz_guardado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 661, in test_r2_conferir_arquivo_ilegivel_nao_diz_guardado
+    self.assertEqual(rc, 1, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ o token r2 está guardado (o valor não foi mostrado).
+/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: line 92: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tqlakygq/cfg/sdd/quadro/r2: Permission denied
+/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: line 93: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tqlakygq/cfg/sdd/quadro/r2: Permission denied
+/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: line 94: [: : integer expression expected
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.261s
+
+FAILED (failures=2)
+[exit=1]

@@ -1,0 +1,9 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at008 test_f42_quadro_token_arquivo)
+..
+----------------------------------------------------------------------
+Ran 2 tests in 1.024s
+
+OK
+AT-008 recusa (PASS 4 · FAIL 0)
+AT-008 outro exit (PASS 3 · FAIL 0)
+[exit=0]

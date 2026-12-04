@@ -1,0 +1,27 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at001 test_f42_quadro_token_arquivo)
+FF
+======================================================================
+FAIL: test_at001_grava_sem_eco_com_permissao_600_e_confere (test_f42_quadro_token_arquivo.AT001_Guardar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-correcoes-de-seguranca-nas-skills/4c58d88d-76e2-4ae0-bdd1-c7501dcf0036/scratchpad/ev42/antes/tests/test_f42_quadro_token_arquivo.py", line 103, in test_at001_grava_sem_eco_com_permissao_600_e_confere
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-correcoes-de-seguranca-nas-skills/4c58d88d-76e2-4ae0-bdd1-c7501dcf0036/scratchpad/ev42/antes/sdd/bin/quadro-token.sh: No such file or directory
+<token-de-teste>
+
+
+======================================================================
+FAIL: test_at001_troca_o_token_antigo (test_f42_quadro_token_arquivo.AT001_Guardar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-correcoes-de-seguranca-nas-skills/4c58d88d-76e2-4ae0-bdd1-c7501dcf0036/scratchpad/ev42/antes/tests/test_f42_quadro_token_arquivo.py", line 120, in test_at001_troca_o_token_antigo
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /private/tmp/claude-501/-Users-robertoduarte-rdd-worktrees-sdd-open-correcoes-de-seguranca-nas-skills/4c58d88d-76e2-4ae0-bdd1-c7501dcf0036/scratchpad/ev42/antes/sdd/bin/quadro-token.sh: No such file or directory
+<token-de-teste>
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.218s
+
+FAILED (failures=2)
+[exit=1]

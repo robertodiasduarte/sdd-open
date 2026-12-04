@@ -1,0 +1,372 @@
+FFFFFFFFFFF.FFF....FE
+======================================================================
+ERROR: test_at010_o_script_novo_e_executavel_e_bash32 (test_f42_quadro_token_arquivo.AT010_Textos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 411, in test_at010_o_script_novo_e_executavel_e_bash32
+    texto = ler(RAIZ / "sdd" / "bin" / "quadro-token.sh")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 24, in ler
+    return Path(p).read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh'
+
+======================================================================
+FAIL: test_at001_grava_sem_eco_com_permissao_600_e_confere (test_f42_quadro_token_arquivo.AT001_Guardar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 103, in test_at001_grava_sem_eco_com_permissao_600_e_confere
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+<token-de-teste>
+
+
+======================================================================
+FAIL: test_at001_troca_o_token_antigo (test_f42_quadro_token_arquivo.AT001_Guardar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 120, in test_at001_troca_o_token_antigo
+    self.assertEqual(rc, 0, out)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+<token-de-teste>
+
+
+======================================================================
+FAIL: test_at002_valor_vazio_ou_com_espaco_nao_grava (test_f42_quadro_token_arquivo.AT001_Guardar) (caso='vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 129, in test_at002_valor_vazio_ou_com_espaco_nao_grava
+    self.assertEqual(rc, 1, out)
+AssertionError: 127 != 1 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+
+======================================================================
+FAIL: test_at002_valor_vazio_ou_com_espaco_nao_grava (test_f42_quadro_token_arquivo.AT001_Guardar) (caso='espaço')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 129, in test_at002_valor_vazio_ou_com_espaco_nao_grava
+    self.assertEqual(rc, 1, out)
+AssertionError: 127 != 1 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+abc def
+
+
+======================================================================
+FAIL: test_at002_valor_vazio_ou_com_espaco_nao_grava (test_f42_quadro_token_arquivo.AT001_Guardar) (caso='aspas')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 129, in test_at002_valor_vazio_ou_com_espaco_nao_grava
+    self.assertEqual(rc, 1, out)
+AssertionError: 127 != 1 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+abc'def
+
+
+======================================================================
+FAIL: test_at002_help (test_f42_quadro_token_arquivo.AT002_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 168, in test_at002_help
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_link_simbolico_nao_grava (test_f42_quadro_token_arquivo.AT002_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 162, in test_at002_link_simbolico_nao_grava
+    self.assertEqual(rc, 64, out)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+<token-de-teste>
+
+
+======================================================================
+FAIL: test_at002_nome_invalido_e_uso (test_f42_quadro_token_arquivo.AT002_Recusas) (args=['guardar', '../fora'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 149, in test_at002_nome_invalido_e_uso
+    self.assertEqual(rc, 64, out + err)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_nome_invalido_e_uso (test_f42_quadro_token_arquivo.AT002_Recusas) (args=['guardar', 'Maiusculo'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 149, in test_at002_nome_invalido_e_uso
+    self.assertEqual(rc, 64, out + err)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_nome_invalido_e_uso (test_f42_quadro_token_arquivo.AT002_Recusas) (args=['guardar', ''])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 149, in test_at002_nome_invalido_e_uso
+    self.assertEqual(rc, 64, out + err)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_nome_invalido_e_uso (test_f42_quadro_token_arquivo.AT002_Recusas) (args=['guardar'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 149, in test_at002_nome_invalido_e_uso
+    self.assertEqual(rc, 64, out + err)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_nome_invalido_e_uso (test_f42_quadro_token_arquivo.AT002_Recusas) (args=['apagar', 'x'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 149, in test_at002_nome_invalido_e_uso
+    self.assertEqual(rc, 64, out + err)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_nome_invalido_e_uso (test_f42_quadro_token_arquivo.AT002_Recusas) (args=['conferir', 'a/b'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 149, in test_at002_nome_invalido_e_uso
+    self.assertEqual(rc, 64, out + err)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_nome_invalido_e_uso (test_f42_quadro_token_arquivo.AT002_Recusas) (args=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 149, in test_at002_nome_invalido_e_uso
+    self.assertEqual(rc, 64, out + err)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_sem_tty_nao_grava (test_f42_quadro_token_arquivo.AT002_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 138, in test_at002_sem_tty_nao_grava
+    self.assertEqual(rc, 64, out + err)
+AssertionError: 127 != 64 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at003_crlf_no_fim_sai (test_f42_quadro_token_arquivo.AT003_Entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 193, in test_at003_crlf_no_fim_sai
+    self.assertEqual(ler(Path(veredito)).strip(), "igual")
+AssertionError: 'diferente' != 'igual'
+- diferente
++ igual
+
+
+======================================================================
+FAIL: test_at003_o_comando_recebe_o_token_e_a_saida_nao_o_mostra (test_f42_quadro_token_arquivo.AT003_Entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 181, in test_at003_o_comando_recebe_o_token_e_a_saida_nao_o_mostra
+    self.assertEqual(ler(Path(veredito)).strip(), "igual")
+AssertionError: 'diferente' != 'igual'
+- diferente
++ igual
+
+
+======================================================================
+FAIL: test_at003_sem_xdg_usa_o_home (test_f42_quadro_token_arquivo.AT003_Entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 207, in test_at003_sem_xdg_usa_o_home
+    self.assertEqual(ler(Path(veredito)).strip(), "igual")
+AssertionError: 'diferente' != 'igual'
+- diferente
++ igual
+
+
+======================================================================
+FAIL: test_at004_sem_arquivo_nao_roda_e_diz_o_conserto (test_f42_quadro_token_arquivo.AT004_Ausente) (caso='ausente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 221, in test_at004_sem_arquivo_nao_roda_e_diz_o_conserto
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_at004_sem_arquivo_nao_roda_e_diz_o_conserto (test_f42_quadro_token_arquivo.AT004_Ausente) (caso='vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 221, in test_at004_sem_arquivo_nao_roda_e_diz_o_conserto
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_at005_arquivo_aberto_nao_roda (test_f42_quadro_token_arquivo.AT005_Permissao) (modo='0o644')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 240, in test_at005_arquivo_aberto_nao_roda
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_at005_arquivo_aberto_nao_roda (test_f42_quadro_token_arquivo.AT005_Permissao) (modo='0o640')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 240, in test_at005_arquivo_aberto_nao_roda
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_at005_arquivo_aberto_nao_roda (test_f42_quadro_token_arquivo.AT005_Permissao) (modo='0o604')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 240, in test_at005_arquivo_aberto_nao_roda
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_at005_conferir_acusa_permissao_aberta (test_f42_quadro_token_arquivo.AT005_Permissao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 267, in test_at005_conferir_acusa_permissao_aberta
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 127 != 2 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/quadro-token.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at005_link_simbolico_nao_roda (test_f42_quadro_token_arquivo.AT005_Permissao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 258, in test_at005_link_simbolico_nao_roda
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_at006_numa_worktree_tambem (test_f42_quadro_token_arquivo.AT006_GitConfig)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 304, in test_at006_numa_worktree_tambem
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 11 != 0 : RESULTADO: PULADO
+
+
+======================================================================
+FAIL: test_at006_slot_do_git_config_quando_o_arquivo_nao_tem (test_f42_quadro_token_arquivo.AT006_GitConfig)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 281, in test_at006_slot_do_git_config_quando_o_arquivo_nao_tem
+    self.assertEqual(rc, 0, out)
+AssertionError: 11 != 0 : RESULTADO: PULADO
+
+
+======================================================================
+FAIL: test_at007_roadmap_saiu_2_diz_atualizar (test_f42_quadro_token_arquivo.AT007_FilaVelha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 318, in test_at007_roadmap_saiu_2_diz_atualizar
+    self.assertIn("mais velho", out)
+AssertionError: 'mais velho' not found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: a fila não pôde ser lida (roadmap.sh saiu 2; rode bash sdd/bin/roadmap.sh lint); a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ confira o comando em sdd/config.yaml (roadmap.publicar_cmd); nada mais foi afetado.\n'
+
+======================================================================
+FAIL: test_at008_exit_22_diz_que_a_plataforma_recusou (test_f42_quadro_token_arquivo.AT008_Recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 330, in test_at008_exit_22_diz_que_a_plataforma_recusou
+    self.assertIn("recusou", out)
+AssertionError: 'recusou' not found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o comando saiu 22; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ confira o comando em sdd/config.yaml (roadmap.publicar_cmd); nada mais foi afetado.\n'
+
+======================================================================
+FAIL: test_at010_docs_e_config (test_f42_quadro_token_arquivo.AT010_Textos) (doc='docs/fronts-queue.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 401, in test_at010_docs_e_config
+    self.assertIn(termo, texto, d)
+AssertionError: 'quadro-token.sh guardar' not found in '<!-- Language: **English** · [Português](pt-BR/fronts-queue.md) -->\n\n# The fronts queue: `sdd/ROADMAP.md` and `roadmap.sh`\n\nThe phases (Define, Design, Build, Release) control what happens **inside** one feature. When a project has several\nfronts at once, three questions are left without a command: *what do I do now?*, *what is open and forgotten?* and\n*is the written plan still true?* The fronts queue answers them.\n\n## The queue holds only what a person decides\n\n`sdd/ROADMAP.md` lives on the default branch. Copy [the template](../sdd/templates/ROADMAP_TEMPLATE.md) to start.\n\n```markdown\nformato: 1\ncorte: v2.30.0\n\n## F33 Roadmap\n- features: F33_ROADMAP\n- branch: feat/f33-roadmap\n- por que: one line on why it sits here\n\n## F34 Smoke test\n- depois de: F33\n- features: F34_SMOKE\n```\n\n- **Position is order.** A front "on hold" is simply lower in the queue.\n- **Keys:** `features` (the features of the front: a slice with its own id, or a feature whose ledger has `s1`, `s2`…),\n  `depois de` (only when the dependency is real), `branch`, `proxima` (the next slice, never "2 of 3"), `por que`, and\n  `decisao: encerrada|descartada AAAA-MM-DD, motivo` for a front closed or dropped without a final ledger.\n- **No status.** Phase, published slices and "in progress" are derived on each run from the documents, the release\n  ledgers, the worktrees and the branches. A status key is rejected.\n- **`corte`** (a tag or a date) marks the past: whatever was published up to it does not ask for a line.\n- **One writer:** the queue changes only on the default branch.\n\n## The commands\n\nAll of them read the queue from `origin/<default branch>` (or the local branch without the remote), never write, never\nuse the network, and exit `11` with no warning when the queue does not exist.\n\n| Command | Answers | Exit codes |\n|---|---|---|\n| `bash sdd/bin/roadmap.sh estado` | the queue in order: state, phase, slices, where it is, last movement, open count | `0` · `2` malformed queue · `10` empty |\n| `bash sdd/bin/roadmap.sh quadro` | the same fronts as `estado`, in the board columns NÃO INICIADO (not started) · PRÓXIMO (the `proximo` front, if it has not started) · EM ANDAMENTO (open) · PUBLICADO (closed); dropped fronts sit outside the columns | same as `estado` |\n| `bash sdd/bin/roadmap.sh proximo` | one front: the first not closed whose dependencies are closed, with the next action and the command that starts it | `0` · `10` nothing to do · `20` blocked (unknown `depois de`, unresolved `corte`, only fronts that depend on a dropped one) · `2` |\n| `bash sdd/bin/roadmap.sh lint` | writing errors in the queue (fail) and drift from the disk (warn) | `0` · `2` |\n\n**A front is closed** when it has `decisao:`, or the last ledger of each of its features is `shipado`, and no worktree\nor branch of it is still open. When in doubt, the lower state wins: a `pausa` ledger or an open worktree keeps it open.\n\n**`lint` fails** on an unknown key or format, a malformed `decisao`, a feature in two fronts, a front without\n`features`, a name out of the pattern, a `depois de` to a front not in the queue, a `corte` that does not resolve,\nand a queue changed on a branch other than the default one. **It warns** on a worktree or branch with no line (a small\nfix on the short track, with no phase document, is skipped), a feature after the cut with no front, work started\nbefore its dependency is closed, and a `decisao` with the worktree still open.\n\n`--fila <file>` reads the queue from a draft file instead of the default branch, to try a queue before committing it.\n\n**Next front rules.** A dropped front (`decisao: descartada`) does not release the fronts that depend on it: they are\nnever the next one, `estado` shows `espera <ID> (descartada)`, `lint` warns, and when nothing else is left `proximo`\nexits `20` naming the `depois de` line. When the first candidate has not started and an open candidate sits below it,\n`proximo` returns the open one with the line "há frente aberta abaixo de <ID>: retome-a, ou desça <ID> na fila."\n\n`lint --so-fila` checks only the queue text and the cut, without reading the disk (the writer validates this way).\n\n**An open slice.** When a front is open on a branch that has commits outside the default branch and was born after the\nfront\'s last ledger (still `parcial` or `pausa`), the phase comes from the phase documents that branch added or changed;\nwith none, the next action is the Brainstorm. Until the new worktree has its first commit, the old next action shows.\n\n**`--json`** (with `estado` and `quadro`): stdout is only one JSON document, the same for both commands (`"comando"`\ntells which), with `"formato": 1`; messages and the `RESULTADO:` line go to stderr, and outside exit `0` stdout stays\nempty. Top level: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio`), `corte`, `proximo` (`id`, `acao`,\n`nota`), `referencias_quebradas`, `resumo` (`abertas`, `sem_comecar`, `encerradas`), `frentes`. Each front: `id`,\n`nome`, `posicao`, `estado`, `coluna` (`depois`, `proximo`, `em_andamento`, `publicado`, `descartada`), `fase`,\n`features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`,\n`por_que`, `decisao`, `apetite` (`horas`, `ate`), `prioridade` (`alta`, `media`, `baixa` or `null`), `esforco`\n(`formiga`, `girafa`, `elefante` or `null`) and `ficha` (`null`, or `objetivo`, `beneficios` and `funcoes`, up to 600\ncharacters each; the rest of the card never goes in), `cadastro` (`AAAA-MM-DD` of the commit that put the front in\nthe queue; renaming does not change it), `conclusao` (only for a closed front: the `decisao` date, or the date of the\nmost recent `shipado` ledger; otherwise `null`) and `investigacao` (`{"data": "AAAA-MM-DD"}` of the commit that created\n`sdd/investigacoes/<ID>.md`, or `null`; never the path nor the content). Keys only get added, never renamed or removed. No path, command,\nmachine name or person name goes in it; the queue texts do (front names, `por que`, `proxima`, the decision reason),\nso mind what you write there if the board leaves your computer.\n\n## Writing the queue: `roadmap-gravar.sh`\n\nThe queue changes only through `bash sdd/bin/roadmap-gravar.sh <verb> … [--push]`: it fetches `origin/<default\nbranch>`, applies the change in memory, validates it with `roadmap.sh lint --so-fila`, and builds a one-line commit on\ntop of the fetched branch without touching any working folder, index or local branch. Without `--push` it shows the\nchange and sends nothing; with `--push` it pushes, and if the push is rejected it fetches again, re-applies the verb on\nthe new queue and tries once more (if another session changed the same front meanwhile, it stops instead). It never\nforces.\n\n| Verb | Does |\n|---|---|\n| `criar --de <file>` | creates the queue (only when it does not exist) |\n| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>] [--investigacao <file>]` | adds a front (no position: at the end); with `--ficha`, the queue and `sdd/frentes/<ID>.md` in the same commit; with `--investigacao`, also `sdd/investigacoes/<ID>.md` |\n| `ficha <ID> --de <file>` | writes or replaces the front\'s card (one commit with only it) |\n| `investigacao <ID> --de <file>` | writes or replaces the front\'s initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB) |\n| `feature <ID> <FEATURE>` | adds a feature to a front |\n| `mover <ID> (--antes-de <ID> \\| --topo \\| --fim)` | moves a front |\n| `editar <ID> [--nome\\|--branch\\|--depois-de\\|--proxima\\|--por-que\\|--apetite\\|--prioridade\\|--esforco <value>]` | changes a key (`""` removes it) |\n| `encerrar\\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | records the decision (date: today, unless given) |\n\nExit codes: `0` OK · `2` the queue would be invalid (also unknown front, repeated id, second decision) · `10` nothing\nchanges · `11` no queue (use `criar`) · `20` fetch failed or push rejected twice · `64` usage (no `origin`, no git\nidentity). The `sdd-roadmap` skill drives the conversation and asks for one OK before `--push`; `sdd-new-session`\nrecords `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end with the `proximo` line, and\n`sdd-checar-ambiente` flags open worktrees with no line. Without the queue, none of them changes.\n\n## Using the queue\n\n- **Pull the next one.** Start the front `proximo` names; keep the open fronts at the top, so finishing comes before\n  starting.\n- **Few open fronts.** `estado` ends with the open count. There is no hard limit; two or three is a good reference for\n  one person.\n- **Appetite.** Decide beforehand how many hours and until which date a front is worth it: `- apetite: 20 h`,\n  `- apetite: até 2026-12-15` or both (`20 h até 2026-12-15`). `estado`, `quadro` and the JSON show it; nothing is\n  computed from it. When it runs out, stop and decide: cut scope, move it down, or drop it (the circuit breaker). A\n  queue that uses `apetite` needs the package `v2.33.0` or newer in every worktree: an older `roadmap.sh` rejects the\n  key until that worktree is updated.\n- **Weekly review.** `lint` → `estado` → reorder → `proximo`, one decision at a time.\n- **Dropping a front** means reviewing who depends on it: they stay blocked until someone removes the `depois de`.\n- **A worktree isolates files, not the database or external services:** two open fronts touching the same database\n  can still collide.\n\n- **Priority and effort.** `- prioridade: alta` (or `média`, `baixa`) is a label: it does not change the order, and\n  `lint` warns when an "alta" sits below a "baixa". `- esforco: girafa` is the size: `formiga` up to 1 day, `girafa` 2\n  to 5 days, `elefante` more than 1 week. It lives alongside `apetite` (the ceiling you accept to spend). Needs package\n  `v2.38.0` or newer in every worktree.\n- **The front\'s card.** `sdd/frentes/<ID>.md` (template `sdd/templates/FICHA_FRENTE_TEMPLATE.md`), with 7 fixed\n  sections: Objetivo, Benefícios, Principais funções, Diagnóstico, Decisões, Perguntas abertas and Prompt de início. It\n  only changes through the writer and does not count as a phase document (a front with only a card is still not\n  started). `roadmap.sh ficha <ID>` shows it, `--prompt` only the Prompt de início (`sdd-new-session` hands it over\n  when opening the front), and `roadmap.sh ficha --checar <file>` checks a draft. Only Objetivo, Benefícios and\n  Principais funções go into the JSON; do not write third parties\' personal data in the card: it stays in git history.\n- **Initial investigation.** `sdd/investigacoes/<ID>.md`: what was researched **before** starting the front (how the\n  system works today, how many cases, what already exists). It is permanent: unlike the `sdd-investigar`\n  `INVESTIGACAO_<F>.md`, it is not retired at release. It only changes through the writer (`incluir … --investigacao`\n  or `investigacao <ID> --de`), does not count as a phase document, and the JSON carries only the date it came in;\n  `lint` warns about an investigation with no front in the queue. No third-party personal data: it stays in git\n  history. Needs package `v2.39.0` or newer.\n\n## Publishing the board: `roadmap-publicar.sh`\n\nTo show the board somewhere else (a learning platform, a team page), put a command of yours in the\n`roadmap.publicar_cmd` slot of `sdd/config.yaml`. `bash sdd/bin/roadmap-publicar.sh` runs it at the end of\n`sdd-new-session`, `sdd-release` and `sdd-handoff`, with `bash -c` at the repository root, the `quadro --json`\ndocument on stdin and a 60 s limit. The SDD Open knows no platform: the command decides what to send and where.\n\n| Exit | Meaning |\n|---|---|\n| `0` | the command exited `0` (one line: "publicado") |\n| `11` | nothing to do: empty slot, no `sdd/config.yaml`, no queue, or a queue with no fronts; nothing runs |\n| `20` | not published: the command failed, was not found, passed the limit (it is killed), the slot has an unclosed quote, or the queue could not be read; one warning line |\n| `64` | usage |\n\nIt never stops the skill that calls it, and it never shows the command or its output, so a token cannot leak to the\nterminal or a report. Keep the token in an environment variable the command reads, never in `sdd/config.yaml` (it goes\nto git). To see what the command receives: `bash sdd/bin/roadmap.sh quadro --json`.\n' : docs/fronts-queue.md
+
+======================================================================
+FAIL: test_at010_docs_e_config (test_f42_quadro_token_arquivo.AT010_Textos) (doc='docs/pt-BR/fronts-queue.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 401, in test_at010_docs_e_config
+    self.assertIn(termo, texto, d)
+AssertionError: 'quadro-token.sh guardar' not found in '<!-- Idioma: **Português** · [English](../fronts-queue.md) -->\n\n# A fila de frentes: `sdd/ROADMAP.md` e `roadmap.sh`\n\nAs fases (Define, Design, Build, Release) controlam o que acontece **dentro** de uma feature. Quando o projeto tem\nvárias frentes ao mesmo tempo, três perguntas ficam sem comando: *o que eu faço agora?*, *o que está aberto e\nesquecido?* e *o plano escrito ainda é verdade?* A fila de frentes responde.\n\n## A fila guarda só o que uma pessoa decide\n\n`sdd/ROADMAP.md` mora na branch padrão. Para começar, copie [o molde](../../sdd/templates/ROADMAP_TEMPLATE.md).\n\n```markdown\nformato: 1\ncorte: v2.30.0\n\n## F33 Roadmap\n- features: F33_ROADMAP\n- branch: feat/f33-roadmap\n- por que: uma linha com o motivo desta posição\n\n## F34 Smoke\n- depois de: F33\n- features: F34_SMOKE\n```\n\n- **A posição é a ordem.** Uma frente "em espera" fica mais abaixo na fila.\n- **Chaves:** `features` (as features da frente: uma fatia com id próprio, ou uma feature cujo ledger tem `s1`, `s2`…),\n  `depois de` (só quando a dependência é real), `branch`, `proxima` (a próxima fatia, nunca "2 de 3"), `por que` e\n  `decisao: encerrada|descartada AAAA-MM-DD, motivo`, para a frente encerrada ou descartada sem ledger final.\n- **Sem status.** Fase, fatias publicadas e "em andamento" são derivados a cada chamada, dos documentos, dos ledgers da\n  release, das worktrees e das branches. Uma chave de status é recusada.\n- **`corte`** (tag ou data) marca o passado: o que foi publicado até ali não pede linha.\n- **Um escritor só:** a fila só muda na branch padrão.\n\n## Os comandos\n\nTodos leem a fila de `origin/<branch padrão>` (ou da branch local, sem o remoto), nunca gravam, nunca vão à rede e\nsaem `11` sem aviso quando a fila não existe.\n\n| Comando | Responde | Exit codes |\n|---|---|---|\n| `bash sdd/bin/roadmap.sh estado` | a fila na ordem: estado, fase, fatias, onde está, último movimento, quantas abertas | `0` · `2` fila malformada · `10` vazia |\n| `bash sdd/bin/roadmap.sh quadro` | as mesmas frentes do `estado`, nas colunas do quadro NÃO INICIADO (sem começar) · PRÓXIMO (a frente do `proximo`, se ainda não começou) · EM ANDAMENTO (abertas) · PUBLICADO (encerradas); as descartadas ficam fora das colunas | os mesmos do `estado` |\n| `bash sdd/bin/roadmap.sh proximo` | uma frente: a primeira não encerrada com as dependências encerradas, com a próxima ação e o comando que a começa | `0` · `10` nada a fazer · `20` bloqueado (`depois de` desconhecido, `corte` que não resolve, só frentes que dependem de uma descartada) · `2` |\n| `bash sdd/bin/roadmap.sh lint` | erros de escrita na fila (reprova) e descolamento do disco (avisa) | `0` · `2` |\n\n**Uma frente está encerrada** quando tem `decisao:`, ou o último ledger de cada uma das suas features é `shipado`, e\nnenhuma worktree nem branch dela está aberta. Na dúvida, vale o estado mais baixo: um ledger `pausa` ou uma worktree\naberta a mantêm aberta.\n\n**O `lint` reprova** chave ou formato desconhecidos, `decisao` fora do molde, feature em duas frentes, frente sem\n`features`, nome fora do molde, `depois de` para frente que não está na fila, `corte` que não resolve e a fila\nalterada numa branch que não é a padrão. **Ele avisa** worktree ou branch sem linha (o conserto pequeno da trilha\ncurta, sem documento de fase, fica de fora), feature posterior ao corte sem frente, trabalho começado antes de a\ndependência estar encerrada e `decisao` com a worktree ainda aberta.\n\n`--fila <arquivo>` lê a fila de um rascunho em vez da branch padrão, para ensaiar uma fila antes de commitá-la.\n\n**Regras da próxima.** Uma frente descartada (`decisao: descartada`) não libera as que dependem dela: elas nunca são a\npróxima, o `estado` mostra `espera <ID> (descartada)`, o `lint` avisa e, sem nenhuma outra, o `proximo` sai `20`\nnomeando a linha do `depois de`. Quando a primeira candidata não começou e há uma candidata aberta abaixo dela, o\n`proximo` devolve a aberta, com a linha "há frente aberta abaixo de <ID>: retome-a, ou desça <ID> na fila."\n\n`lint --so-fila` confere só o texto da fila e o corte, sem ler o disco (o gravador valida assim).\n\n**Fatia aberta.** Quando a frente está aberta numa branch com commits fora da padrão e nascida depois do último ledger\nda frente (ainda `parcial` ou `pausa`), a fase vem dos documentos de fase que essa branch acrescentou ou mudou; sem\nnenhum, a próxima ação é o Brainstorm. Até o 1º commit da worktree nova, aparece a próxima ação de antes.\n\n**`--json`** (no `estado` e no `quadro`): o stdout é só um documento JSON, o mesmo nos dois comandos (o `"comando"`\ndiz qual), com `"formato": 1`; as mensagens e a linha `RESULTADO:` vão para o stderr, e fora do exit `0` o stdout fica\nvazio. No topo: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio`), `corte`, `proximo` (`id`, `acao`,\n`nota`), `referencias_quebradas`, `resumo` (`abertas`, `sem_comecar`, `encerradas`), `frentes`. Cada frente: `id`,\n`nome`, `posicao`, `estado`, `coluna` (`depois`, `proximo`, `em_andamento`, `publicado`, `descartada`), `fase`,\n`features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`,\n`por_que`, `decisao`, `apetite` (`horas`, `ate`), `prioridade` (`alta`, `media`, `baixa` ou `null`), `esforco`\n(`formiga`, `girafa`, `elefante` ou `null`) e `ficha` (`null`, ou `objetivo`, `beneficios` e `funcoes`, até 600\ncaracteres cada; o resto da ficha nunca entra), `cadastro` (`AAAA-MM-DD` do commit que pôs a frente na fila; renomear\nnão muda), `conclusao` (só na frente encerrada: a data da `decisao`, ou a do ledger `shipado` mais recente; senão\n`null`) e `investigacao` (`{"data": "AAAA-MM-DD"}` do commit que criou `sdd/investigacoes/<ID>.md`, ou `null`; nunca o\ncaminho nem o conteúdo). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando,\nnome de máquina ou de pessoa entra nele; os textos da fila entram (nome da frente, `por que`, `proxima`, o motivo da\ndecisão): cuidado com o que escreve neles se o quadro sair do computador.\n\n## Gravar a fila: `roadmap-gravar.sh`\n\nA fila só muda por `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]`: ele busca a `origin/<branch padrão>`, aplica a\nmudança em memória, valida com `roadmap.sh lint --so-fila` e monta um commit de uma linha sobre a branch buscada, sem\ntocar em pasta de trabalho, índice nem branch local. Sem `--push`, mostra a mudança e não envia nada; com `--push`,\nenvia e, se o envio for recusado, busca de novo, reaplica o verbo sobre a fila nova e tenta mais uma vez (se outra\nsessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.\n\n| Verbo | Faz |\n|---|---|\n| `criar --de <arquivo>` | cria a fila (só quando ela não existe) |\n| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim); com `--ficha`, a fila e `sdd/frentes/<ID>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/<ID>.md` |\n| `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |\n| `investigacao <ID> --de <arquivo>` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB) |\n| `feature <ID> <FEATURE>` | acrescenta uma feature à frente |\n| `mover <ID> (--antes-de <ID> \\| --topo \\| --fim)` | muda a posição |\n| `editar <ID> [--nome\\|--branch\\|--depois-de\\|--proxima\\|--por-que\\|--apetite\\|--prioridade\\|--esforco <valor>]` | muda uma chave (`""` apaga) |\n| `encerrar\\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | grava a decisão (a data: hoje, salvo a passada) |\n\nExit codes: `0` OK · `2` a fila ficaria inválida (também frente que não existe, id repetido, segunda decisão) · `10`\nnada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi recusado duas vezes · `64` uso (sem\n`origin`, sem identidade do git). A skill `sdd-roadmap` conduz a conversa e pede um OK antes do `--push`; a\n`sdd-new-session` grava o `branch:` ao abrir a frente, a `sdd-release` e a `sdd-handoff` terminam com a linha do\n`proximo`, e a `sdd-checar-ambiente` marca a worktree aberta sem linha. Sem a fila, nenhuma delas muda.\n\n## Como usar a fila\n\n- **Puxe a próxima.** Comece a frente que o `proximo` indica; deixe as abertas no topo, para terminar antes de começar.\n- **Poucas frentes abertas.** O `estado` termina com a contagem de abertas. Não há limite fixo; duas ou três é uma boa\n  referência para uma pessoa.\n- **Apetite.** Decida antes quantas horas e até que data a frente vale: `- apetite: 20 h`, `- apetite: até 2026-12-15`\n  ou os dois (`20 h até 2026-12-15`). O `estado`, o `quadro` e o JSON mostram; nada é calculado a partir dele. Acabou o\n  apetite, pare e decida: cortar escopo, descer na fila ou descartar (o disjuntor). Fila com `apetite` pede o pacote\n  `v2.33.0` ou mais novo em todas as worktrees: um `roadmap.sh` mais velho recusa a chave até a worktree ser atualizada.\n- **Prioridade e esforço.** `- prioridade: alta` (ou `média`, `baixa`) é etiqueta: não muda a ordem, e o `lint` avisa\n  quando uma "alta" está abaixo de uma "baixa". `- esforco: girafa` diz o tamanho: `formiga` até 1 dia, `girafa` de 2 a\n  5 dias, `elefante` mais de 1 semana. Convive com o `apetite` (o teto que você aceita gastar). Pede o pacote `v2.38.0`\n  ou mais novo em todas as worktrees.\n- **Ficha da frente.** `sdd/frentes/<ID>.md` (molde `sdd/templates/FICHA_FRENTE_TEMPLATE.md`), com 7 seções fixas:\n  Objetivo, Benefícios, Principais funções, Diagnóstico, Decisões, Perguntas abertas e Prompt de início. Só muda pelo\n  gravador; não conta como documento de fase (a frente só com ficha continua sem começar). `roadmap.sh ficha <ID>`\n  mostra a ficha, `--prompt` só o Prompt de início (a `sdd-new-session` o entrega ao abrir a frente), e\n  `roadmap.sh ficha --checar <arquivo>` confere um rascunho. Só Objetivo, Benefícios e Principais funções saem no\n  JSON; não escreva dado pessoal de terceiros na ficha: ela fica no histórico do git.\n- **Investigação inicial.** `sdd/investigacoes/<ID>.md`: o que se pesquisou **antes** de começar a frente (como o\n  sistema funciona hoje, quantos casos, o que já existe). É permanente: ao contrário do `INVESTIGACAO_<F>.md` da\n  `sdd-investigar`, não sai na release. Só muda pelo gravador (`incluir … --investigacao` ou `investigacao <ID> --de`),\n  não conta como documento de fase, e o JSON leva só a data em que ela entrou; o `lint` avisa a investigação sem\n  frente na fila. Sem dado pessoal de terceiros: ela fica no histórico do git. Pede o pacote `v2.39.0` ou mais novo.\n- **Revisão semanal.** `lint` → `estado` → reordenar → `proximo`, uma decisão por vez.\n- **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`.\n- **A worktree isola arquivos, não o banco nem os serviços externos:** duas frentes abertas no mesmo banco ainda podem\n  se atropelar.\n\n## Publicar o quadro: `roadmap-publicar.sh`\n\nPara mostrar o quadro em outro lugar (uma plataforma de ensino, uma página do time), ponha um comando seu no slot\n`roadmap.publicar_cmd` do `sdd/config.yaml`. O `bash sdd/bin/roadmap-publicar.sh` o roda no fim da `sdd-new-session`,\nda `sdd-release` e da `sdd-handoff`, por `bash -c` na raiz do repositório, com o documento do `quadro --json` no stdin\ne teto de 60 s. O SDD Open não conhece plataforma nenhuma: o comando decide o que envia e para onde.\n\n| Exit | Significa |\n|---|---|\n| `0` | o comando saiu `0` (uma linha: "publicado") |\n| `11` | nada a fazer: slot vazio, sem `sdd/config.yaml`, sem fila, ou fila sem frentes; nada roda |\n| `20` | não publicado: o comando falhou, não foi encontrado, passou do teto (é interrompido), o slot tem aspas sem fechar, ou a fila não pôde ser lida; uma linha de aviso |\n| `64` | uso |\n\nEle nunca para a skill que o chama e nunca mostra o comando nem a saída dele, para um token não vazar no terminal nem\nno relatório. Guarde o token numa variável de ambiente que o comando lê, nunca no `sdd/config.yaml` (ele vai para o\ngit). Para ver o que o comando recebe: `bash sdd/bin/roadmap.sh quadro --json`.\n' : docs/pt-BR/fronts-queue.md
+
+======================================================================
+FAIL: test_at010_docs_e_config (test_f42_quadro_token_arquivo.AT010_Textos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 404, in test_at010_docs_e_config
+    self.assertRegex(cfg, r"(?m)^  publicar_token: \"\"$")
+AssertionError: Regex didn't match: '(?m)^  publicar_token: \\"\\"$' not found in '# sdd/config.yaml — copiado de config.example.yaml pelo `init`. Preencha para o seu projeto.\n#\n# As skills consultam estes slots ({{TEST_CMD}}, {{DEPLOY_CMD}}, …) em vez de fixar comandos.\n# Slot VAZIO significa "pule este passo e diga que pulou" — nunca "adivinhe um comando".\n# Parser: chaves simples `chave: valor` e mapas de 1 nível; sem âncoras, sem listas complexas.\n\nproject:\n  name: meu-projeto\n  # Comando de teste, usado por gates `kind: test`.\n  test_cmd: ""\n  # Checagem de tipos/compilação, usada por gates `kind: typecheck`. Roda também a cada tarefa do Build, como está.\n  typecheck_cmd: ""\n  # Lint (estilo e erros comuns): roda a cada tarefa do Build, sobre os arquivos da tarefa, e na Release (passo 0a).\n  # Com este slot ou o de cima cheio, o BUILD_REPORT exige evidence/{F}/LINT.log (TIPOS.log). Os dois vazios: o\n  # checar.sh da sdd-checar-ambiente sugere o padrão da stack, e a sdd-new-session pergunta se grava.\n  lint_cmd: ""\n  # Branch de onde nascem as features. Nunca se trabalha nela diretamente (o pre-commit de sdd/hooks\n  # recusa commit direto nela quando ela já tem remoto).\n  default_branch: main\n  # Teto, em KB, do arquivo de contexto do agente (AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules) num\n  # commit: ele entra inteiro em toda sessão do agente. Acima disso o pre-commit recusa. Vazio = 100.\n  context_file_max_kb: 100\n\n# Fase Build (sdd-build).\nbuild:\n  # Passo Refatorar de cada tarefa: depois do verde, só nos arquivos da tarefa, rodando de novo teste, lint e tipos.\n  # false pula o passo (economiza tokens) e o BUILD_REPORT diz `refatorar: desligado`.\n  refatorar: true\n\n# Investigação da frente (skill sdd-investigar): uma afirmação `dados` do INVESTIGACAO_<F>.md vence com mais de N dias\n# (investigacao-lint.sh --validade, no pré-voo do Build). Vazio = 7.\ninvestigacao:\n  validade_dados_dias: 7\n\n# Métricas do código novo (sdd/bin/metricas-diff.sh): avisam na seção `## Qualidade (avisos)` do BUILD_REPORT e nunca\n# reprovam. Inteiros >= 1; vazio = o padrão daqui. Com este mapa no arquivo, o report-lint.py exige que a seção exista.\nqualidade:\n  # Caminhos de uma função (complexidade ciclomática), linhas e parâmetros: acima disso, aviso (lizard).\n  max_complexidade: 10\n  max_linhas: 60\n  max_parametros: 5\n  # Tamanho mínimo, em tokens, do trecho repetido que vira aviso (jscpd).\n  min_tokens: 50\n\n# Camadas do seu projeto: nome → glob. É o que diz "esta feature toca 2 camadas" — o gatilho\n# do avaliador de contexto fresco. `sql` também diz o que conta como migration (report-lint.py).\n# Exemplos: sql: "db/migrations/**" · api: "src/api/**" · ui: "src/ui/**" · infra: "deploy/**"\nlayers:\n  api: ""\n  ui: ""\n  sql: ""\n\n# Evidência do build (report-lint.py): a partir de quantas camadas de `layers:` tocadas pelo File\n# Manifest do DESIGN a avaliação em contexto fresco é obrigatória. Abaixo disso, a linha\n# `avaliador: N.A. (<motivo>)` no BUILD_REPORT vale. 1 = avaliador sempre. Inteiro >= 1.\nevidence:\n  require_avaliacao_layers: 2\n\ndeploy:\n  # Roda na fase Release, depois da única aprovação humana.\n  cmd: ""\n  # Detecta o que chegou em produção sem commit correspondente (função publicada pelo console,\n  # migration aplicada pelo painel). Vazio = você só deploya via git e esse drift não existe.\n  drift_check_cmd: ""\n  # Arquivo do workflow que publica (ex.: deploy.yml), usado por sdd/bin/deploy-do-sha.sh para saber se o commit\n  # está no ar. Vazio = a sdd-release passa o nome que leu em .github/workflows/.\n  workflow: ""\n  # Nomes de passos desse workflow em que repetir é seguro, separados por vírgula (ex.: "Verify SSH connection").\n  # Falha em um deles, com o commit na ponta da branch, repete o deploy 1 vez. Vazio = nunca repete sozinho.\n  transient_steps: ""\n\nrelease:\n  # Bloqueadores próprios do projeto: começa com regras genéricas, cresce a cada incidente.\n  landmines_cmd: ""\n  # Opcional, pós-deploy (changelog, comunicado, ledger).\n  changelog_hook: ""\n\n# Smoke da release: um comando seu por momento, rodado por sdd/bin/slot.sh (docs/adaptation-guide.md). Vazio =\n# o momento é pulado e a release diz que pulou. O comando sai 0 ok · 2 reprovou · 10 nada a medir; qualquer\n# outro exit é inconclusivo, nunca verde. Ele recebe SDD_MOMENTO, SDD_FEATURE, SDD_BASE, SDD_COMMIT (o commit a\n# medir), SDD_ARVORE (a pasta com a árvore desse commit) e SDD_SLOT_DIR (pasta fora do repositório, a mesma nos\n# 3 momentos da feature: é por ela que o "antes" e o "depois" se combinam). Uma linha só, sem comentário (#)\n# no comando; com |, ; ou &&, aponte para um script. Exemplo: before_ok_cmd: "bash ci/smoke.sh plano"\nsmoke:\n  # Antes do OK, sobre o commit que vai subir: 2 vira FAIL-candidato no bloco do OK.\n  before_ok_cmd: ""\n  # Depois do "sim", antes do push (a produção ainda tem o código velho): só registra, nunca segura o push.\n  before_push_cmd: ""\n  # Depois do deploy confirmado: 2 para a release com a pergunta reverter, corrigir ou seguir com motivo.\n  after_deploy_cmd: ""\n\n# Checagem das migrations antes de aplicar (passo 4b do build), também por sdd/bin/slot.sh. Recebe os .sql que\n# vão ser aplicados como argumentos, no fim do comando. 0 ok · 2 reprovou · 10 nada a conferir; 2 ou qualquer\n# exit fora disso = a migration não é aplicada. Vazio = a checagem é pulada e o build diz que pulou.\nschema:\n  check_cmd: ""\n\nreview:\n  # Revisão adversarial (sdd/bin/adversarial-review.sh; docs/adversarial-review.md): uma engine revisa o\n  # diff, OUTRA audita a revisão. As engines moram no registry (1 linha por engine; engine nova = 1 linha).\n  registry: sdd/review/registry.tsv\n  # Quem revisa e quem audita: ids do registry (claude, codex, gemini, openrouter ou openrouter:<modelo>).\n  # Uma lista separada por vírgula é a cadeia: a 1ª é a padrão, as outras entram se a anterior ficar sem\n  # cota. Vazio = vale a escolha deste computador (git config sdd.revisor1 / sdd.auditor), que a skill\n  # sdd-configurar-revisores grava passo a passo; preencher aqui fixa as engines para o time todo. O auditor\n  # precisa ser outra engine (igual = exit 67; com uma engine só, rode com --um-engine e a revisão registra\n  # "diversidade: nenhuma").\n  revisor1: ""\n  auditor: ""\n  # Pasta das revisões (diff, respostas, META.txt). Precisa estar ignorada pelo git (.gitignore ou\n  # .git/info/exclude): o script recusa gravar o diff numa pasta que iria para o repositório.\n  output_dir: sdd/reports/reviews\n  # Teto, em KB, do contexto SDD (BRAINSTORM, DEFINE, DESIGN, BUILD_REPORT) enviado junto do diff.\n  # Acima disso o BRAINSTORM sai primeiro. Inteiro > 0.\n  context_max_kb: 180\n  # Superfície de segurança do projeto, em globs separados por vírgula (ex.: "auth/**,api/public/**").\n  # Uma linha do File Manifest que casa um destes globs torna a revisão do DESIGN obrigatória\n  # (sdd/bin/sdd-fluxo.sh review-design) e, num diff que toca um caminho destes, aciona o 2º revisor da\n  # revisão adversarial (uma chamada de engine a mais, que pode ser paga). O 2º revisor só entra por risco (ou\n  # revisor raso): o tamanho do diff não o chama mais. Vazio = só a lista fixa de palavras (auth, login, token,\n  # senha, jwt, grant, autenticação, autorização, segurança, secret, credencial, permissão, cripto, rota pública e\n  # variantes, por palavra inteira) e os globs de layers.sql; ponha aqui o caminho sensível que não tem uma delas.\n  security_globs: ""\n\n# Fluxo encadeado (sdd/templates/fragments/FLUXO_ENCADEADO.md). false = cada fase termina e mostra o\n# Próximo passo, como sempre. true = com o gate da fase verde, a fase seguinte começa na mesma sessão,\n# as perguntas [auto · de rotina] seguem a opção recomendada e vão para o recibo "Decidi sozinho"; as\n# marcadas D1 a D5 continuam perguntadas e a release nunca começa sozinha. Não liga nem desliga o jeito\n# de conversar das skills.\nflow:\n  autonomous: false\n\n# O piloto (skill sdd-drive; docs/sdd-drive.md). Quantas rodadas ele tem para ficar verde, por execução: 1 rodada é\n# construir o que falta e rodar o teste final. Inteiro >= 1; --max sobrepõe. Vazio = 3.\ndrive:\n  max_rounds: 3\n\n# Segurança do app (skill sdd-seguranca e sdd/bin/seguranca-varredura.sh). stack: vazio = detectar pelo projeto\n# (pasta supabase/ ou @supabase/ no package.json ⇒ supabase; vercel.json, .vercel/ ou vercel no package.json ⇒ vercel;\n# package.json ou .html ⇒ web); ou a lista por vírgula de supabase, vercel e web; "nenhuma" = só os itens que valem\n# para qualquer stack. Item de outra stack nunca dispara. max_warnings: avisos que a varredura mostra na tela (os mais\n# graves); a lista inteira vai para o arquivo de --saida. Inteiro >= 1; vazio = 5.\nsecurity:\n  stack: ""\n  max_warnings: 5\n  # app_url: a página do app publicado que sdd/bin/seguranca-app.sh confere depois do deploy, como qualquer visitante\n  # (só GET, HEAD e OPTIONS, no máximo 30 requisições). Vazio = conferência desligada (a ficha diz como ligar).\n  app_url: ""\n  # app_dominios: outros domínios seus que o app usa (JS, redirecionamento, o servidor do banco, como\n  # <ref>.supabase.co), separados por vírgula: host ou host:porta. O de app_url já vale. Nada fora desta lista é pedido.\n  app_dominios: ""\n\n# Preenchido pelo sdd-open (`init`): agentes para os quais os adaptadores são gerados.\nvendors: ""\n# Editor e pasta de worktrees são usados pela skill de nova sessão (sdd-new-session).\n# editor: vazio ⇒ vale a preferência deste computador (git config sdd.editor); sem ela, a sdd-new-session pergunta na\n# 1ª frente e grava a resposta lá, não aqui. Preencher aqui fixa o editor para o time todo. O comando é usado como está, com\n# argumentos (com aspas duplas dentro, entre aspas simples: \'open -a "Cursor"\'); "terminal:<agente>" (terminal:claude,\n# terminal:codex) abre a frente só no terminal, com esse agente.\neditor: ""\nworktree_base: ""\n\n# Skill de engenharia de prompt usada pela fase Build quando o DESIGN inventaria prompts de\n# producao. Vem preenchida com a skill que acompanha o pacote; troque pelo nome da sua se\n# tiver outra. Vazio = a fase Build bloqueia o item de prompt e pede decisao, em vez de\n# improvisar o texto que vai para producao.\nprompts:\n  builder_skill: "sdd-prompt-builder"\n  # Se o projeto chama a IA por uma função própria, a expressão do parâmetro dela: o script\n  # sdd/bin/prompt-drift-scan.sh procura essa expressão seguida de texto fixo. Exemplos:\n  # "systemPrompt:" ou "callLLM\\\\(" (entre aspas duplas, a contrabarra vai dobrada). Vazio = a\n  # varredura vê só os sinais genéricos, e avisa disso.\n  wrapper_pattern: ""\n\n# Modelo por papel (docs/model-per-role.md). Cada papel que roda em contexto fresco pode rodar num modelo mais barato\n# que o da sessão, mas só depois de medir: o papel-medir.sh aponta o mais barato que bate a meta num gabarito do seu\n# projeto. Vazio = o modelo da sessão (o comportamento de sempre). O valor é o nome que o SEU agente aceita para o\n# modelo, como texto opaco (começa por letra ou número; depois letras, números e . _ : / -; até 80 caracteres): o\n# pacote não traz nome nem preço de modelo. Lido por sdd/bin/sdd-fluxo.sh modelo <papel>.\npapeis:\n  # curador do playbook (sdd-release, curadoria)\n  curador: ""\n  # avaliador de contexto fresco, modo veredito (sdd-build)\n  avaliador: ""\n  # avaliador no modo contrato e revisor do DESIGN em sessão nova\n  revisao_design: ""\n  # cartógrafo do domínio (sdd-define)\n  cartografo: ""\n  # executor do piloto (sdd-drive)\n  executor: ""\n  # comando que o papel-serie.sh roda para medir um candidato: bash -c na cópia do caso, com SDD_MODELO, SDD_BRIEF,\n  # SDD_PAPEL, SDD_CASO e SDD_REP. Vazio = passe --cmd. Exemplos em docs/model-per-role.md.\n  serie_cmd: ""\n\n# Fila de frentes (docs/fronts-queue.md). publicar_cmd: um comando SEU que recebe no stdin o quadro em JSON (o de\n# bash sdd/bin/roadmap.sh quadro --json, "formato": 1) para mostrá-lo fora, numa plataforma, por exemplo. Roda por\n# sdd/bin/roadmap-publicar.sh no fim da sdd-new-session, da sdd-release e da sdd-handoff, por bash -c na raiz do\n# repositório, com teto de 60 s; sai 0 quando publicou. Falha só avisa em 1 linha, nunca para nada, e a saída dele não\n# é mostrada. Token de acesso: numa variável de ambiente que o comando lê, nunca escrito aqui (este arquivo vai para o\n# git). Vazio = nada é publicado. Exemplo: publicar_cmd: "bash scripts/publicar-quadro.sh"\nroadmap:\n  publicar_cmd: ""\n\n# Aviso de versão nova: o doctor, a abertura de frente (sdd-new-session) e a release (sdd-release) consultam, sem\n# token e com teto de 5 s, se saiu versão nova do SDD Open (git ls-remote do repositório público; nada do projeto é\n# enviado). false desliga aqui, para o projeto todo; SDD_OPEN_CHECK_UPDATES=0 desliga só naquele terminal.\nopen:\n  check_updates: true\n'
+
+======================================================================
+FAIL: test_at010_skills_repetem_o_aviso_no_resumo_final (test_f42_quadro_token_arquivo.AT010_Textos) (skill='sdd-new-session')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 384, in test_at010_skills_repetem_o_aviso_no_resumo_final
+    self.assertRegex(texto[i: i + 500], r"repetida\s+no\s+resumo\s+final")
+AssertionError: Regex didn't match: 'repetida\\s+no\\s+resumo\\s+final' not found in 'roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem\n   parar.\n   **Ficha da frente:** com a frente escolhida (existente ou nova), rode `bash sdd/bin/roadmap.sh ficha <ID> --prompt`\n   de dentro dela. `0` ⇒ entregue o texto na resposta final, num bloco de código, com a linha "Prompt de início da\n   ficha da frente: cole na janela nova"; `10` (prompt vazio) ou `11` (sem ficha) ⇒ nada; `2` ⇒ uma frase ("a ficha da\n   frente está fora do molde: peça a sdd-roadmap")'
+
+======================================================================
+FAIL: test_at010_skills_repetem_o_aviso_no_resumo_final (test_f42_quadro_token_arquivo.AT010_Textos) (skill='sdd-release')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 384, in test_at010_skills_repetem_o_aviso_no_resumo_final
+    self.assertRegex(texto[i: i + 500], r"repetida\s+no\s+resumo\s+final")
+AssertionError: Regex didn't match: 'repetida\\s+no\\s+resumo\\s+final' not found in 'roadmap-publicar.sh` (0 ou 11 ⇒ nada;\n    20 ou outro ⇒ a linha de aviso dele; nunca para).\n\n## Gates de ABORTAR (parar e reportar, nunca pushar)\n\nFase 0a: landmines exit 2 · drift ≠0 · lint · Verify Gate `2` ou `5` · `3` não resolvido · testes do diff com falha nova ·\n`4` sem recibo · report-lint ≠0 · report-lint --pendente ≠0 · gate-shell-evidencia ≠0 · playbook-lint `2` · review externo sem revisão nem dispensa · ledger-revisao-lint `2`. Fase 0b: consumidor não modificado quebrado · invariant'
+
+======================================================================
+FAIL: test_at010_skills_repetem_o_aviso_no_resumo_final (test_f42_quadro_token_arquivo.AT010_Textos) (skill='sdd-handoff')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 384, in test_at010_skills_repetem_o_aviso_no_resumo_final
+    self.assertRegex(texto[i: i + 500], r"repetida\s+no\s+resumo\s+final")
+AssertionError: Regex didn't match: 'repetida\\s+no\\s+resumo\\s+final' not found in 'roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem parar. Chamada pela\n`sdd-release`, pule os dois: o relatório final dela já traz as linhas.\n\n### 4. Oferecer limpeza\n\nFeature já publicada e sessão dentro de branch/worktree descartável → oferecer o comando de\nremoção (rodado fora dele). Ficha ✅ completa → oferecer arquivar os artefatos em\n`sdd/archive/{F}/` com 1 OK. Nunca apagar sem confirmação. **Chamada pela `sdd-release`, pule este passo:** lá o\narquivamen'
+
+======================================================================
+FAIL: test_at010_skills_repetem_o_aviso_no_resumo_final (test_f42_quadro_token_arquivo.AT010_Textos) (troca='sdd-new-session.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 390, in test_at010_skills_repetem_o_aviso_no_resumo_final
+    self.assertRegex(texto, r"repetida\s+no\s+resumo\s+final")
+AssertionError: Regex didn't match: 'repetida\\s+no\\s+resumo\\s+final' not found in '# Trocas da sdd-new-session para o starter. A fila de frentes (F33 S2, com a ficha da F38) e a versão nova (F22) só valem com o sdd/bin do\n# SDD Open: saem as duas, e a última linha volta a ser o item 5.\n\n## SKILL.md\n<<<< antes\nOfereça a skill `sdd-iniciar-repo` (vem com o sdd-open):\n====\nOfereça a skill `sdd-iniciar-repo` (vem com o starter):\n>>>> depois\n\n<<<< antes\n5. **Fila de frentes:** se a frente tem `sdd/bin/roadmap.sh`, siga de dentro dela o modo **Abrir frente** da skill\n   `sdd-roadmap`: o `roadmap.sh estado` saindo 11 (projeto sem a fila) ⇒ nada, nenhuma frase; senão, uma pergunta só,\n   que já é o OK de gravar a linha `branch:` na fila (o único envio desta skill: 1 commit na branch padrão, pelo gravador).\n   Depois, com `sdd/bin/roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem\n   parar.\n   **Ficha da frente:** com a frente escolhida (existente ou nova), rode `bash sdd/bin/roadmap.sh ficha <ID> --prompt`\n   de dentro dela. `0` ⇒ entregue o texto na resposta final, num bloco de código, com a linha "Prompt de início da\n   ficha da frente: cole na janela nova"; `10` (prompt vazio) ou `11` (sem ficha) ⇒ nada; `2` ⇒ uma frase ("a ficha da\n   frente está fora do molde: peça a sdd-roadmap"), sem parar. Nunca mostre o Diagnóstico, as Decisões nem as\n   Perguntas abertas fora do Prompt de início.\n6. **Versão nova do SDD Open:** se a frente tem `sdd/bin/versao-nova.sh`, rode `bash sdd/bin/versao-nova.sh` de dentro\n   dela. Exit 10 ⇒ uma frase, com as 2 versões da linha que ele imprimiu: "Saiu a versão v2.18.0 do SDD Open (este\n   projeto está na v2.17.0). Não precisa parar agora; quando quiser, peça ao agente para atualizar." Qualquer outro exit,\n   ou sem o script: nada. Nunca vira pergunta nem parada.\n7. **Última linha, destacada**, na forma que vale para este computador:\n====\n5. **Última linha, destacada**, na forma que vale para este computador:\n>>>> depois\n\n## SKILL.md\n<<<< antes\n**O que esta skill NÃO faz:** não commita, não faz push, não apaga (salvo a investigação `MOVIDO` do passo 4, já\ncopiada e conferida), não integra. Só cria (a exceção é a linha\nda fila de frentes do Passo 3, com `sdd/bin/roadmap.sh`, o seu OK, e 11 sem a fila ⇒ nada). Fechar a frente\n====\n**O que esta skill NÃO faz:** não commita, não faz push, não apaga (salvo a investigação `MOVIDO` do passo 4, já\ncopiada e conferida), não integra. Só cria. Fechar a frente\n>>>> depois\n'
+
+======================================================================
+FAIL: test_at010_skills_repetem_o_aviso_no_resumo_final (test_f42_quadro_token_arquivo.AT010_Textos) (troca='sdd-handoff.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 390, in test_at010_skills_repetem_o_aviso_no_resumo_final
+    self.assertRegex(texto, r"repetida\s+no\s+resumo\s+final")
+AssertionError: Regex didn't match: 'repetida\\s+no\\s+resumo\\s+final' not found in '# Trocas da sdd-handoff para o starter: sem o verify-gate.sh e o handoff-lint.py do sdd-open, a conferência é a\n# leitura descrita em "Sem terminal".\n\n## SKILL.md\n<<<< antes\n- estado do Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>` saiu N em <data>);\n====\n- estado do Verify Gate, se o projeto tiver um gate por comando (o comando e o que ele saiu em <data>);\n>>>> depois\n\n## SKILL.md\n<<<< antes\n`python3 sdd/bin/handoff-lint.py sdd/handoffs/HANDOFF_{FEATURE}.md` sobre o arquivo gravado: ficha\ncom Objetivo, Status e Verify Gate, prompt de retomada em bloco de código (só a ficha ✅ sem\ncontinuação o dispensa), slice datado no histórico, nenhum placeholder, nenhum "como discutimos". Vermelho ⇒ corrija a ficha e rode de novo antes de\nentregar.\nSem terminal, ou sem esse script no projeto: a conferência é a releitura do checklist de **Sem terminal**.\n====\nReleia a ficha antes de entregar: Objetivo e Status preenchidos, prompt de retomada em bloco\nde código (só a ficha ✅ sem continuação o dispensa), slice datado no histórico, nenhum placeholder, nenhum\n"como discutimos". Faltou algo ⇒ corrija antes de entregar.\n>>>> depois\n\n## SKILL.md\n<<<< antes\ncompatibility: Requer bash >= 3.2 e git >= 2.20. Não depende de memória proprietária de nenhum agente — a ficha vive no repositório.\n====\ncompatibility: Funciona na web (claude.ai, ChatGPT), onde a ficha sai no chat, e em qualquer agente com acesso ao projeto. Não depende de memória proprietária de nenhum agente.\n>>>> depois\n\n## SKILL.md\n<<<< antes\n  `## Ship`: preencha a que tiver o que dizer e apague a que ficar vazia; o `handoff-lint.py` não exige\n  nenhuma delas, mas reprova a que ficar com o texto do molde entre chaves.\n====\n  `## Ship`: preencha a que tiver o que dizer e apague a que ficar vazia; nenhuma é obrigatória, mas\n  nenhuma fica com o texto do molde entre chaves.\n>>>> depois\n\n## SKILL.md\n<<<< antes\n[ ] Cabeçalho: Objetivo · Status · Feito (com SHAs) · Falta · DoD · Verify Gate · veredito da release\n====\n[ ] Cabeçalho: Objetivo · Status · Feito (com SHAs) · Falta · DoD\n>>>> depois\n\n## SKILL.md\n<<<< antes\n- **Veredito da release** (PASS / CONCERNS / WAIVED) vai na ficha; WAIVED exige o registro\n  completo (`classe= · finding= · motivo= · por= · data=`).\n====\n- **O que foi publicado** (commit ou PR, e o endereço quando houver) vai na ficha.\n>>>> depois\n\n## assets/HANDOFF_EXAMPLE.md\n<<<< antes\n| **Verify Gate** | 🔴 2 em 2026-03-11 (o caso do pagamento no dia do vencimento) — `sdd/bin/verify-gate.sh sdd/features/DEFINE_CONTROLE_HONORARIOS.md` |\n====\n>>>> depois\n\n## assets/HANDOFF_EXAMPLE.md\n<<<< antes\nEstado do gate: `sdd/bin/verify-gate.sh sdd/features/DEFINE_CONTROLE_HONORARIOS.md` saiu 2 em 2026-03-11.\n====\n>>>> depois\n\n## SKILL.md\n<<<< antes\n- **O bloco `## Publicado` é gerado, nunca escrito à mão:** `python3 sdd/bin/ficha-publicado.py {FEATURE}` projeta uma\n  linha por ledger de `sdd/releases/{FEATURE}/`, entre os marcadores `<!-- publicado:inicio … -->` e\n  `<!-- publicado:fim -->`, e não toca o resto da ficha. Quando a `sdd-release` chama esta skill, você escreve **só**\n  o que o ledger não diz: `## Falta`, os alertas, a linha `Curadoria:` e o veredito; nada do bloco Publicado se repete\n  em "Feito" nem em "Histórico de slices". Ledger com `trilha: curta` ⇒ ficha curta: Ficha, Publicado e Falta, até 20\n  linhas (o `handoff-lint.py` aceita o bloco Publicado como histórico).\n====\n- **O que foi publicado vai uma vez só,** na seção `## Publicado`: uma linha por publicação, a mais recente no topo\n  (data, o que subiu, o commit ou PR). Nada dessa linha se repete em "Feito" nem em "Histórico de slices"; o resto da\n  ficha diz o que a publicação não diz: o que falta e os alertas.\n>>>> depois\n\n## assets/HANDOFF_EXAMPLE.md\n<<<< antes\n<!-- publicado:inicio (gerado por ficha-publicado.py a partir do ledger; não edite à mão) -->\n- 2026-03-04 · etapa-1 · shipado · PASS · deploy real · trilha completa · 3f9a1c2\n<!-- publicado:fim -->\n====\n- 2026-03-04 · etapa 1 · cadastro de clientes e lançamentos mensais · commit 3f9a1c2\n>>>> depois\n\n## SKILL.md\n<<<< antes\n\n**Fila de frentes:** com `sdd/bin/roadmap.sh` no projeto, o fecho termina com a linha `PROXIMO:` de\n`bash sdd/bin/roadmap.sh proximo` (exit 0); 11 (sem a fila) ou outro exit ⇒ nada. Depois, com\n`sdd/bin/roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem parar. Chamada pela\n`sdd-release`, pule os dois: o relatório final dela já traz as linhas.\n\n====\n>>>> depois\n'
+
+----------------------------------------------------------------------
+Ran 26 tests in 6.153s
+
+FAILED (failures=37, errors=1)
+AT-002 valor inválido (PASS 0 · FAIL 3)
+AT-002 nome e uso (PASS 1 · FAIL 7)
+AT-004 ausente (PASS 0 · FAIL 2)
+AT-005 permissão (PASS 0 · FAIL 3)
+AT-006 o arquivo vence (PASS 3 · FAIL 0)
+AT-008 outro exit (PASS 3 · FAIL 0)
+AT-009 pulado (PASS 2 · FAIL 0)
+AT-009 sem token (PASS 2 · FAIL 0)
+AT-009 variável de ambiente (PASS 3 · FAIL 0)
+AT-010 skills (PASS 0 · FAIL 5)

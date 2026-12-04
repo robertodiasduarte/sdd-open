@@ -1,0 +1,25 @@
+AT-002 · sdd/bin/quadro-token.sh · 'if [ ! -t 0 ]; then' → 'if false; then' · teste AT002_Recusas.test_at002_sem_tty_nao_grava · VERMELHO (pegou)
+AT-003 · sdd/bin/roadmap-publicar.sh · 'env["SDD_QUADRO_TOKEN"] = token' → 'env["SDD_QUADRO_TOKEN"] = ""' · teste AT003_Entrega · VERMELHO (pegou)
+AT-005 · sdd/bin/roadmap-publicar.sh · 'st.st_mode & 0o077' → 'st.st_mode & 0' · teste AT005_Permissao.test_at005_arquivo_aberto_nao_roda · VERMELHO (pegou)
+AT-001 · sdd/bin/quadro-token.sh · 'umask 077' → 'umask 022' · teste AT001_Guardar.test_at001_grava_sem_eco_com_permissao_600_e_confere · VERDE (NÃO PEGOU)
+AT-001 · sdd/bin/quadro-token.sh · 'chmod 600 "${novo}"' → 'chmod 644 "${novo}"' · teste AT001_Guardar.test_at001_grava_sem_eco_com_permissao_600_e_confere · VERMELHO (pegou)
+Nota: a troca do umask 077 não foi pega porque o chmod 700/600 explícito logo depois faz o mesmo (2 camadas); a sabotagem que vale é a do chmod.
+
+# Rodada 4 da revisão (EXTERNAL_REVIEW_20261203-212749): cada proteção nova desligada, o teste dela acusa
+R1 publicador sem a pasta sdd: FAILED (failures=1)
+N1 conferir sem a pasta sdd: FAILED (failures=1)
+R2 sem O_NONBLOCK: FAILED (failures=1)
+R2 sem S_ISREG: FAILED (failures=1)
+R3 sem conferir o valor: FAILED (failures=1)
+R1c com eco: FAILED (failures=1)
+
+# Rodada 5 da revisão (EXTERNAL_REVIEW_20261203-214748): cada proteção nova desligada, o teste dela acusa
+R1 sem o teto de tamanho: FAILED (failures=1)
+N2 com o nome no aviso de ausente: FAILED (failures=1)
+N2 com o caminho no aviso de permissão: FAILED (failures=1)
+R3 conferir sem conferir o valor: FAILED (failures=1)
+
+# Rodada 6 da revisão (EXTERNAL_REVIEW_20261203-220227): cada proteção nova desligada, o teste dela acusa
+R1 conferir sem olhar a forma: FAILED (failures=1)
+R2 conferir sem -r: OK
+R2 conferir sem -r (teste com a mensagem do conserto): FAILED (failures=1)

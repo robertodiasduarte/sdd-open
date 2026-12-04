@@ -198,8 +198,12 @@ papeis:
 # repositório, com teto de 60 s; sai 0 quando publicou. Falha só avisa em 1 linha, nunca para nada, e a saída dele não
 # é mostrada. Token de acesso: numa variável de ambiente que o comando lê, nunca escrito aqui (este arquivo vai para o
 # git). Vazio = nada é publicado. Exemplo: publicar_cmd: "bash scripts/publicar-quadro.sh"
+# publicar_token: o nome de um token guardado por você com bash sdd/bin/quadro-token.sh guardar <nome> (num terminal
+# seu, nunca pelo agente); o publicador lê o arquivo e o entrega só ao comando, em $SDD_QUADRO_TOKEN. Sem este arquivo
+# no git, os dois valem também no git config do repositório: sdd.quadro-publicar-cmd e sdd.quadro-token.
 roadmap:
   publicar_cmd: ""
+  publicar_token: ""
 
 # Aviso de versão nova: o doctor, a abertura de frente (sdd-new-session) e a release (sdd-release) consultam, sem
 # token e com teto de 5 s, se saiu versão nova do SDD Open (git ls-remote do repositório público; nada do projeto é

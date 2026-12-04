@@ -1,0 +1,51 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f42_quadro_token_arquivo.Revisao1)   # antes do conserto
+FFFF
+======================================================================
+FAIL: test_n1_pasta_atalho_na_leitura_nao_roda (test_f42_quadro_token_arquivo.Revisao1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 462, in test_n1_pasta_atalho_na_leitura_nao_roda
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_n3_pasta_aberta_na_leitura_e_no_conferir (test_f42_quadro_token_arquivo.Revisao1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 473, in test_n3_pasta_aberta_na_leitura_e_no_conferir
+    self.assertEqual(rc, 20, out)
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_r1_pasta_que_continua_aberta_nao_grava (test_f42_quadro_token_arquivo.Revisao1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 437, in test_r1_pasta_que_continua_aberta_nao_grava
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : Cole o token do quadro (r1) e tecle Enter (ele não aparece enquanto você cola): 
+✅ Token gravado em /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-a8u0nko7/cfg/sdd/quadro/r1 (o valor não foi mostrado).
+→ No sdd/config.yaml do projeto, ponha publicar_token: "r1" na seção roadmap (ou rode
+  git config sdd.quadro-token r1) e use $SDD_QUADRO_TOKEN no comando de envio.
+
+
+======================================================================
+FAIL: test_r2_pasta_com_o_nome_do_token_nao_grava (test_f42_quadro_token_arquivo.Revisao1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 446, in test_r2_pasta_com_o_nome_do_token_nao_grava
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : Cole o token do quadro (r2) e tecle Enter (ele não aparece enquanto você cola): 
+✅ Token gravado em /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-g2rdo2o3/cfg/sdd/quadro/r2 (o valor não foi mostrado).
+→ No sdd/config.yaml do projeto, ponha publicar_token: "r2" na seção roadmap (ou rode
+  git config sdd.quadro-token r2) e use $SDD_QUADRO_TOKEN no comando de envio.
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.434s
+
+FAILED (failures=4)
+[exit=1]

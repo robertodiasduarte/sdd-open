@@ -1,0 +1,91 @@
+# rodada 4, antes do conserto (em 1df09e0 + testes novos)
+FFFF
+======================================================================
+FAIL: test_r1_pasta_sdd_aberta_na_leitura_e_no_conferir (test_f42_quadro_token_arquivo.Revisao4.test_r1_pasta_sdd_aberta_na_leitura_e_no_conferir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 527, in test_r1_pasta_sdd_aberta_na_leitura_e_no_conferir
+    self.assertEqual(rc, 20, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 20 : publicado: o quadro (1 frente) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_r1c_nome_invalido_nao_e_mostrado (test_f42_quadro_token_arquivo.Revisao4.test_r1c_nome_invalido_nao_e_mostrado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 568, in test_r1c_nome_invalido_nao_e_mostrado
+    self.assertNotIn(TOKEN, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: '<token-de-teste>' unexpectedly found in '⚠️  AVISO · roadmap.publicar_cmd não publicou: o nome do token (<token-de-teste>) não é válido: use a-z, 0-9 e hífen; a fila e o fluxo seguem.\nRESULTADO: NAO PUBLICADO\n→ corrija publicar_token em sdd/config.yaml ou o git config sdd.quadro-token.\n'
+
+======================================================================
+FAIL: test_r2_fifo_no_lugar_do_token_nao_trava (test_f42_quadro_token_arquivo.Revisao4.test_r2_fifo_no_lugar_do_token_nao_trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 542, in test_r2_fifo_no_lugar_do_token_nao_trava
+    r = subprocess.run([BASH, PUBLICAR], cwd=str(self.r), env=self.env, capture_output=True, encoding="utf-8",
+                       errors="replace", stdin=subprocess.DEVNULL, timeout=20)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 671, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 1395, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 2424, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        skip_check_and_raise=True)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 1434, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/bin/bash', '/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/sdd/bin/roadmap-publicar.sh']' timed out after 20 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 545, in test_r2_fifo_no_lugar_do_token_nao_trava
+    self.fail("o publicador travou lendo um FIFO no lugar do token")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: o publicador travou lendo um FIFO no lugar do token
+
+======================================================================
+FAIL: test_r3_token_com_byte_estranho_nao_roda_e_nao_quebra (test_f42_quadro_token_arquivo.Revisao4.test_r3_token_com_byte_estranho_nao_roda_e_nao_quebra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f42-quadro-token-arquivo/tests/test_f42_quadro_token_arquivo.py", line 558, in test_r3_token_com_byte_estranho_nao_roda_e_nao_quebra
+    self.assertEqual(rc, 20, "%s: %s" % (nome, out))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 20 : r3a: Traceback (most recent call last):
+  File "<stdin>", line 185, in <module>
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 1213, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 2086, in _execute_child
+    self.pid = _fork_exec(
+               ~~~~~~~~~~^
+            args, executable_list,
+            ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+            process_group, gid, gids, uid, umask,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            preexec_fn)
+            ^^^^^^^^^^^
+ValueError: embedded null byte
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 21.451s
+
+FAILED (failures=4)
+[exit=1]
