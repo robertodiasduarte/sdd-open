@@ -1,0 +1,5 @@
+$ bash prova-gitleaks-line.sh
+8.30.1
+{'RuleID': 'stripe-access-token', 'Line': None, 'Match': 'REDACTED"', 'Secret': 'REDACTED'}
+valor no relatório: não · achados: 1
+[exit=0]

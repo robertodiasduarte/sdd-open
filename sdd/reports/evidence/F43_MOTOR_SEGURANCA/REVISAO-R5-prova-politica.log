@@ -1,0 +1,34 @@
+$ bash prova-politica.sh
+                                                           version                                                            
+------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.12 (Homebrew) on aarch64-apple-darwin25.2.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit
+(1 row)
+
+ policyname |  cmd   | qual | with_check 
+------------+--------+------+------------
+ p_all      | ALL    |      | 
+ p_ins      | INSERT |      | 
+ p_sel      | SELECT |      | 
+ p_upd      | UPDATE |      | 
+(4 rows)
+
+ anon_le 
+---------
+       0
+(1 row)
+
+ERROR:  new row violates row-level security policy for table "t"
+ id 
+----
+(0 rows)
+
+ id 
+----
+(0 rows)
+
+ linhas_intactas 
+-----------------
+               2
+(1 row)
+
+[exit=0]
