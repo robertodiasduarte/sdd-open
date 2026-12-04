@@ -26,6 +26,7 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 - branch: f42-quadro-token-arquivo
+- decisao: encerrada 2026-12-04, v2.41.0 publicada (d5a63a7): token do quadro num arquivo do usuário e envio sem falha silenciosa; veredito CONCERNS, revisão final dispensada pelo Roberto, pendências na ficha da frente
 
 ## F41 Custo da frente
 - features: F41_CUSTO_DA_FRENTE
