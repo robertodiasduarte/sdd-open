@@ -355,7 +355,7 @@ class ContinuaIgual(s5.Base):
 class Textos(s1.Base):
     def test_at010_skills_docs_manifest_versoes(self):
         skill = (RAIZ / ".agents/skills/sdd-seguranca/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "1.6.0"', skill)
+        self.assertIn('version: "1.7.0"', skill)   # F43
         self.assertIn("seguranca-semanal.sh instalar", skill)
         falar = (RAIZ / ".agents/skills/sdd-seguranca/references/como-falar.md").read_text(encoding="utf-8")
         for termo in ("rodada semanal", "issue"):

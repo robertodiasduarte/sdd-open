@@ -166,7 +166,7 @@ qualquer commit), as dependências com falha conhecida e o código que vai ao na
 de `supabase/migrations` num Postgres temporário desta máquina, lido pelo catálogo. Régua, contextos, exceções e
 consertos estão em `references/MOTOR_NOTA.md`.
 
-1. **Rodar.** `bash sdd/bin/seguranca-motor.sh` (a rodada de estudo; a oficial roda no GitHub Actions). Ele grava
+1. **Rodar.** `bash sdd/bin/seguranca-motor.sh` (rodada de estudo; a oficial usa `--contexto actions-oidc`). Grava
    `sdd/reports/seguranca/RELATORIO.md` e `resumo.json`. Saída 0 sem achado grave · 1 achados graves · 3 inconclusivo
    (nenhuma camada testada) · 64 uso errado.
 2. **Explicar** na ordem do relatório: a 1ª linha diz se a rodada é de estudo ou oficial; depois a nota com a frase de

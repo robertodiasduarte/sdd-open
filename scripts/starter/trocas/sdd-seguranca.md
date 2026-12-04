@@ -2,9 +2,9 @@
 
 ## SKILL.md
 <<<< antes
-compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. Com bash e Python 3.9, sdd/bin/seguranca-varredura.sh lê o mesmo catálogo e varre o repositório (só leitura, sem rede), sdd/bin/seguranca-app.sh confere o app publicado (só GET, HEAD e OPTIONS, só nos domínios do slot) e sdd/bin/seguranca-skill.py confere uma skill de terceiro antes de instalar (só leitura, sem rede, sem executar nada)."
+compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. Com bash e Python 3.9, sdd/bin/seguranca-varredura.sh lê o mesmo catálogo e varre o repositório (só leitura, sem rede), sdd/bin/seguranca-app.sh confere o app publicado (só GET, HEAD e OPTIONS, só nos domínios do slot), sdd/bin/seguranca-skill.py confere uma skill de terceiro e sdd/bin/seguranca-motor.sh dá a nota do app (sem rede; Postgres opcional)."
 ====
-compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. No SDD Open, um script lê o mesmo catálogo e varre o repositório a cada publicação, outro confere o app publicado depois do deploy e um terceiro confere uma skill de terceiro antes de instalar."
+compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. No SDD Open, um script lê o mesmo catálogo e varre o repositório a cada publicação, outro confere o app publicado depois do deploy e um terceiro confere uma skill de terceiro antes de instalar e um quarto dá a nota do app."
 >>>> depois
 
 ## SKILL.md
@@ -99,9 +99,9 @@ prove pelo "confira" e pelo teste do item antes de publicar a correção.
 
 ## SKILL.md
 <<<< antes
-checklist antes de publicar, app publicado (conferência automática, só de leitura, do que qualquer visitante recebe), skill de terceiros
+checklist antes de publicar, app publicado (conferência automática, só de leitura, do que qualquer visitante recebe), nota do app (0 a 10, medida no próprio projeto, sem rede), skill de terceiros
 ====
-checklist antes de publicar, app publicado (a conferência à mão do que qualquer visitante recebe), skill de terceiros
+checklist antes de publicar, app publicado (a conferência à mão do que qualquer visitante recebe), nota do app (0 a 10, no SDD Open), skill de terceiros
 >>>> depois
 
 ## SKILL.md
@@ -284,4 +284,72 @@ Open, um registro guarda a impressão digital de cada skill conferida e a checag
 ====
 4. Rodada semanal: no SDD Open, um modelo de Action do GitHub confere o app toda semana e abre uma issue só quando ele
    piora; aqui, repita esta conferência à mão de tempos em tempos.
+>>>> depois
+
+## SKILL.md
+<<<< antes
+1. **Rodar.** `bash sdd/bin/seguranca-motor.sh` (rodada de estudo; a oficial usa `--contexto actions-oidc`). Grava
+   `sdd/reports/seguranca/RELATORIO.md` e `resumo.json`. Saída 0 sem achado grave · 1 achados graves · 3 inconclusivo
+   (nenhuma camada testada) · 64 uso errado.
+2. **Explicar** na ordem do relatório: a 1ª linha diz se a rodada é de estudo ou oficial; depois a nota com a frase de
+   limite, a cobertura (camada que não rodou baixa o teto e nunca vira "sem problema") e "o que corrigir primeiro",
+   cada item com a causa e o comando. Nunca diga que o app está livre de falhas, e nunca repita o valor de uma chave.
+3. **Chave no histórico** é incidente: `references/INCIDENTE.md`, passo 1, antes de qualquer outra coisa. Apagar o
+   arquivo não tira a chave dos commits antigos; trocar a chave tira.
+
+Sem terminal: diga que a nota precisa do terminal e ofereça o modo checklist.
+====
+1. **Sem o script, sem nota.** No SDD Open, um script mede a nota; aqui, nunca dê uma nota de cabeça: diga que ela
+   precisa do SDD Open e ofereça o modo checklist, que confere os mesmos itens à mão.
+2. **Chave no histórico** é incidente: `references/INCIDENTE.md`, passo 1, antes de qualquer outra coisa. Apagar o
+   arquivo não tira a chave dos commits antigos; trocar a chave tira.
+>>>> depois
+
+## manifest.json
+<<<< antes
+    "nota do app pelo motor (sdd/bin/seguranca-motor.sh), régua em código e testes em tests/test_seguranca_motor.py",
+====
+    "nota do app, no SDD Open, por um script com a régua em código",
+>>>> depois
+
+## manifest.json
+<<<< antes
+    "Modo nota do app: sdd/bin/seguranca-motor.sh dá a nota de 0 a 10 por uma régua em código (r1), com a camada 1 (histórico do git, dependências, código do navegador) e a camada 2 (banco montado das migrations num Postgres temporário, sem superusuário), cobertura que baixa o teto e nunca o valor de uma chave",
+====
+    "Modo nota do app: no SDD Open, um script dá a nota de 0 a 10 por uma régua em código; aqui, o modo aponta para o checklist",
+>>>> depois
+
+## references/MOTOR_NOTA.md
+<<<< antes
+`bash sdd/bin/seguranca-motor.sh` dá uma nota de 0 a 10 ao app, medida no próprio projeto, sem chamar nenhum serviço.
+A nota sai de uma régua em código (`REGUA_VERSAO = "r1"` em `sdd/bin/seguranca-motor.py`), nunca do agente.
+====
+No SDD Open, um script dá uma nota de 0 a 10 ao app, medida no próprio projeto, sem chamar nenhum serviço. A nota sai
+de uma régua em código, nunca do agente; sem o script, não há nota. Este arquivo explica como ela é medida.
+>>>> depois
+
+## references/MOTOR_NOTA.md
+<<<< antes
+## Como rodar
+
+```bash
+bash sdd/bin/seguranca-motor.sh                      # rodada de estudo, na sua máquina
+bash sdd/bin/seguranca-motor.sh --saida /tmp/nota    # grava em outra pasta
+bash sdd/bin/seguranca-motor.sh --ajuda
+```
+
+====
+## Como rodar
+
+Só no SDD Open, com o terminal. Aqui, use o modo checklist da skill.
+
+>>>> depois
+
+## references/MOTOR_NOTA.md
+<<<< antes
+permissão, em vez de executar. O mínimo do Supabase (papéis, `auth.uid()`, `storage`) vem de
+`sdd/bin/seguranca-motor/supabase-stub.sql`, do pacote do SDD Open.
+====
+permissão, em vez de executar. O mínimo do Supabase (papéis, `auth.uid()`, `storage`) vem de um arquivo do pacote do
+SDD Open.
 >>>> depois
