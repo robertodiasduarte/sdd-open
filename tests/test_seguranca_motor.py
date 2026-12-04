@@ -733,5 +733,72 @@ class Motor(unittest.TestCase):
         self.assertEqual(r.resumo["nota"], 7.5)
 
 
+class RevisaoF43(unittest.TestCase):
+    """Achados graves da revisão externa do F43 (04/12): cada caso falhou no código anterior."""
+
+    def test_at001_saida_com_atalho_no_arquivo_nao_escreve_fora(self):
+        repo = lab.criar_corrigido(novo("atalho-arquivo"))
+        fora = novo("alvo-fora")
+        fora.mkdir()
+        alvo = fora / "nao-mexer.txt"
+        alvo.write_text("original\n", encoding="utf-8")
+        pasta = repo / "sdd/reports/seguranca"
+        pasta.mkdir(parents=True)
+        for nome in ("RELATORIO.md", "RELATORIO.anterior.md", "resumo.json", "RELATORIO.md.tmp", "resumo.json.tmp",
+                     "evidencia-camada-1.json.tmp", "RELATORIO.anterior.md.tmp"):
+            os.symlink(str(alvo), str(pasta / nome))
+        lab._commit(repo, "atalhos versionados na pasta de saída")
+        r = rodar(repo, ambiente(ferramentas=(), pgbin=novo("sem-pg-atalho")))
+        self.assertEqual(alvo.read_text(encoding="utf-8"), "original\n", r.out + r.err)
+        self.assertFalse((pasta / "RELATORIO.md").is_symlink())
+        self.assertIn("contrato", (pasta / "resumo.json").read_text(encoding="utf-8"))
+
+    def test_at001_saida_com_atalho_na_pasta_recusa(self):
+        repo = lab.criar_corrigido(novo("atalho-pasta"))
+        fora = novo("pasta-fora")
+        fora.mkdir()
+        (repo / "sdd/reports").mkdir(parents=True)
+        os.symlink(str(fora), str(repo / "sdd/reports/seguranca"))
+        lab._commit(repo, "pasta de saída é atalho")
+        r = rodar(repo, ambiente(ferramentas=(), pgbin=novo("sem-pg-atalho-pasta")))
+        self.assertEqual(r.rc, 64, r.out + r.err)
+        self.assertIn("atalho", r.out)
+        self.assertEqual(list(fora.iterdir()), [])
+
+    def test_at003_arquivo_cliente_acima_de_1mib_e_lido(self):
+        repo = lab.criar_corrigido(novo("cliente-grande"))
+        k = lab.chaves("b")
+        lab._escreve(repo, {"src/bundle.js": ("// " + "x" * 120 + "\n") * 12000
+                            + "const k = '%s'\n" % k["supabase"]})
+        lab._commit(repo, "bundle grande")
+        r = rodar(repo, ambiente(ferramentas=(), pgbin=novo("sem-pg-grande")))
+        self.assertIsNotNone(r.achado("segredo_em_codigo_cliente"), r.out + r.err)
+        self.assertIn("src/bundle.js", r.relatorio)
+
+    def test_at002_arquivo_cliente_acima_do_teto_deixa_parcial(self):
+        repo = lab.criar_corrigido(novo("cliente-enorme"))
+        with open(str(repo / "src" / "enorme.js"), "w", encoding="utf-8") as f:
+            f.write(("// " + "y" * 1000 + "\n") * (17 * 1024))
+        lab._commit(repo, "bundle enorme")
+        r = rodar(repo, ambiente(ferramentas=("gitleaks", "osv-scanner"), pgbin=novo("sem-pg-enorme")))
+        self.assertEqual(r.resumo["cobertura"]["1"], {"estado": "parcial", "motivo": "arquivo_grande"}, r.out + r.err)
+        self.assertIn("src/enorme.js", r.relatorio)
+
+    def test_at001_exit_3_sem_camada_mesmo_com_grave(self):
+        repo = lab.criar_corrigido(novo("sem-camada-com-grave"))
+        lab._escreve(repo, {"src/chave.ts": "export const k = '%s'\n" % lab.chaves("b")["supabase"]})
+        lab._commit(repo, "chave no navegador")
+        r = rodar(repo, ambiente(ferramentas=(), pgbin=novo("sem-pg-grave")))
+        self.assertIsNone(r.resumo["nota"])
+        self.assertEqual(r.rc, 3, r.out + r.err)
+        self.assertIn("RESULTADO: INCONCLUSIVO", r.out)
+
+    def test_at011_gitleaksignore_da_raiz_nao_vale_no_oidc(self):
+        r = compartilhada("excecoes-com-actions-oidc")
+        self.assertIn(("config/chaves.txt", "stripe-access-token"), Motor.gitleaks_achou(None, r))
+        alvo = r.chamadas("gitleaks")[0][-1]
+        self.assertNotEqual(Path(alvo).resolve(), r.repo.resolve())
+
+
 if __name__ == "__main__":
     unittest.main()

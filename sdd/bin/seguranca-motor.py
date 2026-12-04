@@ -160,6 +160,8 @@ MOTIVOS = {
     "tempo_estourado": ("montar o banco passou de %d s" % TETO_BANCO_S,
                         "o que aplicou foi lido; rode de novo com a máquina menos ocupada"),
     "catalogo_ilegivel": ("o catálogo do banco montado não pôde ser lido", "rode de novo; se repetir, abra uma issue"),
+    "arquivo_grande": ("algum arquivo do navegador passa de 16 MiB e não foi lido (a lista está no relatório)",
+                       "tire do git o que é gerado no build (pasta de saída do bundle) ou divida o arquivo"),
 }
 FRASE_LIMITE = "Ela mede o que foi testado; não garante que o app esteja livre de falhas."
 CONTEXTO_LINHA = {"local": "Rodada de estudo (na sua máquina) — não é a rodada oficial",
@@ -170,6 +172,9 @@ CAMPOS_RESUMO = ("achados", "app_url", "cobertura", "commit", "contagem", "conte
 LIMITE_ACHADOS = 50
 LIMITE_ONDE = 10
 LIMITE_ARQUIVO = 1024 * 1024
+# Código do navegador (bundle minificado passa fácil de 1 MiB): lido até 16 MiB; acima disso a camada 1 vira parcial
+# com o arquivo listado, nunca descartado em silêncio (revisão F43 R2@codex).
+LIMITE_ARQUIVO_CLIENTE = 16 * 1024 * 1024
 POSIX = os.name != "nt"
 
 # ── regras próprias da camada 1 (código de cliente) ─────────────────────────────────────────────────────────────────
@@ -371,15 +376,23 @@ def rodar_gitleaks(raiz, contexto, trabalho):
     relatorio = os.path.join(trabalho, "gitleaks.json")
     cmd = [exe, "git", "--no-banner", "--log-level", "error", "--exit-code", "0", "--report-format", "json",
            "--report-path", relatorio]
+    alvo = raiz
     if contexto == "actions-oidc":
         vazio = os.path.join(trabalho, "gitleaksignore-vazio")
         open(vazio, "w").close()
         cmd += ["--config", GITLEAKS_TOML, "--gitleaks-ignore-path", vazio, "--ignore-gitleaks-allow"]
+        # O gitleaks também carrega o .gitleaksignore da raiz varrida (provado no 8.30.1, revisão F43 R2@claude): na
+        # rodada oficial ele lê um espelho sem árvore de trabalho, com todas as refs, onde esse arquivo não existe.
+        alvo = os.path.join(trabalho, "espelho.git")
+        rc_clone, _o, _e, _t = rodar(["git", "clone", "--quiet", "--mirror", "--no-hardlinks", raiz, alvo],
+                                     limite=teto("GITLEAKS", TETO_GITLEAKS_S))
+        if rc_clone != 0:
+            return "gitleaks_falhou", None
     else:
         proprio = next((os.path.join(raiz, n) for n in (".gitleaks.toml", "gitleaks.toml")
                         if os.path.isfile(os.path.join(raiz, n))), GITLEAKS_TOML)
         cmd += ["--config", proprio, "--gitleaks-ignore-path", raiz]
-    cmd += ["--redact", raiz]
+    cmd += ["--redact", alvo]
     rc, _out, _err, estourou = rodar(cmd, cwd=raiz, limite=teto("GITLEAKS", TETO_GITLEAKS_S),
                                      env=ambiente_ferramenta(sem=("GITLEAKS_CONFIG", "GITLEAKS_CONFIG_TOML")))
     if estourou:
@@ -505,12 +518,16 @@ def regras_proprias(raiz, saida, rastreados):
                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=120)
         ignorados = set(p.stdout.decode("utf-8", "replace").splitlines())
     fora = sorted(p for p in soltos if p not in ignorados)
-    cliente = []
+    cliente, grandes = [], []
     for rel in sorted(set(env_versionados) | set(env_disco) | {p for p in rastreados if eh_codigo_cliente(p)}):
-        texto = ler_texto(os.path.join(raiz, rel))
+        caminho = os.path.join(raiz, rel)
+        texto = ler_texto(caminho, LIMITE_ARQUIVO_CLIENTE)
         if texto is not None:
             cliente += procurar_no_texto(rel, texto, eh_codigo_cliente(rel))
-    return {"env_versionado": env_versionados, "env_fora_gitignore": fora, "segredo_em_codigo_cliente": cliente}
+        elif os.path.isfile(caminho) and not os.path.islink(caminho) and os.path.getsize(caminho) > LIMITE_ARQUIVO_CLIENTE:
+            grandes.append(rel)
+    return {"env_versionado": env_versionados, "env_fora_gitignore": fora, "segredo_em_codigo_cliente": cliente,
+            "arquivos_grandes": grandes}
 
 
 def camada_1(raiz, contexto, saida, rastreados):
@@ -528,6 +545,8 @@ def camada_1(raiz, contexto, saida, rastreados):
         estado, motivo = "parcial", motivo_osv
     else:
         estado, motivo = "concluida", None
+    if proprias["arquivos_grandes"] and estado == "concluida":
+        estado, motivo = "parcial", "arquivo_grande"
     achados = []
     if gitleaks:
         onde = []
@@ -975,6 +994,12 @@ def montar_relatorio(resumo, camadas, excecoes, anterior, data):
         causa, conserto = MOTIVOS.get(c["motivo"], ("—", "—")) if c["motivo"] else ("—", "—")
         porque = "—" if not c["motivo"] else "%s → %s" % (causa, conserto)
         l.append("| %s | %s | %s | %s |" % (n, CAMADA_NOME[n], ESTADO_PALAVRA[c["estado"]], porque.replace("|", "/")))
+    grandes = ((camadas["1"]["evidencia"] or {}).get("regras_proprias") or {}).get("arquivos_grandes") or []
+    if grandes:
+        l += ["", "Arquivos do navegador que não foram lidos por passar de 16 MiB (%d):" % len(grandes)]
+        l += ["- `%s`" % g for g in grandes[:LIMITE_ONDE]]
+        if len(grandes) > LIMITE_ONDE:
+            l.append("- e mais %d" % (len(grandes) - LIMITE_ONDE))
     falharam = (camadas["2"]["detalhe"] or {}).get("falharam") or []
     if falharam:
         l += ["", "Migrations que não aplicaram (%d de %d):" % (len(falharam), camadas["2"]["detalhe"]["migrations"])]
@@ -1020,10 +1045,33 @@ def montar_relatorio(resumo, camadas, excecoes, anterior, data):
 
 
 def gravar(caminho, texto):
-    temporario = caminho + ".tmp"
-    with open(temporario, "w", encoding="utf-8", newline="\n") as f:
-        f.write(texto)
-    os.replace(temporario, caminho)
+    """Grava por arquivo temporário de nome aleatório (O_EXCL: nunca abre um atalho que o repositório auditado
+    versionou) e troca pelo rename, que substitui a entrada do destino, mesmo que ela seja um atalho, sem segui-lo
+    (revisão F43 R1@codex/R1@claude)."""
+    pasta, nome = os.path.split(caminho)
+    fd, temporario = tempfile.mkstemp(prefix="." + nome + ".", suffix=".tmp", dir=pasta)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(texto)
+        os.replace(temporario, caminho)
+    except BaseException:
+        if os.path.lexists(temporario):
+            os.remove(temporario)
+        raise
+
+
+def atalho_no_caminho(raiz, saida):
+    """O primeiro atalho (symlink) entre a raiz do repositório e a pasta de saída, ou None. Só vale para saída dentro
+    da raiz: lá o repositório auditado controla o que existe."""
+    rel = os.path.relpath(saida, raiz)
+    if rel == os.pardir or rel.startswith(os.pardir + os.sep):
+        return None
+    atual = raiz
+    for parte in rel.split(os.sep):
+        atual = os.path.join(atual, parte)
+        if os.path.islink(atual):
+            return atual
+    return None
 
 
 def nota_anterior(saida):
@@ -1067,6 +1115,11 @@ def main(argv):
         return uso(e.causa, e.conserto)
     contexto = op["contexto"]
     saida = os.path.abspath(op["saida"]) if op["saida"] else os.path.join(raiz, SAIDA_PADRAO)
+    atalho = atalho_no_caminho(raiz, saida)
+    if atalho:
+        return uso("a pasta de saída passa por um atalho (symlink) versionado no repositório: %s"
+                   % os.path.relpath(atalho, raiz),
+                   "apague o atalho do repositório (git rm) ou passe outra pasta em --saida")
     try:
         os.makedirs(saida, exist_ok=True)
     except OSError as erro:
@@ -1098,7 +1151,9 @@ def main(argv):
     anterior, tinha = nota_anterior(saida)
     relatorio = os.path.join(saida, "RELATORIO.md")
     if os.path.isfile(relatorio) and not os.path.islink(relatorio):
-        shutil.copyfile(relatorio, os.path.join(saida, "RELATORIO.anterior.md"))
+        texto_anterior = ler_texto(relatorio, LIMITE_ARQUIVO_CLIENTE)
+        if texto_anterior is not None:
+            gravar(os.path.join(saida, "RELATORIO.anterior.md"), texto_anterior)
     data = gerado_em[8:10] + "/" + gerado_em[5:7]
     for n in ("1", "2"):
         destino = os.path.join(saida, "evidencia-camada-%s.json" % n)
@@ -1134,15 +1189,16 @@ def main(argv):
     print("Relatório completo: %s" % (os.path.relpath(relatorio, raiz) if relatorio.startswith(raiz + os.sep)
                                        else relatorio))
     graves = cont["critico"] + cont["alto"]
+    if resumo["nota"] is None:
+        print("RESULTADO: INCONCLUSIVO")
+        print("→ nenhuma camada pôde rodar: resolva o que a Cobertura diz em cada uma e rode de novo"
+              + (" (já há %d achado(s) grave(s) listado(s) acima)" % graves if graves else ""))
+        return 3
     if graves:
         print("RESULTADO: ACHADOS GRAVES")
         print("→ corrija o item 1 de \"O que corrigir primeiro\" (o RELATORIO.md diz onde e como) e rode de novo: "
               "bash sdd/bin/seguranca-motor.sh")
         return 1
-    if resumo["nota"] is None:
-        print("RESULTADO: INCONCLUSIVO")
-        print("→ nenhuma camada pôde rodar: resolva o que a Cobertura diz em cada uma e rode de novo")
-        return 3
     print("RESULTADO: SEM ACHADO GRAVE")
     print("→ leia o RELATORIO.md: a nota mede só o que foi testado; o que ficou parcial ou de fora está na Cobertura")
     return 0

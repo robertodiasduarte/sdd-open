@@ -258,8 +258,11 @@ ignorar = op.get("--gitleaks-ignore-path") or op.get("-i") or "."
 if os.path.isdir(ignorar):
     ignorar = os.path.join(ignorar, ".gitleaksignore")
 impressoes = set()
-if os.path.isfile(ignorar):
-    impressoes = {l.strip() for l in open(ignorar, encoding="utf-8") if l.strip() and not l.startswith("#")}
+# Como o gitleaks 8.30 de verdade (provado em 04/12, revisão F43 R2@claude): além do arquivo de --gitleaks-ignore-path,
+# ele também carrega o .gitleaksignore da raiz da pasta varrida.
+for arquivo_ignore in (ignorar, os.path.join(alvo, ".gitleaksignore")):
+    if os.path.isfile(arquivo_ignore):
+        impressoes |= {l.strip() for l in open(arquivo_ignore, encoding="utf-8") if l.strip() and not l.startswith("#")}
 log = subprocess.run(["git", "-C", alvo, "log", "-p", "-U0", "--all", "--no-color",
                       "--format=%x01%H%x02%an%x02%ae%x02%aI%x02%s"], stdout=subprocess.PIPE, check=True)
 achados, commit, autor, arquivo, linha_nova = [], None, None, None, 0

@@ -1,0 +1,56 @@
+$ python3 -B -m unittest tests.test_seguranca_motor -v
+test_at001_app_url_do_slot (tests.test_seguranca_motor.Motor.test_at001_app_url_do_slot) ... ok
+test_at001_contrato_campos_exatos (tests.test_seguranca_motor.Motor.test_at001_contrato_campos_exatos) ... ok
+test_at001_exit_0_sem_grave (tests.test_seguranca_motor.Motor.test_at001_exit_0_sem_grave) ... ok
+test_at001_exit_1_com_critico (tests.test_seguranca_motor.Motor.test_at001_exit_1_com_critico) ... ok
+test_at001_exit_3_sem_camada (tests.test_seguranca_motor.Motor.test_at001_exit_3_sem_camada) ... ok
+test_at001_exit_64_uso (tests.test_seguranca_motor.Motor.test_at001_exit_64_uso) ... ok
+test_at001_grava_relatorio_e_resumo (tests.test_seguranca_motor.Motor.test_at001_grava_relatorio_e_resumo) ... ok
+test_at001_zero_rede_rdd (tests.test_seguranca_motor.Motor.test_at001_zero_rede_rdd) ... ok
+test_at002_banco_falha_nao_testada (tests.test_seguranca_motor.Motor.test_at002_banco_falha_nao_testada) ... ok
+test_at002_gitleaks_ausente_nao_testada (tests.test_seguranca_motor.Motor.test_at002_gitleaks_ausente_nao_testada) ... ok
+test_at002_nunca_concluida_sem_rodar (tests.test_seguranca_motor.Motor.test_at002_nunca_concluida_sem_rodar) ... ok
+test_at002_osv_ausente_parcial (tests.test_seguranca_motor.Motor.test_at002_osv_ausente_parcial) ... ok
+test_at002_tempo_estourado_parcial (tests.test_seguranca_motor.Motor.test_at002_tempo_estourado_parcial) ... ok
+test_at003_chave_em_arquivo_cliente (tests.test_seguranca_motor.Motor.test_at003_chave_em_arquivo_cliente) ... ok
+test_at003_dependencia_vulneravel (tests.test_seguranca_motor.Motor.test_at003_dependencia_vulneravel) ... ok
+test_at003_env_fora_gitignore (tests.test_seguranca_motor.Motor.test_at003_env_fora_gitignore) ... ok
+test_at003_env_versionado (tests.test_seguranca_motor.Motor.test_at003_env_versionado) ... ok
+test_at003_incidente_rdd_achado (tests.test_seguranca_motor.Motor.test_at003_incidente_rdd_achado) ... skipped 'SDD_MOTOR_AMOSTRA_RDD vazia: sem checkout de amostra para o gitleaks de verdade'
+test_at003_next_public_secret (tests.test_seguranca_motor.Motor.test_at003_next_public_secret) ... ok
+test_at003_segredo_no_historico_removido (tests.test_seguranca_motor.Motor.test_at003_segredo_no_historico_removido) ... ok
+test_at003_valor_nunca_gravado (tests.test_seguranca_motor.Motor.test_at003_valor_nunca_gravado) ... ok
+test_at004_definer_sem_search_path (tests.test_seguranca_motor.Motor.test_at004_definer_sem_search_path) ... ok
+test_at004_grant_escrita_anon (tests.test_seguranca_motor.Motor.test_at004_grant_escrita_anon) ... ok
+test_at004_le_catalogo_nao_texto (tests.test_seguranca_motor.Motor.test_at004_le_catalogo_nao_texto) ... ok
+test_at004_migration_sem_superusuario (tests.test_seguranca_motor.Motor.test_at004_migration_sem_superusuario) ... ok
+test_at004_politica_desfeita_zero_achado (tests.test_seguranca_motor.Motor.test_at004_politica_desfeita_zero_achado) ... ok
+test_at004_politica_true_anon (tests.test_seguranca_motor.Motor.test_at004_politica_true_anon) ... ok
+test_at004_tabela_sem_rls (tests.test_seguranca_motor.Motor.test_at004_tabela_sem_rls) ... ok
+test_at005_alto_ate_cinco (tests.test_seguranca_motor.Motor.test_at005_alto_ate_cinco) ... ok
+test_at005_arredonda_uma_casa (tests.test_seguranca_motor.Motor.test_at005_arredonda_uma_casa) ... ok
+test_at005_critico_ate_dois (tests.test_seguranca_motor.Motor.test_at005_critico_ate_dois) ... ok
+test_at005_mesmo_commit_mesmo_resumo (tests.test_seguranca_motor.Motor.test_at005_mesmo_commit_mesmo_resumo) ... ok
+test_at005_sem_achado_dez (tests.test_seguranca_motor.Motor.test_at005_sem_achado_dez) ... ok
+test_at005_sem_nota_nada_testado (tests.test_seguranca_motor.Motor.test_at005_sem_nota_nada_testado) ... ok
+test_at005_teto_nao_testada (tests.test_seguranca_motor.Motor.test_at005_teto_nao_testada) ... ok
+test_at005_teto_parcial (tests.test_seguranca_motor.Motor.test_at005_teto_parcial) ... ok
+test_at011_allowlist_toml_ignorada (tests.test_seguranca_motor.Motor.test_at011_allowlist_toml_ignorada) ... ok
+test_at011_comentario_allow_ignorado (tests.test_seguranca_motor.Motor.test_at011_comentario_allow_ignorado) ... ok
+test_at011_conta_excecoes (tests.test_seguranca_motor.Motor.test_at011_conta_excecoes) ... ok
+test_at011_gitleaksignore_ignorado (tests.test_seguranca_motor.Motor.test_at011_gitleaksignore_ignorado) ... ok
+test_at011_local_respeita_excecoes (tests.test_seguranca_motor.Motor.test_at011_local_respeita_excecoes) ... ok
+test_at011_mesma_nota_sem_excecoes (tests.test_seguranca_motor.Motor.test_at011_mesma_nota_sem_excecoes) ... ok
+test_at011_osv_toml_ignorado (tests.test_seguranca_motor.Motor.test_at011_osv_toml_ignorado) ... ok
+test_at001_exit_3_sem_camada_mesmo_com_grave (tests.test_seguranca_motor.RevisaoF43.test_at001_exit_3_sem_camada_mesmo_com_grave) ... ok
+test_at001_saida_com_atalho_na_pasta_recusa (tests.test_seguranca_motor.RevisaoF43.test_at001_saida_com_atalho_na_pasta_recusa) ... ok
+test_at001_saida_com_atalho_no_arquivo_nao_escreve_fora (tests.test_seguranca_motor.RevisaoF43.test_at001_saida_com_atalho_no_arquivo_nao_escreve_fora) ... ok
+test_at002_arquivo_cliente_acima_do_teto_deixa_parcial (tests.test_seguranca_motor.RevisaoF43.test_at002_arquivo_cliente_acima_do_teto_deixa_parcial) ... ok
+test_at003_arquivo_cliente_acima_de_1mib_e_lido (tests.test_seguranca_motor.RevisaoF43.test_at003_arquivo_cliente_acima_de_1mib_e_lido) ... ok
+test_at011_gitleaksignore_da_raiz_nao_vale_no_oidc (tests.test_seguranca_motor.RevisaoF43.test_at011_gitleaksignore_da_raiz_nao_vale_no_oidc) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 26.680s
+
+OK (skipped=1)
+[exit=0]

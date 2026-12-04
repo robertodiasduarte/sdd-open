@@ -1,0 +1,18 @@
+$ python3 -B -m unittest tests.test_seguranca_motor.RevisaoF43 tests.test_seguranca_motor.Motor.test_at011_gitleaksignore_ignorado
+FAIL: test_at001_exit_3_sem_camada_mesmo_com_grave (tests.test_seguranca_motor.RevisaoF43.test_at001_exit_3_sem_camada_mesmo_com_grave)
+AssertionError: 1 != 3 : Rodada de estudo (na sua máquina) — não é a rodada oficial
+FAIL: test_at001_saida_com_atalho_na_pasta_recusa (tests.test_seguranca_motor.RevisaoF43.test_at001_saida_com_atalho_na_pasta_recusa)
+AssertionError: 3 != 64 : Rodada de estudo (na sua máquina) — não é a rodada oficial
+FAIL: test_at001_saida_com_atalho_no_arquivo_nao_escreve_fora (tests.test_seguranca_motor.RevisaoF43.test_at001_saida_com_atalho_no_arquivo_nao_escreve_fora)
+AssertionError: '{\n  "achados": [],\n  "app_url": null,\n[799 chars]n}\n' != 'original\n'
+FAIL: test_at002_arquivo_cliente_acima_do_teto_deixa_parcial (tests.test_seguranca_motor.RevisaoF43.test_at002_arquivo_cliente_acima_do_teto_deixa_parcial)
+AssertionError: {'estado': 'concluida', 'motivo': None} != {'estado': 'parcial', 'motivo': 'arquivo_grande'}
+FAIL: test_at003_arquivo_cliente_acima_de_1mib_e_lido (tests.test_seguranca_motor.RevisaoF43.test_at003_arquivo_cliente_acima_de_1mib_e_lido)
+AssertionError: unexpectedly None : Rodada de estudo (na sua máquina) — não é a rodada oficial
+FAIL: test_at011_gitleaksignore_da_raiz_nao_vale_no_oidc (tests.test_seguranca_motor.RevisaoF43.test_at011_gitleaksignore_da_raiz_nao_vale_no_oidc)
+AssertionError: ('config/chaves.txt', 'stripe-access-token') not found in {('segredos/aws.txt', 'aws-access-token'), ('scripts/carga.sh', 'supabase-secret-key')}
+FAIL: test_at011_gitleaksignore_ignorado (tests.test_seguranca_motor.Motor.test_at011_gitleaksignore_ignorado)
+AssertionError: ('config/chaves.txt', 'stripe-access-token') not found in {('segredos/aws.txt', 'aws-access-token'), ('scripts/carga.sh', 'supabase-secret-key')}
+Ran 7 tests in 3.238s
+FAILED (failures=7)
+[exit=1]
