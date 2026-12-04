@@ -26,7 +26,6 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 - branch: f42-quadro-token-arquivo
-- proxima: em pausa (Roberto, 2026-12-03): código revisado em 6 rodadas; falta o Verify Gate final e a release v2.41.0, pré-autorizada; ficha HANDOFF_F42 na branch local
 
 ## F41 Custo da frente
 - features: F41_CUSTO_DA_FRENTE
