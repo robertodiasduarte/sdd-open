@@ -560,11 +560,11 @@ class Motor(unittest.TestCase):
         cat = self.catalogo("falho")
         self.assertEqual([o for c, o in cat if c == "definer_sem_search_path"], ["public.saldo()"])
         self.assertEqual(compartilhada("falho").achado("definer_sem_search_path")["severidade"], "alto")
-        self.assertIn("security definer set search_path", lab.MIGRATIONS_CORRIGIDO["20240101000200_saldo.sql"])
+        self.assertIn("security definer set search_path", lab.MIGRATIONS_CORRIGIDO["02_saldo.sql"])
 
     def test_at004_politica_desfeita_zero_achado(self):
         precisa_postgres(self)
-        self.assertIn("using (true)", lab.MIGRATIONS_FALHO["20240101000300_notas.sql"])
+        self.assertIn("using (true)", lab.MIGRATIONS_FALHO["03_notas.sql"])
         cat = self.catalogo("falho")
         self.assertEqual([o for _c, o in cat if "notas" in o], [])
 

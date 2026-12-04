@@ -9,21 +9,14 @@
 
 title = "seguranca-motor (SDD Open)"
 
+# As duas regras próprias vão numa lista de tabelas em linha (a mesma coisa que dois blocos de regra em TOML);
+# ficam antes de [extend], senão o TOML as poria dentro dele.
+rules = [
+  { id = "supabase-secret-key", description = "Chave secreta do Supabase (sb_secret_): dá acesso ao banco inteiro, sem a regra por linha", regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}''', keywords = ["sb_secret_"], tags = ["supabase", "chave-secreta"] },
+  # o trecho "service_role" codificado em base64 nas 3 posições possíveis dentro do payload do JWT
+  { id = "supabase-service-role-jwt", description = "Chave service_role do Supabase (JWT com o papel service_role): ignora a regra por linha do banco", regex = '''\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*(?:InNlcnZpY2Vfcm9sZS|ic2VydmljZV9yb2xlI|JzZXJ2aWNlX3JvbGUi)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}''', keywords = ["eyj"], tags = ["supabase", "chave-secreta"] },
+]
+
 [extend]
 useDefault = true
 disabledRules = ["jwt"]
-
-[[rules]]
-id = "supabase-secret-key"
-description = "Chave secreta do Supabase (sb_secret_): dá acesso ao banco inteiro, sem a regra por linha"
-regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}'''
-keywords = ["sb_secret_"]
-tags = ["supabase", "chave-secreta"]
-
-[[rules]]
-id = "supabase-service-role-jwt"
-description = "Chave service_role do Supabase (JWT com o papel service_role): ignora a regra por linha do banco"
-# o trecho "service_role" codificado em base64 nas 3 posições possíveis dentro do payload do JWT
-regex = '''\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*(?:InNlcnZpY2Vfcm9sZS|ic2VydmljZV9yb2xlI|JzZXJ2aWNlX3JvbGUi)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}'''
-keywords = ["eyj"]
-tags = ["supabase", "chave-secreta"]

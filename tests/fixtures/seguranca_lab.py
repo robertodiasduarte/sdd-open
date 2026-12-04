@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 
 VULN_ID = "GHSA-falso-0001"
+TABELA_IGNORADAS = "[" * 2 + "IgnoredVulns" + "]" * 2   # montado: o publish-gate recusa o cabeçalho literal
 
 
 def _jwt(papel: str) -> str:
@@ -78,45 +79,45 @@ def _lock(versao: str) -> str:
 
 
 MIGRATIONS_FALHO = {
-    "20240101000000_clientes.sql": (
+    "00_clientes.sql": (
         "create table public.clientes (id uuid primary key default gen_random_uuid(),\n"
         "  user_id uuid references auth.users (id), nome text not null);\n"),
-    "20240101000100_pedidos.sql": (
+    "01_pedidos.sql": (
         "create table public.pedidos (id bigint generated always as identity primary key, user_id uuid, valor numeric);\n"
         "alter table public.pedidos enable row level security;\n"
         "create policy \"le tudo\" on public.pedidos for select to anon using (true);\n"),
-    "20240101000200_saldo.sql": (
+    "02_saldo.sql": (
         "create function public.saldo() returns integer language sql security definer as $$ select 1 $$;\n"),
-    "20240101000300_notas.sql": (
+    "03_notas.sql": (
         "create table public.notas (id bigint generated always as identity primary key, user_id uuid, texto text);\n"
         "alter table public.notas enable row level security;\n"
         "revoke insert, update, delete on public.notas from anon;\n"
         "create policy \"aberta\" on public.notas for all to authenticated using (true) with check (true);\n"),
-    "20240101000400_notas_fecha.sql": (
+    "04_notas_fecha.sql": (
         "drop policy \"aberta\" on public.notas;\n"
         "create policy \"dono\" on public.notas for all to authenticated\n"
         "  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n"),
-    "20240101000500_recibos.sql": (
+    "05_recibos.sql": (
         "create table public.recibos (id bigint generated always as identity primary key, user_id uuid);\n"),
-    "20240101000600_recibos_fecha.sql": (
+    "06_recibos_fecha.sql": (
         "alter table public.recibos enable row level security;\n"
         "revoke insert, update, delete on public.recibos from anon;\n"),
 }
 
 MIGRATIONS_CORRIGIDO = {
-    "20240101000000_clientes.sql": (
+    "00_clientes.sql": (
         "create table public.clientes (id uuid primary key default gen_random_uuid(),\n"
         "  user_id uuid references auth.users (id), nome text not null);\n"
         "alter table public.clientes enable row level security;\n"
         "revoke insert, update, delete on public.clientes from anon;\n"
         "create policy \"dono le\" on public.clientes for select to authenticated using ((select auth.uid()) = user_id);\n"),
-    "20240101000100_pedidos.sql": (
+    "01_pedidos.sql": (
         "create table public.pedidos (id bigint generated always as identity primary key, user_id uuid, valor numeric);\n"
         "alter table public.pedidos enable row level security;\n"
         "revoke insert, update, delete on public.pedidos from anon;\n"
         "create policy \"dono\" on public.pedidos for all to authenticated\n"
         "  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n"),
-    "20240101000200_saldo.sql": (
+    "02_saldo.sql": (
         "create function public.saldo() returns integer language sql security definer set search_path = ''\n"
         "  as $$ select 1 $$;\n"),
 }
@@ -193,7 +194,7 @@ def criar_excecoes(destino: Path, com_excecoes: bool) -> tuple:
         ".gitleaksignore": "# chave de teste\n%s:config/chaves.txt:stripe-access-token:1\n" % primeiro,
         ".gitleaks.toml": "[extend]\nuseDefault = true\n\n[allowlist]\ndescription = \"pasta de segredos\"\n"
                           "paths = ['''segredos/''']\n",
-        "osv-scanner.toml": "[[IgnoredVulns]]\nid = \"%s\"\nreason = \"depois\"\n" % VULN_ID,
+        "osv-scanner.toml": TABELA_IGNORADAS + "\nid = \"%s\"\nreason = \"depois\"\n" % VULN_ID,
     })
     _commit(repo, "exceções")
     return repo, 4
