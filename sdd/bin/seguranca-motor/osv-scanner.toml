@@ -1,0 +1,5 @@
+# osv-scanner.toml — configuração do osv-scanner no seguranca-motor: VAZIA de propósito.
+#
+# Na rodada oficial (--contexto actions-oidc) o motor passa este arquivo com --config, e o osv-scanner.toml do
+# repositório auditado (com [[IgnoredVulns]], por exemplo) não entra: quem é avaliado não escolhe o que a avaliação
+# ignora. Nenhuma vulnerabilidade é ignorada aqui; não acrescente [[IgnoredVulns]] neste arquivo.

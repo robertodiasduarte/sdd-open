@@ -1,11 +1,11 @@
 ---
 name: sdd-seguranca
-description: "Segurança do app feito com IA, do SDD Open, a partir de um catálogo de 24 falhas comuns (tabela sem RLS, chave secreta no código, registro de outra pessoa pelo id, CORS aberto, HTML sem escapar, instrução escondida em documento e outras), cada uma com a regra que previne, o teste de aceitação, a decisão de design e a conferência à mão. Cinco modos: Define (o sdd-define chama; propõe testes de aceitação em EARS, um item por vez, e responde N.A. em uma linha sem login, rota pública, dado de terceiros, upload, banco nem IA paga), checklist antes de publicar, app publicado (conferência automática, só de leitura, do que qualquer visitante recebe), skill de terceiros (antes de instalar: lê segredo? manda dados para fora? esconde ordem?) e incidente (chave vazou, tabela ficou aberta, cliente reclamou). Use quando o sdd-define chegar ao passo de segurança, quando o usuário pedir para conferir a segurança antes de publicar, quando disser /sdd-seguranca, antes de instalar skill de terceiro, ou quando algo já vazou."
-compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. Com bash e Python 3.9, sdd/bin/seguranca-varredura.sh lê o mesmo catálogo e varre o repositório (só leitura, sem rede), sdd/bin/seguranca-app.sh confere o app publicado (só GET, HEAD e OPTIONS, só nos domínios do slot) e sdd/bin/seguranca-skill.py confere uma skill de terceiro antes de instalar (só leitura, sem rede, sem executar nada)."
+description: "Segurança do app feito com IA, do SDD Open, a partir de um catálogo de 24 falhas comuns (tabela sem RLS, chave secreta no código, registro de outra pessoa pelo id, CORS aberto e outras), cada uma com a regra que previne, o teste de aceitação, a decisão de design e a conferência à mão. Seis modos: Define (o sdd-define chama; propõe testes de aceitação em EARS, um item por vez, e responde N.A. em uma linha sem login, rota pública, dado de terceiros, upload, banco nem IA paga), checklist antes de publicar, app publicado (conferência automática, só de leitura, do que qualquer visitante recebe), nota do app (0 a 10, medida no próprio projeto, sem rede), skill de terceiros (antes de instalar) e incidente (chave vazou, tabela ficou aberta, cliente reclamou). Use quando o sdd-define chegar ao passo de segurança, quando o usuário pedir para conferir a segurança antes de publicar ou pedir a nota de segurança, quando disser /sdd-seguranca, antes de instalar skill de terceiro, ou quando algo já vazou."
+compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada item tem a conferência à mão. Com bash e Python 3.9, sdd/bin/seguranca-varredura.sh lê o mesmo catálogo e varre o repositório (só leitura, sem rede), sdd/bin/seguranca-app.sh confere o app publicado (só GET, HEAD e OPTIONS, só nos domínios do slot), sdd/bin/seguranca-skill.py confere uma skill de terceiro e sdd/bin/seguranca-motor.sh dá a nota do app (sem rede; Postgres opcional)."
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.6.0"
+  version: "1.7.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Seg"
@@ -14,7 +14,7 @@ metadata:
 # sdd-seguranca — segurança do app, da ideia à publicação
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-seguranca v1.6.0 · dez/2026`
+`sdd-seguranca v1.7.0 · dez/2026`
 
 A IA constrói o caminho feliz e esquece a tranca. Esta skill lembra a tranca na fase em que ela custa menos:
 pergunta no Define, decide no Design, previne no Build e confere antes de publicar. A fonte de tudo é
@@ -63,6 +63,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 - `/sdd-seguranca sdd/features/DEFINE_{FEATURE}.md` — modo **Define** (o passo 12 do `sdd-define` chama assim).
 - `/sdd-seguranca checklist` — modo **checklist antes de publicar**.
 - `/sdd-seguranca app <URL publicada>` — modo **app publicado**.
+- `/sdd-seguranca nota` — modo **nota do app**: a nota de 0 a 10, medida no próprio projeto.
 - `/sdd-seguranca skill <pasta ou endereço>` — modo **skill de terceiros**, antes de instalar uma skill baixada.
 - "vazou a chave", "a tabela ficou aberta", "um cliente viu o dado de outro" — modo **incidente**: vá direto
   para `references/INCIDENTE.md`, passo 1, sem perguntar mais nada antes de fechar a porta.
@@ -157,6 +158,24 @@ cada achado, e responde por ele, é a pessoa.
    o arquivo entra no commit da frente. A Action só lê o código e abre issue; a issue traz só a nota e quantos problemas
    novos, e o relatório fica anexado à execução. Em repositório público, o GitHub desliga o agendamento depois de 60
    dias sem atividade: religa-se na aba Actions.
+
+### Modo nota do app
+
+A nota de 0 a 10 sai de uma régua em código, nunca do agente. Camada 1: o histórico inteiro do git (chave salva em
+qualquer commit), as dependências com falha conhecida e o código que vai ao navegador. Camada 2: o banco montado a partir
+de `supabase/migrations` num Postgres temporário desta máquina, lido pelo catálogo. Régua, contextos, exceções e
+consertos estão em `references/MOTOR_NOTA.md`.
+
+1. **Rodar.** `bash sdd/bin/seguranca-motor.sh` (a rodada de estudo; a oficial roda no GitHub Actions). Ele grava
+   `sdd/reports/seguranca/RELATORIO.md` e `resumo.json`. Saída 0 sem achado grave · 1 achados graves · 3 inconclusivo
+   (nenhuma camada testada) · 64 uso errado.
+2. **Explicar** na ordem do relatório: a 1ª linha diz se a rodada é de estudo ou oficial; depois a nota com a frase de
+   limite, a cobertura (camada que não rodou baixa o teto e nunca vira "sem problema") e "o que corrigir primeiro",
+   cada item com a causa e o comando. Nunca diga que o app está livre de falhas, e nunca repita o valor de uma chave.
+3. **Chave no histórico** é incidente: `references/INCIDENTE.md`, passo 1, antes de qualquer outra coisa. Apagar o
+   arquivo não tira a chave dos commits antigos; trocar a chave tira.
+
+Sem terminal: diga que a nota precisa do terminal e ofereça o modo checklist.
 
 ### Modo skill de terceiros
 

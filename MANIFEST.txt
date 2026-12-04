@@ -180,6 +180,7 @@
 .agents/skills/sdd-seguranca/manifest.json
 .agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md
 .agents/skills/sdd-seguranca/references/INCIDENTE.md
+.agents/skills/sdd-seguranca/references/MOTOR_NOTA.md
 .agents/skills/sdd-seguranca/references/SKILLS_TERCEIROS.md
 .agents/skills/sdd-seguranca/references/como-falar.md
 .agents/skills/sdd-ux-review/SKILL.md
@@ -395,6 +396,12 @@ sdd/bin/sdd-decisoes-lint.sh
 sdd/bin/sdd-drive.sh
 sdd/bin/sdd-fluxo.sh
 sdd/bin/seguranca-app.sh
+sdd/bin/seguranca-motor.py
+sdd/bin/seguranca-motor.sh
+sdd/bin/seguranca-motor/catalogo.sql
+sdd/bin/seguranca-motor/gitleaks.toml
+sdd/bin/seguranca-motor/osv-scanner.toml
+sdd/bin/seguranca-motor/supabase-stub.sql
 sdd/bin/seguranca-semanal.sh
 sdd/bin/seguranca-skill.py
 sdd/bin/seguranca-varredura.sh
@@ -708,6 +715,7 @@ sdd/templates/fragments/VERIFY_GATE.md
 sdd/templates/fragments/WORKER_BRIEF.md
 sdd/templates/workflows/seguranca-semanal.yml
 tests/apoio.py
+tests/fixtures/seguranca_lab.py
 tests/test_agnostico.py
 tests/test_alarme.py
 tests/test_apoio_ambiente.py
@@ -827,6 +835,7 @@ tests/test_sdd_kb.py
 tests/test_sdd_kb_normativo.py
 tests/test_sdd_open.py
 tests/test_seguranca_catalogo.py
+tests/test_seguranca_motor.py
 tests/test_seguranca_varredura.py
 tests/test_skill_lint.py
 tests/test_slot.py

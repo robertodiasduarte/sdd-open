@@ -1,0 +1,29 @@
+# gitleaks.toml — a configuração fixa do gitleaks no seguranca-motor (camada 1: segredo no histórico inteiro do git).
+#
+# Na rodada oficial (--contexto actions-oidc) o motor usa SÓ este arquivo: a configuração e as exceções do repositório
+# auditado não entram (quem é avaliado não escolhe o que a avaliação ignora). Na rodada de estudo (--contexto local),
+# ele vale quando o projeto não tem o próprio .gitleaks.toml.
+#
+# As regras padrão do gitleaks continuam valendo; a regra genérica "jwt" sai porque toda chave pública (anon) de um app
+# Supabase é um JWT e não é segredo: no lugar dela entra a regra que só casa o JWT com o papel service_role.
+
+title = "seguranca-motor (SDD Open)"
+
+[extend]
+useDefault = true
+disabledRules = ["jwt"]
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Chave secreta do Supabase (sb_secret_): dá acesso ao banco inteiro, sem a regra por linha"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}'''
+keywords = ["sb_secret_"]
+tags = ["supabase", "chave-secreta"]
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "Chave service_role do Supabase (JWT com o papel service_role): ignora a regra por linha do banco"
+# o trecho "service_role" codificado em base64 nas 3 posições possíveis dentro do payload do JWT
+regex = '''\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*(?:InNlcnZpY2Vfcm9sZS|ic2VydmljZV9yb2xlI|JzZXJ2aWNlX3JvbGUi)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}'''
+keywords = ["eyj"]
+tags = ["supabase", "chave-secreta"]
