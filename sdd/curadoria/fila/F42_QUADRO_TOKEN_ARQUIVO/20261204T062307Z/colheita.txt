@@ -1,0 +1,12 @@
+TABELA_SEM_CABECALHO DESIGN_F42_QUADRO_TOKEN_ARQUIVO.md:170 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-014 ajudou+1 · conf=2026-12-04 · evidencia=BUILD_REPORT_F42_QUADRO_TOKEN_ARQUIVO.md:40 · fp=5e6083a349
+DELTA LM-015 ajudou+1 · conf=2026-12-04 · evidencia=BUILD_REPORT_F42_QUADRO_TOKEN_ARQUIVO.md:40 · fp=9dc1f19da5
+DELTA LM-016 ajudou+1 · conf=2026-12-04 · evidencia=BUILD_REPORT_F42_QUADRO_TOKEN_ARQUIVO.md:41 · fp=9db2964e46
+DELTA LM-017 ajudou+1 · conf=2026-12-04 · evidencia=BUILD_REPORT_F42_QUADRO_TOKEN_ARQUIVO.md:42 · fp=ee1c930b93
+DELTA LM-020 ajudou+1 · conf=2026-12-04 · evidencia=BUILD_REPORT_F42_QUADRO_TOKEN_ARQUIVO.md:43 · fp=67bbb9f9a7
+DELTA LM-054 ajudou+1 · conf=2026-12-04 · evidencia=BUILD_REPORT_F42_QUADRO_TOKEN_ARQUIVO.md:43 · fp=f8331dfdb2
+DELTA LM-042 ajudou+1 · conf=2026-12-04 · evidencia=BUILD_REPORT_F42_QUADRO_TOKEN_ARQUIVO.md:44 · fp=d33ed52053
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=7 (ajudou=7 mordeu=0) candidatos=0 rejeitados=0 promocoes=1 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
