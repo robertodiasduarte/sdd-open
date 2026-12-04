@@ -1,0 +1,16 @@
+feature_id: F43_MOTOR_SEGURANCA
+slice_id: s1
+versao: 2.42.0
+data: 2026-12-04
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "seguranca-motor.sh/.py (novo): motor da nota de segurança, régua r1, camada 1 (gitleaks + osv-scanner + regras próprias de .env e segredo em código do navegador) e camada 2 (migrations montadas num Postgres temporário com stub do Supabase, achados lidos do catálogo); contextos local e actions-oidc; RELATORIO.md, resumo.json (contrato rdd.seguranca.resumo/1) e evidência por camada; modo nota do app na sdd-seguranca; revisão em 2 rodadas: 4 HIGH reais consertados em 444fc43 com teste vermelho antes (RevisaoF43, 6 testes), 4 HIGH refutados com prova no Postgres e no gitleaks reais; Verify Gate --strict verde em 9e4bc74 (49 testes do motor) e 168 testes dos 6 arquivos tocados (RELEASE-testes-tocados.log)"
+descricao: "o SDD Open ganha o motor que dá a nota de segurança de um repositório (0 a 10) a partir do que ele realmente guarda e do banco montado pelas migrations; é o mesmo motor que a rodada oficial da RDD roda no GitHub Actions, fixado por SHA"
+deploy: release automática pelo workflow release.yml (tag v2.42.0 no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261204-162000 sha256=da4a8cc52f40a3f70dda2329486626c20aaaf9c52db545263455774072b7694a diversidade=vendor"
+avisos:
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o sdd/config.yaml desta frente não existe); os testes dos 6 arquivos tocados rodaram à mão (168, 2 pulados)"
+  - "13 achados MED/LOW da revisão viram pendência sem nova rodada (decisão do Roberto em 2026-12-04): teto da camada 2 por recv e não prazo total, CAMINHO_SERVIDOR largo, comentário com nome de segredo vira crítico, pasta de saída sem permissão sai 1, resumo anterior malformado derruba o motor, .gitleaks.toml do projeto no contexto local, contagem de exceções (PackageOverrides, git grep estourado, arquivo grande), estouro do clone mirror como gitleaks_falhou, skill diz 'sem rede' com o osv consultando a base pública, descartar Line do gitleaks como defesa extra"
+  - "ruff não instalado nesta máquina: o lint de Python não rodou"

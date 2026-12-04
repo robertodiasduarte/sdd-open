@@ -1,0 +1,37 @@
+$ python3 -B -m unittest discover -s tests -p test_f18_f20_textos.py
+----------------------------------------------------------------------
+Ran 11 tests in 0.010s
+
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f36s4_auditar_skills.py
+----------------------------------------------------------------------
+Ran 45 tests in 11.268s
+
+OK (skipped=1)
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f36s5_didatico.py
+----------------------------------------------------------------------
+Ran 22 tests in 24.688s
+
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f36s6_continuo.py
+----------------------------------------------------------------------
+Ran 17 tests in 12.648s
+
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f39_consertos.py
+----------------------------------------------------------------------
+Ran 24 tests in 4.415s
+
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_seguranca_motor.py
+----------------------------------------------------------------------
+Ran 49 tests in 27.795s
+
+OK (skipped=1)
+[exit=0]
+[exit=0]
