@@ -157,9 +157,9 @@ Rodar localmente: `sdd/bin/verify-gate.sh sdd/features/DEFINE_F43_MOTOR_SEGURANC
 
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
-| A-001 | Um Postgres puro com o stub monta o banco do laboratório em segundos | Camada 2 lenta ou `nao_testada` | [x] 2026-12-04: laboratório com 7 migrations em ~2 s (macOS, Postgres 17) |
+| A-001 | Um Postgres puro com o stub monta o banco do laboratório em segundos | Camada 2 lenta ou `nao_testada` | [x] 2026-12-04: laboratório com 7 migrations, camada 2 em 0,9 s (motor inteiro 1,5 s; macOS, Postgres 16, 8 núcleos) |
 | A-002 | gitleaks 8.x com `--redact` não escreve o valor no relatório JSON | Precisa de limpeza extra | [x] 2026-12-04: gitleaks 8.30.1 grava `Secret` e `Match` como `REDACTED`; o motor descarta os dois de qualquer jeito |
-| A-003 | O histórico de um repositório grande cabe nos 300 s do gitleaks | Camada 1 `nao_testada` por tempo | [ ] medido no Build com um checkout de ~9,5 mil commits |
+| A-003 | O histórico de um repositório grande cabe nos 300 s do gitleaks | Camada 1 `nao_testada` por tempo | [x] 2026-12-04, com folga curta: 9.585 commits em 2 min 47 s num Mac de 8 núcleos (teto 300 s); num runner do Actions com menos núcleos pode estourar e a camada 1 sai `nao_testada` com o motivo |
 
 ---
 

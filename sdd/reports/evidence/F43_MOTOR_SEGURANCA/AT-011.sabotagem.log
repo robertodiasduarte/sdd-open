@@ -1,0 +1,18 @@
+$ python3 -B -m unittest tests.test_seguranca_motor.Motor.test_at011_comentario_allow_ignorado
+# sabotagem: sdd/bin/seguranca-motor.py: «"--ignore-gitleaks-allow"» → «"--verbose"» (cópia de HEAD 2db839b)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at011_comentario_allow_ignorado (tests.test_seguranca_motor.Motor.test_at011_comentario_allow_ignorado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0pOxEx/copia/tests/test_seguranca_motor.py", line 709, in test_at011_comentario_allow_ignorado
+    self.assertIn(("scripts/carga.sh", "supabase-secret-key"), self.gitleaks_achou(r))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('scripts/carga.sh', 'supabase-secret-key') not found in {('segredos/aws.txt', 'aws-access-token'), ('config/chaves.txt', 'stripe-access-token')}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.663s
+
+FAILED (failures=1)
+[exit=1]

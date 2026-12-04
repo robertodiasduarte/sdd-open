@@ -1014,7 +1014,8 @@ def montar_relatorio(resumo, camadas, excecoes, anterior, data):
                                     "repositório.", ""]
     l += ["## Versões", "", "Régua %s · motor %s · contrato %s · commit %s · gerado em %s." % (
         resumo["versao_regua"], resumo["versao_motor"], resumo["contrato"], resumo["commit"], resumo["gerado_em"]), "",
-          "Tempo: camada 1 em %.1f s · camada 2 em %.1f s." % (camadas["1"]["segundos"], camadas["2"]["segundos"]), ""]
+          "Tempo: camada 1 em %s s · camada 2 em %s s." % tuple(("%.1f" % camadas[c]["segundos"]).replace(".", ",")
+                                                         for c in CAMADAS_ESSENCIAIS), ""]
     return "\n".join(l)
 
 
@@ -1075,7 +1076,7 @@ def main(argv):
     print(CONTEXTO_LINHA[contexto])
     rastreados = arquivos_rastreados(raiz)
     excecoes = contar_excecoes(raiz, rastreados)
-    print("▶ Camada 1: lendo o histórico do git (%d commits), as dependências e o código do navegador…"
+    print("▶ Camada 1: lendo o histórico do git (%d commit(s)), as dependências e o código do navegador…"
           % meta["commits"])
     sys.stdout.flush()
     c1 = camada_1(raiz, contexto, saida, rastreados)
