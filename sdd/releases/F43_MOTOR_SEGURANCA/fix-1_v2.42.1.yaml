@@ -1,0 +1,15 @@
+feature_id: F43_MOTOR_SEGURANCA
+slice_id: fix-1
+versao: 2.42.1
+data: 2026-12-05
+estado: shipado
+veredito: PASS
+waived: null
+trilha: curta
+dod: "a classe RevisaoF43 de tests/test_seguranca_motor.py ganha @unittest.skipIf(*SEM_PATH_SEM_FERRAMENTA), a mesma marca da classe Motor: no Windows o PATH restrito não esconde nem injeta as ferramentas falsas do laboratório, e 2 dos 6 casos falhavam lá (gitleaks falso não achado); no macOS e no Linux os 6 continuam rodando (49 testes do motor verdes); o motor não muda, então o SHA fixado no rdd-auditoria-acoes v1 (b6839a4) segue valendo"
+descricao: "publica o motor de segurança da v2.42.0, cuja publicação parou nos testes do Windows por 2 casos novos que dependem do laboratório POSIX"
+deploy: release automática pelo workflow release.yml (tag v2.42.1 no commit)
+review_externo: "dispensado — conserto só de teste (1 linha: a marca de pular no Windows igual à da classe Motor); o código do motor é o mesmo revisado em EXTERNAL_REVIEW_20261204-162000"
+avisos:
+  - "a tag v2.42.0 fica no commit b6839a4 sem release publicada (o publish-gate e o release pararam na fatia 5 do Windows); a tag não é movida"
+  - "o publish-gate de b6839a4 também acusou eco do token no teste F42 test_at001_grava_sem_eco_com_permissao_600_e_confere no macOS, que passou nos 7 pushes anteriores: tratado como instável do pty do runner, conferido de novo neste push"

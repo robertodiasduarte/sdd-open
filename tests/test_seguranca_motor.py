@@ -733,6 +733,7 @@ class Motor(unittest.TestCase):
         self.assertEqual(r.resumo["nota"], 7.5)
 
 
+@unittest.skipIf(*SEM_PATH_SEM_FERRAMENTA)
 class RevisaoF43(unittest.TestCase):
     """Achados graves da revisão externa do F43 (04/12): cada caso falhou no código anterior."""
 
