@@ -1,0 +1,16 @@
+feature_id: F41_CUSTO_DA_FRENTE
+slice_id: s1
+versao: 2.43.0
+data: 2026-12-05
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "custo-feature.sh: sub-linhas ↳ modelo <agente> · <modelo> em cada linha de custo, com ↳ arredondamento (aritmética exata, G09); --frente <ID> soma os CUSTO_<FEATURE>.md das features da fila num CUSTO_FRENTE_<ID>.md por feature e por modelo, com --ficha (linha única no Diagnóstico, G10); sdd/precos/ com os preços oficiais (URL e data), fora do pacote; Modelos sem preço vira CONCERNS na release; aviso de sessão fora da pasta e --dir-sessoes; sdd-release 2.27.0 e sdd-new-session 1.14.0 com a regra da pasta; 24 testes da F41 (vermelhos antes), 8 sabotagens pegas; revisão em 3 rodadas, 1 HIGH real aplicado (3ff05e8) com teste vermelho antes; Verify Gate --strict verde em 5f92f5f (3.685 testes, 10 pulados) e suíte verde num clone limpo"
+descricao: "o SDD Open passa a mostrar quanto uma frente inteira custou e com qual modelo, com preços oficiais do projeto e um aviso claro quando a sessão que fez o trabalho não foi aberta na pasta da frente"
+deploy: release automática pelo workflow release.yml (tag v2.43.0 no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261205-033315 sha256=dd8b05f776b1eecb8927d31f6c9d46be124ccb3a42c2a990acac1e1808c4cdc8 diversidade=vendor"
+avisos:
+  - "modelo sem preço: codex · gpt-6.1-sol (preço por faixa; fica sem preço por decisão do Roberto no Define, 2026-12-04)"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o sdd/config.yaml desta frente é local e só liga o fluxo autônomo); a suíte inteira rodou no Verify Gate"
+  - "roadmap.sh lint: 2 avisos, 0 erros"

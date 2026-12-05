@@ -10,15 +10,16 @@
 |-----------|-------|
 | **Feature** | F41_CUSTO_DA_FRENTE |
 | **Objetivo** | Total de custo por frente (`CUSTO_FRENTE_<ID>.md` e linha na ficha), modelo em cada linha de custo, preços reais do projeto fora do pacote e aviso quando a sessão não está na pasta da frente |
-| **Status** | 🔄 s2 em build: conserto dos 2 bugs do custo (s1 publicada na v2.43.0) |
+| **Status** | ⏸️ s2 enviada (push da `main` `3fe91e9` e da tag `v2.43.1`), deploy em verificação e papel pela metade; s3 decidida (custo no quadro); pausa pedida pelo Roberto (2026-12-05) |
 | **Última sessão** | 2026-12-05 |
-| **Branch / pasta** | s1: `f41-custo-da-frente` (só local, integrada por squash em `60a0ffc`) · s2: `f41s2-custo-arredondamento` (só local) · `~/rdd-worktrees/sdd-open-f41-custo-da-frente` |
-| **Artefatos** | s2: `sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md` e `DESIGN_…` (1.0, s2) · `sdd/reports/BUILD_REPORT_F41_CUSTO_DA_FRENTE.md` (s2) · s1: `sdd/archive/F41_CUSTO_DA_FRENTE/` (DEFINE 1.2, DESIGN 1.3, governança, BUILD_REPORT, ledger da revisão) · `sdd/releases/F41_CUSTO_DA_FRENTE/` · custo `sdd/reports/CUSTO_F41_CUSTO_DA_FRENTE.md` e `CUSTO_FRENTE_F41.md` · evidência `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/` |
-| **Verify Gate** | verde em `5f92f5f`: 24 testes da F41 e 3.685 da suíte (10 pulados); verde também num clone limpo (em `e104d92`) |
+| **Branch / pasta** | s1: `f41-custo-da-frente` (só local, integrada por squash em `60a0ffc`) · s2: `f41s2-custo-arredondamento` (só local, integrada por squash em `3fe91e9`) · `~/rdd-worktrees/sdd-open-f41-custo-da-frente` |
+| **Artefatos** | `sdd/archive/F41_CUSTO_DA_FRENTE/` (s1: DEFINE 1.2, DESIGN 1.3, governança, BUILD_REPORT, ledger da revisão; s2: os mesmos com sufixo `_s2`) · `sdd/releases/F41_CUSTO_DA_FRENTE/` (s1 e s2) · custo `sdd/reports/CUSTO_F41_CUSTO_DA_FRENTE.md` e `CUSTO_FRENTE_F41.md` · evidência `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/` (s2: `-s2` e AT-011, AT-012) |
+| **Verify Gate** | s2: verde sobre `82c84e4` (3.688 testes, 10 pulados; `GATE-s2.log`) · s1: verde em `5f92f5f` (3.685) e num clone limpo |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-05 · s2 · 2.43.1 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.43.1 no commit) · trilha completa · 3fe91e9
 - 2026-12-05 · s1 · 2.43.0 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.43.0 no commit) · trilha completa · 60a0ffc
 <!-- publicado:fim -->
 
@@ -43,34 +44,62 @@
 
 ## Falta
 
+**Retomada da s2 (na ordem):**
+1. Deploy da s2: `bash sdd/bin/deploy-do-sha.sh --commit 3fe91e9ddae7b51b48d08a09fa70e12e4cc76166 --workflow release.yml
+   --branch main` (rode de novo enquanto sair 4; nunca `gh run rerun`). Na pausa: testes no Linux e nas 16 fatias do
+   Windows verdes, macOS (piso) rodando, Release `v2.43.1` ainda não criada; o run da tag na fila (vai achar a Release
+   pronta). Depois: `slot.sh smoke.after_deploy_cmd` (slot vazio) e `seguranca-app.sh` (desligado, sem app).
+2. Já feito, commitado na branch: colheita na fila (`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T165329Z`), bloco
+   Publicado, esta ficha, documentos da s2 em `sdd/archive/F41_CUSTO_DA_FRENTE/*_s2.md`.
+3. `bash sdd/bin/marca-fase.sh fim release F41_CUSTO_DA_FRENTE` e `bash sdd/bin/custo-feature.sh F41_CUSTO_DA_FRENTE`.
+4. Frente: `T=$(mktemp -d)`, `roadmap.sh ficha F41 > $T/ficha.md`, `custo-feature.sh --frente F41 --ficha $T/ficha.md`
+   e `roadmap-gravar.sh ficha F41 --de $T/ficha.md --push`.
+5. **Não encerrar a F41** (decisão do Roberto: vem a s3). `roadmap-gravar.sh editar F41 --proxima "s3: custo no quadro
+   (regenerar relatórios antigos, fase e modelo no JSON)" --push`; na ficha da frente, a decisão B + C (abaixo).
+6. Commit de papel com os relatórios de custo (git add por nome), `push-de-papel.py` (esperado NAO_PUBLICA), aterrissar
+   numa worktree temporária de `origin/main` por cherry-pick dos commits de papel da branch e push. Depois,
+   `roadmap-publicar.sh` (o token `sdd-open` está guardado) e remover a worktree temporária.
+
+**s3 — custo no quadro (decidida em 05/12/2026, B + C):**
+- Achado: as marcas de fase (`sdd/traces/`, fora do git) sumiram com as pastas das frentes removidas; sobrou cópia só
+  em `~/rdd-worktrees/arquivo-sdd-open/*.tar.gz` (F33 s1 e anteriores) e na pasta da F43. Sessões existem para quase
+  todas (`~/.claude/projects/-Users-robertoduarte-rdd-worktrees-sdd-open-<pasta>`); faltam F36S6, F36S7, F38 e F40, e a
+  da F42 está em outra pasta.
+- B: regenerar os `CUSTO_<FEATURE>.md` antigos com os preços de `sdd/precos/` e `--dir-sessoes` pela pasta da frente
+  (nunca pelo horário); com marca, por fase; sem marca, "sem divisão por fase"; sem sessão, fica o antigo. Sem
+  reconstituir marcas pela hora da chamada da skill (opção A, recusada por ora).
+- C: as marcas de fase passam a ser guardadas no git (só os arquivos de marca), commitadas com o papel de cada release.
+- Depois: `--frente` também por fase (com modelo dentro da fase) e campo `custo` por frente no JSON do quadro (total,
+  fase, modelo, tokens, nominal, pago; `n/d` explícito; marca de medição parcial). A tela na plataforma é outra frente,
+  no repositório dela.
+- Pergunta ao Roberto antes do Define: os alunos veem o quadro? O custo aparece para eles?
+- Recomendação: conduzir a s3 numa sessão nova, aberta nesta pasta, depois do papel da s2.
+
 🐛 bug fix
-- Em conserto na s2 (AT-011, AT-012): o `**total**` do relatório não fechava com as fases escritas (o `--frente` punha
-  −0.0001 em `sem modelo` e contava "Fora da conta: 1") e a sub-linha `↳ modelo claude · ?` zerada saía.
-  Feito: conserto (`a37860f`), 3 testes vermelhos antes (`AT-011/012.antes.log`, `ANTES-s2.log`), 2 sabotagens pegas,
-  DEFINE e DESIGN da s2, custo da F41 regenerado, revisão em 1 rodada (US$ 0,0010; R1 rebatido; loop PRONTO).
-  Falta, na ordem:
-  1. Verify Gate: `caffeinate -i bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md`,
-     log em `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/GATE-s2.log` (o da pasta `F41S2_CUSTO_ARREDONDAMENTO/`, se
-     terminou com `EXIT=0`, pode ser movido para lá; depois apague a pasta).
-  2. Trocar `GATE_S2` e `FINAL_S2` no BUILD_REPORT; `report-lint.py` e `--pendente` verdes.
-  3. `/sdd-release F41_CUSTO_DA_FRENTE` (s2, v2.43.1, ledger `s2_v2.43.1.yaml`, trilha completa); parar no bloco do OK.
+- Nenhum conhecido. Os 2 defeitos do relatório real da s1 (total que não fechava com as fases; sub-linha
+  `claude · ?` zerada) foram consertados na s2 (v2.43.1).
 
 ✨ melhoria
 - O modelo `codex · gpt-6.1-sol` não tem preço em `sdd/precos/`: o custo dele sai `n/d` e a release fica CONCERNS.
   Entra quando houver preço oficial publicado (decisão do Roberto no Define: não chutar preço por faixa).
 - Slots vazios no SDD Open: lint, landmines, drift, testes do diff e smokes foram pulados na release.
-- `roadmap.sh lint` deu 2 avisos (nenhum erro) no pré-voo.
+- `roadmap.sh lint` deu 2 avisos na s1 e 3 na s2 (nenhum erro) no pré-voo.
 - O commit de merge `d959434` da branch ficou sem a linha `Co-Authored-By` (não corrigido para não reescrever
   histórico; a branch entrou por squash).
 
-Curadoria: na fila (`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z`: 5 deltas, 1 promoção).
+Curadoria: na fila (s1: `sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z`, 5 deltas, 1 promoção; s2:
+`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T165329Z`, 1 delta, 1 promoção).
 
 ## Histórico de slices
 
-### Build s2 — 2026-12-05
+### s2 — 2026-12-05
 
+- Pausa pedida pelo Roberto com o deploy da s2 em verificação (fila do GitHub atrasou o run em cerca de 40 min).
 - Conserto dos 2 bugs que o relatório real da s1 mostrou; o `trilha.sh` deu completa (5 arquivos) e o Roberto
-  escolheu fatia s2 da F41.
+  escolheu fatia s2 da F41. Testes vermelhos antes, 2 sabotagens pegas, revisão em 1 rodada (US$ 0,0010; uma
+  tentativa anterior falhou no auditor, sem custo), OK do Roberto, push da `main` e da tag `v2.43.1`.
+- No intervalo, a pedido do Roberto: fichas da F23, F35 e F37 criadas e a da F41 detalhada; o token do quadro foi
+  guardado com o `quadro-token.sh` e o quadro voltou a ser enviado à plataforma.
 
 ### Release s1 — 2026-12-05
 
@@ -94,8 +123,9 @@ Curadoria: na fila (`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z`: 5
 ## Prompt de retomada
 
 ```text
-Retome a s2 da F41 (Custo da frente) do SDD Open numa sessão aberta em ~/rdd-worktrees/sdd-open-f41-custo-da-frente,
-branch f41s2-custo-arredondamento. Leia sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md: falta fechar o BUILD_REPORT da s2
-com o Verify Gate, a revisão adversarial (teto 3 rodadas, saldo da OpenRouter antes de cada uma) e a release s2. O
-sdd/config.yaml desta pasta é local: nunca o commite. Pare antes de publicar e mostre gate, achados, testes e custo.
+Retome a F41 (Custo da frente) do SDD Open numa sessão aberta em ~/rdd-worktrees/sdd-open-f41-custo-da-frente, branch
+f41s2-custo-arredondamento. Leia sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md e siga "Retomada da s2" na seção Falta,
+na ordem: confirmar o deploy da v2.43.1 pelo commit, fechar a marca e o custo, gravar a linha da frente, NÃO encerrar a
+F41 (vem a s3), commit de papel e quadro. Depois, a s3 (custo no quadro), pelo plano da mesma seção. O sdd/config.yaml
+desta pasta é local: nunca o commite. Pare antes de publicar qualquer release e mostre gate, achados, testes e custo.
 ```
