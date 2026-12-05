@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest test_f41_custo_da_frente.S2Arredondamento.test_s2_sub_linha_zerada_nao_sai
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.156s
+
+OK
+F41S2 sub-linha zerada não sai (PASS 1 · FAIL 0)
+[exit=0]

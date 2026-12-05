@@ -278,7 +278,8 @@ relatório mostra também as voltas do Verify Gate no trace ("2 (verde na 2ª)")
 **Modelo por linha (F41).** Logo abaixo de cada fase, de `sem fase` e de `revisão`, sai uma sub-linha
 `↳ modelo <agente> · <modelo>` por modelo, com os tokens e o custo dele, fora do total. As contas são exatas e cada
 célula é arredondada uma vez, na escrita; quando as parcelas escritas não somam o valor escrito da linha, a sub-linha
-`↳ arredondamento` mostra a diferença (`<0.000001` vale o teto, nunca zero). A linha `Modelos sem preço:` diz qual
+`↳ arredondamento` mostra a diferença (`<0.000001` vale o teto, nunca zero). O mesmo vale para o `**total**` diante das
+linhas escritas das fases. Sub-linha sem token, sem custo e sem `n/d` não sai. A linha `Modelos sem preço:` diz qual
 `agente · modelo` foi usado sem preço, nas sessões e nos papéis de revisão por assinatura; a `sdd-release` a transforma
 em aviso (veredito CONCERNS), sem bloquear.
 

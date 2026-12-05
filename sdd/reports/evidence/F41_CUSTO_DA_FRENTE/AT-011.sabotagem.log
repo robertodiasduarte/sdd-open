@@ -1,0 +1,28 @@
+$ cd tests && python3 -B -m unittest test_f41_custo_da_frente.S2Arredondamento
+# sabotagem: sdd/bin/custo-feature.sh: «linhas.extend(residuo(total, [contas[f] for f in ordem] + [sem_fase, rev]))» → «pass» (cópia de HEAD 82c84e4)
+# sem a sabotagem: exit 0
+F.E
+======================================================================
+ERROR: test_s2_total_fecha_com_as_linhas_escritas (test_f41_custo_da_frente.S2Arredondamento.test_s2_total_fecha_com_as_linhas_escritas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WT2AXj/copia/tests/test_f41_custo_da_frente.py", line 543, in test_s2_total_fecha_com_as_linhas_escritas
+    self.assertEqual(t[i + 1][0], "↳ arredondamento", out)
+                     ~^^^^^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_s2_frente_sem_sem_modelo_nem_fora_da_conta (test_f41_custo_da_frente.S2Arredondamento.test_s2_frente_sem_sem_modelo_nem_fora_da_conta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WT2AXj/copia/tests/test_f41_custo_da_frente.py", line 557, in test_s2_frente_sem_sem_modelo_nem_fora_da_conta
+    self.assertIn("Fora da conta: 0.", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Fora da conta: 0.' not found in '# Custo da frente — F7\n\n> Gerado por `sdd/bin/custo-feature.sh --frente F7` em 2026-12-05 16:11 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.\n\n## Por feature\n\n| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---:|---:|---:|---:|---:|---:|\n| F41_TESTE | 2000 | 0 | 0 | 0 | 0.0000 | 0.2001 |\n\n## Por modelo\n\n| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---|---:|---:|---:|---:|---:|---:|\n| claude | modelo-a | 2000 | 0 | 0 | 0 | 0.0000 | 0.2000 |\n| — | sem modelo | 0 | 0 | 0 | 0 | 0.0000 | 0.0001 |\n| **total** |  | 2000 | 0 | 0 | 0 | 0.0000 | 0.2001 |\n\nFeatures com relatório: 1 de 1.\nFeatures sem relatório: nenhuma.\nModelos sem preço: nenhum.\nFora da conta: 1 (CUSTO_F41_TESTE.md: as linhas por modelo não fecham com o total: a diferença vai para sem modelo).\nRESULTADO: MEDIDO\n→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.773s
+
+FAILED (failures=1, errors=1)
+F41S2 sub-linha zerada não sai (PASS 1 · FAIL 0)
+[exit=1]

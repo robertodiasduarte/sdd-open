@@ -685,26 +685,37 @@ def exato(v):
     return format(v, "f")
 
 
-def linhas_modelo(conta, por_modelo, linha_fn):
-    """As sub-linhas `↳ modelo` de uma linha e, se as parcelas escritas não somam a linha escrita, a
-    `↳ arredondamento` com a diferença (G09). Linha toda n/d não ganha resíduo (revisão D1, N2)."""
-    saida = []
-    for ag, mod in sorted(por_modelo):
-        saida.append(linha_fn("↳ modelo %s · %s" % (ag, mod), por_modelo[(ag, mod)], sub=True))
-    if not por_modelo:
-        return saida
-    residuo = {}
+def zerada(c):
+    """Conta sem token, sem dinheiro e sem n/d: a sub-linha dela não diz nada (F41S2: `claude · ?` de mensagem
+    sem uso)."""
+    return not any(c["tokens"].values()) and not c["nominal"] and not c["pago"] \
+        and not c["nominal_nd"] and not c["pago_nd"]
+
+
+def residuo(conta, partes):
+    """A `↳ arredondamento` quando as parcelas escritas não somam a linha escrita (G09); senão, nada. Linha toda n/d
+    não ganha resíduo (revisão D1, N2)."""
+    res = {}
     for chave in ("pago", "nominal"):
         linha = escrito(dinheiro(conta, chave))
         if linha is None or not linha[3]:
-            residuo[chave] = Decimal(0)
+            res[chave] = Decimal(0)
             continue
-        partes = sum((escrito(dinheiro(c, chave))[0] for c in por_modelo.values()), Decimal(0))
-        residuo[chave] = linha[0] - partes
-    if residuo["pago"] or residuo["nominal"]:
-        saida.append("| ↳ arredondamento | — | 0 | 0 | 0 | 0 | %s | %s | — |" % (exato(residuo["pago"]),
-                                                                              exato(residuo["nominal"])))
-    return saida
+        res[chave] = linha[0] - sum((escrito(dinheiro(c, chave))[0] for c in partes), Decimal(0))
+    if res["pago"] or res["nominal"]:
+        return ["| ↳ arredondamento | — | 0 | 0 | 0 | 0 | %s | %s | — |" % (exato(res["pago"]), exato(res["nominal"]))]
+    return []
+
+
+def linhas_modelo(conta, por_modelo, linha_fn):
+    """As sub-linhas `↳ modelo` de uma linha (menos as zeradas) e a `↳ arredondamento` dela."""
+    saida = []
+    for ag, mod in sorted(por_modelo):
+        if not zerada(por_modelo[(ag, mod)]):
+            saida.append(linha_fn("↳ modelo %s · %s" % (ag, mod), por_modelo[(ag, mod)], sub=True))
+    if not por_modelo:
+        return saida
+    return saida + residuo(conta, por_modelo.values())
 
 
 # ── modo feature ────────────────────────────────────────────────────────────────────────────────────
@@ -821,6 +832,8 @@ def modo_feature():
     linhas.append(linha("revisão", rev))
     linhas.extend(linhas_modelo(rev, mods["revisão"], linha))
     linhas.append(linha("**total**", total))
+    # F41S2: o total é arredondado da soma exata; se as linhas escritas não o somam, o resíduo fica aqui (G09)
+    linhas.extend(residuo(total, [contas[f] for f in ordem] + [sem_fase, rev]))
     linhas.append("")
     if gate:
         verde = next((k for k, g in enumerate(gate, 1) if g[2] == 0), None)

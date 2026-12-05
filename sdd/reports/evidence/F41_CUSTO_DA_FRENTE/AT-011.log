@@ -1,0 +1,9 @@
+$ cd tests && python3 -B -m unittest test_f41_custo_da_frente.S2Arredondamento.test_s2_total_fecha_com_as_linhas_escritas test_f41_custo_da_frente.S2Arredondamento.test_s2_frente_sem_sem_modelo_nem_fora_da_conta
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.630s
+
+OK
+F41S2 total fecha com as linhas escritas (PASS 1 · FAIL 0)
+F41S2 frente sem sem modelo (PASS 1 · FAIL 0)
+[exit=0]

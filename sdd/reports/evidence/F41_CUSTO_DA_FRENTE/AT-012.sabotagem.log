@@ -1,0 +1,20 @@
+$ cd tests && python3 -B -m unittest test_f41_custo_da_frente.S2Arredondamento
+# sabotagem: sdd/bin/custo-feature.sh: «        if not zerada(por_modelo[(ag, mod)]):» → «        if True:» (cópia de HEAD 82c84e4)
+# sem a sabotagem: exit 0
+.F.
+======================================================================
+FAIL: test_s2_sub_linha_zerada_nao_sai (test_f41_custo_da_frente.S2Arredondamento.test_s2_sub_linha_zerada_nao_sai)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.L2v3WZ/copia/tests/test_f41_custo_da_frente.py", line 567, in test_s2_sub_linha_zerada_nao_sai
+    self.assertNotIn("↳ modelo claude · ?", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '↳ modelo claude · ?' unexpectedly found in '# Custo — F41_TESTE\n\n> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-05 16:11 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).\n\n| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| define | 1 | 1000 | 0 | 0 | 0 | 0.0000 | 0.1000 | 0h10m00s |\n| ↳ modelo claude · ? | — | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | — |\n| ↳ modelo claude · modelo-a | — | 1000 | 0 | 0 | 0 | 0.0000 | 0.1000 | — |\n| design | 1 | 1000 | 0 | 0 | 0 | 0.0000 | 0.1000 | 0h01m00s |\n| ↳ modelo claude · modelo-a | — | 1000 | 0 | 0 | 0 | 0.0000 | 0.1000 | — |\n| sem fase | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h10m00s |\n| revisão | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |\n| **total** | 2 | 2000 | 0 | 0 | 0 | 0.0000 | 0.2001 | 0h21m00s |\n| ↳ arredondamento | — | 0 | 0 | 0 | 0 | 0.0000 | 0.0001 | — |\n\nVoltas do Verify Gate: 0 (nenhuma no trace).\nLeitores de sessão: claude LIDO · codex SEM REGISTRO.\nFora da conta: 0.\nModelos sem preço: nenhum.\nRESULTADO: MEDIDO\n→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.819s
+
+FAILED (failures=1)
+F41S2 frente sem sem modelo (PASS 1 · FAIL 0)
+F41S2 total fecha com as linhas escritas (PASS 1 · FAIL 0)
+[exit=1]

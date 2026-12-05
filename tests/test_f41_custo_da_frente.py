@@ -521,5 +521,53 @@ class AT010Ficha(Frente):
         self.assertNotIn("CUSTO_FRENTE", (RAIZ / "sdd/bin/roadmap-publicar.sh").read_text(encoding="utf-8"))
 
 
+class S2Arredondamento(Base):
+    """F41S2: o `**total**` também fecha com as linhas escritas (G09 no nível do total) e sub-linha toda zerada não
+    sai. Conta feita à mão: 1000 tokens de modelo-a = 0,10005, que se escreve 0.1000 (meio para o par). Uma mensagem
+    em define e outra em design: as fases escrevem 0.1000 e 0.1000; o total exato 0,2001 se escreve 0.2001; a
+    diferença 0.0001 vai para a `↳ arredondamento` do total."""
+
+    def setUp(self):
+        super().setUp()
+        self.marcas(("10:00:00", "inicio", "define"), ("10:10:00", "fim", "define"),
+                    ("10:20:00", "inicio", "design"), ("10:30:00", "fim", "design"))
+        self.sessao([("10:01:00", "modelo-a", 1000), ("10:21:00", "modelo-a", 1000)])
+
+    def test_s2_total_fecha_com_as_linhas_escritas(self):
+        rc, out, err = self.feature()
+        self.assertEqual(rc, 0, out + err)
+        t = linhas(out)
+        rot = [c[0] for c in t]
+        i = rot.index("**total**")
+        self.assertEqual(t[i][7], "0.2001", out)
+        self.assertEqual(t[i + 1][0], "↳ arredondamento", out)
+        self.assertEqual(t[i + 1][7], "0.0001", out)
+        partes = [c for c in t if c[0] in ("define", "design", "sem fase", "revisão")] + [t[i + 1]]
+        for col in (6, 7):
+            self.assertEqual(sum((escrito(c[col]) for c in partes), Decimal(0)), escrito(t[i][col]), out)
+        print("F41S2 total fecha com as linhas escritas (PASS 1 · FAIL 0)")
+
+    def test_s2_frente_sem_sem_modelo_nem_fora_da_conta(self):
+        rc, out, err = self.custo(F)   # grava sdd/reports/CUSTO_F41_TESTE.md
+        self.assertEqual(rc, 0, out + err)
+        self.escreve(self.raiz, "sdd/ROADMAP.md", "formato: 1\n\n## F7 Sete\n- features: %s\n" % F)
+        self.commit(self.raiz, "fila")
+        rc, out, err = self.roda([BASH, CUSTO, "--frente", "F7", "--saida", "-"], self.raiz)
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("Fora da conta: 0.", out)
+        self.assertNotIn("sem modelo", out)
+        mods = {(c[0], c[1]): c[2:] for c in tabela_n(out, 8)}
+        self.assertEqual(mods[("**total**", "")][5], "0.2001", out)
+        print("F41S2 frente sem sem modelo (PASS 1 · FAIL 0)")
+
+    def test_s2_sub_linha_zerada_nao_sai(self):
+        self.sessao([("10:02:00", "<synthetic>", 0)])
+        rc, out, err = self.feature()
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("↳ modelo claude · ?", out)
+        self.assertIn("↳ modelo claude · modelo-a", out)
+        print("F41S2 sub-linha zerada não sai (PASS 1 · FAIL 0)")
+
+
 if __name__ == "__main__":
     unittest.main()

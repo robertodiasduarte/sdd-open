@@ -304,7 +304,8 @@ on the 2nd)") and everything left out (unreadable lines, pairs with no price, a 
 **Model per row (F41).** Right under each phase, `sem fase` and `revisão`, one `↳ modelo <agent> · <model>` sub-row
 per model shows its tokens and cost, out of the total. Sums are exact and each cell is rounded once, when written; when
 the written parts do not add up to the row's written value, a `↳ arredondamento` sub-row shows the difference
-(`<0.000001` counts as its ceiling, never zero). The `Modelos sem preço:` line names each `agent · model` used with no
+(`<0.000001` counts as its ceiling, never zero). The same holds for the `**total**` against the written phase rows. A
+sub-row with no tokens, no cost and no `n/d` is not written. The `Modelos sem preço:` line names each `agent · model` used with no
 price, in sessions and in subscription review roles; `sdd-release` turns it into a warning (CONCERNS verdict) without
 blocking.
 

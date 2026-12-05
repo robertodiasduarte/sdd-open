@@ -10,10 +10,10 @@
 |-----------|-------|
 | **Feature** | F41_CUSTO_DA_FRENTE |
 | **Objetivo** | Total de custo por frente (`CUSTO_FRENTE_<ID>.md` e linha na ficha), modelo em cada linha de custo, preços reais do projeto fora do pacote e aviso quando a sessão não está na pasta da frente |
-| **Status** | ✅ publicada na v2.43.0 (2026-12-05) |
+| **Status** | 🔄 s2 em build: conserto dos 2 bugs do custo (s1 publicada na v2.43.0) |
 | **Última sessão** | 2026-12-05 |
-| **Branch / pasta** | `f41-custo-da-frente` (só local, já integrada por squash em `60a0ffc`) · `~/rdd-worktrees/sdd-open-f41-custo-da-frente` |
-| **Artefatos** | `sdd/archive/F41_CUSTO_DA_FRENTE/` (DEFINE 1.2, DESIGN 1.3, governança, BUILD_REPORT, ledger da revisão) · `sdd/releases/F41_CUSTO_DA_FRENTE/s1_v2.43.0.yaml` · custo `sdd/reports/CUSTO_F41_CUSTO_DA_FRENTE.md` e `sdd/reports/CUSTO_FRENTE_F41.md` · evidência `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/` |
+| **Branch / pasta** | s1: `f41-custo-da-frente` (só local, integrada por squash em `60a0ffc`) · s2: `f41s2-custo-arredondamento` (só local) · `~/rdd-worktrees/sdd-open-f41-custo-da-frente` |
+| **Artefatos** | s2: `sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md` e `DESIGN_…` (1.0, s2) · `sdd/reports/BUILD_REPORT_F41_CUSTO_DA_FRENTE.md` (s2) · s1: `sdd/archive/F41_CUSTO_DA_FRENTE/` (DEFINE 1.2, DESIGN 1.3, governança, BUILD_REPORT, ledger da revisão) · `sdd/releases/F41_CUSTO_DA_FRENTE/` · custo `sdd/reports/CUSTO_F41_CUSTO_DA_FRENTE.md` e `CUSTO_FRENTE_F41.md` · evidência `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/` |
 | **Verify Gate** | verde em `5f92f5f`: 24 testes da F41 e 3.685 da suíte (10 pulados); verde também num clone limpo (em `e104d92`) |
 
 ## Publicado
@@ -44,12 +44,16 @@
 ## Falta
 
 🐛 bug fix
-- No `CUSTO_F41_CUSTO_DA_FRENTE.md` o `**total**` (arredondado da soma exata) fica US$ 0,0001 abaixo da soma das fases
-  escritas: o `↳ arredondamento` fecha cada fase com os seus modelos, mas não o total com as fases. No `--frente`, a
-  diferença vira `— · sem modelo` −0.0001 e "Fora da conta: 1", embora o DESIGN reserve `sem modelo` para relatório
-  anterior à F41. O total da frente segue exato; conserto: resíduo também no nível do total (ou o `--frente` aceitá-lo
-  como arredondamento sem contar fora da conta), com teste vermelho antes.
-- A sub-linha `↳ modelo claude · ?` sai com tudo zero (mensagem de sessão sem modelo); deveria ser omitida.
+- Em conserto na s2 (AT-011, AT-012): o `**total**` do relatório não fechava com as fases escritas (o `--frente` punha
+  −0.0001 em `sem modelo` e contava "Fora da conta: 1") e a sub-linha `↳ modelo claude · ?` zerada saía.
+  Feito: conserto (`a37860f`), 3 testes vermelhos antes (`AT-011/012.antes.log`, `ANTES-s2.log`), 2 sabotagens pegas,
+  DEFINE e DESIGN da s2, custo da F41 regenerado, revisão em 1 rodada (US$ 0,0010; R1 rebatido; loop PRONTO).
+  Falta, na ordem:
+  1. Verify Gate: `caffeinate -i bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md`,
+     log em `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/GATE-s2.log` (o da pasta `F41S2_CUSTO_ARREDONDAMENTO/`, se
+     terminou com `EXIT=0`, pode ser movido para lá; depois apague a pasta).
+  2. Trocar `GATE_S2` e `FINAL_S2` no BUILD_REPORT; `report-lint.py` e `--pendente` verdes.
+  3. `/sdd-release F41_CUSTO_DA_FRENTE` (s2, v2.43.1, ledger `s2_v2.43.1.yaml`, trilha completa); parar no bloco do OK.
 
 ✨ melhoria
 - O modelo `codex · gpt-6.1-sol` não tem preço em `sdd/precos/`: o custo dele sai `n/d` e a release fica CONCERNS.
@@ -62,6 +66,11 @@
 Curadoria: na fila (`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z`: 5 deltas, 1 promoção).
 
 ## Histórico de slices
+
+### Build s2 — 2026-12-05
+
+- Conserto dos 2 bugs que o relatório real da s1 mostrou; o `trilha.sh` deu completa (5 arquivos) e o Roberto
+  escolheu fatia s2 da F41.
 
 ### Release s1 — 2026-12-05
 
@@ -85,7 +94,8 @@ Curadoria: na fila (`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z`: 5
 ## Prompt de retomada
 
 ```text
-A F41 está publicada na v2.43.0. O custo de cada feature sai com o modelo em cada linha e o total da frente em
-sdd/reports/CUSTO_FRENTE_<ID>.md (bash sdd/bin/custo-feature.sh --frente <ID>). Pendência: preço do codex · gpt-6.1-sol
-em sdd/precos/precos.tsv quando houver preço oficial publicado, copiado da página com URL e data.
+Retome a s2 da F41 (Custo da frente) do SDD Open numa sessão aberta em ~/rdd-worktrees/sdd-open-f41-custo-da-frente,
+branch f41s2-custo-arredondamento. Leia sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md: falta fechar o BUILD_REPORT da s2
+com o Verify Gate, a revisão adversarial (teto 3 rodadas, saldo da OpenRouter antes de cada uma) e a release s2. O
+sdd/config.yaml desta pasta é local: nunca o commite. Pare antes de publicar e mostre gate, achados, testes e custo.
 ```

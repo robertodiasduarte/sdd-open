@@ -1,0 +1,16 @@
+feature_id: F41_CUSTO_DA_FRENTE
+slice_id: s2
+versao: 2.43.1
+data: 2026-12-05
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "custo-feature.sh: o **total** ganha ↳ arredondamento quando as linhas escritas não o somam (G09 no nível do total), e o --frente desse relatório fecha sem sem modelo e com Fora da conta: 0 (AT-011); sub-linha ↳ modelo sem token, custo nem n/d não sai (AT-012); 3 testes vermelhos no código da v2.43.0, 2 sabotagens pegas; custo da F41 e da frente F41 regenerados (mesmos números); revisão em 1 rodada, sem achado aplicado; Verify Gate --strict verde (3.688 testes, 10 pulados)"
+descricao: "o relatório de custo passa a fechar exatamente: a diferença de arredondamento do total aparece numa linha própria, o total da frente deixa de acusar valor fora da conta, e linhas de modelo vazias deixam de aparecer"
+deploy: release automática pelo workflow release.yml (tag v2.43.1 no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261205-131637 sha256=6744395142374f7b34ff4b04b57e1342ff75191a48dc2694ac98e3db719d6e3e diversidade=vendor"
+avisos:
+  - "modelo sem preço: codex · gpt-6.1-sol (pendência da s1; fica sem preço até haver preço oficial publicado)"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o sdd/config.yaml desta frente é local e só liga o fluxo autônomo); a suíte inteira rodou no Verify Gate"
+  - "roadmap.sh lint: 3 avisos, 0 erros"
