@@ -34,6 +34,7 @@ corte: v2.31.1
 - prioridade: média
 - esforco: girafa
 - branch: f41-custo-da-frente
+- proxima: s3: custo no quadro (regenerar relatórios antigos, fase e modelo no JSON)
 
 ## F35 Smoke com Playwright
 - depois de: F33
