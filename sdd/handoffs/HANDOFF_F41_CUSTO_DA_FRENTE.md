@@ -10,7 +10,7 @@
 |-----------|-------|
 | **Feature** | F41_CUSTO_DA_FRENTE |
 | **Objetivo** | Total de custo por frente (`CUSTO_FRENTE_<ID>.md` e linha na ficha), modelo em cada linha de custo, preços reais do projeto fora do pacote e aviso quando a sessão não está na pasta da frente |
-| **Status** | ⏸️ s2 publicada na v2.43.1 (deploy confirmado), papel pela metade; s3 decidida (custo no quadro); pausa pedida pelo Roberto (2026-12-05) |
+| **Status** | 🔄 s1 (v2.43.0) e s2 (v2.43.1) publicadas; frente aberta para a s3 (custo no quadro), ainda não iniciada |
 | **Última sessão** | 2026-12-05 |
 | **Branch / pasta** | s1: `f41-custo-da-frente` (só local, integrada por squash em `60a0ffc`) · s2: `f41s2-custo-arredondamento` (só local, integrada por squash em `3fe91e9`) · `~/rdd-worktrees/sdd-open-f41-custo-da-frente` |
 | **Artefatos** | `sdd/archive/F41_CUSTO_DA_FRENTE/` (s1: DEFINE 1.2, DESIGN 1.3, governança, BUILD_REPORT, ledger da revisão; s2: os mesmos com sufixo `_s2`) · `sdd/releases/F41_CUSTO_DA_FRENTE/` (s1 e s2) · custo `sdd/reports/CUSTO_F41_CUSTO_DA_FRENTE.md` e `CUSTO_FRENTE_F41.md` · evidência `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/` (s2: `-s2` e AT-011, AT-012) |
@@ -44,20 +44,10 @@
 
 ## Falta
 
-**Retomada da s2 (na ordem):**
-1. ✅ Deploy da s2 confirmado pelo commit: `deploy-do-sha.sh` = NO AR (run 47544613766); Release `v2.43.1` publicada
-   em 2026-12-05 18:02 UTC com o pacote e o `SHA256SUMS.txt`. Falta só registrar: smoke depois do deploy (slot vazio) e
-   `seguranca-app.sh` (desligado, sem app).
-2. Já feito, commitado na branch: colheita na fila (`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T165329Z`), bloco
-   Publicado, esta ficha, documentos da s2 em `sdd/archive/F41_CUSTO_DA_FRENTE/*_s2.md`.
-3. `bash sdd/bin/marca-fase.sh fim release F41_CUSTO_DA_FRENTE` e `bash sdd/bin/custo-feature.sh F41_CUSTO_DA_FRENTE`.
-4. Frente: `T=$(mktemp -d)`, `roadmap.sh ficha F41 > $T/ficha.md`, `custo-feature.sh --frente F41 --ficha $T/ficha.md`
-   e `roadmap-gravar.sh ficha F41 --de $T/ficha.md --push`.
-5. **Não encerrar a F41** (decisão do Roberto: vem a s3). `roadmap-gravar.sh editar F41 --proxima "s3: custo no quadro
-   (regenerar relatórios antigos, fase e modelo no JSON)" --push`; na ficha da frente, a decisão B + C (abaixo).
-6. Commit de papel com os relatórios de custo (git add por nome), `push-de-papel.py` (esperado NAO_PUBLICA), aterrissar
-   numa worktree temporária de `origin/main` por cherry-pick dos commits de papel da branch e push. Depois,
-   `roadmap-publicar.sh` (o token `sdd-open` está guardado) e remover a worktree temporária.
+**s2 fechada (2026-12-05):** deploy confirmado pelo commit (run 47544613766); smoke depois do deploy pulado (slot
+vazio); conferência do app desligada (sem `security.app_url`: o SDD Open é pacote, sem app); marca da release fechada;
+custo da F41 US$ 34,12 + n/d nominal (US$ 0,0262 + n/d pago), frente fechando exata (Fora da conta: 0); linha de custo e
+decisões da s3 na ficha da frente (`e073103`); `proxima: s3` na fila (`288d224`); a F41 não foi encerrada.
 
 **s3 — custo no quadro (decidida em 05/12/2026, B + C):**
 - Achado: as marcas de fase (`sdd/traces/`, fora do git) sumiram com as pastas das frentes removidas; sobrou cópia só
@@ -72,7 +62,7 @@
   fase, modelo, tokens, nominal, pago; `n/d` explícito; marca de medição parcial). A tela na plataforma é outra frente,
   no repositório dela.
 - Pergunta ao Roberto antes do Define: os alunos veem o quadro? O custo aparece para eles?
-- Recomendação: conduzir a s3 numa sessão nova, aberta nesta pasta, depois do papel da s2.
+- Recomendação: conduzir a s3 numa sessão nova, aberta nesta pasta, numa branch nova a partir de `origin/main`.
 
 🐛 bug fix
 - Nenhum conhecido. Os 2 defeitos do relatório real da s1 (total que não fechava com as fases; sub-linha
@@ -122,9 +112,9 @@ Curadoria: na fila (s1: `sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z
 ## Prompt de retomada
 
 ```text
-Retome a F41 (Custo da frente) do SDD Open numa sessão aberta em ~/rdd-worktrees/sdd-open-f41-custo-da-frente, branch
-f41s2-custo-arredondamento. Leia sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md e siga "Retomada da s2" na seção Falta,
-na ordem (o deploy da v2.43.1 já está confirmado): fechar a marca e o custo, gravar a linha da frente, NÃO encerrar a
-F41 (vem a s3), commit de papel e quadro. Depois, a s3 (custo no quadro), pelo plano da mesma seção. O sdd/config.yaml
-desta pasta é local: nunca o commite. Pare antes de publicar qualquer release e mostre gate, achados, testes e custo.
+Abra a s3 da F41 (Custo da frente) do SDD Open numa sessão aberta em ~/rdd-worktrees/sdd-open-f41-custo-da-frente, numa
+branch nova a partir de origin/main. Leia sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md, seção Falta, "s3 — custo no
+quadro" (decisão B + C), e a ficha da frente (sdd/frentes/F41.md). Antes do Define, pergunte ao Roberto se os alunos
+veem o quadro e se o custo aparece para eles. Fluxo completo (Define, Design, Build, revisão, release). O sdd/config.yaml
+desta pasta é local: nunca o commite. Pare antes de publicar e mostre gate, achados, testes e custo.
 ```
