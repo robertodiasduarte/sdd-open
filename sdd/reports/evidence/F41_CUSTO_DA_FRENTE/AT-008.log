@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at008 test_f41_custo_da_frente)
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.277s
+
+OK
+AT-008 aviso de sessão fora da pasta (PASS 1 · FAIL 0)
+[exit=0]

@@ -1,0 +1,38 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at009_pasta_apontada test_f41_custo_da_frente)
+# sabotagem: sdd/bin/custo-feature.sh: «cmd += ["--dir", DIRS_SESSOES[agente]]» → «pass» (cópia de HEAD e035731)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at009_pasta_apontada (test_f41_custo_da_frente.AT009DirSessoes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.n3nZEx/copia/tests/test_f41_custo_da_frente.py", line 297, in test_at009_pasta_apontada
+    self.assertEqual(next(c for c in linhas(out) if c[0] == "define")[2], "1000", out)
+AssertionError: '0' != '1000'
+- 0
++ 1000
+ : # Custo — F41_TESTE
+
+> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-04 12:47 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).
+
+| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| define | 1 | 0 | 0 | 0 | 0 | n/d | n/d | 0h00m00s |
+| sem fase | 0 | 0 | 0 | 0 | 0 | n/d | n/d | 0h00m00s |
+| revisão | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |
+| **total** | 1 | 0 | 0 | 0 | 0 | n/d | n/d | 0h00m00s |
+
+Voltas do Verify Gate: 0 (nenhuma no trace).
+Leitores de sessão: claude SEM REGISTRO (pasta apontada à mão) · codex SEM REGISTRO.
+Fora da conta: 1 (fase: nenhuma mensagem lida em define: agente sem leitor ou sem registro).
+Modelos sem preço: nenhum.
+⚠️ Sessão fora da pasta: nenhuma sessão de agente lida na pasta apontada tem mensagem em define. A frente se conduz numa sessão aberta na pasta dela, que é onde o custo procura as conversas. Se o trabalho foi feito numa sessão aberta em outra pasta, rode de novo apontando a pasta das sessões: custo-feature.sh F41_TESTE --dir-sessoes claude=<pasta> (no Claude Code, ~/.claude/projects/ seguido do caminho da pasta da sessão com cada caractere fora de A-Z, a-z e 0-9 trocado por -).
+RESULTADO: MEDIDO
+→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.239s
+
+FAILED (failures=1)
+[exit=1]

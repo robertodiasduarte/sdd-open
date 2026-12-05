@@ -1,0 +1,38 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_windows.Decodificacao.test_subprocess_nunca_chama_bash_pelo_nome test_f16_textos.NovaSessao.test_aviso_final_nas_duas_formas test_f17_textos.NewSessionDoStarter.test_c4_textos_curtos)
+FFF
+======================================================================
+FAIL: test_subprocess_nunca_chama_bash_pelo_nome (test_windows.Decodificacao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_windows.py", line 138, in test_subprocess_nunca_chama_bash_pelo_nome
+    self.assertEqual(fora, [], "chame o bash pelo caminho (BASH de tests/apoio.py; SDD_<SCRIPT>_BASH; achar_bash)")
+AssertionError: Lists differ: ['sdd/bin/custo-feature.sh:1030'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'sdd/bin/custo-feature.sh:1030'
+
+- ['sdd/bin/custo-feature.sh:1030']
++ [] : chame o bash pelo caminho (BASH de tests/apoio.py; SDD_<SCRIPT>_BASH; achar_bash)
+
+======================================================================
+FAIL: test_aviso_final_nas_duas_formas (test_f16_textos.NovaSessao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f16_textos.py", line 142, in test_aviso_final_nas_duas_formas
+    self.assertIn("em modo terminal: `⚠️ Continue num terminal novo aberto na pasta da frente. Esta sessão do agente "
+AssertionError: 'em modo terminal: `⚠️ Continue num terminal novo aberto na pasta da frente. Esta sessão do agente continua presa\n     à pasta onde foi aberta — nenhum cd muda isso. Build, commit e push rodam lá.`' not found in ' — Responda\n\n1. **Caminho** da pasta e **nome da branch**.\n2. **Como encerrar**: a `sdd-release` de dentro da pasta nova; à mão, depois de integrar,\n   `git worktree 
+
+======================================================================
+FAIL: test_c4_textos_curtos (test_f17_textos.NewSessionDoStarter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f17_textos.py", line 157, in test_c4_textos_curtos
+    self.assertIn("nenhum cd muda isso. Build, commit e push rodam lá dentro.`", self.s)
+AssertionError: 'nenhum cd muda isso. Build, commit e push rodam lá dentro.`' not found in '---\nname: sdd-new-session\ndescription: >-\n  Abre uma frente de trabalho isolada do SDD Open: confere antes, pelo checar.sh da sdd-checar-ambiente\n  (ou à mão, sem bash), se a pasta, o git, o repositório, o remoto e o acesso a ele estão no lugar (sem\n  pedir senha e sem criar nada se algo faltar), cria 
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.047s
+
+FAILED (failures=3)
+[exit=1]

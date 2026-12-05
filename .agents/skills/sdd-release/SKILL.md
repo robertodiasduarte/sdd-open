@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos s
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.26.0"
+  version: "2.27.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,7 +15,7 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.26.0 · dez/2026`
+`sdd-release v2.27.0 · dez/2026`
 
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
@@ -97,6 +97,13 @@ Linha `AVISO: investigação:` na saída (curta que toca o banco sem `INVESTIGAC
 `aviso_investigacao: "<a linha>"` no ledger; não aborta nem muda a trilha.
 Com `sdd/bin/roadmap.sh`, rode `bash sdd/bin/roadmap.sh lint` (11, sem a fila ⇒ nada): exit 2 ⇒ aviso no bloco do OK ("a fila
 de frentes tem erro; `roadmap.sh lint` mostra a linha"), nunca aborta; 0 ⇒ o número de avisos vai para o relatório final.
+**Custo (F41).** A frente se conduz numa sessão aberta na pasta dela: é ali que o custo procura as conversas. Esta
+sessão aberta em outra pasta ⇒ diga isso em 1 linha no bloco do OK (as fases vão sair sem custo) e siga. Rode
+`bash sdd/bin/custo-feature.sh {F} --saida -` e leia duas linhas: `Modelos sem preço:` diferente de `nenhum.` ⇒ aviso
+(🟡 CONCERNS, nunca bloqueia) "modelo sem preço: <lista>; copie o preço da página oficial para `sdd/precos/`, com a URL
+e a data", e quem faz a release atualiza a tabela; `⚠️ Sessão fora da pasta:` ⇒ repita a linha no bloco do OK e, se a
+pessoa souber a pasta da sessão que fez o trabalho, o fecho usa `--dir-sessoes claude=<pasta>` (nunca adivinhe pelo
+horário).
 
 **0a. Determinístico**, sobre `origin/{default_branch}...HEAD`, em paralelo:
 
@@ -452,6 +459,13 @@ até 20 linhas) e a colheita, que sem DESIGN nem BUILD_REPORT dá `0 deltas (sem
 
 Feche com o **resumo de etapa** (`sdd/templates/fragments/RESUMO_ETAPA.md`); o 🏃 é
 `/sdd-release`. O resumo não repete o relatório final nem a ficha: diz onde estamos e o que vem depois. Antes dele, `bash sdd/bin/marca-fase.sh fim release {F}` e `bash sdd/bin/custo-feature.sh {F}`, que grava `sdd/reports/CUSTO_{F}.md` (`sdd/templates/fragments/MARCA_FASE.md`).
+**Custo da frente (F41).** Com `sdd/bin/roadmap.sh` e a feature na linha `features:` de uma frente `<ID>` da fila:
+`T="$(mktemp -d)"`, `bash sdd/bin/roadmap.sh ficha <ID> > "$T/ficha.md"` e
+`bash sdd/bin/custo-feature.sh --frente <ID> --ficha "$T/ficha.md"`, que grava `sdd/reports/CUSTO_FRENTE_<ID>.md` (vai no
+commit com o `CUSTO_{F}.md`) e troca a linha `- Custo da frente …` do Diagnóstico da cópia (sempre uma só). Depois,
+`bash sdd/bin/roadmap-gravar.sh ficha <ID> --de "$T/ficha.md" --push`: o OK da publicação cobre, porque só muda essa
+linha, que fica no repositório (o Diagnóstico não sai no quadro publicado). Sem a fila, sem a ficha (`roadmap.sh ficha`
+sai 11) ou `--frente` saindo 2 ⇒ nada; outro exit ⇒ a linha do erro no resumo, sem parar.
 
 ### Fluxo encadeado
 

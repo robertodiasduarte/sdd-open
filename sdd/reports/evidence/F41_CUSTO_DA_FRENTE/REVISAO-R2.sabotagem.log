@@ -1,0 +1,17 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at002_nome test_f41_custo_da_frente)
+# sabotagem: sdd/bin/custo-feature.sh: «isinstance(x, str) and NOME_FILA_RE.match(x)]» → «isinstance(x, str) and FEATURE_RE.match(x)]» (cópia de HEAD 3ff05e8)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at002_nome_que_a_fila_aceita_e_o_custo_nao (test_f41_custo_da_frente.AT002Lacunas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HBdPGW/copia/tests/test_f41_custo_da_frente.py", line 420, in test_at002_nome_que_a_fila_aceita_e_o_custo_nao
+    self.assertIn("Features sem relatório: 2 (F7/S2, %s)" % longo, texto)
+AssertionError: 'Features sem relatório: 2 (F7/S2, F7_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)' not found in '# Custo da frente — F7\n\n> Gerado por `sdd/bin/custo-feature.sh --frente F7` em 2026-12-05 05:46 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.\n\n## Por feature\n\n| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---:|---:|---:|---:|---:|---:|\n| F7_A | 10 | 1 | 0 | 0 | 0.0000 | 0.0010 |\n\n## Por modelo\n\n| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---|---:|---:|---:|---:|---:|---:|\n| claude | modelo-a | 10 | 1 | 0 | 0 | 0.0000 | 0.0010 |\n| **total** |  | 10 | 1 | 0 | 0 | 0.0000 | 0.0010 |\n\nFeatures com relatório: 1 de 1.\nFeatures sem relatório: nenhuma.\nModelos sem preço: nenhum.\nFora da conta: 0.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.340s
+
+FAILED (failures=1)
+[exit=1]

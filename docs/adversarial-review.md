@@ -260,6 +260,7 @@ never uses the network.
 bash sdd/bin/marca-fase.sh inicio|fim <phase> <FEATURE>
 bash sdd/bin/custo-feature.sh <FEATURE> [--saida <file>|-] [--precos <folder>] [--reviews <folder>] [--ledgers <folder>]
 bash sdd/bin/custo-feature.sh --linha-de-base <map.tsv> [--precos <folder>] [--reviews <folder>]
+bash sdd/bin/custo-feature.sh --frente <ID> [--ficha <file>] [--saida <file>|-]
 ```
 
 `eval-revisores` measures only the review. `custo-feature` answers "what did this feature cost, phase by
@@ -299,6 +300,35 @@ own, with the source and the date, or passes `--precos <folder>` with tables kep
 `n/d` never counts as zero: the total reads `US$ x + n/d` (also for a review cost written `US$ n + $?`). With no mark at all, `sem fase` is `n/d`, with a
 note. Sums use exact decimal arithmetic. The report also shows the Verify Gate runs from the trace ("2 (green
 on the 2nd)") and everything left out (unreadable lines, pairs with no price, a phase with no end).
+
+**Model per row (F41).** Right under each phase, `sem fase` and `revisão`, one `↳ modelo <agent> · <model>` sub-row
+per model shows its tokens and cost, out of the total. Sums are exact and each cell is rounded once, when written; when
+the written parts do not add up to the row's written value, a `↳ arredondamento` sub-row shows the difference
+(`<0.000001` counts as its ceiling, never zero). The `Modelos sem preço:` line names each `agent · model` used with no
+price, in sessions and in subscription review roles; `sdd-release` turns it into a warning (CONCERNS verdict) without
+blocking.
+
+**Project prices.** Without `--precos`, the script reads the registry's table and, on top of it, pair by pair, the
+project's `sdd/precos/precos.tsv` and `sdd/precos/precos-cache.tsv`. The `sdd/precos/` folder stays out of the package
+(`git archive` and `init` do not carry it): a vendor's price lives in the project that uses it, copied from the
+official page with the URL and the date. A model priced by prompt-size tier does not fit a one-price table: leave it
+out with a comment, and it shows `n/d`.
+
+**A session opened in the front's folder.** The Claude Code reader looks for conversations in
+`~/.claude/projects/<front folder, converted>`: only a session opened in the front's folder enters the cost. So a front
+is run in a session opened in its own folder. A marked phase with no message read gets the `⚠️ Sessão fora da pasta:`
+line, which states the cause and the fix. If the work was done in a session opened in another folder, point to the
+sessions folder by hand: `--dir-sessoes claude=<folder>` (repeatable, one per agent) passes the reader's `--dir`, and
+the report says "pasta apontada à mão", never the path. Everything that folder holds inside the phase windows counts;
+the script never looks for a session in another folder by time, because other sessions run at the same time.
+
+**Front total.** `--frente <ID>` adds up the `sdd/reports/CUSTO_<FEATURE>.md` of the front's features (the queue's
+`features:` line, read by `roadmap.sh estado --json`) into `sdd/reports/CUSTO_FRENTE_<ID>.md`: one row per feature (no
+report: `n/d`), one per model (a report from before F41 goes to `sem modelo`) and the total, which matches the sum of
+the model rows. `--ficha <file>` replaces, in the `## Diagnóstico` section of a copy of the front's card, the
+`- Custo da frente …` line (always a single one), which `sdd-release` saves with `roadmap-gravar.sh ficha`. The total
+stays in the repository only: the Diagnóstico never reaches the published board. Exits: `0` MEDIDO · `2` SEM DADOS (no
+feature with a report) · `64` usage (ID, queue, front not in the queue, card without `## Diagnóstico`).
 
 `--linha-de-base` takes a map with three tab-separated columns (feature · folder whose sessions to read ·
 ledger, or `-`). It prints one row per feature: sessions (nominal, whole sessions, no phase split), review

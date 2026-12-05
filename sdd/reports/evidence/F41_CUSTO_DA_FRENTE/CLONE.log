@@ -1,0 +1,4 @@
+$ git clone --no-local <pasta da frente> <scratch> && (cd <scratch> && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py')   # commit e104d92
+Ran 3684 tests in 2715.647s
+OK (skipped=10)
+[exit=0]

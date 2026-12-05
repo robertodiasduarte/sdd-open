@@ -1,0 +1,17 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at002_formas test_f41_custo_da_frente)
+# sabotagem: sdd/bin/custo-feature.sh: «falta.append(feat)» → «pass» (cópia de HEAD e035731)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at002_formas (test_f41_custo_da_frente.AT002Lacunas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.g38R4Q/copia/tests/test_f41_custo_da_frente.py", line 407, in test_at002_formas
+    self.assertIn("Features sem relatório: 1 (F7_C)", texto)
+AssertionError: 'Features sem relatório: 1 (F7_C)' not found in '# Custo da frente — F7\n\n> Gerado por `sdd/bin/custo-feature.sh --frente F7` em 2026-12-04 12:47 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.\n\n## Por feature\n\n| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---:|---:|---:|---:|---:|---:|\n| F7_A | 10 | 1 | 0 | 0 | n/d | ≈1.5000 + n/d |\n| F7_B | 5 | 0 | 0 | 0 | 0.0000 | <0.000001 |\n| F7_C | — | — | — | — | n/d | n/d |\n\n## Por modelo\n\n| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---|---:|---:|---:|---:|---:|---:|\n| claude | modelo-a | 10 | 1 | 0 | 0 | n/d | ≈1.5000 + n/d |\n| — | sem modelo | 5 | 0 | 0 | 0 | 0.0000 | 0.000001 |\n| **total** |  | 15 | 1 | 0 | 0 | 0.0000 + n/d | ≈1.500001 + n/d |\n\nFeatures com relatório: 3 de 3.\nFeatures sem relatório: nenhuma.\nModelos sem preço: nenhum.\nFora da conta: 0.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.299s
+
+FAILED (failures=1)
+[exit=1]

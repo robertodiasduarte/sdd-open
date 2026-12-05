@@ -1,0 +1,26 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at001 test_f41_custo_da_frente)
+FF
+======================================================================
+FAIL: test_at001_saida_traco_nao_grava (test_f41_custo_da_frente.AT001Frente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 385, in test_at001_saida_traco_nao_grava
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 
+
+======================================================================
+FAIL: test_at001_soma (test_f41_custo_da_frente.AT001Frente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 362, in test_at001_soma
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --frente
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.267s
+
+FAILED (failures=2)
+[exit=1]

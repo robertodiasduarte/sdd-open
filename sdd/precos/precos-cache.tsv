@@ -1,0 +1,11 @@
+# precos-cache.tsv DO PROJETO SDD Open — tarifa pública do CACHE por modelo, em US$ por milhão de tokens. 6 colunas:
+#   engine · modelo · usd_mtok_cache_lido · usd_mtok_cache_criado · fonte (URL https:// da página oficial) · conferido_em
+# cache lido = "Cache hits and refreshes"; cache criado = "1h cache writes": nas sessões deste projeto o cache gravado é
+# quase todo de validade 1 h (medido nos registros em 04/12/2026). Fora do pacote, como a precos.tsv ao lado; os
+# mesmos modelos fora, pelo mesmo motivo (claude-haiku-5-5 e gpt-6.1-sol: preço por faixa de tamanho do prompt).
+claude	claude-opus-5-5	0.20	8	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-sonnet-5-5	0.10	4	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-fable-5-2	0.20	16	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-fable-5-1	0.25	20	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-opus-5	0.50	10	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-opus-4-8	0.50	10	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04

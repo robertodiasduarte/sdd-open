@@ -1,0 +1,47 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at010_ficha test_f41_custo_da_frente)
+# sabotagem: sdd/bin/custo-feature.sh: «if not x.startswith(FICHA_LINHA)» → «if True» (cópia de HEAD e035731)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_at010_ficha (test_f41_custo_da_frente.AT010Ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oCUQGi/copia/tests/test_f41_custo_da_frente.py", line 467, in test_at010_ficha
+    self.assertEqual(len(custo), 1, texto)
+AssertionError: 3 != 1 : # F7 Sete
+
+## Objetivo
+
+Somar.
+
+## Benefícios
+
+Ver.
+
+## Principais funções
+
+- somar
+
+## Diagnóstico
+
+Hoje não se soma.
+- Custo da frente (2026-12-04): US$ 0.5000 + n/d nominal · US$ 0.0000 + n/d pago · 1 de 3 features com relatório; por modelo em sdd/reports/CUSTO_FRENTE_F7.md.
+- Custo da frente (2026-12-04): US$ 0.5000 + n/d nominal · US$ 0.0000 + n/d pago · 1 de 3 features com relatório; por modelo em sdd/reports/CUSTO_FRENTE_F7.md.
+- Custo da frente (2026-12-04): US$ 0.7500 + n/d nominal · US$ 0.0000 + n/d pago · 2 de 3 features com relatório; por modelo em sdd/reports/CUSTO_FRENTE_F7.md.
+
+## Decisões
+
+- nenhuma
+
+## Perguntas abertas
+
+## Prompt de início
+
+Abra a frente F7.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.198s
+
+FAILED (failures=1)
+[exit=1]

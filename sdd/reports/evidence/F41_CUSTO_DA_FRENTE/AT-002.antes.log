@@ -1,0 +1,29 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at002 test_f41_custo_da_frente)
+FF
+======================================================================
+FAIL: test_at002_formas (test_f41_custo_da_frente.AT002Lacunas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 397, in test_at002_formas
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --frente
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at002_linha_forjada_e_ignorada (test_f41_custo_da_frente.AT002Lacunas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 417, in test_at002_linha_forjada_e_ignorada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --frente
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.219s
+
+FAILED (failures=2)
+[exit=1]

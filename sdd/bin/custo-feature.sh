@@ -10,9 +10,24 @@
 #
 # USO-INICIO
 #   custo-feature.sh <FEATURE> [--raiz <pasta>] [--saida <arquivo>|-] [--precos <pasta>] [--reviews <pasta>]
-#                    [--ledgers <pasta>] [--registry <registry.tsv>]
+#                    [--ledgers <pasta>] [--registry <registry.tsv>] [--dir-sessoes <agente>=<pasta> ...]
 #       grava <raiz>/sdd/reports/CUSTO_<FEATURE>.md (--saida - só imprime) com uma linha por fase, `sem fase`
 #       (o que caiu entre a 1ª e a última marca fora de qualquer par início/fim), `revisão` e o total
+#       F41: logo abaixo de cada fase, de `sem fase` e de `revisão`, uma sub-linha `↳ modelo <agente> · <modelo>` por
+#       modelo (fora do total) e, quando as parcelas escritas não somam o valor escrito da linha, `↳ arredondamento`
+#       com a diferença; as linhas `Modelos sem preço: …` e, com fase marcada sem nenhuma mensagem de sessão,
+#       `⚠️ Sessão fora da pasta: …`. A frente se conduz numa sessão aberta na pasta dela: é ali que os leitores procuram.
+#       --dir-sessoes <agente>=<pasta>: o leitor sdd/bin/adapters/sessao-<agente>.py lê <pasta> (o --dir dele; no
+#       Claude Code, ~/.claude/projects/<pasta da sessão convertida>) em vez da pasta padrão; repetível, um por agente.
+#       Tudo o que essa pasta tiver dentro das janelas das fases conta: nunca se atribui sessão pelo horário fora dela.
+#   custo-feature.sh --frente <ID> [--ficha <arquivo>] [--raiz <pasta>] [--saida <arquivo>|-]
+#       F41: soma os sdd/reports/CUSTO_<FEATURE>.md das features da frente (a linha features: da fila, lida pelo
+#       roadmap.sh estado --json) em <raiz>/sdd/reports/CUSTO_FRENTE_<ID>.md: uma linha por feature, uma por modelo e
+#       o total; feature sem relatório é n/d, relatório anterior à F41 entra em `sem modelo`.
+#       --ficha: troca, na seção ## Diagnóstico desse arquivo (uma cópia da ficha da frente), a linha
+#       `- Custo da frente …` (sempre uma só); a sdd-release grava a cópia com roadmap-gravar.sh ficha.
+#       0 MEDIDO · 2 SEM DADOS (nenhuma feature da frente com relatório) · 64 uso (ID, fila, frente fora da fila,
+#       ficha sem ## Diagnóstico)
 #   custo-feature.sh --linha-de-base <mapa.tsv> [--saida <arquivo>|-] [--precos <pasta>] [--reviews <pasta>]
 #                    [--registry <registry.tsv>]
 #       mapa: 3 colunas separadas por TAB — feature · raiz (pasta das sessões daquela frente) · ledger (ou -);
@@ -27,6 +42,7 @@
 #       caiu na janela dele. A sub-linha NÃO entra no total: o que ela mostra já está na fase em que o papel rodou.
 #       --raiz: padrão a raiz do repositório git (fora dele, a pasta atual)
 #       --precos: pasta com precos.tsv e precos-cache.tsv; padrão a pasta do registry (a do projeto, senão a do pacote)
+#                 e, por cima, par agente · modelo por par, <raiz>/sdd/precos/ (os preços do projeto, fora do pacote)
 #       --reviews: padrão review.output_dir do sdd/config.yaml (sdd/reports/reviews) · --ledgers: padrão sdd/reviews
 #       pago    = custo de agente ou engine pay-per-token (assinatura conta 0; cobrança desconhecida, n/d)
 #       nominal = tokens × tarifa (entrada e saída da precos.tsv; cache lido e criado da precos-cache.tsv), mais o
@@ -57,7 +73,8 @@ if ! sdd_python_pronto; then
 fi
 
 SDD_CUSTO_BIN="$(cd "${_sdd_bin}" && { pwd -W 2>/dev/null || pwd; })"
-export SDD_CUSTO_BIN
+SDD_CUSTO_BASH="${BASH:-bash}"   # LM-029: o roadmap.sh roda com o mesmo bash, nunca o do WSL
+export SDD_CUSTO_BIN SDD_CUSTO_BASH
 
 exec python3 -B - "$@" <<'PY'
 import sys as _sdd_sys  # LM-015: saída em UTF-8 e "\n" também no Windows
@@ -74,6 +91,7 @@ BIN = os.environ["SDD_CUSTO_BIN"]
 PACOTE_REVIEW = os.path.normpath(os.path.join(BIN, "..", "review"))
 # \Z, não $: o $ do Python aceita uma quebra de linha no fim (R2 da rodada 4)
 FEATURE_RE = re.compile(r"^[A-Za-z0-9_.-]{1,80}\Z")
+NOME_FILA_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*\Z")   # o NOME do roadmap.sh: o que a fila aceita
 MODELO_RE = re.compile(r"^[A-Za-z0-9._:/@-]{1,80}\Z")
 PASTA_RE = re.compile(r"^EXTERNAL_REVIEW_\d{8}-\d{6}(?:-\d+)?\Z")
 PASTA_NO_TEXTO = re.compile(r"EXTERNAL_REVIEW_\d{8}-\d{6}(?:-\d+)?")
@@ -86,6 +104,12 @@ RODADA_DESIGN_RE = re.compile(r"^rodada=D\d+\Z")
 SEM_RESULTADO_RE = re.compile(r"^\s*sem resultado:\s*rodada=(?:\d+[a-z]?|D\d+)\s+(EXTERNAL_REVIEW_\d{8}-\d{6}(?:-\d+)?)\s*(?:—|–|-{1,2})")
 PAPEIS = ("reviewer", "revisor2", "auditor", "desempate")
 TOKENS = ("entrada", "saida", "cache_lido", "cache_criado")
+# F41: o molde exato das células que este script escreve (o --frente só aceita isto: S17 e LM-062)
+DINHEIRO_RE = re.compile(r"^(-)?(≈)?(<)?(\d{1,12}(?:\.\d{1,12})?)( \+ n/d)?\Z")
+AGENTE_RE = re.compile(r"^[a-z][a-z0-9_-]{0,39}\Z")
+SUB_MODELO_RE = re.compile(r"^↳ modelo ([a-z][a-z0-9_-]{0,39}) · ([A-Za-z0-9._:/@-]{1,80}|\?)\Z")
+TOKEN_RE = re.compile(r"^\d{1,15}\Z")
+FRENTE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}\Z")
 MILHAO = Decimal(1000000)
 
 
@@ -157,11 +181,19 @@ def tsv(caminho, colunas):
 # ── argumentos ──────────────────────────────────────────────────────────────────────────────────────
 args = sys.argv[1:]
 op = {"--raiz": None, "--saida": None, "--precos": None, "--reviews": None, "--ledgers": None, "--registry": None,
-      "--linha-de-base": None, "--execucao": None}
+      "--linha-de-base": None, "--execucao": None, "--frente": None, "--ficha": None}
 feature = None
+DIRS_SESSOES = {}   # F41: agente → pasta das sessões apontada à mão (--dir-sessoes)
+dir_sessoes_brutos = []
 i = 0
 while i < len(args):
     a = args[i]
+    if a == "--dir-sessoes":
+        if i + 1 >= len(args) or args[i + 1] == "":
+            para("--dir-sessoes pede um valor: <agente>=<pasta>")
+        dir_sessoes_brutos.append(args[i + 1])
+        i += 2
+        continue
     if a in op:
         if i + 1 >= len(args) or args[i + 1] == "" or (args[i + 1].startswith("--") and args[i + 1] != "-"):
             para("%s pede um valor" % a)
@@ -174,7 +206,17 @@ while i < len(args):
         para("argumento a mais: " + a)
     feature = a
     i += 1
-if op["--execucao"] is not None:
+if op["--ficha"] is not None and op["--frente"] is None:
+    para("--ficha só vale com --frente <ID>")
+if dir_sessoes_brutos and (op["--frente"] is not None or op["--execucao"] is not None
+                           or op["--linha-de-base"] is not None):
+    para("--dir-sessoes vale só no modo feature (custo-feature.sh <FEATURE> --dir-sessoes <agente>=<pasta>)")
+if op["--frente"] is not None:
+    if feature is not None or op["--execucao"] is not None or op["--linha-de-base"] is not None:
+        para("--frente não leva FEATURE, --execucao nem --linha-de-base")
+    if not FRENTE_RE.match(op["--frente"]):
+        para("ID de frente inválido: só A-Z, a-z, 0-9, _, . e -, até 40 caracteres")
+elif op["--execucao"] is not None:
     if feature is not None or op["--linha-de-base"] is not None:
         para("--execucao não leva FEATURE nem --linha-de-base")
 elif op["--linha-de-base"] is None:
@@ -213,15 +255,23 @@ if op["--ledgers"] and not os.path.isdir(ledgers):
 COBRANCA = {c[0]: c[3] for c in tsv(registry, 9)}
 
 
+def ler_tabela(arq):
+    t = {}
+    for c in tsv(arq, 6):   # arquivo ausente ou ilegível = tabela vazia (ler devolve None)
+        a, b = decimal(c[2]), decimal(c[3])
+        if a is not None and b is not None:
+            t[(c[0], c[1])] = (a, b)
+    return t
+
+
 def tabela_precos(nome):
     arq = os.path.join(dir_precos, nome)
     if not os.path.isfile(arq) and not op["--precos"]:
         arq = os.path.join(PACOTE_REVIEW, nome)
-    t = {}
-    for c in tsv(arq, 6):
-        a, b = decimal(c[2]), decimal(c[3])
-        if a is not None and b is not None:
-            t[(c[0], c[1])] = (a, b)
+    t = ler_tabela(arq)
+    if not op["--precos"]:
+        # F41 (Decision 4): os preços do projeto, fora do pacote, vencem par agente · modelo por par
+        t.update(ler_tabela(os.path.join(raiz, "sdd", "precos", nome)))
     return t
 
 
@@ -252,6 +302,7 @@ def nominal_estimado(meta, papel, precos, cache):
 
 
 SEM_PRECO = set()
+MODELOS_SEM_PRECO = set()   # F41: (agente, modelo) usado e sem preço, nas sessões e nos papéis por assinatura
 ILEGIVEIS = [0]   # registros ilegíveis da última leitura de sessões
 
 
@@ -275,6 +326,7 @@ def custo_msg(engine, m):
     if m["entrada"] or m["saida"]:
         if p is None:
             SEM_PRECO.add("%s · %s (entrada e saída, precos.tsv)" % (engine, m["modelo"]))
+            MODELOS_SEM_PRECO.add((engine, m["modelo"]))
             nominal = None
         else:
             nominal += (Decimal(m["entrada"]) * p[0] + Decimal(m["saida"]) * p[1]) / MILHAO
@@ -282,6 +334,7 @@ def custo_msg(engine, m):
         c = PRECOS_CACHE.get((engine, m["modelo"]))
         if c is None:
             SEM_PRECO.add("%s · %s (cache, precos-cache.tsv)" % (engine, m["modelo"]))
+            MODELOS_SEM_PRECO.add((engine, m["modelo"]))
             nominal = None
         elif nominal is not None:
             nominal += (Decimal(m["cache_lido"]) * c[0] + Decimal(m["cache_criado"]) * c[1]) / MILHAO
@@ -340,13 +393,17 @@ def leitores():
     return [(n[len("sessao-"):-len(".py")], os.path.join(pasta, n)) for n in nomes]
 
 
-def ler_sessoes(raiz_sessoes):
+def ler_sessoes(raiz_sessoes, dirs=None):
     """{agente: [registros]}, o estado de cada leitor (LIDO, SEM REGISTRO, FALHOU) e quantos registros ilegíveis
-    vieram. Leitor que falha fica None: o custo dele é n/d, nunca zero."""
+    vieram. Leitor que falha fica None: o custo dele é n/d, nunca zero. dirs: agente → pasta das sessões apontada à
+    mão (o --dir do leitor; F41)."""
     dados, estado, ILEGIVEIS[0] = {}, {}, 0
     for agente, prog in leitores():
+        cmd = [sys.executable, "-B", prog, "--raiz", raiz_sessoes]
+        if dirs and agente in dirs:
+            cmd += ["--dir", DIRS_SESSOES[agente]]
         try:
-            r = subprocess.run([sys.executable, "-B", prog, "--raiz", raiz_sessoes], capture_output=True)
+            r = subprocess.run(cmd, capture_output=True)
         except OSError as e:
             estado[agente] = "FALHOU (%s)" % (e.strerror or "erro")
             FORA.append(("leitor " + agente, "não rodou: o agente fica n/d"))
@@ -385,6 +442,9 @@ def ler_sessoes(raiz_sessoes):
         regs.sort(key=lambda x: (x["t"], 0 if x["tipo"] == "turno" else 1))
         estado[agente] = "LIDO"
         dados[agente] = regs
+    for agente in (dirs or {}):   # o relatório diz que a pasta foi apontada, nunca o caminho dela
+        if agente in estado:
+            estado[agente] += " (pasta apontada à mão)"
     return dados, estado
 
 
@@ -467,8 +527,17 @@ def ledger_info(arq):
     return pastas, rodadas, dano
 
 
-def revisao(feat, ledger_arq):
+def chave_modelo_revisao(engine, meta, papel):
+    """(agente, modelo) de um papel da revisão: a engine sem o sufixo e o modelo sem o ` via <provedor>`."""
+    ag = engine.split(":", 1)[0]
+    mod = meta.get(papel + "_modelo", "").split(" via ", 1)[0].strip()
+    return (ag if AGENTE_RE.match(ag) else "?", mod if MODELO_RE.match(mod) and mod not in ("-", "n/d") else "?")
+
+
+def revisao(feat, ledger_arq, por_modelo=None):
     conta = conta_nova()
+    if por_modelo is None:
+        por_modelo = {}
     citadas = set()
     if ledger_arq and os.path.isfile(ledger_arq):
         info = ledger_info(ledger_arq)
@@ -503,14 +572,17 @@ def revisao(feat, ledger_arq):
             bruto = meta.get(papel + "_custo", "")
             if not engine or engine == "-":
                 continue
+            sub = por_modelo.setdefault(chave_modelo_revisao(engine, meta, papel), conta_nova())
             if bruto in ("", "-"):   # R4 da rodada 3: o papel rodou e o custo não foi gravado — n/d, nunca zero
                 marca_nd(conta)
+                marca_nd(sub)
                 continue
             for k, campo in (("entrada", "_tokens_entrada"), ("saida", "_tokens_saida"),
                              ("cache_lido", "_tokens_cache_lido"), ("cache_criado", "_tokens_cache_criado")):
                 v = meta.get(papel + campo, "")
                 if v.isdigit():
                     conta["tokens"][k] += int(v)
+                    sub["tokens"][k] += int(v)
             seg = decimal(meta.get(papel + "_segundos", ""))
             if seg is not None:
                 conta["segundos"] += seg
@@ -518,12 +590,17 @@ def revisao(feat, ledger_arq):
             if nominal is None and bruto == "assinatura":   # F23B3: engine por assinatura sem custo informado
                 nominal = nominal_estimado(meta, papel, PRECOS, PRECOS_CACHE)
                 estimado = nominal is not None
+                if nominal is None:   # F41: o papel usado sem preço sai com nome na linha "Modelos sem preço"
+                    MODELOS_SEM_PRECO.add(chave_modelo_revisao(engine, meta, papel))
             conta["estimado"] = conta["estimado"] or estimado
+            sub["estimado"] = sub["estimado"] or estimado
             cob = COBRANCA.get(engine.split(":", 1)[0], "desconhecida")
             pago = Decimal(0) if cob == "assinatura" else (nominal if cob == "pay-per-token" else None)
             soma(conta, nominal, pago)
+            soma(sub, nominal, pago)
             if incerto:
                 marca_nd(conta)
+                marca_nd(sub)
     return conta
 
 
@@ -577,11 +654,57 @@ def intervalos(marcas, fim_sessoes):
     return ivs, (marcas[0][0], fim_janela) if marcas else None
 
 
-def acumula(conta, agente, m):
+def acumula(conta, agente, m, por_modelo=None):
     for k in TOKENS:
         conta["tokens"][k] += m[k]
     nominal, pago = custo_msg(agente, m)
     soma(conta, nominal, pago)
+    if por_modelo is not None:   # F41: a mesma mensagem na sub-linha do modelo dela
+        sub = por_modelo.setdefault((agente, m["modelo"]), conta_nova())
+        for k in TOKENS:
+            sub["tokens"][k] += m[k]
+        soma(sub, nominal, pago)
+
+
+def escrito(texto):
+    """(valor, n/d?, estimado?, tem número?) que uma célula de dinheiro mostra. `n/d` e a parte `+ n/d` não entram no
+    valor; `<0.000001` vale o teto 0.000001, nunca zero (Decision 2 do DESIGN_F41). Fora do molde: None."""
+    if texto == "n/d":
+        return Decimal(0), True, False, False
+    m = DINHEIRO_RE.match(texto)
+    if not m:
+        return None
+    v = Decimal(m.group(4))
+    return (-v if m.group(1) else v), bool(m.group(5)), bool(m.group(2)), True
+
+
+def exato(v):
+    """Um valor já escrito (soma de células), sem arredondar de novo: pelo menos 4 casas."""
+    if v == v.to_integral_value() or -v.as_tuple().exponent < 4:
+        v = v.quantize(Decimal("0.0001"))
+    return format(v, "f")
+
+
+def linhas_modelo(conta, por_modelo, linha_fn):
+    """As sub-linhas `↳ modelo` de uma linha e, se as parcelas escritas não somam a linha escrita, a
+    `↳ arredondamento` com a diferença (G09). Linha toda n/d não ganha resíduo (revisão D1, N2)."""
+    saida = []
+    for ag, mod in sorted(por_modelo):
+        saida.append(linha_fn("↳ modelo %s · %s" % (ag, mod), por_modelo[(ag, mod)], sub=True))
+    if not por_modelo:
+        return saida
+    residuo = {}
+    for chave in ("pago", "nominal"):
+        linha = escrito(dinheiro(conta, chave))
+        if linha is None or not linha[3]:
+            residuo[chave] = Decimal(0)
+            continue
+        partes = sum((escrito(dinheiro(c, chave))[0] for c in por_modelo.values()), Decimal(0))
+        residuo[chave] = linha[0] - partes
+    if residuo["pago"] or residuo["nominal"]:
+        saida.append("| ↳ arredondamento | — | 0 | 0 | 0 | 0 | %s | %s | — |" % (exato(residuo["pago"]),
+                                                                              exato(residuo["nominal"])))
+    return saida
 
 
 # ── modo feature ────────────────────────────────────────────────────────────────────────────────────
@@ -591,7 +714,7 @@ def modo_feature():
     # fecha fase, e o que cai nela continua contando na fase
     marcas = [m for m in todas if not m[3].startswith("papel-")]
     marcas_papel = [m for m in todas if m[3].startswith("papel-")]
-    dados, estado = ler_sessoes(raiz)
+    dados, estado = ler_sessoes(raiz, DIRS_SESSOES)
     regs_todos = [r for v in dados.values() if v for r in v]
     fim_sessoes = max((r["t"] for r in regs_todos), default=None)
     ivs, janela = intervalos(marcas, fim_sessoes)
@@ -601,11 +724,12 @@ def modo_feature():
         contas_papel[nome] = conta_nova()
         contas_papel[nome]["execucoes"] = len(ivs_papel[nome])
         modelos_papel[nome] = set()
-    ordem, contas = [], {}
+    ordem, contas, mods = [], {}, {"sem fase": {}, "revisão": {}}
     for fase, _, _ in ivs:
         if fase not in contas:
             ordem.append(fase)
             contas[fase] = conta_nova()
+            mods[fase] = {}
         contas[fase]["execucoes"] += 1
     sem_fase = conta_nova()
     for agente, regs in dados.items():
@@ -615,8 +739,9 @@ def modo_feature():
             if m["tipo"] != "msg":
                 continue
             if janela is not None and janela[0] <= m["t"] <= janela[1]:
-                alvo = next((contas[f] for f, a, b in ivs if a <= m["t"] <= b), sem_fase)
-                acumula(alvo, agente, m)
+                fase = next((f for f, a, b in ivs if a <= m["t"] <= b), None)
+                alvo = contas[fase] if fase else sem_fase
+                acumula(alvo, agente, m, mods[fase or "sem fase"])
             # raio de impacto da release: o papel também vale fora da janela das fases (o curador do lote roda depois
             # do fim da release); ali a mensagem conta só na sub-linha dele, nunca no total
             for nome, ivp in ivs_papel.items():
@@ -651,7 +776,7 @@ def modo_feature():
         if contas[f]["itens"] == 0:   # fase marcada sem nenhuma mensagem lida: agente sem leitor ou sem registro
             FORA.append(("fase", "nenhuma mensagem lida em %s: agente sem leitor ou sem registro" % f))
             marca_nd(contas[f])
-    rev = revisao(feature, os.path.join(ledgers, "LEDGER_REVISAO_%s.md" % feature))
+    rev = revisao(feature, os.path.join(ledgers, "LEDGER_REVISAO_%s.md" % feature), mods["revisão"])
     tem_sessao = any(r["tipo"] == "msg" for r in regs_todos)
     if not marcas and (tem_sessao or falhou):   # R6 do DESIGN e R4 da rodada 2: sem marca, zero pareceria economia
         FORA.append(("marca", "nenhuma marca de fase: as sessões não foram atribuídas"))
@@ -680,18 +805,21 @@ def modo_feature():
               "| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |",
               "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
 
-    def linha(nome, c):
+    def linha(nome, c, sub=False):
         t = c["tokens"]
-        return "| %s | %d | %d | %d | %d | %d | %s | %s | %s |" % (
-            nome, c["execucoes"], t["entrada"], t["saida"], t["cache_lido"], t["cache_criado"],
-            dinheiro(c, "pago"), dinheiro(c, "nominal"), duracao(c["segundos"]))
+        return "| %s | %s | %d | %d | %d | %d | %s | %s | %s |" % (
+            nome, "—" if sub else str(c["execucoes"]), t["entrada"], t["saida"], t["cache_lido"], t["cache_criado"],
+            dinheiro(c, "pago"), dinheiro(c, "nominal"), "—" if sub else duracao(c["segundos"]))
     for f in ordem:
         linhas.append(linha(f, contas[f]))
+        linhas.extend(linhas_modelo(contas[f], mods[f], linha))   # F41: fora do total
     for nome in sorted(contas_papel):   # fora do total (Decision 3 do DESIGN_F23B2)
         rotulo = "↳ papel %s · %s" % (nome[len("papel-"):], ", ".join(sorted(modelos_papel[nome])) or "—")
         linhas.append(linha(rotulo, contas_papel[nome]))
     linhas.append(linha("sem fase", sem_fase))
+    linhas.extend(linhas_modelo(sem_fase, mods["sem fase"], linha))
     linhas.append(linha("revisão", rev))
+    linhas.extend(linhas_modelo(rev, mods["revisão"], linha))
     linhas.append(linha("**total**", total))
     linhas.append("")
     if gate:
@@ -702,8 +830,24 @@ def modo_feature():
     linhas.append("Leitores de sessão: " + (" · ".join("%s %s" % (a, estado[a]) for a in sorted(estado)) or "nenhum") + ".")
     fora = FORA + [("sem preço", p) for p in sorted(SEM_PRECO)]
     linhas.append("Fora da conta: %d%s" % (len(fora), (" (" + "; ".join("%s: %s" % x for x in fora) + ")") if fora else "") + ".")
+    linhas.append(linha_sem_preco(MODELOS_SEM_PRECO))
+    vazias = [f for f in ordem if not mods[f]]
+    if vazias:   # F41 (Decision 7): o motivo e o conserto, nunca só "SEM REGISTRO"
+        linhas.append("⚠️ Sessão fora da pasta: nenhuma sessão de agente %s tem mensagem em %s. A frente se conduz "
+                      "numa sessão aberta na pasta dela, que é onde o custo procura as conversas. Se o trabalho foi "
+                      "feito numa sessão aberta em outra pasta, rode de novo apontando a pasta das sessões: "
+                      "custo-feature.sh %s --dir-sessoes claude=<pasta> (no Claude Code, ~/.claude/projects/ seguido do "
+                      "caminho da pasta da sessão com cada caractere fora de A-Z, a-z e 0-9 trocado por -)."
+                      % ("lida na pasta apontada" if DIRS_SESSOES else "aberta nesta pasta", ", ".join(vazias), feature))
     texto = "\n".join(linhas) + "\n"
     publica(texto, os.path.join(raiz, "sdd", "reports", "CUSTO_%s.md" % feature))
+
+
+def linha_sem_preco(pares):
+    if not pares:
+        return "Modelos sem preço: nenhum."
+    return ("Modelos sem preço: %d (%s) — copie o preço da página oficial do fornecedor para sdd/precos/, com a URL e "
+            "a data." % (len(pares), "; ".join("%s · %s" % p for p in sorted(pares))))
 
 
 def publica(texto, padrao):
@@ -798,7 +942,236 @@ def modo_execucao():
     sys.exit(0)
 
 
-if op["--execucao"] is not None:
+# ── modo frente (F41: o custo de uma frente, somado dos relatórios gravados) ────────────────────────
+FICHA_LINHA = "- Custo da frente"
+
+
+def celula_ok(c):
+    """As 6 células de número de uma linha de tabela (4 tokens, pago, nominal) no molde exato, ou None."""
+    if not all(TOKEN_RE.match(x) for x in c[0:4]):
+        return None
+    pago, nominal = escrito(c[4]), escrito(c[5])
+    if pago is None or nominal is None:
+        return None
+    return [int(x) for x in c[0:4]], pago, nominal
+
+
+def acc_novo():
+    return {"tokens": [0, 0, 0, 0], "pago": [Decimal(0), False, False, False],
+            "nominal": [Decimal(0), False, False, False]}
+
+
+def acc_soma(acc, tokens, pago, nominal, sinal=1):
+    for k in range(4):
+        acc["tokens"][k] += sinal * tokens[k]
+    for chave, v in (("pago", pago), ("nominal", nominal)):
+        a = acc[chave]
+        a[0] += sinal * v[0]
+        a[1], a[2], a[3] = a[1] or v[1], a[2] or v[2], a[3] or v[3]
+
+
+def acc_dinheiro(a):
+    if not a[3]:
+        return "n/d" if a[1] else "0.0000"
+    return ("≈" if a[2] else "") + exato(a[0]) + (" + n/d" if a[1] else "")
+
+
+BRUTO_TOTAL = {}   # arquivo → (pago, nominal) como o relatório escreveu: a tabela por feature os copia
+
+
+def ler_relatorio(feat, arq):
+    """(total, [(chave do modelo, tokens, pago, nominal)], modelos sem preço) de um CUSTO_<FEATURE>.md; total None se
+    a linha **total** não se lê. Só linhas no molde exato que este script escreve (S17); o resto vai para FORA."""
+    texto = ler(arq)
+    if texto is None:
+        FORA.append((os.path.basename(arq), "ilegível"))
+        return None, [], set()
+    total, partes, sem_preco = None, [], set()
+    for ln in texto.splitlines():
+        msp = re.match(r"^Modelos sem preço: \d{1,4} \((.*?)\) — ", ln)
+        if msp:
+            for item in msp.group(1).split("; "):
+                ag_mod = item.split(" · ", 1)
+                if len(ag_mod) == 2 and AGENTE_RE.match(ag_mod[0]) and (MODELO_RE.match(ag_mod[1]) or ag_mod[1] == "?"):
+                    sem_preco.add((ag_mod[0], ag_mod[1]))
+            continue
+        if not ln.startswith("|"):
+            continue
+        c = [x.strip() for x in ln.split("|")][1:-1]
+        rot = c[0] if c else ""
+        nosso = rot == "**total**" or rot.startswith("↳ modelo") or rot == "↳ arredondamento"
+        if not nosso:
+            continue
+        sm = SUB_MODELO_RE.match(rot)
+        val = celula_ok(c[2:8]) if len(c) == 9 else None
+        if val is None or (rot.startswith("↳ modelo") and not sm):
+            FORA.append((os.path.basename(arq), "linha fora do molde ignorada"))
+            continue
+        if rot == "**total**":
+            total, BRUTO_TOTAL[arq] = val, (c[6], c[7])
+        elif sm:
+            partes.append(((sm.group(1), sm.group(2)), ) + val)
+        else:
+            partes.append((("—", "arredondamento"), ) + val)
+    if total is None:
+        FORA.append((os.path.basename(arq), "sem a linha **total** no molde: a feature fica n/d"))
+    return total, partes, sem_preco
+
+
+def modo_frente():
+    frente = op["--frente"]
+    ficha = op["--ficha"]
+    texto_ficha = None
+    if ficha is not None:   # a ficha se confere antes de gravar qualquer coisa
+        texto_ficha = ler(ficha)
+        if texto_ficha is None:
+            para("não consegui ler a ficha de --ficha: %s" % ficha)
+        if "## Diagnóstico" not in texto_ficha.splitlines():
+            para("a ficha de --ficha não tem a seção ## Diagnóstico (molde: sdd/templates/FICHA_FRENTE_TEMPLATE.md)")
+    try:
+        r = subprocess.run([os.environ.get("SDD_CUSTO_BASH") or "bash", os.path.join(BIN, "roadmap.sh"), "estado", "--json", "--raiz", raiz],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+    except OSError as e:
+        para("não consegui rodar o roadmap.sh (%s)" % (e.strerror or "erro"))
+    if r.returncode != 0:
+        para("a fila não se lê: `roadmap.sh estado` saiu %d (rode bash sdd/bin/roadmap.sh lint)" % r.returncode)
+    try:
+        fila = json.loads(r.stdout)
+        frentes = {f["id"]: f for f in fila["frentes"] if isinstance(f, dict) and isinstance(f.get("id"), str)}
+    except (ValueError, KeyError, TypeError):
+        para("a fila não se lê: o roadmap.sh estado --json devolveu algo fora do formato")
+    if frente not in frentes:
+        para("a frente %s não está na fila (sdd/ROADMAP.md da branch padrão)" % frente)
+    # o molde NOME da fila (roadmap.sh): aceita "/" e nome longo, que o FEATURE_RE recusa; esses ficam sem relatório
+    # (n/d), nunca somem da frente (revisão R2)
+    feats = [x for x in (frentes[frente].get("features") or []) if isinstance(x, str) and NOME_FILA_RE.match(x)]
+    feats = list(dict.fromkeys(feats))   # G10: cada feature uma vez só (a fila já recusa a repetida)
+    por_feature, falta, total, por_modelo, sem_preco = [], [], acc_novo(), {}, set()
+    for feat in feats:
+        arq = os.path.join(raiz, "sdd", "reports", "CUSTO_%s.md" % feat)
+        if not FEATURE_RE.match(feat) or not os.path.isfile(arq):
+            falta.append(feat)
+            por_feature.append((feat, None))
+            acc_soma(total, [0, 0, 0, 0], (Decimal(0), True, False, False), (Decimal(0), True, False, False))
+            continue
+        tot, partes, sp = ler_relatorio(feat, arq)
+        sem_preco |= sp
+        por_feature.append((feat, tot))
+        if tot is None:
+            acc_soma(total, [0, 0, 0, 0], (Decimal(0), True, False, False), (Decimal(0), True, False, False))
+            continue
+        soma_frente(total, tot)
+        # o que as sub-linhas não explicam (relatório anterior à F41, ou editado) vai para "sem modelo": assim as
+        # linhas por modelo fecham com o total
+        resto = acc_novo()
+        acc_soma(resto, *tot)
+        for chave, tk, pg, nm in partes:
+            acc_soma(por_modelo.setdefault(chave, acc_novo()), tk, pg, nm)
+            acc_soma(resto, tk, pg, nm, -1)
+        tem_nd = {k: any(p[i][1] for p in partes) for k, i in (("pago", 2), ("nominal", 3))}
+        sobra = any(resto["tokens"]) or resto["pago"][0] or resto["nominal"][0] or not partes or \
+            (tot[1][1] and not tem_nd["pago"]) or (tot[2][1] and not tem_nd["nominal"])
+        if sobra:
+            alvo = por_modelo.setdefault(("—", "sem modelo"), acc_novo())
+            for k in range(4):
+                alvo["tokens"][k] += resto["tokens"][k]
+            for chave, i in (("pago", 1), ("nominal", 2)):
+                a = alvo[chave]
+                a[0] += resto[chave][0]
+                a[1] = a[1] or (tot[i][1] and not tem_nd[chave])
+                a[2] = a[2] or (tot[i][2] and not any(p[i + 1][2] for p in partes))
+                a[3] = a[3] or bool(resto[chave][0]) or (tot[i][3] and not partes)
+            if partes:
+                FORA.append(("CUSTO_%s.md" % feat, "as linhas por modelo não fecham com o total: a diferença vai para "
+                                                    "sem modelo"))
+    if len(falta) == len(feats):
+        print("RESULTADO: SEM DADOS")
+        print("→ nenhuma feature da frente %s tem sdd/reports/CUSTO_<FEATURE>.md: a sdd-release grava um por feature "
+              "com custo-feature.sh <FEATURE>." % frente)
+        sys.exit(2)
+    com = len(feats) - len(falta)
+
+    def num(acc):
+        return "| %d | %d | %d | %d | %s | %s |" % tuple(acc["tokens"] + [acc_dinheiro(acc["pago"]),
+                                                                       acc_dinheiro(acc["nominal"])])
+    linhas = ["# Custo da frente — %s" % frente, "",
+              "> Gerado por `sdd/bin/custo-feature.sh --frente %s` em %s. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das "
+              "features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem "
+              "registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento."
+              % (frente, datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")), "",
+              "## Por feature", "",
+              "| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |",
+              "|---|---:|---:|---:|---:|---:|---:|"]
+    for feat, tot in por_feature:
+        if tot is None:
+            linhas.append("| %s | — | — | — | — | n/d | n/d |" % feat)
+        else:
+            arq = os.path.join(raiz, "sdd", "reports", "CUSTO_%s.md" % feat)
+            linhas.append("| %s | %d | %d | %d | %d | %s | %s |" % tuple([feat] + tot[0] + list(BRUTO_TOTAL[arq])))
+    linhas += ["", "## Por modelo", "",
+               "| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |",
+               "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for (ag, mod) in sorted(por_modelo, key=lambda k: (k[0] == "—", k)):
+        linhas.append("| %s | %s " % (ag, mod) + num(por_modelo[(ag, mod)]))
+    linhas.append("| **total** |  " + num(total))
+    linhas += ["", "Features com relatório: %d de %d." % (com, len(feats)),
+               "Features sem relatório: %s." % ("%d (%s)" % (len(falta), ", ".join(falta)) if falta else "nenhuma"),
+               linha_sem_preco(sem_preco),
+               "Fora da conta: %d%s" % (len(FORA), (" (" + "; ".join("%s: %s" % x for x in FORA) + ")") if FORA else "")
+               + "."]
+    texto = "\n".join(linhas) + "\n"
+    if ficha is not None:
+        linha_ficha = ("%s (%s): US$ %s nominal · US$ %s pago · %d de %d features com relatório; por modelo em "
+                       "sdd/reports/CUSTO_FRENTE_%s.md." % (FICHA_LINHA, datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                                                           acc_dinheiro(total["nominal"]), acc_dinheiro(total["pago"]),
+                                                           com, len(feats), frente))
+        grava_ficha(ficha, texto_ficha, linha_ficha)
+    publica(texto, os.path.join(raiz, "sdd", "reports", "CUSTO_FRENTE_%s.md" % frente))
+
+
+def soma_frente(total, tot):
+    acc_soma(total, *tot)
+
+
+def grava_ficha(arq, texto, linha_nova):
+    """Troca a linha de custo da seção ## Diagnóstico (sempre uma só: G10) e grava por troca atômica."""
+    ls = texto.split("\n")
+    ini = ls.index("## Diagnóstico")
+    fim = next((k for k in range(ini + 1, len(ls)) if ls[k].startswith("## ")), len(ls))
+    corpo = [x for x in ls[ini + 1:fim] if not x.startswith(FICHA_LINHA)]
+    while corpo and not corpo[-1].strip():
+        corpo.pop()
+    novo = ls[:ini + 1] + corpo + [linha_nova, ""] + ls[fim:]
+    tmp = arq + ".custo-tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as h:
+            h.write("\n".join(novo))
+        os.replace(tmp, arq)
+    except OSError as e:
+        para("não consegui gravar a ficha %s (%s)" % (arq, e.strerror or "erro"))
+
+
+def validar_dir_sessoes():
+    nomes = {a for a, _ in leitores()}
+    for bruto in dir_sessoes_brutos:
+        if "=" not in bruto:
+            para("--dir-sessoes pede <agente>=<pasta> (ex.: claude=~/.claude/projects/<pasta>); veio sem o =")
+        ag, pasta = bruto.split("=", 1)
+        if ag not in nomes:
+            para("--dir-sessoes: o agente %s não tem leitor (sem leitor em sdd/bin/adapters/sessao-<agente>.py; há: %s)"
+                 % (ag[:40], ", ".join(sorted(nomes)) or "nenhum"))
+        if ag in DIRS_SESSOES:
+            para("--dir-sessoes: o agente %s veio duas vezes; use um --dir-sessoes por agente" % ag)
+        pasta = os.path.expanduser(pasta)
+        if not os.path.isdir(pasta):
+            para("--dir-sessoes: a pasta das sessões de %s não existe" % ag)
+        DIRS_SESSOES[ag] = os.path.abspath(pasta)
+
+
+validar_dir_sessoes()
+if op["--frente"] is not None:
+    modo_frente()
+elif op["--execucao"] is not None:
     modo_execucao()
 elif op["--linha-de-base"] is not None:
     modo_linha_de_base()

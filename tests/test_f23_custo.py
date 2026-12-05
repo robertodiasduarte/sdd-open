@@ -224,7 +224,8 @@ class AT003Contador(Base):
         self.assertEqual(t["sem fase"], ["0", "5", "50", "2000", "0", "0.0000", "0.0014", "0h01m00s"])
         self.assertEqual(t["revisão"], ["2", "1500", "250", "0", "0", "0.0300", "≈2.0300", "0h08m00s"])
         self.assertEqual(t["**total**"], ["4", "2416", "441", "3700", "200", "0.0300", "≈2.0344 + n/d", "0h07m00s"])  # tempo: só sessões (R5)
-        self.assertEqual(list(t), ["define", "build", "sem fase", "revisão", "**total**"])
+        # F41: as sub-linhas `↳ modelo` e `↳ arredondamento` ficam fora do total; as linhas de fase não mudam
+        self.assertEqual([k for k in t if not k.startswith("↳")], ["define", "build", "sem fase", "revisão", "**total**"])
 
     def test_voltas_do_gate_avisos_e_nenhum_texto(self):
         rc, out, _ = self.custo_padrao()

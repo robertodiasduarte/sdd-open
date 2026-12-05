@@ -1,0 +1,15 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at003 test_f41_custo_da_frente)
+F
+======================================================================
+FAIL: test_at003 (test_f41_custo_da_frente.AT003Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 430, in test_at003
+    self.assertIn(trecho, out + err, args)
+AssertionError: 'inválid' not found in '🛑 custo-feature: opção desconhecida: --frente\nRESULTADO: PAROU\n→ rode `custo-feature.sh --help` para ver o uso.\n' : ['F7;rm']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.103s
+
+FAILED (failures=1)
+[exit=1]

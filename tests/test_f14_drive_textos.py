@@ -206,7 +206,7 @@ class Pacote(unittest.TestCase):
     def test_versoes(self):
         self.assertIn('version: "1.0.1"', SKILL)
         self.assertIn("`sdd-drive v1.0.1 · nov/2026", SKILL)
-        self.assertIn('version: "2.26.0"', RELEASE)   # F27; F36 S2
+        self.assertIn('version: "2.27.0"', RELEASE)   # F27; F36 S2
 
     def test_bash_32(self):
         for rel in ("sdd/bin/sdd-drive.sh", "sdd/bin/deploy-do-sha.sh", "sdd/bin/avaliador-guard.sh"):

@@ -12,7 +12,7 @@ compatibility: Requer git >= 2.20 e um agente com acesso ao terminal (bash, zsh 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.13.0"
+  version: "1.14.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "0"
@@ -21,7 +21,7 @@ metadata:
 # sdd-new-session — abrir uma frente
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-new-session v1.13.0 · dez/2026`
+`sdd-new-session v1.14.0 · dez/2026`
 
 Um comando, uma tarefa, um diretório: `git worktree` + branch nova nascida do estado **remoto atual**
 da branch padrão. A outra ponta é a `sdd-release`.
@@ -404,6 +404,10 @@ da fila de frentes do Passo 3, com `sdd/bin/roadmap.sh`, o seu OK, e 11 sem a fi
      à pasta onde foi aberta — nenhum cd muda isso. Build, commit e push rodam lá.`
 
 ## Por que cada regra existe
+
+- **A frente se conduz numa sessão aberta na pasta dela** — o `custo-feature.sh` lê as conversas pela pasta em que a
+  sessão foi aberta (`~/.claude/projects/<pasta convertida>`); conduzida de outra pasta, a frente sai com as fases
+  zeradas (a F42 saiu assim), e o script nunca adivinha a sessão pelo horário, porque outras rodam ao mesmo tempo.
 
 - **O pré-voo vem antes de qualquer criação** — sem remoto, com o remoto vazio ou sem login, o
   `git worktree add … origin/<padrão>` falha no meio; parar antes, dizendo a causa e que nada foi criado, é

@@ -1,0 +1,15 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at002_nome test_f41_custo_da_frente)
+F
+======================================================================
+FAIL: test_at002_nome_que_a_fila_aceita_e_o_custo_nao (test_f41_custo_da_frente.AT002Lacunas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_custo_da_frente.py", line 420, in test_at002_nome_que_a_fila_aceita_e_o_custo_nao
+    self.assertIn("Features sem relatório: 2 (F7/S2, %s)" % longo, texto)
+AssertionError: 'Features sem relatório: 2 (F7/S2, F7_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)' not found in '# Custo da frente — F7\n\n> Gerado por `sdd/bin/custo-feature.sh --frente F7` em 2026-12-05 05:45 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE
+
+----------------------------------------------------------------------
+Ran 1 test in 0.372s
+
+FAILED (failures=1)
+[exit=1]

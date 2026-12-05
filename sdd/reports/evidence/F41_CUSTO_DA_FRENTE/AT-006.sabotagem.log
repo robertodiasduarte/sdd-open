@@ -1,0 +1,38 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at006_preco_do_projeto test_f41_custo_da_frente)
+# sabotagem: sdd/bin/custo-feature.sh: «t.update(ler_tabela(os.path.join(raiz, "sdd", "precos", nome)))» → «pass» (cópia de HEAD e035731)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at006_preco_do_projeto_sem_precos (test_f41_custo_da_frente.AT006Precos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.eGA3CV/copia/tests/test_f41_custo_da_frente.py", line 185, in test_at006_preco_do_projeto_sem_precos
+    self.assertEqual(next(c for c in linhas(out) if c[0] == "define")[7], "0.1000", out)   # 0,10005 → meio para o par
+AssertionError: 'n/d' != '0.1000'
+- n/d
++ 0.1000
+ : # Custo — F41_TESTE
+
+> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-04 12:47 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).
+
+| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| define | 1 | 1000 | 0 | 0 | 0 | 0.0000 | n/d | 0h01m00s |
+| ↳ modelo claude · modelo-a | — | 1000 | 0 | 0 | 0 | 0.0000 | n/d | — |
+| sem fase | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |
+| revisão | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |
+| **total** | 1 | 1000 | 0 | 0 | 0 | 0.0000 | n/d | 0h01m00s |
+
+Voltas do Verify Gate: 0 (nenhuma no trace).
+Leitores de sessão: claude LIDO · codex SEM REGISTRO.
+Fora da conta: 1 (sem preço: claude · modelo-a (entrada e saída, precos.tsv)).
+Modelos sem preço: 1 (claude · modelo-a) — copie o preço da página oficial do fornecedor para sdd/precos/, com a URL e a data.
+RESULTADO: MEDIDO
+→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.242s
+
+FAILED (failures=1)
+[exit=1]

@@ -9,4 +9,6 @@
 # que a entrada, e mais ainda na validade longa (confira no registro da sessão qual validade aparece, por exemplo
 # usage.cache_creation do Claude Code, e use o preço dela).
 # O pacote não traz preço de modelo nenhum (o SDD Open é agnóstico de vendor): cada projeto preenche os seus.
+# Preços de vendor do projeto vão em sdd/precos/ do projeto (mesmas 6 colunas), fora do pacote: o custo-feature.sh
+# a lê por cima desta, par engine · modelo por par (F41).
 # Preço muda: confira na fonte e atualize a data; nunca preencha de memória.

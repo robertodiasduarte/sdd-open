@@ -1,0 +1,39 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at007 test_f41_custo_da_frente)
+FEFF
+======================================================================
+ERROR: test_at007_release_concerns (test_f41_custo_da_frente.AT007SemPreco)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 258, in test_at007_release_concerns
+    trecho = rel[rel.index("Modelos sem preço"):][:600]
+ValueError: substring not found
+
+======================================================================
+FAIL: test_at007_nenhum (test_f41_custo_da_frente.AT007SemPreco)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 236, in test_at007_nenhum
+    self.assertIn("Modelos sem preço: nenhum.", out)
+AssertionError: 'Modelos sem preço: nenhum.' not found in '# Custo — F41_TESTE\n\n> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-04 12:50 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).\n\n| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| define | 1 | 1000 | 0 | 0 | 0 | 0.0000 | 0.1000 | 0h01m00s |\n| sem fase | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |\n| revisão | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |\n| **total** | 1 | 1000 | 0 | 0 | 0 | 0.0000 | 0.1000 | 0h01m00s |\n\nVoltas do Verify Gate: 0 (nenhuma no trace).\nLeitores de sessão: claude LIDO · codex SEM REGISTRO.\nFora da conta: 0.\nRESULTADO: MEDIDO\n→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.\n'
+
+======================================================================
+FAIL: test_at007_revisao_por_assinatura_sem_preco (test_f41_custo_da_frente.AT007SemPreco)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 253, in test_at007_revisao_por_assinatura_sem_preco
+    self.assertRegex(out, r"Modelos sem preço: 1 \(codex · gpt-x\)")
+AssertionError: Regex didn't match: 'Modelos sem preço: 1 \\(codex · gpt-x\\)' not found in '# Custo — F41_TESTE\n\n> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-04 12:50 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).\n\n| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| define | 1 | 1000 | 0 | 0 | 0 | 0.0000 | 0.1000 | 0h01m00s |\n| sem fase | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |\n| revisão | 1 | 100 | 10 | 0 | 0 | 0.0000 | n/d | 0h00m00s |\n| **total** | 2 | 1100 | 10 | 0 | 0 | 0.0000 | 0.1000 + n/d | 0h01m00s |\n\nVoltas do Verify Gate: 0 (nenhuma no trace).\nLeitores de sessão: claude LIDO · codex SEM REGISTRO.\nFora da conta: 0.\nRESULTADO: MEDIDO\n→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.\n'
+
+======================================================================
+FAIL: test_at007_sessao_sem_preco (test_f41_custo_da_frente.AT007SemPreco)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/603681360304/scratchpad/ev41/antes/tests/test_f41_custo_da_frente.py", line 242, in test_at007_sessao_sem_preco
+    self.assertRegex(out, r"Modelos sem preço: 1 \(claude · modelo-z\) — .*sdd/precos/")
+AssertionError: Regex didn't match: 'Modelos sem preço: 1 \\(claude · modelo-z\\) — .*sdd/precos/' not found in '# Custo — F41_TESTE\n\n> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-04 12:50 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).\n\n| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| define | 1 | 2000 | 0 | 0 | 0 | 0.0000 | 0.1000 + n/d | 0h02m00s |\n| sem fase | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |\n| revisão | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |\n| **total** | 1 | 2000 | 0 | 0 | 0 | 0.0000 | 0.1000 + n/d | 0h02m00s |\n\nVoltas do Verify Gate: 0 (nenhuma no trace).\nLeitores de sessão: claude LIDO · codex SEM REGISTRO.\nFora da conta: 1 (sem preço: claude · modelo-z (entrada e saída, precos.tsv)).\nRESULTADO: MEDIDO\n→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.467s
+
+FAILED (failures=3, errors=1)
+[exit=1]

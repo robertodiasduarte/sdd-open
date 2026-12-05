@@ -232,6 +232,8 @@ de engine: ele fica na linha da engine que respondeu. Nunca chama engine e nunca
 ```bash
 bash sdd/bin/marca-fase.sh inicio|fim <fase> <FEATURE>
 bash sdd/bin/custo-feature.sh <FEATURE> [--saida <arquivo>|-] [--precos <pasta>] [--reviews <pasta>] [--ledgers <pasta>]
+                               [--dir-sessoes <agente>=<pasta>]
+bash sdd/bin/custo-feature.sh --frente <ID> [--ficha <arquivo>] [--saida <arquivo>|-]
 bash sdd/bin/custo-feature.sh --linha-de-base <mapa.tsv> [--precos <pasta>] [--reviews <pasta>]
 ```
 
@@ -272,6 +274,35 @@ data, ou passa `--precos <pasta>` com tabelas fora do repositório. `n/d` nunca 
 `US$ x + n/d` (também para o custo de revisão escrito `US$ n + $?`). Sem nenhuma marca, `sem fase` sai `n/d`, com aviso. As somas são exatas (decimal). O
 relatório mostra também as voltas do Verify Gate no trace ("2 (verde na 2ª)") e o que ficou fora da conta
 (linhas ilegíveis, par sem preço, fase sem fim).
+
+**Modelo por linha (F41).** Logo abaixo de cada fase, de `sem fase` e de `revisão`, sai uma sub-linha
+`↳ modelo <agente> · <modelo>` por modelo, com os tokens e o custo dele, fora do total. As contas são exatas e cada
+célula é arredondada uma vez, na escrita; quando as parcelas escritas não somam o valor escrito da linha, a sub-linha
+`↳ arredondamento` mostra a diferença (`<0.000001` vale o teto, nunca zero). A linha `Modelos sem preço:` diz qual
+`agente · modelo` foi usado sem preço, nas sessões e nos papéis de revisão por assinatura; a `sdd-release` a transforma
+em aviso (veredito CONCERNS), sem bloquear.
+
+**Preços do projeto.** Sem `--precos`, o script lê a tabela do registry e, por cima, par agente · modelo por par,
+`sdd/precos/precos.tsv` e `sdd/precos/precos-cache.tsv` do projeto. A pasta `sdd/precos/` fica fora do pacote (o
+`git archive` e o `init` não a levam): o preço de vendor mora no projeto que o usa, copiado da página oficial, com a URL
+e a data. Modelo com preço por faixa de tamanho do prompt não cabe numa tabela de um preço só: deixe-o fora, com um
+comentário, e ele sai `n/d`.
+
+**Sessão aberta na pasta da frente.** O leitor do Claude Code procura as conversas em
+`~/.claude/projects/<pasta da frente convertida>`: só a sessão aberta na pasta da frente entra no custo. Por isso a
+frente se conduz numa sessão aberta na pasta dela. Fase marcada sem nenhuma mensagem lida sai com a linha
+`⚠️ Sessão fora da pasta:`, que diz a causa e o conserto. Se o trabalho foi feito numa sessão de outra pasta, aponte à
+mão a pasta das sessões: `--dir-sessoes claude=<pasta>` (repetível, um por agente) passa o `--dir` ao leitor, e o
+relatório diz "pasta apontada à mão", nunca o caminho. Tudo o que essa pasta tiver nas janelas das fases conta; o
+script nunca procura sessão em outra pasta pelo horário, porque outras sessões rodam ao mesmo tempo.
+
+**Total da frente.** `--frente <ID>` soma os `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (a linha
+`features:` da fila, lida pelo `roadmap.sh estado --json`) em `sdd/reports/CUSTO_FRENTE_<ID>.md`: uma linha por
+feature (sem relatório, `n/d`), uma por modelo (relatório anterior à F41 entra em `sem modelo`) e o total, que fecha
+com a soma das linhas por modelo. `--ficha <arquivo>` troca, na seção `## Diagnóstico` de uma cópia da ficha da frente,
+a linha `- Custo da frente …` (sempre uma só), que a `sdd-release` grava com `roadmap-gravar.sh ficha`. O total fica só
+no repositório: o Diagnóstico não sai no quadro publicado. Exits: `0` MEDIDO · `2` SEM DADOS (nenhuma feature com
+relatório) · `64` uso (ID, fila, frente fora da fila, ficha sem `## Diagnóstico`).
 
 `--linha-de-base` recebe um mapa com três colunas separadas por TAB (feature · pasta cujas sessões ler ·
 ledger, ou `-`). Ele imprime uma linha por feature: sessões (nominal, a sessão inteira, sem dividir por

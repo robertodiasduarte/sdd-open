@@ -1,0 +1,15 @@
+# precos.tsv DO PROJETO SDD Open — tarifa pública por modelo, em US$ por milhão de tokens. 6 colunas separadas por TAB:
+#   engine · modelo · usd_mtok_entrada · usd_mtok_saida · fonte (URL https:// da página oficial) · conferido_em (AAAA-MM-DD)
+# Fica em sdd/precos/, fora do pacote (o git archive e o init não a levam: DESIGN_F41, Decision 4). O custo-feature.sh
+# a lê por cima da tabela do registry, par engine · modelo por par. Quem faz a release atualiza esta tabela quando um
+# modelo usado sai sem preço ("Modelos sem preço" no CUSTO_<FEATURE>.md), copiando da página oficial; nunca de memória.
+# Fora, de propósito (decisão do Roberto, 04/12/2026): modelos com preço por faixa de tamanho do prompt, que esta
+# tabela de um preço só não representa. Usados, saem n/d e viram aviso CONCERNS na release:
+#   claude · claude-haiku-5-5 (mais caro com prompt acima de 100 mil tokens, contado com o cache)
+#   codex · gpt-6.1-sol (mais caro com prompt acima de 272 mil tokens; página oficial da OpenAI)
+claude	claude-opus-5-5	4	20	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-sonnet-5-5	2	10	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-fable-5-2	8	40	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-fable-5-1	10	50	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-opus-5	5	25	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+claude	claude-opus-4-8	5	25	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
