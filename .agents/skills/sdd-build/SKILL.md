@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 (report-lint.py). Roda 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.18.0"
-  updated: "2026-11"
+  version: "2.19.0"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "3"
 ---
@@ -14,7 +14,7 @@ metadata:
 # sdd-build — Fase 3
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-build v2.18.0 · nov/2026`
+`sdd-build v2.19.0 · dez/2026`
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -178,6 +178,12 @@ a tarefa trouxe, e arquivo que ainda não existe faria o comando falhar por outr
      é gravado neste item: itere o DESIGN com o item que falta e retome. Se devolver **não é laço**, troque no DESIGN o `Tipo`
      para `one-shot` e o destino para o arquivo do prompt (sem a coluna, acrescente-a), registre no relatório e siga
      por esse caminho.
+   - **`ferramenta`:** a linha `Tipo=ferramenta` não é prompt; leia o bloco `#### Ferramenta N:` do contrato. A descrição
+     que o modelo vê é escrita pela skill de prompt (`sdd-prompt-builder`, regra `<tools>`) a partir do bloco, e no prompt
+     de `Usada por`. A validação em código de cada argumento com efeito externo é código, com 1 teste por argumento
+     recusado (`argumento recusado`). Para cada ferramenta com `Reversível?` = `não`, escreva também o teste em que
+     a chamada da IA sem a confirmação humana não executa a ação; a confirmação é do código, não do prompt. A alternativa
+     só leitura é implementada e testada.
    - **Sem `Tipo`** (DESIGN antigo): pergunte a si mesmo "o processo re-prompta o modelo com base na própria saída
      anterior?". Sim, `loop`; não, `one-shot`; na dúvida, `loop`. Registre a triagem no relatório.
    - ⛔ **Não encerre o turno ao receber o bloco de texto:** ele é entrada desta fase, não a entrega. Embrulhe na forma
