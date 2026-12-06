@@ -573,6 +573,17 @@ class Ferramentas(Sandbox):
         rc, out = self.lint(s)
         self.assertEqual(rc, 0, out)
 
+    def test_digito_que_nao_e_decimal_nao_derruba_o_lint(self):
+        # "²" é isdigit() mas não vira int(): a falta tem de sair nomeada, sem traceback.
+        rc, out = self.lint(self.com_campo("Usada por", "1²"))
+        self.assertEqual(rc, 1, out)
+        self.assertNotIn("Traceback", out)
+        self.assertIn("Usada por cita 1², que não é linha one-shot nem loop do inventário", out)
+        s = self.secao.replace("| 2 | fechar_mes |", "| ² | fechar_mes |", 1)
+        rc, out = self.lint(s)
+        self.assertNotIn("Traceback", out)
+        self.assertEqual(rc, 0, out)   # o # que não é número decimal cai na posição da linha (como antes da F23A1)
+
     def test_dois_blocos_com_o_mesmo_numero(self):
         self.reprova(self.secao.replace(BLOCO_FERRAMENTA, BLOCO_FERRAMENTA + BLOCO_FERRAMENTA, 1),
                      "dois blocos #### Ferramenta 2 (cada ferramenta tem um só)")

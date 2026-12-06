@@ -1,0 +1,2 @@
+{"achado": "R1@claude", "arquivo": "tests/test_design_lint.py", "linha": 611, "severidade": "LOW", "confianca": "PLAUSIBLE", "resumo": "O teste de AT-006 pula em silêncio DESIGNs de sdd/features com célula ferramenta, escondendo o risco da premissa A-001 não validada."}
+{"achado": "R2@claude", "arquivo": "sdd/bin/design-lint.py", "linha": 181, "severidade": "LOW", "confianca": "CONFIRMED", "resumo": "isdigit() seguido de int() lança ValueError com dígitos como '²' em Usada por ou na coluna #, dando traceback em vez da falta nomeada."}

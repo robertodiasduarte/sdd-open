@@ -1,15 +1,15 @@
 # DRIVE_REPORT: F23A1_CONTRATO_FERRAMENTA
 
-O teste final não chegou ao fim: isso não é vermelho e não gastou rodada. Rodadas vermelhas: 2 de 3.
+O teste final passou e os relatórios estão prontos. Nada foi publicado. Rodadas vermelhas: 2 de 3.
 
 | Campo | Valor |
 |---|---|
-| Motivo | gate-inconclusivo |
+| Motivo | gate-verde |
 | DEFINE | `sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md` |
 | Commit inicial | `77de40ef37b9` |
 | Teste final | `T=$(mktemp -d) && git archive HEAD \| tar -x -C $T && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $T && cd $T && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'` |
 
-O teste final saiu -15 · log: sdd/reports/evidence/F23A1_CONTRATO_FERRAMENTA/DRIVE-gate-r6.log
+Rodadas vermelhas: 2 de 3.
 
 ## Testes finais
 
@@ -20,9 +20,13 @@ O teste final saiu -15 · log: sdd/reports/evidence/F23A1_CONTRATO_FERRAMENTA/DR
 | 3 | 2 | `864f179e2d83` | -15 | `sdd/reports/evidence/F23A1_CONTRATO_FERRAMENTA/DRIVE-gate-r3.log` |
 | 5 | 2 | `40c4c2366f4b` | 2 | `sdd/reports/evidence/F23A1_CONTRATO_FERRAMENTA/DRIVE-gate-r5.log` |
 | 6 | 3 | `fc1022c84b2c` | -15 | `sdd/reports/evidence/F23A1_CONTRATO_FERRAMENTA/DRIVE-gate-r6.log` |
+| 7 | 3 | `5ab9890a3006` | 0 | `sdd/reports/evidence/F23A1_CONTRATO_FERRAMENTA/DRIVE-gate-r7.log` |
 
 ## Commits desde o início
 
+- c690bc9 F23A1: BUILD_REPORT, custo e evidência do gate final
+- 666f76d F23A1: logs das sabotagens sobre o código final
+- 37a2ca6 F23A1: evidência dos ATs regerada sobre o código final
 - 5ab9890 F23A1: consertos da revisão de conferência (separadores, # repetido entre prompt e ferramenta, quantificador em linha extra, molde) e ledger da rodada 4
 - fc1022c F23A1: tira dois .pyc que entraram por engano no commit dos consertos da 2ª rodada
 - 40c4c23 F23A1: consertos da 3ª rodada de revisão (traço em marcação, número negativo, N.A. na irreversível, molde nos campos condicionais) e ledger

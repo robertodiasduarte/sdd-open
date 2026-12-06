@@ -178,7 +178,7 @@ def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> lis
             if not refs:
                 faltas.append(falta("Usada por"))
             for ref in refs:
-                if not (ref.isdigit() and int(ref) in numeros_prompt):
+                if not (ref.isdecimal() and int(ref) in numeros_prompt):
                     faltas.append("Ferramenta %d (%s): Usada por cita %s, que não é linha one-shot nem loop do "
                                   "inventário" % (n, nome, ref))
         # Outra linha do contrato com chaves de molde no valor.
@@ -238,7 +238,7 @@ def lint_prompts(linhas: list) -> list:
                 if any(CHAVE.search(c) for c in cels):
                     faltas.append("linha %d do inventário com o que está entre chaves sem preencher" % n)
                 numero = n
-                if c_num is not None and c_num < len(cels) and cels[c_num].strip().isdigit():
+                if c_num is not None and c_num < len(cels) and cels[c_num].strip().isdecimal():
                     numero = int(cels[c_num])
                 nome = cels[c_nome].strip("`*") if c_nome is not None and c_nome < len(cels) else ""
                 if valor == "ferramenta":

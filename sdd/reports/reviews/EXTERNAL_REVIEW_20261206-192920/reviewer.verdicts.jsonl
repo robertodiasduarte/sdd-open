@@ -1,0 +1,1 @@
+{"achado": "R1@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 240, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "O lint substitui um número de inventário inválido pela posição da linha e aceita referências inexistentes em Usada por."}

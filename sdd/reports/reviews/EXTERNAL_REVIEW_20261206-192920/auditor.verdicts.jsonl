@@ -1,0 +1,3 @@
+{"achado": "R1@codex", "veredito": "DISAGREE_EVIDENCE", "justificativa": "O código usa a posição quando # não é dígito, mas a linha de prompt existe na posição; não há referência inexistente que viole AT-005."}
+{"achado": "R1@claude", "veredito": "DISAGREE_CONCERN", "justificativa": "O teste pula designs com ferramenta; o risco da premissa A-001 não é coberto, mas não há evidência de defeito no código."}
+{"achado": "R2@claude", "veredito": "AGREE", "justificativa": "isdigit() seguido de int() em ref e # lança ValueError com dígitos não decimais, dando traceback em vez da falta nomeada."}
