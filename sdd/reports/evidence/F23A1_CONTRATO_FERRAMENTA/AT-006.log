@@ -1,7 +1,7 @@
-$ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_linha_ferramenta_sem_bloco test_design_lint.Ferramentas.test_bloco_sem_linha_ferramenta test_design_lint.Ferramentas.test_bloco_com_numero_que_nao_e_o_da_linha test_design_lint.Ferramentas.test_tipo_invalido_cita_ferramenta test_design_lint.Ferramentas.test_design_sem_ferramenta_segue_igual test_design_lint.Ferramentas.test_linha_ferramenta_conta_fora_do_numero_de_blocos_de_prompt test_design_lint.Ferramentas.test_designs_de_features_nao_ganham_mensagem_de_ferramenta
-.......
+$ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_fixture_de_design_sai_como_antes_da_frente test_design_lint.Ferramentas.test_designs_de_features_saem_como_saiam_antes_da_frente test_design_lint.Ferramentas.test_design_sem_ferramenta_segue_igual test_design_lint.Ferramentas.test_inventario_antigo_sem_coluna_tipo_nao_ganha_falta_de_contagem
+....
 ----------------------------------------------------------------------
-Ran 7 tests in 1.041s
+Ran 4 tests in 1.950s
 
 OK
 exit: 0

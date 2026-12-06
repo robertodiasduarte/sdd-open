@@ -1,7 +1,7 @@
 $ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_contrato_completo_passa_sem_os_campos_de_prompt test_design_lint.Ferramentas.test_ferramenta_reversivel_com_os_dois_campos_n_a_passa test_design_lint.Ferramentas.test_argumentos_nenhum_passa
 ...
 ----------------------------------------------------------------------
-Ran 3 tests in 0.237s
+Ran 3 tests in 0.207s
 
 OK
 exit: 0

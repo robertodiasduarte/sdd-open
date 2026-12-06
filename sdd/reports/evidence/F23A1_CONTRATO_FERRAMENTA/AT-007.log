@@ -1,7 +1,7 @@
 $ cd tests && python3 -B -m unittest test_f23a1_ferramenta.FrasesPorArquivo test_f23a1_ferramenta.CamposDoContrato test_f23a1_ferramenta.SemProvedorNemNumero
 ..............................
 ----------------------------------------------------------------------
-Ran 30 tests in 0.012s
+Ran 30 tests in 0.010s
 
 OK
 exit: 0

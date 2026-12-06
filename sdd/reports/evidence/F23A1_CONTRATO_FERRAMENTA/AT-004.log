@@ -1,7 +1,7 @@
 $ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_argumento_sem_validacao test_design_lint.Ferramentas.test_varios_argumentos_separados_por_ponto_e_virgula
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.133s
+Ran 2 tests in 0.128s
 
 OK
 exit: 0

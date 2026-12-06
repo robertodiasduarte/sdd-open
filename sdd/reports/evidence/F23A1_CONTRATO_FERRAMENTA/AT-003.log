@@ -1,7 +1,7 @@
 $ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_reversivel_invalido test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana test_design_lint.Ferramentas.test_nao_sem_os_dois_nomeia_os_dois
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 0.459s
+Ran 4 tests in 0.430s
 
 OK
 exit: 0
