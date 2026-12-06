@@ -283,8 +283,6 @@ Ler [references/llm-prompt-gate.md](references/llm-prompt-gate.md) quando:
 - `LLM Prompts: true`; ou
 - drift detection encontrar runtime prompt/LLM.
 
-Ferramenta que a IA chama é uma linha `tool` do inventário, com contrato e testes (ver [references/llm-prompt-gate.md](references/llm-prompt-gate.md)).
-
 Não inventar provider, model, prompt final ou output schema que o Design já deveria ter fechado.
 
 Se o DESIGN exigir uma skill de prompt engineering ou loop-specification e ela não estiver disponível:

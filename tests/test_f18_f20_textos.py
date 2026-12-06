@@ -21,7 +21,7 @@ class Versoes(unittest.TestCase):
             texto = skill(nome)
             with self.subTest(skill=nome):
                 self.assertIn('version: "%s"' % versao, texto)
-                self.assertIn("`%s v%s · %s/2026" % (nome, versao, {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez"}.get(nome, "nov")), texto)   # F36 S2
+                self.assertIn("`%s v%s · %s/2026" % (nome, versao, {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-design": "dez", "sdd-build": "dez"}.get(nome, "nov")), texto)   # F36 S2
 
 
 class Seguranca(unittest.TestCase):

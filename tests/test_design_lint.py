@@ -486,8 +486,11 @@ class Ferramentas(Sandbox):
 
     def test_designs_de_features_nao_ganham_mensagem_de_ferramenta(self):
         pasta = RAIZ / "sdd/features"
-        designs = sorted(pasta.glob("DESIGN_*.md"))
-        self.assertGreater(len(designs), 10)
+        designs = sorted(pasta.glob("DESIGN_*.md")) + sorted((RAIZ / "sdd/fixtures/design").glob("*.md"))
+        # No pacote publicado (git archive) a pasta sdd/features não existe: só as fixtures contam lá.
+        if pasta.is_dir():
+            self.assertGreater(len(designs), 10)
+        self.assertTrue(designs)
         for d in designs:
             with self.subTest(design=d.name):
                 rc, out, err = self.roda([PYTHON, "-B", SCRIPT, d], RAIZ)
