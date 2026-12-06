@@ -61,6 +61,7 @@ CAMPOS_FERRAMENTA = ("Efeito", "Reversível?", "Argumentos com efeito externo", 
 CAMPOS_IRREVERSIVEL = ("Alternativa só leitura", "Confirmação humana")
 FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:.*\w")
 NENHUM = re.compile(r"^\W*nenhum\b", re.I)
+SO_SEPARADORES = re.compile(r"^[\s`*,;.]*$")
 NAO_SE_APLICA = re.compile(r"^\W*(n/a|n\.a\.?|nenhum[ao]?)\W*($|\s)", re.I)
 
 
@@ -114,7 +115,8 @@ def parece_inventario(linhas: list, inicio: int) -> bool:
 
 def vazio_ou_molde(valor: str) -> bool:
     """Campo sem conteúdo: vazio, só traço ou com chaves de molde (JSON e quantificador de regex são valor)."""
-    return bool(VAZIO_OU_TRACO.match(valor)) or bool(CHAVE_MOLDE_FERRAMENTA.search(valor))
+    return (bool(VAZIO_OU_TRACO.match(valor)) or bool(SO_SEPARADORES.match(valor))
+            or bool(CHAVE_MOLDE_FERRAMENTA.search(valor)))
 
 
 def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> list:
@@ -181,7 +183,7 @@ def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> lis
                                   "inventário" % (n, nome, ref))
         # Outra linha do contrato com chaves de molde no valor.
         for campo, valor in valores.items():
-            if campo and campo not in CAMPOS_FERRAMENTA + CAMPOS_IRREVERSIVEL and CHAVE_MOLDE.search(valor):
+            if campo and campo not in CAMPOS_FERRAMENTA + CAMPOS_IRREVERSIVEL and CHAVE_MOLDE_FERRAMENTA.search(valor):
                 faltas.append("Ferramenta %d (%s) com %s sem preencher" % (n, nome, campo))
     return faltas
 
@@ -242,14 +244,16 @@ def lint_prompts(linhas: list) -> list:
                 if valor == "ferramenta":
                     if c_nome is not None and VAZIO_OU_TRACO.match(nome):
                         faltas.append("linha %d do inventário (ferramenta) sem Nome" % n)
-                    if numero in ferramentas:
-                        faltas.append("linha %d do inventário repete o # %d de outra ferramenta" % (n, numero))
+                    if numero in ferramentas or numero in numeros_prompt:
+                        faltas.append("linha %d do inventário repete o # %d de outra linha" % (n, numero))
                     else:
                         ferramentas[numero] = nome
                     continue
                 n_prompt += 1
                 tipos_prompt.append(valor)
                 if valor in ("one-shot", "loop"):
+                    if numero in ferramentas:
+                        faltas.append("linha %d do inventário repete o # %d de outra linha" % (n, numero))
                     numeros_prompt.add(numero)
                 else:
                     faltas.append("linha %d do inventário com Tipo '%s' (esperado one-shot, loop ou ferramenta)"

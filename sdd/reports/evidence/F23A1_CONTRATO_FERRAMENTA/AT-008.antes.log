@@ -1,0 +1,17 @@
+$ cd tests && python3 -B -m unittest test_f23a1_ferramenta test_conversa test_gerar_starter
+======================================================================
+FAIL: test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='**Alternativa só leitura**')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/base/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/base/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+----------------------------------------------------------------------
+Ran 89 tests in 128.121s
+
+FAILED (failures=80)
+exit: 1

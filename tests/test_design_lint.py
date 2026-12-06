@@ -548,7 +548,30 @@ class Ferramentas(Sandbox):
     def test_duas_linhas_ferramenta_com_o_mesmo_numero(self):
         copia = LINHA_FERRAMENTA.replace("fechar_mes", "outra_ferramenta")
         self.reprova(self.secao.replace(LINHA_FERRAMENTA, LINHA_FERRAMENTA + copia, 1),
-                     "repete o # 2 de outra ferramenta")
+                     "repete o # 2 de outra linha")
+
+    def test_ferramenta_com_o_numero_de_uma_linha_de_prompt(self):
+        for ordem in ("prompt_antes", "prompt_depois"):
+            with self.subTest(ordem=ordem):
+                prompt = LINHA_FERRAMENTA.replace("| 2 | fechar_mes | ferramenta |", "| 2 | outro_prompt | one-shot |")
+                s = self.secao.replace(LINHA_FERRAMENTA, prompt + LINHA_FERRAMENTA if ordem == "prompt_antes"
+                                       else LINHA_FERRAMENTA + prompt, 1)
+                rc, out = self.lint(s)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("repete o # 2 de outra linha", out)
+
+    def test_campo_so_de_separadores_nao_vale_em_nenhum_campo(self):
+        for campo in CAMPOS_DA_FERRAMENTA + ("Alternativa só leitura", "Confirmação humana"):
+            for valor in (";", ",", " ; , "):
+                with self.subTest(campo=campo, valor=valor):
+                    rc, out = self.lint(self.com_campo(campo, valor))
+                    self.assertEqual(rc, 1, out)
+                    self.assertIn(campo, out)
+
+    def test_linha_extra_do_bloco_com_quantificador_de_regex_vale(self):
+        s = self.secao.replace("| **Efeito** |", "| **Observação** | casa `[0-9]{10,11}` |\n| **Efeito** |", 1)
+        rc, out = self.lint(s)
+        self.assertEqual(rc, 0, out)
 
     def test_dois_blocos_com_o_mesmo_numero(self):
         self.reprova(self.secao.replace(BLOCO_FERRAMENTA, BLOCO_FERRAMENTA + BLOCO_FERRAMENTA, 1),

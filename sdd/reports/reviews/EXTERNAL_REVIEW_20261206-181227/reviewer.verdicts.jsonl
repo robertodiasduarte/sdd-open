@@ -1,0 +1,1 @@
+{"achado": "R1@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 117, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "O lint aceita campos obrigatórios contendo apenas separadores, permitindo aprovar ferramenta irreversível sem confirmação humana preenchida."}

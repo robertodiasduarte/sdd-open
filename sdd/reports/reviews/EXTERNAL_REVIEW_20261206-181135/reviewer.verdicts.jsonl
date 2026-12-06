@@ -1,0 +1,3 @@
+{"achado": "R1@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 156, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "Campos obrigatórios da ferramenta irreversível aceitam valores compostos apenas por separadores."}
+{"achado": "R2@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 245, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "A checagem de duplicidade permite que uma ferramenta tenha o mesmo número de uma linha de prompt."}
+{"achado": "R3@codex", "arquivo": "tests/test_design_lint.py", "linha": 584, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "A comparação de regressão exigida por AT-006 é ignorada no Verify Gate executado sem diretório .git."}

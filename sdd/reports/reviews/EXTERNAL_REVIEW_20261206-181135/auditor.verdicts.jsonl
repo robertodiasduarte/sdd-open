@@ -1,0 +1,9 @@
+{"achado": "R1@codex", "veredito": "AGREE", "justificativa": "O DESIGN (Pattern 3) diz que um campo só de separadores é ausente, mas o código não os rejeita como tal."}
+{"achado": "R2@codex", "veredito": "AGREE", "justificativa": "A checagem de duplicidade no diff (linha 251) verifica apenas o dicionário `ferramentas`, permitindo um prompt e uma ferramenta com o mesmo #."}
+{"achado": "R3@codex", "veredito": "AGREE", "justificativa": "O teste de regressão (linha ~584) é pulado (`skipTest`) quando não há `.git`, que não existe no `git archive` usado pelo Verify Gate."}
+{"achado": "R1@claude", "veredito": "AGREE", "justificativa": "Mesmo que R3@codex: o teste de AT-006 pula sem `.git`, não provando a regressão no Verify Gate."}
+{"achado": "R2@claude", "veredito": "AGREE", "justificativa": "Dois arquivos .pyc foram adicionados ao diff, mas não estão listados no `MANIFEST.txt`, violando LM-037 e AT-008."}
+{"achado": "R3@claude", "veredito": "DISAGREE_CONCERN", "justificativa": "O DESIGN e integração distinguem que a descrição (no prompt) da validação (no código) podem co-existir sem contradição funcional comprovada."}
+{"achado": "R4@claude", "veredito": "AGREE", "justificativa": "O laço extra (linha 184) usa `CHAVE_MOLDE` e não a `CHAVE_MOLDE_FERRAMENTA` que isenta quantificadores, gerando falso positivo."}
+{"achado": "N1", "veredito": "NOVO", "severidade": "HIGH", "arquivo": "sdd/templates/fragments/LLM_PROMPTS_DESIGN.md", "linha": 37, "resumo": "O separador `;` dentro do valor do molde para Argumentos com efeito externo é ambíguo e pode levar a itens não separados corretamente, burlando a validação do lint."}
+{"achado": "N2", "veredito": "NOVO", "severidade": "MED", "arquivo": "sdd/bin/design-lint.py", "linha": 136, "resumo": "A lógica condicional para campos irreversíveis tem baixa resiliência caso Reversível? esteja faltando, podendo gerar comportamento inesperado em vez de uma falta clara."}

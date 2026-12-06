@@ -36,7 +36,7 @@ entrada, Consumidor da saída, Material de referência, Completeness, Refator de
 | 1 | {nome} | one-shot | `{caminho do arquivo}` | {v1} | {provedor e modelo} | {de onde vem o dado} | {quem consome a saída} | {schema, regra ou trecho} | {itens contáveis, ou n/a} | {versão anterior, ou novo} |
 
 Em `Tipo=ferramenta`, o arquivo de destino é o do código que implementa a ferramenta, onde ficam também a
-descrição que o modelo lê e a validação dos argumentos.
+validação dos argumentos; a descrição que o modelo lê vai no prompt que a usa (`Usada por`).
 
 Em `Tipo=loop`, o arquivo de destino é `<pasta do processo>/LOOP_SPEC.md`. Cada estágio LLM grava em
 `<pasta do processo>/<estágio>.<ext>`, com o nome da coluna `arquivo` da tabela de estágios. Esses

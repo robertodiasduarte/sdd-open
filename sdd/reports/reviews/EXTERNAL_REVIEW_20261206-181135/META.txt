@@ -1,0 +1,67 @@
+worktree                     : /Users/robertoduarte/rdd-worktrees/sdd-open-f23a-ia-confiavel
+branch                       : f23a-ia-confiavel
+protocolo                    : cadeia REVISOR → AUDITOR; paralelo não existe
+base                         : origin/main
+merge_base                   : e33e5a01ec46ebb9ab7c9a161b904f48ff9f4c8f
+head                         : 40c4c2366f4bd0f1e1db9f3dc5ef4c5cca10d83c
+paths                        : -
+diff_sha256                  : 9e15c3dc9543891234db0129c507345cb0226833a66c4f70fe97127f56c57c8f
+diff                         : 108KB (34 arquivo(s))
+contexto                     : 37KB (2 doc SDD)
+docs_sdd                     : DEFINE_F23A1_CONTRATO_FERRAMENTA.md, DESIGN_F23A1_CONTRATO_FERRAMENTA.md
+contexto_cortado             : -
+diversidade                  : vendor
+reviewer_engine_default      : codex
+reviewer_engine_efetivo      : codex
+reviewer_fallback_usado      : nao
+reviewer_motivo              : -
+reviewer_exit                : 0
+reviewer_segundos            : 171
+reviewer_achados             : 3
+reviewer_tokens_entrada      : 58814
+reviewer_tokens_saida        : 6017
+reviewer_tokens_total        : 89151
+reviewer_tokens_cache_lido   : 24320
+reviewer_tokens_cache_criado : 0
+reviewer_modelo              : gpt-6.1-sol
+reviewer_custo               : assinatura
+revisor1_raso                : nao
+gatilho_2o_revisor           : segurança (.agents/skills/sdd-seguranca/SKILL.md)
+gatilho_risco_motivo         : termo seguranca
+gatilho_regra_antiga         : 34 arquivos (limiar 8)
+dispensas_a_mao              : -
+revisor2_engine              : claude
+revisor2_engine_default      : claude
+revisor2_engine_efetivo      : claude
+revisor2_fallback_usado      : nao
+revisor2_motivo              : -
+revisor2_exit                : 0
+revisor2_segundos            : 178
+revisor2_achados             : 4
+revisor2_tokens_entrada      : 89956
+revisor2_tokens_saida        : 25145
+revisor2_tokens_total        : 115101
+revisor2_tokens_cache_lido   : -
+revisor2_tokens_cache_criado : -
+revisor2_modelo              : claude-sonnet-5-5
+revisor2_custo               : US$ 0.6176
+auditor_engine_default       : openrouter:deepseek/deepseek-v4-flash
+auditor_engine_efetivo       : openrouter:deepseek/deepseek-v4-flash
+auditor_fallback_usado       : nao
+auditor_motivo               : -
+auditor_exit                 : 0
+auditor_segundos             : 16
+auditor_vereditos            : 9
+auditor_tokens_entrada       : 65197
+auditor_tokens_saida         : 2312
+auditor_tokens_total         : 67509
+auditor_tokens_cache_lido    : -
+auditor_tokens_cache_criado  : -
+auditor_modelo               : deepseek/deepseek-v4-flash via DeepInfra
+auditor_custo                : US$ 0.0063
+convergencia_1o_passe        : nao
+desempate_alvo               : -
+desempate_engine             : -
+desempate_decisao            : -
+custo_total                  : US$ 0.6239
+quando                       : 20261206-181135

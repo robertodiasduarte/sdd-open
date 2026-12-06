@@ -1,0 +1,1 @@
+{"achado": "R1@claude", "arquivo": "tests/test_design_lint.py", "linha": 586, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "A comparação do AT-006 com o lint anterior sobre sdd/features vira skipTest no git archive do Verify Gate, que não prova a não regressão prometida."}
