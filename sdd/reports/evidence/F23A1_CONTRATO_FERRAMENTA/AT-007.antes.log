@@ -724,4 +724,4 @@ AssertionError: set() == set()
 Ran 30 tests in 0.018s
 
 FAILED (failures=70)
-exit: 1
+[exit=1]

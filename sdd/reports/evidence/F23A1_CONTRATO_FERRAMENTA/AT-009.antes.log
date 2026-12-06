@@ -97,4 +97,4 @@ AssertionError: frase ausente no original: o mutante não provaria nada
 Ran 6 tests in 0.004s
 
 FAILED (failures=10)
-exit: 1
+[exit=1]

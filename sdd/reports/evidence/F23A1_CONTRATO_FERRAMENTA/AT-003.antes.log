@@ -237,4 +237,4 @@ AssertionError: 'irreversível sem Alternativa só leitura' not found in "🛑 /
 Ran 4 tests in 0.440s
 
 FAILED (failures=17)
-exit: 1
+[exit=1]

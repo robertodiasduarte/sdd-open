@@ -4,4 +4,4 @@ $ cd tests && python3 -B -m unittest test_f23a1_ferramenta.ConfirmacaoDoCodigo
 Ran 6 tests in 0.002s
 
 OK
-exit: 0
+[exit=0]

@@ -4,4 +4,4 @@ $ cd tests && python3 -B -m unittest test_f23a1_ferramenta test_conversa test_ge
 Ran 89 tests in 139.010s
 
 OK
-exit: 0
+[exit=0]

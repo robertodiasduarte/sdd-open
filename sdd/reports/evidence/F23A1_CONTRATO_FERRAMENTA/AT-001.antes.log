@@ -116,4 +116,4 @@ RESULTADO: VERMELHO
 Ran 3 tests in 0.223s
 
 FAILED (failures=8)
-exit: 1
+[exit=1]

@@ -69,4 +69,4 @@ AssertionError: 'Ferramenta 2 (fechar_mes): argumento sem validação em código
 Ran 2 tests in 0.129s
 
 FAILED (failures=5)
-exit: 1
+[exit=1]

@@ -4,4 +4,4 @@ $ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_reversive
 Ran 4 tests in 0.430s
 
 OK
-exit: 0
+[exit=0]
