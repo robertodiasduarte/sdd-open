@@ -1,0 +1,3 @@
+{"achado": "R1@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 225, "severidade": "HIGH", "confianca": "CONFIRMED", "resumo": "Ferramentas com número repetido são descartadas silenciosamente, permitindo aprovação sem contrato próprio para cada linha."}
+{"achado": "R2@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 157, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "Argumentos com efeito externo e Usada por aceitam listas compostas somente por separadores, sem nenhum item válido."}
+{"achado": "R3@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 114, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "Validações concretas com chaves, como quantificadores de regex, são rejeitadas como campos de molde não preenchidos."}
