@@ -36,12 +36,43 @@ When the DEFINE says `LLM Prompts: true`, the Design copies the section from
 **After updating the package**, a DESIGN in progress with the old inventory fails `design-lint.py` once. It is not a
 defect in the design and no code has to change: copy the columns and fields from the fragment.
 
+## A tool in the inventory
+
+A tool the AI calls, and that changes something outside the prompt (saves, closes, sends, deletes), is its own row
+with `Tipo=ferramenta`, plus a `#### Ferramenta N:` block (N is the row's `#`). The name is the verb of the effect:
+`close_month` closes the month, `view_balance` only shows. The lint checks the 6 fields of the block and never judges
+the name; the model picks a tool by its name, so a vague one ("manage", "process", "run") is a rename for the Design.
+
+Illustrative example (not data from any project). The labels are the Portuguese ones of the fragment, because the
+lint reads them as written:
+
+| # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | assistant | one-shot | `src/assistant.txt` | v1 | any | user message | chat screen | n/a | n/a | novo |
+| 2 | close_month | ferramenta | `src/tools/close_month.py` | v1 | n/a | n/a | n/a | n/a | n/a | novo |
+
+#### Ferramenta 2: close_month
+
+| Atributo | Valor |
+|---|---|
+| **Efeito** | Closes the accounting month; no entry can be posted to it afterwards. |
+| **Reversível?** | não |
+| **Alternativa só leitura** | `view_balance`, which shows the month's balance without closing it. |
+| **Confirmação humana** | Human confirmation: the person in charge of the closing accepts on the screen before the action runs; the code refuses the AI call without the acceptance. |
+| **Argumentos com efeito externo** | `phone`: the code accepts only digits, 10 or 11 of them, with the area code, and refuses anything else, including a key shaped like `sk-` |
+| **Usada por** | 1 |
+
+(The one-shot row has its own `#### Prompt 1:` block; it is left out here.)
+
 ## The router in the Build
 
 Step 4 of `sdd-build`, for a file in the inventory:
 
 - `Tipo=one-shot` goes to the skill in `prompts.builder_skill`;
 - `Tipo=loop` goes to `sdd-loop-builder` first, then to the prompt skill once per LLM stage, all in the same turn;
+- `Tipo=ferramenta`: the description is written by the prompt skill (`<tools>`); the argument validation is code, with
+  one refused-argument test each; for an irreversible tool, also a test that the AI call without human confirmation
+  does not run;
 - no `Tipo` (an old DESIGN): the deciding question above; in doubt, `loop`, recorded in the report;
 - a missing skill blocks that item, never improvised.
 
