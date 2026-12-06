@@ -33,7 +33,6 @@ corte: v2.31.1
 - por que: cada frente registra tokens, modelos e custo teórico; hoje o custo é só por feature e sai n/d sem preço dos modelos 5.5
 - prioridade: média
 - esforco: girafa
-- branch: f41s4-fase-total-e-traces
 - proxima: s3: custo no quadro (regenerar relatórios antigos, fase e modelo no JSON)
 
 ## F35 Smoke com Playwright
