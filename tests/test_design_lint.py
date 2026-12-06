@@ -287,6 +287,212 @@ class Prompts(Sandbox):
         self.reprova(antigo, "falta o subtítulo ### Inventário")
 
 
+LINHA_FERRAMENTA = ("| 2 | fechar_mes | ferramenta | `app/ferramentas.py` | v1 | n/a | n/a | n/a | n/a | n/a | novo |\n")
+BLOCO_FERRAMENTA = (
+    "#### Ferramenta 2: fechar_mes\n\n"
+    "| Atributo | Valor |\n|---|---|\n"
+    "| **Efeito** | fecha o mês contábil e trava os lançamentos do período |\n"
+    "| **Reversível?** | não |\n"
+    "| **Alternativa só leitura** | `ver_balancete` |\n"
+    "| **Confirmação humana** | o responsável pelo fechamento aceita na tela; o código recusa a chamada da IA sem o aceite |\n"
+    "| **Argumentos com efeito externo** | `mes`: formato AAAA-MM de um mês já encerrado; "
+    "`telefone`: só dígitos, 10 ou 11, com DDD |\n"
+    "| **Usada por** | 1 |\n\n"
+)
+CAMPOS_DA_FERRAMENTA = ("Efeito", "Reversível?", "Argumentos com efeito externo", "Usada por")
+MENSAGENS_DE_FERRAMENTA = re.compile(r"Ferramenta \d+ \(|sem o bloco #### Ferramenta|sem linha ferramenta no inventário|"
+                                     r"esperado one-shot, loop ou ferramenta")
+
+
+class Ferramentas(Sandbox):
+    """DEFINE F23A1 AT-001 a AT-006: o contrato de cada linha `ferramenta` do inventário."""
+
+    def setUp(self):
+        super().setUp()
+        self.base = FIXTURE.read_text(encoding="utf-8")
+        sem = preenchido((RAIZ / "sdd/templates/fragments/LLM_PROMPTS_DESIGN.md").read_text(encoding="utf-8"))
+        self.sem_ferramenta = sem
+        linha_1 = sem[sem.index("| 1 | x |"):]
+        linha_1 = linha_1[:linha_1.index("\n") + 1]
+        self.secao = sem.replace(linha_1, linha_1 + LINHA_FERRAMENTA, 1).replace(
+            "### Versionamento", BLOCO_FERRAMENTA + "### Versionamento", 1)
+        self.assertIn(LINHA_FERRAMENTA, self.secao)
+        self.assertIn(BLOCO_FERRAMENTA, self.secao)
+
+    def lint(self, secao: str) -> tuple:
+        p = self.escreve(self.tmp, "DESIGN_X.md", self.base + "\n" + secao)
+        rc, out, err = self.roda([PYTHON, "-B", SCRIPT, p], self.tmp)
+        return rc, out + err
+
+    def reprova(self, secao: str, trecho: str):
+        rc, out = self.lint(secao)
+        self.assertEqual(rc, 1, out)
+        self.assertIn(trecho, out)
+        self.assertIn("mudou na v2.5.0", out)
+        self.assertLess(out.index("mudou na v2.5.0"), out.index(trecho))
+        self.assertIn("RESULTADO: VERMELHO", out)
+        self.assertIn("LLM_PROMPTS_DESIGN.md", out.splitlines()[-1])
+
+    def com_campo(self, campo: str, valor, secao: str = None) -> str:
+        """O bloco da ferramenta com o campo trocado por `valor`; None tira a linha do campo."""
+        secao = self.secao if secao is None else secao
+        linhas = []
+        achou = False
+        for ln in secao.splitlines():
+            if ln.startswith("| **" + campo + "**"):
+                achou = True
+                if valor is None:
+                    continue
+                ln = "| **%s** | %s |" % (campo, valor)
+            linhas.append(ln)
+        self.assertTrue(achou, campo)
+        return "\n".join(linhas) + "\n"
+
+    # AT-001
+    def test_contrato_completo_passa_sem_os_campos_de_prompt(self):
+        rc, out = self.lint(self.secao)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("DESIGN válido", out)
+        bloco = BLOCO_FERRAMENTA
+        for campo in ("Autônomo?", "Verification interna", "Eval da ferramenta", "Eval mínimo pré-ship"):
+            self.assertNotIn(campo, bloco)
+
+    def test_ferramenta_reversivel_com_os_dois_campos_n_a_passa(self):
+        for valor in ("sim", "`sim`", "**Sim**"):
+            with self.subTest(valor=valor):
+                s = self.com_campo("Reversível?", valor)
+                s = self.com_campo("Alternativa só leitura", "n/a", s)
+                s = self.com_campo("Confirmação humana", "n/a", s)
+                rc, out = self.lint(s)
+                self.assertEqual(rc, 0, out)
+
+    def test_argumentos_nenhum_passa(self):
+        for valor in ("nenhum", "`nenhum`", "Nenhum", "nenhum: só lê"):
+            with self.subTest(valor=valor):
+                rc, out = self.lint(self.com_campo("Argumentos com efeito externo", valor))
+                self.assertEqual(rc, 0, out)
+
+    # AT-002
+    def test_cada_campo_ausente_vazio_traco_ou_molde(self):
+        for campo in CAMPOS_DA_FERRAMENTA:
+            for nome, valor in (("ausente", None), ("vazio", ""), ("traço", "—"), ("traço ascii", "---"),
+                                ("negrito", "**—**"), ("molde", L + "preencher" + R), ("molde em crase", "`" + L + "x" + R + "`")):
+                with self.subTest(campo=campo, caso=nome):
+                    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+
+    def test_a_falta_nomeia_a_ferramenta_certa_entre_varias(self):
+        dois = self.secao.replace("| 2 | fechar_mes |", "| 3 | fechar_mes |", 1).replace(
+            "#### Ferramenta 2: fechar_mes", "#### Ferramenta 3: fechar_mes", 1)
+        outra = BLOCO_FERRAMENTA.replace("Ferramenta 2: fechar_mes", "Ferramenta 2: ver_balancete").replace(
+            "| **Reversível?** | não |", "| **Reversível?** | sim |")
+        linha = LINHA_FERRAMENTA.replace("| 2 | fechar_mes |", "| 2 | ver_balancete |")
+        s = dois.replace(LINHA_FERRAMENTA.replace("| 2 |", "| 3 |"), linha + LINHA_FERRAMENTA.replace("| 2 |", "| 3 |"), 1)
+        s = s.replace("### Versionamento", outra.replace("| **Efeito** | fecha o mês contábil e trava os lançamentos do período |\n", "") + "### Versionamento", 1)
+        rc, out = self.lint(s)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("Ferramenta 2 (ver_balancete) sem o campo Efeito", out)
+        self.assertNotIn("Ferramenta 3 (fechar_mes) sem o campo", out)
+
+    # AT-003
+    def test_reversivel_invalido(self):
+        for valor in ("talvez", "às vezes", "sim ou não", "yes"):
+            with self.subTest(valor=valor):
+                self.reprova(self.com_campo("Reversível?", valor),
+                             "Ferramenta 2 (fechar_mes) com Reversível? '%s' (esperado sim ou não)" % valor)
+
+    def test_nao_sem_alternativa_so_leitura(self):
+        for valor in (None, "", "—", "n/a", "`N/A`", L + "x" + R):
+            with self.subTest(valor=valor):
+                self.reprova(self.com_campo("Alternativa só leitura", valor),
+                             "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
+
+    def test_nao_sem_confirmacao_humana(self):
+        for valor in (None, "", "—", "n/a", "**n/a**", L + "x" + R):
+            with self.subTest(valor=valor):
+                self.reprova(self.com_campo("Confirmação humana", valor),
+                             "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
+
+    def test_nao_sem_os_dois_nomeia_os_dois(self):
+        s = self.com_campo("Alternativa só leitura", "n/a", self.com_campo("Confirmação humana", None))
+        rc, out = self.lint(s)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("irreversível sem Alternativa só leitura", out)
+        self.assertIn("irreversível sem Confirmação humana", out)
+
+    # AT-004
+    def test_argumento_sem_validacao(self):
+        for item in ("`telefone`", "telefone: só dígitos", "`telefone`:", "`telefone` só dígitos"):
+            with self.subTest(item=item):
+                self.reprova(self.com_campo("Argumentos com efeito externo", item),
+                             "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
+
+    def test_varios_argumentos_separados_por_ponto_e_virgula(self):
+        s = self.com_campo("Argumentos com efeito externo", "`mes`: AAAA-MM; `telefone`; `valor`: maior que zero")
+        rc, out = self.lint(s)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("Ferramenta 2 (fechar_mes): argumento sem validação em código: `telefone`", out)
+        self.assertEqual(out.count("argumento sem validação em código"), 1, out)
+        self.assertIn("RESULTADO: VERMELHO", out)
+
+    # AT-005
+    def test_usada_por_cita_linha_que_nao_e_de_prompt(self):
+        for valor, citado in (("7", "7"), ("1, 7", "7"), ("2", "2"), ("classificar", "classificar"), ("1; 3", "3")):
+            with self.subTest(valor=valor):
+                self.reprova(self.com_campo("Usada por", valor),
+                             "Ferramenta 2 (fechar_mes): Usada por cita %s, que não é linha one-shot nem loop do inventário" % citado)
+
+    def test_usada_por_com_linha_loop_passa(self):
+        loop = self.secao.replace("| one-shot | `x` |", "| loop | `x` |", 1)
+        rc, out = self.lint(self.com_campo("Usada por", "1", loop))
+        self.assertEqual(rc, 0, out)
+
+    # AT-006
+    def test_linha_ferramenta_sem_bloco(self):
+        self.reprova(self.secao.replace(BLOCO_FERRAMENTA, ""),
+                     "linha 2 do inventário (ferramenta 'fechar_mes') sem o bloco #### Ferramenta 2")
+
+    def test_bloco_sem_linha_ferramenta(self):
+        self.reprova(self.secao.replace(LINHA_FERRAMENTA, ""), "bloco #### Ferramenta 2 sem linha ferramenta no inventário")
+
+    def test_bloco_com_numero_que_nao_e_o_da_linha(self):
+        s = self.secao.replace("#### Ferramenta 2: fechar_mes", "#### Ferramenta 5: fechar_mes", 1)
+        rc, out = self.lint(s)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("linha 2 do inventário (ferramenta 'fechar_mes') sem o bloco #### Ferramenta 2", out)
+        self.assertIn("bloco #### Ferramenta 5 sem linha ferramenta no inventário", out)
+
+    def test_tipo_invalido_cita_ferramenta(self):
+        self.reprova(self.secao.replace("| one-shot | `x` |", "| outro | `x` |", 1),
+                     "Tipo 'outro' (esperado one-shot, loop ou ferramenta)")
+
+    def test_design_sem_ferramenta_segue_igual(self):
+        rc, out = self.lint(self.sem_ferramenta)
+        self.assertEqual(rc, 0, out)
+        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out), out)
+        rc, out, err = self.roda([PYTHON, "-B", SCRIPT, FIXTURE], RAIZ)
+        self.assertEqual(rc, 0, out + err)
+        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out + err), out + err)
+        # Só one-shot e loop: a falta é a de sempre, sem mensagem de Ferramenta.
+        rc, out = self.lint(self.sem_ferramenta.replace("| Autônomo?", "| Outro?", 1).replace("| **Autônomo?**", "| **Outro?**", 1))
+        self.assertEqual(rc, 1, out)
+        self.assertIn("Prompt 1 sem o campo Autônomo?", out)
+        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out), out)
+
+    def test_linha_ferramenta_conta_fora_do_numero_de_blocos_de_prompt(self):
+        # A linha ferramenta não puxa bloco #### Prompt: 1 linha de prompt e 1 bloco de prompt continuam batendo.
+        rc, out = self.lint(self.secao)
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("bloco(s) de contrato", out)
+
+    def test_designs_de_features_nao_ganham_mensagem_de_ferramenta(self):
+        pasta = RAIZ / "sdd/features"
+        designs = sorted(pasta.glob("DESIGN_*.md"))
+        self.assertGreater(len(designs), 10)
+        for d in designs:
+            with self.subTest(design=d.name):
+                rc, out, err = self.roda([PYTHON, "-B", SCRIPT, d], RAIZ)
+                self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out + err), out + err)
+
 
 class AvisoDeSeguranca(Sandbox):
     """F18/F20: DEFINE com item de segurança aplicado e DESIGN sem a seção ## Segurança ⇒ ⚠️, exit 0."""
