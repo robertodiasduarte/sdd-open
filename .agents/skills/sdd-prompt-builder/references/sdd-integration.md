@@ -29,6 +29,10 @@ O caller deve compilar e fornecer, para cada prompt do inventário `LLM Prompts`
    Estágio LLM de uma LOOP_SPEC não tem linha própria: o contrato dele é o bloco da linha `Tipo=loop` mais a
    linha do estágio na tabela de estágios e o contrato de saída dele em PROMPTS PENDENTES.
 
+   Estes 6 campos são do bloco `#### Prompt`. O bloco `#### Ferramenta` é outro (6 campos: Efeito, Reversível?,
+   Alternativa só leitura, Argumentos com efeito externo, Confirmação humana, Usada por); ele não vira prompt e alimenta
+   o `<tools>` do prompt que a usa (`Usada por`).
+
 3. Material de referência literal:
    - conteúdo bruto de schema, regra, trecho de UX ou outro material;
    - não receber somente ponteiros como `[arquivo:linha]` quando o conteúdo for necessário
@@ -83,6 +87,7 @@ A coluna `Tipo` do inventário decide o caminho:
 |---|---|---|
 | `one-shot` | chamada única: system prompt, classificador, sintetizador, passe único | esta skill, direto |
 | `loop` | processo iterativo que re-prompta o modelo com base na própria saída anterior | primeiro a `sdd-loop-builder` (a LOOP_SPEC); depois **um prompt por estágio LLM**, cada um por esta skill |
+| `ferramenta` | `Tipo=ferramenta`: ação com efeito fora do texto que um prompt chama | a skill não constrói um prompt de linha própria; a descrição da ferramenta é escrita por esta skill a partir do bloco `#### Ferramenta` do contrato, seguindo a seção `<tools>` de `prompt-building-rules.md`; a validação dos argumentos é código (não prompt) e fica fora desta skill |
 
 Sinal decisivo: *o processo re-prompta o modelo com base na própria saída anterior?* Sim →
 `loop`.
