@@ -32,3 +32,13 @@
 {"ts":"2026-12-05T18:35:54Z","feature":"F41_CUSTO_DA_FRENTE","src":"fase","evento":"inicio","fase":"build"}
 {"ts":"2026-12-05T19:04:06Z","feature":"F41_CUSTO_DA_FRENTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md"}
 {"ts":"2026-12-05T19:04:26Z","feature":"F41_CUSTO_DA_FRENTE","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-06T01:18:45Z","feature":"F41_CUSTO_DA_FRENTE","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-06T01:27:03Z","feature":"F41_CUSTO_DA_FRENTE","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-06T01:27:08Z","feature":"F41_CUSTO_DA_FRENTE","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-12-06T01:28:32Z","feature":"F41_CUSTO_DA_FRENTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md"}
+{"ts":"2026-12-06T01:38:33Z","feature":"F41_CUSTO_DA_FRENTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md"}
+{"ts":"2026-12-06T01:45:45Z","feature":"F41_CUSTO_DA_FRENTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md"}
+{"ts":"2026-12-06T02:37:26Z","feature":"F41_CUSTO_DA_FRENTE","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md"}
+{"ts":"2026-12-06T03:25:47Z","feature":"F41_CUSTO_DA_FRENTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md"}
+{"ts":"2026-12-06T04:30:41Z","feature":"F41_CUSTO_DA_FRENTE","src":"fase","evento":"fim","fase":"release"}
+{"ts":"2026-12-06T04:31:07Z","feature":"F41_CUSTO_DA_FRENTE","src":"curator","kind":"colher","exit":0,"deltas":4,"ajudou":4,"mordeu":0,"candidatos":0,"rejeitados":0,"promocoes":1,"sugestoes":0}

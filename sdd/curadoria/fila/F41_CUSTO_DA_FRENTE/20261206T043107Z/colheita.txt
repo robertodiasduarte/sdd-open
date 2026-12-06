@@ -1,0 +1,8 @@
+DELTA LM-037 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F41_CUSTO_DA_FRENTE.md:250 · fp=327590f83c,7966df4b99
+DELTA LM-061 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F41_CUSTO_DA_FRENTE.md:251 · fp=a7bfad4b9f,ccfb12c430
+DELTA LM-062 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F41_CUSTO_DA_FRENTE.md:252 · fp=639b508621,d14abc0306
+DELTA LM-064 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F41_CUSTO_DA_FRENTE.md:256 · fp=bb71b815a2,9c1c980dab
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=4 (ajudou=4 mordeu=0) candidatos=0 rejeitados=0 promocoes=1 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

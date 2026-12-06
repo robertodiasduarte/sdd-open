@@ -1,41 +1,41 @@
 # Custo da frente — F41
 
-> Gerado por `sdd/bin/custo-feature.sh --frente F41` em 2026-12-05 18:59 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.
+> Gerado por `sdd/bin/custo-feature.sh --frente F41` em 2026-12-06 04:30 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.
 
 ## Por feature
 
 | Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
 |---|---:|---:|---:|---:|---:|---:|
-| F41_CUSTO_DA_FRENTE | 597669 | 395218 | 86799065 | 1126673 | 0.0262 + n/d | 34.1226 + n/d |
+| F41_CUSTO_DA_FRENTE | 1271785 | 796750 | 146936852 | 2178202 | 0.0756 + n/d | 59.3419 + n/d |
 
 ## Por fase
 
 | Fase | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
 |---|---:|---:|---:|---:|---:|---:|
-| define | 92 | 53856 | 7459921 | 195583 | 0.0000 | 4.1341 |
-| ↳ modelo claude · claude-opus-5-5 | 92 | 53856 | 7459921 | 195583 | 0.0000 | 4.1341 |
-| design | 44 | 41581 | 5681317 | 58478 | 0.0000 | 2.4359 |
-| ↳ modelo claude · claude-opus-5-5 | 44 | 41581 | 5681317 | 58478 | 0.0000 | 2.4359 |
-| build | 410 | 128184 | 33637140 | 511863 | 0.0000 | 13.3877 |
-| ↳ modelo claude · claude-opus-5-5 | 410 | 128184 | 33637140 | 511863 | 0.0000 | 13.3877 |
-| release | 316 | 78013 | 30528079 | 281713 | 0.0000 | 9.9208 |
-| ↳ modelo claude · claude-opus-5-5 | 316 | 78013 | 30528079 | 281713 | 0.0000 | 9.9208 |
-| sem fase | 122 | 35445 | 9396736 | 79036 | 0.0000 | 3.2210 |
-| ↳ modelo claude · claude-opus-5-5 | 122 | 35445 | 9396736 | 79036 | 0.0000 | 3.2210 |
-| revisão | 596685 | 58139 | 95872 | 0 | 0.0262 + n/d | 1.0231 + n/d |
+| define | 188 | 114417 | 14490625 | 444959 | 0.0000 | 8.7469 |
+| ↳ modelo claude · claude-opus-5-5 | 188 | 114417 | 14490625 | 444959 | 0.0000 | 8.7469 |
+| design | 52 | 46352 | 6612446 | 66685 | 0.0000 | 2.7832 |
+| ↳ modelo claude · claude-opus-5-5 | 52 | 46352 | 6612446 | 66685 | 0.0000 | 2.7832 |
+| build | 604 | 219251 | 58754626 | 728407 | 0.0000 | 21.9656 |
+| ↳ modelo claude · claude-opus-5-5 | 604 | 219251 | 58754626 | 728407 | 0.0000 | 21.9656 |
+| release | 552 | 141333 | 50329086 | 414554 | 0.0000 | 16.2111 |
+| ↳ modelo claude · claude-opus-5-5 | 552 | 141333 | 50329086 | 414554 | 0.0000 | 16.2111 |
+| sem fase | 192 | 53043 | 16560885 | 523597 | 0.0000 | 8.5626 |
+| ↳ modelo claude · claude-opus-5-5 | 192 | 53043 | 16560885 | 523597 | 0.0000 | 8.5626 |
+| revisão | 1270197 | 222354 | 189184 | 0 | 0.0756 + n/d | 1.0725 + n/d |
 | ↳ modelo claude · claude-opus-5-5 | 121131 | 1743 | 0 | 0 | 0.0000 | 0.9969 |
-| ↳ modelo codex · gpt-6.1-sol | 282139 | 27152 | 95872 | 0 | 0.0000 | n/d |
-| ↳ modelo openrouter · deepseek/deepseek-v4-flash | 193415 | 29244 | 0 | 0 | 0.0262 + n/d | 0.0262 + n/d |
-| **total** | 597669 | 395218 | 86799065 | 1126673 | 0.0262 + n/d | 34.1226 + n/d |
+| ↳ modelo codex · gpt-6.1-sol | 665198 | 71272 | 189184 | 0 | 0.0000 | n/d |
+| ↳ modelo openrouter · deepseek/deepseek-v4-flash | 483868 | 149339 | 0 | 0 | 0.0756 + n/d | 0.0756 + n/d |
+| **total** | 1271785 | 796750 | 146936852 | 2178202 | 0.0756 + n/d | 59.3419 + n/d |
 
 ## Por modelo
 
 | Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
 |---|---|---:|---:|---:|---:|---:|---:|
-| claude | claude-opus-5-5 | 122115 | 338822 | 86703193 | 1126673 | 0.0000 | 34.0964 |
-| codex | gpt-6.1-sol | 282139 | 27152 | 95872 | 0 | 0.0000 | n/d |
-| openrouter | deepseek/deepseek-v4-flash | 193415 | 29244 | 0 | 0 | 0.0262 + n/d | 0.0262 + n/d |
-| **total** |  | 597669 | 395218 | 86799065 | 1126673 | 0.0262 + n/d | 34.1226 + n/d |
+| claude | claude-opus-5-5 | 122719 | 576139 | 146747668 | 2178202 | 0.0000 | 59.2663 |
+| codex | gpt-6.1-sol | 665198 | 71272 | 189184 | 0 | 0.0000 | n/d |
+| openrouter | deepseek/deepseek-v4-flash | 483868 | 149339 | 0 | 0 | 0.0756 + n/d | 0.0756 + n/d |
+| **total** |  | 1271785 | 796750 | 146936852 | 2178202 | 0.0756 + n/d | 59.3419 + n/d |
 
 Features com relatório: 1 de 1.
 Features sem relatório: nenhuma.
