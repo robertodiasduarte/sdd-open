@@ -12,9 +12,15 @@ Regras:
     linhas, e a última coluna (Dependencies) citando só linhas que existem, sem a própria linha e sem
     ciclo (`None`, `—` e vazio = sem dependência). Ciclo deixa o build sem ordem possível.
   - Com a seção `## LLM Prompts` (só existe quando o DEFINE tem o flag `true`): o subtítulo `### Inventário`
-    com as colunas Tipo, Versão, Completeness e Refator de? e ≥1 linha; Tipo é one-shot ou loop; um bloco
-    `#### Prompt N:` por linha, cada um com Autônomo?, Verification interna e Eval mínimo pré-ship
-    preenchidos. Molde: sdd/templates/fragments/LLM_PROMPTS_DESIGN.md. DESIGN sem a seção não muda.
+    com as colunas Tipo, Versão, Completeness e Refator de? e ≥1 linha; Tipo é one-shot, loop ou ferramenta.
+    Cada linha one-shot ou loop tem um bloco `#### Prompt N:` (pareado na ordem), com Autônomo?, Verification
+    interna e Eval mínimo pré-ship preenchidos (e, no loop, Intenção, Perfil de risco dos efeitos e Ground
+    truth disponível). Cada linha ferramenta tem um bloco `#### Ferramenta N:`, onde N é o `#` da linha, com
+    Efeito, Reversível? (sim ou não), Argumentos com efeito externo e Usada por; com `não`, também
+    Alternativa só leitura e Confirmação humana. Cada argumento vem como `argumento`: validação (ou
+    `nenhum`) e Usada por só cita linhas one-shot ou loop. Campo vazio, só traço ou com chaves de molde é
+    falta; a linha ferramenta não leva campo de prompt. Molde: sdd/templates/fragments/LLM_PROMPTS_DESIGN.md.
+    DESIGN sem a seção, ou sem linha ferramenta, não muda.
   - Aviso, sem reprovar (F18/F20): o DEFINE ao lado (DESIGN_X.md → DEFINE_X.md, mesma pasta) tem a linha
     `| **Segurança** |` com 1 ou mais itens aplicados, e o DESIGN não tem `## Segurança` com conteúdo: o
     "como evitar" de cada item aplicado é decisão de design. Imprime ⚠️ e o exit não muda.
@@ -48,6 +54,11 @@ CHAVE = re.compile(r"\{[^{}\n]*\}")
 CHAVE_MOLDE = re.compile(r"\{[^{}\n\"':]*\}")
 VAZIO_OU_TRACO = re.compile(r"^[\s`*–—-]*$")
 CAMPOS_LOOP = ("Intenção", "Perfil de risco dos efeitos", "Ground truth disponível")
+BLOCO_FERRAMENTA = re.compile(r"^#### Ferramenta (\d+)\s*:")
+CAMPOS_FERRAMENTA = ("Efeito", "Reversível?", "Argumentos com efeito externo", "Usada por")
+CAMPOS_IRREVERSIVEL = ("Alternativa só leitura", "Confirmação humana")
+FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:\s*\S")
+NENHUM = re.compile(r"^\W*nenhum\b", re.I)
 
 
 def secao(linhas: list, titulo: str):
@@ -98,6 +109,67 @@ def parece_inventario(linhas: list, inicio: int) -> bool:
     return False
 
 
+def vazio_ou_molde(valor: str) -> bool:
+    """Campo sem conteúdo: vazio, só traço ou com chaves de molde."""
+    return bool(VAZIO_OU_TRACO.match(valor)) or bool(CHAVE.search(valor))
+
+
+def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> list:
+    """Faltas do contrato de cada linha `ferramenta` do inventário (número do `#` -> nome) e dos blocos dela."""
+    faltas = []
+    blocos = {}
+    for i, ln in enumerate(corpo):
+        m = BLOCO_FERRAMENTA.match(ln)
+        if m:
+            fim = next((j for j in range(i + 1, len(corpo)) if corpo[j].startswith(("#### ", "### "))), len(corpo))
+            blocos.setdefault(int(m.group(1)), corpo[i + 1:fim])
+    for n, nome in sorted(ferramentas.items()):
+        if n not in blocos:
+            faltas.append("linha %d do inventário (ferramenta '%s') sem o bloco #### Ferramenta %d" % (n, nome, n))
+    for n in sorted(blocos):
+        if n not in ferramentas:
+            faltas.append("bloco #### Ferramenta %d sem linha ferramenta no inventário" % n)
+            continue
+        nome = ferramentas[n]
+        valores = {}
+        for ln in blocos[n]:
+            if ln.lstrip().startswith("|"):
+                cels = celulas(ln)
+                if len(cels) >= 2:
+                    valores.setdefault(cels[0].strip("*"), cels[1])
+
+        def falta(campo):
+            return "Ferramenta %d (%s) sem o campo %s" % (n, nome, campo)
+
+        for campo in CAMPOS_FERRAMENTA:
+            if campo not in valores or vazio_ou_molde(valores[campo]):
+                faltas.append(falta(campo))
+        reversivel = valores.get("Reversível?", "").strip("`* ").lower()
+        if "Reversível?" in valores and not vazio_ou_molde(valores["Reversível?"]) and reversivel not in ("sim", "não"):
+            faltas.append("Ferramenta %d (%s) com Reversível? '%s' (esperado sim ou não)" % (n, nome, reversivel))
+        if reversivel == "não":
+            for campo in CAMPOS_IRREVERSIVEL:
+                valor = valores.get(campo, "")
+                if vazio_ou_molde(valor) or valor.strip("`* .").lower() == "n/a":
+                    faltas.append("Ferramenta %d (%s) irreversível sem %s" % (n, nome, campo))
+        argumentos = valores.get("Argumentos com efeito externo", "")
+        if not vazio_ou_molde(argumentos) and not NENHUM.match(argumentos):
+            for item in (x.strip() for x in argumentos.split(";") if x.strip()):
+                if not FORMA_ARGUMENTO.match(item):
+                    faltas.append("Ferramenta %d (%s): argumento sem validação em código: %s" % (n, nome, item))
+        usada = valores.get("Usada por", "")
+        if not vazio_ou_molde(usada):
+            for ref in (x.strip("`* .") for x in re.split(r"[,;\s]+", usada)):
+                if ref and not (ref.isdigit() and int(ref) in numeros_prompt):
+                    faltas.append("Ferramenta %d (%s): Usada por cita %s, que não é linha one-shot nem loop do "
+                                  "inventário" % (n, nome, ref))
+        # Outra linha do contrato com chaves de molde no valor.
+        for campo, valor in valores.items():
+            if campo and campo not in CAMPOS_FERRAMENTA + CAMPOS_IRREVERSIVEL and CHAVE_MOLDE.search(valor):
+                faltas.append("Ferramenta %d (%s) com %s sem preencher" % (n, nome, campo))
+    return faltas
+
+
 def lint_prompts(linhas: list) -> list:
     """Faltas do inventário de prompts: [] com a seção certa ou sem a seção."""
     inicio = next((i for i, ln in enumerate(linhas) if TITULO_PROMPTS.match(ln)), None)
@@ -123,7 +195,10 @@ def lint_prompts(linhas: list) -> list:
         elif tabela:
             break
     n_linhas = 0
-    tipos = []
+    n_prompt = 0
+    tipos_prompt = []
+    ferramentas = {}
+    numeros_prompt = set()
     if not tabela:
         faltas.append("o inventário não tem tabela")
     else:
@@ -135,20 +210,33 @@ def lint_prompts(linhas: list) -> list:
             faltas.append("o inventário não tem nenhuma linha de prompt")
         if "Tipo" in cabecalho:
             coluna = cabecalho.index("Tipo")
+            c_num = cabecalho.index("#") if "#" in cabecalho else None
+            c_nome = cabecalho.index("Nome") if "Nome" in cabecalho else None
             for n, ln in enumerate(dados, 1):
                 cels = celulas(ln)
                 valor = cels[coluna].strip("`") if coluna < len(cels) else ""
                 if any(CHAVE.search(c) for c in cels):
                     faltas.append("linha %d do inventário com o que está entre chaves sem preencher" % n)
-                tipos.append(valor)
-                if valor not in ("one-shot", "loop"):
-                    faltas.append("linha %d do inventário com Tipo '%s' (esperado one-shot ou loop)" % (n, valor))
+                numero = n
+                if c_num is not None and c_num < len(cels) and cels[c_num].strip().isdigit():
+                    numero = int(cels[c_num])
+                nome = cels[c_nome].strip("`*") if c_nome is not None and c_nome < len(cels) else ""
+                if valor == "ferramenta":
+                    ferramentas.setdefault(numero, nome)
+                    continue
+                n_prompt += 1
+                tipos_prompt.append(valor)
+                if valor in ("one-shot", "loop"):
+                    numeros_prompt.add(numero)
+                else:
+                    faltas.append("linha %d do inventário com Tipo '%s' (esperado one-shot, loop ou ferramenta)"
+                                  % (n, valor))
     blocos = [i for i, ln in enumerate(corpo) if BLOCO_PROMPT.match(ln)]
     for k, i in enumerate(blocos):
         fim_bloco = next((j for j in range(i + 1, len(corpo)) if corpo[j].startswith(("#### ", "### "))), len(corpo))
         trecho = corpo[i + 1:fim_bloco]
         titulo = corpo[i].lstrip("# ").split(":")[0]
-        campos = CAMPOS_PROMPT + (CAMPOS_LOOP if k < len(tipos) and tipos[k] == "loop" else ())
+        campos = CAMPOS_PROMPT + (CAMPOS_LOOP if k < len(tipos_prompt) and tipos_prompt[k] == "loop" else ())
         for campo in campos:
             achado = [celulas(ln) for ln in trecho
                       if ln.lstrip().startswith("|") and celulas(ln)[0].strip("*") == campo]
@@ -165,8 +253,9 @@ def lint_prompts(linhas: list) -> list:
             # Só o molde conta: `{"nota": 0}`, um JSON preenchido, é valor legítimo.
             if len(cels) >= 2 and nome not in campos and nome and CHAVE_MOLDE.search(cels[1]):
                 faltas.append("%s com %s sem preencher" % (titulo, nome))
-    if tabela and n_linhas and len(blocos) != n_linhas:
-        faltas.append("são %d linha(s) no inventário e %d bloco(s) de contrato" % (n_linhas, len(blocos)))
+    if tabela and n_linhas and len(blocos) != n_prompt:
+        faltas.append("são %d linha(s) no inventário e %d bloco(s) de contrato" % (n_prompt, len(blocos)))
+    faltas += lint_ferramentas(corpo, ferramentas, numeros_prompt)
     return [FRASE_PROMPTS] + ["  " + f for f in faltas] if faltas else []
 
 
