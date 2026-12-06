@@ -15,7 +15,7 @@
 | **Author** | build-agent |
 | **DEFINE** | [DEFINE_F23A1_CONTRATO_FERRAMENTA.md](../features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md) |
 | **DESIGN** | [DESIGN_F23A1_CONTRATO_FERRAMENTA.md](../features/DESIGN_F23A1_CONTRATO_FERRAMENTA.md) (v1.3) |
-| **Status** | Complete — Verify Gate verde em `5ab9890` (3.791 testes, 15 pulados); 4 revisões externas do código (limite de 3 rodadas passou: ver Advisor Ledger) |
+| **Status** | Complete — Verify Gate verde em `5ab9890` (3.791 testes, 15 pulados); 6 revisões externas do código (o limite de 3 rodadas passou, com o OK do Roberto na 6ª: ver Advisor Ledger) |
 
 ---
 
@@ -167,7 +167,7 @@ depois dele só trazem evidência (`37a2ca6`, `666f76d`).
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-06 · `sdd/bin/adversarial-review.sh` (pastas em `sdd/reports/reviews/`)
-**VERDICT do advisor:** rodada 4 sem grave aberto; HIGH do auditor (N1) rebatido com evidência; os 3 MED aplicados com teste.
+**VERDICT do advisor:** rodada 6 sem grave; 1 MED confirmado e adiado para o backlog (falso positivo de `{0, 1, 2}` em argumento), 2 LOW rebatidos com evidência.
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_F23A1_CONTRATO_FERRAMENTA.md` (uma linha por achado, com a marca `dano`; conferido por `sdd/bin/ledger-revisao-lint.sh`)
 **Proveniência:** revisor codex (assinatura, `gpt-6.1-sol`); 2º revisor claude (superfície de risco: segurança), `claude-opus-5-5` nas rodadas 1 a 3 e `claude-sonnet-5-5` na 4; auditor OpenRouter `deepseek/deepseek-v4-flash`; sem fallback de engine.
 
@@ -177,7 +177,9 @@ depois dele só trazem evidência (`37a2ca6`, `666f76d`).
 | código 1 | `EXTERNAL_REVIEW_20261206-174358` | 7 + 3 do auditor | 8 aplicados com teste, 2 rebatidos (`nenhum: só lê` é decisão do DESIGN) |
 | código 2 | `EXTERNAL_REVIEW_20261206-175452` | 7 + 0 | 6 aplicados, 1 rebatido com evidência (teste sem `.git`) |
 | código 3 | `EXTERNAL_REVIEW_20261206-180446` | 6 + 1 do auditor | 6 aplicados com teste, 1 rebatido (`sk-` sem 32 caracteres não é chave; varredura NADA ACHADO) |
-| código 4 (conferência da versão final) | `EXTERNAL_REVIEW_20261206-181135` e `-181227` | 7 + 2 e 2 + 2 | 7 aplicados com teste, 6 rebatidos com evidência; a 4ª rodada passou o limite de 3 (ver Decidi sozinho) |
+| código 4 (conferência da versão final) | `EXTERNAL_REVIEW_20261206-181135` e `-181227` | 7 + 2 e 2 + 2 | 7 aplicados com teste, 6 rebatidos com evidência; a 4ª a 6ª rodadas passaram o limite de 3 (ver Decidi sozinho) |
+| código 5 | `EXTERNAL_REVIEW_20261206-192920` | 3 | 1 aplicado com teste (`isdecimal`), 2 rebatidos com evidência |
+| código 6 (conferência final, a que a release confere) | `EXTERNAL_REVIEW_20261206-194649` | 3 | 1 MED confirmado e adiado (backlog), 2 LOW rebatidos; `--conferir`: sha256 igual |
 
 Custo: pago US$ 0,0253 (OpenRouter); claude, codex e o resto por assinatura, nominal US$ 4,87 + n/d na revisão e ≈ US$ 19,15 + n/d na
 frente toda (`sdd/reports/CUSTO_F23A1_CONTRATO_FERRAMENTA.md`). Nada acima do teto de US$ 20 pago.
@@ -270,7 +272,7 @@ avaliador: N.A. (1 camada)
 | `nenhum: só lê` vale | exigir só a palavra · aceitar texto depois | aceitar (DESIGN, Pattern 3); o auditor pediu o contrário nas rodadas 1 e 2 e foi rebatido | sim |
 | a ferramenta que só lê também entra no inventário | só a que muda algo · toda ferramenta que a IA chama | toda (DEFINE); a rodada 2 pegou o molde dizendo o contrário | sim |
 | comparação com o lint de antes só onde há `.git` | embutir o lint antigo no pacote · golden da fixture + comparação por git | golden da fixture roda no gate; a comparação com `sdd/features` roda onde há `.git` (a pasta não existe no pacote do gate) | sim |
-| 4ª revisão (conferência) passou do limite de 3 rodadas | parar e perguntar · aplicar e seguir · dispensar | a 4ª foi a conferência exigida pela release sobre a versão final; seus achados foram aplicados com teste, sem 5ª revisão: a decisão de publicar sem revisão da última delta fica para o Roberto | sim |
+| revisões 4 a 6 passaram do limite de 3 rodadas | parar e perguntar · aplicar e seguir · dispensar | perguntei ao Roberto (2026-12-06), que escolheu "mais 1 revisão e publicar": a 6ª foi a conferência da versão final, sem mais código depois dela; o MED que ela achou (`{0, 1, 2}` lido como molde) ficou como pendência 🐛 na ficha | sim |
 | pins de versão dos testes | pular os testes · subir os pins | subir os pins (mais seguro: o teste continua conferindo a versão) | sim |
 | `test_f41_s3_custo_no_quadro` pula só o `check-ignore` sem `.git` | pular o teste todo · pular o trecho que precisa do git | pular só o trecho (os asserts de `.gitattributes` seguem rodando) | sim |
 | drive sem commit do PROGRESS | commitar o PROGRESS · deixar fora | fora (`sdd/reports/progress/` e `sdd/traces/` ficam sem commit, como nas outras frentes) | sim |
@@ -289,7 +291,7 @@ avaliador: N.A. (1 camada)
 - [x] No blocking issues
 - [x] Acceptance tests verified — todo `true` com evidência lida (nenhum "por raciocínio")
 - [x] Avaliador de contexto fresco: N.A. (1 camada)
-- [ ] Pronto para a `sdd-release` — depende da decisão do Roberto sobre a revisão da última delta (ver Decidi sozinho)
+- [x] Pronto para a `sdd-release`
 
 ---
 

@@ -3,6 +3,7 @@ branch                       : f23a-ia-confiavel
 protocolo                    : cadeia REVISOR → AUDITOR; paralelo não existe
 base                         : origin/main
 merge_base                   : e33e5a01ec46ebb9ab7c9a161b904f48ff9f4c8f
+docs-varredura: aceito — hash de commit com 11 dígitos seguidos que fecham um CPF por acaso, não é dado pessoal
 head                         : 1c44fe95a34f69644550510ca2e658c8fc0cdc8c
 paths                        : -
 diff_sha256                  : 59914daaa43b4a3f03744249c912687f51c89a2db41684f45ed52f7d096056d8
