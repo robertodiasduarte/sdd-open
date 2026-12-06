@@ -1,0 +1,79 @@
+$ cd tests && python3 -B -m unittest test_design_lint.Ferramentas
+# sabotagem: sdd/bin/design-lint.py: «if not FORMA_ARGUMENTO.match(item):» → «if False:» (cópia de HEAD 3d8daca)
+# sem a sabotagem: exit 0
+.FFFF.................F
+======================================================================
+FAIL: test_argumento_sem_validacao (test_design_lint.Ferramentas.test_argumento_sem_validacao) (item='`telefone`')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 426, in test_argumento_sem_validacao
+    self.reprova(self.com_campo("Argumentos com efeito externo", item),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 329, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-icwt6pt9/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_argumento_sem_validacao (test_design_lint.Ferramentas.test_argumento_sem_validacao) (item='telefone: só dígitos')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 426, in test_argumento_sem_validacao
+    self.reprova(self.com_campo("Argumentos com efeito externo", item),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 329, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-icwt6pt9/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_argumento_sem_validacao (test_design_lint.Ferramentas.test_argumento_sem_validacao) (item='`telefone`:')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 426, in test_argumento_sem_validacao
+    self.reprova(self.com_campo("Argumentos com efeito externo", item),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 329, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-icwt6pt9/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_argumento_sem_validacao (test_design_lint.Ferramentas.test_argumento_sem_validacao) (item='`telefone` só dígitos')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 426, in test_argumento_sem_validacao
+    self.reprova(self.com_campo("Argumentos com efeito externo", item),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 329, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-icwt6pt9/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_varios_argumentos_separados_por_ponto_e_virgula (test_design_lint.Ferramentas.test_varios_argumentos_separados_por_ponto_e_virgula)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.x8sjUK/copia/tests/test_design_lint.py", line 432, in test_varios_argumentos_separados_por_ponto_e_virgula
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-3_ckir53/DESIGN_X.md: DESIGN válido
+
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.141s
+
+FAILED (failures=5)
+[exit=1]
