@@ -35,6 +35,34 @@ linha por prompt de produção, com `Tipo`, `Versão`, `Completeness` e `Refator
 **Depois de atualizar o pacote**, um DESIGN em andamento com o inventário antigo reprova no `design-lint.py` uma vez. Não
 é defeito do desenho, e nenhum código precisa mudar: copie as colunas e os campos do fragmento.
 
+## Uma ferramenta no inventário
+
+Uma ferramenta que a IA chama, e que muda algo fora do prompt (grava, fecha, envia, apaga), é uma linha própria com
+`Tipo=ferramenta`, mais um bloco `#### Ferramenta N:` (N é o `#` da linha). O nome é o verbo do efeito: `fechar_mes`
+fecha o mês, `ver_balancete` só mostra. O lint confere os 6 campos do bloco e nunca julga o nome; o modelo escolhe a
+ferramenta pelo nome, então um nome vago ("gerenciar", "processar", "executar") é um renome para o Design.
+
+Exemplo ilustrativo (não é dado de nenhum projeto). Os rótulos são os do fragmento, porque o lint os lê como estão
+escritos:
+
+| # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | assistente | one-shot | `src/assistente.txt` | v1 | qualquer | mensagem da pessoa | tela do chat | n/a | n/a | novo |
+| 2 | fechar_mes | ferramenta | `src/ferramentas/fechar_mes.py` | v1 | n/a | n/a | n/a | n/a | n/a | novo |
+
+#### Ferramenta 2: fechar_mes
+
+| Atributo | Valor |
+|---|---|
+| **Efeito** | Fecha o mês contábil; depois disso, nenhum lançamento entra nele. |
+| **Reversível?** | não |
+| **Alternativa só leitura** | `ver_balancete`, que mostra o balancete do mês sem fechá-lo. |
+| **Confirmação humana** | Confirmação humana: o responsável pelo fechamento aceita na tela antes de a ação executar; o código recusa a chamada da IA sem o aceite. |
+| **Argumentos com efeito externo** | `telefone`: o código aceita só dígitos, 10 ou 11, com DDD, e recusa qualquer outra coisa, inclusive uma chave com forma de `sk-` |
+| **Usada por** | 1 |
+
+(A linha one-shot tem o próprio bloco `#### Prompt 1:`; ele fica de fora aqui.)
+
 ## O roteador no Build
 
 Passo 4 da `sdd-build`, para um arquivo do inventário:
@@ -42,6 +70,9 @@ Passo 4 da `sdd-build`, para um arquivo do inventário:
 - `Tipo=one-shot` vai para a skill de `prompts.builder_skill`;
 - `Tipo=loop` vai primeiro para a `sdd-loop-builder` e depois para a skill de prompt, uma vez por estágio LLM, tudo no
   mesmo turno;
+- `Tipo=ferramenta`: a descrição é escrita pela skill de prompt (`<tools>`); a validação dos argumentos é código, com um
+  teste de argumento recusado para cada um; numa ferramenta irreversível, também um teste de que a chamada da IA sem a
+  confirmação humana não executa;
 - sem `Tipo` (DESIGN antigo): a pergunta que decide, acima; na dúvida, `loop`, com registro no relatório;
 - skill ausente bloqueia aquele item, nunca se improvisa.
 
