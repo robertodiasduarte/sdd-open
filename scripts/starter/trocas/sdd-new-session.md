@@ -12,7 +12,7 @@ Ofereça a skill `sdd-iniciar-repo` (vem com o starter):
 5. **Fila de frentes:** se a frente tem `sdd/bin/roadmap.sh`, siga de dentro dela o modo **Abrir frente** da skill
    `sdd-roadmap`: o `roadmap.sh estado` saindo 11 (projeto sem a fila) ⇒ nada, nenhuma frase; senão, uma pergunta só,
    que já é o OK de gravar a linha `branch:` na fila (o único envio desta skill: 1 commit na branch padrão, pelo gravador).
-   Depois, com `sdd/bin/roadmap-publicar.sh`, rode-o: 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem
+   Depois, com `sdd/bin/roadmap-publicar.sh`, rode-o: 0 com a linha `ℹ️  custo:` ⇒ repita-a uma vez (o aluno decide se manda o custo das frentes no quadro: `publicar_custo: sim` manda, `nao` cala a linha); senão 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem
    parar, repetida no resumo final (o quadro publicado fica velho até o conserto que ela diz).
    **Ficha da frente:** com a frente escolhida (existente ou nova), rode `bash sdd/bin/roadmap.sh ficha <ID> --prompt`
    de dentro dela. `0` ⇒ entregue o texto na resposta final, num bloco de código, com a linha "Prompt de início da

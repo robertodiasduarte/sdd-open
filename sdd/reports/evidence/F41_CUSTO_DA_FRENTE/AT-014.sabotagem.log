@@ -1,0 +1,70 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f41_s3_custo_no_quadro.AT014NadaLido
+# sabotagem: sdd/bin/custo-feature.sh: «    if REGENERAR and not lidas:» → «    if False:» (cópia de HEAD a44f434)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_at014_nada_na_janela_das_marcas (test_f41_s3_custo_no_quadro.AT014NadaLido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.f8RRId/copia/tests/test_f41_s3_custo_no_quadro.py", line 120, in test_at014_nada_na_janela_das_marcas
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : # Custo — F41_TESTE
+
+> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-05 18:45 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).
+
+| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| define | 1 | 0 | 0 | 0 | 0 | n/d | n/d | 0h10m00s |
+| sem fase | 0 | 0 | 0 | 0 | 0 | n/d | n/d | 0h00m00s |
+| revisão | 3 | 500 | 50 | 0 | 0 | 0.0300 | 0.7000 + n/d | 0h10m00s |
+| ↳ modelo openrouter · q/m | — | 500 | 50 | 0 | 0 | 0.0300 | 0.0300 | — |
+| ↳ modelo codex · gpt-x | — | 0 | 0 | 0 | 0 | 0.0000 | n/d | — |
+| ↳ arredondamento | — | 0 | 0 | 0 | 0 | 0.0000 | 0.6700 | — |
+| **total** | 4 | 500 | 50 | 0 | 0 | 0.0300 + n/d | 0.7000 + n/d | 0h10m00s |
+
+Voltas do Verify Gate: 4 (verde na 2ª).
+Leitores de sessão: claude LIDO (pasta apontada à mão).
+Fora da conta: 1 (fase: nenhuma mensagem lida em define: agente sem leitor ou sem registro).
+Modelos sem preço: nenhum.
+Mantido do relatório anterior: revisão, voltas do Verify Gate.
+⚠️ Sessão fora da pasta: nenhuma sessão de agente lida na pasta apontada tem mensagem em define. A frente se conduz numa sessão aberta na pasta dela, que é onde o custo procura as conversas. Se o trabalho foi feito numa sessão aberta em outra pasta, rode de novo apontando a pasta das sessões: custo-feature.sh F41_TESTE --dir-sessoes claude=<pasta> (no Claude Code, ~/.claude/projects/ seguido do caminho da pasta da sessão com cada caractere fora de A-Z, a-z e 0-9 trocado por -).
+gravado: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rtbnojw3/projeto/sdd/reports/CUSTO_F41_TESTE.md
+RESULTADO: MEDIDO
+→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.
+
+
+======================================================================
+FAIL: test_at014_pasta_vazia_mantem_o_anterior (test_f41_s3_custo_no_quadro.AT014NadaLido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.f8RRId/copia/tests/test_f41_s3_custo_no_quadro.py", line 109, in test_at014_pasta_vazia_mantem_o_anterior
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : # Custo — F41_TESTE
+
+> Gerado por `sdd/bin/custo-feature.sh` em 2026-12-05 18:45 UTC. Só números: nenhum texto das sessões. Valores em US$; `n/d` = sem registro ou sem preço, nunca zero. O tempo ativo do total é o das sessões (o da revisão fica na linha dela).
+
+| Fase | Execuções | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ | Tempo ativo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| sem divisão por fase | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0h00m00s |
+| revisão | 3 | 500 | 50 | 0 | 0 | 0.0300 | 0.7000 + n/d | 0h10m00s |
+| ↳ modelo openrouter · q/m | — | 500 | 50 | 0 | 0 | 0.0300 | 0.0300 | — |
+| ↳ modelo codex · gpt-x | — | 0 | 0 | 0 | 0 | 0.0000 | n/d | — |
+| ↳ arredondamento | — | 0 | 0 | 0 | 0 | 0.0000 | 0.6700 | — |
+| **total** | 3 | 500 | 50 | 0 | 0 | 0.0300 | 0.7000 + n/d | 0h00m00s |
+
+Voltas do Verify Gate: 4 (verde na 2ª).
+Leitores de sessão: claude SEM REGISTRO (pasta apontada à mão).
+Fora da conta: 0.
+Modelos sem preço: nenhum.
+Sem marca de fase: a pasta inteira das sessões apontada no --regenerar, sem divisão por fase (nunca pelo horário).
+Mantido do relatório anterior: revisão, voltas do Verify Gate.
+gravado: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wreh2cqo/projeto/sdd/reports/CUSTO_F41_TESTE.md
+RESULTADO: MEDIDO
+→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.233s
+
+FAILED (failures=2)
+[exit=1]

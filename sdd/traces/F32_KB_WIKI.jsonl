@@ -1,0 +1,14 @@
+{"ts":"2026-11-28T22:23:59Z","feature":"F32_KB_WIKI","src":"fase","evento":"inicio","fase":"brainstorm"}
+{"ts":"2026-11-28T22:34:44Z","feature":"F32_KB_WIKI","src":"fase","evento":"fim","fase":"brainstorm"}
+{"ts":"2026-11-28T22:35:19Z","feature":"F32_KB_WIKI","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-11-28T22:40:15Z","feature":"F32_KB_WIKI","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-11-28T22:40:25Z","feature":"F32_KB_WIKI","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-11-28T22:44:37Z","feature":"F32_KB_WIKI","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-11-28T22:59:00Z","feature":"F32_KB_WIKI","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-11-29T02:31:15Z","feature":"F32_KB_WIKI","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F32_KB_WIKI.md"}
+{"ts":"2026-11-29T02:31:23Z","feature":"F32_KB_WIKI","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-11-29T02:31:33Z","feature":"F32_KB_WIKI","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-11-29T03:05:33Z","feature":"F32_KB_WIKI","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F32_KB_WIKI.md"}
+{"ts":"2026-11-29T10:56:42Z","feature":"F32_KB_WIKI","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F32_KB_WIKI.md"}
+{"ts":"2026-11-29T11:48:04Z","feature":"F32_KB_WIKI","src":"curator","kind":"colher","exit":0,"deltas":15,"ajudou":15,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":0,"sugestoes":4}
+{"ts":"2026-11-29T12:34:52Z","feature":"F32_KB_WIKI","src":"fase","evento":"fim","fase":"release"}

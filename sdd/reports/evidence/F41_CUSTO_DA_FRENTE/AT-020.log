@@ -1,0 +1,11 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT020Desligado
+test_at020_ausente (test_f41_s3_custo_no_quadro.AT020Desligado) ... ok
+test_at020_nao (test_f41_s3_custo_no_quadro.AT020Desligado) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.958s
+
+OK
+AT-020 ausente (PASS 1 · FAIL 0)
+AT-020 nao (PASS 1 · FAIL 0)
+[exit=0]

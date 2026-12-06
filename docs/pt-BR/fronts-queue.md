@@ -155,6 +155,16 @@ Ele nunca para a skill que o chama e nunca mostra o comando nem a saída dele, p
 no relatório. A skill que o chama repete a linha de aviso no resumo final: quadro não publicado fica velho até alguém
 fazer o conserto que a linha diz. Para ver o que o comando recebe: `bash sdd/bin/roadmap.sh quadro --json`.
 
+**Custo das frentes (F41 s3).** Desligado por padrão: quem vê o quadro veria quanto o projeto gastou, e quem decide é
+você. `roadmap.publicar_custo: sim` (ou `git config sdd.quadro-publicar-custo sim`) acrescenta a cada frente a chave
+`custo`: `null` sem `sdd/reports/CUSTO_FRENTE_<ID>.md` no commit de onde veio a fila (ou com linha fora do molde);
+senão `gerado`, `features` (`com_relatorio`, `total`), `parcial` (feature sem relatório, `sem divisão por fase`,
+`sem modelo` ou `n/d` no total), `total`, `fases` (cada uma com `modelos`) e `modelos`, com tokens (`entrada`, `saida`,
+`cache_lido`, `cache_criado`) e `pago` e `nominal` como `{"texto", "valor", "nd"}` (`valor` `null` quando a célula é só
+`n/d`: nunca zero). Vazio ou ausente: o envio é o mesmo do `quadro --json`, byte a byte, e sai a linha `ℹ️  custo:`, que
+as skills repetem para você decidir; `nao`: o mesmo envio, sem a linha. Outro valor: sem custo e uma linha de aviso.
+O `roadmap.sh quadro --json` não muda: o custo é acrescentado só no envio.
+
 ### Guardar o token: `quadro-token.sh`
 
 O token nunca vai no `sdd/config.yaml` (ele vai para o git), e um `export` no perfil do terminal não chega a toda sessão

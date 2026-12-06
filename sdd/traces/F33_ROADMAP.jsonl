@@ -1,0 +1,16 @@
+{"ts":"2026-11-29T11:42:52Z","feature":"F33_ROADMAP","src":"fase","evento":"inicio","fase":"brainstorm"}
+{"ts":"2026-11-29T12:47:10Z","feature":"F33_ROADMAP","src":"fase","evento":"fim","fase":"brainstorm"}
+{"ts":"2026-11-29T12:48:38Z","feature":"F33_ROADMAP","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-11-29T12:51:13Z","feature":"F33_ROADMAP","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-11-29T12:51:19Z","feature":"F33_ROADMAP","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-11-29T13:03:51Z","feature":"F33_ROADMAP","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-11-29T13:04:08Z","feature":"F33_ROADMAP","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-11-29T13:28:01Z","feature":"F33_ROADMAP","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F33_ROADMAP.md"}
+{"ts":"2026-11-29T14:06:20Z","feature":"F33_ROADMAP","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_F33_ROADMAP.md"}
+{"ts":"2026-11-29T14:46:34Z","feature":"F33_ROADMAP","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F33_ROADMAP.md"}
+{"ts":"2026-11-29T14:46:51Z","feature":"F33_ROADMAP","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-11-29T14:47:04Z","feature":"F33_ROADMAP","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-11-29T14:53:24Z","feature":"F33_ROADMAP","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F33_ROADMAP.md"}
+{"ts":"2026-11-29T15:48:56Z","feature":"F33_ROADMAP","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F33_ROADMAP.md"}
+{"ts":"2026-11-29T16:31:07Z","feature":"F33_ROADMAP","src":"curator","kind":"colher","exit":0,"deltas":14,"ajudou":14,"mordeu":0,"candidatos":2,"rejeitados":0,"promocoes":0,"sugestoes":0}
+{"ts":"2026-11-29T18:47:42Z","feature":"F33_ROADMAP","src":"fase","evento":"fim","fase":"release"}

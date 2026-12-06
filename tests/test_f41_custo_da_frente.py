@@ -518,7 +518,10 @@ class AT010Ficha(Frente):
             t = (RAIZ / doc).read_text(encoding="utf-8")
             for trecho in ("--frente", "--dir-sessoes", "sdd/precos/", "↳ modelo"):
                 self.assertIn(trecho, t, doc)
-        self.assertNotIn("CUSTO_FRENTE", (RAIZ / "sdd/bin/roadmap-publicar.sh").read_text(encoding="utf-8"))
+        # s1: o total ficava só no repositório. s3 (decisão do Roberto, 05/12/2026): o publicador lê o CUSTO_FRENTE só
+        # com roadmap.publicar_custo: sim (AT-019 e AT-020 em test_f41_s3_custo_no_quadro.py)
+        pub = (RAIZ / "sdd/bin/roadmap-publicar.sh").read_text(encoding="utf-8")
+        self.assertIn('if custo_estado != "sim":', pub)
 
 
 class S2Arredondamento(Base):

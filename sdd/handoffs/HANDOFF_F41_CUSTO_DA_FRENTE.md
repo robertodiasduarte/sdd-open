@@ -10,7 +10,7 @@
 |-----------|-------|
 | **Feature** | F41_CUSTO_DA_FRENTE |
 | **Objetivo** | Total de custo por frente (`CUSTO_FRENTE_<ID>.md` e linha na ficha), modelo em cada linha de custo, preços reais do projeto fora do pacote e aviso quando a sessão não está na pasta da frente |
-| **Status** | 🔄 s1 (v2.43.0) e s2 (v2.43.1) publicadas; frente aberta para a s3 (custo no quadro), ainda não iniciada |
+| **Status** | 🔄 s1 (v2.43.0) e s2 (v2.43.1) publicadas; s3 (custo no quadro) em Build, pausada antes do Verify Gate final |
 | **Última sessão** | 2026-12-05 |
 | **Branch / pasta** | s1: `f41-custo-da-frente` (só local, integrada por squash em `60a0ffc`) · s2: `f41s2-custo-arredondamento` (só local, integrada por squash em `3fe91e9`) · `~/rdd-worktrees/sdd-open-f41-custo-da-frente` |
 | **Artefatos** | `sdd/archive/F41_CUSTO_DA_FRENTE/` (s1: DEFINE 1.2, DESIGN 1.3, governança, BUILD_REPORT, ledger da revisão; s2: os mesmos com sufixo `_s2`) · `sdd/releases/F41_CUSTO_DA_FRENTE/` (s1 e s2) · custo `sdd/reports/CUSTO_F41_CUSTO_DA_FRENTE.md` e `CUSTO_FRENTE_F41.md` · evidência `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/` (s2: `-s2` e AT-011, AT-012) |
@@ -44,6 +44,36 @@
 
 ## Falta
 
+**s3 — release em andamento (2026-12-05), branch `f41s3-custo-no-quadro`, só local (nada enviado):**
+- Feito: Define (AT-013 a AT-023; governança REVISADO, G09 e G10 aplicadas pelo Roberto), Design (Decisions 1 a 6),
+  Build (código, 22 testes, docs, skills release 2.28.0 · handoff 2.7.0 · new-session 1.15.0), dados (marcas de F23B2,
+  F25, F32, F33 recuperadas dos `.tar.gz` e commitadas; 14 `CUSTO_<F>.md` regenerados, 11 sem marca =
+  `sem divisão por fase`; `CUSTO_FRENTE_` de F23, F33, F34, F36, F39, F41, F42), 10 sabotagens pegas, evidência por AT
+  (`AT-nnn.antes.log` vermelho em `origin/main`, `AT-nnn.log` verde), `BUILD_REPORT` com report-lint verde.
+- Release, Fase 0 (`marca-fase inicio release` gravada): trilha completa; report-lint, exits dos logs, playbook,
+  ledger da revisão, varredura de segurança (nada achado), documentos e desempenho (sem banco) verdes; `versao-nova`
+  saiu 20 (projeto sem registro de versão); `roadmap.sh lint` 4 avisos, 0 erros; modelo sem preço: codex · gpt-6.1-sol.
+- Raio de impacto (`evidence/F41_CUSTO_DA_FRENTE/RAIO-s3.md`): as trocas do starter da sdd-handoff e da
+  sdd-new-session e o `MODO_INICIANTE` da sdd-release estavam fora de passo com as skills (`test_gerar_starter` com 26
+  falhas); consertado em `f6e8a92`.
+- Revisão adversarial em 5 passadas (US$ 0,0458 no auditor; codex na assinatura), ledger
+  `sdd/reviews/LEDGER_REVISAO_F41_CUSTO_DA_FRENTE.md`: rodadas 1 a 4 aplicadas com teste vermelho antes (a 4ª fechou a
+  classe do leitor de tabela: linha na forma exata e tabela contígua, `7de905c`); a 5ª, sobre o código que sobe, trouxe
+  R1 e R2 (MED), não consertados: viraram as pendências abaixo. `sdd-fluxo loop` = PRONTO.
+- Decisão do Roberto antes do Define: custo no quadro só com `roadmap.publicar_custo: sim`; vazio avisa o aluno
+  (linha `ℹ️  custo:`, repetida pelas skills); `nao` cala.
+- Autorização do Roberto (2026-12-05): a release da s3, push incluído, segue sem parar no bloco do OK quando tudo
+  estiver verde; qualquer vermelho para antes de publicar.
+- Falta, nesta ordem: (1) Verify Gate `--strict` em `7de905c` (rodando; log
+  `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/GATE-s3.log`); (2) `adversarial-review.sh --conferir` (a revisão
+  `EXTERNAL_REVIEW_20261205-224643` é desta versão); (3) `test-baseline.sh --touched`, depois do gate; (4) ledger
+  `sdd/releases/F41_CUSTO_DA_FRENTE/s3_v2.44.0.yaml` (veredito CONCERNS), commit atômico, `--ledger`, landing por
+  cherry-pick num worktree de `origin/main` num commit só, tag `v2.44.0`; (5) push da `main` e da tag, deploy pelo
+  `release.yml`, `deploy-do-sha.sh`; (6) papel: custo regenerado com `sdd/traces/F41_CUSTO_DA_FRENTE.jsonl` no mesmo
+  commit, ficha, colheita, arquivamento.
+- Atenção: a chave do auditor da revisão vem de `~/.config/rdd-eval.env`, carregada só no processo. O gate lê a
+  árvore: não mude código enquanto ele roda (duas rodadas do gate foram paradas por isso).
+
 **s2 fechada (2026-12-05):** deploy confirmado pelo commit (run 47544613766); smoke depois do deploy pulado (slot
 vazio); conferência do app desligada (sem `security.app_url`: o SDD Open é pacote, sem app); marca da release fechada;
 custo da F41 US$ 34,12 + n/d nominal (US$ 0,0262 + n/d pago), frente fechando exata (Fora da conta: 0); linha de custo e
@@ -65,10 +95,15 @@ decisões da s3 na ficha da frente (`e073103`); `proxima: s3` na fila (`288d224`
 - Recomendação: conduzir a s3 numa sessão nova, aberta nesta pasta, numa branch nova a partir de `origin/main`.
 
 🐛 bug fix
-- Nenhum conhecido. Os 2 defeitos do relatório real da s1 (total que não fechava com as fases; sub-linha
-  `claude · ?` zerada) foram consertados na s2 (v2.43.1).
+- Fase chamada `total`: o `marca-fase.sh` aceita esse nome, e o leitor do `--frente` o confunde com o total do
+  relatório; a feature perde a divisão por fase (revisão da s3, rodada 5, R1; `sdd/bin/custo-feature.sh:1207`). Nenhuma
+  skill usa a fase `total`. Conserto: um estado interno que não case com o padrão de fase, ou recusar `total` no
+  `marca-fase.sh`.
 
 ✨ melhoria
+- Escrever no Encerramento da `sdd-release`, fora do bloco "Custo da frente", que `sdd/traces/{F}.jsonl` vai no
+  commit do `CUSTO_{F}.md` também em projeto sem a fila (hoje a ordem está só em `MARCA_FASE.md`; revisão da s3,
+  rodada 5, R2).
 - O modelo `codex · gpt-6.1-sol` não tem preço em `sdd/precos/`: o custo dele sai `n/d` e a release fica CONCERNS.
   Entra quando houver preço oficial publicado (decisão do Roberto no Define: não chutar preço por faixa).
 - Slots vazios no SDD Open: lint, landmines, drift, testes do diff e smokes foram pulados na release.
@@ -112,9 +147,9 @@ Curadoria: na fila (s1: `sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z
 ## Prompt de retomada
 
 ```text
-Abra a s3 da F41 (Custo da frente) do SDD Open numa sessão aberta em ~/rdd-worktrees/sdd-open-f41-custo-da-frente, numa
-branch nova a partir de origin/main. Leia sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md, seção Falta, "s3 — custo no
-quadro" (decisão B + C), e a ficha da frente (sdd/frentes/F41.md). Antes do Define, pergunte ao Roberto se os alunos
-veem o quadro e se o custo aparece para eles. Fluxo completo (Define, Design, Build, revisão, release). O sdd/config.yaml
-desta pasta é local: nunca o commite. Pare antes de publicar e mostre gate, achados, testes e custo.
+Retome a release da s3 da F41 (Custo da frente) do SDD Open numa sessão aberta em
+~/rdd-worktrees/sdd-open-f41-custo-da-frente, branch f41s3-custo-no-quadro (só local). Leia
+sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md, seção Falta, "s3 — release em andamento", e siga a /sdd-release do passo
+que falta. O sdd/config.yaml desta pasta é local: nunca o commite. O Roberto autorizou o push quando tudo estiver verde;
+qualquer vermelho para antes de publicar.
 ```

@@ -1,0 +1,13 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT021Recusas.test_at021_linha_que_imita_cabecalho test_f41_s3_custo_no_quadro.AT021Recusas.test_at019_sem_modelo_so_na_fase_e_parcial
+test_at021_linha_que_imita_cabecalho (test_f41_s3_custo_no_quadro.AT021Recusas)
+Revisão R1 (rodada 3): linha que imita o cabeçalho ou o separador não escapa da conferência. ... ok
+test_at019_sem_modelo_so_na_fase_e_parcial (test_f41_s3_custo_no_quadro.AT021Recusas)
+Revisão R2 (rodada 3): sub-linha `sem modelo` numa fase marca o custo como parcial. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.137s
+
+OK
+AT-021 linha que imita o cabeçalho (PASS 3 · FAIL 0)
+AT-019 sem modelo só na fase (PASS 1 · FAIL 0)
+[exit=0]

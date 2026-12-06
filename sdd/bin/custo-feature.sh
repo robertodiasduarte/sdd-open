@@ -20,14 +20,21 @@
 #       --dir-sessoes <agente>=<pasta>: o leitor sdd/bin/adapters/sessao-<agente>.py lê <pasta> (o --dir dele; no
 #       Claude Code, ~/.claude/projects/<pasta da sessão convertida>) em vez da pasta padrão; repetível, um por agente.
 #       Tudo o que essa pasta tiver dentro das janelas das fases conta: nunca se atribui sessão pelo horário fora dela.
+#       F41 s3: --regenerar (exige --dir-sessoes e o CUSTO_<FEATURE>.md existente; recusa --saida) refaz um relatório
+#       antigo lendo só os agentes apontados: com marca, por fase; sem marca, uma linha `sem divisão por fase` com a
+#       pasta inteira; sem META, a `revisão` (e, sem volta no trace, as voltas do gate) vêm do relatório anterior;
+#       nenhuma mensagem lida ⇒ 2 e o relatório anterior fica byte a byte.
 #   custo-feature.sh --frente <ID> [--ficha <arquivo>] [--raiz <pasta>] [--saida <arquivo>|-]
 #       F41: soma os sdd/reports/CUSTO_<FEATURE>.md das features da frente (a linha features: da fila, lida pelo
 #       roadmap.sh estado --json) em <raiz>/sdd/reports/CUSTO_FRENTE_<ID>.md: uma linha por feature, uma por modelo e
 #       o total; feature sem relatório é n/d, relatório anterior à F41 entra em `sem modelo`.
+#       F41 s3: a seção ## Por fase (fase com o modelo dentro; fases + `arredondamento` = **total**).
 #       --ficha: troca, na seção ## Diagnóstico desse arquivo (uma cópia da ficha da frente), a linha
 #       `- Custo da frente …` (sempre uma só); a sdd-release grava a cópia com roadmap-gravar.sh ficha.
 #       0 MEDIDO · 2 SEM DADOS (nenhuma feature da frente com relatório) · 64 uso (ID, fila, frente fora da fila,
 #       ficha sem ## Diagnóstico)
+#   custo-feature.sh --quadro <CUSTO_FRENTE_<ID>.md>
+#       F41 s3: imprime o objeto `custo` do quadro em JSON (uma linha); fora do molde ⇒ 2 sem imprimir nada
 #   custo-feature.sh --linha-de-base <mapa.tsv> [--saida <arquivo>|-] [--precos <pasta>] [--reviews <pasta>]
 #                    [--registry <registry.tsv>]
 #       mapa: 3 colunas separadas por TAB — feature · raiz (pasta das sessões daquela frente) · ledger (ou -);
@@ -181,13 +188,18 @@ def tsv(caminho, colunas):
 # ── argumentos ──────────────────────────────────────────────────────────────────────────────────────
 args = sys.argv[1:]
 op = {"--raiz": None, "--saida": None, "--precos": None, "--reviews": None, "--ledgers": None, "--registry": None,
-      "--linha-de-base": None, "--execucao": None, "--frente": None, "--ficha": None}
+      "--linha-de-base": None, "--execucao": None, "--frente": None, "--ficha": None, "--quadro": None}
 feature = None
+REGENERAR = False   # F41 s3: refazer um CUSTO_<F>.md antigo com a pasta das sessões da frente (Decision 1)
 DIRS_SESSOES = {}   # F41: agente → pasta das sessões apontada à mão (--dir-sessoes)
 dir_sessoes_brutos = []
 i = 0
 while i < len(args):
     a = args[i]
+    if a == "--regenerar":
+        REGENERAR = True
+        i += 1
+        continue
     if a == "--dir-sessoes":
         if i + 1 >= len(args) or args[i + 1] == "":
             para("--dir-sessoes pede um valor: <agente>=<pasta>")
@@ -211,7 +223,20 @@ if op["--ficha"] is not None and op["--frente"] is None:
 if dir_sessoes_brutos and (op["--frente"] is not None or op["--execucao"] is not None
                            or op["--linha-de-base"] is not None):
     para("--dir-sessoes vale só no modo feature (custo-feature.sh <FEATURE> --dir-sessoes <agente>=<pasta>)")
-if op["--frente"] is not None:
+if op["--quadro"] is not None:
+    if feature is not None or REGENERAR or dir_sessoes_brutos or any(
+            op[k] is not None for k in op if k not in ("--quadro", "--raiz")):
+        para("--quadro <arquivo> roda sozinho: lê um CUSTO_FRENTE_<ID>.md e imprime o custo em JSON")
+elif REGENERAR and (op["--frente"] is not None or op["--execucao"] is not None or op["--linha-de-base"] is not None):
+    para("--regenerar vale só no modo feature (custo-feature.sh <FEATURE> --regenerar --dir-sessoes <agente>=<pasta>)")
+elif REGENERAR and not dir_sessoes_brutos:
+    para("--regenerar pede --dir-sessoes <agente>=<pasta>: a pasta das sessões da frente (a padrão é a desta sessão, "
+         "que nunca é a de uma frente antiga)")
+elif REGENERAR and op["--saida"] is not None:
+    para("--regenerar grava sempre sdd/reports/CUSTO_<FEATURE>.md (o relatório que ele refaz); tire o --saida")
+if op["--quadro"] is not None:
+    pass
+elif op["--frente"] is not None:
     if feature is not None or op["--execucao"] is not None or op["--linha-de-base"] is not None:
         para("--frente não leva FEATURE, --execucao nem --linha-de-base")
     if not FRENTE_RE.match(op["--frente"]):
@@ -393,12 +418,14 @@ def leitores():
     return [(n[len("sessao-"):-len(".py")], os.path.join(pasta, n)) for n in nomes]
 
 
-def ler_sessoes(raiz_sessoes, dirs=None):
+def ler_sessoes(raiz_sessoes, dirs=None, so=None):
     """{agente: [registros]}, o estado de cada leitor (LIDO, SEM REGISTRO, FALHOU) e quantos registros ilegíveis
     vieram. Leitor que falha fica None: o custo dele é n/d, nunca zero. dirs: agente → pasta das sessões apontada à
     mão (o --dir do leitor; F41)."""
     dados, estado, ILEGIVEIS[0] = {}, {}, 0
     for agente, prog in leitores():
+        if so is not None and agente not in so:   # F41 s3: no --regenerar, só a pasta apontada conta
+            continue
         cmd = [sys.executable, "-B", prog, "--raiz", raiz_sessoes]
         if dirs and agente in dirs:
             cmd += ["--dir", DIRS_SESSOES[agente]]
@@ -719,13 +746,78 @@ def linhas_modelo(conta, por_modelo, linha_fn):
 
 
 # ── modo feature ────────────────────────────────────────────────────────────────────────────────────
+VOLTAS_RE = re.compile(r"^Voltas do Verify Gate: \d{1,6} \((?:verde na \d{1,6}ª|nenhuma verde|nenhuma no trace)\)\.\Z")
+TEMPO_RE = re.compile(r"^(\d{1,6})h(\d{2})m(\d{2})s\Z")
+
+
+def conta_escrita(c):
+    """A conta de uma linha já escrita (9 células no molde): dinheiro(conta) devolve as mesmas células (Decision 2
+    da s3). None fora do molde."""
+    val = celula_ok(c[2:8]) if len(c) == 9 else None
+    if val is None:
+        return None
+    tokens, pago, nominal = val
+    conta = conta_nova()
+    for k, v in zip(TOKENS, tokens):
+        conta["tokens"][k] = v
+    mais_nd = (pago[1] and pago[3]) or (nominal[1] and nominal[3])
+    conta["itens"] = 2 if mais_nd else 1
+    for chave, v in (("pago", pago), ("nominal", nominal)):
+        conta[chave] = v[0]
+        conta[chave + "_nd"] = 0 if not v[1] else (1 if v[3] else conta["itens"])
+    conta["estimado"] = nominal[2]
+    if re.match(r"^\d{1,6}\Z", c[1]):
+        conta["execucoes"] = int(c[1])
+    m = TEMPO_RE.match(c[8])
+    if m:
+        conta["segundos"] = Decimal(int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)))
+    return conta
+
+
+def anterior(arq):
+    """Do CUSTO_<F>.md que o --regenerar refaz: a linha `revisão` com as sub-linhas dela (texto e conta) e a linha
+    `Voltas do Verify Gate:`, só no molde exato que este script escreve (S17); o que não casa fica de fora."""
+    ant = {"revisao": None, "voltas": None}
+    texto = ler(arq) or ""
+    ls = texto.splitlines()
+    for k, ln in enumerate(ls):
+        if VOLTAS_RE.match(ln):
+            ant["voltas"] = ln
+        c = [x.strip() for x in ln.split("|")][1:-1] if ln.startswith("|") else []
+        if not c or c[0] != "revisão":
+            continue
+        conta = conta_escrita(c)
+        if conta is None:
+            FORA.append(("relatório anterior", "a linha revisão está fora do molde e não foi mantida"))
+            continue
+        bloco = [ln]
+        for prox in ls[k + 1:]:
+            cp = [x.strip() for x in prox.split("|")][1:-1] if prox.startswith("|") else []
+            if not cp or not cp[0].startswith("↳ "):
+                break
+            if not (SUB_MODELO_RE.match(cp[0]) or cp[0] == "↳ arredondamento") or conta_escrita(cp) is None:
+                FORA.append(("relatório anterior", "sub-linha da revisão fora do molde e não foi mantida"))
+                bloco = None
+                break
+            bloco.append(prox)
+        if bloco:
+            ant["revisao"] = (conta, bloco)
+    return ant
+
+
 def modo_feature():
+    arq_anterior = os.path.join(raiz, "sdd", "reports", "CUSTO_%s.md" % feature)
+    ANT = {"revisao": None, "voltas": None}
+    if REGENERAR:
+        if not os.path.isfile(arq_anterior):
+            para("--regenerar refaz um relatório que existe; não achei sdd/reports/CUSTO_%s.md" % feature)
+        ANT = anterior(arq_anterior)
     todas, gate = ler_trace(feature)
     # F23B2 (Decision 3): marca de papel tem janela própria, que pode cair dentro de uma fase; ela não abre nem
     # fecha fase, e o que cai nela continua contando na fase
     marcas = [m for m in todas if not m[3].startswith("papel-")]
     marcas_papel = [m for m in todas if m[3].startswith("papel-")]
-    dados, estado = ler_sessoes(raiz, DIRS_SESSOES)
+    dados, estado = ler_sessoes(raiz, DIRS_SESSOES, set(DIRS_SESSOES) if REGENERAR else None)
     regs_todos = [r for v in dados.values() if v for r in v]
     fim_sessoes = max((r["t"] for r in regs_todos), default=None)
     ivs, janela = intervalos(marcas, fim_sessoes)
@@ -743,11 +835,18 @@ def modo_feature():
             mods[fase] = {}
         contas[fase]["execucoes"] += 1
     sem_fase = conta_nova()
+    pasta_inteira = REGENERAR and not marcas   # Decision 1 da s3: sem marca, a pasta apontada inteira, sem dividir
+    rotulo_sem = "sem divisão por fase"
+    if pasta_inteira:
+        mods[rotulo_sem] = {}
     for agente, regs in dados.items():
         if regs is None:
             continue
         for m in regs:
             if m["tipo"] != "msg":
+                continue
+            if pasta_inteira:
+                acumula(sem_fase, agente, m, mods[rotulo_sem])
                 continue
             if janela is not None and janela[0] <= m["t"] <= janela[1]:
                 fase = next((f for f, a, b in ivs if a <= m["t"] <= b), None)
@@ -760,7 +859,9 @@ def modo_feature():
                     acumula(contas_papel[nome], agente, m)
                     modelos_papel[nome].add(m["modelo"])
         spans = turnos(regs)
-        if janela is not None:
+        if pasta_inteira:
+            sem_fase["segundos"] += sum((Decimal(str((y - x).total_seconds())) for x, y in spans), Decimal(0))
+        elif janela is not None:
             dentro = Decimal(0)
             for f, a, b in ivs:
                 s = segundos_em(spans, a, b)
@@ -789,7 +890,19 @@ def modo_feature():
             marca_nd(contas[f])
     rev = revisao(feature, os.path.join(ledgers, "LEDGER_REVISAO_%s.md" % feature), mods["revisão"])
     tem_sessao = any(r["tipo"] == "msg" for r in regs_todos)
-    if not marcas and (tem_sessao or falhou):   # R6 do DESIGN e R4 da rodada 2: sem marca, zero pareceria economia
+    lidas = [k for k in ordem + ["sem fase", rotulo_sem] if mods.get(k)]   # linhas com alguma mensagem lida
+    if REGENERAR and not lidas:   # AT-014: nada medido de novo ⇒ o relatório anterior fica byte a byte
+        print("RESULTADO: SEM DADOS")
+        print("→ nenhuma mensagem de sessão lida na pasta apontada%s: o relatório anterior foi mantido "
+              "(sdd/reports/CUSTO_%s.md, sem mudança)." % ("" if pasta_inteira else " dentro das marcas de fase", feature))
+        sys.exit(2)
+    mantido = []
+    if REGENERAR and rev["execucoes"] == 0 and ANT["revisao"]:   # Decision 2 da s3: sem META, a revisão de antes
+        rev = ANT["revisao"][0]
+        mantido.append("revisão")
+    if REGENERAR and not gate and ANT["voltas"]:
+        mantido.append("voltas do Verify Gate")
+    if not marcas and not pasta_inteira and (tem_sessao or falhou):   # R6 do DESIGN e R4 da rodada 2: sem marca, zero pareceria economia
         FORA.append(("marca", "nenhuma marca de fase: as sessões não foram atribuídas"))
         marca_nd(sem_fase)
     if not marcas and not rev["execucoes"] and not gate and not tem_sessao:
@@ -827,15 +940,24 @@ def modo_feature():
     for nome in sorted(contas_papel):   # fora do total (Decision 3 do DESIGN_F23B2)
         rotulo = "↳ papel %s · %s" % (nome[len("papel-"):], ", ".join(sorted(modelos_papel[nome])) or "—")
         linhas.append(linha(rotulo, contas_papel[nome]))
-    linhas.append(linha("sem fase", sem_fase))
-    linhas.extend(linhas_modelo(sem_fase, mods["sem fase"], linha))
-    linhas.append(linha("revisão", rev))
-    linhas.extend(linhas_modelo(rev, mods["revisão"], linha))
+    if pasta_inteira:
+        linhas.append(linha(rotulo_sem, sem_fase))
+        linhas.extend(linhas_modelo(sem_fase, mods[rotulo_sem], linha))
+    else:
+        linhas.append(linha("sem fase", sem_fase))
+        linhas.extend(linhas_modelo(sem_fase, mods["sem fase"], linha))
+    if "revisão" in mantido:   # copiada como texto (Decision 2 da s3); a conta dela já está no total
+        linhas.extend(ANT["revisao"][1])
+    else:
+        linhas.append(linha("revisão", rev))
+        linhas.extend(linhas_modelo(rev, mods["revisão"], linha))
     linhas.append(linha("**total**", total))
     # F41S2: o total é arredondado da soma exata; se as linhas escritas não o somam, o resíduo fica aqui (G09)
     linhas.extend(residuo(total, [contas[f] for f in ordem] + [sem_fase, rev]))
     linhas.append("")
-    if gate:
+    if "voltas do Verify Gate" in mantido:
+        linhas.append(ANT["voltas"])
+    elif gate:
         verde = next((k for k, g in enumerate(gate, 1) if g[2] == 0), None)
         linhas.append("Voltas do Verify Gate: %d (%s)." % (len(gate), "verde na %dª" % verde if verde else "nenhuma verde"))
     else:
@@ -844,6 +966,11 @@ def modo_feature():
     fora = FORA + [("sem preço", p) for p in sorted(SEM_PRECO)]
     linhas.append("Fora da conta: %d%s" % (len(fora), (" (" + "; ".join("%s: %s" % x for x in fora) + ")") if fora else "") + ".")
     linhas.append(linha_sem_preco(MODELOS_SEM_PRECO))
+    if pasta_inteira:
+        linhas.append("Sem marca de fase: a pasta inteira das sessões apontada no --regenerar, sem divisão por fase "
+                      "(nunca pelo horário).")
+    if mantido:
+        linhas.append("Mantido do relatório anterior: %s." % ", ".join(mantido))
     vazias = [f for f in ordem if not mods[f]]
     if vazias:   # F41 (Decision 7): o motivo e o conserto, nunca só "SEM REGISTRO"
         linhas.append("⚠️ Sessão fora da pasta: nenhuma sessão de agente %s tem mensagem em %s. A frente se conduz "
@@ -853,7 +980,7 @@ def modo_feature():
                       "caminho da pasta da sessão com cada caractere fora de A-Z, a-z e 0-9 trocado por -)."
                       % ("lida na pasta apontada" if DIRS_SESSOES else "aberta nesta pasta", ", ".join(vazias), feature))
     texto = "\n".join(linhas) + "\n"
-    publica(texto, os.path.join(raiz, "sdd", "reports", "CUSTO_%s.md" % feature))
+    publica(texto, arq_anterior)
 
 
 def linha_sem_preco(pares):
@@ -1031,6 +1158,131 @@ def ler_relatorio(feat, arq):
     return total, partes, sem_preco
 
 
+FASE_RE = re.compile(r"^[a-z][a-z0-9-]{0,39}\Z")   # o padrão do marca-fase.sh
+FASES_ESPECIAIS = ("sem fase", "sem divisão por fase", "revisão")
+ORDEM_FASES = ("define", "design", "build", "release")
+
+
+def chave_fase(nome):
+    """A ordem do ## Por fase (Decision 4 da s3)."""
+    if nome in ORDEM_FASES:
+        return (0, ORDEM_FASES.index(nome), nome)
+    if nome in FASES_ESPECIAIS:
+        return (2, FASES_ESPECIAIS.index(nome), nome)
+    if nome == "fora das fases":
+        return (3, 0, nome)
+    if nome == "arredondamento":
+        return (4, 0, nome)
+    return (1, 0, nome)
+
+
+def ler_fases(arq):
+    """As linhas de topo de um CUSTO_<FEATURE>.md, cada uma com as sub-linhas `↳ modelo`/`↳ arredondamento` dela, e
+    a `↳ arredondamento` do total. None se alguma linha de custo está fora do molde (a feature vai inteira para
+    `fora das fases`). `↳ papel` fica fora, como fica do total."""
+    fases, atual, resid_total = [], None, []
+    for ln in (ler(arq) or "").splitlines():
+        if not ln.startswith("|"):
+            continue
+        c = [x.strip() for x in ln.split("|")][1:-1]
+        if len(c) != 9 or c[0] in ("Fase", "") or c[0].startswith("---"):
+            continue
+        rot = c[0]
+        if rot.startswith("↳ papel "):
+            continue
+        val = celula_ok(c[2:8])
+        if val is None:
+            return None
+        if rot == "**total**":
+            atual = "total"
+            continue
+        if rot.startswith("↳ "):
+            sm = SUB_MODELO_RE.match(rot)
+            if sm:
+                chave = (sm.group(1), sm.group(2))
+            elif rot == "↳ arredondamento":
+                chave = ("—", "arredondamento")
+            else:
+                return None
+            if atual == "total":
+                resid_total.append(val)
+            elif atual is None:
+                return None
+            else:
+                fases[-1][2].append((chave, val))
+            continue
+        if not (FASE_RE.match(rot) or rot in FASES_ESPECIAIS) or atual == "total":
+            return None
+        fases.append((rot, val, []))
+        atual = rot
+    return fases, resid_total
+
+
+def acc_menos(a, b):
+    """a − b (valores e tokens), para o que as partes não explicam."""
+    r = acc_novo()
+    acc_soma(r, *a)
+    acc_soma(r, *b, sinal=-1)
+    return r
+
+
+def acc_val(acc):
+    return (acc["tokens"], tuple(acc["pago"]), tuple(acc["nominal"]))
+
+
+def tem_algo(acc):
+    return any(acc["tokens"]) or acc["pago"][0] or acc["nominal"][0]
+
+
+def por_fase(feats_lidos):
+    """{fase: (acc, {chave: acc})} somado entre as features (Decision 4 da s3, G09): cada fase fecha com as sub-linhas
+    dela; o que as fases de uma feature não somam até o total dela vai para `arredondamento`."""
+    soma_f = {}
+
+    def em(nome):
+        return soma_f.setdefault(nome, (acc_novo(), {}))
+    for feat, arq, tot in feats_lidos:
+        lido = ler_fases(arq)
+        if lido is None:
+            FORA.append(("CUSTO_%s.md" % feat, "linha fora do molde: a feature entra em fora das fases"))
+            acc, subs = em("fora das fases")
+            acc_soma(acc, *tot)
+            acc_soma(subs.setdefault(("—", "sem modelo"), acc_novo()), *tot)
+            continue
+        fases, resid_total = lido
+        soma_topo = acc_novo()
+        for nome, val, subs_l in fases:
+            acc, subs = em(nome)
+            acc_soma(acc, *val)
+            acc_soma(soma_topo, *val)
+            soma_subs = acc_novo()
+            for chave, v in subs_l:
+                acc_soma(subs.setdefault(chave, acc_novo()), *v)
+                acc_soma(soma_subs, *v)
+            resto = acc_menos(val, acc_val(soma_subs))
+            # o que as sub-linhas não explicam (relatório anterior à F41): sem modelo, com o n/d da linha
+            nd_sem = {k: val[i][1] and not any(v[i][1] for _, v in subs_l) for k, i in (("pago", 1), ("nominal", 2))}
+            if tem_algo(resto) or nd_sem["pago"] or nd_sem["nominal"]:
+                alvo = subs.setdefault(("—", "sem modelo"), acc_novo())
+                for k in range(4):
+                    alvo["tokens"][k] += resto["tokens"][k]
+                for chave, i in (("pago", 1), ("nominal", 2)):
+                    a = alvo[chave]
+                    a[0] += resto[chave][0]
+                    a[1] = a[1] or nd_sem[chave]
+                    a[2] = a[2] or val[i][2]
+                    a[3] = a[3] or bool(resto[chave][0]) or (val[i][3] and not subs_l)
+        resto_tot = acc_menos(tot, acc_val(soma_topo))
+        if tem_algo(resto_tot):
+            acc, _ = em("arredondamento")
+            for k in range(4):
+                acc["tokens"][k] += resto_tot["tokens"][k]
+            for chave in ("pago", "nominal"):
+                acc[chave][0] += resto_tot[chave][0]
+                acc[chave][3] = acc[chave][3] or bool(resto_tot[chave][0])
+    return soma_f
+
+
 def modo_frente():
     frente = op["--frente"]
     ficha = op["--ficha"]
@@ -1060,6 +1312,7 @@ def modo_frente():
     feats = [x for x in (frentes[frente].get("features") or []) if isinstance(x, str) and NOME_FILA_RE.match(x)]
     feats = list(dict.fromkeys(feats))   # G10: cada feature uma vez só (a fila já recusa a repetida)
     por_feature, falta, total, por_modelo, sem_preco = [], [], acc_novo(), {}, set()
+    feats_lidos, total_fases = [], acc_novo()   # F41 s3: o ## Por fase soma à parte (G09)
     for feat in feats:
         arq = os.path.join(raiz, "sdd", "reports", "CUSTO_%s.md" % feat)
         if not FEATURE_RE.match(feat) or not os.path.isfile(arq):
@@ -1074,6 +1327,7 @@ def modo_frente():
             acc_soma(total, [0, 0, 0, 0], (Decimal(0), True, False, False), (Decimal(0), True, False, False))
             continue
         soma_frente(total, tot)
+        feats_lidos.append((feat, arq, tot))
         # o que as sub-linhas não explicam (relatório anterior à F41, ou editado) vai para "sem modelo": assim as
         # linhas por modelo fecham com o total
         resto = acc_novo()
@@ -1121,6 +1375,23 @@ def modo_frente():
         else:
             arq = os.path.join(raiz, "sdd", "reports", "CUSTO_%s.md" % feat)
             linhas.append("| %s | %d | %d | %d | %d | %s | %s |" % tuple([feat] + tot[0] + list(BRUTO_TOTAL[arq])))
+    linhas += ["", "## Por fase", "",
+               "| Fase | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |",
+               "|---|---:|---:|---:|---:|---:|---:|"]
+    fases_soma = por_fase(feats_lidos)
+    for nome in sorted(fases_soma, key=chave_fase):
+        acc, subs = fases_soma[nome]
+        linhas.append("| %s " % nome + num(acc))
+        for (ag, mod) in sorted(subs, key=lambda k: (k[0] == "—", k)):
+            rot = "↳ arredondamento" if (ag, mod) == ("—", "arredondamento") else "↳ modelo %s · %s" % (ag, mod)
+            if (ag, mod) == ("—", "sem modelo") and not tem_algo(subs[(ag, mod)]) and not \
+                    (subs[(ag, mod)]["pago"][1] or subs[(ag, mod)]["nominal"][1]):
+                continue
+            linhas.append("| %s " % rot + num(subs[(ag, mod)]))
+    # o **total** é a soma dos totais escritos das features (revisão R2 da s3: somar as linhas de topo faria um total
+    # só n/d virar `0.0000 + n/d`); que as fases + `arredondamento` o fecham é garantido pela linha `arredondamento`
+    acc_soma(total_fases, *acc_val(total))
+    linhas.append("| **total** " + num(total_fases))
     linhas += ["", "## Por modelo", "",
                "| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |",
                "|---|---|---:|---:|---:|---:|---:|---:|"]
@@ -1140,6 +1411,161 @@ def modo_frente():
                                                            com, len(feats), frente))
         grava_ficha(ficha, texto_ficha, linha_ficha)
     publica(texto, os.path.join(raiz, "sdd", "reports", "CUSTO_FRENTE_%s.md" % frente))
+
+
+# ── modo quadro (F41 s3, Decision 5) ────────────────────────────────────────────────────────────────
+GERADO_RE = re.compile(r"^> Gerado por `sdd/bin/custo-feature\.sh --frente [A-Za-z0-9][A-Za-z0-9_.-]{0,39}` em "
+                       r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2} UTC\.")
+FEATS_RE = re.compile(r"^Features com relatório: (\d{1,4}) de (\d{1,4})\.\Z")
+SUB_FASE_RE = re.compile(r"^↳ modelo ([a-z][a-z0-9_-]{0,39}|—) · ([A-Za-z0-9._:/@-]{1,80}|\?|sem modelo)\Z")
+
+
+def modo_quadro():
+    """O objeto `custo` de uma frente, em JSON numa linha, a partir de um CUSTO_FRENTE_<ID>.md. Qualquer linha fora
+    do molde que o --frente escreve ⇒ exit 2 sem imprimir nada (S17: nunca um custo parcial que pareça inteiro)."""
+    def falha():
+        sys.exit(2)
+    texto = ler(op["--quadro"])
+    if texto is None:
+        falha()
+
+    def dinheiro_obj(t):
+        if t == "n/d":
+            return {"texto": t, "valor": None, "nd": True}
+        m = DINHEIRO_RE.match(t)
+        if not m:
+            falha()
+        return {"texto": t, "valor": (m.group(1) or "") + m.group(4), "nd": bool(m.group(5))}
+
+    def numeros(c):
+        if len(c) != 6 or not all(TOKEN_RE.match(x) for x in c[:4]):
+            falha()
+        o = dict(zip(TOKENS, (int(x) for x in c[:4])))
+        o["pago"], o["nominal"] = dinheiro_obj(c[4]), dinheiro_obj(c[5])
+        return o
+    secao, gerado, feats, por_feat = None, None, None, []
+    fases, modelos, total_fase, total_mod = [], [], None, None
+    anterior_tabela = False
+    # revisão R1 (rodada 3 da s3): cabeçalho e separador são as 2 primeiras linhas de cada tabela, iguais byte a byte
+    # ao que o --frente escreve; uma linha que só imita o cabeçalho ("| Fase | … 1e9 …") não escapa da conferência
+    cabecalho = {
+        "Por feature": ("| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |",
+                        "|---|---:|---:|---:|---:|---:|---:|"),
+        "Por fase": ("| Fase | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |",
+                     "|---|---:|---:|---:|---:|---:|---:|"),
+        "Por modelo": ("| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |",
+                       "|---|---|---:|---:|---:|---:|---:|---:|")}
+    vistas, linha_tab, fechada = set(), 0, False
+    for ln in texto.splitlines():
+        # revisão R1 (rodada 2 da s3): dentro de uma tabela, linha fora do molde (sem o | do começo, ou com espaço
+        # antes dele) recusa o relatório, mesmo que valha zero e nenhuma soma a acuse
+        if ln != ln.lstrip() and ln.lstrip().startswith("|"):
+            falha()
+        if anterior_tabela and ln.strip() and not ln.startswith("|"):
+            falha()
+        anterior_tabela = ln.startswith("|")
+        g = GERADO_RE.match(ln)
+        if g:
+            gerado = g.group(1)
+        f = FEATS_RE.match(ln)
+        if f:
+            feats = {"com_relatorio": int(f.group(1)), "total": int(f.group(2))}
+        if ln.startswith("## "):
+            secao = ln[3:]
+            if secao in cabecalho:
+                if secao in vistas:
+                    falha()
+                vistas.add(secao)
+                linha_tab, fechada = 0, False
+            continue
+        if secao in cabecalho and linha_tab and not ln.strip():
+            fechada = True   # revisão N1 (rodada 4 da s3): a tabela é contígua; linha em branco a fecha
+        if not ln.startswith("|") or secao not in cabecalho:
+            continue
+        if fechada:
+            falha()
+        linha_tab += 1
+        if linha_tab <= 2:
+            if ln != cabecalho[secao][linha_tab - 1]:
+                falha()
+            continue
+        c = [x.strip() for x in ln.split("|")][1:-1]
+        if not c or c[0] in ("Feature", "Fase", "Agente") or c[0].startswith("---"):
+            falha()
+        # revisão R1 (rodada 4 da s3): a linha é exatamente a que o --frente escreveria com essas células; texto depois
+        # do último |, espaço a mais ou célula vazia fora do lugar recusam o relatório (fecha a classe, não um caso)
+        if ln != "| " + " | ".join(c) + " |":
+            falha()
+        if secao == "Por feature":   # não vai para o objeto, mas é conferida: célula forjada em qualquer tabela ⇒ null
+            if len(c) != 7 or not NOME_FILA_RE.match(c[0]):
+                falha()
+            if c[1:] != ["—", "—", "—", "—", "n/d", "n/d"]:
+                por_feat.append(numeros(c[1:]))
+            else:
+                por_feat.append(None)
+            continue
+        if secao == "Por fase":
+            if len(c) != 7:
+                falha()
+            rot = c[0]
+            if rot == "**total**":
+                total_fase = numeros(c[1:])
+            elif rot == "↳ arredondamento" or SUB_FASE_RE.match(rot):
+                if not fases:
+                    falha()
+                sm = SUB_FASE_RE.match(rot)
+                ag, mod = (sm.group(1), sm.group(2)) if sm else ("—", "arredondamento")
+                fases[-1]["modelos"].append(dict({"agente": ag, "modelo": mod}, **numeros(c[1:])))
+            elif FASE_RE.match(rot) or rot in FASES_ESPECIAIS + ("fora das fases", "arredondamento"):
+                fases.append(dict({"fase": rot}, **numeros(c[1:]), modelos=[]))
+            else:
+                falha()
+        else:
+            if len(c) != 8:
+                falha()
+            if c[0] == "**total**" and c[1] == "":
+                total_mod = numeros(c[2:])
+            elif (AGENTE_RE.match(c[0]) or c[0] == "—") and \
+                    (MODELO_RE.match(c[1]) or c[1] in ("?", "sem modelo", "arredondamento")):
+                modelos.append(dict({"agente": c[0], "modelo": c[1]}, **numeros(c[2:])))
+            else:
+                falha()
+    if gerado is None or feats is None or total_fase is None or total_mod is None or total_fase != total_mod:
+        falha()
+
+    # Revisão R1 (rodada 1 da s3): uma linha que perdeu o molde (sem o | do começo, por exemplo) não é lida; as somas
+    # que o --frente garante (G09) provam que nenhuma sumiu: modelos = total, fases = total, sub-linhas = fase.
+    def soma_igual(partes, alvo):
+        for k in TOKENS:
+            if sum(p[k] for p in partes) != alvo[k]:
+                return False
+        for chave in ("pago", "nominal"):
+            v = sum((Decimal(p[chave]["valor"]) for p in partes if p[chave]["valor"] is not None), Decimal(0))
+            if v != (Decimal(alvo[chave]["valor"]) if alvo[chave]["valor"] is not None else Decimal(0)):
+                return False
+            if any(p[chave]["nd"] for p in partes) and not alvo[chave]["nd"]:
+                return False
+        return True
+    if not soma_igual(modelos, total_mod) or not soma_igual(fases, total_fase):
+        falha()
+    for f in fases:
+        if f["modelos"]:
+            if not soma_igual(f["modelos"], f):
+                falha()
+        elif any(f[k] for k in TOKENS) or any(f[ch]["valor"] not in (None,) and Decimal(f[ch]["valor"]) for ch in
+                                               ("pago", "nominal")) or (f["fase"] != "arredondamento" and
+                                                                        (f["pago"]["nd"] or f["nominal"]["nd"])):
+            if f["fase"] != "arredondamento":   # fase com valor sem nenhum modelo: uma sub-linha sumiu
+                falha()
+    if len(por_feat) != feats["total"] or sum(1 for x in por_feat if x is not None) != feats["com_relatorio"]:
+        falha()
+    parcial = feats["com_relatorio"] < feats["total"] or total_mod["pago"]["nd"] or total_mod["nominal"]["nd"] \
+        or any(f["fase"] in ("sem divisão por fase", "fora das fases") for f in fases) \
+        or any(m["modelo"] == "sem modelo" for m in modelos) \
+        or any(m["modelo"] == "sem modelo" for f in fases for m in f["modelos"])   # revisão R2 (rodada 3 da s3)
+    print(json.dumps({"gerado": gerado, "features": feats, "parcial": bool(parcial), "total": total_mod,
+                      "fases": fases, "modelos": modelos}, ensure_ascii=False))
+    sys.exit(0)
 
 
 def soma_frente(total, tot):
@@ -1182,7 +1608,9 @@ def validar_dir_sessoes():
 
 
 validar_dir_sessoes()
-if op["--frente"] is not None:
+if op["--quadro"] is not None:
+    modo_quadro()
+elif op["--frente"] is not None:
     modo_frente()
 elif op["--execucao"] is not None:
     modo_execucao()

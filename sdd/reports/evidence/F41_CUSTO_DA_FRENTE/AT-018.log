@@ -1,0 +1,12 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT018PorFase
+test_at018_por_fase_fecha (test_f41_s3_custo_no_quadro.AT018PorFase) ... ok
+test_at018_total_so_nd_igual_nas_duas_secoes (test_f41_s3_custo_no_quadro.AT018PorFase)
+Revisão R2 (rodada 1 da s3): define n/d e as outras linhas 0.0000 não podem virar `0.0000 + n/d` só no ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.749s
+
+OK
+AT-018 por fase (PASS 1 · FAIL 0)
+AT-018 total só n/d (PASS 1 · FAIL 0)
+[exit=0]

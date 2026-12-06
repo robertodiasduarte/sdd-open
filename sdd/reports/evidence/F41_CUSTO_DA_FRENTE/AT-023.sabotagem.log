@@ -1,0 +1,23 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f41_s3_custo_no_quadro.AT023Idempotente
+# sabotagem: sdd/bin/custo-feature.sh: «        ANT = anterior(arq_anterior)» → «        ANT = anterior(arq_anterior); ANT["voltas"] = (ANT["voltas"] or "") + " "» (cópia de HEAD a44f434)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at023_duas_vezes_mesmo_relatorio (test_f41_s3_custo_no_quadro.AT023Idempotente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.wXWIhL/copia/tests/test_f41_s3_custo_no_quadro.py", line 194, in test_at023_duas_vezes_mesmo_relatorio
+    self.assertEqual(um, dois)
+AssertionError: Lists differ: ['# C[851 chars]'', 'Voltas do Verify Gate: 4 (verde na 2ª). '[290 chars]te.'] != ['# C[851 chars]'', ' ', 'Leitores de sessão: claude LIDO (pas[251 chars]te.']
+
+First differing element 15:
+'Voltas do Verify Gate: 4 (verde na 2ª). '
+' '
+
+Diff is 1280 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.213s
+
+FAILED (failures=1)
+[exit=1]

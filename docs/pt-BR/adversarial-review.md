@@ -305,6 +305,24 @@ a linha `- Custo da frente …` (sempre uma só), que a `sdd-release` grava com 
 no repositório: o Diagnóstico não sai no quadro publicado. Exits: `0` MEDIDO · `2` SEM DADOS (nenhuma feature com
 relatório) · `64` uso (ID, fila, frente fora da fila, ficha sem `## Diagnóstico`).
 
+A seção `## Por fase` (F41 s3) soma as linhas de cada fase entre as features, com o modelo dentro de cada fase: as
+`↳ modelo` e a `↳ arredondamento` de uma fase somam a linha dela; as fases mais a linha `arredondamento` (o que as fases
+de uma feature não somam até o total dela) somam o `**total**`, igual ao do `## Por modelo`. Fase sem modelo (relatório
+anterior à F41) mostra `↳ modelo — · sem modelo`.
+
+**Refazer um relatório antigo.** `custo-feature.sh <FEATURE> --regenerar --dir-sessoes claude=<pasta>` reescreve o
+`sdd/reports/CUSTO_<FEATURE>.md` que existe com os preços de hoje e só as sessões da pasta apontada (a da frente). Com
+marca de fase no trace, por fase; sem nenhuma, uma linha `sem divisão por fase` com a pasta inteira (nunca pelo
+horário). Sem nenhuma mensagem lida, sai `2` e o relatório fica como estava. Sem `META.txt` da revisão, a linha
+`revisão` e as sub-linhas dela vêm do relatório anterior (e entram no total); sem volta do gate no trace, a linha
+`Voltas do Verify Gate:` também; o relatório diz o que veio de lá. Sem `--dir-sessoes`, sem o relatório ou com
+`--saida` ⇒ `64`. Rodar duas vezes dá o mesmo relatório, salvo a data.
+
+**Custo no quadro.** `custo-feature.sh --quadro <CUSTO_FRENTE_<ID>.md>` imprime o objeto `custo` em JSON (total, fases
+com modelos, modelos; cada valor em dinheiro como `{"texto", "valor", "nd"}`, `valor` `null` quando a célula é só
+`n/d`); qualquer linha fora do molde ⇒ `2`, sem imprimir nada. Quem o usa é o `roadmap-publicar.sh`, só com
+`roadmap.publicar_cmd` e `roadmap.publicar_custo: sim` (`docs/pt-BR/fronts-queue.md`).
+
 `--linha-de-base` recebe um mapa com três colunas separadas por TAB (feature · pasta cujas sessões ler ·
 ledger, ou `-`). Ele imprime uma linha por feature: sessões (nominal, a sessão inteira, sem dividir por
 fase), revisão (nominal, ou `n/d` sem `META.txt`), rodadas de revisão e achados com dano. Compare features

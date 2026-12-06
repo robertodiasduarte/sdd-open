@@ -1,0 +1,26 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT019Ligado
+# código de origin/main (fc51a74), testes da s3
+test_at019_custo_no_json (test_f41_s3_custo_no_quadro.AT019Ligado) ... ERROR
+test_at019_git_config_liga (test_f41_s3_custo_no_quadro.AT019Ligado) ... ERROR
+
+======================================================================
+ERROR: test_at019_custo_no_json (test_f41_s3_custo_no_quadro.AT019Ligado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 353, in test_at019_custo_no_json
+    self.assertIsNone(por_id["F2"]["custo"])
+KeyError: 'custo'
+
+======================================================================
+ERROR: test_at019_git_config_liga (test_f41_s3_custo_no_quadro.AT019Ligado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 374, in test_at019_git_config_liga
+    self.assertIsNotNone(doc["frentes"][0]["custo"])
+KeyError: 'custo'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.626s
+
+FAILED (errors=2)
+[exit=1]

@@ -1,0 +1,279 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_F41_CUSTO_DA_FRENTE.md
+# HEAD 7de905c
+▶ Verify Gate [test]: test -f tests/test_f41_s3_custo_no_quadro.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && test ! -e $P/sdd/precos && test ! -e $P/sdd/traces && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f41_*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'
+   │ PASS: check-versions — 26 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+   │ publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.egYloC9UZa — mode: ci
+   │ ──────────────────────────────────────────────────────────────────
+   │ G1 secrets (gitleaks)
+   │   ✅ no secrets detected
+   │ G2 forbidden patterns
+   │   ✅ no forbidden pattern matched
+   │ G3 allowlist (MANIFEST.txt)
+   │   ✅ tree and manifest match in both directions
+   │ G4 verify-gate exit contract
+   │   ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+   │   ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+   │   ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+   │ G5 documentation
+   │   ✅ docs present, cross-linked, attribution in place
+   │ ──────────────────────────────────────────────────────────────────
+   │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+   │ .................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 49 tests in 100.989s
+   │ 
+   │ OK
+   │ AT-001 total da frente (PASS 1 · FAIL 0)
+   │ AT-002 lacunas (PASS 1 · FAIL 0)
+   │ AT-002 nome fora do molde do custo (PASS 1 · FAIL 0)
+   │ AT-003 recusas (PASS 1 · FAIL 0)
+   │ AT-004 sub-linhas e resíduo (PASS 1 · FAIL 0)
+   │ AT-006 preço do projeto (PASS 1 · FAIL 0)
+   │ AT-007 modelo sem preço (PASS 1 · FAIL 0)
+   │ AT-008 aviso de sessão fora da pasta (PASS 1 · FAIL 0)
+   │ AT-009 --dir-sessoes (PASS 1 · FAIL 0)
+   │ AT-010 ficha (PASS 1 · FAIL 0)
+   │ F41S2 frente sem sem modelo (PASS 1 · FAIL 0)
+   │ F41S2 sub-linha zerada não sai (PASS 1 · FAIL 0)
+   │ F41S2 total fecha com as linhas escritas (PASS 1 · FAIL 0)
+   │ AT-013 com marca (PASS 1 · FAIL 0)
+   │ AT-013 sem marca (PASS 1 · FAIL 0)
+   │ AT-014 fora da janela (PASS 1 · FAIL 0)
+   │ AT-014 pasta vazia (PASS 1 · FAIL 0)
+   │ AT-015 revisão mantida (PASS 1 · FAIL 0)
+   │ AT-015 voltas do trace (PASS 1 · FAIL 0)
+   │ AT-016 recusas (PASS 3 · FAIL 0)
+   │ AT-017 marcas no git (PASS 1 · FAIL 0)
+   │ AT-018 por fase (PASS 1 · FAIL 0)
+   │ AT-018 total só n/d (PASS 1 · FAIL 0)
+   │ AT-019 custo no JSON (PASS 1 · FAIL 0)
+   │ AT-019 git config (PASS 1 · FAIL 0)
+   │ AT-020 ausente (PASS 1 · FAIL 0)
+   │ AT-020 nao (PASS 1 · FAIL 0)
+   │ AT-019 sem modelo só na fase (PASS 1 · FAIL 0)
+   │ AT-021 célula forjada (PASS 1 · FAIL 0)
+   │ AT-021 linha estragada (PASS 6 · FAIL 0)
+   │ AT-021 linha fora da forma (PASS 3 · FAIL 0)
+   │ AT-021 linha que imita o cabeçalho (PASS 3 · FAIL 0)
+   │ AT-021 n/d (PASS 1 · FAIL 0)
+   │ AT-021 valor estranho (PASS 1 · FAIL 0)
+   │ AT-023 idempotente (PASS 1 · FAIL 0)
+   │ ......................................s.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s...................................................................................................................................................................................................................................................................................................................................................⏱ 13.4 s: /bin/bash /Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/bin/sdd-open.sh init --yes --vendors claude,codex (test_f16w2_processos.Contagem.test_init_lanca_no_maximo_3_programas_por_arquivo_gerado)
+   │ ...........................................................................................................F.......................................................⏱ 11.9 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
+   │ ....................................................................................................................................................................................................................................................................................s.....................................................................................................................................⏱ 10.2 s: /bin/bash /Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/.agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh --testar (test_f28_revisores.Testar.test_R19_teto_de_10_s_pela_chamada_inteira)
+   │ .....................................................s.....s........................................................................................................................................................................................................................................................................................................................................................F.........................................................................................................................................................................s..................................................s.......................................................................................................s.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.......................................................................................................................................................................................................................................................
+   │ ======================================================================
+   │ FAIL: test_versoes_e_linha_de_identificacao (test_f14_textos.Pacote) (skill='sdd-handoff')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f14_textos.py", line 344, in test_versoes_e_linha_de_identificacao
+   │     self.assertIn('updated: "2026-%s"' % ("12" if mes == "dez" else "11"), texto)
+   │ AssertionError: 'updated: "2026-11"' not found in '---\nname: sdd-handoff\ndescription: Passa o bastão para uma sessão nova e mantém a FICHA DA FEATURE do SDD Open — um arquivo por feature em sdd/handoffs/HANDOFF_{FEATURE}.md, com estado agregado, pendências, alertas e um prompt de retomada autossuficiente (IDs, caminhos e comandos colados). Use quando o usuário disser "estou no limite de contexto", "documenta pra continuar depois", "passa o bastão", /sdd-handoff, quando a fase Release rodar, ou quando o agente perceber que o contexto está acabando no meio de um trabalho longo.\ncompatibility: Requer bash >= 3.2 e git >= 2.20. Não depende de memória proprietária de nenhum agente — a ficha vive no repositório.\nlicense: MIT\nmetadata:\n  author: Roberto Dias Duarte\n  version: "2.7.0"\n  updated: "2026-12"\n  source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"\n  fase: "transversal"\n---\n\n# sdd-handoff — ficha da feature + passar o bastão\n\nNa primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:\n`sdd-handoff v2.7.0 · dez/2026`\n\nDuas responsabilidades, sempre nesta ordem:\n\n1. **Manter a ficha da feature** — `sdd/handoffs/HANDOFF_{FEATURE}.md`, **um arquivo por\n   feature** (nunca por slice), com o estado agregado no topo.\n2. **Gerar o prompt da próxima sessão** (opcional quando não há continuação).\n\n## Como falar com o aluno\n\nLeia `references/como-falar.md` antes da primeira resposta: o glossário desta skill, o Status preenchido\ne um exemplo completo. Pergunta e parada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`.\nQuem usa esta skill, em geral, nunca usou git nem terminal.\n\n| Etapa | Nome para o aluno | Passos desta skill |\n|---|---|---|\n| 1 | Família | 0 |\n| 2 | Estado | 1 |\n| 3 | Ficha | 2 |\n| 4 | Prompt de retomada | 3 e 3b |\n| 5 | Limpeza | 4 |\n\nToda resposta, nesta ordem (pule a parte sem conteúdo):\n\n1. **Status** — uma linha que começa pelo nome da fase: `Handoff: ✅ 1 Família · ✅ 2 Estado · ▶️ 3 Ficha · ⬜ 4 Prompt de retomada · ⬜ 5 Limpeza`\n   (✅ concluída, não só visitada · ▶️ a de agora · ⬜ por fazer · ⏸️ parada · ➖ pulada). Ao voltar a uma\n   etapa, o motivo vai em Agora.\n2. **O que foi feito** — frases curtas, sem saída de comando; registra em 1 linha a escolha do aluno.\n3. **Agora: etapa N — nome** — 2 a 4 frases. Antes de algo demorado, diga o que vai rodar e que o aluno\n   não precisa responder.\n4. **Sua decisão** — autorização: a pergunta em negrito e as opções com o efeito de cada uma, a\n   recomendada primeiro e com o porquê, sempre **não sei**, nunca **Outro**. Pergunta aberta: a pergunta\n   em negrito e como responder, com a saída "não sei". Várias de uma vez: numeradas.\n5. **Próximo passo** — uma linha, até 100 caracteres: o que acontece depois da resposta.\n\n- Uma etapa por resposta: termine na decisão e pare.\n- Termo técnico só com a explicação junto, na primeira vez, inclusive os do Status.\n- Saída de comando nunca crua: quantos, quais, o que preocupa; nomes até 10, com "e mais N". Comando só\n  quando o aluno precisa rodá-lo, um por passo numerado, com o que esperar na tela.\n- Explique o porquê com o motivo do aluno, em vez de mencionar passos da skill ("conforme o passo N").\n- Resposta que não casa com nenhuma opção ⇒ responda a dúvida e repita as opções.\n- Parada: Status com ⏸️, o motivo em uma frase, onde a ação acontece, passos numerados com o resultado\n  esperado, o que **não** foi feito e, se o aluno tem algo a fazer, "Quando terminar, me peça de novo,\n  eu continuo daqui."\n- No fecho da fase, o resumo de etapa vem depois do Status; a pergunta dele segue o mesmo formato.\n\n## Princípio\n\nA próxima sessão começa com **zero memória** desta conversa — em qualquer agente, em qualquer\nmáquina. Ela só lê o repositório e o prompt que você der. Então o handoff é **autossuficiente,\nconcreto e acionável**: IDs reais, caminhos, comandos exatos, sem "como discutimos".\n\nA ficha é projeção narrativa; a fonte determinística do que foi publicado é o ledger\n(`sdd/releases/{F}/*.yaml`). O que só a ficha guarda é a narrativa: casos, alertas, próximos\npassos — então é isso que ela carrega bem.\n\n## Processo\n\n### 0. Resolver a família (antes de criar arquivo)\n\nSlug drift é a doença que este passo mata: a mesma feature não pode gerar\n`HANDOFF_PAGAMENTO_PIX.md` e `HANDOFF_PIX_CHECKOUT_S2.md`. Procure por domínio:\n`ls sdd/handoffs/`, `ls sdd/releases/`, o `{F}` dos artefatos em `sdd/features/`. Achou ficha\n→ **atualize-a**. Ambíguo → proponha o match e confirme dentro de uma pergunta que já vai\nacontecer. Só crie arquivo novo para família genuinamente nova; o slug escolhido é o\n`feature_id` canônico em ledger, ficha e artefatos.\n\n### 1. Capturar o estado (varrer a conversa)\n\n- **Feito** — o que foi construído/decidido/publicado, com versões, SHAs, arquivos.\n- **Casos e testes em aberto** — entidades reais com **IDs concretos** (id, e-mail, caminho).\n- **Falta** — o que resta, o que está bloqueado e por quê.\n- **Próximos passos** — lista **ordenada**, cada item com comando ou arquivo.\n- **Alertas** — o que pode quebrar, invariantes, o que **não** mexer.\n- **Git** — branch, pasta, se já está na branch padrão, comando de limpeza.\n\nSe falta um ID que você sabe que existe, **rode o comando agora** para pegá-lo — a próxima\nsessão não terá como.\n\n### 2. Persistir a ficha\n\nUse `sdd/templates/HANDOFF_TEMPLATE.md`; o `assets/HANDOFF_EXAMPLE.md` desta skill é uma ficha preenchida\n(dados fictícios) que mostra o nível de detalhe esperado. Regras:\n\n- **Slice novo = subseção nova no topo** do histórico; a ficha do cabeçalho reflete o agregado.\n- **Sem total autoritativo de slices** ("s2 de s3" ❌): escopo muda. Mudança de escopo ou\n  pausa é **linha nova** em um bloco `## Eventos`, nunca sobrescrita silenciosa.\n- **DoD manda no ✅**: só marcar completa quando o Definition of Done estiver objetivamente\n  satisfeito.\n- **Cap ~10 KB**: ao passar, comprimir slices antigos fechados em 1 linha cada (o detalhe está\n  no git e no ledger).\n- **Veredito da release** (PASS / CONCERNS / WAIVED) vai na ficha; WAIVED exige o registro\n  completo (`classe= · finding= · motivo= · por= · data=`).\n- Datas absolutas. Nada que o git ou o ledger já registrem.\n- **O bloco `## Publicado` é gerado, nunca escrito à mão:** `python3 sdd/bin/ficha-publicado.py {FEATURE}` projeta uma\n  linha por ledger de `sdd/releases/{FEATURE}/`, entre os marcadores `<!-- publicado:inicio … -->` e\n  `<!-- publicado:fim -->`, e não toca o resto da ficha. Quando a `sdd-release` chama esta skill, você escreve **só**\n  o que o ledger não diz: `## Falta`, os alertas, a linha `Curadoria:` e o veredito; nada do bloco Publicado se repete\n  em "Feito" nem em "Histórico de slices". Ledger com `trilha: curta` ⇒ ficha curta: Ficha, Publicado e Falta, até 20\n  linhas (o `handoff-lint.py` aceita o bloco Publicado como histórico).\n- O molde traz também `## Eventos`, `## Recomendações`, `## Veredito`, `## Setup`, `## Tarefas` e\n  `## Ship`: preencha a que tiver o que dizer e apague a que ficar vazia; o `handoff-lint.py` não exige\n  nenhuma delas, mas reprova a que ficar com o texto do molde entre chaves.\n\n### 3. Gerar o prompt da nova sessão\n\nBloco de código pronto para colar, seguindo o **Prompt de retomada** do template:\n\n- manda ler `sdd/handoffs/HANDOFF_{F}.md` primeiro, depois DEFINE e DESIGN;\n- resume em 2–3 linhas onde paramos;\n- setup antes de código (branch, pasta, `git fetch`/rebase se atrasada);\n- **tarefas numeradas** com IDs e comandos **colados**, não referenciados;\n- alertas (o que não quebrar) e fora de escopo;\n- estado do Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>` saiu N em <data>);\n- fluxo de publicação (`/sdd-release` no fim).\n\nRegra de ouro: sem `«placeholder»` sobrando. Linha sem valor concreto: ou você busca o valor\nagora, ou apaga a linha. O prompt tem de funcionar **sozinho**, mesmo se a ficha sumir.\n\n### 3b. Conferir a ficha\n\n`python3 sdd/bin/handoff-lint.py sdd/handoffs/HANDOFF_{FEATURE}.md` sobre o arquivo gravado: ficha\ncom Objetivo, Status e Verify Gate, prompt de retomada em bloco de código (só a ficha ✅ sem\ncontinuação o dispensa), slice datado no histórico, nenhum placeholder, nenhum "como discutimos". Vermelho ⇒ corrija a ficha e rode de novo antes de\nentregar.\nSem terminal, ou sem esse script no projeto: a conferência é a releitura do checklist de **Sem terminal**.\n\n**Fila de frentes:** com `sdd/bin/roadmap.sh` no projeto, o fecho termina com a linha `PROXIMO:` de\n`bash sdd/bin/roadmap.sh proximo` (exit 0); 11 (sem a fila) ou outro exit ⇒ nada. Depois, com\n`sdd/bin/roadmap-publicar.sh`, rode-o: 0 com a linha `ℹ️  custo:` ⇒ repita-a uma vez (o aluno decide se manda o custo das frentes no quadro: `publicar_custo: sim` manda, `nao` cala a linha); senão 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem parar, repetida no\nresumo final (o quadro publicado fica velho até o conserto que ela diz). Chamada pela `sdd-release`, pule os dois: o\nrelatório final dela já traz as linhas.\n\n### 4. Oferecer limpeza\n\nFeature já publicada e sessão dentro de branch/worktree descartável → oferecer o comando de\nremoção (rodado fora dele). Ficha ✅ completa → oferecer arquivar os artefatos em\n`sdd/archive/{F}/` com 1 OK. Nunca apagar sem confirmação. **Chamada pela `sdd-release`, pule este passo:** lá o\narquivamento (ledger `estado: shipado`) e a branch remota já integrada são padrão, com recibo e o comando que desfaz, e\no comando de limpeza local vai no relatório final.\n\n## Sem terminal (sem acesso aos arquivos do projeto)\n\nNa web (claude.ai, ChatGPT) ou em qualquer agente que não lê nem grava os arquivos do projeto, a ficha e o prompt\nsão os mesmos; mudam a entrega e o que se confere:\n\n- **Dois modos, inferidos e confirmados em 1 linha** (sem menu): **continuar** (o trabalho segue noutra sessão:\n  ficha + prompt de retomada) e **entregar** (a etapa terminou: o mesmo, mais o checklist de fechamento — o código\n  roda? os critérios de aceite passam? as mudanças estão salvas? o que quebrou está anotado? —, que **não bloqueia**:\n  item não confirmado vira pendência). Sem sinal claro, assuma *continuar* e diga que assumiu.\n- **Pendências em duas listas, sempre:** 🐛 bug fix (quebrado, parcial, errado) e ✨ melhoria (próxima etapa). Lista\n  vazia leva "nenhuma" escrito: a ausência declarada também é informação.\n- **Entregue no chat** o documento inteiro e feche com 3 informações, nesta ordem: que ele **não foi gravado**; o nome\n  sugerido (`HANDOFF_{FEATURE}.md`); o que fazer com ele (salvar junto do projeto e mandar no começo da próxima\n  sessão). Nunca dê a entender que gravou.\n- **Sem comando para conferir:** projeto sem gate por comando não tem linha Verify Gate na ficha nem estado do gate\n  no prompt; a conferência da ficha (passo 3b) é a releitura do checklist acima, item a item.\n- **Pressa ("só me dá o prompt"):** entregue o prompt primeiro e a ficha logo depois, sem negociar.\n\n## Checklist\n\n```text\n[ ] Família resolvida: ficha existente atualizada OU família nova justificada\n[ ] Cabeçalho: Objetivo · Status · Feito (com SHAs) · Falta · DoD · Verify Gate · veredito da release\n[ ] WAIVED com registro completo (se houver)\n[ ] Sem "s<n> de s<m>"; mudança de escopo em ## Eventos\n[ ] Todo caso tem ID concreto, não nome solto\n[ ] Prompt autossuficiente, sem placeholders, com comandos colados\n[ ] Comando de limpeza incluído (se aplicável)\n```\n\n## Anti-padrões\n\n- ❌ `HANDOFF_{F}_s3.md` — slice nunca vira arquivo novo.\n- ❌ "Continue de onde paramos" sem dizer onde foi.\n- ❌ Entidade por nome sem ID.\n- ❌ Comando ou caminho que a próxima sessão vai "descobrir".\n- ❌ Documentar só o sucesso e omitir o que ficou quebrado.\n- ❌ Sobrescrever "Falta" sem linha em ## Eventos.\n\n---\n\nParte do SDD Open by RDD — https://github.com/robertodiasduarte/sdd-open\n'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_o_pacote_ignora_o_que_a_suite_e_as_ferramentas_geram (test_f19_textos.Documentos)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f19_textos.py", line 143, in test_o_pacote_ignora_o_que_a_suite_e_as_ferramentas_geram
+   │     self.assertEqual(linhas, ["__pycache__/", "*.pyc", "sdd/reports/reviews/", "sdd/traces/", "sdd/reports/evidence/*/bruto/"])
+   │ AssertionError: Lists differ: ['__p[29 chars]orts/reviews/', 'sdd/reports/evidence/*/bruto/'] != ['__p[29 chars]orts/reviews/', 'sdd/traces/', 'sdd/reports/evidence/*/bruto/']
+   │ 
+   │ First differing element 3:
+   │ 'sdd/reports/evidence/*/bruto/'
+   │ 'sdd/traces/'
+   │ 
+   │ Second list contains 1 additional elements.
+   │ First extra element 4:
+   │ 'sdd/reports/evidence/*/bruto/'
+   │ 
+   │   ['__pycache__/',
+   │    '*.pyc',
+   │    'sdd/reports/reviews/',
+   │ +  'sdd/traces/',
+   │    'sdd/reports/evidence/*/bruto/']
+   │ 
+   │ ======================================================================
+   │ FAIL: test_chamadas_condicionais_que_nunca_param (test_f33s3_roadmap_quadro.AT006_Ligacoes)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f33s3_roadmap_quadro.py", line 455, in test_chamadas_condicionais_que_nunca_param
+   │     self.assertRegex(ho, r"(?s)roadmap-publicar\.sh.{0,200}Chamada\s+pela\s+`sdd-release`, pule")
+   │ AssertionError: Regex didn't match: '(?s)roadmap-publicar\\.sh.{0,200}Chamada\\s+pela\\s+`sdd-release`, pule' not found in '---\nname: sdd-handoff\ndescription: Passa o bastão para uma sessão nova e mantém a FICHA DA FEATURE do SDD Open — um arquivo por feature em sdd/handoffs/HANDOFF_{FEATURE}.md, com estado agregado, pendências, alertas e um prompt de retomada autossuficiente (IDs, caminhos e comandos colados). Use quando o usuário disser "estou no limite de contexto", "documenta pra continuar depois", "passa o bastão", /sdd-handoff, quando a fase Release rodar, ou quando o agente perceber que o contexto está acabando no meio de um trabalho longo.\ncompatibility: Requer bash >= 3.2 e git >= 2.20. Não depende de memória proprietária de nenhum agente — a ficha vive no repositório.\nlicense: MIT\nmetadata:\n  author: Roberto Dias Duarte\n  version: "2.7.0"\n  updated: "2026-12"\n  source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"\n  fase: "transversal"\n---\n\n# sdd-handoff — ficha da feature + passar o bastão\n\nNa primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:\n`sdd-handoff v2.7.0 · dez/2026`\n\nDuas responsabilidades, sempre nesta ordem:\n\n1. **Manter a ficha da feature** — `sdd/handoffs/HANDOFF_{FEATURE}.md`, **um arquivo por\n   feature** (nunca por slice), com o estado agregado no topo.\n2. **Gerar o prompt da próxima sessão** (opcional quando não há continuação).\n\n## Como falar com o aluno\n\nLeia `references/como-falar.md` antes da primeira resposta: o glossário desta skill, o Status preenchido\ne um exemplo completo. Pergunta e parada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`.\nQuem usa esta skill, em geral, nunca usou git nem terminal.\n\n| Etapa | Nome para o aluno | Passos desta skill |\n|---|---|---|\n| 1 | Família | 0 |\n| 2 | Estado | 1 |\n| 3 | Ficha | 2 |\n| 4 | Prompt de retomada | 3 e 3b |\n| 5 | Limpeza | 4 |\n\nToda resposta, nesta ordem (pule a parte sem conteúdo):\n\n1. **Status** — uma linha que começa pelo nome da fase: `Handoff: ✅ 1 Família · ✅ 2 Estado · ▶️ 3 Ficha · ⬜ 4 Prompt de retomada · ⬜ 5 Limpeza`\n   (✅ concluída, não só visitada · ▶️ a de agora · ⬜ por fazer · ⏸️ parada · ➖ pulada). Ao voltar a uma\n   etapa, o motivo vai em Agora.\n2. **O que foi feito** — frases curtas, sem saída de comando; registra em 1 linha a escolha do aluno.\n3. **Agora: etapa N — nome** — 2 a 4 frases. Antes de algo demorado, diga o que vai rodar e que o aluno\n   não precisa responder.\n4. **Sua decisão** — autorização: a pergunta em negrito e as opções com o efeito de cada uma, a\n   recomendada primeiro e com o porquê, sempre **não sei**, nunca **Outro**. Pergunta aberta: a pergunta\n   em negrito e como responder, com a saída "não sei". Várias de uma vez: numeradas.\n5. **Próximo passo** — uma linha, até 100 caracteres: o que acontece depois da resposta.\n\n- Uma etapa por resposta: termine na decisão e pare.\n- Termo técnico só com a explicação junto, na primeira vez, inclusive os do Status.\n- Saída de comando nunca crua: quantos, quais, o que preocupa; nomes até 10, com "e mais N". Comando só\n  quando o aluno precisa rodá-lo, um por passo numerado, com o que esperar na tela.\n- Explique o porquê com o motivo do aluno, em vez de mencionar passos da skill ("conforme o passo N").\n- Resposta que não casa com nenhuma opção ⇒ responda a dúvida e repita as opções.\n- Parada: Status com ⏸️, o motivo em uma frase, onde a ação acontece, passos numerados com o resultado\n  esperado, o que **não** foi feito e, se o aluno tem algo a fazer, "Quando terminar, me peça de novo,\n  eu continuo daqui."\n- No fecho da fase, o resumo de etapa vem depois do Status; a pergunta dele segue o mesmo formato.\n\n## Princípio\n\nA próxima sessão começa com **zero memória** desta conversa — em qualquer agente, em qualquer\nmáquina. Ela só lê o repositório e o prompt que você der. Então o handoff é **autossuficiente,\nconcreto e acionável**: IDs reais, caminhos, comandos exatos, sem "como discutimos".\n\nA ficha é projeção narrativa; a fonte determinística do que foi publicado é o ledger\n(`sdd/releases/{F}/*.yaml`). O que só a ficha guarda é a narrativa: casos, alertas, próximos\npassos — então é isso que ela carrega bem.\n\n## Processo\n\n### 0. Resolver a família (antes de criar arquivo)\n\nSlug drift é a doença que este passo mata: a mesma feature não pode gerar\n`HANDOFF_PAGAMENTO_PIX.md` e `HANDOFF_PIX_CHECKOUT_S2.md`. Procure por domínio:\n`ls sdd/handoffs/`, `ls sdd/releases/`, o `{F}` dos artefatos em `sdd/features/`. Achou ficha\n→ **atualize-a**. Ambíguo → proponha o match e confirme dentro de uma pergunta que já vai\nacontecer. Só crie arquivo novo para família genuinamente nova; o slug escolhido é o\n`feature_id` canônico em ledger, ficha e artefatos.\n\n### 1. Capturar o estado (varrer a conversa)\n\n- **Feito** — o que foi construído/decidido/publicado, com versões, SHAs, arquivos.\n- **Casos e testes em aberto** — entidades reais com **IDs concretos** (id, e-mail, caminho).\n- **Falta** — o que resta, o que está bloqueado e por quê.\n- **Próximos passos** — lista **ordenada**, cada item com comando ou arquivo.\n- **Alertas** — o que pode quebrar, invariantes, o que **não** mexer.\n- **Git** — branch, pasta, se já está na branch padrão, comando de limpeza.\n\nSe falta um ID que você sabe que existe, **rode o comando agora** para pegá-lo — a próxima\nsessão não terá como.\n\n### 2. Persistir a ficha\n\nUse `sdd/templates/HANDOFF_TEMPLATE.md`; o `assets/HANDOFF_EXAMPLE.md` desta skill é uma ficha preenchida\n(dados fictícios) que mostra o nível de detalhe esperado. Regras:\n\n- **Slice novo = subseção nova no topo** do histórico; a ficha do cabeçalho reflete o agregado.\n- **Sem total autoritativo de slices** ("s2 de s3" ❌): escopo muda. Mudança de escopo ou\n  pausa é **linha nova** em um bloco `## Eventos`, nunca sobrescrita silenciosa.\n- **DoD manda no ✅**: só marcar completa quando o Definition of Done estiver objetivamente\n  satisfeito.\n- **Cap ~10 KB**: ao passar, comprimir slices antigos fechados em 1 linha cada (o detalhe está\n  no git e no ledger).\n- **Veredito da release** (PASS / CONCERNS / WAIVED) vai na ficha; WAIVED exige o registro\n  completo (`classe= · finding= · motivo= · por= · data=`).\n- Datas absolutas. Nada que o git ou o ledger já registrem.\n- **O bloco `## Publicado` é gerado, nunca escrito à mão:** `python3 sdd/bin/ficha-publicado.py {FEATURE}` projeta uma\n  linha por ledger de `sdd/releases/{FEATURE}/`, entre os marcadores `<!-- publicado:inicio … -->` e\n  `<!-- publicado:fim -->`, e não toca o resto da ficha. Quando a `sdd-release` chama esta skill, você escreve **só**\n  o que o ledger não diz: `## Falta`, os alertas, a linha `Curadoria:` e o veredito; nada do bloco Publicado se repete\n  em "Feito" nem em "Histórico de slices". Ledger com `trilha: curta` ⇒ ficha curta: Ficha, Publicado e Falta, até 20\n  linhas (o `handoff-lint.py` aceita o bloco Publicado como histórico).\n- O molde traz também `## Eventos`, `## Recomendações`, `## Veredito`, `## Setup`, `## Tarefas` e\n  `## Ship`: preencha a que tiver o que dizer e apague a que ficar vazia; o `handoff-lint.py` não exige\n  nenhuma delas, mas reprova a que ficar com o texto do molde entre chaves.\n\n### 3. Gerar o prompt da nova sessão\n\nBloco de código pronto para colar, seguindo o **Prompt de retomada** do template:\n\n- manda ler `sdd/handoffs/HANDOFF_{F}.md` primeiro, depois DEFINE e DESIGN;\n- resume em 2–3 linhas onde paramos;\n- setup antes de código (branch, pasta, `git fetch`/rebase se atrasada);\n- **tarefas numeradas** com IDs e comandos **colados**, não referenciados;\n- alertas (o que não quebrar) e fora de escopo;\n- estado do Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>` saiu N em <data>);\n- fluxo de publicação (`/sdd-release` no fim).\n\nRegra de ouro: sem `«placeholder»` sobrando. Linha sem valor concreto: ou você busca o valor\nagora, ou apaga a linha. O prompt tem de funcionar **sozinho**, mesmo se a ficha sumir.\n\n### 3b. Conferir a ficha\n\n`python3 sdd/bin/handoff-lint.py sdd/handoffs/HANDOFF_{FEATURE}.md` sobre o arquivo gravado: ficha\ncom Objetivo, Status e Verify Gate, prompt de retomada em bloco de código (só a ficha ✅ sem\ncontinuação o dispensa), slice datado no histórico, nenhum placeholder, nenhum "como discutimos". Vermelho ⇒ corrija a ficha e rode de novo antes de\nentregar.\nSem terminal, ou sem esse script no projeto: a conferência é a releitura do checklist de **Sem terminal**.\n\n**Fila de frentes:** com `sdd/bin/roadmap.sh` no projeto, o fecho termina com a linha `PROXIMO:` de\n`bash sdd/bin/roadmap.sh proximo` (exit 0); 11 (sem a fila) ou outro exit ⇒ nada. Depois, com\n`sdd/bin/roadmap-publicar.sh`, rode-o: 0 com a linha `ℹ️  custo:` ⇒ repita-a uma vez (o aluno decide se manda o custo das frentes no quadro: `publicar_custo: sim` manda, `nao` cala a linha); senão 0 ou 11 ⇒ nada; 20 ou outro ⇒ a linha de aviso dele, sem parar, repetida no\nresumo final (o quadro publicado fica velho até o conserto que ela diz). Chamada pela `sdd-release`, pule os dois: o\nrelatório final dela já traz as linhas.\n\n### 4. Oferecer limpeza\n\nFeature já publicada e sessão dentro de branch/worktree descartável → oferecer o comando de\nremoção (rodado fora dele). Ficha ✅ completa → oferecer arquivar os artefatos em\n`sdd/archive/{F}/` com 1 OK. Nunca apagar sem confirmação. **Chamada pela `sdd-release`, pule este passo:** lá o\narquivamento (ledger `estado: shipado`) e a branch remota já integrada são padrão, com recibo e o comando que desfaz, e\no comando de limpeza local vai no relatório final.\n\n## Sem terminal (sem acesso aos arquivos do projeto)\n\nNa web (claude.ai, ChatGPT) ou em qualquer agente que não lê nem grava os arquivos do projeto, a ficha e o prompt\nsão os mesmos; mudam a entrega e o que se confere:\n\n- **Dois modos, inferidos e confirmados em 1 linha** (sem menu): **continuar** (o trabalho segue noutra sessão:\n  ficha + prompt de retomada) e **entregar** (a etapa terminou: o mesmo, mais o checklist de fechamento — o código\n  roda? os critérios de aceite passam? as mudanças estão salvas? o que quebrou está anotado? —, que **não bloqueia**:\n  item não confirmado vira pendência). Sem sinal claro, assuma *continuar* e diga que assumiu.\n- **Pendências em duas listas, sempre:** 🐛 bug fix (quebrado, parcial, errado) e ✨ melhoria (próxima etapa). Lista\n  vazia leva "nenhuma" escrito: a ausência declarada também é informação.\n- **Entregue no chat** o documento inteiro e feche com 3 informações, nesta ordem: que ele **não foi gravado**; o nome\n  sugerido (`HANDOFF_{FEATURE}.md`); o que fazer com ele (salvar junto do projeto e mandar no começo da próxima\n  sessão). Nunca dê a entender que gravou.\n- **Sem comando para conferir:** projeto sem gate por comando não tem linha Verify Gate na ficha nem estado do gate\n  no prompt; a conferência da ficha (passo 3b) é a releitura do checklist acima, item a item.\n- **Pressa ("só me dá o prompt"):** entregue o prompt primeiro e a ficha logo depois, sem negociar.\n\n## Checklist\n\n```text\n[ ] Família resolvida: ficha existente atualizada OU família nova justificada\n[ ] Cabeçalho: Objetivo · Status · Feito (com SHAs) · Falta · DoD · Verify Gate · veredito da release\n[ ] WAIVED com registro completo (se houver)\n[ ] Sem "s<n> de s<m>"; mudança de escopo em ## Eventos\n[ ] Todo caso tem ID concreto, não nome solto\n[ ] Prompt autossuficiente, sem placeholders, com comandos colados\n[ ] Comando de limpeza incluído (se aplicável)\n```\n\n## Anti-padrões\n\n- ❌ `HANDOFF_{F}_s3.md` — slice nunca vira arquivo novo.\n- ❌ "Continue de onde paramos" sem dizer onde foi.\n- ❌ Entidade por nome sem ID.\n- ❌ Comando ou caminho que a próxima sessão vai "descobrir".\n- ❌ Documentar só o sucesso e omitir o que ficou quebrado.\n- ❌ Sobrescrever "Falta" sem linha em ## Eventos.\n\n---\n\nParte do SDD Open by RDD — https://github.com/robertodiasduarte/sdd-open\n'
+   │ 
+   │ ----------------------------------------------------------------------
+   │ Ran 3710 tests in 2636.534s
+   │ 
+   │ FAILED (failures=3, skipped=10)
+   │ AT-001 fila só na worktree (PASS 3 · FAIL 0)
+   │ AT-001 sem fila (PASS 3 · FAIL 0)
+   │ AT-002 fase (PASS 3 · FAIL 0)
+   │ AT-002 movimento e contagem (PASS 3 · FAIL 0)
+   │ AT-003 próxima e seta iguais (PASS 3 · FAIL 0)
+   │ AT-003 nada a fazer (PASS 1 · FAIL 0)
+   │ AT-004 decisão com worktree (PASS 3 · FAIL 0)
+   │ AT-004 shipado com branch (PASS 2 · FAIL 0)
+   │ AT-005 corte (PASS 2 · FAIL 0)
+   │ AT-005 depois de inexistente (PASS 2 · FAIL 0)
+   │ AT-006 erros do leitor (PASS 9 · FAIL 0)
+   │ AT-006 fila fora da padrão (PASS 1 · FAIL 0)
+   │ AT-007 conserto pequeno (PASS 2 · FAIL 0)
+   │ AT-007 corte e worktree (PASS 2 · FAIL 0)
+   │ AT-007 worktree sem linha (PASS 2 · FAIL 0)
+   │ AT-008 feature e corte (PASS 2 · FAIL 0)
+   │ AT-009 as 4 telas (PASS 4 · FAIL 0)
+   │ AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+   │ AT-001 decisão dupla (PASS 1 · FAIL 0)
+   │ AT-001 mudanças inválidas (PASS 6 · FAIL 0)
+   │ AT-002 com --push (PASS 5 · FAIL 0)
+   │ AT-002 sem --push (PASS 3 · FAIL 0)
+   │ AT-003 concorrência (PASS 6 · FAIL 0)
+   │ AT-003 duas recusas (PASS 3 · FAIL 0)
+   │ AT-003 editar com outra frente nova (PASS 3 · FAIL 0)
+   │ AT-003 já gravado (PASS 2 · FAIL 0)
+   │ AT-003 mesma frente (PASS 2 · FAIL 0)
+   │ AT-003 mover concorrente (PASS 2 · FAIL 0)
+   │ AT-003 uma recusa (PASS 3 · FAIL 0)
+   │ AT-004 CRLF (PASS 2 · FAIL 0)
+   │ AT-004 sem identidade (PASS 3 · FAIL 0)
+   │ AT-004 sem fila e criar (PASS 4 · FAIL 0)
+   │ AT-004 sem origin (PASS 1 · FAIL 0)
+   │ AT-004 feature repetida (PASS 2 · FAIL 0)
+   │ AT-004 fora de UTF-8 (PASS 3 · FAIL 0)
+   │ AT-004 valores inválidos (PASS 3 · FAIL 0)
+   │ AT-004 encerrar e descartar (PASS 2 · FAIL 0)
+   │ AT-004 feature, mover, editar (PASS 6 · FAIL 0)
+   │ AT-004 incluir (PASS 2 · FAIL 0)
+   │ AT-004 nada muda (PASS 3 · FAIL 0)
+   │ AT-005 dependente pulada (PASS 4 · FAIL 0)
+   │ AT-005 descartada com worktree (PASS 4 · FAIL 0)
+   │ AT-005 encerrada libera (PASS 2 · FAIL 0)
+   │ AT-005 só a dependente (PASS 3 · FAIL 0)
+   │ AT-006 descartada com worktree (PASS 3 · FAIL 0)
+   │ AT-006 prefere a aberta (PASS 4 · FAIL 0)
+   │ AT-006 primeira aberta (PASS 2 · FAIL 0)
+   │ AT-007 fila malformada (PASS 2 · FAIL 0)
+   │ AT-007 sem fila (PASS 2 · FAIL 0)
+   │ AT-007 worktree sem linha (PASS 3 · FAIL 0)
+   │ AT-008 frases condicionais (PASS 26 · FAIL 0)
+   │ AT-008 starter sem roadmap (PASS 2 · FAIL 0)
+   │ AT-009 docs (PASS 4 · FAIL 0)
+   │ AT-009 ligações (PASS 4 · FAIL 0)
+   │ AT-009 sdd-roadmap (PASS 12 · FAIL 0)
+   │ AT-001 aberta pelo K6 (PASS 4 · FAIL 0)
+   │ AT-001 quadro = estado (PASS 4 · FAIL 0)
+   │ AT-001 colunas sem aberta (PASS 4 · FAIL 0)
+   │ AT-001 descartada com worktree (PASS 1 · FAIL 0)
+   │ AT-001 exits (PASS 3 · FAIL 0)
+   │ AT-001 --json antes do comando (PASS 3 · FAIL 0)
+   │ AT-002 datas no git 2.20 (PASS 1 · FAIL 0)
+   │ AT-002 documento (PASS 22 · FAIL 0)
+   │ AT-002 chaves fixas (PASS 6 · FAIL 0)
+   │ AT-002 referência quebrada (PASS 1 · FAIL 0)
+   │ AT-003 nada do computador (PASS 21 · FAIL 0)
+   │ AT-003 stdout vazio fora do 0 (PASS 4 · FAIL 0)
+   │ AT-004 comando que não lê (PASS 1 · FAIL 0)
+   │ AT-004 entrega (PASS 7 · FAIL 0)
+   │ AT-005 falha em 1 linha (PASS 4 · FAIL 0)
+   │ AT-005 fila malformada (PASS 3 · FAIL 0)
+   │ AT-005 fila sem frentes (PASS 3 · FAIL 0)
+   │ AT-005 teto (PASS 3 · FAIL 0)
+   │ AT-005 pulado (PASS 4 · FAIL 0)
+   │ AT-006 abrir frente com feature (PASS 2 · FAIL 0)
+   │ AT-006 starter sem o publicador (PASS 1 · FAIL 0)
+   │ AT-007 chave desconhecida (PASS 2 · FAIL 0)
+   │ AT-007 apetite recusado (PASS 10 · FAIL 0)
+   │ AT-007 apetite aceito (PASS 5 · FAIL 0)
+   │ AT-008 recusado (PASS 2 · FAIL 0)
+   │ AT-008 --apetite (PASS 4 · FAIL 0)
+   │ AT-009 branch que mexe no ledger (PASS 1 · FAIL 0)
+   │ AT-009 branch da fatia publicada (PASS 2 · FAIL 0)
+   │ AT-009 apagado ou arquivado (PASS 1 · FAIL 0)
+   │ AT-009 caminho da branch (PASS 1 · FAIL 0)
+   │ AT-009 fase pela branch (PASS 3 · FAIL 0)
+   │ AT-009 fatia sem documento (PASS 2 · FAIL 0)
+   │ AT-009 frente com duas features (PASS 1 · FAIL 0)
+   │ AT-009 pausa (PASS 1 · FAIL 0)
+   │ AT-009 worktree sem commit (PASS 1 · FAIL 0)
+   │ AT-001 total da frente (PASS 1 · FAIL 0)
+   │ AT-002 lacunas (PASS 1 · FAIL 0)
+   │ AT-002 nome fora do molde do custo (PASS 1 · FAIL 0)
+   │ AT-003 recusas (PASS 1 · FAIL 0)
+   │ AT-004 sub-linhas e resíduo (PASS 1 · FAIL 0)
+   │ AT-006 preço do projeto (PASS 1 · FAIL 0)
+   │ AT-007 modelo sem preço (PASS 1 · FAIL 0)
+   │ AT-008 aviso de sessão fora da pasta (PASS 1 · FAIL 0)
+   │ AT-009 --dir-sessoes (PASS 1 · FAIL 0)
+   │ AT-010 ficha (PASS 1 · FAIL 0)
+   │ F41S2 frente sem sem modelo (PASS 1 · FAIL 0)
+   │ F41S2 sub-linha zerada não sai (PASS 1 · FAIL 0)
+   │ F41S2 total fecha com as linhas escritas (PASS 1 · FAIL 0)
+   │ AT-013 com marca (PASS 1 · FAIL 0)
+   │ AT-013 sem marca (PASS 1 · FAIL 0)
+   │ AT-014 fora da janela (PASS 1 · FAIL 0)
+   │ AT-014 pasta vazia (PASS 1 · FAIL 0)
+   │ AT-015 revisão mantida (PASS 1 · FAIL 0)
+   │ AT-015 voltas do trace (PASS 1 · FAIL 0)
+   │ AT-016 recusas (PASS 3 · FAIL 0)
+   │ AT-017 marcas no git (PASS 1 · FAIL 0)
+   │ AT-018 por fase (PASS 1 · FAIL 0)
+   │ AT-018 total só n/d (PASS 1 · FAIL 0)
+   │ AT-019 custo no JSON (PASS 1 · FAIL 0)
+   │ AT-019 git config (PASS 1 · FAIL 0)
+   │ AT-020 ausente (PASS 1 · FAIL 0)
+   │ AT-020 nao (PASS 1 · FAIL 0)
+   │ AT-019 sem modelo só na fase (PASS 1 · FAIL 0)
+   │ AT-021 célula forjada (PASS 1 · FAIL 0)
+   │ AT-021 linha estragada (PASS 6 · FAIL 0)
+   │ AT-021 linha fora da forma (PASS 3 · FAIL 0)
+   │ AT-021 linha que imita o cabeçalho (PASS 3 · FAIL 0)
+   │ AT-021 n/d (PASS 1 · FAIL 0)
+   │ AT-021 valor estranho (PASS 1 · FAIL 0)
+   │ AT-023 idempotente (PASS 1 · FAIL 0)
+   │ AT-001 guardar e conferir (PASS 9 · FAIL 0)
+   │ AT-001 troca (PASS 2 · FAIL 0)
+   │ AT-002 valor inválido (PASS 3 · FAIL 0)
+   │ AT-002 ajuda (PASS 2 · FAIL 0)
+   │ AT-002 link (PASS 2 · FAIL 0)
+   │ AT-002 nome e uso (PASS 8 · FAIL 0)
+   │ AT-002 sem tty (PASS 3 · FAIL 0)
+   │ AT-003 crlf (PASS 2 · FAIL 0)
+   │ AT-003 entrega (PASS 4 · FAIL 0)
+   │ AT-003 HOME (PASS 2 · FAIL 0)
+   │ AT-004 ausente (PASS 2 · FAIL 0)
+   │ AT-005 permissão (PASS 3 · FAIL 0)
+   │ AT-005 conferir (PASS 2 · FAIL 0)
+   │ AT-005 link (PASS 3 · FAIL 0)
+   │ AT-006 worktree (PASS 2 · FAIL 0)
+   │ AT-006 o arquivo vence (PASS 3 · FAIL 0)
+   │ AT-006 git config (PASS 2 · FAIL 0)
+   │ AT-007 fila mais nova (PASS 6 · FAIL 0)
+   │ AT-008 recusa (PASS 4 · FAIL 0)
+   │ AT-008 outro exit (PASS 3 · FAIL 0)
+   │ AT-009 pulado (PASS 2 · FAIL 0)
+   │ AT-009 sem token (PASS 2 · FAIL 0)
+   │ AT-009 variável de ambiente (PASS 3 · FAIL 0)
+   │ AT-010 docs (PASS 5 · FAIL 0)
+   │ AT-010 script (PASS 2 · FAIL 0)
+   │ AT-010 skills (PASS 5 · FAIL 0)
+   │ N1 pasta atalho (PASS 3 · FAIL 0)
+   │ N3 pasta aberta (PASS 5 · FAIL 0)
+   │ R1 pasta aberta (PASS 4 · FAIL 0)
+   │ R2 pasta no lugar do arquivo (PASS 2 · FAIL 0)
+   │ N3 guardar com pasta atalho (PASS 3 · FAIL 0)
+   │ R2 conferir com pasta atalho (PASS 3 · FAIL 0)
+   │ R1 pasta sdd aberta (PASS 5 · FAIL 0)
+   │ R1 nome inválido sem eco (PASS 4 · FAIL 0)
+   │ R2 FIFO (PASS 3 · FAIL 0)
+   │ R3 token com caractere estranho (PASS 12 · FAIL 0)
+   │ N2 nome sem eco (PASS 20 · FAIL 0)
+   │ R1 token grande demais (PASS 3 · FAIL 0)
+   │ R2 guardar fecha a pasta sdd (PASS 4 · FAIL 0)
+   │ R3 conferir confere o valor (PASS 6 · FAIL 0)
+   │ R1 conferir e a quebra de linha (PASS 6 · FAIL 0)
+   │ R2 conferir com arquivo ilegível (PASS 3 · FAIL 0)
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+[exit=2]

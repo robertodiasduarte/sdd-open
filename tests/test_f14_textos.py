@@ -335,12 +335,13 @@ class Pacote(unittest.TestCase):
                 self.assertTrue((RAIZ / "tests" / ("test_%s.py" % nome)).is_file())
 
     def test_versoes_e_linha_de_identificacao(self):
-        for skill, versao in (("sdd-playbook", "2.3.1"), ("sdd-release", "2.27.0"), ("sdd-new-session", "1.14.0"),
-                              ("sdd-handoff", "2.6.0"), ("sdd-define", "2.11.1")):
+        for skill, versao in (("sdd-playbook", "2.3.1"), ("sdd-release", "2.28.0"), ("sdd-new-session", "1.15.0"),
+                              ("sdd-handoff", "2.7.0"), ("sdd-define", "2.11.1")):
             texto = ler(".agents/skills/%s/SKILL.md" % skill)
             with self.subTest(skill=skill):
                 self.assertIn('version: "%s"' % versao, texto)
-                mes = {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-new-session": "dez"}.get(skill, "nov")   # F36 S2: release, define e seguranca subiram em dez/2026
+                mes = {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-new-session": "dez",
+                       "sdd-handoff": "dez"}.get(skill, "nov")   # F41 s3: a sdd-handoff subiu em dez/2026   # F36 S2: release, define e seguranca subiram em dez/2026
                 self.assertIn('updated: "2026-%s"' % ("12" if mes == "dez" else "11"), texto)
                 self.assertIn("`%s v%s · %s/2026`" % (skill, versao, mes), texto)
 

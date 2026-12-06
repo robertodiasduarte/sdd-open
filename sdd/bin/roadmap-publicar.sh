@@ -19,6 +19,9 @@
 #       0 OK (o comando saiu 0) · 11 PULADO · 20 NAO PUBLICADO (o comando saiu ≠ 0, não existe, passou do teto, aspas
 #       sem fechar no slot, token não guardado ou aberto, ou a fila não pôde ser lida: uma linha de aviso, com a causa
 #       e o conserto) · 64 ERRO DE USO
+#       F41 s3: roadmap.publicar_custo (ou git config --local sdd.quadro-publicar-custo) = sim acrescenta a cada
+#       frente a chave custo (custo-feature.sh --quadro sobre o CUSTO_FRENTE_<ID>.md do commit da fila; null sem ele);
+#       vazio ⇒ envia os bytes do roadmap.sh e imprime a linha "ℹ️  custo:"; nao ⇒ os mesmos bytes, sem a linha.
 #   Para ver o que o comando recebe: bash sdd/bin/roadmap.sh quadro --json
 # USO-FIM
 #
@@ -54,11 +57,13 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
         _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
     except (AttributeError, ValueError):
         pass
-import json, os, re, signal, stat, subprocess, sys
+import json, os, re, signal, stat, subprocess, sys, tempfile
 
 SLOT = "roadmap.publicar_cmd"
 BASH = os.environ.get("SDD_ROADMAP_BASH") or "bash"
 LER = os.path.join(os.environ.get("SDD_ROADMAP_BIN", "."), "roadmap.sh")
+CUSTO = os.path.join(os.environ.get("SDD_ROADMAP_BIN", "."), "custo-feature.sh")
+FRENTE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}\Z")
 
 
 def fim(codigo, palavra, seta=None):
@@ -234,9 +239,71 @@ if r.returncode == 2:
 if r.returncode != 0:
     nao_publicou("a fila não pôde ser lida (roadmap.sh saiu %d; rode bash sdd/bin/roadmap.sh lint)" % r.returncode)
 try:
-    n_frentes = len(json.loads(r.stdout.decode("utf-8"))["frentes"])
+    DOC = json.loads(r.stdout.decode("utf-8"))
+    n_frentes = len(DOC["frentes"])
 except (ValueError, KeyError, TypeError, UnicodeDecodeError):
     nao_publicou("o roadmap.sh não devolveu um JSON válido")
+
+
+# F41 s3 (Decision 5): o custo das frentes só vai com roadmap.publicar_custo: sim; desligado, os bytes do roadmap.sh
+def custo_da(frente, commit):
+    """O objeto custo de uma frente, do CUSTO_FRENTE_<ID>.md do commit da fila (bytes, LM-064), pelo
+    custo-feature.sh --quadro; sem arquivo, ou fora do molde: None (nunca zero)."""
+    fid = frente.get("id") if isinstance(frente, dict) else None
+    if not isinstance(fid, str) or not FRENTE_RE.match(fid):
+        return None
+    rel = "sdd/reports/CUSTO_FRENTE_%s.md" % fid
+    if isinstance(commit, str) and re.match(r"^[0-9a-f]{7,64}\Z", commit):
+        g = subprocess.run(["git", "show", "%s:%s" % (commit, rel)], cwd=RAIZ, stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+        if g.returncode != 0:
+            return None
+        bruto = g.stdout
+    else:
+        try:
+            with open(os.path.join(RAIZ, rel), "rb") as h:
+                bruto = h.read()
+        except OSError:
+            return None
+    fd, tmp = tempfile.mkstemp(suffix=".md")
+    try:
+        with os.fdopen(fd, "wb") as h:
+            h.write(bruto)
+        q = subprocess.run([BASH, CUSTO, "--quadro", tmp], cwd=RAIZ, stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+    except OSError:
+        return None
+    finally:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+    if q.returncode != 0:
+        return None
+    try:
+        obj = json.loads(q.stdout.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
+custo_estado, custo_valor, _ = slot_ou_git("roadmap.publicar_custo", "sdd.quadro-publicar-custo")
+custo_estado = custo_valor.strip().lower() if custo_estado == "VALOR" else ("" if custo_estado == "AUSENTE" else "?")
+ENVIO = r.stdout
+if custo_estado != "sim":
+    if custo_estado == "":
+        print("ℹ️  custo: o quadro foi sem o custo das frentes. Quem vê o quadro veria quanto o projeto gastou; para "
+              "mandar, ponha publicar_custo: sim na seção roadmap do sdd/config.yaml (ou git config "
+              "sdd.quadro-publicar-custo sim); para não ver este aviso, publicar_custo: nao.")
+    elif custo_estado not in ("nao", "não"):
+        # o valor não é mostrado: o slot é de uma palavra, e qualquer outra coisa pode ser texto posto ali por engano
+        print("⚠️  AVISO · roadmap.publicar_custo: valor não reconhecido (use sim ou nao); o quadro foi sem custo.")
+else:
+    commit = (DOC.get("fila") or {}).get("commit") if isinstance(DOC.get("fila"), dict) else None
+    for k, f in enumerate(DOC["frentes"]):
+        if isinstance(f, dict):
+            DOC["frentes"][k]["custo"] = custo_da(f, commit)
+    ENVIO = (json.dumps(DOC, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 try:
     teto = int(os.environ.get("SDD_ROADMAP_PUBLICAR_TETO") or "60")
@@ -257,7 +324,7 @@ except OSError:
     nao_publicou("o bash não pôde ser iniciado")
 try:
     try:
-        proc.communicate(r.stdout, timeout=teto)
+        proc.communicate(ENVIO, timeout=teto)
     except BrokenPipeError:
         proc.wait(timeout=teto)   # o comando não leu o stdin inteiro: vale o exit dele
     rc = proc.returncode

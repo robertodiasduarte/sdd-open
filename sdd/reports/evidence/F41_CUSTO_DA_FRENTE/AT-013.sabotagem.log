@@ -1,0 +1,18 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f41_s3_custo_no_quadro.AT013Regenerar
+# sabotagem: sdd/bin/custo-feature.sh: «    rotulo_sem = "sem divisão por fase"» → «    rotulo_sem = "sem fase"» (cópia de HEAD a44f434)
+# sem a sabotagem: exit 0
+.E
+======================================================================
+ERROR: test_at013_sem_marca_sem_divisao_por_fase (test_f41_s3_custo_no_quadro.AT013Regenerar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.sKLnHi/copia/tests/test_f41_s3_custo_no_quadro.py", line 93, in test_at013_sem_marca_sem_divisao_por_fase
+    i = rot.index("sem divisão por fase")
+ValueError: 'sem divisão por fase' is not in list
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.227s
+
+FAILED (errors=1)
+AT-013 com marca (PASS 1 · FAIL 0)
+[exit=1]

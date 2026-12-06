@@ -452,7 +452,8 @@ class AT006_Ligacoes(unittest.TestCase):
         final = rel.split("**Relatório final.**", 1)[1].split("\n## ", 1)[0]
         self.assertIn("roadmap-publicar.sh", final)
         ho = ler(SKILLS / "sdd-handoff" / "SKILL.md")
-        self.assertRegex(ho, r"(?s)roadmap-publicar\.sh.{0,200}Chamada\s+pela\s+`sdd-release`, pule")
+        # F41 s3: a frase ganhou a linha ℹ️ do custo; a ordem de pular continua no mesmo parágrafo
+        self.assertRegex(ho, r"(?s)roadmap-publicar\.sh[^#]{0,450}Chamada\s+pela\s+`sdd-release`, pule")
         print("AT-006 chamadas (PASS %d · FAIL %d)" % (ok + 2, len(LIGADAS) - ok))
 
     def test_abrir_frente_grava_a_feature_nova(self):

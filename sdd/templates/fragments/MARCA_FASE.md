@@ -33,6 +33,11 @@ roda no encerramento) divide o custo por fase e grava `sdd/reports/CUSTO_<FEATUR
 - **Fase que recomeça** (uma sessão nova retoma o build): grave `inicio` de novo; o contador conta as execuções.
 - `SDD_TRACE=off` desliga as marcas, como desliga o trace do gate.
 - A marca só leva fase, feature e horário: nada da conversa.
+- **A marca vai para o git**, no commit do `CUSTO_<FEATURE>.md` (a `sdd-release` faz): fora dele, ela some com a pasta
+  da frente, e o custo não se divide mais por fase. Relatório antigo, de marca perdida, se refaz com
+  `bash sdd/bin/custo-feature.sh <FEATURE> --regenerar --dir-sessoes claude=<pasta das sessões da frente>`: sem marca,
+  uma linha `sem divisão por fase` com a pasta inteira (nunca pelo horário); sem nenhuma mensagem, o relatório antigo
+  fica como está; a revisão e as voltas do gate que não se medem de novo vêm do relatório antigo.
 - **Conduza a frente numa sessão aberta na pasta dela.** O custo procura as conversas pela pasta da sessão
   (`~/.claude/projects/<pasta convertida>` no Claude Code); sessão aberta em outra pasta deixa as fases zeradas, e o
   relatório sai com a linha `⚠️ Sessão fora da pasta:`. Se aconteceu, aponte à mão a pasta das sessões que fizeram o

@@ -1,0 +1,71 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f41_s3_custo_no_quadro.AT018PorFase
+# sabotagem: sdd/bin/custo-feature.sh: «            acc, _ = em("arredondamento")» → «            continue» (cópia de HEAD a44f434)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at018_por_fase_fecha (test_f41_s3_custo_no_quadro.AT018PorFase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.6cTJhZ/copia/tests/test_f41_s3_custo_no_quadro.py", line 260, in test_at018_por_fase_fecha
+    self.assertEqual([c[0] for c in topo], ["define", "build", "sem fase", "revisão", "arredondamento"], out)
+AssertionError: Lists differ: ['define', 'build', 'sem fase', 'revisão'] != ['define', 'build', 'sem fase', 'revisão', 'arredondamento']
+
+Second list contains 1 additional elements.
+First extra element 4:
+'arredondamento'
+
+- ['define', 'build', 'sem fase', 'revisão']
++ ['define', 'build', 'sem fase', 'revisão', 'arredondamento']
+?                                          ++++++++++++++++++
+ : # Custo da frente — F7
+
+> Gerado por `sdd/bin/custo-feature.sh --frente F7` em 2026-12-05 18:45 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.
+
+## Por feature
+
+| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
+|---|---:|---:|---:|---:|---:|---:|
+| F7_A | 310 | 0 | 0 | 0 | 0.0100 | 0.3102 |
+| F7_B | 7 | 0 | 0 | 0 | 0.0000 | 0.5000 |
+| F7_C | — | — | — | — | n/d | n/d |
+
+## Por fase
+
+| Fase | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
+|---|---:|---:|---:|---:|---:|---:|
+| define | 107 | 0 | 0 | 0 | 0.0000 | 0.7001 |
+| ↳ modelo claude · modelo-a | 50 | 0 | 0 | 0 | 0.0000 | 0.1000 |
+| ↳ modelo claude · modelo-b | 50 | 0 | 0 | 0 | 0.0000 | 0.1000 |
+| ↳ arredondamento | 0 | 0 | 0 | 0 | 0.0000 | 0.0001 |
+| ↳ modelo — · sem modelo | 7 | 0 | 0 | 0 | 0.0000 | 0.5000 |
+| build | 200 | 0 | 0 | 0 | 0.0000 | 0.1000 |
+| ↳ modelo claude · modelo-a | 200 | 0 | 0 | 0 | 0.0000 | 0.1000 |
+| sem fase | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 |
+| revisão | 10 | 0 | 0 | 0 | 0.0100 | 0.0100 |
+| ↳ modelo openrouter · q/m | 10 | 0 | 0 | 0 | 0.0100 | 0.0100 |
+| **total** | 317 | 0 | 0 | 0 | 0.0100 + n/d | 0.8101 + n/d |
+
+## Por modelo
+
+| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| claude | modelo-a | 250 | 0 | 0 | 0 | 0.0000 | 0.2000 |
+| claude | modelo-b | 50 | 0 | 0 | 0 | 0.0000 | 0.1000 |
+| openrouter | q/m | 10 | 0 | 0 | 0 | 0.0100 | 0.0100 |
+| — | arredondamento | 0 | 0 | 0 | 0 | 0.0000 | 0.0002 |
+| — | sem modelo | 7 | 0 | 0 | 0 | 0.0000 | 0.5000 |
+| **total** |  | 317 | 0 | 0 | 0 | 0.0100 + n/d | 0.8102 + n/d |
+
+Features com relatório: 2 de 3.
+Features sem relatório: 1 (F7_C).
+Modelos sem preço: nenhum.
+Fora da conta: 0.
+RESULTADO: MEDIDO
+→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.279s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,49 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT021Recusas
+# código de origin/main (fc51a74), testes da s3
+test_at021_celula_forjada (test_f41_s3_custo_no_quadro.AT021Recusas) ... ERROR
+test_at021_linha_estragada_some (test_f41_s3_custo_no_quadro.AT021Recusas)
+Revisão R1 (rodada 1): linha de tabela que perde o `|` não pode sumir em silêncio do custo publicado. ... FAIL
+test_at021_nd_nunca_zero (test_f41_s3_custo_no_quadro.AT021Recusas) ... ERROR
+test_at021_valor_estranho (test_f41_s3_custo_no_quadro.AT021Recusas) ... FAIL
+
+======================================================================
+ERROR: test_at021_celula_forjada (test_f41_s3_custo_no_quadro.AT021Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 413, in test_at021_celula_forjada
+    self.assertIsNone(doc["frentes"][0]["custo"])
+KeyError: 'custo'
+
+======================================================================
+ERROR: test_at021_nd_nunca_zero (test_f41_s3_custo_no_quadro.AT021Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 456, in test_at021_nd_nunca_zero
+    c = {f["id"]: f for f in json.loads(self.saida.read_text(encoding="utf-8"))["frentes"]}["F2"]["custo"]
+KeyError: 'custo'
+
+======================================================================
+FAIL: test_at021_linha_estragada_some (test_f41_s3_custo_no_quadro.AT021Recusas)
+Revisão R1 (rodada 1): linha de tabela que perde o `|` não pode sumir em silêncio do custo publicado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 431, in test_at021_linha_estragada_some
+    self.assertEqual(rc, 2, "%s: %s" % (alvo, out + err))
+AssertionError: 64 != 2 : | openrouter | q/m |: 🛑 custo-feature: opção desconhecida: --quadro
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at021_valor_estranho (test_f41_s3_custo_no_quadro.AT021Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 440, in test_at021_valor_estranho
+    self.assertIn("publicar_custo", out)
+AssertionError: 'publicar_custo' not found in 'publicado: o quadro (2 frentes) foi entregue ao roadmap.publicar_cmd.\nRESULTADO: OK\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.949s
+
+FAILED (failures=2, errors=2)
+[exit=1]

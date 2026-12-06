@@ -1,0 +1,32 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT015Mantido
+# código de origin/main (fc51a74), testes da s3
+test_at015_revisao_e_voltas_copiadas_e_somadas (test_f41_s3_custo_no_quadro.AT015Mantido) ... FAIL
+test_at015_volta_do_trace_vence_a_copiada (test_f41_s3_custo_no_quadro.AT015Mantido) ... FAIL
+
+======================================================================
+FAIL: test_at015_revisao_e_voltas_copiadas_e_somadas (test_f41_s3_custo_no_quadro.AT015Mantido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 131, in test_at015_revisao_e_voltas_copiadas_e_somadas
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at015_volta_do_trace_vence_a_copiada (test_f41_s3_custo_no_quadro.AT015Mantido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 156, in test_at015_volta_do_trace_vence_a_copiada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.211s
+
+FAILED (failures=2)
+[exit=1]

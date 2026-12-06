@@ -1,0 +1,21 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT020Desligado
+# código de origin/main (fc51a74), testes da s3
+test_at020_ausente (test_f41_s3_custo_no_quadro.AT020Desligado) ... FAIL
+test_at020_nao (test_f41_s3_custo_no_quadro.AT020Desligado) ... ok
+
+======================================================================
+FAIL: test_at020_ausente (test_f41_s3_custo_no_quadro.AT020Desligado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 388, in test_at020_ausente
+    self.assertEqual(len(avisos), 1, out)
+AssertionError: 0 != 1 : publicado: o quadro (2 frentes) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.820s
+
+FAILED (failures=1)
+AT-020 nao (PASS 1 · FAIL 0)
+[exit=1]

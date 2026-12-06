@@ -1,0 +1,30 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT018PorFase
+# código de origin/main (fc51a74), testes da s3
+test_at018_por_fase_fecha (test_f41_s3_custo_no_quadro.AT018PorFase) ... FAIL
+test_at018_total_so_nd_igual_nas_duas_secoes (test_f41_s3_custo_no_quadro.AT018PorFase)
+Revisão R2 (rodada 1 da s3): define n/d e as outras linhas 0.0000 não podem virar `0.0000 + n/d` só no ... ERROR
+
+======================================================================
+ERROR: test_at018_total_so_nd_igual_nas_duas_secoes (test_f41_s3_custo_no_quadro.AT018PorFase)
+Revisão R2 (rodada 1 da s3): define n/d e as outras linhas 0.0000 não podem virar `0.0000 + n/d` só no
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 305, in test_at018_total_so_nd_igual_nas_duas_secoes
+    fase = [c for c in self.secao(texto, "Por fase") if c[0] == "**total**"][0]
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 251, in secao
+    parte = texto.split("## %s\n" % titulo, 1)[1].split("\n## ", 1)[0]
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_at018_por_fase_fecha (test_f41_s3_custo_no_quadro.AT018PorFase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 257, in test_at018_por_fase_fecha
+    self.assertIn("## Por fase", out)
+AssertionError: '## Por fase' not found in '# Custo da frente — F7\n\n> Gerado por `sdd/bin/custo-feature.sh --frente F7` em 2026-12-06 01:24 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.\n\n## Por feature\n\n| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---:|---:|---:|---:|---:|---:|\n| F7_A | 310 | 0 | 0 | 0 | 0.0100 | 0.3102 |\n| F7_B | 7 | 0 | 0 | 0 | 0.0000 | 0.5000 |\n| F7_C | — | — | — | — | n/d | n/d |\n\n## Por modelo\n\n| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---|---:|---:|---:|---:|---:|---:|\n| claude | modelo-a | 250 | 0 | 0 | 0 | 0.0000 | 0.2000 |\n| claude | modelo-b | 50 | 0 | 0 | 0 | 0.0000 | 0.1000 |\n| openrouter | q/m | 10 | 0 | 0 | 0 | 0.0100 | 0.0100 |\n| — | arredondamento | 0 | 0 | 0 | 0 | 0.0000 | 0.0002 |\n| — | sem modelo | 7 | 0 | 0 | 0 | 0.0000 | 0.5000 |\n| **total** |  | 317 | 0 | 0 | 0 | 0.0100 + n/d | 0.8102 + n/d |\n\nFeatures com relatório: 2 de 3.\nFeatures sem relatório: 1 (F7_C).\nModelos sem preço: nenhum.\nFora da conta: 0.\nRESULTADO: MEDIDO\n→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.675s
+
+FAILED (failures=1, errors=1)
+[exit=1]

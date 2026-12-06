@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos s
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.27.0"
+  version: "2.28.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,7 +15,7 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.27.0 · dez/2026`
+`sdd-release v2.28.0 · dez/2026`
 
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
@@ -388,7 +388,7 @@ Toda mensagem daqui em diante diz que a publicação já terminou: uma espera se
     de limpeza local e a ficha **pelo caminho**, sem imprimi-la. O resumo de etapa do encerramento não repete essas
     linhas: ele diz onde estamos e o que vem depois. A ficha já tem o "Prompt de retomada"; não ofereça outro. Com
     `sdd/bin/roadmap.sh`, o relatório termina com a linha de `bash sdd/bin/roadmap.sh proximo` (0, 10 ou 20; 11, sem a
-    fila ⇒ nada), os avisos do `lint` do pré-voo e a linha de `bash sdd/bin/roadmap-publicar.sh` (0 ou 11 ⇒ nada;
+    fila ⇒ nada), os avisos do `lint` do pré-voo e a linha de `bash sdd/bin/roadmap-publicar.sh` (0 com a linha `ℹ️  custo:` ⇒ repita-a uma vez (o aluno decide se manda o custo das frentes no quadro: `publicar_custo: sim` manda, `nao` cala a linha); senão 0 ou 11 ⇒ nada;
     20 ou outro ⇒ a linha de aviso dele, com a causa e o conserto, repetida no resumo final; nunca para).
 
 ## Gates de ABORTAR (parar e reportar, nunca pushar)
@@ -462,7 +462,8 @@ Feche com o **resumo de etapa** (`sdd/templates/fragments/RESUMO_ETAPA.md`); o �
 **Custo da frente (F41).** Com `sdd/bin/roadmap.sh` e a feature na linha `features:` de uma frente `<ID>` da fila:
 `T="$(mktemp -d)"`, `bash sdd/bin/roadmap.sh ficha <ID> > "$T/ficha.md"` e
 `bash sdd/bin/custo-feature.sh --frente <ID> --ficha "$T/ficha.md"`, que grava `sdd/reports/CUSTO_FRENTE_<ID>.md` (vai no
-commit com o `CUSTO_{F}.md`) e troca a linha `- Custo da frente …` do Diagnóstico da cópia (sempre uma só). Depois,
+commit com o `CUSTO_{F}.md`, junto com `sdd/traces/{F}.jsonl`, as marcas de fase, por nome: é nelas que um relatório se
+refaz depois, e fora do git elas somem com a pasta da frente; nunca entram no pacote) e troca a linha `- Custo da frente …` do Diagnóstico da cópia (sempre uma só). Depois,
 `bash sdd/bin/roadmap-gravar.sh ficha <ID> --de "$T/ficha.md" --push`: o OK da publicação cobre, porque só muda essa
 linha, que fica no repositório (o Diagnóstico não sai no quadro publicado). Sem a fila, sem a ficha (`roadmap.sh ficha`
 sai 11) ou `--frente` saindo 2 ⇒ nada; outro exit ⇒ a linha do erro no resumo, sem parar.

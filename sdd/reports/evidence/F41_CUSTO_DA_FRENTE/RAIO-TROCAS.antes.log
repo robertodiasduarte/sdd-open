@@ -1,0 +1,267 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_gerar_starter
+# código de 2427241, antes do conserto das trocas
+FFFFFFF.FFFF......FF.FF..FF..FFFF
+======================================================================
+FAIL: test_at006_sem_comando_no_caminho_sem_terminal (test_gerar_starter.CaminhoDoIniciante)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 544, in test_at006_sem_comando_no_caminho_sem_terminal
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at001_gera_as_18_e_nao_toca_no_resto (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 97, in test_at001_gera_as_18_e_nao_toca_no_resto
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at003_cada_skill_gerada (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 145, in test_at003_cada_skill_gerada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at005_duas_geracoes_iguais_byte_a_byte (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 211, in test_at005_duas_geracoes_iguais_byte_a_byte
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at007_o_starter_passa_nas_checagens_dele (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 254, in test_at007_o_starter_passa_nas_checagens_dele
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_aval1_kb_gerada_sem_caminho_nem_sync_do_open (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 195, in test_aval1_kb_gerada_sem_caminho_nem_sync_do_open
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_gerar_de_novo_a_mesma_tag_nao_muda_nada (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 216, in test_gerar_de_novo_a_mesma_tag_nao_muda_nada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_r2_arquivo_que_saiu_da_semente_sai_do_destino (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 240, in test_r2_arquivo_que_saiu_da_semente_sai_do_destino
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_r6_ds_store_no_destino_nao_conta_como_mudanca (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 225, in test_r6_ds_store_no_destino_nao_conta_como_mudanca
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_regra_de_pasta_so_no_markdown_e_o_par_que_define_a_pasta_fica (test_gerar_starter.Gera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 179, in test_regra_de_pasta_so_no_markdown_e_o_par_que_define_a_pasta_fica
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at004_a_copia_crua_reprova_e_a_gerada_passa (test_gerar_starter.Lint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 396, in test_at004_a_copia_crua_reprova_e_a_gerada_passa
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at002_lint_do_init_acha_citacao (test_gerar_starter.Recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 313, in test_at002_lint_do_init_acha_citacao
+    self.assertIn("skills/sdd-loop-builder/SKILL.md:", out)
+AssertionError: 'skills/sdd-loop-builder/SKILL.md:' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at002_skill_sem_linha_no_openai_tsv (test_gerar_starter.Recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 304, in test_at002_skill_sem_linha_no_openai_tsv
+    self.assertIn("sdd-kb não tem linha em scripts/starter/openai.tsv", out)
+AssertionError: 'sdd-kb não tem linha em scripts/starter/openai.tsv' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at002_troca_que_nao_casa_exatamente_uma_vez (test_gerar_starter.Recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 294, in test_at002_troca_que_nao_casa_exatamente_uma_vez
+    self.assertIn("sdd-loop-builder.md, bloco 1: o trecho casou 0 vez(es) em SKILL.md", out)
+AssertionError: 'sdd-loop-builder.md, bloco 1: o trecho casou 0 vez(es) em SKILL.md' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at007_versao_que_nao_sobe_reprova_antes_de_gravar (test_gerar_starter.Recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 327, in test_at007_versao_que_nao_sobe_reprova_antes_de_gravar
+    self.assertIn("sdd-engenharia-reversa-saas: a cópia gerada mudou e a versão não subiu", out)
+AssertionError: 'sdd-engenharia-reversa-saas: a cópia gerada mudou e a versão não subiu' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at002_arquivo_citado_pelo_modo_vai_junto_com_o_fecho (test_gerar_starter.SkillDeModo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 483, in test_at002_arquivo_citado_pelo_modo_vai_junto_com_o_fecho
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at002_release_gerada_so_do_modo (test_gerar_starter.SkillDeModo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 459, in test_at002_release_gerada_so_do_modo
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista (test_gerar_starter.SkillDeModo) (skill='sdd-brainstorm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 535, in test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista
+    self.assertIn("%s: a cópia gerada mudou e a versão não subiu" % skill, out)
+AssertionError: 'sdd-brainstorm: a cópia gerada mudou e a versão não subiu' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista (test_gerar_starter.SkillDeModo) (skill='sdd-handoff')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 535, in test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista
+    self.assertIn("%s: a cópia gerada mudou e a versão não subiu" % skill, out)
+AssertionError: 'sdd-handoff: a cópia gerada mudou e a versão não subiu' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista (test_gerar_starter.SkillDeModo) (skill='sdd-governanca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 535, in test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista
+    self.assertIn("%s: a cópia gerada mudou e a versão não subiu" % skill, out)
+AssertionError: 'sdd-governanca: a cópia gerada mudou e a versão não subiu' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista (test_gerar_starter.SkillDeModo) (skill='sdd-release')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 535, in test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista
+    self.assertIn("%s: a cópia gerada mudou e a versão não subiu" % skill, out)
+AssertionError: 'sdd-release: a cópia gerada mudou e a versão não subiu' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista (test_gerar_starter.SkillDeModo) (skill='ux-review-builder')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 535, in test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista
+    self.assertIn("%s: a cópia gerada mudou e a versão não subiu" % skill, out)
+AssertionError: 'ux-review-builder: a cópia gerada mudou e a versão não subiu' not found in '🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)\nRESULTADO: NADA FOI GRAVADO\n→ corrija a causa acima e rode de novo.\n'
+
+======================================================================
+FAIL: test_at006_cada_mudanca_a_mao_sai_1 (test_gerar_starter.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 405, in setUp
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at006_gerado_ilegivel_sai_64 (test_gerar_starter.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 405, in setUp
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at006_os_workflows_rodam_a_trava_antes_dos_testes (test_gerar_starter.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 405, in setUp
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+======================================================================
+FAIL: test_at006_tudo_igual_sai_0 (test_gerar_starter.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/head-s3/tests/test_gerar_starter.py", line 405, in setUp
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 65 != 0 : 🛑 sdd-new-session.md, bloco 2: o trecho casou 0 vez(es) em SKILL.md; esperado exatamente 1 (o texto do Open mudou? ajuste a troca)
+RESULTADO: NADA FOI GRAVADO
+→ corrija a causa acima e rode de novo.
+
+
+----------------------------------------------------------------------
+Ran 34 tests in 34.291s
+
+FAILED (failures=26)
+[exit=1]

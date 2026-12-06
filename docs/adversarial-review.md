@@ -331,6 +331,24 @@ the model rows. `--ficha <file>` replaces, in the `## Diagnóstico` section of a
 stays in the repository only: the Diagnóstico never reaches the published board. Exits: `0` MEDIDO · `2` SEM DADOS (no
 feature with a report) · `64` usage (ID, queue, front not in the queue, card without `## Diagnóstico`).
 
+The `## Por fase` section (F41 s3) adds up each phase's rows across features, with the model inside each phase: a
+phase's `↳ modelo` and `↳ arredondamento` rows add up to it; the phases plus the `arredondamento` row (what a feature's
+phases do not add up to its total) add up to the `**total**`, equal to the one in `## Por modelo`. A phase without a
+model (a report from before F41) shows `↳ modelo — · sem modelo`.
+
+**Redoing an old report.** `custo-feature.sh <FEATURE> --regenerar --dir-sessoes claude=<folder>` rewrites the existing
+`sdd/reports/CUSTO_<FEATURE>.md` with today's prices and only the sessions of the given folder (the front's). With
+phase marks in the trace, per phase; with none, one `sem divisão por fase` row with the whole folder (never by time).
+With no message read, it exits `2` and the report stays as it was. With no review `META.txt`, the `revisão` row and its
+sub-rows come from the previous report (and count in the total); with no gate round in the trace, so does the
+`Voltas do Verify Gate:` line; the report says what came from there. Without `--dir-sessoes`, without the report, or with
+`--saida` ⇒ `64`. Running it twice gives the same report, except for the date.
+
+**Cost on the board.** `custo-feature.sh --quadro <CUSTO_FRENTE_<ID>.md>` prints the `custo` object as JSON (total,
+phases with models, models; each money value as `{"texto", "valor", "nd"}`, `valor` is `null` when the cell is just
+`n/d`); any row out of the mold ⇒ `2`, printing nothing. `roadmap-publicar.sh` uses it, only with
+`roadmap.publicar_cmd` and `roadmap.publicar_custo: sim` (`docs/fronts-queue.md`).
+
 `--linha-de-base` takes a map with three tab-separated columns (feature · folder whose sessions to read ·
 ledger, or `-`). It prints one row per feature: sessions (nominal, whole sessions, no phase split), review
 (nominal, or `n/d` with no `META.txt`), review rounds and findings with damage. Compare features on the

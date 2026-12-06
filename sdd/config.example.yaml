@@ -201,9 +201,13 @@ papeis:
 # publicar_token: o nome de um token guardado por você com bash sdd/bin/quadro-token.sh guardar <nome> (num terminal
 # seu, nunca pelo agente); o publicador lê o arquivo e o entrega só ao comando, em $SDD_QUADRO_TOKEN. Sem este arquivo
 # no git, os dois valem também no git config do repositório: sdd.quadro-publicar-cmd e sdd.quadro-token.
+# publicar_custo: sim manda junto, em cada frente, o custo dela (o CUSTO_FRENTE_<ID>.md: total, por fase, por modelo);
+# quem vê o quadro vê quanto o projeto gastou. nao não manda e cala o aviso; vazio não manda e avisa a cada publicação.
+# Também no git config: sdd.quadro-publicar-custo.
 roadmap:
   publicar_cmd: ""
   publicar_token: ""
+  publicar_custo: ""
 
 # Aviso de versão nova: o doctor, a abertura de frente (sdd-new-session) e a release (sdd-release) consultam, sem
 # token e com teto de 5 s, se saiu versão nova do SDD Open (git ls-remote do repositório público; nada do projeto é

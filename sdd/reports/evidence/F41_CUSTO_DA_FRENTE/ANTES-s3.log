@@ -1,0 +1,159 @@
+$ SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f41_s3_custo_no_quadro
+FFFFFFFFFEEF.EEFF
+======================================================================
+ERROR: test_at019_custo_no_json (test_f41_s3_custo_no_quadro.AT019Ligado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 332, in test_at019_custo_no_json
+    self.assertIsNone(por_id["F2"]["custo"])
+KeyError: 'custo'
+
+======================================================================
+ERROR: test_at019_git_config_liga (test_f41_s3_custo_no_quadro.AT019Ligado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 353, in test_at019_git_config_liga
+    self.assertIsNotNone(doc["frentes"][0]["custo"])
+KeyError: 'custo'
+
+======================================================================
+ERROR: test_at021_celula_forjada (test_f41_s3_custo_no_quadro.AT021Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 392, in test_at021_celula_forjada
+    self.assertIsNone(doc["frentes"][0]["custo"])
+KeyError: 'custo'
+
+======================================================================
+ERROR: test_at021_nd_nunca_zero (test_f41_s3_custo_no_quadro.AT021Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 419, in test_at021_nd_nunca_zero
+    c = {f["id"]: f for f in json.loads(self.saida.read_text(encoding="utf-8"))["frentes"]}["F2"]["custo"]
+KeyError: 'custo'
+
+======================================================================
+FAIL: test_at013_com_marca_por_fase_so_a_pasta_apontada (test_f41_s3_custo_no_quadro.AT013Regenerar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 78, in test_at013_com_marca_por_fase_so_a_pasta_apontada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at013_sem_marca_sem_divisao_por_fase (test_f41_s3_custo_no_quadro.AT013Regenerar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 89, in test_at013_sem_marca_sem_divisao_por_fase
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at014_nada_na_janela_das_marcas (test_f41_s3_custo_no_quadro.AT014NadaLido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 120, in test_at014_nada_na_janela_das_marcas
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 64 != 2 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at014_pasta_vazia_mantem_o_anterior (test_f41_s3_custo_no_quadro.AT014NadaLido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 109, in test_at014_pasta_vazia_mantem_o_anterior
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 64 != 2 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at015_revisao_e_voltas_copiadas_e_somadas (test_f41_s3_custo_no_quadro.AT015Mantido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 131, in test_at015_revisao_e_voltas_copiadas_e_somadas
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at015_volta_do_trace_vence_a_copiada (test_f41_s3_custo_no_quadro.AT015Mantido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 156, in test_at015_volta_do_trace_vence_a_copiada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_at016_recusas (test_f41_s3_custo_no_quadro.AT016Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 172, in test_at016_recusas
+    self.assertIn("--dir-sessoes", err)
+AssertionError: '--dir-sessoes' not found in '🛑 custo-feature: opção desconhecida: --regenerar\nRESULTADO: PAROU\n→ rode `custo-feature.sh --help` para ver o uso.\n'
+
+======================================================================
+FAIL: test_at017_nao_ignorado (test_f41_s3_custo_no_quadro.AT017MarcasNoGit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 204, in test_at017_nao_ignorado
+    self.assertEqual(r.returncode, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_at018_por_fase_fecha (test_f41_s3_custo_no_quadro.AT018PorFase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 257, in test_at018_por_fase_fecha
+    self.assertIn("## Por fase", out)
+AssertionError: '## Por fase' not found in '# Custo da frente — F7\n\n> Gerado por `sdd/bin/custo-feature.sh --frente F7` em 2026-12-05 18:37 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.\n\n## Por feature\n\n| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---:|---:|---:|---:|---:|---:|\n| F7_A | 310 | 0 | 0 | 0 | 0.0100 | 0.3102 |\n| F7_B | 7 | 0 | 0 | 0 | 0.0000 | 0.5000 |\n| F7_C | — | — | — | — | n/d | n/d |\n\n## Por modelo\n\n| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |\n|---|---|---:|---:|---:|---:|---:|---:|\n| claude | modelo-a | 250 | 0 | 0 | 0 | 0.0000 | 0.2000 |\n| claude | modelo-b | 50 | 0 | 0 | 0 | 0.0000 | 0.1000 |\n| openrouter | q/m | 10 | 0 | 0 | 0 | 0.0100 | 0.0100 |\n| — | arredondamento | 0 | 0 | 0 | 0 | 0.0000 | 0.0002 |\n| — | sem modelo | 7 | 0 | 0 | 0 | 0.0000 | 0.5000 |\n| **total** |  | 317 | 0 | 0 | 0 | 0.0100 + n/d | 0.8102 + n/d |\n\nFeatures com relatório: 2 de 3.\nFeatures sem relatório: 1 (F7_C).\nModelos sem preço: nenhum.\nFora da conta: 0.\nRESULTADO: MEDIDO\n→ compare o nominal com o das features anteriores (--linha-de-base); n/d é lacuna, nunca economia.\n'
+
+======================================================================
+FAIL: test_at020_ausente (test_f41_s3_custo_no_quadro.AT020Desligado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 367, in test_at020_ausente
+    self.assertEqual(len(avisos), 1, out)
+AssertionError: 0 != 1 : publicado: o quadro (2 frentes) foi entregue ao roadmap.publicar_cmd.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_at021_valor_estranho (test_f41_s3_custo_no_quadro.AT021Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 403, in test_at021_valor_estranho
+    self.assertIn("publicar_custo", out)
+AssertionError: 'publicar_custo' not found in 'publicado: o quadro (2 frentes) foi entregue ao roadmap.publicar_cmd.\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_at023_duas_vezes_mesmo_relatorio (test_f41_s3_custo_no_quadro.AT023Idempotente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s3_custo_no_quadro.py", line 189, in test_at023_duas_vezes_mesmo_relatorio
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.461s
+
+FAILED (failures=12, errors=4)
+AT-020 nao (PASS 1 · FAIL 0)
+[exit=1]

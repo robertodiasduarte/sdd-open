@@ -159,6 +159,17 @@ It never stops the skill that calls it, and it never shows the command or its ou
 terminal or a report. The calling skill repeats the warning line in its final summary: an unpublished board goes stale
 until someone applies the fix the line names. To see what the command receives: `bash sdd/bin/roadmap.sh quadro --json`.
 
+**Fronts' cost (F41 s3).** Off by default: whoever sees the board would see how much the project spent, and the choice
+is yours. `roadmap.publicar_custo: sim` (or `git config sdd.quadro-publicar-custo sim`) adds the `custo` key to each
+front: `null` without `sdd/reports/CUSTO_FRENTE_<ID>.md` in the commit the queue came from (or with a row out of the
+mold); otherwise `gerado`, `features` (`com_relatorio`, `total`), `parcial` (feature without a report,
+`sem divisão por fase`, `sem modelo` or `n/d` in the total), `total`, `fases` (each with `modelos`) and `modelos`, with
+tokens (`entrada`, `saida`, `cache_lido`, `cache_criado`) and `pago` and `nominal` as `{"texto", "valor", "nd"}`
+(`valor` is `null` when the cell is just `n/d`: never zero). Empty or missing: what is sent is the `quadro --json`
+output, byte for byte, plus the `ℹ️  custo:` line, which the skills repeat so you can decide; `nao`: the same, without
+the line. Any other value: no cost and a warning line. `roadmap.sh quadro --json` does not change: the cost is added only
+when sending.
+
 ### Keeping the token: `quadro-token.sh`
 
 The token never goes in `sdd/config.yaml` (it goes to git), and an `export` in the shell profile does not reach every

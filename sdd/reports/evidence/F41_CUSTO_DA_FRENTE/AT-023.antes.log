@@ -1,0 +1,20 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -v test_f41_s3_custo_no_quadro.AT023Idempotente
+# código de origin/main (fc51a74), testes da s3
+test_at023_duas_vezes_mesmo_relatorio (test_f41_s3_custo_no_quadro.AT023Idempotente) ... FAIL
+
+======================================================================
+FAIL: test_at023_duas_vezes_mesmo_relatorio (test_f41_s3_custo_no_quadro.AT023Idempotente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/antes-s3/tests/test_f41_s3_custo_no_quadro.py", line 189, in test_at023_duas_vezes_mesmo_relatorio
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 64 != 0 : 🛑 custo-feature: opção desconhecida: --regenerar
+RESULTADO: PAROU
+→ rode `custo-feature.sh --help` para ver o uso.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.094s
+
+FAILED (failures=1)
+[exit=1]

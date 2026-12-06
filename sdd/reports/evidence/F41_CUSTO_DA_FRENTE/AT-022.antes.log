@@ -1,0 +1,21 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f41_custo_da_frente test_f23_custo
+# código de origin/main (fc51a74): continuidade, verde antes
+..............................................................
+----------------------------------------------------------------------
+Ran 62 tests in 104.894s
+
+OK
+AT-001 total da frente (PASS 1 · FAIL 0)
+AT-002 lacunas (PASS 1 · FAIL 0)
+AT-002 nome fora do molde do custo (PASS 1 · FAIL 0)
+AT-003 recusas (PASS 1 · FAIL 0)
+AT-004 sub-linhas e resíduo (PASS 1 · FAIL 0)
+AT-006 preço do projeto (PASS 1 · FAIL 0)
+AT-007 modelo sem preço (PASS 1 · FAIL 0)
+AT-008 aviso de sessão fora da pasta (PASS 1 · FAIL 0)
+AT-009 --dir-sessoes (PASS 1 · FAIL 0)
+AT-010 ficha (PASS 1 · FAIL 0)
+F41S2 frente sem sem modelo (PASS 1 · FAIL 0)
+F41S2 sub-linha zerada não sai (PASS 1 · FAIL 0)
+F41S2 total fecha com as linhas escritas (PASS 1 · FAIL 0)
+[exit=0]
