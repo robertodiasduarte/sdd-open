@@ -6,7 +6,7 @@ compatibility: "Requer um agente com acesso gravável ao projeto; não precisa d
 # SDD Build
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-build v2.18.0 · nov/2026`
+`sdd-build v2.19.0 · dez/2026`
 
 Executar implementação real. Não tratar Build como geração de um documento isolado.
 
@@ -282,6 +282,8 @@ Nunca “acomodar” drift silenciosamente no código.
 Ler [references/llm-prompt-gate.md](references/llm-prompt-gate.md) quando:
 - `LLM Prompts: true`; ou
 - drift detection encontrar runtime prompt/LLM.
+
+Ferramenta que a IA chama é uma linha `tool` do inventário, com contrato e testes (ver [references/llm-prompt-gate.md](references/llm-prompt-gate.md)).
 
 Não inventar provider, model, prompt final ou output schema que o Design já deveria ter fechado.
 
