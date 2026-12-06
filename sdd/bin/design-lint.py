@@ -52,6 +52,8 @@ TITULO_PROMPTS = re.compile(r"^##\s+(\d+(?:\.\d+)*\.?\s*)?\*{0,2}LLM\s+prompts?\
 TITULO_PROMPTS_QUASE = re.compile(r"^##\s+(\d+(?:\.\d+)*\.?\s*)?\*{0,2}LLM\s+prompts\b", re.I)
 CHAVE = re.compile(r"\{[^{}\n]*\}")
 CHAVE_MOLDE = re.compile(r"\{[^{}\n\"':]*\}")
+# Na ferramenta, `{10,11}` (quantificador de regex) é validação concreta, não molde.
+CHAVE_MOLDE_FERRAMENTA = re.compile(r"\{(?!\d+(?:,\d*)?\})[^{}\n\"':]*\}")
 VAZIO_OU_TRACO = re.compile(r"^[\s`*–—-]*$")
 CAMPOS_LOOP = ("Intenção", "Perfil de risco dos efeitos", "Ground truth disponível")
 BLOCO_FERRAMENTA = re.compile(r"^#### Ferramenta (\d+)\s*:")
@@ -110,8 +112,8 @@ def parece_inventario(linhas: list, inicio: int) -> bool:
 
 
 def vazio_ou_molde(valor: str) -> bool:
-    """Campo sem conteúdo: vazio, só traço ou com chaves de molde."""
-    return bool(VAZIO_OU_TRACO.match(valor)) or bool(CHAVE.search(valor))
+    """Campo sem conteúdo: vazio, só traço ou com chaves de molde (JSON e quantificador de regex são valor)."""
+    return bool(VAZIO_OU_TRACO.match(valor)) or bool(CHAVE_MOLDE_FERRAMENTA.search(valor))
 
 
 def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> list:
@@ -122,7 +124,10 @@ def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> lis
         m = BLOCO_FERRAMENTA.match(ln)
         if m:
             fim = next((j for j in range(i + 1, len(corpo)) if corpo[j].startswith(("#### ", "### "))), len(corpo))
-            blocos.setdefault(int(m.group(1)), corpo[i + 1:fim])
+            if int(m.group(1)) in blocos:
+                faltas.append("dois blocos #### Ferramenta %d (cada ferramenta tem um só)" % int(m.group(1)))
+                continue
+            blocos[int(m.group(1))] = corpo[i + 1:fim]
     for n, nome in sorted(ferramentas.items()):
         if n not in blocos:
             faltas.append("linha %d do inventário (ferramenta '%s') sem o bloco #### Ferramenta %d" % (n, nome, n))
@@ -154,13 +159,19 @@ def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> lis
                     faltas.append("Ferramenta %d (%s) irreversível sem %s" % (n, nome, campo))
         argumentos = valores.get("Argumentos com efeito externo", "")
         if not vazio_ou_molde(argumentos) and not NENHUM.match(argumentos):
-            for item in (x.strip() for x in argumentos.split(";") if x.strip()):
+            itens = [x.strip() for x in argumentos.split(";") if x.strip()]
+            if not itens:
+                faltas.append(falta("Argumentos com efeito externo"))
+            for item in itens:
                 if not FORMA_ARGUMENTO.match(item):
                     faltas.append("Ferramenta %d (%s): argumento sem validação em código: %s" % (n, nome, item))
         usada = valores.get("Usada por", "")
         if not vazio_ou_molde(usada):
-            for ref in (x.strip("`* .") for x in re.split(r"[,;\s]+", usada)):
-                if ref and not (ref.isdigit() and int(ref) in numeros_prompt):
+            refs = [x for x in (x.strip("`* .") for x in re.split(r"[,;\s]+", usada)) if x]
+            if not refs:
+                faltas.append(falta("Usada por"))
+            for ref in refs:
+                if not (ref.isdigit() and int(ref) in numeros_prompt):
                     faltas.append("Ferramenta %d (%s): Usada por cita %s, que não é linha one-shot nem loop do "
                                   "inventário" % (n, nome, ref))
         # Outra linha do contrato com chaves de molde no valor.
@@ -206,10 +217,12 @@ def lint_prompts(linhas: list) -> list:
         faltas += ["falta a coluna %s no inventário" % c for c in COLUNAS_PROMPT if c not in cabecalho]
         dados = [ln for ln in tabela[1:] if not re.fullmatch(r"[\s|:-]+", ln)]
         n_linhas = len(dados)
+        n_prompt = n_linhas   # sem a coluna Tipo, toda linha é de prompt (contagem de antes da F23A1)
         if not dados:
             faltas.append("o inventário não tem nenhuma linha de prompt")
         if "Tipo" in cabecalho:
             coluna = cabecalho.index("Tipo")
+            n_prompt = 0
             c_num = cabecalho.index("#") if "#" in cabecalho else None
             c_nome = cabecalho.index("Nome") if "Nome" in cabecalho else None
             for n, ln in enumerate(dados, 1):
@@ -222,7 +235,10 @@ def lint_prompts(linhas: list) -> list:
                     numero = int(cels[c_num])
                 nome = cels[c_nome].strip("`*") if c_nome is not None and c_nome < len(cels) else ""
                 if valor == "ferramenta":
-                    ferramentas.setdefault(numero, nome)
+                    if numero in ferramentas:
+                        faltas.append("linha %d do inventário repete o # %d de outra ferramenta" % (n, numero))
+                    else:
+                        ferramentas[numero] = nome
                     continue
                 n_prompt += 1
                 tipos_prompt.append(valor)

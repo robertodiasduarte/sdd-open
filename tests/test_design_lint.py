@@ -484,16 +484,65 @@ class Ferramentas(Sandbox):
         self.assertEqual(rc, 0, out)
         self.assertNotIn("bloco(s) de contrato", out)
 
-    def test_designs_de_features_nao_ganham_mensagem_de_ferramenta(self):
+    # Revisão externa (rodada 1): o lint não perde ferramenta nem aceita lista sem item.
+    def test_lista_so_de_separadores_nao_vale(self):
+        for campo, valor in (("Argumentos com efeito externo", ";"), ("Argumentos com efeito externo", " ; ; "),
+                             ("Usada por", ","), ("Usada por", "; ,")):
+            with self.subTest(campo=campo, valor=valor):
+                self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+
+    def test_validacao_com_chaves_concretas_vale(self):
+        # Quantificador de regex e JSON preenchido são validação, não molde.
+        for valor in ("`telefone`: casa `^[0-9]{10,11}$`", "`filtro`: só aceita `{\"status\": \"aberto\"}`",
+                      "`dia`: `[0-9]{2}`; `mes`: `[0-9]{1,}`"):
+            with self.subTest(valor=valor):
+                rc, out = self.lint(self.com_campo("Argumentos com efeito externo", valor))
+                self.assertEqual(rc, 0, out)
+
+    def test_molde_de_verdade_em_argumento_continua_falta(self):
+        for valor in (L + "argumento" + R, "`telefone`: " + L + "validação" + R):
+            with self.subTest(valor=valor):
+                self.reprova(self.com_campo("Argumentos com efeito externo", valor),
+                             "Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo")
+
+    def test_duas_linhas_ferramenta_com_o_mesmo_numero(self):
+        copia = LINHA_FERRAMENTA.replace("fechar_mes", "outra_ferramenta")
+        self.reprova(self.secao.replace(LINHA_FERRAMENTA, LINHA_FERRAMENTA + copia, 1),
+                     "repete o # 2 de outra ferramenta")
+
+    def test_dois_blocos_com_o_mesmo_numero(self):
+        self.reprova(self.secao.replace(BLOCO_FERRAMENTA, BLOCO_FERRAMENTA + BLOCO_FERRAMENTA, 1),
+                     "dois blocos #### Ferramenta 2 (cada ferramenta tem um só)")
+
+    def test_inventario_antigo_sem_coluna_tipo_nao_ganha_falta_de_contagem(self):
+        # Sem a coluna Tipo a falta é só a da coluna (como antes da F23A1); a contagem linhas × blocos não muda.
+        s = self.sem_ferramenta.replace("| Nome | Tipo |", "| Nome | Categoria |", 1)
+        rc, out = self.lint(s)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("falta a coluna Tipo no inventário", out)
+        self.assertNotIn("bloco(s) de contrato", out)
+        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out), out)
+
+    def test_designs_de_features_saem_como_saiam_antes_da_frente(self):
+        """AT-006: sem linha ferramenta, o exit e a saída são os do design-lint de antes da F23A1 (commit e33e5a0)."""
         pasta = RAIZ / "sdd/features"
         designs = sorted(pasta.glob("DESIGN_*.md")) + sorted((RAIZ / "sdd/fixtures/design").glob("*.md"))
         # No pacote publicado (git archive) a pasta sdd/features não existe: só as fixtures contam lá.
         if pasta.is_dir():
             self.assertGreater(len(designs), 10)
         self.assertTrue(designs)
+        antigo = self.tmp / "design-lint-antes.py"
+        r = self.roda(["git", "show", "e33e5a0:sdd/bin/design-lint.py"], RAIZ) if (RAIZ / ".git").exists() else None
+        if r is None or r[0] != 0:
+            self.skipTest("sem o git da frente: a comparação com o lint de antes precisa do commit e33e5a0")
+        antigo.write_text(r[1], encoding="utf-8")
         for d in designs:
+            if re.search(r"^\|[^\n]*\|\s*ferramenta\s*\|", d.read_text(encoding="utf-8"), re.M):
+                continue   # com linha ferramenta o lint de antes recusa o Tipo: não há o que comparar
             with self.subTest(design=d.name):
                 rc, out, err = self.roda([PYTHON, "-B", SCRIPT, d], RAIZ)
+                rc0, out0, err0 = self.roda([PYTHON, "-B", antigo, d], RAIZ)
+                self.assertEqual((rc, out + err), (rc0, out0 + err0))
                 self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out + err), out + err)
 
 
