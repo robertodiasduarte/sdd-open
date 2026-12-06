@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.12.0"
-  updated: "2026-11"
+  version: "2.13.0"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "2"
 ---
@@ -14,7 +14,7 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.12.0 · nov/2026`
+`sdd-design v2.13.0 · dez/2026`
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -178,6 +178,11 @@ re-prompta o modelo com base na própria saída anterior? então `loop`) e um bl
 DEFINE, formato de saída derivado do consumidor, fallback aprovado, material de referência concreto, provedor/modelo já
 decididos, Autônomo?, Verification interna e Eval mínimo pré-ship. O `design-lint.py` do passo 8 confere as colunas e os
 campos. Não escreva o prompt nem chame skill de prompt aqui: a fase Build faz isso, com o contrato em mãos.
+
+Ferramenta que a IA chama também é linha do inventário, de `Tipo` `ferramenta` (liste toda ferramenta do File Manifest que a
+IA chama), com o bloco `#### Ferramenta N:` (N = o # da linha) preenchido a partir do molde do fragmento: Efeito,
+Reversível?, Alternativa só leitura, Confirmação humana (obrigatória quando Reversível? é não), Argumentos com efeito
+externo com a validação em código de cada um, Usada por.
 
 ### 5.7. Segurança
 
