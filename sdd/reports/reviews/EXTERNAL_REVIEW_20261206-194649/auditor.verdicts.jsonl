@@ -1,0 +1,3 @@
+{"achado": "R1@codex", "veredito": "AGREE", "justificativa": "O diff define CHAVE_MOLDE_FERRAMENTA em sdd/bin/design-lint.py, que rejeita validamente {0, 1, 2} como molde, conforme descrito."}
+{"achado": "R1@claude", "veredito": "DISAGREE_CONCERN", "justificativa": "A limitação do teste é conhecida e documentada; sem evidência de checkout raso, o skip é aceitável."}
+{"achado": "R2@claude", "veredito": "DISAGREE_EVIDENCE", "justificativa": "O diff adiciona instrução de que a linha ferramenta não tem prompt a gravar, resolvendo a ambiguidade (sdd/templates/fragments/LLM_PROMPTS_DESIGN.md, seção Versionamento)."}

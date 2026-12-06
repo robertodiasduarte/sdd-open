@@ -1,0 +1,2 @@
+{"achado": "R1@claude", "arquivo": "tests/test_design_lint.py", "linha": 617, "severidade": "LOW", "confianca": "PLAUSIBLE", "resumo": "O teste de regressão do AT-006 fixa o SHA e1 33e5a0 e se pula em silêncio em checkout raso, deixando a comparação com o lint antigo sem efeito no CI."}
+{"achado": "R2@claude", "arquivo": "sdd/templates/fragments/LLM_PROMPTS_DESIGN.md", "linha": 115, "severidade": "LOW", "confianca": "PLAUSIBLE", "resumo": "A regra de saída 2 para arquivo do inventário pode atingir o código da ferramenta, cujo destino agora não é arquivo de prompt."}

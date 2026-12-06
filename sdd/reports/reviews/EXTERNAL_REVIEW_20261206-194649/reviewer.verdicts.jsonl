@@ -1,0 +1,1 @@
+{"achado": "R1@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 57, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "A detecção de placeholders rejeita contratos válidos cuja validação de argumento contém um conjunto numérico concreto, como {0, 1, 2}."}
