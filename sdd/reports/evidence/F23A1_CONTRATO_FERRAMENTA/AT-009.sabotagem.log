@@ -1,12 +1,12 @@
 $ cd tests && python3 -B -m unittest test_f23a1_ferramenta
-# sabotagem: .agents/skills/sdd-build/SKILL.md: «a chamada da IA sem a confirmação humana não executa» → «a chamada da IA executa» (cópia de HEAD 3d8daca)
+# sabotagem: .agents/skills/sdd-build/SKILL.md: «a chamada da IA sem a confirmação humana não executa» → «a chamada da IA executa» (cópia de HEAD 37a2ca6)
 # sem a sabotagem: exit 0
 ........F.FF..........F.............
 ======================================================================
 FAIL: test_frase_unica_no_sdd_build (test_f23a1_ferramenta.ConfirmacaoDoCodigo.test_frase_unica_no_sdd_build)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rIRHBB/copia/tests/test_f23a1_ferramenta.py", line 139, in test_frase_unica_no_sdd_build
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RV62c4/copia/tests/test_f23a1_ferramenta.py", line 139, in test_frase_unica_no_sdd_build
     self.assertEqual(ler(BUILD).count(FRASE_CONFIRMACAO), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -15,10 +15,10 @@ AssertionError: 0 != 1
 FAIL: test_mutante_frase_unica (test_f23a1_ferramenta.ConfirmacaoDoCodigo.test_mutante_frase_unica)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rIRHBB/copia/tests/test_f23a1_ferramenta.py", line 155, in test_mutante_frase_unica
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RV62c4/copia/tests/test_f23a1_ferramenta.py", line 155, in test_mutante_frase_unica
     self.assertEqual(tira_frase(ler(BUILD), FRASE_CONFIRMACAO).count(FRASE_CONFIRMACAO), 0)
                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rIRHBB/copia/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RV62c4/copia/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
     assert frase in texto, "frase ausente no original: o mutante não provaria nada"
            ^^^^^^^^^^^^^^
 AssertionError: frase ausente no original: o mutante não provaria nada
@@ -27,7 +27,7 @@ AssertionError: frase ausente no original: o mutante não provaria nada
 FAIL: test_frases_agents_skills_sdd_build_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_build_SKILL_md) (frase='a chamada da IA sem a confirmação humana não executa')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rIRHBB/copia/tests/test_f23a1_ferramenta.py", line 115, in teste
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RV62c4/copia/tests/test_f23a1_ferramenta.py", line 115, in teste
     self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'a chamada da IA sem a confirmação humana não executa' unexpectedly found in ['a chamada da IA sem a confirmação humana não executa'] : .agents/skills/sdd-build/SKILL.md não traz 'a chamada da IA sem a confirmação humana não executa'
@@ -36,9 +36,9 @@ AssertionError: 'a chamada da IA sem a confirmação humana não executa' unexpe
 FAIL: test_mutante_agents_skills_sdd_build_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_build_SKILL_md) (frase='a chamada da IA sem a confirmação humana não executa')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rIRHBB/copia/tests/test_f23a1_ferramenta.py", line 124, in teste
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RV62c4/copia/tests/test_f23a1_ferramenta.py", line 124, in teste
     mutante = tira_frase(texto, frase)
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rIRHBB/copia/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RV62c4/copia/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
     assert frase in texto, "frase ausente no original: o mutante não provaria nada"
            ^^^^^^^^^^^^^^
 AssertionError: frase ausente no original: o mutante não provaria nada

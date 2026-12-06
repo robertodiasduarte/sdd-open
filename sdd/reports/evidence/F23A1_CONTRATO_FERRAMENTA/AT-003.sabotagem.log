@@ -1,199 +1,204 @@
 $ cd tests && python3 -B -m unittest test_design_lint.Ferramentas
-# sabotagem: sdd/bin/design-lint.py: «if reversivel == "não":» → «if False:» (cópia de HEAD 3d8daca)
+# sabotagem: sdd/bin/design-lint.py: «if reversivel == "não":» → «if False:» (cópia de HEAD 37a2ca6)
 # sem a sabotagem: exit 0
-............FFFFFFFFFFFFF.....
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-hcse8e0b/DESIGN_X.md: DESIGN válido
+
+
 ======================================================================
 FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor=None)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
     self.reprova(self.com_campo("Alternativa só leitura", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-kwcebx69/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wgy435py/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
     self.reprova(self.com_campo("Alternativa só leitura", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-kwcebx69/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wgy435py/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='—')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
     self.reprova(self.com_campo("Alternativa só leitura", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-kwcebx69/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wgy435py/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='n/a')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
     self.reprova(self.com_campo("Alternativa só leitura", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-kwcebx69/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wgy435py/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='`N/A`')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
     self.reprova(self.com_campo("Alternativa só leitura", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-kwcebx69/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wgy435py/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='{x}')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
     self.reprova(self.com_campo("Alternativa só leitura", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-kwcebx69/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wgy435py/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor=None)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
     self.reprova(self.com_campo("Confirmação humana", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qh3sfd8w/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-n1m3g1ns/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
     self.reprova(self.com_campo("Confirmação humana", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qh3sfd8w/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-n1m3g1ns/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='—')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
     self.reprova(self.com_campo("Confirmação humana", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qh3sfd8w/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-n1m3g1ns/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='n/a')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
     self.reprova(self.com_campo("Confirmação humana", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qh3sfd8w/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-n1m3g1ns/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='**n/a**')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
     self.reprova(self.com_campo("Confirmação humana", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qh3sfd8w/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-n1m3g1ns/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='{x}')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
     self.reprova(self.com_campo("Confirmação humana", valor),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 329, in reprova
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 329, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qh3sfd8w/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-n1m3g1ns/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_nao_sem_os_dois_nomeia_os_dois (test_design_lint.Ferramentas.test_nao_sem_os_dois_nomeia_os_dois)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ozmjj7/copia/tests/test_design_lint.py", line 418, in test_nao_sem_os_dois_nomeia_os_dois
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.15CyJg/copia/tests/test_design_lint.py", line 418, in test_nao_sem_os_dois_nomeia_os_dois
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-znpm52jo/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-y7j7ecxl/DESIGN_X.md: DESIGN válido
 
 
 ----------------------------------------------------------------------
-Ran 20 tests in 2.444s
+Ran 36 tests in 3.812s
 
-FAILED (failures=13)
+FAILED (failures=29, skipped=1)
 [exit=1]
