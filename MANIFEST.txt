@@ -770,6 +770,7 @@ tests/test_f21_textos.py
 tests/test_f22_upgrade.py
 tests/test_f22_versao.py
 tests/test_f23_custo.py
+tests/test_f23a1_ferramenta.py
 tests/test_f23b2_papeis.py
 tests/test_f23b3_revisao.py
 tests/test_f24_release_enxuta.py
