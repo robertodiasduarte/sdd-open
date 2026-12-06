@@ -1639,6 +1639,13 @@ RE_FP = re.compile(r"\bfp=([0-9a-f]{10}(?:,[0-9a-f]{10})*)")
 JULGAVEIS = ("DELTA ", "SUGESTAO ", "CANDIDATO #", "REJEITADO ")
 
 
+def fps_sem_sugestao(texto):
+    """Impressões das linhas julgáveis menos as SUGESTAO. A sugestão sai dos termos sup: do playbook de agora: muda quando
+    o playbook muda (termo trocado, lição nova), nunca vira contagem sozinha e só chega ao curador pela colheita refeita;
+    a guardada não serve de prova contra ela."""
+    return fps_de("\n".join(ln for ln in texto.split("\n") if not ln.startswith("SUGESTAO ")), True)
+
+
 def fps_de(texto, so_julgaveis=False):
     """Impressões (fp=) do texto; com so_julgaveis, só das linhas que alguém julga."""
     out = set()
@@ -1773,6 +1780,17 @@ def commitado_igual(raiz, copia, origens):
     return False
 
 
+def ignorado_pelo_git(raiz, caminho):
+    """O .gitignore do projeto barra este caminho? (a cópia não entraria no commit de papel, e o lote, noutra pasta,
+    não a acharia)."""
+    rc, _out = git_ok("-C", raiz, "check-ignore", "-q", "--", caminho)
+    return rc == 0
+
+
+# a citação de arquivo numa linha da colheita: `evidencia=<arquivo>:<linha>` (DELTA) ou ` em <arquivo>:<linha>`
+RE_CITA_ARQUIVO = re.compile(r"(?:\bevidencia=| em )([^\s:·]+):\d+")
+
+
 def esteve_no_historico(raiz, copia, origens):
     """O conteúdo da cópia já esteve num dos caminhos de origem, em algum commit da história de HEAD?"""
     b = blob_de(raiz, copia)
@@ -1835,7 +1853,7 @@ def enfileirar(args):
         os.makedirs(pf, exist_ok=True)
         destino = os.path.join(pf, nome_novo(pf))
         os.makedirs(destino)
-        ausentes = []
+        ausentes, ignorados = [], []
         if rc_c == 0:
             for nome in sorted(os.listdir(stg)):
                 origem = os.path.join(stg, nome)
@@ -1847,6 +1865,12 @@ def enfileirar(args):
                     # último commit: a cópia não iria para o lote com prova de origem. A linha que só ele prova é
                     # relatada e nunca contada; o resto da entrada segue (por linha, nunca a entrada inteira).
                     ausentes.append(nome)
+                    continue
+                if ignorado_pelo_git(raiz, os.path.join(destino, nome)):
+                    # versionado na origem (por exceção do .gitignore, como `!sdd/reports/evidence/**/*.log`), mas
+                    # barrado na fila: a cópia sumiria do commit de papel e o lote recusaria a entrada inteira.
+                    ausentes.append(nome)
+                    ignorados.append(nome)
                     continue
                 shutil.copyfile(origem, os.path.join(destino, nome))
         with open(os.path.join(destino, "colheita.txt"), "w", encoding="utf-8") as f:
@@ -1876,10 +1900,13 @@ def enfileirar(args):
     resumo = next((ln for ln in colheita.split("\n") if ln.startswith("resumo:")), "")
     diz(resumo) if resumo else None
     if ausentes:
-        diz("sem cópia (não está commitado como está): %s; a linha que só ele prova é relatada no lote e nunca contada"
-            % ", ".join(ausentes))
+        diz("sem cópia na fila: %s; a linha que só ele prova é relatada no lote e nunca contada" % ", ".join(ausentes))
+        if ignorados:
+            diz("⚠️ o .gitignore do projeto barra na fila: %s (o arquivo é versionado na origem, mas a cópia ficaria fora "
+                "do commit de papel); acrescente a linha `!%s/**` ao .gitignore para o lote poder contar essas linhas"
+                % (", ".join(ignorados), FILA.replace(os.sep, "/")))
         for nome in ausentes:
-            if not re.match(r"^AVAL.*-.*\.log$", nome):
+            if nome not in ignorados and not re.match(r"^AVAL.*-.*\.log$", nome):
                 diz("⚠️ %s não está commitado como está: as linhas dele ficam sem julgamento nesta entrada; commite o "
                     "documento e rode --enfileirar %s de novo (uma colheita nova as traz)" % (nome, feature))
     diz("fila: " + rel)
@@ -1967,6 +1994,20 @@ def conferir_entrada(args):
         txt = ler(os.path.join(entrada, "ausentes.txt"))
         sem_evid = fps_de(txt)
         arquivos_ausentes = [ln[len("arquivo: "):] for ln in txt.split("\n") if ln.startswith("arquivo: ")]
+    # Linha que cita um documento ou log que a entrada não tem (entrada gravada antes do teste do .gitignore, com a cópia
+    # barrada no commit de papel): a colheita refeita não a tem. Ela é relatada como sem evidência e nunca contada; a
+    # entrada não é recusada por isso. Linha a mais que cita arquivo presente continua recusando a entrada.
+    presentes = set(os.listdir(entrada))
+    citam_ausente = set()
+    for ln in guardada.split("\n"):
+        if not ln.startswith(JULGAVEIS):
+            continue
+        for m in RE_CITA_ARQUIVO.finditer(ln):
+            citado = m.group(1)
+            if citado not in presentes and origens_de(feature, citado):
+                citam_ausente |= fps_de(ln)
+                if citado not in arquivos_ausentes:
+                    arquivos_ausentes.append(citado)
     stg = pasta_de_staging(raiz, "LOTE_%s_%s" % (feature, nome))
     try:
         for p in (os.path.dirname(stg), stg):
@@ -2011,8 +2052,13 @@ def conferir_entrada(args):
         m = re.match(r"^(?:DELTA|SUGESTAO mordeu\?) (LM-\d{3})\b", ln)
         if m and m.group(1) not in ativos:
             fora |= fps_de(ln)
-    esperado = fps_de(guardada, True) - sem_evid - julgados - fora
-    obtido = fps_de(refeita, True)
+    esperado = fps_sem_sugestao(guardada) - sem_evid - julgados - fora
+    obtido = fps_sem_sugestao(refeita)
+    # da linha que cita o arquivo ausente sai só a impressão que a colheita refeita também não tem (a mesma impressão
+    # pode vir de outro documento, que a entrada tem)
+    sem_copia = citam_ausente - fps_de(refeita, True)
+    esperado -= sem_copia
+    sem_evid |= sem_copia
     if esperado != obtido:
         return recusa("colheita alterada depois da publicação: %d impressão(ões) a mais e %d a menos na colheita "
                       "guardada do que nos documentos da entrada" % (len(esperado - obtido), len(obtido - esperado))
@@ -2022,7 +2068,7 @@ def conferir_entrada(args):
     with open(os.path.join(stg, "colheita.rc"), "w", encoding="utf-8") as f:
         f.write("%d\n" % rc_c)
     if arquivos_ausentes:
-        diz("evidência ausente: %d linha(s) citam log que o projeto não versiona (%s); relate-as, nunca as conte"
+        diz("evidência ausente: %d linha(s) citam arquivo que a entrada não tem (%s); relate-as, nunca as conte"
             % (len(sem_evid), ", ".join(arquivos_ausentes)))
     diz("staging: " + stg)
     # Promoção e invariante pendente voltam em toda colheita: sem linha de documento, esta entrada não tem nada próprio

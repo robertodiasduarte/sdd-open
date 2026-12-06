@@ -1,0 +1,4 @@
+$ python3 -B -m unittest discover -s tests -p 'test_*.py'
+Ran 3724 tests in 2898.506s
+OK (skipped=10)
+[exit=0]

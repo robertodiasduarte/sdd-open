@@ -28,7 +28,7 @@ publicado.
    | `1` | `NADA A JULGAR`: tudo já foi julgado; a entrada vai direto para o item 7 |
    | `2` | `ENTRADA RECUSADA`: diga o motivo (colheita alterada, pasta mexida depois do commit, colheita que falhou); **nada dela é aplicado**, ela fica na fila, marcada com `bash sdd/bin/playbook-curator.sh --recusar "$E" "<motivo>"` (a marca vai no commit do lote; a próxima colheita da feature traz as linhas de novo e tira a entrada); siga com a próxima |
    | outro (`64`, `126`, `127`…) | **não é "nada a julgar"**: pare o lote e diga a causa e o conserto |
-   A linha `evidência ausente:` diz quantas linhas citam um log que o projeto não versiona: relate-as, nunca as conte.
+   A linha `evidência ausente:` diz quantas linhas citam um arquivo que a entrada não tem (log que o projeto não versiona, ou cópia que o `.gitignore` barrou na fila): relate-as, nunca as conte.
 2. **Despachar o curador em contexto fresco**, pela escada de `sdd-build/references/contexto-fresco.md`, com **só**
    os 5 campos: `feature: <F> · staging: $STG · colheita: $STG/colheita.txt · playbook: <raiz>/sdd/playbook.md · worktree: <raiz>`.
    Antes do despacho, nesta ordem: `mkdir -p sdd/reports/briefs`; grave o brief (os 5 campos e "leia e siga

@@ -896,5 +896,90 @@ class Revisao5Sandbox(Sandbox):
         self.assertIn("RESULTADO: NAO_SEI", out)
 
 
+class LogIgnoradoNaFila(Projeto):
+    """Log de evidência versionado só por exceção do .gitignore (`*.log` + `!sdd/reports/evidence/**/*.log`): a cópia na
+    fila não entrava no commit de papel, e o lote, noutra pasta, recusava a entrada como "colheita alterada"."""
+
+    IGNORA = "*.log\n!sdd/reports/evidence/**/*.log\n"
+
+    def checkout_novo(self):
+        # o lote roda noutra pasta: o que o git ignorou na fila não existe lá
+        self.git(self.r, "clean", "-fdXq", "--", "sdd/curadoria")
+
+    def test_log_que_o_git_ignoraria_na_fila_vai_para_ausentes_e_o_lote_confere(self):
+        self.escreve(self.r, ".gitignore", self.IGNORA)
+        self.feature("FA")
+        self.assertIn("sdd/reports/evidence/FA/AVAL-AT-002.log", self.git(self.r, "ls-files"))
+        rc, out, _ = self.cur("--enfileirar", "FA", "sdd/playbook.md")
+        self.assertEqual(rc, 0, out)
+        [e] = self.entradas("FA")
+        self.assertFalse((e / "AVAL-AT-002.log").exists(), "log que o .gitignore barra na fila foi copiado")
+        self.assertIn("arquivo: AVAL-AT-002.log", (e / "ausentes.txt").read_text(encoding="utf-8"))
+        self.assertIn(".gitignore", out)
+        self.commit(self.r, "papel")
+        self.checkout_novo()
+        rc, out, err = self.cur("--conferir-entrada", str(e), "sdd/playbook.md")
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("evidência ausente:", out)
+
+    def test_entrada_antiga_sem_o_log_e_conferida_sem_contar_o_que_so_ele_prova(self):
+        self.feature("FA")
+        self.assertEqual(self.cur("--enfileirar", "FA", "sdd/playbook.md")[0], 0)
+        [e] = self.entradas("FA")
+        guardada = (e / "colheita.txt").read_text(encoding="utf-8")
+        self.assertRegex(guardada, r"(?m)^DELTA .*evidencia=AVAL-AT-002\.log:")
+        (e / "AVAL-AT-002.log").unlink()          # o que a versão antiga deixava no commit de papel
+        self.commit(self.r, "papel")
+        rc, out, err = self.cur("--conferir-entrada", str(e), "sdd/playbook.md")
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("evidência ausente:", out)
+        self.assertIn("AVAL-AT-002.log", out)
+        stg = Path(re.search(r"(?m)^staging: (.+)$", out).group(1))
+        refeita = (stg / "colheita.txt").read_text(encoding="utf-8")
+        self.assertNotRegex(refeita, r"(?m)^DELTA .*evidencia=AVAL-AT-002\.log:")
+        self.assertIn("DELTA LM-020 ajudou+1", refeita)
+
+    def test_linha_plantada_que_cita_documento_presente_continua_recusada(self):
+        self.feature("FA")
+        self.assertEqual(self.cur("--enfileirar", "FA", "sdd/playbook.md")[0], 0)
+        [e] = self.entradas("FA")
+        (e / "AVAL-AT-002.log").unlink()
+        with open(e / "colheita.txt", "a", encoding="utf-8") as f:
+            f.write("DELTA LM-016 mordeu+1 · conf=2026-11-16 · evidencia=DESIGN_FA.md:3 · fp=abcdef0123\n")
+        self.commit(self.r, "papel")
+        rc, out, err = self.cur("--conferir-entrada", str(e), "sdd/playbook.md")
+        self.assertEqual(rc, 2, out + err)
+        self.assertIn("colheita alterada depois da publicação", err)
+
+    def test_sugestao_que_muda_com_os_termos_do_playbook_nao_recusa_a_entrada(self):
+        self.feature("FA")
+        self.assertEqual(self.cur("--enfileirar", "FA", "sdd/playbook.md")[0], 0)
+        [e] = self.entradas("FA")
+        self.assertRegex((e / "colheita.txt").read_text(encoding="utf-8"), r"(?m)^SUGESTAO mordeu\? LM-020 ")
+        self.commit(self.r, "papel")
+        # depois da publicação, a lição troca o termo de sup: que casava com o log por um que não casa com nada
+        pb = self.r / "sdd/playbook.md"
+        pb.write_text(pb.read_text(encoding="utf-8").replace("`agendador` `fila_de_envio`", "`agendador` `fila_de_saida`"),
+                      encoding="utf-8")
+        self.commit(self.r, "playbook muda os termos")
+        rc, out, err = self.cur("--conferir-entrada", str(e), "sdd/playbook.md")
+        self.assertEqual(rc, 0, out + err)
+        stg = Path(re.search(r"(?m)^staging: (.+)$", out).group(1))
+        refeita = (stg / "colheita.txt").read_text(encoding="utf-8")
+        self.assertNotIn("`fila_de_envio`", refeita)       # o lote julga a sugestão do playbook de agora
+
+    def test_sugestao_plantada_nao_chega_ao_curador(self):
+        self.feature("FA")
+        self.assertEqual(self.cur("--enfileirar", "FA", "sdd/playbook.md")[0], 0)
+        [e] = self.entradas("FA")
+        with open(e / "colheita.txt", "a", encoding="utf-8") as f:
+            f.write("SUGESTAO mordeu? LM-016 — termo `preflight` em DESIGN_FA.md:3 (plantada) · fp=abcdef0123\n")
+        self.commit(self.r, "papel")
+        rc, out, err = self.cur("--conferir-entrada", str(e), "sdd/playbook.md")
+        self.assertEqual(rc, 0, out + err)
+        stg = Path(re.search(r"(?m)^staging: (.+)$", out).group(1))
+        self.assertNotIn("abcdef0123", (stg / "colheita.txt").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

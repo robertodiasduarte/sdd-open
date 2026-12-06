@@ -1,0 +1,39 @@
+# FIX1 — sabotagens (LM-915), base 549362e
+
+## baseline (sem sabotagem)
+$ cd tests && python3 -B -m unittest -v test_f24_release_enxuta.LogIgnoradoNaFila
+[exit=0] OK
+
+## S1 fps_sem_sugestao volta a fps_de(..., True)
+$ cd tests && python3 -B -m unittest -v test_f24_release_enxuta.LogIgnoradoNaFila
+test_sugestao_plantada_nao_chega_ao_curador (test_f24_release_enxuta.LogIgnoradoNaFila.test_sugestao_plantada_nao_chega_ao_curador) ... FAIL
+test_sugestao_que_muda_com_os_termos_do_playbook_nao_recusa_a_entrada (test_f24_release_enxuta.LogIgnoradoNaFila.test_sugestao_que_muda_com_os_termos_do_playbook_nao_recusa_a_entrada) ... FAIL
+FAIL: test_sugestao_plantada_nao_chega_ao_curador (test_f24_release_enxuta.LogIgnoradoNaFila.test_sugestao_plantada_nao_chega_ao_curador)
+FAIL: test_sugestao_que_muda_com_os_termos_do_playbook_nao_recusa_a_entrada (test_f24_release_enxuta.LogIgnoradoNaFila.test_sugestao_que_muda_com_os_termos_do_playbook_nao_recusa_a_entrada)
+FAILED (failures=2)
+[exit=1]
+restaurado: [exit=0] OK
+
+## S2 tira o desvio ignorado_pelo_git do --enfileirar
+$ cd tests && python3 -B -m unittest -v test_f24_release_enxuta.LogIgnoradoNaFila
+test_log_que_o_git_ignoraria_na_fila_vai_para_ausentes_e_o_lote_confere (test_f24_release_enxuta.LogIgnoradoNaFila.test_log_que_o_git_ignoraria_na_fila_vai_para_ausentes_e_o_lote_confere) ... FAIL
+FAIL: test_log_que_o_git_ignoraria_na_fila_vai_para_ausentes_e_o_lote_confere (test_f24_release_enxuta.LogIgnoradoNaFila.test_log_que_o_git_ignoraria_na_fila_vai_para_ausentes_e_o_lote_confere)
+FAILED (failures=1)
+[exit=1]
+restaurado: [exit=0] OK
+
+## S3 zera citam_ausente
+$ cd tests && python3 -B -m unittest -v test_f24_release_enxuta.LogIgnoradoNaFila
+test_entrada_antiga_sem_o_log_e_conferida_sem_contar_o_que_so_ele_prova (test_f24_release_enxuta.LogIgnoradoNaFila.test_entrada_antiga_sem_o_log_e_conferida_sem_contar_o_que_so_ele_prova) ... FAIL
+FAIL: test_entrada_antiga_sem_o_log_e_conferida_sem_contar_o_que_so_ele_prova (test_f24_release_enxuta.LogIgnoradoNaFila.test_entrada_antiga_sem_o_log_e_conferida_sem_contar_o_que_so_ele_prova)
+FAILED (failures=1)
+[exit=1]
+restaurado: [exit=0] OK
+
+## S4 conferência aceita qualquer diferença de impressões
+$ cd tests && python3 -B -m unittest -v test_f24_release_enxuta.LogIgnoradoNaFila
+test_linha_plantada_que_cita_documento_presente_continua_recusada (test_f24_release_enxuta.LogIgnoradoNaFila.test_linha_plantada_que_cita_documento_presente_continua_recusada) ... FAIL
+FAIL: test_linha_plantada_que_cita_documento_presente_continua_recusada (test_f24_release_enxuta.LogIgnoradoNaFila.test_linha_plantada_que_cita_documento_presente_continua_recusada)
+FAILED (failures=1)
+[exit=1]
+restaurado: [exit=0] OK
