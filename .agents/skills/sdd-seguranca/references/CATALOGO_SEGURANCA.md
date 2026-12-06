@@ -326,7 +326,7 @@ Dispensa de um achado da varredura: na linha dele, ou na de cima, um comentário
 - padrao: só à mão
 - arquivos: *
 - frase: Cada agente do app tem credencial própria com a permissão mínima, teto de ações e de gasto por execução e um interruptor documentado; ação que apaga, paga ou envia pede confirmação humana.
-- evitar: Para cada agente, escreva o que ele pode fazer, com qual credencial, até quanto, e quem o desliga.
+- evitar: Para cada agente, escreva o que ele pode fazer, com qual credencial, até quanto, e quem o desliga. Para cada ferramenta que o agente chama, o contrato (o que ela muda, se desfaz, a alternativa só leitura, a confirmação humana da que não desfaz e a validação em código de cada argumento) fica numa linha `Tipo=ferramenta` do DESIGN, no inventário de LLM Prompts.
 - at: If um agente tenta uma ação fora da permissão dele, or passa do teto de ações ou de gasto, then the system shall recusar e registrar a tentativa.
 - confira: Para cada agente: que credencial ele usa? O que ele pode apagar, pagar ou enviar? Qual o teto? Quem o desliga, e como? Uma pergunta sem resposta é falha.
 - ref: OWASP LLM06:2025 · OWASP LLM10:2025 · CWE-250
