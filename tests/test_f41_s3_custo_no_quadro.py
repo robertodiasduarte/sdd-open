@@ -200,10 +200,10 @@ class AT017MarcasNoGit(unittest.TestCase):
     """AT-017: as marcas no git do SDD Open, na release, e fora do pacote."""
 
     def test_at017_nao_ignorado(self):
-        if not (RAIZ / ".git").exists():
-            self.skipTest("sem .git (cópia do git archive, como no Verify Gate): o check-ignore precisa do repositório")
-        r = subprocess.run(["git", "-C", str(RAIZ), "check-ignore", "-q", "sdd/traces/F99_X.jsonl"])
-        self.assertEqual(r.returncode, 1)
+        # Sem .git (cópia do git archive, como no Verify Gate) só o check-ignore fica de fora: ele precisa do repositório.
+        if (RAIZ / ".git").exists():
+            r = subprocess.run(["git", "-C", str(RAIZ), "check-ignore", "-q", "sdd/traces/F99_X.jsonl"])
+            self.assertEqual(r.returncode, 1)
         attrs = (RAIZ / ".gitattributes").read_text(encoding="utf-8")
         self.assertIn("sdd/** export-ignore", attrs.splitlines())
         self.assertNotIn("sdd/traces -export-ignore", attrs)

@@ -18,13 +18,13 @@ chama skill de prompt: a fase Build faz isso, com o contrato em mãos.
 |---|---|---|
 | `one-shot` | chamada única: system prompt, classificador, sintetizador, passe único | a skill de `prompts.builder_skill` |
 | `loop` | processo que re-prompta o modelo com base na própria saída anterior: reavaliar até, gerador + avaliador, retry com julgamento | `sdd-loop-builder` primeiro (a LOOP_SPEC); depois um prompt por estágio LLM, pela skill de `prompts.builder_skill` |
-| `ferramenta` | função que a IA do app chama e que muda algo fora do prompt (grava, fecha, envia, apaga): ganha linha própria, com o contrato no bloco `#### Ferramenta N:` | a descrição, a skill de `prompts.builder_skill` (`<tools>`); a validação de cada argumento, em código, com teste |
+| `ferramenta` | função que a IA do app chama (a que grava, fecha, envia ou apaga, e a que só lê): ganha linha própria, com o contrato no bloco `#### Ferramenta N:` | a descrição, a skill de `prompts.builder_skill` (`<tools>`); a validação de cada argumento, em código, com teste |
 
 Sinal decisivo: *o processo re-prompta o modelo com base na própria saída anterior?* Sim, `loop`. Na
 dúvida, `loop`. Laço só de código, sem modelo, e orquestração interna do método não entram no inventário.
 
-Ferramenta que a IA chama é outra pergunta: *o modelo pode acionar isto e a ação muda algo?* Sim, linha
-`ferramenta`, além da linha do prompt que a chama. Regra do nome: o nome é o verbo do efeito: `fechar_mes` fecha o mês,
+Ferramenta que a IA chama é outra pergunta: *o modelo pode acionar isto?* Sim, linha
+`ferramenta` (a que só lê também: `Reversível?` sim e `nenhum` nos argumentos), além da linha do prompt que a chama. Regra do nome: o nome é o verbo do efeito: `fechar_mes` fecha o mês,
 `ver_balancete` só mostra. Nome que diz "gerenciar", "processar" ou "executar" não diz o que a ferramenta
 faz e o modelo escolhe pelo nome; renomeie. Numa linha `ferramenta`, as colunas só de prompt (Origem da
 entrada, Consumidor da saída, Material de referência, Completeness, Refator de?) ficam `n/a`.

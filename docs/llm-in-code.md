@@ -38,7 +38,7 @@ defect in the design and no code has to change: copy the columns and fields from
 
 ## A tool in the inventory
 
-A tool the AI calls, and that changes something outside the prompt (saves, closes, sends, deletes), is its own row
+Every tool the AI calls (one that saves, closes, sends or deletes, and one that only reads) is its own row
 with `Tipo=ferramenta`, plus a `#### Ferramenta N:` block (N is the row's `#`). The name is the verb of the effect:
 `close_month` closes the month, `view_balance` only shows. The lint checks the 6 fields of the block and never judges
 the name; the model picks a tool by its name, so a vague one ("manage", "process", "run") is a rename for the Design.
@@ -49,7 +49,7 @@ lint reads them as written:
 | # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | assistant | one-shot | `src/assistant.txt` | v1 | any | user message | chat screen | n/a | n/a | novo |
-| 2 | close_month | ferramenta | `src/tools/close_month.py` | v1 | n/a | n/a | n/a | n/a | n/a | novo |
+| 2 | close_month | ferramenta | `src/tools/close_month.py` | v1 | n/a | n/a | n/a | n/a | n/a | n/a |
 
 #### Ferramenta 2: close_month
 

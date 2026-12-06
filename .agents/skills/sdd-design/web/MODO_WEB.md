@@ -277,7 +277,7 @@ Se `LLM Prompts: true`:
 - criar `## LLM Prompts` entre Code Patterns e Data Flow;
 - inventariar todo prompt/runtime LLM planejado;
 - ferramenta que a IA chama é uma linha `tool` do inventário, com contrato (ver references/llm-prompts.md);
-- classificar cada item como `one-shot` ou `loop`;
+- classificar cada item como `one-shot`, `loop` ou `tool`;
 - definir contrato por prompt;
 - cruzar o inventário com File Manifest e serviços que chamam LLM;
 - não gerar o prompt final nesta fase.

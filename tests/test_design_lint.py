@@ -287,7 +287,7 @@ class Prompts(Sandbox):
         self.reprova(antigo, "falta o subtítulo ### Inventário")
 
 
-LINHA_FERRAMENTA = ("| 2 | fechar_mes | ferramenta | `app/ferramentas.py` | v1 | n/a | n/a | n/a | n/a | n/a | novo |\n")
+LINHA_FERRAMENTA = ("| 2 | fechar_mes | ferramenta | `app/ferramentas.py` | v1 | n/a | n/a | n/a | n/a | n/a | n/a |\n")
 BLOCO_FERRAMENTA = (
     "#### Ferramenta 2: fechar_mes\n\n"
     "| Atributo | Valor |\n|---|---|\n"
@@ -504,6 +504,18 @@ class Ferramentas(Sandbox):
             with self.subTest(valor=valor):
                 self.reprova(self.com_campo("Argumentos com efeito externo", valor),
                              "Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo")
+
+    def test_validacao_so_com_traco_nao_vale(self):
+        for item in ("`telefone`: —", "`telefone`: -", "`telefone`: –", "`telefone`: ---"):
+            with self.subTest(item=item):
+                self.reprova(self.com_campo("Argumentos com efeito externo", item),
+                             "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
+
+    def test_linha_ferramenta_com_nome_vazio(self):
+        for vazio in ("", "—", "`  `"):
+            with self.subTest(nome=vazio):
+                self.reprova(self.secao.replace("| 2 | fechar_mes |", "| 2 | %s |" % vazio, 1),
+                             "linha 2 do inventário (ferramenta) sem Nome")
 
     def test_duas_linhas_ferramenta_com_o_mesmo_numero(self):
         copia = LINHA_FERRAMENTA.replace("fechar_mes", "outra_ferramenta")

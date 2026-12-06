@@ -59,7 +59,7 @@ CAMPOS_LOOP = ("Intenção", "Perfil de risco dos efeitos", "Ground truth dispon
 BLOCO_FERRAMENTA = re.compile(r"^#### Ferramenta (\d+)\s*:")
 CAMPOS_FERRAMENTA = ("Efeito", "Reversível?", "Argumentos com efeito externo", "Usada por")
 CAMPOS_IRREVERSIVEL = ("Alternativa só leitura", "Confirmação humana")
-FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:\s*\S")
+FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:\s*[^\s–—-]")
 NENHUM = re.compile(r"^\W*nenhum\b", re.I)
 
 
@@ -235,6 +235,8 @@ def lint_prompts(linhas: list) -> list:
                     numero = int(cels[c_num])
                 nome = cels[c_nome].strip("`*") if c_nome is not None and c_nome < len(cels) else ""
                 if valor == "ferramenta":
+                    if c_nome is not None and VAZIO_OU_TRACO.match(nome):
+                        faltas.append("linha %d do inventário (ferramenta) sem Nome" % n)
                     if numero in ferramentas:
                         faltas.append("linha %d do inventário repete o # %d de outra ferramenta" % (n, numero))
                     else:

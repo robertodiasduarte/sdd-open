@@ -37,7 +37,7 @@ linha por prompt de produção, com `Tipo`, `Versão`, `Completeness` e `Refator
 
 ## Uma ferramenta no inventário
 
-Uma ferramenta que a IA chama, e que muda algo fora do prompt (grava, fecha, envia, apaga), é uma linha própria com
+Toda ferramenta que a IA chama (a que grava, fecha, envia ou apaga, e a que só lê) é uma linha própria com
 `Tipo=ferramenta`, mais um bloco `#### Ferramenta N:` (N é o `#` da linha). O nome é o verbo do efeito: `fechar_mes`
 fecha o mês, `ver_balancete` só mostra. O lint confere os 6 campos do bloco e nunca julga o nome; o modelo escolhe a
 ferramenta pelo nome, então um nome vago ("gerenciar", "processar", "executar") é um renome para o Design.
@@ -48,7 +48,7 @@ escritos:
 | # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | assistente | one-shot | `src/assistente.txt` | v1 | qualquer | mensagem da pessoa | tela do chat | n/a | n/a | novo |
-| 2 | fechar_mes | ferramenta | `src/ferramentas/fechar_mes.py` | v1 | n/a | n/a | n/a | n/a | n/a | novo |
+| 2 | fechar_mes | ferramenta | `src/ferramentas/fechar_mes.py` | v1 | n/a | n/a | n/a | n/a | n/a | n/a |
 
 #### Ferramenta 2: fechar_mes
 
