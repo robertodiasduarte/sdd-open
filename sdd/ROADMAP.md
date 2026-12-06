@@ -34,6 +34,7 @@ corte: v2.31.1
 - prioridade: média
 - esforco: girafa
 - proxima: s3: custo no quadro (regenerar relatórios antigos, fase e modelo no JSON)
+- decisao: encerrada 2026-12-06, s1 a s4 publicadas (v2.43.0 a v2.44.1): custo por frente, por fase e por modelo, no quadro se o projeto ligar; o preço por faixa de tamanho do prompt fica para outra frente
 
 ## F35 Smoke com Playwright
 - depois de: F33
