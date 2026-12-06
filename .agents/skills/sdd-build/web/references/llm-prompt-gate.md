@@ -63,7 +63,7 @@ A linha `tool` não é prompt: não chame a skill de prompt para ela nem materia
 - Leia o contrato da ferramenta (Effect, Reversible?, Read-only alternative, Human confirmation, Arguments with external effect, Used by), como está em `sdd-design/web/references/llm-prompts.md`.
 - A descrição que o modelo vê da ferramenta é escrita pela skill de prompt, a partir desse contrato; o código só a recebe.
 - Cada argumento com efeito externo é validado em código, com 1 teste de argumento recusado (use exatamente "argumento recusado").
-- Ferramenta não reversível: escreva também o teste em que a chamada da IA sem a confirmação humana não executa a ação (use exatamente "a chamada da IA sem a confirmação humana não executa")); a confirmação é do código, não do prompt.
+- Ferramenta não reversível: escreva também o teste em que a chamada da IA sem a confirmação humana não executa a ação (use exatamente "a chamada da IA sem a confirmação humana não executa"); a confirmação é do código, não do prompt.
 - Implemente e teste a alternativa só leitura (Read-only alternative).
 - Receipt: inclua a linha `tool` com esses testes como verificação.
 
