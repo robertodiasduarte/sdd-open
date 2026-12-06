@@ -204,6 +204,8 @@ class AT006Precos(Base):
                     continue
                 c = ln.split("\t")
                 self.assertEqual(len(c), 6, ln)
+                if c[:2] == ["codex", "gpt-6.1-sol"]:   # F41 s4: pelo pior caso (AT-029 em test_f41_s4_fase_reservada)
+                    continue
                 self.assertEqual(c[0], "claude", ln)
                 Decimal(c[2]), Decimal(c[3])
                 self.assertEqual(c[4], "https://platform.claude.com/docs/en/about-claude/pricing", ln)

@@ -1,0 +1,61 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f41_s4_fase_reservada.AT026Frente
+.F
+======================================================================
+FAIL: test_at026_nome_reservado_vai_inteiro_para_fora_das_fases (test_f41_s4_fase_reservada.AT026Frente.test_at026_nome_reservado_vai_inteiro_para_fora_das_fases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/wt-main/tests/test_f41_s4_fase_reservada.py", line 155, in test_at026_nome_reservado_vai_inteiro_para_fora_das_fases
+    self.assertIn("fora das fases", rot, texto)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fora das fases' not found in ['define', 'build', 'total', 'sem fase', 'revisão', 'arredondamento'] : # Custo da frente — F9
+
+> Gerado por `sdd/bin/custo-feature.sh --frente F9` em 2026-12-06 11:17 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.
+
+## Por feature
+
+| Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
+|---|---:|---:|---:|---:|---:|---:|
+| F9_A | 310 | 0 | 0 | 0 | 0.0100 | 0.3102 |
+| F9_B | 300 | 0 | 0 | 0 | 0.0100 | 0.3000 + n/d |
+
+## Por fase
+
+| Fase | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
+|---|---:|---:|---:|---:|---:|---:|
+| define | 200 | 0 | 0 | 0 | 0.0100 | 0.3001 |
+| ↳ modelo claude · modelo-a | 150 | 0 | 0 | 0 | 0.0100 | 0.2000 |
+| ↳ modelo claude · modelo-b | 50 | 0 | 0 | 0 | 0.0000 | 0.1000 |
+| ↳ arredondamento | 0 | 0 | 0 | 0 | 0.0000 | 0.0001 |
+| build | 200 | 0 | 0 | 0 | 0.0000 | 0.1000 |
+| ↳ modelo claude · modelo-a | 200 | 0 | 0 | 0 | 0.0000 | 0.1000 |
+| total | 200 | 0 | 0 | 0 | 0.0000 | 0.2000 + n/d |
+| ↳ modelo — · sem modelo | 200 | 0 | 0 | 0 | 0.0000 | 0.2000 + n/d |
+| sem fase | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 |
+| revisão | 10 | 0 | 0 | 0 | 0.0100 | 0.0100 |
+| ↳ modelo openrouter · q/m | 10 | 0 | 0 | 0 | 0.0100 | 0.0100 |
+| arredondamento | 0 | 0 | 0 | 0 | 0.0000 | 0.0001 |
+| **total** | 610 | 0 | 0 | 0 | 0.0200 | 0.6102 + n/d |
+
+## Por modelo
+
+| Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| claude | modelo-a | 350 | 0 | 0 | 0 | 0.0100 | 0.3000 |
+| claude | modelo-b | 250 | 0 | 0 | 0 | 0.0000 | 0.3000 |
+| codex | gpt-x | 0 | 0 | 0 | 0 | 0.0000 | n/d |
+| openrouter | q/m | 10 | 0 | 0 | 0 | 0.0100 | 0.0100 |
+| — | arredondamento | 0 | 0 | 0 | 0 | 0.0000 | 0.0002 |
+| **total** |  | 610 | 0 | 0 | 0 | 0.0200 | 0.6102 + n/d |
+
+Features com relatório: 2 de 2.
+Features sem relatório: nenhuma.
+Modelos sem preço: nenhum.
+Fora da conta: 0.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.690s
+
+FAILED (failures=1)
+AT-026 controle (PASS 1 · FAIL 0)
+[exit=1]

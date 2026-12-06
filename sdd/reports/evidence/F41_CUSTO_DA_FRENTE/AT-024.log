@@ -1,0 +1,16 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f41_s4_fase_reservada.AT024MarcaFase
+../Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s4_fase_reservada.py:62: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/sdd/bin/marca-fase.sh' mode='r' encoding='utf-8'>
+  marca = open(MARCA, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s4_fase_reservada.py:65: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/sdd/bin/custo-feature.sh' mode='r' encoding='utf-8'>
+  custo = open(CUSTO, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 3 tests in 0.230s
+
+OK
+AT-024 controle (PASS 1 · FAIL 0)
+AT-024 nomes reservados (PASS 1 · FAIL 0)
+AT-024 lista única (PASS 1 · FAIL 0)
+[exit=0]

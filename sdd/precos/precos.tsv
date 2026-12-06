@@ -6,10 +6,13 @@
 # Fora, de propósito (decisão do Roberto, 04/12/2026): modelos com preço por faixa de tamanho do prompt, que esta
 # tabela de um preço só não representa. Usados, saem n/d e viram aviso CONCERNS na release:
 #   claude · claude-haiku-5-5 (mais caro com prompt acima de 100 mil tokens, contado com o cache)
-#   codex · gpt-6.1-sol (mais caro com prompt acima de 272 mil tokens; página oficial da OpenAI)
+# Pelo pior caso (decisão do Roberto, 06/12/2026: "melhor ter orçamento mais pessimista"): o preço da faixa cara vale
+# para todo pedido, e o custo sai igual ou acima do real, nunca abaixo:
+#   codex · gpt-6.1-sol: padrão 2.00 / 10.00; acima de 272 mil tokens de entrada, entrada x2 e saída x1,5 (4.00 / 15.00)
 claude	claude-opus-5-5	4	20	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
 claude	claude-sonnet-5-5	2	10	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
 claude	claude-fable-5-2	8	40	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
 claude	claude-fable-5-1	10	50	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
 claude	claude-opus-5	5	25	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
 claude	claude-opus-4-8	5	25	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
+codex	gpt-6.1-sol	4.00	15.00	https://developers.openai.com/api/docs/pricing	2026-12-06

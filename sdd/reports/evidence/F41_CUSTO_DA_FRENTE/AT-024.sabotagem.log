@@ -1,0 +1,21 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f41_s4_fase_reservada.AT024MarcaFase.test_at024_recusa_os_nomes_reservados
+# sabotagem: sdd/bin/marca-fase.sh: «case "${fase}" in total|arredondamento) uso» → «case "${fase}" in total-nunca|arredondamento-nunca) uso» (cópia de HEAD 0a02242)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at024_recusa_os_nomes_reservados (test_f41_s4_fase_reservada.AT024MarcaFase.test_at024_recusa_os_nomes_reservados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.45j0Jg/copia/tests/test_f41_s4_fase_reservada.py", line 45, in test_at024_recusa_os_nomes_reservados
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : MARCADO: inicio total F41_TESTE 2026-12-06T10:31:54Z
+RESULTADO: MARCADO
+→ siga com a fase; o custo-feature.sh lê esta marca.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.060s
+
+FAILED (failures=1)
+[exit=1]

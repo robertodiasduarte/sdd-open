@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos s
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.28.0"
+  version: "2.28.1"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,7 +15,7 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.28.0 · dez/2026`
+`sdd-release v2.28.1 · dez/2026`
 
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
@@ -362,9 +362,11 @@ Toda mensagem daqui em diante diz que a publicação já terminou: uma espera se
     veio no item 14). `parcial` ou `pausa` ⇒ pule (slices seguintes ainda leem os arquivos). A faxina retroativa do passivo é outra
     operação, deliberada: `python3 sdd/bin/sdd-archive.py` (simulação por padrão; depois, `--lote <nome> --aplicar`,
     um lote por commit).
-16. **Commit de papel.** Um commit só, com a ficha, o `CHANGELOG.md`, a fila da feature (a entrada nova, a falha
-    registrada ou a remoção de uma falha antiga que a colheita substituiu: `git add -- sdd/curadoria/fila/{F}`) e os
-    `git mv` do item 15: `git add` por nome, `git diff --cached --name-only` só com esses, commit
+16. **Commit de papel.** Antes dele, `bash sdd/bin/marca-fase.sh fim release {F}` e `bash sdd/bin/custo-feature.sh {F}`
+    (e, com a fila, o custo da frente do Encerramento). Um commit só, com a ficha, o `CHANGELOG.md`, a fila da feature (a
+    entrada nova, a falha registrada ou a remoção de uma falha antiga que a colheita substituiu:
+    `git add -- sdd/curadoria/fila/{F}`), os `git mv` do item 15, o `sdd/reports/CUSTO_{F}.md`, o `sdd/traces/{F}.jsonl`
+    e, com a fila, o `sdd/reports/CUSTO_FRENTE_<ID>.md`: `git add` por nome, `git diff --cached --name-only` só com esses, commit
     `docs({F}): ficha, changelog e colheita`. Nunca `--no-verify`. Rode de novo o `push-de-papel.py` com a lista real
     (`git diff --cached --name-only` antes do commit): se ele disser `PUBLICA` ou `NAO_SEI` e o item 7 disse "não", o
     commit **não** é enviado (o OK não cobriu um deploy a mais): fica na branch da frente, e o relatório diz por quê e dá
@@ -458,12 +460,11 @@ até 20 linhas) e a colheita, que sem DESIGN nem BUILD_REPORT dá `0 deltas (sem
 ## Encerramento (obrigatório)
 
 Feche com o **resumo de etapa** (`sdd/templates/fragments/RESUMO_ETAPA.md`); o 🏃 é
-`/sdd-release`. O resumo não repete o relatório final nem a ficha: diz onde estamos e o que vem depois. Antes dele, `bash sdd/bin/marca-fase.sh fim release {F}` e `bash sdd/bin/custo-feature.sh {F}`, que grava `sdd/reports/CUSTO_{F}.md` (`sdd/templates/fragments/MARCA_FASE.md`).
+`/sdd-release`. O resumo não repete o relatório final nem a ficha: diz onde estamos e o que vem depois. Antes do commit de papel (item 16), `bash sdd/bin/marca-fase.sh fim release {F}` e `bash sdd/bin/custo-feature.sh {F}`, que grava `sdd/reports/CUSTO_{F}.md` (`sdd/templates/fragments/MARCA_FASE.md`). O `CUSTO_{F}.md` vai no commit de papel junto com `sdd/traces/{F}.jsonl`, por nome, com ou sem a fila de frentes: é nas marcas de fase que um relatório se refaz por fase, e fora do git elas somem com a pasta da frente; nunca entram no pacote.
 **Custo da frente (F41).** Com `sdd/bin/roadmap.sh` e a feature na linha `features:` de uma frente `<ID>` da fila:
 `T="$(mktemp -d)"`, `bash sdd/bin/roadmap.sh ficha <ID> > "$T/ficha.md"` e
 `bash sdd/bin/custo-feature.sh --frente <ID> --ficha "$T/ficha.md"`, que grava `sdd/reports/CUSTO_FRENTE_<ID>.md` (vai no
-commit com o `CUSTO_{F}.md`, junto com `sdd/traces/{F}.jsonl`, as marcas de fase, por nome: é nelas que um relatório se
-refaz depois, e fora do git elas somem com a pasta da frente; nunca entram no pacote) e troca a linha `- Custo da frente …` do Diagnóstico da cópia (sempre uma só). Depois,
+mesmo commit do `CUSTO_{F}.md`, por nome) e troca a linha `- Custo da frente …` do Diagnóstico da cópia (sempre uma só). Depois,
 `bash sdd/bin/roadmap-gravar.sh ficha <ID> --de "$T/ficha.md" --push`: o OK da publicação cobre, porque só muda essa
 linha, que fica no repositório (o Diagnóstico não sai no quadro publicado). Sem a fila, sem a ficha (`roadmap.sh ficha`
 sai 11) ou `--frente` saindo 2 ⇒ nada; outro exit ⇒ a linha do erro no resumo, sem parar.

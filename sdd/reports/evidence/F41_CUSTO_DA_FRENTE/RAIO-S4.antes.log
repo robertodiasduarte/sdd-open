@@ -1,0 +1,18 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f41_s4_fase_reservada.AT027Release
+F.
+======================================================================
+FAIL: test_at027_commit_de_papel_leva_o_custo_e_as_marcas (test_f41_s4_fase_reservada.AT027Release.test_at027_commit_de_papel_leva_o_custo_e_as_marcas)
+Raio de impacto da release (0b): o item 16 tem lista fechada e sai antes do Encerramento; ele tem de nomear o
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f41-custo-da-frente/tests/test_f41_s4_fase_reservada.py", line 202, in test_at027_commit_de_papel_leva_o_custo_e_as_marcas
+    self.assertIn(nome, item16)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '`sdd/reports/CUSTO_{F}.md`' not found in ' Um commit só, com a ficha, o `CHANGELOG.md`, a fila da feature (a entrada nova, a falha registrada ou a remoção de uma falha antiga que a colheita substituiu: `git add -- sdd/curadoria/fila/{F}`) e os `git mv` do item 15: `git add` por nome, `git diff --cached --name-only` só com esses, commit `docs({F}): ficha, changelog e colheita`. Nunca `--no-verify`. Rode de novo o `push-de-papel.py` com a lista real (`git diff --cached --name-only` antes do commit): se ele disser `PUBLICA` ou `NAO_SEI` e o item 7 disse "não", o commit **não** é enviado (o OK não cobriu um deploy a mais): fica na branch da frente, e o relatório diz por quê e dá o comando de envio. Senão, `GIT_TERMINAL_PROMPT=0 git fetch`, aterrisse como no passo 5 e envie como no passo 8, **sem nova pergunta**: o OK já cobriu o papel; depois, remova o worktree temporário do aterrissamento. Push recusado ou conflito que a regra do item 11 não resolve ⇒ o commit fica na branch da frente, sem `--force`, e o relatório final dá o comando de envio; nada é apagado no item 17.'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1)
+AT-027 release (PASS 1 · FAIL 0)
+[exit=1]

@@ -118,6 +118,10 @@ SUB_MODELO_RE = re.compile(r"^↳ modelo ([a-z][a-z0-9_-]{0,39}) · ([A-Za-z0-9.
 TOKEN_RE = re.compile(r"^\d{1,15}\Z")
 FRENTE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}\Z")
 MILHAO = Decimal(1000000)
+# F41 s4: nomes de fase que são linhas do próprio relatório (`total` no leitor, `arredondamento` no ## Por fase da
+# frente); o marca-fase.sh os recusa com a mesma lista, e uma marca ou linha de fase com eles nunca entra como fase
+FASES_RESERVADAS = ("total", "arredondamento")
+DEPOIS_DO_TOTAL = object()   # o estado do ler_fases() depois do **total**: nenhum nome de fase é igual a ele
 
 
 def para(motivo):
@@ -649,6 +653,9 @@ def ler_trace(feat):
             continue
         if x.get("src") == "fase" and x.get("evento") in ("inicio", "fim") and isinstance(x.get("fase"), str) \
                 and re.match(r"^[a-z][a-z0-9-]{0,39}\Z", x["fase"]):
+            if x["fase"] in FASES_RESERVADAS:   # F41 s4: escrita sem o marca-fase.sh; conta onde contaria sem ela
+                FORA.append(("trace:%d" % n, "marca de fase com nome reservado: %s (ignorada)" % x["fase"]))
+                continue
             marcas.append((t, n, x["evento"], x["fase"]))
         elif x.get("src") in ("verify-gate", "release") and isinstance(x.get("exit"), int):
             gate.append((t, n, x["exit"]))
@@ -1178,8 +1185,8 @@ def chave_fase(nome):
 
 def ler_fases(arq):
     """As linhas de topo de um CUSTO_<FEATURE>.md, cada uma com as sub-linhas `↳ modelo`/`↳ arredondamento` dela, e
-    a `↳ arredondamento` do total. None se alguma linha de custo está fora do molde (a feature vai inteira para
-    `fora das fases`). `↳ papel` fica fora, como fica do total."""
+    a `↳ arredondamento` do total. None se alguma linha de custo está fora do molde, inclusive uma fase de nome
+    reservado (a feature vai inteira para `fora das fases`). `↳ papel` fica fora, como fica do total."""
     fases, atual, resid_total = [], None, []
     for ln in (ler(arq) or "").splitlines():
         if not ln.startswith("|"):
@@ -1194,7 +1201,7 @@ def ler_fases(arq):
         if val is None:
             return None
         if rot == "**total**":
-            atual = "total"
+            atual = DEPOIS_DO_TOTAL
             continue
         if rot.startswith("↳ "):
             sm = SUB_MODELO_RE.match(rot)
@@ -1204,14 +1211,15 @@ def ler_fases(arq):
                 chave = ("—", "arredondamento")
             else:
                 return None
-            if atual == "total":
+            if atual is DEPOIS_DO_TOTAL:
                 resid_total.append(val)
             elif atual is None:
                 return None
             else:
                 fases[-1][2].append((chave, val))
             continue
-        if not (FASE_RE.match(rot) or rot in FASES_ESPECIAIS) or atual == "total":
+        # F41 s4: linha de fase com nome reservado ⇒ fora do molde (a feature inteira vai para `fora das fases`)
+        if not (FASE_RE.match(rot) or rot in FASES_ESPECIAIS) or rot in FASES_RESERVADAS or atual is DEPOIS_DO_TOTAL:
             return None
         fases.append((rot, val, []))
         atual = rot

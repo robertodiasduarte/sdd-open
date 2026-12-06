@@ -10,12 +10,13 @@
 # USO-INICIO
 #   marca-fase.sh inicio|fim <fase> <FEATURE>
 #       fase:    a-z, 0-9 e hífen, começando por letra, até 40 caracteres (brainstorm, define, ux-review,
-#                design, build, release)
+#                design, build, release); total e arredondamento são reservados (são linhas do relatório do
+#                custo-feature.sh, que tem a mesma lista em FASES_RESERVADAS) e saem 64
 #       FEATURE: A-Z, a-z, 0-9, _, . e -, até 80 caracteres (o feature_id dos artefatos)
 #       grava 1 linha JSONL em ${SDD_TRACE_DIR:-sdd/traces}/<FEATURE>.jsonl, na raiz do repositório git
 #       (fora de um repositório, na pasta atual): {"ts","feature","src":"fase","evento","fase"}
 #       nunca apaga nem reescreve o arquivo; SDD_TRACE=off desliga (a mesma chave do verify-gate.sh)
-#       0 MARCADO (ou DESLIGADO com SDD_TRACE=off) · 64 uso: evento, fase ou feature inválidos (com tabulação,
+#       0 MARCADO (ou DESLIGADO com SDD_TRACE=off) · 64 uso: evento, fase (ou nome reservado) ou feature inválidos (com tabulação,
 #         quebra de linha ou outro caractere de controle, nada é gravado), ou a pasta do trace não aceita escrita
 # USO-FIM
 #
@@ -43,6 +44,9 @@ case "${evento}" in inicio|fim) ;; *) uso "o evento é inicio ou fim (veio outra
 printf '%s' "${fase}" | LC_ALL=C grep -Eq '^[a-z][a-z0-9-]{0,39}$' \
   && [ "$(printf '%s' "${fase}" | wc -l | tr -d ' ')" = "0" ] \
   || uso "fase inválida: só a-z, 0-9 e hífen, começando por letra, até 40 caracteres"
+# F41 s4: nomes que o custo-feature.sh escreve por conta própria (a mesma lista de FASES_RESERVADAS dele); uma fase
+# com esse nome se confundiria com a linha do relatório.
+case "${fase}" in total|arredondamento) uso "fase com nome reservado: ${fase} é uma linha do relatório de custo; escolha outro nome" ;; esac
 printf '%s' "${feature}" | LC_ALL=C grep -Eq '^[A-Za-z0-9_.-]{1,80}$' \
   && [ "$(printf '%s' "${feature}" | wc -l | tr -d ' ')" = "0" ] \
   || uso "feature inválida: só A-Z, a-z, 0-9, _, . e -, até 80 caracteres, sem espaço, tabulação ou quebra de linha"

@@ -1,0 +1,18 @@
+$ bash /private/tmp/claude-501/s/510012320068/scratchpad/at028.sh  # --frente das 7 frentes (sha256 sem a linha da data), --quadro dos CUSTO_FRENTE_ e suíte da F23
+d44ffe82dc3e0228bcb9325691840abe26c8e1b680c7d0aac472e45a8745eb97  F23
+2c589c9da4e681746892d9e32daa3466d5df4ed720905a36a81b2ec5ee19defe  F33
+9f46266775465e7c6f0e99d633ee2b79711f84be8296a742da08bde43004b87d  F34
+24922f89800794d54d73dec36b3ad86360cdaa44adf18bf6588c4a7bc589deca  F36
+bf6102fbe0f06c7a53605a6b0ab290e31d3689cd3facc808f07313b7c3db8955  F39
+c7d15bd544c156646a5ef9fea7193e044914626642c532a9e6adb61530508d86  F41
+301746d20ca1e662cb9f27320b862426decd46e5fb22d6d73340027c0491e230  F42
+sdd/reports/CUSTO_FRENTE_F23.md --quadro exit 0
+sdd/reports/CUSTO_FRENTE_F33.md --quadro exit 0
+sdd/reports/CUSTO_FRENTE_F34.md --quadro exit 0
+sdd/reports/CUSTO_FRENTE_F36.md --quadro exit 0
+sdd/reports/CUSTO_FRENTE_F39.md --quadro exit 0
+sdd/reports/CUSTO_FRENTE_F41.md --quadro exit 0
+sdd/reports/CUSTO_FRENTE_F42.md --quadro exit 0
+Ran 140 tests in 80.003s
+OK
+[exit=0]

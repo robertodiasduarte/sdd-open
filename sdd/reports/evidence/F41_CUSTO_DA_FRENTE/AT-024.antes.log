@@ -1,0 +1,33 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f41_s4_fase_reservada.AT024MarcaFase
+.F/private/tmp/claude-501/s/510012320068/scratchpad/wt-main/tests/test_f41_s4_fase_reservada.py:62: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/tmp/claude-501/s/510012320068/scratchpad/wt-main/sdd/bin/marca-fase.sh' mode='r' encoding='utf-8'>
+  marca = open(MARCA, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F
+======================================================================
+FAIL: test_at024_recusa_os_nomes_reservados (test_f41_s4_fase_reservada.AT024MarcaFase.test_at024_recusa_os_nomes_reservados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/wt-main/tests/test_f41_s4_fase_reservada.py", line 46, in test_at024_recusa_os_nomes_reservados
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : MARCADO: inicio total F41_TESTE 2026-12-06T11:17:55Z
+RESULTADO: MARCADO
+→ siga com a fase; o custo-feature.sh lê esta marca.
+
+
+======================================================================
+FAIL: test_at024_uma_lista_so (test_f41_s4_fase_reservada.AT024MarcaFase.test_at024_uma_lista_so)
+LM-062: a lista do marca-fase.sh é a mesma do custo-feature.sh.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/510012320068/scratchpad/wt-main/tests/test_f41_s4_fase_reservada.py", line 64, in test_at024_uma_lista_so
+    self.assertIsNotNone(m, "o marca-fase.sh não tem o case dos nomes reservados")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : o marca-fase.sh não tem o case dos nomes reservados
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.236s
+
+FAILED (failures=2)
+AT-024 controle (PASS 1 · FAIL 0)
+[exit=1]

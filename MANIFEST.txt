@@ -806,6 +806,7 @@ tests/test_f39_consertos.py
 tests/test_f40_quadro_datas_investigacao.py
 tests/test_f41_custo_da_frente.py
 tests/test_f41_s3_custo_no_quadro.py
+tests/test_f41_s4_fase_reservada.py
 tests/test_f42_quadro_token_arquivo.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py

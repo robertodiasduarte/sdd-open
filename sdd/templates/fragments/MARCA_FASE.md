@@ -13,6 +13,8 @@ bash sdd/bin/marca-fase.sh fim <fase> <FEATURE>      # no encerramento, antes do
 ```
 
 `<fase>` é o nome da skill sem o `sdd-`: `brainstorm`, `define`, `ux-review`, `design`, `build`, `release`.
+`total` e `arredondamento` são reservados (são linhas do relatório de custo): o `marca-fase.sh` os recusa, e uma
+marca com esses nomes escrita à mão é ignorada pelo `custo-feature.sh`, com uma linha em "Fora da conta".
 `<FEATURE>` é o `feature_id` dos artefatos (o `{F}` de `DEFINE_{F}.md`). A linha vai para
 `sdd/traces/<FEATURE>.jsonl`, o mesmo arquivo em que o `verify-gate.sh` grava as voltas do gate.
 

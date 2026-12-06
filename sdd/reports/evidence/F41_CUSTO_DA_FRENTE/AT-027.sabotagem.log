@@ -1,0 +1,18 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f41_s4_fase_reservada.AT027Release
+# sabotagem: .agents/skills/sdd-release/SKILL.md: « O `CUSTO_{F}.md` vai no commit de papel junto com `sdd/traces/{F}.jsonl`, por nome, com ou sem a fila de frentes: é nas marcas de fase que um relatório se refaz por fase, e fora do git elas somem com a pasta da frente; nunca entram no pacote.» → «» (cópia de HEAD 0a02242)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at027_marcas_antes_do_bloco_da_frente (test_f41_s4_fase_reservada.AT027Release.test_at027_marcas_antes_do_bloco_da_frente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Sw5kpQ/copia/tests/test_f41_s4_fase_reservada.py", line 187, in test_at027_marcas_antes_do_bloco_da_frente
+    self.assertIn("`sdd/traces/{F}.jsonl`", frase)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '`sdd/traces/{F}.jsonl`' not found in ' Feche com o **resumo de etapa** (`sdd/templates/fragments/RESUMO_ETAPA.md`); o 🏃 é `/sdd-release`. O resumo não repete o relatório final nem a ficha: diz onde estamos e o que vem depois. Antes dele, `bash sdd/bin/marca-fase.sh fim release {F}` e `bash sdd/bin/custo-feature.sh {F}`, que grava `sdd/reports/CUSTO_{F}.md` (`sdd/templates/fragments/MARCA_FASE.md`). '
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+[exit=1]

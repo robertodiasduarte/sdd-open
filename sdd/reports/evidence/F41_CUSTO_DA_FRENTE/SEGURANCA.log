@@ -1,4 +1,4 @@
-▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 4945 arquivo(s) varrido(s), 1 pulado(s)
+▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 5082 arquivo(s) varrido(s), 1 pulado(s)
 ✔ aceito S16 tests/test_f36s4_auditar_skills.py:250 — lista do que o teste proíbe no script, nunca executado
 ✔ aceito S16 tests/test_seguranca_varredura.py:241 — expressão fixa da planilha\n"
 ✔ aceito S16 tests/test_seguranca_varredura.py:358 — caso de teste da varredura, nunca executado
