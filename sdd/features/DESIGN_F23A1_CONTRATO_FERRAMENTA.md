@@ -388,3 +388,13 @@ N.A. — sem banco.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-06 | design-agent | 5 decisões, 19 arquivos |
 | 1.1 | 2026-12-06 | design-agent | Patterns 3 e 4 (mensagens do lint e frases canônicas) para a Build em tarefas independentes |
+
+---
+
+## Advisor Ledger
+
+Rodada D1 (2026-12-06, `EXTERNAL_REVIEW_20261206-153058`, `--paths` DEFINE + DESIGN): codex revisa (assinatura), um modelo da OpenRouter audita (US$ 0,0008). O auditor concordou com o único achado, que é de escopo. A linha `rodada=D1` está em `sdd/reviews/LEDGER_REVISAO_F23A1_CONTRATO_FERRAMENTA.md`.
+
+| # | Nota | Severidade | Veredito | Evidência |
+|---|---|---|---|---|
+| R1 | o diff tem só DEFINE e DESIGN; falta o lint, as skills e os testes | HIGH | REBATIDA_ESCOPO | a revisão era do DESIGN: a implementação é a fase Build (File Manifest, linhas 1 a 19), revisada nas rodadas de código |
