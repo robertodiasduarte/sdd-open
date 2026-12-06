@@ -103,6 +103,9 @@ LLM × código; o Verify Gate, quando há ground truth. Nunca inclua seção vaz
   com `NEEDS_APPROVAL`, e sem quem aprove sai do `action_space`; ação externa exige idempotência ou chave de deduplicação;
   `high-risk` exige `NEEDS_APPROVAL` em toda ação irreversível; depois de resultado
   ambíguo, confira o estado do mundo antes de repetir ação com efeito.
+  A ferramenta que o estágio chama é descrita numa linha `Tipo=ferramenta` do inventário do DESIGN (efeito, reversível?,
+  alternativa só leitura, confirmação humana da irreversível, validação em código de cada argumento); a LOOP_SPEC cita
+  essa linha em vez de repetir o contrato.
 - **`observability`** — rastro por ciclo, que alimenta o controle e a auditoria: id do ciclo → hash → proposta →
   validação → ação → observação (assinatura) → veredito → transição → orçamento restante. Também: métrica de progresso
   por ciclo, registro, pontos de retomada e o estado terminal com a justificativa. Diga onde o rastro fica.
