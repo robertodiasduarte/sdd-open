@@ -5,8 +5,8 @@ compatibility: Skill de documento — nao requer ferramenta externa. Consumida p
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.2.2"
-  updated: "2026-11"
+  version: "2.3.0"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "3-apoio"
 ---
@@ -14,7 +14,7 @@ metadata:
 # Prompt Builder
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-prompt-builder v2.2.2 · nov/2026`
+`sdd-prompt-builder v2.3.0 · dez/2026`
 
 Produzir um único prompt operacional pronto para uso em runtime. Priorizar o menor prompt que preserve clareza, controle de saída, recuperabilidade e fidelidade ao contexto fornecido.
 
@@ -62,6 +62,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 1. Identificar a tarefa real e o artefato que o modelo-alvo deve produzir.
 2. Ler [references/prompt-building-rules.md](references/prompt-building-rules.md) e aplicar somente as seções justificadas pela tarefa.
+   Se o prompt chama ferramentas, a regra `<tools>` desse arquivo traz o contrato da descrição de cada ferramenta.
 3. Se a chamada vier de SDD (a fase Build), ler também [references/sdd-integration.md](references/sdd-integration.md) antes de gerar qualquer prompt.
 4. Usar [references/output-template.md](references/output-template.md) como esqueleto flexível; omitir seções vazias ou desnecessárias.
 5. Retornar somente um TXT BLOCK contendo o prompt final. Não envolver o resultado em código TypeScript, constante exportada ou arquivo de destino.
