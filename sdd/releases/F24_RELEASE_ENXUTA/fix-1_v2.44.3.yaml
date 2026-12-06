@@ -1,0 +1,21 @@
+feature_id: F24_RELEASE_ENXUTA
+slice_id: fix-1
+versao: 2.44.3
+data: 2026-12-06
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "o --conferir-entrada da curadoria deixa de recusar a entrada por duas causas: (1) a linha SUGESTAO mordeu? sai dos termos sup: do playbook de agora e não entra mais na comparação das impressões (fps_sem_sugestao); (2) o --enfileirar não copia para a fila o arquivo que o .gitignore do projeto barra (vai para ausentes.txt, com o aviso de acrescentar !sdd/curadoria/fila/**), e a entrada antiga cujas linhas citam arquivo que ela não tem é conferida com a linha relatada como evidência ausente, nunca contada; linha a mais que cita arquivo presente continua recusando; 5 testes novos (classe LogIgnoradoNaFila), cada um derrubado por uma sabotagem própria (S1 a S4, FIX1-sabotagem.log); sdd-playbook 2.3.2; na fila real do projeto consumidor, só leitura: antes quase todas as entradas de nome válido eram recusadas, depois todas são conferidas e nenhuma recusada, e as que já passavam continuam passando (a pasta de nome fora do formato dá erro de uso nos dois scripts); suíte inteira 3.724 testes, 10 pulados, exit 0 (FIX1-suite-completa.log)"
+descricao: "o lote da curadoria deixa de recusar quase toda entrada da fila por 'colheita alterada depois da publicação': a sugestão que muda com o playbook e o log que o .gitignore do projeto barra na fila não contam mais como adulteração"
+deploy: release automática pelo workflow release.yml (push na main ⇒ v2.44.3)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261206-152649 sha256=50853fd10e91de6dccbc2f9fc0355aeb9f70e00e95d61b87cc258a0619e4f0c2 diversidade=vendor"
+avisos:
+  - "lint, landmines, drift, testes do diff e os smokes pulados: slots vazios (o sdd/config.yaml desta frente é local); a suíte inteira rodou à parte e passou"
+  - "roadmap.sh lint: 4 avisos, 0 erros"
+  - "versao-nova.sh saiu 20: o projeto não tem registro de versão"
+  - "revisão externa em 2 rodadas (US$ 0,0142 no OpenRouter; o revisor codex é por assinatura): rodada 6 com R1 LOW aplicado (classe de testes depois do unittest.main()) e N1 MED do auditor rebatido com evidência; rodada 7 sem achados"
+  - "INV-004 (estado=humano, teste de aceite prova o comportamento) toca os testes novos: o conserto não tem DEFINE nem AT, e as 4 sabotagens (FIX1-sabotagem.log) cada uma derrubam o teste esperado; julgada atendida pelo agente na release, o Roberto pode rever"
+  - "o custo da frente sai sem conversas se a sessão não estiver aberta na pasta da frente (aviso do custo-feature.sh)"
+flow:
+  autonomous: true

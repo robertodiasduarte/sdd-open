@@ -73,3 +73,16 @@ rodada 5 (EXTERNAL_REVIEW_20261116-220949, acima do teto com o OK do Roberto): c
 | R5@claude | LOW | APLICADA | rodada=5 | teste: `test_r5_claude_so_tags_ignore_nao_roda_em_branch` · `tags-ignore` sozinho não roda em push de branch | nao | EXTERNAL_REVIEW_20261116-220949 |
 | R6@claude | LOW | APLICADA | rodada=5 | teste: `test_r6_claude_excecao_inesperada_e_nao_sei` · exceção inesperada vira `NAO_SEI` (exit 2) | nao | EXTERNAL_REVIEW_20261116-220949 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=5 | `git add -- <pasta>` põe no index a remoção de arquivo apagado (git ≥ 2.0; conferido em git 2.50.1: `D  d/a/f` depois de `rm -rf d/a && git add -- d`) | nao | EXTERNAL_REVIEW_20261116-220949 |
+
+Conserto `fix-1` (conferir-entrada da curadoria, v2.44.3): revisor codex (gpt-6.1-sol, assinatura), auditor openrouter
+deepseek-v4-flash, sem 2º revisor. Rodada 6 (US$ 0,0068): 1 LOW do revisor e 1 MED novo do auditor. Rodada 7, depois do
+conserto do R1 (US$ 0,0074): sem achados. Custo da revisão no OpenRouter: US$ 0,0142.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | LOW | APLICADA | rodada=6 | commit f3e6500: a classe `LogIgnoradoNaFila` estava depois do `unittest.main()` de `tests/test_f24_release_enxuta.py`; agora vem antes e `python3 tests/test_f24_release_enxuta.py` roda os 76 testes, com os 5 novos | nao | EXTERNAL_REVIEW_20261206-152247 |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=6 | o `--enfileirar` grava em `ausentes.txt` a linha `sem evidência na fila · fp=…` (`playbook-curator.sh:1887`), então `sem_evid = fps_de(txt)` não é vazio; `ausentes.txt` só lista arquivos de origem (nomes vindos do staging), que o `citam_ausente` cobre pelo `origens_de`; a prova na fila real conferiu todas as entradas de nome válido | nao | EXTERNAL_REVIEW_20261206-152247 |
+
+revisor2: dispensado rodada=6 — sem superfície de risco
+sem achados: rodada=7 EXTERNAL_REVIEW_20261206-152649
+revisor2: dispensado rodada=7 — sem superfície de risco
