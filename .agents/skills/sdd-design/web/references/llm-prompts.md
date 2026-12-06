@@ -39,7 +39,7 @@ Inserir `## LLM Prompts` imediatamente após `## Code Patterns` e antes de `## D
 
 | # | Path / Runtime | Type | Consumer | Output Shape |
 |---|---|---|---|---|
-| LP-001 | `path/or/service` | one-shot / loop | `consumer` | `schema/type` |
+| LP-001 | `path/or/service` | one-shot / loop / tool | `consumer` | `schema/type` |
 
 Cobrir:
 - todo arquivo planejado sob `**/prompts/**`;
@@ -54,6 +54,10 @@ Cobrir:
 `loop`:
 - processo reason → act → observe → adjust;
 - o LLM é chamado novamente com base em seu próprio output/observação anterior.
+
+`tool`:
+- algo que a IA chama e que muda ou lê dado fora do prompt;
+- linha própria, além da linha do prompt que a chama; o nome é o verbo do efeito (`fechar_mes`, `ver_balancete`).
 
 Na dúvida, perguntar.
 
@@ -71,6 +75,14 @@ Para cada item registrar:
 - Settled decisions: provider/model/version somente quando já decididos;
 - Failure behavior.
 
+Para cada item `tool`, em vez do contrato acima, registrar (rótulos exatos):
+- Effect: o que a ferramenta muda, em uma frase;
+- Reversible?: sim ou não;
+- Read-only alternative: a ferramenta que mostra sem mudar (obrigatória se não reversível);
+- Human confirmation: quem aceita antes de a ação executar; o código recusa a chamada da IA sem o aceite (obrigatória se não reversível);
+- Arguments with external effect: cada um com a validação feita pelo código, ou nenhum;
+- Used by: os LP que a chamam.
+
 Não inventar tone, fallback, provider, model ou schema.
 
 Não escrever o prompt final nesta fase. O DESIGN compila o contrato para uso no Build.
@@ -82,4 +94,5 @@ Antes de concluir:
 - todo runtime LLM conhecido aparece no inventory;
 - todo inventory aponta para consumidor e output shape;
 - cada item tem contrato;
-- `loop`/`one-shot` foi classificado.
+- `loop`/`one-shot`/`tool` foi classificado;
+- toda ferramenta (`tool`) tem o contrato completo.
