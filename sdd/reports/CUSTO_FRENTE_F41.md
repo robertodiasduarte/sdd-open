@@ -1,43 +1,43 @@
 # Custo da frente — F41
 
-> Gerado por `sdd/bin/custo-feature.sh --frente F41` em 2026-12-06 04:30 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.
+> Gerado por `sdd/bin/custo-feature.sh --frente F41` em 2026-12-06 13:48 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.
 
 ## Por feature
 
 | Feature | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
 |---|---:|---:|---:|---:|---:|---:|
-| F41_CUSTO_DA_FRENTE | 1271785 | 796750 | 146936852 | 2178202 | 0.0756 + n/d | 59.3419 + n/d |
+| F41_CUSTO_DA_FRENTE | 1419161 | 984755 | 185613888 | 2853706 | 0.0941 + n/d | ≈79.5615 + n/d |
 
 ## Por fase
 
 | Fase | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
 |---|---:|---:|---:|---:|---:|---:|
-| define | 188 | 114417 | 14490625 | 444959 | 0.0000 | 8.7469 |
-| ↳ modelo claude · claude-opus-5-5 | 188 | 114417 | 14490625 | 444959 | 0.0000 | 8.7469 |
-| design | 52 | 46352 | 6612446 | 66685 | 0.0000 | 2.7832 |
-| ↳ modelo claude · claude-opus-5-5 | 52 | 46352 | 6612446 | 66685 | 0.0000 | 2.7832 |
-| build | 604 | 219251 | 58754626 | 728407 | 0.0000 | 21.9656 |
-| ↳ modelo claude · claude-opus-5-5 | 604 | 219251 | 58754626 | 728407 | 0.0000 | 21.9656 |
-| release | 552 | 141333 | 50329086 | 414554 | 0.0000 | 16.2111 |
-| ↳ modelo claude · claude-opus-5-5 | 552 | 141333 | 50329086 | 414554 | 0.0000 | 16.2111 |
-| sem fase | 192 | 53043 | 16560885 | 523597 | 0.0000 | 8.5626 |
-| ↳ modelo claude · claude-opus-5-5 | 192 | 53043 | 16560885 | 523597 | 0.0000 | 8.5626 |
-| revisão | 1270197 | 222354 | 189184 | 0 | 0.0756 + n/d | 1.0725 + n/d |
+| define | 234 | 136501 | 16875860 | 568652 | 0.0000 | 10.6553 |
+| ↳ modelo claude · claude-opus-5-5 | 234 | 136501 | 16875860 | 568652 | 0.0000 | 10.6553 |
+| design | 64 | 54091 | 7557253 | 80752 | 0.0000 | 3.2395 |
+| ↳ modelo claude · claude-opus-5-5 | 64 | 54091 | 7557253 | 80752 | 0.0000 | 3.2395 |
+| build | 674 | 247167 | 65504710 | 783174 | 0.0000 | 24.3124 |
+| ↳ modelo claude · claude-opus-5-5 | 674 | 247167 | 65504710 | 783174 | 0.0000 | 24.3124 |
+| release | 804 | 203180 | 70981704 | 754029 | 0.0000 | 24.2954 |
+| ↳ modelo claude · claude-opus-5-5 | 804 | 203180 | 70981704 | 754029 | 0.0000 | 24.2954 |
+| sem fase | 286 | 78198 | 24453849 | 667099 | 0.0000 | 11.7927 |
+| ↳ modelo claude · claude-opus-5-5 | 286 | 78198 | 24453849 | 667099 | 0.0000 | 11.7927 |
+| revisão | 1417099 | 265618 | 240512 | 0 | 0.0941 + n/d | ≈5.2662 + n/d |
 | ↳ modelo claude · claude-opus-5-5 | 121131 | 1743 | 0 | 0 | 0.0000 | 0.9969 |
-| ↳ modelo codex · gpt-6.1-sol | 665198 | 71272 | 189184 | 0 | 0.0000 | n/d |
-| ↳ modelo openrouter · deepseek/deepseek-v4-flash | 483868 | 149339 | 0 | 0 | 0.0756 + n/d | 0.0756 + n/d |
-| **total** | 1271785 | 796750 | 146936852 | 2178202 | 0.0756 + n/d | 59.3419 + n/d |
+| ↳ modelo codex · gpt-6.1-sol | 747503 | 75804 | 240512 | 0 | 0.0000 | ≈4.1752 |
+| ↳ modelo openrouter · deepseek/deepseek-v4-flash | 548465 | 188071 | 0 | 0 | 0.0941 + n/d | 0.0941 + n/d |
+| **total** | 1419161 | 984755 | 185613888 | 2853706 | 0.0941 + n/d | ≈79.5615 + n/d |
 
 ## Por modelo
 
 | Agente | Modelo | Entrada | Saída | Cache lido | Cache criado | Pago US$ | Nominal US$ |
 |---|---|---:|---:|---:|---:|---:|---:|
-| claude | claude-opus-5-5 | 122719 | 576139 | 146747668 | 2178202 | 0.0000 | 59.2663 |
-| codex | gpt-6.1-sol | 665198 | 71272 | 189184 | 0 | 0.0000 | n/d |
-| openrouter | deepseek/deepseek-v4-flash | 483868 | 149339 | 0 | 0 | 0.0756 + n/d | 0.0756 + n/d |
-| **total** |  | 1271785 | 796750 | 146936852 | 2178202 | 0.0756 + n/d | 59.3419 + n/d |
+| claude | claude-opus-5-5 | 123193 | 720880 | 185373376 | 2853706 | 0.0000 | 75.2922 |
+| codex | gpt-6.1-sol | 747503 | 75804 | 240512 | 0 | 0.0000 | ≈4.1752 |
+| openrouter | deepseek/deepseek-v4-flash | 548465 | 188071 | 0 | 0 | 0.0941 + n/d | 0.0941 + n/d |
+| **total** |  | 1419161 | 984755 | 185613888 | 2853706 | 0.0941 + n/d | ≈79.5615 + n/d |
 
 Features com relatório: 1 de 1.
 Features sem relatório: nenhuma.
-Modelos sem preço: 1 (codex · gpt-6.1-sol) — copie o preço da página oficial do fornecedor para sdd/precos/, com a URL e a data.
+Modelos sem preço: nenhum.
 Fora da conta: 0.

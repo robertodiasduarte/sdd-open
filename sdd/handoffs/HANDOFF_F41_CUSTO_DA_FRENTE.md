@@ -10,15 +10,16 @@
 |-----------|-------|
 | **Feature** | F41_CUSTO_DA_FRENTE |
 | **Objetivo** | Total de custo por frente (`CUSTO_FRENTE_<ID>.md` e linha na ficha), modelo em cada linha de custo, preços reais do projeto fora do pacote e aviso quando a sessão não está na pasta da frente |
-| **Status** | ✅ s1 (v2.43.0), s2 (v2.43.1) e s3 (v2.44.0) publicadas; a F41 continua aberta: 2 pendências da revisão da s3 em Falta |
+| **Status** | ✅ s1 (v2.43.0), s2 (v2.43.1), s3 (v2.44.0) e s4 (v2.44.1) publicadas; F41 encerrada em 2026-12-06 |
 | **Última sessão** | 2026-12-06 |
-| **Branch / pasta** | s1: `f41-custo-da-frente` · s2: `f41s2-custo-arredondamento` · s3: `f41s3-custo-no-quadro` (todas só locais, integradas por squash em `60a0ffc`, `3fe91e9` e `31c75d8`) · `~/rdd-worktrees/sdd-open-f41-custo-da-frente` |
-| **Artefatos** | `sdd/archive/F41_CUSTO_DA_FRENTE/` (s1: DEFINE, DESIGN, governança, BUILD_REPORT, ledger da revisão; s2 e s3: os mesmos com sufixo `_s2` e `_s3`) · `sdd/releases/F41_CUSTO_DA_FRENTE/` (s1, s2, s3) · custo `sdd/reports/CUSTO_F41_CUSTO_DA_FRENTE.md` e `CUSTO_FRENTE_F41.md` · marcas de fase `sdd/traces/F41_CUSTO_DA_FRENTE.jsonl` (no git desde a s3) · evidência `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/` (s3: AT-013 a AT-023, `GATE-s3.log`, `RAIO-s3.md`) |
-| **Verify Gate** | s3: `--strict` verde em `70dc6e4` (3.710 testes, 10 pulados; `GATE-s3.log`; o anterior, vermelho por 3 pinos de texto, em `GATE-s3-vermelho.log`) · s2: verde (3.688) · s1: verde (3.685) |
+| **Branch / pasta** | s1: `f41-custo-da-frente` · s2: `f41s2-custo-arredondamento` · s3: `f41s3-custo-no-quadro` · s4: `f41s4-fase-total-e-traces` (todas só locais, integradas por squash em `60a0ffc`, `3fe91e9`, `31c75d8` e `5e9b6ca`) · `~/rdd-worktrees/sdd-open-f41-custo-da-frente` |
+| **Artefatos** | `sdd/archive/F41_CUSTO_DA_FRENTE/` (s1: DEFINE, DESIGN, governança, BUILD_REPORT, ledger da revisão; s2 a s4: os mesmos com sufixo `_s2`, `_s3` e `_s4`) · `sdd/releases/F41_CUSTO_DA_FRENTE/` (s1 a s4) · custo `sdd/reports/CUSTO_F41_CUSTO_DA_FRENTE.md` e `CUSTO_FRENTE_F41.md` · marcas de fase `sdd/traces/F41_CUSTO_DA_FRENTE.jsonl` (no git desde a s3) · evidência `sdd/reports/evidence/F41_CUSTO_DA_FRENTE/` (s3: AT-013 a AT-023, `GATE-s3.log`, `RAIO-s3.md`; s4: AT-024 a AT-029, `GATE-s4.log`, `RAIO-s4.md`) |
+| **Verify Gate** | s4: `--strict` verde em `5bd8f7b` (3.719 testes, 10 pulados; `GATE-s4.log`; o 1º, vermelho por 1 teste sem `encoding`, em `GATE-s4-vermelho.log`) · s3: `--strict` verde em `70dc6e4` (3.710 testes, 10 pulados; `GATE-s3.log`; o anterior, vermelho por 3 pinos de texto, em `GATE-s3-vermelho.log`) · s2: verde (3.688) · s1: verde (3.685) |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-06 · s4 · 2.44.1 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (push na main ⇒ v2.44.1) · trilha completa · 5e9b6ca
 - 2026-12-06 · s3 · 2.44.0 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.44.0 no commit) · trilha completa · 31c75d8
 - 2026-12-05 · s2 · 2.43.1 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.43.1 no commit) · trilha completa · 3fe91e9
 - 2026-12-05 · s1 · 2.43.0 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.43.0 no commit) · trilha completa · 60a0ffc
@@ -45,35 +46,40 @@
 
 ## Falta
 
-**s3 fechada (2026-12-06):** deploy confirmado pelo commit (run 47603275780, Release `v2.44.0` com o pacote e o
-`SHA256SUMS.txt`). Veredito 🟡 CONCERNS: modelo sem preço (codex · gpt-6.1-sol), slots vazios (lint, landmines, drift,
-testes do diff, 3 smokes pulados), `versao-nova.sh` 20, `roadmap.sh lint` 4 avisos e os 2 achados da rodada 5 da revisão
-(abaixo). Conferência do app publicado desligada (sem `security.app_url`: o SDD Open é pacote, sem app). Custo da F41,
-s1 a s3: US$ 59,34 + n/d nominal (US$ 0,0756 + n/d pago); linha de custo da frente gravada na ficha da fila (`aa30a07`).
-A frente F41 não foi encerrada.
-
-🐛 bug fix
-- Fase chamada `total`: o `marca-fase.sh` aceita esse nome, e o leitor do `--frente` o confunde com o total do
-  relatório; a feature perde a divisão por fase (revisão da s3, rodada 5, R1; `sdd/bin/custo-feature.sh:1207`). Nenhuma
-  skill usa a fase `total`. Conserto: um estado interno que não case com o padrão de fase, ou recusar `total` no
-  `marca-fase.sh`.
+**s4 fechada (2026-12-06):** deploy confirmado pelo commit (run 47657056731, Release `v2.44.1` com o pacote e o `SHA256SUMS.txt`). Veredito 🟡 CONCERNS: slots vazios (lint, landmines,
+drift, testes do diff e os 3 smokes pulados), `versao-nova.sh` 20 e `roadmap.sh lint` 4 avisos (0 erros). Conferência do
+app publicado desligada (sem `security.app_url`: o SDD Open é pacote, sem app). As 2 pendências da s3 (fase `total` e a
+ordem de commitar as marcas) foram consertadas na s4; o raio de impacto achou o item 16 da `sdd-release` em contradição
+com o texto novo, consertado antes do OK. Custo da F41, s1 a s4: US$ ≈79,56 + n/d nominal (US$ 0,0941 + n/d pago), já
+com o `codex · gpt-6.1-sol` pelo pior caso; o `n/d` que sobra é da rodada da revisão da s3 que parou sem a chave da
+OpenRouter (exit 65). A F41 foi encerrada na fila (decisão do Roberto no OK da s4).
 
 ✨ melhoria
-- Escrever no Encerramento da `sdd-release`, fora do bloco "Custo da frente", que `sdd/traces/{F}.jsonl` vai no
-  commit do `CUSTO_{F}.md` também em projeto sem a fila (hoje a ordem está só em `MARCA_FASE.md`; revisão da s3,
-  rodada 5, R2).
-- O modelo `codex · gpt-6.1-sol` não tem preço em `sdd/precos/`: o custo dele sai `n/d` e a release fica CONCERNS.
-  Entra quando houver preço oficial publicado (decisão do Roberto no Define: não chutar preço por faixa).
-- Slots vazios no SDD Open: lint, landmines, drift, testes do diff e smokes foram pulados na release.
-- `roadmap.sh lint` deu 2 avisos na s1 e 3 na s2 (nenhum erro) no pré-voo.
-- O commit de merge `d959434` da branch ficou sem a linha `Co-Authored-By` (não corrigido para não reescrever
+- Preço por faixa de tamanho do prompt na `sdd/precos/` (para outra frente: muda o formato que os scripts da revisão
+  leem). Hoje o `claude-haiku-5-5` fica fora (sai `n/d` se usado) e o `codex · gpt-6.1-sol` entra pela faixa mais cara
+  (4.00 / 15.00, cache 0.20 / 10.00; decisão do Roberto em 06/12/2026: "melhor ter orçamento mais pessimista"), então o
+  custo dele sai igual ou acima do real.
+- Slots vazios no SDD Open: lint, landmines, drift, testes do diff e smokes foram pulados nas 4 releases.
+- `roadmap.sh lint`: 4 avisos, nenhum erro, no pré-voo da s3 e da s4.
+- O commit de merge `d959434` da branch da s1 ficou sem a linha `Co-Authored-By` (não corrigido para não reescrever
   histórico; a branch entrou por squash).
 
 Curadoria: na fila (s1: `sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z`, 5 deltas, 1 promoção; s2:
 `sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T165329Z`, 1 delta, 1 promoção; s3:
-`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261206T043107Z`, 4 deltas, 1 promoção).
+`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261206T043107Z`, 4 deltas, 1 promoção; s4:
+`sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261206T134756Z`, 4 deltas, 1 promoção). A fila passou de 5 publicações: rode
+o lote da curadoria (`sdd-playbook`).
 
 ## Histórico de slices
+
+### s4 — 2026-12-06
+
+- O Roberto pediu a s4 com as 2 pendências da s3 e o pipeline até o OK da release. Governança: G09 aplicada (AT-026:
+  a feature de nome reservado fecha inteira em `fora das fases`). Achado no Define: `arredondamento` também colidia.
+- Durante a release, o Roberto pediu a pesquisa do preço do `gpt-6.1-sol` e decidiu o pior caso (AT-029).
+- Revisão do código em 3 rodadas (US$ 0,0185 no auditor; codex na assinatura), todas PRONTO, achados rebatidos com
+  evidência (o `sdd/config.yaml` local, não rastreado; o número da linha do trace no teste do AT-025).
+- OK do Roberto ("pode"), com o encerramento da F41; squash sobre `43b8429`, push da `main` (v2.44.1 pelo workflow).
 
 ### s3 — 2026-12-05 a 2026-12-06
 
@@ -116,10 +122,7 @@ Curadoria: na fila (s1: `sdd/curadoria/fila/F41_CUSTO_DA_FRENTE/20261205T094733Z
 ## Prompt de retomada
 
 ```text
-Abra a próxima fatia da F41 (Custo da frente) do SDD Open numa sessão aberta em
-~/rdd-worktrees/sdd-open-f41-custo-da-frente, numa branch nova a partir de origin/main (git fetch antes). Leia
-sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md, seção Falta: as pendências 🐛 (fase chamada `total` confunde o leitor
-do custo, sdd/bin/custo-feature.sh, ler_fases) e ✨ (ordem de commitar sdd/traces/{F}.jsonl no Encerramento da
-sdd-release, fora do bloco da frente). Pergunte ao Roberto se viram fatia s4 ou ficam para outra frente. O
-sdd/config.yaml desta pasta é local: nunca o commite. Pare antes de publicar e mostre gate, achados, testes e custo.
+A F41 (Custo da frente) do SDD Open está encerrada (s1 a s4 publicadas, v2.43.0 a v2.44.1). Para o preço por faixa de
+tamanho do prompt (claude-haiku-5-5 fora da tabela; gpt-6.1-sol pelo pior caso), abra uma frente nova pela sdd-roadmap,
+lendo a seção Falta de sdd/handoffs/HANDOFF_F41_CUSTO_DA_FRENTE.md e o comentário de sdd/precos/precos.tsv.
 ```

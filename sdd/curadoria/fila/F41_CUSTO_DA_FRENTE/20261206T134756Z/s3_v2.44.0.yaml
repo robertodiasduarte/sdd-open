@@ -1,0 +1,18 @@
+feature_id: F41_CUSTO_DA_FRENTE
+slice_id: s3
+versao: 2.44.0
+data: 2026-12-06
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "custo-feature.sh --regenerar refaz o CUSTO_<F>.md pela pasta da frente (com marca, por fase; sem marca, 'sem divisão por fase'; nada lido = exit 2 e o anterior mantido; revisão e Voltas copiadas), seção ## Por fase no CUSTO_FRENTE fechando com o total (G09), idempotente (G10); marcas de fase no git; roadmap-publicar.sh manda o custo por frente só com roadmap.publicar_custo: sim, avisa o aluno com o slot vazio e cala com nao; --quadro recusa linha fora da forma exata (S17); 22 testes vermelhos em origin/main, 10 sabotagens pegas; revisão em 6 passadas; Verify Gate --strict verde (3.710 testes, 10 pulados)"
+descricao: "o custo de cada frente pode aparecer no quadro, por fase e por modelo, se o projeto ligar; os relatórios antigos foram refeitos pela pasta de cada frente, e as marcas de fase passam a ficar no git"
+deploy: release automática pelo workflow release.yml (tag v2.44.0 no commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261205-233858 sha256=733df412129ed59d165e8acecbbdce707fdb5160f1deeb022500d0911e47df98 diversidade=vendor"
+avisos:
+  - "modelo sem preço: codex · gpt-6.1-sol (pendência da s1; fica sem preço até haver preço oficial publicado)"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o sdd/config.yaml desta frente é local e só liga o fluxo autônomo); a suíte inteira rodou no Verify Gate"
+  - "roadmap.sh lint: 4 avisos, 0 erros"
+  - "versao-nova.sh saiu 20: o projeto não tem registro de versão"
+  - "revisão, rodada 5: R1 (fase chamada total confunde o leitor) e R2 (ordem de commitar as marcas só no fragmento, para projeto sem fila) deixados para a próxima fatia"
