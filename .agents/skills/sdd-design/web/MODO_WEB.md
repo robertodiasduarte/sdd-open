@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Design
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-design v2.12.0 · nov/2026`
+`sdd-design v2.13.0 · dez/2026`
 
 ## Quick start
 
@@ -276,6 +276,7 @@ Se `LLM Prompts: false`:
 Se `LLM Prompts: true`:
 - criar `## LLM Prompts` entre Code Patterns e Data Flow;
 - inventariar todo prompt/runtime LLM planejado;
+- ferramenta que a IA chama é uma linha `tool` do inventário, com contrato (ver references/llm-prompts.md);
 - classificar cada item como `one-shot` ou `loop`;
 - definir contrato por prompt;
 - cruzar o inventário com File Manifest e serviços que chamam LLM;
