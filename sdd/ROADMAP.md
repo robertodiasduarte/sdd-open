@@ -76,3 +76,9 @@ corte: v2.31.1
 - por que: o quadro não mostra quando a frente entrou e terminou, nem a investigação feita antes de começar
 - prioridade: média
 - esforco: girafa
+
+## F44 Nota de segurança na release
+- features: F44_NOTA_SEGURANCA_RELEASE
+- por que: o motor da nota (F43) só roda se o aluno pedir; a release é o único passo por onde todo aluno passa antes de ir ao ar
+- prioridade: média
+- esforco: girafa
