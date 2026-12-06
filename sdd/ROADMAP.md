@@ -89,3 +89,10 @@ corte: v2.31.1
 - por que: a nota só aparece no terminal e no GitHub; o quadro da frente não mostra se a segurança do app está em dia
 - prioridade: baixa
 - esforco: girafa
+
+## F46 Conferência da fila da curadoria sem falso recuso
+- features: F24_RELEASE_ENXUTA
+- branch: fix-conferir-entrada-sugestao-log
+- por que: o lote da curadoria recusava quase toda entrada da fila por sugestão que muda com o playbook e por log barrado pelo .gitignore; conserto publicado na v2.44.3
+- prioridade: alta
+- esforco: formiga
