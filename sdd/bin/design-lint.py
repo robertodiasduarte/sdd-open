@@ -59,8 +59,9 @@ CAMPOS_LOOP = ("Intenção", "Perfil de risco dos efeitos", "Ground truth dispon
 BLOCO_FERRAMENTA = re.compile(r"^#### Ferramenta (\d+)\s*:")
 CAMPOS_FERRAMENTA = ("Efeito", "Reversível?", "Argumentos com efeito externo", "Usada por")
 CAMPOS_IRREVERSIVEL = ("Alternativa só leitura", "Confirmação humana")
-FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:\s*[^\s–—-]")
+FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:.*\w")
 NENHUM = re.compile(r"^\W*nenhum\b", re.I)
+NAO_SE_APLICA = re.compile(r"^\W*(n/a|n\.a\.?|nenhum[ao]?)\W*($|\s)", re.I)
 
 
 def secao(linhas: list, titulo: str):
@@ -155,8 +156,12 @@ def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> lis
         if reversivel == "não":
             for campo in CAMPOS_IRREVERSIVEL:
                 valor = valores.get(campo, "")
-                if vazio_ou_molde(valor) or valor.strip("`* .").lower() == "n/a":
+                if vazio_ou_molde(valor) or NAO_SE_APLICA.match(valor.strip()):
                     faltas.append("Ferramenta %d (%s) irreversível sem %s" % (n, nome, campo))
+        if reversivel != "não":
+            for campo in CAMPOS_IRREVERSIVEL:
+                if CHAVE_MOLDE_FERRAMENTA.search(valores.get(campo, "")):
+                    faltas.append("Ferramenta %d (%s) com %s sem preencher" % (n, nome, campo))
         argumentos = valores.get("Argumentos com efeito externo", "")
         if not vazio_ou_molde(argumentos) and not NENHUM.match(argumentos):
             itens = [x.strip() for x in argumentos.split(";") if x.strip()]

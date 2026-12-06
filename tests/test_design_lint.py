@@ -517,6 +517,34 @@ class Ferramentas(Sandbox):
                 self.reprova(self.secao.replace("| 2 | fechar_mes |", "| 2 | %s |" % vazio, 1),
                              "linha 2 do inventário (ferramenta) sem Nome")
 
+    def test_validacao_com_traco_em_marcacao_ou_numero_negativo(self):
+        for item in ("`telefone`: `—`", "`telefone`: **–**"):
+            with self.subTest(item=item):
+                self.reprova(self.com_campo("Argumentos com efeito externo", item),
+                             "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
+        rc, out = self.lint(self.com_campo("Argumentos com efeito externo", "`ajuste`: -100 <= ajuste <= 0"))
+        self.assertEqual(rc, 0, out)
+
+    def test_irreversivel_com_nao_se_aplica_em_outras_formas(self):
+        for valor in ("N.A.", "N.A. — a ação é rápida", "n/a — sem tela", "n/a", "nenhuma"):
+            for campo in ("Alternativa só leitura", "Confirmação humana"):
+                with self.subTest(campo=campo, valor=valor):
+                    self.reprova(self.com_campo(campo, valor),
+                                 "Ferramenta 2 (fechar_mes) irreversível sem " + campo)
+
+    def test_texto_que_so_comeca_com_na_vale(self):
+        for valor in ("Na tela, o responsável confirma o fechamento", "Nada se fecha sem o aceite"):
+            with self.subTest(valor=valor):
+                rc, out = self.lint(self.com_campo("Confirmação humana", valor))
+                self.assertEqual(rc, 0, out)
+
+    def test_reversivel_com_molde_nos_campos_condicionais_e_falta(self):
+        s = self.com_campo("Reversível?", "sim")
+        for campo in ("Alternativa só leitura", "Confirmação humana"):
+            with self.subTest(campo=campo):
+                self.reprova(self.com_campo(campo, L + "a ferramenta que mostra sem mudar; n/a se Reversível? é sim" + R, s),
+                             "Ferramenta 2 (fechar_mes) com %s sem preencher" % campo)
+
     def test_duas_linhas_ferramenta_com_o_mesmo_numero(self):
         copia = LINHA_FERRAMENTA.replace("fechar_mes", "outra_ferramenta")
         self.reprova(self.secao.replace(LINHA_FERRAMENTA, LINHA_FERRAMENTA + copia, 1),
@@ -534,6 +562,13 @@ class Ferramentas(Sandbox):
         self.assertIn("falta a coluna Tipo no inventário", out)
         self.assertNotIn("bloco(s) de contrato", out)
         self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out), out)
+
+    def test_fixture_de_design_sai_como_antes_da_frente(self):
+        """AT-006 sem depender do git (roda também no Verify Gate): a fixture válida sai 0, com a frase de sempre."""
+        rc, out, err = self.roda([PYTHON, "-B", SCRIPT, FIXTURE], RAIZ)
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("DESIGN válido", out)
+        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out + err), out + err)
 
     def test_designs_de_features_saem_como_saiam_antes_da_frente(self):
         """AT-006: sem linha ferramenta, o exit e a saída são os do design-lint de antes da F23A1 (commit e33e5a0)."""

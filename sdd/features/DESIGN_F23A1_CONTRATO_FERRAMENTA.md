@@ -279,8 +279,8 @@ Ferramenta %d (%s): argumento sem validação em código: %s
 Ferramenta %d (%s): Usada por cita %s, que não é linha one-shot nem loop do inventário
 ```
 
-Constante `FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:\s*\S")` (item de `Argumentos com efeito externo`, depois de separar por `;`);
-`nenhum` (qualquer caixa, com ou sem texto depois) vale sem itens. A condição da irreversível é exatamente `if reversivel == "não":`
+Constante `FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:.*\w")` (a validação tem ao menos um caractere de palavra: um traço, mesmo entre crases, não vale; `-100 <= x` vale; item de `Argumentos com efeito externo`, depois de separar por `;`);
+`nenhum` (qualquer caixa, com ou sem texto depois) vale sem itens. `Alternativa só leitura` e `Confirmação humana` com `n/a`, `N.A.` ou `nenhum` (com ou sem texto depois) contam como ausentes na irreversível, e com chaves de molde são falta também na reversível. Um campo só de separadores (`;`, `,`) é ausente; número repetido de linha ou de bloco `ferramenta` é falta. (Revisão do código, rodadas 1 a 3.) A condição da irreversível é exatamente `if reversivel == "não":`
 e a do argumento `if not FORMA_ARGUMENTO.match(item):`, cada uma 1 vez no arquivo (as sabotagens trocam estes trechos).
 O Tipo aceito passa a `one-shot`, `loop` ou `ferramenta`; a mensagem de Tipo inválido vira "(esperado one-shot, loop ou ferramenta)".
 

@@ -1,0 +1,3 @@
+{"achado": "R1@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 166, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "A conferência aceita validação composta apenas por traço quando envolvida em marcação Markdown."}
+{"achado": "R2@codex", "arquivo": "sdd/bin/design-lint.py", "linha": 63, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "A expressão regular recusa validações legítimas iniciadas por número negativo."}
+{"achado": "R3@codex", "arquivo": "tests/test_design_lint.py", "linha": 549, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "A comparação com o lint anterior é sempre pulada na árvore sem .git usada pelo Verify Gate."}

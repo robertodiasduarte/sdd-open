@@ -1,0 +1,7 @@
+{"achado": "R1@codex", "veredito": "AGREE", "justificativa": "A regex aceita a crase de abertura de traço em negrito, permitindo argumento sem validação (AT-004)."}
+{"achado": "R2@codex", "veredito": "AGREE", "justificativa": "A regex rejeita hífen inicial de intervalo negativo (ex. -100), barrando validação concreta."}
+{"achado": "R3@codex", "veredito": "AGREE", "justificativa": "Teste de não-regressão é pulado no Verify Gate porque git show falha sem .git na árvore exportada."}
+{"achado": "R1@claude", "veredito": "AGREE", "justificativa": "Mesma evidência de R3@codex: comparação com lint anterior nunca executa no Verify Gate."}
+{"achado": "R2@claude", "veredito": "AGREE", "justificativa": "strip() não casa 'N.A.' como 'n/a', permitindo irreversível sem confirmação passar."}
+{"achado": "R3@claude", "veredito": "AGREE", "justificativa": "Chaves de molde em campos condicionais de ferramenta reversível passam sem falta."}
+{"achado": "N1", "veredito": "NOVO", "severidade": "HIGH", "arquivo": "docs/llm-in-code.md", "linha": 75, "resumo": "Adiciona 'sk-' ao exemplo ilustrativo, violando Landmine LM-012/LM-054 que o DESIGN dizia tratado."}

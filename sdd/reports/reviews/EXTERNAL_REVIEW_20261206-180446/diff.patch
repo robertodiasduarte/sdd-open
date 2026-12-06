@@ -1,0 +1,1404 @@
+diff --git a/.agents/skills/sdd-build/SKILL.md b/.agents/skills/sdd-build/SKILL.md
+index 7716b724..79403bd6 100644
+--- a/.agents/skills/sdd-build/SKILL.md
++++ b/.agents/skills/sdd-build/SKILL.md
+@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 (report-lint.py). Roda
+ license: MIT
+ metadata:
+   author: Roberto Dias Duarte
+-  version: "2.18.0"
+-  updated: "2026-11"
++  version: "2.19.0"
++  updated: "2026-12"
+   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
+   fase: "3"
+ ---
+@@ -14,7 +14,7 @@ metadata:
+ # sdd-build — Fase 3
+ 
+ Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
+-`sdd-build v2.18.0 · nov/2026`
++`sdd-build v2.19.0 · dez/2026`
+ 
+ **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
+ desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
+@@ -178,6 +178,12 @@ a tarefa trouxe, e arquivo que ainda não existe faria o comando falhar por outr
+      é gravado neste item: itere o DESIGN com o item que falta e retome. Se devolver **não é laço**, troque no DESIGN o `Tipo`
+      para `one-shot` e o destino para o arquivo do prompt (sem a coluna, acrescente-a), registre no relatório e siga
+      por esse caminho.
++   - **`ferramenta`:** a linha `Tipo=ferramenta` não é prompt; leia o bloco `#### Ferramenta N:` do contrato. A descrição
++     que o modelo vê é escrita pela skill de prompt (`sdd-prompt-builder`, regra `<tools>`) a partir do bloco, e no prompt
++     de `Usada por`. A validação em código de cada argumento com efeito externo é código, com 1 teste por argumento
++     recusado (`argumento recusado`). Para cada ferramenta com `Reversível?` = `não`, escreva também o teste em que
++     a chamada da IA sem a confirmação humana não executa a ação; a confirmação é do código, não do prompt. A alternativa
++     só leitura é implementada e testada.
+    - **Sem `Tipo`** (DESIGN antigo): pergunte a si mesmo "o processo re-prompta o modelo com base na própria saída
+      anterior?". Sim, `loop`; não, `one-shot`; na dúvida, `loop`. Registre a triagem no relatório.
+    - ⛔ **Não encerre o turno ao receber o bloco de texto:** ele é entrada desta fase, não a entrega. Embrulhe na forma
+diff --git a/.agents/skills/sdd-build/web/MODO_WEB.md b/.agents/skills/sdd-build/web/MODO_WEB.md
+index 2f9ba713..93f9183f 100644
+--- a/.agents/skills/sdd-build/web/MODO_WEB.md
++++ b/.agents/skills/sdd-build/web/MODO_WEB.md
+@@ -6,7 +6,7 @@ compatibility: "Requer um agente com acesso gravável ao projeto; não precisa d
+ # SDD Build
+ 
+ Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
+-`sdd-build v2.18.0 · nov/2026`
++`sdd-build v2.19.0 · dez/2026`
+ 
+ Executar implementação real. Não tratar Build como geração de um documento isolado.
+ 
+diff --git a/.agents/skills/sdd-build/web/references/llm-prompt-gate.md b/.agents/skills/sdd-build/web/references/llm-prompt-gate.md
+index 6e5ae370..bd63dfd9 100644
+--- a/.agents/skills/sdd-build/web/references/llm-prompt-gate.md
++++ b/.agents/skills/sdd-build/web/references/llm-prompt-gate.md
+@@ -32,7 +32,7 @@ Se cheiro existir e não estiver no inventory:
+ 
+ Para cada item listado no Design, ler:
+ - path/runtime;
+-- type (`one-shot` ou `loop`);
++- type (`one-shot`, `loop` ou `ferramenta`/`tool`);
+ - consumer;
+ - input/output shape;
+ - decisões fechadas;
+@@ -57,6 +57,16 @@ Se a skill não estiver disponível:
+ wrapper próprio, procurar só pelas assinaturas do SDK deixa o gate cego. Exclua arquivos de
+ teste, ou o gate acusa a cada build e passa a ser ignorado.
+ 
++## tool
++
++A linha `tool` não é prompt: não chame a skill de prompt para ela nem materialize arquivo em `prompts/`.
++- Leia o contrato da ferramenta (Effect, Reversible?, Read-only alternative, Human confirmation, Arguments with external effect, Used by), como está em `sdd-design/web/references/llm-prompts.md`.
++- A descrição que o modelo vê da ferramenta é escrita pela skill de prompt, a partir desse contrato; o código só a recebe.
++- Cada argumento com efeito externo é conferido pelo código, com 1 teste de argumento recusado (use exatamente "argumento recusado").
++- Ferramenta não reversível: escreva também o teste em que a chamada da IA sem a confirmação humana não executa a ação (use exatamente "a chamada da IA sem a confirmação humana não executa"); a confirmação é do código, não do prompt.
++- Implemente e teste a alternativa só leitura (Read-only alternative).
++- Receipt: inclua a linha `tool` com esses testes como verificação.
++
+ ## loop
+ 
+ Quando a skill de loop-specification estiver disponível:
+diff --git a/.agents/skills/sdd-design/SKILL.md b/.agents/skills/sdd-design/SKILL.md
+index 104a9c55..e501a29b 100644
+--- a/.agents/skills/sdd-design/SKILL.md
++++ b/.agents/skills/sdd-design/SKILL.md
+@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
+ license: MIT
+ metadata:
+   author: Roberto Dias Duarte
+-  version: "2.12.0"
+-  updated: "2026-11"
++  version: "2.13.0"
++  updated: "2026-12"
+   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
+   fase: "2"
+ ---
+@@ -14,7 +14,7 @@ metadata:
+ # sdd-design — Fase 2
+ 
+ Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
+-`sdd-design v2.12.0 · nov/2026`
++`sdd-design v2.13.0 · dez/2026`
+ 
+ **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
+ desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
+@@ -179,6 +179,11 @@ DEFINE, formato de saída derivado do consumidor, fallback aprovado, material de
+ decididos, Autônomo?, Verification interna e Eval mínimo pré-ship. O `design-lint.py` do passo 8 confere as colunas e os
+ campos. Não escreva o prompt nem chame skill de prompt aqui: a fase Build faz isso, com o contrato em mãos.
+ 
++Ferramenta que a IA chama também é linha do inventário, de `Tipo` `ferramenta` (liste toda ferramenta do File Manifest que a
++IA chama), com o bloco `#### Ferramenta N:` (N = o # da linha) preenchido a partir do molde do fragmento: Efeito,
++Reversível?, Alternativa só leitura, Confirmação humana (obrigatória quando Reversível? é não), Argumentos com efeito
++externo com a validação em código de cada um, Usada por.
++
+ ### 5.7. Segurança
+ 
+ Preencha a seção `## Segurança` do template com os 5 itens, nesta ordem (N.A. com o motivo quando não se aplica):
+diff --git a/.agents/skills/sdd-design/web/MODO_WEB.md b/.agents/skills/sdd-design/web/MODO_WEB.md
+index d730d8a3..de2e8b75 100644
+--- a/.agents/skills/sdd-design/web/MODO_WEB.md
++++ b/.agents/skills/sdd-design/web/MODO_WEB.md
+@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
+ # SDD Design
+ 
+ Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
+-`sdd-design v2.12.0 · nov/2026`
++`sdd-design v2.13.0 · dez/2026`
+ 
+ ## Quick start
+ 
+@@ -276,7 +276,8 @@ Se `LLM Prompts: false`:
+ Se `LLM Prompts: true`:
+ - criar `## LLM Prompts` entre Code Patterns e Data Flow;
+ - inventariar todo prompt/runtime LLM planejado;
+-- classificar cada item como `one-shot` ou `loop`;
++- ferramenta que a IA chama é uma linha `tool` do inventário, com contrato (ver references/llm-prompts.md);
++- classificar cada item como `one-shot`, `loop` ou `tool`;
+ - definir contrato por prompt;
+ - cruzar o inventário com File Manifest e serviços que chamam LLM;
+ - não gerar o prompt final nesta fase.
+diff --git a/.agents/skills/sdd-design/web/references/llm-prompts.md b/.agents/skills/sdd-design/web/references/llm-prompts.md
+index 52e40d96..5edd901f 100644
+--- a/.agents/skills/sdd-design/web/references/llm-prompts.md
++++ b/.agents/skills/sdd-design/web/references/llm-prompts.md
+@@ -39,7 +39,7 @@ Inserir `## LLM Prompts` imediatamente após `## Code Patterns` e antes de `## D
+ 
+ | # | Path / Runtime | Type | Consumer | Output Shape |
+ |---|---|---|---|---|
+-| LP-001 | `path/or/service` | one-shot / loop | `consumer` | `schema/type` |
++| LP-001 | `path/or/service` | one-shot / loop / tool | `consumer` | `schema/type` |
+ 
+ Cobrir:
+ - todo arquivo planejado sob `**/prompts/**`;
+@@ -55,6 +55,10 @@ Cobrir:
+ - processo reason → act → observe → adjust;
+ - o LLM é chamado novamente com base em seu próprio output/observação anterior.
+ 
++`tool`:
++- algo que a IA chama e que muda ou lê dado fora do prompt;
++- linha própria, além da linha do prompt que a chama; o nome é o verbo do efeito (`fechar_mes`, `ver_balancete`).
++
+ Na dúvida, perguntar.
+ 
+ ### Contrato por prompt
+@@ -71,6 +75,14 @@ Para cada item registrar:
+ - Settled decisions: provider/model/version somente quando já decididos;
+ - Failure behavior.
+ 
++Para cada item `tool`, em vez do contrato acima, registrar (rótulos exatos):
++- Effect: o que a ferramenta muda, em uma frase;
++- Reversible?: sim ou não;
++- Read-only alternative: a ferramenta que mostra sem mudar (obrigatória se não reversível);
++- Human confirmation: quem aceita antes de a ação executar; o código recusa a chamada da IA sem o aceite (obrigatória se não reversível);
++- Arguments with external effect: cada um com a validação feita pelo código, ou nenhum;
++- Used by: os LP que a chamam.
++
+ Não inventar tone, fallback, provider, model ou schema.
+ 
+ Não escrever o prompt final nesta fase. O DESIGN compila o contrato para uso no Build.
+@@ -82,4 +94,5 @@ Antes de concluir:
+ - todo runtime LLM conhecido aparece no inventory;
+ - todo inventory aponta para consumidor e output shape;
+ - cada item tem contrato;
+-- `loop`/`one-shot` foi classificado.
++- `loop`/`one-shot`/`tool` foi classificado;
++- toda ferramenta (`tool`) tem o contrato completo.
+diff --git a/.agents/skills/sdd-loop-builder/SKILL.md b/.agents/skills/sdd-loop-builder/SKILL.md
+index 4504d14d..9cb13c87 100644
+--- a/.agents/skills/sdd-loop-builder/SKILL.md
++++ b/.agents/skills/sdd-loop-builder/SKILL.md
+@@ -5,8 +5,8 @@ compatibility: Skill de documento — não requer ferramenta externa. Consumida
+ license: MIT
+ metadata:
+   author: Roberto Dias Duarte
+-  version: "1.0.2"
+-  updated: "2026-11"
++  version: "1.0.3"
++  updated: "2026-12"
+   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
+   fase: "3-apoio"
+ ---
+@@ -14,7 +14,7 @@ metadata:
+ # Loop Builder
+ 
+ Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
+-`sdd-loop-builder v1.0.2 · nov/2026`
++`sdd-loop-builder v1.0.3 · dez/2026`
+ 
+ Especificar o sistema que decide o que perguntar ao modelo, como conferir e quando parar. A `sdd-prompt-builder` entrega
+ o contrato de **uma** saída; esta skill entrega o contrato do **processo**. Os prompts de cada estágio nascem depois,
+diff --git a/.agents/skills/sdd-loop-builder/references/loop-spec-rules.md b/.agents/skills/sdd-loop-builder/references/loop-spec-rules.md
+index a5f6f09d..ef7dd101 100644
+--- a/.agents/skills/sdd-loop-builder/references/loop-spec-rules.md
++++ b/.agents/skills/sdd-loop-builder/references/loop-spec-rules.md
+@@ -103,6 +103,9 @@ LLM × código; o Verify Gate, quando há ground truth. Nunca inclua seção vaz
+   com `NEEDS_APPROVAL`, e sem quem aprove sai do `action_space`; ação externa exige idempotência ou chave de deduplicação;
+   `high-risk` exige `NEEDS_APPROVAL` em toda ação irreversível; depois de resultado
+   ambíguo, confira o estado do mundo antes de repetir ação com efeito.
++  A ferramenta que o estágio chama é descrita numa linha `Tipo=ferramenta` do inventário do DESIGN (efeito, reversível?,
++  alternativa só leitura, confirmação humana da irreversível, validação em código de cada argumento); a LOOP_SPEC cita
++  essa linha em vez de repetir o contrato.
+ - **`observability`** — rastro por ciclo, que alimenta o controle e a auditoria: id do ciclo → hash → proposta →
+   validação → ação → observação (assinatura) → veredito → transição → orçamento restante. Também: métrica de progresso
+   por ciclo, registro, pontos de retomada e o estado terminal com a justificativa. Diga onde o rastro fica.
+diff --git a/.agents/skills/sdd-prompt-builder/SKILL.md b/.agents/skills/sdd-prompt-builder/SKILL.md
+index 2ef550f9..ede5468f 100644
+--- a/.agents/skills/sdd-prompt-builder/SKILL.md
++++ b/.agents/skills/sdd-prompt-builder/SKILL.md
+@@ -5,8 +5,8 @@ compatibility: Skill de documento — nao requer ferramenta externa. Consumida p
+ license: MIT
+ metadata:
+   author: Roberto Dias Duarte
+-  version: "2.2.2"
+-  updated: "2026-11"
++  version: "2.3.0"
++  updated: "2026-12"
+   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
+   fase: "3-apoio"
+ ---
+@@ -14,7 +14,7 @@ metadata:
+ # Prompt Builder
+ 
+ Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
+-`sdd-prompt-builder v2.2.2 · nov/2026`
++`sdd-prompt-builder v2.3.0 · dez/2026`
+ 
+ Produzir um único prompt operacional pronto para uso em runtime. Priorizar o menor prompt que preserve clareza, controle de saída, recuperabilidade e fidelidade ao contexto fornecido.
+ 
+@@ -62,6 +62,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
+ 
+ 1. Identificar a tarefa real e o artefato que o modelo-alvo deve produzir.
+ 2. Ler [references/prompt-building-rules.md](references/prompt-building-rules.md) e aplicar somente as seções justificadas pela tarefa.
++   Se o prompt chama ferramentas, a regra `<tools>` desse arquivo traz o contrato da descrição de cada ferramenta.
+ 3. Se a chamada vier de SDD (a fase Build), ler também [references/sdd-integration.md](references/sdd-integration.md) antes de gerar qualquer prompt.
+ 4. Usar [references/output-template.md](references/output-template.md) como esqueleto flexível; omitir seções vazias ou desnecessárias.
+ 5. Retornar somente um TXT BLOCK contendo o prompt final. Não envolver o resultado em código TypeScript, constante exportada ou arquivo de destino.
+diff --git a/.agents/skills/sdd-prompt-builder/references/prompt-building-rules.md b/.agents/skills/sdd-prompt-builder/references/prompt-building-rules.md
+index 8e5680d9..4c6c3835 100644
+--- a/.agents/skills/sdd-prompt-builder/references/prompt-building-rules.md
++++ b/.agents/skills/sdd-prompt-builder/references/prompt-building-rules.md
+@@ -113,6 +113,13 @@ Usar somente para critérios rígidos de término, falha parcial, overflow ou re
+ 
+ Descrever apenas o que afeta a execução. Se configuração de ferramenta estiver resolvida na API, mencionar isso de forma breve.
+ 
++Quando o prompt chama uma ferramenta com efeito fora do texto, a descrição dela é contrato, não resumo (lição 3 do ESCOPO F23). Escrevê-la a partir do bloco `#### Ferramenta` do DESIGN:
++
++- **Nome:** o nome é o verbo do efeito (`enviar_cobranca`, `consultar_saldo`), nunca um rótulo vago como `processar`.
++- **Descrição:** diz o efeito, se é reversível e, na irreversível, quando não usar e qual ferramenta só de leitura usar no lugar.
++- **O que não faz:** a descrição escreve também o que a ferramenta não faz, para a IA não inferir um efeito a mais.
++- **Argumentos:** a descrição não substitui a validação. Quem segura a ação errada é a validação em código de cada argumento com efeito externo; ela fica no contrato do DESIGN (`#### Ferramenta`) e é testada com o caso recusado.
++
+ ## Otimização
+ 
+ Ao refinar um pedido:
+diff --git a/.agents/skills/sdd-prompt-builder/references/sdd-integration.md b/.agents/skills/sdd-prompt-builder/references/sdd-integration.md
+index 85d521f7..afb6d964 100644
+--- a/.agents/skills/sdd-prompt-builder/references/sdd-integration.md
++++ b/.agents/skills/sdd-prompt-builder/references/sdd-integration.md
+@@ -29,6 +29,10 @@ O caller deve compilar e fornecer, para cada prompt do inventário `LLM Prompts`
+    Estágio LLM de uma LOOP_SPEC não tem linha própria: o contrato dele é o bloco da linha `Tipo=loop` mais a
+    linha do estágio na tabela de estágios e o contrato de saída dele em PROMPTS PENDENTES.
+ 
++   Estes 6 campos são do bloco `#### Prompt`. O bloco `#### Ferramenta` é outro (6 campos: Efeito, Reversível?,
++   Alternativa só leitura, Argumentos com efeito externo, Confirmação humana, Usada por); ele não vira prompt e alimenta
++   o `<tools>` do prompt que a usa (`Usada por`).
++
+ 3. Material de referência literal:
+    - conteúdo bruto de schema, regra, trecho de UX ou outro material;
+    - não receber somente ponteiros como `[arquivo:linha]` quando o conteúdo for necessário
+@@ -83,6 +87,7 @@ A coluna `Tipo` do inventário decide o caminho:
+ |---|---|---|
+ | `one-shot` | chamada única: system prompt, classificador, sintetizador, passe único | esta skill, direto |
+ | `loop` | processo iterativo que re-prompta o modelo com base na própria saída anterior | primeiro a `sdd-loop-builder` (a LOOP_SPEC); depois **um prompt por estágio LLM**, cada um por esta skill |
++| `ferramenta` | `Tipo=ferramenta`: ação com efeito fora do texto que um prompt chama | a skill não constrói um prompt de linha própria; a descrição da ferramenta é escrita por esta skill a partir do bloco `#### Ferramenta` do contrato, seguindo a seção `<tools>` de `prompt-building-rules.md`; a validação dos argumentos é código (não prompt) e fica fora desta skill |
+ 
+ Sinal decisivo: *o processo re-prompta o modelo com base na própria saída anterior?* Sim →
+ `loop`.
+diff --git a/.agents/skills/sdd-seguranca/SKILL.md b/.agents/skills/sdd-seguranca/SKILL.md
+index ca13257d..26d18254 100644
+--- a/.agents/skills/sdd-seguranca/SKILL.md
++++ b/.agents/skills/sdd-seguranca/SKILL.md
+@@ -5,7 +5,7 @@ compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada
+ license: MIT
+ metadata:
+   author: Roberto Dias Duarte
+-  version: "1.7.0"
++  version: "1.7.1"
+   updated: "2026-12"
+   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
+   fase: "Seg"
+@@ -14,7 +14,7 @@ metadata:
+ # sdd-seguranca — segurança do app, da ideia à publicação
+ 
+ Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
+-`sdd-seguranca v1.7.0 · dez/2026`
++`sdd-seguranca v1.7.1 · dez/2026`
+ 
+ A IA constrói o caminho feliz e esquece a tranca. Esta skill lembra a tranca na fase em que ela custa menos:
+ pergunta no Define, decide no Design, previne no Build e confere antes de publicar. A fonte de tudo é
+diff --git a/.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md b/.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md
+index 30b1c004..b8f859b6 100644
+--- a/.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md
++++ b/.agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md
+@@ -326,7 +326,7 @@ Dispensa de um achado da varredura: na linha dele, ou na de cima, um comentário
+ - padrao: só à mão
+ - arquivos: *
+ - frase: Cada agente do app tem credencial própria com a permissão mínima, teto de ações e de gasto por execução e um interruptor documentado; ação que apaga, paga ou envia pede confirmação humana.
+-- evitar: Para cada agente, escreva o que ele pode fazer, com qual credencial, até quanto, e quem o desliga.
++- evitar: Para cada agente, escreva o que ele pode fazer, com qual credencial, até quanto, e quem o desliga. Para cada ferramenta que o agente chama, o contrato (o que ela muda, se desfaz, a alternativa só leitura, a confirmação humana da que não desfaz e a validação em código de cada argumento) fica numa linha `Tipo=ferramenta` do DESIGN, no inventário de LLM Prompts.
+ - at: If um agente tenta uma ação fora da permissão dele, or passa do teto de ações ou de gasto, then the system shall recusar e registrar a tentativa.
+ - confira: Para cada agente: que credencial ele usa? O que ele pode apagar, pagar ou enviar? Qual o teto? Quem o desliga, e como? Uma pergunta sem resposta é falha.
+ - ref: OWASP LLM06:2025 · OWASP LLM10:2025 · CWE-250
+diff --git a/MANIFEST.txt b/MANIFEST.txt
+index 10ce02d5..c8be6290 100644
+--- a/MANIFEST.txt
++++ b/MANIFEST.txt
+@@ -770,6 +770,7 @@ tests/test_f21_textos.py
+ tests/test_f22_upgrade.py
+ tests/test_f22_versao.py
+ tests/test_f23_custo.py
++tests/test_f23a1_ferramenta.py
+ tests/test_f23b2_papeis.py
+ tests/test_f23b3_revisao.py
+ tests/test_f24_release_enxuta.py
+diff --git a/docs/llm-in-code.md b/docs/llm-in-code.md
+index c909e0e9..79f3c565 100644
+--- a/docs/llm-in-code.md
++++ b/docs/llm-in-code.md
+@@ -36,12 +36,43 @@ When the DEFINE says `LLM Prompts: true`, the Design copies the section from
+ **After updating the package**, a DESIGN in progress with the old inventory fails `design-lint.py` once. It is not a
+ defect in the design and no code has to change: copy the columns and fields from the fragment.
+ 
++## A tool in the inventory
++
++Every tool the AI calls (one that saves, closes, sends or deletes, and one that only reads) is its own row
++with `Tipo=ferramenta`, plus a `#### Ferramenta N:` block (N is the row's `#`). The name is the verb of the effect:
++`close_month` closes the month, `view_balance` only shows. The lint checks the 6 fields of the block and never judges
++the name; the model picks a tool by its name, so a vague one ("manage", "process", "run") is a rename for the Design.
++
++Illustrative example (not data from any project). The labels are the Portuguese ones of the fragment, because the
++lint reads them as written:
++
++| # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
++|---|---|---|---|---|---|---|---|---|---|---|
++| 1 | assistant | one-shot | `src/assistant.txt` | v1 | any | user message | chat screen | n/a | n/a | novo |
++| 2 | close_month | ferramenta | `src/tools/close_month.py` | v1 | n/a | n/a | n/a | n/a | n/a | n/a |
++
++#### Ferramenta 2: close_month
++
++| Atributo | Valor |
++|---|---|
++| **Efeito** | Closes the accounting month; no entry can be posted to it afterwards. |
++| **Reversível?** | não |
++| **Alternativa só leitura** | `view_balance`, which shows the month's balance without closing it. |
++| **Confirmação humana** | Human confirmation: the person in charge of the closing accepts on the screen before the action runs; the code refuses the AI call without the acceptance. |
++| **Argumentos com efeito externo** | `phone`: the code accepts only digits, 10 or 11 of them, with the area code, and refuses anything else, including a key shaped like `sk-` |
++| **Usada por** | 1 |
++
++(The one-shot row has its own `#### Prompt 1:` block; it is left out here.)
++
+ ## The router in the Build
+ 
+ Step 4 of `sdd-build`, for a file in the inventory:
+ 
+ - `Tipo=one-shot` goes to the skill in `prompts.builder_skill`;
+ - `Tipo=loop` goes to `sdd-loop-builder` first, then to the prompt skill once per LLM stage, all in the same turn;
++- `Tipo=ferramenta`: the description is written by the prompt skill (`<tools>`); the argument validation is code, with
++  one refused-argument test each; for an irreversible tool, also a test that the AI call without human confirmation
++  does not run;
+ - no `Tipo` (an old DESIGN): the deciding question above; in doubt, `loop`, recorded in the report;
+ - a missing skill blocks that item, never improvised.
+ 
+diff --git a/docs/pt-BR/llm-in-code.md b/docs/pt-BR/llm-in-code.md
+index 8f9b22d5..d91ef9bd 100644
+--- a/docs/pt-BR/llm-in-code.md
++++ b/docs/pt-BR/llm-in-code.md
+@@ -35,6 +35,34 @@ linha por prompt de produção, com `Tipo`, `Versão`, `Completeness` e `Refator
+ **Depois de atualizar o pacote**, um DESIGN em andamento com o inventário antigo reprova no `design-lint.py` uma vez. Não
+ é defeito do desenho, e nenhum código precisa mudar: copie as colunas e os campos do fragmento.
+ 
++## Uma ferramenta no inventário
++
++Toda ferramenta que a IA chama (a que grava, fecha, envia ou apaga, e a que só lê) é uma linha própria com
++`Tipo=ferramenta`, mais um bloco `#### Ferramenta N:` (N é o `#` da linha). O nome é o verbo do efeito: `fechar_mes`
++fecha o mês, `ver_balancete` só mostra. O lint confere os 6 campos do bloco e nunca julga o nome; o modelo escolhe a
++ferramenta pelo nome, então um nome vago ("gerenciar", "processar", "executar") é um renome para o Design.
++
++Exemplo ilustrativo (não é dado de nenhum projeto). Os rótulos são os do fragmento, porque o lint os lê como estão
++escritos:
++
++| # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
++|---|---|---|---|---|---|---|---|---|---|---|
++| 1 | assistente | one-shot | `src/assistente.txt` | v1 | qualquer | mensagem da pessoa | tela do chat | n/a | n/a | novo |
++| 2 | fechar_mes | ferramenta | `src/ferramentas/fechar_mes.py` | v1 | n/a | n/a | n/a | n/a | n/a | n/a |
++
++#### Ferramenta 2: fechar_mes
++
++| Atributo | Valor |
++|---|---|
++| **Efeito** | Fecha o mês contábil; depois disso, nenhum lançamento entra nele. |
++| **Reversível?** | não |
++| **Alternativa só leitura** | `ver_balancete`, que mostra o balancete do mês sem fechá-lo. |
++| **Confirmação humana** | Confirmação humana: o responsável pelo fechamento aceita na tela antes de a ação executar; o código recusa a chamada da IA sem o aceite. |
++| **Argumentos com efeito externo** | `telefone`: o código aceita só dígitos, 10 ou 11, com DDD, e recusa qualquer outra coisa, inclusive uma chave com forma de `sk-` |
++| **Usada por** | 1 |
++
++(A linha one-shot tem o próprio bloco `#### Prompt 1:`; ele fica de fora aqui.)
++
+ ## O roteador no Build
+ 
+ Passo 4 da `sdd-build`, para um arquivo do inventário:
+@@ -42,6 +70,9 @@ Passo 4 da `sdd-build`, para um arquivo do inventário:
+ - `Tipo=one-shot` vai para a skill de `prompts.builder_skill`;
+ - `Tipo=loop` vai primeiro para a `sdd-loop-builder` e depois para a skill de prompt, uma vez por estágio LLM, tudo no
+   mesmo turno;
++- `Tipo=ferramenta`: a descrição é escrita pela skill de prompt (`<tools>`); a validação dos argumentos é código, com um
++  teste de argumento recusado para cada um; numa ferramenta irreversível, também um teste de que a chamada da IA sem a
++  confirmação humana não executa;
+ - sem `Tipo` (DESIGN antigo): a pergunta que decide, acima; na dúvida, `loop`, com registro no relatório;
+ - skill ausente bloqueia aquele item, nunca se improvisa.
+ 
+diff --git a/sdd/bin/design-lint.py b/sdd/bin/design-lint.py
+index 8a8eeb4f..7d177c40 100644
+--- a/sdd/bin/design-lint.py
++++ b/sdd/bin/design-lint.py
+@@ -12,9 +12,15 @@ Regras:
+     linhas, e a última coluna (Dependencies) citando só linhas que existem, sem a própria linha e sem
+     ciclo (`None`, `—` e vazio = sem dependência). Ciclo deixa o build sem ordem possível.
+   - Com a seção `## LLM Prompts` (só existe quando o DEFINE tem o flag `true`): o subtítulo `### Inventário`
+-    com as colunas Tipo, Versão, Completeness e Refator de? e ≥1 linha; Tipo é one-shot ou loop; um bloco
+-    `#### Prompt N:` por linha, cada um com Autônomo?, Verification interna e Eval mínimo pré-ship
+-    preenchidos. Molde: sdd/templates/fragments/LLM_PROMPTS_DESIGN.md. DESIGN sem a seção não muda.
++    com as colunas Tipo, Versão, Completeness e Refator de? e ≥1 linha; Tipo é one-shot, loop ou ferramenta.
++    Cada linha one-shot ou loop tem um bloco `#### Prompt N:` (pareado na ordem), com Autônomo?, Verification
++    interna e Eval mínimo pré-ship preenchidos (e, no loop, Intenção, Perfil de risco dos efeitos e Ground
++    truth disponível). Cada linha ferramenta tem um bloco `#### Ferramenta N:`, onde N é o `#` da linha, com
++    Efeito, Reversível? (sim ou não), Argumentos com efeito externo e Usada por; com `não`, também
++    Alternativa só leitura e Confirmação humana. Cada argumento vem como `argumento`: validação (ou
++    `nenhum`) e Usada por só cita linhas one-shot ou loop. Campo vazio, só traço ou com chaves de molde é
++    falta; a linha ferramenta não leva campo de prompt. Molde: sdd/templates/fragments/LLM_PROMPTS_DESIGN.md.
++    DESIGN sem a seção, ou sem linha ferramenta, não muda.
+   - Aviso, sem reprovar (F18/F20): o DEFINE ao lado (DESIGN_X.md → DEFINE_X.md, mesma pasta) tem a linha
+     `| **Segurança** |` com 1 ou mais itens aplicados, e o DESIGN não tem `## Segurança` com conteúdo: o
+     "como evitar" de cada item aplicado é decisão de design. Imprime ⚠️ e o exit não muda.
+@@ -46,8 +52,15 @@ TITULO_PROMPTS = re.compile(r"^##\s+(\d+(?:\.\d+)*\.?\s*)?\*{0,2}LLM\s+prompts?\
+ TITULO_PROMPTS_QUASE = re.compile(r"^##\s+(\d+(?:\.\d+)*\.?\s*)?\*{0,2}LLM\s+prompts\b", re.I)
+ CHAVE = re.compile(r"\{[^{}\n]*\}")
+ CHAVE_MOLDE = re.compile(r"\{[^{}\n\"':]*\}")
++# Na ferramenta, `{10,11}` (quantificador de regex) é validação concreta, não molde.
++CHAVE_MOLDE_FERRAMENTA = re.compile(r"\{(?!\d+(?:,\d*)?\})[^{}\n\"':]*\}")
+ VAZIO_OU_TRACO = re.compile(r"^[\s`*–—-]*$")
+ CAMPOS_LOOP = ("Intenção", "Perfil de risco dos efeitos", "Ground truth disponível")
++BLOCO_FERRAMENTA = re.compile(r"^#### Ferramenta (\d+)\s*:")
++CAMPOS_FERRAMENTA = ("Efeito", "Reversível?", "Argumentos com efeito externo", "Usada por")
++CAMPOS_IRREVERSIVEL = ("Alternativa só leitura", "Confirmação humana")
++FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:\s*[^\s–—-]")
++NENHUM = re.compile(r"^\W*nenhum\b", re.I)
+ 
+ 
+ def secao(linhas: list, titulo: str):
+@@ -98,6 +111,76 @@ def parece_inventario(linhas: list, inicio: int) -> bool:
+     return False
+ 
+ 
++def vazio_ou_molde(valor: str) -> bool:
++    """Campo sem conteúdo: vazio, só traço ou com chaves de molde (JSON e quantificador de regex são valor)."""
++    return bool(VAZIO_OU_TRACO.match(valor)) or bool(CHAVE_MOLDE_FERRAMENTA.search(valor))
++
++
++def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> list:
++    """Faltas do contrato de cada linha `ferramenta` do inventário (número do `#` -> nome) e dos blocos dela."""
++    faltas = []
++    blocos = {}
++    for i, ln in enumerate(corpo):
++        m = BLOCO_FERRAMENTA.match(ln)
++        if m:
++            fim = next((j for j in range(i + 1, len(corpo)) if corpo[j].startswith(("#### ", "### "))), len(corpo))
++            if int(m.group(1)) in blocos:
++                faltas.append("dois blocos #### Ferramenta %d (cada ferramenta tem um só)" % int(m.group(1)))
++                continue
++            blocos[int(m.group(1))] = corpo[i + 1:fim]
++    for n, nome in sorted(ferramentas.items()):
++        if n not in blocos:
++            faltas.append("linha %d do inventário (ferramenta '%s') sem o bloco #### Ferramenta %d" % (n, nome, n))
++    for n in sorted(blocos):
++        if n not in ferramentas:
++            faltas.append("bloco #### Ferramenta %d sem linha ferramenta no inventário" % n)
++            continue
++        nome = ferramentas[n]
++        valores = {}
++        for ln in blocos[n]:
++            if ln.lstrip().startswith("|"):
++                cels = celulas(ln)
++                if len(cels) >= 2:
++                    valores.setdefault(cels[0].strip("*"), cels[1])
++
++        def falta(campo):
++            return "Ferramenta %d (%s) sem o campo %s" % (n, nome, campo)
++
++        for campo in CAMPOS_FERRAMENTA:
++            if campo not in valores or vazio_ou_molde(valores[campo]):
++                faltas.append(falta(campo))
++        reversivel = valores.get("Reversível?", "").strip("`* ").lower()
++        if "Reversível?" in valores and not vazio_ou_molde(valores["Reversível?"]) and reversivel not in ("sim", "não"):
++            faltas.append("Ferramenta %d (%s) com Reversível? '%s' (esperado sim ou não)" % (n, nome, reversivel))
++        if reversivel == "não":
++            for campo in CAMPOS_IRREVERSIVEL:
++                valor = valores.get(campo, "")
++                if vazio_ou_molde(valor) or valor.strip("`* .").lower() == "n/a":
++                    faltas.append("Ferramenta %d (%s) irreversível sem %s" % (n, nome, campo))
++        argumentos = valores.get("Argumentos com efeito externo", "")
++        if not vazio_ou_molde(argumentos) and not NENHUM.match(argumentos):
++            itens = [x.strip() for x in argumentos.split(";") if x.strip()]
++            if not itens:
++                faltas.append(falta("Argumentos com efeito externo"))
++            for item in itens:
++                if not FORMA_ARGUMENTO.match(item):
++                    faltas.append("Ferramenta %d (%s): argumento sem validação em código: %s" % (n, nome, item))
++        usada = valores.get("Usada por", "")
++        if not vazio_ou_molde(usada):
++            refs = [x for x in (x.strip("`* .") for x in re.split(r"[,;\s]+", usada)) if x]
++            if not refs:
++                faltas.append(falta("Usada por"))
++            for ref in refs:
++                if not (ref.isdigit() and int(ref) in numeros_prompt):
++                    faltas.append("Ferramenta %d (%s): Usada por cita %s, que não é linha one-shot nem loop do "
++                                  "inventário" % (n, nome, ref))
++        # Outra linha do contrato com chaves de molde no valor.
++        for campo, valor in valores.items():
++            if campo and campo not in CAMPOS_FERRAMENTA + CAMPOS_IRREVERSIVEL and CHAVE_MOLDE.search(valor):
++                faltas.append("Ferramenta %d (%s) com %s sem preencher" % (n, nome, campo))
++    return faltas
++
++
+ def lint_prompts(linhas: list) -> list:
+     """Faltas do inventário de prompts: [] com a seção certa ou sem a seção."""
+     inicio = next((i for i, ln in enumerate(linhas) if TITULO_PROMPTS.match(ln)), None)
+@@ -123,7 +206,10 @@ def lint_prompts(linhas: list) -> list:
+         elif tabela:
+             break
+     n_linhas = 0
+-    tipos = []
++    n_prompt = 0
++    tipos_prompt = []
++    ferramentas = {}
++    numeros_prompt = set()
+     if not tabela:
+         faltas.append("o inventário não tem tabela")
+     else:
+@@ -131,24 +217,44 @@ def lint_prompts(linhas: list) -> list:
+         faltas += ["falta a coluna %s no inventário" % c for c in COLUNAS_PROMPT if c not in cabecalho]
+         dados = [ln for ln in tabela[1:] if not re.fullmatch(r"[\s|:-]+", ln)]
+         n_linhas = len(dados)
++        n_prompt = n_linhas   # sem a coluna Tipo, toda linha é de prompt (contagem de antes da F23A1)
+         if not dados:
+             faltas.append("o inventário não tem nenhuma linha de prompt")
+         if "Tipo" in cabecalho:
+             coluna = cabecalho.index("Tipo")
++            n_prompt = 0
++            c_num = cabecalho.index("#") if "#" in cabecalho else None
++            c_nome = cabecalho.index("Nome") if "Nome" in cabecalho else None
+             for n, ln in enumerate(dados, 1):
+                 cels = celulas(ln)
+                 valor = cels[coluna].strip("`") if coluna < len(cels) else ""
+                 if any(CHAVE.search(c) for c in cels):
+                     faltas.append("linha %d do inventário com o que está entre chaves sem preencher" % n)
+-                tipos.append(valor)
+-                if valor not in ("one-shot", "loop"):
+-                    faltas.append("linha %d do inventário com Tipo '%s' (esperado one-shot ou loop)" % (n, valor))
++                numero = n
++                if c_num is not None and c_num < len(cels) and cels[c_num].strip().isdigit():
++                    numero = int(cels[c_num])
++                nome = cels[c_nome].strip("`*") if c_nome is not None and c_nome < len(cels) else ""
++                if valor == "ferramenta":
++                    if c_nome is not None and VAZIO_OU_TRACO.match(nome):
++                        faltas.append("linha %d do inventário (ferramenta) sem Nome" % n)
++                    if numero in ferramentas:
++                        faltas.append("linha %d do inventário repete o # %d de outra ferramenta" % (n, numero))
++                    else:
++                        ferramentas[numero] = nome
++                    continue
++                n_prompt += 1
++                tipos_prompt.append(valor)
++                if valor in ("one-shot", "loop"):
++                    numeros_prompt.add(numero)
++                else:
++                    faltas.append("linha %d do inventário com Tipo '%s' (esperado one-shot, loop ou ferramenta)"
++                                  % (n, valor))
+     blocos = [i for i, ln in enumerate(corpo) if BLOCO_PROMPT.match(ln)]
+     for k, i in enumerate(blocos):
+         fim_bloco = next((j for j in range(i + 1, len(corpo)) if corpo[j].startswith(("#### ", "### "))), len(corpo))
+         trecho = corpo[i + 1:fim_bloco]
+         titulo = corpo[i].lstrip("# ").split(":")[0]
+-        campos = CAMPOS_PROMPT + (CAMPOS_LOOP if k < len(tipos) and tipos[k] == "loop" else ())
++        campos = CAMPOS_PROMPT + (CAMPOS_LOOP if k < len(tipos_prompt) and tipos_prompt[k] == "loop" else ())
+         for campo in campos:
+             achado = [celulas(ln) for ln in trecho
+                       if ln.lstrip().startswith("|") and celulas(ln)[0].strip("*") == campo]
+@@ -165,8 +271,9 @@ def lint_prompts(linhas: list) -> list:
+             # Só o molde conta: `{"nota": 0}`, um JSON preenchido, é valor legítimo.
+             if len(cels) >= 2 and nome not in campos and nome and CHAVE_MOLDE.search(cels[1]):
+                 faltas.append("%s com %s sem preencher" % (titulo, nome))
+-    if tabela and n_linhas and len(blocos) != n_linhas:
+-        faltas.append("são %d linha(s) no inventário e %d bloco(s) de contrato" % (n_linhas, len(blocos)))
++    if tabela and n_linhas and len(blocos) != n_prompt:
++        faltas.append("são %d linha(s) no inventário e %d bloco(s) de contrato" % (n_prompt, len(blocos)))
++    faltas += lint_ferramentas(corpo, ferramentas, numeros_prompt)
+     return [FRASE_PROMPTS] + ["  " + f for f in faltas] if faltas else []
+ 
+ 
+diff --git a/sdd/templates/DESIGN_TEMPLATE.md b/sdd/templates/DESIGN_TEMPLATE.md
+index 81de279f..4053cdd3 100644
+--- a/sdd/templates/DESIGN_TEMPLATE.md
++++ b/sdd/templates/DESIGN_TEMPLATE.md
+@@ -168,9 +168,11 @@
+ ---
+ 
+ <!-- Só com `LLM Prompts: true` no DEFINE: copie aqui a seção de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md.
+-Inventário: # · Nome · Tipo · Arquivo de destino · Versão · Provedor/Modelo · Origem da entrada · Consumidor da saída ·
+-Material de referência · Completeness · Refator de?. Contrato por prompt: Tom/audiência · Tipo de saída ·
+-Fallback aprovado · Autônomo? · Verification interna · Eval mínimo pré-ship. Com `false`, não há seção. -->
++Inventário: # · Nome · Tipo (one-shot, loop ou ferramenta) · Arquivo de destino · Versão · Provedor/Modelo · Origem da entrada ·
++Consumidor da saída · Material de referência · Completeness · Refator de?. Contrato por prompt: Tom/audiência · Tipo de saída ·
++Fallback aprovado · Autônomo? · Verification interna · Eval mínimo pré-ship. Linha `ferramenta`: bloco `#### Ferramenta N:` com
++Efeito · Reversível? · Alternativa só leitura · Confirmação humana · Argumentos com efeito externo · Usada por.
++Com `false`, não há seção. -->
+ 
+ ## Data Flow
+ 
+diff --git a/sdd/templates/fragments/LLM_PROMPTS_DESIGN.md b/sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+index 22e1d9df..a712ba1e 100644
+--- a/sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
++++ b/sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+@@ -18,24 +18,35 @@ chama skill de prompt: a fase Build faz isso, com o contrato em mãos.
+ |---|---|---|
+ | `one-shot` | chamada única: system prompt, classificador, sintetizador, passe único | a skill de `prompts.builder_skill` |
+ | `loop` | processo que re-prompta o modelo com base na própria saída anterior: reavaliar até, gerador + avaliador, retry com julgamento | `sdd-loop-builder` primeiro (a LOOP_SPEC); depois um prompt por estágio LLM, pela skill de `prompts.builder_skill` |
++| `ferramenta` | função que a IA do app chama (a que grava, fecha, envia ou apaga, e a que só lê): ganha linha própria, com o contrato no bloco `#### Ferramenta N:` | a descrição, a skill de `prompts.builder_skill` (`<tools>`); a validação de cada argumento, em código, com teste |
+ 
+ Sinal decisivo: *o processo re-prompta o modelo com base na própria saída anterior?* Sim, `loop`. Na
+ dúvida, `loop`. Laço só de código, sem modelo, e orquestração interna do método não entram no inventário.
+ 
++Ferramenta que a IA chama é outra pergunta: *o modelo pode acionar isto?* Sim, linha
++`ferramenta` (a que só lê também: `Reversível?` sim e `nenhum` nos argumentos), além da linha do prompt que a chama. Regra do nome: o nome é o verbo do efeito: `fechar_mes` fecha o mês,
++`ver_balancete` só mostra. Nome que diz "gerenciar", "processar" ou "executar" não diz o que a ferramenta
++faz e o modelo escolhe pelo nome; renomeie. Numa linha `ferramenta`, as colunas só de prompt (Origem da
++entrada, Consumidor da saída, Material de referência, Completeness, Refator de?) ficam `n/a`.
++
+ ### Inventário
+ 
+ | # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
+ |---|---|---|---|---|---|---|---|---|---|---|
+ | 1 | {nome} | one-shot | `{caminho do arquivo}` | {v1} | {provedor e modelo} | {de onde vem o dado} | {quem consome a saída} | {schema, regra ou trecho} | {itens contáveis, ou n/a} | {versão anterior, ou novo} |
+ 
++Em `Tipo=ferramenta`, o arquivo de destino é o do código que implementa a ferramenta, onde ficam também a
++descrição que o modelo lê e a validação dos argumentos.
++
+ Em `Tipo=loop`, o arquivo de destino é `<pasta do processo>/LOOP_SPEC.md`. Cada estágio LLM grava em
+ `<pasta do processo>/<estágio>.<ext>`, com o nome da coluna `arquivo` da tabela de estágios. Esses
+ arquivos contam como inventariados e como previstos no File Manifest, derivados da linha.
+ 
+ ### Contrato por prompt
+ 
+-Um bloco por linha do inventário, na mesma ordem. Quanto mais concreto, melhor o prompt: a skill de
+-prompt não deve inferir nada.
++Um bloco `#### Prompt N:` por linha `one-shot` ou `loop` do inventário, na mesma ordem. Quanto mais
++concreto, melhor o prompt: a skill de prompt não deve inferir nada. A linha `ferramenta` não tem bloco
++de prompt: o contrato dela é o bloco `#### Ferramenta N:`, mais adiante.
+ 
+ #### Prompt 1: {nome}
+ 
+@@ -64,6 +75,34 @@ Só em `Tipo=loop`, 3 linhas a mais na tabela, porque a `sdd-loop-builder` para
+ - {provedor e modelo}
+ - {formato de saída}
+ 
++### Contrato por ferramenta
++
++Um bloco `#### Ferramenta N:` por linha `ferramenta`, onde N é o `#` da linha no inventário. Copie o molde
++abaixo e troque o que está entre chaves; o molde fica dentro de uma cerca de código para o
++`design-lint.py` não o ler como contrato já preenchido.
++
++```text
++#### Ferramenta {N}: {nome}
++
++| Atributo | Valor |
++|---|---|
++| **Efeito** | {o que a ferramenta muda, uma frase} |
++| **Reversível?** | {sim ou não} |
++| **Alternativa só leitura** | {a ferramenta que mostra sem mudar; n/a se Reversível? é sim} |
++| **Confirmação humana** | {quem aceita antes de a ação executar e onde o código recusa sem o aceite; n/a se sim} |
++| **Argumentos com efeito externo** | {`argumento`: validação do código; outro: validação ; ou nenhum} |
++| **Usada por** | {números de linhas one-shot ou loop, separados por vírgula} |
++```
++
++- **Efeito** e **Reversível?** são sempre obrigatórios. `Reversível?` é `sim` ou `não`, só isso.
++- Com `não`, a **Alternativa só leitura** (a ferramenta que mostra o resultado sem mudar nada) e a
++  **Confirmação humana** (quem aceita e onde o código recusa a chamada sem o aceite) também são
++  obrigatórias. A confirmação é do código, não do prompt: instrução no texto do prompt não segura a ação.
++- Cada argumento que muda algo fora do prompt (número de telefone, valor, destinatário, período) entra em
++  **Argumentos com efeito externo**, na forma `` `argumento`: validação ``, separados por `;`, ou
++  `nenhum`. A validação é a que o código faz antes de agir, não o que o prompt pede ao modelo.
++- **Usada por** lista os números das linhas `one-shot` ou `loop` do inventário que chamam a ferramenta.
++
+ ### Versionamento
+ 
+ - Prompt que já atendeu ao menos uma requisição real não se edita: refator cria `v{N+1}/`.
+@@ -76,6 +115,10 @@ Só em `Tipo=loop`, 3 linhas a mais na tabela, porque a `sdd-loop-builder` para
+   Num arquivo deste inventário, a saída 2 é o esperado e o arquivo é gravado.
+ - **`one-shot`:** a skill de `prompts.builder_skill` recebe a linha, o bloco do contrato e o material de
+   referência literal; o texto devolvido é gravado no destino no mesmo turno.
++- **`ferramenta`:** a skill de `prompts.builder_skill` escreve a descrição da ferramenta a partir do bloco
++  `#### Ferramenta N:`; o código ganha a validação de cada argumento; a Build escreve um teste por argumento
++  recusado e, para cada ferramenta irreversível, um teste em que a chamada da IA sem a confirmação humana
++  não executa. Não há prompt a gravar na linha: a descrição vai no prompt que usa a ferramenta (`Usada por`).
+ - **`loop`:** `sdd-loop-builder` recebe o contrato e devolve o bloco com a LOOP_SPEC, a tabela de estágios, os
+   prompts pendentes e o Verify Gate. Para cada estágio LLM, a skill de `prompts.builder_skill` recebe o bloco da
+   linha, a linha do estágio e o contrato dele em PROMPTS PENDENTES. O bloco inteiro e cada prompt são gravados no
+diff --git a/tests/test_contrato_build_release.py b/tests/test_contrato_build_release.py
+index f813b2bc..2271c728 100644
+--- a/tests/test_contrato_build_release.py
++++ b/tests/test_contrato_build_release.py
+@@ -72,7 +72,7 @@ class SddRelease(unittest.TestCase):
+ 
+ class SddBuild(unittest.TestCase):
+     def test_versao(self):
+-        self.assertEqual(versao(BUILD), "2.18.0")
++        self.assertEqual(versao(BUILD), "2.19.0")
+ 
+     def test_passo_4b_manda_ler_a_referencia(self):
+         passo = ler(BUILD).split("### 4b. Migration", 1)[1].split("### 5.", 1)[0]
+@@ -267,7 +267,7 @@ class RevisaoAdversarial(unittest.TestCase):
+         self.assertIn("nunca os dois em paralelo", s)
+         self.assertIn("--um-engine", s)
+         self.assertIn("diversidade: nenhuma", s)
+-        self.assertEqual(versao(DESIGN), "2.12.0")   # F30 S2: tabela de sabotagens
++        self.assertEqual(versao(DESIGN), "2.13.0")   # F30 S2: tabela de sabotagens
+ 
+     def test_templates_citam_o_script(self):
+         for rel in ("sdd/templates/fragments/RESUMO_ETAPA.md", "sdd/templates/fragments/ADVISOR_CONSULT.md",
+diff --git a/tests/test_correcoes_w0.py b/tests/test_correcoes_w0.py
+index 831b4627..b9e8999a 100644
+--- a/tests/test_correcoes_w0.py
++++ b/tests/test_correcoes_w0.py
+@@ -142,7 +142,7 @@ class AvaliadorFrescoSoGravaEvidencia(unittest.TestCase):
+                        r"`sdd/reports/evidence/\{F\}/AVAL-\*\.log`")
+ 
+     def test_versao_do_build(self):
+-        self.assertEqual(versao(SKILLS / "sdd-build/SKILL.md"), "2.18.0")   # F22: sem o LM-004 no texto
++        self.assertEqual(versao(SKILLS / "sdd-build/SKILL.md"), "2.19.0")   # F22: sem o LM-004 no texto
+ 
+     def test_os_dois_briefs_permitem_so_o_log_aval(self):
+         texto = ler(CONTEXTO_FRESCO)
+diff --git a/tests/test_design_lint.py b/tests/test_design_lint.py
+index f6533515..37789cfa 100644
+--- a/tests/test_design_lint.py
++++ b/tests/test_design_lint.py
+@@ -287,6 +287,276 @@ class Prompts(Sandbox):
+         self.reprova(antigo, "falta o subtítulo ### Inventário")
+ 
+ 
++LINHA_FERRAMENTA = ("| 2 | fechar_mes | ferramenta | `app/ferramentas.py` | v1 | n/a | n/a | n/a | n/a | n/a | n/a |\n")
++BLOCO_FERRAMENTA = (
++    "#### Ferramenta 2: fechar_mes\n\n"
++    "| Atributo | Valor |\n|---|---|\n"
++    "| **Efeito** | fecha o mês contábil e trava os lançamentos do período |\n"
++    "| **Reversível?** | não |\n"
++    "| **Alternativa só leitura** | `ver_balancete` |\n"
++    "| **Confirmação humana** | o responsável pelo fechamento aceita na tela; o código recusa a chamada da IA sem o aceite |\n"
++    "| **Argumentos com efeito externo** | `mes`: formato AAAA-MM de um mês já encerrado; "
++    "`telefone`: só dígitos, 10 ou 11, com DDD |\n"
++    "| **Usada por** | 1 |\n\n"
++)
++CAMPOS_DA_FERRAMENTA = ("Efeito", "Reversível?", "Argumentos com efeito externo", "Usada por")
++MENSAGENS_DE_FERRAMENTA = re.compile(r"Ferramenta \d+ \(|sem o bloco #### Ferramenta|sem linha ferramenta no inventário|"
++                                     r"esperado one-shot, loop ou ferramenta")
++
++
++class Ferramentas(Sandbox):
++    """DEFINE F23A1 AT-001 a AT-006: o contrato de cada linha `ferramenta` do inventário."""
++
++    def setUp(self):
++        super().setUp()
++        self.base = FIXTURE.read_text(encoding="utf-8")
++        sem = preenchido((RAIZ / "sdd/templates/fragments/LLM_PROMPTS_DESIGN.md").read_text(encoding="utf-8"))
++        self.sem_ferramenta = sem
++        linha_1 = sem[sem.index("| 1 | x |"):]
++        linha_1 = linha_1[:linha_1.index("\n") + 1]
++        self.secao = sem.replace(linha_1, linha_1 + LINHA_FERRAMENTA, 1).replace(
++            "### Versionamento", BLOCO_FERRAMENTA + "### Versionamento", 1)
++        self.assertIn(LINHA_FERRAMENTA, self.secao)
++        self.assertIn(BLOCO_FERRAMENTA, self.secao)
++
++    def lint(self, secao: str) -> tuple:
++        p = self.escreve(self.tmp, "DESIGN_X.md", self.base + "\n" + secao)
++        rc, out, err = self.roda([PYTHON, "-B", SCRIPT, p], self.tmp)
++        return rc, out + err
++
++    def reprova(self, secao: str, trecho: str):
++        rc, out = self.lint(secao)
++        self.assertEqual(rc, 1, out)
++        self.assertIn(trecho, out)
++        self.assertIn("mudou na v2.5.0", out)
++        self.assertLess(out.index("mudou na v2.5.0"), out.index(trecho))
++        self.assertIn("RESULTADO: VERMELHO", out)
++        self.assertIn("LLM_PROMPTS_DESIGN.md", out.splitlines()[-1])
++
++    def com_campo(self, campo: str, valor, secao: str = None) -> str:
++        """O bloco da ferramenta com o campo trocado por `valor`; None tira a linha do campo."""
++        secao = self.secao if secao is None else secao
++        linhas = []
++        achou = False
++        for ln in secao.splitlines():
++            if ln.startswith("| **" + campo + "**"):
++                achou = True
++                if valor is None:
++                    continue
++                ln = "| **%s** | %s |" % (campo, valor)
++            linhas.append(ln)
++        self.assertTrue(achou, campo)
++        return "\n".join(linhas) + "\n"
++
++    # AT-001
++    def test_contrato_completo_passa_sem_os_campos_de_prompt(self):
++        rc, out = self.lint(self.secao)
++        self.assertEqual(rc, 0, out)
++        self.assertIn("DESIGN válido", out)
++        bloco = BLOCO_FERRAMENTA
++        for campo in ("Autônomo?", "Verification interna", "Eval da ferramenta", "Eval mínimo pré-ship"):
++            self.assertNotIn(campo, bloco)
++
++    def test_ferramenta_reversivel_com_os_dois_campos_n_a_passa(self):
++        for valor in ("sim", "`sim`", "**Sim**"):
++            with self.subTest(valor=valor):
++                s = self.com_campo("Reversível?", valor)
++                s = self.com_campo("Alternativa só leitura", "n/a", s)
++                s = self.com_campo("Confirmação humana", "n/a", s)
++                rc, out = self.lint(s)
++                self.assertEqual(rc, 0, out)
++
++    def test_argumentos_nenhum_passa(self):
++        for valor in ("nenhum", "`nenhum`", "Nenhum", "nenhum: só lê"):
++            with self.subTest(valor=valor):
++                rc, out = self.lint(self.com_campo("Argumentos com efeito externo", valor))
++                self.assertEqual(rc, 0, out)
++
++    # AT-002
++    def test_cada_campo_ausente_vazio_traco_ou_molde(self):
++        for campo in CAMPOS_DA_FERRAMENTA:
++            for nome, valor in (("ausente", None), ("vazio", ""), ("traço", "—"), ("traço ascii", "---"),
++                                ("negrito", "**—**"), ("molde", L + "preencher" + R), ("molde em crase", "`" + L + "x" + R + "`")):
++                with self.subTest(campo=campo, caso=nome):
++                    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
++
++    def test_a_falta_nomeia_a_ferramenta_certa_entre_varias(self):
++        dois = self.secao.replace("| 2 | fechar_mes |", "| 3 | fechar_mes |", 1).replace(
++            "#### Ferramenta 2: fechar_mes", "#### Ferramenta 3: fechar_mes", 1)
++        outra = BLOCO_FERRAMENTA.replace("Ferramenta 2: fechar_mes", "Ferramenta 2: ver_balancete").replace(
++            "| **Reversível?** | não |", "| **Reversível?** | sim |")
++        linha = LINHA_FERRAMENTA.replace("| 2 | fechar_mes |", "| 2 | ver_balancete |")
++        s = dois.replace(LINHA_FERRAMENTA.replace("| 2 |", "| 3 |"), linha + LINHA_FERRAMENTA.replace("| 2 |", "| 3 |"), 1)
++        s = s.replace("### Versionamento", outra.replace("| **Efeito** | fecha o mês contábil e trava os lançamentos do período |\n", "") + "### Versionamento", 1)
++        rc, out = self.lint(s)
++        self.assertEqual(rc, 1, out)
++        self.assertIn("Ferramenta 2 (ver_balancete) sem o campo Efeito", out)
++        self.assertNotIn("Ferramenta 3 (fechar_mes) sem o campo", out)
++
++    # AT-003
++    def test_reversivel_invalido(self):
++        for valor in ("talvez", "às vezes", "sim ou não", "yes"):
++            with self.subTest(valor=valor):
++                self.reprova(self.com_campo("Reversível?", valor),
++                             "Ferramenta 2 (fechar_mes) com Reversível? '%s' (esperado sim ou não)" % valor)
++
++    def test_nao_sem_alternativa_so_leitura(self):
++        for valor in (None, "", "—", "n/a", "`N/A`", L + "x" + R):
++            with self.subTest(valor=valor):
++                self.reprova(self.com_campo("Alternativa só leitura", valor),
++                             "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
++
++    def test_nao_sem_confirmacao_humana(self):
++        for valor in (None, "", "—", "n/a", "**n/a**", L + "x" + R):
++            with self.subTest(valor=valor):
++                self.reprova(self.com_campo("Confirmação humana", valor),
++                             "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
++
++    def test_nao_sem_os_dois_nomeia_os_dois(self):
++        s = self.com_campo("Alternativa só leitura", "n/a", self.com_campo("Confirmação humana", None))
++        rc, out = self.lint(s)
++        self.assertEqual(rc, 1, out)
++        self.assertIn("irreversível sem Alternativa só leitura", out)
++        self.assertIn("irreversível sem Confirmação humana", out)
++
++    # AT-004
++    def test_argumento_sem_validacao(self):
++        for item in ("`telefone`", "telefone: só dígitos", "`telefone`:", "`telefone` só dígitos"):
++            with self.subTest(item=item):
++                self.reprova(self.com_campo("Argumentos com efeito externo", item),
++                             "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
++
++    def test_varios_argumentos_separados_por_ponto_e_virgula(self):
++        s = self.com_campo("Argumentos com efeito externo", "`mes`: AAAA-MM; `telefone`; `valor`: maior que zero")
++        rc, out = self.lint(s)
++        self.assertEqual(rc, 1, out)
++        self.assertIn("Ferramenta 2 (fechar_mes): argumento sem validação em código: `telefone`", out)
++        self.assertEqual(out.count("argumento sem validação em código"), 1, out)
++        self.assertIn("RESULTADO: VERMELHO", out)
++
++    # AT-005
++    def test_usada_por_cita_linha_que_nao_e_de_prompt(self):
++        for valor, citado in (("7", "7"), ("1, 7", "7"), ("2", "2"), ("classificar", "classificar"), ("1; 3", "3")):
++            with self.subTest(valor=valor):
++                self.reprova(self.com_campo("Usada por", valor),
++                             "Ferramenta 2 (fechar_mes): Usada por cita %s, que não é linha one-shot nem loop do inventário" % citado)
++
++    def test_usada_por_com_linha_loop_passa(self):
++        loop = self.secao.replace("| one-shot | `x` |", "| loop | `x` |", 1)
++        rc, out = self.lint(self.com_campo("Usada por", "1", loop))
++        self.assertEqual(rc, 0, out)
++
++    # AT-006
++    def test_linha_ferramenta_sem_bloco(self):
++        self.reprova(self.secao.replace(BLOCO_FERRAMENTA, ""),
++                     "linha 2 do inventário (ferramenta 'fechar_mes') sem o bloco #### Ferramenta 2")
++
++    def test_bloco_sem_linha_ferramenta(self):
++        self.reprova(self.secao.replace(LINHA_FERRAMENTA, ""), "bloco #### Ferramenta 2 sem linha ferramenta no inventário")
++
++    def test_bloco_com_numero_que_nao_e_o_da_linha(self):
++        s = self.secao.replace("#### Ferramenta 2: fechar_mes", "#### Ferramenta 5: fechar_mes", 1)
++        rc, out = self.lint(s)
++        self.assertEqual(rc, 1, out)
++        self.assertIn("linha 2 do inventário (ferramenta 'fechar_mes') sem o bloco #### Ferramenta 2", out)
++        self.assertIn("bloco #### Ferramenta 5 sem linha ferramenta no inventário", out)
++
++    def test_tipo_invalido_cita_ferramenta(self):
++        self.reprova(self.secao.replace("| one-shot | `x` |", "| outro | `x` |", 1),
++                     "Tipo 'outro' (esperado one-shot, loop ou ferramenta)")
++
++    def test_design_sem_ferramenta_segue_igual(self):
++        rc, out = self.lint(self.sem_ferramenta)
++        self.assertEqual(rc, 0, out)
++        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out), out)
++        rc, out, err = self.roda([PYTHON, "-B", SCRIPT, FIXTURE], RAIZ)
++        self.assertEqual(rc, 0, out + err)
++        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out + err), out + err)
++        # Só one-shot e loop: a falta é a de sempre, sem mensagem de Ferramenta.
++        rc, out = self.lint(self.sem_ferramenta.replace("| Autônomo?", "| Outro?", 1).replace("| **Autônomo?**", "| **Outro?**", 1))
++        self.assertEqual(rc, 1, out)
++        self.assertIn("Prompt 1 sem o campo Autônomo?", out)
++        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out), out)
++
++    def test_linha_ferramenta_conta_fora_do_numero_de_blocos_de_prompt(self):
++        # A linha ferramenta não puxa bloco #### Prompt: 1 linha de prompt e 1 bloco de prompt continuam batendo.
++        rc, out = self.lint(self.secao)
++        self.assertEqual(rc, 0, out)
++        self.assertNotIn("bloco(s) de contrato", out)
++
++    # Revisão externa (rodada 1): o lint não perde ferramenta nem aceita lista sem item.
++    def test_lista_so_de_separadores_nao_vale(self):
++        for campo, valor in (("Argumentos com efeito externo", ";"), ("Argumentos com efeito externo", " ; ; "),
++                             ("Usada por", ","), ("Usada por", "; ,")):
++            with self.subTest(campo=campo, valor=valor):
++                self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
++
++    def test_validacao_com_chaves_concretas_vale(self):
++        # Quantificador de regex e JSON preenchido são validação, não molde.
++        for valor in ("`telefone`: casa `^[0-9]{10,11}$`", "`filtro`: só aceita `{\"status\": \"aberto\"}`",
++                      "`dia`: `[0-9]{2}`; `mes`: `[0-9]{1,}`"):
++            with self.subTest(valor=valor):
++                rc, out = self.lint(self.com_campo("Argumentos com efeito externo", valor))
++                self.assertEqual(rc, 0, out)
++
++    def test_molde_de_verdade_em_argumento_continua_falta(self):
++        for valor in (L + "argumento" + R, "`telefone`: " + L + "validação" + R):
++            with self.subTest(valor=valor):
++                self.reprova(self.com_campo("Argumentos com efeito externo", valor),
++                             "Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo")
++
++    def test_validacao_so_com_traco_nao_vale(self):
++        for item in ("`telefone`: —", "`telefone`: -", "`telefone`: –", "`telefone`: ---"):
++            with self.subTest(item=item):
++                self.reprova(self.com_campo("Argumentos com efeito externo", item),
++                             "Ferramenta 2 (fechar_mes): argumento sem validação em código: " + item)
++
++    def test_linha_ferramenta_com_nome_vazio(self):
++        for vazio in ("", "—", "`  `"):
++            with self.subTest(nome=vazio):
++                self.reprova(self.secao.replace("| 2 | fechar_mes |", "| 2 | %s |" % vazio, 1),
++                             "linha 2 do inventário (ferramenta) sem Nome")
++
++    def test_duas_linhas_ferramenta_com_o_mesmo_numero(self):
++        copia = LINHA_FERRAMENTA.replace("fechar_mes", "outra_ferramenta")
++        self.reprova(self.secao.replace(LINHA_FERRAMENTA, LINHA_FERRAMENTA + copia, 1),
++                     "repete o # 2 de outra ferramenta")
++
++    def test_dois_blocos_com_o_mesmo_numero(self):
++        self.reprova(self.secao.replace(BLOCO_FERRAMENTA, BLOCO_FERRAMENTA + BLOCO_FERRAMENTA, 1),
++                     "dois blocos #### Ferramenta 2 (cada ferramenta tem um só)")
++
++    def test_inventario_antigo_sem_coluna_tipo_nao_ganha_falta_de_contagem(self):
++        # Sem a coluna Tipo a falta é só a da coluna (como antes da F23A1); a contagem linhas × blocos não muda.
++        s = self.sem_ferramenta.replace("| Nome | Tipo |", "| Nome | Categoria |", 1)
++        rc, out = self.lint(s)
++        self.assertEqual(rc, 1, out)
++        self.assertIn("falta a coluna Tipo no inventário", out)
++        self.assertNotIn("bloco(s) de contrato", out)
++        self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out), out)
++
++    def test_designs_de_features_saem_como_saiam_antes_da_frente(self):
++        """AT-006: sem linha ferramenta, o exit e a saída são os do design-lint de antes da F23A1 (commit e33e5a0)."""
++        pasta = RAIZ / "sdd/features"
++        designs = sorted(pasta.glob("DESIGN_*.md")) + sorted((RAIZ / "sdd/fixtures/design").glob("*.md"))
++        # No pacote publicado (git archive) a pasta sdd/features não existe: só as fixtures contam lá.
++        if pasta.is_dir():
++            self.assertGreater(len(designs), 10)
++        self.assertTrue(designs)
++        antigo = self.tmp / "design-lint-antes.py"
++        r = self.roda(["git", "show", "e33e5a0:sdd/bin/design-lint.py"], RAIZ) if (RAIZ / ".git").exists() else None
++        if r is None or r[0] != 0:
++            self.skipTest("sem o git da frente: a comparação com o lint de antes precisa do commit e33e5a0")
++        antigo.write_text(r[1], encoding="utf-8")
++        for d in designs:
++            if re.search(r"^\|[^\n]*\|\s*ferramenta\s*\|", d.read_text(encoding="utf-8"), re.M):
++                continue   # com linha ferramenta o lint de antes recusa o Tipo: não há o que comparar
++            with self.subTest(design=d.name):
++                rc, out, err = self.roda([PYTHON, "-B", SCRIPT, d], RAIZ)
++                rc0, out0, err0 = self.roda([PYTHON, "-B", antigo, d], RAIZ)
++                self.assertEqual((rc, out + err), (rc0, out0 + err0))
++                self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out + err), out + err)
++
+ 
+ class AvisoDeSeguranca(Sandbox):
+     """F18/F20: DEFINE com item de segurança aplicado e DESIGN sem a seção ## Segurança ⇒ ⚠️, exit 0."""
+diff --git a/tests/test_f15_slots_textos.py b/tests/test_f15_slots_textos.py
+index 77b52e28..ee60ac14 100644
+--- a/tests/test_f15_slots_textos.py
++++ b/tests/test_f15_slots_textos.py
+@@ -124,8 +124,8 @@ class Build(unittest.TestCase):
+ 
+     def test_versao_e_4b(self):
+         txt = ler(BUILD)
+-        self.assertIn('version: "2.18.0"', txt)
+-        self.assertIn("`sdd-build v2.18.0 · nov/2026", txt)
++        self.assertIn('version: "2.19.0"', txt)
++        self.assertIn("`sdd-build v2.19.0 · dez/2026", txt)
+         passo = entre(txt, "### 4b. Migration", "### 5.")
+         self.assertIn("schema.check_cmd", passo)
+ 
+diff --git a/tests/test_f18_f20_textos.py b/tests/test_f18_f20_textos.py
+index b66bc720..f4c22dbf 100644
+--- a/tests/test_f18_f20_textos.py
++++ b/tests/test_f18_f20_textos.py
+@@ -16,12 +16,12 @@ def skill(nome: str) -> str:
+ 
+ class Versoes(unittest.TestCase):
+     def test_versoes_e_linha_de_identificacao(self):
+-        for nome, versao in (("sdd-seguranca", "1.7.0"), ("sdd-brainstorm", "2.6.0"), ("sdd-define", "2.11.1"),
+-                             ("sdd-design", "2.12.0"), ("sdd-build", "2.18.0"), ("sdd-release", "2.28.1")):
++        for nome, versao in (("sdd-seguranca", "1.7.1"), ("sdd-brainstorm", "2.6.0"), ("sdd-define", "2.11.1"),
++                             ("sdd-design", "2.13.0"), ("sdd-build", "2.19.0"), ("sdd-release", "2.28.1")):
+             texto = skill(nome)
+             with self.subTest(skill=nome):
+                 self.assertIn('version: "%s"' % versao, texto)
+-                self.assertIn("`%s v%s · %s/2026" % (nome, versao, {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez"}.get(nome, "nov")), texto)   # F36 S2
++                self.assertIn("`%s v%s · %s/2026" % (nome, versao, {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-design": "dez", "sdd-build": "dez"}.get(nome, "nov")), texto)   # F36 S2
+ 
+ 
+ class Seguranca(unittest.TestCase):
+diff --git a/tests/test_f19_textos.py b/tests/test_f19_textos.py
+index 03e42aff..0b51b00b 100644
+--- a/tests/test_f19_textos.py
++++ b/tests/test_f19_textos.py
+@@ -76,8 +76,8 @@ class Molde(Sandbox):
+ class Skills(unittest.TestCase):
+     def test_build_5c_manda_gravar_conferir_e_passar_o_ledger(self):
+         texto = ler(".agents/skills/sdd-build/SKILL.md")
+-        self.assertIn('version: "2.18.0"', texto)
+-        self.assertIn("`sdd-build v2.18.0 · nov/2026", texto)
++        self.assertIn('version: "2.19.0"', texto)
++        self.assertIn("`sdd-build v2.19.0 · dez/2026", texto)
+         passo = trecho(texto, "**5c. Review adversarial pós-build.**", "**5d.")
+         for termo in ("sdd/reviews/LEDGER_REVISAO_{F}.md", "sdd/templates/LEDGER_REVISAO_TEMPLATE.md",
+                       "sdd/review/CRITERIO_DANO.md", "copiado do arquivo de vereditos", "`teste: <nome>`",
+diff --git a/tests/test_f23a1_ferramenta.py b/tests/test_f23a1_ferramenta.py
+new file mode 100644
+index 00000000..bf15dd9b
+--- /dev/null
++++ b/tests/test_f23a1_ferramenta.py
+@@ -0,0 +1,209 @@
++"""Contrato de texto da F23A1: o Tipo `ferramenta` e as frases do contrato nas superfícies que o ensinam
++(DEFINE F23A1 AT-007 e AT-009; frases do Pattern 4 do DESIGN).
++
++O comportamento do lint tem teste próprio (test_design_lint, classe Ferramentas). Aqui se confere, por arquivo,
++que cada frase canônica existe e que o teste enxerga a falta: para cada par (arquivo, frase), um mutante tira a
++frase do texto em memória e a MESMA função de checagem tem de reprovar. Sem o mutante, um teste que sempre passa
++não seria notado.
++"""
++from __future__ import annotations
++
++import re
++import unittest
++
++from apoio import RAIZ
++
++FRAGMENTO = "sdd/templates/fragments/LLM_PROMPTS_DESIGN.md"
++REGRAS = ".agents/skills/sdd-prompt-builder/references/prompt-building-rules.md"
++INTEGRACAO = ".agents/skills/sdd-prompt-builder/references/sdd-integration.md"
++DESIGN = ".agents/skills/sdd-design/SKILL.md"
++DESIGN_WEB = ".agents/skills/sdd-design/web/references/llm-prompts.md"
++BUILD = ".agents/skills/sdd-build/SKILL.md"
++BUILD_WEB = ".agents/skills/sdd-build/web/references/llm-prompt-gate.md"
++CATALOGO = ".agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md"
++LOOP_REGRAS = ".agents/skills/sdd-loop-builder/references/loop-spec-rules.md"
++DOC_EN = "docs/llm-in-code.md"
++DOC_PT = "docs/pt-BR/llm-in-code.md"
++LINT = "sdd/bin/design-lint.py"
++
++FRASE_CONFIRMACAO = "a chamada da IA sem a confirmação humana não executa"
++
++# Pattern 4 do DESIGN: arquivo -> frases (substring exata, todas obrigatórias).
++TABELA = (
++    (FRAGMENTO, ("`ferramenta`", "#### Ferramenta", "o nome é o verbo do efeito", "**Confirmação humana**",
++                 "**Alternativa só leitura**")),
++    (REGRAS, ("o nome é o verbo do efeito", "a validação em código", "ferramenta só de leitura",
++              "não substitui a validação")),
++    (INTEGRACAO, ("Tipo=ferramenta", "#### Ferramenta", "a descrição da ferramenta")),
++    (DESIGN, ("ferramenta", "#### Ferramenta", "Confirmação humana")),
++    (DESIGN_WEB, ("tool", "Read-only alternative", "Human confirmation")),
++    (BUILD, ("Tipo=ferramenta", "argumento recusado", FRASE_CONFIRMACAO)),
++    (BUILD_WEB, ("tool", "argumento recusado", FRASE_CONFIRMACAO)),
++    (CATALOGO, ("Tipo=ferramenta",)),
++    (LOOP_REGRAS, ("Tipo=ferramenta",)),
++    (DOC_EN, ("Illustrative example", "close_month", "view_balance", "Human confirmation")),
++    (DOC_PT, ("Exemplo ilustrativo", "fechar_mes", "ver_balancete", "Confirmação humana")),
++)
++
++# Os 6 campos do contrato por ferramenta, na ordem do molde.
++CAMPOS = ("Efeito", "Reversível?", "Alternativa só leitura", "Confirmação humana",
++          "Argumentos com efeito externo", "Usada por")
++
++# Nome de provedor ou de modelo: o pacote é vendor-agnóstico (DEFINE, Restrições técnicas). A rota para
++# claude.ai/ChatGPT do modo web (linha 19 de sdd-design e sdd-build) é anterior à frente e não é exemplo do contrato.
++PROVEDOR = re.compile(r"\b(openai|anthropic|claude|chatgpt|gpt-?\d\S*|gemini|openrouter|llama|mistral|deepseek|"
++                      r"haiku|sonnet|opus|codex|cohere|grok|qwen)\b", re.I)
++ROTA_WEB_ANTERIOR = "(claude.ai, ChatGPT)"
++ONZE_DIGITOS = re.compile(r"[0-9]{11,}")
++
++
++def ler(rel: str) -> str:
++    return (RAIZ / rel).read_text(encoding="utf-8")
++
++
++def faltas_de_frases(texto: str, frases) -> list:
++    """Frases (exatas) que o texto não traz. Vazio = o arquivo cumpre."""
++    return [f for f in frases if f not in texto]
++
++
++def tira_frase(texto: str, frase: str) -> str:
++    """Mutante: o texto sem a frase (todas as ocorrências)."""
++    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
++    return texto.replace(frase, "")
++
++
++def campos_do_lint(codigo: str) -> tuple:
++    """Os nomes de campo da ferramenta, lidos por regex das constantes CAMPOS_FERRAMENTA e CAMPOS_IRREVERSIVEL."""
++    nomes = []
++    for constante in ("CAMPOS_FERRAMENTA", "CAMPOS_IRREVERSIVEL"):
++        m = re.search(r"^%s\s*=\s*\(([^)]*)\)" % constante, codigo, re.M)
++        nomes += re.findall(r"\"([^\"]+)\"", m.group(1)) if m else []
++    return tuple(nomes)
++
++
++def campos_do_molde(fragmento: str) -> tuple:
++    """Os nomes de campo do molde `#### Ferramenta {N}` (linhas `| **Campo** | ... |` dentro dele)."""
++    i = fragmento.find("#### Ferramenta {N}")
++    if i < 0:
++        return ()
++    fim = fragmento.find("```", i)
++    return tuple(re.findall(r"^\| \*\*(.+?)\*\* \|", fragmento[i:fim], re.M))
++
++
++def nomes_de_provedor(texto: str) -> list:
++    return PROVEDOR.findall(texto.replace(ROTA_WEB_ANTERIOR, ""))
++
++
++def dono_da_confirmacao(texto: str) -> bool:
++    """O texto diz que a confirmação humana é feita pelo código (a recusa é do código, não do prompt)."""
++    return bool(re.search(r"o código recusa|the code refuses|a confirmação é do código", texto))
++
++
++def _nome(rel: str) -> str:
++    return re.sub(r"\W+", "_", rel).strip("_")
++
++
++class FrasesPorArquivo(unittest.TestCase):
++    """AT-007: cada arquivo traz as frases do Pattern 4; o mutante prova que o teste enxerga a falta."""
++
++
++def _faz_teste_real(rel, frases):
++    def teste(self):
++        texto = ler(rel)
++        for frase in frases:
++            with self.subTest(frase=frase):
++                self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
++    return teste
++
++
++def _faz_mutante(rel, frases):
++    def teste(self):
++        texto = ler(rel)
++        for frase in frases:
++            with self.subTest(frase=frase):
++                mutante = tira_frase(texto, frase)
++                self.assertIn(frase, faltas_de_frases(mutante, frases),
++                              "sem %r o teste de %s não reprovou" % (frase, rel))
++    return teste
++
++
++for _rel, _frases in TABELA:
++    setattr(FrasesPorArquivo, "test_frases_" + _nome(_rel), _faz_teste_real(_rel, _frases))
++    setattr(FrasesPorArquivo, "test_mutante_" + _nome(_rel), _faz_mutante(_rel, _frases))
++
++
++class ConfirmacaoDoCodigo(unittest.TestCase):
++    """AT-009: o Build exige o teste da chamada sem confirmação, e o contrato diz que a confirmação é do código."""
++
++    def test_frase_unica_no_sdd_build(self):
++        self.assertEqual(ler(BUILD).count(FRASE_CONFIRMACAO), 1)
++
++    def test_frase_no_modo_web(self):
++        self.assertGreaterEqual(ler(BUILD_WEB).count(FRASE_CONFIRMACAO), 1)
++
++    def test_argumento_recusado_nos_dois_modos(self):
++        for rel in (BUILD, BUILD_WEB):
++            with self.subTest(arquivo=rel):
++                self.assertIn("argumento recusado", ler(rel))
++
++    def test_confirmacao_e_do_codigo(self):
++        for rel in (FRAGMENTO, DOC_EN, DOC_PT, BUILD, BUILD_WEB):
++            with self.subTest(arquivo=rel):
++                self.assertTrue(dono_da_confirmacao(ler(rel)), "%s não diz que a confirmação é do código" % rel)
++
++    def test_mutante_frase_unica(self):
++        self.assertEqual(tira_frase(ler(BUILD), FRASE_CONFIRMACAO).count(FRASE_CONFIRMACAO), 0)
++
++    def test_mutante_dono_da_confirmacao(self):
++        # cada arquivo perde as formas que dizem "do código"; o teste tem de acusar
++        formas = ("o código recusa", "the code refuses", "a confirmação é do código")
++        for rel in (FRAGMENTO, DOC_EN, DOC_PT, BUILD):
++            with self.subTest(arquivo=rel):
++                texto = ler(rel)
++                for f in formas:
++                    texto = texto.replace(f, "")
++                self.assertFalse(dono_da_confirmacao(texto))
++
++
++class CamposDoContrato(unittest.TestCase):
++    """O molde do inventário e o design-lint concordam nos 6 nomes de campo."""
++
++    def test_molde_tem_os_seis_campos(self):
++        self.assertEqual(campos_do_molde(ler(FRAGMENTO)), CAMPOS)
++
++    def test_lint_tem_os_seis_campos(self):
++        self.assertEqual(sorted(campos_do_lint(ler(LINT))), sorted(CAMPOS))
++
++    def test_molde_e_lint_concordam(self):
++        self.assertEqual(set(campos_do_molde(ler(FRAGMENTO))), set(campos_do_lint(ler(LINT))))
++
++    def test_mutante_nome_trocado_no_lint(self):
++        lint = ler(LINT).replace('"Usada por"', '"Usado por"')
++        self.assertNotEqual(set(campos_do_molde(ler(FRAGMENTO))), set(campos_do_lint(lint)))
++
++    def test_mutante_nome_trocado_no_molde(self):
++        molde = ler(FRAGMENTO).replace("| **Efeito** |", "| **Efeitos** |")
++        self.assertNotEqual(set(campos_do_molde(molde)), set(campos_do_lint(ler(LINT))))
++
++
++class SemProvedorNemNumero(unittest.TestCase):
++    """Nenhum arquivo da frente traz nome de provedor/modelo nem sequência de 11 dígitos."""
++
++    def test_sem_nome_de_provedor_ou_modelo(self):
++        for rel, _ in TABELA:
++            with self.subTest(arquivo=rel):
++                self.assertEqual(nomes_de_provedor(ler(rel)), [])
++
++    def test_sem_sequencia_de_onze_digitos(self):
++        for rel, _ in TABELA:
++            with self.subTest(arquivo=rel):
++                self.assertEqual(ONZE_DIGITOS.findall(ler(rel)), [])
++
++    def test_mutantes(self):
++        self.assertEqual(nomes_de_provedor("o modelo gpt-4o da OpenAI"), ["gpt-4o", "OpenAI"])
++        self.assertEqual(ONZE_DIGITOS.findall("tel " + "1" * 11), ["1" * 11])
++        self.assertEqual(nomes_de_provedor("sem acesso aos arquivos " + ROTA_WEB_ANTERIOR), [])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_f27_textos.py b/tests/test_f27_textos.py
+index be73e2de..dfc3403f 100644
+--- a/tests/test_f27_textos.py
++++ b/tests/test_f27_textos.py
+@@ -26,11 +26,11 @@ def versao(skill: str) -> str:
+ 
+ class Versoes(unittest.TestCase):
+     def test_versoes(self):
+-        for skill, v in (("sdd-desempenho-banco", "1.0.1"), ("sdd-define", "2.11.1"), ("sdd-design", "2.12.0"),
++        for skill, v in (("sdd-desempenho-banco", "1.0.1"), ("sdd-define", "2.11.1"), ("sdd-design", "2.13.0"),
+                          ("sdd-release", "2.28.1")):
+             with self.subTest(skill=skill):
+                 self.assertEqual(versao(skill), v)
+-                self.assertIn("`%s v%s · %s/2026" % (skill, v, {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez"}.get(skill, "nov")), ler(".agents/skills/%s/SKILL.md" % skill))
++                self.assertIn("`%s v%s · %s/2026" % (skill, v, {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-design": "dez", "sdd-build": "dez"}.get(skill, "nov")), ler(".agents/skills/%s/SKILL.md" % skill))
+ 
+ 
+ class Define(unittest.TestCase):
+diff --git a/tests/test_f36s4_auditar_skills.py b/tests/test_f36s4_auditar_skills.py
+index e0125598..14c41ebd 100644
+--- a/tests/test_f36s4_auditar_skills.py
++++ b/tests/test_f36s4_auditar_skills.py
+@@ -521,7 +521,7 @@ class TestAT010Textos(Base):
+         self.assertIn("references/SKILLS_TERCEIROS.md", skill)
+         self.assertIn("git clone --depth 1", skill)
+         self.assertIn("nunca abra os arquivos da skill", skill)
+-        self.assertIn('version: "1.7.0"', skill)   # F43
++        self.assertIn('version: "1.7.1"', skill)   # F43
+         self.assertLessEqual(len(skill.splitlines()), 500)
+ 
+     def test_at010_referencia_cita_todo_id_do_script(self):
+diff --git a/tests/test_f36s5_didatico.py b/tests/test_f36s5_didatico.py
+index 1c0e046f..6c4f9153 100644
+--- a/tests/test_f36s5_didatico.py
++++ b/tests/test_f36s5_didatico.py
+@@ -394,7 +394,7 @@ class Textos(Base):
+                   "rodada anterior", "sem comparação", "O que sobra à mão"):
+             self.assertIn(t, modo, t)
+         self.assertNotIn("o risco neste app, como consertar, como provar", modo)
+-        self.assertIn('version: "1.7.0"', skill)   # F36S6, F36S7, F43
++        self.assertIn('version: "1.7.1"', skill)   # F36S6, F36S7, F43
+         falar = " ".join((RAIZ / ".agents/skills/sdd-seguranca/references/como-falar.md").read_text(encoding="utf-8").split())
+         for t in ("verde enganoso", "rodada anterior", "sem comparação"):
+             self.assertIn(t, falar)
+diff --git a/tests/test_f36s6_continuo.py b/tests/test_f36s6_continuo.py
+index ffd9d729..667d7c25 100644
+--- a/tests/test_f36s6_continuo.py
++++ b/tests/test_f36s6_continuo.py
+@@ -355,7 +355,7 @@ class ContinuaIgual(s5.Base):
+ class Textos(s1.Base):
+     def test_at010_skills_docs_manifest_versoes(self):
+         skill = (RAIZ / ".agents/skills/sdd-seguranca/SKILL.md").read_text(encoding="utf-8")
+-        self.assertIn('version: "1.7.0"', skill)   # F43
++        self.assertIn('version: "1.7.1"', skill)   # F43
+         self.assertIn("seguranca-semanal.sh instalar", skill)
+         falar = (RAIZ / ".agents/skills/sdd-seguranca/references/como-falar.md").read_text(encoding="utf-8")
+         for termo in ("rodada semanal", "issue"):
+diff --git a/tests/test_f39_consertos.py b/tests/test_f39_consertos.py
+index 6825f608..5f5d696d 100644
+--- a/tests/test_f39_consertos.py
++++ b/tests/test_f39_consertos.py
+@@ -381,7 +381,7 @@ class TestAT007Continua(Base):
+     def test_at008_versoes(self):
+         self.assertIn('VERSAO = "1.0.1"', SKILL_PY.read_text(encoding="utf-8"))
+         self.assertIn('VERSAO = "1.4.1"', APP_SH.read_text(encoding="utf-8"))
+-        self.assertIn('version: "1.7.0"', (RAIZ / ".agents/skills/sdd-seguranca/SKILL.md").read_text(encoding="utf-8"))   # F43
++        self.assertIn('version: "1.7.1"', (RAIZ / ".agents/skills/sdd-seguranca/SKILL.md").read_text(encoding="utf-8"))   # F43
+         self.assertIn('version: "1.10.2"', (RAIZ / ".agents/skills/sdd-checar-ambiente/SKILL.md").read_text(encoding="utf-8"))
+ 
+     def test_at008_referencia_cita_os_ids_novos(self):
+diff --git a/tests/test_f41_s3_custo_no_quadro.py b/tests/test_f41_s3_custo_no_quadro.py
+index e8ab6e2c..029c27c0 100644
+--- a/tests/test_f41_s3_custo_no_quadro.py
++++ b/tests/test_f41_s3_custo_no_quadro.py
+@@ -200,8 +200,10 @@ class AT017MarcasNoGit(unittest.TestCase):
+     """AT-017: as marcas no git do SDD Open, na release, e fora do pacote."""
+ 
+     def test_at017_nao_ignorado(self):
+-        r = subprocess.run(["git", "-C", str(RAIZ), "check-ignore", "-q", "sdd/traces/F99_X.jsonl"])
+-        self.assertEqual(r.returncode, 1)
++        # Sem .git (cópia do git archive, como no Verify Gate) só o check-ignore fica de fora: ele precisa do repositório.
++        if (RAIZ / ".git").exists():
++            r = subprocess.run(["git", "-C", str(RAIZ), "check-ignore", "-q", "sdd/traces/F99_X.jsonl"])
++            self.assertEqual(r.returncode, 1)
+         attrs = (RAIZ / ".gitattributes").read_text(encoding="utf-8")
+         self.assertIn("sdd/** export-ignore", attrs.splitlines())
+         self.assertNotIn("sdd/traces -export-ignore", attrs)
