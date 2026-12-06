@@ -113,6 +113,13 @@ Usar somente para critérios rígidos de término, falha parcial, overflow ou re
 
 Descrever apenas o que afeta a execução. Se configuração de ferramenta estiver resolvida na API, mencionar isso de forma breve.
 
+Quando o prompt chama uma ferramenta com efeito fora do texto, a descrição dela é contrato, não resumo (lição 3 do ESCOPO F23). Escrevê-la a partir do bloco `#### Ferramenta` do DESIGN:
+
+- **Nome:** o nome é o verbo do efeito (`enviar_cobranca`, `consultar_saldo`), nunca um rótulo vago como `processar`.
+- **Descrição:** diz o efeito, se é reversível e, na irreversível, quando não usar e qual ferramenta só de leitura usar no lugar.
+- **O que não faz:** a descrição escreve também o que a ferramenta não faz, para a IA não inferir um efeito a mais.
+- **Argumentos:** a descrição não substitui a validação. Quem segura a ação errada é a validação em código de cada argumento com efeito externo; ela fica no contrato do DESIGN (`#### Ferramenta`) e é testada com o caso recusado.
+
 ## Otimização
 
 Ao refinar um pedido:
