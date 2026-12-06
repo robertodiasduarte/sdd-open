@@ -394,7 +394,7 @@ class Textos(Base):
                   "rodada anterior", "sem comparação", "O que sobra à mão"):
             self.assertIn(t, modo, t)
         self.assertNotIn("o risco neste app, como consertar, como provar", modo)
-        self.assertIn('version: "1.7.0"', skill)   # F36S6, F36S7, F43
+        self.assertIn('version: "1.7.1"', skill)   # F36S6, F36S7, F43
         falar = " ".join((RAIZ / ".agents/skills/sdd-seguranca/references/como-falar.md").read_text(encoding="utf-8").split())
         for t in ("verde enganoso", "rodada anterior", "sem comparação"):
             self.assertIn(t, falar)

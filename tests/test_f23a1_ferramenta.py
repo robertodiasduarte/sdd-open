@@ -147,7 +147,7 @@ class ConfirmacaoDoCodigo(unittest.TestCase):
                 self.assertIn("argumento recusado", ler(rel))
 
     def test_confirmacao_e_do_codigo(self):
-        for rel in (FRAGMENTO, DOC_EN, DOC_PT, BUILD):
+        for rel in (FRAGMENTO, DOC_EN, DOC_PT, BUILD, BUILD_WEB):
             with self.subTest(arquivo=rel):
                 self.assertTrue(dono_da_confirmacao(ler(rel)), "%s não diz que a confirmação é do código" % rel)
 
