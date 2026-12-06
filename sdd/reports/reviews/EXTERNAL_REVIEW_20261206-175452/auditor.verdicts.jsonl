@@ -1,0 +1,7 @@
+{"achado": "R1@codex", "veredito": "AGREE", "justificativa": "regex FORMA_ARGUMENTO aceita traco como validacao preenchida"}
+{"achado": "R2@codex", "veredito": "AGREE", "justificativa": "nome vazio na linha ferramenta nao gera falta"}
+{"achado": "R3@codex", "veredito": "DISAGREE_CONCERN", "justificativa": "criterio de inclusao de ferramenta so leitura e duvidoso nao ha evidencia clara de defeito"}
+{"achado": "R1@claude", "veredito": "AGREE", "justificativa": "skipTest sem git impede prova de AT-006 no Verify Gate"}
+{"achado": "R2@claude", "veredito": "AGREE", "justificativa": "skip sem git tambem pula assercoes independentes de git"}
+{"achado": "R3@claude", "veredito": "AGREE", "justificativa": "exemplo ilustrativo usa novo em Refator de? contra regra do molde"}
+{"achado": "R4@claude", "veredito": "AGREE", "justificativa": "checklist web omite tool na classificacao"}
