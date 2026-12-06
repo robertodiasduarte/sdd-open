@@ -267,6 +267,43 @@ para cada linha `ferramenta` (número n, nome):
 | **Usada por** | {números de linhas one-shot ou loop, separados por vírgula} |
 ```
 
+### Pattern 3: Mensagens do lint (texto exato; os testes procuram estes trechos)
+
+```text
+linha %d do inventário (ferramenta '%s') sem o bloco #### Ferramenta %d
+bloco #### Ferramenta %d sem linha ferramenta no inventário
+Ferramenta %d (%s) sem o campo %s
+Ferramenta %d (%s) com Reversível? '%s' (esperado sim ou não)
+Ferramenta %d (%s) irreversível sem %s
+Ferramenta %d (%s): argumento sem validação em código: %s
+Ferramenta %d (%s): Usada por cita %s, que não é linha one-shot nem loop do inventário
+```
+
+Constante `FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:\s*\S")` (item de `Argumentos com efeito externo`, depois de separar por `;`);
+`nenhum` (qualquer caixa, com ou sem texto depois) vale sem itens. A condição da irreversível é exatamente `if reversivel == "não":`
+e a do argumento `if not FORMA_ARGUMENTO.match(item):`, cada uma 1 vez no arquivo (as sabotagens trocam estes trechos).
+O Tipo aceito passa a `one-shot`, `loop` ou `ferramenta`; a mensagem de Tipo inválido vira "(esperado one-shot, loop ou ferramenta)".
+
+### Pattern 4: Frases canônicas por arquivo (substring exata; o teste de texto do AT-007 e do AT-009 as procura)
+
+| # | Arquivo | Frases (todas) |
+|---|---------|----------------|
+| 1 | fragmento do inventário | `` `ferramenta` `` · `#### Ferramenta` · `o nome é o verbo do efeito` · `**Confirmação humana**` · `**Alternativa só leitura**` |
+| 5 | `prompt-building-rules.md` | `o nome é o verbo do efeito` · `a validação em código` · `ferramenta só de leitura` · `não substitui a validação` |
+| 6 | `sdd-integration.md` | `Tipo=ferramenta` · `#### Ferramenta` · `a descrição da ferramenta` |
+| 8 | `sdd-design/SKILL.md` | `ferramenta` · `#### Ferramenta` · `Confirmação humana` |
+| 9 | `sdd-design/web/references/llm-prompts.md` | `tool` · `Read-only alternative` · `Human confirmation` |
+| 11 | `sdd-build/SKILL.md` | `Tipo=ferramenta` · `argumento recusado` · `a chamada da IA sem a confirmação humana não executa` |
+| 12 | `sdd-build/web/references/llm-prompt-gate.md` | `tool` · `argument is refused` · `call from the AI without human confirmation does not run` |
+| 14 | `CATALOGO_SEGURANCA.md` | `Tipo=ferramenta` (na ficha S20) |
+| 15 | `loop-spec-rules.md` | `Tipo=ferramenta` |
+| 16 | `docs/llm-in-code.md` | `Illustrative example` · `close_month` · `view_balance` · `Human confirmation` |
+| 17 | `docs/pt-BR/llm-in-code.md` | `Exemplo ilustrativo` · `fechar_mes` · `ver_balancete` · `Confirmação humana` |
+
+A frase da linha 11 aparece 1 vez no arquivo (a sabotagem do AT-009 a troca). O exemplo ilustrativo dos docs: `fechar_mes`
+(irreversível, alternativa `ver_balancete`, confirmação do responsável pelo fechamento) usada por 1 prompt `one-shot`, e o argumento
+`telefone`: só dígitos, 10 ou 11, com DDD (descrito em palavras, sem número).
+
 ---
 
 ## Data Flow
@@ -350,3 +387,4 @@ N.A. — sem banco.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-06 | design-agent | 5 decisões, 19 arquivos |
+| 1.1 | 2026-12-06 | design-agent | Patterns 3 e 4 (mensagens do lint e frases canônicas) para a Build em tarefas independentes |
