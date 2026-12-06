@@ -1,5 +1,0 @@
-DELTA LM-062 ajudou+1 · conf=2026-12-05 · evidencia=DESIGN_F41_CUSTO_DA_FRENTE.md:96 · fp=1d1ca831fc,f71e525223
-PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
-resumo: deltas=1 (ajudou=1 mordeu=0) candidatos=0 rejeitados=0 promocoes=1 sugestoes=0
-RESULTADO: HÁ O QUE JULGAR
-→ despache o curador com esta colheita; nada foi aplicado.

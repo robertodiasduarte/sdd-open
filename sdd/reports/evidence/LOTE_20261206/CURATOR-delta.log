@@ -1,0 +1,39 @@
+$ bash sdd/bin/playbook-curator.sh --aplicar "${TMPDIR:-/tmp}/lote-delta.txt" sdd/playbook.md > "${TMPDIR:-/tmp}/novo.md"
+# lote-delta.txt:
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-020 ajudou+1
+LM-054 ajudou+1
+LM-069 ajudou+1
+LM-068 ajudou+1
+LM-070 ajudou+1
+LM-061 ajudou+1
+LM-035 ajudou+1
+LM-053 ajudou+1
+LM-020 mordeu+1
+ADD Reviews / harness :: sup: `revisão` `não rastreado` `config.yaml local` `achado repetido` :: A revisão externa lê também os arquivos não rastreados: um arquivo local que fica fora dos commits de propósito (na F36S7, o `sdd/config.yaml` do pipeline autônomo) volta como achado a cada rodada (3 rodadas seguidas, 2 vezes HIGH) e gasta revisão paga rebatendo o mesmo ponto. **Do instead:** antes de cada rodada, tire o arquivo local da árvore (guarde-o fora e devolva depois) ou declare-o fora do escopo no contexto da revisão. → ficha: — · promovido_para: —
+LM-006 ajudou+1
+LM-050 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-062 ajudou+1
+LM-062 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-062 ajudou+1
+LM-064 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-062 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-016 ajudou+1
+LM-017 ajudou+1
+LM-020 ajudou+1
+LM-054 ajudou+1
+LM-042 ajudou+1
+RESULTADO: DELTA APLICADO (34 linha(s))
+→ o stdout é o playbook novo: rode o playbook-lint.sh nele antes de copiar por cima.
+[exit=0]
