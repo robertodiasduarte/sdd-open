@@ -82,3 +82,10 @@ corte: v2.31.1
 - por que: o motor da nota (F43) só roda se o aluno pedir; a release é o único passo por onde todo aluno passa antes de ir ao ar
 - prioridade: média
 - esforco: girafa
+
+## F45 Nota de segurança no quadro
+- features: F45_NOTA_SEGURANCA_QUADRO
+- depois de: F44
+- por que: a nota só aparece no terminal e no GitHub; o quadro da frente não mostra se a segurança do app está em dia
+- prioridade: baixa
+- esforco: girafa
