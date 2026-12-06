@@ -1,0 +1,352 @@
+$ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde test_design_lint.Ferramentas.test_a_falta_nomeia_a_ferramenta_certa_entre_varias
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Efeito', caso='ausente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Efeito' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Efeito', caso='vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Efeito' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Efeito', caso='traço')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Efeito' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Efeito', caso='traço ascii')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Efeito' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Efeito', caso='negrito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Efeito' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Efeito', caso='molde')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Efeito' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Efeito', caso='molde em crase')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Efeito' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Reversível?', caso='ausente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Reversível?' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Reversível?', caso='vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Reversível?' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Reversível?', caso='traço')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Reversível?' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Reversível?', caso='traço ascii')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Reversível?' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Reversível?', caso='negrito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Reversível?' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Reversível?', caso='molde')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Reversível?' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Reversível?', caso='molde em crase')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Reversível?' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Argumentos com efeito externo', caso='ausente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Argumentos com efeito externo', caso='vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Argumentos com efeito externo', caso='traço')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Argumentos com efeito externo', caso='traço ascii')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Argumentos com efeito externo', caso='negrito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Argumentos com efeito externo', caso='molde')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Argumentos com efeito externo', caso='molde em crase')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Argumentos com efeito externo' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Usada por', caso='ausente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Usada por' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Usada por', caso='vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Usada por' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Usada por', caso='traço')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Usada por' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Usada por', caso='traço ascii')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Usada por' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Usada por', caso='negrito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Usada por' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Usada por', caso='molde')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Usada por' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_cada_campo_ausente_vazio_traco_ou_molde (test_design_lint.Ferramentas.test_cada_campo_ausente_vazio_traco_ou_molde) (campo='Usada por', caso='molde em crase')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 381, in test_cada_campo_ausente_vazio_traco_ou_molde
+    self.reprova(self.com_campo(campo, valor), "Ferramenta 2 (fechar_mes) sem o campo " + campo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) sem o campo Usada por' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-opvpq6h5/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_a_falta_nomeia_a_ferramenta_certa_entre_varias (test_design_lint.Ferramentas.test_a_falta_nomeia_a_ferramenta_certa_entre_varias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 393, in test_a_falta_nomeia_a_ferramenta_certa_entre_varias
+    self.assertIn("Ferramenta 2 (ver_balancete) sem o campo Efeito", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (ver_balancete) sem o campo Efeito' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tz5r851v/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tz5r851v/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tz5r851v/DESIGN_X.md:   linha 3 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tz5r851v/DESIGN_X.md:   são 3 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.733s
+
+FAILED (failures=29)
+exit: 1

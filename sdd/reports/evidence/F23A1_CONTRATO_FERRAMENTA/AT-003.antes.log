@@ -1,0 +1,240 @@
+$ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_reversivel_invalido test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana test_design_lint.Ferramentas.test_nao_sem_os_dois_nomeia_os_dois
+FFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_reversivel_invalido (test_design_lint.Ferramentas.test_reversivel_invalido) (valor='talvez')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 400, in test_reversivel_invalido
+    self.reprova(self.com_campo("Reversível?", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) com Reversível? '%s' (esperado sim ou não)" % valor)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: "Ferramenta 2 (fechar_mes) com Reversível? 'talvez' (esperado sim ou não)" not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_reversivel_invalido (test_design_lint.Ferramentas.test_reversivel_invalido) (valor='às vezes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 400, in test_reversivel_invalido
+    self.reprova(self.com_campo("Reversível?", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) com Reversível? '%s' (esperado sim ou não)" % valor)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: "Ferramenta 2 (fechar_mes) com Reversível? 'às vezes' (esperado sim ou não)" not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_reversivel_invalido (test_design_lint.Ferramentas.test_reversivel_invalido) (valor='sim ou não')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 400, in test_reversivel_invalido
+    self.reprova(self.com_campo("Reversível?", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) com Reversível? '%s' (esperado sim ou não)" % valor)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: "Ferramenta 2 (fechar_mes) com Reversível? 'sim ou não' (esperado sim ou não)" not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_reversivel_invalido (test_design_lint.Ferramentas.test_reversivel_invalido) (valor='yes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 400, in test_reversivel_invalido
+    self.reprova(self.com_campo("Reversível?", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) com Reversível? '%s' (esperado sim ou não)" % valor)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: "Ferramenta 2 (fechar_mes) com Reversível? 'yes' (esperado sim ou não)" not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tzndjlfz/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+    self.reprova(self.com_campo("Alternativa só leitura", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+    self.reprova(self.com_campo("Alternativa só leitura", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='—')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+    self.reprova(self.com_campo("Alternativa só leitura", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='n/a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+    self.reprova(self.com_campo("Alternativa só leitura", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='`N/A`')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+    self.reprova(self.com_campo("Alternativa só leitura", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_alternativa_so_leitura (test_design_lint.Ferramentas.test_nao_sem_alternativa_so_leitura) (valor='{x}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 406, in test_nao_sem_alternativa_so_leitura
+    self.reprova(self.com_campo("Alternativa só leitura", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Alternativa só leitura' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-rkpwegzb/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+    self.reprova(self.com_campo("Confirmação humana", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+    self.reprova(self.com_campo("Confirmação humana", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='—')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+    self.reprova(self.com_campo("Confirmação humana", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='n/a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+    self.reprova(self.com_campo("Confirmação humana", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='**n/a**')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+    self.reprova(self.com_campo("Confirmação humana", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_confirmacao_humana (test_design_lint.Ferramentas.test_nao_sem_confirmacao_humana) (valor='{x}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 412, in test_nao_sem_confirmacao_humana
+    self.reprova(self.com_campo("Confirmação humana", valor),
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 330, in reprova
+    self.assertIn(trecho, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Ferramenta 2 (fechar_mes) irreversível sem Confirmação humana' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qlso4zur/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+======================================================================
+FAIL: test_nao_sem_os_dois_nomeia_os_dois (test_design_lint.Ferramentas.test_nao_sem_os_dois_nomeia_os_dois)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 419, in test_nao_sem_os_dois_nomeia_os_dois
+    self.assertIn("irreversível sem Alternativa só leitura", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'irreversível sem Alternativa só leitura' not found in "🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-4rtv_qga/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-4rtv_qga/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-4rtv_qga/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato\nRESULTADO: VERMELHO\n→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md\n"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.440s
+
+FAILED (failures=17)
+exit: 1

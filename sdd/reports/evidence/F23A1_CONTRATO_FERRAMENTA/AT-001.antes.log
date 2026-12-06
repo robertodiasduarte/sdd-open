@@ -1,0 +1,119 @@
+$ cd tests && python3 -B -m unittest test_design_lint.Ferramentas.test_contrato_completo_passa_sem_os_campos_de_prompt test_design_lint.Ferramentas.test_ferramenta_reversivel_com_os_dois_campos_n_a_passa test_design_lint.Ferramentas.test_argumentos_nenhum_passa
+FFFFFFFF
+======================================================================
+FAIL: test_contrato_completo_passa_sem_os_campos_de_prompt (test_design_lint.Ferramentas.test_contrato_completo_passa_sem_os_campos_de_prompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 354, in test_contrato_completo_passa_sem_os_campos_de_prompt
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xctiktk3/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xctiktk3/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xctiktk3/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato
+RESULTADO: VERMELHO
+→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+
+
+======================================================================
+FAIL: test_ferramenta_reversivel_com_os_dois_campos_n_a_passa (test_design_lint.Ferramentas.test_ferramenta_reversivel_com_os_dois_campos_n_a_passa) (valor='sim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 367, in test_ferramenta_reversivel_com_os_dois_campos_n_a_passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato
+RESULTADO: VERMELHO
+→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+
+
+======================================================================
+FAIL: test_ferramenta_reversivel_com_os_dois_campos_n_a_passa (test_design_lint.Ferramentas.test_ferramenta_reversivel_com_os_dois_campos_n_a_passa) (valor='`sim`')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 367, in test_ferramenta_reversivel_com_os_dois_campos_n_a_passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato
+RESULTADO: VERMELHO
+→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+
+
+======================================================================
+FAIL: test_ferramenta_reversivel_com_os_dois_campos_n_a_passa (test_design_lint.Ferramentas.test_ferramenta_reversivel_com_os_dois_campos_n_a_passa) (valor='**Sim**')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 367, in test_ferramenta_reversivel_com_os_dois_campos_n_a_passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-o8tq8ryw/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato
+RESULTADO: VERMELHO
+→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+
+
+======================================================================
+FAIL: test_argumentos_nenhum_passa (test_design_lint.Ferramentas.test_argumentos_nenhum_passa) (valor='nenhum')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 373, in test_argumentos_nenhum_passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato
+RESULTADO: VERMELHO
+→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+
+
+======================================================================
+FAIL: test_argumentos_nenhum_passa (test_design_lint.Ferramentas.test_argumentos_nenhum_passa) (valor='`nenhum`')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 373, in test_argumentos_nenhum_passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato
+RESULTADO: VERMELHO
+→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+
+
+======================================================================
+FAIL: test_argumentos_nenhum_passa (test_design_lint.Ferramentas.test_argumentos_nenhum_passa) (valor='Nenhum')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 373, in test_argumentos_nenhum_passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato
+RESULTADO: VERMELHO
+→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+
+
+======================================================================
+FAIL: test_argumentos_nenhum_passa (test_design_lint.Ferramentas.test_argumentos_nenhum_passa) (valor='nenhum: só lê')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_design_lint.py", line 373, in test_argumentos_nenhum_passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md: a seção de prompts está fora do formato, que mudou na v2.5.0; nada no código precisa mudar; faltam:
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md:   linha 2 do inventário com Tipo 'ferramenta' (esperado one-shot ou loop)
+🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-08qktr_h/DESIGN_X.md:   são 2 linha(s) no inventário e 1 bloco(s) de contrato
+RESULTADO: VERMELHO
+→ copie as colunas e os campos de sdd/templates/fragments/LLM_PROMPTS_DESIGN.md
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.223s
+
+FAILED (failures=8)
+exit: 1

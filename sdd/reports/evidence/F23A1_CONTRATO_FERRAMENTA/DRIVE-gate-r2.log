@@ -1,0 +1,251 @@
+$ verify-gate.sh sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md
+▶ Verify Gate [test]: T=$(mktemp -d) && git archive HEAD | tar -x -C $T && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $T && cd $T && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'
+   │ publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.53bYGuAb34 — mode: ci
+   │ ──────────────────────────────────────────────────────────────────
+   │ G1 secrets (gitleaks)
+   │   ✅ no secrets detected
+   │ G2 forbidden patterns
+   │   ✅ no forbidden pattern matched
+   │ G3 allowlist (MANIFEST.txt)
+   │   ✅ tree and manifest match in both directions
+   │ G4 verify-gate exit contract
+   │   ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+   │   ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+   │   ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+   │ G5 documentation
+   │   ✅ docs present, cross-linked, attribution in place
+   │ ──────────────────────────────────────────────────────────────────
+   │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+   │ ......................................s.................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s....................................................................................................................................................................................................................................................................................................................................................⏱ 13.0 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.53bYGuAb34/bin/sdd-open.sh init --yes --vendors claude,codex (test_f16w2_processos.Contagem.test_init_lanca_no_maximo_3_programas_por_arquivo_gerado)
+   │ ...................................................................................................................................................................s.......................................................................................................................................................................................................................................................................................................................s.....................................................................................................................................⏱ 10.7 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.53bYGuAb34/.agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh --testar (test_f28_revisores.Testar.test_R19_teto_de_10_s_pela_chamada_inteira)
+   │ .....................................................s.....s..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s..................................................s.......................................................................................................s...................................fatal: not a git repository (or any of the parent directories): .git
+   │ s..............................................fatal: not a git repository (or any of the parent directories): .git
+   │ s....................................s................/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.53bYGuAb34/tests/test_f41_s4_fase_reservada.py:62: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.53bYGuAb34/sdd/bin/marca-fase.sh' mode='r' encoding='utf-8'>
+   │   marca = open(MARCA, encoding="utf-8").read()
+   │ ResourceWarning: Enable tracemalloc to get the object allocation traceback
+   │ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.53bYGuAb34/tests/test_f41_s4_fase_reservada.py:65: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.53bYGuAb34/sdd/bin/custo-feature.sh' mode='r' encoding='utf-8'>
+   │   custo = open(CUSTO, encoding="utf-8").read()
+   │ ResourceWarning: Enable tracemalloc to get the object allocation traceback
+   │ ......s.................................................................................................................................................................................................................................................................................................................................................................................................................s...............................................................................................................................................................................................................................................................................................................................................................................................................................⏱ 11.1 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-wc7bd69b/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval1_l2_sinal_de_credencial_de_cada_engine)
+   │ ...⏱ 10.6 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-iuuszedl/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval2_l1_severidade_do_novo_e_conferida)
+   │ ..............⏱ 13.2 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-a1z5d8tx/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_sabotagem_tarifa_do_modelo_configurado)
+   │ ..............................................................................................................................................................................................................s.......................................................................................................................................................................................................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 3775 tests in 3003.148s
+   │ 
+   │ OK (skipped=15)
+   │ AT-001 fila só na worktree (PASS 3 · FAIL 0)
+   │ AT-001 sem fila (PASS 3 · FAIL 0)
+   │ AT-002 fase (PASS 3 · FAIL 0)
+   │ AT-002 movimento e contagem (PASS 3 · FAIL 0)
+   │ AT-003 próxima e seta iguais (PASS 3 · FAIL 0)
+   │ AT-003 nada a fazer (PASS 1 · FAIL 0)
+   │ AT-004 decisão com worktree (PASS 3 · FAIL 0)
+   │ AT-004 shipado com branch (PASS 2 · FAIL 0)
+   │ AT-005 corte (PASS 2 · FAIL 0)
+   │ AT-005 depois de inexistente (PASS 2 · FAIL 0)
+   │ AT-006 erros do leitor (PASS 9 · FAIL 0)
+   │ AT-006 fila fora da padrão (PASS 1 · FAIL 0)
+   │ AT-007 conserto pequeno (PASS 2 · FAIL 0)
+   │ AT-007 corte e worktree (PASS 2 · FAIL 0)
+   │ AT-007 worktree sem linha (PASS 2 · FAIL 0)
+   │ AT-008 feature e corte (PASS 2 · FAIL 0)
+   │ AT-009 as 4 telas (PASS 4 · FAIL 0)
+   │ AT-009 só leitura e sem rede (PASS 2 · FAIL 0)
+   │ AT-001 decisão dupla (PASS 1 · FAIL 0)
+   │ AT-001 mudanças inválidas (PASS 6 · FAIL 0)
+   │ AT-002 com --push (PASS 5 · FAIL 0)
+   │ AT-002 sem --push (PASS 3 · FAIL 0)
+   │ AT-003 concorrência (PASS 6 · FAIL 0)
+   │ AT-003 duas recusas (PASS 3 · FAIL 0)
+   │ AT-003 editar com outra frente nova (PASS 3 · FAIL 0)
+   │ AT-003 já gravado (PASS 2 · FAIL 0)
+   │ AT-003 mesma frente (PASS 2 · FAIL 0)
+   │ AT-003 mover concorrente (PASS 2 · FAIL 0)
+   │ AT-003 uma recusa (PASS 3 · FAIL 0)
+   │ AT-004 CRLF (PASS 2 · FAIL 0)
+   │ AT-004 sem identidade (PASS 3 · FAIL 0)
+   │ AT-004 sem fila e criar (PASS 4 · FAIL 0)
+   │ AT-004 sem origin (PASS 1 · FAIL 0)
+   │ AT-004 feature repetida (PASS 2 · FAIL 0)
+   │ AT-004 fora de UTF-8 (PASS 3 · FAIL 0)
+   │ AT-004 valores inválidos (PASS 3 · FAIL 0)
+   │ AT-004 encerrar e descartar (PASS 2 · FAIL 0)
+   │ AT-004 feature, mover, editar (PASS 6 · FAIL 0)
+   │ AT-004 incluir (PASS 2 · FAIL 0)
+   │ AT-004 nada muda (PASS 3 · FAIL 0)
+   │ AT-005 dependente pulada (PASS 4 · FAIL 0)
+   │ AT-005 descartada com worktree (PASS 4 · FAIL 0)
+   │ AT-005 encerrada libera (PASS 2 · FAIL 0)
+   │ AT-005 só a dependente (PASS 3 · FAIL 0)
+   │ AT-006 descartada com worktree (PASS 3 · FAIL 0)
+   │ AT-006 prefere a aberta (PASS 4 · FAIL 0)
+   │ AT-006 primeira aberta (PASS 2 · FAIL 0)
+   │ AT-007 fila malformada (PASS 2 · FAIL 0)
+   │ AT-007 sem fila (PASS 2 · FAIL 0)
+   │ AT-007 worktree sem linha (PASS 3 · FAIL 0)
+   │ AT-008 frases condicionais (PASS 26 · FAIL 0)
+   │ AT-008 starter sem roadmap (PASS 2 · FAIL 0)
+   │ AT-009 docs (PASS 4 · FAIL 0)
+   │ AT-009 ligações (PASS 4 · FAIL 0)
+   │ AT-009 sdd-roadmap (PASS 12 · FAIL 0)
+   │ AT-001 aberta pelo K6 (PASS 4 · FAIL 0)
+   │ AT-001 quadro = estado (PASS 4 · FAIL 0)
+   │ AT-001 colunas sem aberta (PASS 4 · FAIL 0)
+   │ AT-001 descartada com worktree (PASS 1 · FAIL 0)
+   │ AT-001 exits (PASS 3 · FAIL 0)
+   │ AT-001 --json antes do comando (PASS 3 · FAIL 0)
+   │ AT-002 datas no git 2.20 (PASS 1 · FAIL 0)
+   │ AT-002 documento (PASS 22 · FAIL 0)
+   │ AT-002 chaves fixas (PASS 6 · FAIL 0)
+   │ AT-002 referência quebrada (PASS 1 · FAIL 0)
+   │ AT-003 nada do computador (PASS 21 · FAIL 0)
+   │ AT-003 stdout vazio fora do 0 (PASS 4 · FAIL 0)
+   │ AT-004 comando que não lê (PASS 1 · FAIL 0)
+   │ AT-004 entrega (PASS 7 · FAIL 0)
+   │ AT-005 falha em 1 linha (PASS 4 · FAIL 0)
+   │ AT-005 fila malformada (PASS 3 · FAIL 0)
+   │ AT-005 fila sem frentes (PASS 3 · FAIL 0)
+   │ AT-005 teto (PASS 3 · FAIL 0)
+   │ AT-005 pulado (PASS 4 · FAIL 0)
+   │ AT-006 abrir frente com feature (PASS 2 · FAIL 0)
+   │ AT-006 chamadas (PASS 5 · FAIL 0)
+   │ AT-006 starter sem o publicador (PASS 1 · FAIL 0)
+   │ AT-007 chave desconhecida (PASS 2 · FAIL 0)
+   │ AT-007 apetite recusado (PASS 10 · FAIL 0)
+   │ AT-007 apetite aceito (PASS 5 · FAIL 0)
+   │ AT-008 recusado (PASS 2 · FAIL 0)
+   │ AT-008 --apetite (PASS 4 · FAIL 0)
+   │ AT-009 branch que mexe no ledger (PASS 1 · FAIL 0)
+   │ AT-009 branch da fatia publicada (PASS 2 · FAIL 0)
+   │ AT-009 apagado ou arquivado (PASS 1 · FAIL 0)
+   │ AT-009 caminho da branch (PASS 1 · FAIL 0)
+   │ AT-009 fase pela branch (PASS 3 · FAIL 0)
+   │ AT-009 fatia sem documento (PASS 2 · FAIL 0)
+   │ AT-009 frente com duas features (PASS 1 · FAIL 0)
+   │ AT-009 pausa (PASS 1 · FAIL 0)
+   │ AT-009 worktree sem commit (PASS 1 · FAIL 0)
+   │ AT-001 total da frente (PASS 1 · FAIL 0)
+   │ AT-002 lacunas (PASS 1 · FAIL 0)
+   │ AT-002 nome fora do molde do custo (PASS 1 · FAIL 0)
+   │ AT-003 recusas (PASS 1 · FAIL 0)
+   │ AT-004 sub-linhas e resíduo (PASS 1 · FAIL 0)
+   │ AT-006 preço do projeto (PASS 1 · FAIL 0)
+   │ AT-007 modelo sem preço (PASS 1 · FAIL 0)
+   │ AT-008 aviso de sessão fora da pasta (PASS 1 · FAIL 0)
+   │ AT-009 --dir-sessoes (PASS 1 · FAIL 0)
+   │ AT-010 ficha (PASS 1 · FAIL 0)
+   │ F41S2 frente sem sem modelo (PASS 1 · FAIL 0)
+   │ F41S2 sub-linha zerada não sai (PASS 1 · FAIL 0)
+   │ F41S2 total fecha com as linhas escritas (PASS 1 · FAIL 0)
+   │ AT-013 com marca (PASS 1 · FAIL 0)
+   │ AT-013 sem marca (PASS 1 · FAIL 0)
+   │ AT-014 fora da janela (PASS 1 · FAIL 0)
+   │ AT-014 pasta vazia (PASS 1 · FAIL 0)
+   │ AT-015 revisão mantida (PASS 1 · FAIL 0)
+   │ AT-015 voltas do trace (PASS 1 · FAIL 0)
+   │ AT-016 recusas (PASS 3 · FAIL 0)
+   │ AT-018 por fase (PASS 1 · FAIL 0)
+   │ AT-018 total só n/d (PASS 1 · FAIL 0)
+   │ AT-019 custo no JSON (PASS 1 · FAIL 0)
+   │ AT-019 git config (PASS 1 · FAIL 0)
+   │ AT-020 ausente (PASS 1 · FAIL 0)
+   │ AT-020 nao (PASS 1 · FAIL 0)
+   │ AT-019 sem modelo só na fase (PASS 1 · FAIL 0)
+   │ AT-021 célula forjada (PASS 1 · FAIL 0)
+   │ AT-021 linha estragada (PASS 6 · FAIL 0)
+   │ AT-021 linha fora da forma (PASS 3 · FAIL 0)
+   │ AT-021 linha que imita o cabeçalho (PASS 3 · FAIL 0)
+   │ AT-021 n/d (PASS 1 · FAIL 0)
+   │ AT-021 valor estranho (PASS 1 · FAIL 0)
+   │ AT-023 idempotente (PASS 1 · FAIL 0)
+   │ AT-024 controle (PASS 1 · FAIL 0)
+   │ AT-024 nomes reservados (PASS 1 · FAIL 0)
+   │ AT-024 lista única (PASS 1 · FAIL 0)
+   │ AT-025 trace (PASS 1 · FAIL 0)
+   │ AT-026 controle (PASS 1 · FAIL 0)
+   │ AT-026 fora das fases (PASS 1 · FAIL 0)
+   │ AT-027 commit de papel (PASS 1 · FAIL 0)
+   │ AT-027 release (PASS 1 · FAIL 0)
+   │ AT-001 guardar e conferir (PASS 9 · FAIL 0)
+   │ AT-001 troca (PASS 2 · FAIL 0)
+   │ AT-002 valor inválido (PASS 3 · FAIL 0)
+   │ AT-002 ajuda (PASS 2 · FAIL 0)
+   │ AT-002 link (PASS 2 · FAIL 0)
+   │ AT-002 nome e uso (PASS 8 · FAIL 0)
+   │ AT-002 sem tty (PASS 3 · FAIL 0)
+   │ AT-003 crlf (PASS 2 · FAIL 0)
+   │ AT-003 entrega (PASS 4 · FAIL 0)
+   │ AT-003 HOME (PASS 2 · FAIL 0)
+   │ AT-004 ausente (PASS 2 · FAIL 0)
+   │ AT-005 permissão (PASS 3 · FAIL 0)
+   │ AT-005 conferir (PASS 2 · FAIL 0)
+   │ AT-005 link (PASS 3 · FAIL 0)
+   │ AT-006 worktree (PASS 2 · FAIL 0)
+   │ AT-006 o arquivo vence (PASS 3 · FAIL 0)
+   │ AT-006 git config (PASS 2 · FAIL 0)
+   │ AT-007 fila mais nova (PASS 6 · FAIL 0)
+   │ AT-008 recusa (PASS 4 · FAIL 0)
+   │ AT-008 outro exit (PASS 3 · FAIL 0)
+   │ AT-009 pulado (PASS 2 · FAIL 0)
+   │ AT-009 sem token (PASS 2 · FAIL 0)
+   │ AT-009 variável de ambiente (PASS 3 · FAIL 0)
+   │ AT-010 docs (PASS 5 · FAIL 0)
+   │ AT-010 script (PASS 2 · FAIL 0)
+   │ AT-010 skills (PASS 5 · FAIL 0)
+   │ N1 pasta atalho (PASS 3 · FAIL 0)
+   │ N3 pasta aberta (PASS 5 · FAIL 0)
+   │ R1 pasta aberta (PASS 4 · FAIL 0)
+   │ R2 pasta no lugar do arquivo (PASS 2 · FAIL 0)
+   │ N3 guardar com pasta atalho (PASS 3 · FAIL 0)
+   │ R2 conferir com pasta atalho (PASS 3 · FAIL 0)
+   │ R1 pasta sdd aberta (PASS 5 · FAIL 0)
+   │ R1 nome inválido sem eco (PASS 4 · FAIL 0)
+   │ R2 FIFO (PASS 3 · FAIL 0)
+   │ R3 token com caractere estranho (PASS 12 · FAIL 0)
+   │ N2 nome sem eco (PASS 20 · FAIL 0)
+   │ R1 token grande demais (PASS 3 · FAIL 0)
+   │ R2 guardar fecha a pasta sdd (PASS 4 · FAIL 0)
+   │ R3 conferir confere o valor (PASS 6 · FAIL 0)
+   │ R1 conferir e a quebra de linha (PASS 6 · FAIL 0)
+   │ R2 conferir com arquivo ilegível (PASS 3 · FAIL 0)
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=4, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60161)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=5, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60162)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=7, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60163)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=8, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60192)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=9, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60193)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=10, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60194)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=11, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60207)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=12, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60208)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=13, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60209)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=15, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60245)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=16, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60246)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=17, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60247)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=18, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60274)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=19, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60275)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=20, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60276)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=24, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60453)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=25, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60454)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=26, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60455)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=27, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60471)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=28, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60472)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=29, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60473)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=30, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60475)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=31, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60476)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=32, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60477)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=33, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60478)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=34, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60479)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=35, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60480)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=14, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62002)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=21, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62028)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=45, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62031)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=46, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62278)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=47, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62279)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=48, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62280)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=49, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62854)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=50, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62855)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=51, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62856)>
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

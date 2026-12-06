@@ -1,0 +1,727 @@
+$ cd tests && python3 -B -m unittest test_f23a1_ferramenta.FrasesPorArquivo test_f23a1_ferramenta.CamposDoContrato test_f23a1_ferramenta.SemProvedorNemNumero
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFF...
+======================================================================
+FAIL: test_frases_agents_skills_sdd_build_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_build_SKILL_md) (frase='Tipo=ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Tipo=ferramenta' unexpectedly found in ['Tipo=ferramenta', 'argumento recusado', 'a chamada da IA sem a confirmação humana não executa'] : .agents/skills/sdd-build/SKILL.md não traz 'Tipo=ferramenta'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_build_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_build_SKILL_md) (frase='argumento recusado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'argumento recusado' unexpectedly found in ['Tipo=ferramenta', 'argumento recusado', 'a chamada da IA sem a confirmação humana não executa'] : .agents/skills/sdd-build/SKILL.md não traz 'argumento recusado'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_build_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_build_SKILL_md) (frase='a chamada da IA sem a confirmação humana não executa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a chamada da IA sem a confirmação humana não executa' unexpectedly found in ['Tipo=ferramenta', 'argumento recusado', 'a chamada da IA sem a confirmação humana não executa'] : .agents/skills/sdd-build/SKILL.md não traz 'a chamada da IA sem a confirmação humana não executa'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_build_web_references_llm_prompt_gate_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_build_web_references_llm_prompt_gate_md) (frase='tool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'tool' unexpectedly found in ['tool', 'argumento recusado', 'a chamada da IA sem a confirmação humana não executa'] : .agents/skills/sdd-build/web/references/llm-prompt-gate.md não traz 'tool'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_build_web_references_llm_prompt_gate_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_build_web_references_llm_prompt_gate_md) (frase='argumento recusado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'argumento recusado' unexpectedly found in ['tool', 'argumento recusado', 'a chamada da IA sem a confirmação humana não executa'] : .agents/skills/sdd-build/web/references/llm-prompt-gate.md não traz 'argumento recusado'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_build_web_references_llm_prompt_gate_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_build_web_references_llm_prompt_gate_md) (frase='a chamada da IA sem a confirmação humana não executa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a chamada da IA sem a confirmação humana não executa' unexpectedly found in ['tool', 'argumento recusado', 'a chamada da IA sem a confirmação humana não executa'] : .agents/skills/sdd-build/web/references/llm-prompt-gate.md não traz 'a chamada da IA sem a confirmação humana não executa'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_design_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_design_SKILL_md) (frase='#### Ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '#### Ferramenta' unexpectedly found in ['#### Ferramenta', 'Confirmação humana'] : .agents/skills/sdd-design/SKILL.md não traz '#### Ferramenta'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_design_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_design_SKILL_md) (frase='Confirmação humana')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Confirmação humana' unexpectedly found in ['#### Ferramenta', 'Confirmação humana'] : .agents/skills/sdd-design/SKILL.md não traz 'Confirmação humana'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_design_web_references_llm_prompts_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_design_web_references_llm_prompts_md) (frase='tool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'tool' unexpectedly found in ['tool', 'Read-only alternative', 'Human confirmation'] : .agents/skills/sdd-design/web/references/llm-prompts.md não traz 'tool'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_design_web_references_llm_prompts_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_design_web_references_llm_prompts_md) (frase='Read-only alternative')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Read-only alternative' unexpectedly found in ['tool', 'Read-only alternative', 'Human confirmation'] : .agents/skills/sdd-design/web/references/llm-prompts.md não traz 'Read-only alternative'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_design_web_references_llm_prompts_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_design_web_references_llm_prompts_md) (frase='Human confirmation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Human confirmation' unexpectedly found in ['tool', 'Read-only alternative', 'Human confirmation'] : .agents/skills/sdd-design/web/references/llm-prompts.md não traz 'Human confirmation'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_loop_builder_references_loop_spec_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_loop_builder_references_loop_spec_rules_md) (frase='Tipo=ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Tipo=ferramenta' unexpectedly found in ['Tipo=ferramenta'] : .agents/skills/sdd-loop-builder/references/loop-spec-rules.md não traz 'Tipo=ferramenta'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md) (frase='o nome é o verbo do efeito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'o nome é o verbo do efeito' unexpectedly found in ['o nome é o verbo do efeito', 'a validação em código', 'ferramenta só de leitura', 'não substitui a validação'] : .agents/skills/sdd-prompt-builder/references/prompt-building-rules.md não traz 'o nome é o verbo do efeito'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md) (frase='a validação em código')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a validação em código' unexpectedly found in ['o nome é o verbo do efeito', 'a validação em código', 'ferramenta só de leitura', 'não substitui a validação'] : .agents/skills/sdd-prompt-builder/references/prompt-building-rules.md não traz 'a validação em código'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md) (frase='ferramenta só de leitura')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ferramenta só de leitura' unexpectedly found in ['o nome é o verbo do efeito', 'a validação em código', 'ferramenta só de leitura', 'não substitui a validação'] : .agents/skills/sdd-prompt-builder/references/prompt-building-rules.md não traz 'ferramenta só de leitura'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md) (frase='não substitui a validação')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'não substitui a validação' unexpectedly found in ['o nome é o verbo do efeito', 'a validação em código', 'ferramenta só de leitura', 'não substitui a validação'] : .agents/skills/sdd-prompt-builder/references/prompt-building-rules.md não traz 'não substitui a validação'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_prompt_builder_references_sdd_integration_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_prompt_builder_references_sdd_integration_md) (frase='Tipo=ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Tipo=ferramenta' unexpectedly found in ['Tipo=ferramenta', '#### Ferramenta', 'a descrição da ferramenta'] : .agents/skills/sdd-prompt-builder/references/sdd-integration.md não traz 'Tipo=ferramenta'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_prompt_builder_references_sdd_integration_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_prompt_builder_references_sdd_integration_md) (frase='#### Ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '#### Ferramenta' unexpectedly found in ['Tipo=ferramenta', '#### Ferramenta', 'a descrição da ferramenta'] : .agents/skills/sdd-prompt-builder/references/sdd-integration.md não traz '#### Ferramenta'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_prompt_builder_references_sdd_integration_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_prompt_builder_references_sdd_integration_md) (frase='a descrição da ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a descrição da ferramenta' unexpectedly found in ['Tipo=ferramenta', '#### Ferramenta', 'a descrição da ferramenta'] : .agents/skills/sdd-prompt-builder/references/sdd-integration.md não traz 'a descrição da ferramenta'
+
+======================================================================
+FAIL: test_frases_agents_skills_sdd_seguranca_references_CATALOGO_SEGURANCA_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_agents_skills_sdd_seguranca_references_CATALOGO_SEGURANCA_md) (frase='Tipo=ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Tipo=ferramenta' unexpectedly found in ['Tipo=ferramenta'] : .agents/skills/sdd-seguranca/references/CATALOGO_SEGURANCA.md não traz 'Tipo=ferramenta'
+
+======================================================================
+FAIL: test_frases_docs_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_docs_llm_in_code_md) (frase='Illustrative example')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Illustrative example' unexpectedly found in ['Illustrative example', 'close_month', 'view_balance', 'Human confirmation'] : docs/llm-in-code.md não traz 'Illustrative example'
+
+======================================================================
+FAIL: test_frases_docs_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_docs_llm_in_code_md) (frase='close_month')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'close_month' unexpectedly found in ['Illustrative example', 'close_month', 'view_balance', 'Human confirmation'] : docs/llm-in-code.md não traz 'close_month'
+
+======================================================================
+FAIL: test_frases_docs_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_docs_llm_in_code_md) (frase='view_balance')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'view_balance' unexpectedly found in ['Illustrative example', 'close_month', 'view_balance', 'Human confirmation'] : docs/llm-in-code.md não traz 'view_balance'
+
+======================================================================
+FAIL: test_frases_docs_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_docs_llm_in_code_md) (frase='Human confirmation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Human confirmation' unexpectedly found in ['Illustrative example', 'close_month', 'view_balance', 'Human confirmation'] : docs/llm-in-code.md não traz 'Human confirmation'
+
+======================================================================
+FAIL: test_frases_docs_pt_BR_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_docs_pt_BR_llm_in_code_md) (frase='Exemplo ilustrativo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Exemplo ilustrativo' unexpectedly found in ['Exemplo ilustrativo', 'fechar_mes', 'ver_balancete', 'Confirmação humana'] : docs/pt-BR/llm-in-code.md não traz 'Exemplo ilustrativo'
+
+======================================================================
+FAIL: test_frases_docs_pt_BR_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_docs_pt_BR_llm_in_code_md) (frase='fechar_mes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fechar_mes' unexpectedly found in ['Exemplo ilustrativo', 'fechar_mes', 'ver_balancete', 'Confirmação humana'] : docs/pt-BR/llm-in-code.md não traz 'fechar_mes'
+
+======================================================================
+FAIL: test_frases_docs_pt_BR_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_docs_pt_BR_llm_in_code_md) (frase='ver_balancete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ver_balancete' unexpectedly found in ['Exemplo ilustrativo', 'fechar_mes', 'ver_balancete', 'Confirmação humana'] : docs/pt-BR/llm-in-code.md não traz 'ver_balancete'
+
+======================================================================
+FAIL: test_frases_docs_pt_BR_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_docs_pt_BR_llm_in_code_md) (frase='Confirmação humana')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Confirmação humana' unexpectedly found in ['Exemplo ilustrativo', 'fechar_mes', 'ver_balancete', 'Confirmação humana'] : docs/pt-BR/llm-in-code.md não traz 'Confirmação humana'
+
+======================================================================
+FAIL: test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='`ferramenta`')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '`ferramenta`' unexpectedly found in ['`ferramenta`', '#### Ferramenta', 'o nome é o verbo do efeito', '**Confirmação humana**', '**Alternativa só leitura**'] : sdd/templates/fragments/LLM_PROMPTS_DESIGN.md não traz '`ferramenta`'
+
+======================================================================
+FAIL: test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='#### Ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '#### Ferramenta' unexpectedly found in ['`ferramenta`', '#### Ferramenta', 'o nome é o verbo do efeito', '**Confirmação humana**', '**Alternativa só leitura**'] : sdd/templates/fragments/LLM_PROMPTS_DESIGN.md não traz '#### Ferramenta'
+
+======================================================================
+FAIL: test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='o nome é o verbo do efeito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'o nome é o verbo do efeito' unexpectedly found in ['`ferramenta`', '#### Ferramenta', 'o nome é o verbo do efeito', '**Confirmação humana**', '**Alternativa só leitura**'] : sdd/templates/fragments/LLM_PROMPTS_DESIGN.md não traz 'o nome é o verbo do efeito'
+
+======================================================================
+FAIL: test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='**Confirmação humana**')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Confirmação humana**' unexpectedly found in ['`ferramenta`', '#### Ferramenta', 'o nome é o verbo do efeito', '**Confirmação humana**', '**Alternativa só leitura**'] : sdd/templates/fragments/LLM_PROMPTS_DESIGN.md não traz '**Confirmação humana**'
+
+======================================================================
+FAIL: test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_frases_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='**Alternativa só leitura**')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 115, in teste
+    self.assertNotIn(frase, faltas_de_frases(texto, frases), "%s não traz %r" % (rel, frase))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Alternativa só leitura**' unexpectedly found in ['`ferramenta`', '#### Ferramenta', 'o nome é o verbo do efeito', '**Confirmação humana**', '**Alternativa só leitura**'] : sdd/templates/fragments/LLM_PROMPTS_DESIGN.md não traz '**Alternativa só leitura**'
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_build_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_build_SKILL_md) (frase='Tipo=ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_build_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_build_SKILL_md) (frase='argumento recusado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_build_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_build_SKILL_md) (frase='a chamada da IA sem a confirmação humana não executa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_build_web_references_llm_prompt_gate_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_build_web_references_llm_prompt_gate_md) (frase='tool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_build_web_references_llm_prompt_gate_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_build_web_references_llm_prompt_gate_md) (frase='argumento recusado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_build_web_references_llm_prompt_gate_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_build_web_references_llm_prompt_gate_md) (frase='a chamada da IA sem a confirmação humana não executa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_design_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_design_SKILL_md) (frase='#### Ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_design_SKILL_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_design_SKILL_md) (frase='Confirmação humana')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_design_web_references_llm_prompts_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_design_web_references_llm_prompts_md) (frase='tool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_design_web_references_llm_prompts_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_design_web_references_llm_prompts_md) (frase='Read-only alternative')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_design_web_references_llm_prompts_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_design_web_references_llm_prompts_md) (frase='Human confirmation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_loop_builder_references_loop_spec_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_loop_builder_references_loop_spec_rules_md) (frase='Tipo=ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md) (frase='o nome é o verbo do efeito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md) (frase='a validação em código')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md) (frase='ferramenta só de leitura')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_prompt_builder_references_prompt_building_rules_md) (frase='não substitui a validação')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_prompt_builder_references_sdd_integration_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_prompt_builder_references_sdd_integration_md) (frase='Tipo=ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_prompt_builder_references_sdd_integration_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_prompt_builder_references_sdd_integration_md) (frase='#### Ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_prompt_builder_references_sdd_integration_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_prompt_builder_references_sdd_integration_md) (frase='a descrição da ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_agents_skills_sdd_seguranca_references_CATALOGO_SEGURANCA_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_agents_skills_sdd_seguranca_references_CATALOGO_SEGURANCA_md) (frase='Tipo=ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_docs_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_docs_llm_in_code_md) (frase='Illustrative example')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_docs_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_docs_llm_in_code_md) (frase='close_month')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_docs_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_docs_llm_in_code_md) (frase='view_balance')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_docs_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_docs_llm_in_code_md) (frase='Human confirmation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_docs_pt_BR_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_docs_pt_BR_llm_in_code_md) (frase='Exemplo ilustrativo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_docs_pt_BR_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_docs_pt_BR_llm_in_code_md) (frase='fechar_mes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_docs_pt_BR_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_docs_pt_BR_llm_in_code_md) (frase='ver_balancete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_docs_pt_BR_llm_in_code_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_docs_pt_BR_llm_in_code_md) (frase='Confirmação humana')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='`ferramenta`')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='#### Ferramenta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='o nome é o verbo do efeito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='**Confirmação humana**')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md (test_f23a1_ferramenta.FrasesPorArquivo.test_mutante_sdd_templates_fragments_LLM_PROMPTS_DESIGN_md) (frase='**Alternativa só leitura**')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 124, in teste
+    mutante = tira_frase(texto, frase)
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 71, in tira_frase
+    assert frase in texto, "frase ausente no original: o mutante não provaria nada"
+           ^^^^^^^^^^^^^^
+AssertionError: frase ausente no original: o mutante não provaria nada
+
+======================================================================
+FAIL: test_lint_tem_os_seis_campos (test_f23a1_ferramenta.CamposDoContrato.test_lint_tem_os_seis_campos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 175, in test_lint_tem_os_seis_campos
+    self.assertEqual(sorted(campos_do_lint(ler(LINT))), sorted(CAMPOS))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['Alternativa só leitura', 'Argumentos com[72 chars]por']
+
+Second list contains 6 additional elements.
+First extra element 0:
+'Alternativa só leitura'
+
+- []
++ ['Alternativa só leitura',
++  'Argumentos com efeito externo',
++  'Confirmação humana',
++  'Efeito',
++  'Reversível?',
++  'Usada por']
+
+======================================================================
+FAIL: test_molde_tem_os_seis_campos (test_f23a1_ferramenta.CamposDoContrato.test_molde_tem_os_seis_campos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 172, in test_molde_tem_os_seis_campos
+    self.assertEqual(campos_do_molde(ler(FRAGMENTO)), CAMPOS)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: () != ('Efeito', 'Reversível?', 'Alternativa só [72 chars]por')
+
+Second tuple contains 6 additional elements.
+First extra element 0:
+'Efeito'
+
+- ()
++ ('Efeito',
++  'Reversível?',
++  'Alternativa só leitura',
++  'Confirmação humana',
++  'Argumentos com efeito externo',
++  'Usada por')
+
+======================================================================
+FAIL: test_mutante_nome_trocado_no_lint (test_f23a1_ferramenta.CamposDoContrato.test_mutante_nome_trocado_no_lint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 182, in test_mutante_nome_trocado_no_lint
+    self.assertNotEqual(set(campos_do_molde(ler(FRAGMENTO))), set(campos_do_lint(lint)))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: set() == set()
+
+======================================================================
+FAIL: test_mutante_nome_trocado_no_molde (test_f23a1_ferramenta.CamposDoContrato.test_mutante_nome_trocado_no_molde)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/283718374645/scratchpad/pre/tests/test_f23a1_ferramenta.py", line 186, in test_mutante_nome_trocado_no_molde
+    self.assertNotEqual(set(campos_do_molde(molde)), set(campos_do_lint(ler(LINT))))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: set() == set()
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.018s
+
+FAILED (failures=70)
+exit: 1
