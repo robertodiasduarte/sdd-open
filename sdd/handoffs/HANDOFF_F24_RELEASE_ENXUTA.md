@@ -22,7 +22,8 @@
 > uma linha por release, a mais recente no topo. Não edite à mão; o que o ledger já diz não se repete nas outras seções.
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
-- 2026-11-17 · s1 · 2.20.0 · shipado · CONCERNS · deploy real · trilha completa · f910b0c
+- 2026-12-06 · fix-1 · 2.44.3 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (push na main ⇒ v2.44.3) · trilha completa · 77ffc04
+- 2026-11-17 · s1 · 2.20.0 · shipado · CONCERNS · deploy real · trilha completa · 8d47908
 <!-- publicado:fim -->
 
 ## Feito
@@ -34,6 +35,10 @@
 1. ~~Regerar o starter~~ — feito: 9ª geração pela tag `v2.20.0` num clone limpo (`9782444`, 7 arquivos: `sdd-handoff` 2.3.0 com o bloco Publicado e o molde, `sdd-release` 2.16.0 só na versão); `check-gerado` VERDE, `publish-check` e `check-versions` PASS, 17 + 62 testes; PR #18 de lá, CI verde, avanço direto da `main` (`df6ae1c..9782444`, OK do Roberto: "sim, pode regerar o starter"); Release **`v1.5.25`**, 18 zips OK.
 2. ~~1º lote da curadoria no Open~~ — feito em 2026-11-17: julgado numa worktree da `main` (`chore/lote-curadoria-20261117`), com a conferência e o registro na branch de documentos (a proveniência dos documentos só existe no histórico dela); 16 contagens AUTO, LM-035 mordeu+1 e descartada das invariantes (decisão do Roberto); commit `6a9a8cc` na `main`; evidência em `sdd/reports/evidence/LOTE_20261117/`.
 3. Remover a worktree e a branch local da frente (comandos em Ship).
+4. ✨ Conserto `fix-1` (v2.44.3, `sdd-playbook` 2.3.2): no projeto consumidor, atualizar o SDD Open, acrescentar `!sdd/curadoria/fila/**` ao `.gitignore` (o aviso novo do `--enfileirar` pede) e rodar o lote da curadoria para destravar as entradas presas; com OK do Roberto.
+5. Remover a worktree e a branch local do `fix-1` (`fix-conferir-entrada-sugestao-log`), depois da integração conferida.
+6. Avisos do `fix-1` (CONCERNS, só conhecidos): slots de lint, landmines, drift, testes do diff e smokes vazios (o `sdd/config.yaml` é local); INV-004 julgada atendida pelo agente (sem AT, 4 sabotagens), o Roberto pode rever; app publicado não existe (`security.app_url` vazio).
+7. Curadoria do `fix-1`: 0 deltas.
 
 ## Definition of Done
 
@@ -56,6 +61,7 @@
 - 2026-11-16 — escopo de 6 itens numa fatia só; padrão novo para todos, lote sob demanda, limite da fila 5 (decisões do Roberto).
 - 2026-11-16 — a F23B3 chegou à `main` no meio da 2ª rodada: rebase, `sdd-release` 2.16.0.
 - 2026-11-16 — 4ª rodada acima do teto (OK do Roberto); 2026-11-17 — 5ª rodada corrigida sem 6ª (decisão do Roberto).
+- 2026-12-06 — `fix-1` (v2.44.3): o `--conferir-entrada` deixou de recusar a entrada por sugestão que muda com o playbook e por log barrado pelo `.gitignore`; revisão externa em 2 rodadas (R1 aplicado, N1 rebatido); push direto na `main` negado uma vez pelo classificador, liberado depois de tirar os números do privado dos documentos.
 
 ## Recomendações
 
