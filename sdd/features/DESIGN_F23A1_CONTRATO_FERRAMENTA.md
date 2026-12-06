@@ -294,7 +294,7 @@ O Tipo aceito passa a `one-shot`, `loop` ou `ferramenta`; a mensagem de Tipo inv
 | 8 | `sdd-design/SKILL.md` | `ferramenta` · `#### Ferramenta` · `Confirmação humana` |
 | 9 | `sdd-design/web/references/llm-prompts.md` | `tool` · `Read-only alternative` · `Human confirmation` |
 | 11 | `sdd-build/SKILL.md` | `Tipo=ferramenta` · `argumento recusado` · `a chamada da IA sem a confirmação humana não executa` |
-| 12 | `sdd-build/web/references/llm-prompt-gate.md` | `tool` · `argument is refused` · `call from the AI without human confirmation does not run` |
+| 12 | `sdd-build/web/references/llm-prompt-gate.md` | `tool` · `argumento recusado` · `a chamada da IA sem a confirmação humana não executa` (o arquivo é em português, como o do item 9) |
 | 14 | `CATALOGO_SEGURANCA.md` | `Tipo=ferramenta` (na ficha S20) |
 | 15 | `loop-spec-rules.md` | `Tipo=ferramenta` |
 | 16 | `docs/llm-in-code.md` | `Illustrative example` · `close_month` · `view_balance` · `Human confirmation` |
@@ -387,6 +387,7 @@ N.A. — sem banco.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-06 | design-agent | 5 decisões, 19 arquivos |
+| 1.2 | 2026-12-06 | build-agent | Pattern 4, linha 12: frases em português (o arquivo é em português) |
 | 1.1 | 2026-12-06 | design-agent | Patterns 3 e 4 (mensagens do lint e frases canônicas) para a Build em tarefas independentes |
 
 ---
