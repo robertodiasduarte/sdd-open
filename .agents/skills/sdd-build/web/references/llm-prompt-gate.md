@@ -32,7 +32,7 @@ Se cheiro existir e não estiver no inventory:
 
 Para cada item listado no Design, ler:
 - path/runtime;
-- type (`one-shot` ou `loop`);
+- type (`one-shot`, `loop` ou `ferramenta`/`tool`);
 - consumer;
 - input/output shape;
 - decisões fechadas;
@@ -56,6 +56,16 @@ Se a skill não estiver disponível:
 ⛔ Calibre o sinal de drift pelo código real do projeto: se as chamadas de LLM passam por um
 wrapper próprio, procurar só pelas assinaturas do SDK deixa o gate cego. Exclua arquivos de
 teste, ou o gate acusa a cada build e passa a ser ignorado.
+
+## tool
+
+A linha `tool` não é prompt: não chame a skill de prompt para ela nem materialize arquivo em `prompts/`.
+- Leia o contrato da ferramenta (Effect, Reversible?, Read-only alternative, Human confirmation, Arguments with external effect, Used by), como está em `sdd-design/web/references/llm-prompts.md`.
+- A descrição que o modelo vê da ferramenta é escrita pela skill de prompt, a partir desse contrato; o código só a recebe.
+- Cada argumento com efeito externo é validado em código, com 1 teste de argumento recusado (use exatamente "argumento recusado").
+- Ferramenta não reversível: escreva também o teste em que a chamada da IA sem a confirmação humana não executa a ação (use exatamente "a chamada da IA sem a confirmação humana não executa").
+- Implemente e teste a alternativa só leitura (Read-only alternative).
+- Receipt: inclua a linha `tool` com esses testes como verificação.
 
 ## loop
 
