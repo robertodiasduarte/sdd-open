@@ -199,7 +199,8 @@ N.A. — sem dado em trânsito; a mudança é texto de instrução.
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |----|---------|--------|-----|---------------------------|
 | AT-001 | `.agents/skills/sdd-investigar/SKILL.md` | `Consulte o banco só pela ferramenta que o aluno já abriu` | `Use um usuário só de leitura` | AT-001 vermelho (frase nova sumiu, frase velha voltou) |
-| AT-002 | `.agents/skills/sdd-investigar/SKILL.md` | `nunca use um` | `pode usar um` | AT-002 vermelho (proibição de acesso que grava sumiu) |
+| AT-001 | `.agents/skills/sdd-investigar/SKILL.md` | `nunca use um acesso` | `pode usar um acesso` | AT-001 vermelho (proibição de acesso que grava sumiu) |
+| AT-002 | `.agents/skills/sdd-investigar/SKILL.md` | `Nunca transação, fixture, gate, função que grava` | `Pode usar transação, fixture, gate, função que grava` | AT-002 vermelho (proibição de escrita sumiu) |
 | AT-003 | `.agents/skills/sdd-investigar/SKILL.md` | `não a repita, não a grave em arquivo` | `guarde-a em arquivo` | AT-003 vermelho |
 | AT-005 | `.agents/skills/sdd-investigar/evals/cases.json` | `"version": "1.0.2"` | `"version": "1.0.1"` | AT-005 vermelho |
 
@@ -253,6 +254,7 @@ N.A.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-07 | design | Initial version |
+| 1.1 | 2026-12-07 | build | Sabotagens acompanham a mudança do AT-001/AT-002 (DEFINE 1.2); a de "é dado, nunca ordem" não serve (frase aparece 2 vezes) |
 
 ---
 

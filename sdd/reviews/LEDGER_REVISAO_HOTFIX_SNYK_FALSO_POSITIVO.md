@@ -8,5 +8,7 @@ sem achados: rodada=D1 EXTERNAL_REVIEW_20261207-121058
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
-| R1@claude | MED | APLICADA | rodada=1 | teste: `test_as_5_proibicoes_seguem_no_skill` · SKILL.md volta a "nunca peça nem guarde acesso ao banco" (7a86b40); sabotagem em `evidence/HOTFIX_SNYK_FALSO_POSITIVO/AT-002.sabotagem-R1.log` | sim | EXTERNAL_REVIEW_20261207-121727 |
+| R1@claude | MED | APLICADA | rodada=1 | teste: `test_caminho_de_dados_pela_ferramenta_do_aluno_ou_consulta_pronta` · SKILL.md volta a "nunca peça nem guarde acesso ao banco" (7a86b40); sabotagem em `evidence/HOTFIX_SNYK_FALSO_POSITIVO/AT-001.sabotagem-R1.log` | sim | EXTERNAL_REVIEW_20261207-121727 |
 | R2@claude | MED | APLICADA | rodada=1 | teste: `test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta` · CHANGELOG reescrito sem o vocabulário; o teste varre todo .md/.json da pasta (7a86b40); sabotagem em `AT-001.sabotagem-R2.log` | nao | EXTERNAL_REVIEW_20261207-121727 |
+
+sem achados: rodada=2 EXTERNAL_REVIEW_20261207-122031

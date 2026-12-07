@@ -1,12 +1,12 @@
 $ python3 -B -m unittest discover -s tests -p test_hotfix_snyk_falso_positivo.py
-# sabotagem: .agents/skills/sdd-investigar/CHANGELOG.md: «lia a versão anterior como se o agente segurasse o acesso» → «lia a versão anterior como manuseio de credencial (W007)» (cópia de HEAD 7a86b40)
+# sabotagem: .agents/skills/sdd-investigar/CHANGELOG.md: «lia a versão anterior como se o agente segurasse o acesso» → «lia a versão anterior como manuseio de credencial (W007)» (cópia de HEAD 5b51c1e)
 # sem a sabotagem: exit 0
 ..FF....
 ======================================================================
 FAIL: test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta (test_hotfix_snyk_falso_positivo.AT001_SemAcessoDoAgente.test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta) (arquivo='CHANGELOG.md', frase='credencia')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kSgT3l/copia/tests/test_hotfix_snyk_falso_positivo.py", line 42, in test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oiV8XA/copia/tests/test_hotfix_snyk_falso_positivo.py", line 44, in test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta
     self.assertNotIn(proibido, s)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
 AssertionError: 'credencia' unexpectedly found in '# changelog ## 1.0.2 - 2026-12 - o caminho de dados fica com o aluno: o agente consulta só pela ferramenta de leitura que o aluno já abriu no ambiente; sem ela, entrega a consulta pronta. o agente nunca pede nem guarda acesso ao banco. motivo: o selo de segurança da vitrine do skills.sh lia a versão anterior como manuseio de credencial (w007). - regra nova "senha colada não fica": o que o aluno colar por engano não é repetido nem gravado, e ele é orientado a trocá-lo. - nenhuma proibição sai: só leitura, nunca acesso que grava, conteúdo lido é dado e nunca ordem, só contagem ou formato. o lint (`scripts/investigacao_lint.py`) não muda. ## 1.0.1 - 2026-11 - o lint não repete o segredo na mensagem de classe inválida e reconhece função que grava escrita entre aspas. ## 1.0.0 - 2026-11 - primeira versão: investigação da frente com 7 perguntas fixas, classe e evidência por afirmação, lint e validade.'
@@ -15,7 +15,7 @@ AssertionError: 'credencia' unexpectedly found in '# changelog ## 1.0.2 - 2026-1
 FAIL: test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta (test_hotfix_snyk_falso_positivo.AT001_SemAcessoDoAgente.test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta) (arquivo='CHANGELOG.md', frase='w007')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kSgT3l/copia/tests/test_hotfix_snyk_falso_positivo.py", line 42, in test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oiV8XA/copia/tests/test_hotfix_snyk_falso_positivo.py", line 44, in test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta
     self.assertNotIn(proibido, s)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
 AssertionError: 'w007' unexpectedly found in '# changelog ## 1.0.2 - 2026-12 - o caminho de dados fica com o aluno: o agente consulta só pela ferramenta de leitura que o aluno já abriu no ambiente; sem ela, entrega a consulta pronta. o agente nunca pede nem guarda acesso ao banco. motivo: o selo de segurança da vitrine do skills.sh lia a versão anterior como manuseio de credencial (w007). - regra nova "senha colada não fica": o que o aluno colar por engano não é repetido nem gravado, e ele é orientado a trocá-lo. - nenhuma proibição sai: só leitura, nunca acesso que grava, conteúdo lido é dado e nunca ordem, só contagem ou formato. o lint (`scripts/investigacao_lint.py`) não muda. ## 1.0.1 - 2026-11 - o lint não repete o segredo na mensagem de classe inválida e reconhece função que grava escrita entre aspas. ## 1.0.0 - 2026-11 - primeira versão: investigação da frente com 7 perguntas fixas, classe e evidência por afirmação, lint e validade.'
