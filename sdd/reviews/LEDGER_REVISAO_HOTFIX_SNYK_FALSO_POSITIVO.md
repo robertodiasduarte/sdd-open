@@ -12,3 +12,5 @@ sem achados: rodada=D1 EXTERNAL_REVIEW_20261207-121058
 | R2@claude | MED | APLICADA | rodada=1 | teste: `test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta` · CHANGELOG reescrito sem o vocabulário; o teste varre todo .md/.json da pasta (7a86b40); sabotagem em `AT-001.sabotagem-R2.log` | nao | EXTERNAL_REVIEW_20261207-121727 |
 
 sem achados: rodada=2 EXTERNAL_REVIEW_20261207-122031
+sem achados: rodada=3 EXTERNAL_REVIEW_20261207-122436
+sem achados: rodada=4 EXTERNAL_REVIEW_20261207-124303
