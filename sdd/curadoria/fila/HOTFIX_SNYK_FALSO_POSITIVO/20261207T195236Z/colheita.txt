@@ -1,0 +1,16 @@
+DELTA LM-038 ajudou+1 · conf=2026-12-07 · evidencia=DESIGN_HOTFIX_SNYK_FALSO_POSITIVO.md:122 · fp=7a36d2a35f,572c4259f3
+DELTA LM-061 ajudou+1 · conf=2026-12-07 · evidencia=DESIGN_HOTFIX_SNYK_FALSO_POSITIVO.md:123 · fp=448f08bdc3,fcc09c70d7
+DELTA LM-044 ajudou+1 · conf=2026-12-07 · evidencia=DESIGN_HOTFIX_SNYK_FALSO_POSITIVO.md:124 · fp=8c8d15379f,6201ba074a
+DELTA LM-058 ajudou+1 · conf=2026-12-07 · evidencia=DESIGN_HOTFIX_SNYK_FALSO_POSITIVO.md:125 · fp=2339a52dce,b44c91b3e1
+DELTA LM-001 ajudou+1 · conf=2026-12-07 · evidencia=DESIGN_HOTFIX_SNYK_FALSO_POSITIVO.md:126 · fp=84389b7156,e13d25e56d
+DELTA LM-002 ajudou+1 · conf=2026-12-07 · evidencia=DESIGN_HOTFIX_SNYK_FALSO_POSITIVO.md:127 · fp=ee7010d7a2,77bb3e6632
+DELTA LM-003 ajudou+1 · conf=2026-12-07 · evidencia=DESIGN_HOTFIX_SNYK_FALSO_POSITIVO.md:128 · fp=e572176cf5,394210fbed
+CANDIDATO #1 → LM-077 · secao=Reviews / harness · sup=`CHANGELOG.md` `scanner` `skills.sh` `Snyk` · evidencia=sdd/reports/reviews/EXTERNAL_REVIEW_20261207-121727/reviewer2.md (R2) · sdd/reports/evidence/HOTFIX_SNYK_FALSO_POSITIVO/AT-001.sabotagem-R2.log · fp=d53553b658
+   delta: ADD Reviews / harness :: sup: `CHANGELOG.md` `scanner` `skills.sh` `Snyk` :: O scanner de uma vitrine de skills lê a pasta inteira, não só o SKILL.md: um CHANGELOG que conta o conserto com as palavras tiradas (credencial, o código do alerta) devolve o gatilho. **Do instead:** escreva o changelog de um conserto de selo sem o vocabulário do alerta e teste a ausência em todo .md e .json da pasta, não num arquivo só. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-078 · secao=Reviews / harness · sup=`compatibility` `frontmatter` `YAML` `skill-lint` · evidencia=sdd/reports/evidence/HOTFIX_SNYK_FALSO_POSITIVO/verify_gate.log (rodada intermediária vermelha, corrigida antes do commit 081cc57) · fp=a46827f2b6
+   delta: ADD Reviews / harness :: sup: `compatibility` `frontmatter` `YAML` `skill-lint` :: Um "Rótulo: texto" no valor de `compatibility` (ou de outro campo do frontmatter) sem aspas é YAML inválido e o `skill-lint.py` reprova; o teste de texto não pega. **Do instead:** no frontmatter, sem dois-pontos seguido de espaço dentro do valor; rode `skill-lint.py --conversa <SKILL.md>` logo depois de editar o frontmatter. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=7 (ajudou=7 mordeu=0) candidatos=2 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
