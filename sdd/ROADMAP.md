@@ -104,3 +104,10 @@ corte: v2.31.1
 - por que: o skills.sh mostra Snyk FAIL/HIGH (W007) na instalação de uma skill só de leitura
 - prioridade: alta
 - esforco: formiga
+
+## F48 Teste do token da F42 sem corrida no eco
+- features: F48_TESTE_TOKEN_SEM_CORRIDA
+- proxima: esperar o eco ficar desligado antes de digitar (ou ler o estado do tty), sem afrouxar o assertNotIn
+- por que: o teste test_at001_grava_sem_eco… da F42 digita o token ao ler o pedido, mas o script só desliga o eco depois: no runner lento do macOS o token aparece na saída e derruba o job do piso, que bloqueia a release (visto na v2.45.2, HOTFIX_SNYK_FALSO_POSITIVO)
+- prioridade: alta
+- esforco: formiga
