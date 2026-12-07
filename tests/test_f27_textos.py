@@ -26,11 +26,11 @@ def versao(skill: str) -> str:
 
 class Versoes(unittest.TestCase):
     def test_versoes(self):
-        for skill, v in (("sdd-desempenho-banco", "1.0.1"), ("sdd-define", "2.11.1"), ("sdd-design", "2.13.0"),
+        for skill, v in (("sdd-desempenho-banco", "1.0.2"), ("sdd-define", "2.11.1"), ("sdd-design", "2.13.0"),
                          ("sdd-release", "2.28.1")):
             with self.subTest(skill=skill):
                 self.assertEqual(versao(skill), v)
-                self.assertIn("`%s v%s · %s/2026" % (skill, v, {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-design": "dez", "sdd-build": "dez"}.get(skill, "nov")), ler(".agents/skills/%s/SKILL.md" % skill))
+                self.assertIn("`%s v%s · %s/2026" % (skill, v, {"sdd-desempenho-banco": "dez", "sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-design": "dez", "sdd-build": "dez"}.get(skill, "nov")), ler(".agents/skills/%s/SKILL.md" % skill))
 
 
 class Define(unittest.TestCase):

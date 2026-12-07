@@ -5,8 +5,8 @@ compatibility: "Requer bash >= 3.2 e git >= 2.20. Não executa nada no banco do 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.5.2"
-  updated: "2026-11"
+  version: "2.5.3"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Gov"
 ---
@@ -14,7 +14,7 @@ metadata:
 # sdd-governanca — revisão de governança
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-governanca v2.5.2 · nov/2026`
+`sdd-governanca v2.5.3 · dez/2026`
 
 Num sistema financeiro, contábil ou fiscal, governança responde uma pergunta: **daqui a cinco anos,
 um fiscal, um auditor ou um perito reconstrói o que aconteceu, quem fez e por quê — com prova de que
