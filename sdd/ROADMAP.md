@@ -43,8 +43,8 @@ corte: v2.31.1
 
 ## F23 Economia mensurável
 - features: F23_ECONOMIA_MENSURAVEL, F23B2_MODELO_POR_PAPEL, F23B3_CADEIA_REVISAO, F23A1_CONTRATO_FERRAMENTA
-- proxima: Grupo A (A1 a A4)
-- por que: em espera desde 17/11 ("talvez nem precise"); reavaliar antes de abrir
+- proxima: F23A2_CONFERIR_E_MEDIR (A3 conferir e gabarito, A4 custo × acerto); antes, 2 linhas de texto do starter (ficha da A1, Falta 1 e 2) e a decisão de publicar a 20ª geração do starter
+- por que: Grupo A retomado em 06/12: A1 (contrato de ferramenta) publicada na v2.45.0; v2.45.1 subiu 2 versões de skill que travavam o gerador do starter; 20ª geração pronta numa branch local do clone do starter, sem enviar; medição paga acima de US$ 20 nominais pede proposta de teto antes
 
 ## F36 Conferência automática do app publicado
 - features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO, F36S6_SEGURANCA_APP_CONTINUO, F36S7_SKILLS_ALERTAS_SNYK
