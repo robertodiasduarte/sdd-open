@@ -42,7 +42,7 @@ corte: v2.31.1
 - por que: decisão R2 de 29/11, vem depois do roadmap (anexo A do ESCOPO_F33_ROADMAP)
 
 ## F23 Economia mensurável
-- features: F23_ECONOMIA_MENSURAVEL, F23B2_MODELO_POR_PAPEL, F23B3_CADEIA_REVISAO
+- features: F23_ECONOMIA_MENSURAVEL, F23B2_MODELO_POR_PAPEL, F23B3_CADEIA_REVISAO, F23A1_CONTRATO_FERRAMENTA
 - proxima: Grupo A (A1 a A4)
 - por que: em espera desde 17/11 ("talvez nem precise"); reavaliar antes de abrir
 
