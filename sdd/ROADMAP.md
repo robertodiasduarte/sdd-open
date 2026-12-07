@@ -96,3 +96,11 @@ corte: v2.31.1
 - por que: o lote da curadoria recusava quase toda entrada da fila por sugestão que muda com o playbook e por log barrado pelo .gitignore; conserto publicado na v2.44.3
 - prioridade: alta
 - esforco: formiga
+
+## F47 Snyk sem falso Fail na sdd-investigar
+- features: HOTFIX_SNYK_FALSO_POSITIVO
+- branch: hotfix-snyk-falso-positivo
+- proxima: /sdd-define a partir do BRAINSTORM_HOTFIX_SNYK_FALSO_POSITIVO
+- por que: o skills.sh mostra Snyk FAIL/HIGH (W007) na instalação de uma skill só de leitura
+- prioridade: alta
+- esforco: formiga
