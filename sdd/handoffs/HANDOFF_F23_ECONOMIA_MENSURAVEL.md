@@ -91,6 +91,7 @@
 
 ## Eventos
 
+- 2026-12-06 — Roberto retomou o Grupo A (prompt `sdd/handoffs/SESSION_PROMPT_F23A_IA_CONFIAVEL.md`): a A1 saiu na `v2.45.0`; a próxima é a F23A2_CONFERIR_E_MEDIR (A3 e A4). A linha "Grupo A em espera" de 2026-11-17 não vale mais. Ficha da A1: `sdd/handoffs/HANDOFF_F23A1_CONTRATO_FERRAMENTA.md`.
 - 2026-11-17 — Roberto: "não quero o grupo A agora, nem sei se precisa" ⇒ Grupo A em espera, sem frente aberta; a F23 para na B2.
 - 2026-11-17 — B2: Define com o par curador + avaliador (Roberto) e governança dispensada; Design com 10 decisões e revisão D1; build com a série real do curador (sonnet escolhido) e 3 tentativas do avaliador (caixa de areia, caso F11 trocado pelo F21, referência fora da meta → Roberto: registrar e seguir); 5 rodadas de revisão do código (4ª e 5ª com o OK do Roberto); rebase na F24; raio de impacto achou 3 consumidores (fronteira, papel fora da janela, script antigo); dispensa escrita do delta (Roberto); CI do Windows pegou a trava obrigatória do `msvcrt`; main andou (lote da F24) → merge da main na branch (Roberto) e squash; `v2.21.0`.
 - 2026-11-16 — Roberto: "sim, pode publicar o starter" ⇒ starter `v1.5.24` (PR #17 de lá, avanço direto).
@@ -145,6 +146,13 @@ areia igual à sessão real (B2).
 ---
 
 ## Histórico de slices
+
+### A1 contrato de ferramenta — 2026-12-06
+
+- Publicada na `v2.45.0` (`main` = `23bf299`, cherry-pick sobre a `main`, push autorizado de antemão). Veredito CONCERNS, estado `parcial`.
+- feature_id `F23A1_CONTRATO_FERRAMENTA`; worktree `/Users/robertoduarte/rdd-worktrees/sdd-open-f23a-ia-confiavel`, branch `f23a-ia-confiavel`. Ficha própria: `sdd/handoffs/HANDOFF_F23A1_CONTRATO_FERRAMENTA.md`.
+- Entrega: Tipo `ferramenta` e bloco `#### Ferramenta N:` de 6 campos no DESIGN, conferido pelo `design-lint.py`; "a confirmação é do código, não do prompt" nas 11 superfícies de texto, nos dois modos. Revisão externa em 6 rodadas (uma além do teto, com OK do Roberto). Verify Gate `--strict` verde (3.792 testes, 15 pulados).
+- Pendências: itens 1 e 2 de Falta da ficha da A1 (texto do starter) antes da 10ª geração.
 
 ### B2 modelo por papel — 2026-11-17
 

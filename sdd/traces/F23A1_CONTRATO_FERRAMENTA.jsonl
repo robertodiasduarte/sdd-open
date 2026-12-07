@@ -1,0 +1,17 @@
+{"ts":"2026-12-06T18:19:43Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-06T18:23:13Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-06T18:28:03Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-06T18:29:42Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-06T18:33:11Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-06T19:47:51Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md"}
+{"ts":"2026-12-06T20:40:50Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md"}
+{"ts":"2026-12-06T20:41:25Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-06T21:04:37Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"verify-gate","kind":"test","exit":143,"define":"sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md"}
+{"ts":"2026-12-06T21:11:41Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md"}
+{"ts":"2026-12-06T21:11:47Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"verify-gate","kind":"test","exit":143,"define":"sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md"}
+{"ts":"2026-12-06T21:26:23Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"verify-gate","kind":"test","exit":143,"define":"sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md"}
+{"ts":"2026-12-06T22:10:48Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md"}
+{"ts":"2026-12-06T22:56:24Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-12-06T23:41:03Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_F23A1_CONTRATO_FERRAMENTA.md"}
+{"ts":"2026-12-06T23:59:18Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"curator","kind":"colher","exit":0,"deltas":8,"ajudou":8,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":2,"sugestoes":0}
+{"ts":"2026-12-07T00:00:01Z","feature":"F23A1_CONTRATO_FERRAMENTA","src":"fase","evento":"fim","fase":"release"}

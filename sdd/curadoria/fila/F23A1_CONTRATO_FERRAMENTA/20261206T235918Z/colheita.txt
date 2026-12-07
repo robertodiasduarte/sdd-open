@@ -1,0 +1,15 @@
+DELTA LM-035 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F23A1_CONTRATO_FERRAMENTA.md:206 · fp=f3d249e894
+DELTA LM-053 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F23A1_CONTRATO_FERRAMENTA.md:207 · fp=1210d248e8
+DELTA LM-037 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F23A1_CONTRATO_FERRAMENTA.md:208 · fp=2fd769ab77
+DELTA LM-038 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F23A1_CONTRATO_FERRAMENTA.md:209 · fp=26a49bda49
+DELTA LM-001 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F23A1_CONTRATO_FERRAMENTA.md:210 · fp=1d3abf0e1c
+DELTA LM-002 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F23A1_CONTRATO_FERRAMENTA.md:210 · fp=11ae732805
+DELTA LM-012 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F23A1_CONTRATO_FERRAMENTA.md:211 · fp=37b3a1ff6b
+DELTA LM-054 ajudou+1 · conf=2026-12-06 · evidencia=DESIGN_F23A1_CONTRATO_FERRAMENTA.md:211 · fp=9e15e64e83
+CANDIDATO #1 → LM-077 · secao=Reviews / harness · sup=`git add -f` `__pycache__` `.pyc` `publish-gate` `undeclared file` · evidencia=sdd/reports/evidence/F23A1_CONTRATO_FERRAMENTA/DRIVE-gate-r5.log · fp=f8beed9458
+   delta: ADD Reviews / harness :: sup: `git add -f` `__pycache__` `.pyc` `publish-gate` `undeclared file` :: `git add -f <pasta>` (usado para pôr evidência ignorada no commit) também força `.pyc` e `__pycache__` que o `.gitignore` barra; o `publish-gate` recusa o pacote ("undeclared file") e o Verify Gate inteiro, depois de montar a cópia limpa, gasta uma das 3 rodadas do `sdd-drive.sh`. **Do instead:** `git add -f` só com o caminho exato do arquivo, e `git ls-files | grep -c '\.pyc'` antes do commit. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=8 (ajudou=8 mordeu=0) candidatos=1 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
