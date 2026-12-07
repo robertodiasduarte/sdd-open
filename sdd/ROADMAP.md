@@ -112,3 +112,11 @@ corte: v2.31.1
 - por que: o teste test_at001_grava_sem_eco… da F42 digita o token ao ler o pedido, mas o script só desliga o eco depois: no runner lento do macOS o token aparece na saída e derruba o job do piso, que bloqueia a release (visto na v2.45.2, HOTFIX_SNYK_FALSO_POSITIVO)
 - prioridade: alta
 - esforco: formiga
+
+## F49 Snyk sem Fail na sdd-build, sdd-desempenho-banco e sdd-define
+- features: F49_SNYK_OUTRAS_SKILLS
+- depois de: F47
+- proxima: esperar o selo da sdd-investigar 1.0.2 (recibo da F47) e, com a cota do snyk-agent-scan, testar com e sem cada trecho citado antes de reescrever; sem afrouxar nenhuma regra
+- por que: o skills.sh (Snyk, 2026-12-07) dá Fail em mais 3 skills do starter: sdd-build W007 (manda ler o .env e rodar supabase status), sdd-desempenho-banco W007 (compara a variável da string de conexão) e sdd-define E004 CRITICAL (a regra do handoff final que proíbe citar outras skills); a Snyk marca W007 mesmo com risco 0,10, e uma simulação com 2 juízes de IA não reproduziu os controles, então só o scanner da Snyk serve de teste
+- prioridade: média
+- esforco: girafa
