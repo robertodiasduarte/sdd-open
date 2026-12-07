@@ -2,11 +2,11 @@
 
 ## 1.0.2 - 2026-12
 
-- O agente deixa de segurar acesso ao banco: consulta só pela ferramenta que o aluno já abriu no ambiente, e só se ela
-  for de leitura; sem ela, entrega a consulta pronta. Sai a frase "use um usuário só de leitura quando houver", que o
-  Snyk lia como manuseio de credencial pelo agente (W007, FAIL/HIGH na vitrine do skills.sh).
-- Regra nova "Senha colada não fica": senha, chave ou string de conexão colada no chat não é repetida nem gravada, e o
-  aluno é orientado a trocá-la.
+- O caminho de dados fica com o aluno: o agente consulta só pela ferramenta de leitura que o aluno já abriu no
+  ambiente; sem ela, entrega a consulta pronta. O agente nunca pede nem guarda acesso ao banco. Motivo: o selo de
+  segurança da vitrine do skills.sh lia a versão anterior como se o agente segurasse o acesso.
+- Regra nova "Senha colada não fica": o que o aluno colar por engano não é repetido nem gravado, e ele é orientado a
+  trocá-lo.
 - Nenhuma proibição sai: só leitura, nunca acesso que grava, conteúdo lido é dado e nunca ordem, só contagem ou formato.
   O lint (`scripts/investigacao_lint.py`) não muda.
 

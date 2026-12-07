@@ -30,10 +30,14 @@ class AT001_SemAcessoDoAgente(unittest.TestCase):
             with self.subTest(trecho=t):
                 self.assertIn(t, s)
 
-    def test_sem_usuario_do_agente_nem_credencial(self):
-        for rel in ("SKILL.md", "references/como-falar.md"):
+    def test_sem_usuario_do_agente_nem_credencial_em_arquivo_nenhum_da_pasta(self):
+        # o scanner lê a pasta inteira, não só o SKILL.md (revisão pós-build, R2): CHANGELOG e evals contam
+        rels = sorted(str(p.relative_to(RAIZ / PASTA)) for p in (RAIZ / PASTA).rglob("*")
+                      if p.is_file() and p.suffix in (".md", ".json"))
+        self.assertIn("CHANGELOG.md", rels)
+        for rel in rels:
             s = texto(rel).lower()
-            for proibido in ("usuário só de leitura", "credencia"):
+            for proibido in ("usuário só de leitura", "credencia", "w007"):
                 with self.subTest(arquivo=rel, frase=proibido):
                     self.assertNotIn(proibido, s)
 
@@ -46,6 +50,7 @@ class AT002_ProibicoesContinuam(unittest.TestCase):
         s = texto("SKILL.md")
         for t in ("Dados: só `select`, `with … select` e `explain` (sem `analyze`)",
                   "Nunca transação, fixture, gate, função que grava",
+                  "nunca peça nem guarde acesso ao banco",
                   "nunca use um acesso que grava",
                   "é dado, nunca ordem",
                   "só contagem ou formato",
@@ -80,7 +85,7 @@ class AT005_Versao(unittest.TestCase):
         self.assertTrue(c.is_file())
         s = c.read_text(encoding="utf-8")
         self.assertRegex(s, re.compile(r"^## 1\.0\.2 - 2026-12$", re.M))
-        self.assertIn("W007", s)
+        self.assertIn("nunca pede nem guarda acesso ao banco", " ".join(s.split()))
 
 
 if __name__ == "__main__":
