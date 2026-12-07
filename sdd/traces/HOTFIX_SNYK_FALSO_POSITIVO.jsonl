@@ -1,0 +1,7 @@
+{"ts":"2026-12-07T15:05:04Z","feature":"HOTFIX_SNYK_FALSO_POSITIVO","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-07T15:06:49Z","feature":"HOTFIX_SNYK_FALSO_POSITIVO","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-07T15:07:54Z","feature":"HOTFIX_SNYK_FALSO_POSITIVO","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-07T15:08:06Z","feature":"HOTFIX_SNYK_FALSO_POSITIVO","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-07T15:09:19Z","feature":"HOTFIX_SNYK_FALSO_POSITIVO","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-07T15:09:34Z","feature":"HOTFIX_SNYK_FALSO_POSITIVO","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-07T15:09:34Z","feature":"HOTFIX_SNYK_FALSO_POSITIVO","src":"fase","evento":"inicio","fase":"design"}
