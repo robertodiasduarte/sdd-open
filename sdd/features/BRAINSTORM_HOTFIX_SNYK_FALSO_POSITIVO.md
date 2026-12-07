@@ -86,5 +86,5 @@ manual ao Snyk antes de tentar a abordagem 1.
 
 ## 5. Perguntas abertas
 
-- [NEEDS CLARIFICATION: o skills.sh reescaneia sozinho a cada push no sdd-starter, ou é preciso pedir? Define quando dá para colher o recibo.]
-- [NEEDS CLARIFICATION: há um jeito de rodar o mesmo scanner localmente (Snyk agent-scan / `mcp-scan`) para provar antes de publicar?]
+- [x] O skills.sh reescaneia sozinho? → não documentado; recibo humano pela data "Audited on", issue em `vercel-labs/skills` após 7 dias (DEFINE, Clarifications 2026-12-07).
+- [x] Scanner local? → `uvx snyk-agent-scan@latest <pasta>`, exige `SNYK_TOKEN` e envia a skill à Snyk; COULD, fora do gate (DEFINE, Clarifications 2026-12-07).

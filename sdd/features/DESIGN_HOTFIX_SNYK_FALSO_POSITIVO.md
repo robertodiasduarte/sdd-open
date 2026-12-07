@@ -78,7 +78,7 @@ consulta pronta.
 
 **Alternatives Rejected:** 1. Deixar só para o lint — o lint vê o documento, não o chat.
 
-**Consequences:** +2 linhas no SKILL.md (209 → 211, longe do teto de 500).
+**Consequences:** +3 linhas no SKILL.md (209 → 212, longe do teto de 500).
 
 ### Decision 3: O lint não muda
 
@@ -119,7 +119,7 @@ Depois do manifest: `bash bin/sdd-open.sh sync` (gera as cópias dos adaptadores
 
 | Landmine (⛔) | Fonte | Veredito | Como / Por quê |
 |---------------|-------|----------|----------------|
-| Teto de 500 linhas por SKILL.md | LM-038 | ✔ tratado | 209 → 211 linhas; `test_conversa.py` no gate |
+| Teto de 500 linhas por SKILL.md | LM-038 | ✔ tratado | 209 → 212 linhas; `test_conversa.py` no gate |
 | Subir versão quebra testes que fixam o número | LM-061 | ✔ tratado | `grep -rnF '1.0.1' tests` antes do gate; hoje nenhum teste fixa a versão da investigar |
 | Pergunta de decisão nova muda a contagem | LM-044 | ✔ tratado | Nenhuma pergunta nova (só o texto de uma opção muda); `test_decisoes_lint.py` no gate |
 | `discover` sem módulo sai 0 | LM-058 | ✔ tratado | `test -f tests/test_hotfix_snyk_falso_positivo.py` antes dos `discover` no gate |
@@ -157,7 +157,7 @@ N.A. (1 camada: só texto de skill e testes).
   nenhum e sugira que ele a troque; siga pela consulta pronta.
 ```
 
-`compatibility`: `… Banco: só pela ferramenta de leitura que o aluno já abriu no ambiente; sem ela, as consultas saem
+`compatibility`: `… O banco, só pela ferramenta de leitura que o aluno já abriu no ambiente; sem ela, as consultas saem
 prontas para o aluno rodar.`
 
 ### Pattern 2: Teste por frase, com espaço normalizado
@@ -244,7 +244,7 @@ N.A.
 
 | # | Nota | Fonte | Decisão | Evidência |
 |---|------|-------|---------|-----------|
-| — | — | — | — | — |
+| R1 | 0 achados (revisor codex · gpt-6.1-sol; AT-001 a AT-006 coerentes entre DEFINE e DESIGN) | `sdd/reports/reviews/EXTERNAL_REVIEW_20261207-121058/reviewer.md` | — | auditor `openrouter:deepseek/deepseek-v4-flash` não rodou: exit 65, `OPENROUTER_API_KEY` ausente nesta sessão; diversidade: nenhuma |
 
 ---
 

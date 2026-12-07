@@ -99,6 +99,7 @@
 .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh
 .agents/skills/sdd-iniciar-repo/SKILL.md
 .agents/skills/sdd-iniciar-repo/scripts/inventario.sh
+.agents/skills/sdd-investigar/CHANGELOG.md
 .agents/skills/sdd-investigar/SKILL.md
 .agents/skills/sdd-investigar/assets/INVESTIGACAO_TEMPLATE.md
 .agents/skills/sdd-investigar/evals/cases.json
@@ -859,3 +860,4 @@ sdd/bin/docs-varredura.sh
 .agents/skills/sdd-release/references/bruto.md
 tests/test_f26_docs_na_main.py
 tests/test_f26_marca_starter.py
+tests/test_hotfix_snyk_falso_positivo.py

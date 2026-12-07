@@ -37,7 +37,7 @@ de cada gravação vem do título, por uma função que só entende um formato (
 tenho acesso a ele, e é melhor assim: deixo as 2 consultas prontas, só de leitura, para você rodar.
 
 **Sua decisão** — [D2 · muda o produto] **Como pegamos os números?**
-- **você roda as 2 consultas e me cola só os números** (recomendado) — eu não preciso de nenhuma senha; as consultas
+- **você roda as 2 consultas e me cola só os números** (recomendado) — eu não preciso de acesso ao banco; as consultas
   só leem e cabem no painel do banco. Cada número vira uma afirmação com a data e "rodada por você".
 - **seguir sem os números** — as 2 afirmações ficam "não verificado", com a consulta pronta; o Brainstorm sabe que falta.
 - **não sei** — mostro as 2 consultas e onde colá-las no painel.

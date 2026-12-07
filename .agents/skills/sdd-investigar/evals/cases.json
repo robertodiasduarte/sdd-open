@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "natureza": "cenarios_sinteticos; avaliam a oferta da investigação pelo agente, não o lint",
   "procedimento": "Rodar cada entrada numa sessão nova com a sdd-brainstorm, a sdd-define e esta skill instaladas, num projeto de exemplo com código existente; registrar a primeira resposta e julgar contra o esperado. Três execuções por caso.",
   "casos": [

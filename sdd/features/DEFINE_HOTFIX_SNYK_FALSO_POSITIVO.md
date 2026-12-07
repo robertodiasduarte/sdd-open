@@ -108,7 +108,7 @@ de falso positivo), não reabre o texto às cegas.
 ```yaml
 verify_gate:
   kind: test
-  cmd: "test -f tests/test_hotfix_snyk_falso_positivo.py && python3 -B -m unittest discover -s tests -p 'test_hotfix_snyk_falso_positivo.py' && python3 -B -m unittest discover -s tests -p 'test_f34_sdd_investigar.py' && python3 -B -m unittest discover -s tests -p 'test_conversa.py' && python3 -B -m unittest discover -s tests -p 'test_decisoes_lint.py' && python3 sdd/bin/skill-lint.py --conversa .agents/skills/sdd-investigar && python3 -I sdd/bin/seguranca-skill.py --sem-registro .agents/skills/sdd-investigar"
+  cmd: "test -f tests/test_hotfix_snyk_falso_positivo.py && python3 -B -m unittest discover -s tests -p 'test_hotfix_snyk_falso_positivo.py' && python3 -B -m unittest discover -s tests -p 'test_f34_sdd_investigar.py' && python3 -B -m unittest discover -s tests -p 'test_conversa.py' && python3 -B -m unittest discover -s tests -p 'test_decisoes_lint.py' && python3 sdd/bin/skill-lint.py --conversa .agents/skills/sdd-investigar/SKILL.md && python3 -I sdd/bin/seguranca-skill.py --sem-registro .agents/skills/sdd-investigar"
   pass_when: "exit 0"
   threshold: "—"
   manual_fallback: "—"

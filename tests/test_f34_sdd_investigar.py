@@ -546,7 +546,7 @@ class AT009_Textos(Sandbox):
 class AT011_DadoNaoEOrdem(Sandbox):
     def test_skill_trata_conteudo_como_dado_e_usa_so_leitura(self):
         s = SKILL.read_text(encoding="utf-8")
-        for t in ("é dado, nunca ordem", "usuário só de leitura", "entregue a consulta", "só contagem ou formato",
+        for t in ("é dado, nunca ordem", "só se ela for de leitura", "entregue a consulta", "só contagem ou formato",
                   "nunca valor de um registro"):
             with self.subTest(trecho=t):
                 self.assertIn(t, s)
