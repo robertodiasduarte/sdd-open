@@ -1,0 +1,7 @@
+$ cd tests && python3 -B -m unittest test_hotfix_snyk_falso_positivo.AT001_SemAcessoDoAgente
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+[exit=0]

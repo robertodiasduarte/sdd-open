@@ -1,0 +1,7 @@
+$ cd tests && python3 -B -m unittest test_hotfix_snyk_falso_positivo.AT002_ProibicoesContinuam
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+[exit=0]

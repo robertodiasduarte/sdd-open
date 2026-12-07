@@ -1,0 +1,19 @@
+$ python3 sdd/bin/skill-lint.py --conversa .agents/skills/sdd-investigar/SKILL.md && python3 -I sdd/bin/seguranca-skill.py --sem-registro .agents/skills/sdd-investigar && python3 -B -m unittest discover -s tests -p test_conversa.py && python3 -B -m unittest discover -s tests -p test_decisoes_lint.py
+✅ .agents/skills/sdd-investigar/SKILL.md: frontmatter válido · camada de conversa ok
+Skill: sdd-investigar  (.agents/skills/sdd-investigar)
+Arquivos lidos: 5 · não lidos: 0
+Veredito: ✅ PODE INSTALAR
+
+RESULTADO: PODE INSTALAR
+→ nenhum dos 4 riscos apareceu; isso não prova que a skill é boa, só que as regras fixas não acharam nada.
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.050s
+
+OK
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 1.925s
+
+OK
+[exit=0]

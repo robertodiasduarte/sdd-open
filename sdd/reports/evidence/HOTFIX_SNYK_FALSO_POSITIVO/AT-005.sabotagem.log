@@ -1,0 +1,23 @@
+$ python3 -B -m unittest discover -s tests -p test_hotfix_snyk_falso_positivo.py
+# sabotagem: .agents/skills/sdd-investigar/evals/cases.json: «"version": "1.0.2"» → «"version": "1.0.1"» (cópia de HEAD 081cc57)
+# sem a sabotagem: exit 0
+......F
+======================================================================
+FAIL: test_versao_1_0_2_nos_3_lugares (test_hotfix_snyk_falso_positivo.AT005_Versao.test_versao_1_0_2_nos_3_lugares)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9RDlW1/copia/tests/test_hotfix_snyk_falso_positivo.py", line 76, in test_versao_1_0_2_nos_3_lugares
+    self.assertEqual(casos["version"], "1.0.2")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '1.0.1' != '1.0.2'
+- 1.0.1
+?     ^
++ 1.0.2
+?     ^
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=1)
+[exit=1]
