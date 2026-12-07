@@ -104,6 +104,7 @@ corte: v2.31.1
 - por que: o skills.sh mostra Snyk FAIL/HIGH (W007) na instalação de uma skill só de leitura
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-07, v2.45.2 publicada: a sdd-investigar 1.0.2 deixa de pôr o agente com acesso ao banco e ganha a regra da senha colada; veredito CONCERNS; pendente o recibo do Snyk (página em Warn ou Pass depois de gerar o starter), na ficha da frente
 
 ## F48 Teste do token da F42 sem corrida no eco
 - features: F48_TESTE_TOKEN_SEM_CORRIDA
