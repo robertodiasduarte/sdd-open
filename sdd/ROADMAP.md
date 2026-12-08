@@ -42,6 +42,7 @@ corte: v2.31.1
 - por que: o playbook de um projeto chegou ao LM-999 e o lote não aceita mais lição nova
 - prioridade: alta
 - esforco: girafa
+- branch: f50-playbook-id-4-caracteres
 
 ## F35 Smoke com Playwright
 - depois de: F33
