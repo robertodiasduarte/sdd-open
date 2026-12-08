@@ -1,0 +1,58 @@
+$ bash sdd/reports/evidence/PLAYBOOK_ID_4_CARACTERES/base-vermelha.sh
+test_add_depois_do_999_entra_como_A000_e_depois_A001 (test_playbook_id_4_caracteres.AT001DepoisDo999.test_add_depois_do_999_entra_como_A000_e_depois_A001) ... FAIL
+test_conferir_entrada_e_aplicar_numeram_A000_em_diante (test_playbook_id_4_caracteres.AT001LoteDaFila.test_conferir_entrada_e_aplicar_numeram_A000_em_diante) ... FAIL
+test_998_999_A000_exato (test_playbook_id_4_caracteres.AT002Fronteiras.test_998_999_A000_exato) ... FAIL
+test_998_um_so_da_999 (test_playbook_id_4_caracteres.AT002Fronteiras.test_998_um_so_da_999) ... ok
+test_colheita_numera_candidatos_depois_do_999 (test_playbook_id_4_caracteres.AT002Fronteiras.test_colheita_numera_candidatos_depois_do_999) ... FAIL
+test_ordem_mistura_e_tombstone_nunca_reusado (test_playbook_id_4_caracteres.AT002Fronteiras.test_ordem_mistura_e_tombstone_nunca_reusado) ... FAIL
+test_viradas_da_base_36 (test_playbook_id_4_caracteres.AT002Fronteiras.test_viradas_da_base_36) ... FAIL
+test_anti_collapse_ve_o_id_novo (test_playbook_id_4_caracteres.AT003LintMistura.test_anti_collapse_ve_o_id_novo) ... FAIL
+test_duplicado_novo (test_playbook_id_4_caracteres.AT003LintMistura.test_duplicado_novo) ... FAIL
+test_lint_grep_fichas_stats (test_playbook_id_4_caracteres.AT003LintMistura.test_lint_grep_fichas_stats) ... FAIL
+test_conferir_bloco_com_ids_novos (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_conferir_bloco_com_ids_novos) ... FAIL
+test_delta_com_id_novo_inexistente_e_recusado (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_delta_com_id_novo_inexistente_e_recusado) ... FAIL
+test_invariantes_validar_cruzar_e_aplicar_iguais_ao_universo_antigo (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_invariantes_validar_cruzar_e_aplicar_iguais_ao_universo_antigo) ... FAIL
+test_papel_medir_conta_o_id_novo (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_papel_medir_conta_o_id_novo) ... ERROR
+test_todas_as_formas_de_delta (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_todas_as_formas_de_delta) ... FAIL
+test_colheita_nao_le_lm_1000_como_lm_100 (test_playbook_id_4_caracteres.AT005IdInvalido.test_colheita_nao_le_lm_1000_como_lm_100) ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-1000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-0019') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-A00') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-A0000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-a000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-1000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-0019') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-A00') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-A0000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-a000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-1000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-0019') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-A00') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-A0000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-a000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-1000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-0019') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-A00') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-A0000') ... FAIL
+  test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-a000') ... FAIL
+  test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-1000') ... FAIL
+  test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-0019') ... FAIL
+  test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-A00') ... FAIL
+  test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-A0000') ... FAIL
+  test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-a000') ... FAIL
+  test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-1000') ... FAIL
+  test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-0019') ... FAIL
+  test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-A00') ... FAIL
+  test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-A0000') ... FAIL
+  test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-a000') ... FAIL
+test_lm_1000_e_recusado_inteiro (test_playbook_id_4_caracteres.AT006LintsDeDocumento.test_lm_1000_e_recusado_inteiro) ... FAIL
+test_lm_A000_ativo_passa (test_playbook_id_4_caracteres.AT006LintsDeDocumento.test_lm_A000_ativo_passa) ... ok
+test_lm_A000_ausente_ou_aposentado_e_morto (test_playbook_id_4_caracteres.AT006LintsDeDocumento.test_lm_A000_ausente_ou_aposentado_e_morto) ... FAIL
+test_colheita_com_candidato_recusa (test_playbook_id_4_caracteres.AT007Esgotado.test_colheita_com_candidato_recusa) ... FAIL
+test_depois_de_ZZZZ_recusa_sem_gravar (test_playbook_id_4_caracteres.AT007Esgotado.test_depois_de_ZZZZ_recusa_sem_gravar) ... FAIL
+test_um_antes_do_fim_ainda_entra_e_o_segundo_nao (test_playbook_id_4_caracteres.AT007Esgotado.test_um_antes_do_fim_ainda_entra_e_o_segundo_nao) ... FAIL
+test_numeracao_abaixo_de_999_igual (test_playbook_id_4_caracteres.AT008SemRegressao.test_numeracao_abaixo_de_999_igual) ... ok
+test_saida_igual_a_da_versao_anterior (test_playbook_id_4_caracteres.AT008SemRegressao.test_saida_igual_a_da_versao_anterior) ... ok
+Ran 27 tests in 8.702s
+FAILED (failures=49, errors=1)
+[exit=0]
