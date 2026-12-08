@@ -152,7 +152,17 @@ checa_paths() {
 
 checa_landmines() {
   local f="$1" nome="$2" id
-  grep -oE 'LM-[0-9]{3}' "${f}" | sort -u > "${TMP}/lms.txt"
+  # Token inteiro (LM-1000 nunca vira LM-100). Válido: LM-000 a LM-999 ou, depois, letra + 3 de 0-9A-Z (LM-A000).
+  # Fora do formato, com dígito e 3 caracteres ou mais depois do hífen, é erro; o marcador LM-nnn segue ignorado.
+  grep -oE 'LM-[0-9A-Za-z]+' "${f}" | sort -u > "${TMP}/lms.todos"
+  : > "${TMP}/lms.txt"
+  while IFS= read -r id; do
+    if printf '%s\n' "${id}" | grep -qE '^LM-([0-9]{3}|[ABCDEFGHIJKLMNOPQRSTUVWXYZ][0-9ABCDEFGHIJKLMNOPQRSTUVWXYZ]{3})$'; then
+      printf '%s\n' "${id}" >> "${TMP}/lms.txt"
+    elif printf '%s\n' "${id#LM-}" | grep -qE '^.{3,}$' && printf '%s\n' "${id}" | grep -q '[0-9]'; then
+      erro "lm-morto" "${nome}: ID fora do formato: ${id} (vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z)"
+    fi
+  done < "${TMP}/lms.todos"
   [ -s "${TMP}/lms.txt" ] || return 0
   [ -f "${PLAYBOOK}" ] || { erro "lm-morto" "${nome}: playbook '${PLAYBOOK}' ausente, impossível validar LM-nnn"; return; }
   awk '/^## Tombstones/{t=1} t' "${PLAYBOOK}" > "${TMP}/tomb.txt"

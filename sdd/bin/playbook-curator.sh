@@ -109,17 +109,23 @@ ACHADO = re.compile(r"❌|mordeu_antes:|(^|[^A-Za-z0-9_-])(NEEDS_WORK|FAIL(ED|UR
 COLUNAS_LICAO = ("fonte", "lm-nnn", "id")
 COLUNAS_VEREDITO = ("veredito", "tratamento")
 TITULO_LANDMINES = re.compile(r"^## Landmines (aplicáveis|lidas no build)")
-RE_LM = re.compile(r"(?<![A-Za-z0-9_-])LM-\d{3}(?!\d)")
+# ID de lição: LM-000 a LM-999 (antigo, nunca renumerado) e, depois do LM-999, LM- + letra A-Z + 3 de 0-9A-Z, em base 36
+# com os dígitos antes das letras (LM-A000, LM-A001, … LM-A00Z, LM-A010, … LM-ZZZZ). Só vale como token inteiro: LM-1000
+# nunca casa como LM-100. Uma definição só: toda regex do ID abaixo é feita com ID_LM.
+ID_LM = r"LM-(?:\d{3}|[A-Z][0-9A-Z]{3})(?![0-9A-Za-z])"
+FORMATO_LM = "vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z"
+RE_ID_SO = re.compile(r"\A" + ID_LM + r"\Z")
+RE_LM = re.compile(r"(?<![A-Za-z0-9_-])" + ID_LM)
 # Eco de comando e diagnóstico dos próprios scripts num log de sonda não são achado: dizem de um delta ou playbook de teste.
 NAO_E_ACHADO = re.compile(r"^\s*(?:│\s*)*(\$ |\+ |❌ (delta|invariantes) linha \d+:|🔴 trava INV:|\S+\.md:\d+: ❌ )")
-RE_BULLET = re.compile(r"^- \[(LM-\d{3})\]")
+RE_BULLET = re.compile(r"^- \[(" + ID_LM + r")\]")
 RE_DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 RE_FEATURE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 MECANISMO = ("hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, "
              "com um caso que falha antes")
-RE_INV = re.compile(r"^- \[(INV-\d{3,})\] estado=(ok|auto|humano) origem=(seed|LM-\d{3}(?:,LM-\d{3})*)"
+RE_INV = re.compile(r"^- \[(INV-\d{3,})\] estado=(ok|auto|humano) origem=(seed|" + ID_LM + r"(?:," + ID_LM + r")*)"
                     r"(?: check=(\S+))? :: (.+?) · por quê: (.+)$")
-RE_DESC = re.compile(r"^- \[(LM-\d{3})\] descartado :: (.+)$")
+RE_DESC = re.compile(r"^- \[(" + ID_LM + r")\] descartado :: (.+)$")
 TIPOS = ("contador", "sugestao", "add", "refine", "tombstone", "promover", "inv")
 RECOMENDACOES = ("AUTO", "ACEITAR", "DESCARTAR", "NAO_JULGADO", "PERGUNTA OBRIGATÓRIA")
 COLUNAS = ("#", "Tipo", "LM", "Delta", "Evidência", "Em linguagem simples", "Recomendação")
@@ -224,7 +230,7 @@ def parse_playbook(caminho):
                 atual = None
             continue
         b = {"id": m.group(1), "sec": sec, "ln": n, "aj": 0, "mo": 0, "promo": "—", "sups": [], "linha": ln, "promo_lido": False, "promo_cont": False,
-             "tipo": "tomb" if re.match(r"^- \[LM-\d{3}\] ☠ ", ln) else "ativo"}
+             "tipo": "tomb" if re.match(r"^- \[" + ID_LM + r"\] ☠ ", ln) else "ativo"}
         if b["tipo"] == "ativo":
             a = re.search(r"ajudou=(\d+)", ln)
             o = re.search(r"mordeu=(\d+)", ln)
@@ -249,6 +255,11 @@ def carrega_playbook(caminho):
     if not os.path.isfile(caminho):
         falha("playbook não encontrado: " + caminho,
               "isto não é \"0 deltas\": confira o caminho do playbook e rode de novo.")
+    for n, ln in enumerate(ler(caminho).split("\n"), 1):
+        m = re.match(r"^- \[(LM-[^\]\s]*)\]", ln)
+        if m and not RE_ID_SO.match(m.group(1)):
+            falha("%s:%d: ID fora do formato: %s (%s)" % (caminho, n, m.group(1), FORMATO_LM),
+                  "corrija o ID no playbook (o playbook-lint.sh acusa o mesmo) e rode de novo; nada foi aplicado.")
     bullets = parse_playbook(caminho)
     if not bullets:
         falha(caminho + " não tem nenhum bullet [LM-nnn]: não é um playbook",
@@ -279,15 +290,53 @@ def caminho_dentro(caminho):
     return (os.path.realpath(caminho) + os.sep).startswith(raiz + os.sep)  # um link não pode levar para fora
 
 
+B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+A000 = 10 * 36 ** 3            # base 36 de "A000": o 1º ID de 4 caracteres vem logo depois do LM-999
+ZZZZ = 36 ** 4 - 1             # base 36 de "ZZZZ": o último ID
+
+
+def ordinal_lm(lm):
+    """A posição do ID na ordem: LM-nnn ⇒ nnn; LM-XYZW ⇒ 1000 + base36(XYZW) − base36(A000)."""
+    s = lm[3:]
+    if len(s) == 3:
+        return int(s)
+    v = 0
+    for c in s:
+        v = v * 36 + B36.index(c)
+    return 1000 + v - A000
+
+
+def id_lm(o):
+    """O ID na posição o; None depois do LM-ZZZZ. Até 999, o mesmo "LM-%03d" de sempre."""
+    if o <= 999:
+        return "LM-%03d" % o
+    v = o - 1000 + A000
+    if v > ZZZZ:
+        return None
+    s = ""
+    for _ in range(4):
+        v, r = divmod(v, 36)
+        s = B36[r] + s
+    return "LM-" + s
+
+
+def id_novo(o):
+    lm = id_lm(o)
+    if lm is None:
+        falha("IDs de lição esgotados: o último é LM-ZZZZ e não há sucessor; nada foi gravado",
+              "aposente lições (TOMBSTONE) não libera ID: o ID nunca se reusa. Abra uma frente para um formato maior.")
+    return lm
+
+
 def proximo_id(bullets):
-    return max(int(b["id"][3:]) for b in bullets) + 1
+    return max(ordinal_lm(b["id"]) for b in bullets) + 1
 
 
 # ── delta ───────────────────────────────────────────────────────────────────────────────────────
-RE_CONTADOR = re.compile(r"^(LM-\d{3}) (ajudou|mordeu)\+(\d+)$")
-RE_PROMO = re.compile(r"^(LM-\d{3}) promovido_para=(\S+)$")
-RE_TOMB = re.compile(r"^TOMBSTONE (LM-\d{3}) :: (.+)$")
-RE_REFINE = re.compile(r"^REFINE (LM-\d{3}) :: (.+)$")
+RE_CONTADOR = re.compile(r"^(" + ID_LM + r") (ajudou|mordeu)\+(\d+)$")
+RE_PROMO = re.compile(r"^(" + ID_LM + r") promovido_para=(\S+)$")
+RE_TOMB = re.compile(r"^TOMBSTONE (" + ID_LM + r") :: (.+)$")
+RE_REFINE = re.compile(r"^REFINE (" + ID_LM + r") :: (.+)$")
 RE_ADD = re.compile(r"^ADD (.+?) :: (sup: `[^`]+`.*?) :: (.+)$")
 
 
@@ -353,6 +402,10 @@ def validar_delta(linhas, bullets, caminho_pb, texto_pb=None):
                 erros.append((n, "ADD em seção fora da lista: '%s' (lista: %s)" % (sec, " · ".join(lista[:-1]))))
             if "Do instead:" not in m.group(3):
                 erros.append((n, "ADD sem 'Do instead:'"))
+            continue
+        m = re.match(r"^(?:TOMBSTONE |REFINE )?(LM-[^\s:]*)", ln)
+        if m and not RE_ID_SO.match(m.group(1)):
+            erros.append((n, "ID fora do formato: %s (%s)" % (m.group(1), FORMATO_LM)))
             continue
         erros.append((n, "linha fora da gramática: '%s'" % ln))
     for lm, n in sorted(aposentados.items()):
@@ -657,7 +710,7 @@ class Colheita:
             self.saida.append("REJEITADO candidato em %s:%d — %s · fp=%s" % (base, inicio, motivo, fp))
             return
         self.candidatos += 1
-        novo = "LM-%03d" % (self.proximo + self.candidatos - 1)
+        novo = id_novo(self.proximo + self.candidatos - 1)
         self.saida.append("CANDIDATO #%d → %s · secao=%s · sup=%s · evidencia=%s · fp=%s"
                           % (self.candidatos, novo, secao, sup, evid, fp))
         corpo = regra
@@ -854,7 +907,7 @@ def aplicar(args):
         corpo = m.group(3)
         if "promovido_para:" not in corpo:
             corpo += " · promovido_para: —"
-        adds.append((m.group(1), "- [LM-%03d] ajudou=0 mordeu=0 · conf=%s · %s :: %s" % (nid, conf, m.group(2), corpo)))
+        adds.append((m.group(1), "- [%s] ajudou=0 mordeu=0 · conf=%s · %s :: %s" % (id_novo(nid), conf, m.group(2), corpo)))
         nid += 1
 
     final_com_quebra = texto.endswith("\n")
@@ -1006,7 +1059,7 @@ def pendentes_antigos(bullets, caminho_inv, ja_na_saida):
     classificados = {d["id"] for d in inv["descs"]}
     for i in inv["invs"]:
         classificados.update(origens(i))
-    ja = set(re.findall(r"INV_PENDENTE (LM-\d{3})", "\n".join(ja_na_saida)))
+    ja = set(re.findall(r"INV_PENDENTE (" + ID_LM + r")", "\n".join(ja_na_saida)))
     proximo = max([int(i["id"][4:]) for i in inv["invs"]] or [0]) + len(ja)
     saida = []
     for b in bullets:
@@ -1246,7 +1299,7 @@ def aplicar_inv(args):
                 novos_desc.append(ln)
                 ids_desc.add(m.group(1))
             continue
-        m = re.match(r"^REMOVER (INV-\d{3,}|LM-\d{3})$", ln)
+        m = re.match(r"^REMOVER (INV-\d{3,}|" + ID_LM + r")$", ln)
         if m:
             if m.group(1) not in ids_inv and m.group(1) not in ids_desc:
                 erros.append((n, "%s não está em %s: nada a remover" % (m.group(1), caminho_inv)))
@@ -1397,20 +1450,20 @@ def conferir_bloco(args):
     col = {"delta": [], "sug": [], "cand": [], "rej": [], "promo": [], "ign": [], "ja": [], "pend": []}
     evid_da_colheita = {}
     for ln in ler(colheita).split("\n"):
-        m = re.match(r"^DELTA (LM-\d{3}) (ajudou|mordeu)\+1\b.*?evidencia=(.+?:\d+)(?: · fp=|$)", ln)
+        m = re.match(r"^DELTA (" + ID_LM + r") (ajudou|mordeu)\+1\b.*?evidencia=(.+?:\d+)(?: · fp=|$)", ln)
         if m:
             col["delta"].append((m.group(1), m.group(2)))
             evid_da_colheita[(m.group(1), m.group(2))] = m.group(3)
             continue
-        for chave, padrao in (("sug", r"^SUGESTAO mordeu\? (LM-\d{3})"), ("rej", r"^REJEITADO candidato em (.+?:\d+) — "),
-                              ("promo", r"^PROMOVER\? (LM-\d{3})"), ("ign", r"^IGNORADO (LM-\d{3})"),
-                              ("ja", r"^JA_COLHIDO (\S+)"), ("ja", r"^TABELA_SEM_CABECALHO (.+?:\d+) "), ("pend", r"^INV_PENDENTE (LM-\d{3})")):
+        for chave, padrao in (("sug", r"^SUGESTAO mordeu\? (" + ID_LM + r")"), ("rej", r"^REJEITADO candidato em (.+?:\d+) — "),
+                              ("promo", r"^PROMOVER\? (" + ID_LM + r")"), ("ign", r"^IGNORADO (" + ID_LM + r")"),
+                              ("ja", r"^JA_COLHIDO (\S+)"), ("ja", r"^TABELA_SEM_CABECALHO (.+?:\d+) "), ("pend", r"^INV_PENDENTE (" + ID_LM + r")")):
             m = re.match(padrao, ln)
             if m:
                 col[chave].append(m.group(1))
                 break
         else:
-            m = re.match(r"^CANDIDATO #(\d+) → (LM-\d{3})", ln)
+            m = re.match(r"^CANDIDATO #(\d+) → (" + ID_LM + r")", ln)
             if m:
                 col["cand"].append((m.group(1), m.group(2)))
 
@@ -1502,7 +1555,7 @@ def conferir_bloco(args):
         if tipo == "add" and not RE_LM.search(r["lm"]):
             defeitos.append("%s: a linha add leva na coluna LM o ID proposto pela colheita" % rotulo)
         if tipo == "inv":
-            if not (RE_INV.match(delta) or RE_DESC.match(delta) or re.match(r"^REMOVER (INV-\d{3,}|LM-\d{3})$", delta)):
+            if not (RE_INV.match(delta) or RE_DESC.match(delta) or re.match(r"^REMOVER (INV-\d{3,}|" + ID_LM + r")$", delta)):
                 defeitos.append("%s: a célula Delta de uma linha inv é a linha completa da invariante ou do descarte, ou REMOVER <id>" % rotulo)
         else:
             erros = validar_delta([(0, delta)], bullets, pb, texto_pb)
@@ -2049,7 +2102,7 @@ def conferir_entrada(args):
     ativos = {b["id"] for b in carrega_playbook(pb) if b["tipo"] == "ativo"}
     fora = set()
     for ln in guardada.split("\n"):
-        m = re.match(r"^(?:DELTA|SUGESTAO mordeu\?) (LM-\d{3})\b", ln)
+        m = re.match(r"^(?:DELTA|SUGESTAO mordeu\?) (" + ID_LM + r")\b", ln)
         if m and m.group(1) not in ativos:
             fora |= fps_de(ln)
     esperado = fps_sem_sugestao(guardada) - sem_evid - julgados - fora
@@ -2401,7 +2454,7 @@ def self_test():
         prp = os.path.join(rp, "playbook-replay.md")
         colh2 = grava("stg2/colheita.txt", roda(["--colher", os.path.join(tmp, "stg2"), prp, "--inv", ii])[1])
         selo2 = grava("selo2.txt", roda(["--selar", os.path.join(tmp, "stg2")])[1])
-        ev = dict(re.findall(r"^DELTA (LM-\d{3}) \w+\+1 .*?evidencia=(\S+)", ler(colh2), re.M))
+        ev = dict(re.findall(r"^DELTA (" + ID_LM + r") \w+\+1 .*?evidencia=(\S+)", ler(colh2), re.M))
         bloco2 = grava("blocos/replay.txt", "<<<CURADORIA\nFEATURE: REPLAY\n| " + " | ".join(COLUNAS) + " |\n|---|---|---|---|---|---|---|\n"
                        "| 1 | contador | LM-003 | LM-003 ajudou+1 | %s | O aviso foi seguido. | AUTO |\n"
                        "| 2 | contador | LM-005 | LM-005 mordeu+1 | %s | O erro aconteceu de novo. | AUTO |\n"

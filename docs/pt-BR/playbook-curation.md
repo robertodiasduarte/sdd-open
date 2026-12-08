@@ -93,6 +93,12 @@ REFINE LM-nnn :: novo texto. **Do instead:** ação.
 `--aplicar <delta> <playbook>` valida o delta inteiro antes. Com uma linha inválida, imprime todos os erros,
 não imprime nada em stdout e sai 2.
 
+**ID da lição.** `LM-001` a `LM-999` guardam o número para sempre. Depois do `LM-999`, a lição nova ganha 4
+caracteres: uma letra maiúscula e 3 de `0-9A-Z`, contados em base 36 com os dígitos antes das letras (`LM-A000`,
+`LM-A001`, … `LM-A009`, `LM-A00A`, … `LM-A00Z`, `LM-A010`, … `LM-ZZZZ`). O ID só vale como token inteiro: `LM-1000`,
+`LM-0019`, `LM-A00` e `LM-a000` são recusados com `ID fora do formato`, nunca lidos como `LM-100`. As invariantes
+(`INV-nnn`) mantêm o formato; o `origem=` delas aceita os dois tipos de ID de lição.
+
 ## Invariantes
 
 A landmine diz "isto me mordeu". A invariante, em `sdd/invariants.md`, diz "isto nunca pode ser violado, e é

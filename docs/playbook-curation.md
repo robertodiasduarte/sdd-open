@@ -94,6 +94,12 @@ REFINE LM-nnn :: new text. **Do instead:** action.
 `--aplicar <delta> <playbook>` validates the whole delta first. With one invalid line it prints every error,
 prints nothing on stdout and exits 2.
 
+**Lesson IDs.** `LM-001` to `LM-999` keep their numbers forever. After `LM-999`, a new lesson gets 4 characters: a
+capital letter and 3 of `0-9A-Z`, counted in base 36 with digits before letters (`LM-A000`, `LM-A001`, … `LM-A009`,
+`LM-A00A`, … `LM-A00Z`, `LM-A010`, … `LM-ZZZZ`). An ID only counts as a whole token: `LM-1000`, `LM-0019`, `LM-A00`
+and `LM-a000` are refused with `ID fora do formato`, never read as `LM-100`. Invariants (`INV-nnn`) keep their format;
+their `origem=` accepts both kinds of lesson ID.
+
 ## Invariants
 
 A landmine says "this bit me". An invariant, in `sdd/invariants.md`, says "this can never be violated, and

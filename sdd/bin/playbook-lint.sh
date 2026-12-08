@@ -46,6 +46,12 @@ usage() { sed -n '2,20p' "$0" >&2; exit 64; }
 #   id  tipo(ativo|tomb)  secao  linha  nlinhas  doinstead(0|1)  conteudo_normalizado  bloco(com \x01 no lugar de \n)
 # conteudo_normalizado = texto após " :: " do cabeçalho (sem contadores/conf) + linhas de continuação
 # (\x01 como separador) — é o que o anti-collapse compara (P2 do review: continuação reescrita conta).
+# ID de lição: LM-000 a LM-999 e, depois do LM-999, LM- + letra A-Z + 3 de 0-9A-Z (LM-A000 … LM-ZZZZ). Classes
+# escritas por extenso (sem {n} e sem intervalo A-Z, que depende do locale no awk); o "\]" logo depois é a fronteira:
+# LM-1000 nunca casa como LM-100. A mesma gramática do playbook-curator.sh (ID_LM).
+L_AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+ID_AWK="LM-([0123456789][0123456789][0123456789]|[${L_AZ}][0123456789${L_AZ}][0123456789${L_AZ}][0123456789${L_AZ}])"
+FORMATO_LM='vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z'
 PARSE_AWK='
 function flush() {
   if (id != "") printf "%s\t%s\t%s\t%d\t%d\t%d\t%s\t%s\n", id, tipo, sec, ln, nl, doi, cont, blk
@@ -53,10 +59,10 @@ function flush() {
 }
 BEGIN { sec = ""; id = "" }
 /^## / { flush(); sec = substr($0, 4); next }
-/^- \[LM-[0-9][0-9][0-9]\]/ {
+$0 ~ ("^- \\[" ID "\\]") {
   flush()
-  match($0, /\[LM-[0-9][0-9][0-9]\]/); id = substr($0, RSTART + 1, RLENGTH - 2)
-  tipo = ($0 ~ /^- \[LM-[0-9][0-9][0-9]\] ☠ /) ? "tomb" : "ativo"
+  match($0, "\\[" ID "\\]"); id = substr($0, RSTART + 1, RLENGTH - 2)
+  tipo = ($0 ~ ("^- \\[" ID "\\] ☠ ")) ? "tomb" : "ativo"
   ln = NR; nl = 1
   cont = $0; if (index(cont, " :: ") > 0) cont = substr(cont, index(cont, " :: ") + 4); else cont = ""
   doi = (index($0, "Do instead:") > 0) ? 1 : 0
@@ -68,11 +74,11 @@ BEGIN { sec = ""; id = "" }
 END { flush() }
 '
 
-parse() { awk "${PARSE_AWK}" "$1"; }
+parse() { awk -v ID="${ID_AWK}" "${PARSE_AWK}" "$1"; }
 
 # ── lint ─────────────────────────────────────────────────────────────────────
-HDR_RE='^- \[LM-[0-9]{3}\] ajudou=[0-9]+ mordeu=[0-9]+ · conf=[0-9]{4}-[0-9]{2}-[0-9]{2} · sup: (`[^`]+` ?)+:: .+'
-TOMB_RE='^- \[LM-[0-9]{3}\] ☠ [0-9]{4}-[0-9]{2}-[0-9]{2} :: .+'
+HDR_RE='^- \['"${ID_AWK}"'\] ajudou=[0-9]+ mordeu=[0-9]+ · conf=[0-9]{4}-[0-9]{2}-[0-9]{2} · sup: (`[^`]+` ?)+:: .+'
+TOMB_RE='^- \['"${ID_AWK}"'\] ☠ [0-9]{4}-[0-9]{2}-[0-9]{2} :: .+'
 # awk -v reinterpreta escapes ("\[" viraria "[" e a regex mudaria de sentido) — dobrar as barras ao passar.
 HDR_AWK=$(printf '%s' "${HDR_RE}" | sed 's/\\/\\\\/g')
 TOMB_AWK=$(printf '%s' "${TOMB_RE}" | sed 's/\\/\\\\/g')
@@ -104,10 +110,14 @@ lint() {
   [ "${missing}" -gt 0 ] && err 0 "seção(ões) obrigatória(s) ausente(s): $(tr '\n' ',' < "${TMP}/missing" | sed 's/,$//; s/,/, /g')"
 
   # (b) toda linha que começa com "- [" ou "- " dentro de seção precisa casar a gramática
-  awk -v HDR="${HDR_AWK}" -v TOMB="${TOMB_AWK}" '
+  awk -v HDR="${HDR_AWK}" -v TOMB="${TOMB_AWK}" -v ID="${ID_AWK}" -v FORMATO="${FORMATO_LM}" '
     /^## / { insec = 1; next }
     insec && /^- / {
       if ($0 ~ HDR || $0 ~ TOMB) next
+      if (match($0, /^- \[LM-[^] ]*\]/)) {
+        lm = substr($0, 4, RLENGTH - 4)
+        if (lm !~ ("^" ID "$")) { print NR "\tID fora do formato: " lm " (" FORMATO ")"; next }
+      }
       print NR "\tcabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)"
       next
     }

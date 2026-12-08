@@ -51,7 +51,7 @@ class Base(Sandbox):
         super().setUp()
         self.env = dict(self.env, SDD_TRACE="off")
         self.r = self.repo()
-        for rel in (LINT, CUR, CTX, PAT, "sdd/bin/papel-medir.sh"):
+        for rel in (LINT, CUR, CTX, PAT, "sdd/bin/papel-medir.sh", "sdd/fixtures/DEFINE_FIXTURE_CONTROLE.md"):
             (self.r / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(str(RAIZ / rel), str(self.r / rel))
         for rel in ("sdd/fixtures/playbook", "sdd/fixtures/contexto", "sdd/fixtures/patterns"):
@@ -59,7 +59,7 @@ class Base(Sandbox):
         self.commit(self.r)
 
     def sh(self, script, *args, cwd=None):
-        rc, out, err = self.roda([BASH, script, *[str(a) for a in args]], cwd or self.r)
+        rc, out, err = self.roda([BASH, self.r / script, *[str(a) for a in args]], cwd or self.r)
         return rc, out, err
 
     def pb(self, texto, nome="pb.md"):
@@ -154,7 +154,7 @@ class AT003LintMistura(Base):
         staged = self.pb(self.MISTO.replace(bullet("LM-A000", "sup_lm_a000") + "\n", ""), "staged.md")
         rc, out, err = self.sh(LINT, "--anti-collapse", head, staged)
         self.assertEqual(rc, 1, out + err)
-        self.assertRegex(err, r"DESAPARECERAM:.* LM-A000")
+        self.assertRegex(err, r"DESAPARECERAM do staged:.* LM-A000")
         rc, out, err = self.sh(LINT, "--anti-collapse", head, head)
         self.assertEqual(rc, 0, err)
         self.assertIn("6 IDs em HEAD", out)
@@ -231,7 +231,7 @@ class AT004CuradorAceitaONovo(Base):
         self.assertEqual(rc, 0, col + err)
         self.assertRegex(col, r"(?m)^DELTA LM-A020 ajudou\+1 ")
         self.assertRegex(col, r"(?m)^CANDIDATO #1 → LM-A023 ")
-        colheita = self.escreve(self.tmp, "colheita.txt", col)
+        colheita = self.escreve(stg, "colheita.txt", col)
         rc, selo, err = self.sh(CUR, "--selar", stg, cwd=self.tmp)
         self.assertEqual(rc, 0, err)
         selo = self.escreve(self.tmp, "selo.txt", selo)
@@ -285,14 +285,15 @@ class AT005IdInvalido(Base):
 
 
 class AT006LintsDeDocumento(Base):
-    def prepara(self, cita, extra_pb=""):
+    def prepara(self, cita, extra_pb="", extra_tomb=""):
         pbt = (self.r / "sdd/fixtures/contexto/playbook.md").read_text(encoding="utf-8")
-        pbt = pbt.replace("## Tombstones", extra_pb + "\n## Tombstones")
+        pbt = pbt.replace("## Tombstones", extra_pb + "\n## Tombstones") + extra_tomb + "\n"
         self.pb(pbt, "sdd/fixtures/contexto/playbook.md")
         c = (self.r / "sdd/fixtures/contexto/valido-completo.md").read_text(encoding="utf-8")
         ctx = self.pb(c.replace("- `checkout` → [LM-001] — fixture ativa", "- `checkout` → [%s] — fixture ativa" % cita), "ctx.md")
         pa = (self.r / "sdd/fixtures/patterns/valido-completo.md").read_text(encoding="utf-8")
-        pat = self.pb(pa.replace("- [LM-001] — fixture ativa", "- [%s] — fixture ativa" % cita).replace("__HOJE__", "2026-12-08"), "pat.md")
+        pat = self.pb(pa.replace("- [LM-001] — fixture ativa", "- [%s] — fixture ativa" % cita).replace("__HOJE__", "2026-12-08"),
+                      "pat/pedidos.md").parent
         dom = ("--dominio", "sdd/fixtures/contexto/dominio.md", "--playbook", "sdd/fixtures/contexto/playbook.md")
         rc1, o1, e1 = self.sh(CTX, *dom, ctx)
         rc2, o2, e2 = self.sh(PAT, "--playbook", "sdd/fixtures/contexto/playbook.md", pat)
@@ -313,7 +314,7 @@ class AT006LintsDeDocumento(Base):
         for rc, out in self.prepara("LM-A001", bullet("LM-A000", "x")):
             self.assertEqual(rc, 2, out)
             self.assertIn("cita LM-A001, que não existe", out)
-        for rc, out in self.prepara("LM-A002", "- [LM-A002] ☠ 2026-09-01 :: fora"):
+        for rc, out in self.prepara("LM-A002", extra_tomb="- [LM-A002] ☠ 2026-09-01 :: fora"):
             self.assertEqual(rc, 2, out)
             self.assertIn("LM-A002, que está aposentado", out)
 

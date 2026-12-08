@@ -826,6 +826,7 @@ tests/test_matriz_new_session.py
 tests/test_next_version.py
 tests/test_patterns_lint.py
 tests/test_playbook_curator.py
+tests/test_playbook_id_4_caracteres.py
 tests/test_playbook_invariantes.py
 tests/test_playbook_lint.py
 tests/test_prompt_drift_scan.py

@@ -62,8 +62,8 @@ from decimal import Decimal, InvalidOperation
 BIN = os.environ["SDD_PAPEL_MEDIR_BIN"]
 BASH = os.environ.get("SDD_PAPEL_MEDIR_BASH") or "bash"
 PAPEIS_COM_PONTUADOR = ("curador", "avaliador")
-CONTAGEM_RE = re.compile(r"(LM-\d{3,}) (ajudou|mordeu)\+1\Z")
-MUDANCA_RE = re.compile(r"(REFINE|TOMBSTONE) (LM-\d{3,}) ::")
+CONTAGEM_RE = re.compile(r"(LM-(?:\d{3,}|[A-Z][0-9A-Z]{3})) (ajudou|mordeu)\+1\Z")
+MUDANCA_RE = re.compile(r"(REFINE|TOMBSTONE) (LM-(?:\d{3,}|[A-Z][0-9A-Z]{3})) ::")
 ADD_RE = re.compile(r"ADD (.+?) :: sup: (.+?) :: ")
 AT_RE = re.compile(r"AT-\d{3}\Z")
 # lista fechada (LM-005, LM-028): a 1ª palavra da célula, sem marcação; o resto é ILEGIVEL, nunca PASS
