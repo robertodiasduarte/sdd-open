@@ -1,0 +1,15 @@
+rc=0
+--- stdout
+# Playbook de teste
+
+## Sempre
+
+- [LM-001] ajudou=0 mordeu=0 · conf=AAAA-MM-DD · sup: `sup_lm_001` :: regra LM-001. **Do instead:** ação. · promovido_para: —
+- [LM-998] ajudou=0 mordeu=0 · conf=AAAA-MM-DD · sup: `sup_lm_998` :: regra LM-998. **Do instead:** ação. · promovido_para: —
+- [LM-999] ajudou=0 mordeu=0 · conf=AAAA-MM-DD · sup: `novo` :: Regra nova. **Do instead:** fazer. · promovido_para: —
+
+## Tombstones
+
+--- stderr
+RESULTADO: DELTA APLICADO (1 linha(s))
+→ o stdout é o playbook novo: rode o playbook-lint.sh nele antes de copiar por cima.

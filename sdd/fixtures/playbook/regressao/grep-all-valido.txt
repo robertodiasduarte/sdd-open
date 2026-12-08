@@ -1,0 +1,4 @@
+rc=1
+--- stdout
+--- stderr
+0 bullets para "regra" em sdd/fixtures/playbook/playbook-valido.md (modo all)

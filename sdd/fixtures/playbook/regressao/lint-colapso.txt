@@ -1,0 +1,4 @@
+rc=0
+--- stdout
+🟢 sdd/fixtures/playbook/playbook-colapso.md: formato OK — 4 ativos, 1 tombstones, Sempre=1 bullets/32 palavras, 0 aviso(s)
+--- stderr

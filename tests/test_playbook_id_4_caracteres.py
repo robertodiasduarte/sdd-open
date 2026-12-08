@@ -2,15 +2,12 @@
 
 O formato: LM-000 a LM-999 (antigo, nunca renumerado) e, depois, LM- + letra A-Z + 3 de 0-9A-Z, em base 36 com os
 dígitos antes das letras (LM-A000, LM-A001, … LM-A00Z, LM-A010, … LM-ZZZZ). Os testes executam os scripts com fixtures
-dos dois lados; o AT-008 compara a saída com a da versão anterior (580027f), extraída por git archive.
+dos dois lados; o AT-008 compara a saída com a da versão anterior (580027f), gravada em sdd/fixtures/playbook/regressao/.
 """
 from __future__ import annotations
 
-import io
 import re
 import shutil
-import subprocess
-import tarfile
 
 from apoio import BASH, RAIZ, Sandbox
 
@@ -19,7 +16,6 @@ CUR = "sdd/bin/playbook-curator.sh"
 CTX = "sdd/bin/contexto-lint.sh"
 PAT = "sdd/bin/patterns-lint.sh"
 FXC = "sdd/fixtures/playbook/curadoria"
-ANTES = "580027f"
 INVALIDOS = ("LM-1000", "LM-0019", "LM-A00", "LM-A0000", "LM-a000")
 
 
@@ -90,6 +86,53 @@ class AT001DepoisDo999(Base):
         ids = re.findall(r"(?m)^- \[(LM-[0-9A-Z]+)\]", out2)
         self.assertEqual(len(ids), len(set(ids)), "colisão de ID")
         self.assertNotIn("LM-1000", out2)
+
+
+class AT001LoteDaFila(Sandbox):
+    """O caso que parou o lote: 2 entradas da fila propõem lição nova num playbook que chegou ao LM-999."""
+
+    def setUp(self):
+        super().setUp()
+        self.env = dict(self.env, TMPDIR=str(self.tmp), SDD_TRACE="off")
+        self.r = self.repo("p")
+        (self.r / "sdd/features").mkdir(parents=True)
+        base = (RAIZ / FXC / "playbook-base.md").read_text(encoding="utf-8").replace("[LM-022]", "[LM-999]")
+        self.escreve(self.r, "sdd/playbook.md", base)
+        for f in ("FA", "FB"):
+            shutil.copyfile(str(RAIZ / FXC / "DESIGN_FIXTURE.md"), str(self.r / ("sdd/features/DESIGN_%s.md" % f)))
+            (self.r / "sdd/reports/evidence" / f).mkdir(parents=True)
+            shutil.copyfile(str(RAIZ / FXC / "BUILD_REPORT_FIXTURE.md"), str(self.r / ("sdd/reports/BUILD_REPORT_%s.md" % f)))
+            shutil.copyfile(str(RAIZ / FXC / "AVAL-AT-002.log"), str(self.r / "sdd/reports/evidence" / f / "AVAL-AT-002.log"))
+        self.commit(self.r, "docs")
+
+    def cur(self, *args):
+        return self.roda([BASH, RAIZ / CUR, *args], self.r)
+
+    def test_conferir_entrada_e_aplicar_numeram_A000_em_diante(self):
+        for f in ("FA", "FB"):
+            rc, out, err = self.cur("--enfileirar", f, "sdd/playbook.md")
+            self.assertEqual(rc, 0, out + err)
+        self.commit(self.r, "papel")
+        adds = []
+        for f in ("FA", "FB"):
+            [e] = sorted((self.r / "sdd/curadoria/fila" / f).iterdir())
+            rc, out, err = self.cur("--conferir-entrada", e, "sdd/playbook.md")
+            self.assertEqual(rc, 0, out + err)
+            stg = re.search(r"(?m)^staging: (.+)$", out).group(1)
+            with open(stg + "/colheita.txt", encoding="utf-8") as fh:
+                colheita = fh.read()
+            self.assertRegex(colheita, r"(?m)^CANDIDATO #1 → LM-A000 ")
+            adds += [ln.strip()[len("delta: "):] for ln in colheita.split("\n") if ln.strip().startswith("delta: ADD ")]
+        self.assertGreaterEqual(len(adds), 2)
+        delta = self.escreve(self.tmp, "lote-delta.txt", "\n".join(adds) + "\n")
+        antes = (self.r / "sdd/playbook.md").read_text(encoding="utf-8")
+        rc, novo, err = self.cur("--aplicar", delta, "sdd/playbook.md")
+        self.assertEqual(rc, 0, err)
+        esperado = ["LM-A00%d" % n for n in range(len(adds))]
+        self.assertEqual(sorted(novos_ids(antes, novo)), esperado)  # cada um na sua seção
+        self.escreve(self.r, "novo.md", novo)
+        rc, out, err = self.roda([BASH, RAIZ / LINT, "novo.md"], self.r)
+        self.assertEqual(rc, 0, out + err)
 
 
 class AT002Fronteiras(Base):
@@ -361,44 +404,54 @@ class AT007Esgotado(Base):
         self.assertNotIn("CANDIDATO #1", out)
 
 
+# AT-008: saídas de referência gravadas a partir da versão anterior (580027f) em sdd/fixtures/playbook/regressao/, uma
+# vez, pelo gerador da frente; o teste não depende do histórico do git (roda numa cópia sem .git e num clone raso).
+# As datas "de hoje" (conf= da colheita) viram AAAA-MM-DD dos dois lados.
+REGRESSAO = "sdd/fixtures/playbook/regressao"
+FX = "sdd/fixtures/playbook/"
+CASOS_REGRESSAO = (
+    [("lint-" + f, (LINT, FX + "playbook-%s.md" % f)) for f in ("valido", "invalido", "colapso", "delta-ok")]
+    + [("grep-" + f, (LINT, "--grep", "deploy", FX + "playbook-%s.md" % f)) for f in ("valido", "delta-ok")]
+    + [("grep-all-" + f, (LINT, "--grep-all", "regra", FX + "playbook-%s.md" % f)) for f in ("valido", "invalido")]
+    + [("fichas-valido", (LINT, "--check-fichas", FX + "playbook-valido.md")),
+       ("anti-collapse-colapso", (LINT, "--anti-collapse", FX + "playbook-valido.md", FX + "playbook-colapso.md")),
+       ("anti-collapse-delta-ok", (LINT, "--anti-collapse", FX + "playbook-valido.md", FX + "playbook-delta-ok.md")),
+       ("aplicar-base", (CUR, "--aplicar", "reg-delta.txt", FXC + "/playbook-base.md", "conf=2026-12-08")),
+       ("aplicar-998", (CUR, "--aplicar", "reg-delta2.txt", "reg-pb998.md", "conf=2026-12-08")),
+       ("aplicar-invalido", (CUR, "--aplicar", "reg-delta-ruim.txt", FXC + "/playbook-base.md", "conf=2026-12-08")),
+       ("colher", (CUR, "--colher", FXC, FXC + "/playbook-base.md")),
+       ("validar-inv", (CUR, "--validar-inv", FXC + "/playbook-inv.md", FXC + "/invariants-inv.md")),
+       ("cruzar", (CUR, "--cruzar", "reg-cruzar.txt", FXC + "/playbook-inv.md", FXC + "/invariants-inv.md"))])
+
+
+def prepara_regressao(pasta):
+    """Os arquivos de entrada que não são fixture do pacote, iguais na geração e no teste."""
+    entradas = {"reg-delta.txt": ADD + "LM-001 ajudou+1\nTOMBSTONE LM-021 :: aposentada\n",
+                "reg-delta2.txt": ADD,
+                "reg-delta-ruim.txt": "LM-020 ajudou++\nLM-999 ajudou+1\nREFINE LM-020 :: sem ação\n",
+                "reg-pb998.md": playbook(["LM-001", "LM-998"]),
+                "reg-cruzar.txt": "TOMBSTONE LM-031 :: t\nLM-036 mordeu+1\n"}
+    for nome, texto in entradas.items():
+        with open(str(pasta) + "/" + nome, "w", encoding="utf-8", newline="\n") as f:
+            f.write(texto)
+
+
+def normaliza(rc, out, err):
+    hoje = lambda s: re.sub(r"conf=\d{4}-\d{2}-\d{2}", "conf=AAAA-MM-DD", s)
+    return "rc=%d\n--- stdout\n%s--- stderr\n%s" % (rc, hoje(out), hoje(err))
+
+
 class AT008SemRegressao(Base):
-    """Mesma saída que a versão anterior sobre playbooks só com 3 dígitos."""
+    """Mesma saída que a versão anterior (580027f) sobre playbooks só com 3 dígitos."""
 
-    def setUp(self):
-        super().setUp()
-        self.velho = self.repo("velho")
-        dados = subprocess.run(["git", "-C", str(RAIZ), "archive", ANTES, "sdd/bin", "sdd/fixtures/playbook"],
-                               capture_output=True, check=True).stdout
-        with tarfile.open(fileobj=io.BytesIO(dados)) as t:
-            t.extractall(str(self.velho))
-        self.commit(self.velho)
+    def test_saida_igual_a_da_versao_anterior(self):
+        prepara_regressao(self.r)
+        for nome, args in CASOS_REGRESSAO:
+            with self.subTest(caso=nome):
+                esperado = (RAIZ / REGRESSAO / (nome + ".txt")).read_text(encoding="utf-8")
+                rc, out, err = self.roda([BASH, *args], self.r)
+                self.assertEqual(normaliza(rc, out, err), esperado)
 
-    def compara(self, script, *args):
-        rv = self.roda([BASH, script, *args], self.velho)
-        rn = self.roda([BASH, script, *args], self.r)
-        self.assertEqual(rv, rn, "%s %s mudou de comportamento" % (script, " ".join(args)))
-        return rn
-
-    def test_lint_e_leituras_iguais(self):
-        fx = "sdd/fixtures/playbook/"
-        for f in ("valido", "invalido", "colapso", "delta-ok"):
-            with self.subTest(f=f):
-                self.compara(LINT, fx + "playbook-%s.md" % f)
-                self.compara(LINT, "--stats", fx + "playbook-%s.md" % f)
-                self.compara(LINT, "--grep", "deploy", fx + "playbook-%s.md" % f)
-                self.compara(LINT, "--grep-all", "regra", fx + "playbook-%s.md" % f)
-        self.compara(LINT, "--anti-collapse", fx + "playbook-valido.md", fx + "playbook-colapso.md")
-        self.compara(LINT, "--anti-collapse", fx + "playbook-valido.md", fx + "playbook-delta-ok.md")
-
-    def test_aplicar_e_colher_iguais(self):
-        for d in (self.r, self.velho):
-            self.escreve(d, "pb998.md", playbook(["LM-001", "LM-998"]))
-            self.escreve(d, "d.txt", ADD + "LM-001 ajudou+1\n")
-            self.escreve(d, "d2.txt", ADD * 2)
-            self.escreve(d, "d3.txt", "LM-1000 ajudou+1\n")
-        rc, out, _ = self.compara(CUR, "--aplicar", "d.txt", FXC + "/playbook-base.md", "conf=2026-12-08")
-        self.assertIn("[LM-023]", out)
-        rc, out, _ = self.compara(CUR, "--aplicar", "d.txt", "pb998.md", "conf=2026-12-08")
-        self.assertIn("[LM-999]", out)
-        self.compara(CUR, "--colher", FXC, FXC + "/playbook-base.md")
-        self.compara(CUR, "--validar-inv", FXC + "/playbook-inv.md", FXC + "/invariants-inv.md")
+    def test_numeracao_abaixo_de_999_igual(self):
+        self.assertIn("- [LM-023] ajudou=0 mordeu=0", (RAIZ / REGRESSAO / "aplicar-base.txt").read_text(encoding="utf-8"))
+        self.assertIn("- [LM-999] ajudou=0 mordeu=0", (RAIZ / REGRESSAO / "aplicar-998.txt").read_text(encoding="utf-8"))

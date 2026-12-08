@@ -1,0 +1,12 @@
+rc=3
+--- stdout
+INV_PENDENTE LM-036 (mordeu 0→1) · delta: LM-036 mordeu+1
+   proposta A: - [INV-006] estado=<ok|auto|humano> origem=LM-036 :: <regra> · por quê: <…> · tarefa|motivo: <…>
+   proposta B: - [LM-036] descartado :: <motivo>
+INV_AFETADA INV-002 origem=LM-031,LM-032 · delta: TOMBSTONE LM-031
+   ajuste: - [INV-002] estado=humano origem=LM-032 :: Regra dois · por quê: pq dois · motivo: julgamento
+   ou: retirar o TOMBSTONE LM-031
+resumo-inv: afetadas=1 pendentes=1
+RESULTADO: HÁ AVISO DE INVARIANTE
+→ cada INV_AFETADA vai na mesma opção do delta que a causa; cada INV_PENDENTE vai na mesma opção da contagem que a causa.
+--- stderr

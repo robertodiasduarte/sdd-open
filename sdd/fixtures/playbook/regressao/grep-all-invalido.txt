@@ -1,0 +1,16 @@
+rc=0
+--- stdout
+LM-001  [Sempre]  regra 1. **Do instead:** ação. · promovido_para: —
+LM-002  [Sempre]  regra 2. **Do instead:** ação. · promovido_para: —
+LM-003  [Sempre]  regra 3. **Do instead:** ação. · promovido_para: —
+LM-004  [Sempre]  regra 4. **Do instead:** ação. · promovido_para: —
+LM-005  [Sempre]  regra 5. **Do instead:** ação. · promovido_para: —
+LM-006  [Sempre]  regra 6. **Do instead:** ação. · promovido_para: —
+LM-007  [Sempre]  regra 7. **Do instead:** ação. · promovido_para: —
+LM-008  [Sempre]  regra 8. **Do instead:** ação. · promovido_para: —
+LM-009  [Sempre]  regra 9. **Do instead:** ação. · promovido_para: —
+LM-010  [Sempre]  regra 10. **Do instead:** ação. · promovido_para: —
+LM-011  [Sempre]  regra 11. **Do instead:** ação. · promovido_para: —
+LM-022  [Sempre]  regra sem ação corretiva. · promovido_para: —
+--- stderr
+12 bullet(s) para "regra" (modo all)

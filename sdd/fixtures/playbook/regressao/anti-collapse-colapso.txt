@@ -1,0 +1,5 @@
+rc=1
+--- stdout
+--- stderr
+⛔ anti-collapse: 1 ID(s) de HEAD DESAPARECERAM do staged: LM-002
+   IDs nunca somem: aposentar = mover para "## Tombstones" como "- [LM-nnn] ☠ data :: motivo".

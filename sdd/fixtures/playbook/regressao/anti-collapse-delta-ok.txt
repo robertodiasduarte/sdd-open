@@ -1,0 +1,4 @@
+rc=0
+--- stdout
+anti-collapse OK: 6 IDs em HEAD, 0 sumiram, 1 (16%) alterados (limite 20%)
+--- stderr

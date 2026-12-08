@@ -1,0 +1,4 @@
+rc=0
+--- stdout
+🟢 fichas: 0 referenciada(s), 0 ausente(s)
+--- stderr

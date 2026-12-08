@@ -1,0 +1,9 @@
+rc=2
+--- stdout
+--- stderr
+❌ delta linha 1: linha fora da gramática: 'LM-020 ajudou++'
+❌ delta linha 2: LM-999 não existe como bullet ativo em sdd/fixtures/playbook/curadoria/playbook-base.md (tombstone não se edita; ID nunca se reusa)
+❌ delta linha 3: REFINE sem 'Do instead:' no novo texto
+🔴 delta inválido: 3 erro(s) — nada aplicado
+RESULTADO: DELTA INVÁLIDO
+→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.

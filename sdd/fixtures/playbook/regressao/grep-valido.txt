@@ -1,0 +1,5 @@
+rc=0
+--- stdout
+LM-002  [Infra / deploy]  Deploy só em push para main. **Do instead:** trabalhar em branch off origin/main. · promovido_para: —
+--- stderr
+1 bullet(s) para "deploy" (modo sup)

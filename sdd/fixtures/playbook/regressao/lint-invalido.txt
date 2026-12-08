@@ -1,0 +1,13 @@
+rc=2
+--- stdout
+--- stderr
+sdd/fixtures/playbook/playbook-invalido.md:21: ❌ seção fora das permitidas (Sempre|Dados|Backend|Frontend|Infra / deploy|Reviews / harness|Domínio|Tombstones): '## Seção Inventada'
+sdd/fixtures/playbook/playbook-invalido.md:18: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)
+sdd/fixtures/playbook/playbook-invalido.md:17: ❌ LM-020 é tombstone (☠) fora de '## Tombstones'
+sdd/fixtures/playbook/playbook-invalido.md:18: ❌ LM-021 sem 'Do instead:' (regra sem ação corretiva não entra)
+sdd/fixtures/playbook/playbook-invalido.md:19: ❌ LM-022 sem 'Do instead:' (regra sem ação corretiva não entra)
+sdd/fixtures/playbook/playbook-invalido.md:23: ❌ LM-023 está fora das seções permitidas ('Seção Inventada')
+sdd/fixtures/playbook/playbook-invalido.md:27: ❌ LM-024 é bullet ATIVO dentro de '## Tombstones' (aposentar = ☠ data :: motivo)
+sdd/fixtures/playbook/playbook-invalido.md:0: ❌ ID duplicado: LM-001 (linhas 5 16 )
+sdd/fixtures/playbook/playbook-invalido.md:0: ❌ '## Sempre' tem 14 bullets (máx 10) — o resto entra por superfície
+🔴 sdd/fixtures/playbook/playbook-invalido.md: 9 erro(s), 0 aviso(s) — 16 ativos, 1 tombstones
