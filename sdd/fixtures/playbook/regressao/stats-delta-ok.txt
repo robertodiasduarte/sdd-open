@@ -1,0 +1,8 @@
+rc=0
+--- stdout
+  Backend                    3
+  Frontend                   1
+  Infra / deploy             2
+  Sempre                     1
+ativos=7 tombstones=2 problematic(mordeu>=ajudou>0)=1 unused(0/0)=3 stale(conf>180d)=N candidatos_promocao(mordeu>=2)=1
+--- stderr

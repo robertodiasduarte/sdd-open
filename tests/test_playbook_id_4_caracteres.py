@@ -308,6 +308,17 @@ class AT005IdInvalido(Base):
                 self.assertIn("ID fora do formato: %s " % lm, err)
                 self.assertNotRegex(out + err, r"LM-(100|001)\b(?!\])" if lm == "LM-1000" else r"$^")
 
+    def test_lint_recusa_id_invalido_antes_da_primeira_secao(self):
+        # Revisão rodada 2 (R1): o cabeçalho antes do 1º "## " não entrava na checagem do ID.
+        for lm in INVALIDOS:
+            with self.subTest(lm=lm):
+                titulo, resto = playbook(["LM-001"]).split("\n", 1)
+                linha = "- [%s] ajudou=0 mordeu=0 · conf=2026-09-01 · sup: `x` :: antes. **Do instead:** y" % lm
+                p = self.pb(titulo + "\n" + linha + "\n" + resto)
+                rc, out, err = self.sh(LINT, p)
+                self.assertEqual(rc, 2, out + err)
+                self.assertIn("ID fora do formato: %s " % lm, err)
+
     def test_curador_recusa_playbook_com_id_invalido(self):
         for lm in INVALIDOS:
             with self.subTest(lm=lm):
@@ -413,6 +424,7 @@ CASOS_REGRESSAO = (
     [("lint-" + f, (LINT, FX + "playbook-%s.md" % f)) for f in ("valido", "invalido", "colapso", "delta-ok")]
     + [("grep-" + f, (LINT, "--grep", "deploy", FX + "playbook-%s.md" % f)) for f in ("valido", "delta-ok")]
     + [("grep-all-" + f, (LINT, "--grep-all", "regra", FX + "playbook-%s.md" % f)) for f in ("valido", "invalido")]
+    + [("stats-" + f, (LINT, "--stats", FX + "playbook-%s.md" % f)) for f in ("valido", "delta-ok")]
     + [("fichas-valido", (LINT, "--check-fichas", FX + "playbook-valido.md")),
        ("anti-collapse-colapso", (LINT, "--anti-collapse", FX + "playbook-valido.md", FX + "playbook-colapso.md")),
        ("anti-collapse-delta-ok", (LINT, "--anti-collapse", FX + "playbook-valido.md", FX + "playbook-delta-ok.md")),
@@ -436,8 +448,12 @@ def prepara_regressao(pasta):
             f.write(texto)
 
 
-def normaliza(rc, out, err):
+def normaliza(rc, out, err, nome=""):
     hoje = lambda s: re.sub(r"conf=\d{4}-\d{2}-\d{2}", "conf=AAAA-MM-DD", s)
+    if nome.startswith("stats-"):
+        # stale depende da data de hoje; a ordem das seções vem de um array do awk (muda entre macOS e Linux)
+        out = re.sub(r"stale\(conf>180d\)=\d+", "stale(conf>180d)=N", out)
+        out = "".join(sorted(out.splitlines(True)))
     return "rc=%d\n--- stdout\n%s--- stderr\n%s" % (rc, hoje(out), hoje(err))
 
 
@@ -450,7 +466,7 @@ class AT008SemRegressao(Base):
             with self.subTest(caso=nome):
                 esperado = (RAIZ / REGRESSAO / (nome + ".txt")).read_text(encoding="utf-8")
                 rc, out, err = self.roda([BASH, *args], self.r)
-                self.assertEqual(normaliza(rc, out, err), esperado)
+                self.assertEqual(normaliza(rc, out, err, nome), esperado)
 
     def test_numeracao_abaixo_de_999_igual(self):
         self.assertIn("- [LM-023] ajudou=0 mordeu=0", (RAIZ / REGRESSAO / "aplicar-base.txt").read_text(encoding="utf-8"))

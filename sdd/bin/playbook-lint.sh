@@ -112,6 +112,11 @@ lint() {
   # (b) toda linha que começa com "- [" ou "- " dentro de seção precisa casar a gramática
   awk -v HDR="${HDR_AWK}" -v TOMB="${TOMB_AWK}" -v ID="${ID_AWK}" -v FORMATO="${FORMATO_LM}" '
     /^## / { insec = 1; next }
+    !insec && match($0, /^- \[LM-[^] ]*\]/) {
+      lm = substr($0, 4, RLENGTH - 4)
+      if (lm !~ ("^" ID "$")) print NR "\tID fora do formato: " lm " (" FORMATO ")"
+      next
+    }
     insec && /^- / {
       if ($0 ~ HDR || $0 ~ TOMB) next
       if (match($0, /^- \[LM-[^] ]*\]/)) {
@@ -153,8 +158,9 @@ lint() {
   # (f) sanidade: erros contados via arquivo (subshells de pipe não propagam variáveis)
   # Recontagem determinística: refaz as checagens que rodaram em pipe.
   local pipe_errs
-  pipe_errs=$( { awk -v HDR="${HDR_AWK}" -v TOMB="${TOMB_AWK}" '
+  pipe_errs=$( { awk -v HDR="${HDR_AWK}" -v TOMB="${TOMB_AWK}" -v ID="${ID_AWK}" '
       /^## / { insec = 1; next }
+      !insec && match($0, /^- \[LM-[^] ]*\]/) { if (substr($0, 4, RLENGTH - 4) !~ ("^" ID "$")) c++; next }
       insec && /^- / { if ($0 ~ HDR || $0 ~ TOMB) next; c++; next }
       insec && !/^- / && !/^  / && !/^## / && !/^> / && !/^#/ && !/^[[:space:]]*$/ { c++ }
       END { print c + 0 }' "${f}"; cut -f2 "${TMP}/secs" | sort | uniq -d | wc -l; cut -f1 "${TMP}/bul" | sort | uniq -d | wc -l; } | awk '{s+=$1} END{print s}')

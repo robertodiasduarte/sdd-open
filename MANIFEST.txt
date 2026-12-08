@@ -610,6 +610,8 @@ sdd/fixtures/playbook/regressao/lint-colapso.txt
 sdd/fixtures/playbook/regressao/lint-delta-ok.txt
 sdd/fixtures/playbook/regressao/lint-invalido.txt
 sdd/fixtures/playbook/regressao/lint-valido.txt
+sdd/fixtures/playbook/regressao/stats-delta-ok.txt
+sdd/fixtures/playbook/regressao/stats-valido.txt
 sdd/fixtures/playbook/regressao/validar-inv.txt
 sdd/fixtures/revisao/adapters/stub.sh
 sdd/fixtures/revisao/bin/claude

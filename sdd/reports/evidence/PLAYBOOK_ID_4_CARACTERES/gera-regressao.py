@@ -12,5 +12,5 @@ os.makedirs(DEST, exist_ok=True)
 for nome, args in CASOS_REGRESSAO:
     r = subprocess.run(["bash"] + list(args), cwd=d, capture_output=True, encoding="utf-8", errors="replace")
     with open(os.path.join(DEST, nome + ".txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(normaliza(r.returncode, r.stdout, r.stderr))
+        f.write(normaliza(r.returncode, r.stdout, r.stderr, nome))
     print(nome, r.returncode)
