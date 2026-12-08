@@ -233,7 +233,7 @@ Delta ou colheita → curador (valida com `ID_LM`, numera com `id_lm`) → playb
 | Tipo | Escopo | Ferramenta | Meta |
 |------|--------|-----------|------|
 | execução | AT-001 a AT-007 | `tests/test_playbook_id_4_caracteres.py` (uma classe por AT) | vermelho em `580027f`, verde depois |
-| regressão | AT-008 | mesmo arquivo: saída de `git show 580027f:<script>` × atual sobre as fixtures de 3 dígitos; 7 suítes e 4 self-tests | byte a byte igual; tudo verde |
+| regressão | AT-008 | mesmo arquivo: saídas de referência de `580027f` gravadas em `sdd/fixtures/playbook/regressao/` (geradas uma vez por `evidence/PLAYBOOK_ID_4_CARACTERES/gera-regressao.py`) × atual sobre as fixtures de 3 dígitos; 7 suítes e 4 self-tests | byte a byte igual; tudo verde |
 
 **Sabotagens:**
 
@@ -306,6 +306,7 @@ N.A.
 | 1.0 | 2026-12-08 | design | Initial version |
 | 1.1 | 2026-12-08 | build | Sabotagem do AT-003 com o texto real de `ID_AWK` (classes por extenso, `L_AZ`); o AT-005 ganhou 2 sabotagens (a mensagem do delta no curador e a do cabeçalho no lint) |
 | 1.2 | 2026-12-08 | build | A sabotagem do `ID_LM` sem fronteira não derrubava nenhum teste (as regex de delta já exigem espaço ou `]` depois do ID): o AT-005 ganhou o caso da colheita com `LM-1000` num DESIGN, e o mutante passou a produzir `DELTA LM-100` (pego) |
+| 1.3 | 2026-12-08 | build | AT-008 compara com saídas de referência gravadas (sem `.git` na cópia, LM-006), com `--stats` (revisão rodada 2); revisão: ID inválido antes da 1ª seção no lint (rodada 2) e `[0-9]` no lugar de `\d` na gramática (rodada 3) |
 
 ---
 

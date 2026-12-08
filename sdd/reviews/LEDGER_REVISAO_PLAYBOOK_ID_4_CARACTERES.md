@@ -5,6 +5,11 @@ Revisor 1: codex (gpt-6.1-sol). Auditor `openrouter:deepseek/deepseek-v4-flash` 
 
 sem achados: rodada=D1 EXTERNAL_REVIEW_20261208-143542
 sem achados: rodada=1 EXTERNAL_REVIEW_20261208-144729
+sem achados: rodada=4 EXTERNAL_REVIEW_20261208-151911
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 28 arquivos (limiar 8))
+
+Rodada 4 depois do teto de 3, por decisão do Roberto (08/12/2026, D4): uma engine só (`--um-engine`, codex revisa e
+audita; diversidade nenhuma), porque o auditor da OpenRouter não tem credencial nesta sessão.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
