@@ -1,4 +1,4 @@
 rc=0
 --- stdout
-🟢 sdd/fixtures/playbook/playbook-delta-ok.md: formato OK — 7 ativos, 2 tombstones, Sempre=1 bullets/32 palavras, 0 aviso(s)
+🟢 sdd/fixtures/playbook/playbook-delta-ok.md: formato OK — 7 ativos, 2 tombstones, Sempre=1 bullets/N palavras, 0 aviso(s)
 --- stderr
