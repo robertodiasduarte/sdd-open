@@ -1,0 +1,49 @@
+$ python3 -B -m unittest discover -s tests -p test_playbook_id_4_caracteres.py -k saida_igual
+# sabotagem: sdd/bin/playbook-lint.sh: «unused(0/0)=%d stale» → «unused=%d stale» (cópia de HEAD 5f38791)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_saida_igual_a_da_versao_anterior (test_playbook_id_4_caracteres.AT008SemRegressao.test_saida_igual_a_da_versao_anterior) (caso='stats-valido')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.CDd2A4/copia/tests/test_playbook_id_4_caracteres.py", line 469, in test_saida_igual_a_da_versao_anterior
+    self.assertEqual(normaliza(rc, out, err, nome), esperado)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'rc=0[196 chars]nused=1 stale(conf>180d)=N candidatos_promocao[23 chars]rr\n' != 'rc=0[196 chars]nused(0/0)=1 stale(conf>180d)=N candidatos_pro[28 chars]rr\n'
+  rc=0
+  --- stdout
+    Backend                    2
+    Domínio                   1
+    Infra / deploy             1
+    Sempre                     1
+- ativos=5 tombstones=1 problematic(mordeu>=ajudou>0)=1 unused=1 stale(conf>180d)=N candidatos_promocao(mordeu>=2)=0
++ ativos=5 tombstones=1 problematic(mordeu>=ajudou>0)=1 unused(0/0)=1 stale(conf>180d)=N candidatos_promocao(mordeu>=2)=0
+?                                                             +++++
+  --- stderr
+
+
+======================================================================
+FAIL: test_saida_igual_a_da_versao_anterior (test_playbook_id_4_caracteres.AT008SemRegressao.test_saida_igual_a_da_versao_anterior) (caso='stats-delta-ok')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.CDd2A4/copia/tests/test_playbook_id_4_caracteres.py", line 469, in test_saida_igual_a_da_versao_anterior
+    self.assertEqual(normaliza(rc, out, err, nome), esperado)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'rc=0[197 chars]nused=3 stale(conf>180d)=N candidatos_promocao[23 chars]rr\n' != 'rc=0[197 chars]nused(0/0)=3 stale(conf>180d)=N candidatos_pro[28 chars]rr\n'
+  rc=0
+  --- stdout
+    Backend                    3
+    Frontend                   1
+    Infra / deploy             2
+    Sempre                     1
+- ativos=7 tombstones=2 problematic(mordeu>=ajudou>0)=1 unused=3 stale(conf>180d)=N candidatos_promocao(mordeu>=2)=1
++ ativos=7 tombstones=2 problematic(mordeu>=ajudou>0)=1 unused(0/0)=3 stale(conf>180d)=N candidatos_promocao(mordeu>=2)=1
+?                                                             +++++
+  --- stderr
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.518s
+
+FAILED (failures=2)
+[exit=1]

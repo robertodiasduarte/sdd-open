@@ -1,0 +1,54 @@
+$ python3 -B -m unittest discover -s tests -p test_playbook_id_4_caracteres.py -k antes_da_primeira_secao
+# sabotagem: sdd/bin/playbook-lint.sh: «if (lm !~ ("^" ID "$")) print NR» → «if (0) print NR» (cópia de HEAD 5f38791)
+# sem a sabotagem: exit 0
+FFFFF
+======================================================================
+FAIL: test_lint_recusa_id_invalido_antes_da_primeira_secao (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_id_invalido_antes_da_primeira_secao) (lm='LM-1000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.4Yc9o4/copia/tests/test_playbook_id_4_caracteres.py", line 320, in test_lint_recusa_id_invalido_antes_da_primeira_secao
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-1000 ' not found in '🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xms480q7/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+======================================================================
+FAIL: test_lint_recusa_id_invalido_antes_da_primeira_secao (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_id_invalido_antes_da_primeira_secao) (lm='LM-0019')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.4Yc9o4/copia/tests/test_playbook_id_4_caracteres.py", line 320, in test_lint_recusa_id_invalido_antes_da_primeira_secao
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-0019 ' not found in '🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xms480q7/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+======================================================================
+FAIL: test_lint_recusa_id_invalido_antes_da_primeira_secao (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_id_invalido_antes_da_primeira_secao) (lm='LM-A00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.4Yc9o4/copia/tests/test_playbook_id_4_caracteres.py", line 320, in test_lint_recusa_id_invalido_antes_da_primeira_secao
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A00 ' not found in '🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xms480q7/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+======================================================================
+FAIL: test_lint_recusa_id_invalido_antes_da_primeira_secao (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_id_invalido_antes_da_primeira_secao) (lm='LM-A0000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.4Yc9o4/copia/tests/test_playbook_id_4_caracteres.py", line 320, in test_lint_recusa_id_invalido_antes_da_primeira_secao
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A0000 ' not found in '🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xms480q7/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+======================================================================
+FAIL: test_lint_recusa_id_invalido_antes_da_primeira_secao (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_id_invalido_antes_da_primeira_secao) (lm='LM-a000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.4Yc9o4/copia/tests/test_playbook_id_4_caracteres.py", line 320, in test_lint_recusa_id_invalido_antes_da_primeira_secao
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-a000 ' not found in '🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xms480q7/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.608s
+
+FAILED (failures=5)
+[exit=1]

@@ -1,43 +1,43 @@
 $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_PLAYBOOK_ID_4_CARACTERES.md
 ▶ Verify Gate [test]: test -f tests/test_playbook_id_4_caracteres.py && python3 -B -m unittest discover -s tests -p 'test_playbook_id_4_caracteres.py' && python3 -B -m unittest discover -s tests -p 'test_playbook_lint.py' && python3 -B -m unittest discover -s tests -p 'test_playbook_curator.py' && python3 -B -m unittest discover -s tests -p 'test_curadoria_bloco.py' && python3 -B -m unittest discover -s tests -p 'test_playbook_invariantes.py' && python3 -B -m unittest discover -s tests -p 'test_contexto_lint.py' && python3 -B -m unittest discover -s tests -p 'test_patterns_lint.py' && python3 -B -m unittest discover -s tests -p 'test_f23b2_papeis.py' && bash sdd/bin/playbook-lint.sh --self-test && bash sdd/bin/playbook-curator.sh --self-test && bash sdd/bin/contexto-lint.sh --self-test && bash sdd/bin/patterns-lint.sh --self-test
-   │ ...........................
+   │ ............................
    │ ----------------------------------------------------------------------
-   │ Ran 27 tests in 10.627s
+   │ Ran 28 tests in 12.302s
    │ 
    │ OK
    │ ........
    │ ----------------------------------------------------------------------
-   │ Ran 8 tests in 2.116s
+   │ Ran 8 tests in 2.441s
    │ 
    │ OK
    │ ...................................s.....................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 105 tests in 24.459s
+   │ Ran 105 tests in 28.047s
    │ 
    │ OK (skipped=1)
    │ .................................................
    │ ----------------------------------------------------------------------
-   │ Ran 49 tests in 13.671s
+   │ Ran 49 tests in 14.695s
    │ 
    │ OK
    │ ........................................
    │ ----------------------------------------------------------------------
-   │ Ran 40 tests in 5.805s
+   │ Ran 40 tests in 6.301s
    │ 
    │ OK
    │ .......................
    │ ----------------------------------------------------------------------
-   │ Ran 23 tests in 12.087s
+   │ Ran 23 tests in 12.752s
    │ 
    │ OK
    │ ................
    │ ----------------------------------------------------------------------
-   │ Ran 16 tests in 6.168s
+   │ Ran 16 tests in 6.890s
    │ 
    │ OK
    │ ........................................................
    │ ----------------------------------------------------------------------
-   │ Ran 56 tests in 62.569s
+   │ Ran 56 tests in 69.564s
    │ 
    │ OK
    │ self-test (/bin/bash: 3.2.57(1)-release) — fixtures em sdd/fixtures/playbook/
