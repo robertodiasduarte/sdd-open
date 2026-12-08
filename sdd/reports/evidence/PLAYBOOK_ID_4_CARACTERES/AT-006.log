@@ -1,7 +1,7 @@
 $ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT006LintsDeDocumento)
 ...
 ----------------------------------------------------------------------
-Ran 3 tests in 1.239s
+Ran 3 tests in 1.387s
 
 OK
 [exit=0]

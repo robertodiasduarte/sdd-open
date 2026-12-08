@@ -1,7 +1,7 @@
 $ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT008SemRegressao)
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 3.794s
+Ran 2 tests in 3.650s
 
 OK
 [exit=0]

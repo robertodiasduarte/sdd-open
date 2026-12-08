@@ -244,6 +244,7 @@ Delta ou colheita → curador (valida com `ID_LM`, numera com `id_lm`) → playb
 | AT-002 | `sdd/bin/playbook-curator.sh` | `    return max(ordinal_lm(b["id"]) for b in bullets) + 1` | `    return max(ordinal_lm(b["id"]) for b in bullets if b["tipo"] == "ativo") + 1` | AT-002 vermelho (tombstone reusado: colisão) |
 | AT-003 | `sdd/bin/playbook-lint.sh` | `\|[${L_AZ}][0123456789${L_AZ}][0123456789${L_AZ}][0123456789${L_AZ}])"` | `)"` | AT-003 vermelho (LM-A000 some do parser) |
 | AT-005 | `sdd/bin/playbook-lint.sh` | `if (lm !~ ("^" ID "$")) {` | `if (0) {` | AT-005 vermelho (o lint volta à mensagem genérica) |
+| AT-005 | `sdd/bin/playbook-curator.sh` | `ID_LM = r"LM-(?:\d{3}\|[A-Z][0-9A-Z]{3})(?![0-9A-Za-z])"` | `ID_LM = r"LM-(?:\d{3}\|[A-Z][0-9A-Z]{3})"` | AT-005 vermelho (a colheita lê LM-1000 como LM-100) |
 | AT-005 | `sdd/bin/playbook-curator.sh` | `            erros.append((n, "ID fora do formato: %s (%s)" % (m.group(1), FORMATO_LM)))` | `            pass` | AT-005 vermelho (delta com ID inválido deixa de ser recusado com a mensagem) |
 | AT-006 | `sdd/bin/contexto-lint.sh` | `grep -oE 'LM-[0-9A-Za-z]+'` | `grep -oE 'LM-[0-9]{3}'` | AT-006 vermelho (LM-100 citado no lugar de LM-1000) |
 | AT-007 | `sdd/bin/playbook-curator.sh` | `    if v > ZZZZ:` | `    if v > ZZZZ + 1:` | AT-007 vermelho (grava ID de 5 caracteres) |
@@ -303,7 +304,8 @@ N.A.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-08 | design | Initial version |
-| 1.1 | 2026-12-08 | build | Sabotagem do AT-003 com o texto real de `ID_AWK` (classes por extenso, `L_AZ`); a do `ID_LM` sem fronteira saiu do AT-005 (as regex de delta já exigem espaço ou `]` depois do ID, então o mutante não muda nada observável) e entraram 2: a mensagem do delta no curador e a do cabeçalho no lint |
+| 1.1 | 2026-12-08 | build | Sabotagem do AT-003 com o texto real de `ID_AWK` (classes por extenso, `L_AZ`); o AT-005 ganhou 2 sabotagens (a mensagem do delta no curador e a do cabeçalho no lint) |
+| 1.2 | 2026-12-08 | build | A sabotagem do `ID_LM` sem fronteira não derrubava nenhum teste (as regex de delta já exigem espaço ou `]` depois do ID): o AT-005 ganhou o caso da colheita com `LM-1000` num DESIGN, e o mutante passou a produzir `DELTA LM-100` (pego) |
 
 ---
 

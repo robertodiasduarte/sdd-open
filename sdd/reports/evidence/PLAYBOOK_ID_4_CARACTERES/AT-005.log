@@ -1,7 +1,7 @@
 $ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT005IdInvalido)
-...
+....
 ----------------------------------------------------------------------
-Ran 3 tests in 2.163s
+Ran 4 tests in 2.420s
 
 OK
 [exit=0]
