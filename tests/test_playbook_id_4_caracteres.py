@@ -284,6 +284,20 @@ class AT005IdInvalido(Base):
                     self.assertIn("ID fora do formato: %s " % lm, err)
 
 
+    def test_colheita_nao_le_lm_1000_como_lm_100(self):
+        stg = self.tmp / "stg"
+        stg.mkdir()
+        (stg / "DESIGN_X.md").write_text(
+            "# DESIGN: X\n\n## Landmines aplicáveis\n\n| Landmine | Fonte | Veredito | Como |\n|---|---|---|---|\n"
+            "| citada com ID errado | `LM-1000` | ✔ tratado | x |\n| citada com ID novo | `LM-A000` | ✔ tratado | y |\n",
+            encoding="utf-8")
+        p = self.pb(playbook(["LM-100", "LM-999", "LM-A000"]), "pbc.md")
+        rc, out, err = self.sh(CUR, "--colher", stg, p)
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("LM-100 ", out)
+        self.assertRegex(out, r"(?m)^DELTA LM-A000 ajudou\+1 ")
+
+
 class AT006LintsDeDocumento(Base):
     def prepara(self, cita, extra_pb="", extra_tomb=""):
         pbt = (self.r / "sdd/fixtures/contexto/playbook.md").read_text(encoding="utf-8")
