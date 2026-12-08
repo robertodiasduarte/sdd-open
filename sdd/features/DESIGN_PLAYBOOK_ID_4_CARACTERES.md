@@ -293,6 +293,7 @@ N.A.
 
 | # | Nota | Fonte | Decisão | Evidência |
 |---|------|-------|---------|-----------|
+| D1 | 0 achados (revisor codex · gpt-6.1-sol; formato, sucessor, tombstone, esgotado e leitores coerentes com o DEFINE) | `sdd/reports/reviews/EXTERNAL_REVIEW_20261208-143542/reviewer.md` | — | auditor `openrouter:deepseek/deepseek-v4-flash` não rodou: exit 65, `OPENROUTER_API_KEY` ausente nesta sessão; diversidade: nenhuma |
 
 ---
 
