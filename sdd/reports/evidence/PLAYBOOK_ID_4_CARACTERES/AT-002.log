@@ -1,0 +1,7 @@
+$ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT002Fronteiras)
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.143s
+
+OK
+[exit=0]

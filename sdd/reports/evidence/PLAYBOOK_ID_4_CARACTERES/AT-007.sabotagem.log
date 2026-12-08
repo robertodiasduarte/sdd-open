@@ -1,0 +1,27 @@
+$ python3 -B -m unittest discover -s tests -p test_playbook_id_4_caracteres.py -k AT007
+# sabotagem: sdd/bin/playbook-curator.sh: «    if v > ZZZZ:» → «    if v > ZZZZ + 1:» (cópia de HEAD 4a65277)
+# sem a sabotagem: exit 0
+.FF
+======================================================================
+FAIL: test_depois_de_ZZZZ_recusa_sem_gravar (test_playbook_id_4_caracteres.AT007Esgotado.test_depois_de_ZZZZ_recusa_sem_gravar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.CRrgKc/copia/tests/test_playbook_id_4_caracteres.py", line 325, in test_depois_de_ZZZZ_recusa_sem_gravar
+    self.assertEqual(rc, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_um_antes_do_fim_ainda_entra_e_o_segundo_nao (test_playbook_id_4_caracteres.AT007Esgotado.test_um_antes_do_fim_ainda_entra_e_o_segundo_nao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.CRrgKc/copia/tests/test_playbook_id_4_caracteres.py", line 334, in test_um_antes_do_fim_ainda_entra_e_o_segundo_nao
+    self.assertEqual(rc, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.581s
+
+FAILED (failures=2)
+[exit=1]

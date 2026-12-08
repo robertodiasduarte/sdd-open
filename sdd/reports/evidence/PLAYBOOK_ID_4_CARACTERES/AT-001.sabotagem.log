@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_playbook_id_4_caracteres.py -k AT001
+# sabotagem: sdd/bin/playbook-curator.sh: «    v = o - 1000 + A000» → «    v = o - 1001 + A000» (cópia de HEAD 4a65277)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_add_depois_do_999_entra_como_A000_e_depois_A001 (test_playbook_id_4_caracteres.AT001DepoisDo999.test_add_depois_do_999_entra_como_A000_e_depois_A001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Ffd3tK/copia/tests/test_playbook_id_4_caracteres.py", line 84, in test_add_depois_do_999_entra_como_A000_e_depois_A001
+    self.assertEqual(novos_ids(antes, out), ["LM-A000"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['LM-9ZZZ'] != ['LM-A000']
+
+First differing element 0:
+'LM-9ZZZ'
+'LM-A000'
+
+- ['LM-9ZZZ']
++ ['LM-A000']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.164s
+
+FAILED (failures=1)
+[exit=1]

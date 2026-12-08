@@ -1,0 +1,32 @@
+$ python3 -B -m unittest discover -s tests -p test_playbook_id_4_caracteres.py -k AT002
+# sabotagem: sdd/bin/playbook-curator.sh: «B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"» → «B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXZY"» (cópia de HEAD 4a65277)
+# sem a sabotagem: exit 0
+....F
+======================================================================
+FAIL: test_viradas_da_base_36 (test_playbook_id_4_caracteres.AT002Fronteiras.test_viradas_da_base_36)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.KACBrZ/copia/tests/test_playbook_id_4_caracteres.py", line 110, in test_viradas_da_base_36
+    self.caso(["LM-A00Z"], [], 1, ["LM-A010"])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.KACBrZ/copia/tests/test_playbook_id_4_caracteres.py", line 100, in caso
+    self.assertEqual(novos_ids(antes, out), esperado)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['LM-A00Y'] != ['LM-A010']
+
+First differing element 0:
+'LM-A00Y'
+'LM-A010'
+
+- ['LM-A00Y']
+?         -
+
++ ['LM-A010']
+?        +
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.957s
+
+FAILED (failures=1)
+[exit=1]

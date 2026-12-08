@@ -1,0 +1,37 @@
+$ python3 -B -m unittest discover -s tests -p test_playbook_id_4_caracteres.py -k AT006
+# sabotagem: sdd/bin/contexto-lint.sh: «grep -oE 'LM-[0-9A-Za-z]+'» → «grep -oE 'LM-[0-9]{3}'» (cópia de HEAD 4a65277)
+# sem a sabotagem: exit 0
+F.F
+======================================================================
+FAIL: test_lm_1000_e_recusado_inteiro (test_playbook_id_4_caracteres.AT006LintsDeDocumento.test_lm_1000_e_recusado_inteiro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tQ1jrr/copia/tests/test_playbook_id_4_caracteres.py", line 304, in test_lm_1000_e_recusado_inteiro
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 :   ⚠️  ctx.md: 'sdd/bin/contexto-lint.sh' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]
+  ⚠️  ctx.md: 'sdd/fixtures/contexto/app/estoque.sql' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]
+✅ contexto-lint: 1 CONTEXTO(s) OK, 2 aviso(s)
+RESULTADO: VERDE
+→ o CONTEXTO pode ser citado no DEFINE.
+
+
+======================================================================
+FAIL: test_lm_A000_ausente_ou_aposentado_e_morto (test_playbook_id_4_caracteres.AT006LintsDeDocumento.test_lm_A000_ausente_ou_aposentado_e_morto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tQ1jrr/copia/tests/test_playbook_id_4_caracteres.py", line 315, in test_lm_A000_ausente_ou_aposentado_e_morto
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 :   ⚠️  ctx.md: 'sdd/bin/contexto-lint.sh' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]
+  ⚠️  ctx.md: 'sdd/fixtures/contexto/app/estoque.sql' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]
+✅ contexto-lint: 1 CONTEXTO(s) OK, 2 aviso(s)
+RESULTADO: VERDE
+→ o CONTEXTO pode ser citado no DEFINE.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.007s
+
+FAILED (failures=2)
+[exit=1]

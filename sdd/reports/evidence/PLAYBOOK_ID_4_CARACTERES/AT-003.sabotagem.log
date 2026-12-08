@@ -1,0 +1,41 @@
+$ python3 -B -m unittest discover -s tests -p test_playbook_id_4_caracteres.py -k AT003
+# sabotagem: sdd/bin/playbook-lint.sh: «|[${L_AZ}][0123456789${L_AZ}][0123456789${L_AZ}][0123456789${L_AZ}])"» → «)"» (cópia de HEAD 4a65277)
+# sem a sabotagem: exit 0
+FFF
+======================================================================
+FAIL: test_anti_collapse_ve_o_id_novo (test_playbook_id_4_caracteres.AT003LintMistura.test_anti_collapse_ve_o_id_novo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mdE6GE/copia/tests/test_playbook_id_4_caracteres.py", line 156, in test_anti_collapse_ve_o_id_novo
+    self.assertEqual(rc, 1, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : anti-collapse OK: 3 IDs em HEAD, 0 sumiram, 0 (0%) alterados (limite 20%)
+
+
+======================================================================
+FAIL: test_duplicado_novo (test_playbook_id_4_caracteres.AT003LintMistura.test_duplicado_novo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mdE6GE/copia/tests/test_playbook_id_4_caracteres.py", line 166, in test_duplicado_novo
+    self.assertIn("ID duplicado: LM-A000", err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID duplicado: LM-A000' not found in '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-r7ifdwu4/repo/pb.md:7: ❌ ID fora do formato: LM-A000 (vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z)\n/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-r7ifdwu4/repo/pb.md:8: ❌ ID fora do formato: LM-B7K2 (vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z)\n/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-r7ifdwu4/repo/pb.md:10: ❌ ID fora do formato: LM-A000 (vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z)\n/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-r7ifdwu4/repo/pb.md:15: ❌ ID fora do formato: LM-A001 (vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z)\n🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-r7ifdwu4/repo/pb.md: 4 erro(s), 0 aviso(s) — 2 ativos, 1 tombstones\n'
+
+======================================================================
+FAIL: test_lint_grep_fichas_stats (test_playbook_id_4_caracteres.AT003LintMistura.test_lint_grep_fichas_stats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mdE6GE/copia/tests/test_playbook_id_4_caracteres.py", line 138, in test_lint_grep_fichas_stats
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-yvrga4cy/repo/pb.md:7: ❌ ID fora do formato: LM-A000 (vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z)
+/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-yvrga4cy/repo/pb.md:8: ❌ ID fora do formato: LM-B7K2 (vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z)
+/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-yvrga4cy/repo/pb.md:13: ❌ ID fora do formato: LM-A001 (vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z)
+🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-yvrga4cy/repo/pb.md: 3 erro(s), 0 aviso(s) — 2 ativos, 1 tombstones
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.579s
+
+FAILED (failures=3)
+[exit=1]
