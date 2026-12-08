@@ -112,7 +112,7 @@ TITULO_LANDMINES = re.compile(r"^## Landmines (aplicáveis|lidas no build)")
 # ID de lição: LM-000 a LM-999 (antigo, nunca renumerado) e, depois do LM-999, LM- + letra A-Z + 3 de 0-9A-Z, em base 36
 # com os dígitos antes das letras (LM-A000, LM-A001, … LM-A00Z, LM-A010, … LM-ZZZZ). Só vale como token inteiro: LM-1000
 # nunca casa como LM-100. Uma definição só: toda regex do ID abaixo é feita com ID_LM.
-ID_LM = r"LM-(?:\d{3}|[A-Z][0-9A-Z]{3})(?![0-9A-Za-z])"
+ID_LM = r"LM-(?:[0-9]{3}|[A-Z][0-9A-Z]{3})(?![0-9A-Za-z])"
 FORMATO_LM = "vale LM-000 a LM-999 e, depois, LM-A000 a LM-ZZZZ: letra maiúscula e 3 de 0-9A-Z"
 RE_ID_SO = re.compile(r"\A" + ID_LM + r"\Z")
 RE_LM = re.compile(r"(?<![A-Za-z0-9_-])" + ID_LM)

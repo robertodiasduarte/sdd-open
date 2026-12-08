@@ -319,6 +319,17 @@ class AT005IdInvalido(Base):
                 self.assertEqual(rc, 2, out + err)
                 self.assertIn("ID fora do formato: %s " % lm, err)
 
+    def test_digito_unicode_nao_e_digito(self):
+        # Revisão rodada 3 (R1): o \d do Python aceita "１２３" (dígito de largura cheia); o lint não.
+        lm = "LM-１２３"
+        rc, out, err = self.aplica(playbook(["LM-001", lm]), ADD)
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(out, "")
+        self.assertIn("ID fora do formato: %s " % lm, err)
+        rc, out, err = self.sh(LINT, self.pb(playbook(["LM-001", lm])))
+        self.assertEqual(rc, 2, out + err)
+        self.assertIn("ID fora do formato: %s " % lm, err)
+
     def test_curador_recusa_playbook_com_id_invalido(self):
         for lm in INVALIDOS:
             with self.subTest(lm=lm):
