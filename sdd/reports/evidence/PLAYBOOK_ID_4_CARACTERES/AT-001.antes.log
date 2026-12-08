@@ -1,0 +1,27 @@
+$ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT001DepoisDo999)
+F
+======================================================================
+FAIL: test_add_depois_do_999_entra_como_A000_e_depois_A001 (test_playbook_id_4_caracteres.AT001DepoisDo999.test_add_depois_do_999_entra_como_A000_e_depois_A001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 84, in test_add_depois_do_999_entra_como_A000_e_depois_A001
+    self.assertEqual(novos_ids(antes, out), ["LM-A000"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['LM-1000'] != ['LM-A000']
+
+First differing element 0:
+'LM-1000'
+'LM-A000'
+
+- ['LM-1000']
+?      ^
+
++ ['LM-A000']
+?      ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.188s
+
+FAILED (failures=1)
+[exit=1]

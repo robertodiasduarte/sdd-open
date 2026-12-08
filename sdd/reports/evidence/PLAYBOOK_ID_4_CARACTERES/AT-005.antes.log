@@ -1,0 +1,277 @@
+$ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT005IdInvalido)
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-1000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-1000 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-1000 ajudou+1'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-0019')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-0019 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-0019 ajudou+1'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-A00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A00 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-A00 ajudou+1'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-A0000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A0000 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-A0000 ajudou+1'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s ajudou+1', lm='LM-a000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-a000 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-a000 ajudou+1'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-1000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-1000 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-1000 promovido_para=sdd/bin/x.sh'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-0019')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-0019 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-0019 promovido_para=sdd/bin/x.sh'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-A00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A00 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-A00 promovido_para=sdd/bin/x.sh'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-A0000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A0000 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-A0000 promovido_para=sdd/bin/x.sh'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='%s promovido_para=sdd/bin/x.sh', lm='LM-a000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-a000 ' not found in "❌ delta linha 1: linha fora da gramática: 'LM-a000 promovido_para=sdd/bin/x.sh'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-1000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-1000 ' not found in "❌ delta linha 1: linha fora da gramática: 'TOMBSTONE LM-1000 :: x'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-0019')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-0019 ' not found in "❌ delta linha 1: linha fora da gramática: 'TOMBSTONE LM-0019 :: x'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-A00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A00 ' not found in "❌ delta linha 1: linha fora da gramática: 'TOMBSTONE LM-A00 :: x'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-A0000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A0000 ' not found in "❌ delta linha 1: linha fora da gramática: 'TOMBSTONE LM-A0000 :: x'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='TOMBSTONE %s :: x', lm='LM-a000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-a000 ' not found in "❌ delta linha 1: linha fora da gramática: 'TOMBSTONE LM-a000 :: x'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-1000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-1000 ' not found in "❌ delta linha 1: linha fora da gramática: 'REFINE LM-1000 :: r. **Do instead:** a.'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-0019')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-0019 ' not found in "❌ delta linha 1: linha fora da gramática: 'REFINE LM-0019 :: r. **Do instead:** a.'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-A00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A00 ' not found in "❌ delta linha 1: linha fora da gramática: 'REFINE LM-A00 :: r. **Do instead:** a.'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-A0000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A0000 ' not found in "❌ delta linha 1: linha fora da gramática: 'REFINE LM-A0000 :: r. **Do instead:** a.'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_delta_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_delta_com_id_invalido) (linha='REFINE %s :: r. **Do instead:** a.', lm='LM-a000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 284, in test_curador_recusa_delta_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-a000 ' not found in "❌ delta linha 1: linha fora da gramática: 'REFINE LM-a000 :: r. **Do instead:** a.'\n🔴 delta inválido: 1 erro(s) — nada aplicado\nRESULTADO: DELTA INVÁLIDO\n→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.\n"
+
+======================================================================
+FAIL: test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-1000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 272, in test_curador_recusa_playbook_com_id_invalido
+    self.assertNotEqual(rc, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-0019')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 272, in test_curador_recusa_playbook_com_id_invalido
+    self.assertNotEqual(rc, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-A00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 272, in test_curador_recusa_playbook_com_id_invalido
+    self.assertNotEqual(rc, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-A0000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 272, in test_curador_recusa_playbook_com_id_invalido
+    self.assertNotEqual(rc, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-a000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 272, in test_curador_recusa_playbook_com_id_invalido
+    self.assertNotEqual(rc, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-1000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 265, in test_lint_recusa_cabecalho_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-1000 ' not found in '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md:6: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+======================================================================
+FAIL: test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-0019')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 265, in test_lint_recusa_cabecalho_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-0019 ' not found in '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md:6: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+======================================================================
+FAIL: test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-A00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 265, in test_lint_recusa_cabecalho_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A00 ' not found in '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md:6: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+======================================================================
+FAIL: test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-A0000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 265, in test_lint_recusa_cabecalho_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-A0000 ' not found in '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md:6: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+======================================================================
+FAIL: test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-a000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 265, in test_lint_recusa_cabecalho_com_id_invalido
+    self.assertIn("ID fora do formato: %s " % lm, err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID fora do formato: LM-a000 ' not found in '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md:6: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-th9dg2cy/repo/pb.md: 1 erro(s), 0 aviso(s) — 1 ativos, 0 tombstones\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.151s
+
+FAILED (failures=30)
+[exit=1]

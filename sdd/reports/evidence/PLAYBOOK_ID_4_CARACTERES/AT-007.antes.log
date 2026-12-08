@@ -1,0 +1,37 @@
+$ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT007Esgotado)
+FFF
+======================================================================
+FAIL: test_colheita_com_candidato_recusa (test_playbook_id_4_caracteres.AT007Esgotado.test_colheita_com_candidato_recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 344, in test_colheita_com_candidato_recusa
+    self.assertNotEqual(rc, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_depois_de_ZZZZ_recusa_sem_gravar (test_playbook_id_4_caracteres.AT007Esgotado.test_depois_de_ZZZZ_recusa_sem_gravar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 324, in test_depois_de_ZZZZ_recusa_sem_gravar
+    self.assertEqual(rc, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_um_antes_do_fim_ainda_entra_e_o_segundo_nao (test_playbook_id_4_caracteres.AT007Esgotado.test_um_antes_do_fim_ainda_entra_e_o_segundo_nao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 330, in test_um_antes_do_fim_ainda_entra_e_o_segundo_nao
+    self.assertEqual(rc, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : 🛑 playbook-curator: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xxm7_x4m/repo/pb.md não tem nenhum bullet [LM-nnn]: não é um playbook
+RESULTADO: FALHA
+→ isto não é "0 deltas": confira o arquivo (molde: sdd/playbook.md do pacote) e rode de novo.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.495s
+
+FAILED (failures=3)
+[exit=1]

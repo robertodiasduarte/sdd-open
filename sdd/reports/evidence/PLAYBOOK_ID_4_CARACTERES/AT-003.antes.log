@@ -1,0 +1,39 @@
+$ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT003LintMistura)
+FFF
+======================================================================
+FAIL: test_anti_collapse_ve_o_id_novo (test_playbook_id_4_caracteres.AT003LintMistura.test_anti_collapse_ve_o_id_novo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 156, in test_anti_collapse_ve_o_id_novo
+    self.assertEqual(rc, 1, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : anti-collapse OK: 3 IDs em HEAD, 0 sumiram, 0 (0%) alterados (limite 20%)
+
+
+======================================================================
+FAIL: test_duplicado_novo (test_playbook_id_4_caracteres.AT003LintMistura.test_duplicado_novo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 166, in test_duplicado_novo
+    self.assertIn("ID duplicado: LM-A000", err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ID duplicado: LM-A000' not found in '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-i8mkhfb2/repo/pb.md:7: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-i8mkhfb2/repo/pb.md:8: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-i8mkhfb2/repo/pb.md:10: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-i8mkhfb2/repo/pb.md:15: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)\n🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-i8mkhfb2/repo/pb.md: 4 erro(s), 0 aviso(s) — 2 ativos, 1 tombstones\n'
+
+======================================================================
+FAIL: test_lint_grep_fichas_stats (test_playbook_id_4_caracteres.AT003LintMistura.test_lint_grep_fichas_stats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 138, in test_lint_grep_fichas_stats
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-y09hy7cm/repo/pb.md:7: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)
+/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-y09hy7cm/repo/pb.md:8: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)
+/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-y09hy7cm/repo/pb.md:13: ❌ cabeçalho fora da gramática (esperado: - [LM-nnn] ajudou=N mordeu=N · conf=YYYY-MM-DD · sup: `t` :: … | tombstone só com ☠ data :: motivo)
+🔴 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-y09hy7cm/repo/pb.md: 3 erro(s), 0 aviso(s) — 2 ativos, 1 tombstones
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.545s
+
+FAILED (failures=3)
+[exit=1]

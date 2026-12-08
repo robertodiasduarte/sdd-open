@@ -1,0 +1,40 @@
+$ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT006LintsDeDocumento)
+FFF
+======================================================================
+FAIL: test_lm_1000_e_recusado_inteiro (test_playbook_id_4_caracteres.AT006LintsDeDocumento.test_lm_1000_e_recusado_inteiro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 304, in test_lm_1000_e_recusado_inteiro
+    self.assertIn("[lm-morto]", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: '[lm-morto]' not found in "  🛑 [path-morto] ctx.md: cita 'sdd/fixtures/DEFINE_FIXTURE_CONTROLE.md', que não existe no repositório\n  ⚠️  ctx.md: 'sdd/bin/contexto-lint.sh' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]\n  ⚠️  ctx.md: 'sdd/fixtures/contexto/app/estoque.sql' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]\n🛑 contexto-lint: 1 erro(s), 2 aviso(s) em 1 CONTEXTO(s)\nRESULTADO: VERMELHO\n→ cite o caminho atual (o arquivo mudou de lugar ou encolheu) ou tire a linha; ou gere o CONTEXTO de novo.\n"
+
+======================================================================
+FAIL: test_lm_A000_ativo_passa (test_playbook_id_4_caracteres.AT006LintsDeDocumento.test_lm_A000_ativo_passa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 310, in test_lm_A000_ativo_passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 :   🛑 [path-morto] ctx.md: cita 'sdd/fixtures/DEFINE_FIXTURE_CONTROLE.md', que não existe no repositório
+  ⚠️  ctx.md: 'sdd/bin/contexto-lint.sh' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]
+  ⚠️  ctx.md: 'sdd/fixtures/contexto/app/estoque.sql' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]
+🛑 contexto-lint: 1 erro(s), 2 aviso(s) em 1 CONTEXTO(s)
+RESULTADO: VERMELHO
+→ cite o caminho atual (o arquivo mudou de lugar ou encolheu) ou tire a linha; ou gere o CONTEXTO de novo.
+
+
+======================================================================
+FAIL: test_lm_A000_ausente_ou_aposentado_e_morto (test_playbook_id_4_caracteres.AT006LintsDeDocumento.test_lm_A000_ausente_ou_aposentado_e_morto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 315, in test_lm_A000_ausente_ou_aposentado_e_morto
+    self.assertIn("cita LM-A001, que não existe", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'cita LM-A001, que não existe' not found in "  🛑 [path-morto] ctx.md: cita 'sdd/fixtures/DEFINE_FIXTURE_CONTROLE.md', que não existe no repositório\n  ⚠️  ctx.md: 'sdd/bin/contexto-lint.sh' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]\n  ⚠️  ctx.md: 'sdd/fixtures/contexto/app/estoque.sql' é citado mas está fora de 'superficies:' (a validade não vê mudança nele) [superficie-nao-cobre]\n🛑 contexto-lint: 1 erro(s), 2 aviso(s) em 1 CONTEXTO(s)\nRESULTADO: VERMELHO\n→ cite o caminho atual (o arquivo mudou de lugar ou encolheu) ou tire a linha; ou gere o CONTEXTO de novo.\n"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.792s
+
+FAILED (failures=3)
+[exit=1]

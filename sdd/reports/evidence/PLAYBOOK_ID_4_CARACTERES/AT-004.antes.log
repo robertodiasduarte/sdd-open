@@ -1,0 +1,67 @@
+$ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT004CuradorAceitaONovo)
+FFFEF
+======================================================================
+ERROR: test_papel_medir_conta_o_id_novo (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_papel_medir_conta_o_id_novo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 252, in test_papel_medir_conta_o_id_novo
+    self.assertEqual(ns["CONTAGEM_RE"].match("LM-A000 ajudou+1").group(1), "LM-A000")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+
+======================================================================
+FAIL: test_conferir_bloco_com_ids_novos (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_conferir_bloco_com_ids_novos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 231, in test_conferir_bloco_com_ids_novos
+    self.assertEqual(rc, 0, col + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 0 : /bin/bash: sdd/bin/playbook-curator.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_delta_com_id_novo_inexistente_e_recusado (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_delta_com_id_novo_inexistente_e_recusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 191, in test_delta_com_id_novo_inexistente_e_recusado
+    self.assertIn("LM-A001 não existe como bullet ativo", err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'LM-A001 não existe como bullet ativo' not found in '🛑 playbook-curator: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-u8t080b2/repo/pb.md não tem nenhum bullet [LM-nnn]: não é um playbook\nRESULTADO: FALHA\n→ isto não é "0 deltas": confira o arquivo (molde: sdd/playbook.md do pacote) e rode de novo.\n'
+
+======================================================================
+FAIL: test_invariantes_validar_cruzar_e_aplicar_iguais_ao_universo_antigo (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_invariantes_validar_cruzar_e_aplicar_iguais_ao_universo_antigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 205, in test_invariantes_validar_cruzar_e_aplicar_iguais_ao_universo_antigo
+    self.assertEqual(rca, rcn, on + en)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : RESULTADO: TRAVA
+→ nada foi copiado; resolva cada linha acima com a pessoa e rode de novo.
+🔴 trava INV: linha 5 fora da gramática: - [INV-001] estado=ok origem=LM-A030 :: Regra um · por quê: pq um — veja a gramática no cabeçalho de sdd/bin/playbook-curator.sh
+🔴 trava INV: linha 6 fora da gramática: - [INV-002] estado=humano origem=LM-A031,LM-A032 :: Regra dois · por quê: pq doi — veja a gramática no cabeçalho de sdd/bin/playbook-curator.sh
+🔴 trava INV: linha 7 fora da gramática: - [INV-003] estado=ok origem=LM-A033 check=sdd/bin/playbook-lint.sh :: Regra trê — veja a gramática no cabeçalho de sdd/bin/playbook-curator.sh
+🔴 trava INV: linha 12 fora da gramática: - [LM-A035] descartado :: ferramenta, não regra — veja a gramática no cabeçalho de sdd/bin/playbook-curator.sh
+
+
+======================================================================
+FAIL: test_todas_as_formas_de_delta (test_playbook_id_4_caracteres.AT004CuradorAceitaONovo.test_todas_as_formas_de_delta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 180, in test_todas_as_formas_de_delta
+    self.assertEqual(rc, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : ❌ delta linha 1: linha fora da gramática: 'LM-A000 ajudou+2'
+❌ delta linha 2: linha fora da gramática: 'LM-A000 mordeu+1'
+❌ delta linha 3: linha fora da gramática: 'LM-A001 promovido_para=sdd/bin/x.sh'
+❌ delta linha 4: linha fora da gramática: 'REFINE LM-A002 :: regra refinada. **Do instead:** outra ação.'
+❌ delta linha 5: linha fora da gramática: 'TOMBSTONE LM-A003 :: aposentada'
+🔴 delta inválido: 5 erro(s) — nada aplicado
+RESULTADO: DELTA INVÁLIDO
+→ corrija as linhas acima e rode de novo; nada foi impresso nem aplicado.
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.760s
+
+FAILED (failures=4, errors=1)
+[exit=1]

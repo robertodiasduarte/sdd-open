@@ -1,0 +1,85 @@
+$ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT002Fronteiras)
+F.FFF
+======================================================================
+FAIL: test_998_999_A000_exato (test_playbook_id_4_caracteres.AT002Fronteiras.test_998_999_A000_exato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 103, in test_998_999_A000_exato
+    self.caso(["LM-001", "LM-998"], [], 2, ["LM-999", "LM-A000"])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 100, in caso
+    self.assertEqual(novos_ids(antes, out), esperado)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['LM-999', 'LM-1000'] != ['LM-999', 'LM-A000']
+
+First differing element 1:
+'LM-1000'
+'LM-A000'
+
+- ['LM-999', 'LM-1000']
+?                ^
+
++ ['LM-999', 'LM-A000']
+?                ^
+
+
+======================================================================
+FAIL: test_colheita_numera_candidatos_depois_do_999 (test_playbook_id_4_caracteres.AT002Fronteiras.test_colheita_numera_candidatos_depois_do_999)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 128, in test_colheita_numera_candidatos_depois_do_999
+    self.assertRegex(out, r"(?m)^CANDIDATO #1 → LM-A000 ")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?m)^CANDIDATO #1 → LM-A000 ' not found in "DELTA LM-020 ajudou+1 · conf=2026-12-08 · evidencia=DESIGN_FIXTURE.md:16 · fp=165580f96c\nCANDIDATO #1 → LM-1000 · secao=Reviews / harness · sup=`termo_candidato_a` `outro_termo` · evidencia=AVAL-AT-002.log:3 · fp=4d4e51c8fa\n   delta: ADD Reviews / harness :: sup: `termo_candidato_a` `outro_termo` :: Regra sintética com evidência. **Do instead:** ação sintética. → ficha: — · promovido_para: —\nREJEITADO candidato em BUILD_REPORT_FIXTURE.md:24 — sem linha 'evidencia:' (lição sem verificação piora o contexto) · fp=80c388e346\nCANDIDATO #2 → LM-1001 · secao=Backend · sup=`termo_candidato_c` `chave_propria` · evidencia=AVAL-AT-002.log:3 (continuação da evidência) · fp=1e9b90650e\n   delta: ADD Backend :: sup: `termo_candidato_c` `chave_propria` :: Regra em duas linhas, com continuação indentada. **Do instead:** ação em chave própria, também em duas linhas. → ficha: — · promovido_para: —\nREJEITADO candidato em BUILD_REPORT_FIXTURE.md:47 — regra: sem 'Do instead:' · fp=74a7a4fdaa\nDELTA LM-016 mordeu+1 · conf=2026-12-08 · evidencia=AVAL-AT-002.log:3 · fp=91894795a1\nSUGESTAO mordeu? LM-020 — termo `fila_de_envio` em AVAL-AT-002.log:4 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=5610b93be0\nPROMOVER? LM-004 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Infra / deploy)\nresumo: deltas=2 (ajudou=1 mordeu=1) candidatos=2 rejeitados=2 promocoes=1 sugestoes=1\nRESULTADO: HÁ O QUE JULGAR\n→ despache o curador com esta colheita; nada foi aplicado.\n"
+
+======================================================================
+FAIL: test_ordem_mistura_e_tombstone_nunca_reusado (test_playbook_id_4_caracteres.AT002Fronteiras.test_ordem_mistura_e_tombstone_nunca_reusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 116, in test_ordem_mistura_e_tombstone_nunca_reusado
+    self.caso(["LM-999", "LM-A003", "LM-076"], ["LM-A005"], 1, ["LM-A006"])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 100, in caso
+    self.assertEqual(novos_ids(antes, out), esperado)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['LM-1000'] != ['LM-A006']
+
+First differing element 0:
+'LM-1000'
+'LM-A006'
+
+- ['LM-1000']
+?      ^  ^
+
++ ['LM-A006']
+?      ^  ^
+
+
+======================================================================
+FAIL: test_viradas_da_base_36 (test_playbook_id_4_caracteres.AT002Fronteiras.test_viradas_da_base_36)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 109, in test_viradas_da_base_36
+    self.caso(["LM-999", "LM-A009"], [], 1, ["LM-A00A"])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f50-playbook-id-4-caracteres/tests/test_playbook_id_4_caracteres.py", line 100, in caso
+    self.assertEqual(novos_ids(antes, out), esperado)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['LM-1000'] != ['LM-A00A']
+
+First differing element 0:
+'LM-1000'
+'LM-A00A'
+
+- ['LM-1000']
+?      ^  ^
+
++ ['LM-A00A']
+?      ^  ^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.806s
+
+FAILED (failures=4)
+[exit=1]
