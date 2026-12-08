@@ -10,3 +10,4 @@ sem achados: rodada=1 EXTERNAL_REVIEW_20261208-144729
 |---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=2 | teste: `test_lint_recusa_id_invalido_antes_da_primeira_secao` (5f38791; sabotagem `AT-005.sabotagem-antes-da-secao.log`) · o lint não conferia o ID de um cabeçalho antes do 1º `## ` (já era assim em 580027f) | nao | EXTERNAL_REVIEW_20261208-145622 |
 | R2 | MED | APLICADA | rodada=2 | `--stats` entrou na regressão do AT-008 (5f38791; sabotagem `AT-008.sabotagem-stats.log`); só cobertura de teste | nao | EXTERNAL_REVIEW_20261208-145622 |
+| R1 | MED | APLICADA | rodada=3 | teste: `test_digito_unicode_nao_e_digito` (cc8028f; sabotagem `AT-005.sabotagem-unicode.log`) · o `\d` do Python aceitava `LM-１２３` no curador; o lint recusava | nao | EXTERNAL_REVIEW_20261208-150459 |

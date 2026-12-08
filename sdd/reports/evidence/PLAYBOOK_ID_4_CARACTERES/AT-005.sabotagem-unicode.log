@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_playbook_id_4_caracteres.py -k digito_unicode
+# sabotagem: sdd/bin/playbook-curator.sh: «ID_LM = r"LM-(?:[0-9]{3}|» → «ID_LM = r"LM-(?:\d{3}|» (cópia de HEAD cc8028f)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_digito_unicode_nao_e_digito (test_playbook_id_4_caracteres.AT005IdInvalido.test_digito_unicode_nao_e_digito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yWt7wu/copia/tests/test_playbook_id_4_caracteres.py", line 326, in test_digito_unicode_nao_e_digito
+    self.assertNotEqual(rc, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.209s
+
+FAILED (failures=1)
+[exit=1]

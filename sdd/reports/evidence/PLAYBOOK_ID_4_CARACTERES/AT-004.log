@@ -1,7 +1,7 @@
 $ (cd tests && python3 -B -m unittest test_playbook_id_4_caracteres.AT004CuradorAceitaONovo)
 .....
 ----------------------------------------------------------------------
-Ran 5 tests in 1.647s
+Ran 5 tests in 1.811s
 
 OK
 [exit=0]

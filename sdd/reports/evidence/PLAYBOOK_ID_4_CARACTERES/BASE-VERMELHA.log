@@ -40,6 +40,7 @@ test_colheita_nao_le_lm_1000_como_lm_100 (test_playbook_id_4_caracteres.AT005IdI
   test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-A00') ... FAIL
   test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-A0000') ... FAIL
   test_curador_recusa_playbook_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_curador_recusa_playbook_com_id_invalido) (lm='LM-a000') ... FAIL
+test_digito_unicode_nao_e_digito (test_playbook_id_4_caracteres.AT005IdInvalido.test_digito_unicode_nao_e_digito) ... FAIL
   test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-1000') ... FAIL
   test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-0019') ... FAIL
   test_lint_recusa_cabecalho_com_id_invalido (test_playbook_id_4_caracteres.AT005IdInvalido.test_lint_recusa_cabecalho_com_id_invalido) (lm='LM-A00') ... FAIL
@@ -58,6 +59,6 @@ test_depois_de_ZZZZ_recusa_sem_gravar (test_playbook_id_4_caracteres.AT007Esgota
 test_um_antes_do_fim_ainda_entra_e_o_segundo_nao (test_playbook_id_4_caracteres.AT007Esgotado.test_um_antes_do_fim_ainda_entra_e_o_segundo_nao) ... FAIL
 test_numeracao_abaixo_de_999_igual (test_playbook_id_4_caracteres.AT008SemRegressao.test_numeracao_abaixo_de_999_igual) ... ok
 test_saida_igual_a_da_versao_anterior (test_playbook_id_4_caracteres.AT008SemRegressao.test_saida_igual_a_da_versao_anterior) ... ok
-Ran 28 tests in 10.942s
-FAILED (failures=54, errors=1)
+Ran 29 tests in 11.627s
+FAILED (failures=55, errors=1)
 [exit=1]
