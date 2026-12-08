@@ -462,8 +462,10 @@ def prepara_regressao(pasta):
 def normaliza(rc, out, err, nome=""):
     hoje = lambda s: re.sub(r"conf=\d{4}-\d{2}-\d{2}", "conf=AAAA-MM-DD", s)
     if nome.startswith("stats-"):
-        # stale depende da data de hoje; a ordem das seções vem de um array do awk (muda entre macOS e Linux)
+        # stale depende da data de hoje; a ordem das seções vem de um array do awk (muda entre macOS e Linux),
+        # e o alinhamento da coluna também: o printf do awk do macOS conta bytes ("Domínio" tem 8), o do Linux, letras
         out = re.sub(r"stale\(conf>180d\)=\d+", "stale(conf>180d)=N", out)
+        out = re.sub(r" {2,}", " ", out)
         out = "".join(sorted(out.splitlines(True)))
     return "rc=%d\n--- stdout\n%s--- stderr\n%s" % (rc, hoje(out), hoje(err))
 
