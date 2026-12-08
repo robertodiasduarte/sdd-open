@@ -4,6 +4,9 @@ Revisor 1: codex (gpt-6.1-sol). Auditor `openrouter:deepseek/deepseek-v4-flash` 
 `OPENROUTER_API_KEY` no ambiente desta sessão (diversidade da auditoria: nenhuma).
 
 sem achados: rodada=D1 EXTERNAL_REVIEW_20261208-143542
+sem achados: rodada=1 EXTERNAL_REVIEW_20261208-144729
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=2 | teste: `test_lint_recusa_id_invalido_antes_da_primeira_secao` (5f38791; sabotagem `AT-005.sabotagem-antes-da-secao.log`) · o lint não conferia o ID de um cabeçalho antes do 1º `## ` (já era assim em 580027f) | nao | EXTERNAL_REVIEW_20261208-145622 |
+| R2 | MED | APLICADA | rodada=2 | `--stats` entrou na regressão do AT-008 (5f38791; sabotagem `AT-008.sabotagem-stats.log`); só cobertura de teste | nao | EXTERNAL_REVIEW_20261208-145622 |
