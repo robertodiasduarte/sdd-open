@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -380,7 +381,9 @@ class PacoteReal(Sandbox):
         self.assertNotIn("editados por você", out)   # nada foi editado: tudo é do pacote
         self.assertIn("RESULTADO: ATUALIZADO\n", out)
         # todo o resto instalável ficou igual ao pacote novo
-        for ln in (p / "sdd/open-instalado.txt").read_text(encoding="utf-8").splitlines()[3:]:
+        for ln in (p / "sdd/open-instalado.txt").read_text(encoding="utf-8").splitlines():
+            if not re.match(r"[0-9a-f]{64}  ", ln):   # cabeçalho: comentários, versao:, assinatura: (F51)
+                continue
             caminho = ln[66:]
             with self.subTest(arquivo=caminho):
                 self.assertEqual(sha(p / caminho), ln[:64])
