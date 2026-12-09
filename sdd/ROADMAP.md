@@ -50,6 +50,7 @@ corte: v2.31.1
 - por que: quem segue o guia instala e atualiza pela main, e a assinatura não é conferida
 - prioridade: alta
 - esforco: girafa
+- branch: f55-assinatura-na-instalacao
 
 ## F56 Testes do Mac dentro do tempo e documentos sem a suíte inteira
 - features: CI_MAC_FATIADO
