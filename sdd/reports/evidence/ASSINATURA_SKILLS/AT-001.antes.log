@@ -1,0 +1,8 @@
+$ python3 -B -m unittest test_f51_assinatura.AT001_ReleaseDoSddOpen  (cwd tests, contra 070e182, antes do código)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=3)
+[exit=0]

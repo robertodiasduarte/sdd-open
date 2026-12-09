@@ -283,7 +283,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write   # only here: create the tag and the Release
+      contents: write       # only here: create the tag and the Release
+      id-token: write       # F51: the provenance attestation (Sigstore, no stored key)
+      attestations: write
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -298,7 +300,7 @@ jobs:
 
       # Integrity and date stamp: the hash proves the package was not swapped, and the Release
       # date (which the author does not write) proves this content existed here on that day.
-      # Whoever downloads checks it with: shasum -a 256 -c SHA256SUMS.txt
+      # Whoever downloads checks it with: shasum -a 256 -c SHA256SUMS.txt (origin: the attestation below)
       - name: Build package and checksums
         env:
           TAG: ${{ steps.v.outputs.TAG }}
@@ -313,6 +315,27 @@ jobs:
           [ "$carimbo" = "$TAG" ] || { echo "::error::VERSION do pacote saiu '$carimbo', esperado '$TAG'"; exit 1; }
           cd dist && sha256sum "sdd-open-$TAG.tar.gz" > SHA256SUMS.txt && cat SHA256SUMS.txt
 
+      # F51: the attestation is created BEFORE the Release. Every file listed in SHA256SUMS.txt becomes a
+      # subject; a failure here stops the job, so no Release is ever published without it (no
+      # continue-on-error, no if: always() below). Whoever downloads checks it, without logging in, with:
+      #   gh attestation verify sdd-open-vX.Y.Z.tar.gz --repo robertodiasduarte/sdd-open --bundle atestado.sigstore.json
+      - name: Attest the package (before the Release)
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: dist/SHA256SUMS.txt
+
+      - name: Attestation file and release notes
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          cp "$BUNDLE" dist/atestado.sigstore.json
+          python3 scripts/starter/raiz/scripts/notas-assinatura.py --tar --repo robertodiasduarte/sdd-open \
+            --readme "https://github.com/robertodiasduarte/sdd-open/blob/main/README.pt-BR.md#-conferir-a-assinatura" \
+            dist/SHA256SUMS.txt > dist/NOTAS.md
+          cat dist/NOTAS.md
+
       # A tag push and a main push can carry the same commit; the second run finds the Release
       # already there and stops green instead of failing on a duplicate.
       - name: Publish release
@@ -325,5 +348,6 @@ jobs:
             echo "::notice::Release $TAG already exists — nothing to publish"
             exit 0
           fi
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "sdd-open $TAG" --generate-notes \
-            "dist/sdd-open-$TAG.tar.gz" dist/SHA256SUMS.txt
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "sdd-open $TAG" \
+            --notes-file dist/NOTAS.md --generate-notes \
+            "dist/sdd-open-$TAG.tar.gz" dist/SHA256SUMS.txt dist/atestado.sigstore.json

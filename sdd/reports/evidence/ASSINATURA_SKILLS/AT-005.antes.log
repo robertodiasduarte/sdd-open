@@ -1,0 +1,8 @@
+$ python3 -B -m unittest test_f51_assinatura.AT005_Reprovada  (cwd tests, contra 070e182, antes do código)
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 22.929s
+
+FAILED (failures=2)
+[exit=0]

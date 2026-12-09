@@ -125,13 +125,15 @@ registro_versao() {
 # registro_impressoes ARQUIVO → só as linhas "<sha>  <caminho>" do registro, normalizadas.
 registro_impressoes() { tr -d '\r' < "${1}" | grep -E '^[0-9a-f]{64} [ *]' | registro_normaliza; }
 
-# registro_escrever DESTINO VERSAO ← stdin: as impressões. Escreve num .sddtmp e troca com mv (nunca pela metade).
+# registro_escrever DESTINO VERSAO [ASSINATURA] ← stdin: as impressões. Escreve num .sddtmp e troca com mv (nunca
+# pela metade). ASSINATURA (F51, só o upgrade passa): "conferida" ou "não conferida (<motivo>)", na linha assinatura:.
 registro_escrever() {
-  local dest="${1}" v="${2}"
+  local dest="${1}" v="${2}" a="${3:-}"
   {
     printf '# Registro do SDD Open: a versão instalada e a impressão (sha256) de cada arquivo que veio do pacote.\n'
     printf '# Gravado pelo init (1ª instalação) e pelo upgrade. Não edite; apagar faz o próximo upgrade pedir --de.\n'
     printf 'versao: %s\n' "${v}"
+    if [ -n "${a}" ]; then printf 'assinatura: %s\n' "${a}"; fi
     cat
   } > "${dest}.sddtmp" && mv "${dest}.sddtmp" "${dest}"
 }

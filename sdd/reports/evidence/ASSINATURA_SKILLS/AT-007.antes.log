@@ -1,0 +1,8 @@
+$ python3 -B -m unittest test_f51_assinatura.AT007_ComandoDoReadmeDeVerdade  (cwd tests, contra 070e182, antes do código)
+AssertionError: o README do Starter não tem o comando de conferência na forma aprovada
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)
+[exit=0]

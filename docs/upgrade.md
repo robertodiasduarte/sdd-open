@@ -32,6 +32,21 @@ bash ~/sdd-open/bin/sdd-open.sh upgrade                 # show the plan again an
 With the package downloaded from the Releases page, replace `~/sdd-open` with the extracted folder
 (`sdd-open-v2.18.0`).
 
+## The signature
+
+Before showing the plan, `upgrade` checks that the package folder is the one that was published: it downloads
+`sdd-open-<version>.tar.gz` and `atestado.sigstore.json` (2 MB) from the Release, checks the signature with `gh` and
+compares the files of the downloaded package with the ones in your folder. It needs no GitHub login.
+
+- Checked: `✅ assinatura: o pacote v2.46.0 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração`.
+- Could not check (no `gh`, old `gh`, no internet, clone version without a Release): `⚠️  assinatura: não
+  conferida — <reason>; o upgrade segue.`, with the fix on the next line.
+- The signature does not match, or a file in the folder differs from the published one: `upgrade` stops **before
+  writing anything**, says what to do and exits with code `2`.
+
+The result goes into the record, on the line `assinatura: conferida` or `assinatura: não conferida (<reason>)`. To
+check a downloaded package by hand: [Checking the signature](../README.md#-checking-the-signature).
+
 ## The plan
 
 `upgrade` compares every file the package installs (the skills in `.agents/skills/` and the `sdd/` files `init`
@@ -78,6 +93,6 @@ does not look like the project's version (fewer than half of the files match), t
 
 ## Exit codes
 
-`0` upgraded, up to date, dry run or cancelled · `1` write failure (run again, it resumes) · `64` usage or
-precondition: no record and no `--de`, `--de` that is not a package, package older than the project, unknown package
-version.
+`0` upgraded, up to date, dry run or cancelled · `1` write failure (run again, it resumes) · `2` the package does not
+match the published one (nothing was written) · `64` usage or precondition: no record and no `--de`, `--de` that is
+not a package, package older than the project, unknown package version.

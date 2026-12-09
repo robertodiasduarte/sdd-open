@@ -30,6 +30,21 @@ bash ~/sdd-open/bin/sdd-open.sh upgrade                 # mostra o plano de novo
 
 Com o pacote baixado da página de Releases, troque `~/sdd-open` pela pasta extraída (`sdd-open-v2.18.0`).
 
+## A assinatura
+
+Antes de mostrar o plano, o `upgrade` confere se a pasta do pacote é a que foi publicada: baixa da Release o
+`sdd-open-<versão>.tar.gz` e o `atestado.sigstore.json` (2 MB), confere a assinatura com o `gh` e compara os arquivos
+do pacote baixado com os da sua pasta. Não pede login no GitHub.
+
+- Conferiu: `✅ assinatura: o pacote v2.46.0 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração`.
+- Não deu para conferir (sem `gh`, `gh` antigo, sem internet, versão do clone sem Release): `⚠️  assinatura: não
+  conferida — <motivo>; o upgrade segue.`, com o conserto na linha de baixo.
+- A assinatura não confere, ou um arquivo da pasta difere do publicado: o `upgrade` para **antes de escrever qualquer
+  coisa**, diz o que fazer e sai com código `2`.
+
+O resultado fica no registro, na linha `assinatura: conferida` ou `assinatura: não conferida (<motivo>)`. Conferir à
+mão um pacote baixado: [Conferir a assinatura](../../README.pt-BR.md#-conferir-a-assinatura).
+
 ## O plano
 
 O `upgrade` compara cada arquivo que o pacote instala (as skills em `.agents/skills/` e os arquivos de `sdd/` que o
@@ -74,6 +89,6 @@ parecer a versão do projeto (menos da metade dos arquivos batem), o plano avisa
 
 ## Códigos de saída
 
-`0` atualizado, em dia, simulação ou cancelado · `1` falha de escrita (rode de novo, ele retoma) · `64` uso ou
-pré-condição: sem registro e sem `--de`, `--de` que não é pacote, pacote mais velho que o projeto, versão do pacote
-desconhecida.
+`0` atualizado, em dia, simulação ou cancelado · `1` falha de escrita (rode de novo, ele retoma) · `2` o pacote não
+confere com o publicado (nada foi escrito) · `64` uso ou pré-condição: sem registro e sem `--de`, `--de` que não é
+pacote, pacote mais velho que o projeto, versão do pacote desconhecida.

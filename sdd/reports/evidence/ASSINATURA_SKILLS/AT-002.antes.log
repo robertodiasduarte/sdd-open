@@ -1,0 +1,8 @@
+$ python3 -B -m unittest test_f51_assinatura.AT002_ReleaseDoStarter  (cwd tests, contra 070e182, antes do código)
+-  'passo do atestado ausente']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=2)
+[exit=0]

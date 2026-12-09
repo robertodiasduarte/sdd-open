@@ -272,7 +272,7 @@ Gate composto: o `cmd` do DEFINE roda `test_f51_assinatura.py` (uma classe por A
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | AT-003 | `.github/workflows/release.yml` | `subject-checksums: dist/SHA256SUMS.txt` | `subject-checksums: dist/SHA256SUMS.txt`<br>`        continue-on-error: true` | AT003 vermelho: o atestado pode falhar e a Release sair |
-| AT-005 | `bin/lib/assinatura.sh` | `ASSINATURA_ERRO=assinatura; return 2` | `ASSINATURA_ERRO=assinatura; return 0` | AT005 vermelho: o `upgrade` escreveu com a assinatura reprovada |
+| AT-005 | `bin/lib/assinatura.sh` | `if ! gh attestation verify` | `if false && ! gh attestation verify` | AT005 vermelho: o `upgrade` escreveu com a assinatura reprovada |
 | AT-001 | `.github/workflows/release.yml` | `attestations: write` | `attestations: read` | AT001 vermelho: sem permissão de atestado |
 
 ---

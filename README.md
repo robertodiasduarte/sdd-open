@@ -135,6 +135,44 @@ and PR comments are read only from repository members, as data ([security.md](do
 that remain are by design: **W013** in skills that publish, deploy or rotate keys (always with your approval and a way
 back) and **W011** in `sdd-kb` and `ux-review-builder`, which read the documents and pages you give them.
 
+## 🔏 Checking the signature
+
+**What it is.** Every version published here ships with a digital signature, like a factory seal. GitHub itself creates it at publishing time, and nobody can change the file without the check catching it.
+
+**Why it matters.** Skills are instructions your AI follows. If someone changes the package on the way (in a group chat, an e-mail, a site that mirrors the material), your AI starts following someone else. The check shows, in 1 minute, whether the file you have is exactly the one published here.
+
+**How to check.**
+
+If you update with `sdd-open.sh upgrade`, there is nothing to do: it checks on its own and only speaks up when something is wrong. The steps below are for downloading the package by hand.
+
+1. Install `gh`, GitHub's command-line program. It is a one-time step and needs no GitHub account.
+   - Mac: `brew install gh`
+   - Windows: `winget install --id GitHub.cli -e`, then close and reopen the terminal.
+2. On the version's page (Releases), also download the file `atestado.sigstore.json` and keep it in the same folder as the package.
+3. In the terminal, go to the downloads folder:
+   - Mac: `cd ~/Downloads`
+   - Windows: `cd $HOME\Downloads`
+4. Paste the command, with the version you downloaded in place of `v2.46.0`:
+   ```
+   gh attestation verify sdd-open-v2.46.0.tar.gz --repo robertodiasduarte/sdd-open --bundle atestado.sigstore.json
+   ```
+5. Look for this line in the answer:
+   - ✅ `✓ Verification succeeded!` — the file is the one published here, with no change at all. Go ahead. If a notice about a new `gh` version also shows up, ignore it: the ✓ line is what counts.
+   - ❌ any other answer — do not use this file. See the table below.
+
+| It failed and… | What to do |
+|---|---|
+| the file turned into a folder | Check the `.tar.gz`, not the folder. |
+| you extracted it and compressed it again | The new file is a different one. Check the original, downloaded from here. |
+| the file is called "Source code (tar.gz)" | That file is not signed. Download `sdd-open-v<X.Y.Z>.tar.gz`. |
+| the answer says `gh` does not exist | Do step 1 and reopen the terminal. |
+| the answer says it could not find `atestado.sigstore.json` | Do step 2. |
+| none of these | Download the package again from this page and check again. If it fails again, do not use the file and tell the author. |
+
+**No `gh`?** On a Mac, in the downloads folder, with the `SHA256SUMS.txt` of the same version: `shasum -a 256 -c SHA256SUMS.txt` — the package shows up with `OK`. That only shows the download is not corrupted. It does not prove who published it: whoever swaps the package swaps the list too.
+
+**What the signature does not say.** It proves the file is the one published here, unchanged. It does not prove that the skill is safe or correct: for someone else's skill, read the content before installing.
+
 ## Contributing, license and attribution
 
 Releases are curated; open an issue before a PR — [CONTRIBUTING.md](CONTRIBUTING.md).

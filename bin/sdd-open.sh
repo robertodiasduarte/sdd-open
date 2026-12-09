@@ -26,6 +26,7 @@ else sdd_python_pronto() { command -v python3 >/dev/null 2>&1; }; sdd_python_exi
 . "${PKG}/bin/lib/merge.sh"
 . "${PKG}/bin/lib/plan.sh"
 . "${PKG}/bin/lib/versao.sh"
+. "${PKG}/bin/lib/assinatura.sh"
 
 MARCA='sdd-open:generated'
 VERBO="${1:-}"; [ $# -gt 0 ] && shift
@@ -39,7 +40,8 @@ sdd-open — Spec-Driven Development agnóstico de agente
   sync    regenera os adaptadores a partir de .agents/skills/ (sdd/ nunca é tocado)
   doctor  mostra o que está instalado, o que cada agente vai enxergar e se saiu versão nova
   upgrade atualiza o projeto para a versão deste pacote: copia o que é do pacote e você não editou,
-          lista o que você editou (com a versão nova ao lado) e não commita nada
+          lista o que você editou (com a versão nova ao lado) e não commita nada; antes, confere a
+          assinatura do pacote na Release (com o gh) e sai 2, sem escrever nada, se ela reprova
 
   --vendors claude,codex,gemini,cursor,kimi   quais agentes preparar (init) ou regenerar (sync)
   --dry-run                                   mostra o plano e não escreve nada
@@ -1207,6 +1209,13 @@ upgrade() {
   if [ -f "${reg}" ] && [ -z "${DE_ARG}" ] && [ "$(versao_chave "${vk}")" != "$(versao_chave "${vp}")" ]; then
     printf '~ %s (registro: %s → %s)\n' "${REGISTRO_REL}" "${vp}" "${vk}"
   fi
+  # F51: a assinatura do pacote, antes do [y/N] (o --dry-run também mostra). Reprovou ⇒ sai 2 sem escrever nada;
+  # sem gh, gh antigo, sem rede ou versão sem Release ⇒ avisa em 1 linha e segue (DESIGN Decision 4).
+  local rc_ass=0
+  assinatura_conferir "${vk}" "${tmp}" || rc_ass=$?
+  [ "${rc_ass}" != 2 ] || die "${ASSINATURA_MSG}" "${ASSINATURA_CONSERTO}" 2
+  printf '%s\n' "${ASSINATURA_MSG}"
+  if [ -n "${ASSINATURA_CONSERTO}" ]; then printf '→ %s\n' "${ASSINATURA_CONSERTO}"; fi
   printf 'Nada que você editou será tocado. Nada será commitado.\n'
   if [ "${DRY_RUN}" = "1" ]; then resultado "DRY-RUN" "nada foi escrito; rode sem --dry-run para aplicar."; return 0; fi
   confirmar
@@ -1237,7 +1246,7 @@ upgrade() {
     [ -z "${falhou}" ] || die "${falhou} — ${falha}" "confira as permissões e o espaço em disco" 1
   fi
   # 6. por último, o registro
-  registro_escrever "${reg}" "${vk}" < "${tmp}/novo" || die "${falha}" "confira as permissões de ${REGISTRO_REL}" 1
+  registro_escrever "${reg}" "${vk}" "${ASSINATURA_LINHA}" < "${tmp}/novo" || die "${falha}" "confira as permissões de ${REGISTRO_REL}" 1
   ok "copiados: ${n_novo} novo(s) e ${n_intacto} do pacote sem edição sua · registro ${REGISTRO_REL} na ${vk}"
 
   # 7. adaptadores (sync) e diagnóstico

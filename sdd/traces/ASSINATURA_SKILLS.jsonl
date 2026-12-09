@@ -6,3 +6,4 @@
 {"ts":"2026-12-09T11:32:57Z","feature":"ASSINATURA_SKILLS","src":"fase","evento":"fim","fase":"ux-review"}
 {"ts":"2026-12-09T11:34:25Z","feature":"ASSINATURA_SKILLS","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-09T11:39:06Z","feature":"ASSINATURA_SKILLS","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-09T11:39:18Z","feature":"ASSINATURA_SKILLS","src":"fase","evento":"inicio","fase":"build"}

@@ -220,6 +220,7 @@ README.pt-BR.md
 VERSION
 bin/adapters/claude/sdd-avaliador-guard.py
 bin/adapters/claude/sdd-report-guard.py
+bin/lib/assinatura.sh
 bin/lib/merge.sh
 bin/lib/plan.sh
 bin/lib/say.sh
@@ -288,6 +289,7 @@ scripts/starter/raiz/exemplos/baixar-nfse/GOVERNANCA_REVIEW_BAIXAR_NFSE.md
 scripts/starter/raiz/exemplos/baixar-nfse/README.md
 scripts/starter/raiz/scripts/check-gerado.py
 scripts/starter/raiz/scripts/check-versions.py
+scripts/starter/raiz/scripts/notas-assinatura.py
 scripts/starter/raiz/scripts/package.sh
 scripts/starter/raiz/scripts/publish-check.sh
 scripts/starter/raiz/tests/fixtures/bad_incompleto.md
@@ -829,6 +831,7 @@ tests/test_f41_custo_da_frente.py
 tests/test_f41_s3_custo_no_quadro.py
 tests/test_f41_s4_fase_reservada.py
 tests/test_f42_quadro_token_arquivo.py
+tests/test_f51_assinatura.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

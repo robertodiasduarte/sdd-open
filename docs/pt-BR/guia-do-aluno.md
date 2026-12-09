@@ -93,7 +93,8 @@ frase, sem parar nada: "Saiu a versão v2.18.0 do SDD Open (este projeto está n
    é igual, o que é novo, o que é do pacote sem edição sua (será atualizado) e o que você editou (não será tocado);
 3. `bash ~/sdd-open/bin/sdd-open.sh upgrade` — mostra o plano de novo e pergunta `[y/N]`. Ele copia o que é do pacote,
    deixa a versão nova de cada arquivo que você editou em `sdd/upgrade/<versão>/` para você mesclar quando quiser,
-   roda o `sync` e o `doctor`, e **não commita nada**;
+   roda o `sync` e o `doctor`, e **não commita nada**. Antes do plano, ele confere a assinatura do pacote e para se
+   ela não confere ([o que é a assinatura](../../README.pt-BR.md#-conferir-a-assinatura));
 4. confira com `git status` e commite numa frente.
 
 Projeto instalado antes da v2.17.0 não tem o registro de versão (`sdd/open-instalado.txt`): na 1ª vez, o `upgrade`

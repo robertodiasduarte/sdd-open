@@ -1,0 +1,8 @@
+$ python3 -B -m unittest test_f51_assinatura.AT009_Notas  (cwd tests, contra 070e182, antes do código)
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.075s
+
+FAILED (failures=2)
+[exit=0]

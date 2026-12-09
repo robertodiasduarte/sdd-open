@@ -1,0 +1,8 @@
+$ python3 -B -m unittest test_f51_assinatura.AT004_Conferida  (cwd tests, contra 070e182, antes do código)
+AssertionError: '✅ assinatura:' not found in '▶ upgrade v9.8.6 → v9.8.7 — plano\n= 323 iguais ao pacote novo (nada a fazer)\n~ 1 do pacote, sem edição sua (atualizar)\n    sdd/bin/report-lint.py\n~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.7)\nNada que você editou será tocado. Nada será commitado.\nRESULTADO: DRY-RUN\n→ nada foi escrito; rode sem --dry-run para aplicar.\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 17.994s
+
+FAILED (failures=2)
+[exit=0]

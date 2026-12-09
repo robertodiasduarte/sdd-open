@@ -203,6 +203,10 @@ class Sandbox(unittest.TestCase):
             GIT_AUTHOR_EMAIL="teste@example.com",
             GIT_COMMITTER_NAME="teste",
             GIT_COMMITTER_EMAIL="teste@example.com",
+            # F51: o upgrade baixa o pacote da Release para conferir a assinatura; nos testes, o endereço é uma
+            # pasta que não existe (o curl falha na hora e o upgrade segue com "não conferida (sem rede)"). Quem
+            # testa a conferência aponta para uma Release de mentira (tests/test_f51_assinatura.py).
+            SDD_OPEN_DL_BASE="file://" + str(self.tmp / "sem-release"),
         )
 
     def tearDown(self):
