@@ -346,18 +346,22 @@ class AT005_Reprovada(BaseUpgrade):
 
 
 def _path_sem_gh(destino: Path, path: str) -> str:
-    """Uma pasta com atalhos para todo comando do PATH, menos o gh (no CI o gh mora em /usr/bin)."""
+    """Uma pasta com atalhos para todo comando do PATH, menos o gh (no CI o gh mora em /usr/bin).
+
+    Como o PATH: vale o 1º de cada nome. A comparação ignora maiúsculas (o Windows não distingue `License.txt` de
+    `LICENSE.txt`), e o gh sai com qualquer extensão (`gh.exe` no Windows)."""
     destino.mkdir()
     vistos = set()
     for d in path.split(os.pathsep):
         if not d or not os.path.isdir(d):
             continue
         for n in os.listdir(d):
-            if n in vistos or n == "gh":
+            chave = n.lower()
+            if chave in vistos or os.path.splitext(chave)[0] == "gh":
                 continue
             f = os.path.join(d, n)
             if os.path.isfile(f) and os.access(f, os.X_OK):
-                vistos.add(n)
+                vistos.add(chave)
                 os.symlink(f, str(destino / n))
     return str(destino)
 
