@@ -1,0 +1,6 @@
+{"ts":"2026-12-09T17:17:56Z","feature":"ASSINATURA_SKILLS_BY_RDD","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-09T17:19:57Z","feature":"ASSINATURA_SKILLS_BY_RDD","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_ASSINATURA_SKILLS_BY_RDD.md"}
+{"ts":"2026-12-09T17:19:57Z","feature":"ASSINATURA_SKILLS_BY_RDD","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-09T17:20:08Z","feature":"ASSINATURA_SKILLS_BY_RDD","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-09T17:20:46Z","feature":"ASSINATURA_SKILLS_BY_RDD","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-09T17:20:46Z","feature":"ASSINATURA_SKILLS_BY_RDD","src":"fase","evento":"inicio","fase":"build"}
