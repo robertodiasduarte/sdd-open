@@ -44,6 +44,13 @@ corte: v2.31.1
 - esforco: girafa
 - branch: f50-playbook-id-4-caracteres
 
+## F55 Assinatura conferida na instalação e na atualização
+- features: ASSINATURA_NA_INSTALACAO
+- proxima: /sdd-define, fechando antes as perguntas abertas da ficha
+- por que: quem segue o guia instala e atualiza pela main, e a assinatura não é conferida
+- prioridade: alta
+- esforco: girafa
+
 ## F35 Smoke com Playwright
 - depois de: F33
 - features: F35_SMOKE_PLAYWRIGHT
