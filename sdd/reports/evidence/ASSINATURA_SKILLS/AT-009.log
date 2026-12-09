@@ -1,0 +1,11 @@
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT009_Notas
+# cópia de HEAD 1b94221, sem .git
+test_lista_vazia_ou_linha_estranha_reprova (test_f51_assinatura.AT009_Notas.test_lista_vazia_ou_linha_estranha_reprova) ... ok
+test_tar_troca_o_alarme_do_navegador (test_f51_assinatura.AT009_Notas.test_tar_troca_o_alarme_do_navegador) ... ok
+test_um_comando_por_arquivo_em_ordem (test_f51_assinatura.AT009_Notas.test_um_comando_por_arquivo_em_ordem) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.131s
+
+OK
+[exit=0]

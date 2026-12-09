@@ -1,8 +1,31 @@
-$ python3 -B -m unittest test_f51_assinatura.AT009_Notas  (cwd tests, contra 070e182, antes do código)
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT009_Notas
+# cópia de 070e182, antes do código, sem .git
+test_lista_vazia_ou_linha_estranha_reprova (test_f51_assinatura.AT009_Notas.test_lista_vazia_ou_linha_estranha_reprova) ... ok
+test_tar_troca_o_alarme_do_navegador (test_f51_assinatura.AT009_Notas.test_tar_troca_o_alarme_do_navegador) ... FAIL
+test_um_comando_por_arquivo_em_ordem (test_f51_assinatura.AT009_Notas.test_um_comando_por_arquivo_em_ordem) ... FAIL
+
+======================================================================
+FAIL: test_tar_troca_o_alarme_do_navegador (test_f51_assinatura.AT009_Notas.test_tar_troca_o_alarme_do_navegador)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 539, in test_tar_troca_o_alarme_do_navegador
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/scripts/starter/raiz/scripts/notas-assinatura.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_um_comando_por_arquivo_em_ordem (test_f51_assinatura.AT009_Notas.test_um_comando_por_arquivo_em_ordem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 527, in test_um_comando_por_arquivo_em_ordem
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/scripts/starter/raiz/scripts/notas-assinatura.py': [Errno 2] No such file or directory
 
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.075s
+Ran 3 tests in 0.097s
 
 FAILED (failures=2)
-[exit=0]
+[exit=1]

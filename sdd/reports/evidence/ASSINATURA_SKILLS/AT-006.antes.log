@@ -1,8 +1,84 @@
-$ python3 -B -m unittest test_f51_assinatura.AT006_NaoConferida  (cwd tests, contra 070e182, antes do código)
-AssertionError: '⚠️ assinatura: não conferida' not found in '▶ upgrade v9.8.6 → v9.8.7-3-gabc1234 — plano\n= 323 iguais ao pacote novo (nada a fazer)\n~ 1 do pacote, sem edição sua (atualizar)\n    sdd/bin/report-lint.py\n~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.7-3-gabc1234)\nNada que você editou será tocado. Nada será commitado.\n✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.7-3-gabc1234\n✅ adaptadores regenerados (sync)\n▶ sdd-open doctor — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-akqkhlx4/projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão: projeto v9.8.7-3-gabc1234 · pacote v9.8.7-3-gabc1234\nℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)\n✅ sdd/ presente (0 feature(s) em sdd/features/)\n✅ AGENTS.md com o bloco sdd-open\n✅ .agents/skills/ com 26 skill(s) do pacote\n✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)\n✅ claude: gerado (.claude/skills · CLAUDE.md · .claude/hooks + settings.json) · CLI encontrado · cobre também Grok Build e GLM\n✅ skills e sdd/bin/ em dia com o pacote\n✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)\nRESULTADO: ATUALIZADO\n→ confira com git status e commite numa frente (o upgrade não commita).\n'
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT006_NaoConferida
+# cópia de 070e182, antes do código, sem .git
+test_gh_sem_bundle (test_f51_assinatura.AT006_NaoConferida.test_gh_sem_bundle) ... FAIL
+test_gh_sem_signer_workflow (test_f51_assinatura.AT006_NaoConferida.test_gh_sem_signer_workflow) ... FAIL
+test_sem_atestado_na_release (test_f51_assinatura.AT006_NaoConferida.test_sem_atestado_na_release) ... FAIL
+test_sem_gh (test_f51_assinatura.AT006_NaoConferida.test_sem_gh) ... FAIL
+test_sem_rede (test_f51_assinatura.AT006_NaoConferida.test_sem_rede) ... FAIL
+test_versao_sem_release (test_f51_assinatura.AT006_NaoConferida.test_versao_sem_release) ... FAIL
+
+======================================================================
+FAIL: test_gh_sem_bundle (test_f51_assinatura.AT006_NaoConferida.test_gh_sem_bundle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 381, in test_gh_sem_bundle
+    self.segue(dict(self.env, FAKE_GH_SEM_BUNDLE="1"), "gh antigo")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 369, in segue
+    self.assertRegex(out, r"⚠️\s+assinatura: não conferida")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '⚠️\\s+assinatura: não conferida' not found in '▶ upgrade v9.8.6 → v9.8.7 — plano\n= 323 iguais ao pacote novo (nada a fazer)\n~ 1 do pacote, sem edição sua (atualizar)\n    sdd/bin/report-lint.py\n~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.7)\nNada que você editou será tocado. Nada será commitado.\n✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.7\n✅ adaptadores regenerados (sync)\n▶ sdd-open doctor — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-7z1lfhyy/projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão: projeto v9.8.7 · pacote v9.8.7\nℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)\n✅ sdd/ presente (0 feature(s) em sdd/features/)\n✅ AGENTS.md com o bloco sdd-open\n✅ .agents/skills/ com 26 skill(s) do pacote\n✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)\n✅ claude: gerado (.claude/skills · CLAUDE.md · .claude/hooks + settings.json) · CLI encontrado · cobre também Grok Build e GLM\n✅ skills e sdd/bin/ em dia com o pacote\n✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)\nRESULTADO: ATUALIZADO\n→ confira com git status e commite numa frente (o upgrade não commita).\n'
+
+======================================================================
+FAIL: test_gh_sem_signer_workflow (test_f51_assinatura.AT006_NaoConferida.test_gh_sem_signer_workflow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 384, in test_gh_sem_signer_workflow
+    out = self.segue(dict(self.env, FAKE_GH_SEM_SIGNER="1"), "gh antigo")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 369, in segue
+    self.assertRegex(out, r"⚠️\s+assinatura: não conferida")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '⚠️\\s+assinatura: não conferida' not found in '▶ upgrade v9.8.6 → v9.8.7 — plano\n= 323 iguais ao pacote novo (nada a fazer)\n~ 1 do pacote, sem edição sua (atualizar)\n    sdd/bin/report-lint.py\n~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.7)\nNada que você editou será tocado. Nada será commitado.\n✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.7\n✅ adaptadores regenerados (sync)\n▶ sdd-open doctor — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ik0ad16n/projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão: projeto v9.8.7 · pacote v9.8.7\nℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)\n✅ sdd/ presente (0 feature(s) em sdd/features/)\n✅ AGENTS.md com o bloco sdd-open\n✅ .agents/skills/ com 26 skill(s) do pacote\n✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)\n✅ claude: gerado (.claude/skills · CLAUDE.md · .claude/hooks + settings.json) · CLI encontrado · cobre também Grok Build e GLM\n✅ skills e sdd/bin/ em dia com o pacote\n✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)\nRESULTADO: ATUALIZADO\n→ confira com git status e commite numa frente (o upgrade não commita).\n'
+
+======================================================================
+FAIL: test_sem_atestado_na_release (test_f51_assinatura.AT006_NaoConferida.test_sem_atestado_na_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 401, in test_sem_atestado_na_release
+    self.segue(self.env, "versão sem Release", pkg=pkg)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 369, in segue
+    self.assertRegex(out, r"⚠️\s+assinatura: não conferida")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '⚠️\\s+assinatura: não conferida' not found in '▶ upgrade v9.8.6 → v9.8.8 — plano\n= 323 iguais ao pacote novo (nada a fazer)\n~ 1 do pacote, sem edição sua (atualizar)\n    sdd/bin/report-lint.py\n~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.8)\nNada que você editou será tocado. Nada será commitado.\n✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.8\n✅ adaptadores regenerados (sync)\n▶ sdd-open doctor — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ix18nygh/projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão: projeto v9.8.8 · pacote v9.8.8\nℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)\n✅ sdd/ presente (0 feature(s) em sdd/features/)\n✅ AGENTS.md com o bloco sdd-open\n✅ .agents/skills/ com 26 skill(s) do pacote\n✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)\n✅ claude: gerado (.claude/skills · CLAUDE.md · .claude/hooks + settings.json) · CLI encontrado · cobre também Grok Build e GLM\n✅ skills e sdd/bin/ em dia com o pacote\n✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)\nRESULTADO: ATUALIZADO\n→ confira com git status e commite numa frente (o upgrade não commita).\n'
+
+======================================================================
+FAIL: test_sem_gh (test_f51_assinatura.AT006_NaoConferida.test_sem_gh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 377, in test_sem_gh
+    out = self.segue(env, "sem gh")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 369, in segue
+    self.assertRegex(out, r"⚠️\s+assinatura: não conferida")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '⚠️\\s+assinatura: não conferida' not found in '▶ upgrade v9.8.6 → v9.8.7 — plano\n= 323 iguais ao pacote novo (nada a fazer)\n~ 1 do pacote, sem edição sua (atualizar)\n    sdd/bin/report-lint.py\n~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.7)\nNada que você editou será tocado. Nada será commitado.\n✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.7\n✅ adaptadores regenerados (sync)\n▶ sdd-open doctor — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ipblubq6/projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão: projeto v9.8.7 · pacote v9.8.7\nℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)\n✅ sdd/ presente (0 feature(s) em sdd/features/)\n✅ AGENTS.md com o bloco sdd-open\n✅ .agents/skills/ com 26 skill(s) do pacote\n✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)\n✅ claude: gerado (.claude/skills · CLAUDE.md · .claude/hooks + settings.json) · CLI encontrado · cobre também Grok Build e GLM\n✅ skills e sdd/bin/ em dia com o pacote\n✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)\nRESULTADO: ATUALIZADO\n→ confira com git status e commite numa frente (o upgrade não commita).\n'
+
+======================================================================
+FAIL: test_sem_rede (test_f51_assinatura.AT006_NaoConferida.test_sem_rede)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 388, in test_sem_rede
+    self.segue(dict(self.env, SDD_OPEN_DL_BASE="http://127.0.0.1:9"), "sem rede")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 369, in segue
+    self.assertRegex(out, r"⚠️\s+assinatura: não conferida")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '⚠️\\s+assinatura: não conferida' not found in '▶ upgrade v9.8.6 → v9.8.7 — plano\n= 323 iguais ao pacote novo (nada a fazer)\n~ 1 do pacote, sem edição sua (atualizar)\n    sdd/bin/report-lint.py\n~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.7)\nNada que você editou será tocado. Nada será commitado.\n✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.7\n✅ adaptadores regenerados (sync)\n▶ sdd-open doctor — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-3tqwfm6m/projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão: projeto v9.8.7 · pacote v9.8.7\nℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)\n✅ sdd/ presente (0 feature(s) em sdd/features/)\n✅ AGENTS.md com o bloco sdd-open\n✅ .agents/skills/ com 26 skill(s) do pacote\n✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)\n✅ claude: gerado (.claude/skills · CLAUDE.md · .claude/hooks + settings.json) · CLI encontrado · cobre também Grok Build e GLM\n✅ skills e sdd/bin/ em dia com o pacote\n✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)\nRESULTADO: ATUALIZADO\n→ confira com git status e commite numa frente (o upgrade não commita).\n'
+
+======================================================================
+FAIL: test_versao_sem_release (test_f51_assinatura.AT006_NaoConferida.test_versao_sem_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 392, in test_versao_sem_release
+    self.segue(self.env, "versão sem Release", pkg=pkg)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 369, in segue
+    self.assertRegex(out, r"⚠️\s+assinatura: não conferida")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '⚠️\\s+assinatura: não conferida' not found in '▶ upgrade v9.8.6 → v9.8.7-3-gabc1234 — plano\n= 323 iguais ao pacote novo (nada a fazer)\n~ 1 do pacote, sem edição sua (atualizar)\n    sdd/bin/report-lint.py\n~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.7-3-gabc1234)\nNada que você editou será tocado. Nada será commitado.\n✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.7-3-gabc1234\n✅ adaptadores regenerados (sync)\n▶ sdd-open doctor — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-0wc6l0d1/projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão: projeto v9.8.7-3-gabc1234 · pacote v9.8.7-3-gabc1234\nℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)\n✅ sdd/ presente (0 feature(s) em sdd/features/)\n✅ AGENTS.md com o bloco sdd-open\n✅ .agents/skills/ com 26 skill(s) do pacote\n✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)\n✅ claude: gerado (.claude/skills · CLAUDE.md · .claude/hooks + settings.json) · CLI encontrado · cobre também Grok Build e GLM\n✅ skills e sdd/bin/ em dia com o pacote\n✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)\nRESULTADO: ATUALIZADO\n→ confira com git status e commite numa frente (o upgrade não commita).\n'
 
 ----------------------------------------------------------------------
-Ran 6 tests in 64.717s
+Ran 6 tests in 60.805s
 
 FAILED (failures=6)
-[exit=0]
+[exit=1]

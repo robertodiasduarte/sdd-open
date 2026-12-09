@@ -1,8 +1,47 @@
-$ python3 -B -m unittest test_f51_assinatura.AT001_ReleaseDoSddOpen  (cwd tests, contra 070e182, antes do código)
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT001_ReleaseDoSddOpen
+# cópia de 070e182, antes do código, sem .git
+test_atestado_antes_da_release_com_permissoes_e_arquivo (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_atestado_antes_da_release_com_permissoes_e_arquivo) ... FAIL
+test_notas_geradas_vao_antes_das_automaticas (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_notas_geradas_vao_antes_das_automaticas) ... FAIL
+test_so_o_job_release_pede_id_token (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_so_o_job_release_pede_id_token) ... FAIL
+
+======================================================================
+FAIL: test_atestado_antes_da_release_com_permissoes_e_arquivo (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_atestado_antes_da_release_com_permissoes_e_arquivo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 173, in test_atestado_antes_da_release_com_permissoes_e_arquivo
+    self.assertEqual(erros_publicacao(WF_OPEN.read_text(encoding="utf-8"), "release", "gh release create"), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['permissão ausente: id-token: write', 'pe[62 chars]nte'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'permissão ausente: id-token: write'
+
++ []
+- ['permissão ausente: id-token: write',
+-  'permissão ausente: attestations: write',
+-  'passo do atestado ausente']
+
+======================================================================
+FAIL: test_notas_geradas_vao_antes_das_automaticas (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_notas_geradas_vao_antes_das_automaticas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 182, in test_notas_geradas_vao_antes_das_automaticas
+    self.assertIn("--notes-file", pub)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--notes-file' not found in '      - name: Publish release\n        env:\n          GH_TOKEN: ${{ github.token }}\n          TAG: ${{ steps.v.outputs.TAG }}\n        run: |\n          set -euo pipefail\n          if gh release view "$TAG" >/dev/null 2>&1; then\n            echo "::notice::Release $TAG already exists — nothing to publish"\n            exit 0\n          fi\n          gh release create "$TAG" --target "$GITHUB_SHA" --title "sdd-open $TAG" --generate-notes \\\n            "dist/sdd-open-$TAG.tar.gz" dist/SHA256SUMS.txt'
+
+======================================================================
+FAIL: test_so_o_job_release_pede_id_token (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_so_o_job_release_pede_id_token)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 177, in test_so_o_job_release_pede_id_token
+    self.assertEqual(len(re.findall(r"^\s*id-token: write", _sem_comentario(t), re.M)), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
 
 ----------------------------------------------------------------------
 Ran 3 tests in 0.002s
 
 FAILED (failures=3)
-[exit=0]
+[exit=1]

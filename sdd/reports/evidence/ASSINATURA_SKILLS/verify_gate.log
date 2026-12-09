@@ -1,0 +1,38 @@
+⚠️  investigação: linha ausente ou sem valor final (encontrado: `sdd/investigacoes/F51.md` · conferida em 2026-12-09); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+▶ Verify Gate [test]: test -f tests/test_f51_assinatura.py && python3 -B -m unittest discover -s tests -p 'test_f51_assinatura.py' && python3 -B -m unittest discover -s tests -p 'test_f22_upgrade.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_sdd_open.py' && python3 -B -m unittest discover -s tests -p 'test_f17c_gerador.py' && python3 -B -m unittest discover -s tests -p 'test_f26_marca_starter.py'
+   │ ......⏱ 14.2 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-f51-untgywcu/sdd-open-v9.8.6/bin/sdd-open.sh init --yes --vendors claude (test_f51_assinatura.AT004_Conferida.test_conferida_segue_e_grava_no_registro)
+   │ .................
+   │ ----------------------------------------------------------------------
+   │ Ran 23 tests in 147.134s
+   │ 
+   │ OK
+   │ .............⏱ 14.4 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
+   │ .......
+   │ ----------------------------------------------------------------------
+   │ Ran 20 tests in 237.977s
+   │ 
+   │ OK
+   │ .......................................
+   │ ----------------------------------------------------------------------
+   │ Ran 39 tests in 80.510s
+   │ 
+   │ OK
+   │ ........................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 56 tests in 420.720s
+   │ 
+   │ OK
+   │ .......
+   │ ----------------------------------------------------------------------
+   │ Ran 7 tests in 37.085s
+   │ 
+   │ OK
+   │ ..........
+   │ ----------------------------------------------------------------------
+   │ Ran 10 tests in 31.077s
+   │ 
+   │ OK
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.

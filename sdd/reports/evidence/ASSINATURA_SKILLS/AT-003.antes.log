@@ -1,8 +1,27 @@
-$ python3 -B -m unittest test_f51_assinatura.AT003_FalhaNoAtestadoNaoPublica  (cwd tests, contra 070e182, antes do código)
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT003_FalhaNoAtestadoNaoPublica
+# cópia de 070e182, antes do código, sem .git
+test_cada_mutante_reprova_nos_3_workflows (test_f51_assinatura.AT003_FalhaNoAtestadoNaoPublica.test_cada_mutante_reprova_nos_3_workflows) ... FAIL
+
+======================================================================
+FAIL: test_cada_mutante_reprova_nos_3_workflows (test_f51_assinatura.AT003_FalhaNoAtestadoNaoPublica.test_cada_mutante_reprova_nos_3_workflows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 209, in test_cada_mutante_reprova_nos_3_workflows
+    self.assertEqual(erros_publicacao(t, j, pub), [], nome)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['permissão ausente: id-token: write', 'pe[62 chars]nte'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'permissão ausente: id-token: write'
+
++ []
+- ['permissão ausente: id-token: write',
+-  'permissão ausente: attestations: write',
 -  'passo do atestado ausente'] : sdd-open
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.001s
 
 FAILED (failures=1)
-[exit=0]
+[exit=1]

@@ -1,0 +1,3 @@
+$ curl (skill-a.zip + atestado.sigstore.json da Release v0.0.1 de robertodiasduarte/teste-f51-assinatura) && gh attestation verify skill-a.zip --repo … --bundle atestado.sigstore.json --signer-workflow …/release-softprops.yml
+rc=0 segundos=4.2 (2026-12-09, rede doméstica, gh 2.102.0)
+teto do DEFINE: 30 s. O pacote do sdd-open tem 2 MB: a medida real entra no ledger da Release.

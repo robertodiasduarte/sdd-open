@@ -1,0 +1,9 @@
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT003_FalhaNoAtestadoNaoPublica
+# cópia de HEAD 1b94221, sem .git
+test_cada_mutante_reprova_nos_3_workflows (test_f51_assinatura.AT003_FalhaNoAtestadoNaoPublica.test_cada_mutante_reprova_nos_3_workflows) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+[exit=0]

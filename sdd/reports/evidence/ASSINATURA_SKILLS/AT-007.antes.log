@@ -1,8 +1,19 @@
-$ python3 -B -m unittest test_f51_assinatura.AT007_ComandoDoReadmeDeVerdade  (cwd tests, contra 070e182, antes do código)
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT007_ComandoDoReadmeDeVerdade
+# cópia de 070e182, antes do código, sem .git
+test_original_passa_e_os_falsos_alarmes_reprovam (test_f51_assinatura.AT007_ComandoDoReadmeDeVerdade.test_original_passa_e_os_falsos_alarmes_reprovam) ... FAIL
+
+======================================================================
+FAIL: test_original_passa_e_os_falsos_alarmes_reprovam (test_f51_assinatura.AT007_ComandoDoReadmeDeVerdade.test_original_passa_e_os_falsos_alarmes_reprovam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 427, in test_original_passa_e_os_falsos_alarmes_reprovam
+    cmd = comando_do_readme()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 416, in comando_do_readme
+    raise AssertionError("o README do Starter não tem o comando de conferência na forma aprovada")
 AssertionError: o README do Starter não tem o comando de conferência na forma aprovada
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.003s
+Ran 1 test in 0.005s
 
 FAILED (failures=1)
-[exit=0]
+[exit=1]

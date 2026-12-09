@@ -1,0 +1,41 @@
+$ python3 -B -m unittest discover -s tests -p test_f51_assinatura.py -k AT005
+# sabotagem: bin/lib/assinatura.sh: «if ! gh attestation verify» → «if false && ! gh attestation verify» (cópia de HEAD eb84dd6)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_assinatura_reprovada_para_sem_escrever (test_f51_assinatura.AT005_Reprovada.test_assinatura_reprovada_para_sem_escrever)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.egdMZl/copia/tests/test_f51_assinatura.py", line 330, in test_assinatura_reprovada_para_sem_escrever
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : ▶ upgrade v9.8.6 → v9.8.7 — plano
+= 323 iguais ao pacote novo (nada a fazer)
+~ 1 do pacote, sem edição sua (atualizar)
+    sdd/bin/report-lint.py
+~ sdd/open-instalado.txt (registro: v9.8.6 → v9.8.7)
+… assinatura: conferindo o pacote v9.8.7 (baixa 2 MB da Release)
+✅ assinatura: o pacote v9.8.7 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração
+Nada que você editou será tocado. Nada será commitado.
+✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.7
+✅ adaptadores regenerados (sync)
+▶ sdd-open doctor — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-k0tk55l8/projeto
+  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15
+✅ versão: projeto v9.8.7 · pacote v9.8.7
+ℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)
+✅ sdd/ presente (0 feature(s) em sdd/features/)
+✅ AGENTS.md com o bloco sdd-open
+✅ .agents/skills/ com 26 skill(s) do pacote
+✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)
+✅ claude: gerado (.claude/skills · CLAUDE.md · .claude/hooks + settings.json) · CLI encontrado · cobre também Grok Build e GLM
+✅ skills e sdd/bin/ em dia com o pacote
+✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)
+RESULTADO: ATUALIZADO
+→ confira com git status e commite numa frente (o upgrade não commita).
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 19.253s
+
+FAILED (failures=1)
+[exit=1]

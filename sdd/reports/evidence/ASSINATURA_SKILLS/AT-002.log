@@ -1,0 +1,10 @@
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT002_ReleaseDoStarter
+# cópia de HEAD 1b94221, sem .git
+test_release_e_auto_release (test_f51_assinatura.AT002_ReleaseDoStarter.test_release_e_auto_release) ... ok
+test_testes_do_auto_release_continuam_so_leitura (test_f51_assinatura.AT002_ReleaseDoStarter.test_testes_do_auto_release_continuam_so_leitura) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+[exit=0]

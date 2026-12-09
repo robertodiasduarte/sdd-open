@@ -1,0 +1,11 @@
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT008_TextoDoAluno
+# cópia de HEAD 1b94221, sem .git
+test_nenhuma_promessa_de_seguranca (test_f51_assinatura.AT008_TextoDoAluno.test_nenhuma_promessa_de_seguranca) ... ok
+test_pecas_em_ordem_nos_3 (test_f51_assinatura.AT008_TextoDoAluno.test_pecas_em_ordem_nos_3) ... ok
+test_starter_sem_a_secao_antiga (test_f51_assinatura.AT008_TextoDoAluno.test_starter_sem_a_secao_antiga) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+[exit=0]

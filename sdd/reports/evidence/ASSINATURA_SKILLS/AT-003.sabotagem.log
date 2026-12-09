@@ -1,0 +1,26 @@
+$ python3 -B -m unittest discover -s tests -p test_f51_assinatura.py -k AT003
+# sabotagem: .github/workflows/release.yml: «subject-checksums: dist/SHA256SUMS.txt» → «subject-checksums: dist/SHA256SUMS.txt
+        continue-on-error: true» (cópia de HEAD eb84dd6)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_cada_mutante_reprova_nos_3_workflows (test_f51_assinatura.AT003_FalhaNoAtestadoNaoPublica.test_cada_mutante_reprova_nos_3_workflows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nbzLsK/copia/tests/test_f51_assinatura.py", line 209, in test_cada_mutante_reprova_nos_3_workflows
+    self.assertEqual(erros_publicacao(t, j, pub), [], nome)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['continue-on-error no atestado'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'continue-on-error no atestado'
+
+- ['continue-on-error no atestado']
++ [] : sdd-open
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

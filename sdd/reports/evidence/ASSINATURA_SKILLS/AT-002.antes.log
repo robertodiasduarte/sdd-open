@@ -1,8 +1,49 @@
-$ python3 -B -m unittest test_f51_assinatura.AT002_ReleaseDoStarter  (cwd tests, contra 070e182, antes do código)
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT002_ReleaseDoStarter
+# cópia de 070e182, antes do código, sem .git
+test_release_e_auto_release (test_f51_assinatura.AT002_ReleaseDoStarter.test_release_e_auto_release) ... 
+  test_release_e_auto_release (test_f51_assinatura.AT002_ReleaseDoStarter.test_release_e_auto_release) [starter release] ... FAIL
+  test_release_e_auto_release (test_f51_assinatura.AT002_ReleaseDoStarter.test_release_e_auto_release) [starter auto-release] ... FAIL
+test_testes_do_auto_release_continuam_so_leitura (test_f51_assinatura.AT002_ReleaseDoStarter.test_testes_do_auto_release_continuam_so_leitura) ... ok
+
+======================================================================
+FAIL: test_release_e_auto_release (test_f51_assinatura.AT002_ReleaseDoStarter.test_release_e_auto_release) [starter release]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 193, in test_release_e_auto_release
+    self.assertEqual(erros_publicacao(t, j, pub), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['permissão ausente: contents: write', 'pe[100 chars]nte'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'permissão ausente: contents: write'
+
++ []
+- ['permissão ausente: contents: write',
+-  'permissão ausente: id-token: write',
+-  'permissão ausente: attestations: write',
+-  'passo do atestado ausente']
+
+======================================================================
+FAIL: test_release_e_auto_release (test_f51_assinatura.AT002_ReleaseDoStarter.test_release_e_auto_release) [starter auto-release]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5RAmIlZOCt/tests/test_f51_assinatura.py", line 193, in test_release_e_auto_release
+    self.assertEqual(erros_publicacao(t, j, pub), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['permissão ausente: id-token: write', 'pe[62 chars]nte'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'permissão ausente: id-token: write'
+
++ []
+- ['permissão ausente: id-token: write',
+-  'permissão ausente: attestations: write',
 -  'passo do atestado ausente']
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.002s
+Ran 2 tests in 0.001s
 
 FAILED (failures=2)
-[exit=0]
+[exit=1]

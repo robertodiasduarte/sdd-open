@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_f51_assinatura.py -k AT001
+# sabotagem: .github/workflows/release.yml: «attestations: write» → «attestations: read» (cópia de HEAD eb84dd6)
+# sem a sabotagem: exit 0
+F..
+======================================================================
+FAIL: test_atestado_antes_da_release_com_permissoes_e_arquivo (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_atestado_antes_da_release_com_permissoes_e_arquivo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.VCnhbN/copia/tests/test_f51_assinatura.py", line 173, in test_atestado_antes_da_release_com_permissoes_e_arquivo
+    self.assertEqual(erros_publicacao(WF_OPEN.read_text(encoding="utf-8"), "release", "gh release create"), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['permissão ausente: attestations: write'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'permissão ausente: attestations: write'
+
+- ['permissão ausente: attestations: write']
++ []
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=1)
+[exit=1]

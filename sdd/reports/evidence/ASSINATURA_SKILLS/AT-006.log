@@ -1,0 +1,14 @@
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT006_NaoConferida
+# cópia de HEAD 1b94221, sem .git
+test_gh_sem_bundle (test_f51_assinatura.AT006_NaoConferida.test_gh_sem_bundle) ... ok
+test_gh_sem_signer_workflow (test_f51_assinatura.AT006_NaoConferida.test_gh_sem_signer_workflow) ... ok
+test_sem_atestado_na_release (test_f51_assinatura.AT006_NaoConferida.test_sem_atestado_na_release) ... ok
+test_sem_gh (test_f51_assinatura.AT006_NaoConferida.test_sem_gh) ... ok
+test_sem_rede (test_f51_assinatura.AT006_NaoConferida.test_sem_rede) ... ok
+test_versao_sem_release (test_f51_assinatura.AT006_NaoConferida.test_versao_sem_release) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 66.231s
+
+OK
+[exit=0]

@@ -1,0 +1,11 @@
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT001_ReleaseDoSddOpen
+# cópia de HEAD 1b94221, sem .git
+test_atestado_antes_da_release_com_permissoes_e_arquivo (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_atestado_antes_da_release_com_permissoes_e_arquivo) ... ok
+test_notas_geradas_vao_antes_das_automaticas (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_notas_geradas_vao_antes_das_automaticas) ... ok
+test_so_o_job_release_pede_id_token (test_f51_assinatura.AT001_ReleaseDoSddOpen.test_so_o_job_release_pede_id_token) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+[exit=0]

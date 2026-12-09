@@ -1,0 +1,9 @@
+$ cd tests && python3 -B -m unittest -v test_f51_assinatura.AT007_ComandoDoReadmeDeVerdade
+# cópia de HEAD 1b94221, sem .git
+test_original_passa_e_os_falsos_alarmes_reprovam (test_f51_assinatura.AT007_ComandoDoReadmeDeVerdade.test_original_passa_e_os_falsos_alarmes_reprovam) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 19.397s
+
+OK
+[exit=0]
