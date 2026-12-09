@@ -128,3 +128,11 @@ corte: v2.31.1
 - por que: o skills.sh (Snyk, 2026-12-07) dá Fail em mais 3 skills do starter: sdd-build W007 (manda ler o .env e rodar supabase status), sdd-desempenho-banco W007 (compara a variável da string de conexão) e sdd-define E004 CRITICAL (a regra do handoff final que proíbe citar outras skills); a Snyk marca W007 mesmo com risco 0,10, e uma simulação com 2 juízes de IA não reproduziu os controles, então só o scanner da Snyk serve de teste
 - prioridade: média
 - esforco: girafa
+
+## F51 Assinatura das skills publicadas
+- features: ASSINATURA_SKILLS
+- branch: f51-assinatura-skills
+- proxima: /sdd-define, fechando antes as perguntas abertas da ficha; provar num repositório de teste a Release imutável com a softprops/action-gh-release
+- por que: hoje a Release publica só o hash, que não prova quem publicou; o aluno não tem como confirmar a origem de uma skill
+- prioridade: média
+- esforco: girafa
