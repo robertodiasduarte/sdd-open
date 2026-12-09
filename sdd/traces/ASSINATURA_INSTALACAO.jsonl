@@ -1,0 +1,8 @@
+{"ts":"2026-12-09T18:50:19Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-09T19:30:50Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-09T19:31:22Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-09T19:31:25Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-09T19:43:49Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"inicio","fase":"ux-review"}
+{"ts":"2026-12-09T19:45:44Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"fim","fase":"ux-review"}
+{"ts":"2026-12-09T19:45:44Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-09T19:49:17Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"fim","fase":"design"}
