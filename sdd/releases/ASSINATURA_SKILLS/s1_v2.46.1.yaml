@@ -1,0 +1,22 @@
+feature_id: ASSINATURA_SKILLS
+slice_id: s1
+versao: 2.46.1
+data: 2026-12-09
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "a Release do sdd-open e a do Starter gerado publicam um atestado de proveniência (actions/attest-build-provenance v4.2.2, subject-checksums: dist/SHA256SUMS.txt) criado antes da Release, com o bundle atestado.sigstore.json e notas com 1 comando por arquivo; o upgrade baixa o .tar.gz e o atestado da Release, confere com gh attestation verify --bundle --signer-workflow, compara cada arquivo instalável e para com exit 2 antes de escrever quando reprova, avisa e segue quando não dá para conferir, e grava assinatura: no registro; seção 🔏 Conferir a assinatura nos 3 READMEs (texto aprovado na UX review); 23 testes da frente (vermelhos em 070e182), 3 sabotagens pegas, smoke com gh real no repositório de teste (AT-007), conferência em 4,2 s, Verify Gate --strict 0, suíte inteira 3.856 testes, 10 pulados, exit 0 (SUITE.log), publish-gate verde"
+descricao: "toda Release do sdd-open e do Starter sai assinada (atestado Sigstore, sem chave guardada); o upgrade confere a assinatura do pacote antes de escrever no projeto; o README ensina o aluno a conferir um arquivo baixado"
+deploy: release pelo workflow release.yml com a tag v2.46.1 em 9e1d385 (run 48340210898, no ar); o Starter regenerado com gerar-starter.py --tag v2.46.1 e publicado como v1.6.0 (483795e, release.yml verde)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261209-100957 sha256=035d62b2ce70731da6671655296990d01a937cac58500638f80596747fd0ce75 diversidade=vendor"
+avisos:
+  - "a v2.46.0 (878e570, ledger s1_v2.46.0.yaml) NÃO foi publicada: a fatia 9/16 do Windows reprovou AT006 test_sem_gh (o PATH sem gh do teste colidia em License.txt e não excluía gh.exe); conserto só no teste (9e1d385); a tag v2.46.0 ficou no remoto sem Release (apagar tag remota não estava autorizado), e quem estiver nela recebe do upgrade ⚠️ versão sem Release"
+  - "conferido na Release real, sem login: v2.46.1 original ✓, 1 byte alterado rc=1; upgrade v2.45.3 → v2.46.1 com assinatura: conferida em 8,1 s; pasta do pacote alterada ⇒ exit 2 e nada escrito; Starter v1.6.0: sdd-define.zip ✓, alterado rc=1"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml); a suíte inteira rodou à parte e passou"
+  - "revisão externa: D1 com N1 e N2 (HIGH) aplicados no DESIGN; rodada 1 do código com R1 (MED) rebatido por evidência (\"saída\" no AT-008 é o jeito de sair do falso alarme)"
+  - "raio de impacto: nenhum consumidor quebrado; quem lê o registro (registro_versao, registro_impressoes, versao-nova.sh, doctor) usa regex e ignora a linha assinatura:; nenhum script lê o exit do upgrade"
+  - "a Release imutável no sdd-open NÃO foi ligada: pede o OK do Roberto, um repositório por vez"
+  - "roadmap.sh lint: 4 avisos, 0 erros"
+flow:
+  autonomous: true
