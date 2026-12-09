@@ -31,7 +31,7 @@
 ## Falta
 
 1. ✅ **Release imutável no sdd-open: ligada em 2026-12-09** (OK do Roberto; `enabled: true`). Vale para as Releases criadas daqui em diante: a v2.46.1 e as anteriores continuam mutáveis. ✨ Falta o Starter, com outro OK: `gh api -X PUT repos/robertodiasduarte/sdd-starter/immutable-releases`.
-2. ✨ **Arquivar o repositório de teste** `robertodiasduarte/teste-f51-assinatura` quando a F51 fechar (`gh repo archive robertodiasduarte/teste-f51-assinatura`). O AT-007 depende dele: com o repositório arquivado, as Releases continuam baixáveis e o teste segue verde.
+2. ✅ **Repositório de teste arquivado em 2026-12-09** (`robertodiasduarte/teste-f51-assinatura`, OK do Roberto). As Releases dele continuam baixáveis: o AT-007 rodou verde depois do arquivamento.
 3. ✨ A tag `v2.46.0` existe no remoto sem Release; quem tiver o clone nela recebe `⚠️ assinatura: não conferida — … não tem Release` no `upgrade`. Apagar a tag remota fica a critério do Roberto (`git push origin :refs/tags/v2.46.0`).
 4. O ledger `s1_v2.46.0.yaml` diz `estado: shipado`, mas a v2.46.0 não foi publicada (o ledger é só de acréscimo; o `s1_v2.46.1.yaml` registra o que saiu).
 5. Lint, landmines, drift, testes do diff e smokes foram pulados: o repositório do pacote não tem `sdd/config.yaml`; a suíte inteira rodou à parte.
@@ -66,3 +66,4 @@ Veredito 0d: 🟡 CONCERNS (itens 3 a 6); nada WAIVED.
 - 2026-12-09 — o push `878e570` com a tag `v2.46.0` reprovou na fatia 9/16 do Windows (AT006 `test_sem_gh`): nada foi publicado. Conserto só no teste (`9e1d385`), publicado com a tag `v2.46.1` (o push só de `tests/` não dispara o workflow). A tag `v2.46.0` ficou sem Release: apagar tag remota não estava na autorização.
 - 2026-12-09 — Starter gerado da `v2.46.1` (22ª geração) e publicado como `v1.6.0` por tag manual (nenhuma skill mudou, o auto-release não dispara).
 - 2026-12-09 — com o OK do Roberto, Release imutável ligada no sdd-open (`PUT repos/robertodiasduarte/sdd-open/immutable-releases`); o Starter fica para outro OK.
+- 2026-12-09 — com o OK do Roberto, o repositório de teste foi arquivado; o AT-007 continua verde.
