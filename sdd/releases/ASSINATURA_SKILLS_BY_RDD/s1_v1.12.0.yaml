@@ -1,0 +1,19 @@
+feature_id: ASSINATURA_SKILLS_BY_RDD
+slice_id: s1
+versao: 1.12.0
+data: 2026-12-09
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "a Release do skills-by-rdd publica o atestado de origem (actions/attest-build-provenance v4.2.2 sobre o SHA256SUMS.txt), criado antes dela, com o atestado.sigstore.json e notas com 1 comando por skill; README com o texto completo da F51; Release imutável ligada (OK do Roberto); 9 testes vermelhos antes e verdes depois, com 7 mutantes; Verify Gate --strict 0; na Release real, sem login, 12 de 12 zips passam e 12 de 12 alterados em 1 byte reprovam (RELEASE_REAL.log)"
+descricao: "toda Release das skills by RDD sai assinada e imutável, e o README ensina o aluno a conferir a skill que baixou"
+deploy: "real, no repositório skills-by-rdd: PR 2, merge f3581ac, tag v1.12.0, run 48370515522 do release.yml; nada do pacote sdd-open mudou"
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261209-144841 sha256=84cd688ac08685f19dd3c27008b8de33c941af44797ba646fc7fde0265273785 diversidade=vendor"
+avisos:
+  - "o auditor configurado (openrouter deepseek-v4-flash) ficou sem credencial no ambiente; a rodada válida usou claude como auditor"
+  - "o GitHub avisa que actions/checkout v4.4.0 e softprops/action-gh-release v2.6.2 pedem Node 20, descontinuado; hoje rodam forçadas no Node 24"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios; os testes da frente e o CI do skills-by-rdd passaram"
+  - "o sabotagem.sh não se aplica (o código está em outro repositório); os mutantes rodam dentro do AT-002"
+flow:
+  autonomous: true

@@ -1,0 +1,39 @@
+$ bash release-real.sh v1.12.0
+original consultor-simples-nacional-by-rdd.zip rc=0
+1 byte alterado consultor-simples-nacional-by-rdd.zip rc=1
+original icp-builder-by-rdd.zip rc=0
+1 byte alterado icp-builder-by-rdd.zip rc=1
+original icp-contabilidade-beatriz-exemplo.zip rc=0
+1 byte alterado icp-contabilidade-beatriz-exemplo.zip rc=1
+original newsletter-reforma-tributaria-by-rdd.zip rc=0
+1 byte alterado newsletter-reforma-tributaria-by-rdd.zip rc=1
+original omie-atrasos-conferidos-by-rdd.zip rc=0
+1 byte alterado omie-atrasos-conferidos-by-rdd.zip rc=1
+original omie-tirar-pedido-by-rdd.zip rc=0
+1 byte alterado omie-tirar-pedido-by-rdd.zip rc=1
+original parsing-chunking-by-rdd.zip rc=0
+1 byte alterado parsing-chunking-by-rdd.zip rc=1
+original persona-builder-by-rdd.zip rc=0
+1 byte alterado persona-builder-by-rdd.zip rc=1
+original prompt-builder-by-rdd.zip rc=0
+1 byte alterado prompt-builder-by-rdd.zip rc=1
+original skill-builder-by-rdd.zip rc=0
+1 byte alterado skill-builder-by-rdd.zip rc=1
+original skill-builder-omie-by-rdd.zip rc=0
+1 byte alterado skill-builder-omie-by-rdd.zip rc=1
+original skill-soul-builder-by-rdd.zip rc=0
+1 byte alterado skill-soul-builder-by-rdd.zip rc=1
+consultor-simples-nacional-by-rdd.zip: OK
+icp-builder-by-rdd.zip: OK
+icp-contabilidade-beatriz-exemplo.zip: OK
+newsletter-reforma-tributaria-by-rdd.zip: OK
+omie-atrasos-conferidos-by-rdd.zip: OK
+omie-tirar-pedido-by-rdd.zip: OK
+parsing-chunking-by-rdd.zip: OK
+persona-builder-by-rdd.zip: OK
+prompt-builder-by-rdd.zip: OK
+skill-builder-by-rdd.zip: OK
+skill-builder-omie-by-rdd.zip: OK
+skill-soul-builder-by-rdd.zip: OK
+zips: 12
+[exit=0]
