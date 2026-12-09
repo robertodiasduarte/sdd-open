@@ -12,3 +12,6 @@
 {"ts":"2026-12-09T14:45:28Z","feature":"ASSINATURA_SKILLS","src":"fase","evento":"fim","fase":"build"}
 {"ts":"2026-12-09T14:45:28Z","feature":"ASSINATURA_SKILLS","src":"fase","evento":"inicio","fase":"release"}
 {"ts":"2026-12-09T14:58:02Z","feature":"ASSINATURA_SKILLS","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_ASSINATURA_SKILLS.md"}
+{"ts":"2026-12-09T17:01:59Z","feature":"ASSINATURA_SKILLS","src":"curator","kind":"colher","exit":0,"deltas":7,"ajudou":7,"mordeu":0,"candidatos":0,"rejeitados":0,"promocoes":2,"sugestoes":1}
+{"ts":"2026-12-09T17:02:03Z","feature":"ASSINATURA_SKILLS","src":"curator","kind":"colher","exit":0,"deltas":7,"ajudou":7,"mordeu":0,"candidatos":0,"rejeitados":0,"promocoes":2,"sugestoes":1}
+{"ts":"2026-12-09T17:02:47Z","feature":"ASSINATURA_SKILLS","src":"fase","evento":"fim","fase":"release"}
