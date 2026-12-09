@@ -51,6 +51,13 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
+## F56 Testes do Mac dentro do tempo e documentos sem a suíte inteira
+- features: CI_MAC_FATIADO
+- proxima: /sdd-define, fechando antes as perguntas abertas da ficha
+- por que: o job do Mac estoura os 75 min no publish-gate e ficou a 1m18s de travar a release da v2.46.1
+- prioridade: alta
+- esforco: girafa
+
 ## F35 Smoke com Playwright
 - depois de: F33
 - features: F35_SMOKE_PLAYWRIGHT
