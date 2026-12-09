@@ -88,7 +88,7 @@
 | **Status** | Accepted | · | **Date** | 2026-12-09 |
 
 **Context:** o `upgrade` roda de dentro de uma pasta (clone ou pacote extraído) e o atestado cobre o `.tar.gz` (decisão do Roberto no Define).
-**Choice:** `bin/lib/assinatura.sh` com `assinatura_conferir <vk> <tmp>` chamado no `upgrade` depois do teste de EM DIA e antes da linha "Nada que você editou será tocado" (o `--dry-run` também mostra o resultado). Ordem: (1) `vk` com `-N-g` ⇒ não conferida, "versão sem Release"; (2) sem `gh` ⇒ "sem gh"; (3) `gh attestation verify --help` sem `--bundle` ⇒ "gh antigo"; (4) `curl -fsSL --max-time 60` do `.tar.gz` e do `atestado.sigstore.json` de `${SDD_OPEN_DL_BASE:-https://github.com/robertodiasduarte/sdd-open/releases/download}/<vk>/`: exit 22 (HTTP ≥ 400) ⇒ "versão sem Release", outro erro ou sem `curl` ⇒ "sem rede"; (5) `gh attestation verify … --bundle … --signer-workflow robertodiasduarte/sdd-open/.github/workflows/release.yml` ≠ 0 ⇒ reprovou (assinatura); (6) `tar -xzf` na pasta temporária, `instalaveis | impressoes` da pasta extraída comparado com `${tmp}/novo` ⇒ diferença ⇒ reprovou (pasta difere), com até 3 nomes. Reprovou ⇒ `die … 2` antes de qualquer escrita. A variável `ASSINATURA_LINHA` guarda `conferida` ou `não conferida (<motivo>)` para o registro.
+**Choice:** `bin/lib/assinatura.sh` com `assinatura_conferir <vk> <tmp>` chamado no `upgrade` depois do teste de EM DIA e antes da linha "Nada que você editou será tocado" (o `--dry-run` também mostra o resultado). Ordem: (1) `vk` com `-N-g` ⇒ não conferida, "versão sem Release"; (2) sem `gh` ⇒ "sem gh"; (3) `gh attestation verify --help` sem `--bundle` **ou** sem `--signer-workflow` ⇒ "gh antigo" (nota N2 da revisão D1); (4) `curl -fsSL --max-time 60` de **cada um dos 2 arquivos**, o `.tar.gz` e o `atestado.sigstore.json`, de `${SDD_OPEN_DL_BASE:-https://github.com/robertodiasduarte/sdd-open/releases/download}/<vk>/`, para nomes fixos na pasta temporária: exit 22 (HTTP ≥ 400) em qualquer um ⇒ "versão sem Release", outro erro ou sem `curl` ⇒ "sem rede"; só com os 2 baixados o `gh` roda (nota N1 da revisão D1: falha no download do atestado nunca é reprovação); (5) `gh attestation verify … --bundle … --signer-workflow robertodiasduarte/sdd-open/.github/workflows/release.yml` ≠ 0 ⇒ reprovou (assinatura); (6) `tar -xzf` na pasta temporária, `instalaveis | impressoes` da pasta extraída comparado com `${tmp}/novo` ⇒ diferença ⇒ reprovou (pasta difere), com até 3 nomes. Reprovou ⇒ `die … 2` antes de qualquer escrita. A variável `ASSINATURA_LINHA` guarda `conferida` ou `não conferida (<motivo>)` para o registro.
 **Rationale:** reusa a lista de instaláveis e as impressões que o `upgrade` já calcula; o `.gitattributes` força LF em todo checkout, então um clone limpo na tag tem as mesmas impressões do `.tar.gz` (A-002, provado no Build). Decidir pelo código de saída do `gh`: ele não imprime nada fora da tela.
 **Alternatives Rejected:** 1. conferir só o clone pelo git — rejeitada pelo Roberto no Define (não usa a assinatura) · 2. instalar a partir do `.tar.gz` baixado — rejeitada: mudaria o `upgrade` inteiro e o caso do clone entre versões.
 **Consequences:** o `upgrade` passa a usar a rede (2 MB, teto de 60 s por arquivo) · ganhamos conferência no caminho principal sem nenhuma ação do aluno.
@@ -212,10 +212,16 @@ assinatura_conferir() {
   local vk="${1}" d="${2}/assinatura" base="${SDD_OPEN_DL_BASE:-${SDD_DL_PADRAO}}" rc
   case "${vk}" in *-*-g*) assinatura_nao "versão sem Release" "a versão ${vk} do clone não tem Release"; return 0 ;; esac
   command -v gh >/dev/null 2>&1 || { assinatura_nao "sem gh" "o gh não está instalado"; return 0; }
-  gh attestation verify --help 2>&1 | grep -q -- '--bundle' || { assinatura_nao "gh antigo" "…"; return 0; }
-  mkdir -p "${d}" && curl -fsSL --max-time 60 -o "${d}/p.tar.gz" "${base}/${vk}/sdd-open-${vk}.tar.gz"; rc=$?
-  # 22 = HTTP >= 400 ⇒ sem Release; outro ⇒ sem rede
-  …
+  ajuda="$(gh attestation verify --help 2>&1)"
+  case "${ajuda}" in *--bundle*) ;; *) assinatura_nao "gh antigo" "…"; return 0 ;; esac
+  case "${ajuda}" in *--signer-workflow*) ;; *) assinatura_nao "gh antigo" "…"; return 0 ;; esac
+  mkdir -p "${d}" || { assinatura_nao "sem rede" "…"; return 0; }
+  for par in "p.tar.gz sdd-open-${vk}.tar.gz" "a.json atestado.sigstore.json"; do
+    set -- ${par}
+    curl -fsSL --max-time 60 -o "${d}/${1}" "${base}/${vk}/${2}"; rc=$?
+    # 22 = HTTP >= 400 ⇒ sem Release; outro (ou sem curl) ⇒ sem rede; nunca reprovação
+    [ "${rc}" = 0 ] || { if [ "${rc}" = 22 ]; then assinatura_nao "versão sem Release" "…"; else assinatura_nao "sem rede" "…"; fi; return 0; }
+  done
   gh attestation verify "${d}/p.tar.gz" --repo robertodiasduarte/sdd-open --bundle "${d}/a.json" \
      --signer-workflow robertodiasduarte/sdd-open/.github/workflows/release.yml >/dev/null 2>&1 || { ASSINATURA_ERRO=assinatura; return 2; }
   tar -xzf "${d}/p.tar.gz" -C "${d}" && instalaveis "${d}/sdd-open-${vk}" | impressoes "${d}/sdd-open-${vk}" > "${d}/pub"
@@ -253,7 +259,7 @@ upgrade ─► Release vX ─► pasta temporária ─► gh (exit) ─► impre
 | Tipo | Escopo | Ferramenta | Meta |
 |------|--------|------------|------|
 | Estrutura | AT-001, AT-002, AT-003: leitor de passos do YAML (stdlib) sobre os 3 workflows, mais 1 mutante por regra | unittest | cada mutante reprova |
-| Integração | AT-004, AT-005, AT-006: `upgrade` de verdade, pacote de `copia_pacote` com VERSION carimbado, `gh` de mentira (sai 0/1, com ou sem `--bundle` na ajuda), Release de mentira numa pasta (`file://`) | unittest | os 2 lados de cada AT; matriz dos 4 motivos |
+| Integração | AT-004, AT-005, AT-006: `upgrade` de verdade, pacote de `copia_pacote` com VERSION carimbado, `gh` de mentira (sai 0/1; ajuda com ou sem `--bundle` e `--signer-workflow`), Release de mentira numa pasta (`file://`) | unittest | os 2 lados de cada AT; matriz dos 4 motivos, com "gh antigo" sem `--signer-workflow` e "versão sem Release" com o `.tar.gz` presente e o atestado ausente |
 | Real (rede) | AT-007: o comando do README do Starter, com o repositório e o zip do teste, `gh` real | unittest + `gh` | original 0; 1 byte, recompactado e "Source code" ≠ 0 |
 | Texto | AT-008: as peças do texto nos 3 READMEs; nenhuma frase de promessa ("é segura", "é seguro", "is safe", "garante") fora da frase do limite | unittest | todas as peças nos 3 |
 | Gerador | AT-009: `notas-assinatura.py` sobre um `SHA256SUMS.txt` de fixture com 3 linhas | unittest | 3 comandos, os falsos alarmes, o link |
@@ -318,10 +324,13 @@ N.A. — sem banco (linha `Desempenho` do DEFINE). Rede: 2 downloads (2 MB e alg
 
 ## Advisor Ledger
 
-Revisão de contexto fresco do DESIGN rodada por um agente novo; vereditos abaixo.
+Revisão adversarial D1 (EXTERNAL_REVIEW_20261209-083655): revisor codex (gpt-6.1-sol) e auditor openrouter deepseek-v4-flash; o auditor saiu fora do formato (aspas sem escape no JSON), mas as 2 notas dele foram lidas e julgadas.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| 1 | N1 (auditor) — o esqueleto não baixa o `atestado.sigstore.json`; a falha seria lida como reprovação | HIGH | APLICADA | Decision 4 e Pattern 2: os 2 arquivos baixados num laço, falha de download ⇒ não conferida; teste do Build `AT006…test_sem_atestado_na_release_nao_conferida` |
+| 2 | N2 (auditor) — `--signer-workflow` sem conferir se o `gh` o aceita; `gh` antigo daria reprovação falsa | HIGH | APLICADA | Decision 4 e Pattern 2: a ajuda precisa ter `--bundle` e `--signer-workflow`, senão "gh antigo"; teste do Build `AT006…test_gh_sem_signer_workflow_nao_conferida` |
+| 3 | Revisor (codex): 0 achados; aprovado com ressalvas (implementação ainda não existe) | — | REBATIDA_ESCOPO | o diff da rodada D1 é só DEFINE e DESIGN; a implementação é revisada na revisão do código do Build |
 
 ---
 
@@ -330,6 +339,7 @@ Revisão de contexto fresco do DESIGN rodada por um agente novo; vereditos abaix
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-09 | design-agent | Versão inicial |
+| 1.1 | 2026-12-09 | design-agent | Revisão D1: notas N1 e N2 do auditor aplicadas na Decision 4 e no Pattern 2 |
 
 ---
 
