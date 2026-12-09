@@ -8,7 +8,7 @@
 |-----------|-------|
 | **Feature** | ASSINATURA_SKILLS |
 | **Objetivo** | Toda Release do sdd-open e do Starter sai com um atestado de origem (Sigstore, sem chave guardada); o `upgrade` confere o pacote antes de escrever; o aluno aprende no README a conferir um arquivo baixado. |
-| **Status** | ✅ publicada em `v2.46.1` (run 48340210898 no ar, SHA `9e1d385`) e no Starter `v1.6.0` (`483795e`), 2026-12-09; assinatura conferida nas 2 Releases reais, sem login. A `v2.46.0` ficou sem Release (Eventos). Release imutável ligada no sdd-open em 2026-12-09; falta o Starter (item 1 de Falta). |
+| **Status** | ✅ publicada em `v2.46.1` (run 48340210898 no ar, SHA `9e1d385`) e no Starter `v1.6.0` (`483795e`), 2026-12-09; assinatura conferida nas 2 Releases reais, sem login. A `v2.46.0` ficou sem Release (Eventos). Release imutável ligada no sdd-open e no Starter em 2026-12-09. |
 | **Última sessão** | 2026-12-09 |
 | **Branch / pasta** | `f51-assinatura-skills` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f51-assinatura-skills` |
 | **Artefatos** | `sdd/archive/ASSINATURA_SKILLS/` (DEFINE, DESIGN, UX_REVIEW, BUILD_REPORT, LEDGER_REVISAO) · `sdd/investigacoes/F51.md` · `sdd/reports/evidence/ASSINATURA_SKILLS/` · `sdd/releases/ASSINATURA_SKILLS/` |
@@ -30,7 +30,7 @@
 
 ## Falta
 
-1. ✅ **Release imutável no sdd-open: ligada em 2026-12-09** (OK do Roberto; `enabled: true`). Vale para as Releases criadas daqui em diante: a v2.46.1 e as anteriores continuam mutáveis. ✨ Falta o Starter, com outro OK: `gh api -X PUT repos/robertodiasduarte/sdd-starter/immutable-releases`.
+1. ✅ **Release imutável no sdd-open: ligada em 2026-12-09** (OK do Roberto; `enabled: true`). Vale para as Releases criadas daqui em diante: a v2.46.1 e as anteriores continuam mutáveis. ✅ **No Starter, ligada em 2026-12-09** (outro OK do Roberto): a v1.6.0 e as anteriores continuam mutáveis.
 2. ✅ **Repositório de teste arquivado em 2026-12-09** (`robertodiasduarte/teste-f51-assinatura`, OK do Roberto). As Releases dele continuam baixáveis: o AT-007 rodou verde depois do arquivamento.
 3. ✨ A tag `v2.46.0` existe no remoto sem Release; quem tiver o clone nela recebe `⚠️ assinatura: não conferida — … não tem Release` no `upgrade`. Apagar a tag remota fica a critério do Roberto (`git push origin :refs/tags/v2.46.0`).
 4. O ledger `s1_v2.46.0.yaml` diz `estado: shipado`, mas a v2.46.0 não foi publicada (o ledger é só de acréscimo; o `s1_v2.46.1.yaml` registra o que saiu).
@@ -67,3 +67,4 @@ Veredito 0d: 🟡 CONCERNS (itens 3 a 6); nada WAIVED.
 - 2026-12-09 — Starter gerado da `v2.46.1` (22ª geração) e publicado como `v1.6.0` por tag manual (nenhuma skill mudou, o auto-release não dispara).
 - 2026-12-09 — com o OK do Roberto, Release imutável ligada no sdd-open (`PUT repos/robertodiasduarte/sdd-open/immutable-releases`); o Starter fica para outro OK.
 - 2026-12-09 — com o OK do Roberto, o repositório de teste foi arquivado; o AT-007 continua verde.
+- 2026-12-09 — com o OK do Roberto, Release imutável ligada no `sdd-starter` (`enabled: true`); vale da próxima Release em diante.

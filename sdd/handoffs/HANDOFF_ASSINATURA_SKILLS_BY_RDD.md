@@ -31,7 +31,7 @@
 
 1. ✨ `actions/checkout` v4.4.0 e `softprops/action-gh-release` v2.6.2 pedem Node 20, que o GitHub descontinuou; hoje rodam forçadas no Node 24. Trocar de versão quando houver uma provada com a Release imutável.
 2. ✨ O `notas-assinatura.py` é cópia do Starter: mudança no texto curto precisa ser levada à mão.
-3. ✨ A Release imutável do `sdd-starter` continua pendente, com OK próprio (ficha da F51).
+3. ✅ A Release imutável do `sdd-starter` foi ligada em 2026-12-09, com OK próprio (ficha da F51).
 4. Lint, landmines, drift, testes do diff e smokes foram pulados: slots vazios.
 5. **Curadoria: na fila** (`sdd/curadoria/fila/ASSINATURA_SKILLS_BY_RDD/20261209T181424Z`): 4 deltas, 2 promoções, 0 candidatos.
 
@@ -57,3 +57,4 @@ Veredito 0d: 🟡 CONCERNS (itens 1 e 4, e o auditor trocado por falta de creden
 
 - 2026-12-09 — 1ª revisão perdida com a suspensão do Mac; 2ª parou no auditor sem credencial; 3ª completa, sem achados.
 - 2026-12-09 — com o OK do Roberto, Release imutável ligada no `skills-by-rdd`; PR 2 integrado e `v1.12.0` publicada.
+- 2026-12-09 — com o OK do Roberto, Release imutável ligada no `sdd-starter` (`enabled: true`); vale da próxima Release em diante.
