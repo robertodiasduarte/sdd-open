@@ -137,6 +137,14 @@ corte: v2.31.1
 - prioridade: média
 - esforco: girafa
 
+## F54 Assinatura das skills by RDD
+- features: ASSINATURA_SKILLS_BY_RDD
+- depois de: F51
+- proxima: /sdd-define depois da release da F51, reusando a receita e o texto do aluno
+- por que: as skills by RDD publicam só o hash; a F51 assina o sdd-open e o Starter, e esta aplica a mesma receita ao skills-by-rdd
+- prioridade: média
+- esforco: formiga
+
 ## F52 Tabela que pode virar prova: log forense e ledger na governança
 - features: PROVA_LOG_FORENSE_LEDGER
 - proxima: /sdd-investigar do que está não verificado (valor jurídico de cada âncora, com fonte); depois /sdd-define
