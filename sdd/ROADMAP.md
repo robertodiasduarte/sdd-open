@@ -146,6 +146,7 @@ corte: v2.31.1
 - prioridade: média
 - esforco: formiga
 - branch: f54-assinatura-skills-by-rdd
+- decisao: encerrada 2026-12-09, skills-by-rdd v1.12.0 publicada (f3581ac): Releases com atestado de origem e imutáveis, texto do aluno no README e nas notas; 12 de 12 zips conferidos sem login; veredito CONCERNS
 
 ## F52 Tabela que pode virar prova: log forense e ledger na governança
 - features: PROVA_LOG_FORENSE_LEDGER
