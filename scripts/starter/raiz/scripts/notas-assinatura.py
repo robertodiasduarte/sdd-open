@@ -74,4 +74,11 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    # F16W2: no Windows, o stdout num pipe é cp1252 e o print troca \n por \r\n: o 🔏 e o ✓ quebrariam o script.
+    # Saída em UTF-8 e \n, sempre.
+    for _canal in (sys.stdout, sys.stderr):
+        try:
+            _canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main(sys.argv[1:]))
