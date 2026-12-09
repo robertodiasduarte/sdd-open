@@ -136,3 +136,25 @@ corte: v2.31.1
 - por que: hoje a Release publica só o hash, que não prova quem publicou; o aluno não tem como confirmar a origem de uma skill
 - prioridade: média
 - esforco: girafa
+
+## F54 Assinatura das skills by RDD
+- features: ASSINATURA_SKILLS_BY_RDD
+- depois de: F51
+- proxima: /sdd-define depois da release da F51, reusando a receita e o texto do aluno
+- por que: as skills by RDD publicam só o hash; a F51 assina o sdd-open e o Starter, e esta aplica a mesma receita ao skills-by-rdd
+- prioridade: média
+- esforco: formiga
+
+## F52 Tabela que pode virar prova: log forense e ledger na governança
+- features: PROVA_LOG_FORENSE_LEDGER
+- proxima: /sdd-investigar do que está não verificado (valor jurídico de cada âncora, com fonte); depois /sdd-define
+- por que: a governança só olha o razão; as tabelas que decidem uma disputa (documento recebido, aviso enviado, entrega, aceite) passam sem recomendação
+- prioridade: média
+- esforco: girafa
+
+## F53 Carteira de frentes: cada frente é um investimento
+- features: CARTEIRA_DE_FRENTES
+- proxima: /sdd-investigar de como a fila, o lint e o quadro leem prioridade, esforço e apetite; depois /sdd-define
+- por que: o aluno não sabe priorizar: a prioridade é etiqueta sem conferência e nada mede o retorno de uma frente
+- prioridade: alta
+- esforco: elefante
