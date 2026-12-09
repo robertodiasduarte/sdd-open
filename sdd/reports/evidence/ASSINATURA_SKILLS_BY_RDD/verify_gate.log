@@ -1,9 +1,7 @@
-⚠️  investigação: linha ausente ou sem valor final (encontrado: `sdd/investigacoes/F51.md` · conferida em 2026-12-09); o gate segue.
-   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
 ▶ Verify Gate [test]: cd ${SKILLS_BY_RDD:-$HOME/rdd-worktrees/skills-by-rdd-f54-assinatura} && test -f tests/test_assinatura.py && python3 -B -m unittest discover -s tests && bash scripts/publish-check.sh && python3 scripts/heranca-check.py && bash scripts/package.sh
    │ .........
    │ ----------------------------------------------------------------------
-   │ Ran 9 tests in 0.079s
+   │ Ran 9 tests in 0.075s
    │ 
    │ OK
    │ PASS: publish-check found no forbidden content.

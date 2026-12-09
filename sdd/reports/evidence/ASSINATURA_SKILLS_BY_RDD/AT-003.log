@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -k AT003_Notas
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.076s
+
+OK
+[exit=0]

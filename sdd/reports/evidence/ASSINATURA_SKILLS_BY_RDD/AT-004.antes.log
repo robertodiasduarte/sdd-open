@@ -1,78 +1,13 @@
-$ python3 -B -m unittest discover -s tests   (skills-by-rdd em b774eeb + só o teste)
-FFFFFFFFF
-======================================================================
-FAIL: test_workflow (test_assinatura.AT001_AtestadoAntesDaRelease.test_workflow)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 66, in test_workflow
-    self.assertEqual(erros(WORKFLOW.read_text(encoding="utf-8")), [])
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Lists differ: ['permissão ausente no job: contents: writ[144 chars]ase'] != []
-
-First list contains 4 additional elements.
-First extra element 0:
-'permissão ausente no job: contents: write'
-
-+ []
-- ['permissão ausente no job: contents: write',
--  'permissão ausente no job: id-token: write',
--  'permissão ausente no job: attestations: write',
--  'falta o passo do hash, do atestado ou da Release']
-
-======================================================================
-FAIL: test_mutantes (test_assinatura.AT002_FalhaNoAtestadoNaoPublica.test_mutantes)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 74, in test_mutantes
-    self.assertEqual(erros(t), [])
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-AssertionError: Lists differ: ['permissão ausente no job: contents: writ[144 chars]ase'] != []
-
-First list contains 4 additional elements.
-First extra element 0:
-'permissão ausente no job: contents: write'
-
-+ []
-- ['permissão ausente no job: contents: write',
--  'permissão ausente no job: id-token: write',
--  'permissão ausente no job: attestations: write',
--  'falta o passo do hash, do atestado ou da Release']
-
-======================================================================
-FAIL: test_lista_vazia_ou_estranha_reprova (test_assinatura.AT003_Notas.test_lista_vazia_ou_estranha_reprova)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 113, in test_lista_vazia_ou_estranha_reprova
-    self.assertEqual(self.roda("")[0], 1)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 2 != 1
-
-======================================================================
-FAIL: test_um_comando_por_skill (test_assinatura.AT003_Notas.test_um_comando_por_skill)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 105, in test_um_comando_por_skill
-    self.assertEqual(rc, 0)
-    ~~~~~~~~~~~~~~~~^^^^^^^
-AssertionError: 2 != 0
-
-======================================================================
-FAIL: test_workflow_publica_as_notas_com_o_link_da_secao (test_assinatura.AT003_Notas.test_workflow_publica_as_notas_com_o_link_da_secao)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 119, in test_workflow_publica_as_notas_com_o_link_da_secao
-    self.assertIn("--repo " + REPO, gera)
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: '--repo robertodiasduarte/skills-by-rdd' not found in ''
-
+$ python3 -B -m unittest discover -s tests -k AT004_TextoDoAluno
+FFFF
 ======================================================================
 FAIL: test_comando_usa_uma_skill_que_existe (test_assinatura.AT004_TextoDoAluno.test_comando_usa_uma_skill_que_existe)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 147, in test_comando_usa_uma_skill_que_existe
+  File "/privatetests/test_assinatura.py", line 147, in test_comando_usa_uma_skill_que_existe
     self.secao(), re.M)
     ~~~~~~~~~~^^
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 132, in secao
+  File "/privatetests/test_assinatura.py", line 132, in secao
     self.assertTrue(m, "seção ausente no README")
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: None is not true : seção ausente no README
@@ -81,10 +16,10 @@ AssertionError: None is not true : seção ausente no README
 FAIL: test_nao_promete_seguranca (test_assinatura.AT004_TextoDoAluno.test_nao_promete_seguranca)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 152, in test_nao_promete_seguranca
+  File "/privatetests/test_assinatura.py", line 152, in test_nao_promete_seguranca
     for frase in re.split(r"(?<=[.!?])\s+", self.secao()):
                                             ~~~~~~~~~~^^
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 132, in secao
+  File "/privatetests/test_assinatura.py", line 132, in secao
     self.assertTrue(m, "seção ausente no README")
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: None is not true : seção ausente no README
@@ -93,9 +28,9 @@ AssertionError: None is not true : seção ausente no README
 FAIL: test_pecas_em_ordem (test_assinatura.AT004_TextoDoAluno.test_pecas_em_ordem)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 136, in test_pecas_em_ordem
+  File "/privatetests/test_assinatura.py", line 136, in test_pecas_em_ordem
     s = self.secao()
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 132, in secao
+  File "/privatetests/test_assinatura.py", line 132, in secao
     self.assertTrue(m, "seção ausente no README")
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: None is not true : seção ausente no README
@@ -104,13 +39,13 @@ AssertionError: None is not true : seção ausente no README
 FAIL: test_secao_antiga_saiu (test_assinatura.AT004_TextoDoAluno.test_secao_antiga_saiu)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/skills-by-rdd-f54-assinatura/tests/test_assinatura.py", line 157, in test_secao_antiga_saiu
+  File "/privatetests/test_assinatura.py", line 157, in test_secao_antiga_saiu
     self.assertNotIn("Verificar o download", README.read_text(encoding="utf-8"))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Verificar o download' unexpectedly found in '# Skills by RDD\n\nSkills profissionais para contabilidade, tributos, trabalhista, jurídico e marketing — prontas para instalar no seu ChatGPT, Claude, Claude Code ou Codex.\n\nCada skill aqui resolve um trabalho que se repete. Você instala uma vez e aciona pelo nome, dentro do app de IA que já usa.\n\n## As skills\n\n### `parsing-chunking-by-rdd`\n\n**Prepara DOCX, PDF e TXT para virar base de conhecimento de IA.**\n\nExtrai o texto, corrige o ruído de layout, organiza em Markdown por seção e retira o que está tachado ou explicitamente revogado — sempre com evidência no próprio documento. Devolve o Markdown ajustado e um relatório do que saiu. Quando você pede, também monta o mapa semântico e o índice de remissões do material.\n\nNão faz OCR, não reescreve e não decide vigência por conta própria.\n\nTrês modos: `parse` (o padrão), `semantic` (mapa semântico sobre Markdown já ajustado) e `full` (os dois em sequência).\n\n[Baixar o .zip](../../releases/latest/download/parsing-chunking-by-rdd.zip)\n\n### `prompt-builder-by-rdd`\n\n**Escreve o prompt de produção do seu app ou da sua automação.**\n\nGera um único prompt pronto para rodar dentro do sistema, com contrato de saída explícito: o que entra, o formato exato do que sai, as fórmulas de cada cálculo e o que fazer quando faltar informação. Corta o texto decorativo e devolve um único bloco para colar.\n\nNão escreve e-mail, texto de tela nem documentação; é para o prompt que roda dentro do sistema. É a mesma skill que o SDD Open by RDD distribui como `sdd-prompt-builder`.\n\n**Versão 5.0.0:** é outra skill com o mesmo nome da 4.x. Se você instalou a 4.x, remova-a antes de instalar a 5.0.0. A 4.0.0 continua na Release v1.2.0, como histórico.\n\n[Baixar o .zip](../../releases/latest/download/prompt-builder-by-rdd.zip)\n\n### `skill-builder-by-rdd`\n\n**Transforma um processo seu em uma skill profissional.**\n\nEla entrevista você sobre o trabalho, pede os materiais que sustentam as regras, fecha o escopo por escrito e só então gera a skill — depois da sua confirmação. Entrega outra skill, não a resposta do caso contábil que você usou como exemplo. A skill criada é sua: você escolhe o autor e a licença, e o crédito à metodologia pode ser retirado.\n\nA skill que ela cria não vem com motor de cálculo verificado: para conta conferida por dois caminhos independentes, use a esteira "Skill avançada" da plataforma RDD.\n\n[Baixar o .zip](../../releases/latest/download/skill-builder-by-rdd.zip)\n\n## Omie\n\n### `skill-builder-omie-by-rdd`\n\n**Cria skills que consultam e operam o ERP Omie pelo conector oficial, testadas na sua empresa antes da entrega.**\n\nFilha da `skill-builder-by-rdd`: mesma entrevista e mesma confirmação do escopo antes de gerar. Duas perguntas decidem o perfil da skill gerada. **Operador** mostra e grava (pedido, OS, tarefa) com um protocolo de confirmação literal e nunca soma valores. **Conferidor** soma por script e só entrega o total quando leu exatamente o que a Omie informou. Exige o conector MCP do Omie; o perfil Conferidor exige também Claude Code. Não gera skill que fatura ou inutiliza.\n\nA explicação passo a passo está em [robertodiasduarte.com.br/skills-omie](https://www.robertodiasduarte.com.br/skills-omie/).\n\n[Baixar o .zip](../../releases/latest/download/skill-builder-omie-by-rdd.zip)\n\n### `omie-atrasos-conferidos-by-rdd` (exemplo gerado pela filha)\n\nTítulos atrasados a receber e a pagar em três faixas, com quantidade informada pela Omie e valor somado por script com conferência. Perfil Conferidor.\n\n[Baixar o .zip](../../releases/latest/download/omie-atrasos-conferidos-by-rdd.zip)\n\n### `omie-tirar-pedido-by-rdd` (exemplo gerado pela filha)\n\nMonta o pedido de venda ditado, mostra na tela e só inclui com a frase literal de confirmação. Perfil Operador.\n\n[Baixar o .zip](../../releases/latest/download/omie-tirar-pedido-by-rdd.zip)\n\n## Marketing\n\n### `skill-soul-builder-by-rdd`\n\n**Transforma a história dos sócios na voz da sua empresa, numa skill que o time inteiro usa.**\n\nConduz uma entrevista em texto livre sobre a história dos fundadores e da fundação, separa o que você relatou do que ela inferiu e gera dois arquivos: o `ALMA_DA_EMPRESA.md` (essência, valores, personalidade, tom de voz, vocabulário e mensagens da marca) e uma segunda skill, `skill-soul-<sua-empresa>`, que escreve, reescreve e confere textos nessa voz. A skill da empresa tem três modos — orientar, reescrever e conferir — e responde em JSON limpo quando usada em automação (Make, n8n ou outro orquestrador).\n\nFunciona para qualquer setor. Não inventa fatos, não valida alegações técnicas ou jurídicas, não leva detalhes íntimos para a skill da empresa e só pesquisa na internet se você autorizar. Os casos de teste que acompanham o pacote ainda não foram executados em cada aplicativo.\n\nA explicação passo a passo, com exemplos, está em [robertodiasduarte.com.br/skills-marketing](https://www.robertodiasduarte.com.br/skills-marketing/).\n\n[Baixar o .zip](../../releases/latest/download/skill-soul-builder-by-rdd.zip)\n\n### `newsletter-reforma-tributaria-by-rdd`\n\n**Pesquisa as novidades da Reforma Tributária do Consumo e monta a newsletter do seu escritório, com fonte, data e link de cada destaque.**\n\nVocê escolhe o público (empresários ou contadores) e a janela: diária (do dia anterior até agora) ou semanal (dos últimos sete dias). A skill pesquisa primeiro as fontes oficiais, depois as institucionais e os portais privados aprovados, abre cada página para conferir a data de publicação e confronta toda afirmação normativa com a fonte oficial correspondente — sem ela, a informação entra só como análise atribuída. Entrega de 5 a 10 destaques em Markdown, mais título SEO, meta description, slug, tags e uma chamada curta para LinkedIn ou WhatsApp, marcados como sujeitos à revisão do contador antes da publicação.\n\nExige pesquisa na internet no aplicativo. Não calcula tributos, não publica no site por você e não trata fonte nova como confiável sem a sua confirmação. Os 7 testes locais dos scripts foram executados e aprovados; os 14 casos de teste de comportamento ainda não foram executados em cada aplicativo.\n\nA explicação passo a passo, com exemplos, está em [robertodiasduarte.com.br/skills-marketing](https://www.robertodiasduarte.com.br/skills-marketing/).\n\n[Baixar o .zip](../../releases/latest/download/newsletter-reforma-tributaria-by-rdd.zip)\n\n### `persona-builder-by-rdd`\n\n**Pesquisa um público do seu mercado e cria uma skill que fala com ele, a `persona-<avatar>`.**\n\nVocê diz qual público quer representar (por exemplo, médicos donos de clínica), o país, o idioma e para quais textos vai usar. A skill pesquisa na internet, junta o que você trouxe — entrevistas, avaliações, materiais da empresa — e separa o que é evidência, o que é padrão recorrente, o que é inferência e o que é só hipótese. Se a pesquisa mostrar dois públicos diferentes no mesmo mercado, ela pede que você escolha um: cada skill-filha representa um público só. A `persona-<avatar>` tem três modos — falar do ponto de vista desse público, adaptar um texto para ele e avaliar se uma comunicação conversa com ele — e responde em JSON quando usada em automação.\n\nAo adaptar um relatório técnico, preserva números, datas, rótulos e conclusões: não recalcula nem substitui a conclusão profissional. Não imita uma pessoa real, não inventa dados para dar realismo e não reforça afirmação enganosa ou sem prova. Exige pesquisa na internet para criar a primeira versão da persona; depois, só pesquisa de novo se você pedir. Os 10 casos de teste de comportamento ainda não foram executados em cada aplicativo.\n\nA explicação passo a passo, com exemplos, está em [robertodiasduarte.com.br/skills-marketing](https://www.robertodiasduarte.com.br/skills-marketing/).\n\n[Baixar o .zip](../../releases/latest/download/persona-builder-by-rdd.zip)\n\n### `icp-builder-by-rdd`\n\n**Entrevista você sobre clientes reais e cria uma skill que pensa como o seu cliente ideal.**\n\nICP é o cliente que a sua empresa atende bem, em que circunstância e com que viabilidade comercial. A skill conduz uma entrevista — uma pergunta por vez, sem pesquisar na internet —, reconstrói a jornada desse cliente, da vida antes da necessidade à compra e ao uso, e marca cada afirmação como relatada, observada, hipótese, desconhecida ou exemplo. O resultado vai para um `perfil.json` (`draft`, com as lacunas listadas, ou `ready`, quando há contexto suficiente para usar — não é validação de mercado) e vira uma skill-filha gerada por script. A skill-filha personifica o cliente (sempre como simulação, nunca como depoimento), orienta, revisa e simula conversas em sete atividades: campanha, relacionamento, funil, eventos, produtos, vendas e objeções.\n\nExige um aplicativo que execute Python 3 e crie arquivos; sem isso, você recebe a síntese e o perfil em texto, não o pacote da skill-filha. Não inventa idade, renda, emoção ou depoimento, não promete resultado de venda e não publica nada por você. Os 9 testes do gerador foram executados e aprovados; os cenários de personificação ainda não foram executados em cada aplicativo.\n\nA explicação passo a passo, com o exemplo abaixo, está em [robertodiasduarte.com.br/skills-marketing/icp](https://www.robertodiasduarte.com.br/skills-marketing/icp/).\n\n[Baixar o .zip](../../releases/latest/download/icp-builder-by-rdd.zip)\n\n### `icp-contabilidade-beatriz-exemplo` (exemplo gerado pela `icp-builder-by-rdd`)\n\nA skill-filha que a ICP Builder gerou a partir de uma história ilustrativa: uma médica recém-formada que começa a receber plantões como pessoa jurídica, atendida por uma empresa de contabilidade fictícia. Mostra o que você recebe — jornada em sete fases, tabela de evidências e oportunidades por atividade —, com tudo marcado como exemplo ou hipótese. Não é pesquisa sobre médicas nem resultado de uma empresa real.\n\n[Baixar o .zip](../../releases/latest/download/icp-contabilidade-beatriz-exemplo.zip)\n\n## Modelo para estudo\n\n### `consultor-simples-nacional-by-rdd`\n\n**Uma skill padrão-ouro de Simples Nacional, aberta para você ver por dentro.**\n\nManual com fronteira nomeada e recusa literal, legislação e tabelas por ano dentro da pasta, motor de cálculo, conferente independente que trava a entrega se divergir, gabarito oficial do Manual do PGDAS-D, testes e casos negativos. A maioria das peças existe porque uma versão anterior errou sem ela — a explicação peça por peça está em [robertodiasduarte.com.br/anatomia-skill](https://www.robertodiasduarte.com.br/anatomia-skill/), e o `COMECE_AQUI.md` do pacote segue a mesma ordem.\n\n> Skill criada para aprendizado. O conteúdo — legislação, tabelas e regras — está datado de setembro de 2026 e não recebe atualização da RDD: mantê-la atualizada é por sua conta.\n\n[Baixar o .zip](../../releases/latest/download/consultor-simples-nacional-by-rdd.zip)\n\n## Instalação\n\nBaixe o `.zip` da [última Release](../../releases/latest).\n\n- **Claude (claude.ai):** Configurações → Capacidades → Skills → upload do `.zip` **sem descompactar**.\n- **ChatGPT:** Configurações → Habilidades (`chatgpt.com/admin/skills`) → **+** → arraste o `.zip`. Sem acesso à administração? Crie um Projeto, envie os arquivos e instrua: *"Siga o SKILL.md que está nos arquivos deste projeto."*\n- **Claude Code, Codex, Cursor e outros agentes de terminal:** peça, dentro do seu projeto:\n\n  > Instale a skill `parsing-chunking-by-rdd` do repositório `robertodiasduarte/skills-by-rdd`.\n\n  O agente descobre o repositório e roda o instalador sozinho. Ele pede sua autorização antes de executar — aprove e pronto. A skill cai em `.claude/skills/` (Claude Code) ou `.agents/skills/` (Codex); peça a instalação global para tê-la em todos os projetos.\n\nTroque o nome da skill pela que quiser: `parsing-chunking-by-rdd`, `prompt-builder-by-rdd`, `skill-builder-by-rdd`, `skill-soul-builder-by-rdd`, `newsletter-reforma-tributaria-by-rdd`, `persona-builder-by-rdd`, `icp-builder-by-rdd`, `icp-contabilidade-beatriz-exemplo` ou `consultor-simples-nacional-by-rdd`.\n\n<details>\n<summary>Prefere o comando direto?</summary>\n\n```bash\nnpx skills add robertodiasduarte/skills-by-rdd -s <nome-da-skill> -a claude-code -y\n```\n\nTroque `-a claude-code` por `-a codex` ou pelo nome do seu agente, e use `-s \'*\'` para instalar todas. Sem Node.js, descompacte o `.zip` e copie a pasta para o diretório de skills do seu agente.\n\n</details>\n\nDepois acione pelo nome: *"Use a skill parsing-chunking-by-rdd. Prepare este documento para a minha base."*\n\n### O ChatGPT pediu para analisar a skill antes de usar?\n\nO ChatGPT analisa automaticamente toda skill enviada. Às vezes ele mostra **"Analise esta habilidade antes de usá-la"** com o botão **"Aprovar habilidade"**. Isso não é bloqueio: é um pedido de revisão. A mesma skill, com os mesmos bytes, pode passar sem aviso numa conta e ser marcada em outra.\n\n1. Confira se o `.zip` veio da [Release oficial](../../releases/latest) (veja **Verificar o download** abaixo).\n2. Apague as versões antigas ou duplicadas da mesma skill em Habilidades e envie de novo. Skills com nome ou descrição parecidos instaladas lado a lado podem disparar o aviso.\n3. Se o aviso continuar, pode aprovar: os scripts destas skills só leem arquivos locais, e cada pasta traz o código aberto para você conferir.\n\nHistórico do caso em [docs/2026-11-20_aviso-revisao-chatgpt.md](docs/2026-11-20_aviso-revisao-chatgpt.md).\n\n## Verificar o download\n\nCada release publica `SHA256SUMS.txt`. Para conferir:\n\n```bash\nshasum -a 256 -c SHA256SUMS.txt\n```\n\n## Autoria e licença\n\nSkills construídas com a metodologia de Roberto Dias Duarte.\n\nMIT — veja [LICENSE](LICENSE).\n'
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.037s
+Ran 4 tests in 0.010s
 
-FAILED (failures=9)
+FAILED (failures=4)
 [exit=1]

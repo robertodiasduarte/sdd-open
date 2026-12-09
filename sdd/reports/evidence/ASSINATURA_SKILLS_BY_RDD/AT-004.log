@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -k AT004_TextoDoAluno
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+[exit=0]

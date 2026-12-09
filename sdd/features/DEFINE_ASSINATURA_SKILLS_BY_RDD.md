@@ -88,7 +88,7 @@ verify_gate:
   manual_fallback: "—"
 ```
 
-Cobertura: AT-001 a AT-004 em `tests/test_assinatura.py` do `skills-by-rdd`, uma classe por AT (vermelhos contra `b774eeb`: `sdd/reports/evidence/ASSINATURA_SKILLS_BY_RDD/antes.log`); AT-005 nos 3 scripts seguintes. `SKILLS_BY_RDD` aponta para outro clone do repositório.
+Cobertura: AT-001 a AT-004 em `tests/test_assinatura.py` do `skills-by-rdd`, uma classe por AT (vermelhos contra `b774eeb`: `sdd/reports/evidence/ASSINATURA_SKILLS_BY_RDD/AT-00n.antes.log`); AT-005 nos 3 scripts seguintes. `SKILLS_BY_RDD` aponta para outro clone do repositório.
 
 ---
 

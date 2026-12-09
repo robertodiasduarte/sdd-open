@@ -1,0 +1,17 @@
+$ bash scripts/publish-check.sh && python3 -B scripts/heranca-check.py && bash scripts/package.sh
+PASS: publish-check found no forbidden content.
+PASS: herança vigiada em 3 skill(s).
+packaged dist/consultor-simples-nacional-by-rdd.zip
+packaged dist/icp-builder-by-rdd.zip
+packaged dist/icp-contabilidade-beatriz-exemplo.zip
+packaged dist/newsletter-reforma-tributaria-by-rdd.zip
+packaged dist/omie-atrasos-conferidos-by-rdd.zip
+packaged dist/omie-tirar-pedido-by-rdd.zip
+packaged dist/parsing-chunking-by-rdd.zip
+packaged dist/persona-builder-by-rdd.zip
+packaged dist/prompt-builder-by-rdd.zip
+packaged dist/skill-builder-by-rdd.zip
+packaged dist/skill-builder-omie-by-rdd.zip
+packaged dist/skill-soul-builder-by-rdd.zip
+PASS: 12 skill zips built in dist/
+[exit=0]

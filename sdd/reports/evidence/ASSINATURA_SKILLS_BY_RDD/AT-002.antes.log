@@ -1,0 +1,26 @@
+$ python3 -B -m unittest discover -s tests -k AT002_FalhaNoAtestadoNaoPublica
+F
+======================================================================
+FAIL: test_mutantes (test_assinatura.AT002_FalhaNoAtestadoNaoPublica.test_mutantes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_assinatura.py", line 74, in test_mutantes
+    self.assertEqual(erros(t), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['permissão ausente no job: contents: writ[144 chars]ase'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'permissão ausente no job: contents: write'
+
++ []
+- ['permissão ausente no job: contents: write',
+-  'permissão ausente no job: id-token: write',
+-  'permissão ausente no job: attestations: write',
+-  'falta o passo do hash, do atestado ou da Release']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]
