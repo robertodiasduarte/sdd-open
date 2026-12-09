@@ -143,3 +143,10 @@ corte: v2.31.1
 - por que: a governança só olha o razão; as tabelas que decidem uma disputa (documento recebido, aviso enviado, entrega, aceite) passam sem recomendação
 - prioridade: média
 - esforco: girafa
+
+## F53 Carteira de frentes: cada frente é um investimento
+- features: CARTEIRA_DE_FRENTES
+- proxima: /sdd-investigar de como a fila, o lint e o quadro leem prioridade, esforço e apetite; depois /sdd-define
+- por que: o aluno não sabe priorizar: a prioridade é etiqueta sem conferência e nada mede o retorno de uma frente
+- prioridade: alta
+- esforco: elefante
