@@ -89,9 +89,10 @@ Hoje a Release do `sdd-open` e a do `sdd-starter` publicam só o `SHA256SUMS.txt
 - [x] (D-07 · 1-escopo) Chave para desligar a conferência no `upgrade`? → não há; sem rede ele já avisa e segue, e uma chave a mais seria um jeito fácil de pular a única proteção. Desfazer: acrescentar a chave numa frente futura.
 - [x] (D-08 · 3-UX) `upgrade --dry-run` confere? → sim: a conferência roda e o resultado aparece no plano; nada é gravado (nem o registro). Desfazer: o Design pode restringir ao `upgrade` real.
 
-### Governança
+### Segurança
 
-[NEEDS CLARIFICATION: governança não rodou — rode só os passos 11 e 12 do sdd-define numa sessão nova, ou dispense com motivo]
+- [x] (segurança) gatilhos: upload
+- [x] (segurança) nenhuma ficha do catálogo cruza: a única com o gatilho upload (S04) é da stack supabase; a restrição de extrair só depois de conferir, numa pasta temporária nova, entra em Constraints por decisão desta sessão
 
 ---
 
@@ -133,6 +134,7 @@ Cobertura:
 | Technical | Actions fixadas por commit, como as outras (`actions/attest-build-provenance` v4.2.2 = `4d101475d8b20a2381f78447822ac1eab6504dd8`) | o Design copia o pino provado no repositório de teste |
 | Technical | O `gh` só imprime o resultado quando a saída é a tela | o `upgrade` decide pelo código de saída, nunca pelo texto |
 | Process | Ligar a Release imutável é configuração do repositório, um por vez, com OK do Roberto | o `sdd-open` publica do mesmo jeito com ela ligada ou desligada (provado); a release desta frente não depende dela |
+| Security | O `.tar.gz` baixado só é extraído depois de conferido, numa pasta temporária nova, e serve só para comparar: nada dele é copiado para o projeto (a instalação continua saindo da pasta do pacote); a pasta temporária é apagada no fim, inclusive na reprovação | evita que um arquivo baixado e não conferido escreva fora da pasta temporária |
 | Process | O starter é gerado deste repositório (`scripts/gerar-starter.py`) | mudar o Starter é mudar `scripts/starter/raiz/` e regenerar |
 
 ---
@@ -147,9 +149,9 @@ Cobertura:
 | **LLM Prompts** | false | nenhum prompt em produção; "skill" aqui é o arquivo publicado, não um prompt que este código roda (0 sinais fortes, 0 fracos) |
 | **CONTEXTO de domínio** | nenhum (pulado: o projeto não tem `sdd/patterns/dominio.md`) | recomendação `pular` do `contexto-lint.sh --sugerir` |
 | **Investigação** | `sdd/investigacoes/F51.md` · conferida em 2026-12-09 | investigação da frente (não `INVESTIGACAO_<F>.md`), com as provas da seção 10 |
-| **Governança** | pendente | o passo 11 escreve |
-| **Segurança** | pendente | o passo 12 escreve |
-| **Desempenho** | pendente | o passo 13 escreve |
+| **Governança** | N.A. — o DEFINE assina e confere os pacotes publicados e não trata dinheiro, saldo, lançamento, nota fiscal, tributo, folha nem dado pessoal | revisor fresco, 2026-12-09 |
+| **Segurança** | 0 aplicados · 0 recusados · 0 adiados (gatilho upload; nenhuma ficha da stack) | 2026-12-09 |
+| **Desempenho** | N.A. — sem banco: nenhuma tabela, migration ou consulta | 2026-12-09 |
 
 ---
 
