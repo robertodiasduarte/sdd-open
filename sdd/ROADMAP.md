@@ -136,6 +136,7 @@ corte: v2.31.1
 - por que: hoje a Release publica só o hash, que não prova quem publicou; o aluno não tem como confirmar a origem de uma skill
 - prioridade: média
 - esforco: girafa
+- decisao: encerrada 2026-12-09, v2.46.1 publicada (9e1d385) e Starter v1.6.0 (483795e): Releases com atestado de origem, conferência no upgrade e texto do aluno; veredito CONCERNS; a v2.46.0 ficou sem Release (teste do Windows); Release imutável aguarda o OK do Roberto
 
 ## F54 Assinatura das skills by RDD
 - features: ASSINATURA_SKILLS_BY_RDD
