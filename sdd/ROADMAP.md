@@ -136,3 +136,10 @@ corte: v2.31.1
 - por que: hoje a Release publica só o hash, que não prova quem publicou; o aluno não tem como confirmar a origem de uma skill
 - prioridade: média
 - esforco: girafa
+
+## F52 Tabela que pode virar prova: log forense e ledger na governança
+- features: PROVA_LOG_FORENSE_LEDGER
+- proxima: /sdd-investigar do que está não verificado (valor jurídico de cada âncora, com fonte); depois /sdd-define
+- por que: a governança só olha o razão; as tabelas que decidem uma disputa (documento recebido, aviso enviado, entrega, aceite) passam sem recomendação
+- prioridade: média
+- esforco: girafa
