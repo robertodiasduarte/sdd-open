@@ -1,0 +1,10 @@
+TABELA_SEM_CABECALHO DESIGN_ASSINATURA_SKILLS_BY_RDD.md:94 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-001 ajudou+1 · conf=2026-12-09 · evidencia=BUILD_REPORT_ASSINATURA_SKILLS_BY_RDD.md:27 · fp=08798bc9b6
+DELTA LM-002 ajudou+1 · conf=2026-12-09 · evidencia=BUILD_REPORT_ASSINATURA_SKILLS_BY_RDD.md:27 · fp=5d66acc247
+DELTA LM-003 ajudou+1 · conf=2026-12-09 · evidencia=BUILD_REPORT_ASSINATURA_SKILLS_BY_RDD.md:27 · fp=447b9b533b
+DELTA LM-058 ajudou+1 · conf=2026-12-09 · evidencia=BUILD_REPORT_ASSINATURA_SKILLS_BY_RDD.md:27 · fp=3a3559b1ac
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=4 (ajudou=4 mordeu=0) candidatos=0 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
