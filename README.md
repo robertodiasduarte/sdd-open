@@ -23,12 +23,22 @@ becomes something a machine executes.
 ## Install (2 commands)
 
 ```bash
-git clone https://github.com/robertodiasduarte/sdd-open.git /tmp/sdd-open
-cd my-project && bash /tmp/sdd-open/bin/sdd-open.sh init --vendors codex   # or claude, gemini, cursor, kimi
+git clone -b publicada https://github.com/robertodiasduarte/sdd-open.git ~/sdd-open
+cd my-project && bash ~/sdd-open/bin/sdd-open.sh init --vendors codex   # or claude, gemini, cursor, kimi
 ```
 
 `init` shows the plan, asks for your confirmation, and ends with a per-agent diagnosis. Nothing
 of yours is overwritten. [Full quickstart →](docs/quickstart.md)
+
+To update, from inside the project folder:
+
+```bash
+git -C ~/sdd-open pull
+git -C ~/sdd-open checkout publicada
+bash ~/sdd-open/bin/sdd-open.sh upgrade
+```
+
+These commands always take you to the latest published version, even if you installed from `main` before.
 
 ## What ships
 
@@ -143,7 +153,15 @@ back) and **W011** in `sdd-kb` and `ux-review-builder`, which read the documents
 
 **How to check.**
 
-If you update with `sdd-open.sh upgrade`, there is nothing to do: it checks on its own and only speaks up when something is wrong. The steps below are for downloading the package by hand.
+**When it is automatic.** `sdd-open.sh` checks on its own when installing (`init`) and when updating (`upgrade`), if 3 conditions hold: the package is a published version (the [Install](#install-2-commands) commands take care of that), `gh` is installed (step 1 below) and there is internet.
+
+- Checked: `✅ assinatura:` appears and it carries on.
+- A condition is missing: `⚠️ assinatura: não conferida` (not checked) appears, with the reason, and it carries on without checking.
+- Failed: `🛑 assinatura:` appears and it stops, without writing anything to the project.
+
+If the reason is "não tem Release" (no Release), your SDD Open folder is not on a published version: run the update commands.
+
+The steps below are for downloading the package by hand.
 
 1. Install `gh`, GitHub's command-line program. It is a one-time step and needs no GitHub account.
    - Mac: `brew install gh`

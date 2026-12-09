@@ -23,12 +23,22 @@ vira uma coisa que a máquina executa.
 ## Instalar (2 comandos)
 
 ```bash
-git clone https://github.com/robertodiasduarte/sdd-open.git /tmp/sdd-open
-cd meu-projeto && bash /tmp/sdd-open/bin/sdd-open.sh init --vendors codex   # ou claude, gemini, cursor, kimi
+git clone -b publicada https://github.com/robertodiasduarte/sdd-open.git ~/sdd-open
+cd meu-projeto && bash ~/sdd-open/bin/sdd-open.sh init --vendors codex   # ou claude, gemini, cursor, kimi
 ```
 
 O `init` mostra o plano, pede sua confirmação, e termina com um diagnóstico por agente. Nada
 seu é sobrescrito. [Quickstart completo →](docs/pt-BR/quickstart.md)
+
+Para atualizar, de dentro da pasta do projeto:
+
+```bash
+git -C ~/sdd-open pull
+git -C ~/sdd-open checkout publicada
+bash ~/sdd-open/bin/sdd-open.sh upgrade
+```
+
+Esses comandos sempre levam à última versão publicada, inclusive se você instalou antes pela `main`.
 
 ## O que vem no pacote
 
@@ -145,7 +155,15 @@ as páginas que você entrega a elas.
 
 **Como conferir.**
 
-Se você atualiza pelo `sdd-open.sh upgrade`, não precisa fazer nada: ele confere sozinho e só fala quando há algo errado. Os passos abaixo são para quem baixa o pacote à mão.
+**Quando é automático.** O `sdd-open.sh` confere sozinho ao instalar (`init`) e ao atualizar (`upgrade`), se 3 condições valem: o pacote é uma versão publicada (os comandos de [Instalar](#instalar-2-comandos) cuidam disso), o `gh` está instalado (passo 1 abaixo) e há internet.
+
+- Conferiu: aparece `✅ assinatura:` e ele continua.
+- Faltou uma condição: aparece `⚠️ assinatura: não conferida`, com o motivo, e ele continua sem conferir.
+- Reprovou: aparece `🛑 assinatura:` e ele para, sem escrever nada no projeto.
+
+Se o motivo for "não tem Release", a sua pasta do SDD Open não está numa versão publicada: rode os comandos de atualizar.
+
+Os passos abaixo são para quem baixa o pacote à mão.
 
 1. Instale o `gh`, o programa do GitHub para o terminal. É uma vez só e não precisa de conta no GitHub.
    - Mac: `brew install gh`

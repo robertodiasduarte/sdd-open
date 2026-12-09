@@ -33,6 +33,8 @@ LENTO = 10.0   # s: comando de teste que passa disto é anotado na saída, com o
 # (tests/test_f22_versao.py reprova o que não importa).
 os.environ.setdefault("SDD_OPEN_CHECK_UPDATES", "0")
 os.environ.setdefault("SDD_OPEN_REMOTO", os.path.join(tempfile.gettempdir(), "sdd-open-sem-rede-nos-testes", "nada.git"))
+# F55: o init também baixa a Release para conferir a assinatura; vale para o teste que não usa o ambiente do Sandbox.
+os.environ.setdefault("SDD_OPEN_DL_BASE", "file://" + os.path.join(tempfile.gettempdir(), "sdd-open-sem-rede-nos-testes"))
 
 # O `git commit` dispara a manutenção em segundo plano (git maintenance run --auto --detach): o maintenance.lock aparece e
 # some no meio do hash da pasta (CI macOS da v2.27.1). Pelo ambiente, vale também para a fixture com gitconfig próprio

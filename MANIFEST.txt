@@ -832,6 +832,7 @@ tests/test_f41_s3_custo_no_quadro.py
 tests/test_f41_s4_fase_reservada.py
 tests/test_f42_quadro_token_arquivo.py
 tests/test_f51_assinatura.py
+tests/test_f55_assinatura_instalacao.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py
@@ -876,6 +877,7 @@ tests/test_verify_gate.py
 tests/test_verify_gate_trace.py
 tests/test_windows.py
 scripts/montar-pacote.sh
+scripts/avancar-publicada.sh
 scripts/docs-migracao.py
 sdd/bin/docs-varredura.py
 sdd/bin/docs-varredura.sh

@@ -252,7 +252,8 @@ class AvisoNoDoctor(Pacotes):
         self.git(clone, "init", "-q")
         rc, out = self.cli(self.p, "doctor", env=self.env_ligada(self.remoto("v9.9.0")), pkg=clone)
         self.assertEqual(rc, 0, out)
-        self.assertRegex(caminho_neutro(out), r"→ git -C \S+/clone pull, depois bash \S+/clone/bin/sdd-open\.sh "
+        self.assertRegex(caminho_neutro(out), r"→ git -C \S+/clone pull, depois git -C \S+/clone checkout publicada, "
+                                              r"depois bash \S+/clone/bin/sdd-open\.sh "
                                               r"upgrade --dry-run")
 
     def test_tags_fora_da_forma_sao_ignoradas(self):

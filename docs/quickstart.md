@@ -65,10 +65,10 @@ GLM runs inside Claude Code (`ANTHROPIC_BASE_URL` pointing at the provider) and 
 ## 1. Install
 
 ```bash
-git clone https://github.com/robertodiasduarte/sdd-open.git /tmp/sdd-open
+git clone -b publicada https://github.com/robertodiasduarte/sdd-open.git ~/sdd-open
 cd my-project             # must be a git repository
-bash /tmp/sdd-open/bin/sdd-open.sh init --vendors codex --dry-run    # shows the plan, writes nothing
-bash /tmp/sdd-open/bin/sdd-open.sh init --vendors codex              # asks for confirmation, applies
+bash ~/sdd-open/bin/sdd-open.sh init --vendors codex --dry-run    # shows the plan, writes nothing
+bash ~/sdd-open/bin/sdd-open.sh init --vendors codex              # asks for confirmation, applies
 ```
 
 `init` prints a plan (`+` create · `~` update block · `=` already correct) and only writes after
@@ -171,12 +171,13 @@ whether the push publishes by itself — and asks a single question. Nothing shi
 ## 5. When the package updates
 
 `doctor` tells you when a new version is out (`⚠️ saiu a v… (seu projeto está na v…)`), and so do
-`sdd-new-session` and `sdd-release`, in one sentence that never stops anything. To bring it in:
+`sdd-new-session` and `sdd-release`, in one sentence that never stops anything. To bring it in, from inside the project folder:
 
 ```bash
-cd /tmp/sdd-open && git pull
-cd my-project && bash /tmp/sdd-open/bin/sdd-open.sh upgrade --dry-run   # the plan, nothing written
-bash /tmp/sdd-open/bin/sdd-open.sh upgrade                              # applies after your [y/N]
+git -C ~/sdd-open pull
+git -C ~/sdd-open checkout publicada
+bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run   # the plan, nothing written
+bash ~/sdd-open/bin/sdd-open.sh upgrade             # applies after your [y/N]
 ```
 
 `init` never overwrites a skill or a `sdd/bin/` script you already have, and `sync` only regenerates
@@ -207,7 +208,7 @@ After an upgrade that changes the header format, the first `sync` rewrites every
 ## Diagnose any time
 
 ```bash
-bash /tmp/sdd-open/bin/sdd-open.sh doctor
+bash ~/sdd-open/bin/sdd-open.sh doctor
 ```
 
 Shows bash/git/python3, what is installed and, per agent, whether the adapter was generated,

@@ -63,10 +63,10 @@ roda dentro do Claude Code (`ANTHROPIC_BASE_URL` apontando para o provedor) e he
 ## 1. Instalar
 
 ```bash
-git clone https://github.com/robertodiasduarte/sdd-open.git /tmp/sdd-open
+git clone -b publicada https://github.com/robertodiasduarte/sdd-open.git ~/sdd-open
 cd meu-projeto            # precisa ser um repositório git
-bash /tmp/sdd-open/bin/sdd-open.sh init --vendors codex --dry-run    # mostra o plano, não escreve
-bash /tmp/sdd-open/bin/sdd-open.sh init --vendors codex              # pede confirmação, aplica
+bash ~/sdd-open/bin/sdd-open.sh init --vendors codex --dry-run    # mostra o plano, não escreve
+bash ~/sdd-open/bin/sdd-open.sh init --vendors codex              # pede confirmação, aplica
 ```
 
 O `init` mostra um plano (`+` criar · `~` modificar bloco · `=` já correto) e só escreve depois
@@ -171,12 +171,13 @@ sobe e se o push publica sozinho — e faz uma pergunta só. Nada é publicado s
 ## 5. Quando o pacote atualizar
 
 O `doctor` avisa quando sai versão nova (`⚠️ saiu a v… (seu projeto está na v…)`), e a `sdd-new-session` e a
-`sdd-release` também, numa frase que não para nada. Para trazê-la:
+`sdd-release` também, numa frase que não para nada. Para trazê-la, de dentro da pasta do projeto:
 
 ```bash
-cd /tmp/sdd-open && git pull
-cd meu-projeto && bash /tmp/sdd-open/bin/sdd-open.sh upgrade --dry-run   # o plano, sem escrever nada
-bash /tmp/sdd-open/bin/sdd-open.sh upgrade                               # aplica depois do seu [y/N]
+git -C ~/sdd-open pull
+git -C ~/sdd-open checkout publicada
+bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run   # o plano, sem escrever nada
+bash ~/sdd-open/bin/sdd-open.sh upgrade             # aplica depois do seu [y/N]
 ```
 
 O `init` nunca sobrescreve uma skill nem um script de `sdd/bin/` que você já tem, e o `sync` só
@@ -208,7 +209,7 @@ adaptadores uma vez.
 ## Diagnóstico a qualquer hora
 
 ```bash
-bash /tmp/sdd-open/bin/sdd-open.sh doctor
+bash ~/sdd-open/bin/sdd-open.sh doctor
 ```
 
 Mostra bash/git/python3, o que está instalado e, por agente, se o adaptador foi gerado, se o

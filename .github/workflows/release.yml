@@ -351,3 +351,10 @@ jobs:
           gh release create "$TAG" --target "$GITHUB_SHA" --title "sdd-open $TAG" \
             --notes-file dist/NOTAS.md --generate-notes \
             "dist/sdd-open-$TAG.tar.gz" dist/SHA256SUMS.txt dist/atestado.sigstore.json
+
+      # F55: the install and update commands in the docs follow the branch `publicada`, so it only moves after the
+      # Release exists. Re-running this job on an existing Release completes a move that failed.
+      - name: Advance the publicada branch
+        env:
+          TAG: ${{ steps.v.outputs.TAG }}
+        run: bash scripts/avancar-publicada.sh "$TAG"

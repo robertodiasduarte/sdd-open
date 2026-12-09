@@ -86,7 +86,7 @@
 | **Status** | Accepted | · | **Date** | 2026-12-09 |
 
 **Context:** AT-008 e AT-009: registro `vX-N-g<sha>` e pacote `vX`.
-**Choice:** `da_main <vk> <vp>` é verdadeiro só quando `vk` é exata e `vp` começa por `<vk>-`. Nesse caso, sem `--de`, o `upgrade` compara as impressões do registro com as do pacote (as 2 listas ordenadas): iguais ⇒ segue, com nada a mesclar, e regrava o registro; diferentes ⇒ 64 com a mensagem nova. Qualquer outro pacote mais velho continua recusado pelo texto de hoje. O `doctor` usa a mesma comparação.
+**Choice:** `da_main <vk> <vp>` é verdadeiro só quando `vk` é exata e `vp` começa por `<vk>-`. Nesse caso, sem `--de`, o `upgrade` compara as impressões do registro com as dos `instaláveis` do pacote (a mesma lista dos 2 lados, ordenada; nunca a de `conferiveis`, que só serve à assinatura): iguais ⇒ segue, com nada a mesclar, e regrava o registro; diferentes ⇒ 64 com a mensagem nova. Qualquer outro pacote mais velho continua recusado pelo texto de hoje. O `doctor` usa a mesma comparação.
 **Rationale:** o registro guarda o que o pacote instalou, não o que o aluno editou; por isso a edição dele não atrapalha a igualdade nem é tocada.
 **Alternatives Rejected:** 1. tratar `vX-N` como igual a `vX` na ordem das versões — rejeitada: aceitaria arquivos diferentes em silêncio · 2. comparar os arquivos do projeto — rejeitada: uma edição do aluno viraria recusa.
 **Consequences:** uma exceção a mais na regra de não rebaixar · ganhamos um caminho imediato para quem veio da `main`.

@@ -65,13 +65,14 @@ ele rodar, um por vez (troque `codex` pelo seu agente: `claude`, `codex`, `gemin
 `kimi`; Grok Build e GLM usam `claude`):
 
 ```bash
-git clone https://github.com/robertodiasduarte/sdd-open.git ~/sdd-open
+git clone -b publicada https://github.com/robertodiasduarte/sdd-open.git ~/sdd-open
 bash ~/sdd-open/bin/sdd-open.sh init --vendors codex --dry-run
 bash ~/sdd-open/bin/sdd-open.sh init --vendors codex --yes
 ```
 
 1. O `git clone` baixa o pacote para a pasta `sdd-open` da sua pasta pessoal. É lá que ele fica para
-   as próximas atualizações.
+   as próximas atualizações. O `-b publicada` baixa a última versão publicada. Já tem a pasta `~/sdd-open`, de outro
+   projeto? Pule o `git clone` e rode os 2 comandos `git` de "Quando sair versão nova".
 2. O `--dry-run` mostra o plano — o que vai ser criado (`+`) e o que muda (`~`), mais a contagem do
    que já está certo — **sem escrever nada**. Leia.
 3. O `--yes` aplica o plano. Ele é necessário porque o agente roda o comando sem um terminal onde
@@ -81,19 +82,31 @@ No fim, o `init` roda o `doctor` (o diagnóstico) e diz, por agente, o que foi p
 sobrescrito: se você já tem um `AGENTS.md`, o SDD Open só cuida do trecho entre os marcadores
 `<sdd-open-instructions>`.
 
+O `init` confere a assinatura do pacote antes de instalar, se o programa `gh` estiver no computador
+([como instalar](../../README.pt-BR.md#-conferir-a-assinatura)). Sem ele, o `init` avisa e instala do mesmo jeito.
+
 **Projeto que ainda não usa git?** O `init` para e diz "rode `git init` aqui". Antes, confira que a
 pasta **não** está dentro do iCloud, OneDrive, Dropbox ou Google Drive (eles corrompem o histórico do
 git); depois rode `git init -b main`, que só cria o git vazio — nada é salvo ainda — e repita o
 `init`. A `sdd-iniciar-repo` cuida do resto (seção 6).
 
 **Quando sair versão nova:** o `doctor`, a `sdd-new-session` (ao abrir uma frente) e a `sdd-release` avisam numa
-frase, sem parar nada: "Saiu a versão v2.18.0 do SDD Open (este projeto está na v2.17.0)". Para atualizar, quando quiser:
-1. `git pull` dentro da pasta `~/sdd-open`;
-2. `bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run` na pasta do projeto — mostra o plano sem escrever nada: o que
-   é igual, o que é novo, o que é do pacote sem edição sua (será atualizado) e o que você editou (não será tocado);
-3. `bash ~/sdd-open/bin/sdd-open.sh upgrade` — mostra o plano de novo e pergunta `[y/N]`. Ele copia o que é do pacote,
+frase, sem parar nada: "Saiu a versão v2.18.0 do SDD Open (este projeto está na v2.17.0)". Para atualizar, quando quiser,
+rode na pasta do projeto, um por vez:
+
+```bash
+git -C ~/sdd-open pull
+git -C ~/sdd-open checkout publicada
+bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run
+bash ~/sdd-open/bin/sdd-open.sh upgrade
+```
+
+1. Os 2 comandos `git` levam a pasta `~/sdd-open` à última versão publicada, inclusive se você instalou antes pela `main`;
+2. o `upgrade --dry-run` mostra o plano sem escrever nada: o que é igual, o que é novo, o que é do pacote sem edição sua
+   (será atualizado) e o que você editou (não será tocado);
+3. o `upgrade` mostra o plano de novo e pergunta `[y/N]` (se quem roda é o agente, ele usa `upgrade --yes`). Ele copia o que é do pacote,
    deixa a versão nova de cada arquivo que você editou em `sdd/upgrade/<versão>/` para você mesclar quando quiser,
-   roda o `sync` e o `doctor`, e **não commita nada**. Antes do plano, ele confere a assinatura do pacote e para se
+   roda o `sync` e o `doctor`, e **não commita nada**. Antes de perguntar, ele confere a assinatura do pacote e para se
    ela não confere ([o que é a assinatura](../../README.pt-BR.md#-conferir-a-assinatura));
 4. confira com `git status` e commite numa frente.
 
@@ -576,7 +589,7 @@ vez (troque `codex` pelo seu agente):
 
 ```bash
 git init -b main
-git clone https://github.com/robertodiasduarte/sdd-open.git ~/sdd-open
+git clone -b publicada https://github.com/robertodiasduarte/sdd-open.git ~/sdd-open
 bash ~/sdd-open/bin/sdd-open.sh init --vendors codex --dry-run
 bash ~/sdd-open/bin/sdd-open.sh init --vendors codex --yes
 ```

@@ -56,6 +56,13 @@ versao_pacote_menor() {
   [[ "${a}" < "${b}" ]]
 }
 
+# da_main PACOTE PROJETO → 0 se o projeto veio da main logo depois da versão publicada deste pacote (vX.Y.Z e
+# vX.Y.Z-N-g<sha>): o único pacote "mais velho" que o upgrade pode aceitar (F55, Decision 4).
+da_main() { versao_exata "${1}" && versao_valida "${2}" && [ "${2#"${1}"-}" != "${2}" ]; }
+
+# mesmas_impressoes A B → 0 se os 2 arquivos têm as mesmas linhas "<sha>  <caminho>", em qualquer ordem, e não são vazios.
+mesmas_impressoes() { [ -s "${1}" ] && [ "$(LC_ALL=C sort "${1}")" = "$(LC_ALL=C sort "${2}")" ]; }
+
 # instalaveis PACOTE → os caminhos (relativos à raiz) do MANIFEST.txt que o init instala no projeto: os arquivos das
 # skills do pacote (sdd-* e ux-review-builder) e os de sdd/ sob SDD_ENTRADAS_PACOTE. Só os que existem no pacote.
 instalaveis() {
@@ -126,7 +133,7 @@ registro_versao() {
 registro_impressoes() { tr -d '\r' < "${1}" | grep -E '^[0-9a-f]{64} [ *]' | registro_normaliza; }
 
 # registro_escrever DESTINO VERSAO [ASSINATURA] ← stdin: as impressões. Escreve num .sddtmp e troca com mv (nunca
-# pela metade). ASSINATURA (F51, só o upgrade passa): "conferida" ou "não conferida (<motivo>)", na linha assinatura:.
+# pela metade). ASSINATURA (F51 no upgrade, F55 no init): "conferida" ou "não conferida (<motivo>)", na linha assinatura:.
 registro_escrever() {
   local dest="${1}" v="${2}" a="${3:-}"
   {

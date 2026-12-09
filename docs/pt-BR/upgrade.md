@@ -24,6 +24,7 @@ Com o pacote num clone (`~/sdd-open`, como no guia do aluno), de dentro da pasta
 
 ```bash
 git -C ~/sdd-open pull                                  # traz a versão nova do pacote
+git -C ~/sdd-open checkout publicada                    # fica na última versão publicada
 bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run       # mostra o plano, sem escrever nada
 bash ~/sdd-open/bin/sdd-open.sh upgrade                 # mostra o plano de novo e pergunta [y/N]
 ```
@@ -32,9 +33,10 @@ Com o pacote baixado da página de Releases, troque `~/sdd-open` pela pasta extr
 
 ## A assinatura
 
-Antes de mostrar o plano, o `upgrade` confere se a pasta do pacote é a que foi publicada: baixa da Release o
+Depois de mostrar o plano e antes de perguntar, o `upgrade` confere se a pasta do pacote é a que foi publicada: baixa da Release o
 `sdd-open-<versão>.tar.gz` e o `atestado.sigstore.json` (2 MB), confere a assinatura com o `gh` e compara os arquivos
-do pacote baixado com os da sua pasta. Não pede login no GitHub.
+do pacote baixado com os da sua pasta, todos os que podem chegar ao projeto. Não pede login no GitHub. O `init` faz a
+mesma conferência antes de instalar.
 
 - Conferiu: `✅ assinatura: o pacote v2.46.0 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração`.
 - Não deu para conferir (sem `gh`, `gh` antigo, sem internet, versão do clone sem Release): `⚠️  assinatura: não
@@ -44,6 +46,15 @@ do pacote baixado com os da sua pasta. Não pede login no GitHub.
 
 O resultado fica no registro, na linha `assinatura: conferida` ou `assinatura: não conferida (<motivo>)`. Conferir à
 mão um pacote baixado: [Conferir a assinatura](../../README.pt-BR.md#-conferir-a-assinatura).
+
+## Projeto instalado pela `main`
+
+Antes, os comandos de instalar baixavam a `main`, que costuma estar à frente da última versão publicada. O registro
+desses projetos tem uma versão como `v2.46.1-5-g1a2b3c4`. Os comandos acima também servem para eles:
+
+- os arquivos do projeto são os mesmos da versão publicada: o `upgrade` aceita, e só o registro muda;
+- o projeto tem arquivos que ainda não saíram numa versão publicada: o `upgrade` para sem escrever nada (código `64`).
+  Não precisa fazer nada agora; quando sair a próxima versão, repita os comandos.
 
 ## O plano
 
@@ -91,4 +102,5 @@ parecer a versão do projeto (menos da metade dos arquivos batem), o plano avisa
 
 `0` atualizado, em dia, simulação ou cancelado · `1` falha de escrita (rode de novo, ele retoma) · `2` o pacote não
 confere com o publicado (nada foi escrito) · `64` uso ou pré-condição: sem registro e sem `--de`, `--de` que não é
-pacote, pacote mais velho que o projeto, versão do pacote desconhecida.
+pacote, pacote mais velho que o projeto, projeto da `main` com arquivos ainda não publicados, versão do pacote
+desconhecida.

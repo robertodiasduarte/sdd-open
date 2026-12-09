@@ -25,6 +25,7 @@ With the package in a clone (`~/sdd-open`), from inside the project folder:
 
 ```bash
 git -C ~/sdd-open pull                                  # fetch the new package version
+git -C ~/sdd-open checkout publicada                    # stay on the latest published version
 bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run       # show the plan, write nothing
 bash ~/sdd-open/bin/sdd-open.sh upgrade                 # show the plan again and ask [y/N]
 ```
@@ -34,9 +35,10 @@ With the package downloaded from the Releases page, replace `~/sdd-open` with th
 
 ## The signature
 
-Before showing the plan, `upgrade` checks that the package folder is the one that was published: it downloads
+After showing the plan and before asking, `upgrade` checks that the package folder is the one that was published: it downloads
 `sdd-open-<version>.tar.gz` and `atestado.sigstore.json` (2 MB) from the Release, checks the signature with `gh` and
-compares the files of the downloaded package with the ones in your folder. It needs no GitHub login.
+compares the files of the downloaded package with the ones in your folder, every one that can reach the project. It
+needs no GitHub login. `init` runs the same check before installing.
 
 - Checked: `✅ assinatura: o pacote v2.46.0 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração`.
 - Could not check (no `gh`, old `gh`, no internet, clone version without a Release): `⚠️  assinatura: não
@@ -46,6 +48,15 @@ compares the files of the downloaded package with the ones in your folder. It ne
 
 The result goes into the record, on the line `assinatura: conferida` or `assinatura: não conferida (<reason>)`. To
 check a downloaded package by hand: [Checking the signature](../README.md#-checking-the-signature).
+
+## Projects installed from `main`
+
+The install commands used to download `main`, which is usually ahead of the latest published version. The record of
+those projects has a version like `v2.46.1-5-g1a2b3c4`. The commands above work for them too:
+
+- the project has the same files as the published version: `upgrade` accepts it, and only the record changes;
+- the project has files that have not shipped in a published version yet: `upgrade` stops without writing anything
+  (code `64`). There is nothing to fix now; when the next version ships, repeat the commands.
 
 ## The plan
 
@@ -95,4 +106,4 @@ does not look like the project's version (fewer than half of the files match), t
 
 `0` upgraded, up to date, dry run or cancelled · `1` write failure (run again, it resumes) · `2` the package does not
 match the published one (nothing was written) · `64` usage or precondition: no record and no `--de`, `--de` that is
-not a package, package older than the project, unknown package version.
+not a package, package older than the project, project from `main` with unpublished files, unknown package version.

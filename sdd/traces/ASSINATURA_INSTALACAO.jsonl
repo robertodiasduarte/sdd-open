@@ -6,3 +6,5 @@
 {"ts":"2026-12-09T19:45:44Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"fim","fase":"ux-review"}
 {"ts":"2026-12-09T19:45:44Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-09T19:49:17Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-09T19:55:43Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-09T20:04:27Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"fim","fase":"build"}

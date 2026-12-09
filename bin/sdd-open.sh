@@ -36,7 +36,8 @@ ajuda() {
   cat <<'TXT'
 sdd-open — Spec-Driven Development agnóstico de agente
 
-  init    prepara o projeto: sdd/, .agents/skills/, AGENTS.md e os adaptadores do seu agente
+  init    prepara o projeto: sdd/, .agents/skills/, AGENTS.md e os adaptadores do seu agente; antes,
+          confere a assinatura do pacote como o upgrade
   sync    regenera os adaptadores a partir de .agents/skills/ (sdd/ nunca é tocado)
   doctor  mostra o que está instalado, o que cada agente vai enxergar e se saiu versão nova
   upgrade atualiza o projeto para a versão deste pacote: copia o que é do pacote e você não editou,
@@ -778,8 +779,27 @@ registro_do_init() {
   [ "${VERSAO_PKG}" != "desconhecida" ] || return 0
   tem_sha256 || return 0
   imp="$(instalaveis "${PKG}" | impressoes "${PKG}")" || { warn "não consegui calcular as impressões do pacote: o registro de versão não foi gravado"; return 0; }
-  printf '%s\n' "${imp}" | registro_escrever "${ROOT}/${REGISTRO_REL}" "${VERSAO_PKG}" \
+  printf '%s\n' "${imp}" | registro_escrever "${ROOT}/${REGISTRO_REL}" "${VERSAO_PKG}" "${ASSINATURA_LINHA}" \
     || die "${falha_escrita} (${REGISTRO_REL})" "verifique permissões e espaço em disco; rode init de novo" 1
+}
+
+# F51 e F55: a assinatura do pacote, antes do [y/N] (o --dry-run também mostra). Reprovou ⇒ sai 2 sem escrever nada; sem
+# gh, gh antigo, sem rede ou versão sem Release ⇒ avisa em 1 linha e segue.
+assinatura_aplicar() { # VERSAO PASTA_TEMPORARIA VERBO
+  local rc=0
+  assinatura_conferir "${1}" "${2}" "${3}" || rc=$?
+  if [ "${rc}" = 2 ]; then rm -rf "${2}"; die "${ASSINATURA_MSG}" "${ASSINATURA_CONSERTO}" 2; fi
+  printf '%s\n' "${ASSINATURA_MSG}"
+  if [ -n "${ASSINATURA_CONSERTO}" ]; then printf '→ %s\n' "${ASSINATURA_CONSERTO}"; fi
+}
+
+assinatura_do_init() {
+  local tmp
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/sdd-init.XXXXXX" 2>/dev/null)" \
+    || die "sem pasta temporária para conferir a assinatura" "confira o TMPDIR e rode de novo; nada foi escrito" 1
+  versao_do_pacote "${PKG}"
+  assinatura_aplicar "${VERSAO_PKG}" "${tmp}" init
+  rm -rf "${tmp}"
 }
 
 aplicar() {
@@ -900,7 +920,8 @@ doctor_versao() {
     0) : ;;
     10)
       if [ -d "${PKG}/.git" ] || [ -f "${PKG}/.git" ]; then
-        cmd="git -C ${PKG} pull, depois bash ${PKG}/bin/sdd-open.sh upgrade --dry-run (mostra o plano sem escrever)"
+        cmd="$(para_colar "${PKG}")"
+        cmd="git -C ${cmd} pull, depois git -C ${cmd} checkout publicada, depois bash $(para_colar "${PKG}/bin/sdd-open.sh") upgrade --dry-run (mostra o plano sem escrever)"
       else
         cmd="baixe o pacote em ${SDD_RELEASES_URL}/tag/${saida}, depois bash <pasta do pacote novo>/bin/sdd-open.sh upgrade --dry-run (mostra o plano sem escrever)"
       fi
@@ -1003,6 +1024,15 @@ doctor() {
   # pacote mais velho que o projeto: o upgrade dele recusa (64); o conselho é atualizar o pacote (revisão, rodada 4, R2)
   if [ -n "${vp}" ] && [ "${VERSAO_PKG}" != "desconhecida" ] && versao_pacote_menor "${VERSAO_PKG}" "${vp}"; then
     upg="este pacote (${VERSAO_PKG}) é mais velho que o projeto (${vp}): atualize o pacote (git pull no clone) e rode o doctor dele"
+    # F55: o projeto veio da main logo depois da versão deste pacote; a mesma comparação do upgrade diz qual é a saída
+    if da_main "${VERSAO_PKG}" "${vp}" && tem_sha256; then
+      if [ "$(registro_impressoes "${ROOT}/${REGISTRO_REL}" | LC_ALL=C sort)" = "$(instalaveis "${PKG}" | impressoes "${PKG}" | LC_ALL=C sort)" ]; then
+        mesma=1
+        info "este projeto foi instalado pela main — para passar à ${VERSAO_PKG} publicada: bash $(para_colar "${PKG}/bin/sdd-open.sh") upgrade"
+      else
+        upg="este projeto foi instalado pela main e tem arquivos que ainda não saíram numa versão publicada: quando sair a próxima versão, repita os comandos de atualizar"
+      fi
+    fi
   fi
   for s in $(skills_da_fonte "${pkg_skills}"); do
     if [ ! -f "${FONTE_SKILLS}/${s}/SKILL.md" ]; then
@@ -1077,7 +1107,7 @@ upgrade() {
            "rode o init primeiro: bash ${PKG}/bin/sdd-open.sh init --vendors <o seu agente>" 64
   versao_do_pacote "${PKG}"; vk="${VERSAO_PKG}"
   [ "${vk}" != "desconhecida" ] || die "não sei a versão deste pacote (sem VERSION carimbado, não é um clone e a pasta não se chama sdd-open-vX.Y.Z)" \
-    "baixe o pacote pela Release (${SDD_RELEASES_URL}) ou rode o upgrade do clone (git clone ${SDD_REMOTO_PADRAO})" 64
+    "baixe o pacote pela Release (${SDD_RELEASES_URL}) ou rode o upgrade do clone (git clone -b publicada ${SDD_REMOTO_PADRAO})" 64
   tem_sha256 || die "sem sha256sum, shasum nem python3: não consigo comparar os arquivos" \
     "instale um deles (o Git Bash já traz o sha256sum) e rode de novo" 64
   # Pasta de trabalho de upgrade anterior com mais de 1 dia é sobra (como o calço do python.sh): sai antes da nova.
@@ -1122,7 +1152,19 @@ upgrade() {
     die "este projeto não tem o registro de versão (foi instalado antes da v2.17.0, ou o registro foi apagado); para separar o que é do pacote do que você editou, preciso do pacote da versão que ele tem" \
       "com o clone do pacote: bash ${PKG}/bin/sdd-open.sh upgrade --de vX.Y.Z (a versão que o projeto tem) · sem o clone: baixe a Release dessa versão (${SDD_RELEASES_URL}), extraia e rode upgrade --de <pasta extraída> · não sabe a versão? veja a mensagem do commit que instalou o SDD Open (git log --reverse --oneline -- sdd/playbook.md | head -1) ou a Release que você baixou; nada foi escrito" 64
   fi
-  if versao_pacote_menor "${vk}" "${vp}"; then
+  instalaveis "${PKG}" | impressoes "${PKG}" > "${tmp}/novo" \
+    || die "não consegui calcular as impressões deste pacote" "confira o pacote e rode de novo; nada foi escrito" 1
+  # F55: projeto instalado pela main logo depois da versão deste pacote. Com os mesmos arquivos, só o registro muda; com
+  # arquivos ainda não publicados, o caminho é a próxima versão. Todo outro pacote mais velho continua recusado.
+  local veio_da_main=""
+  if [ -z "${DE_ARG}" ] && da_main "${vk}" "${vp}"; then
+    if ! mesmas_impressoes "${tmp}/antigo" "${tmp}/novo"; then
+      die "este projeto foi instalado pela main e tem arquivos que ainda não saíram numa versão publicada (projeto ${vp}, pacote ${vk}). Nada foi escrito." \
+        "não precisa fazer nada agora: quando sair a próxima versão, repita os comandos de atualizar." 64
+    fi
+    veio_da_main=1
+  fi
+  if [ -z "${veio_da_main}" ] && versao_pacote_menor "${vk}" "${vp}"; then
     die "este pacote (${vk}) é mais velho que o projeto (${vp})" "rode o upgrade do pacote mais novo: o upgrade não rebaixa; nada foi escrito" 64
   fi
   # com --de, o registro que já existe também vale: o upgrade não o rebaixa (revisão do código, rodada 6, R1)
@@ -1132,8 +1174,6 @@ upgrade() {
   fi
 
   # 2. classificação, numa passada só
-  instalaveis "${PKG}" | impressoes "${PKG}" > "${tmp}/novo" \
-    || die "não consegui calcular as impressões deste pacote" "confira o pacote e rode de novo; nada foi escrito" 1
   # if, não `[ ] && printf`: com pipefail, um último arquivo ausente faria o laço sair 1 e derrubar o upgrade
   cut -c67- "${tmp}/novo" | while IFS= read -r f; do if [ -f "${ROOT}/${f}" ]; then printf '%s\n' "${f}"; fi; done \
     | impressoes "${ROOT}" > "${tmp}/proj" \
@@ -1186,6 +1226,7 @@ upgrade() {
 
   # 3. o plano (U4)
   say "upgrade ${vp} → ${vk} — plano"
+  if [ -n "${veio_da_main}" ]; then info "versão: este projeto foi instalado pela main, com os mesmos arquivos da ${vk} publicada; só o registro muda."; fi
   printf '= %s iguais ao pacote novo (nada a fazer)\n' "${n_igual}"
   if [ "${VERBOSE}" = "1" ]; then upgrade_nomes "${tmp}/c_igual"; fi
   if [ "${n_novo}" != 0 ]; then printf '+ %s novos (copiar)\n' "${n_novo}"; upgrade_nomes "${tmp}/c_novo"; fi
@@ -1209,13 +1250,7 @@ upgrade() {
   if [ -f "${reg}" ] && [ -z "${DE_ARG}" ] && [ "$(versao_chave "${vk}")" != "$(versao_chave "${vp}")" ]; then
     printf '~ %s (registro: %s → %s)\n' "${REGISTRO_REL}" "${vp}" "${vk}"
   fi
-  # F51: a assinatura do pacote, antes do [y/N] (o --dry-run também mostra). Reprovou ⇒ sai 2 sem escrever nada;
-  # sem gh, gh antigo, sem rede ou versão sem Release ⇒ avisa em 1 linha e segue (DESIGN Decision 4).
-  local rc_ass=0
-  assinatura_conferir "${vk}" "${tmp}" || rc_ass=$?
-  [ "${rc_ass}" != 2 ] || die "${ASSINATURA_MSG}" "${ASSINATURA_CONSERTO}" 2
-  printf '%s\n' "${ASSINATURA_MSG}"
-  if [ -n "${ASSINATURA_CONSERTO}" ]; then printf '→ %s\n' "${ASSINATURA_CONSERTO}"; fi
+  assinatura_aplicar "${vk}" "${tmp}" upgrade
   printf 'Nada que você editou será tocado. Nada será commitado.\n'
   if [ "${DRY_RUN}" = "1" ]; then resultado "DRY-RUN" "nada foi escrito; rode sem --dry-run para aplicar."; return 0; fi
   confirmar
@@ -1314,6 +1349,7 @@ if ! plano_tem_mudanca; then
   [ "${VERBO}" = "init" ] && doctor
   resultado "EM DIA" "nada a fazer."; exit 0
 fi
+if [ "${VERBO}" = "init" ]; then assinatura_do_init; fi
 if [ "${DRY_RUN}" = "1" ]; then resultado "DRY-RUN" "nada foi escrito; rode sem --dry-run para aplicar."; exit 0; fi
 confirmar
 aplicar

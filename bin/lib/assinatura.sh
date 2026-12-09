@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# assinatura.sh — a conferência do atestado de origem do pacote, chamada pelo upgrade (F51, DESIGN Decision 4).
-# Carregado pelo sdd-open.sh. Não escreve no projeto: baixa para dentro da pasta temporária do upgrade e só lê.
+# assinatura.sh — a conferência do atestado de origem do pacote, chamada pelo upgrade (F51) e pelo init (F55).
+# Carregado pelo sdd-open.sh. Não escreve no projeto: baixa para dentro da pasta temporária de quem chama e só lê.
 #
-# O atestado (Sigstore, criado pelo workflow de release do sdd-open antes da Release) cobre o .tar.gz; o upgrade roda
+# O atestado (Sigstore, criado pelo workflow de release do sdd-open antes da Release) cobre o .tar.gz; o sdd-open.sh roda
 # de uma pasta (clone ou pacote extraído). Por isso: baixa o .tar.gz e o atestado da Release da versão do pacote,
-# confere com o gh (sem login, por --bundle), e só então extrai e compara a impressão de cada instalável com a da pasta.
+# confere com o gh (sem login, por --bundle), e só então extrai e compara com a pasta tudo o que pode chegar ao projeto.
 #
-# assinatura_conferir VK TMP  (TMP/novo já tem as impressões da pasta: instalaveis | impressoes)
+# assinatura_conferir VK TMP VERBO  (VERBO: init ou upgrade; só muda as palavras da mensagem)
 #   0  conferida, ou não conferida (sem gh, gh antigo, sem rede, versão sem Release): ASSINATURA_LINHA e
-#      ASSINATURA_MSG preenchidas; o upgrade segue
+#      ASSINATURA_MSG preenchidas; quem chama segue
 #   2  reprovou (a assinatura não confere, ou a pasta difere do publicado): ASSINATURA_MSG e ASSINATURA_CONSERTO
 # Decide pelo código de saída do gh, nunca pelo texto: fora da tela ele não imprime nada (prova da F51).
 #
@@ -20,20 +20,64 @@ SDD_SIGNER="robertodiasduarte/sdd-open/.github/workflows/release.yml"
 
 ASSINATURA_LINHA=""; ASSINATURA_MSG=""; ASSINATURA_CONSERTO=""
 
+ASSINATURA_SEGUE="o upgrade segue"
+
+# para_colar CAMINHO → o caminho pronto para colar no terminal: entre aspas simples quando tem espaço, acento ou outro
+# sinal (a pasta pessoal do Windows costuma ter). Não usa printf %q: no bash 3.2 ele troca o acento por \303\255.
+para_colar() {
+  local LC_ALL=C p="${1}" q="'\\''"
+  case "${p}" in
+    *[!A-Za-z0-9_./~:+-]*) printf "'%s'" "${p//\'/${q}}" ;;
+    *) printf '%s' "${p}" ;;
+  esac
+}
+
+# conferiveis PACOTE → o caminho de todo arquivo que o init ou o upgrade pode levar ao projeto, um por linha. Pelo disco e
+# não pelo MANIFEST.txt: o init copia pastas inteiras, e um arquivo plantado fora da lista iria junto (F55, Decision 2).
+conferiveis() {
+  ( cd "${1}" 2>/dev/null || exit 1
+    local e
+    set -- AGENTS.md.tmpl MANIFEST.txt bin sdd/fixtures sdd/config.example.yaml .agents/skills/ux-review-builder
+    for e in ${SDD_ENTRADAS_PACOTE}; do set -- "$@" "sdd/${e}"; done
+    for e in .agents/skills/sdd-*; do set -- "$@" "${e}"; done
+    find "$@" ! -type d ! -name .DS_Store 2>/dev/null | LC_ALL=C sort )
+}
+
+# conferiveis_impressoes PACOTE → "<sha256>  <caminho>" de cada conferível. O que não é arquivo comum legível (atalho,
+# sem permissão) sai com uma marca no lugar do sha256: difere sempre, em vez de escapar da comparação.
+conferiveis_impressoes() {
+  local lista f
+  lista="$(conferiveis "${1}")" || return 1
+  printf '%s\n' "${lista}" | while IFS= read -r f; do
+    if [ -f "${1}/${f}" ] && [ ! -L "${1}/${f}" ] && [ -r "${1}/${f}" ]; then printf '%s\n' "${f}"; fi
+  done | impressoes "${1}" || return 1
+  printf '%s\n' "${lista}" | while IFS= read -r f; do
+    if [ ! -f "${1}/${f}" ] || [ -L "${1}/${f}" ] || [ ! -r "${1}/${f}" ]; then printf '%064d  %s\n' 0 "${f}"; fi
+  done
+}
+
 # não conferida: o motivo curto vai para o registro; a frase e o conserto, para a tela.
 assinatura_nao() { # $1=motivo curto  $2=frase  $3=conserto (pode ser vazio)
   ASSINATURA_LINHA="não conferida (${1})"
-  ASSINATURA_MSG="⚠️  assinatura: não conferida — ${2}; o upgrade segue."
+  ASSINATURA_MSG="⚠️  assinatura: não conferida — ${2}; ${ASSINATURA_SEGUE}."
   ASSINATURA_CONSERTO="${3}"
 }
 
 assinatura_conferir() {
-  local vk="${1}" d="${2}/assinatura" base="${SDD_OPEN_DL_BASE:-${SDD_DL_PADRAO}}" ajuda rc rem dif n
+  local vk="${1}" d="${2}/assinatura" verbo="${3}" base="${SDD_OPEN_DL_BASE:-${SDD_DL_PADRAO}}" ajuda rc rem dif n
+  local nao="não atualize" repita="repita o upgrade" pasta
+  pasta="$(para_colar "${PKG}")"; ASSINATURA_SEGUE="o upgrade segue"
+  if [ "${verbo}" = init ]; then
+    ASSINATURA_SEGUE="a instalação segue"; nao="não instale"; repita="repita o init (se ele já instalou, rode o upgrade)"
+  fi
   ASSINATURA_LINHA=""; ASSINATURA_MSG=""; ASSINATURA_CONSERTO=""
   case "${vk}" in
+    desconhecida)
+      assinatura_nao "versão desconhecida" "não sei a versão deste pacote" "baixe o pacote pelos comandos de instalar do README"
+      return 0 ;;
     *-*-g*)
       assinatura_nao "versão sem Release" "a versão ${vk} do clone não tem Release" \
-        "para conferir, use uma versão publicada: git -C ${PKG} checkout ${vk%%-*}"
+        "para usar a versão publicada: git -C ${pasta} pull, depois git -C ${pasta} checkout publicada, e ${repita}"
       return 0 ;;
   esac
   if ! command -v gh >/dev/null 2>&1; then
@@ -68,21 +112,23 @@ assinatura_conferir() {
   if ! gh attestation verify "${d}/sdd-open-${vk}.tar.gz" --repo "${SDD_REPO_OFICIAL}" --bundle "${d}/atestado.sigstore.json" \
        --signer-workflow "${SDD_SIGNER}" >/dev/null 2>&1; then
     ASSINATURA_MSG="assinatura: o pacote baixado da Release ${vk} não confere com a assinatura. Nada foi escrito no projeto."
-    ASSINATURA_CONSERTO="tente de novo em alguns minutos; se repetir, não atualize e avise em github.com/${SDD_REPO_OFICIAL}/issues"
+    ASSINATURA_CONSERTO="tente de novo em alguns minutos; se repetir, ${nao} e avise em github.com/${SDD_REPO_OFICIAL}/issues"
     rm -rf "${d}"; return 2
   fi
-  # só depois de conferido: extrai dentro da pasta temporária e compara as impressões dos instaláveis
+  # só depois de conferido: extrai dentro da pasta temporária e compara tudo o que pode chegar ao projeto
   mkdir -p "${d}/x" && tar -xzf "${d}/sdd-open-${vk}.tar.gz" -C "${d}/x" 2>/dev/null \
-    && instalaveis "${d}/x/sdd-open-${vk}" | impressoes "${d}/x/sdd-open-${vk}" > "${d}/pub" \
+    && conferiveis_impressoes "${d}/x/sdd-open-${vk}" > "${d}/pub" && [ -s "${d}/pub" ] \
     || { assinatura_nao "sem rede" "o pacote baixado não abriu" ""; rm -rf "${d}"; return 0; }
+  conferiveis_impressoes "${PKG}" > "${d}/pasta" \
+    || { assinatura_nao "sem sha256" "não consegui calcular as impressões da pasta do pacote" ""; rm -rf "${d}"; return 0; }
   dif="$(awk -v P="${d}/pub" '
     BEGIN { while ((getline l < P) > 0) pub[substr(l, 67)] = substr(l, 1, 64) }
     { k = substr($0, 67); if (!(k in pub) || pub[k] != substr($0, 1, 64)) print k; seen[k] = 1 }
-    END { for (k in pub) if (!(k in seen)) print k }' "${2}/novo" | sort)"
+    END { for (k in pub) if (!(k in seen)) print k }' "${d}/pasta" | LC_ALL=C sort)"
   if [ -n "${dif}" ]; then
     n="$(printf '%s\n' "${dif}" | grep -c .)"
     ASSINATURA_MSG="assinatura: ${n} arquivo(s) da pasta ${PKG} diferem do pacote publicado ${vk} ($(printf '%s\n' "${dif}" | head -3 | paste -sd, - | sed 's/,/, /g')). Nada foi escrito no projeto."
-    ASSINATURA_CONSERTO="se você não mexeu nessa pasta, não a use: baixe o pacote de novo em ${SDD_RELEASES_URL}/tag/${vk}. Se mexeu de propósito, desfaça: git -C ${PKG} status mostra o que mudou."
+    ASSINATURA_CONSERTO="se você não mexeu nessa pasta, não a use: baixe o pacote de novo em ${SDD_RELEASES_URL}/tag/${vk}. Se mexeu de propósito, desfaça: git -C ${pasta} status mostra o que mudou."
     rm -rf "${d}"; return 2
   fi
   ASSINATURA_LINHA="conferida"
