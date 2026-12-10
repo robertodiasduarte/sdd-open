@@ -47,6 +47,7 @@
 
 ## Casos e testes em aberto
 
+- **Não conte o `exit: 0` de 2026-12-10T09:47:58Z no trace:** o Verify Gate foi encerrado na pausa, e a saída dele não tem resultado final. Provável defeito: o `verify-gate.sh` grava 0 quando é interrompido. Não investigado; conferir depois da release.
 - Os comandos dos documentos usam `~/sdd-open`. Com apóstrofo no nome da pasta pessoal do Windows, devem falhar pelo mesmo motivo; não testado. Raro e anterior à frente: recomendado tratar depois.
 - Até a próxima versão sair, instalações antigas podem ver "saiu a v2.47.0", que não tem Release.
 
