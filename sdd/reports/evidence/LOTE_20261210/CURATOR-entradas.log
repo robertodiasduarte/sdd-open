@@ -1,0 +1,30 @@
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/F23A1_CONTRATO_FERRAMENTA/20261206T235918Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-c209af46ea25/LOTE_F23A1_CONTRATO_FERRAMENTA_20261206T235918Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/HOTFIX_SNYK_FALSO_POSITIVO/20261207T195236Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-c209af46ea25/LOTE_HOTFIX_SNYK_FALSO_POSITIVO_20261207T195236Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/PLAYBOOK_ID_4_CARACTERES/20261208T191142Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-c209af46ea25/LOTE_PLAYBOOK_ID_4_CARACTERES_20261208T191142Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/ASSINATURA_SKILLS/20261209T170203Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-c209af46ea25/LOTE_ASSINATURA_SKILLS_20261209T170203Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/ASSINATURA_SKILLS_BY_RDD/20261209T181424Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-c209af46ea25/LOTE_ASSINATURA_SKILLS_BY_RDD_20261209T181424Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/ASSINATURA_INSTALACAO/20261210T212053Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-c209af46ea25/LOTE_ASSINATURA_INSTALACAO_20261210T212053Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]

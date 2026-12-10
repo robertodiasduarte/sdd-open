@@ -1,0 +1,57 @@
+$ bash sdd/bin/playbook-curator.sh --aplicar "${TMPDIR:-/tmp}/lote-delta.txt" sdd/playbook.md > "${TMPDIR:-/tmp}/novo.md"
+RESULTADO: DELTA APLICADO (52 linha(s))
+→ o stdout é o playbook novo: rode o playbook-lint.sh nele antes de copiar por cima.
+--- lote-delta.txt
+LM-035 ajudou+1
+LM-053 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-012 ajudou+1
+LM-054 ajudou+1
+ADD Reviews / harness :: sup: `git add -f` `__pycache__` `.pyc` `publish-gate` `undeclared file` :: `git add -f <pasta>` (usado para pôr no commit evidência que o `.gitignore` barra) força junto os `.pyc` e `__pycache__` da pasta; o `publish-gate` recusa o pacote ("undeclared file") só depois de montar a cópia limpa, e a volta do Verify Gate se perde (F23A1: 2 `.pyc`, +1 rodada do `sdd-drive.sh`, ~50 min). **Do instead:** `git add -f` só com o caminho exato de cada arquivo, nunca com uma pasta, e `git ls-files | grep -c '\.pyc$'` igual a 0 antes do commit que vai para o gate. → ficha: — · promovido_para: —
+LM-038 ajudou+1
+LM-061 ajudou+1
+LM-044 ajudou+1
+LM-058 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+ADD Reviews / harness :: sup: `CHANGELOG.md` `scanner` `skills.sh` `Snyk` :: O scanner da vitrine de skills lê a pasta inteira da skill, não só o SKILL.md: na HOTFIX_SNYK_FALSO_POSITIVO, o CHANGELOG que contava o conserto com as palavras tiradas (credencial, o código do alerta) devolvia o gatilho, e a revisão pegou. **Do instead:** escreva o changelog de um conserto de selo sem o vocabulário do alerta e teste a ausência em todo .md e .json da pasta da skill, não num arquivo só. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-005 ajudou+1
+LM-006 ajudou+1
+LM-009 ajudou+1
+LM-014 ajudou+1
+LM-018 ajudou+1
+LM-046 ajudou+1
+LM-068 ajudou+1
+LM-006 ajudou+1
+LM-012 ajudou+1
+LM-031 ajudou+1
+LM-037 ajudou+1
+LM-050 ajudou+1
+LM-070 ajudou+1
+LM-073 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-058 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-006 ajudou+1
+LM-009 ajudou+1
+LM-012 ajudou+1
+LM-013 ajudou+1
+LM-031 ajudou+1
+LM-037 ajudou+1
+LM-042 ajudou+1
+LM-050 ajudou+1
+LM-065 ajudou+1
+LM-068 ajudou+1
+LM-070 ajudou+1
+LM-073 ajudou+1
+[exit=0]
