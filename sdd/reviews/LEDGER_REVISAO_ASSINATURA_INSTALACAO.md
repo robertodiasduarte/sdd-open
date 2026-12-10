@@ -9,12 +9,15 @@ Rodada D1, do DESIGN (US$ 0,0022). Os 8 achados da revisão fresca com execuçã
 Rodada 1, do código (US$ 0,0041): 1 achado grave, o auditor concordou; aplicado.
 Rodada 2, do código (US$ 0,0041): 1 achado grave e 1 médio, o auditor concordou; aplicados.
 Rodada 3, do código (US$ 0,0045): 1 achado grave, o auditor concordou, aplicado; 1 novo do auditor, rebatido.
+Rodada 4, do código (US$ 0,0049), acima do teto com o OK do Roberto: 1 achado grave aplicado e 1 médio rebatido.
+Dispensa: o conserto da rodada 4 não passou por nova revisão externa; decisão do Roberto em 2026-12-09 ("corrigir e encerrar").
 Uma execução foi interrompida por mim, porque o teste ia mudar; a pasta dela não tem veredito.
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
 sem resultado: rodada=2 EXTERNAL_REVIEW_20261209-211720 — interrompida antes do veredito
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
@@ -25,3 +28,5 @@ sem resultado: rodada=2 EXTERNAL_REVIEW_20261209-211720 — interrompida antes d
 | R2 | MED | APLICADA | rodada=2 | a `main` do cenário fica à frente da versão nova; a sabotagem do AT-002 (fetch por status) fica vermelha | nao | EXTERNAL_REVIEW_20261209-211833 |
 | R1 | HIGH | APLICADA | rodada=3 | teste: tests/test_f55_assinatura_instalacao.py::AT004_NaoAvanca.test_versao_maior_chega_entre_a_leitura_e_o_envio · o envio só vale se a ponta ainda for a lida | sim | EXTERNAL_REVIEW_20261209-212531 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | a pasta que não dá para abrir entra na lista como ela mesma e reprova (`bin/lib/assinatura.sh`, `conferiveis`); coberto por `test_pasta_a_mais_sem_permissao_reprova_sozinha` e `test_pasta_ou_arquivo_sem_permissao_nao_desliga_a_conferencia`, verdes no código revisado | nao | EXTERNAL_REVIEW_20261209-212531 |
+| R1 | HIGH | APLICADA | rodada=4 | teste: tests/test_f55_assinatura_instalacao.py::AT006_Reprova.test_pacote_assinado_que_nao_abre_para · falha ao abrir o pacote assinado para com código 2 | sim | EXTERNAL_REVIEW_20261209-213105 |
+| R2 | MED | REBATIDA_EVIDENCIA | rodada=4 | o `sdd-open.sh` só roda em bash (no Windows, Git Bash ou WSL, `docs/pt-BR/quickstart.md`), e o comando é colado nesse terminal; pasta com apóstrofo coberta por `test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento`; o auditor não confirmou (DISAGREE_CONCERN) | nao | EXTERNAL_REVIEW_20261209-213105 |

@@ -632,6 +632,18 @@ class AT006_Reprova(ComPacoteBaixado):
                 finally:
                     (pkg / rel).chmod(0o755)
 
+    def test_pacote_assinado_que_nao_abre_para(self):
+        """Revisão do código, rodada 4: com o disco cheio, o tar falhava e a pasta adulterada era instalada."""
+        pkg = self.baixa(V1)
+        self.adultera(pkg)
+        d = self.tmp / "tar-sem-espaco"
+        d.mkdir()
+        (d / "tar").write_text("#!/bin/bash\necho 'No space left on device' >&2\nexit 1\n", encoding="utf-8")
+        (d / "tar").chmod(0o755)
+        out = self.para(pkg, "init", "não consegui abrir", env=dict(self.env, PATH=str(d) + os.pathsep + self.env["PATH"]))
+        self.assertIn("espaço em disco", out)
+        self.assertNotIn("sem internet", out)
+
     def test_sobra_do_python_reprova_e_o_comando_mostrado_resolve(self):
         self.clona("publicada")
         rel = "sdd/bin/__pycache__/report-lint.cpython-39.pyc"

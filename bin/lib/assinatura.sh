@@ -9,7 +9,7 @@
 # assinatura_conferir VK TMP VERBO  (VERBO: init ou upgrade; só muda as palavras da mensagem)
 #   0  conferida, ou não conferida (sem gh, gh antigo, sem rede, versão sem Release): ASSINATURA_LINHA e
 #      ASSINATURA_MSG preenchidas; quem chama segue
-#   2  reprovou (a assinatura não confere, ou a pasta difere do publicado): ASSINATURA_MSG e ASSINATURA_CONSERTO
+#   2  reprovou (a assinatura não confere, a pasta difere do publicado, ou o pacote assinado não abriu): ASSINATURA_MSG e ASSINATURA_CONSERTO
 # Decide pelo código de saída do gh, nunca pelo texto: fora da tela ele não imprime nada (prova da F51).
 #
 # ⚠️ bash 3.2 · sem declare -A · ${VAR} com chaves antes de não-ASCII.
@@ -127,11 +127,13 @@ assinatura_conferir() {
     ASSINATURA_CONSERTO="tente de novo em alguns minutos; se repetir, ${nao} e avise em github.com/${SDD_REPO_OFICIAL}/issues"
     rm -rf "${d}"; return 2
   fi
+  # Daqui em diante a pasta do aluno é que está em prova: o que impede a comparação para (2), nunca "não conferida".
   # só depois de conferido: extrai dentro da pasta temporária e compara tudo o que pode chegar ao projeto
   mkdir -p "${d}/x" && tar -xzf "${d}/sdd-open-${vk}.tar.gz" -C "${d}/x" 2>/dev/null \
     && conferiveis_impressoes "${d}/x/sdd-open-${vk}" > "${d}/pub" && [ -s "${d}/pub" ] \
-    || { assinatura_nao "sem rede" "o pacote baixado não abriu" ""; rm -rf "${d}"; return 0; }
-  # Daqui em diante a pasta é que está em prova: o que não deu para ler falta na lista e reprova, nunca "não conferida".
+    || { ASSINATURA_MSG="assinatura: não consegui abrir o pacote ${vk} baixado para comparar com a pasta ${PKG}. Nada foi escrito no projeto."
+         ASSINATURA_CONSERTO="confira o espaço em disco e rode de novo"
+         rm -rf "${d}"; return 2; }
   conferiveis_impressoes "${PKG}" > "${d}/pasta" || :
   dif="$(awk -v P="${d}/pub" '
     BEGIN { while ((getline l < P) > 0) pub[substr(l, 67)] = substr(l, 1, 64) }

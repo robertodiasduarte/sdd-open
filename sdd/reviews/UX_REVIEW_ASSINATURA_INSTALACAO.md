@@ -201,6 +201,7 @@ Guia, quickstart e `upgrade.md` usam os mesmos comandos de git; o `upgrade --dry
 | Reprovou a assinatura, no `init` | o texto da F51, com `não instale` no lugar de `não atualize` |
 | Pasta difere | o texto da F51, com `status --ignored` |
 | ↳ só sobra do Python | `→ são sobras do Python, de quando um script rodou nessa pasta. Apague: find <pasta> -name __pycache__ -type d -prune -exec rm -rf {} +, e rode de novo` |
+| Pacote assinado que não abriu | `🛑 assinatura: não consegui abrir o pacote <vX> baixado para comparar com a pasta <pasta>. Nada foi escrito no projeto.` / `→ confira o espaço em disco e rode de novo` |
 | Projeto da `main`, arquivos iguais | `ℹ️  versão: este projeto foi instalado pela main, com os mesmos arquivos da <vX> publicada; só o registro muda.` |
 | Projeto da `main`, arquivos diferentes | `🛑 este projeto foi instalado pela main e tem arquivos que ainda não saíram numa versão publicada (projeto <vX-N-gsha>, pacote <vX>). Nada foi escrito.` / `→ não precisa fazer nada agora: quando sair a próxima versão, repita os comandos de atualizar.` |
 | `doctor`, saiu versão nova, pacote num clone | `→ git -C <pasta> fetch`, depois `checkout publicada`, depois `pull`, depois `bash <pasta>/bin/sdd-open.sh upgrade --dry-run (mostra o plano sem escrever)` |
@@ -273,6 +274,7 @@ None - ready for Design.
 | 1.0 | 2026-12-09 | ux-review-command | Versão inicial |
 | 1.1 | 2026-12-09 | ux-review-command | Mensagem do pacote sem versão conhecida, caso achado no Design |
 | 1.2 | 2026-12-09 | ux-review-command | Bloco de atualizar com `fetch`, `checkout` e `pull`; linha para quem não tem a pasta; sobra do Python; `doctor` do projeto da `main` com arquivos não publicados |
+| 1.3 | 2026-12-09 | ux-review-command | Mensagem do pacote assinado que não abriu (revisão do código, rodada 4) |
 
 ---
 
