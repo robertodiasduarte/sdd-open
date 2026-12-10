@@ -86,6 +86,7 @@ A F51 assinou as Releases e pôs a conferência no `upgrade`, mas o aluno que se
 
 ### Decidi sozinho
 
+- [x] (3-UX) O bloco de atualizar passou a ter 3 comandos de git (`fetch`, `checkout publicada`, `pull`) → com 2, a pasta que já tinha a `publicada` e estava em outra branch parava numa versão velha. Desfazer: rever a UX review 1.2.
 - [x] (9-conclusão) Pipeline autônomo até a release, autorizado pelo Roberto em 2026-12-09; criar a `publicada` e publicar continuam pedindo OK.
 - [x] (6-edge cases) A Release saiu e o GitHub recusou o avanço da `publicada` → job vermelho com o comando para avançar à mão; a versão seguinte também recupera a branch. Desfazer: rever o AT-004.
 - [x] (1-escopo) O quickstart e o `upgrade.md` ensinam os mesmos comandos → mudam junto com o guia e os READMEs. Desfazer: tirar os 4 arquivos do AT-001 e do AT-002.

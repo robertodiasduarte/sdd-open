@@ -52,7 +52,7 @@ A interface é texto: os comandos que o aluno copia, as mensagens do `init`, do 
 
 | Priority | Area | Finding | Recommendation |
 |----------|------|---------|----------------|
-| MUST | Self-Evident | Um comando para quem está na `main` e outro para quem está na `publicada` obrigaria o aluno a saber onde está | um bloco só: `git -C ~/sdd-open pull` e `git -C ~/sdd-open checkout publicada`. Testado a partir da `main`, da `publicada` e de uma tag: os 3 chegam à v2.46.1 (na tag, o `pull` reclama, e o `checkout` resolve) |
+| MUST | Self-Evident | Um comando para quem está na `main` e outro para quem está na `publicada` obrigaria o aluno a saber onde está | um bloco só: `fetch`, `checkout publicada` e `pull`. O gate o executa a partir de 6 estados da pasta (a versão 1.1, só com `pull` e `checkout`, parava numa versão velha em 2 deles) |
 | MUST | Confiança | Os READMEs e o quickstart põem o pacote em `/tmp`, que o sistema limpa. Com a conferência no `init` e no `upgrade`, um arquivo apagado ali vira reprovação ("diferem do pacote publicado") | usar `~/sdd-open`, como o guia |
 | MUST | CLI | As mensagens da F51 dizem "o upgrade segue" e "não atualize"; no `init` seriam falsas | "a instalação segue" e "não instale" no `init` |
 | MUST | CLI | O conserto atual (`git checkout v2.46.1`) prende a pasta numa tag, e o próximo `git pull` falha | o conserto passa a ser o bloco de atualizar |
@@ -157,25 +157,27 @@ cd meu-projeto && bash ~/sdd-open/bin/sdd-open.sh init --vendors codex   # ou cl
 Para atualizar, de dentro da pasta do projeto:
 
 ```bash
-git -C ~/sdd-open pull
+git -C ~/sdd-open fetch
 git -C ~/sdd-open checkout publicada
+git -C ~/sdd-open pull
 bash ~/sdd-open/bin/sdd-open.sh upgrade
 ```
 
 Esses comandos sempre levam à última versão publicada, inclusive se você instalou antes pela `main`.
+Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de Instalar, acima.
 ````
 
 Guia, quickstart e `upgrade.md` usam os mesmos comandos de git; o `upgrade --dry-run` continua antes do `upgrade` onde já estava. No guia, os passos de atualizar viram um bloco copiável.
 
 ### Guia do aluno, depois do passo do `git clone`
 
-> O `-b publicada` baixa a última versão publicada. Já tem a pasta `~/sdd-open`, de outro projeto? Pule o `git clone` e rode os 2 comandos `git` de "Quando sair versão nova".
+> O `-b publicada` baixa a última versão publicada. Já tem a pasta `~/sdd-open`, de outro projeto? Pule o `git clone` e rode os 3 comandos `git` de "Quando sair versão nova".
 
 > O `init` confere a assinatura do pacote antes de instalar, se o programa `gh` estiver no computador ([como instalar](../../README.pt-BR.md#-conferir-a-assinatura)). Sem ele, o `init` avisa e instala do mesmo jeito.
 
 ### Seção da assinatura (READMEs), no lugar de "Se você atualiza pelo `sdd-open.sh upgrade`…"
 
-> **Quando é automático.** O `sdd-open.sh` confere sozinho ao instalar (`init`) e ao atualizar (`upgrade`), se 3 condições valem: o pacote é uma versão publicada (os comandos de [Instalar](#instalar-2-comandos) cuidam disso), o `gh` está instalado (passo 1 abaixo) e há internet.
+> **Quando é automático.** O `sdd-open.sh` confere sozinho ao instalar (`sdd-open.sh init`) e ao atualizar (`sdd-open.sh upgrade`), se 3 condições valem: o pacote é uma versão publicada (os comandos de [Instalar](#instalar-2-comandos) cuidam disso), o `gh` está instalado (passo 1 abaixo) e há internet.
 >
 > - Conferiu: aparece `✅ assinatura:` e ele continua.
 > - Faltou uma condição: aparece `⚠️ assinatura: não conferida`, com o motivo, e ele continua sem conferir.
@@ -193,15 +195,17 @@ Guia, quickstart e `upgrade.md` usam os mesmos comandos de git; o `upgrade --dry
 |---|---|
 | Conferindo, conferida, sem `gh`, `gh` antigo, sem rede | os textos da F51, com `<segue>` |
 | Clone fora de uma versão publicada | `⚠️  assinatura: não conferida — a versão <vX-N-gsha> do clone não tem Release; <segue>.` |
-| ↳ conserto no `upgrade` | `→ para usar a versão publicada: git -C <pasta> pull` · depois `git -C <pasta> checkout publicada` · e repita o upgrade |
+| ↳ conserto no `upgrade` | `→ para usar a versão publicada: git -C <pasta> fetch, depois git -C <pasta> checkout publicada, depois git -C <pasta> pull, e repita o upgrade` |
 | ↳ conserto no `init` | o mesmo, terminando em `e repita o init (se ele já instalou, rode o upgrade)` |
 | Pacote sem versão conhecida (`init`) | `⚠️  assinatura: não conferida — não sei a versão deste pacote; a instalação segue.` / `→ baixe o pacote pelos comandos de instalar do README` |
 | Reprovou a assinatura, no `init` | o texto da F51, com `não instale` no lugar de `não atualize` |
-| Pasta difere | o texto da F51 |
+| Pasta difere | o texto da F51, com `status --ignored` |
+| ↳ só sobra do Python | `→ são sobras do Python, de quando um script rodou nessa pasta. Apague: find <pasta> -name __pycache__ -type d -prune -exec rm -rf {} +, e rode de novo` |
 | Projeto da `main`, arquivos iguais | `ℹ️  versão: este projeto foi instalado pela main, com os mesmos arquivos da <vX> publicada; só o registro muda.` |
 | Projeto da `main`, arquivos diferentes | `🛑 este projeto foi instalado pela main e tem arquivos que ainda não saíram numa versão publicada (projeto <vX-N-gsha>, pacote <vX>). Nada foi escrito.` / `→ não precisa fazer nada agora: quando sair a próxima versão, repita os comandos de atualizar.` |
-| `doctor`, saiu versão nova, pacote num clone | `→ git -C <pasta> pull` · depois `git -C <pasta> checkout publicada` · depois `bash <pasta>/bin/sdd-open.sh upgrade --dry-run (mostra o plano sem escrever)` |
+| `doctor`, saiu versão nova, pacote num clone | `→ git -C <pasta> fetch`, depois `checkout publicada`, depois `pull`, depois `bash <pasta>/bin/sdd-open.sh upgrade --dry-run (mostra o plano sem escrever)` |
 | `doctor`, projeto da `main` e pacote na mesma versão publicada | `ℹ️  este projeto foi instalado pela main — para passar à <vX> publicada: bash <pasta>/bin/sdd-open.sh upgrade` |
+| ↳ com arquivos não publicados | `este projeto foi instalado pela main e tem arquivos que ainda não saíram numa versão publicada: quando sair a próxima versão, repita os comandos de atualizar` |
 
 ---
 
@@ -268,6 +272,7 @@ None - ready for Design.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-09 | ux-review-command | Versão inicial |
 | 1.1 | 2026-12-09 | ux-review-command | Mensagem do pacote sem versão conhecida, caso achado no Design |
+| 1.2 | 2026-12-09 | ux-review-command | Bloco de atualizar com `fetch`, `checkout` e `pull`; linha para quem não tem a pasta; sobra do Python; `doctor` do projeto da `main` com arquivos não publicados |
 
 ---
 

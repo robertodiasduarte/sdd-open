@@ -23,7 +23,7 @@
 
  ALUNO
  git clone -b publicada ─► ~/sdd-open em vX exata ─► init ────┐
- git pull + checkout publicada ─► ~/sdd-open em vY ─► upgrade ┤
+ git fetch + checkout publicada + pull ─► em vY ────► upgrade ┤
                                                               ▼
               assinatura_conferir <versão> <tmp> <init|upgrade>   (antes do [y/N] e de qualquer escrita)
               baixa .tar.gz + atestado ─► gh attestation verify ─► conferiveis(pasta) == conferiveis(.tar.gz)?
@@ -56,7 +56,7 @@
 | **Status** | Accepted | · | **Date** | 2026-12-09 |
 
 **Context:** o AT-003 e o AT-004 pedem avanço só depois da Release, sem reescrever a história, e recuperação ao rodar o job de novo.
-**Choice:** `scripts/avancar-publicada.sh <tag>`, chamado no último passo do job `release`. Ele lê a ponta da branch no remoto (`git ls-remote --exit-code`: 2 = não existe; outro erro = falha) e decide: branch ausente ⇒ cria; mesma versão ou anterior ⇒ não mexe, sai 0; a ponta é ancestral da versão ⇒ `git push origin <sha>:refs/heads/publicada`, sem `--force`; histórias divergentes ou push recusado ⇒ sai 1 com `::error::` e o comando para rodar à mão.
+**Choice:** `scripts/avancar-publicada.sh <tag>`, chamado no último passo do job `release`. Ele lê a ponta da branch no remoto (`git ls-remote --exit-code`: 2 = não existe; outro erro = falha) e decide: branch ausente ⇒ cria; versão igual ou menor que a da ponta (pelo número da tag, depois pela história) ⇒ não mexe, sai 0; a ponta é ancestral da versão ⇒ `git push origin <sha>:refs/heads/publicada`, sem `--force`; histórias divergentes, ou push recusado 2 vezes ⇒ sai 1 com `::error::` e o comando para rodar à mão. Antes, o passo confere que a Release não é rascunho.
 **Rationale:** um script se testa contra um repositório local; YAML, não. O passo de publicar já sai 0 quando a Release existe, então rodar o job de novo completa o avanço.
 **Alternatives Rejected:** 1. `git push` direto no YAML — rejeitada: uma versão anterior deixaria o job vermelho sem motivo, e o caso não teria teste · 2. mover a branch pela API — rejeitada: não foi provada, e o `git push` foi.
 **Consequences:** se o GitHub recusar o avanço depois da Release, alguém roda 1 comando (ou a versão seguinte recupera) · ganhamos uma branch que nunca aponta para um commit sem Release.
@@ -66,7 +66,7 @@
 | **Status** | Accepted | · | **Date** | 2026-12-09 |
 
 **Context:** o `init` copia as skills e os exemplos com `cp -R` e completa `sdd/` com `find`: um arquivo plantado na pasta, fora do `MANIFEST.txt`, chega ao projeto. A comparação da F51 lê o `MANIFEST.txt` e não o veria.
-**Choice:** `conferiveis <pacote>` lista, com `find`, todo arquivo e atalho sob `.agents/skills/sdd-*`, `.agents/skills/ux-review-builder`, as entradas de `SDD_ENTRADAS_PACOTE`, `sdd/fixtures`, `sdd/config.example.yaml`, `AGENTS.md.tmpl`, `MANIFEST.txt` e `bin/`, menos `.DS_Store`. A comparação é por nome e por impressão, nos 2 sentidos: a mais, a menos ou diferente reprova; atalho (symlink) sempre reprova, porque o pacote não tem nenhum. O registro continua com os `instaláveis`.
+**Choice:** `conferiveis <pacote>` lista, com `find`, todo arquivo e atalho sob `.agents/skills/sdd-*`, `.agents/skills/ux-review-builder`, as entradas de `SDD_ENTRADAS_PACOTE`, `sdd/fixtures`, `sdd/config.example.yaml`, `AGENTS.md.tmpl`, `MANIFEST.txt` e `bin/`, menos o `.DS_Store` que é arquivo comum. A comparação é por nome e por impressão, nos 2 sentidos: a mais, a menos ou diferente reprova; atalho (symlink) sempre reprova, porque o pacote não tem nenhum. Depois que o `gh` aprova o `.tar.gz`, o que não dá para ler na pasta reprova; "não conferida" fica para o que impede a conferência antes disso. `__pycache__` reprova (um `.pyc` plantado roda no lugar do `.py`), com o comando que apaga a sobra. O registro continua com os `instaláveis`.
 **Rationale:** compara o que será copiado, não o que deveria ser. `bin/` inteiro entra porque parte do que vai ao projeto (o `GEMINI.md`, os ganchos) sai dali. Comparar pelos nomes evita que um arquivo que não pode ser lido escape como "não conferida".
 **Alternatives Rejected:** 1. acrescentar os grupos à lista do `MANIFEST.txt` — rejeitada: o arquivo plantado continuaria invisível · 2. comparar a pasta inteira — rejeitada: um clone tem documentos das frentes que não vão no `.tar.gz`, e a reprovação seria falsa.
 **Consequences:** quem edita `bin/` na pasta do pacote é barrado numa versão publicada · ganhamos um "sem alteração" verdadeiro para tudo que chega ao projeto.
@@ -96,7 +96,7 @@
 | **Status** | Accepted | · | **Date** | 2026-12-09 |
 
 **Context:** AT-001 e AT-002 valem para o comando que o aluno copia, não para uma cópia dele no teste.
-**Choice:** o teste extrai os blocos ` ```bash ` que têm `git clone` ou `checkout publicada`, e os roda no bash com a pasta pessoal do teste, `url.<local>.insteadOf` no lugar do GitHub e uma função `bash` que acrescenta `--yes` (o "y" do aluno, que um teste sem terminal não digita). Blocos iguais depois de tirar comentários e o nome do projeto rodam uma vez só.
+**Choice:** o teste extrai os blocos ` ```bash ` que têm `git clone`, ou `pull` e `upgrade`, e os roda no bash com a pasta pessoal do teste, `url.<local>.insteadOf` no lugar do GitHub e uma função `bash` que acrescenta `--yes` (o "y" do aluno, que um teste sem terminal não digita). Blocos iguais depois de tirar comentários e o nome do projeto rodam uma vez só.
 **Rationale:** se alguém mudar o documento para um comando que leva à `main`, o gate fica vermelho. Rodar só os blocos distintos poupa o job do Mac, que está a 1m18s do limite.
 **Alternatives Rejected:** 1. conferir por texto que o documento contém `-b publicada` — rejeitada: prova o texto, não o resultado (LM-001).
 **Consequences:** mudar a forma do bloco pode pedir ajuste no extrator · ganhamos documentos executáveis.
@@ -119,7 +119,7 @@
 |---|------|--------|---------|-------|--------------|
 | 1 | `tests/test_f55_assinatura_instalacao.py` | Create | AT-001 a AT-011, uma classe por AT; nasce vermelho | (general) | None |
 | 2 | `scripts/avancar-publicada.sh` | Create | Decision 1 | (general) | 1 |
-| 3 | `.github/workflows/release.yml` | Modify | passo depois da Release | (general) | 2 |
+| 3 | `.github/workflows/release.yml` | Modify | passo depois da Release; limite do Mac em 120 min | (general) | 2 |
 | 4 | `bin/lib/assinatura.sh` | Modify | `conferiveis`, `para_colar`, verbo, comparação nova | (general) | 1 |
 | 5 | `bin/lib/versao.sh` | Modify | `da_main`; comentário do `registro_escrever` | (general) | 1 |
 | 6 | `bin/sdd-open.sh` | Modify | conferência no `init`, projeto da `main`, `doctor`, ajuda | (general) | 4, 5 |
@@ -133,8 +133,12 @@
 | 14 | `docs/upgrade.md` | Modify | o mesmo, em inglês | (general) | 13 |
 | 15 | `docs/cli-conventions.md` | Modify | código 2 do `init` e do `upgrade` | (general) | 6 |
 | 16 | `MANIFEST.txt` | Modify | os 2 arquivos novos | (general) | 1, 2 |
+| 17 | `tests/apoio.py` | Modify | nenhum teste vai à rede pelo `init` | (general) | 6 |
+| 18 | `tests/test_f51_assinatura.py` | Modify | o log do `gh` começa depois do `init` do `setUp` | (general) | 6 |
+| 19 | `.github/workflows/publish-gate.yml` | Modify | limite do Mac em 120 min, provisório até a F56 | (general) | None |
+| 20 | `tests/test_release_workflow.py` | Modify | o mesmo limite | (general) | 3, 19 |
 
-**Total Files:** 16
+**Total Files:** 20
 
 ---
 
@@ -171,7 +175,7 @@ N.A. (1 camada): linha de comando, publicação e texto; sem camadas de app.
 
 | Agent | Files Assigned | Why This Agent |
 |-------|----------------|----------------|
-| (general) | 1 a 16 | nenhum agente especialista no projeto |
+| (general) | 1 a 20 | nenhum agente especialista no projeto |
 
 ---
 
@@ -180,26 +184,25 @@ N.A. (1 camada): linha de comando, publicação e texto; sem camadas de app.
 ### Pattern 1: O que a conferência compara
 
 ```bash
-conferiveis() { # PACOTE → caminhos relativos, um por linha, de tudo o que pode chegar ao projeto
+conferiveis() { # PACOTE → caminhos relativos de tudo o que pode chegar ao projeto
   ( cd "${1}" 2>/dev/null || exit 1
+    local e
     set -- AGENTS.md.tmpl MANIFEST.txt bin sdd/fixtures sdd/config.example.yaml .agents/skills/ux-review-builder
     for e in ${SDD_ENTRADAS_PACOTE}; do set -- "$@" "sdd/${e}"; done
     for e in .agents/skills/sdd-*; do set -- "$@" "${e}"; done
-    find "$@" \( -type f -o -type l \) ! -name .DS_Store 2>/dev/null | LC_ALL=C sort )
+    find "$@" ! -type d ! \( -type f -name .DS_Store \) 2>/dev/null | LC_ALL=C sort
+    exit 0 )   # o código do find não decide nada: entrada apagada aparece como diferença
 }
 ```
 
 ### Pattern 2: Avanço da branch
 
-```bash
-atual="$(git ls-remote --exit-code origin refs/heads/publicada)"; rc=$?
-case "${rc}" in 0) atual="${atual%%[[:space:]]*}" ;; 2) atual="" ;; *) falha "não consegui ler a branch" ;; esac
-if [ -n "${atual}" ]; then
-  git fetch -q origin refs/heads/publicada || falha "…"
-  if git merge-base --is-ancestor "${sha}" "${atual}"; then exit 0; fi          # mesma versão ou anterior
-  git merge-base --is-ancestor "${atual}" "${sha}" || falha "histórias divergentes"
-fi
-git push origin "${sha}:refs/heads/publicada" || falha "o GitHub recusou o avanço"
+```text
+sha = refs/tags/<tag>^{commit} (a tag pode ser anotada)
+ponta = git ls-remote --exit-code (2 = não existe; outro erro = falha)
+versão da ponta ≥ <tag>, ou sha ancestral da ponta ⇒ não mexe, sai 0
+ponta não é ancestral do sha ⇒ falha, sem forçar
+git push <sha>:refs/heads/publicada; recusado ⇒ relê a ponta e tenta mais 1 vez; recusado de novo ⇒ falha com o comando
 ```
 
 Candidato a pattern: branch de versões publicadas (camada publicação).
@@ -242,6 +245,7 @@ Candidato a pattern: branch de versões publicadas (camada publicação).
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | `AT-001` | `docs/pt-BR/quickstart.md` | `git clone -b publicada` | `git clone` | o pacote fica na `main` |
+| `AT-002` | `README.pt-BR.md` | `git -C ~/sdd-open fetch` | `git -C ~/sdd-open status` | a pasta de antes da `publicada` não chega a ela |
 | `AT-004` | `scripts/avancar-publicada.sh` | `git push origin "${sha}:` | `git push --force origin "${sha}:` | o script força o avanço |
 | `AT-006` | `bin/lib/assinatura.sh` | `set -- AGENTS.md.tmpl MANIFEST.txt bin` | `set -- MANIFEST.txt bin` | o modelo do `AGENTS.md` adulterado instala |
 | `AT-009` | `bin/sdd-open.sh` | `if ! mesmas_impressoes "${tmp}/antigo" "${tmp}/novo"; then` | `if false; then` | o projeto com arquivos não publicados é aceito |
@@ -298,6 +302,17 @@ N.A. — sem banco. O `init` ganha até 2 downloads (2 MB) com teto de 60 s cada
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| N1 (D1) | a Decision 4 parecia comparar o registro com `conferiveis` | HIGH | APLICADA | redação da Decision 4; AT008 e AT009 |
+| F1 | entrada do pacote apagada desligava a conferência | HIGH | APLICADA | `test_apagar_uma_pasta_nao_desliga_a_conferencia` |
+| F2 | `pull` + `checkout` parava em versão velha | HIGH | APLICADA | `test_de_qualquer_estado_da_pasta` |
+| F3 | a branch decidia pela história, não pelo número | MED | APLICADA | `test_numero_menor_nao_move_mesmo_em_commit_mais_novo_ou_noutra_linha` |
+| F4 | `__pycache__` reprovava sem conserto útil | MED | APLICADA | `test_sobra_do_python_reprova_e_o_comando_mostrado_resolve` |
+| F5 | quem tem o pacote em `/tmp` não acha `~/sdd-open` | MED | APLICADA | `test_quem_nao_tem_a_pasta_acha_o_caminho` |
+| F6 | atalho `.DS_Store` e nome com quebra de linha passavam | LOW | APLICADA | `test_atalho_chamado_ds_store_reprova`, `test_nome_com_quebra_de_linha_reprova` |
+| F7 | corrida entre 2 versões deixava o job vermelho | LOW | APLICADA | `test_outra_versao_avancou_no_meio` |
+| F8 | rascunho contava como Release | LOW | APLICADA | `test_rascunho_nao_e_release` |
+
+N1 é da revisão adversarial (D1); F1 a F8, da revisão fresca com execução.
 
 ---
 
@@ -306,6 +321,7 @@ N.A. — sem banco. O `init` ganha até 2 downloads (2 MB) com teto de 60 s cada
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-09 | design-agent | Versão inicial |
+| 1.1 | 2026-12-09 | design-agent | Achados N1 e F1 a F8 aplicados; limite do Mac em 120 min |
 
 ---
 

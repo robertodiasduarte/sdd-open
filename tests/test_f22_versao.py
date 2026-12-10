@@ -178,7 +178,8 @@ class RegistroDoInit(Pacotes):
         self.assertTrue(reg[0].startswith("# ") and reg[1].startswith("# "), reg[:2])
         self.assertIn("não edite; apagar faz o próximo upgrade pedir --de", reg[1].lower())
         self.assertEqual(reg[2], "versao: v9.8.7")
-        linhas = reg[3:]
+        self.assertRegex(reg[3], r"^assinatura: (conferida|não conferida \(.+\))$")   # F55
+        linhas = reg[4:]
         caminhos = [ln[66:] for ln in linhas]
         self.assertEqual(caminhos, self.instalaveis())
         self.assertGreater(len(caminhos), 100)
