@@ -35,13 +35,16 @@ para_colar() {
 # conferiveis PACOTE → o caminho de todo arquivo que o init ou o upgrade pode levar ao projeto, um por linha. Pelo disco e
 # não pelo MANIFEST.txt: o init copia pastas inteiras, e um arquivo plantado fora da lista iria junto (F55, Decision 2).
 # O código do find não decide nada: com uma entrada apagada ou sem permissão ele sai 1, e a falta aparece na comparação.
+# A pasta que não dá para abrir entra na lista como ela mesma: esconderia arquivos, e o pacote não tem nenhuma assim.
 conferiveis() {
   ( cd "${1}" 2>/dev/null || exit 1
     local e
     set -- AGENTS.md.tmpl MANIFEST.txt bin sdd/fixtures sdd/config.example.yaml .agents/skills/ux-review-builder
     for e in ${SDD_ENTRADAS_PACOTE}; do set -- "$@" "sdd/${e}"; done
     for e in .agents/skills/sdd-*; do set -- "$@" "${e}"; done
-    find "$@" ! -type d ! \( -type f -name .DS_Store \) 2>/dev/null | LC_ALL=C sort
+    find "$@" ! \( -type f -name .DS_Store \) 2>/dev/null | while IFS= read -r e; do
+      if [ -L "${e}" ] || [ ! -d "${e}" ] || [ ! -r "${e}" ] || [ ! -x "${e}" ]; then printf '%s\n' "${e}"; fi
+    done | LC_ALL=C sort
     exit 0 )
 }
 

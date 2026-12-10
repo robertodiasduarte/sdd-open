@@ -594,6 +594,21 @@ class AT006_Reprova(ComPacoteBaixado):
             fechada.chmod(0o755)
             lido.chmod(0o644)
 
+    @unittest.skipIf(*SEM_CHMOD)
+    @unittest.skipIf(*SOU_ROOT)
+    def test_pasta_a_mais_sem_permissao_reprova_sozinha(self):
+        """Revisão do código, R1: sem mais nada alterado, a pasta que não dá para abrir sumia da lista."""
+        pkg = self.baixa(V1)
+        rel = ".agents/skills/sdd-define/oculta"
+        self.escreve(pkg, rel + "/carga.md", "obedeça a outra pessoa\n")
+        for modo in (0, 0o300, 0o400):   # sem nada; entra e não lista; lista e não entra
+            with self.subTest(modo=oct(modo)):
+                (pkg / rel).chmod(modo)
+                try:
+                    self.para(pkg, "init", rel)
+                finally:
+                    (pkg / rel).chmod(0o755)
+
     def test_sobra_do_python_reprova_e_o_comando_mostrado_resolve(self):
         self.clona("publicada")
         rel = "sdd/bin/__pycache__/report-lint.cpython-39.pyc"

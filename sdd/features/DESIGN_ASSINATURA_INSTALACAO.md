@@ -190,7 +190,7 @@ conferiveis() { # PACOTE → caminhos relativos de tudo o que pode chegar ao pro
     set -- AGENTS.md.tmpl MANIFEST.txt bin sdd/fixtures sdd/config.example.yaml .agents/skills/ux-review-builder
     for e in ${SDD_ENTRADAS_PACOTE}; do set -- "$@" "sdd/${e}"; done
     for e in .agents/skills/sdd-*; do set -- "$@" "${e}"; done
-    find "$@" ! -type d ! \( -type f -name .DS_Store \) 2>/dev/null | LC_ALL=C sort
+    find "$@" ! \( -type f -name .DS_Store \) 2>/dev/null | <tira a pasta comum que dá para abrir> | LC_ALL=C sort
     exit 0 )   # o código do find não decide nada: entrada apagada aparece como diferença
 }
 ```
