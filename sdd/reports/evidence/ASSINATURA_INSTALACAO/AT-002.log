@@ -1,7 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT002
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 16.269s
+Ran 4 tests in 21.289s
 
 OK
 [exit=0]

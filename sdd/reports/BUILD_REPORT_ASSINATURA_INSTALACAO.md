@@ -24,6 +24,8 @@ Quem instala ou atualiza pelos comandos dos documentos fica numa versão publica
   sem escrever e manda esperar a próxima versão.
 - **Documentos:** 2 READMEs, guia do aluno, 2 quickstarts e 2 `upgrade.md` com os comandos novos e o limite da conferência.
 - **Aviso de versão nova:** o `versao-nova.sh` só anuncia a versão que está na ponta da `publicada`.
+- **Windows, pasta com apóstrofo:** a versão do clone, o `upgrade --de vX.Y.Z` e os comandos mostrados funcionam com
+  `C:\Users\Ana d'Ávila`. Achado no envio da v2.47.0, que não saiu por isso.
 - **Job do Mac:** limite de 75 para 120 minutos, provisório até a F56.
 
 ---
@@ -58,7 +60,7 @@ Quem instala ou atualiza pelos comandos dos documentos fica numa versão publica
 
 ## Drift detectado
 
-nenhum: o DESIGN v1.2 já traz os achados das revisões, os do raio de impacto e os 21 arquivos.
+nenhum: o DESIGN v1.3 já traz os achados das revisões, os do raio de impacto, o conserto do Windows e os 22 arquivos.
 
 ---
 
@@ -80,6 +82,8 @@ tipos: slot vazio
 **Depois dos 2 consertos do raio de impacto (`2b2a95a`):** a suíte inteira não foi repetida na máquina; rodaram o Verify
 Gate e mais 10 suítes ligadas aos arquivos alterados, todas exit 0 · `evidence/ASSINATURA_INSTALACAO/SUITES_2b2a95a.log`. O `release.yml` roda a suíte inteira
 antes de publicar.
+**Depois do conserto do Windows (`85c99c7`):** Verify Gate `--strict` 0, mais 13 suítes ligadas ao que mudou, todas exit 0 ·
+`evidence/ASSINATURA_INSTALACAO/SUITES_85c99c7.log`. No windows-latest, os 3 módulos ligados ao conserto: 102 testes, 0 falhas · `evidence/ASSINATURA_INSTALACAO/WINDOWS_APOSTROFO.log`.
 **publish-gate (modo ci, sobre o pacote montado):** exit 0 · `evidence/ASSINATURA_INSTALACAO/PUBLISH_GATE.log`
 
 ---
@@ -141,9 +145,10 @@ avaliador: N.A. (1 camada). No lugar dele, as sabotagens, a conferência real e 
 
 ## Advisor Ledger
 
-**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ASSINATURA_INSTALACAO.md` (D1 e 5 rodadas do código)
+**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ASSINATURA_INSTALACAO.md` (D1 e 6 rodadas do código)
 **Proveniência:** revisor codex (gpt-6.1-sol), auditor openrouter deepseek-v4-flash; diversidade de vendor.
 **Rodada 5 (pedida pelo Roberto, 09/12/2026):** sobre `2b2a95a`, o código publicado; nenhum achado.
+**Rodada 6:** sobre `f7fb733`, só o conserto do Windows; aprovado pelo revisor, 1 achado do auditor rebatido.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -154,7 +159,8 @@ avaliador: N.A. (1 camada). No lugar dele, as sabotagens, a conferência real e 
 | R1 (rodada 3) | corrida entre 2 versões no avanço | HIGH | APLICADA | `test_versao_maior_chega_entre_a_leitura_e_o_envio` |
 | N1 (rodada 3) | pasta que não abre ficaria fora da lista | HIGH | REBATIDA_EVIDENCIA | ela entra na lista e reprova; testes no ledger |
 | R1 (rodada 4) | pacote assinado que não abre instalava | HIGH | APLICADA | `test_pacote_assinado_que_nao_abre_para` |
-| R2 (rodada 4) | comando com apóstrofo no PowerShell | MED | REBATIDA_EVIDENCIA | o `sdd-open.sh` só roda em bash |
+| R2 (rodada 4) | comando com apóstrofo no PowerShell | MED | REBATIDA_EVIDENCIA | o `sdd-open.sh` só roda em bash; a evidência citava um teste que, no Windows, falhou com apóstrofo (corrigido em `f7fb733`) |
+| N1 (rodada 6) | `raiz_de_clone` compararia texto com quebra de linha | HIGH | REBATIDA_EVIDENCIA | o `$(...)` remove a quebra do fim; teste verde no Mac e no Windows |
 | raio de impacto | o aviso de versão nova anunciava tag sem Release | — | APLICADA | `test_o_aviso_so_anuncia_a_versao_que_os_comandos_entregam` |
 | raio de impacto | a instalação de teste do `publish-gate`, repetida depois da Release, reprovaria | — | APLICADA | `test_smoke_do_publish_gate_repetido_depois_da_release` |
 
@@ -172,6 +178,7 @@ credencial nova.
 | # | Issue | Resolution | Time Impact |
 |---|-------|------------|-------------|
 | 1 | 3 falhas na suíte da F51 depois do `init` conferir | log do `gh` limpo no `setUp`; trecho de volta ao README, sem afrouxar asserção | — |
+| 3 | a v2.47.0 não saiu: no Windows, a fatia 13 (pasta com apóstrofo) e a fatia 4 (teste acima de 120 s) | `5f2f3f0` e `f7fb733`, provados no windows-latest; publicado como v2.47.1 | 1 envio e 1 dia |
 | 2 | a 1ª rodada do Verify Gate saiu 2: o AT-007 da F51 baixa um arquivo real, e o nome do servidor não resolveu | rede de volta, a suíte passou sem mudar código; o gate inteiro foi refeito | 1 rodada do gate |
 
 ---

@@ -1,37 +1,38 @@
 $ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_ASSINATURA_INSTALACAO.md
 ▶ Verify Gate [test]: test -f tests/test_f55_assinatura_instalacao.py && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_instalacao.py' && python3 -B -m unittest discover -s tests -p 'test_f51_assinatura.py' && python3 -B -m unittest discover -s tests -p 'test_f22_upgrade.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_sdd_open.py' && python3 -B -m unittest discover -s tests -p 'test_release_workflow.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py'
-   │ .........................................⏱ 15.8 s: /bin/bash -e -c set -u +e
+   │ .........................................⏱ 18.4 s: /bin/bash -e -c set -u +e
    │ T="$(mktemp -d)"; cd "$T" && git init -q && git config user.email ci@example.com && git config user.name ci
    │ bash "$GITHUB_WORKSPACE/bi (test_f55_assinatura_instalacao.AT011_NaoRegressao.test_smoke_do_publish_gate_repetido_depois_da_release)
    │ .
    │ ----------------------------------------------------------------------
-   │ Ran 42 tests in 182.717s
+   │ Ran 42 tests in 190.814s
    │ 
    │ OK
    │ .......................
    │ ----------------------------------------------------------------------
-   │ Ran 23 tests in 113.292s
+   │ Ran 23 tests in 112.715s
    │ 
    │ OK
-   │ .............⏱ 11.0 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
+   │ ...........⏱ 10.2 s: /bin/bash <tmp>/sdd-open-f22u-wmh5388q/novo/bin/sdd-open.sh upgrade --yes (test_f22_upgrade.ComRegistro.test_ultimo_instalavel_ausente_nao_derruba_o_upgrade)
+   │ ..⏱ 14.6 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
    │ .......
    │ ----------------------------------------------------------------------
-   │ Ran 20 tests in 178.110s
+   │ Ran 20 tests in 211.841s
    │ 
    │ OK
-   │ .......................................
+   │ ........................................
    │ ----------------------------------------------------------------------
-   │ Ran 39 tests in 56.504s
+   │ Ran 40 tests in 64.723s
    │ 
    │ OK
    │ ........................................................
    │ ----------------------------------------------------------------------
-   │ Ran 56 tests in 286.457s
+   │ Ran 56 tests in 332.373s
    │ 
    │ OK
    │ .................................
    │ ----------------------------------------------------------------------
-   │ Ran 33 tests in 0.824s
+   │ Ran 33 tests in 0.889s
    │ 
    │ OK
    │ .......................

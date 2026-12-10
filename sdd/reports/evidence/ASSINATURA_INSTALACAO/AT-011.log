@@ -1,10 +1,10 @@
 $ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT011
-..⏱ 16.0 s: /bin/bash -e -c set -u +e
+..⏱ 19.1 s: /bin/bash -e -c set -u +e
 T="$(mktemp -d)"; cd "$T" && git init -q && git config user.email ci@example.com && git config user.name ci
 bash "$GITHUB_WORKSPACE/bi (test_f55_assinatura_instalacao.AT011_NaoRegressao.test_smoke_do_publish_gate_repetido_depois_da_release)
 .
 ----------------------------------------------------------------------
-Ran 3 tests in 27.606s
+Ran 3 tests in 32.821s
 
 OK
 [exit=0]

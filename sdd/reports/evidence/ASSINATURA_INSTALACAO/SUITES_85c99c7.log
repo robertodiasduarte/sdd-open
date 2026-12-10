@@ -1,0 +1,52 @@
+$ python3 -B -m unittest discover -s tests -p test_f22_versao.py
+Ran 40 tests in 63.012s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f22_upgrade.py
+Ran 20 tests in 198.185s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_release_workflow.py
+Ran 33 tests in 0.866s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f26_docs_na_main.py
+Ran 35 tests in 37.103s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_windows.py
+Ran 10 tests in 0.345s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f16w2_processos.py
+Ran 8 tests in 20.857s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f16w2_saida.py
+Ran 5 tests in 0.494s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f16w2_render.py
+Ran 1 test in 0.103s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_alarme.py
+Ran 37 tests in 18.680s
+OK (skipped=1)
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_gerar_starter.py
+Ran 34 tests in 145.490s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_checar.py
+Ran 98 tests in 178.006s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f24_release_enxuta.py
+Ran 76 tests in 21.508s
+OK
+[exit=0]
+$ python3 -B -m unittest discover -s tests -p test_f33_roadmap.py
+Ran 44 tests in 34.547s
+OK
+[exit=0]
