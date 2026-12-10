@@ -1,0 +1,38 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT004
+# sabotagem: scripts/avancar-publicada.sh: «--force-with-lease="${REF}:${atual}"» → «--force» (cópia de HEAD 782c2a9)
+# sem a sabotagem: exit 0
+...F......F
+======================================================================
+FAIL: test_o_script_nunca_forca (test_f55_assinatura_instalacao.AT004_NaoAvanca.test_o_script_nunca_forca)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.Sx1GVc/copia/tests/test_f55_assinatura_instalacao.py", line 490, in test_o_script_nunca_forca
+    self.assertNotRegex(codigo, r"--force|push\s+(\S+\s+)*-f\b|[\"' ]\+\$\{?sha|--delete")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex matched: '--force' matches '--force|push\\s+(\\S+\\s+)*-f\\b|[\\"\' ]\\+\\$\\{?sha|--delete' in '\nset -u -o pipefail\n\ncase "${1:-}" in\n  -h|--help)\n    sed -n \'/^# USO-INICIO$/,/^# USO-FIM$/p\' "$0" | sed \'1d;$d;s/^# \\{0,1\\}//\'\n    exit 0 ;;\nesac\n\nREF=refs/heads/publicada\nfalha() { printf \'::error::a branch publicada não avançou: %s\\n\' "${1}"; exit 1; }\n\ntag="${1:-}"\n[[ "${tag}" =~ ^v[0-9]+\\.[0-9]+\\.[0-9]+$ ]] || { echo "🛑 avancar-publicada: passe a versão, como v2.46.1." >&2; exit 64; }\nsha="$(git rev-parse -q --verify "refs/tags/${tag}^{commit}")" \\\n  || { echo "🛑 avancar-publicada: a tag ${tag} não existe neste clone." >&2; exit 64; }\nmanual="git push origin ${sha}:${REF}"\n\nmaior() { grep -E \'^v[0-9]+\\.[0-9]+\\.[0-9]+$\' | sort -t. -k1.2,1n -k2,2n -k3,3n | tail -1; }\n\navancar() {\n  local rc=0 atual na_ponta\n  atual="$(git ls-remote --exit-code origin "${REF}")" || rc=$?\n  case "${rc}" in\n    0) atual="${atual%%[[:space:]]*}" ;;\n    2) atual="" ;;\n    *) falha "não consegui ler o remoto. Rode à mão: ${manual}" ;;\n  esac\n  if [ -n "${atual}" ]; then\n    git fetch -q origin "${REF}" || falha "não consegui baixar a branch. Rode à mão: ${manual}"\n    na_ponta="$(git tag --points-at "${atual}" | maior)"\n    if { [ -n "${na_ponta}" ] && [ "$(printf \'%s\\n\' "${na_ponta}" "${tag}" | maior)" = "${na_ponta}" ]; } \\\n       || git merge-base --is-ancestor "${sha}" "${atual}"; then\n      echo "::notice::a publicada já está na ${tag} ou numa versão posterior (${na_ponta:-${atual}}): nada a fazer"\n      return 0\n    fi\n    git merge-base --is-ancestor "${atual}" "${sha}" \\\n      || falha "ela tem commits que a ${tag} não tem (${atual}). Veja quais são: git log ${sha}..${atual}"\n  fi\n  git push --force origin "${sha}:${REF}" || return 1\n  echo "::notice::a publicada está na ${tag} (${sha})"\n}\n\navancar || avancar || falha "o GitHub recusou o envio. Rode à mão: ${manual}"'
+
+======================================================================
+FAIL: test_versao_maior_chega_entre_a_leitura_e_o_envio (test_f55_assinatura_instalacao.AT004_NaoAvanca.test_versao_maior_chega_entre_a_leitura_e_o_envio)
+Revisão do código, rodada 3: o envio da menor seria aceito, porque o commit dela é mais novo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.Sx1GVc/copia/tests/test_f55_assinatura_instalacao.py", line 453, in test_versao_maior_chega_entre_a_leitura_e_o_envio
+    self.assertEqual((rc, self.publicada()), (0, self.sha["v1.2.0"]), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'b9380ace60606413032dd84f317958f6fdd2295a') != (0, '3fb3f800ed6a9a4ad1d94ad0e50feb4123d950fa')
+
+First differing element 1:
+'b9380ace60606413032dd84f317958f6fdd2295a'
+'3fb3f800ed6a9a4ad1d94ad0e50feb4123d950fa'
+
+- (0, 'b9380ace60606413032dd84f317958f6fdd2295a')
++ (0, '3fb3f800ed6a9a4ad1d94ad0e50feb4123d950fa') : ::notice::a publicada está na v1.1.10 (b9380ace60606413032dd84f317958f6fdd2295a)
+To <tmp>/sdd-open-qjhm60eu/remoto.git
+   3fb3f80..b9380ac  b9380ace60606413032dd84f317958f6fdd2295a -> publicada
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 7.008s
+
+FAILED (failures=2)
+[exit=1]

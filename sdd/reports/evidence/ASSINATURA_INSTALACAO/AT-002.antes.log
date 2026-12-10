@@ -1,0 +1,36 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT002
+EFF
+======================================================================
+ERROR: test_de_qualquer_estado_da_pasta (test_f55_assinatura_instalacao.AT002_AtualizarPelosDocumentos.test_de_qualquer_estado_da_pasta)
+O aluno não sabe em que branch a pasta está: as linhas de git servem a todos (revisão fresca, achado 2).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 232, in test_de_qualquer_estado_da_pasta
+    git = "".join(l + "\n" for l in de_atualizar("README.pt-BR.md")[0].splitlines() if l.startswith("git "))
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_quem_nao_tem_a_pasta_acha_o_caminho (test_f55_assinatura_instalacao.AT002_AtualizarPelosDocumentos.test_quem_nao_tem_a_pasta_acha_o_caminho)
+Os READMEs e os quickstarts antigos punham o pacote em /tmp (achado 5).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 255, in test_quem_nao_tem_a_pasta_acha_o_caminho
+    self.assertRegex(t, r"(?:Não tem a pasta|No) `~/sdd-open`(?: folder)?\?", rel)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?:Não tem a pasta|No) `~/sdd-open`(?: folder)?\\?' not found in '<!-- Language: **English** · [Português](README.pt-BR.md) -->\n\n# SDD Open by RDD\n\n**Executable acceptance, not prose — in the agent you already use.**\n\nSpec-Driven Development for **Claude Co
+
+======================================================================
+FAIL: test_todo_bloco_de_atualizar_chega_a_versao_nova (test_f55_assinatura_instalacao.AT002_AtualizarPelosDocumentos.test_todo_bloco_de_atualizar_chega_a_versao_nova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 210, in test_todo_bloco_de_atualizar_chega_a_versao_nova
+    self.assertEqual(len(de_atualizar(rel)), 1, "blocos de atualizar em " + rel)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : blocos de atualizar em README.md
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.517s
+
+FAILED (failures=2, errors=1)
+[exit=1]

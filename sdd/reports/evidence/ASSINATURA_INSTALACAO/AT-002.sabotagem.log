@@ -1,0 +1,36 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT002
+# sabotagem: README.pt-BR.md: «git -C ~/sdd-open fetch» → «git -C ~/sdd-open status» (cópia de HEAD 782c2a9)
+# sem a sabotagem: exit 0
+F..
+======================================================================
+FAIL: test_de_qualquer_estado_da_pasta (test_f55_assinatura_instalacao.AT002_AtualizarPelosDocumentos.test_de_qualquer_estado_da_pasta) [anterior à branch]
+O aluno não sabe em que branch a pasta está: as linhas de git servem a todos (revisão fresca, achado 2).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.1wGilr/copia/tests/test_f55_assinatura_instalacao.py", line 247, in test_de_qualquer_estado_da_pasta
+    self.assertEqual(self.git(self.pacote, "describe", "--tags").strip(), V2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'v9.8.7-1-g14f06ef' != 'v9.8.7'
+- v9.8.7-1-g14f06ef
++ v9.8.7
+ : On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+Updating 8e9f7f2..14f06ef
+Fast-forward
+ .agents/skills/sdd-define/SKILL.md | 2 ++
+ CHANGELOG-teste.md                 | 1 +
+ 2 files changed, 3 insertions(+)
+error: pathspec 'publicada' did not match any file(s) known to git
+From <tmp>/sdd-open-0gq_5og0/github
+   8e9f7f2..14f06ef  main       -> origin/main
+ * [new branch]      publicada  -> origin/publicada
+ * [new tag]         v9.8.7     -> v9.8.7
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 14.731s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,42 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT009
+# sabotagem: bin/sdd-open.sh: «if ! mesmas_impressoes "${tmp}/antigo" "${tmp}/novo"; then» → «if false; then» (cópia de HEAD 782c2a9)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_recusa_sem_escrever_e_manda_esperar (test_f55_assinatura_instalacao.AT009_VeioDaMainComArquivosNaoPublicados.test_recusa_sem_escrever_e_manda_esperar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.zp1DFp/copia/tests/test_f55_assinatura_instalacao.py", line 807, in test_recusa_sem_escrever_e_manda_esperar
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : ▶ upgrade v9.8.6-2-g95864e9 → v9.8.6 — plano
+ℹ️  versão: este projeto foi instalado pela main, com os mesmos arquivos da v9.8.6 publicada; só o registro muda.
+= 323 iguais ao pacote novo (nada a fazer)
+~ 1 do pacote, sem edição sua (atualizar)
+    .agents/skills/sdd-define/SKILL.md
+~ sdd/open-instalado.txt (registro: v9.8.6-2-g95864e9 → v9.8.6)
+… assinatura: conferindo o pacote v9.8.6 (baixa 2 MB da Release)
+✅ assinatura: o pacote v9.8.6 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração
+Nada que você editou será tocado. Nada será commitado.
+✅ copiados: 0 novo(s) e 1 do pacote sem edição sua · registro sdd/open-instalado.txt na v9.8.6
+✅ adaptadores regenerados (sync)
+▶ sdd-open doctor — projeto: <tmp>/sdd-open-0a6y4m34/meu-projeto
+  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15
+✅ versão: projeto v9.8.6 · pacote v9.8.6
+ℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)
+✅ sdd/ presente (0 feature(s) em sdd/features/)
+✅ AGENTS.md com o bloco sdd-open
+✅ .agents/skills/ com 26 skill(s) do pacote
+✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)
+✅ codex: nativo — nada a gerar (lê .agents/skills/ e AGENTS.md nativamente) · CLI encontrado
+✅ skills e sdd/bin/ em dia com o pacote
+✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)
+RESULTADO: ATUALIZADO
+→ confira com git status e commite numa frente (o upgrade não commita).
+
+
+----------------------------------------------------------------------
+Ran 1 test in 5.999s
+
+FAILED (failures=1)
+[exit=1]

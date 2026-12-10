@@ -1,0 +1,42 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT003
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 372, in test_cria_avanca_e_repete
+    rc, out = self.job("v1.0.0")
+              ~~~~~~~~^^^^^^^^^^
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 350, in job
+    self.assertGreater(len(ps), i + 1, "nenhum passo depois da Release")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 not greater than 6 : nenhum passo depois da Release
+
+======================================================================
+FAIL: test_regras_do_workflow_e_mutantes (test_f55_assinatura_instalacao.AT003_AvancaDepoisDaRelease.test_regras_do_workflow_e_mutantes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 364, in test_regras_do_workflow_e_mutantes
+    self.assertEqual(erros_avanco(t), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['precisa de 1 passo de publicar e 1 de avançar'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'precisa de 1 passo de publicar e 1 de avançar'
+
+- ['precisa de 1 passo de publicar e 1 de avançar']
++ []
+
+======================================================================
+FAIL: test_release_ja_criada_completa_o_avanco (test_f55_assinatura_instalacao.AT003_AvancaDepoisDaRelease.test_release_ja_criada_completa_o_avanco)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 382, in test_release_ja_criada_completa_o_avanco
+    rc, out = self.job("v1.1.0")
+              ~~~~~~~~^^^^^^^^^^
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 350, in job
+    self.assertGreater(len(ps), i + 1, "nenhum passo depois da Release")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 not greater than 6 : nenhum passo depois da Release
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.856s
+
+FAILED (failures=3)
+[exit=1]

@@ -1,0 +1,42 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT001
++ .agents/skills/sdd-engenharia-reversa-saas (novo)
++ .agents/skills/sdd-governanca (novo)
++ .agents/skills/sdd-handoff (novo)
++ .agents/skills/sdd-higiene-dado (novo)
++ .agents/skills/sdd-iniciar-repo (novo)
++ .agents/skills/sdd-investigar (novo)
++ .agents/skills/sdd-iterate (novo)
++ .agents/skills/sdd-kb (novo)
++ .agents/skills/sdd-loop-builder (novo)
++ .agents/skills/sdd-new-session (novo)
++ .agents/skills/sdd-playbook (novo)
++ .agents/skills/sdd-prompt-builder (novo)
++ .agents/skills/sdd-release (novo)
++ .agents/skills/sdd-roadmap (novo)
++ .agents/skills/sdd-seguranca (novo)
++ .agents/skills/sdd-ux-review (novo)
++ .agents/skills/ux-review-builder (novo)
+30 a criar · 0 a atualizar · 0 já corretos
+▶ sdd-open doctor — projeto: <tmp>/sdd-open-s4hp28fq/caso3/meu-projeto
+  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15
+✅ versão: projeto v9.8.6-1-gc077992 · pacote v9.8.6-1-gc077992
+ℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)
+✅ sdd/ presente (0 feature(s) em sdd/features/)
+✅ AGENTS.md com o bloco sdd-open
+✅ .agents/skills/ com 26 skill(s) do pacote
+✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)
+✅ codex: nativo — nada a gerar (lê .agents/skills/ e AGENTS.md nativamente) · CLI encontrado
+✅ skills e sdd/bin/ em dia com o pacote
+✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)
+RESULTADO: INSTALADO
+→ abra seu agente e peça a fase Define (ex.: /sdd-define ou /skill:sdd-define).
+warning: re-init: ignored --initial-branch=main
+Cloning into '<tmp>/sdd-open-s4hp28fq/home/sdd-open'...
+done.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.463s
+
+FAILED (failures=5)
+[exit=1]

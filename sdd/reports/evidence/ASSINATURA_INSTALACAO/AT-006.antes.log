@@ -1,0 +1,42 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT006
+
+
+======================================================================
+FAIL: test_upgrade (test_f55_assinatura_instalacao.AT006_Reprova.test_upgrade) (verbo='upgrade', caso='arquivo a menos')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 573, in matriz
+    self.para(pkg, verbo, self.ALTERADOS[2])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 539, in para
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : ▶ upgrade v9.8.7 → v9.8.7 — plano
+= 323 iguais ao pacote novo (nada a fazer)
+⚠️  1 saíram do pacote — não serão apagados
+    sdd/bin/report-lint.py
+RESULTADO: EM DIA
+→ nada a fazer: o projeto já tem tudo o que o pacote v9.8.7 entrega.
+
+
+======================================================================
+FAIL: test_upgrade (test_f55_assinatura_instalacao.AT006_Reprova.test_upgrade) (verbo='upgrade', caso='o gh reprova')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 577, in matriz
+    out = self.para(pkg, verbo, "não confere com a assinatura", env=dict(self.env, FAKE_GH_RC="1"))
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 539, in para
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : ▶ upgrade v9.8.7 → v9.8.7 — plano
+= 324 iguais ao pacote novo (nada a fazer)
+RESULTADO: EM DIA
+→ nada a fazer: o projeto já tem tudo o que o pacote v9.8.7 entrega.
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 98.483s
+
+FAILED (failures=38)
+[exit=1]

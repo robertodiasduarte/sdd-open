@@ -1,0 +1,42 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT007
+StopIteration
+
+======================================================================
+FAIL: test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento (test_f55_assinatura_instalacao.AT007_NaoConferida.test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento)
+init pela main, o conserto mostrado, e o upgrade: o projeto termina na versão publicada, conferida.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 748, in test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento
+    self.assertIn("\nassinatura: não conferida (versão sem Release)\n", self.registro(self.p))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\nassinatura: não conferida (versão sem Release)\n' not found in '# Registro do SDD Open: a versão instalada e a impressão (sha256) de cada arquivo que veio do pacote.\n# Gravado pelo init (1ª instalação) e pelo upgrade. Não edite; apagar faz o próximo upgrade pedir --de.\nversao: v
+
+======================================================================
+FAIL: test_gh_antigo_sem_rede_e_sem_release (test_f55_assinatura_instalacao.AT007_NaoConferida.test_gh_antigo_sem_rede_e_sem_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 721, in test_gh_antigo_sem_rede_e_sem_release
+    self.segue("gh antigo", pkg, dict(self.env, FAKE_GH_SEM_BUNDLE="1"))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 713, in segue
+    self.assertRegex(out, r"⚠️\s+assinatura: não conferida — .*; a instalação segue\.")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '⚠️\\s+assinatura: não conferida — .*; a instalação segue\\.' not found in '▶ init — plano\n+ AGENTS.md (novo)\n+ sdd/ (templates, fixtures, bin, hooks, playbook, config) (novo)\n+ sdd/open-instalado.txt (registro da versão v9.8.6: o upgrade o usa para saber o que
+
+======================================================================
+FAIL: test_sem_gh (test_f55_assinatura_instalacao.AT007_NaoConferida.test_sem_gh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 729, in test_sem_gh
+    self.assertIn("brew install gh", self.segue("sem gh", self.baixa(V1), env))
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 713, in segue
+    self.assertRegex(out, r"⚠️\s+assinatura: não conferida — .*; a instalação segue\.")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '⚠️\\s+assinatura: não conferida — .*; a instalação segue\\.' not found in '▶ init — plano\n+ AGENTS.md (novo)\n+ sdd/ (templates, fixtures, bin, hooks, playbook, config) (novo)\n+ sdd/open-instalado.txt (registro da versão v9.8.6: o upgrade o usa para saber o que
+
+----------------------------------------------------------------------
+Ran 4 tests in 10.565s
+
+FAILED (failures=3, errors=1)
+[exit=1]

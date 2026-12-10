@@ -1,0 +1,14 @@
+$ /bin/bash desempenho.sh <clone na v2.46.1>
+pacote: v2.46.1 · arquivos comparados: 610
+… assinatura: conferindo o pacote v2.46.1 (baixa 2 MB da Release)
+código 0 · registro: conferida
+
+real	0m9.095s
+user	0m0.328s
+sys	0m0.544s
+✅ assinatura: o pacote v2.46.1 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração
+# com 1 arquivo alterado fora da lista da F51 (AGENTS.md.tmpl)
+… assinatura: conferindo o pacote v2.46.1 (baixa 2 MB da Release)
+código 2
+assinatura: 1 arquivo(s) da pasta <pasta> diferem do pacote publicado v2.46.1 (AGENTS.md.tmpl). Nada foi escrito no projeto.
+[exit=0]

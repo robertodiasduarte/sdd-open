@@ -1,0 +1,109 @@
+$ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py -k AT001
+# sabotagem: docs/pt-BR/quickstart.md: «git clone -b publicada» → «git clone» (cópia de HEAD 782c2a9)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_todo_bloco_de_instalar_chega_a_versao_publicada (test_f55_assinatura_instalacao.AT001_InstalarPelosDocumentos.test_todo_bloco_de_instalar_chega_a_versao_publicada) (doc='docs/pt-BR/quickstart.md', bloco=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VNSyra/copia/tests/test_f55_assinatura_instalacao.py", line 199, in test_todo_bloco_de_instalar_chega_a_versao_publicada
+    self.na_versao(p, V1, out)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VNSyra/copia/tests/test_f55_assinatura_instalacao.py", line 171, in na_versao
+    self.assertEqual(self.git(self.pacote, "describe", "--tags").strip(), v, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'v9.8.6-1-g37e8d32' != 'v9.8.6'
+- v9.8.6-1-g37e8d32
++ v9.8.6
+ : ▶ init — plano
++ AGENTS.md (novo)
++ sdd/ (templates, fixtures, bin, hooks, playbook, config) (novo)
++ sdd/open-instalado.txt (registro da versão v9.8.6-1-g37e8d32: o upgrade o usa para saber o que você editou) (novo)
++ core.hooksPath = sdd/hooks — 5 regras + relatório + alarme passam a conferir cada commit (teto do arquivo de contexto, credencial, playbook, byte NUL, branch padrão); git commit --no-verify pula uma vez (novo)
++ .agents/skills/sdd-auditoria-harness (novo)
++ .agents/skills/sdd-brainstorm (novo)
++ .agents/skills/sdd-build (novo)
++ .agents/skills/sdd-checar-ambiente (novo)
++ .agents/skills/sdd-configurar-revisores (novo)
++ .agents/skills/sdd-define (novo)
++ .agents/skills/sdd-desempenho-banco (novo)
++ .agents/skills/sdd-design (novo)
++ .agents/skills/sdd-drive (novo)
++ .agents/skills/sdd-engenharia-reversa-saas (novo)
++ .agents/skills/sdd-governanca (novo)
++ .agents/skills/sdd-handoff (novo)
++ .agents/skills/sdd-higiene-dado (novo)
++ .agents/skills/sdd-iniciar-repo (novo)
++ .agents/skills/sdd-investigar (novo)
++ .agents/skills/sdd-iterate (novo)
++ .agents/skills/sdd-kb (novo)
++ .agents/skills/sdd-loop-builder (novo)
++ .agents/skills/sdd-new-session (novo)
++ .agents/skills/sdd-playbook (novo)
++ .agents/skills/sdd-prompt-builder (novo)
++ .agents/skills/sdd-release (novo)
++ .agents/skills/sdd-roadmap (novo)
++ .agents/skills/sdd-seguranca (novo)
++ .agents/skills/sdd-ux-review (novo)
++ .agents/skills/ux-review-builder (novo)
+30 a criar · 0 a atualizar · 0 já corretos
+⚠️  assinatura: não conferida — a versão v9.8.6-1-g37e8d32 do clone não tem Release; a instalação segue.
+→ para usar a versão publicada: git -C <tmp>/sdd-open-qc08cyqh/home/sdd-open fetch, depois git -C <tmp>/sdd-open-qc08cyqh/home/sdd-open checkout publicada, depois git -C <tmp>/sdd-open-qc08cyqh/home/sdd-open pull, e repita o init (se ele já instalou, rode o upgrade)
+RESULTADO: DRY-RUN
+→ nada foi escrito; rode sem --dry-run para aplicar.
+▶ init — plano
++ AGENTS.md (novo)
++ sdd/ (templates, fixtures, bin, hooks, playbook, config) (novo)
++ sdd/open-instalado.txt (registro da versão v9.8.6-1-g37e8d32: o upgrade o usa para saber o que você editou) (novo)
++ core.hooksPath = sdd/hooks — 5 regras + relatório + alarme passam a conferir cada commit (teto do arquivo de contexto, credencial, playbook, byte NUL, branch padrão); git commit --no-verify pula uma vez (novo)
++ .agents/skills/sdd-auditoria-harness (novo)
++ .agents/skills/sdd-brainstorm (novo)
++ .agents/skills/sdd-build (novo)
++ .agents/skills/sdd-checar-ambiente (novo)
++ .agents/skills/sdd-configurar-revisores (novo)
++ .agents/skills/sdd-define (novo)
++ .agents/skills/sdd-desempenho-banco (novo)
++ .agents/skills/sdd-design (novo)
++ .agents/skills/sdd-drive (novo)
++ .agents/skills/sdd-engenharia-reversa-saas (novo)
++ .agents/skills/sdd-governanca (novo)
++ .agents/skills/sdd-handoff (novo)
++ .agents/skills/sdd-higiene-dado (novo)
++ .agents/skills/sdd-iniciar-repo (novo)
++ .agents/skills/sdd-investigar (novo)
++ .agents/skills/sdd-iterate (novo)
++ .agents/skills/sdd-kb (novo)
++ .agents/skills/sdd-loop-builder (novo)
++ .agents/skills/sdd-new-session (novo)
++ .agents/skills/sdd-playbook (novo)
++ .agents/skills/sdd-prompt-builder (novo)
++ .agents/skills/sdd-release (novo)
++ .agents/skills/sdd-roadmap (novo)
++ .agents/skills/sdd-seguranca (novo)
++ .agents/skills/sdd-ux-review (novo)
++ .agents/skills/ux-review-builder (novo)
+30 a criar · 0 a atualizar · 0 já corretos
+⚠️  assinatura: não conferida — a versão v9.8.6-1-g37e8d32 do clone não tem Release; a instalação segue.
+→ para usar a versão publicada: git -C <tmp>/sdd-open-qc08cyqh/home/sdd-open fetch, depois git -C <tmp>/sdd-open-qc08cyqh/home/sdd-open checkout publicada, depois git -C <tmp>/sdd-open-qc08cyqh/home/sdd-open pull, e repita o init (se ele já instalou, rode o upgrade)
+▶ sdd-open doctor — projeto: <tmp>/sdd-open-qc08cyqh/caso2/meu-projeto
+  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15
+✅ versão: projeto v9.8.6-1-g37e8d32 · pacote v9.8.6-1-g37e8d32
+ℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)
+✅ sdd/ presente (0 feature(s) em sdd/features/)
+✅ AGENTS.md com o bloco sdd-open
+✅ .agents/skills/ com 26 skill(s) do pacote
+✅ hooks ligados (sdd/hooks: pre-commit com 5 regras + relatório + alarme da higiene off, pre-push)
+✅ codex: nativo — nada a gerar (lê .agents/skills/ e AGENTS.md nativamente) · CLI encontrado
+✅ skills e sdd/bin/ em dia com o pacote
+✅ nenhum segredo salvo no git (.env, .pfx, .p12, .pem com chave privada)
+RESULTADO: INSTALADO
+→ abra seu agente e peça a fase Define (ex.: /sdd-define ou /skill:sdd-define).
+Cloning into '<tmp>/sdd-open-qc08cyqh/home/sdd-open'...
+done.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 17.284s
+
+FAILED (failures=1)
+[exit=1]
