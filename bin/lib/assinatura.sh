@@ -24,8 +24,11 @@ ASSINATURA_SEGUE="o upgrade segue"
 
 # para_colar CAMINHO → o caminho pronto para colar no terminal: entre aspas simples quando tem espaço, acento ou outro
 # sinal (a pasta pessoal do Windows costuma ter). Não usa printf %q: no bash 3.2 ele troca o acento por \303\255.
+# No Git Bash, o caminho com apóstrofo sai como C:/…: ali o /c/… não é traduzido, e o git não acha a pasta.
 para_colar() {
-  local LC_ALL=C p="${1}" q="'\\''"
+  local p="${1}" q="'\\''"
+  case "${p}" in *\'*) if command -v cygpath >/dev/null 2>&1; then p="$(cygpath -m "${p}")"; fi ;; esac
+  local LC_ALL=C
   case "${p}" in
     *[!A-Za-z0-9_./~:+-]*) printf "'%s'" "${p//\'/${q}}" ;;
     *) printf '%s' "${p}" ;;

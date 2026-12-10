@@ -103,10 +103,18 @@ class VersaoDoPacote(Sandbox):
         dentro = r / "sdd-open-dentro"
         dentro.mkdir()
         self.assertEqual(self.fonte(dentro), "desconhecida desconhecida")
+        self.assertEqual(self.fonte(r / ".git"), "desconhecida desconhecida")
+
+    def test_describe_numa_pasta_com_espaco_acento_e_apostrofo(self):
+        # F55: no Git Bash, o clone em C:\Users\<nome com apóstrofo> saía "desconhecida", e o init não gravava o registro
+        r = self.repo("Ana Sílva d'Ávila")
+        self.commit(r, "x")
+        self.git(r, "tag", "v9.8.2")
+        self.assertEqual(self.fonte(r), "v9.8.2 describe")
 
     @unittest.skipIf(*SEM_SYMLINK)
     def test_describe_pelo_caminho_de_um_link(self):
-        # revisão do DESIGN, rodada 2, R1: "é a raiz do clone" compara a pasta (-ef), não a grafia do caminho
+        # revisão do DESIGN, rodada 2, R1: "é a raiz do clone" é da pasta, não da grafia do caminho
         r = self.repo("sdd-open")
         self.commit(r, "x")
         self.git(r, "tag", "v9.8.3")

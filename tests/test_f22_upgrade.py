@@ -329,7 +329,7 @@ class SemRegistro(Base):
 
     def test_de_tag_sem_manifest_e_64(self):
         # revisão do código, rodada 5, R2: o pacote novo num clone com uma tag que não é de pacote
-        clone = copia_pacote(self.tmp / "clone", "v9.8.7")
+        clone = copia_pacote(self.tmp / "Ana Sílva d'Ávila" / "clone", "v9.8.7")   # F55: apóstrofo, no Windows
         self.git(clone, "init", "-q")
         self.commit(clone, "pacote")
         self.git(clone, "rm", "-q", "MANIFEST.txt")

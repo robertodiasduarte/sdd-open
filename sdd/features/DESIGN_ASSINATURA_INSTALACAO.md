@@ -106,10 +106,10 @@
 | **Status** | Accepted | · | **Date** | 2026-12-09 |
 
 **Context:** o AT-007 exige que o conserto, executado como está, funcione; pasta pessoal com espaço ou acento é comum no Windows.
-**Choice:** `para_colar <caminho>` devolve o caminho puro quando só tem letras sem acento, números e `_ . / ~ : + -`; senão, entre aspas simples. Usada nos comandos que esta frente escreve ou muda.
+**Choice:** `para_colar <caminho>` devolve o caminho puro quando só tem letras sem acento, números e `_ . / ~ : + -`; senão, entre aspas simples. Usada nos comandos que esta frente escreve ou muda. No Git Bash, caminho com apóstrofo sai como `C:/…` (`cygpath -m`), e as consultas ao clone do pacote entram na pasta em vez de usar `git -C` (`raiz_de_clone`): com apóstrofo o `/c/…` não é traduzido, e o `git` não acha a pasta.
 **Rationale:** `printf %q` do bash 3.2 transforma acento em sequência ilegível.
 **Alternatives Rejected:** 1. aspas sempre — rejeitada: polui o caso comum.
-**Consequences:** mensagens antigas que esta frente não toca continuam sem aspas.
+**Consequences:** mensagens antigas que esta frente não toca continuam sem aspas · os comandos dos documentos (`~/sdd-open`) não passam por aqui: apóstrofo no nome da pasta pessoal do Windows fica sem cobertura.
 
 ---
 
@@ -121,9 +121,9 @@
 | 2 | `scripts/avancar-publicada.sh` | Create | Decision 1 | (general) | 1 |
 | 3 | `.github/workflows/release.yml` | Modify | passo depois da Release; limite do Mac em 120 min | (general) | 2 |
 | 4 | `bin/lib/assinatura.sh` | Modify | `conferiveis`, `para_colar`, verbo, comparação nova | (general) | 1 |
-| 5 | `bin/lib/versao.sh` | Modify | `da_main`; comentário do `registro_escrever` | (general) | 1 |
+| 5 | `bin/lib/versao.sh` | Modify | `da_main`, `raiz_de_clone`; comentário do `registro_escrever` | (general) | 1 |
 | 6 | `bin/sdd-open.sh` | Modify | conferência no `init`, projeto da `main`, `doctor`, ajuda | (general) | 4, 5 |
-| 7 | `tests/test_f22_versao.py` | Modify | a linha do `doctor` passa a ter o `checkout publicada` | (general) | 6 |
+| 7 | `tests/test_f22_versao.py` | Modify | a linha do `doctor` passa a ter o `checkout publicada`; versão numa pasta com apóstrofo | (general) | 6 |
 | 8 | `README.pt-BR.md` | Modify | instalar, atualizar, quando é automático | (general) | 1 |
 | 9 | `README.md` | Modify | o mesmo, em inglês | (general) | 8 |
 | 10 | `docs/pt-BR/guia-do-aluno.md` | Modify | os 2 blocos de instalar e o de atualizar | (general) | 1 |
@@ -138,8 +138,9 @@
 | 19 | `.github/workflows/publish-gate.yml` | Modify | limite do Mac em 120 min, provisório até a F56; a instalação de teste não baixa a Release | (general) | None |
 | 20 | `tests/test_release_workflow.py` | Modify | o mesmo limite | (general) | 3, 19 |
 | 21 | `sdd/bin/versao-nova.sh` | Modify | o aviso só anuncia a versão que está na ponta da `publicada` | (general) | 2 |
+| 22 | `tests/test_f22_upgrade.py` | Modify | `--de vX.Y.Z` com o clone numa pasta com apóstrofo | (general) | 6 |
 
-**Total Files:** 21
+**Total Files:** 22
 
 ---
 
@@ -324,6 +325,7 @@ N1 é da revisão adversarial (D1); F1 a F8, da revisão fresca com execução.
 | 1.0 | 2026-12-09 | design-agent | Versão inicial |
 | 1.1 | 2026-12-09 | design-agent | Achados N1 e F1 a F8 aplicados; limite do Mac em 120 min |
 | 1.2 | 2026-12-09 | design-agent | Raio de impacto da release: o aviso de versão nova segue a `publicada`; a instalação de teste do `publish-gate` não baixa a Release |
+| 1.3 | 2026-12-10 | design-agent | Windows, pasta com apóstrofo: `raiz_de_clone` e `para_colar` (a v2.47.0 não saiu por isso) |
 
 ---
 

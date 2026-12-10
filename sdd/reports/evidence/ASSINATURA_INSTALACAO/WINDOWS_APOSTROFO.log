@@ -1,0 +1,123 @@
+# Windows do GitHub (windows-latest, Git Bash), 2026-12-10, sobre a main 3702f6a
+## 1ª execução: os mesmos comandos em 5 nomes de pasta
+===== 'simples' None rc 0
+'LANG= LC_ALL=
+d:   /d/a/_temp/diag/simples/sdd-open
+git -C rc=0
+top: D:/a/_temp/diag/simples/sdd-open
+-ef rc=0
+v1.0.0
+git -C describe rc=0
+cdup rc=0 []
+v1.0.0
+cd+describe rc=0
+'
+===== 'simples' C.UTF-8 rc 0
+'LANG=C.UTF-8 LC_ALL=
+d:   /d/a/_temp/diag/simples/sdd-open
+git -C rc=0
+top: D:/a/_temp/diag/simples/sdd-open
+-ef rc=0
+v1.0.0
+git -C describe rc=0
+cdup rc=0 []
+v1.0.0
+cd+describe rc=0
+'
+===== 'com espaco' None rc 0
+'LANG= LC_ALL=
+d:   /d/a/_temp/diag/com espaco/sdd-open
+git -C rc=0
+top: D:/a/_temp/diag/com espaco/sdd-open
+-ef rc=0
+v1.0.0
+git -C describe rc=0
+cdup rc=0 []
+v1.0.0
+cd+describe rc=0
+'
+===== 'com espaco' C.UTF-8 rc 0
+'LANG=C.UTF-8 LC_ALL=
+d:   /d/a/_temp/diag/com espaco/sdd-open
+git -C rc=0
+top: D:/a/_temp/diag/com espaco/sdd-open
+-ef rc=0
+v1.0.0
+git -C describe rc=0
+cdup rc=0 []
+v1.0.0
+cd+describe rc=0
+'
+===== 'S\xedlva' None rc 0
+'LANG= LC_ALL=
+d:   /d/a/_temp/diag/S\xedlva/sdd-open
+git -C rc=0
+top: D:/a/_temp/diag/S\xedlva/sdd-open
+-ef rc=0
+v1.0.0
+git -C describe rc=0
+cdup rc=0 []
+v1.0.0
+cd+describe rc=0
+'
+===== 'S\xedlva' C.UTF-8 rc 0
+'LANG=C.UTF-8 LC_ALL=
+d:   /d/a/_temp/diag/S\xedlva/sdd-open
+git -C rc=0
+top: D:/a/_temp/diag/S\xedlva/sdd-open
+-ef rc=0
+v1.0.0
+git -C describe rc=0
+cdup rc=0 []
+v1.0.0
+cd+describe rc=0
+'
+===== "d'avila" None rc 127
+'/usr/bin/bash: D:\\a\\_temp\\diag\\davila\\sdd-open\\d.sh: No such file or directory
+'
+===== "d'avila" C.UTF-8 rc 127
+'/usr/bin/bash: D:\\a\\_temp\\diag\\davila\\sdd-open\\d.sh: No such file or directory
+'
+===== "Ana S\xedlva d'\xc1vila" None rc 0
+"LANG= LC_ALL=
+d:   /d/a/_temp/diag/Ana S\xedlva d'\xc1vila/sdd-open
+git -C rc=128
+top: 
+-ef rc=1
+git -C describe rc=128
+cdup rc=0 []
+v1.0.0
+cd+describe rc=0
+fatal: cannot change to '/d/a/_temp/diag/Ana S\xedlva d'\xc1vila/sdd-open': No such file or directory
+fatal: cannot change to '/d/a/_temp/diag/Ana S\xedlva d'\xc1vila/sdd-open': No such file or directory
+"
+===== "Ana S\xedlva d'\xc1vila" C.UTF-8 rc 0
+"LANG=C.UTF-8 LC_ALL=
+d:   /d/a/_temp/diag/Ana S\xedlva d'\xc1vila/sdd-open
+git -C rc=128
+top: 
+-ef rc=1
+git -C describe rc=128
+cdup rc=0 []
+v1.0.0
+cd+describe rc=0
+## 1ª execução: testes novos no código antigo (antes) e com o conserto parcial (depois)
+FAIL: test_describe_numa_pasta_com_espaco_acento_e_apostrofo (test_f22_versao.VersaoDoPacote.test_describe_numa_pasta_com_espaco_acento_e_apostrofo)
+AssertionError: 'desconhecida desconhecida' != 'v9.8.2 describe'
+FAIL: test_de_tag_sem_manifest_e_64 (test_f22_upgrade.SemRegistro.test_de_tag_sem_manifest_e_64)
+AssertionError: 'essa tag n�o tem o MANIFEST.txt de um pacote do sdd-open' not found in "\U0001f6d1 --de v9.0.0: a forma tag precisa do pacote num clone do sdd-open, e /d/a/_temp/sdd-open-qtwv73j_/Ana S�lva d'�vila/clone n�o � a raiz de um\nRESULTADO: ERRO\n\u2192 passe --de com a pasta do pacote antigo (sdd-open-vX.Y.Z), baixada da Release; nada foi escrito\n"
+ERROR: test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento (test_f55_assinatura_instalacao.AT007_NaoConferida.test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento)
+RESULTADO antes: versao=1 upgrade=1 at007=1
+FAIL: test_de_tag_sem_manifest_e_64 (test_f22_upgrade.SemRegistro.test_de_tag_sem_manifest_e_64)
+AssertionError: 'essa tag n�o tem o MANIFEST.txt de um pacote do sdd-open' not found in "\U0001f6d1 a tag v9.0.0 n�o existe no clone do pacote (/d/a/_temp/sdd-open-zr0_ezag/Ana S�lva d'�vila/clone)\nRESULTADO: ERRO\n\u2192 rode git -C /d/a/_temp/sdd-open-zr0_ezag/Ana S�lva d'�vila/clone fetch --tags e tente de novo, ou passe --de com a pasta do pacote antigo; nada foi escrito\n"
+FAIL: test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento (test_f55_assinatura_instalacao.AT007_NaoConferida.test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento)
+AssertionError: 128 != 0 : git -C '/d/a/_temp/sdd-open-uk57b89l/home/Ana S�lva d'\''�vila/sdd-open' fetch
+RESULTADO depois: versao=0 upgrade=1 at007=1
+## 2ª execução: os 3 módulos inteiros com o conserto completo
+Ran 40 tests in 446.353s
+OK (skipped=2)
+Ran 20 tests in 1013.126s
+OK (skipped=2)
+Ran 42 tests in 1002.283s
+OK (skipped=4)
+RESULTADO depois: versao=0 upgrade=0 at007=0

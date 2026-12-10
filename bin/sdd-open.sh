@@ -1119,16 +1119,15 @@ upgrade() {
   # 1. a instalação anterior: o pacote de --de (pasta, ou tag do clone), ou o registro
   if [ -n "${DE_ARG}" ]; then
     if versao_exata "${DE_ARG}"; then
-      # a forma tag só vale com o pacote na raiz de um clone: o git -C sobe de pasta, e um pacote extraído dentro de
-      # outro repositório acharia as tags dele (revisão do código, rodada 3, R1; o mesmo -ef da versao_do_pacote)
-      local topo; topo="$(git -C "${PKG}" rev-parse --show-toplevel 2>/dev/null)" || topo=""
-      { [ -n "${topo}" ] && [ "${topo}" -ef "${PKG}" ]; } \
+      # a forma tag só vale com o pacote na raiz de um clone: o git sobe de pasta, e um pacote extraído dentro de
+      # outro repositório acharia as tags dele (revisão do código, rodada 3, R1)
+      raiz_de_clone "${PKG}" \
         || die "--de ${DE_ARG}: a forma tag precisa do pacote num clone do sdd-open, e ${PKG} não é a raiz de um" \
                "passe --de com a pasta do pacote antigo (sdd-open-vX.Y.Z), baixada da Release; nada foi escrito" 64
-      git -C "${PKG}" rev-parse -q --verify "refs/tags/${DE_ARG}" >/dev/null 2>&1 \
+      (cd "${PKG}" && git rev-parse -q --verify "refs/tags/${DE_ARG}") >/dev/null 2>&1 \
         || die "a tag ${DE_ARG} não existe no clone do pacote (${PKG})" \
-               "rode git -C ${PKG} fetch --tags e tente de novo, ou passe --de com a pasta do pacote antigo; nada foi escrito" 64
-      mkdir "${tmp}/de" && git -C "${PKG}" archive "${DE_ARG}" | tar -x -C "${tmp}/de" \
+               "rode git -C $(para_colar "${PKG}") fetch --tags e tente de novo, ou passe --de com a pasta do pacote antigo; nada foi escrito" 64
+      mkdir "${tmp}/de" && (cd "${PKG}" && git archive "${DE_ARG}") | tar -x -C "${tmp}/de" \
         || die "não consegui montar o pacote ${DE_ARG} a partir do clone" "passe --de com a pasta do pacote antigo; nada foi escrito" 1
       de_dir="${tmp}/de"; vp="${DE_ARG}"
       [ -f "${de_dir}/MANIFEST.txt" ] || die "--de ${DE_ARG}: essa tag não tem o MANIFEST.txt de um pacote do sdd-open" \

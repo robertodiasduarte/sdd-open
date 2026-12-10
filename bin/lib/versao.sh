@@ -16,20 +16,24 @@ _RE_VERSAO_EXATA='^v[0-9]+\.[0-9]+\.[0-9]+$'
 versao_valida() { [[ "${1}" =~ ${_RE_VERSAO} ]]; }          # vX.Y.Z ou vX.Y.Z-N-g<sha>
 versao_exata() { [[ "${1}" =~ ${_RE_VERSAO_EXATA} ]]; }     # só vX.Y.Z (nome de tag aceito)
 
+# raiz_de_clone PASTA → 0 se PASTA é a raiz de um clone (não uma subpasta dele, nem o .git). Quem responde é o git, de
+# dentro da pasta ("true" e o caminho até a raiz, vazio). Não usa git -C: o Git Bash não traduz /c/… para C:/… quando o
+# caminho tem apóstrofo (C:\Users\Ana d'Ávila), e o git, que é programa do Windows, não acha a pasta.
+raiz_de_clone() { [ "$(cd "${1}" 2>/dev/null && git rev-parse --is-inside-work-tree --show-cdup 2>/dev/null)" = true ]; }
+
 # versao_do_pacote PASTA → VERSAO_PKG (vX.Y.Z… ou "desconhecida") e VERSAO_FONTE (carimbo | describe | pasta |
 # desconhecida). Ordem: o VERSION carimbado pelo git archive; o git describe, só quando PASTA é a raiz de um clone
 # (um pacote extraído dentro de outro repositório não herda a versão dele); o nome sdd-open-vX.Y.Z da pasta.
 versao_do_pacote() {
-  local d="${1%/}" v="" top base
+  local d="${1%/}" v="" base
   VERSAO_PKG=desconhecida; VERSAO_FONTE=desconhecida
   if [ -f "${d}/VERSION" ]; then
     IFS= read -r v < "${d}/VERSION" || :
     v="${v%$'\r'}"
     if versao_valida "${v}"; then VERSAO_PKG="${v}"; VERSAO_FONTE=carimbo; return 0; fi
   fi
-  top="$(git -C "${d}" rev-parse --show-toplevel 2>/dev/null)" || top=""
-  if [ -n "${top}" ] && [ "${top}" -ef "${d}" ]; then
-    v="$(git -C "${d}" describe --tags --match 'v[0-9]*' 2>/dev/null)" || v=""
+  if raiz_de_clone "${d}"; then
+    v="$(cd "${d}" && git describe --tags --match 'v[0-9]*' 2>/dev/null)" || v=""
     if versao_valida "${v}"; then VERSAO_PKG="${v}"; VERSAO_FONTE=describe; return 0; fi
   fi
   base="${d##*/}"
