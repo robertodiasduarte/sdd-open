@@ -502,6 +502,9 @@ class AT005_InitConfere(ComPacoteBaixado):
         self.assertEqual(rc, 0, out)
         self.assertIn("RESULTADO: INSTALADO", out)
         self.assertIn("\nversao: %s\nassinatura: conferida\n" % V1, self.registro(self.p))
+        # projeto que já tem sdd/: também confere antes de escrever o que falta
+        rc, out = self.cli(self.p, "init", "--dry-run", "--vendors", "gemini", pkg=pkg)
+        self.assertIn("✅ assinatura:", out)
 
 
 class AT006_Reprova(ComPacoteBaixado):
@@ -819,7 +822,6 @@ class AT011_NaoRegressao(ComPacoteBaixado):
         antes = self.foto(self.p)
         rc, out = self.cli(self.p, "init", "--yes", "--vendors", "claude", pkg=self.baixa(V2))
         self.assertEqual(rc, 0, out)
-        self.assertIn("✅ assinatura:", out)
         depois = self.foto(self.p)
         for rel in ("sdd/open-instalado.txt", "sdd/playbook.md", ".agents/skills/sdd-define/SKILL.md"):
             self.assertEqual(depois[rel], antes[rel], rel)
