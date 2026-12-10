@@ -182,3 +182,9 @@ corte: v2.31.1
 - por que: a LM-020 mordeu 2 vezes; promoção aceita no lote de 2026-12-10
 - prioridade: média
 - esforco: formiga
+
+## F58 Lista do pacote conferida no início do gate
+- features: MANIFEST_NO_INICIO_DO_GATE
+- por que: a LM-037 mordeu 2 vezes; promoção aceita no lote de 2026-12-10
+- prioridade: média
+- esforco: formiga
