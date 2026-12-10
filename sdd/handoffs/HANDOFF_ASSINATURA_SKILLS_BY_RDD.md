@@ -9,7 +9,7 @@
 | **Feature** | ASSINATURA_SKILLS_BY_RDD |
 | **Objetivo** | Toda Release do `skills-by-rdd` sai com um atestado de origem, e o aluno confere a skill com o comando e o texto da F51. |
 | **Status** | ✅ publicada no `skills-by-rdd` como `v1.12.0` (merge `f3581ac`, run 48370515522), 2026-12-09; assinatura conferida na Release real, sem login |
-| **Última sessão** | 2026-12-09 |
+| **Última sessão** | 2026-12-10 |
 | **Branch / pasta** | `f54-assinatura-skills-by-rdd` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f54-assinatura-skills-by-rdd`; o código, em `skills-by-rdd`, branch `f54-assinatura` |
 | **Artefatos** | `sdd/archive/ASSINATURA_SKILLS_BY_RDD/` · `sdd/reports/evidence/ASSINATURA_SKILLS_BY_RDD/` · `sdd/releases/ASSINATURA_SKILLS_BY_RDD/` |
 | **Verify Gate** | 🟢 0 em `f543380` do `skills-by-rdd` — `SKILLS_BY_RDD=<clone do skills-by-rdd> bash sdd/bin/verify-gate.sh --strict sdd/archive/ASSINATURA_SKILLS_BY_RDD/DEFINE_ASSINATURA_SKILLS_BY_RDD.md` |
@@ -58,3 +58,4 @@ Veredito 0d: 🟡 CONCERNS (itens 1 e 4, e o auditor trocado por falta de creden
 - 2026-12-09 — 1ª revisão perdida com a suspensão do Mac; 2ª parou no auditor sem credencial; 3ª completa, sem achados.
 - 2026-12-09 — com o OK do Roberto, Release imutável ligada no `skills-by-rdd`; PR 2 integrado e `v1.12.0` publicada.
 - 2026-12-09 — com o OK do Roberto, Release imutável ligada no `sdd-starter` (`enabled: true`); vale da próxima Release em diante.
+- 2026-12-10 — frente fechada a pedido do Roberto: branches já integradas (`sdd-open` e `skills-by-rdd`), as 2 pastas de trabalho removidas. Os itens ✨ 1 e 2 de "Falta" ficam como melhorias futuras, sem frente aberta.
