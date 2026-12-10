@@ -55,7 +55,9 @@ avancar() {
     git merge-base --is-ancestor "${atual}" "${sha}" \
       || falha "ela tem commits que a ${tag} não tem (${atual}). Veja quais são: git log ${sha}..${atual}"
   fi
-  git push origin "${sha}:${REF}" || return 1
+  # Só envia se a ponta ainda for a lida acima (vazio = a branch ainda não existe): uma versão maior que chegasse no meio
+  # seria trocada por esta. Não reescreve nada: a história já foi conferida contra essa mesma ponta.
+  git push --force-with-lease="${REF}:${atual}" origin "${sha}:${REF}" || return 1
   echo "::notice::a publicada está na ${tag} (${sha})"
 }
 

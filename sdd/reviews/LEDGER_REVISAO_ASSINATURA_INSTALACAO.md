@@ -8,11 +8,13 @@ Rodada D1, do DESIGN (US$ 0,0022). Os 8 achados da revisão fresca com execuçã
 
 Rodada 1, do código (US$ 0,0041): 1 achado grave, o auditor concordou; aplicado.
 Rodada 2, do código (US$ 0,0041): 1 achado grave e 1 médio, o auditor concordou; aplicados.
+Rodada 3, do código (US$ 0,0045): 1 achado grave, o auditor concordou, aplicado; 1 novo do auditor, rebatido.
 Uma execução foi interrompida por mim, porque o teste ia mudar; a pasta dela não tem veredito.
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
 sem resultado: rodada=2 EXTERNAL_REVIEW_20261209-211720 — interrompida antes do veredito
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
@@ -21,3 +23,5 @@ sem resultado: rodada=2 EXTERNAL_REVIEW_20261209-211720 — interrompida antes d
 | R1 | HIGH | APLICADA | rodada=1 | teste: tests/test_f55_assinatura_instalacao.py::AT006_Reprova.test_pasta_a_mais_sem_permissao_reprova_sozinha · a pasta que não dá para abrir entra na lista e reprova | sim | EXTERNAL_REVIEW_20261209-211143 |
 | R1 | HIGH | APLICADA | rodada=2 | teste: tests/test_f55_assinatura_instalacao.py::AT006_Reprova.test_nome_com_quebra_de_linha_reprova · todo nome com quebra de linha reprova | sim | EXTERNAL_REVIEW_20261209-211833 |
 | R2 | MED | APLICADA | rodada=2 | a `main` do cenário fica à frente da versão nova; a sabotagem do AT-002 (fetch por status) fica vermelha | nao | EXTERNAL_REVIEW_20261209-211833 |
+| R1 | HIGH | APLICADA | rodada=3 | teste: tests/test_f55_assinatura_instalacao.py::AT004_NaoAvanca.test_versao_maior_chega_entre_a_leitura_e_o_envio · o envio só vale se a ponta ainda for a lida | sim | EXTERNAL_REVIEW_20261209-212531 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | a pasta que não dá para abrir entra na lista como ela mesma e reprova (`bin/lib/assinatura.sh`, `conferiveis`); coberto por `test_pasta_a_mais_sem_permissao_reprova_sozinha` e `test_pasta_ou_arquivo_sem_permissao_nao_desliga_a_conferencia`, verdes no código revisado | nao | EXTERNAL_REVIEW_20261209-212531 |

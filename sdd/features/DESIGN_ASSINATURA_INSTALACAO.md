@@ -56,7 +56,7 @@
 | **Status** | Accepted | · | **Date** | 2026-12-09 |
 
 **Context:** o AT-003 e o AT-004 pedem avanço só depois da Release, sem reescrever a história, e recuperação ao rodar o job de novo.
-**Choice:** `scripts/avancar-publicada.sh <tag>`, chamado no último passo do job `release`. Ele lê a ponta da branch no remoto (`git ls-remote --exit-code`: 2 = não existe; outro erro = falha) e decide: branch ausente ⇒ cria; versão igual ou menor que a da ponta (pelo número da tag, depois pela história) ⇒ não mexe, sai 0; a ponta é ancestral da versão ⇒ `git push origin <sha>:refs/heads/publicada`, sem `--force`; histórias divergentes, ou push recusado 2 vezes ⇒ sai 1 com `::error::` e o comando para rodar à mão. Antes, o passo confere que a Release não é rascunho.
+**Choice:** `scripts/avancar-publicada.sh <tag>`, chamado no último passo do job `release`. Ele lê a ponta da branch no remoto (`git ls-remote --exit-code`: 2 = não existe; outro erro = falha) e decide: branch ausente ⇒ cria; versão igual ou menor que a da ponta (pelo número da tag, depois pela história) ⇒ não mexe, sai 0; a ponta é ancestral da versão ⇒ `git push` condicionado à ponta que foi lida (`--force-with-lease=<branch>:<ponta>`), nunca `--force`; histórias divergentes, ou push recusado 2 vezes ⇒ sai 1 com `::error::` e o comando para rodar à mão. Antes, o passo confere que a Release não é rascunho.
 **Rationale:** um script se testa contra um repositório local; YAML, não. O passo de publicar já sai 0 quando a Release existe, então rodar o job de novo completa o avanço.
 **Alternatives Rejected:** 1. `git push` direto no YAML — rejeitada: uma versão anterior deixaria o job vermelho sem motivo, e o caso não teria teste · 2. mover a branch pela API — rejeitada: não foi provada, e o `git push` foi.
 **Consequences:** se o GitHub recusar o avanço depois da Release, alguém roda 1 comando (ou a versão seguinte recupera) · ganhamos uma branch que nunca aponta para um commit sem Release.
@@ -202,7 +202,7 @@ sha = refs/tags/<tag>^{commit} (a tag pode ser anotada)
 ponta = git ls-remote --exit-code (2 = não existe; outro erro = falha)
 versão da ponta ≥ <tag>, ou sha ancestral da ponta ⇒ não mexe, sai 0
 ponta não é ancestral do sha ⇒ falha, sem forçar
-git push <sha>:refs/heads/publicada; recusado ⇒ relê a ponta e tenta mais 1 vez; recusado de novo ⇒ falha com o comando
+git push --force-with-lease=<branch>:<ponta lida> (só vale se a ponta não mudou; a história já foi conferida); recusado ⇒ relê a ponta e tenta mais 1 vez; recusado de novo ⇒ falha com o comando
 ```
 
 Candidato a pattern: branch de versões publicadas (camada publicação).
@@ -246,7 +246,7 @@ Candidato a pattern: branch de versões publicadas (camada publicação).
 |---|---|---|---|---|
 | `AT-001` | `docs/pt-BR/quickstart.md` | `git clone -b publicada` | `git clone` | o pacote fica na `main` |
 | `AT-002` | `README.pt-BR.md` | `git -C ~/sdd-open fetch` | `git -C ~/sdd-open status` | a pasta de antes da `publicada` não chega a ela |
-| `AT-004` | `scripts/avancar-publicada.sh` | `git push origin "${sha}:` | `git push --force origin "${sha}:` | o script força o avanço |
+| `AT-004` | `scripts/avancar-publicada.sh` | `--force-with-lease="${REF}:${atual}"` | `--force` | o script força o avanço |
 | `AT-006` | `bin/lib/assinatura.sh` | `set -- AGENTS.md.tmpl MANIFEST.txt bin` | `set -- MANIFEST.txt bin` | o modelo do `AGENTS.md` adulterado instala |
 | `AT-009` | `bin/sdd-open.sh` | `if ! mesmas_impressoes "${tmp}/antigo" "${tmp}/novo"; then` | `if false; then` | o projeto com arquivos não publicados é aceito |
 

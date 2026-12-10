@@ -18,7 +18,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, SEM_CHMOD, SEM_NOME_ESPECIAL, SEM_SYMLINK, SOU_ROOT, Sandbox, apaga
+from apoio import BASH, RAIZ, SEM_CHMOD, SEM_NOME_ESPECIAL, SEM_SYMLINK, SOU_ROOT, Sandbox, apaga, caminho_bash
 from test_f22_versao import copia_pacote
 from test_f51_assinatura import GH_FALSO, WF_OPEN, _path_sem_gh, _Silencioso, job, passos, secao
 
@@ -348,7 +348,7 @@ class BasePublicacao(Sandbox):
         ps = passos(job(WF_OPEN.read_text(encoding="utf-8"), "release"))
         i = next(i for i, x in enumerate(ps) if "gh release create" in x)
         self.assertGreater(len(ps), i + 1, "nenhum passo depois da Release")
-        e = dict(self.env, TAG=tag, GITHUB_SHA=self.sha[tag], FAKE_RELEASE=str(self.tmp / ("release-" + tag)), **env)
+        e = dict(dict(self.env, TAG=tag, GITHUB_SHA=self.sha[tag], FAKE_RELEASE=str(self.tmp / ("release-" + tag))), **env)
         saida = ""
         for p in ps[i:]:
             rc, out, err = self.roda([BASH, "-e", "-c", corpo_run(p)], self.r, env=e)
@@ -437,6 +437,21 @@ class AT004_NaoAvanca(BasePublicacao):
         rc, out = self.job("v1.1.0")
         self.assertEqual((rc, self.publicada()), (0, self.sha["v1.2.0"]), out)
 
+    def test_versao_maior_chega_entre_a_leitura_e_o_envio(self):
+        """Revisão do código, rodada 3: o envio da menor seria aceito, porque o commit dela é mais novo."""
+        self.outra_versao("v1.2.0", "v1.1.10")
+        self.poe("v1.0.0")
+        d = self.tmp / "git-com-corrida"
+        d.mkdir()
+        real = caminho_bash(shutil.which("git"))
+        (d / "git").write_text("#!/bin/bash\nif [ \"$1\" = push ] && [ ! -f '%s' ]; then\n  : > '%s'\n  '%s' push -q origin "
+                               "%s:refs/heads/publicada || exit 9\nfi\nexec '%s' \"$@\"\n"
+                               % (caminho_bash(d / "foi"), caminho_bash(d / "foi"), real, self.sha["v1.2.0"], real), encoding="utf-8")
+        (d / "git").chmod(0o755)
+        rc, out = self.job("v1.1.10", PATH=str(d) + os.pathsep + self.env["PATH"])
+        self.assertTrue((d / "foi").exists(), "a corrida não aconteceu")
+        self.assertEqual((rc, self.publicada()), (0, self.sha["v1.2.0"]), out)
+
     def test_historia_diferente_nunca_e_reescrita(self):
         self.git(self.r, "checkout", "-q", "--detach", "v1.0.0")
         self.commit(self.r, "escrito à mão na publicada")
@@ -470,6 +485,8 @@ class AT004_NaoAvanca(BasePublicacao):
     def test_o_script_nunca_forca(self):
         t = (RAIZ / "scripts/avancar-publicada.sh").read_text(encoding="utf-8")
         codigo = "\n".join(l for l in t.splitlines() if not l.lstrip().startswith("#"))
+        # a única forma aceita só envia se a ponta ainda for a que foi lida, e a história já foi conferida
+        codigo = codigo.replace('--force-with-lease="${REF}:${atual}"', "")
         self.assertNotRegex(codigo, r"--force|push\s+(\S+\s+)*-f\b|[\"' ]\+\$\{?sha|--delete")
 
 
