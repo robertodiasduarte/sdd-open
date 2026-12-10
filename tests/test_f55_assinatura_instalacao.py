@@ -18,7 +18,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, SEM_CHMOD, SEM_NOME_ESPECIAL, SEM_SYMLINK, SOU_ROOT, Sandbox, apaga, caminho_bash
+from apoio import BASH, RAIZ, SEM_CHMOD, SEM_NOME_ESPECIAL, SEM_SYMLINK, SOU_ROOT, WINDOWS, Sandbox, apaga, caminho_bash
 from test_f22_versao import copia_pacote
 from test_f51_assinatura import GH_FALSO, WF_OPEN, _path_sem_gh, _Silencioso, job, passos, secao
 
@@ -860,6 +860,7 @@ class AT010_TextoDosReadmes(unittest.TestCase):
 
 
 class AT011_NaoRegressao(ComPacoteBaixado):
+    @unittest.skipIf(WINDOWS, "o passo só roda no job gate (Linux); aqui são 5 agentes num comando só, perto dos 120 s")
     def test_smoke_do_publish_gate_repetido_depois_da_release(self):
         """O job roda a suíte antes, no mesmo checkout, e ela deixa __pycache__: com a Release no ar, o init reprovaria."""
         pkg = self.baixa(V1)
