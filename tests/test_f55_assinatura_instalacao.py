@@ -80,6 +80,9 @@ class Publicado(Sandbox):
         cls._muda(t, ".agents/skills/sdd-define/SKILL.md", "\nlinha da versão nova\n")
         cls._commit(t, "versão 2")
         g("tag", V2)
+        cls._muda(t, "CHANGELOG-teste.md", "a main nunca para na versão publicada\n")
+        cls._commit(t, "main à frente da versão 2")
+        g("branch", "a-frente-2")
         cls.trabalho = t
         cls.rel = cls._base / "rel"
         for v in (V1, V2):
@@ -157,7 +160,7 @@ class Publicado(Sandbox):
         return d
 
     def publica(self) -> None:
-        self._git(self.trabalho, "push", "-q", str(self.origem), V2, "%s^{commit}:refs/heads/main" % V2,
+        self._git(self.trabalho, "push", "-q", str(self.origem), V2, "a-frente-2:refs/heads/main",
                   "%s^{commit}:refs/heads/publicada" % V2)
 
     # ── o que o teste confere ────────────────────────────────────────────────────────────────────────────────────────
@@ -630,12 +633,21 @@ class AT006_Reprova(ComPacoteBaixado):
 
     @unittest.skipIf(*SEM_NOME_ESPECIAL)
     def test_nome_com_quebra_de_linha_reprova(self):
+        """As metades do nome são caminhos que o pacote tem: arquivos (revisão fresca) ou pastas (revisão do código)."""
         pkg = self.baixa(V1)
-        # as 2 metades do nome são caminhos que o pacote publicado tem
-        d = pkg / "bin/lib/say.sh\nbin/lib"
-        d.mkdir(parents=True)
-        (d / "say.sh").write_text("plantado\n", encoding="utf-8")
-        self.para(pkg, "init", "bin/lib/say.sh")
+        skill = ".agents/skills/sdd-define/"
+        for nome in ("bin/lib/say.sh\nbin/lib/say.sh", skill + "\n" + skill[:-1], skill + "plantado\n"):
+            with self.subTest(nome=nome):
+                f = pkg / nome
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text("plantado\n", encoding="utf-8")
+                try:
+                    self.para(pkg, "init", "quebra de linha")
+                finally:
+                    f.unlink()
+                    while "\n" in str(f.parent):
+                        f = f.parent
+                        f.rmdir()
 
     @unittest.skipIf(*SEM_SYMLINK)
     def test_atalho_chamado_ds_store_reprova(self):

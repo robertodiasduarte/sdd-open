@@ -42,6 +42,8 @@ conferiveis() {
     set -- AGENTS.md.tmpl MANIFEST.txt bin sdd/fixtures sdd/config.example.yaml .agents/skills/ux-review-builder
     for e in ${SDD_ENTRADAS_PACOTE}; do set -- "$@" "sdd/${e}"; done
     for e in .agents/skills/sdd-*; do set -- "$@" "${e}"; done
+    # a lista tem 1 caminho por linha: um nome com quebra de linha se passaria por outros, e o pacote não tem nenhum
+    if find "$@" -name $'*\n*' 2>/dev/null | grep . >/dev/null; then echo "(nome de arquivo com quebra de linha)"; fi
     find "$@" ! \( -type f -name .DS_Store \) 2>/dev/null | while IFS= read -r e; do
       if [ -L "${e}" ] || [ ! -d "${e}" ] || [ ! -r "${e}" ] || [ ! -x "${e}" ]; then printf '%s\n' "${e}"; fi
     done | LC_ALL=C sort
