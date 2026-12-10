@@ -4,8 +4,8 @@
 #   bash sdd/bin/versao-nova.sh [--raiz <pasta do projeto>] [--atual <vX.Y.Z>] [--curto]
 #
 # A versão atual vem de --atual ou da linha "versao:" de sdd/open-instalado.txt da raiz (padrão: a pasta atual).
-# A consulta é `git ls-remote --tags --refs` do repositório público, sem credencial, sem pergunta e sem mandar
-# nada do projeto. Do que volta, só contam as tags vX.Y.Z exatas (o resto é ignorado e nunca executado).
+# A consulta é `git ls-remote` (tags e a branch `publicada`) do repositório público, sem credencial, sem pergunta e sem
+# mandar nada do projeto. Só contam as tags vX.Y.Z exatas; vale a que está na ponta da `publicada` (F55).
 #
 # Saída: uma linha com símbolo e palavra. Com --curto, só o dado: a última versão (0 e 10), o motivo (20) ou onde
 # a checagem foi desligada (30) — é o que o doctor usa para montar a linha dele.
@@ -97,7 +97,7 @@ case "${REMOTO}" in *://*|/*|[A-Za-z]:[\\/]*) ;; *) REMOTO="${PWD}/${REMOTO}" ;;
   cd "${s}" || exit 1
   GIT_CEILING_DIRECTORIES="${s%/*}" GIT_DIR="${s}/sem-repositorio" \
   GIT_CONFIG_GLOBAL="${s}/gitconfig-vazio" GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never LC_ALL=C \
-    git -c credential.helper= ls-remote --tags --refs "${REMOTO}" \
+    git -c credential.helper= ls-remote "${REMOTO}" 'refs/tags/v*' refs/heads/publicada \
     </dev/null >"${s}/out" 2>"${s}/err" &
   echo "$!" > "${s}/pid"
   wait "$!"; echo "$?" > "${s}/rc.tmp" && mv "${s}/rc.tmp" "${s}/rc" ) </dev/null >/dev/null 2>&1 &
@@ -120,9 +120,21 @@ if [ "${rc}" != "0" ]; then
   rm -rf "${s}" 2>/dev/null
   nao_conferida "${motivo}"
 fi
-# Só "<sha> TAB refs/tags/vX.Y.Z" exatos; a maior por comparação numérica campo a campo.
-maior="$(sed -n 's#^[0-9a-f]*[[:space:]][[:space:]]*refs/tags/\(v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' "${s}/out" \
-  | awk -F'[v.]' '{ k = sprintf("%09d%09d%09d", $2, $3, $4); if (k > m) { m = k; v = $0 } } END { print v }')"
+# Só "<sha> TAB refs/tags/vX.Y.Z" exatos; a maior por comparação numérica campo a campo. A tag pode existir antes da
+# Release, ou sem ela; a branch `publicada` só avança depois, e é dela que os comandos de atualizar baixam: havendo tag na
+# ponta dela, vale essa (a tag anotada traz o commit na linha ^{}). Sem a branch, a maior de todas.
+maior="$(tr -d '\r' < "${s}/out" | awk '
+  $2 == "refs/heads/publicada" { ponta = $1; next }
+  { r = $2; sub(/\^[{][}]$/, "", r) }
+  r ~ /^refs\/tags\/v[0-9]+\.[0-9]+\.[0-9]+$/ { n++; sha[n] = $1; tag[n] = substr(r, 11) }
+  END {
+    for (i = 1; i <= n; i++) {
+      split(substr(tag[i], 2), c, "."); k = sprintf("%09d%09d%09d", c[1], c[2], c[3])
+      if (k > m) { m = k; v = tag[i] }
+      if (sha[i] == ponta && k > mp) { mp = k; vp = tag[i] }
+    }
+    print (vp != "" ? vp : v)
+  }')"
 rm -rf "${s}" 2>/dev/null
 [ -n "${maior}" ] || nao_conferida "nenhuma versão na lista"
 

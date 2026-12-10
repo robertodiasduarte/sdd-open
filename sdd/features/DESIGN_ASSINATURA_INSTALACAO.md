@@ -135,10 +135,11 @@
 | 16 | `MANIFEST.txt` | Modify | os 2 arquivos novos | (general) | 1, 2 |
 | 17 | `tests/apoio.py` | Modify | nenhum teste vai à rede pelo `init` | (general) | 6 |
 | 18 | `tests/test_f51_assinatura.py` | Modify | o log do `gh` começa depois do `init` do `setUp` | (general) | 6 |
-| 19 | `.github/workflows/publish-gate.yml` | Modify | limite do Mac em 120 min, provisório até a F56 | (general) | None |
+| 19 | `.github/workflows/publish-gate.yml` | Modify | limite do Mac em 120 min, provisório até a F56; a instalação de teste não baixa a Release | (general) | None |
 | 20 | `tests/test_release_workflow.py` | Modify | o mesmo limite | (general) | 3, 19 |
+| 21 | `sdd/bin/versao-nova.sh` | Modify | o aviso só anuncia a versão que está na ponta da `publicada` | (general) | 2 |
 
-**Total Files:** 20
+**Total Files:** 21
 
 ---
 
@@ -322,6 +323,7 @@ N1 é da revisão adversarial (D1); F1 a F8, da revisão fresca com execução.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-09 | design-agent | Versão inicial |
 | 1.1 | 2026-12-09 | design-agent | Achados N1 e F1 a F8 aplicados; limite do Mac em 120 min |
+| 1.2 | 2026-12-09 | design-agent | Raio de impacto da release: o aviso de versão nova segue a `publicada`; a instalação de teste do `publish-gate` não baixa a Release |
 
 ---
 

@@ -139,6 +139,9 @@ jobs:
       - name: Generator smoke (init is idempotent, sdd/ untouched by sync)
         env:
           SDD_OPEN_CHECK_UPDATES: '0'   # F22: o doctor do fim do init não consulta a rede aqui
+          # F55: nem o init baixa a Release. Repetido depois da publicação, ele compararia este checkout com o pacote e
+          # pararia no __pycache__ que a suíte deixou.
+          SDD_OPEN_DL_BASE: 'file:///sem-release-no-smoke'
         run: |
           set -u +e
           T="$(mktemp -d)"; cd "$T" && git init -q && git config user.email ci@example.com && git config user.name ci

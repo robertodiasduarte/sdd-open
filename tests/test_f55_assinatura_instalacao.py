@@ -205,6 +205,24 @@ class AT001_InstalarPelosDocumentos(Publicado):
 
 
 class AT002_AtualizarPelosDocumentos(Publicado):
+    def test_o_aviso_so_anuncia_a_versao_que_os_comandos_entregam(self):
+        """Tag no GitHub sem Release (testes rodando, ou publicação que falhou): a publicada ainda não a tem."""
+        p = self.projeto()
+        self.clona("publicada")
+        rc, out = self.cli(p, "init", "--yes", "--vendors", "codex")
+        self.assertEqual(rc, 0, out)
+        env = dict(self.env, SDD_OPEN_CHECK_UPDATES="1", SDD_OPEN_REMOTO=str(self.origem))
+        self._git(self.origem, "tag", "-f", "-a", "-m", "anotada", V1, V1 + "^{commit}")
+        self._git(self.trabalho, "push", "-q", str(self.origem), V2, "a-frente-2:refs/heads/main")
+        rc, out = self.cli(p, "doctor", env=env)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("última publicada " + V1, out)
+        self.assertNotIn("saiu a", out)
+        self.publica()
+        rc, out = self.cli(p, "doctor", env=env)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("saiu a %s (seu projeto está na %s)" % (V2, V1), out)
+
     def test_todo_bloco_de_atualizar_chega_a_versao_nova(self):
         for rel in ATUALIZAR:
             self.assertEqual(len(de_atualizar(rel)), 1, "blocos de atualizar em " + rel)
@@ -842,6 +860,20 @@ class AT010_TextoDosReadmes(unittest.TestCase):
 
 
 class AT011_NaoRegressao(ComPacoteBaixado):
+    def test_smoke_do_publish_gate_repetido_depois_da_release(self):
+        """O job roda a suíte antes, no mesmo checkout, e ela deixa __pycache__: com a Release no ar, o init reprovaria."""
+        pkg = self.baixa(V1)
+        sobra = pkg / ".agents/skills/sdd-release/scripts/__pycache__"
+        sobra.mkdir()
+        (sobra / "x.cpython-312.pyc").write_bytes(b"x")
+        wf = (RAIZ / ".github/workflows/publish-gate.yml").read_text(encoding="utf-8")
+        passo = next(x for x in passos(job(wf, "gate")) if "Generator smoke" in x)
+        do_passo = dict(re.findall(r"^\s+(SDD_OPEN_\w+): '([^']*)'", passo, re.M))
+        self.assertIn("SDD_OPEN_CHECK_UPDATES", do_passo)
+        rc, out, err = self.roda([BASH, "-e", "-c", corpo_run(passo)], self.tmp,
+                                 env=dict(self.env, GITHUB_WORKSPACE=caminho_bash(pkg), **do_passo))
+        self.assertEqual(rc, 0, out + err)
+
     def test_outro_pacote_mais_velho_continua_recusado(self):
         velho, novo = self.baixa(V1), self.baixa(V2)
         rc, out = self.cli(self.p, "init", "--yes", "--vendors", "codex", pkg=novo)
