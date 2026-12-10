@@ -17,9 +17,9 @@ $ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py 
 + .agents/skills/sdd-ux-review (novo)
 + .agents/skills/ux-review-builder (novo)
 30 a criar · 0 a atualizar · 0 já corretos
-▶ sdd-open doctor — projeto: <tmp>/sdd-open-s4hp28fq/caso3/meu-projeto
+▶ sdd-open doctor — projeto: <tmp>/sdd-open-36qan276/caso3/meu-projeto
   bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15
-✅ versão: projeto v9.8.6-1-gc077992 · pacote v9.8.6-1-gc077992
+✅ versão: projeto v9.8.6-1-ge081ba5 · pacote v9.8.6-1-ge081ba5
 ℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)
 ✅ sdd/ presente (0 feature(s) em sdd/features/)
 ✅ AGENTS.md com o bloco sdd-open
@@ -31,12 +31,12 @@ $ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py 
 RESULTADO: INSTALADO
 → abra seu agente e peça a fase Define (ex.: /sdd-define ou /skill:sdd-define).
 warning: re-init: ignored --initial-branch=main
-Cloning into '<tmp>/sdd-open-s4hp28fq/home/sdd-open'...
+Cloning into '<tmp>/sdd-open-36qan276/home/sdd-open'...
 done.
 
 
 ----------------------------------------------------------------------
-Ran 2 tests in 6.463s
+Ran 2 tests in 6.468s
 
 FAILED (failures=5)
 [exit=1]

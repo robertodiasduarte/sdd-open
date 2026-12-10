@@ -4,13 +4,13 @@ F
 FAIL: test_recusa_sem_escrever_e_manda_esperar (test_f55_assinatura_instalacao.AT009_VeioDaMainComArquivosNaoPublicados.test_recusa_sem_escrever_e_manda_esperar)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 808, in test_recusa_sem_escrever_e_manda_esperar
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 826, in test_recusa_sem_escrever_e_manda_esperar
     self.assertIn("tem arquivos que ainda não saíram numa versão publicada", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'tem arquivos que ainda não saíram numa versão publicada' not found in '🛑 este pacote (v9.8.6) é mais velho que o projeto (v9.8.6-2-g3052766)\nRESULTADO: ERRO\n→ rode o upgrade do pacote mais novo: o upgrade não rebaixa; nada foi escrito\n'
+AssertionError: 'tem arquivos que ainda não saíram numa versão publicada' not found in '🛑 este pacote (v9.8.6) é mais velho que o projeto (v9.8.6-2-gfc52ba8)\nRESULTADO: ERRO\n→ rode o upgrade do pacote mais novo: o upgrade não rebaixa; nada foi escrito\n'
 
 ----------------------------------------------------------------------
-Ran 1 test in 4.494s
+Ran 1 test in 4.470s
 
 FAILED (failures=1)
 [exit=1]

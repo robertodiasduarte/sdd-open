@@ -4,15 +4,15 @@ F
 FAIL: test_aceita_so_muda_o_registro_e_o_doctor_indica (test_f55_assinatura_instalacao.AT008_VeioDaMainComArquivosIguais.test_aceita_so_muda_o_registro_e_o_doctor_indica)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 780, in test_aceita_so_muda_o_registro_e_o_doctor_indica
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 798, in test_aceita_so_muda_o_registro_e_o_doctor_indica
     self.assertRegex(out, r"ℹ️\s+este projeto foi instalado pela main — para passar à %s publicada: bash \S+/bin/sdd-open\.sh "
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                           r"upgrade" % re.escape(V1))
                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Regex didn't match: 'ℹ️\\s+este projeto foi instalado pela main — para passar à v9\\.8\\.6 publicada: bash \\S+/bin/sdd-open\\.sh upgrade' not found in '▶ sdd-open doctor — projeto: <tmp>/sdd-open-yiucapi6/meu-projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão:
+AssertionError: Regex didn't match: 'ℹ️\\s+este projeto foi instalado pela main — para passar à v9\\.8\\.6 publicada: bash \\S+/bin/sdd-open\\.sh upgrade' not found in '▶ sdd-open doctor — projeto: <tmp>/sdd-open-bppvi_hg/meu-projeto\n  bash 3.2 · git 2.50.1 (Apple Git-155) · python3 3.15\n✅ versão:
 
 ----------------------------------------------------------------------
-Ran 1 test in 9.510s
+Ran 1 test in 9.559s
 
 FAILED (failures=1)
 [exit=1]

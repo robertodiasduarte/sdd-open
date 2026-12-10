@@ -5,10 +5,10 @@ $ python3 -B -m unittest discover -s tests -p test_f55_assinatura_instalacao.py 
 FAIL: test_upgrade (test_f55_assinatura_instalacao.AT006_Reprova.test_upgrade) (verbo='upgrade', caso='arquivo a menos')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 573, in matriz
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 591, in matriz
     self.para(pkg, verbo, self.ALTERADOS[2])
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 539, in para
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 557, in para
     self.assertEqual(rc, 2, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 2 : ▶ upgrade v9.8.7 → v9.8.7 — plano
@@ -23,10 +23,10 @@ RESULTADO: EM DIA
 FAIL: test_upgrade (test_f55_assinatura_instalacao.AT006_Reprova.test_upgrade) (verbo='upgrade', caso='o gh reprova')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 577, in matriz
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 595, in matriz
     out = self.para(pkg, verbo, "não confere com a assinatura", env=dict(self.env, FAKE_GH_RC="1"))
           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 539, in para
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 557, in para
     self.assertEqual(rc, 2, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 2 : ▶ upgrade v9.8.7 → v9.8.7 — plano
@@ -36,7 +36,7 @@ RESULTADO: EM DIA
 
 
 ----------------------------------------------------------------------
-Ran 11 tests in 98.483s
+Ran 11 tests in 95.006s
 
 FAILED (failures=38)
 [exit=1]

@@ -10,7 +10,7 @@ Rodada 1, do código (US$ 0,0041): 1 achado grave, o auditor concordou; aplicado
 Rodada 2, do código (US$ 0,0041): 1 achado grave e 1 médio, o auditor concordou; aplicados.
 Rodada 3, do código (US$ 0,0045): 1 achado grave, o auditor concordou, aplicado; 1 novo do auditor, rebatido.
 Rodada 4, do código (US$ 0,0049), acima do teto com o OK do Roberto: 1 achado grave aplicado e 1 médio rebatido.
-Dispensa: o conserto da rodada 4 não passou por nova revisão externa; decisão do Roberto em 2026-12-09 ("corrigir e encerrar").
+Rodada 5, do código (US$ 0,0050), pedida pelo Roberto em 2026-12-09 ("mais 1 rodada"), depois dos 2 consertos do raio de impacto: aprovado, sem achados. Cobre também o conserto da rodada 4.
 Uma execução foi interrompida por mim, porque o teste ia mudar; a pasta dela não tem veredito.
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
@@ -18,6 +18,8 @@ revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 20 arq
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 21 arquivos (limiar 8))
+sem achados: rodada=5 EXTERNAL_REVIEW_20261209-231900
 sem resultado: rodada=2 EXTERNAL_REVIEW_20261209-211720 — interrompida antes do veredito
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |

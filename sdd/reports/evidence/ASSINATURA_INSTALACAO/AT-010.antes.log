@@ -4,7 +4,7 @@ FF
 FAIL: test_quando_acontece_quando_nao_e_a_saida (test_f55_assinatura_instalacao.AT010_TextoDosReadmes.test_quando_acontece_quando_nao_e_a_saida) [README.pt-BR.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 839, in test_quando_acontece_quando_nao_e_a_saida
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 857, in test_quando_acontece_quando_nao_e_a_saida
     self.assertIn(p, s)
     ~~~~~~~~~~~~~^^^^^^
 AssertionError: '**Quando é automático.**' not found in '## 🔏 Conferir a assinatura\n\n**O que é.** Toda versão publicada aqui sai com uma assinatura digital, como um lacre de fábrica. Ela é criada pelo próprio GitHub no momento da publicação, e ninguém consegue alterar o arquivo sem que a conferênc
@@ -13,7 +13,7 @@ AssertionError: '**Quando é automático.**' not found in '## 🔏 Conferir a as
 FAIL: test_quando_acontece_quando_nao_e_a_saida (test_f55_assinatura_instalacao.AT010_TextoDosReadmes.test_quando_acontece_quando_nao_e_a_saida) [README.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 839, in test_quando_acontece_quando_nao_e_a_saida
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 857, in test_quando_acontece_quando_nao_e_a_saida
     self.assertIn(p, s)
     ~~~~~~~~~~~~~^^^^^^
 AssertionError: '**When it is automatic.**' not found in '## 🔏 Checking the signature\n\n**What it is.** Every version published here ships with a digital signature, like a factory seal. GitHub itself creates it at publishing time, and nobody can change the file without the check catching it.\n\n**W

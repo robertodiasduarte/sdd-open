@@ -23,6 +23,7 @@ Quem instala ou atualiza pelos comandos dos documentos fica numa versão publica
 - **Quem instalou pela `main`:** o `upgrade` aceita a versão publicada quando os arquivos são iguais; diferentes, recusa
   sem escrever e manda esperar a próxima versão.
 - **Documentos:** 2 READMEs, guia do aluno, 2 quickstarts e 2 `upgrade.md` com os comandos novos e o limite da conferência.
+- **Aviso de versão nova:** o `versao-nova.sh` só anuncia a versão que está na ponta da `publicada`.
 - **Job do Mac:** limite de 75 para 120 minutos, provisório até a F56.
 
 ---
@@ -57,7 +58,7 @@ Quem instala ou atualiza pelos comandos dos documentos fica numa versão publica
 
 ## Drift detectado
 
-nenhum: o DESIGN v1.1 já traz os achados das revisões e os 20 arquivos.
+nenhum: o DESIGN v1.2 já traz os achados das revisões, os do raio de impacto e os 21 arquivos.
 
 ---
 
@@ -76,6 +77,9 @@ lint: slot vazio (o repositório não tem `project.lint_cmd`)
 tipos: slot vazio
 
 **Suíte inteira:** 3.896 testes, exit 0, 10 pulados, em `782c2a9` · `evidence/ASSINATURA_INSTALACAO/SUITE.log`
+**Depois dos 2 consertos do raio de impacto (`2b2a95a`):** a suíte inteira não foi repetida na máquina; rodaram o Verify
+Gate e mais 10 suítes ligadas aos arquivos alterados, todas exit 0 · `evidence/ASSINATURA_INSTALACAO/SUITES_2b2a95a.log`. O `release.yml` roda a suíte inteira
+antes de publicar.
 **publish-gate (modo ci, sobre o pacote montado):** exit 0 · `evidence/ASSINATURA_INSTALACAO/PUBLISH_GATE.log`
 
 ---
@@ -118,9 +122,9 @@ N.A. (1 camada): linha de comando, publicação e texto; o repositório não tem
 | AT-011 | o `upgrade` continua recusando pacote mais velho, e o `init` não sobrescreve arquivo do aluno | `evidence/ASSINATURA_INSTALACAO/AT-011.antes.log` (verde, shall continue to) | true | `evidence/ASSINATURA_INSTALACAO/AT-011.log` |
 
 **Como os logs foram gravados:** `evidence/ASSINATURA_INSTALACAO/evidencia.sh` roda cada classe do teste final numa cópia de `0e52a34` (antes da
-frente) e numa cópia de `782c2a9`.
+frente) e numa cópia de `2b2a95a`.
 
-**Sabotagens (as 5 pegas, `RESULTADO: VERDE`):** AT-001, AT-002, AT-004, AT-006 e AT-009. Logs `AT-nnn.sabotagem.log`.
+**Sabotagens em `782c2a9` (as 5 pegas, `RESULTADO: VERDE`):** AT-001, AT-002, AT-004, AT-006 e AT-009. Logs `AT-nnn.sabotagem.log`.
 
 **Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/ASSINATURA_INSTALACAO/verify_gate.log`
 
@@ -137,9 +141,9 @@ avaliador: N.A. (1 camada). No lugar dele, as sabotagens, a conferência real e 
 
 ## Advisor Ledger
 
-**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ASSINATURA_INSTALACAO.md` (D1 e 4 rodadas do código)
+**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ASSINATURA_INSTALACAO.md` (D1 e 5 rodadas do código)
 **Proveniência:** revisor codex (gpt-6.1-sol), auditor openrouter deepseek-v4-flash; diversidade de vendor.
-**Limite:** o conserto da rodada 4 tem teste, mas não passou por nova revisão externa (decisão do Roberto, 09/12/2026).
+**Rodada 5 (pedida pelo Roberto, 09/12/2026):** sobre `2b2a95a`, o código publicado; nenhum achado.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -151,6 +155,8 @@ avaliador: N.A. (1 camada). No lugar dele, as sabotagens, a conferência real e 
 | N1 (rodada 3) | pasta que não abre ficaria fora da lista | HIGH | REBATIDA_EVIDENCIA | ela entra na lista e reprova; testes no ledger |
 | R1 (rodada 4) | pacote assinado que não abre instalava | HIGH | APLICADA | `test_pacote_assinado_que_nao_abre_para` |
 | R2 (rodada 4) | comando com apóstrofo no PowerShell | MED | REBATIDA_EVIDENCIA | o `sdd-open.sh` só roda em bash |
+| raio de impacto | o aviso de versão nova anunciava tag sem Release | — | APLICADA | `test_o_aviso_so_anuncia_a_versao_que_os_comandos_entregam` |
+| raio de impacto | a instalação de teste do `publish-gate`, repetida depois da Release, reprovaria | — | APLICADA | `test_smoke_do_publish_gate_repetido_depois_da_release` |
 
 ---
 

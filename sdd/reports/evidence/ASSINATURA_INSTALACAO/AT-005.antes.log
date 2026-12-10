@@ -4,13 +4,13 @@ F
 FAIL: test_confere_antes_de_perguntar_e_grava (test_f55_assinatura_instalacao.AT005_InitConfere.test_confere_antes_de_perguntar_e_grava)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/tmp.iM84zC7YBb/tests/test_f55_assinatura_instalacao.py", line 514, in test_confere_antes_de_perguntar_e_grava
+  File "<tmp>/tmp.mOTKlALDlG/tests/test_f55_assinatura_instalacao.py", line 532, in test_confere_antes_de_perguntar_e_grava
     self.assertIn("✅ assinatura: o pacote %s é o publicado" % V1, out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '✅ assinatura: o pacote v9.8.6 é o publicado' not found in '▶ init — plano\n+ AGENTS.md (novo)\n+ sdd/ (templates, fixtures, bin, hooks, playbook, config) (novo)\n+ sdd/open-instalado.txt (registro da versão v9.8.6: o upgrade o usa para saber o que você editou) (novo)\n+ core.hooksPa
 
 ----------------------------------------------------------------------
-Ran 1 test in 2.945s
+Ran 1 test in 2.939s
 
 FAILED (failures=1)
 [exit=1]

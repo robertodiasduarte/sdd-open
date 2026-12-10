@@ -1,5 +1,5 @@
-$ PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh <pacote montado de 782c2a9>
-publish-gate — tree: <tmp>/tmp.kRUbcD2QHv — mode: ci
+$ PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh <pacote montado de 2b2a95a>
+publish-gate — tree: <tmp>/tmp.pQTSqCJem7 — mode: ci
 ──────────────────────────────────────────────────────────────────
 G1 secrets (gitleaks)
   ✅ no secrets detected
