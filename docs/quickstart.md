@@ -174,11 +174,14 @@ whether the push publishes by itself — and asks a single question. Nothing shi
 `sdd-new-session` and `sdd-release`, in one sentence that never stops anything. To bring it in, from inside the project folder:
 
 ```bash
-git -C ~/sdd-open pull
+git -C ~/sdd-open fetch
 git -C ~/sdd-open checkout publicada
+git -C ~/sdd-open pull
 bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run   # the plan, nothing written
 bash ~/sdd-open/bin/sdd-open.sh upgrade             # applies after your [y/N]
 ```
+
+No `~/sdd-open` folder? First run the `git clone` from [Install](#1-install).
 
 `init` never overwrites a skill or a `sdd/bin/` script you already have, and `sync` only regenerates
 the adapters — so neither one, alone, brings a new version. `upgrade` copies what belongs to the package and you did

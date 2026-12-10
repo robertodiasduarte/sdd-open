@@ -34,13 +34,15 @@ para_colar() {
 
 # conferiveis PACOTE → o caminho de todo arquivo que o init ou o upgrade pode levar ao projeto, um por linha. Pelo disco e
 # não pelo MANIFEST.txt: o init copia pastas inteiras, e um arquivo plantado fora da lista iria junto (F55, Decision 2).
+# O código do find não decide nada: com uma entrada apagada ou sem permissão ele sai 1, e a falta aparece na comparação.
 conferiveis() {
   ( cd "${1}" 2>/dev/null || exit 1
     local e
     set -- AGENTS.md.tmpl MANIFEST.txt bin sdd/fixtures sdd/config.example.yaml .agents/skills/ux-review-builder
     for e in ${SDD_ENTRADAS_PACOTE}; do set -- "$@" "sdd/${e}"; done
     for e in .agents/skills/sdd-*; do set -- "$@" "${e}"; done
-    find "$@" ! -type d ! -name .DS_Store 2>/dev/null | LC_ALL=C sort )
+    find "$@" ! -type d ! \( -type f -name .DS_Store \) 2>/dev/null | LC_ALL=C sort
+    exit 0 )
 }
 
 # conferiveis_impressoes PACOTE → "<sha256>  <caminho>" de cada conferível. O que não é arquivo comum legível (atalho,
@@ -77,7 +79,7 @@ assinatura_conferir() {
       return 0 ;;
     *-*-g*)
       assinatura_nao "versão sem Release" "a versão ${vk} do clone não tem Release" \
-        "para usar a versão publicada: git -C ${pasta} pull, depois git -C ${pasta} checkout publicada, e ${repita}"
+        "para usar a versão publicada: git -C ${pasta} fetch, depois git -C ${pasta} checkout publicada, depois git -C ${pasta} pull, e ${repita}"
       return 0 ;;
   esac
   if ! command -v gh >/dev/null 2>&1; then
@@ -92,6 +94,11 @@ assinatura_conferir() {
          "atualize: brew upgrade gh (Mac) ou winget upgrade --id GitHub.cli -e (Windows)"
        return 0 ;;
   esac
+  if ! tem_sha256; then
+    assinatura_nao "sem sha256" "não achei sha256sum, shasum nem python3 para comparar os arquivos" \
+      "instale um deles (o Git Bash já traz o sha256sum)"
+    return 0
+  fi
   if ! command -v curl >/dev/null 2>&1 || ! mkdir -p "${d}"; then
     assinatura_nao "sem rede" "não consegui baixar o pacote da Release (sem internet?)" ""
     return 0
@@ -119,16 +126,21 @@ assinatura_conferir() {
   mkdir -p "${d}/x" && tar -xzf "${d}/sdd-open-${vk}.tar.gz" -C "${d}/x" 2>/dev/null \
     && conferiveis_impressoes "${d}/x/sdd-open-${vk}" > "${d}/pub" && [ -s "${d}/pub" ] \
     || { assinatura_nao "sem rede" "o pacote baixado não abriu" ""; rm -rf "${d}"; return 0; }
-  conferiveis_impressoes "${PKG}" > "${d}/pasta" \
-    || { assinatura_nao "sem sha256" "não consegui calcular as impressões da pasta do pacote" ""; rm -rf "${d}"; return 0; }
+  # Daqui em diante a pasta é que está em prova: o que não deu para ler falta na lista e reprova, nunca "não conferida".
+  conferiveis_impressoes "${PKG}" > "${d}/pasta" || :
   dif="$(awk -v P="${d}/pub" '
     BEGIN { while ((getline l < P) > 0) pub[substr(l, 67)] = substr(l, 1, 64) }
-    { k = substr($0, 67); if (!(k in pub) || pub[k] != substr($0, 1, 64)) print k; seen[k] = 1 }
-    END { for (k in pub) if (!(k in seen)) print k }' "${d}/pasta" | LC_ALL=C sort)"
+    { k = substr($0, 67); if (!(k in pub) || pub[k] != substr($0, 1, 64) || (k in seen)) print k; seen[k] = 1 }
+    END { for (k in pub) if (!(k in seen)) print k }' "${d}/pasta" | LC_ALL=C sort -u)"
   if [ -n "${dif}" ]; then
     n="$(printf '%s\n' "${dif}" | grep -c .)"
     ASSINATURA_MSG="assinatura: ${n} arquivo(s) da pasta ${PKG} diferem do pacote publicado ${vk} ($(printf '%s\n' "${dif}" | head -3 | paste -sd, - | sed 's/,/, /g')). Nada foi escrito no projeto."
-    ASSINATURA_CONSERTO="se você não mexeu nessa pasta, não a use: baixe o pacote de novo em ${SDD_RELEASES_URL}/tag/${vk}. Se mexeu de propósito, desfaça: git -C ${pasta} status mostra o que mudou."
+    ASSINATURA_CONSERTO="se você não mexeu nessa pasta, não a use: baixe o pacote de novo em ${SDD_RELEASES_URL}/tag/${vk}. Se mexeu de propósito, desfaça: git -C ${pasta} status --ignored mostra o que mudou."
+    # só sobra do Python (alguém rodou um script dentro da pasta): reprova do mesmo jeito, porque um .pyc plantado roda no
+    # lugar do .py, mas o conserto é apagar a sobra
+    if ! printf '%s\n' "${dif}" | grep -v '/__pycache__/' >/dev/null; then
+      ASSINATURA_CONSERTO="são sobras do Python, de quando um script rodou nessa pasta. Apague: find ${pasta} -name __pycache__ -type d -prune -exec rm -rf {} +, e rode de novo"
+    fi
     rm -rf "${d}"; return 2
   fi
   ASSINATURA_LINHA="conferida"

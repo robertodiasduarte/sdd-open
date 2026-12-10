@@ -24,12 +24,14 @@ nothing.
 With the package in a clone (`~/sdd-open`), from inside the project folder:
 
 ```bash
-git -C ~/sdd-open pull                                  # fetch the new package version
-git -C ~/sdd-open checkout publicada                    # stay on the latest published version
+git -C ~/sdd-open fetch                                 # look for new package versions
+git -C ~/sdd-open checkout publicada                    # the branch that only has published versions
+git -C ~/sdd-open pull                                  # move to the latest
 bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run       # show the plan, write nothing
 bash ~/sdd-open/bin/sdd-open.sh upgrade                 # show the plan again and ask [y/N]
 ```
 
+No `~/sdd-open` folder? First run the `git clone` from [Install](quickstart.md#1-install).
 With the package downloaded from the Releases page, replace `~/sdd-open` with the extracted folder
 (`sdd-open-v2.18.0`).
 

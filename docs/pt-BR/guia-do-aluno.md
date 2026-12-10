@@ -72,7 +72,7 @@ bash ~/sdd-open/bin/sdd-open.sh init --vendors codex --yes
 
 1. O `git clone` baixa o pacote para a pasta `sdd-open` da sua pasta pessoal. É lá que ele fica para
    as próximas atualizações. O `-b publicada` baixa a última versão publicada. Já tem a pasta `~/sdd-open`, de outro
-   projeto? Pule o `git clone` e rode os 2 comandos `git` de "Quando sair versão nova".
+   projeto? Pule o `git clone` e rode os 3 comandos `git` de "Quando sair versão nova".
 2. O `--dry-run` mostra o plano — o que vai ser criado (`+`) e o que muda (`~`), mais a contagem do
    que já está certo — **sem escrever nada**. Leia.
 3. O `--yes` aplica o plano. Ele é necessário porque o agente roda o comando sem um terminal onde
@@ -95,13 +95,15 @@ frase, sem parar nada: "Saiu a versão v2.18.0 do SDD Open (este projeto está n
 rode na pasta do projeto, um por vez:
 
 ```bash
-git -C ~/sdd-open pull
+git -C ~/sdd-open fetch
 git -C ~/sdd-open checkout publicada
+git -C ~/sdd-open pull
 bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run
 bash ~/sdd-open/bin/sdd-open.sh upgrade
 ```
 
-1. Os 2 comandos `git` levam a pasta `~/sdd-open` à última versão publicada, inclusive se você instalou antes pela `main`;
+1. Os 3 comandos `git` levam a pasta `~/sdd-open` à última versão publicada, inclusive se você instalou antes pela `main`.
+   Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de "Instalar", acima;
 2. o `upgrade --dry-run` mostra o plano sem escrever nada: o que é igual, o que é novo, o que é do pacote sem edição sua
    (será atualizado) e o que você editou (não será tocado);
 3. o `upgrade` mostra o plano de novo e pergunta `[y/N]` (se quem roda é o agente, ele usa `upgrade --yes`). Ele copia o que é do pacote,

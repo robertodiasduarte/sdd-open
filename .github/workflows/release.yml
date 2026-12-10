@@ -155,7 +155,9 @@ jobs:
     # muito. Um corte aqui impede a publicação, e não há teste a menos que justifique arriscar: 45.
     # F21: com 1.765 testes, os testes passaram em 44m48s e o job foi cancelado em 45m03s (na F15, 27m40s): 60.
     # F16: com 1.936 testes, o job levou 47m19s no PR (folga de 12 min sobre 60): 75, antes da tag.
-    timeout-minutes: 75
+    # F55: em 09/12/2026, 4 de 7 execuções do publish-gate foram cortadas nos 75 min (as outras: 59m42s, 70m22s e
+    # 72m35s), e a release v2.46.1 levou 73m42s: 120, provisório até a F56 dividir a suíte do Mac.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -353,8 +355,17 @@ jobs:
             "dist/sdd-open-$TAG.tar.gz" dist/SHA256SUMS.txt dist/atestado.sigstore.json
 
       # F55: the install and update commands in the docs follow the branch `publicada`, so it only moves after the
-      # Release exists. Re-running this job on an existing Release completes a move that failed.
+      # Release exists. Re-running this job on an existing Release completes a move that failed. A job cut during the
+      # upload leaves a draft, which `gh release view` also finds: a draft is not a published version.
       - name: Advance the publicada branch
         env:
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.v.outputs.TAG }}
-        run: bash scripts/avancar-publicada.sh "$TAG"
+        run: |
+          set -euo pipefail
+          rascunho="$(gh release view "$TAG" --json isDraft --jq .isDraft)"
+          if [ "$rascunho" != false ]; then
+            echo "::error::a Release $TAG ficou em rascunho: apague o rascunho na página de Releases e rode este job de novo"
+            exit 1
+          fi
+          bash scripts/avancar-publicada.sh "$TAG"

@@ -23,12 +23,14 @@ não editou, deixa a versão nova **ao lado** de cada arquivo que você editou, 
 Com o pacote num clone (`~/sdd-open`, como no guia do aluno), de dentro da pasta do projeto:
 
 ```bash
-git -C ~/sdd-open pull                                  # traz a versão nova do pacote
-git -C ~/sdd-open checkout publicada                    # fica na última versão publicada
+git -C ~/sdd-open fetch                                 # busca as versões novas do pacote
+git -C ~/sdd-open checkout publicada                    # a branch que só tem versões publicadas
+git -C ~/sdd-open pull                                  # vai para a última
 bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run       # mostra o plano, sem escrever nada
 bash ~/sdd-open/bin/sdd-open.sh upgrade                 # mostra o plano de novo e pergunta [y/N]
 ```
 
+Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de [Instalar](quickstart.md#1-instalar).
 Com o pacote baixado da página de Releases, troque `~/sdd-open` pela pasta extraída (`sdd-open-v2.18.0`).
 
 ## A assinatura

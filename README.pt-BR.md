@@ -33,12 +33,14 @@ seu é sobrescrito. [Quickstart completo →](docs/pt-BR/quickstart.md)
 Para atualizar, de dentro da pasta do projeto:
 
 ```bash
-git -C ~/sdd-open pull
+git -C ~/sdd-open fetch
 git -C ~/sdd-open checkout publicada
+git -C ~/sdd-open pull
 bash ~/sdd-open/bin/sdd-open.sh upgrade
 ```
 
 Esses comandos sempre levam à última versão publicada, inclusive se você instalou antes pela `main`.
+Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de Instalar, acima.
 
 ## O que vem no pacote
 
@@ -155,7 +157,7 @@ as páginas que você entrega a elas.
 
 **Como conferir.**
 
-**Quando é automático.** O `sdd-open.sh` confere sozinho ao instalar (`init`) e ao atualizar (`upgrade`), se 3 condições valem: o pacote é uma versão publicada (os comandos de [Instalar](#instalar-2-comandos) cuidam disso), o `gh` está instalado (passo 1 abaixo) e há internet.
+**Quando é automático.** O `sdd-open.sh` confere sozinho ao instalar (`sdd-open.sh init`) e ao atualizar (`sdd-open.sh upgrade`), se 3 condições valem: o pacote é uma versão publicada (os comandos de [Instalar](#instalar-2-comandos) cuidam disso), o `gh` está instalado (passo 1 abaixo) e há internet.
 
 - Conferiu: aparece `✅ assinatura:` e ele continua.
 - Faltou uma condição: aparece `⚠️ assinatura: não conferida`, com o motivo, e ele continua sem conferir.

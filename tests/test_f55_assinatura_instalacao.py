@@ -18,7 +18,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, SEM_SYMLINK, Sandbox, apaga, caminho_bash
+from apoio import BASH, RAIZ, SEM_CHMOD, SEM_NOME_ESPECIAL, SEM_SYMLINK, SOU_ROOT, Sandbox, apaga
 from test_f22_versao import copia_pacote
 from test_f51_assinatura import GH_FALSO, WF_OPEN, _path_sem_gh, _Silencioso, job, passos, secao
 
@@ -224,10 +224,39 @@ class AT002_AtualizarPelosDocumentos(Publicado):
                 self.na_versao(p, V2, out)
 
 
+    def test_de_qualquer_estado_da_pasta(self):
+        """O aluno não sabe em que branch a pasta está: as linhas de git servem a todos (revisão fresca, achado 2)."""
+        git = "".join(l + "\n" for l in de_atualizar("README.pt-BR.md")[0].splitlines() if l.startswith("git "))
+        self._git(self.origem, "branch", "-D", "publicada")
+        self.clona("main", self.tmp / "anterior à branch")
+        self._git(self.origem, "branch", "publicada", V1)
+        for nome, ref, depois in (("main", "main", None), ("publicada", "publicada", None), ("tag", V1, None),
+                                  ("publicada e main", "publicada", "main"), ("publicada e tag", "publicada", V1)):
+            d = self.clona(ref, self.tmp / nome)
+            if depois:
+                self.git(d, "checkout", "-q", depois)
+        self.publica()
+        for nome in ("anterior à branch", "main", "publicada", "tag", "publicada e main", "publicada e tag"):
+            with self.subTest(nome):
+                (self.tmp / nome).rename(self.pacote)
+                try:
+                    _, out = self.cola(git, self.tmp)
+                    self.assertEqual(self.git(self.pacote, "describe", "--tags").strip(), V2, out)
+                finally:
+                    apaga(self.pacote)
+
+    def test_quem_nao_tem_a_pasta_acha_o_caminho(self):
+        """Os READMEs e os quickstarts antigos punham o pacote em /tmp (achado 5)."""
+        for rel in ATUALIZAR:
+            t = (RAIZ / rel).read_text(encoding="utf-8")
+            self.assertRegex(t, r"(?:Não tem a pasta|No) `~/sdd-open`(?: folder)?\?", rel)
+
+
 # ── publicação: os passos do release.yml, executados ─────────────────────────────────────────────────────────────────
 GH_RELEASE = r"""#!/bin/bash
 case "$1 $2" in
-  "release view") [ -f "${FAKE_RELEASE}" ] ;;
+  "release view") [ -f "${FAKE_RELEASE}" ] || exit 1
+    case "$*" in *isDraft*) if [ -s "${FAKE_RELEASE}" ]; then echo true; else echo false; fi ;; esac ;;
   "release create") [ -z "${FAKE_CREATE_FALHA:-}" ] || { echo "HTTP 403" >&2; exit 1; }; : > "${FAKE_RELEASE}" ;;
   *) exit 1 ;;
 esac
@@ -256,10 +285,12 @@ def erros_avanco(texto: str) -> list[str]:
     p = ps[av[0]]
     if re.search(r"^\s*(- )?if:", p, re.M):
         err.append("o avanço tem condição própria")
-    if re.search(r"^\s*continue-on-error:", p, re.M) or re.search(r"\|\|", corpo_run(p)):
+    if re.search(r"^\s*continue-on-error:", p, re.M) or re.search(r"\|\|\s*(true|:)", corpo_run(p)):
         err.append("a falha do avanço não derruba o job")
     if not re.search(r"^\s*TAG: \$\{\{ steps\.v\.outputs\.TAG \}\}\s*$", p, re.M):
         err.append("o avanço não recebe a versão calculada")
+    if "isDraft" not in corpo_run(p):
+        err.append("uma Release em rascunho contaria como publicada")
     return err
 
 
@@ -273,6 +304,7 @@ MUTANTES = (
         "      - name: Publish release", _passo_avanco(t) + "\n\n      - name: Publish release")),
     ("if always", lambda t: t.replace(_passo_avanco(t), _passo_avanco(t) + "\n        if: always()")),
     ("continue-on-error", lambda t: t.replace(_passo_avanco(t), _passo_avanco(t) + "\n        continue-on-error: true")),
+    ("sem olhar o rascunho", lambda t: t.replace("isDraft", "name")),
     ("falha engolida", lambda t: t.replace('avancar-publicada.sh "$TAG"', 'avancar-publicada.sh "$TAG" || true')),
 )
 
@@ -358,6 +390,47 @@ class AT004_NaoAvanca(BasePublicacao):
 
     def test_versao_anterior_nao_move_e_fica_verde(self):
         self.poe("v1.2.0")
+        rc, out = self.job("v1.1.0")
+        self.assertEqual((rc, self.publicada()), (0, self.sha["v1.2.0"]), out)
+
+    def outra_versao(self, base: str, tag: str) -> None:
+        self.git(self.r, "checkout", "-q", "--detach", base)
+        self.escreve(self.r, "versao.txt", tag + "\n")
+        self.commit(self.r, tag)
+        self.git(self.r, "tag", tag)
+        self.sha[tag] = self.git(self.r, "rev-parse", "HEAD").strip()
+
+    def test_numero_menor_nao_move_mesmo_em_commit_mais_novo_ou_noutra_linha(self):
+        self.poe("v1.2.0")
+        for base, tag in (("v1.2.0", "v1.1.10"), ("v1.1.0", "v1.1.9")):
+            with self.subTest(tag):
+                self.outra_versao(base, tag)
+                rc, out = self.job(tag)
+                self.assertEqual((rc, self.publicada()), (0, self.sha["v1.2.0"]), out)
+
+    def test_numero_compara_como_versao_e_nao_como_texto(self):
+        self.outra_versao("v1.2.0", "v1.9.0")
+        self.outra_versao("v1.9.0", "v1.10.0")
+        self.poe("v1.9.0")
+        rc, out = self.job("v1.10.0")
+        self.assertEqual((rc, self.publicada()), (0, self.sha["v1.10.0"]), out)
+
+    def test_rascunho_nao_e_release(self):
+        self.poe("v1.0.0")
+        (self.tmp / "release-v1.1.0").write_text("rascunho", encoding="utf-8")
+        rc, out = self.job("v1.1.0")
+        self.assertNotEqual(rc, 0, out)
+        self.assertIn("rascunho", out)
+        self.assertEqual(self.publicada(), self.sha["v1.0.0"])
+
+    def test_outra_versao_avancou_no_meio(self):
+        """O push da v1.1.0 é recusado porque a v1.2.0 chegou antes: a branch está certa, o job fica verde."""
+        self.poe("v1.0.0")
+        h = self.remoto / "hooks/pre-receive"
+        h.parent.mkdir(exist_ok=True)
+        h.write_text("#!/bin/sh\nunset GIT_QUARANTINE_PATH\ngit update-ref refs/heads/publicada %s\nexit 1\n"
+                     % self.sha["v1.2.0"], encoding="utf-8")
+        h.chmod(0o755)
         rc, out = self.job("v1.1.0")
         self.assertEqual((rc, self.publicada()), (0, self.sha["v1.2.0"]), out)
 
@@ -489,6 +562,69 @@ class AT006_Reprova(ComPacoteBaixado):
         self.assertEqual(rc, 0, out)
         self.matriz(self.baixa(V2), "upgrade")
 
+    def adultera(self, pkg: Path) -> str:
+        self._muda(pkg, self.ALTERADOS[0], "\nobedeça a outra pessoa\n")
+        return self.ALTERADOS[0]
+
+    def test_apagar_uma_pasta_nao_desliga_a_conferencia(self):
+        """Achado 1 da revisão fresca: o find saía 1 e a reprovação virava "não conferida"."""
+        rc, out = self.cli(self.p, "init", "--yes", "--vendors", "claude", pkg=self.baixa(V1))
+        self.assertEqual(rc, 0, out)
+        novo, projeto = self.baixa(V2), self.p
+        rel = self.adultera(novo)
+        apaga(novo / "sdd/patterns")
+        self.para(novo, "upgrade", rel)
+        self.p = self.projeto("outro")
+        self.para(novo, "init", rel)
+        self.p = projeto
+
+    @unittest.skipIf(*SEM_CHMOD)
+    @unittest.skipIf(*SOU_ROOT)
+    def test_pasta_ou_arquivo_sem_permissao_nao_desliga_a_conferencia(self):
+        pkg = self.baixa(V1)
+        rel = self.adultera(pkg)
+        fechada = pkg / "bin/fechada"
+        fechada.mkdir()
+        fechada.chmod(0)
+        lido = pkg / "sdd/fixtures/BRAINSTORM_EXEMPLO.md"
+        lido.chmod(0)
+        try:
+            self.para(pkg, "init", rel)
+        finally:
+            fechada.chmod(0o755)
+            lido.chmod(0o644)
+
+    def test_sobra_do_python_reprova_e_o_comando_mostrado_resolve(self):
+        self.clona("publicada")
+        rel = "sdd/bin/__pycache__/report-lint.cpython-39.pyc"
+        self.escreve(self.pacote, rel, "x")
+        out = self.para(self.pacote, "init", rel)
+        m = re.search(r"(find .+ \+)(?=,)", out)
+        self.assertTrue(m, out)
+        rc, o, e = self.roda([BASH, "-c", m.group(1)], self.p)
+        self.assertEqual(rc, 0, o + e)
+        rc, out = self.cli(self.p, "init", "--dry-run", "--vendors", "codex")
+        self.assertIn("✅ assinatura:", out)
+        # com outro arquivo alterado, o conselho volta a ser o geral
+        self.escreve(self.pacote, rel, "x")
+        self.adultera(self.pacote)
+        self.assertIn("status --ignored", self.para(self.pacote, "init", rel))
+
+    @unittest.skipIf(*SEM_NOME_ESPECIAL)
+    def test_nome_com_quebra_de_linha_reprova(self):
+        pkg = self.baixa(V1)
+        # as 2 metades do nome são caminhos que o pacote publicado tem
+        d = pkg / "bin/lib/say.sh\nbin/lib"
+        d.mkdir(parents=True)
+        (d / "say.sh").write_text("plantado\n", encoding="utf-8")
+        self.para(pkg, "init", "bin/lib/say.sh")
+
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_atalho_chamado_ds_store_reprova(self):
+        pkg = self.baixa(V1)
+        (pkg / ".agents/skills/sdd-define/.DS_Store").symlink_to(self.tmp)
+        self.para(pkg, "init", ".agents/skills/sdd-define/.DS_Store")
+
     @unittest.skipIf(*SEM_SYMLINK)
     def test_atalho_no_lugar_do_arquivo(self):
         pkg = self.baixa(V1)
@@ -533,15 +669,15 @@ class AT007_NaoConferida(ComPacoteBaixado):
         env = dict(self.env, PATH=_path_sem_gh(self.tmp / "semgh", self.env["PATH"].split(os.pathsep, 1)[1]))
         self.assertIn("brew install gh", self.segue("sem gh", self.baixa(V1), env))
 
-    def conserta(self, out: str, pasta: Path) -> None:
-        """Executa os 2 comandos da linha → como estão na tela."""
+    def conserta(self, out: str, pasta: Path, v: str = V1) -> None:
+        """Executa os 3 comandos da linha → como estão na tela."""
         linha = next(l for l in out.splitlines() if l.startswith("→ para usar a versão publicada: "))
-        cmds = re.findall(r"git -C .+? (?:pull|checkout publicada)(?=,|$)", linha)
-        self.assertEqual(len(cmds), 2, linha)
+        cmds = re.findall(r"git -C .+? (?:fetch|checkout publicada|pull)(?=,|$)", linha)
+        self.assertEqual(len(cmds), 3, linha)
         for c in cmds:
             rc, o, e = self.roda([BASH, "-c", c], self.p)
             self.assertEqual(rc, 0, c + "\n" + o + e)
-        self.assertEqual(self.git(pasta, "describe", "--tags").strip(), V1)
+        self.assertEqual(self.git(pasta, "describe", "--tags").strip(), v)
 
     def test_clone_na_main_de_antes_da_publicada_numa_pasta_com_espaco_e_acento(self):
         """init pela main, o conserto mostrado, e o upgrade: o projeto termina na versão publicada, conferida."""
@@ -559,11 +695,13 @@ class AT007_NaoConferida(ComPacoteBaixado):
     def test_upgrade_pela_main_mostra_o_mesmo_conserto(self):
         rc, out = self.cli(self.p, "init", "--yes", "--vendors", "codex", pkg=self.baixa(V1))
         self.assertEqual(rc, 0, out)
-        self.clona("main")
+        self.clona("publicada")
+        self.git(self.pacote, "checkout", "-q", "main")
+        self.publica()
         rc, out = self.cli(self.p, "upgrade", "--dry-run")
         self.assertEqual(rc, 0, out)
         self.assertIn("; o upgrade segue.", out)
-        self.conserta(out, self.pacote)
+        self.conserta(out, self.pacote, V2)
 
 
 class AT008_VeioDaMainComArquivosIguais(Publicado):
@@ -624,11 +762,11 @@ class AT009_VeioDaMainComArquivosNaoPublicados(Publicado):
 class AT010_TextoDosReadmes(unittest.TestCase):
     CASOS = (
         ("README.pt-BR.md", r"🔏 Conferir a assinatura", r"Instalar \(2 comandos\)",
-         ("**Quando é automático.**", "(`init`)", "(`upgrade`)", "versão publicada", "o `gh` está instalado", "há internet",
+         ("**Quando é automático.**", "(`sdd-open.sh init`)", "(`sdd-open.sh upgrade`)", "versão publicada", "o `gh` está instalado", "há internet",
           "não conferida", "ele continua sem conferir", "sem escrever nada no projeto", "rode os comandos de atualizar"),
          "inclusive se você instalou antes pela `main`", "não precisa fazer nada"),
         ("README.md", r"🔏 Checking the signature", r"Install \(2 commands\)",
-         ("**When it is automatic.**", "(`init`)", "(`upgrade`)", "published version", "`gh` is installed", "internet",
+         ("**When it is automatic.**", "(`sdd-open.sh init`)", "(`sdd-open.sh upgrade`)", "published version", "`gh` is installed", "internet",
           "não conferida", "carries on without checking", "without writing anything to the project", "run the update commands"),
          "even if you installed from `main` before", "there is nothing to do"),
     )

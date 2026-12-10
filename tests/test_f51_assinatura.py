@@ -284,6 +284,8 @@ class BaseUpgrade(Sandbox):
         rc, out = self.cli("init", "--yes", "--vendors", "claude", pkg=self.antigo)
         self.assertEqual(rc, 0, out)
         self.commit(self.p, "instala v9.8.6")
+        if self.log.exists():   # F55: o init também chama o gh; cada teste confere só as chamadas do upgrade
+            self.log.unlink()
 
     def cli(self, *args: str, pkg: Path | None = None, env: dict | None = None):
         rc, out, err = self.roda([BASH, (pkg or self.novo) / "bin/sdd-open.sh", *args], self.p, env=env)

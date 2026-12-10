@@ -174,11 +174,14 @@ O `doctor` avisa quando sai versão nova (`⚠️ saiu a v… (seu projeto está
 `sdd-release` também, numa frase que não para nada. Para trazê-la, de dentro da pasta do projeto:
 
 ```bash
-git -C ~/sdd-open pull
+git -C ~/sdd-open fetch
 git -C ~/sdd-open checkout publicada
+git -C ~/sdd-open pull
 bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run   # o plano, sem escrever nada
 bash ~/sdd-open/bin/sdd-open.sh upgrade             # aplica depois do seu [y/N]
 ```
+
+Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de [Instalar](#1-instalar).
 
 O `init` nunca sobrescreve uma skill nem um script de `sdd/bin/` que você já tem, e o `sync` só
 regenera os adaptadores — então nenhum dos dois, sozinho, traz a versão nova. O `upgrade` copia o que é do pacote e

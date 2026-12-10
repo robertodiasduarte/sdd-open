@@ -33,12 +33,14 @@ of yours is overwritten. [Full quickstart →](docs/quickstart.md)
 To update, from inside the project folder:
 
 ```bash
-git -C ~/sdd-open pull
+git -C ~/sdd-open fetch
 git -C ~/sdd-open checkout publicada
+git -C ~/sdd-open pull
 bash ~/sdd-open/bin/sdd-open.sh upgrade
 ```
 
 These commands always take you to the latest published version, even if you installed from `main` before.
+No `~/sdd-open` folder? First run the `git clone` from Install, above.
 
 ## What ships
 
@@ -153,7 +155,7 @@ back) and **W011** in `sdd-kb` and `ux-review-builder`, which read the documents
 
 **How to check.**
 
-**When it is automatic.** `sdd-open.sh` checks on its own when installing (`init`) and when updating (`upgrade`), if 3 conditions hold: the package is a published version (the [Install](#install-2-commands) commands take care of that), `gh` is installed (step 1 below) and there is internet.
+**When it is automatic.** `sdd-open.sh` checks on its own when installing (`sdd-open.sh init`) and when updating (`sdd-open.sh upgrade`), if 3 conditions hold: the package is a published version (the [Install](#install-2-commands) commands take care of that), `gh` is installed (step 1 below) and there is internet.
 
 - Checked: `✅ assinatura:` appears and it carries on.
 - A condition is missing: `⚠️ assinatura: não conferida` (not checked) appears, with the reason, and it carries on without checking.

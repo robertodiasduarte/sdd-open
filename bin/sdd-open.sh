@@ -921,7 +921,7 @@ doctor_versao() {
     10)
       if [ -d "${PKG}/.git" ] || [ -f "${PKG}/.git" ]; then
         cmd="$(para_colar "${PKG}")"
-        cmd="git -C ${cmd} pull, depois git -C ${cmd} checkout publicada, depois bash $(para_colar "${PKG}/bin/sdd-open.sh") upgrade --dry-run (mostra o plano sem escrever)"
+        cmd="git -C ${cmd} fetch, depois git -C ${cmd} checkout publicada, depois git -C ${cmd} pull, depois bash $(para_colar "${PKG}/bin/sdd-open.sh") upgrade --dry-run (mostra o plano sem escrever)"
       else
         cmd="baixe o pacote em ${SDD_RELEASES_URL}/tag/${saida}, depois bash <pasta do pacote novo>/bin/sdd-open.sh upgrade --dry-run (mostra o plano sem escrever)"
       fi

@@ -30,24 +30,34 @@ sha="$(git rev-parse -q --verify "refs/tags/${tag}^{commit}")" \
   || { echo "🛑 avancar-publicada: a tag ${tag} não existe neste clone." >&2; exit 64; }
 manual="git push origin ${sha}:${REF}"
 
-# 2 = o remoto respondeu e a branch não existe; qualquer outro código é falha de leitura, nunca "não existe".
-rc=0
-atual="$(git ls-remote --exit-code origin "${REF}")" || rc=$?
-case "${rc}" in
-  0) atual="${atual%%[[:space:]]*}" ;;
-  2) atual="" ;;
-  *) falha "não consegui ler o remoto. Rode à mão: ${manual}" ;;
-esac
+# a maior versão vX.Y.Z entre as linhas da entrada (sem sort -V, que o bash do macOS não garante)
+maior() { grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -t. -k1.2,1n -k2,2n -k3,3n | tail -1; }
 
-if [ -n "${atual}" ]; then
-  git fetch -q origin "${REF}" || falha "não consegui baixar a branch. Rode à mão: ${manual}"
-  if git merge-base --is-ancestor "${sha}" "${atual}"; then
-    echo "::notice::a publicada já está na ${tag} ou numa versão posterior (${atual}): nada a fazer"
-    exit 0
+# Lê a ponta da branch e tenta avançar. 0 = está certa; 1 = o push foi recusado; o resto encerra com falha.
+avancar() {
+  local rc=0 atual na_ponta
+  # 2 = o remoto respondeu e a branch não existe; qualquer outro código é falha de leitura, nunca "não existe".
+  atual="$(git ls-remote --exit-code origin "${REF}")" || rc=$?
+  case "${rc}" in
+    0) atual="${atual%%[[:space:]]*}" ;;
+    2) atual="" ;;
+    *) falha "não consegui ler o remoto. Rode à mão: ${manual}" ;;
+  esac
+  if [ -n "${atual}" ]; then
+    git fetch -q origin "${REF}" || falha "não consegui baixar a branch. Rode à mão: ${manual}"
+    # Pelo número antes da história: uma versão menor pode sair de um commit mais novo, ou de outra linha.
+    na_ponta="$(git tag --points-at "${atual}" | maior)"
+    if { [ -n "${na_ponta}" ] && [ "$(printf '%s\n' "${na_ponta}" "${tag}" | maior)" = "${na_ponta}" ]; } \
+       || git merge-base --is-ancestor "${sha}" "${atual}"; then
+      echo "::notice::a publicada já está na ${tag} ou numa versão posterior (${na_ponta:-${atual}}): nada a fazer"
+      return 0
+    fi
+    git merge-base --is-ancestor "${atual}" "${sha}" \
+      || falha "ela tem commits que a ${tag} não tem (${atual}). Veja quais são: git log ${sha}..${atual}"
   fi
-  git merge-base --is-ancestor "${atual}" "${sha}" \
-    || falha "ela tem commits que a ${tag} não tem (${atual}). Veja quais são: git log ${sha}..${atual}"
-fi
+  git push origin "${sha}:${REF}" || return 1
+  echo "::notice::a publicada está na ${tag} (${sha})"
+}
 
-git push origin "${sha}:${REF}" || falha "o GitHub recusou o envio. Rode à mão: ${manual}"
-echo "::notice::a publicada está na ${tag} (${sha})"
+# Recusado: outra versão pode ter avançado entre a leitura e o push. Relê e tenta mais 1 vez.
+avancar || avancar || falha "o GitHub recusou o envio. Rode à mão: ${manual}"

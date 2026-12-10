@@ -242,7 +242,8 @@ class PisoNoMacos(unittest.TestCase):
                 self.assertIn("gitleaks_8.30.1_darwin_arm64.tar.gz", bloco)  # sem pular a classe que precisa dele
                 self.assertIn('"$RUNNER_TEMP/bin/gitleaks" version', bloco)
                 # F21: testes verdes em 44m48s, job cancelado nos 45 min (60). F16: 47m19s com 1.936 testes (75).
-                self.assertRegex(bloco, r"(?m)^    timeout-minutes: 75$")
+                # F55: 73m42s na v2.46.1 e 4 cortes em 7 execuções (120, provisório até a F56).
+                self.assertRegex(bloco, r"(?m)^    timeout-minutes: 120$")
                 self.assertNotIn("contents: write", bloco)
                 self.assertNotIn("if:", sem_comentarios(bloco))
 
