@@ -176,3 +176,9 @@ corte: v2.31.1
 - por que: o aluno não sabe priorizar: a prioridade é etiqueta sem conferência e nada mede o retorno de uma frente
 - prioridade: alta
 - esforco: elefante
+
+## F57 Trava de segredo nos logs de evidência
+- features: TRAVA_SEGREDO_EVIDENCIA
+- por que: a LM-020 mordeu 2 vezes; promoção aceita no lote de 2026-12-10
+- prioridade: média
+- esforco: formiga
