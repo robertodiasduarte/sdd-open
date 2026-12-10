@@ -1,0 +1,22 @@
+feature_id: ASSINATURA_INSTALACAO
+slice_id: s1
+versao: 2.47.0
+data: 2026-12-09
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "os comandos de instalar e de atualizar dos documentos, como estão, deixam o aluno numa versão publicada (branch publicada, avançada pelo release.yml depois da Release); o init confere a assinatura com as regras do upgrade e grava assinatura: no registro; a comparação cobre todo arquivo do pacote que chega ao projeto; projeto instalado pela main passa à versão publicada quando os arquivos são iguais; os 2 READMEs dizem quando a conferência é automática; 42 testes da frente, 5 sabotagens pegas, conferência real em 9,1 s, Verify Gate --strict 0, suíte inteira de 3.896 testes com exit 0 em 782c2a9, publish-gate verde"
+descricao: "quem instala ou atualiza pelos comandos dos documentos fica numa versão publicada, com a assinatura conferida; quem instalou pela main tem um caminho de volta; o aviso de versão nova só anuncia o que já foi publicado"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.47.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261209-231900 sha256=7ae9cb5b14f472f5708257b7bf4ed60723da8a68afeffb42c7b54eef207d473b diversidade=vendor"
+avisos:
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "a suíte inteira local é de 782c2a9; sobre 2b2a95a rodaram o Verify Gate e 10 suítes ligadas ao que mudou; o release.yml roda a suíte inteira antes de publicar"
+  - "raio de impacto: 2 consumidores quebrados, corrigidos com teste em 2b2a95a (versao-nova.sh e a instalação de teste do publish-gate)"
+  - "limite do job do Mac em 120 min, provisório até a F56"
+  - "a publicada foi criada na v2.46.1 antes do envio à main; os documentos novos dependem dela"
+  - "init interrompido no download deixa uma pasta sdd-init.* no TMPDIR, sem faxina"
+  - "roadmap.sh lint: 5 avisos, 0 erros"
+flow:
+  autonomous: true

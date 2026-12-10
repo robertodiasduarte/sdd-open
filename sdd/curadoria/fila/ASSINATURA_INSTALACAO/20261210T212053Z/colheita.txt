@@ -1,0 +1,20 @@
+TABELA_SEM_CABECALHO DESIGN_ASSINATURA_INSTALACAO.md:153 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-001 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=62396b4d8b
+DELTA LM-002 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=55469d03fa
+DELTA LM-006 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=510a3906b4
+DELTA LM-009 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=b79d0fff2f
+DELTA LM-012 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=0a8d8dcedf
+DELTA LM-013 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=7078380c2b
+DELTA LM-031 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=b0bf4b20da
+DELTA LM-037 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=78c17b2b92
+DELTA LM-042 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=6750df0175
+DELTA LM-050 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=a862c4c8c3
+DELTA LM-065 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=39153ec11e
+DELTA LM-068 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=d1f51a93cc
+DELTA LM-070 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=da24d308eb
+DELTA LM-073 ajudou+1 · conf=2026-12-10 · evidencia=BUILD_REPORT_ASSINATURA_INSTALACAO.md:37 · fp=a55feb2354
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=14 (ajudou=14 mordeu=0) candidatos=0 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

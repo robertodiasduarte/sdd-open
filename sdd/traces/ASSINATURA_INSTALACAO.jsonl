@@ -17,3 +17,5 @@
 {"ts":"2026-12-10T02:35:58Z","feature":"ASSINATURA_INSTALACAO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_ASSINATURA_INSTALACAO.md"}
 {"ts":"2026-12-10T09:47:58Z","feature":"ASSINATURA_INSTALACAO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_ASSINATURA_INSTALACAO.md"}
 {"ts":"2026-12-10T19:51:42Z","feature":"ASSINATURA_INSTALACAO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_ASSINATURA_INSTALACAO.md"}
+{"ts":"2026-12-10T21:20:53Z","feature":"ASSINATURA_INSTALACAO","src":"curator","kind":"colher","exit":0,"deltas":14,"ajudou":14,"mordeu":0,"candidatos":0,"rejeitados":0,"promocoes":2,"sugestoes":0}
+{"ts":"2026-12-10T21:21:29Z","feature":"ASSINATURA_INSTALACAO","src":"fase","evento":"fim","fase":"release"}
