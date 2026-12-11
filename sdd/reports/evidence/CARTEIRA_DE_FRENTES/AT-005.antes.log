@@ -1,0 +1,15 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT005_NaoFazer)
+FAIL: test_at005_lista_soma_as_horas (test_f53_carteira_de_frentes.AT005_NaoFazer)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes/sdd/bin/carteira.sh: No such file or directory
+FAIL: test_at005_lista_vazia (test_f53_carteira_de_frentes.AT005_NaoFazer)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes/sdd/bin/carteira.sh: No such file or directory
+FAIL: test_at005_nao_fazer_num_commit (test_f53_carteira_de_frentes.AT005_NaoFazer)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes/sdd/bin/carteira.sh: No such file or directory
+FAIL: test_at005_sem_conta_na_lista (test_f53_carteira_de_frentes.AT005_NaoFazer)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes/sdd/bin/carteira.sh: No such file or directory
+FAIL: test_at005_verbo_conta (test_f53_carteira_de_frentes.AT005_NaoFazer)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes/sdd/bin/carteira.sh: No such file or directory
+Ran 5 tests in 1.491s
+FAILED (failures=5)
+
+[exit=1]

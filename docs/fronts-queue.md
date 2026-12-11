@@ -101,6 +101,7 @@ forces.
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
 | `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <value>]` | changes a key (`""` removes it) |
 | `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | records the decision (date: today, unless given) |
+| `conta <ID> --de <file>` | records or replaces the front's account (`incluir … --conta <file>` for a new front) |
 
 **The front's code.** `incluir` takes no ID: the writer gives the code `F<n>`, with n = 1 + the highest number among
 the queue's `F<n>` IDs and the `F<n>.md` cards and investigations on the fetched default branch (`F1` in a queue with
@@ -130,7 +131,8 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   computed from it. When it runs out, stop and decide: cut scope, move it down, or drop it (the circuit breaker). A
   queue that uses `apetite` needs the package `v2.33.0` or newer in every worktree: an older `roadmap.sh` rejects the
   key until that worktree is updated.
-- **Weekly review.** `lint` → `estado` → reorder → `proximo`, one decision at a time.
+- **Weekly review.** `lint` → `estado` → `carteira.sh lista` (did a "sem conta" front get its numbers?) → reorder
+  → `proximo`, one decision at a time.
 - **Dropping a front** means reviewing who depends on it: they stay blocked until someone removes the `depois de`.
 - **A worktree isolates files, not the database or external services:** two open fronts touching the same database
   can still collide.
@@ -151,6 +153,40 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   or `investigacao <ID> --de`), does not count as a phase document, and the JSON carries only the date it came in;
   `lint` warns about an investigation with no front in the queue. No third-party personal data: it stays in git
   history. Needs package `v2.39.0` or newer.
+
+## The front's account: `carteira.sh`
+
+Before a front goes into the queue, `sdd-roadmap` (1.4.0) asks the effort and **4 questions, one at a time**: who
+does it today and how (the role, never the person's name); how many times a month and how long each time (or how
+much money comes in or stops going out); what one hour of that person is worth (`nao sei` is fine when everything is
+in hours); and how much the front costs per month to keep (tool or AI, people reviewing, exceptions). The numbers
+come from the script, never from mental math:
+
+| Command | Does | Exit codes |
+|---|---|---|
+| `carteira.sh conta --de <file> [--json]` | the result: payback (already net of the monthly cost), break-even in times per month to pay back in 12 months, cost per unit today and with the solution, and one verdict | `0` · `2` invalid account · `64` usage |
+| `carteira.sh conferir <file>` | checks the account file: keys, numbers, the recorded verdict equal to the computed one, the reason when the choice differs | `0` · `2` · `64` |
+| `carteira.sh lista [--raiz <dir>]` | the "não fazer" fronts with the hours saved and the total, and the "sem conta" ones with what is missing | `0` · `11` no queue · `64` |
+
+- **Formula.** Gain = times × minutes ÷ 60 (or times × money ÷ hourly value); keep = money to keep ÷ hourly value +
+  hours to keep; payback = implementation hours ÷ (gain − keep). Implementation hours: the number the student gives,
+  or formiga 8, girafa 24, elefante 60. Exact fractions; verdicts compare the exact value before rounding.
+- **Verdicts.** Net gain ≤ 0 or payback over 36 months ⇒ **não fazer** ("never pays back" when net ≤ 0); elefante (or
+  more than 40 h) ⇒ **fatiar**; payback up to 12 months ⇒ **fazer agora**; otherwise **estacionar**. A mandatory front
+  (law, security or a defect in something already published) goes in without the account, with an hour ceiling. A
+  missing number ⇒ **sem conta**; a missing monthly cost ⇒ the best case, where only the bad verdicts count. The
+  account is an order of magnitude: it separates 5 weeks from 30 years, not 5 from 6 months.
+- **The account file.** `sdd/contas/<ID>.md` (template `sdd/templates/CONTA_FRENTE_TEMPLATE.md`), one `- key: value`
+  line per answer plus `veredito`, `escolha` and `motivo`. It only changes through the writer (`incluir … --conta` or
+  `conta <ID> --de`), in the same commit as the queue line, after `carteira.sh conferir`; a line with a line break or a
+  control character is refused. The board never reads it, but it is in git: in a public repository anyone sees the
+  hourly value, so the skill offers to answer in hours.
+- **"Não fazer".** Accepting it records the front already dropped: `decisao: descartada <date>, não fazer: <reason>;
+  poupa <N> h`. `carteira.sh lista` sums the hours saved. Going against a verdict records the reason in the account.
+- **No money on the board.** The writer refuses `R$` followed by a number in `--nome`, `--por-que`, `--proxima`,
+  `--motivo` and the "não fazer" reason, and `roadmap.sh ficha --checar` refuses it in the 3 public sections of the
+  card. `quadro --json` masks any `R$ <number>` already recorded as `R$ …`, with the same keys. Needs package
+  `v2.48.0` or newer.
 
 ## Publishing the board: `roadmap-publicar.sh`
 

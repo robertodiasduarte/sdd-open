@@ -14,7 +14,17 @@ Quem chama a roadmap quer saber o que fazer agora, ou mudar a ordem das frentes.
 - descartada — "frente que saiu da fila sem ser entregue: quem dependia dela fica bloqueado";
 - ficha — "uma página por frente com o objetivo, os benefícios, as funções e o que já se sabe dela";
 - prioridade — "uma etiqueta (alta, média, baixa) que não muda a ordem da fila";
-- esforço — "o tamanho: formiga até 1 dia, girafa de 2 a 5 dias, elefante mais de 1 semana".
+- esforço — "o tamanho: formiga até 1 dia, girafa de 2 a 5 dias, elefante mais de 1 semana";
+- conta da frente — "a conta de quanto a frente devolve por mês, quanto custa para manter e em quanto tempo ela se
+  paga; é de ordem de grandeza: separa 5 semanas de 30 anos, não 5 de 6 meses";
+- payback — "o tempo para recuperar as horas investidas na implantação, já descontado o custo de manter";
+- ponto de equilíbrio — "quantas vezes por mês a tarefa precisa acontecer para a frente se pagar em 12 meses";
+- fazer agora — "se paga em até 12 meses: entra na fila";
+- fatiar — "grande demais (elefante, ou mais de 40 horas): ache o menor pedaço que já devolve alguma coisa";
+- estacionar — "se paga entre 12 e 36 meses: entra na fila, com prioridade baixa";
+- não fazer — "não se paga em 36 meses, ou nunca se paga: fica registrada fora da fila, com as horas poupadas";
+- sem conta — "faltou um número para a conta; a frente entra assim mesmo e a revisão semanal pergunta de novo";
+- obrigatória — "lei, segurança ou defeito em algo já publicado: entra sem conta, com um teto de horas".
 
 ## Exemplo — pergunta curta da ficha (Incluir)
 
@@ -23,6 +33,21 @@ Quem chama a roadmap quer saber o que fazer agora, ou mudar a ordem das frentes.
 - **formiga** — até 1 dia.
 - **elefante** — mais de 1 semana.
 - **não sei** — deixo em branco; dá para pôr depois, sem mexer na fila.
+
+## Exemplo — o resultado da conta (Incluir)
+
+O bloco vem do `bash sdd/bin/carteira.sh conta --de <rascunho>`, como está, sem refazer a conta:
+
+> **✅ Fazer agora.**
+> Se paga em cerca de 5 meses (o payback: o tempo para recuperar as 40 horas da implantação), já descontado o custo de manter.
+> Só se paga em 12 meses com pelo menos 460 vezes por mês (o ponto de equilíbrio); hoje são 600.
+> Custo de cada vez: hoje R$ 1,67; com a solução, R$ 1,00.
+> A conta é de ordem de grandeza: serve para separar 5 semanas de 30 anos, não 5 de 6 meses.
+
+Os outros estados, nas palavras do script: "➖ Sem conta: faltou o valor da hora. A frente entra na fila assim mesmo;
+na revisão semanal eu pergunto de novo." · "➖ Sem veredito ainda: no melhor caso, sem o custo de manter, ela se paga
+em cerca de 2 meses." · "⛔ Não fazer: o custo de manter (12 horas por mês) é maior ou igual ao que ela devolve (10
+horas). Ela nunca se paga." Nunca chame esses estados de erro.
 
 Não fale em commit, push, refspec ou plumbing sem traduzir: "uma linha gravada na fila", "enviar para o GitHub".
 

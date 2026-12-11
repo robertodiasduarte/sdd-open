@@ -1,0 +1,169 @@
+{
+  "formula": 1,
+  "nota": "Fonte única da fórmula da conta da frente (DEFINE_CARTEIRA_DE_FRENTES, Regras da conta). Cada caso: as linhas do arquivo da conta (entrada) e o que o carteira.sh conta --json devolve (esperado, só as chaves listadas). Frações exatas como texto (\"40/3\").",
+  "casos": [
+    {
+      "nome": "conciliacao (AT-002)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere o extrato na planilha", "vezes_mes": "40",
+                  "minutos_vez": "30", "valor_hora": "80", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "fazer agora", "nunca": false, "melhor_caso": false, "ganho_horas_mes": "20",
+                   "liquido_horas_mes": "20", "payback_meses": "6/5", "prazo": "cerca de 5 semanas",
+                   "equilibrio_vezes_mes": 4,
+                   "custo_unidade": {"em": "reais", "hoje": "40,00", "solucao": "0,00"}}
+    },
+    {
+      "nome": "painel (AT-002)",
+      "entrada": {"tipo": "conta", "quem_faz": "o contador monta o painel do cliente", "vezes_mes": "1",
+                  "minutos_vez": "10", "valor_hora": "80", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "elefante"},
+      "esperado": {"veredito": "nao fazer", "nunca": false, "payback_meses": "360", "prazo": "cerca de 30 anos",
+                   "equilibrio_vezes_mes": 30,
+                   "custo_unidade": {"em": "reais", "hoje": "13,33", "solucao": "0,00"}}
+    },
+    {
+      "nome": "conciliacao com IA (AT-003)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar classifica cada transação", "vezes_mes": "600",
+                  "minutos_vez": "2", "valor_hora": "50", "manter_reais": "300", "manter_horas": "6",
+                  "esforco": "girafa", "implantacao_horas": "40"},
+      "esperado": {"veredito": "fazer agora", "nunca": false, "melhor_caso": false, "ganho_horas_mes": "20",
+                   "manter_horas_mes": "12", "liquido_horas_mes": "8", "implantacao_horas": "40",
+                   "implantacao_informada": true, "payback_meses": "5", "prazo": "cerca de 5 meses",
+                   "equilibrio_vezes_mes": 460,
+                   "custo_unidade": {"em": "reais", "hoje": "1,67", "solucao": "1,00"}, "poupa_horas": 40}
+    },
+    {
+      "nome": "ganho igual ao custo de manter (AT-004)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar classifica cada transação", "vezes_mes": "600",
+                  "minutos_vez": "2", "valor_hora": "50", "manter_reais": "300", "manter_horas": "14",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "nao fazer", "nunca": true, "liquido_horas_mes": "0", "payback_meses": null,
+                   "prazo": null, "equilibrio_vezes_mes": 660}
+    },
+    {
+      "nome": "ganho menor que o custo de manter (AT-004)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar classifica cada transação", "vezes_mes": "300",
+                  "minutos_vez": "2", "valor_hora": "50", "manter_reais": "300", "manter_horas": "6",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "nao fazer", "nunca": true, "ganho_horas_mes": "10", "manter_horas_mes": "12",
+                   "liquido_horas_mes": "-2", "payback_meses": null, "prazo": null, "equilibrio_vezes_mes": 420}
+    },
+    {
+      "nome": "receita por vez (AT-009)",
+      "entrada": {"tipo": "conta", "quem_faz": "o sócio vende a consultoria", "vezes_mes": "10",
+                  "reais_vez": "100", "valor_hora": "50", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "fazer agora", "ganho_horas_mes": "20", "payback_meses": "6/5",
+                   "prazo": "cerca de 5 semanas", "equilibrio_vezes_mes": 1, "custo_unidade": null}
+    },
+    {
+      "nome": "multa evitada (AT-009)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar entrega a obrigação acessória", "multa_valor": "1200",
+                  "multa_vezes_ano": "2", "valor_hora": "50", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "formiga"},
+      "esperado": {"veredito": "fazer agora", "ganho_horas_mes": "4", "payback_meses": "2",
+                   "prazo": "cerca de 2 meses", "equilibrio_vezes_mes": null, "custo_unidade": null}
+    },
+    {
+      "nome": "sem valor da hora, tudo em horas, payback de 12 meses exatos (AT-009, AT-012)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere a nota", "vezes_mes": "180",
+                  "minutos_vez": "0,7", "valor_hora": "nao sei", "manter_reais": "0", "manter_horas": "0,1",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "fazer agora", "ganho_horas_mes": "21/10", "manter_horas_mes": "1/10",
+                   "liquido_horas_mes": "2", "payback_meses": "12", "prazo": "cerca de 12 meses",
+                   "equilibrio_vezes_mes": 180,
+                   "custo_unidade": {"em": "minutos", "hoje": "0,7", "solucao": "0,03"}},
+      "float_erra": "24 / (180 * 0.7 / 60 - 0.1) = 12.000000000000004, que daria estacionar"
+    },
+    {
+      "nome": "payback de 36 meses exatos (AT-012)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere a nota", "vezes_mes": "230",
+                  "minutos_vez": "0,2", "valor_hora": "nao sei", "manter_reais": "0", "manter_horas": "0,1",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "estacionar", "liquido_horas_mes": "2/3", "payback_meses": "36",
+                   "prazo": "cerca de 3 anos"}
+    },
+    {
+      "nome": "centavo terminado em 5 (AT-012)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar lança a guia", "vezes_mes": "10", "minutos_vez": "3",
+                  "valor_hora": "50,5", "manter_reais": "0", "manter_horas": "0", "esforco": "formiga"},
+      "esperado": {"veredito": "estacionar", "payback_meses": "16", "prazo": "cerca de 16 meses",
+                   "equilibrio_vezes_mes": 14,
+                   "custo_unidade": {"em": "reais", "hoje": "2,53", "solucao": "0,00"}},
+      "float_erra": "round(3 * 50.5 / 60, 2) = 2.52"
+    },
+    {
+      "nome": "nao sei na 2a pergunta (AT-009)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere o extrato", "vezes_mes": "nao sei",
+                  "minutos_vez": "30", "valor_hora": "80", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "sem conta", "falta": "quantas vezes por mês e quanto tempo (ou quanto em reais)",
+                   "payback_meses": null}
+    },
+    {
+      "nome": "receita sem o valor da hora (AT-009)",
+      "entrada": {"tipo": "conta", "quem_faz": "o sócio vende a consultoria", "vezes_mes": "10",
+                  "reais_vez": "100", "valor_hora": "nao sei", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "sem conta", "falta": "o valor da hora", "payback_meses": null}
+    },
+    {
+      "nome": "nao sei na 4a pergunta, melhor caso bom (AT-009)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere o extrato", "vezes_mes": "40",
+                  "minutos_vez": "30", "valor_hora": "80", "manter_reais": "nao sei", "manter_horas": "nao sei",
+                  "esforco": "girafa"},
+      "esperado": {"veredito": "sem conta", "melhor_caso": true, "payback_meses": "6/5",
+                   "prazo": "cerca de 5 semanas", "falta": "quanto custa por mês para manter"},
+      "texto_contem": "no melhor caso, sem o custo de manter, ela se paga em cerca de 5 semanas"
+    },
+    {
+      "nome": "nao sei na 4a pergunta, melhor caso ruim (AT-009)",
+      "entrada": {"tipo": "conta", "quem_faz": "o contador monta o painel", "vezes_mes": "1",
+                  "minutos_vez": "10", "valor_hora": "80", "manter_reais": "0", "manter_horas": "nao sei",
+                  "esforco": "elefante"},
+      "esperado": {"veredito": "nao fazer", "melhor_caso": true, "payback_meses": "360"},
+      "texto_contem": "(no melhor caso, sem o custo de manter)"
+    },
+    {
+      "nome": "obrigatoria (AT-007)",
+      "entrada": {"tipo": "obrigatoria", "obrigatoria": "defeito",
+                  "descricao": "o relatório publicado soma o mês errado"},
+      "esperado": {"veredito": "obrigatoria", "payback_meses": null, "custo_unidade": null}
+    },
+    {
+      "nome": "elefante pela implantacao informada de 41 h",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere o extrato", "vezes_mes": "40",
+                  "minutos_vez": "30", "valor_hora": "80", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "girafa", "implantacao_horas": "41"},
+      "esperado": {"veredito": "fatiar", "implantacao_horas": "41", "implantacao_informada": true,
+                   "payback_meses": "41/20", "prazo": "cerca de 2 meses", "poupa_horas": 41}
+    },
+    {
+      "nome": "elefante pela etiqueta",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar classifica cada transação", "vezes_mes": "600",
+                  "minutos_vez": "2", "valor_hora": "50", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "elefante"},
+      "esperado": {"veredito": "fatiar", "implantacao_horas": "60", "implantacao_informada": false,
+                   "payback_meses": "3", "poupa_horas": 60}
+    },
+    {
+      "nome": "valor da hora igual a zero (revisao D1)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar", "vezes_mes": "40", "minutos_vez": "30",
+                  "valor_hora": "0", "manter_reais": "0", "manter_horas": "0", "esforco": "girafa"},
+      "recusa": "valor_hora"
+    },
+    {
+      "nome": "vezes por mes igual a zero (revisao D1)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar", "vezes_mes": "0", "minutos_vez": "30",
+                  "valor_hora": "80", "manter_reais": "0", "manter_horas": "0", "esforco": "girafa"},
+      "recusa": "vezes_mes"
+    },
+    {
+      "nome": "implantacao igual a zero (revisao D2)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar", "vezes_mes": "40", "minutos_vez": "30",
+                  "valor_hora": "80", "manter_reais": "0", "manter_horas": "0", "esforco": "girafa",
+                  "implantacao_horas": "0"},
+      "recusa": "implantacao_horas"
+    }
+  ]
+}

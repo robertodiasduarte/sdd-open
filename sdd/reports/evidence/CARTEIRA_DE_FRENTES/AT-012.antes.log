@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT009_Casos.test_at012_fronteiras_e_float test_f53_carteira_de_frentes.AT009_Casos.test_at012_decimal_com_virgula_e_ponto)
+ERROR: test_at012_fronteiras_e_float (test_f53_carteira_de_frentes.AT009_Casos)
+ERROR: test_at012_decimal_com_virgula_e_ponto (test_f53_carteira_de_frentes.AT009_Casos)
+Ran 2 tests in 0.010s
+FAILED (errors=2)
+
+[exit=1]

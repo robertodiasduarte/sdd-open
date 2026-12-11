@@ -101,6 +101,7 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
 | `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <valor>]` | muda uma chave (`""` apaga) |
 | `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | grava a decisão (a data: hoje, salvo a passada) |
+| `conta <ID> --de <arquivo>` | grava ou troca a conta da frente (`incluir … --conta <arquivo>` para a frente nova) |
 
 **O código da frente.** O `incluir` não recebe ID: o gravador dá o código `F<n>`, com n = 1 + o maior número entre os
 IDs `F<n>` da fila e as fichas e investigações `F<n>.md` da branch padrão buscada (`F1` numa fila sem nenhum; sem zeros
@@ -142,10 +143,46 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   `sdd-investigar`, não sai na release. Só muda pelo gravador (`incluir … --investigacao` ou `investigacao <ID> --de`),
   não conta como documento de fase, e o JSON leva só a data em que ela entrou; o `lint` avisa a investigação sem
   frente na fila. Sem dado pessoal de terceiros: ela fica no histórico do git. Pede o pacote `v2.39.0` ou mais novo.
-- **Revisão semanal.** `lint` → `estado` → reordenar → `proximo`, uma decisão por vez.
+- **Revisão semanal.** `lint` → `estado` → `carteira.sh lista` (alguma frente "sem conta" ganhou os números?) →
+  reordenar → `proximo`, uma decisão por vez.
 - **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`.
 - **A worktree isola arquivos, não o banco nem os serviços externos:** duas frentes abertas no mesmo banco ainda podem
   se atropelar.
+
+## A conta da frente: `carteira.sh`
+
+Antes de uma frente entrar na fila, a `sdd-roadmap` (1.4.0) pergunta o esforço e **4 perguntas, uma por vez**: quem
+faz hoje e como (o cargo, nunca o nome da pessoa); quantas vezes por mês e quanto tempo cada vez (ou quanto dinheiro
+entra ou deixa de sair); quanto vale a hora de quem faz (`nao sei` vale quando tudo vem em horas); e quanto a frente
+custa por mês para manter (ferramenta ou IA, gente revisando, exceções). Os números vêm do script, nunca da conta de
+cabeça:
+
+| Comando | Faz | Exit codes |
+|---|---|---|
+| `carteira.sh conta --de <arquivo> [--json]` | o resultado: o payback (já descontado o custo de manter), o ponto de equilíbrio em vezes por mês para se pagar em 12 meses, o custo por unidade hoje e com a solução, e um veredito | `0` · `2` conta inválida · `64` uso |
+| `carteira.sh conferir <arquivo>` | confere o arquivo da conta: chaves, números, o veredito gravado igual ao calculado, o motivo de quem contraria o veredito | `0` · `2` · `64` |
+| `carteira.sh lista [--raiz <pasta>]` | as frentes "não fazer" com as horas poupadas e o total, e as "sem conta" com o que falta | `0` · `11` sem fila · `64` |
+
+- **Fórmula.** Ganho = vezes × minutos ÷ 60 (ou vezes × reais ÷ valor da hora); manter = reais para manter ÷ valor da
+  hora + horas para manter; payback = horas de implantação ÷ (ganho − manter). Horas de implantação: o número que o
+  aluno disser, ou formiga 8, girafa 24, elefante 60. Frações exatas; os vereditos comparam o valor exato antes de
+  arredondar.
+- **Vereditos.** Líquido ≤ 0 ou payback acima de 36 meses ⇒ **não fazer** ("nunca se paga" quando o líquido ≤ 0);
+  elefante (ou mais de 40 h) ⇒ **fatiar**; payback até 12 meses ⇒ **fazer agora**; senão **estacionar**. Frente
+  obrigatória (lei, segurança ou defeito em algo já publicado) entra sem conta, com um teto de horas. Faltou um número
+  ⇒ **sem conta**; faltou o custo de manter ⇒ o melhor caso, em que só os vereditos ruins valem. A conta é de ordem de
+  grandeza: separa 5 semanas de 30 anos, não 5 de 6 meses.
+- **O arquivo da conta.** `sdd/contas/<ID>.md` (molde `sdd/templates/CONTA_FRENTE_TEMPLATE.md`), uma linha
+  `- chave: valor` por resposta, mais `veredito`, `escolha` e `motivo`. Só muda pelo gravador (`incluir … --conta` ou
+  `conta <ID> --de`), no mesmo commit da linha da fila, depois do `carteira.sh conferir`; linha com quebra ou caractere
+  de controle é recusada. O quadro nunca o lê, mas ele fica no git: num repositório público, qualquer pessoa vê o
+  valor da hora, e por isso a skill oferece responder em horas.
+- **"Não fazer".** Aceito, grava a frente já descartada: `decisao: descartada <data>, não fazer: <motivo>; poupa
+  <N> h`. O `carteira.sh lista` soma as horas poupadas. Contrariar um veredito grava o motivo na conta.
+- **Nenhum real no quadro.** O gravador recusa `R$` seguido de número em `--nome`, `--por-que`, `--proxima`,
+  `--motivo` e no motivo do "não fazer", e o `roadmap.sh ficha --checar` recusa nas 3 seções públicas da ficha. O
+  `quadro --json` mascara como `R$ …` todo `R$ <número>` já gravado, com as mesmas chaves. Pede o pacote `v2.48.0` ou
+  mais novo.
 
 ## Publicar o quadro: `roadmap-publicar.sh`
 

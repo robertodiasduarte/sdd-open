@@ -1,0 +1,4 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f33_roadmap test_f33s2_roadmap_ligacao test_f33s3_roadmap_quadro test_f38_ficha_da_frente test_f40_quadro_datas_investigacao)
+Ran 159 tests in 110.824s
+OK
+[exit=0]

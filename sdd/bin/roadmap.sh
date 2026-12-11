@@ -82,6 +82,7 @@ SECOES = ("Objetivo", "Benefícios", "Principais funções", "Diagnóstico", "De
           "Prompt de início")
 PUBLICAS = (("Objetivo", "objetivo"), ("Benefícios", "beneficios"), ("Principais funções", "funcoes"))
 TETO_RESUMO = 600
+RS_NUM = re.compile(r"R\$\s*\d[\d.,]*")   # F53: valor em reais; o quadro publicado nunca o mostra (Decision 5)
 APETITE = re.compile(r"^(?:([1-9][0-9]{0,3}) h)?(?:(?:^| )at[ée] ([0-9]{4}-[0-9]{2}-[0-9]{2}))?$")
 NOVA = "se a linha veio de uma versão mais nova do SDD Open, atualize o pacote nesta pasta (bin/sdd-open.sh upgrade)."
 NOME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*$")
@@ -187,6 +188,22 @@ def resumo_publico(secoes):
     return saida
 
 
+def mascarar(s):
+    """F53: troca cada "R$ <número>" por "R$ …" no texto que o JSON publica (fichas e filas antigas)."""
+    return RS_NUM.sub("R$ …", s) if isinstance(s, str) else s
+
+
+def reais_publicos(secoes):
+    """F53: erros de ficha para cada seção pública com valor em reais."""
+    erros = []
+    for titulo, _ in PUBLICAS:
+        m = RS_NUM.search(secoes.get(titulo) or "")
+        if m:
+            erros.append((0, 'O quadro publicado não mostra valores em reais (%s: "%s")' % (titulo, m.group(0)),
+                          'escreva em horas ("20 horas por mês") ou tire o valor.'))
+    return erros
+
+
 def imprimir_erros_ficha(origem, erros):
     for n, motivo, conserto in erros:
         print("🛑 ERRO · %s%s: %s." % (origem, (", linha %d" % n) if n else "", motivo.rstrip(".")))
@@ -236,7 +253,8 @@ if CMD == "ficha" and CHECAR is not None:
             texto_ficha = h.read().decode("utf-8")
     except (OSError, UnicodeDecodeError) as e:
         uso("não consegui ler %s em UTF-8 (%s)" % (CHECAR, e.__class__.__name__), "confira o caminho e salve em UTF-8.")
-    _, erros_ficha = ler_ficha(texto_ficha)
+    secoes_ficha, erros_ficha = ler_ficha(texto_ficha)
+    erros_ficha += reais_publicos(secoes_ficha)
     if erros_ficha:
         imprimir_erros_ficha(CHECAR, erros_ficha)
         fim(2, "REPROVOU", "corrija a ficha (as linhas acima dizem onde) e rode de novo.")
@@ -1089,8 +1107,9 @@ def documento(cmd, p, nota):
     for i, f in enumerate(FRENTES, 1):
         d = DER[f.id]
         dec = DECISAO.match(f.decisao) if f.decisao else None
+        ficha = FICHA.get(f.id)
         frentes.append({
-            "id": f.id, "nome": f.nome, "posicao": i,
+            "id": f.id, "nome": mascarar(f.nome), "posicao": i,
             "estado": {"sem começar": "sem_comecar"}.get(d["estado"], d["estado"]),
             "coluna": coluna(f, p),
             "fase": d["fase"].lower() if d["fase"] else None,
@@ -1103,10 +1122,11 @@ def documento(cmd, p, nota):
             "ultimo_movimento": d["iso"] if d["estado"] != "sem começar" else None,
             "fatias": [{"slice": c["slice_id"], "rotulo": c["rotulo"], "estado": c.get("estado") or None}
                        for c in d["ledgers"]],
-            "proxima": f.proxima, "por_que": f.porque,
-            "decisao": {"tipo": dec.group(1), "data": dec.group(2), "motivo": dec.group(3)} if dec else None,
+            "proxima": mascarar(f.proxima), "por_que": mascarar(f.porque),
+            "decisao": {"tipo": dec.group(1), "data": dec.group(2), "motivo": mascarar(dec.group(3))} if dec else None,
             "apetite": {"horas": f.apetite[0], "ate": f.apetite[1]} if f.apetite else None,
-            "prioridade": f.prioridade, "esforco": f.esforco, "ficha": FICHA.get(f.id),
+            "prioridade": f.prioridade, "esforco": f.esforco,
+            "ficha": {k: mascarar(v) for k, v in ficha.items()} if ficha else ficha,
             "cadastro": cadastro(f.id), "conclusao": conclusao(f, d),
             "investigacao": {"data": INVESTIGACAO[f.id]} if INVESTIGACAO.get(f.id) else None,
         })
