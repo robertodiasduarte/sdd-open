@@ -34,7 +34,7 @@
 | Superfície | LM-nnn | Veredito | Como / onde |
 |------------|--------|----------|-------------|
 | gate que só confere fiação | LM-001 | ✔ tratado | AT-001 a AT-005 rodam o leitor num remoto temporário; 4 sabotagens mordem |
-| baseline vermelho | LM-002 | ✔ tratado | `AT-*.antes.log` contra o commit `78ce874` (antes do código), com o teste final: os 8 vermelhos |
+| baseline vermelho | LM-002 | ✔ tratado | `AT-*.antes.log` contra o commit `78ce874` (antes do código), com o teste final: 7 vermelhos e o AT-005 (contrato que fica) verde |
 | `discover` sem teste sai 0 | LM-058 | ✔ tratado | o gate começa por `test -f tests/test_f59s2_codigo_da_feature.py` |
 | versão fixada em teste | LM-061 | ✔ tratado | 10 arquivos de teste com pinos; o `grep` do DESIGN pegou 7, o gate e a suíte acharam mais 3 (manifest 27–29) |
 | teto de 500 linhas da skill | LM-038 | ✔ tratado | `sdd-release` 490, `sdd-define` 460, `sdd-build` 394, `sdd-design` 333 |
@@ -128,8 +128,8 @@ N.A. (1 camada): só `sdd/bin`, skills, testes e textos do método.
 | AT-008 | **When** o aluno lê a documentação da fila, as docs EN e PT **shall** citar o verbo `codigo`, a regra da posição e o aviso do lint | `evidence/CODIGO_DE_CATALOGO_s2/AT-008.antes.log` | true | `evidence/CODIGO_DE_CATALOGO_s2/AT-008.log` |
 
 O "antes" de cada AT roda o arquivo de teste final contra o leitor, o molde, as skills e as docs do commit `78ce874`
-(antes do código). O AT-005 também fica vermelho antes, só no caso que chama o verbo `codigo` (que não existia); a parte
-do lint, o contrato que fica, já passava.
+(antes do código). O AT-005 é verde também antes, de propósito: confere o que não pode mudar. O caso "o verbo `codigo`
+sai 2 com feature repetida" mora no AT-002 (o `report-lint` reprovou a 1ª versão, que o punha no AT-005).
 
 ---
 
