@@ -1,0 +1,25 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT003_Marcador
+# sabotagem: sdd/bin/roadmap-gravar.sh: «FICHA_NOVA.replace(MARCADOR, fid)» → «FICHA_NOVA» (cópia de HEAD 5d44837)
+# sem a sabotagem: exit 0
+F.F
+======================================================================
+FAIL: test_ficha_e_investigacao_com_o_codigo_no_lugar_do_marcador (test_f59_codigo_de_catalogo.AT003_Marcador)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WmK8Ua/copia/tests/test_f59_codigo_de_catalogo.py", line 123, in test_ficha_e_investigacao_com_o_codigo_no_lugar_do_marcador
+    self.assertNotIn(MARCA, doc)
+AssertionError: '{{CODIGO}}' unexpectedly found in '# {{CODIGO}} Agenda\n\n## Objetivo\n\nPublicar posts com OBJ_MARCA.\n\n## Benefícios\n\nBEN_MARCA mais leitores.\n\n## Principais funções\n\n- FUN_MARCA editor\n- agenda\n\n## Diagnóstico\n\nDIAG_SECRETO o editor atual trava.\n\n## Decisões\n\nDEC_SECRETO usar markdown.\n\n## Perguntas abertas\n\nPERG_SECRETO quem revisa?\n\n## Prompt de início\n\nAbra a frente {{CODIGO}} e comece pelo editor.\n'
+
+======================================================================
+FAIL: test_verbo_ficha_troca_o_marcador_pelo_id_dado (test_f59_codigo_de_catalogo.AT003_Marcador)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WmK8Ua/copia/tests/test_f59_codigo_de_catalogo.py", line 140, in test_verbo_ficha_troca_o_marcador_pelo_id_dado
+    self.assertNotIn(MARCA, fic)
+AssertionError: '{{CODIGO}}' unexpectedly found in '# {{CODIGO}} Agenda\n\n## Objetivo\n\nPublicar posts com OBJ_MARCA.\n\n## Benefícios\n\nBEN_MARCA mais leitores.\n\n## Principais funções\n\n- FUN_MARCA editor\n- agenda\n\n## Diagnóstico\n\nDIAG_SECRETO o editor atual trava.\n\n## Decisões\n\nDEC_SECRETO usar markdown.\n\n## Perguntas abertas\n\nPERG_SECRETO quem revisa?\n\n## Prompt de início\n\nAbra a frente {{CODIGO}} e comece pelo editor.\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.691s
+
+FAILED (failures=2)
+[exit=1]

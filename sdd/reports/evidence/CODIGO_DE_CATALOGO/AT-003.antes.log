@@ -4,4 +4,5 @@ FAIL: test_titulo_com_codigo_escrito_a_mao_e_recusado (test_f59_codigo_de_catalo
 FAIL: test_verbo_ficha_troca_o_marcador_pelo_id_dado (test_f59_codigo_de_catalogo.AT003_Marcador)
 Ran 3 tests in 1.408s
 FAILED (failures=3)
-[exit=]
+
+[exit=1]

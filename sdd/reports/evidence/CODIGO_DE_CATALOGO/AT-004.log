@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f59_codigo_de_catalogo.AT004_IdPosicional)
+test_id_posicional_e_erro_de_uso_sem_rede (test_f59_codigo_de_catalogo.AT004_IdPosicional) ... ok
+Ran 1 test in 0.403s
+OK
+[exit=0]
