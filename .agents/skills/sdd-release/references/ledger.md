@@ -9,7 +9,7 @@ se a ficha se perder, o ledger a reconstrói.
 
 ```yaml
 feature_id: PAGAMENTO_PIX          # igual ao {F} dos artefatos e da ficha — nunca drifta
-feature_codigo: F7.2               # a parte F<n>.<k> de `bash sdd/bin/roadmap.sh codigo {F}`; sem código (saída ≠ 0), omitir
+feature_codigo: F7.2               # a parte F<n>.<k> de `bash sdd/bin/roadmap.sh codigo {F}`; sem código (saída ≠ 0) ou sem o script, omitir
 slice_id: s1                       # s1, s2, fix-1… (sem "s2 de s3": escopo muda)
 versao: 1.4.0                      # se o projeto versiona; senão omitir
 data: 2026-09-05
@@ -53,6 +53,6 @@ ignorada pelo git: ela fica na máquina de quem publicou; o ledger guarda o cami
 - `feature_id` em CAIXA_ALTA_COM_UNDERSCORE, o mesmo do DEFINE/DESIGN/BUILD_REPORT/HANDOFF.
 - Um arquivo por release; nunca editar ledger antigo (o passado não muda).
 - `feature_codigo` (F59 s2) sai da posição da feature na fila, sem a fatia (ela está em `slice_id`); fica de fora
-  quando o `roadmap.sh codigo` não sai 0. Ledger antigo sem o campo continua válido. Se a fila for reordenada à mão, o
-  `roadmap.sh lint` avisa o código que descolou; o ledger não se edita.
+  quando o `bash sdd/bin/roadmap.sh codigo` não sai 0, ou sem o script. Ledger antigo sem o campo continua válido. Se a
+  fila for reordenada à mão, o `bash sdd/bin/roadmap.sh lint` avisa o código que descolou; o ledger não se edita.
 - `estado: pausa` também é ledger: registra que a frente parou e por quê (`descricao`).

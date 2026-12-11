@@ -43,7 +43,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
    (✅ concluída, não só visitada · ▶️ a de agora · ⬜ por fazer · ⏸️ parada · ➖ pulada). Ao voltar a uma
    etapa, o motivo vai em Agora. Com `bash sdd/bin/roadmap.sh codigo <FEATURE>` saindo 0 (rode uma vez, ao começar a
    fase; `<FEATURE>` é o dos documentos, com `_s<m>` na fatia), a linha termina com o código da linha `CODIGO:`
-   (ex.: `· F59.1/s2`); com outra saída, nada muda.
+   (ex.: `· F59.1/s2`); com outra saída, ou sem o script, nada muda.
 2. **O que foi feito** — frases curtas, sem saída de comando; registra em 1 linha a escolha do aluno.
 3. **Agora: etapa N — nome** — 2 a 4 frases. Antes de algo demorado, diga o que vai rodar e que o aluno
    não precisa responder.

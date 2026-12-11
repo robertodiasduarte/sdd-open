@@ -236,7 +236,7 @@ class AT008_Compatibilidade(Base):
                              {k: v for k, v in doc_n.items() if k != "frentes"})
             for fv, fn in zip(doc_v["frentes"], doc_n["frentes"]):
                 novas = set(fn) - set(fv)
-                self.assertLessEqual(novas, {"cadastro", "conclusao", "investigacao"}, fn)
+                self.assertLessEqual(novas, {"cadastro", "conclusao", "investigacao", "codigos"}, fn)   # F59 s2: codigos
                 for k in fv:
                     self.assertEqual(fv[k], fn[k], k)
 

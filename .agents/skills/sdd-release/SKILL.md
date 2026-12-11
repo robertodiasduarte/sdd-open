@@ -43,7 +43,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
    (✅ concluída, não só visitada · ▶️ a de agora · ⬜ por fazer · ⏸️ parada · ➖ pulada). Ao voltar a uma
    etapa, o motivo vai em Agora. Com `bash sdd/bin/roadmap.sh codigo <FEATURE>` saindo 0 (rode uma vez, ao começar a
    fase; `<FEATURE>` é o dos documentos, com `_s<m>` na fatia), a linha termina com o código da linha `CODIGO:`
-   (ex.: `· F59.1/s2`); com outra saída, nada muda.
+   (ex.: `· F59.1/s2`); com outra saída, ou sem o script, nada muda.
 2. **O que foi feito** — frases curtas, sem saída de comando; registra em 1 linha a escolha do aluno.
 3. **Agora: etapa N — nome** — 2 a 4 frases. Antes de algo demorado, diga o que vai rodar e que o aluno
    não precisa responder.
@@ -204,7 +204,7 @@ nenhuma superfície: declare a passada pulada, não "revisada sem achados".
 3. **Ledger** (dentro do commit atômico): `sdd/releases/{F}/{slice}_{versão-ou-data}.yaml` com
    `feature_id`, `slice_id`, `versao`, `data`, `estado` (shipado | parcial | pausa), `veredito`, `deploy` (no-op | real),
    `dod`, `descricao`, `trilha` (do item 0) — o bloco Publicado da ficha sai desses campos —, `feature_codigo` (o
-   `F<n>.<k>` de `bash sdd/bin/roadmap.sh codigo {F}`; com outra saída, o campo fica de fora) e a
+   `F<n>.<k>` de `bash sdd/bin/roadmap.sh codigo {F}`; com outra saída, ou sem o script, o campo fica de fora) e a
    linha `review_externo:` da 0a item 8 (a que o `--conferir` imprimiu, ou a dispensa com motivo).
    Sem SHA (deriva do git). Arquivo novo a cada release: append-only. Ver `references/ledger.md`.
 4. **Commit atômico.** `git add <arquivos específicos>` — **nunca `-A`**. Confira

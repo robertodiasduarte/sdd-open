@@ -314,7 +314,7 @@ class AT009_Compatibilidade(Base):
             self.assertTrue(self.ANTIGAS <= set(fn), fn)
             # F40 acrescentou cadastro, conclusao e investigacao (o contrato é só acréscimo)
             self.assertLessEqual(set(fn) - set(fv), {"prioridade", "esforco", "ficha", "cadastro", "conclusao",
-                                                     "investigacao"}, "só chaves novas entram")
+                                                     "investigacao", "codigos"}, "só chaves novas entram")
             for k in self.ANTIGAS & set(fv):
                 self.assertEqual(fv[k], fn[k], k)
             self.assertEqual((fn.get("prioridade"), fn.get("esforco"), fn.get("ficha")), (None, None, None))

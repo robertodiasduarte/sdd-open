@@ -47,7 +47,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
    (✅ concluída, não só visitada · ▶️ a de agora · ⬜ por fazer · ⏸️ parada · ➖ pulada). Ao voltar a uma
    etapa, o motivo vai em Agora. Com `bash sdd/bin/roadmap.sh codigo <FEATURE>` saindo 0 (rode uma vez, ao começar a
    fase; `<FEATURE>` é o dos documentos, com `_s<m>` na fatia), a linha termina com o código da linha `CODIGO:`
-   (ex.: `· F59.1/s2`); com outra saída, nada muda.
+   (ex.: `· F59.1/s2`); com outra saída, ou sem o script, nada muda.
 2. **O que foi feito** — frases curtas, sem saída de comando; registra em 1 linha a escolha do aluno.
 3. **Agora: etapa N — nome** — 2 a 4 frases. Antes de algo demorado, diga o que vai rodar e que o aluno
    não precisa responder.
@@ -248,7 +248,7 @@ precisa de **baseline vermelho**: rode contra a árvore antes da mudança; se j�
 `sdd/features/DEFINE_{FEATURE}.md` com o template preenchido, Status `Ready for Design` (ou
 `Ready for UX Review` se há interface), a linha `CONTEXTO de domínio` do passo 1.5, a linha
 `Governança` = `pendente` (o passo 11 escreve a final), a linha **Código** com a saída de `bash sdd/bin/roadmap.sh
-codigo {FEATURE}` (a linha `CODIGO:`; com outra saída, a linha fica de fora) e a linha **Investigação**: `INVESTIGACAO_{F}.md · conferida em
+codigo {FEATURE}` (a linha `CODIGO:`; com outra saída, ou sem o script, a linha fica de fora) e a linha **Investigação**: `INVESTIGACAO_{F}.md · conferida em
 AAAA-MM-DD`, `N.A. — <motivo>` ou `pulada — <motivo>` (sem ela, o `verify-gate.sh` só avisa).
 
 ### 10. Conferir o KB Domains
