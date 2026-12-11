@@ -1,12 +1,12 @@
 $ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT013_Controle.test_at013_conta_com_quebra_de_linha_recusada
-# sabotagem: sdd/bin/roadmap-gravar.sh: «if CONTROLE.search(linha.replace("\t", " ")):» → «if False:» (cópia de HEAD 68e065e)
+# sabotagem: sdd/bin/roadmap-gravar.sh: «if CONTROLE.search(linha.replace("\t", " ")):» → «if False:» (cópia de HEAD d2f4bc2)
 # sem a sabotagem: exit 0
 
 ======================================================================
 FAIL: test_at013_conta_com_quebra_de_linha_recusada (test_f53_carteira_de_frentes.AT013_Controle) (sujo="'1\\n- tipo: conta\\n- quem_faz: o\\rauxiliar classifica cada trans'")
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.GhW9f1/copia/tests/test_f53_carteira_de_frentes.py", line 448, in test_at013_conta_com_quebra_de_linha_recusada
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9TT9LR/copia/tests/test_f53_carteira_de_frentes.py", line 476, in test_at013_conta_com_quebra_de_linha_recusada
     self.assertEqual(rc, 2, out)
 AssertionError: 0 != 2 : CODIGO: F3
 ENVIADO: dfa613a na origin/main (roadmap: incluir F3)
@@ -18,12 +18,12 @@ RESULTADO: OK
 FAIL: test_at013_conta_com_quebra_de_linha_recusada (test_f53_carteira_de_frentes.AT013_Controle) (sujo="'1\\n- tipo: conta\\n- quem_faz: o\\x07auxiliar classifica cada trans'")
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.GhW9f1/copia/tests/test_f53_carteira_de_frentes.py", line 449, in test_at013_conta_com_quebra_de_linha_recusada
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9TT9LR/copia/tests/test_f53_carteira_de_frentes.py", line 477, in test_at013_conta_com_quebra_de_linha_recusada
     self.assertIn("roadmap-gravar: a conta tem caractere de controle", out)
 AssertionError: 'roadmap-gravar: a conta tem caractere de controle' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 19: a feature F9_X já está na frente F3.\n    → uma feature pertence a uma frente só.\n\n1 erro\n🛑 roadmap-gravar: a fila ficaria inválida; nada foi enviado\n→ corrija o pedido (os erros acima dizem a linha).\nRESULTADO: REPROVOU\n'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.890s
+Ran 1 test in 0.877s
 
 FAILED (failures=2)
 [exit=1]
