@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT010_Texto)
+Ran 4 tests in 0.001s
+OK
+
+[exit=0]

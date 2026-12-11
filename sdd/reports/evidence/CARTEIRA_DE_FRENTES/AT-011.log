@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT011_Compatibilidade test_f33_roadmap test_f33s2_roadmap_ligacao test_f33s3_roadmap_quadro)
+Ran 119 tests in 80.800s
+OK
+
+[exit=0]

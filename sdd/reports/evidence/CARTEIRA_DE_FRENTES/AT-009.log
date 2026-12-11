@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT009_Casos.test_at009_cada_caso_do_arquivo test_f53_carteira_de_frentes.AT009_Casos.test_at009_ramos_cobertos)
+Ran 2 tests in 1.065s
+OK
+
+[exit=0]
