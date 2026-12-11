@@ -834,6 +834,7 @@ tests/test_f42_quadro_token_arquivo.py
 tests/test_f51_assinatura.py
 tests/test_f55_assinatura_instalacao.py
 tests/test_f59_codigo_de_catalogo.py
+tests/test_f59s2_codigo_da_feature.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py

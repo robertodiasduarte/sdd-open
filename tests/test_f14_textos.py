@@ -335,8 +335,8 @@ class Pacote(unittest.TestCase):
                 self.assertTrue((RAIZ / "tests" / ("test_%s.py" % nome)).is_file())
 
     def test_versoes_e_linha_de_identificacao(self):
-        for skill, versao in (("sdd-playbook", "2.3.2"), ("sdd-release", "2.28.1"), ("sdd-new-session", "1.16.0"),
-                              ("sdd-handoff", "2.7.0"), ("sdd-define", "2.11.1")):
+        for skill, versao in (("sdd-playbook", "2.3.2"), ("sdd-release", "2.29.0"), ("sdd-new-session", "1.16.0"),
+                              ("sdd-handoff", "2.7.0"), ("sdd-define", "2.12.0")):
             texto = ler(".agents/skills/%s/SKILL.md" % skill)
             with self.subTest(skill=skill):
                 self.assertIn('version: "%s"' % versao, texto)

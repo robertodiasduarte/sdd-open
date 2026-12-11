@@ -7,6 +7,7 @@
 | Attribute | Value |
 |-----------|-------|
 | **Feature** | {FEATURE_NAME} |
+| **Código** | {F<n>.<k> ou F<n>.<k>/s<m>: a linha CODIGO: de `bash sdd/bin/roadmap.sh codigo {FEATURE_NAME}`; sem código (saída ≠ 0), apague esta linha} |
 | **Date** | {YYYY-MM-DD} |
 | **Author** | {author} |
 | **Status** | {Draft / In Progress / Needs Clarification / Ready for Design} |

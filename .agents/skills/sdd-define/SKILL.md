@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/verify-gate.sh --p
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.11.1"
+  version: "2.12.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "1"
@@ -14,7 +14,7 @@ metadata:
 # sdd-define — Fase 1
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-define v2.11.1 · dez/2026`
+`sdd-define v2.12.0 · dez/2026`
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -45,7 +45,9 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 1. **Status** — uma linha que começa pelo nome da fase: `Define: ✅ 1 Ler o brainstorm · ✅ 2 Requisitos · ▶️ 3 Testes de aceitação · ⬜ 4 Perguntas · ⬜ 5 Verify Gate · ⬜ 6 Gravar · ⬜ 7 Governança · ⬜ 8 Segurança · ⬜ 9 Desempenho`
    (✅ concluída, não só visitada · ▶️ a de agora · ⬜ por fazer · ⏸️ parada · ➖ pulada). Ao voltar a uma
-   etapa, o motivo vai em Agora.
+   etapa, o motivo vai em Agora. Com `bash sdd/bin/roadmap.sh codigo <FEATURE>` saindo 0 (rode uma vez, ao começar a
+   fase; `<FEATURE>` é o dos documentos, com `_s<m>` na fatia), a linha termina com o código da linha `CODIGO:`
+   (ex.: `· F59.1/s2`); com outra saída, nada muda.
 2. **O que foi feito** — frases curtas, sem saída de comando; registra em 1 linha a escolha do aluno.
 3. **Agora: etapa N — nome** — 2 a 4 frases. Antes de algo demorado, diga o que vai rodar e que o aluno
    não precisa responder.
@@ -245,7 +247,8 @@ precisa de **baseline vermelho**: rode contra a árvore antes da mudança; se j�
 
 `sdd/features/DEFINE_{FEATURE}.md` com o template preenchido, Status `Ready for Design` (ou
 `Ready for UX Review` se há interface), a linha `CONTEXTO de domínio` do passo 1.5, a linha
-`Governança` = `pendente` (o passo 11 escreve a final) e a linha **Investigação**: `INVESTIGACAO_{F}.md · conferida em
+`Governança` = `pendente` (o passo 11 escreve a final), a linha **Código** com a saída de `bash sdd/bin/roadmap.sh
+codigo {FEATURE}` (a linha `CODIGO:`; com outra saída, a linha fica de fora) e a linha **Investigação**: `INVESTIGACAO_{F}.md · conferida em
 AAAA-MM-DD`, `N.A. — <motivo>` ou `pulada — <motivo>` (sem ela, o `verify-gate.sh` só avisa).
 
 ### 10. Conferir o KB Domains

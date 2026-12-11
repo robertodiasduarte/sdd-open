@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Define
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-define v2.11.1 · dez/2026`
+`sdd-define v2.12.0 · dez/2026`
 
 ## Quick start
 

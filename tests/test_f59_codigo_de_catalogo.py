@@ -7,6 +7,7 @@ DEFINE_CODIGO_DE_CATALOGO.
 """
 from __future__ import annotations
 
+import copy
 import re
 import subprocess
 import unittest
@@ -29,6 +30,16 @@ formato: 1
 - features: BLOG
 """
 INVEST = "# Investigação {{CODIGO}}\n\nA frente {{CODIGO}} parte de 3 status de pedido.\n"
+
+
+def sem_s2(doc: dict) -> dict:
+    """O documento sem as chaves que a s2 acrescentou (vale antes e depois de ela chegar à main)."""
+    d = copy.deepcopy(doc)
+    for f in d["frentes"]:
+        f.pop("codigos", None)
+        for c in f["fatias"]:
+            c.pop("codigo", None)
+    return d
 
 
 def ficha_marcada(titulo: str = "# {{CODIGO}} Agenda") -> str:
@@ -219,7 +230,7 @@ class AT007_FrentesEmTexto(Base):
             rc_v, doc_v, out_v = self.doc_json(cmd, script=str(velho))
             rc_n, doc_n, out_n = self.doc_json(cmd)
             self.assertEqual((rc_v, rc_n), (0, 0), out_v + out_n)
-            self.assertEqual(doc_v, doc_n)
+            self.assertEqual(sem_s2(doc_v), sem_s2(doc_n))   # F59 s2: só acréscimo (codigos, codigo da fatia)
 
 
 class AT008_SkillsEDocs(unittest.TestCase):

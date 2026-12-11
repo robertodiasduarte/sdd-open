@@ -361,7 +361,7 @@ class Textos(s1.Base):
         for termo in ("rodada semanal", "issue"):
             self.assertIn(termo, falar.lower())
         release = (RAIZ / ".agents/skills/sdd-release/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "2.28.1"', release)
+        self.assertIn('version: "2.29.0"', release)
         ref = (RAIZ / ".agents/skills/sdd-release/references/seguranca.md").read_text(encoding="utf-8")
         self.assertIn("seguranca-semanal.sh instalar", ref)
         for doc in ("docs/security.md", "docs/pt-BR/security.md"):

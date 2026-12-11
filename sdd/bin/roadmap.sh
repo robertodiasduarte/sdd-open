@@ -19,6 +19,10 @@
 #                                         --prompt: só o "Prompt de início" (vazio: 10; sem ficha: 11)
 #   roadmap.sh ficha --checar <arquivo>   confere uma ficha: as 7 seções, nesta ordem (molde:
 #                                         sdd/templates/FICHA_FRENTE_TEMPLATE.md); 0 válida · 2 reprovou
+#   roadmap.sh codigo <FEATURE> [--raiz <pasta>]   F59 s2: "CODIGO: F<n>.<k>", k a posição (a partir de 1) da feature
+#                                         na linha features da frente F<n>; <FEATURE>_s<m> (DEFINE de fatia) dá
+#                                         "CODIGO: F<n>.<k>/s<m>" (o nome inteiro vale primeiro). Fora da fila, ou
+#                                         frente com ID em texto: 10, sem linha CODIGO:. Não lê o disco.
 #       --json (só no estado e no quadro): o stdout é só um documento JSON ("formato": 1, o mesmo nos dois, sem caminho
 #       nem comando); avisos e RESULTADO vão ao stderr; fora do exit 0, o stdout fica vazio. Da ficha, só saem
 #       objetivo, benefícios e principais funções (até 600 caracteres cada); o resto da ficha nunca sai.
@@ -96,6 +100,12 @@ RE_REL = re.compile(r"^sdd/reports/BUILD_REPORT_(.+)\.md$")
 RE_LED = re.compile(r"^sdd/releases/([^/]+)/([^/]+)\.yaml$")
 RE_LED_NOME = re.compile(r"^(.+)_(v?\d+(?:\.\d+)+|\d{4}-\d{2}-\d{2})$")
 PASTAS = ["sdd/features", "sdd/archive", "sdd/reports", "sdd/releases"]
+CODIGO = re.compile(r"^F[1-9][0-9]*$")                    # F59: o código da frente
+FATIA_DOC = re.compile(r"^(.+)_s([1-9][0-9]*)$")           # F59 s2: X_s2 é a fatia 2 da feature X (padrão da F41)
+FATIA_LED = re.compile(r"^s[1-9][0-9]*$")
+GRAVADO = re.compile(r"^(F[1-9][0-9]*\.[1-9][0-9]*)(?:/s[1-9][0-9]*)?$")
+RE_DEF = re.compile(r"^sdd/(?:features|archive/[^/]+)/DEFINE_(.+)\.md$")
+LINHA_CODIGO = re.compile(r"^\|\s*\*\*Código\*\*\s*\|\s*([^|]*?)\s*\|", re.M)
 
 
 def fim(codigo, palavra, seta=None):
@@ -199,14 +209,14 @@ SAIDA = None      # --json: o stdout de verdade; o resto do script escreve no st
 if "--json" in args:   # antes de qualquer mensagem, também a de comando desconhecido (revisão do código, item 4)
     SAIDA, sys.stdout = sys.stdout, sys.stderr
     args = [a for a in args if a != "--json"]
-if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha"):
+if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo"):
     uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use estado, quadro, proximo, lint ou ficha (-h mostra o uso).")
+        "use estado, quadro, proximo, lint, ficha ou codigo (-h mostra o uso).")
 CMD = args[0]
 RAIZ = os.getcwd()
 ENSAIO = None
 SO_FILA = False
-FICHA_ID = CHECAR = None
+FICHA_ID = CHECAR = ALVO = None
 SO_PROMPT = False
 resto = args[1:]
 if SAIDA and CMD not in ("estado", "quadro"):
@@ -224,6 +234,8 @@ while resto:
         SO_PROMPT = True; resto = resto[1:]
     elif CMD == "ficha" and FICHA_ID is None and not resto[0].startswith("-"):
         FICHA_ID = resto[0]; resto = resto[1:]
+    elif CMD == "codigo" and ALVO is None and not resto[0].startswith("-"):
+        ALVO = resto[0]; resto = resto[1:]
     else:
         uso("opção desconhecida: %s" % resto[0],
             "as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro), no lint --so-fila e, na "
@@ -242,6 +254,8 @@ if CMD == "ficha" and CHECAR is not None:
         fim(2, "REPROVOU", "corrija a ficha (as linhas acima dizem onde) e rode de novo.")
     print("ficha válida: %s (as 7 seções, na ordem)." % CHECAR)
     fim(0, "OK")
+if CMD == "codigo" and (not ALVO or not NOME.match(ALVO)):
+    uso("codigo pede o nome de uma feature (ex.: LOJA_CARRINHO ou LOJA_CARRINHO_s2)", "veja o uso com -h.")
 if CMD == "ficha" and (not FICHA_ID or not ID.match(FICHA_ID)):
     uso("ficha pede o <ID> de uma frente (ex.: F33) ou --checar <arquivo>", "veja o uso com -h.")
 if not os.path.isdir(RAIZ):
@@ -530,6 +544,45 @@ if ERROS:
     fim(2, "REPROVOU", None if CMD == "lint" else "rode bash sdd/bin/roadmap.sh lint e corrija a fila na branch %s." % PADRAO)
 
 
+# --- código da feature e da fatia (F59 s2, Decision 1) --------------------------------------------------------------
+def posicao(x):
+    """(frente, k) da feature x na fila, k a partir de 1; None fora da fila."""
+    for f in FRENTES:
+        for k, (y, _) in enumerate(f.features, 1):
+            if y == x:
+                return f, k
+    return None
+
+
+def codigo_da_feature(x):
+    p = posicao(x)
+    return "%s.%d" % (p[0].id, p[1]) if p and CODIGO.match(p[0].id) else None
+
+
+def alvo_do_nome(nome):
+    """(feature, fatia): o nome inteiro primeiro (A-002); senão, sem o sufixo _s<m>."""
+    if posicao(nome):
+        return nome, None
+    m = FATIA_DOC.match(nome)
+    if m and posicao(m.group(1)):
+        return m.group(1), "s" + m.group(2)
+    return None, None
+
+
+if CMD == "codigo":
+    feat, fatia = alvo_do_nome(ALVO)
+    if feat is None:
+        print("a feature %s não está na fila (%s)." % (ALVO, REF_NOME))
+        fim(10, "NADA A FAZER", "sem código: grave o DEFINE e o ledger sem ele (a skill sdd-roadmap põe a feature "
+            "numa frente).")
+    cod = codigo_da_feature(feat)
+    if cod is None:
+        print("a frente %s tem ID em texto: a feature %s não tem código." % (posicao(feat)[0].id, feat))
+        fim(10, "NADA A FAZER", "o código existe nas frentes F<n>; grave o DEFINE e o ledger sem ele.")
+    print("CODIGO: %s%s" % (cod, "/" + fatia if fatia else ""))
+    fim(0, "OK")
+
+
 # --- leitura do disco (Decisions 4 a 7) ---------------------------------------------------------------------------
 def info_commit(ref):
     out = git_ok("log", "-1", "--format=%ct%x09%cd", "--date=format:%d/%m", ref)
@@ -636,7 +689,7 @@ def ler_ledgers(ref, feats, quais):
             corpo = out[i:i + tam].decode("utf-8", errors="replace")
             i += tam + 1
             for l in corpo.splitlines():
-                m = re.match(r"^(estado|slice_id|versao|data):\s*(.*?)\s*(#.*)?$", l)
+                m = re.match(r"^(estado|slice_id|versao|data|feature_codigo):\s*(.*?)\s*(#.*)?$", l)
                 if m:
                     campos[m.group(1)] = m.group(2).strip("\"'")
         nome = os.path.basename(p)[:-5]
@@ -656,6 +709,7 @@ def ler_ledgers(ref, feats, quais):
 
 
 PRINCIPAL = arvore(REF)
+LEDGERS_DA_PADRAO = {p for x in PRINCIPAL.values() for p in x.ledgers}   # F59 s2: o lint confere só os da padrão
 
 # branches (Decision 7)
 merged = set(git_ok("for-each-ref", "--format=%(refname)", "--merged=" + REF, "refs/heads", "refs/remotes/origin").split())
@@ -1083,6 +1137,13 @@ def resumo_texto():
     return txt
 
 
+def codigo_da_fatia(c):
+    """F59 s2 (Decision 2): F<n>.<k>/s<m> da fatia de um ledger; None sem código ou com slice_id fora de s<m>."""
+    m = RE_LED.match(c["caminho"])
+    cod = codigo_da_feature(m.group(1)) if m else None
+    return "%s/%s" % (cod, c["slice_id"]) if cod and FATIA_LED.match(c["slice_id"]) else None
+
+
 def documento(cmd, p, nota):
     """K2 (Decision 2 da S3): o mesmo documento para estado e quadro; nada de caminho, comando, máquina ou pessoa."""
     frentes = []
@@ -1095,14 +1156,15 @@ def documento(cmd, p, nota):
             "coluna": coluna(f, p),
             "fase": d["fase"].lower() if d["fase"] else None,
             "features": [x for x, _ in f.features],
+            "codigos": {x: codigo_da_feature(x) for x, _ in f.features} if CODIGO.match(f.id) else None,
             "depois_de": [x for x, _ in f.depois],
             "espera": [{"id": x, "descartada": bool(x in POR_ID and descartada(POR_ID[x]))}
                        for x, _ in f.depois if not satisfeita(x)] if d["estado"] != "encerrada" else [],
             "branch": f.branch,
             "onde": {"tipo": d["disco"][0], "remota": d["disco"][1]["mostra"].startswith("origin/")} if d["disco"] else None,
             "ultimo_movimento": d["iso"] if d["estado"] != "sem começar" else None,
-            "fatias": [{"slice": c["slice_id"], "rotulo": c["rotulo"], "estado": c.get("estado") or None}
-                       for c in d["ledgers"]],
+            "fatias": [{"slice": c["slice_id"], "rotulo": c["rotulo"], "estado": c.get("estado") or None,
+                        "codigo": codigo_da_fatia(c)} for c in d["ledgers"]],
             "proxima": f.proxima, "por_que": f.porque,
             "decisao": {"tipo": dec.group(1), "data": dec.group(2), "motivo": dec.group(3)} if dec else None,
             "apetite": {"horas": f.apetite[0], "ate": f.apetite[1]} if f.apetite else None,
@@ -1354,7 +1416,6 @@ for i, f in enumerate(ativas):
                        "%s) ou mude a prioridade." % (f.id, baixas[0])))
 # F59: frente nova recebe o código do gravador (F<n>); ID em texto cadastrado depois da 1ª F<n> veio de pacote velho ou
 # de edição à mão. A ordem é a dos commits da fila (a data empata no mesmo dia); sem cadastro (ensaio), sem aviso.
-CODIGO = re.compile(r"^F[1-9][0-9]*$")
 ORDEM_FILA = {sha: i for i, sha in enumerate(git_ok("rev-list", "--reverse", REF, "--", FILA).split())}
 numeradas = [(ORDEM_FILA[s], f.id) for f in FRENTES if CODIGO.match(f.id)
              for s in [primeiro_da_frente(f.id)[0]] if s in ORDEM_FILA]
@@ -1370,6 +1431,50 @@ for f in FRENTES:
     if re.match(r"^F0[0-9]+$", f.id):
         AVISOS.append(("frente %s com zero à esquerda" % f.id,
                        "o código não tem zeros à esquerda (F59, não F059); o nome continua valendo."))
+# F59 s2 (Decision 3): o código gravado num DEFINE (linha Código) ou ledger (feature_codigo) da padrão que descolou da
+# posição na fila. Só a parte F<n>.<k> (a fatia vem do nome do documento); sem a linha ou o campo, nada.
+def codigos_gravados():
+    defs = []
+    for nome in git_ok("ls-tree", "-r", "--name-only", REF, "--", "sdd/features", "sdd/archive").splitlines():
+        m = RE_DEF.match(nome)
+        feat = alvo_do_nome(m.group(1))[0] if m else None
+        if feat and codigo_da_feature(feat):
+            defs.append((nome, feat))
+    out = []
+    if defs:
+        entrada = "".join("%s:%s\n" % (REF, p) for p, _ in defs).encode("utf-8")
+        r = subprocess.run(["git", "cat-file", "--batch"], cwd=RAIZ, input=entrada, stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE)
+        bruto, i = (r.stdout if r.returncode == 0 else b""), 0
+        for p, feat in defs:
+            if i >= len(bruto):
+                break
+            fim_cab = bruto.index(b"\n", i)
+            cab = bruto[i:fim_cab].split()
+            i = fim_cab + 1
+            if len(cab) != 3 or cab[1] != b"blob":
+                continue
+            tam = int(cab[2])
+            m = LINHA_CODIGO.search(bruto[i:i + tam].decode("utf-8", errors="replace"))
+            i += tam + 1
+            if m:
+                out.append((p, feat, m.group(1)))
+    for x in sorted(PRINCIPAL):
+        if codigo_da_feature(x):
+            for p, c in sorted(PRINCIPAL[x].ledgers.items()):
+                if c and c.get("feature_codigo") and p in LEDGERS_DA_PADRAO:
+                    out.append((p, x, c["feature_codigo"]))
+    return out
+
+
+for p, feat, gravado in codigos_gravados():
+    g = GRAVADO.match(gravado)
+    cod = codigo_da_feature(feat)
+    if g and g.group(1) != cod:
+        AVISOS.append(("código gravado diferente da posição: %s diz %s, a fila dá %s (feature %s)" % (p, gravado, cod, feat),
+                       "a posição da feature mudou na fila (edição à mão) ou o código foi escrito errado; no DEFINE, "
+                       "corrija a linha Código pela saída do roadmap.sh codigo; o ledger não se edita: devolva a "
+                       "feature à posição antiga ou deixe o aviso como registro."))
 for nome, erros in FICHAS_RUINS:
     AVISOS.append(("ficha fora do molde: %s (%s)" % (nome, erros[0][1]),
                    "regrave a ficha pelo gravador (roadmap-gravar.sh ficha <ID> --de <arquivo>); até lá ela não "

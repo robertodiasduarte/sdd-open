@@ -402,7 +402,7 @@ class Textos(Base):
         for t in ("por que esta nota", "rodada anterior", "APP_PUBLICADO.anterior.md"):
             self.assertIn(t, ref)
         release = (RAIZ / ".agents/skills/sdd-release/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "2.28.1"', release)   # F36S7
+        self.assertIn('version: "2.29.0"', release)   # F36S7
         self.assertIn('VERSAO = "1.4.1"', SCRIPT.read_text(encoding="utf-8"))
         manifesto = (RAIZ / "MANIFEST.txt").read_text(encoding="utf-8").splitlines()
         for arq in ("tests/test_f36s5_didatico.py", "sdd/bin/seguranca-app.sh",

@@ -28,7 +28,7 @@ TOPO = {"formato", "comando", "fila", "corte", "proximo", "referencias_quebradas
 FILA_CHAVES = {"ref", "commit", "data", "ensaio"}
 FRENTE = {"id", "nome", "posicao", "estado", "coluna", "fase", "features", "depois_de", "espera", "branch", "onde",
           "ultimo_movimento", "fatias", "proxima", "por_que", "decisao", "apetite", "prioridade", "esforco", "ficha",
-          "cadastro", "conclusao", "investigacao"}   # F40: só acréscimo
+          "cadastro", "conclusao", "investigacao", "codigos"}   # F40 e F59 s2: só acréscimo
 SECAO = re.compile(r"^(NÃO INICIADO|PRÓXIMO|EM ANDAMENTO|PUBLICADO) \((\d+)\)$")
 
 
@@ -206,7 +206,7 @@ class AT002_Json(Base):
             ([f["posicao"] for f in doc["frentes"]], [1, 2, 3, 4]),
             (doc["proximo"]["id"], "F1"), (doc["proximo"]["acao"], "Brainstorm"),
             (doc["frentes"][0]["fase"], "release"), (doc["frentes"][1]["fase"], None),
-            (doc["frentes"][0]["fatias"], [{"slice": "s1", "rotulo": "v1.0.0", "estado": "shipado"}]),
+            (doc["frentes"][0]["fatias"], [{"slice": "s1", "rotulo": "v1.0.0", "estado": "shipado", "codigo": "F5.1/s1"}]),
             (doc["frentes"][2]["depois_de"], ["F1"]), (doc["frentes"][2]["espera"], [{"id": "F1", "descartada": False}]),
             (doc["frentes"][3]["decisao"], {"tipo": "descartada", "data": "2026-11-20", "motivo": "saiu do plano"}),
             (doc["resumo"], {"abertas": 0, "sem_comecar": 2, "encerradas": 2}),

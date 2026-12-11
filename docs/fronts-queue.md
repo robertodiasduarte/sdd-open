@@ -44,6 +44,7 @@ use the network, and exit `11` with no warning when the queue does not exist.
 | `bash sdd/bin/roadmap.sh quadro` | the same fronts as `estado`, in the board columns NÃO INICIADO (not started) · PRÓXIMO (the `proximo` front, if it has not started) · EM ANDAMENTO (open) · PUBLICADO (closed); dropped fronts sit outside the columns | same as `estado` |
 | `bash sdd/bin/roadmap.sh proximo` | one front: the first not closed whose dependencies are closed, with the next action and the command that starts it | `0` · `10` nothing to do · `20` blocked (unknown `depois de`, unresolved `corte`, only fronts that depend on a dropped one) · `2` |
 | `bash sdd/bin/roadmap.sh lint` | writing errors in the queue (fail) and drift from the disk (warn) | `0` · `2` |
+| `bash sdd/bin/roadmap.sh codigo <FEATURE>` | the feature's catalog code, `CODIGO: F<n>.<k>` (see below); `<FEATURE>_s<m>` gives `CODIGO: F<n>.<k>/s<m>` | `0` · `10` no code · `2` · `64` |
 
 **A front is closed** when it has `decisao:`, or the last ledger of each of its features is `shipado`, and no worktree
 or branch of it is still open. When in doubt, the lower state wins: a `pausa` ledger or an open worktree keeps it open.
@@ -78,7 +79,9 @@ empty. Top level: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio
 characters each; the rest of the card never goes in), `cadastro` (`AAAA-MM-DD` of the commit that put the front in
 the queue; renaming does not change it), `conclusao` (only for a closed front: the `decisao` date, or the date of the
 most recent `shipado` ledger; otherwise `null`) and `investigacao` (`{"data": "AAAA-MM-DD"}` of the commit that created
-`sdd/investigacoes/<ID>.md`, or `null`; never the path nor the content). Keys only get added, never renamed or removed. No path, command,
+`sdd/investigacoes/<ID>.md`, or `null`; never the path nor the content). Since `v2.49.0`, each front also carries
+`codigos` (`{"<feature>": "F<n>.<k>", …}` in the `features` order, or `null` for a text-ID front) and each `fatias`
+item carries `codigo` (`F<n>.<k>/s<m>`, or `null` without a code or with a `slice_id` other than `s<m>`). Keys only get added, never renamed or removed. No path, command,
 machine name or person name goes in it; the queue texts do (front names, `por que`, `proxima`, the decision reason),
 so mind what you write there if the board leaves your computer.
 
@@ -112,6 +115,16 @@ and wherever you would cite the number: the writer replaces it with the code (in
 with an ID is a usage error (`64`). Older fronts with text IDs stay valid; `lint` warns about a text-ID front added
 after the first `F<n>` (it came from a folder with a package older than `v2.48.0`) and about an ID with a leading zero
 (`F059`).
+
+**The feature and slice code** (`v2.49.0`). A feature's code is `F<n>.<k>`: `k` is its position, counted from 1, in the
+`features` line of front `F<n>` (the writer only appends, so the code does not move); a slice's code is
+`F<n>.<k>/s<m>`. `bash sdd/bin/roadmap.sh codigo <FEATURE>` prints `CODIGO: F59.1`, and `codigo CODIGO_DE_CATALOGO_s2`
+(the name of a slice's own DEFINE) prints `CODIGO: F59.1/s2` (a feature whose whole name ends in `_s<m>` wins). Outside
+the queue, or in a text-ID front, it exits `10` with no `CODIGO:` line. The phase skills end the Status line with the
+code, the DEFINE gets the `Código` row and the release ledger the `feature_codigo` field; without a code they are left
+out, and old DEFINEs and ledgers stay valid. When a recorded code differs from the position (someone reordered the
+`features` line by hand), `lint` warns, citing the file, the recorded code and the position's code (`código gravado
+diferente da posição`); the ledger is never edited.
 
 Exit codes: `0` OK · `2` the queue would be invalid (also unknown front, repeated id, second decision) · `10` nothing
 changes · `11` no queue (use `criar`) · `20` fetch failed or push rejected twice · `64` usage (no `origin`, no git

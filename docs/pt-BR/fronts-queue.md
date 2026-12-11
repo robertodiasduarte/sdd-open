@@ -44,6 +44,7 @@ saem `11` sem aviso quando a fila não existe.
 | `bash sdd/bin/roadmap.sh quadro` | as mesmas frentes do `estado`, nas colunas do quadro NÃO INICIADO (sem começar) · PRÓXIMO (a frente do `proximo`, se ainda não começou) · EM ANDAMENTO (abertas) · PUBLICADO (encerradas); as descartadas ficam fora das colunas | os mesmos do `estado` |
 | `bash sdd/bin/roadmap.sh proximo` | uma frente: a primeira não encerrada com as dependências encerradas, com a próxima ação e o comando que a começa | `0` · `10` nada a fazer · `20` bloqueado (`depois de` desconhecido, `corte` que não resolve, só frentes que dependem de uma descartada) · `2` |
 | `bash sdd/bin/roadmap.sh lint` | erros de escrita na fila (reprova) e descolamento do disco (avisa) | `0` · `2` |
+| `bash sdd/bin/roadmap.sh codigo <FEATURE>` | o código de catálogo da feature, `CODIGO: F<n>.<k>` (veja abaixo); `<FEATURE>_s<m>` dá `CODIGO: F<n>.<k>/s<m>` | `0` · `10` sem código · `2` · `64` |
 
 **Uma frente está encerrada** quando tem `decisao:`, ou o último ledger de cada uma das suas features é `shipado`, e
 nenhuma worktree nem branch dela está aberta. Na dúvida, vale o estado mais baixo: um ledger `pausa` ou uma worktree
@@ -79,7 +80,9 @@ vazio. No topo: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio`)
 caracteres cada; o resto da ficha nunca entra), `cadastro` (`AAAA-MM-DD` do commit que pôs a frente na fila; renomear
 não muda), `conclusao` (só na frente encerrada: a data da `decisao`, ou a do ledger `shipado` mais recente; senão
 `null`) e `investigacao` (`{"data": "AAAA-MM-DD"}` do commit que criou `sdd/investigacoes/<ID>.md`, ou `null`; nunca o
-caminho nem o conteúdo). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando,
+caminho nem o conteúdo). Desde a `v2.49.0`, cada frente traz também `codigos` (`{"<feature>": "F<n>.<k>", …}`
+na ordem de `features`, ou `null` na frente de ID em texto) e cada item de `fatias` traz `codigo` (`F<n>.<k>/s<m>`, ou
+`null` sem código ou com `slice_id` fora de `s<m>`). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando,
 nome de máquina ou de pessoa entra nele; os textos da fila entram (nome da frente, `por que`, `proxima`, o motivo da
 decisão): cuidado com o que escreve neles se o quadro sair do computador.
 
@@ -111,6 +114,16 @@ o troca pelo código (nos verbos `ficha <ID>` e `investigacao <ID>`, pelo `<ID>`
 escrito à mão é recusado (`2`); `incluir` com ID é erro de uso (`64`). Frentes antigas com ID em texto continuam
 valendo; o `lint` avisa frente em texto cadastrada depois da primeira `F<n>` (veio de uma pasta com pacote mais velho
 que `v2.48.0`) e ID com zero à esquerda (`F059`).
+
+**O código da feature e da fatia** (`v2.49.0`). O código da feature é `F<n>.<k>`: `k` é a posição dela, a partir de 1,
+na linha `features` da frente `F<n>` (o gravador só acrescenta no fim, então o código não anda); o da fatia é
+`F<n>.<k>/s<m>`. `bash sdd/bin/roadmap.sh codigo <FEATURE>` imprime `CODIGO: F59.1`, e `codigo CODIGO_DE_CATALOGO_s2`
+(o nome do DEFINE próprio de uma fatia) imprime `CODIGO: F59.1/s2` (a feature cujo nome inteiro termina em `_s<m>`
+vale primeiro). Fora da fila, ou numa frente de ID em texto, sai `10` sem a linha `CODIGO:`. As skills de fase terminam
+a linha de Status com o código, o DEFINE ganha a linha `Código` e o ledger da release o campo `feature_codigo`; sem
+código, ficam de fora, e DEFINE e ledger antigos continuam valendo. Quando o código gravado difere da posição (alguém
+reordenou a linha `features` à mão), o `lint` avisa `código gravado diferente da posição`, citando o arquivo, o gravado
+e o da posição; o ledger não se edita.
 
 Exit codes: `0` OK · `2` a fila ficaria inválida (também frente que não existe, id repetido, segunda decisão) · `10`
 nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi recusado duas vezes · `64` uso (sem
