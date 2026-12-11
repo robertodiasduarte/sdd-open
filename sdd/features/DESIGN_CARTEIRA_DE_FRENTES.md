@@ -290,10 +290,12 @@ def positivo(chave, q):            # revisão D1, N1: hora, vezes, minutos e rea
         raise Invalida("%s igual a zero" % chave)
     return q
 
-def calcular(c):
+def calcular(c):                     # só roda sobre a conta que o conferir aceitou (zeros já recusados)
     if c["tipo"] == "obrigatoria":
         return {"veredito": "obrigatoria"}
-    I = c.get("implantacao_horas") or PADRAO_ESFORCO[c["esforco"]]
+    I = c.get("implantacao_horas")   # revisão D2, N1: "is None", nunca "or" (0 não vira o padrão calado)
+    if I is None:
+        I = PADRAO_ESFORCO[c["esforco"]]
     H = c.get("valor_hora")
     if c.get("multa_valor") is not None:
         V, por_vez_r = Q(1), c["multa_valor"] * c["multa_vezes_ano"] / 12
@@ -367,7 +369,7 @@ def mascarar(s):
 
 Cada AT tem um método `test_at0NN_*`. Casos mínimos do `casos.json`: conciliação (AT-002), painel (AT-002), conciliação
 com IA (AT-003), ganho = manter e ganho < manter (AT-004), receita, multa, sem valor da hora com tudo em horas, "não sei"
-na 2ª e na 4ª (melhor caso bom e ruim), valor da hora e vezes por mês iguais a zero (recusa, revisão D1), obrigatória, elefante, implantação informada de 41 h, payback 12 e 36 exatos,
+na 2ª e na 4ª (melhor caso bom e ruim), valor da hora, vezes por mês e implantação iguais a zero (recusa, revisões D1 e D2), obrigatória, elefante, implantação informada de 41 h, payback 12 e 36 exatos,
 centavo terminado em 5, equilíbrio já inteiro e entrada "0,1" (AT-012).
 
 **Sabotagens:**
@@ -434,12 +436,19 @@ apontou defeito; o auditor trouxe 1 achado novo.
 |---|---|---|---|
 | N1 (auditor) | HIGH | APLICADA | Decision 2: hora, vezes, minutos, reais e multa iguais a zero recusados pelo `conferir` e pelo `conta` (exit 2); Pattern 1 ganha `positivo()`; caso no `casos.json` |
 
+Rodada D2 (2026-12-11, `EXTERNAL_REVIEW_20261211-163445`, US$ 0,0035): o revisor não apontou defeito; o auditor, 1.
+
+| Achado | Severidade | Veredito | Evidência |
+|---|---|---|---|
+| N1 (auditor) | HIGH | APLICADA | Pattern 1: `implantacao_horas` lida com `is None`, nunca `or`; o `calcular` só roda depois do `conferir`, que recusa 0; caso "implantação 0" no `casos.json` |
+
 ---
 
 ## Revision History
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-11 | design-agent | revisão D2: N1 aplicado (implantação 0 não vira o padrão) |
 | 1.1 | 2026-12-11 | design-agent | revisão D1: N1 aplicado (zero recusado) |
 | 1.0 | 2026-12-11 | design-agent | Decisions 1 a 7, manifest de 12 arquivos (nenhum teste fixa a versão da sdd-roadmap) |
 
