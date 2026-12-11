@@ -39,10 +39,7 @@
 
 ## Falta
 
-1. **Conferir a Release v2.48.0**: o run 48865044094 do `release.yml` (commit `2450d70`) passou de 40 min sem
-   terminar (o job do Mac leva 70–80 min). Confira com `bash sdd/bin/deploy-do-sha.sh --commit 2450d703164aae97f4969fac261428a948557504 --workflow release.yml --branch main`
-   e `gh release view v2.48.0`. Vermelho ⇒ não repita o run antigo: conserte e publique por um push novo.
-2. **s2**: DEFINE `DEFINE_CODIGO_DE_CATALOGO_s2.md` (código da feature `F<n>.<k>` na fila, no DEFINE, no ledger e no
+1. **s2**: DEFINE `DEFINE_CODIGO_DE_CATALOGO_s2.md` (código da feature `F<n>.<k>` na fila, no DEFINE, no ledger e no
    quadro), com o escopo já fixado na seção "Fatia s2" do DEFINE da s1.
 - 🐛 nenhum.
 - ✨ `docs/cli-conventions.md` não cita o ID posicional do `incluir` como erro de uso (64); a `fronts-queue.md` cita.
@@ -80,7 +77,7 @@
 - 2026-12-11 — Roberto pediu a revisão do Design e o pipeline autônomo até a release; depois "documente, vou
   embarcar": o agente segue o Build e para antes de publicar.
 - 2026-12-11 — Roberto deu o OK da release s1 (inclusive o push, quando tudo verde); push na main com a tag
-  v2.48.0 (`2450d70`); o run do release.yml ainda rodava aos 40 min.
+  v2.48.0 (`2450d70`); Release v2.48.0 no ar às 21:04Z (run 48865044094, Linux, Windows e Mac verdes).
 - 2026-12-11 — Build: a regra antiga "texto igual ⇒ ENVIADO" ficou nos verbos que não são `incluir` (contrato do
   teste da F33 S2); o teste da F40 da investigação já existente passou a esperar F4 (o número dela fica ocupado).
 
@@ -119,7 +116,7 @@ Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f59-codigo-de-catalogo · bra
 Leia primeiro: sdd/handoffs/HANDOFF_CODIGO_DE_CATALOGO.md e a seção "Fatia s2" de sdd/features/DEFINE_CODIGO_DE_CATALOGO.md.
 Estado do gate: s1 verde (Verify Gate 0 em 2026-12-11); a s2 ainda não tem DEFINE.
 
-Próxima ação: conferir a Release v2.48.0 (item 1 do Falta da ficha); depois git fetch origin && git merge origin/main e /sdd-define da s2 (DEFINE_CODIGO_DE_CATALOGO_s2.md).
+Próxima ação: git fetch origin && git merge origin/main e /sdd-define da s2 (DEFINE_CODIGO_DE_CATALOGO_s2.md).
 Não faça: mudar o formato da fila (formato: 1); chave nova no quadro --json sem o teste de compatibilidade.
 Landmines: teste novo vai no MANIFEST.txt; a troca do starter da sdd-new-session acompanha o texto do item 5.
 ```
