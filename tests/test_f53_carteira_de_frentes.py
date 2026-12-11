@@ -38,7 +38,7 @@ def caso(nome: str) -> dict:
     raise KeyError(nome)
 
 
-def texto_conta(campos: dict, titulo: str = "# Conta da frente F9") -> str:
+def texto_conta(campos: dict, titulo: str = "# Conta da frente {{CODIGO}}") -> str:
     linhas = [titulo, ""]
     for k in ORDEM:
         if k in campos:
@@ -257,27 +257,28 @@ class AT005_NaoFazer(BaseGravador):
     def test_at005_nao_fazer_num_commit(self):
         conta = self.arquivo(self.completa(caso("ganho menor")["entrada"], motivo="o custo de manter come o ganho"))
         n = len(self.commits())
-        rc, out = self.grava("incluir", "F9", "--nome", "Classificar com IA", "--features", "F9_IA",
+        rc, out = self.grava("incluir", "--nome", "Classificar com IA", "--features", "F9_IA",
                              "--conta", str(conta), "--push")
         self.assertEqual(rc, 0, out)
+        self.assertIn("CODIGO: F3", out)
         self.assertEqual(len(self.commits()), n + 1)
-        self.assertEqual(self.mudou_no_commit(), ["sdd/ROADMAP.md", "sdd/contas/F9.md"])
+        self.assertEqual(self.mudou_no_commit(), ["sdd/ROADMAP.md", "sdd/contas/F3.md"])
         fila = self.no_bare()
         self.assertIn("- decisao: descartada 2026-12-11, não fazer: o custo de manter come o ganho; poupa 24 h", fila)
-        self.assertEqual(self.no_bare("sdd/contas/F9.md"), conta.read_text(encoding="utf-8"))
+        self.assertEqual(self.no_bare("sdd/contas/F3.md"), conta.read_text(encoding="utf-8").replace("{{CODIGO}}", "F3"))
         self.assertIn("poupou cerca de 24 horas", out)
         rc, saida = self.lista()
         self.assertEqual(rc, 0, saida)
-        self.assertIn("F9", saida)
+        self.assertIn("F3", saida)
         self.assertIn("o custo de manter come o ganho", saida)
         self.assertIn("24 horas poupadas", saida)
 
     def test_at005_lista_soma_as_horas(self):
         a = self.arquivo(self.completa(caso("ganho menor")["entrada"], motivo="manter custa mais"), "a.md")
         b = self.arquivo(self.completa(caso("painel")["entrada"], motivo="só se paga em décadas"), "b.md")
-        self.assertEqual(self.grava("incluir", "F8", "--nome", "A", "--features", "F8_A", "--conta", str(a),
+        self.assertEqual(self.grava("incluir", "--nome", "A", "--features", "F8_A", "--conta", str(a),
                                     "--push")[0], 0)
-        self.assertEqual(self.grava("incluir", "F9", "--nome", "B", "--features", "F9_B", "--conta", str(b),
+        self.assertEqual(self.grava("incluir", "--nome", "B", "--features", "F9_B", "--conta", str(b),
                                     "--push")[0], 0)
         rc, saida = self.lista()
         self.assertIn("2 frentes fora da fila", saida)
@@ -285,10 +286,10 @@ class AT005_NaoFazer(BaseGravador):
 
     def test_at005_sem_conta_na_lista(self):
         conta = self.arquivo(self.completa(caso("receita sem o valor da hora")["entrada"]))
-        rc, out = self.grava("incluir", "F9", "--nome", "Consultoria", "--features", "F9_C", "--conta", str(conta),
+        rc, out = self.grava("incluir", "--nome", "Consultoria", "--features", "F9_C", "--conta", str(conta),
                              "--push")
         self.assertEqual(rc, 0, out)
-        self.assertNotIn("decisao", self.no_bare().split("## F9")[1])
+        self.assertNotIn("decisao", self.no_bare().split("## F3")[1])
         rc, saida = self.lista()
         self.assertIn("Sem conta", saida)
         self.assertIn("o valor da hora", saida)
@@ -306,20 +307,20 @@ class AT005_NaoFazer(BaseGravador):
 class AT006_Gravador(BaseGravador):
     def test_at006_gravador_recusa_contrariada_sem_motivo(self):
         campos = self.completa(caso("conciliacao com IA")["entrada"], escolha="estacionar")
-        rc, out = self.grava("incluir", "F9", "--nome", "X", "--features", "F9_X", "--conta",
+        rc, out = self.grava("incluir", "--nome", "X", "--features", "F9_X", "--conta",
                              str(self.arquivo(campos)), "--push")
         self.assertEqual(rc, 2, out)
         self.assertIn("A escolha difere do veredito e não tem motivo", out)
         self.assertEqual(self.no_bare(), self.antes)
-        self.assertIsNone(self.no_bare("sdd/contas/F9.md"))
+        self.assertIsNone(self.no_bare("sdd/contas/F3.md"))
 
     def test_at006_gravador_grava_contrariada_com_motivo(self):
         campos = self.completa(caso("conciliacao com IA")["entrada"], escolha="estacionar",
                                motivo="esperar o fechamento do ano")
-        rc, out = self.grava("incluir", "F9", "--nome", "X", "--features", "F9_X", "--conta",
+        rc, out = self.grava("incluir", "--nome", "X", "--features", "F9_X", "--conta",
                              str(self.arquivo(campos)), "--push")
         self.assertEqual(rc, 0, out)
-        conta = self.no_bare("sdd/contas/F9.md")
+        conta = self.no_bare("sdd/contas/F3.md")
         for linha in ("- veredito: fazer agora", "- escolha: estacionar", "- motivo: esperar o fechamento do ano"):
             self.assertIn(linha, conta)
 
@@ -327,11 +328,11 @@ class AT006_Gravador(BaseGravador):
 class AT007_Gravador(BaseGravador):
     def test_at007_obrigatoria_entra_sem_decisao(self):
         campos = self.completa(caso("obrigatoria")["entrada"])
-        rc, out = self.grava("incluir", "F9", "--nome", "Conserto", "--features", "F9_C", "--apetite", "6 h",
+        rc, out = self.grava("incluir", "--nome", "Conserto", "--features", "F9_C", "--apetite", "6 h",
                              "--conta", str(self.arquivo(campos)), "--push")
         self.assertEqual(rc, 0, out)
-        self.assertNotIn("decisao", self.no_bare().split("## F9")[1])
-        self.assertIn("- tipo: obrigatoria", self.no_bare("sdd/contas/F9.md"))
+        self.assertNotIn("decisao", self.no_bare().split("## F3")[1])
+        self.assertIn("- tipo: obrigatoria", self.no_bare("sdd/contas/F3.md"))
 
 
 # ======================================================================================================================
@@ -367,7 +368,7 @@ class AT008_Reais(BaseGravador):
             with self.subTest(opcao=opc):
                 nome = "economiza R$ 1.600 por mês" if opc == "--nome" else "X"
                 extra = [] if opc == "--nome" else [opc, "economiza R$ 1.600 por mês"]
-                rc, out = self.grava("incluir", "F9", "--nome", nome, "--features", "F9_X", *extra, "--push")
+                rc, out = self.grava("incluir", "--nome", nome, "--features", "F9_X", *extra, "--push")
                 self.assertEqual(rc, 2, out)
                 self.assertIn("O quadro publicado não mostra valores em reais", out)
                 self.assertIn("→ escreva em horas", out)
@@ -378,8 +379,8 @@ class AT008_Reais(BaseGravador):
         self.assertEqual(self.no_bare(), self.antes)
 
     def test_at008_ficha_com_reais_recusada(self):
-        ficha = self.escreve(self.tmp, "ficha.md", FICHA_REAIS.replace("# F2 Dois", "# F9 X"))
-        rc, out = self.grava("incluir", "F9", "--nome", "X", "--features", "F9_X", "--ficha", str(ficha), "--push")
+        ficha = self.escreve(self.tmp, "ficha.md", FICHA_REAIS.replace("# F2 Dois", "# {{CODIGO}} X"))
+        rc, out = self.grava("incluir", "--nome", "X", "--features", "F9_X", "--ficha", str(ficha), "--push")
         self.assertEqual(rc, 2, out)
         self.assertIn("reais", out)
         self.assertEqual(self.no_bare(), self.antes)
@@ -391,7 +392,7 @@ class AT008_Reais(BaseGravador):
 
     def test_at008_nao_fazer_com_reais_no_motivo(self):
         conta = self.arquivo(self.completa(caso("ganho menor")["entrada"], motivo="custa R$ 300 por mês"))
-        rc, out = self.grava("incluir", "F9", "--nome", "X", "--features", "F9_X", "--conta", str(conta), "--push")
+        rc, out = self.grava("incluir", "--nome", "X", "--features", "F9_X", "--conta", str(conta), "--push")
         self.assertEqual(rc, 2, out)
         self.assertIn("O quadro publicado não mostra valores em reais", out)
         self.assertEqual(self.no_bare(), self.antes)
@@ -417,7 +418,7 @@ class AT008_Reais(BaseGravador):
 # ======================================================================================================================
 class AT011_Compatibilidade(BaseGravador):
     def test_at011_incluir_sem_conta_como_antes(self):
-        rc, out = self.grava("incluir", "F9", "--nome", "X", "--features", "F9_X", "--prioridade", "alta",
+        rc, out = self.grava("incluir", "--nome", "X", "--features", "F9_X", "--prioridade", "alta",
                              "--esforco", "girafa", "--apetite", "20 h", "--push")
         self.assertEqual(rc, 0, out)
         self.assertEqual(self.mudou_no_commit(), ["sdd/ROADMAP.md"])
@@ -443,12 +444,12 @@ class AT013_Controle(BaseGravador):
             with self.subTest(sujo=repr(sujo[60:120])):
                 p = self.tmp / "suja.md"
                 p.write_bytes(sujo.encode("utf-8"))
-                rc, out = self.grava("incluir", "F9", "--nome", "X", "--features", "F9_X", "--conta", str(p), "--push")
+                rc, out = self.grava("incluir", "--nome", "X", "--features", "F9_X", "--conta", str(p), "--push")
                 self.assertEqual(rc, 2, out)
                 self.assertIn("roadmap-gravar: a conta tem caractere de controle", out)
                 self.assertIn("→", out)
                 self.assertEqual(self.no_bare(), self.antes)
-                self.assertIsNone(self.no_bare("sdd/contas/F9.md"))
+                self.assertIsNone(self.no_bare("sdd/contas/F3.md"))
 
     def test_at013_motivo_com_controle_recusado(self):
         rc, out = self.grava("descartar", "F2", "--motivo", "não\x07vale", "--push")
@@ -499,7 +500,7 @@ class AT010_Texto(unittest.TestCase):
 
     def test_at010_versao_da_skill(self):
         t = SKILL.read_text(encoding="utf-8")
-        self.assertIn('version: "1.4.0"', t)
+        self.assertIn('version: "1.5.0"', t)
 
 
 if __name__ == "__main__":

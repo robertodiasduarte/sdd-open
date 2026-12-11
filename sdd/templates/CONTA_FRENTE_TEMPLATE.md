@@ -1,7 +1,7 @@
-# Conta da frente <ID>
+# Conta da frente {{CODIGO}}
 
 <!-- A conta da frente: uma por frente, em sdd/contas/<ID>.md na branch padrão. Grave só pelo gravador:
-     bash sdd/bin/roadmap-gravar.sh incluir <ID> … --conta <arquivo>   (frente nova)
+     bash sdd/bin/roadmap-gravar.sh incluir … --conta <arquivo>        (frente nova; {{CODIGO}} vira o código)
      bash sdd/bin/roadmap-gravar.sh conta <ID> --de <arquivo>          (trocar a conta)
      Confira antes: bash sdd/bin/carteira.sh conferir <arquivo>. Veja o resultado: bash sdd/bin/carteira.sh conta --de <arquivo>.
      Uma chave por linha, "- chave: valor", sem repetir. Número com vírgula ou ponto decimal, sem separador de milhar.
