@@ -1,0 +1,18 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:286 · fp=e0ced1455a,254b86a7eb
+DELTA LM-002 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:287 · fp=81fd9ea60f,b8e80b3a61
+DELTA LM-058 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:288 · fp=de2e42e6d0,b3a8f65091
+DELTA LM-061 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:289 · fp=6e405c5b1c,6daf005626
+DELTA LM-038 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:290 · fp=2eb0e2670c,5c0c667de6
+DELTA LM-044 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:291 · fp=56c919e7a8
+DELTA LM-063 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:291 · fp=8723a26894
+DELTA LM-014 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:292 · fp=8363feb640,dbe20539b9
+DELTA LM-042 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:293 · fp=9f17fbc9cb
+DELTA LM-009 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:294 · fp=3bf190f0d2,2810a28a30
+DELTA LM-068 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO.md:295 · fp=ff0282fc89
+CANDIDATO #1 → LM-079 · secao=Reviews / harness · sup=`trocas` `starter` `sdd-new-session` `casou 0 vez` · evidencia=sdd/reports/evidence/CODIGO_DE_CATALOGO/AT-008.log · fp=5c533d0617
+   delta: ADD Reviews / harness :: sup: `trocas` `starter` `sdd-new-session` `casou 0 vez` :: Mudar uma linha da `sdd-new-session` (ou de outra skill com troca do starter) quebra os testes do starter das F33 S2/S3 com "o trecho casou 0 vez(es)": a troca em `scripts/starter/trocas/<skill>.md` casa o texto literal. **Do instead:** ao mudar texto de skill, `grep -rlF '<trecho>' scripts/starter/trocas/` e mude a troca no mesmo commit. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=11 (ajudou=11 mordeu=0) candidatos=1 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

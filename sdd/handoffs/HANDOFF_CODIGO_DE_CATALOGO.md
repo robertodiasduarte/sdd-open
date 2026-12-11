@@ -9,15 +9,16 @@
 |-----------|-------|
 | **Feature** | CODIGO_DE_CATALOGO (frente F59) |
 | **Objetivo** | toda frente ganha um código curto e imutável (`F<n>`) dado pelo gravador; na s2, a feature ganha `F<n>.<k>` |
-| **Status** | 🔨 em andamento — s1 construída, falta o Verify Gate final, a revisão pós-build, o BUILD_REPORT e a release |
+| **Status** | 🚢 s1 publicada na v2.48.0 (parcial); falta a s2 |
 | **Última sessão** | 2026-12-11 |
 | **Branch / pasta** | `f59-codigo-de-catalogo` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f59-codigo-de-catalogo` |
-| **Artefatos** | `sdd/features/DEFINE_CODIGO_DE_CATALOGO.md` · `sdd/features/DESIGN_CODIGO_DE_CATALOGO.md` · `sdd/reports/BUILD_REPORT_CODIGO_DE_CATALOGO.md` (ainda não escrito) |
-| **Verify Gate** | 🔴 2 na 1ª rodada (só o `MANIFEST.txt` sem o teste novo; corrigido em `5d44837`); 2ª rodada em andamento — `sdd/bin/verify-gate.sh sdd/features/DEFINE_CODIGO_DE_CATALOGO.md` |
+| **Artefatos** | `sdd/features/DEFINE_CODIGO_DE_CATALOGO.md` · `sdd/features/DESIGN_CODIGO_DE_CATALOGO.md` · `sdd/reports/BUILD_REPORT_CODIGO_DE_CATALOGO.md` · `sdd/releases/CODIGO_DE_CATALOGO/s1_v2.48.0.yaml` |
+| **Verify Gate** | 🟢 0 na 2ª rodada (`sdd/reports/evidence/CODIGO_DE_CATALOGO/GATE.log`), com publish-gate e a suíte inteira |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-11 · s1 · 2.48.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.48.0 no mesmo commit) · trilha completa · 2450d70
 <!-- publicado:fim -->
 
 ## Feito
@@ -38,12 +39,19 @@
 
 ## Falta
 
-1. Conferir o Verify Gate da 2ª rodada (exit 0) e gravar a saída em `sdd/reports/evidence/CODIGO_DE_CATALOGO/VERIFY_GATE.log`.
-2. Rodar a revisão pós-build (`bash sdd/bin/adversarial-review.sh --feature CODIGO_DE_CATALOGO`, com a chave da
-   OpenRouter de `~/.config/rdd-eval.env` só no ambiente; saldo em 2026-12-11: US$ 6,19) e decidir os achados no ledger.
-3. Escrever `sdd/reports/BUILD_REPORT_CODIGO_DE_CATALOGO.md` e passar no `python3 sdd/bin/report-lint.py`.
-4. **Release s1 (v2.48.0)** com `/sdd-release` — **só com o OK do Roberto** (publicar não se desfaz).
-5. Depois da s1: DEFINE da s2 (`DEFINE_CODIGO_DE_CATALOGO_s2.md`), com o escopo já fixado no DEFINE da s1.
+1. **Conferir a Release v2.48.0**: o run 48865044094 do `release.yml` (commit `2450d70`) passou de 40 min sem
+   terminar (o job do Mac leva 70–80 min). Confira com `bash sdd/bin/deploy-do-sha.sh --commit 2450d703164aae97f4969fac261428a948557504 --workflow release.yml --branch main`
+   e `gh release view v2.48.0`. Vermelho ⇒ não repita o run antigo: conserte e publique por um push novo.
+2. **s2**: DEFINE `DEFINE_CODIGO_DE_CATALOGO_s2.md` (código da feature `F<n>.<k>` na fila, no DEFINE, no ledger e no
+   quadro), com o escopo já fixado na seção "Fatia s2" do DEFINE da s1.
+- 🐛 nenhum.
+- ✨ `docs/cli-conventions.md` não cita o ID posicional do `incluir` como erro de uso (64); a `fronts-queue.md` cita.
+- ✨ métricas de código não medidas (lizard e jscpd ausentes).
+- Avisos da release que não abortaram: lint, landmines, drift, testes do diff e smokes pulados (slots vazios, o
+  repositório do pacote não tem `sdd/config.yaml`); a 1ª rodada da revisão pós-build falhou no codex (exit 67, cota)
+  e foi refeita com qwen3.7-plus + deepseek-v4-flash pela OpenRouter, 0 achados.
+- Alertas de segurança: nenhum (varredura `NADA ACHADO`; sem banco).
+- Curadoria: na fila (`sdd/curadoria/fila/CODIGO_DE_CATALOGO/20261211T200514Z`).
 
 ## Definition of Done
 
@@ -52,7 +60,7 @@
 - [x] `{{CODIGO}}` trocado; título com código à mão recusado; ID posicional ⇒ 64 (AT-003, AT-004)
 - [x] lint avisa texto depois da 1ª `F<n>` e zero à esquerda (AT-006); frentes em texto seguem valendo (AT-007)
 - [x] skills, molde e docs sem "incluir <ID>" (AT-008)
-- [ ] Verify Gate 0 · revisão pós-build decidida · BUILD_REPORT com lint 0 · release s1 publicada
+- [x] Verify Gate 0 · revisão pós-build decidida · BUILD_REPORT com lint 0 · release s1 publicada (v2.48.0)
 
 ## ⛔ Landmines desta feature
 
@@ -64,24 +72,25 @@
 
 ## Casos e testes em aberto
 
-- Revisão pós-build ainda não rodou.
+- nenhum na s1.
 
 ## Eventos
 
 - 2026-12-11 — Roberto confirmou D1–D8, respondeu as 3 perguntas abertas e decidiu manter a D7 sem sigla.
 - 2026-12-11 — Roberto pediu a revisão do Design e o pipeline autônomo até a release; depois "documente, vou
   embarcar": o agente segue o Build e para antes de publicar.
+- 2026-12-11 — Roberto deu o OK da release s1 (inclusive o push, quando tudo verde); push na main com a tag
+  v2.48.0 (`2450d70`); o run do release.yml ainda rodava aos 40 min.
 - 2026-12-11 — Build: a regra antiga "texto igual ⇒ ENVIADO" ficou nos verbos que não são `incluir` (contrato do
   teste da F33 S2); o teste da F40 da investigação já existente passou a esperar F4 (o número dela fica ocupado).
 
 ## Recomendações
 
-- Publicar a s1 antes de começar a s2: a s2 depende de o código da frente já ser dado pelo gravador.
 - No DEFINE da s2, decidir primeiro a feature que aparece em duas frentes e o ledger antigo sem `feature_codigo`.
 
 ## Veredito
 
-- pendente (release não rodou)
+- 🟡 CONCERNS na s1: só avisos (slots vazios, falha do codex na revisão); nenhum achado crítico, nada dispensado.
 
 ## Setup
 
@@ -90,14 +99,11 @@
 
 ## Tarefas
 
-1. **Conferir o Verify Gate** — Pronto quando: `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_CODIGO_DE_CATALOGO.md` sai 0.
-2. **Revisão pós-build** — Pronto quando: `bash sdd/bin/ledger-revisao-lint.sh sdd/reviews/LEDGER_REVISAO_CODIGO_DE_CATALOGO.md` sai 0 com a rodada 1.
-3. **BUILD_REPORT** — Pronto quando: `python3 sdd/bin/report-lint.py sdd/reports/BUILD_REPORT_CODIGO_DE_CATALOGO.md` sai 0.
-4. **Release s1** — Pronto quando: o Roberto deu o OK e o ledger `sdd/releases/CODIGO_DE_CATALOGO/s1_v2.48.0.yaml` está `shipado`.
+1. **DEFINE da s2** — Pronto quando: `sdd/features/DEFINE_CODIGO_DE_CATALOGO_s2.md` tem Clarity ≥ 12 e o bloco do gate.
 
 ## Ship
 
-- **Publicar:** `/sdd-release` da s1 (v2.48.0), depois do OK.
+- **Publicar:** a s2 por `/sdd-release`, depois do OK.
 - **Limpar:** a frente só fecha depois da s2; a worktree fica.
 
 ---
@@ -105,18 +111,16 @@
 ## Prompt de retomada
 
 ```text
-Retomar a feature CODIGO_DE_CATALOGO (frente F59, fatia s1).
+Retomar a feature CODIGO_DE_CATALOGO (frente F59), fatia s2.
 
-Contexto: o roadmap-gravar.sh passa a dar o código da frente (F<n>) no incluir, sem ID, recalculado no reenvio; o lint
-avisa frente nova sem número. DEFINE, DESIGN (revisado) e código estão commitados; testes verdes e sabotagens pegas.
+Contexto: a s1 foi publicada na v2.48.0 (o roadmap-gravar.sh dá o código da frente F<n> no incluir). A s2 dá o código
+da feature (F<n>.<k>, pela posição na linha features) na fila, no DEFINE, no ledger e no quadro.
 Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f59-codigo-de-catalogo · branch f59-codigo-de-catalogo.
-Leia primeiro: sdd/handoffs/HANDOFF_CODIGO_DE_CATALOGO.md, depois sdd/features/DEFINE_CODIGO_DE_CATALOGO.md e
-DESIGN_CODIGO_DE_CATALOGO.md.
-Estado do gate: 2ª rodada do Verify Gate em andamento em 2026-12-11 (a 1ª saiu 2 só pelo MANIFEST, já corrigido).
+Leia primeiro: sdd/handoffs/HANDOFF_CODIGO_DE_CATALOGO.md e a seção "Fatia s2" de sdd/features/DEFINE_CODIGO_DE_CATALOGO.md.
+Estado do gate: s1 verde (Verify Gate 0 em 2026-12-11); a s2 ainda não tem DEFINE.
 
-Próxima ação: bash sdd/bin/verify-gate.sh sdd/features/DEFINE_CODIGO_DE_CATALOGO.md (espere 0), depois o passo 5c da
-sdd-build (adversarial-review.sh --feature CODIGO_DE_CATALOGO) e o BUILD_REPORT.
-Não faça: publicar a release sem o OK do Roberto; mudar o formato da fila (formato: 1) ou acrescentar chave nela.
+Próxima ação: conferir a Release v2.48.0 (item 1 do Falta da ficha); depois git fetch origin && git merge origin/main e /sdd-define da s2 (DEFINE_CODIGO_DE_CATALOGO_s2.md).
+Não faça: mudar o formato da fila (formato: 1); chave nova no quadro --json sem o teste de compatibilidade.
 Landmines: teste novo vai no MANIFEST.txt; a troca do starter da sdd-new-session acompanha o texto do item 5.
 ```
 
