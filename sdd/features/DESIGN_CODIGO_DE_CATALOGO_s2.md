@@ -480,6 +480,7 @@ N.A. — sem banco. Custo novo: no `codigo`, nenhum além da leitura da fila; no
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| R1 | aspas duplas internas no `cmd` do Verify Gate invalidariam o YAML | MED | REBATIDA_EVIDENCIA | o `verify-gate.sh` não carrega YAML: `field()` lê a linha e tira só as aspas das pontas (`sdd/bin/verify-gate.sh:240-245`); `verify-gate.sh --print` mostra o `cmd` íntegro; a mesma nota foi rebatida na s1 (`sdd/reviews/LEDGER_REVISAO_CODIGO_DE_CATALOGO.md`) |
 
 ---
 
@@ -488,6 +489,7 @@ N.A. — sem banco. Custo novo: no `codigo`, nenhum além da leitura da fila; no
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-11 | design-agent | Decisions 1–7, manifest de 20 arquivos |
+| 1.1 | 2026-12-11 | design-agent | revisão D1 (codex + deepseek, EXTERNAL_REVIEW_20261211-195317): R1 rebatida |
 
 ---
 
