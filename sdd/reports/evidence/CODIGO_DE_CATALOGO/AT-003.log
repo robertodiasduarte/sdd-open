@@ -1,7 +1,4 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f59_codigo_de_catalogo.AT003_Marcador)
-test_ficha_e_investigacao_com_o_codigo_no_lugar_do_marcador (test_f59_codigo_de_catalogo.AT003_Marcador) ... ok
-test_titulo_com_codigo_escrito_a_mao_e_recusado (test_f59_codigo_de_catalogo.AT003_Marcador) ... ok
-test_verbo_ficha_troca_o_marcador_pelo_id_dado (test_f59_codigo_de_catalogo.AT003_Marcador) ... ok
-Ran 3 tests in 1.855s
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT003_Marcador)
+Ran 3 tests in 1.796s
 OK
 [exit=0]

@@ -1,7 +1,4 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f59_codigo_de_catalogo.AT006_Lint)
-test_so_fila_sem_os_avisos (test_f59_codigo_de_catalogo.AT006_Lint) ... ok
-test_texto_depois_da_primeira_numerada_avisa (test_f59_codigo_de_catalogo.AT006_Lint) ... ok
-test_zero_a_esquerda_avisa (test_f59_codigo_de_catalogo.AT006_Lint) ... ok
-Ran 3 tests in 1.539s
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT006_Lint)
+Ran 3 tests in 1.522s
 OK
 [exit=0]

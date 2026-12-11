@@ -1,6 +1,4 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f59_codigo_de_catalogo.AT002_Reenvio)
-test_outra_sessao_inclui_e_o_codigo_e_recalculado (test_f59_codigo_de_catalogo.AT002_Reenvio) ... ok
-test_primeiro_envio_entrou_e_nao_duplica (test_f59_codigo_de_catalogo.AT002_Reenvio) ... ok
-Ran 2 tests in 2.624s
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT002_Reenvio)
+Ran 2 tests in 2.563s
 OK
 [exit=0]
