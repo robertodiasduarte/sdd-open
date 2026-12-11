@@ -5,6 +5,7 @@
 
 Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4-flash`.
 
+revisor2: dispensado rodada=4 — sem superfície de risco
 revisor2: dispensado rodada=3 — sem superfície de risco
 revisor2: dispensado rodada=2 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco
@@ -30,3 +31,6 @@ revisor2: dispensado rodada=D1 — sem superfície de risco
 | R1 | MED | REBATIDA_EVIDENCIA | rodada=3 | o mesmo das rodadas 1 e 2: na multa V = 1 é artifício do DEFINE; o auditor discordou (DISAGREE_CONCERN) | nao | EXTERNAL_REVIEW_20261211-182105 |
 | R2 | MED | APLICADA | rodada=3 | roadmap-gravar.sh validar_conta lê linha a linha com strip(), como o carteira.sh (espaço Unicode some dos dois lados); caso com espaço não separável no test_at005_nao_fazer_com_recuo_ou_comentario, vermelho antes | nao | EXTERNAL_REVIEW_20261211-182105 |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=3 | o mesmo N1 da rodada 2: no melhor caso manter = 0 e ganho > 0, então o ramo nunca se paga não ocorre com melhor_caso; o próprio auditor diz que as validações impedem o cenário | nao | EXTERNAL_REVIEW_20261211-182105 |
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=4 | a conta é um arquivo de uma chave por linha que a skill escreve; uma quebra no valor vira outra linha e nenhum leitor a distingue de uma linha do arquivo; o gravador recusa chave repetida, chave desconhecida e controle dentro da linha (AT-013), e o veredito gravado tem de bater com o recalculado sobre o mesmo arquivo | nao | EXTERNAL_REVIEW_20261211-193040 |
+| R2 | MED | REBATIDA_EVIDENCIA | rodada=4 | o mesmo equilíbrio na multa das rodadas 1 a 3; o auditor discordou com evidência (DISAGREE_EVIDENCE) | nao | EXTERNAL_REVIEW_20261211-193040 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=4 | roadmap.sh quadro --json: fila.ref é REF_NOME (o nome da branch, linha 1136), não um commit; a conta gravada pelo verbo conta entra na mesma branch e o lista a lê depois do fetch | nao | EXTERNAL_REVIEW_20261211-193040 |
