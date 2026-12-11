@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT006_Lint)
+FAIL: test_texto_depois_da_primeira_numerada_avisa (test_f59_codigo_de_catalogo.AT006_Lint)
+FAIL: test_zero_a_esquerda_avisa (test_f59_codigo_de_catalogo.AT006_Lint)
+Ran 3 tests in 1.400s
+FAILED (failures=2)
+[exit=]
