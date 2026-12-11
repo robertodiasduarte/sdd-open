@@ -1,0 +1,41 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59s2_codigo_da_feature.AT001_CodigoPelaPosicao)
+FFF
+======================================================================
+FAIL: test_nome_inteiro_primeiro (test_f59s2_codigo_da_feature.AT001_CodigoPelaPosicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/114779997109/scratchpad/antes-s2/tests/test_f59s2_codigo_da_feature.py", line 93, in test_nome_inteiro_primeiro
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap: comando desconhecido: codigo
+→ use estado, quadro, proximo, lint ou ficha (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_posicao_a_partir_de_1 (test_f59s2_codigo_da_feature.AT001_CodigoPelaPosicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/114779997109/scratchpad/antes-s2/tests/test_f59s2_codigo_da_feature.py", line 82, in test_posicao_a_partir_de_1
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap: comando desconhecido: codigo
+→ use estado, quadro, proximo, lint ou ficha (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_sufixo_da_fatia (test_f59s2_codigo_da_feature.AT001_CodigoPelaPosicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/114779997109/scratchpad/antes-s2/tests/test_f59s2_codigo_da_feature.py", line 88, in test_sufixo_da_fatia
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap: comando desconhecido: codigo
+→ use estado, quadro, proximo, lint ou ficha (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.394s
+
+FAILED (failures=3)
+
+[exit=1]

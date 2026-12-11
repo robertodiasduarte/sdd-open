@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59s2_codigo_da_feature.AT003_Json)
+..
+----------------------------------------------------------------------
+Ran 2 tests in 3.092s
+
+OK
+
+[exit=0]

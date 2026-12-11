@@ -1,0 +1,19 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59s2_codigo_da_feature.AT002_SemCodigo)
+# sabotagem: sdd/bin/roadmap.sh: «return "%s.%d" % (p[0].id, p[1]) if p and CODIGO.match(p[0].id) else None» → «return "%s.%d" % (p[0].id, p[1]) if p else None» (cópia de HEAD 7af9c75)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_fora_da_fila_e_id_em_texto_saem_10 (test_f59s2_codigo_da_feature.AT002_SemCodigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BtPSgm/copia/tests/test_f59s2_codigo_da_feature.py", line 101, in test_fora_da_fila_e_id_em_texto_saem_10
+    self.assertEqual(rc, 10, "%s: %s" % (nome, out))
+AssertionError: 0 != 10 : LOJA_X: CODIGO: LOJA.1
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.401s
+
+FAILED (failures=1)
+[exit=1]

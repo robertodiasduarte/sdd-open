@@ -1,0 +1,24 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59s2_codigo_da_feature.AT003_Json)
+EF
+======================================================================
+ERROR: test_codigos_e_fatias (test_f59s2_codigo_da_feature.AT003_Json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/114779997109/scratchpad/antes-s2/tests/test_f59s2_codigo_da_feature.py", line 141, in test_codigos_e_fatias
+    self.assertEqual(f5["codigos"], {"A": "F5.1", "B": "F5.2"})
+KeyError: 'codigos'
+
+======================================================================
+FAIL: test_so_acrescimo_comparado_com_a_main (test_f59s2_codigo_da_feature.AT003_Json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/114779997109/scratchpad/antes-s2/tests/test_f59s2_codigo_da_feature.py", line 160, in test_so_acrescimo_comparado_com_a_main
+    self.assertIn("codigos", doc_n["frentes"][0])
+AssertionError: 'codigos' not found in {'id': 'F5', 'nome': 'Agenda', 'posicao': 1, 'estado': 'aberta', 'coluna': 'em_andamento', 'fase': None, 'features': ['A', 'B'], 'depois_de': [], 'espera': [], 'branch': None, 'onde': None, 'ultimo_movimento': '2026-11-01', 'fatias': [{'slice': 'fix-1', 'rotulo': 'v1.0.0', 'estado': 'parcial'}, {'slice': 's1', 'rotulo': 'v1.0.0', 'estado': 'parcial'}], 'proxima': None, 'por_que': None, 'decisao': None, 'apetite': None, 'prioridade': None, 'esforco': None, 'ficha': None, 'cadastro': '2026-11-01', 'conclusao': None, 'investigacao': None}
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.449s
+
+FAILED (failures=1, errors=1)
+
+[exit=1]

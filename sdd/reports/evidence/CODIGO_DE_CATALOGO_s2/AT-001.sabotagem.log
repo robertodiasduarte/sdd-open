@@ -1,0 +1,33 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59s2_codigo_da_feature.AT001_CodigoPelaPosicao)
+# sabotagem: sdd/bin/roadmap.sh: «for k, (y, _) in enumerate(f.features, 1):» → «for k, (y, _) in enumerate(f.features, 0):» (cópia de HEAD 7af9c75)
+# sem a sabotagem: exit 0
+FFF
+======================================================================
+FAIL: test_nome_inteiro_primeiro (test_f59s2_codigo_da_feature.AT001_CodigoPelaPosicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mZ76zA/copia/tests/test_f59s2_codigo_da_feature.py", line 94, in test_nome_inteiro_primeiro
+    self.assertIn("CODIGO: F7.4\n", out)
+AssertionError: 'CODIGO: F7.4\n' not found in 'CODIGO: F7.3\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_posicao_a_partir_de_1 (test_f59s2_codigo_da_feature.AT001_CodigoPelaPosicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mZ76zA/copia/tests/test_f59s2_codigo_da_feature.py", line 83, in test_posicao_a_partir_de_1
+    self.assertIn("CODIGO: %s\n" % esperado, out)
+AssertionError: 'CODIGO: F7.1\n' not found in 'CODIGO: F7.0\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_sufixo_da_fatia (test_f59s2_codigo_da_feature.AT001_CodigoPelaPosicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mZ76zA/copia/tests/test_f59s2_codigo_da_feature.py", line 89, in test_sufixo_da_fatia
+    self.assertIn("CODIGO: F7.2/s2\n", out)
+AssertionError: 'CODIGO: F7.2/s2\n' not found in 'CODIGO: F7.1/s2\nRESULTADO: OK\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.567s
+
+FAILED (failures=3)
+[exit=1]

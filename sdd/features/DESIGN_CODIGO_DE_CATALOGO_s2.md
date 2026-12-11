@@ -253,8 +253,17 @@ skill são trocados; a `v2.19.0` dos fixtures da F33 e da F23B3 é versão de re
 | 18 | `tests/test_f15_slots_textos.py` | Modify | versões da `sdd-release` e da `sdd-build` | (general) | 5, 6 |
 | 19 | `tests/test_f18_f20_textos.py` | Modify | versões das 4 skills | (general) | 3, 4, 5, 6 |
 | 20 | `tests/test_f36s6_continuo.py` | Modify | versão da `sdd-release` | (general) | 6 |
+| 21 | `tests/test_f40_quadro_datas_investigacao.py` | Modify | AT-008 da F40 aceita `codigos` entre as chaves novas (achado no gate) | (general) | 1 |
+| 22 | `tests/test_f38_ficha_da_frente.py` | Modify | a compatibilidade da F38 aceita `codigos` (mesmo motivo) | (general) | 1 |
+| 23 | `.agents/skills/sdd-define/web/MODO_WEB.md` | Modify | linha de versão igual à do `SKILL.md` (o starter confere) | (general) | 3 |
+| 24 | `.agents/skills/sdd-design/web/MODO_WEB.md` | Modify | idem | (general) | 4 |
+| 25 | `.agents/skills/sdd-build/web/MODO_WEB.md` | Modify | idem | (general) | 5 |
+| 26 | `.agents/skills/sdd-release/references/MODO_INICIANTE.md` | Modify | idem | (general) | 6 |
+| 27 | `tests/test_f14_drive_textos.py` | Modify | versão da `sdd-release` | (general) | 6 |
+| 28 | `tests/test_f36s5_didatico.py` | Modify | versão da `sdd-release` | (general) | 6 |
+| 29 | `tests/test_correcoes_w0.py` | Modify | versão da `sdd-build` | (general) | 5 |
 
-**Total Files:** 20
+**Total Files:** 29
 
 ---
 
@@ -425,7 +434,7 @@ trecho aparece uma vez no arquivo e ajusta o texto ao código escrito (como na s
 | `AT-001` | `sdd/bin/roadmap.sh` | `for k, (y, _) in enumerate(f.features, 1):` | `for k, (y, _) in enumerate(f.features, 0):` | `F7.0` em vez de `F7.1` |
 | `AT-002` | `sdd/bin/roadmap.sh` | `return "%s.%d" % (p[0].id, p[1]) if p and CODIGO.match(p[0].id) else None` | `return "%s.%d" % (p[0].id, p[1]) if p else None` | `LOJA.1` em vez de exit 10 |
 | `AT-003` | `sdd/bin/roadmap.sh` | `if cod and FATIA_LED.match(c["slice_id"]) else None` | `if cod else None` | `F5.1/fix-1` em vez de `null` |
-| `AT-004` | `sdd/bin/roadmap.sh` | a comparação `gravado != cod` do aviso | `False` | os 3 avisos somem |
+| `AT-004` | `sdd/bin/roadmap.sh` | `    if g and g.group(1) != cod:` | `    if False:` | os 3 avisos somem |
 
 ---
 
@@ -490,6 +499,7 @@ N.A. — sem banco. Custo novo: no `codigo`, nenhum além da leitura da fila; no
 |---------|------|--------|---------|
 | 1.0 | 2026-12-11 | design-agent | Decisions 1–7, manifest de 20 arquivos |
 | 1.1 | 2026-12-11 | design-agent | revisão D1 (codex + deepseek, EXTERNAL_REVIEW_20261211-195317): R1 rebatida |
+| 1.2 | 2026-12-11 | build | manifest 29 (pinos de versão que o grep inicial não pegou, cópias web da linha de versão, compatibilidade da F38 e da F40); sabotagem do AT-004 com o trecho do código; as frases que citam o `roadmap.sh` dizem "ou sem o script" (regra da F33 S2 para as skills ligadas à fila) |
 
 ---
 
