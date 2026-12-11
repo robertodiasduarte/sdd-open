@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.3.0"
+  version: "1.4.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,7 +14,7 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.3.0 · dez/2026`
+`sdd-roadmap v1.4.0 · dez/2026`
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -65,9 +65,11 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 | `bash sdd/bin/roadmap.sh estado\|quadro\|proximo\|lint` | lê a fila da branch padrão; nunca grava, nunca vai à rede | `0` · `2` fila malformada · `10` nada a fazer · `11` sem fila · `20` bloqueado · `64` uso |
 | `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]` | muda a fila num commit sobre `origin/<padrão>`; sem `--push`, só mostra | `0` · `2` mudança inválida · `10` nada muda · `11` sem fila · `20` push recusado duas vezes ou sem rede · `64` uso |
 
-Verbos do gravador: `criar --de <arquivo>` · `incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>]
+Verbos do gravador: `criar --de <arquivo>` · `incluir --nome <nome> --features <A,B> [--depois-de <IDs>]
 [--branch <b>] [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
-[--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>] [--investigacao <arquivo>]` ·
+[--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>] [--investigacao <arquivo>]`
+(sem ID: o gravador dá o código `F<n>`, o próximo número, e o mostra na linha `CODIGO: F<n>`; sem `--push`,
+`CODIGO PROVISÓRIO`, que pode mudar no envio) ·
 `ficha <ID> --de <arquivo>` (grava ou troca a ficha da frente) · `investigacao <ID> --de <arquivo>` (grava ou troca a
 investigação inicial) ·
 `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
@@ -112,13 +114,13 @@ cada aviso vira uma linha com o conserto (o modo que resolve). Sem gravação.
 A `sdd-new-session` acabou de criar a worktree da frente (branch `<b>`). De dentro dela, `roadmap.sh estado`:
 `11` ⇒ nada, nenhuma frase (o projeto não usa a fila); `2` ou `64` ⇒ uma frase ("a fila de frentes tem erro: peça a
 sdd-roadmap depois") e nenhuma pergunta. Com `0`, **uma** pergunta só, que já é o OK do envio, com as opções montadas
-da fila: cada frente sem `branch:` que ainda não começou, **nova, no fim da fila** (pede só o nome da frente; o id é o
-próximo número livre e a feature é a da branch), **nova, antes de <frente>**, **não gravar agora** e **não sei**
+da fila: cada frente sem `branch:` que ainda não começou, **nova, no fim da fila** (pede só o nome da frente; o código é o gravador
+que dá e a feature é a da branch), **nova, antes de <frente>**, **não gravar agora** e **não sei**
 (explico o que cada opção muda e repito as opções). A recomendada: a frente que o `proximo` indica, se ela não tem
 `branch:`; senão, **nova, no fim** (a posição mais conservadora; o `lint` deixa de acusar a worktree). Frente
 existente ⇒ `editar <ID> --branch <b> --push` e, se a feature da branch não está na linha `features` dela (fatia com
 id próprio), também `feature <ID> <FEATURE> --push`, com o mesmo OK (a pergunta diz "2 commits"); nova ⇒
-`incluir … --branch <b> --push`. Saída `20` ⇒ uma frase ("a
+`incluir --nome … --branch <b> --push`, e o Status mostra o código lido da linha `CODIGO:` ("frente F60"). Saída `20` ⇒ uma frase ("a
 fila não foi gravada: <motivo>; peça a sdd-roadmap depois") e a frente segue aberta.
 
 ### Incluir
@@ -149,7 +151,8 @@ mostra só a data em que ela entrou, e o resto fica no repositório. Avise antes
 terceiros (nome, CPF, e-mail, telefone de cliente; só contagens), porque ela fica no histórico do git; e, num
 repositório público, o texto fica visível para qualquer pessoa.
 
-Grave num arquivo temporário e rode `incluir <ID> … [--prioridade <p>] [--esforco <e>] --ficha <arquivo>
+No título da ficha e onde citaria o número (o Prompt de início), escreva `{{CODIGO}}`: o gravador põe ali o código que
+der à frente. Grave num arquivo temporário e rode `incluir --nome … [--prioridade <p>] [--esforco <e>] --ficha <arquivo>
 [--investigacao <arquivo>]` (a fila, a ficha e a investigação no mesmo commit, com o mesmo OK da regra de toda
 gravação). Investigação de uma frente que já existe: `investigacao <ID> --de <arquivo>`. Frente que já existe: `ficha <ID> --de <arquivo>`
 para criar ou trocar a ficha, `editar <ID> --prioridade <p> --esforco <e>` para as etiquetas. O `lint` avisa quando uma

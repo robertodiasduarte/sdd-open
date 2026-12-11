@@ -94,13 +94,23 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | Verbo | Faz |
 |---|---|
 | `criar --de <arquivo>` | cria a fila (só quando ela não existe) |
-| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim); com `--ficha`, a fila e `sdd/frentes/<ID>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/<ID>.md` |
+| `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim), com o código dado pelo gravador (veja abaixo); com `--ficha`, a fila e `sdd/frentes/F<n>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/F<n>.md` |
 | `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |
 | `investigacao <ID> --de <arquivo>` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB) |
 | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
 | `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <valor>]` | muda uma chave (`""` apaga) |
 | `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | grava a decisão (a data: hoje, salvo a passada) |
+
+**O código da frente.** O `incluir` não recebe ID: o gravador dá o código `F<n>`, com n = 1 + o maior número entre os
+IDs `F<n>` da fila e as fichas e investigações `F<n>.md` da branch padrão buscada (`F1` numa fila sem nenhum; sem zeros
+à esquerda). Se o envio é recusado porque outra sessão incluiu uma frente, o número é recalculado na 2ª tentativa
+("o código mudou: F60 → F61"). A saída diz o código na linha `CODIGO: F<n>`; sem `--push`, `CODIGO PROVISÓRIO: F<n>`,
+que pode mudar no envio. Na ficha e na investigação, escreva `{{CODIGO}}` no título e onde citaria o número: o gravador
+o troca pelo código (nos verbos `ficha <ID>` e `investigacao <ID>`, pelo `<ID>` dado). Um título de ficha com código
+escrito à mão é recusado (`2`); `incluir` com ID é erro de uso (`64`). Frentes antigas com ID em texto continuam
+valendo; o `lint` avisa frente em texto cadastrada depois da primeira `F<n>` (veio de uma pasta com pacote mais velho
+que `v2.48.0`) e ID com zero à esquerda (`F059`).
 
 Exit codes: `0` OK · `2` a fila ficaria inválida (também frente que não existe, id repetido, segunda decisão) · `10`
 nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi recusado duas vezes · `64` uso (sem

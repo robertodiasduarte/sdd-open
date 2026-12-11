@@ -142,9 +142,10 @@ nada muda para eles. No `incluir`:
 
 - tentativa 1: `primeiro = (texto, novo, ficha_atual, invest_atual, FID, FICHA_DA_VEZ, INVEST_DA_VEZ)`;
 - tentativa 2, **detecção de "o 1º push entrou"**: a ponta buscada (`base`) é o **próprio commit** que a 1ª
-  tentativa montou e enviou (`base == commit_1`) ⇒ `ENVIADO` com `CODIGO: <1º>`, exit 0. Vale para todos os verbos:
-  conteúdo igual vindo de outra sessão não conta como o nosso envio (revisão do DESIGN, N1); nos verbos que não são
-  `incluir`, esse caso cai no `10 NADA A FAZER` de sempre;
+  tentativa montou e enviou (`base == commit_1`) ⇒ `ENVIADO` com `CODIGO: <1º>`, exit 0; conteúdo igual vindo de
+  outra sessão não conta como o nosso envio (revisão do DESIGN, N1). Nos outros verbos fica a regra de hoje (texto
+  igual ⇒ `ENVIADO`, exit 0): o resultado é o pedido, e o teste `test_envio_que_ja_tinha_entrado_sai_0` da F33 S2 a
+  fixa (ajuste no build);
 - senão, recalcula: `fid2 = proximo_codigo(...)`; se `fid2 != primeiro[4]`, imprime
   `⚠️  o código mudou: F60 → F61 (outra sessão incluiu uma frente)` e segue com `preparar(fid2)`. As travas de
   "a ficha desta frente mudou" (linhas 643–646) não valem no `incluir`: o caminho é novo por construção.
@@ -269,8 +270,9 @@ os testes `test_matriz_new_session.py`, `test_f14_textos.py` e `test_f16_textos.
 | 13 | `tests/test_matriz_new_session.py` | Modify | versão 1.16.0 | (general) | 5 |
 | 14 | `tests/test_f14_textos.py` | Modify | versão 1.16.0 | (general) | 5 |
 | 15 | `tests/test_f16_textos.py` | Modify | versão 1.16.0 | (general) | 5 |
+| 16 | `scripts/starter/trocas/sdd-new-session.md` | Modify | a troca do starter acompanha a linha nova do item 5 da `sdd-new-session` (achado no build: os testes do starter da F33 casam o trecho) | (general) | 5 |
 
-**Total Files:** 15
+**Total Files:** 16
 
 ---
 
@@ -418,10 +420,10 @@ Blocos por AT (cada um imprime `AT-0NN ✅|❌ <resumo> (PASS a · FAIL b)`):
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | `AT-001` | `sdd/bin/roadmap-gravar.sh` | `return "F%d" % (max(nums or [0]) + 1)` | `return "F%d" % (max(nums or [0]) + 2)` | F5 em vez de F3 |
-| `AT-002` | `sdd/bin/roadmap-gravar.sh` | `fid2 = proximo_codigo(base, texto)` | `fid2 = primeiro[4]` | F3 repetido, ou ficha em `F3.md` com a frente F4 |
+| `AT-002` | `sdd/bin/roadmap-gravar.sh` | `        fid = proximo_codigo(base, texto)` | `        fid = primeiro[4] if primeiro else proximo_codigo(base, texto)` | F3 repetido, ou ficha em `F3.md` com a frente F4 |
 | `AT-003` | `sdd/bin/roadmap-gravar.sh` | `FICHA_NOVA.replace(MARCADOR, fid)` | `FICHA_NOVA` | `{{CODIGO}}` na ficha gravada |
-| `AT-004` | `sdd/bin/roadmap-gravar.sh` | `exige(0, "--nome e --features, sem o ID: o gravador dá o código")` | `pass` | incluir com ID sai 0 |
-| `AT-006` | `sdd/bin/roadmap.sh` | `if sha_ordem[fsha] > primeira_numerada:` | `if False:` | o aviso de `LOJA` some |
+| `AT-004` | `sdd/bin/roadmap-gravar.sh` | `    if POS:` | `    if False:` | incluir com ID não sai 64 |
+| `AT-006` | `sdd/bin/roadmap.sh` | `if fsha in ORDEM_FILA and ORDEM_FILA[fsha] > primeira_numerada:` | `if False:` | o aviso de `LOJA2` some |
 
 ---
 
@@ -486,6 +488,7 @@ N.A. — sem banco. Custo novo: um `git ls-tree` por tentativa no gravador e, no
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-11 | design-agent | Decisions 1–8, manifest de 15 arquivos |
+| 1.2 | 2026-12-11 | build | manifest 16 (troca do starter); Decision 4: a regra antiga do texto igual fica nos outros verbos; sabotagens com os trechos do código |
 | 1.1 | 2026-12-11 | design-agent | revisão D1 (codex + deepseek, EXTERNAL_REVIEW_20261211-135058): N1 aplicada na Decision 4; R1 rebatida |
 
 ---

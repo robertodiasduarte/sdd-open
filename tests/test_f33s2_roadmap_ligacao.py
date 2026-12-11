@@ -142,8 +142,8 @@ class AT001_Recusa(Base):
 
     def test_mudancas_invalidas_saem_2_sem_push(self):
         casos = [
-            ("incluir", "F3", "--nome", "Tres", "--features", "F3_TRES", "--depois-de", "F9"),   # depois de inexistente
-            ("incluir", "F1", "--nome", "De novo", "--features", "F1_B"),                        # id repetido
+            ("incluir", "--nome", "Tres", "--features", "F3_TRES", "--depois-de", "F9"),   # depois de inexistente
+            ("incluir", "--nome", "De novo", "--features", "F1_UM"),                       # feature já em outra frente
             ("feature", "F9", "F9_X"),                                                             # frente inexistente
             ("feature", "F2", "F1_UM"),                                                            # feature em 2 frentes
             ("editar", "F1", "--depois-de", "F2"),                                                 # ciclo
@@ -174,7 +174,7 @@ class AT002_SoAFila(Base):
         self.escreve(self.a, "sujo.txt", "não commitado\n")
         self.escreve(wt, "sdd/ROADMAP.md", "editado à mão\n")
         fotos = {p: self.foto(p) for p in (self.a, wt)}
-        rc, out = self.grava("incluir", "F3", "--nome", "Tres", "--features", "F3_TRES")
+        rc, out = self.grava("incluir", "--nome", "Tres", "--features", "F3_TRES")
         self.assertEqual(rc, 0, out)
         self.assertIn("não enviado", out)
         self.assertIn("+## F3 Tres", out)
@@ -187,7 +187,7 @@ class AT002_SoAFila(Base):
         self.com_fila()
         base = self.git(self.bare, "rev-parse", "refs/heads/main").strip()
         foto = self.foto(self.a)
-        rc, out = self.grava("incluir", "F3", "--nome", "Tres", "--features", "F3_TRES", "--push")
+        rc, out = self.grava("incluir", "--nome", "Tres", "--features", "F3_TRES", "--push")
         self.assertEqual(rc, 0, out)
         novo = self.git(self.bare, "rev-parse", "refs/heads/main").strip()
         self.assertEqual(self.git(self.bare, "rev-parse", novo + "^").strip(), base)
@@ -226,7 +226,7 @@ class AT003_PushRecusado(Base):
     def test_duas_gravacoes_concorrentes_ficam_as_duas(self):
         self.com_fila()
         outra = self.outra_sessao(FILA + "\n## F3 Tres\n- features: F3_TRES\n")
-        rc, out = self.grava("incluir", "F4", "--nome", "Quatro", "--features", "F4_QUATRO", "--push")
+        rc, out = self.grava("incluir", "--nome", "Quatro", "--features", "F4_QUATRO", "--push")
         self.assertEqual(rc, 0, out)
         self.assertIn("tentativa 1 de 2", out)
         self.assertIn("pre-receive hook declined", out)   # a linha que explica, não "To <url>"
@@ -285,12 +285,12 @@ class AT004_Verbos(Base):
         return self.no_bare()
 
     def test_incluir_no_fim_e_antes_de(self):
-        fila = self._ok("incluir", "F3", "--nome", "Tres", "--features", "F3_TRES,F3B_X", "--branch", "feat/f3",
+        fila = self._ok("incluir", "--nome", "Tres", "--features", "F3_TRES,F3B_X", "--branch", "feat/f3",
                         "--por-que", "pedido")
         self.assertTrue(fila.endswith("\n## F3 Tres\n- features: F3_TRES, F3B_X\n- branch: feat/f3\n- por que: pedido\n"),
                         fila)
-        fila = self._ok("incluir", "F0", "--nome", "Zero", "--features", "F0_Z", "--antes-de", "F1")
-        self.assertTrue(fila.index("## F0 Zero") < fila.index("## F1 Um"))
+        fila = self._ok("incluir", "--nome", "Zero", "--features", "F0_Z", "--antes-de", "F1")   # F59: o código é F4
+        self.assertTrue(fila.index("## F4 Zero") < fila.index("## F1 Um"))
         print("AT-004 incluir (PASS 2 · FAIL 0)")
 
     def test_feature_mover_editar(self):
@@ -362,7 +362,7 @@ class AT004_Validacao(Base):
 
     def test_valores_invalidos(self):
         ok = 0
-        casos = [(("incluir", "F3", "--nome", " ", "--features", "F3_X"), 2),
+        casos = [(("incluir", "--nome", " ", "--features", "F3_X"), 2),
                  (("feature", "F1", "F1_A,Z"), 64),
                  (("editar", "F1", "--nome", "--push"), 64)]
         for args, esperado in casos:

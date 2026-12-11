@@ -124,8 +124,8 @@ class AT004_IncluirComInvestigacao(Base):
     def test_um_commit_com_fila_ficha_e_investigacao(self):
         antes = self.commits_main()
         inv = self.arquivo("inv.md", INVEST)
-        fic = self.arquivo("f3.md", f38.ficha(titulo="# F3 Agenda"))
-        args = ("incluir", "F3", "--nome", "Agenda", "--features", "F3_AGENDA", "--ficha", fic, "--investigacao", inv)
+        fic = self.arquivo("f3.md", f38.ficha(titulo="# {{CODIGO}} Agenda"))   # F59: o gravador dá o código (F3)
+        args = ("incluir", "--nome", "Agenda", "--features", "F3_AGENDA", "--ficha", fic, "--investigacao", inv)
         rc, out = self.grava(*args)
         self.assertEqual(rc, 0, out)
         self.assertIn("b/sdd/investigacoes/F3.md", out)
@@ -136,14 +136,17 @@ class AT004_IncluirComInvestigacao(Base):
         self.assertEqual(self.arquivos_do_topo(), {"sdd/ROADMAP.md", "sdd/frentes/F3.md", "sdd/investigacoes/F3.md"})
         self.assertEqual(self.no_bare("sdd/investigacoes/F3.md"), INVEST)
 
-    def test_incluir_recusa_investigacao_que_ja_existe(self):
+    def test_incluir_nao_sobrescreve_investigacao_que_ja_existe(self):
+        # F59: a investigação solta F3 ocupa o número; a frente nova vira F4 e a F3 fica como estava
         self.no_semente("sdd/investigacoes/F3.md", INVEST)
         antes = self.commits_main()
-        rc, out = self.grava("incluir", "F3", "--nome", "Agenda", "--features", "F3_AGENDA",
+        rc, out = self.grava("incluir", "--nome", "Agenda", "--features", "F3_AGENDA",
                              "--investigacao", self.arquivo("inv.md", INVEST + "x\n"), "--push")
-        self.assertEqual(rc, 2, out)
-        self.assertIn("investigacao F3 --de", out)
-        self.assertEqual(self.commits_main(), antes)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("CODIGO: F4", out)
+        self.assertEqual(self.commits_main(), antes + 1)
+        self.assertEqual(self.no_bare("sdd/investigacoes/F3.md"), INVEST)
+        self.assertEqual(self.no_bare("sdd/investigacoes/F4.md"), INVEST + "x\n")
 
 
 class AT005_VerboInvestigacao(Base):
