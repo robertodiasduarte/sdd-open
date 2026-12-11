@@ -121,8 +121,8 @@ vírgula ou ponto decimal, sem separador de milhar; `veredito` ≠ o calculado �
 veredito gravado); `escolha` ≠ `veredito` sem `motivo` ⇒ 2 (AT-006); `obrigatoria` sem `descricao` ⇒ 2 (AT-007).
 Texto livre (`quem_faz`, `descricao`, `motivo`) até 300 caracteres. `valor_hora`, `vezes_mes`, `minutos_vez`,
 `reais_vez`, `multa_valor` e `multa_vezes_ano` informados têm de ser maiores que zero ⇒ senão 2, com o conserto
-"responda 'nao sei' ou um número maior que zero" (revisão D1, N1: zero dividiria a conta); `manter_reais`,
-`manter_horas` e `implantacao_horas` aceitam 0, menos a implantação, que tem de ser maior que zero.
+"responda 'nao sei' ou um número maior que zero" (revisão D1, N1: zero dividiria a conta); `manter_reais` e
+`manter_horas` aceitam 0; `implantacao_horas`, quando informada, tem de ser maior que zero (revisão D3, N2).
 
 **Rationale:** o formato de linhas é o que o aluno já vê na fila; cada chave vira uma pergunta, e a fatia 3 acrescenta
 chaves do realizado sem mudar as atuais.
@@ -318,6 +318,10 @@ def calcular(c):                     # só roda sobre a conta que o conferir ace
     v = "nao fazer" if p > 36 else "fatiar" if elefante else "fazer agora" if p <= 12 else "estacionar"
     if melhor and v in ("fazer agora", "fatiar"):
         v = "sem conta"                                        # melhor caso: só os vereditos ruins valem
+        # revisão D3, N1: o bloco do resultado leva "melhor_caso": true e o texto do UX review:
+        # "➖ Sem veredito ainda: no melhor caso, sem o custo de manter, ela se paga em cerca de N meses.
+        #  Com o custo de manter, posso dizer se vale."  Com "estacionar" ou "não fazer", o veredito vale e o
+        #  bloco acrescenta "(no melhor caso, sem o custo de manter)".
     eq = teto((I / 12 + manter) / g1)
     ...
 ```
@@ -442,12 +446,20 @@ Rodada D2 (2026-12-11, `EXTERNAL_REVIEW_20261211-163445`, US$ 0,0035): o revisor
 |---|---|---|---|
 | N1 (auditor) | HIGH | APLICADA | Pattern 1: `implantacao_horas` lida com `is None`, nunca `or`; o `calcular` só roda depois do `conferir`, que recusa 0; caso "implantação 0" no `casos.json` |
 
+Rodada D3 (2026-12-11, `EXTERNAL_REVIEW_20261211-163742`, US$ 0,0038): o revisor não apontou defeito; o auditor, 2.
+
+| Achado | Severidade | Veredito | Evidência |
+|---|---|---|---|
+| N1 (auditor) | HIGH | APLICADA | Pattern 1: o texto do melhor caso (UX review) e a chave `melhor_caso` no JSON; casos de melhor caso bom e ruim no `casos.json` conferem o texto |
+| N2 (auditor) | MED | APLICADA | Decision 2: a frase da implantação deixa de se contradizer (informada, maior que zero) |
+
 ---
 
 ## Revision History
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-11 | design-agent | revisão D3: texto do melhor caso e redação da implantação |
 | 1.2 | 2026-12-11 | design-agent | revisão D2: N1 aplicado (implantação 0 não vira o padrão) |
 | 1.1 | 2026-12-11 | design-agent | revisão D1: N1 aplicado (zero recusado) |
 | 1.0 | 2026-12-11 | design-agent | Decisions 1 a 7, manifest de 12 arquivos (nenhum teste fixa a versão da sdd-roadmap) |
