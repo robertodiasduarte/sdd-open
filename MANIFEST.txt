@@ -833,6 +833,7 @@ tests/test_f41_s4_fase_reservada.py
 tests/test_f42_quadro_token_arquivo.py
 tests/test_f51_assinatura.py
 tests/test_f55_assinatura_instalacao.py
+tests/test_f59_codigo_de_catalogo.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py
