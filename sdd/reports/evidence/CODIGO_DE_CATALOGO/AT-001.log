@@ -1,8 +1,4 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f59_codigo_de_catalogo.AT001_Proximo)
-test_ficha_e_investigacao_soltas_contam (test_f59_codigo_de_catalogo.AT001_Proximo) ... ok
-test_fila_com_f1_e_f2_da_f3 (test_f59_codigo_de_catalogo.AT001_Proximo) ... ok
-test_fila_so_com_ids_em_texto_da_f1 (test_f59_codigo_de_catalogo.AT001_Proximo) ... ok
-test_zero_a_esquerda_nao_conta (test_f59_codigo_de_catalogo.AT001_Proximo) ... ok
-Ran 4 tests in 2.851s
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT001_Proximo)
+Ran 4 tests in 2.704s
 OK
 [exit=0]
