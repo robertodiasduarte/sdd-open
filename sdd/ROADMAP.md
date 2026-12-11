@@ -172,10 +172,11 @@ corte: v2.31.1
 
 ## F53 Carteira de frentes: cada frente é um investimento
 - features: CARTEIRA_DE_FRENTES
-- proxima: /sdd-investigar de como a fila, o lint e o quadro leem prioridade, esforço e apetite; depois /sdd-define
+- proxima: /sdd-design da fatia 1 (DEFINE_CARTEIRA_DE_FRENTES, Ready for Design); em paralelo, o prompt para 5 alunos; fatia 2 = tese; fatia 3 = orçado × realizado, mais tarde
 - por que: o aluno não sabe priorizar: a prioridade é etiqueta sem conferência e nada mede o retorno de uma frente
 - prioridade: alta
 - esforco: elefante
+- branch: f53-carteira-de-frentes
 
 ## F57 Trava de segredo nos logs de evidência
 - features: TRAVA_SEGREDO_EVIDENCIA
