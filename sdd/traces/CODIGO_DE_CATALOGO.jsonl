@@ -1,3 +1,5 @@
 {"ts":"2026-12-11T16:35:48Z","feature":"CODIGO_DE_CATALOGO","src":"fase","evento":"inicio","fase":"define"}
 {"ts":"2026-12-11T16:43:02Z","feature":"CODIGO_DE_CATALOGO","src":"verify-gate","kind":"","exit":5,"define":"sdd/features/DEFINE_CODIGO_DE_CATALOGO.md"}
 {"ts":"2026-12-11T16:43:41Z","feature":"CODIGO_DE_CATALOGO","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-11T16:46:33Z","feature":"CODIGO_DE_CATALOGO","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-11T16:50:07Z","feature":"CODIGO_DE_CATALOGO","src":"fase","evento":"fim","fase":"design"}
