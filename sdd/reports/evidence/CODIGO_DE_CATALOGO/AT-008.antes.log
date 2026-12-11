@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT008_SkillsEDocs)
+FAIL: test_docs_citam_o_incluir_sem_id_e_o_marcador (test_f59_codigo_de_catalogo.AT008_SkillsEDocs)
+FAIL: test_molde_da_ficha_usa_o_marcador (test_f59_codigo_de_catalogo.AT008_SkillsEDocs)
+FAIL: test_sdd_new_session_mostra_o_codigo (test_f59_codigo_de_catalogo.AT008_SkillsEDocs)
+FAIL: test_sdd_roadmap_inclui_sem_id (test_f59_codigo_de_catalogo.AT008_SkillsEDocs)
+Ran 4 tests in 0.001s
+FAILED (failures=4)
+[exit=]

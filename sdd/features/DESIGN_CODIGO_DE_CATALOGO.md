@@ -141,8 +141,10 @@ calculados uma vez. No `incluir` o código só existe depois de `buscar()` e pod
 nada muda para eles. No `incluir`:
 
 - tentativa 1: `primeiro = (texto, novo, ficha_atual, invest_atual, FID, FICHA_DA_VEZ, INVEST_DA_VEZ)`;
-- tentativa 2, **detecção de "o 1º push entrou"**: `texto == primeiro[1]` e a ficha e a investigação em
-  `<base>` nos caminhos do **1º** código iguais às trocadas com o 1º código ⇒ `ENVIADO` com `CODIGO: <1º>`, exit 0;
+- tentativa 2, **detecção de "o 1º push entrou"**: a ponta buscada (`base`) é o **próprio commit** que a 1ª
+  tentativa montou e enviou (`base == commit_1`) ⇒ `ENVIADO` com `CODIGO: <1º>`, exit 0. Vale para todos os verbos:
+  conteúdo igual vindo de outra sessão não conta como o nosso envio (revisão do DESIGN, N1); nos verbos que não são
+  `incluir`, esse caso cai no `10 NADA A FAZER` de sempre;
 - senão, recalcula: `fid2 = proximo_codigo(...)`; se `fid2 != primeiro[4]`, imprime
   `⚠️  o código mudou: F60 → F61 (outra sessão incluiu uma frente)` e segue com `preparar(fid2)`. As travas de
   "a ficha desta frente mudou" (linhas 643–646) não valem no `incluir`: o caminho é novo por construção.
@@ -474,6 +476,8 @@ N.A. — sem banco. Custo novo: um `git ls-tree` por tentativa no gravador e, no
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| R1 | aspas duplas internas no `cmd` do Verify Gate invalidariam o YAML | MED | REBATIDA_EVIDENCIA | o `verify-gate.sh` não carrega YAML: `field()` lê a linha e tira só as aspas das pontas (`sdd/bin/verify-gate.sh:240-245`); `verify-gate.sh --print` mostra o `cmd` íntegro; a mesma forma no DEFINE da F40 (`sdd/archive/F40_QUADRO_DATAS_INVESTIGACAO/DEFINE_F40_QUADRO_DATAS_INVESTIGACAO.md:110`), publicada |
+| N1 | "1º push entrou" por igualdade de texto daria falso positivo se outra sessão gravasse o mesmo conteúdo | HIGH | APLICADA | Decision 4: a detecção passa a ser `base == commit_1` (o sha que esta sessão enviou); teste `AT002_Reenvio.test_primeiro_envio_entrou_e_nao_duplica` |
 
 ---
 
@@ -482,6 +486,7 @@ N.A. — sem banco. Custo novo: um `git ls-tree` por tentativa no gravador e, no
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-11 | design-agent | Decisions 1–8, manifest de 15 arquivos |
+| 1.1 | 2026-12-11 | design-agent | revisão D1 (codex + deepseek, EXTERNAL_REVIEW_20261211-135058): N1 aplicada na Decision 4; R1 rebatida |
 
 ---
 
