@@ -246,7 +246,9 @@ def calcular(c):
         I = PADRAO_ESFORCO[c["esforco"]]
     base.update(implantacao_horas=fr(I), implantacao_informada=informada, poupa_horas=int(meio_para_cima(I)))
     H = c.get("valor_hora")
-    multa = c.get("multa_valor") is not None
+    multa = c.get("multa_valor") is not None or c.get("multa_vezes_ano") is not None
+    if multa and (c.get("multa_valor") is None or c.get("multa_vezes_ano") is None):
+        return sem_conta(FALTA_VOLUME, base)                  # revisão 1, R2: "não sei" numa das duas
     if multa:
         V, por_vez_r = Q(1), c["multa_valor"] * c["multa_vezes_ano"] / 12
     else:

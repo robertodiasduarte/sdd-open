@@ -273,6 +273,22 @@ class AT005_NaoFazer(BaseGravador):
         self.assertIn("o custo de manter come o ganho", saida)
         self.assertIn("24 horas poupadas", saida)
 
+    def test_at005_nao_fazer_com_recuo_ou_comentario(self):
+        """Revisão 1, R1: o gravador lê escolha e motivo como o carteira.sh (recuo vale, comentário não)."""
+        campos = self.completa(caso("ganho menor")["entrada"], motivo="manter custa mais")
+        texto = texto_conta(campos).replace("- escolha:", "  - escolha:").replace("- motivo:", "  - motivo:")
+        conta = self.escreve(self.tmp, "recuo.md", texto)
+        rc, out = self.grava("incluir", "--nome", "Com recuo", "--features", "F8_R", "--conta", str(conta), "--push")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("- decisao: descartada 2026-12-11, não fazer: manter custa mais; poupa 24 h", self.no_bare())
+        bom = self.completa(caso("conciliacao com IA")["entrada"])
+        texto = texto_conta(bom) + "<!--\n- escolha: nao fazer\n- motivo: exemplo\n-->\n"
+        conta = self.escreve(self.tmp, "comentario.md", texto)
+        rc, out = self.grava("incluir", "--nome", "Com comentario", "--features", "F9_C", "--conta", str(conta),
+                             "--push")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("decisao", self.no_bare().split("## F4")[1])
+
     def test_at005_lista_soma_as_horas(self):
         a = self.arquivo(self.completa(caso("ganho menor")["entrada"], motivo="manter custa mais"), "a.md")
         b = self.arquivo(self.completa(caso("painel")["entrada"], motivo="só se paga em décadas"), "b.md")

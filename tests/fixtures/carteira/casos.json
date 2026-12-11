@@ -65,6 +65,22 @@
                    "prazo": "cerca de 2 meses", "equilibrio_vezes_mes": null, "custo_unidade": null}
     },
     {
+      "nome": "multa com as vezes num ano em nao sei (AT-009; revisao 1, R2)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar entrega a obrigação acessória", "multa_valor": "1200",
+                  "multa_vezes_ano": "nao sei", "valor_hora": "50", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "formiga"},
+      "esperado": {"veredito": "sem conta", "falta": "quantas vezes por mês e quanto tempo (ou quanto em reais)",
+                   "payback_meses": null}
+    },
+    {
+      "nome": "multa com o valor em nao sei (AT-009; revisao 1, R2)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar entrega a obrigação acessória", "multa_valor": "nao sei",
+                  "multa_vezes_ano": "2", "valor_hora": "50", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "formiga"},
+      "esperado": {"veredito": "sem conta", "falta": "quantas vezes por mês e quanto tempo (ou quanto em reais)",
+                   "payback_meses": null}
+    },
+    {
       "nome": "sem valor da hora, tudo em horas, payback de 12 meses exatos (AT-009, AT-012)",
       "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere a nota", "vezes_mes": "180",
                   "minutos_vez": "0,7", "valor_hora": "nao sei", "manter_reais": "0", "manter_horas": "0,1",
