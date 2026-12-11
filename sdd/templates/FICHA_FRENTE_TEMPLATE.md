@@ -1,8 +1,9 @@
-# <ID> <nome da frente>
+# {{CODIGO}} <nome da frente>
 
 <!-- Ficha da frente: uma por frente, em sdd/frentes/<ID>.md na branch padrão. Grave só pelo gravador:
-     bash sdd/bin/roadmap-gravar.sh incluir <ID> … --ficha <arquivo>   (frente nova)
-     bash sdd/bin/roadmap-gravar.sh ficha <ID> --de <arquivo>          (trocar a ficha)
+     bash sdd/bin/roadmap-gravar.sh incluir --nome … --features … --ficha <arquivo>   (frente nova)
+     bash sdd/bin/roadmap-gravar.sh ficha <ID> --de <arquivo>                        (trocar a ficha)
+     {{CODIGO}} vira o código da frente (F<n>), que o gravador dá: escreva-o no título e onde citaria o número.
      As 7 seções são fixas e nesta ordem; uma seção pode ficar vazia ("não sei" deixa vazio).
      Só Objetivo, Benefícios e Principais funções saem no quadro publicado (roadmap.sh quadro --json, até 600
      caracteres cada). Diagnóstico, Decisões, Perguntas abertas e Prompt de início ficam só no repositório.

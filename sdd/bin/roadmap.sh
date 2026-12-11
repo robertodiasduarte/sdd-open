@@ -881,9 +881,22 @@ def primeiro_commit(*args):
     return data_valida(out[0].strip()[:10]) if out else None
 
 
+PRIMEIRO_DA_FRENTE = {}
+
+
+def primeiro_da_frente(fid):
+    """F59: (sha, data) do primeiro commit da padrão em que a fila ganhou o título "## <ID> ", ou (None, None).
+    Com cache: o cadastro do JSON (F40) e o aviso de código fora do molde (lint) leem o mesmo commit."""
+    if fid not in PRIMEIRO_DA_FRENTE:
+        out = git_ok("log", "--reverse", "--format=%H %ci", REF, "-G", "^## " + fid + "( |$)", "--", FILA).splitlines()
+        PRIMEIRO_DA_FRENTE[fid] = (out[0].split(" ", 1)[0], data_valida(out[0].split(" ", 1)[1].strip()[:10])) \
+            if out else (None, None)
+    return PRIMEIRO_DA_FRENTE[fid]
+
+
 def cadastro(fid):
     """F40: o primeiro commit da padrão em que a fila ganhou o título "## <ID> " (renomear a frente não muda a data)."""
-    return primeiro_commit("-G", "^## " + fid + "( |$)", "--", FILA)
+    return primeiro_da_frente(fid)[1]
 
 
 def investigacoes_da_padrao():
@@ -1339,6 +1352,24 @@ for i, f in enumerate(ativas):
         AVISOS.append(("%s (prioridade alta) está abaixo de %s (prioridade baixa)" % (f.id, ", ".join(baixas)),
                        "a prioridade é etiqueta e não reordena: mova a frente (roadmap-gravar.sh mover %s --antes-de "
                        "%s) ou mude a prioridade." % (f.id, baixas[0])))
+# F59: frente nova recebe o código do gravador (F<n>); ID em texto cadastrado depois da 1ª F<n> veio de pacote velho ou
+# de edição à mão. A ordem é a dos commits da fila (a data empata no mesmo dia); sem cadastro (ensaio), sem aviso.
+CODIGO = re.compile(r"^F[1-9][0-9]*$")
+ORDEM_FILA = {sha: i for i, sha in enumerate(git_ok("rev-list", "--reverse", REF, "--", FILA).split())}
+numeradas = [(ORDEM_FILA[s], f.id) for f in FRENTES if CODIGO.match(f.id)
+             for s in [primeiro_da_frente(f.id)[0]] if s in ORDEM_FILA]
+if numeradas:
+    primeira_numerada, primeira_id = min(numeradas)
+    for f in FRENTES:
+        fsha = primeiro_da_frente(f.id)[0] if not CODIGO.match(f.id) else None
+        if fsha in ORDEM_FILA and ORDEM_FILA[fsha] > primeira_numerada:
+            AVISOS.append(("frente %s com código fora do molde F<n>, cadastrada depois da %s" % (f.id, primeira_id),
+                           "frente nova recebe o código do gravador (roadmap-gravar.sh incluir, sem ID); a pasta com "
+                           "pacote velho grava ID escrito: atualize o pacote nela (bin/sdd-open.sh upgrade)."))
+for f in FRENTES:
+    if re.match(r"^F0[0-9]+$", f.id):
+        AVISOS.append(("frente %s com zero à esquerda" % f.id,
+                       "o código não tem zeros à esquerda (F59, não F059); o nome continua valendo."))
 for nome, erros in FICHAS_RUINS:
     AVISOS.append(("ficha fora do molde: %s (%s)" % (nome, erros[0][1]),
                    "regrave a ficha pelo gravador (roadmap-gravar.sh ficha <ID> --de <arquivo>); até lá ela não "

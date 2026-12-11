@@ -535,7 +535,7 @@ class AT008_GravarApetite(test_f33s2_roadmap_ligacao.Base):
         return texto.split("## %s " % fid, 1)[1].split("\n## ", 1)[0].strip().splitlines()[1:]
 
     def test_incluir_editar_e_apagar(self):
-        rc, out = self.grava("incluir", "F3", "--nome", "Tres", "--features", "F3_TRES", "--por-que", "teste",
+        rc, out = self.grava("incluir", "--nome", "Tres", "--features", "F3_TRES", "--por-que", "teste",
                              "--apetite", "20 h", "--push")
         self.assertEqual(rc, 0, out)
         passos = [(self.bloco("F3"), ["- features: F3_TRES", "- por que: teste", "- apetite: 20 h"])]

@@ -135,7 +135,7 @@ class AT002_ValorForaDaLista(Base):
 
     def test_gravador_recusa_sem_commit(self):
         antes = self.commits_main()
-        rc, out = self.grava("incluir", "F3", "--nome", "Agenda", "--features", "F3_AGENDA", "--prioridade", "urgente",
+        rc, out = self.grava("incluir", "--nome", "Agenda", "--features", "F3_AGENDA", "--prioridade", "urgente",
                              "--push")
         self.assertEqual(rc, 2, out)
         rc, out = self.grava("editar", "F1", "--esforco", "baleia", "--push")
@@ -211,12 +211,12 @@ class AT005_FichaNaoEhFase(Base):
 class AT006_GravadorUmCommit(Base):
     def test_incluir_com_ficha_um_commit_com_os_dois_arquivos(self):
         antes = self.commits_main()
-        arq = self.arquivo("f3.md", ficha(titulo="# F3 Agenda"))
-        rc, out = self.grava("incluir", "F3", "--nome", "Agenda", "--features", "F3_AGENDA", "--prioridade", "média",
+        arq = self.arquivo("f3.md", ficha(titulo="# {{CODIGO}} Agenda"))   # F59: o gravador dá o código (F3)
+        rc, out = self.grava("incluir", "--nome", "Agenda", "--features", "F3_AGENDA", "--prioridade", "média",
                              "--esforco", "elefante", "--ficha", arq)
         self.assertEqual(rc, 0, out)
         self.assertEqual(self.commits_main(), antes, "sem --push não envia")
-        rc, out = self.grava("incluir", "F3", "--nome", "Agenda", "--features", "F3_AGENDA", "--prioridade", "média",
+        rc, out = self.grava("incluir", "--nome", "Agenda", "--features", "F3_AGENDA", "--prioridade", "média",
                              "--esforco", "elefante", "--ficha", arq, "--push")
         self.assertEqual(rc, 0, out)
         self.assertEqual(self.commits_main(), antes + 1)
@@ -239,10 +239,10 @@ class AT006_GravadorUmCommit(Base):
 
     def test_ficha_invalida_ou_frente_inexistente_recusa(self):
         antes = self.commits_main()
-        ruim = self.arquivo("ruim.md", ficha().replace("## Decisões", "## Escolhas"))
+        ruim = self.arquivo("ruim.md", ficha(titulo="# {{CODIGO}} Agenda").replace("## Decisões", "## Escolhas"))
         rc, out = self.grava("ficha", "F1", "--de", ruim, "--push")
         self.assertEqual(rc, 2, out)
-        rc, out = self.grava("incluir", "F3", "--nome", "Agenda", "--features", "F3_AGENDA", "--ficha", ruim, "--push")
+        rc, out = self.grava("incluir", "--nome", "Agenda", "--features", "F3_AGENDA", "--ficha", ruim, "--push")
         self.assertEqual(rc, 2, out)
         boa = self.arquivo("boa.md", ficha())
         rc, out = self.grava("ficha", "F9", "--de", boa, "--push")

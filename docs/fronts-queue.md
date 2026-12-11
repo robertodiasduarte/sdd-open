@@ -94,13 +94,24 @@ forces.
 | Verb | Does |
 |---|---|
 | `criar --de <file>` | creates the queue (only when it does not exist) |
-| `incluir <ID> --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>] [--investigacao <file>]` | adds a front (no position: at the end); with `--ficha`, the queue and `sdd/frentes/<ID>.md` in the same commit; with `--investigacao`, also `sdd/investigacoes/<ID>.md` |
+| `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>] [--investigacao <file>]` | adds a front (no position: at the end), with the code the writer gives (see below); with `--ficha`, the queue and `sdd/frentes/F<n>.md` in the same commit; with `--investigacao`, also `sdd/investigacoes/F<n>.md` |
 | `ficha <ID> --de <file>` | writes or replaces the front's card (one commit with only it) |
 | `investigacao <ID> --de <file>` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB) |
 | `feature <ID> <FEATURE>` | adds a feature to a front |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
 | `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <value>]` | changes a key (`""` removes it) |
 | `encerrar\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | records the decision (date: today, unless given) |
+
+**The front's code.** `incluir` takes no ID: the writer gives the code `F<n>`, with n = 1 + the highest number among
+the queue's `F<n>` IDs and the `F<n>.md` cards and investigations on the fetched default branch (`F1` in a queue with
+none; no leading zeros). If the push is rejected because another session added a front, the number is recomputed on the
+2nd try ("o código mudou: F60 → F61"). The output gives the code on the line `CODIGO: F<n>`; without `--push`,
+`CODIGO PROVISÓRIO: F<n>`, which may change on push. In the card and the investigation, write `{{CODIGO}}` in the title
+and wherever you would cite the number: the writer replaces it with the code (in the `ficha <ID>` and
+`investigacao <ID>` verbs, with the given `<ID>`). A card title with a hand-written code is refused (`2`); `incluir`
+with an ID is a usage error (`64`). Older fronts with text IDs stay valid; `lint` warns about a text-ID front added
+after the first `F<n>` (it came from a folder with a package older than `v2.48.0`) and about an ID with a leading zero
+(`F059`).
 
 Exit codes: `0` OK · `2` the queue would be invalid (also unknown front, repeated id, second decision) · `10` nothing
 changes · `11` no queue (use `criar`) · `20` fetch failed or push rejected twice · `64` usage (no `origin`, no git

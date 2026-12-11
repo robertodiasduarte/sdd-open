@@ -9,14 +9,19 @@
 #
 # USO-INICIO
 #   roadmap-gravar.sh criar --de <arquivo>                              cria a fila (só quando ela não existe)
-#   roadmap-gravar.sh incluir <ID> --nome <nome> --features <A,B> [--depois-de <IDs>] [--branch <b>]
+#   roadmap-gravar.sh incluir --nome <nome> --features <A,B> [--depois-de <IDs>] [--branch <b>]
 #                     [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
 #                     [--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>]
 #                     [--investigacao <arquivo>]
-#                                                                       frente nova (sem posição: no fim); com --ficha,
-#                                                                       a fila e sdd/frentes/<ID>.md no mesmo commit;
-#                                                                       com --investigacao, sdd/investigacoes/<ID>.md junto
-#   roadmap-gravar.sh ficha <ID> --de <arquivo>                         grava ou troca a ficha da frente (só ela)
+#                                                                       frente nova (sem posição: no fim), com o código
+#                                                                       F<n> dado aqui (o próximo número; F59); com
+#                                                                       --ficha, a fila e sdd/frentes/F<n>.md no mesmo
+#                                                                       commit; com --investigacao, sdd/investigacoes/
+#                                                                       F<n>.md junto. Na ficha e na investigação,
+#                                                                       {{CODIGO}} vira o código; a saída diz
+#                                                                       CODIGO: F<n> (sem --push, CODIGO PROVISÓRIO)
+#   roadmap-gravar.sh ficha <ID> --de <arquivo>                         grava ou troca a ficha da frente (só ela;
+#                                                                       {{CODIGO}} vira o <ID>)
 #   roadmap-gravar.sh investigacao <ID> --de <arquivo>                  grava ou troca a investigação inicial (só ela):
 #                                                                       texto em UTF-8, não vazio, até 100 KB
 #   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
@@ -80,6 +85,8 @@ SINONIMO = {"esforço": "esforco"}
 FICHAS = "sdd/frentes"
 INVESTIGACOES = "sdd/investigacoes"   # F40: a investigação inicial, permanente
 TETO_INVESTIGACAO = 100 * 1024     # bytes: texto de pesquisa, não anexo
+CODIGO = re.compile(r"^F([1-9][0-9]*)$")   # F59: o código da frente, dado pelo gravador no incluir
+MARCADOR = "{{CODIGO}}"                    # F59: na ficha e na investigação, vira o código da frente
 PALAVRA = {0: "OK", 2: "REPROVOU", 10: "NADA A FAZER", 11: "PULADO", 20: "BLOQUEADO", 64: "ERRO DE USO"}
 
 
@@ -242,10 +249,15 @@ elif VERBO == "feature":
     POS[1] = POS[1].strip()
     if not POS[1] or "," in POS[1]:
         uso("feature pede uma feature só, sem vírgula", "rode o verbo uma vez para cada feature.")
+elif VERBO == "incluir":
+    # F59 (D3): um alocador só; o número escolhido fora daqui colide com o de outra pasta e muda no reenvio
+    if POS:
+        uso("incluir não recebe o ID da frente (recebeu: %s)" % " ".join(POS),
+            "tire o ID: o gravador dá o código da frente (F<n>, o próximo número), e a saída o mostra em CODIGO:.")
 else:
     exige(1, "o <ID> da frente")
 if VERBO == "incluir" and not ("--nome" in OPC and "--features" in OPC):
-    uso("incluir pede --nome e --features", "ex.: incluir F35 --nome \"Relatório\" --features F35_RELATORIO")
+    uso("incluir pede --nome e --features", "ex.: incluir --nome \"Relatório\" --features RELATORIO")
 if VERBO == "mover" and sum(1 for k in ("--antes-de", "--topo", "--fim") if k in OPC) != 1:
     uso("mover pede uma posição: --antes-de <ID>, --topo ou --fim", "passe uma das três.")
 if VERBO == "editar" and not OPC:
@@ -290,6 +302,11 @@ elif VERBO == "incluir" and "--ficha" in OPC:
     FICHA_NOVA = ler_ficha_arquivo(OPC["--ficha"])
 if FICHA_NOVA is not None:
     FICHA_NOVA = normalizar(FICHA_NOVA)
+    if VERBO == "incluir":
+        titulo = next((l for l in FICHA_NOVA.splitlines() if l.startswith("# ") or l == "#"), None)
+        if titulo is not None and MARCADOR not in titulo:
+            recusa('o título da ficha traz um código escrito à mão ("%s"); nada foi enviado' % titulo[:60],
+                   "escreva %s no título (# %s <nome>): o gravador põe ali o código que der à frente." % (MARCADOR, MARCADOR))
 
 # F40: a investigação inicial (sdd/investigacoes/<ID>.md) vai no mesmo commit, como a ficha
 INVEST_NOVA = None
@@ -390,10 +407,8 @@ def aplicar(texto):
         print("sem %s na origin/%s: não há fila para mudar." % (FILA, PADRAO))
         fim(11, "crie a fila com: bash sdd/bin/roadmap-gravar.sh criar --de <rascunho> (a skill sdd-roadmap conduz).")
     f = Fila(texto)
-    fid = POS[0]
+    fid = FID
     if VERBO == "incluir":
-        if not ID.match(fid):
-            recusa('id de frente fora do molde: "%s"' % fid, "use só letras, números e _ (ex.: F35).")
         if not OPC["--nome"].strip():
             recusa("nome vazio", "toda frente tem nome; passe um em --nome.")
         if fid in f.ids():
@@ -500,7 +515,7 @@ def validar_ficha(texto):
     """F38: a ficha passa pelo leitor (roadmap.sh ficha --checar), o mesmo que a lê para o quadro."""
     d = tempfile.mkdtemp(prefix="sdd-roadmap-ficha-")
     try:
-        caminho = os.path.join(d, "%s.md" % POS[0])
+        caminho = os.path.join(d, "%s.md" % FID)
         with open(caminho, "w", encoding="utf-8", newline="") as h:
             h.write(texto)
         leitor = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "roadmap.sh")
@@ -577,9 +592,30 @@ def buscar():
                "salve o sdd/ROADMAP.md em UTF-8 (com a pessoa, na branch padrão) e rode de novo; nada foi enviado.")
 
 
-MSG = "roadmap: criar a fila" if VERBO == "criar" else "roadmap: %s %s" % (VERBO, POS[0])
-CAMINHO_FICHA = "%s/%s.md" % (FICHAS, POS[0]) if POS else None
-CAMINHO_INVEST = "%s/%s.md" % (INVESTIGACOES, POS[0]) if POS else None
+FID = MSG = CAMINHO_FICHA = CAMINHO_INVEST = FICHA_DA_VEZ = INVEST_DA_VEZ = None
+
+
+def preparar(fid):
+    """F59: o estado que depende do código da frente. No incluir, refeito a cada tentativa (o código pode mudar no
+    reenvio); nos outros verbos, uma vez, com o <ID> dado. O marcador vira o código antes de validar e de gravar."""
+    global FID, MSG, CAMINHO_FICHA, CAMINHO_INVEST, FICHA_DA_VEZ, INVEST_DA_VEZ
+    FID = fid
+    MSG = "roadmap: criar a fila" if VERBO == "criar" else "roadmap: %s %s" % (VERBO, fid)
+    CAMINHO_FICHA = "%s/%s.md" % (FICHAS, fid) if fid else None
+    CAMINHO_INVEST = "%s/%s.md" % (INVESTIGACOES, fid) if fid else None
+    FICHA_DA_VEZ = FICHA_NOVA.replace(MARCADOR, fid) if FICHA_NOVA is not None else None
+    INVEST_DA_VEZ = INVEST_NOVA.replace(MARCADOR, fid) if INVEST_NOVA is not None else None
+
+
+def proximo_codigo(base, texto):
+    """F59 (Decision 1): 1 + o maior n entre os IDs F<n> da fila e as fichas e investigações F<n>.md da padrão
+    buscada; sem nenhum, F1. Zero à esquerda e ID em texto não contam."""
+    nums = [int(m.group(1)) for m in (CODIGO.match(i) for i in (Fila(texto).ids() if texto is not None else [])) if m]
+    for nome in git_ok("ls-tree", "--name-only", base, "--", FICHAS + "/", INVESTIGACOES + "/").splitlines():
+        m = CODIGO.match(os.path.basename(nome)[:-3]) if nome.endswith(".md") else None
+        if m:
+            nums.append(int(m.group(1)))
+    return "F%d" % (max(nums or [0]) + 1)
 
 
 def doc_em(base, caminho):
@@ -617,81 +653,103 @@ def bloco_de(texto, fid):
     return None
 
 
-primeiro = None   # (texto, novo) da 1ª tentativa
-if FICHA_NOVA is not None:
-    validar_ficha(FICHA_NOVA)
+primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit) da 1ª tentativa
 if INVEST_NOVA is not None:
     validar_investigacao(INVEST_NOVA)
+if VERBO != "incluir":
+    preparar(POS[0] if POS else None)
+    if FICHA_DA_VEZ is not None:
+        validar_ficha(FICHA_DA_VEZ)
 for tentativa in (1, 2):
     base, texto = buscar()
+    if primeiro is not None and VERBO == "incluir" and base == primeiro[5]:
+        # F59 (revisão do DESIGN, N1): o 1º push entrou e só a resposta se perdeu; a prova é a ponta da padrão ser o
+        # próprio commit enviado (conteúdo igual vindo de outra sessão não é o nosso envio)
+        print("CODIGO: %s" % primeiro[4])
+        print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
+        fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
+    if VERBO == "incluir":
+        # F59 (Decision 4): o código sai da padrão desta tentativa; outra sessão pode ter incluído uma frente no meio
+        fid = proximo_codigo(base, texto)
+        if primeiro is not None and fid != primeiro[4]:
+            print("⚠️  o código mudou: %s → %s (outra sessão incluiu uma frente)" % (primeiro[4], fid))
+        preparar(fid)
+        if FICHA_DA_VEZ is not None:
+            validar_ficha(FICHA_DA_VEZ)
     ficha_atual = ficha_em(base) if FICHA_NOVA is not None else None
     invest_atual = doc_em(base, CAMINHO_INVEST) if INVEST_NOVA is not None else None
-    if primeiro is not None:
-        if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_NOVA)
-                and (INVEST_NOVA is None or invest_atual == INVEST_NOVA)):
-            # o 1º push entrou e só a resposta se perdeu (revisão D2, item 4b)
+    if primeiro is not None and VERBO != "incluir":
+        if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_DA_VEZ)
+                and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)):
+            # o 1º push entrou e só a resposta se perdeu, ou outra sessão gravou o mesmo: o resultado é o pedido
+            # (revisão D2, item 4b)
             print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
             fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
         # editar, feature, encerrar e descartar: o bloco da frente mudou ⇒ para; uma frente incluída ou movida por outra
         # sessão não importa a eles. mover: qualquer mudança de ordem ⇒ para, porque reaplicar a posição apagaria a
-        # ordem da outra sessão (revisão do código, item 1; rodada 3, N1). incluir: o leitor confere o --antes-de.
+        # ordem da outra sessão (revisão do código, item 1; rodada 3, N1). incluir: o código é recalculado acima e o
+        # leitor confere o --antes-de.
         mudou = []
-        if VERBO not in ("criar", "incluir", "mover") and bloco_de(texto, POS[0]) != bloco_de(primeiro[0], POS[0]):
-            mudou = [POS[0]]
+        if VERBO not in ("criar", "mover") and bloco_de(texto, FID) != bloco_de(primeiro[0], FID):
+            mudou = [FID]
         if VERBO == "mover" and texto is not None and Fila(texto).ids() != Fila(primeiro[0]).ids():
-            mudou = [POS[0]]
+            mudou = [FID]
         if FICHA_NOVA is not None and ficha_atual != primeiro[2]:
-            mudou = [POS[0]]   # F38: outra sessão gravou a ficha desta frente; regravar apagaria a dela
+            mudou = [FID]   # F38: outra sessão gravou a ficha desta frente; regravar apagaria a dela
         if INVEST_NOVA is not None and invest_atual != primeiro[3]:
-            mudou = [POS[0]]   # F40: idem para a investigação inicial
+            mudou = [FID]   # F40: idem para a investigação inicial
         if mudou:
             # outra sessão mexeu na mesma frente: reaplicar apagaria a mudança dela sem avisar (revisão D2, item 4a)
             print("🛑 roadmap-gravar: a frente %s mudou na origin/%s enquanto esta gravação era enviada; nada foi enviado."
                   % (mudou[0], PADRAO))
             fim(20, "rode bash sdd/bin/roadmap.sh estado, veja a fila nova e peça a mudança de novo se ela ainda vale.")
     novo = aplicar(texto)
-    if primeiro is None:
-        primeiro = (texto, novo, ficha_atual, invest_atual)
     validar(novo)
     arquivos = {FILA: novo}
     if FICHA_NOVA is not None:
         if VERBO == "incluir" and ficha_atual is not None:
             recusa("já existe a ficha %s na origin/%s" % (CAMINHO_FICHA, PADRAO),
-                   "inclua sem --ficha e troque a ficha com: roadmap-gravar.sh ficha %s --de <arquivo>." % POS[0])
-        if VERBO == "ficha" and ficha_atual == FICHA_NOVA:
-            print("a ficha de %s já está assim na origin/%s." % (POS[0], PADRAO))
+                   "inclua sem --ficha e troque a ficha com: roadmap-gravar.sh ficha %s --de <arquivo>." % FID)
+        if VERBO == "ficha" and ficha_atual == FICHA_DA_VEZ:
+            print("a ficha de %s já está assim na origin/%s." % (FID, PADRAO))
             fim(10)
-        arquivos[CAMINHO_FICHA] = FICHA_NOVA
+        arquivos[CAMINHO_FICHA] = FICHA_DA_VEZ
     if INVEST_NOVA is not None:
         if VERBO == "incluir" and invest_atual is not None:
             recusa("já existe a investigação %s na origin/%s" % (CAMINHO_INVEST, PADRAO),
-                   "inclua sem --investigacao e troque com: roadmap-gravar.sh investigacao %s --de <arquivo>." % POS[0])
-        if VERBO == "investigacao" and invest_atual == INVEST_NOVA:
-            print("a investigação de %s já está assim na origin/%s." % (POS[0], PADRAO))
+                   "inclua sem --investigacao e troque com: roadmap-gravar.sh investigacao %s --de <arquivo>." % FID)
+        if VERBO == "investigacao" and invest_atual == INVEST_DA_VEZ:
+            print("a investigação de %s já está assim na origin/%s." % (FID, PADRAO))
             fim(10)
-        arquivos[CAMINHO_INVEST] = INVEST_NOVA
+        arquivos[CAMINHO_INVEST] = INVEST_DA_VEZ
     if VERBO in ("ficha", "investigacao"):
         del arquivos[FILA]   # a fila não muda: o commit leva só o documento
     commit = montar_commit(base, arquivos, MSG)
+    if primeiro is None:
+        primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit)
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
                                       lineterm=""):
             print(l)
         if FICHA_NOVA is not None:
-            for l in difflib.unified_diff((ficha_atual or "").splitlines(), FICHA_NOVA.splitlines(),
+            for l in difflib.unified_diff((ficha_atual or "").splitlines(), FICHA_DA_VEZ.splitlines(),
                                           "a/" + CAMINHO_FICHA, "b/" + CAMINHO_FICHA, lineterm=""):
                 print(l)
         if INVEST_NOVA is not None:
-            for l in difflib.unified_diff((invest_atual or "").splitlines(), INVEST_NOVA.splitlines(),
+            for l in difflib.unified_diff((invest_atual or "").splitlines(), INVEST_DA_VEZ.splitlines(),
                                           "a/" + CAMINHO_INVEST, "b/" + CAMINHO_INVEST, lineterm=""):
                 print(l)
         print("")
+        if VERBO == "incluir":
+            print("CODIGO PROVISÓRIO: %s (pode mudar no envio, se outra sessão incluir uma frente antes)" % FID)
         print("não enviado: a fila nova está pronta sobre a origin/%s (%s)." % (PADRAO, base[:7]))
         fim(0, "para gravar, rode o mesmo comando com --push (a skill sdd-roadmap pede o OK antes).")
     rc, _, err = git("push", "-q", "origin", "%s:refs/heads/%s" % (commit, PADRAO), env=REDE)
     if rc == 0:
         if git("rev-parse", REMOTA)[1].strip() != commit:
             git("update-ref", REMOTA, commit, base)
+        if VERBO == "incluir":
+            print("CODIGO: %s" % FID)
         print("ENVIADO: %s na origin/%s (%s)" % (commit[:7], PADRAO, MSG))
         fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
     print("⚠️  push recusado (tentativa %d de 2): %s" % (tentativa, primeira(err)))
