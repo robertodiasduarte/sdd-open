@@ -453,6 +453,12 @@ Rodada D3 (2026-12-11, `EXTERNAL_REVIEW_20261211-163742`, US$ 0,0038): o revisor
 | N1 (auditor) | HIGH | APLICADA | Pattern 1: o texto do melhor caso (UX review) e a chave `melhor_caso` no JSON; casos de melhor caso bom e ruim no `casos.json` conferem o texto |
 | N2 (auditor) | MED | APLICADA | Decision 2: a frase da implantação deixa de se contradizer (informada, maior que zero) |
 
+Rodada D4 (2026-12-11, `EXTERNAL_REVIEW_20261211-164036`, US$ 0,0031): o revisor não apontou defeito; o auditor, 1.
+
+| Achado | Severidade | Veredito | Evidência |
+|---|---|---|---|
+| N1 (auditor) | HIGH | REBATIDA_EVIDENCIA | Pattern 1, linha do `manter`: o `if c["manter_reais"]` vale para a expressão inteira, então com `manter_reais = 0` ela devolve `manter_horas` sem dividir; rodado em Python 3: `manter_reais=0, manter_horas=10, H=None` dá `manter = 10` |
+
 ---
 
 ## Revision History
