@@ -1,0 +1,21 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT002_Reenvio
+# sabotagem: sdd/bin/roadmap-gravar.sh: «        fid = proximo_codigo(base, texto)» → «        fid = primeiro[4] if primeiro else proximo_codigo(base, texto)» (cópia de HEAD 5d44837)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_outra_sessao_inclui_e_o_codigo_e_recalculado (test_f59_codigo_de_catalogo.AT002_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.IDgQ91/copia/tests/test_f59_codigo_de_catalogo.py", line 83, in test_outra_sessao_inclui_e_o_codigo_e_recalculado
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : ⚠️  push recusado (tentativa 1 de 2): ! [remote rejected] 182104d24b2e7845d8097d749e2350d86053a029 -> main (pre-receive hook declined)
+🛑 roadmap-gravar: a frente F3 já está na fila
+→ escolha outro id, ou use editar para mudar a que existe.
+RESULTADO: REPROVOU
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.302s
+
+FAILED (failures=1)
+[exit=1]

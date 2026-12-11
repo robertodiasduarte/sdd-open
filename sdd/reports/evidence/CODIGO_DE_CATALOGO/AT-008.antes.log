@@ -5,4 +5,5 @@ FAIL: test_sdd_new_session_mostra_o_codigo (test_f59_codigo_de_catalogo.AT008_Sk
 FAIL: test_sdd_roadmap_inclui_sem_id (test_f59_codigo_de_catalogo.AT008_SkillsEDocs)
 Ran 4 tests in 0.001s
 FAILED (failures=4)
-[exit=]
+
+[exit=1]

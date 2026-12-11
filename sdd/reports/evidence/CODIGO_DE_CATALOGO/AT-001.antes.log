@@ -5,4 +5,5 @@ FAIL: test_fila_so_com_ids_em_texto_da_f1 (test_f59_codigo_de_catalogo.AT001_Pro
 FAIL: test_zero_a_esquerda_nao_conta (test_f59_codigo_de_catalogo.AT001_Proximo)
 Ran 4 tests in 1.809s
 FAILED (failures=4)
-[exit=]
+
+[exit=1]

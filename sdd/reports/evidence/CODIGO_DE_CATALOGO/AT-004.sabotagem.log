@@ -1,0 +1,20 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f59_codigo_de_catalogo.AT004_IdPosicional
+# sabotagem: sdd/bin/roadmap-gravar.sh: «    if POS:» → «    if False:» (cópia de HEAD 5d44837)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_id_posicional_e_erro_de_uso_sem_rede (test_f59_codigo_de_catalogo.AT004_IdPosicional)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.TO56C1/copia/tests/test_f59_codigo_de_catalogo.py", line 149, in test_id_posicional_e_erro_de_uso_sem_rede
+    self.assertEqual(rc, 64, out)
+AssertionError: 20 != 64 : 🛑 roadmap-gravar: não consegui buscar a main do origin: fatal: Could not read from remote repository.
+→ confira a rede e o acesso ao remoto (git fetch origin) e rode de novo; nada foi enviado.
+RESULTADO: BLOQUEADO
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.403s
+
+FAILED (failures=1)
+[exit=1]

@@ -3,4 +3,5 @@ FAIL: test_texto_depois_da_primeira_numerada_avisa (test_f59_codigo_de_catalogo.
 FAIL: test_zero_a_esquerda_avisa (test_f59_codigo_de_catalogo.AT006_Lint)
 Ran 3 tests in 1.400s
 FAILED (failures=2)
-[exit=]
+
+[exit=1]
