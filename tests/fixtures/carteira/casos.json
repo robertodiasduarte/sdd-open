@@ -73,7 +73,7 @@
                    "liquido_horas_mes": "2", "payback_meses": "12", "prazo": "cerca de 12 meses",
                    "equilibrio_vezes_mes": 180,
                    "custo_unidade": {"em": "minutos", "hoje": "0,7", "solucao": "0,03"}},
-      "float_erra": "24 / (180 * 0.7 / 60 - 0.1) = 12.000000000000004, que daria estacionar"
+      "float_erra": "24 / (180 * 0.7 / 60 - 0.1) em float passa de 12 por uma sobra no fim, e daria estacionar"
     },
     {
       "nome": "payback de 36 meses exatos (AT-012)",

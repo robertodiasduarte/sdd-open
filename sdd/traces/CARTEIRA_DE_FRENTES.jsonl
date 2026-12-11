@@ -5,3 +5,4 @@
 {"ts":"2026-12-11T19:26:55Z","feature":"CARTEIRA_DE_FRENTES","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-11T19:42:46Z","feature":"CARTEIRA_DE_FRENTES","src":"fase","evento":"fim","fase":"design"}
 {"ts":"2026-12-11T19:43:38Z","feature":"CARTEIRA_DE_FRENTES","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-11T20:03:01Z","feature":"CARTEIRA_DE_FRENTES","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_CARTEIRA_DE_FRENTES.md"}
