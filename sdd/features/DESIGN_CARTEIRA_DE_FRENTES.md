@@ -119,7 +119,10 @@ Regras do `conferir`: chave desconhecida ou repetida ⇒ 2; valor com quebra de 
 gravador recusa o arquivo cujas linhas de valor tragam `\r` sozinho ou caractere de controle (AT-013); número aceita
 vírgula ou ponto decimal, sem separador de milhar; `veredito` ≠ o calculado ⇒ 2 (um valor colado não muda o
 veredito gravado); `escolha` ≠ `veredito` sem `motivo` ⇒ 2 (AT-006); `obrigatoria` sem `descricao` ⇒ 2 (AT-007).
-Texto livre (`quem_faz`, `descricao`, `motivo`) até 300 caracteres.
+Texto livre (`quem_faz`, `descricao`, `motivo`) até 300 caracteres. `valor_hora`, `vezes_mes`, `minutos_vez`,
+`reais_vez`, `multa_valor` e `multa_vezes_ano` informados têm de ser maiores que zero ⇒ senão 2, com o conserto
+"responda 'nao sei' ou um número maior que zero" (revisão D1, N1: zero dividiria a conta); `manter_reais`,
+`manter_horas` e `implantacao_horas` aceitam 0, menos a implantação, que tem de ser maior que zero.
 
 **Rationale:** o formato de linhas é o que o aluno já vê na fila; cada chave vira uma pergunta, e a fatia 3 acrescenta
 chaves do realizado sem mudar as atuais.
@@ -282,6 +285,11 @@ def num(v):
         raise Invalida("número fora do molde: %s" % v)
     return Q(v)
 
+def positivo(chave, q):            # revisão D1, N1: hora, vezes, minutos e reais nunca 0
+    if q is not None and q <= 0:
+        raise Invalida("%s igual a zero" % chave)
+    return q
+
 def calcular(c):
     if c["tipo"] == "obrigatoria":
         return {"veredito": "obrigatoria"}
@@ -359,7 +367,7 @@ def mascarar(s):
 
 Cada AT tem um método `test_at0NN_*`. Casos mínimos do `casos.json`: conciliação (AT-002), painel (AT-002), conciliação
 com IA (AT-003), ganho = manter e ganho < manter (AT-004), receita, multa, sem valor da hora com tudo em horas, "não sei"
-na 2ª e na 4ª (melhor caso bom e ruim), obrigatória, elefante, implantação informada de 41 h, payback 12 e 36 exatos,
+na 2ª e na 4ª (melhor caso bom e ruim), valor da hora e vezes por mês iguais a zero (recusa, revisão D1), obrigatória, elefante, implantação informada de 41 h, payback 12 e 36 exatos,
 centavo terminado em 5, equilíbrio já inteiro e entrada "0,1" (AT-012).
 
 **Sabotagens:**
@@ -418,8 +426,13 @@ frentes "não fazer" com o total poupado e as "sem conta".
 
 ## Advisor Ledger
 
-Revisão adversarial do DESIGN: pendente. O `sdd-fluxo.sh review-design` diz se ela é exigida; a decisão de rodá-la é do
-Roberto (engines do `review.revisor1` e do `review.auditor`).
+Rodada D1 (2026-12-11, `EXTERNAL_REVIEW_20261211-163237`): revisor `codex` (gpt-6.1-sol), auditor
+`openrouter:deepseek/deepseek-v4-flash`, US$ 0,0029; exigida por `review-design` (4 arquivos novos). O revisor não
+apontou defeito; o auditor trouxe 1 achado novo.
+
+| Achado | Severidade | Veredito | Evidência |
+|---|---|---|---|
+| N1 (auditor) | HIGH | APLICADA | Decision 2: hora, vezes, minutos, reais e multa iguais a zero recusados pelo `conferir` e pelo `conta` (exit 2); Pattern 1 ganha `positivo()`; caso no `casos.json` |
 
 ---
 
@@ -427,6 +440,7 @@ Roberto (engines do `review.revisor1` e do `review.auditor`).
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-11 | design-agent | revisão D1: N1 aplicado (zero recusado) |
 | 1.0 | 2026-12-11 | design-agent | Decisions 1 a 7, manifest de 12 arquivos (nenhum teste fixa a versão da sdd-roadmap) |
 
 ---
