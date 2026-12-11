@@ -156,7 +156,7 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
 
 ## The front's account: `carteira.sh`
 
-Before a front goes into the queue, `sdd-roadmap` (1.4.0) asks the effort and **4 questions, one at a time**: who
+Before a front goes into the queue, `sdd-roadmap` (1.5.0) asks the effort and **4 questions, one at a time**: who
 does it today and how (the role, never the person's name); how many times a month and how long each time (or how
 much money comes in or stops going out); what one hour of that person is worth (`nao sei` is fine when everything is
 in hours); and how much the front costs per month to keep (tool or AI, people reviewing, exceptions). The numbers
@@ -186,7 +186,7 @@ come from the script, never from mental math:
 - **No money on the board.** The writer refuses `R$` followed by a number in `--nome`, `--por-que`, `--proxima`,
   `--motivo` and the "não fazer" reason, and `roadmap.sh ficha --checar` refuses it in the 3 public sections of the
   card. `quadro --json` masks any `R$ <number>` already recorded as `R$ …`, with the same keys. Needs package
-  `v2.48.0` or newer.
+  `v2.49.0` or newer.
 
 ## Publishing the board: `roadmap-publicar.sh`
 

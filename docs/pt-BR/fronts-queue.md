@@ -151,7 +151,7 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
 
 ## A conta da frente: `carteira.sh`
 
-Antes de uma frente entrar na fila, a `sdd-roadmap` (1.4.0) pergunta o esforço e **4 perguntas, uma por vez**: quem
+Antes de uma frente entrar na fila, a `sdd-roadmap` (1.5.0) pergunta o esforço e **4 perguntas, uma por vez**: quem
 faz hoje e como (o cargo, nunca o nome da pessoa); quantas vezes por mês e quanto tempo cada vez (ou quanto dinheiro
 entra ou deixa de sair); quanto vale a hora de quem faz (`nao sei` vale quando tudo vem em horas); e quanto a frente
 custa por mês para manter (ferramenta ou IA, gente revisando, exceções). Os números vêm do script, nunca da conta de
@@ -181,7 +181,7 @@ cabeça:
   <N> h`. O `carteira.sh lista` soma as horas poupadas. Contrariar um veredito grava o motivo na conta.
 - **Nenhum real no quadro.** O gravador recusa `R$` seguido de número em `--nome`, `--por-que`, `--proxima`,
   `--motivo` e no motivo do "não fazer", e o `roadmap.sh ficha --checar` recusa nas 3 seções públicas da ficha. O
-  `quadro --json` mascara como `R$ …` todo `R$ <número>` já gravado, com as mesmas chaves. Pede o pacote `v2.48.0` ou
+  `quadro --json` mascara como `R$ …` todo `R$ <número>` já gravado, com as mesmas chaves. Pede o pacote `v2.49.0` ou
   mais novo.
 
 ## Publicar o quadro: `roadmap-publicar.sh`

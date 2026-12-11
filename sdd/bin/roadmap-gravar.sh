@@ -721,7 +721,11 @@ def validar_conta(texto):
         # revisão 1, R1: lê como o carteira.sh lê (sem BOM, sem comentário, linha com recuo)
         limpo = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), texto.lstrip("\ufeff"),
                        flags=re.S)                             # rodada 2, R1: a quebra do comentário fica
-        campos = dict(re.findall(r"(?m)^[ \t]*-\s+(escolha|motivo|data):[ \t]*(.*?)\s*$", limpo))
+        campos = {}                                            # rodada 3, R2: linha a linha, strip() como o carteira.sh
+        for l in limpo.replace("\r\n", "\n").split("\n"):
+            m = re.match(r"^-\s+(escolha|motivo|data):[ \t]*(.*)$", l.strip())
+            if m:
+                campos[m.group(1)] = m.group(2).strip()
         if campos.get("escolha") != "nao fazer":
             return None
         motivo = campos.get("motivo", "")

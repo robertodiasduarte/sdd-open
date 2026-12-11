@@ -381,10 +381,13 @@ centavo terminado em 5, equilíbrio já inteiro e entrada "0,1" (AT-012).
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | AT-004 | `sdd/bin/carteira.sh` | `if liq <= 0:` | `if liq < 0:` | ganho = manter deixa de sair "não fazer" |
-| AT-012 | `sdd/bin/carteira.sh` | `v = "nao fazer" if p > 36 else` | `v = "nao fazer" if p >= 36 else` | payback de 36 meses exatos sai "não fazer" |
+| AT-012 | `sdd/bin/carteira.sh` | `v = "nao fazer" if p > NAO_FAZER_ACIMA else` | `v = "nao fazer" if p >= NAO_FAZER_ACIMA else` | payback de 36 meses exatos sai "não fazer" |
 | AT-008 | `sdd/bin/roadmap.sh` | `return RS_NUM.sub("R$ …", s) if isinstance(s, str) else s` | `return s` | o JSON traz "R$ 1.600" |
-| AT-013 | `sdd/bin/roadmap-gravar.sh` | o teste de caractere de controle na conta | `False` | conta com `\r` na linha de valor é gravada |
-| AT-006 | `sdd/bin/carteira.sh` | a recusa de escolha ≠ veredito sem motivo | `pass` | conta contrariada sem motivo passa |
+| AT-013 | `sdd/bin/roadmap-gravar.sh` | `if CONTROLE.search(linha.replace("\t", " ")):` | `if False:` | conta com `\r` na linha de valor é gravada |
+| AT-006 | `sdd/bin/carteira.sh` | `raise Invalida("A escolha difere do veredito e não tem motivo", "escreva o motivo em uma frase.")` | `pass` | conta contrariada sem motivo passa |
+
+No Build, os trechos acima são os do código (o limite de 36 virou a constante `NAO_FAZER_ACIMA`); a F59 mudou o `incluir`
+no meio do Build, e a conta passou a usar o código `F<n>` que o gravador dá (BUILD_REPORT, desvios).
 
 ---
 

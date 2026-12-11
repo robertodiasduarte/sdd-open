@@ -1,7 +1,7 @@
 """F53, fatia 1: a conta da frente (carteira de frentes).
 
 sdd/bin/carteira.sh (conta, conferir, lista), o --conta e o verbo conta do roadmap-gravar.sh, a máscara de reais do
-roadmap.sh quadro --json e o texto da sdd-roadmap 1.4.0. A fórmula tem uma fonte só: tests/fixtures/carteira/casos.json.
+roadmap.sh quadro --json e o texto da sdd-roadmap 1.5.0. A fórmula tem uma fonte só: tests/fixtures/carteira/casos.json.
 Cada AT do DEFINE_CARTEIRA_DE_FRENTES tem um método test_at0NN_*; os do gravador rodam sobre um bare local (sem rede),
 com a base da F33S2.
 """
@@ -294,6 +294,12 @@ class AT005_NaoFazer(BaseGravador):
         self.assertEqual(rc, 0, out)
         self.assertIn("- decisao: descartada 2026-12-11, não fazer: manter custa mais; poupa 24 h",
                       self.no_bare().split("## F5")[1])
+        texto = texto_conta(campos).replace("- escolha: nao fazer", "- escolha:\u00a0nao fazer\u00a0")
+        conta = self.escreve(self.tmp, "nbsp.md", texto)
+        rc, out = self.grava("incluir", "--nome", "Com nbsp", "--features", "F6_N", "--conta", str(conta), "--push")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("- decisao: descartada 2026-12-11, não fazer: manter custa mais; poupa 24 h",
+                      self.no_bare().split("## F6")[1])
 
     def test_at005_lista_soma_as_horas(self):
         a = self.arquivo(self.completa(caso("ganho menor")["entrada"], motivo="manter custa mais"), "a.md")

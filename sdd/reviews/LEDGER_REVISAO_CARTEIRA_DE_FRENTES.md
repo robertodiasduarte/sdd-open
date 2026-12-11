@@ -5,6 +5,7 @@
 
 Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4-flash`.
 
+revisor2: dispensado rodada=3 — sem superfície de risco
 revisor2: dispensado rodada=2 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco
 revisor2: dispensado rodada=D4 — sem superfície de risco
@@ -26,3 +27,6 @@ revisor2: dispensado rodada=D1 — sem superfície de risco
 | R2 | MED | REBATIDA_EVIDENCIA | rodada=2 | o mesmo da rodada 1 (R3): na multa V = 1 é artifício do DEFINE; o auditor discordou com evidência (DISAGREE_EVIDENCE) | nao | EXTERNAL_REVIEW_20261211-181453 |
 | R3 | MED | REBATIDA_EVIDENCIA | rodada=2 | DESIGN, carteira.sh lista: sem conta é o veredito de uma conta gravada; frente sem sdd/contas/<ID>.md é da fila de antes da F53 (AT-011) e listá-las encheria a revisão com a fila inteira | nao | EXTERNAL_REVIEW_20261211-181453 |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | carteira.sh calcular: no melhor caso manter = 0 e ganho > 0 (zeros recusados pelo conferir), então líquido <= 0 nunca ocorre no melhor caso; o não fazer por payback > 36 já leva a nota (ramo da linha 315) | nao | EXTERNAL_REVIEW_20261211-181453 |
+| R1 | MED | REBATIDA_EVIDENCIA | rodada=3 | o mesmo das rodadas 1 e 2: na multa V = 1 é artifício do DEFINE; o auditor discordou (DISAGREE_CONCERN) | nao | EXTERNAL_REVIEW_20261211-182105 |
+| R2 | MED | APLICADA | rodada=3 | roadmap-gravar.sh validar_conta lê linha a linha com strip(), como o carteira.sh (espaço Unicode some dos dois lados); caso com espaço não separável no test_at005_nao_fazer_com_recuo_ou_comentario, vermelho antes | nao | EXTERNAL_REVIEW_20261211-182105 |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=3 | o mesmo N1 da rodada 2: no melhor caso manter = 0 e ganho > 0, então o ramo nunca se paga não ocorre com melhor_caso; o próprio auditor diz que as validações impedem o cenário | nao | EXTERNAL_REVIEW_20261211-182105 |
