@@ -188,3 +188,10 @@ corte: v2.31.1
 - por que: a LM-037 mordeu 2 vezes; promoção aceita no lote de 2026-12-10
 - prioridade: média
 - esforco: formiga
+
+## F59 Código de catálogo: frente, feature e fatia
+- features: CODIGO_DE_CATALOGO
+- branch: f59-codigo-de-catalogo
+- por que: ID de frente é texto livre e feature não tem código: renomear desliga o histórico
+- prioridade: média
+- esforco: girafa
