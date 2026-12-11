@@ -1,0 +1,20 @@
+feature_id: CODIGO_DE_CATALOGO
+slice_id: s1
+versao: 2.48.0
+data: 2026-12-11
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-008 verdes (20 testes da F59), vermelhos antes do código (AT-007 já verde); 5 sabotagens pegas; Verify Gate --strict 0 com publish-gate e a suíte inteira; report-lint, gate-shell-evidencia e ledger da revisão verdes"
+descricao: "o roadmap-gravar.sh incluir não recebe mais o ID: dá o código da frente (F<n>, o próximo número), recalcula se outra sessão incluiu antes e mostra CODIGO: na saída; a ficha usa o marcador {{CODIGO}} no título; o lint avisa frente nova fora do molde F<n>"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.48.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261211-161858 sha256=b2cd1fa21bb7ceb2e42acce4fcb795e29d04c76df71c664d0a3a0f650a71975b diversidade=modelo"
+avisos:
+  - "a s2 (código da feature na fila, no DEFINE, no ledger e no quadro) fica para a próxima release: estado parcial"
+  - "1ª rodada da revisão externa: o codex falhou (exit 67, cota); refeita com qwen3.7-plus e deepseek-v4-flash pela OpenRouter, 0 achados"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "docs/cli-conventions.md não cita o ID posicional do incluir como erro de uso (64); a fronts-queue.md cita"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+flow:
+  autonomous: true

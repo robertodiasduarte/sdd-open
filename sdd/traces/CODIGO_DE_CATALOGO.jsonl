@@ -8,3 +8,5 @@
 {"ts":"2026-12-11T19:28:17Z","feature":"CODIGO_DE_CATALOGO","src":"fase","evento":"inicio","fase":"release"}
 {"ts":"2026-12-11T20:04:22Z","feature":"CODIGO_DE_CATALOGO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CODIGO_DE_CATALOGO.md"}
 {"ts":"2026-12-11T20:04:36Z","feature":"CODIGO_DE_CATALOGO","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-11T20:05:14Z","feature":"CODIGO_DE_CATALOGO","src":"curator","kind":"colher","exit":0,"deltas":11,"ajudou":11,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":2,"sugestoes":0}
+{"ts":"2026-12-11T20:48:56Z","feature":"CODIGO_DE_CATALOGO","src":"fase","evento":"fim","fase":"release"}
