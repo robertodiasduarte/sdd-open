@@ -719,7 +719,8 @@ def validar_conta(texto):
             recusa("a conta está fora do molde; nada foi enviado",
                    "corrija a conta (molde sdd/templates/CONTA_FRENTE_TEMPLATE.md) e rode de novo.")
         # revisão 1, R1: lê como o carteira.sh lê (sem BOM, sem comentário, linha com recuo)
-        limpo = re.sub(r"<!--.*?-->", "", texto.lstrip("\ufeff"), flags=re.S)
+        limpo = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), texto.lstrip("\ufeff"),
+                       flags=re.S)                             # rodada 2, R1: a quebra do comentário fica
         campos = dict(re.findall(r"(?m)^[ \t]*-\s+(escolha|motivo|data):[ \t]*(.*?)\s*$", limpo))
         if campos.get("escolha") != "nao fazer":
             return None

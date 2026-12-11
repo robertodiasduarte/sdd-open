@@ -5,6 +5,7 @@
 
 Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4-flash`.
 
+revisor2: dispensado rodada=2 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco
 revisor2: dispensado rodada=D4 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
@@ -21,3 +22,7 @@ revisor2: dispensado rodada=D1 — sem superfície de risco
 | R1 | HIGH | APLICADA | rodada=1 | roadmap-gravar.sh validar_conta lê escolha, motivo e data como o carteira.sh (sem BOM, sem comentário, linha com recuo); teste test_at005_nao_fazer_com_recuo_ou_comentario, vermelho antes | nao | EXTERNAL_REVIEW_20261211-174811 |
 | R2 | MED | APLICADA | rodada=1 | carteira.sh calcular: multa com o valor ou as vezes num ano em nao sei sai sem conta, em vez de TypeError; 2 casos novos no casos.json, vermelhos antes | nao | EXTERNAL_REVIEW_20261211-174811 |
 | R3 | MED | REBATIDA_EVIDENCIA | rodada=1 | DEFINE, Regras da conta: na multa V = 1 é artifício da conta (a multa acontece vezes num ano, não por mês); um equilíbrio em vezes por mês seria um número falso para o aluno; o auditor também discordou (DISAGREE_CONCERN) | nao | EXTERNAL_REVIEW_20261211-174811 |
+| R1 | HIGH | APLICADA | rodada=2 | roadmap-gravar.sh validar_conta troca o comentário pelas quebras que ele tinha, como o carteira.sh; caso de comentário entre duas linhas no test_at005_nao_fazer_com_recuo_ou_comentario, vermelho antes | nao | EXTERNAL_REVIEW_20261211-181453 |
+| R2 | MED | REBATIDA_EVIDENCIA | rodada=2 | o mesmo da rodada 1 (R3): na multa V = 1 é artifício do DEFINE; o auditor discordou com evidência (DISAGREE_EVIDENCE) | nao | EXTERNAL_REVIEW_20261211-181453 |
+| R3 | MED | REBATIDA_EVIDENCIA | rodada=2 | DESIGN, carteira.sh lista: sem conta é o veredito de uma conta gravada; frente sem sdd/contas/<ID>.md é da fila de antes da F53 (AT-011) e listá-las encheria a revisão com a fila inteira | nao | EXTERNAL_REVIEW_20261211-181453 |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | carteira.sh calcular: no melhor caso manter = 0 e ganho > 0 (zeros recusados pelo conferir), então líquido <= 0 nunca ocorre no melhor caso; o não fazer por payback > 36 já leva a nota (ramo da linha 315) | nao | EXTERNAL_REVIEW_20261211-181453 |

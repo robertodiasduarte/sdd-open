@@ -288,6 +288,12 @@ class AT005_NaoFazer(BaseGravador):
                              "--push")
         self.assertEqual(rc, 0, out)
         self.assertNotIn("decisao", self.no_bare().split("## F4")[1])
+        texto = texto_conta(campos).replace("\n- motivo:", "<!--\n-->- motivo:")
+        conta = self.escreve(self.tmp, "quebra.md", texto)
+        rc, out = self.grava("incluir", "--nome", "Com quebra", "--features", "F7_Q", "--conta", str(conta), "--push")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("- decisao: descartada 2026-12-11, não fazer: manter custa mais; poupa 24 h",
+                      self.no_bare().split("## F5")[1])
 
     def test_at005_lista_soma_as_horas(self):
         a = self.arquivo(self.completa(caso("ganho menor")["entrada"], motivo="manter custa mais"), "a.md")
