@@ -109,6 +109,18 @@ class AT002_SemCodigo(Base):
             self.assertNotIn("CODIGO:", out)
 
 
+class AT002_FilaComFeatureRepetida(Base):
+    FILA = FILA5
+
+    def test_codigo_reprova_como_todo_verbo(self):
+        for fila in (FILA5.replace("- features: C", "- features: A"), FILA5.replace("A, B", "A, B, A")):
+            self.com_fila(fila)
+            rc, out = self.codigo("A")
+            self.assertEqual(rc, 2, out)
+            self.assertNotIn("CODIGO:", out)
+            self.assertIn("RESULTADO: REPROVOU", out)
+
+
 class AT002_SemFila(f38.Base):
     def setUp(self):
         super().setUp()
@@ -202,7 +214,7 @@ class AT005_ContratoQueFica(Base):
     def test_feature_repetida_reprova(self):
         for fila in (FILA5.replace("- features: C", "- features: A"), FILA5.replace("A, B", "A, B, A")):
             self.com_fila(fila)
-            for args in (("lint",), ("codigo", "A")):
+            for args in (("lint",),):
                 rc, out = self.le(*args)
                 self.assertEqual(rc, 2, "%s: %s" % (args, out))
                 self.assertIn("RESULTADO: REPROVOU", out)
