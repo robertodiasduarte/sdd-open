@@ -11,7 +11,7 @@
 | **Date** | 2026-12-11 |
 | **Author** | ux-review-command |
 | **DEFINE** | [DEFINE_CARTEIRA_DE_FRENTES.md](../features/DEFINE_CARTEIRA_DE_FRENTES.md) |
-| **Status** | Ready for Design (com o U-01 decidido pelo Roberto) |
+| **Status** | Ready for Design |
 | **Lentes** | 2 recomendações · 0 alertas — não mudam o Status |
 
 ---
@@ -57,7 +57,7 @@ funções; benefícios e prioridade saem rascunhados da conta, para o aluno corr
 
 | ID | Prioridade | Achado | Recomendação |
 |---|---|---|---|
-| U-01 | MUST | A primeira inclusão chega a 10 perguntas (5 da ficha, 1 da investigação, 4 da conta). Viola "se tem que explicar, está errado": o próprio DEFINE diz que formulário longo vira resposta de qualquer jeito. A 1ª pergunta da conta ("quem faz hoje e como") repete os Benefícios ("para quem é, e o que melhora"), e a prioridade vira redundante com o veredito. | Ordem nova: o esforço e as 4 da conta primeiro (o esforço é entrada da conta), depois o veredito. "Não fazer" aceito ⇒ grava e termina ali, com 5 perguntas. Senão, a ficha pergunta só Objetivo e Principais funções; os Benefícios saem rascunhados da 1ª resposta da conta e a Prioridade sai do veredito (fazer agora ou fatiar ⇒ alta; estacionar ⇒ baixa), os dois mostrados no resumo antes do OK de gravar, onde o aluno corrige se quiser; a pergunta da investigação fica como hoje. De 10 para 8 perguntas, e o "não fazer" para em 5. **Decisão do Roberto.** |
+| U-01 | MUST | A primeira inclusão chega a 10 perguntas (5 da ficha, 1 da investigação, 4 da conta). Viola "se tem que explicar, está errado": o próprio DEFINE diz que formulário longo vira resposta de qualquer jeito. A 1ª pergunta da conta ("quem faz hoje e como") repete os Benefícios ("para quem é, e o que melhora"), e a prioridade vira redundante com o veredito. | Ordem nova: o esforço e as 4 da conta primeiro (o esforço é entrada da conta), depois o veredito. "Não fazer" aceito ⇒ grava e termina ali, com 5 perguntas. Senão, a ficha pergunta só Objetivo e Principais funções; os Benefícios saem rascunhados da 1ª resposta da conta e a Prioridade sai do veredito (fazer agora ou fatiar ⇒ alta; estacionar ⇒ baixa), os dois mostrados no resumo antes do OK de gravar, onde o aluno corrige se quiser; a pergunta da investigação fica como hoje. De 10 para 8 perguntas, e o "não fazer" para em 5. **Aceito pelo Roberto em 2026-12-11.** |
 | U-02 | MUST | Sem hierarquia, 6 números (líquido, payback, equilíbrio, 2 custos por unidade, veredito) competem. | Bloco fixo, nesta ordem: o veredito em negrito numa linha; "Se paga em …"; "Só se paga com pelo menos N … por mês (hoje: M)"; "Custo de cada …: hoje R$ X; com a solução R$ Y"; a frase de ordem de grandeza. A conta por extenso só se o aluno pedir. |
 | U-03 | MUST | Pergunta de número sem exemplo e sem unidade gera "muitas" e "depende". | Cada pergunta com um exemplo do escritório e a unidade esperada; o agente repete o que entendeu, com a unidade ("600 por mês, 2 minutos cada: 20 horas por mês"). Ver o texto proposto abaixo. |
 | U-04 | MUST | "Payback" e "ponto de equilíbrio" são termos que o DEFINE exige (AT-010), mas sozinhos pedem explicação. | Na primeira vez, o termo com a explicação junto: "se paga em 5 meses (o payback: o tempo para recuperar as horas investidas)". Glossário da skill com os 2 termos e os 4 vereditos. |
@@ -205,7 +205,7 @@ N.A. — texto corrido; linhas do bloco do resultado curtas, para caber numa jan
 
 ## Open UX Questions
 
-- U-01: ordem da inclusão (conta primeiro, ficha encurtada) — decisão do Roberto.
+- U-01: decidido em 2026-12-11 (Roberto): conta primeiro, ficha encurtada.
 - O teste com 5 alunos (em paralelo) usa o texto proposto acima.
 
 ---
@@ -214,10 +214,11 @@ N.A. — texto corrido; linhas do bloco do resultado curtas, para caber numa jan
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-11 | ux-review-command | U-01 aceito pelo Roberto |
 | 1.0 | 2026-12-11 | ux-review-command | U-01 a U-13, texto das 4 perguntas e do resultado |
 
 ---
 
 ## Next Step
 
-**Ready for:** `/sdd-design sdd/features/DEFINE_CARTEIRA_DE_FRENTES.md`, depois da decisão do U-01.
+**Ready for:** `/sdd-design sdd/features/DEFINE_CARTEIRA_DE_FRENTES.md`.

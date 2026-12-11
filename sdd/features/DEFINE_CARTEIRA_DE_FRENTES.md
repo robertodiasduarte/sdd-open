@@ -13,7 +13,7 @@
 | **Feature** | CARTEIRA_DE_FRENTES (frente F53, fatia 1) |
 | **Date** | 2026-12-11 |
 | **Author** | define-agent, com o Roberto (14 perguntas da ficha fechadas uma por vez) |
-| **Status** | Ready for UX Review |
+| **Status** | Ready for Design |
 | **Clarity Score** | 14/15 |
 
 ---
@@ -138,6 +138,7 @@ skill, coberto pelo AT-010).
 - [x] (sinal de conclusão) Teste com 5 alunos → em paralelo, por um prompt pronto depois do UX review; não segura o Build (Roberto)
 - [x] (dados) Reais no quadro → o gravador recusa `R$` com número nos textos públicos, e o `quadro --json` mascara o que já estiver gravado (decisão do agente: a recusa sozinha não alcança fichas antigas, I-24)
 - [x] (terminologia) "Elefante" na conta → a etiqueta elefante, ou implantação informada acima de 40 h (o topo da girafa, 5 dias × 8 h) (decisão do agente)
+- [x] (UX) Ordem da inclusão (U-01 do UX review) → o esforço e as 4 perguntas da conta primeiro; "não fazer" aceito termina ali, sem ficha; senão a ficha pergunta só Objetivo e Principais funções, e Benefícios (da 1ª resposta) e Prioridade (do veredito: fazer agora ou fatiar ⇒ alta; estacionar ⇒ baixa) vêm rascunhados no resumo antes do OK; de 10 para 8 perguntas (Roberto)
 - [x] (escopo) Fatia 2 (tese) → decidida nesta sessão (arquivo `sdd/TESE.md`, na primeira inclusão, uma seção por aplicativo) e especificada no DEFINE dela
 
 ### Session 2026-12-11 (governança)
@@ -241,7 +242,7 @@ o `cmd` sai ≠ 0 no primeiro termo.
 
 ## Open Questions
 
-None - ready for UX Review.
+None - ready for Design.
 
 ---
 
@@ -249,6 +250,7 @@ None - ready for UX Review.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-11 | define-agent | U-01 aceito: nova ordem da inclusão; Ready for Design |
 | 1.2 | 2026-12-11 | define-agent | S17 aplicado: AT-013 |
 | 1.1 | 2026-12-11 | define-agent | G09 aplicado: aritmética exata e AT-012 |
 | 1.0 | 2026-12-11 | define-agent | AT-001 a AT-011, fatia 1 |
@@ -257,5 +259,5 @@ None - ready for UX Review.
 
 ## Next Step
 
-**Ready for:** `/sdd-ux-review sdd/features/DEFINE_CARTEIRA_DE_FRENTES.md` (o texto que o aluno lê nas 4 perguntas, no
-veredito e nos avisos); depois `/sdd-design`.
+**Ready for:** `/sdd-design sdd/features/DEFINE_CARTEIRA_DE_FRENTES.md` (UX review em
+`sdd/reviews/UX_REVIEW_CARTEIRA_DE_FRENTES.md`, Ready for Design).
