@@ -172,7 +172,7 @@ corte: v2.31.1
 
 ## F53 Carteira de frentes: cada frente é um investimento
 - features: CARTEIRA_DE_FRENTES
-- proxima: /sdd-design da fatia 1 (DEFINE_CARTEIRA_DE_FRENTES, Ready for Design); em paralelo, o prompt para 5 alunos; fatia 2 = tese; fatia 3 = orçado × realizado, mais tarde
+- proxima: fatias 1 (v2.49.0) e 2, a tese (v2.51.0), publicadas; fatia 3 = orçado × realizado, quando houver alunos com frentes publicadas há 30 dias (prompt de retomada na ficha)
 - por que: o aluno não sabe priorizar: a prioridade é etiqueta sem conferência e nada mede o retorno de uma frente
 - prioridade: alta
 - esforco: elefante
