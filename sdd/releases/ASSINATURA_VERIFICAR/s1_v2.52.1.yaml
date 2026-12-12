@@ -10,9 +10,10 @@ descricao: "no começo de cada fase, as 6 skills repetem uma linha 🔏 (assinat
 deploy: release automática pelo workflow release.yml (push na main com a tag v2.52.1 no mesmo commit)
 trilha: completa
 feature_codigo: F55.3
-review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261212-113014 sha256=0ac87121df94aa00bf7d2d539eefb2dfe1fbd1870d9cf4c7e5ba04f3d15ff7d7 diversidade=vendor"
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261212-115119 sha256=bd28ad8c2946285e092c1eedf3c5de600fa1d09d661d348901a90af9d64a69fc diversidade=vendor"
 avisos:
   - "a v2.52.0 (789684c, ledger s1_v2.52.0.yaml) NÃO foi publicada: o release.yml reprovou no test_windows (subprocess em modo texto sem encoding num teste novo); a tag v2.52.0 ficou no remoto sem Release (apagar tag remota não está autorizado)"
+  - "o conserto do teste foi publicado na main por outra sessão (780d451), equivalente ao desta (1ccd8b1, que saiu vazio no rebase); a revisão da rodada 7 cobre o código final"
   - "antes do push da v2.52.0 rodaram só as suítes do gate; a suíte inteira, que pegaria a falha, rodou depois (LM-014)"
   - "a rodada 5 da revisão (diff de 1 linha) saiu rasa e não conta; a rodada 6 revisou o diff inteiro da frente (--base ad56489): 1 achado do auditor (grep -m1 no macOS), rebatido com medição"
   - "raio de impacto: versão das 6 skills, teste fora do MANIFEST.txt e o verificar nos textos da CLI; corrigidos em 3a7e6e2"

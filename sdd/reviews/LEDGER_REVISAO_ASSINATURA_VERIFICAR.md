@@ -21,6 +21,8 @@ verbo passa encoding; sem achados.
 A rodada 5 não conta: o revisor e o 2º revisor saíram rasos (menos de 30 s, diff de 1 linha). Rodada 6, o diff
 inteiro da frente (--base ad56489, 33 arquivos, US$ 0,0029): o revisor sem achados; 1 novo do auditor, rebatido com
 medição.
+Rodada 7, depois do rebase sobre o conserto equivalente que outra sessão publicou na main (780d451), o mesmo intervalo
+(US$ 0,0024): o revisor sem achados; 1 novo do auditor, rebatido: a mudança apontada é de outra frente.
 
 sem achados: rodada=D1 EXTERNAL_REVIEW_20261212-075446
 sem achados: rodada=4 EXTERNAL_REVIEW_20261212-085346
@@ -30,6 +32,7 @@ revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 17 arq
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 33 arquivos (limiar 8))
 revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 33 arquivos (limiar 8))
+revisor2: dispensado rodada=7 — sem superfície de risco (regra antiga: 34 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -39,3 +42,4 @@ revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 33 arq
 | R1 | HIGH | APLICADA | rodada=2 | teste: `test_atalho_que_nao_sai_nao_e_seguido` · bin/lib/versao.sh (sem_temporario: sem tirar o temporário, não escreve) | nao | EXTERNAL_REVIEW_20261212-081457 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | o $(…) tira a quebra do fim: com quebra, tail -c 1 dá vazio e nada é removido (medido); test_regrava_so_as_duas_linhas compara o registro inteiro, quebra final incluída | nao | EXTERNAL_REVIEW_20261212-081831 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=6 | medido: no macOS 26.7, `printf 'a\nb\na\n' \| /usr/bin/grep -m1 a` imprime 1 linha com rc 0 (BSD grep 2.6.0, GNU compatible); o AT-002 (🔏 conferida) passa no Mac e passou no job macOS do run 48974388774 | nao | EXTERNAL_REVIEW_20261212-113014 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=7 | a mudança em `sdd/WORKFLOW_CONTRACTS.yaml` é o commit d0f2f75 (docs(contratos), de outra frente), já na main antes desta rodada; entrou no diff só porque a revisão usou --base ad56489 para cobrir a frente inteira (`git log ad56489..HEAD -- sdd/WORKFLOW_CONTRACTS.yaml`) | nao | EXTERNAL_REVIEW_20261212-115119 |
