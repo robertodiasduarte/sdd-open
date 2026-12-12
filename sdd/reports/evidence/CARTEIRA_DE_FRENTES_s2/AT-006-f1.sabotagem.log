@@ -1,19 +1,19 @@
 $ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT006_Conferir.test_at006_contrariar_sem_motivo_recusa
-# sabotagem: sdd/bin/carteira.sh: «raise Invalida("A escolha difere do veredito e não tem motivo", "escreva o motivo em uma frase.")» → «pass» (cópia de HEAD 4a11d3e)
+# sabotagem: sdd/bin/carteira.sh: «raise Invalida("A escolha difere do veredito e não tem motivo", "escreva o motivo em uma frase.")» → «pass» (cópia de HEAD 0f95b7a)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_at006_contrariar_sem_motivo_recusa (test_f53_carteira_de_frentes.AT006_Conferir)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.ac8FIg/copia/tests/test_f53_carteira_de_frentes.py", line 182, in test_at006_contrariar_sem_motivo_recusa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oNXUxM/copia/tests/test_f53_carteira_de_frentes.py", line 182, in test_at006_contrariar_sem_motivo_recusa
     self.assertEqual(rc, 2, out)
-AssertionError: 0 != 2 : conta válida: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-2sofhbbd/conta.md (veredito fazer agora).
+AssertionError: 0 != 2 : conta válida: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ej7p_ln2/conta.md (veredito fazer agora).
 RESULTADO: OK
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.102s
+Ran 1 test in 0.095s
 
 FAILED (failures=1)
 [exit=1]

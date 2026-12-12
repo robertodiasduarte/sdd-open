@@ -1,12 +1,12 @@
 $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT003_Gravador)
-# sabotagem: sdd/bin/roadmap-gravar.sh: «if VERBO == "incluir" and tese_atual is not None:» → «if False:» (cópia de HEAD 4a11d3e)
+# sabotagem: sdd/bin/roadmap-gravar.sh: «if VERBO == "incluir" and tese_atual is not None:» → «if False:» (cópia de HEAD 0f95b7a)
 # sem a sabotagem: exit 0
 F..
 ======================================================================
 FAIL: test_at003_incluir_tese_com_tese_existente_recusado (test_f53s2_tese.AT003_Gravador)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.zs3d1y/copia/tests/test_f53s2_tese.py", line 151, in test_at003_incluir_tese_com_tese_existente_recusado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.cs29eE/copia/tests/test_f53s2_tese.py", line 151, in test_at003_incluir_tese_com_tese_existente_recusado
     self.assertEqual(rc, 2, out)
 AssertionError: 0 != 2 : CODIGO: F3
 ENVIADO: 0604884 na origin/main (roadmap: incluir F3)
@@ -15,7 +15,7 @@ RESULTADO: OK
 
 
 ----------------------------------------------------------------------
-Ran 3 tests in 2.824s
+Ran 3 tests in 2.776s
 
 FAILED (failures=1)
 [exit=1]

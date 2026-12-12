@@ -1,12 +1,12 @@
 $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT006_Trecho)
-# sabotagem: sdd/bin/carteira.sh: «    if len(t.split()) < TESE_MIN_PALAVRAS or nao_sei(t):» → «    if False:» (cópia de HEAD 4a11d3e)
+# sabotagem: sdd/bin/carteira.sh: «    if len(t.split()) < TESE_MIN_PALAVRAS or nao_sei(t):» → «    if False:» (cópia de HEAD 0f95b7a)
 # sem a sabotagem: exit 0
-....
+.....
 ======================================================================
 FAIL: test_at006_trecho_invalido_recusado (test_f53s2_tese.AT006_Trecho) (trecho='cada cliente')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HP276K/copia/tests/test_f53s2_tese.py", line 228, in test_at006_trecho_invalido_recusado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.8LtAjX/copia/tests/test_f53s2_tese.py", line 235, in test_at006_trecho_invalido_recusado
     self.assertEqual(rc, 2, out)
 AssertionError: 0 != 2 : CODIGO: F3
 ENVIADO: ff05161 na origin/main (roadmap: incluir F3)
@@ -18,9 +18,9 @@ RESULTADO: OK
 FAIL: test_at006_trecho_invalido_recusado (test_f53s2_tese.AT006_Trecho) (trecho='Atende pessoalmente cada cliente')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HP276K/copia/tests/test_f53s2_tese.py", line 231, in test_at006_trecho_invalido_recusado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.8LtAjX/copia/tests/test_f53s2_tese.py", line 238, in test_at006_trecho_invalido_recusado
     self.nada_mudou()
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HP276K/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.8LtAjX/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
     self.assertEqual(self.no_bare(), self.antes)
 AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- features: F9_X\n' != '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n'
   # Roadmap
@@ -42,7 +42,7 @@ AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- fe
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 3.551s
+Ran 6 tests in 3.805s
 
 FAILED (failures=2)
 [exit=1]

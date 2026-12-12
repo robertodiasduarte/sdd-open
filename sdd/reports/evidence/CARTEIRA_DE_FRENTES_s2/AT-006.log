@@ -1,7 +1,7 @@
 $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT006_Trecho)
 ......
 ----------------------------------------------------------------------
-Ran 6 tests in 3.659s
+Ran 6 tests in 3.732s
 
 OK
 [exit=0]

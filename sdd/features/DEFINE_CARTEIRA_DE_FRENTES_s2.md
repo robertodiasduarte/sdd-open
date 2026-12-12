@@ -105,7 +105,7 @@ num campo que o `quadro --json` lê (I-16, I-17).
 | AT-006 | Unwanted | **If** o `tese_trecho` não está numa resposta da tese palavra por palavra (espaços em sequência à parte), tem menos de 3 palavras, é "nao sei", vem sem `tese_porque`, ou não há tese gravada, **then** o gravador **shall** recusar a conta com o conserto, sem gravar a conta nem a fila | test |
 | AT-007 | Event-driven | **When** o aluno segue outro caminho que não o veredito com teto, the system **shall** exigir o motivo e gravá-lo na conta, e recusar a conta contrariada sem motivo | test |
 | AT-008 | Unwanted | **If** um valor da tese traz quebra de linha ou caractere de controle, passa de 300 caracteres, falta uma das 3 respostas ou repete o nome de um aplicativo, **then** o gravador **shall** recusar a gravação com o conserto, sem gravar a tese, a conta nem a fila; e a 1ª pergunta da tese **shall** orientar a responder com o tipo de cliente, não com o nome de pessoas | test |
-| AT-009 | Unwanted | **If** `sdd/TESE.md` existe na branch padrão, **then** o `roadmap.sh quadro` e o `quadro --json` **shall** sair sem nenhum trecho da tese e com o mesmo conjunto de chaves por frente que sem ela | test |
+| AT-009 | Ubiquitous | The system **shall continue to** sair do `roadmap.sh quadro` e do `quadro --json` sem nenhum trecho da tese, com `sdd/TESE.md` na branch padrão, e com o mesmo conjunto de chaves por frente que sem ela | test |
 | AT-010 | Ubiquitous | The system **shall continue to** dar o mesmo resultado para as contas sem `tese_trecho` (os 22 casos da fatia 1), para filas sem tese, para o `incluir` sem `--tese` e para o `conta <ID> --de` | test |
 
 N.A. considerados: **While** — nenhum estado contínuo (a tese é lida na hora, a cada chamada); **Where** — a
@@ -239,6 +239,7 @@ None - ready for UX Review.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-12 | build-agent | AT-009 reescrito como não-regressão (`shall continue to`): o quadro nunca leu a tese, e o teste passa antes do código; o critério não muda |
 | 1.1 | 2026-12-12 | define-agent | UX review aplicado; Ready for Design |
 | 1.0 | 2026-12-12 | define-agent | AT-001 a AT-010, fatia 2; S17 aplicado (AT-008) |
 

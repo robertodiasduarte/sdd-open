@@ -42,3 +42,6 @@ revisor2: dispensado rodada=5 — sem superfície de risco
 revisor2: dispensado rodada=6 — sem superfície de risco
 | N1 | MED | APLICADA | rodada=7 | carteira.sh entradas: tese_trecho e tese_porque presentes têm de vir os dois preenchidos (DESIGN, chaves opcionais: não vazias); teste: test_at006_trecho_e_porque_vazios_recusados, vermelho antes | nao | EXTERNAL_REVIEW_20261212-070031 |
 revisor2: dispensado rodada=7 — sem superfície de risco
+| R1 | LOW | REBATIDA_EVIDENCIA | rodada=8 | o teto do carteira.sh calcular olha só o veredito (r["veredito"] in TETO_TESE), não o caminho até ele; o ramo sem conta tem o caso "teto da tese: melhor caso fica sem conta" no casos.json, um caso por ramo como pede o AT-005 | nao | EXTERNAL_REVIEW_20261212-070525 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=8 | NAO_FAZER = None é global no roadmap-gravar.sh (linha 355), antes do laço; o incluir sem --conta passa no test_at010_incluir_e_conta_sem_tese_como_antes e nos testes da F33S2 | nao | EXTERNAL_REVIEW_20261212-070525 |
+revisor2: dispensado rodada=8 — sem superfície de risco

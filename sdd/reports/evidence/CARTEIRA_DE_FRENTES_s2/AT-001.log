@@ -1,7 +1,7 @@
 $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT001_Skill)
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.925s
+Ran 2 tests in 1.058s
 
 OK
 [exit=0]

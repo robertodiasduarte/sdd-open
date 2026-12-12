@@ -1,12 +1,12 @@
 $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT008_Controle)
-# sabotagem: sdd/bin/carteira.sh: «        if CONTROLE.search(bruta.replace("\t", " ")):» → «        if False:» (cópia de HEAD 4a11d3e)
+# sabotagem: sdd/bin/carteira.sh: «        if CONTROLE.search(bruta.replace("\t", " ")):» → «        if False:» (cópia de HEAD 0f95b7a)
 # sem a sabotagem: exit 0
 .
 ======================================================================
 FAIL: test_at008_tese_suja_recusada_sem_gravar_nada (test_f53s2_tese.AT008_Controle) (caso='quebra')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 295, in test_at008_tese_suja_recusada_sem_gravar_nada
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 311, in test_at008_tese_suja_recusada_sem_gravar_nada
     self.assertEqual(rc, 2, out)
 AssertionError: 0 != 2 : CODIGO: F3
 ENVIADO: 353296b na origin/main (roadmap: incluir F3)
@@ -18,9 +18,9 @@ RESULTADO: OK
 FAIL: test_at008_tese_suja_recusada_sem_gravar_nada (test_f53s2_tese.AT008_Controle) (caso='controle')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 297, in test_at008_tese_suja_recusada_sem_gravar_nada
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 313, in test_at008_tese_suja_recusada_sem_gravar_nada
     self.nada_mudou()
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
     self.assertEqual(self.no_bare(), self.antes)
 AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- features: F9_X\n' != '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n'
   # Roadmap
@@ -45,9 +45,9 @@ AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- fe
 FAIL: test_at008_tese_suja_recusada_sem_gravar_nada (test_f53s2_tese.AT008_Controle) (caso='longa')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 297, in test_at008_tese_suja_recusada_sem_gravar_nada
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 313, in test_at008_tese_suja_recusada_sem_gravar_nada
     self.nada_mudou()
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
     self.assertEqual(self.no_bare(), self.antes)
 AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- features: F9_X\n' != '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n'
   # Roadmap
@@ -72,9 +72,9 @@ AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- fe
 FAIL: test_at008_tese_suja_recusada_sem_gravar_nada (test_f53s2_tese.AT008_Controle) (caso='falta')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 297, in test_at008_tese_suja_recusada_sem_gravar_nada
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 313, in test_at008_tese_suja_recusada_sem_gravar_nada
     self.nada_mudou()
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
     self.assertEqual(self.no_bare(), self.antes)
 AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- features: F9_X\n' != '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n'
   # Roadmap
@@ -99,9 +99,9 @@ AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- fe
 FAIL: test_at008_tese_suja_recusada_sem_gravar_nada (test_f53s2_tese.AT008_Controle) (caso='repetido')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 297, in test_at008_tese_suja_recusada_sem_gravar_nada
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 313, in test_at008_tese_suja_recusada_sem_gravar_nada
     self.nada_mudou()
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.oQtZej/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Mx0tt9/copia/tests/test_f53s2_tese.py", line 52, in nada_mudou
     self.assertEqual(self.no_bare(), self.antes)
 AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- features: F9_X\n' != '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n'
   # Roadmap
@@ -123,7 +123,7 @@ AssertionError: '# Ro[114 chars]ois de: F1\n- features: F2_DOIS\n\n## F3 X\n- fe
 
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.579s
+Ran 2 tests in 1.627s
 
 FAILED (failures=5)
 [exit=1]

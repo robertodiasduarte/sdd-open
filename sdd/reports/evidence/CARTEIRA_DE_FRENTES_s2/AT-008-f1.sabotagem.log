@@ -1,12 +1,12 @@
 $ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT008_Reais.test_at008_quadro_mascara_o_que_ja_esta_gravado
-# sabotagem: sdd/bin/roadmap.sh: «return RS_NUM.sub("R$ …", s) if isinstance(s, str) else s» → «return s» (cópia de HEAD 4a11d3e)
+# sabotagem: sdd/bin/roadmap.sh: «return RS_NUM.sub("R$ …", s) if isinstance(s, str) else s» → «return s» (cópia de HEAD 0f95b7a)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_at008_quadro_mascara_o_que_ja_esta_gravado (test_f53_carteira_de_frentes.AT008_Reais)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.XfMpOo/copia/tests/test_f53_carteira_de_frentes.py", line 436, in test_at008_quadro_mascara_o_que_ja_esta_gravado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BBaoJ1/copia/tests/test_f53_carteira_de_frentes.py", line 436, in test_at008_quadro_mascara_o_que_ja_esta_gravado
     self.assertIsNone(RS_NUM.search(out), out)
 AssertionError: <re.Match object; span=(835, 839), match='R$ 1'> is not None : {
   "formato": 1,
@@ -105,7 +105,7 @@ AssertionError: <re.Match object; span=(835, 839), match='R$ 1'> is not None : {
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.594s
+Ran 1 test in 0.585s
 
 FAILED (failures=1)
 [exit=1]
