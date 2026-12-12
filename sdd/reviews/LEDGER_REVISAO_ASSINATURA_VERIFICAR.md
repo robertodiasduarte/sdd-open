@@ -14,12 +14,16 @@ pelo mesmo temporário desde a v2.17.
 Rodada 2, do código (US$ 0,0020): 1 achado grave (o `rm` do temporário que falha), o auditor concordou; aplicado em `aeaa9e4`.
 
 Rodada 3, do código (US$ 0,0021): o revisor sem achados; 1 novo do auditor, rebatido com medição.
+Rodada 4, do código depois do raio de impacto da release (US$ 0,0032): versão das 6 skills, teste no MANIFEST e o
+verificar nos textos da CLI; sem achados.
 
 sem achados: rodada=D1 EXTERNAL_REVIEW_20261212-075446
+sem achados: rodada=4 EXTERNAL_REVIEW_20261212-085346
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 33 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
