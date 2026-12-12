@@ -101,7 +101,8 @@
 
 ## Tarefas
 
-1. **DEFINE da fatia 2** — Pronto quando: `sdd/features/DEFINE_CARTEIRA_DE_FRENTES_s2.md` tem Clarity ≥ 12 e o bloco do gate.
+1. **Fatia 2 de ponta a ponta** — pipeline autônomo do Define à release, pelo Prompt de retomada. Pronto quando: a
+   release da fatia 2 está no ar e a ficha registra a versão.
 
 ## Ship
 
@@ -113,18 +114,55 @@
 ## Prompt de retomada
 
 ```text
-Retomar a feature CARTEIRA_DE_FRENTES (frente F53), fatia 2 (a tese do projeto).
+Retomar a feature CARTEIRA_DE_FRENTES (frente F53), fatia 2: a tese do projeto. Siga o pipeline autônomo até
+a release: /sdd-define → /sdd-ux-review → /sdd-design → /sdd-build → /sdd-release. Release com push autorizado
+pelo Roberto quando tudo estiver verde (gate --strict 0, revisão externa PRONTO, report-lint e trilha verdes).
 
-Contexto: a fatia 1 foi publicada na v2.49.0 (carteira.sh: a conta da frente com payback, equilíbrio, custo por
-unidade e veredito; --conta no incluir; não fazer com as horas poupadas; nenhum R$ no quadro).
 Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes · branch f53-carteira-de-frentes.
-Leia primeiro: sdd/handoffs/HANDOFF_CARTEIRA_DE_FRENTES.md, a ficha sdd/frentes/F53.md (aceites 11 a 13) e
-sdd/investigacoes/F53.md.
-Estado do gate: fatia 1 verde (Verify Gate --strict 0 em 2026-12-11); a fatia 2 ainda não tem DEFINE.
+Leia primeiro: esta ficha, sdd/frentes/F53.md (Decisões e o Prompt de início, aceites 11 a 13),
+sdd/investigacoes/F53.md e sdd/features/DEFINE_CARTEIRA_DE_FRENTES.md (fatia 1, para o formato e as decisões).
 
-Próxima ação: git fetch origin && git reset --keep origin/main e /sdd-define da fatia 2.
-Não faça: chave nova no quadro --json; a tese no quadro publicado; conta de cabeça (sempre pelo carteira.sh).
-Landmines: os dois leitores da conta leem igual; suíte com teste de sinal não roda com &.
+Setup: a pasta ficou atrás da main (a fatia 1 entrou por cherry-pick). Sobraram 3 arquivos locais fora de commit:
+sdd/traces/CARTEIRA_DE_FRENTES.jsonl (modificado), sdd/reports/CUSTO_CARTEIRA_DE_FRENTES.md e
+sdd/reports/CUSTO_FRENTE_F53.md (novos). Compare cada um com origin/main; se a main já tem tudo, descarte as cópias
+locais; se a cópia local tiver algo a mais, pare e mostre ao Roberto. Depois: git fetch origin && git reset --keep
+origin/main, e confirme árvore limpa.
+
+Escopo da fatia 2 (já decidido, não refaça):
+- Uma vez por aplicativo, 3 perguntas: que problema resolve e para quem; o que muda para a equipe ou para o
+  cliente; como o escritório quer ser conhecido.
+- A tese mora em sdd/TESE.md, nasce na primeira inclusão, uma seção por aplicativo. É pedida pela ausência do
+  arquivo, conferida por script, nunca pela memória do agente. "Depois" não bloqueia: a frente entra só com a
+  conta e o lembrete volta na revisão semanal. O agente nunca reescreve a tese sozinho.
+- A cada frente, nenhuma pergunta a mais: o agente confere a frente contra a tese e só fala quando vê contradição.
+  O alerta é recomendação; contrariar exige o motivo, gravado. A tese muda o veredito por regra, nunca por nota.
+- O texto da tese não sai no quadro publicado nem no quadro --json.
+Aceites: (11) sem a tese gravada, a inclusão pede as 3 perguntas antes da conta, conferido por script; "depois"
+não bloqueia; (12) frente que contradiz a tese recebe o alerta, e o aluno decide; (13) o texto da tese não sai
+no quadro.
+Fora: orçado × realizado (fatia 3), categoria aposta, horas empatadas, campos novos no quadro, tela da plataforma.
+
+Perguntas que o DEFINE fecha: se a tese entra no mesmo commit da 1ª frente; o formato do sdd/TESE.md e quem o
+confere; como a contradição é detectada sem critério inventado (regra explícita, não julgamento solto); o que a
+revisão semanal mostra quando falta a tese. Decisão de produto vai ao Roberto, uma pergunta por vez, explicada
+para leigo, com prós, contras e recomendação; o resto o agente decide e registra nas Clarifications.
+
+Artefatos: sdd/features/DEFINE_CARTEIRA_DE_FRENTES_s2.md e DESIGN_CARTEIRA_DE_FRENTES_s2.md; o ledger de revisão
+continua em sdd/reviews/LEDGER_REVISAO_CARTEIRA_DE_FRENTES.md (rodadas D<n> no DESIGN, inteiros no código).
+Release: próxima versão livre conferida na hora (a main já tem v2.50.0; outras frentes publicam em paralelo);
+sdd-roadmap sobe de 1.5.0 para a próxima minor; MANIFEST, docs/fronts-queue.md (en e pt-BR) e o molde juntos.
+
+Não faça: chave nova no quadro --json; a tese ou qualquer R$ no quadro publicado; conta de cabeça (sempre pelo
+carteira.sh); mexer na sdd-brainstorm, sdd-define ou sdd-new-session; --force; git add -A; imprimir a chave da
+OpenRouter (credenciais: set -a; . ~/.config/rdd-eval.env; set +a).
+Landmines da fatia 1:
+- Suíte e Verify Gate nunca com & nem nohup &: o teste de SIGINT da F23 cai. Use o run_in_background.
+- Não mexa na árvore com o gate rodando; código mudou, o gate deixa de valer.
+- Antes do gate final, git fetch e confira se a main andou nos mesmos arquivos (a F59 publicou no meio da fatia 1).
+- Quem lê sdd/TESE.md (o agente, o script e o gravador) lê do mesmo jeito: na fatia 1 os dois leitores da conta
+  divergiam e a revisão achou o mesmo defeito 3 vezes.
+- A colheita exige o BUILD_REPORT e a ficha commitados, e candidatos ao playbook em seção ativa.
+Fecho: ficha atualizada, colheita, quadro publicado; a worktree fica (falta a fatia 3).
 ```
 
 ---
