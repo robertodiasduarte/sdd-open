@@ -15,7 +15,7 @@
 | **Código** | F53.1/s2 |
 | **Date** | 2026-12-12 |
 | **Author** | define-agent, com o Roberto (2 decisões de produto, uma por vez; o resto decidido pelo agente e registrado) |
-| **Status** | Ready for UX Review |
+| **Status** | Ready for Design |
 | **Clarity Score** | 14/15 |
 
 ---
@@ -125,6 +125,7 @@ obrigatória não passa pela tese, coberto pelo AT-005 (a obrigatória fica).
 - [x] (edge cases) Trecho mínimo de 3 palavras → impede citar "o cliente" e chamar isso de contradição (decisão do agente)
 - [x] (edge cases) A tese trocada depois não reabre as contas antigas: o trecho é conferido na gravação da conta; o `lista` não refaz a conferência (decisão do agente: a conta é o registro do que se decidiu com a tese daquele dia)
 - [x] (terminologia) "Aplicativo" é a seção da tese; uma fila com um aplicativo só (o caso comum) tem uma seção. Uma 2ª seção entra pelo verbo `tese`, quando o aluno diz que a frente é de outro aplicativo (decisão do agente)
+- [x] (UX) UX review (U-01 a U-10) → a inclusão anuncia as 3 perguntas como "uma vez só", com o "depois" desde a 1ª; "depois" no meio guarda o respondido e o que falta vira "nao sei"; o veredito com teto mostra a origem na 1ª linha e o trecho citado na 2ª (decisão do agente, pela recomendação, com o pipeline delegado)
 - [x] (restrições) Versão da fórmula → continua `formula: 1`: as contas sem `tese_trecho` dão o mesmo resultado; o teto é uma regra sobre o veredito, gravada junto do trecho (decisão do agente; a G11 da fatia 1 pede a versão para o orçado × realizado, fatia 3)
 
 ### Session 2026-12-12 (governança)
@@ -238,11 +239,12 @@ None - ready for UX Review.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-12 | define-agent | UX review aplicado; Ready for Design |
 | 1.0 | 2026-12-12 | define-agent | AT-001 a AT-010, fatia 2; S17 aplicado (AT-008) |
 
 ---
 
 ## Next Step
 
-**Ready for:** `/sdd-ux-review sdd/features/DEFINE_CARTEIRA_DE_FRENTES_s2.md` (o texto da tese e do alerta é o que o
-aluno lê).
+**Ready for:** `/sdd-design sdd/features/DEFINE_CARTEIRA_DE_FRENTES_s2.md` (UX review em
+`sdd/reviews/UX_REVIEW_CARTEIRA_DE_FRENTES_s2.md`, Ready for Design).
