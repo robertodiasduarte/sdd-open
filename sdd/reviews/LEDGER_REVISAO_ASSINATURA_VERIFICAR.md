@@ -13,10 +13,13 @@ pelo mesmo temporário desde a v2.17.
 
 Rodada 2, do código (US$ 0,0020): 1 achado grave (o `rm` do temporário que falha), o auditor concordou; aplicado em `aeaa9e4`.
 
+Rodada 3, do código (US$ 0,0021): o revisor sem achados; 1 novo do auditor, rebatido com medição.
+
 sem achados: rodada=D1 EXTERNAL_REVIEW_20261212-075446
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -24,3 +27,4 @@ revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 17 arq
 | R2 | LOW | APLICADA | rodada=1 | teste: `test_registro_sem_quebra_no_fim_fica_sem` · bin/lib/versao.sh | nao | EXTERNAL_REVIEW_20261212-081012 |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=1 | o registro vai para o git, que só guarda o bit de execução; registro_escrever (init e upgrade) grava pelo mesmo .sddtmp + mv desde a v2.17 (bin/lib/versao.sh) | nao | EXTERNAL_REVIEW_20261212-081012 |
 | R1 | HIGH | APLICADA | rodada=2 | teste: `test_atalho_que_nao_sai_nao_e_seguido` · bin/lib/versao.sh (sem_temporario: sem tirar o temporário, não escreve) | nao | EXTERNAL_REVIEW_20261212-081457 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | o $(…) tira a quebra do fim: com quebra, tail -c 1 dá vazio e nada é removido (medido); test_regrava_so_as_duas_linhas compara o registro inteiro, quebra final incluída | nao | EXTERNAL_REVIEW_20261212-081831 |
