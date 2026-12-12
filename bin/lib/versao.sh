@@ -139,13 +139,18 @@ registro_impressoes() { tr -d '\r' < "${1}" | grep -E '^[0-9a-f]{64} [ *]' | reg
 # registro_hoje → a data de hoje, AAAA-MM-DD (SDD_OPEN_HOJE é a costura de teste).
 registro_hoje() { printf '%s\n' "${SDD_OPEN_HOJE:-$(date +%Y-%m-%d)}"; }
 
+# sem_temporario CAMINHO → 0 se o caminho não existe mais (apaga o que houver, atalho inclusive, sem segui-lo); 1 se ficou
+# (pasta sem permissão de escrita): quem chama não escreve, nem pelo atalho (revisão do código, rodadas 1 e 2, R1).
+sem_temporario() { rm -f "${1}" 2>/dev/null; [ ! -e "${1}" ] && [ ! -L "${1}" ]; }
+
 # registro_escrever DESTINO VERSAO [ASSINATURA] [TIPO] ← stdin: as impressões. Escreve num .sddtmp e troca com mv (nunca
 # pela metade). ASSINATURA (F51 no upgrade, F55 no init): "conferida" ou "não conferida (<motivo>)", na linha assinatura:.
 # TIPO (F55, 2ª etapa): instalação ou atualização, na linha "gravado: <tipo> <AAAA-MM-DD>", logo abaixo. Nenhum leitor
 # a procura: todos escolhem a linha pelo começo (versao: ou 64 hex).
 registro_escrever() {
   local dest="${1}" v="${2}" a="${3:-}" t="${4:-}"
-  rm -f "${dest}.sddtmp"   # um atalho deixado com esse nome levaria a escrita para outro arquivo (revisão, R1)
+  # um atalho deixado com o nome do temporário levaria a escrita para outro arquivo: sem conseguir tirá-lo, não escreve
+  sem_temporario "${dest}.sddtmp" || return 1
   {
     printf '# Registro do SDD Open: a versão instalada e a impressão (sha256) de cada arquivo que veio do pacote.\n'
     printf '# Gravado pelo init (1ª instalação) e pelo upgrade. Não edite; apagar faz o próximo upgrade pedir --de.\n'
@@ -161,7 +166,7 @@ registro_escrever() {
 # da quebra de linha no fim. Nunca pela metade; um atalho deixado com o nome do temporário é apagado antes (revisão, R1).
 registro_marcar() {
   local a="${1}" t="${1}.sddtmp" c
-  rm -f "${t}"
+  sem_temporario "${t}" || return 1
   awk -v A="assinatura: ${2}" -v G="gravado: ${3} $(registro_hoje)" '
     /^assinatura:/ || /^gravado:/ { next }
     { print }

@@ -11,7 +11,7 @@ import re
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, Sandbox
+from apoio import BASH, RAIZ, SEM_CHMOD, SOU_ROOT, Sandbox
 from test_f51_assinatura import _path_sem_gh
 from test_f55_assinatura_instalacao import V1, V2, Publicado
 
@@ -224,6 +224,24 @@ class AT005_VerificarTudoIgual(_Projeto):
         self.assertEqual(alvo.read_text(encoding="utf-8"), "minhas notas\n")
         self.assertFalse((self.p / "sdd/open-instalado.txt").is_symlink())
         self.assertIn("\nassinatura: conferida\ngravado: verificação %s\n" % HOJE, self.registro(self.p))
+
+    @unittest.skipIf(*SEM_CHMOD)
+    @unittest.skipIf(*SOU_ROOT)
+    def test_atalho_que_nao_sai_nao_e_seguido(self):
+        """Revisão, rodada 2: com a pasta sem escrita, o atalho não sai, e a escrita não pode segui-lo."""
+        alvo = self.tmp / "notas.txt"
+        alvo.write_text("minhas notas\n", encoding="utf-8")
+        (self.p / "sdd/open-instalado.txt.sddtmp").symlink_to(alvo)
+        antes = self.registro(self.p)
+        (self.p / "sdd").chmod(0o555)
+        try:
+            rc, out = self.verificar()
+        finally:
+            (self.p / "sdd").chmod(0o755)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("não consegui regravar", out)
+        self.assertEqual(alvo.read_text(encoding="utf-8"), "minhas notas\n")
+        self.assertEqual(self.registro(self.p), antes)
 
     def test_registro_sem_quebra_no_fim_fica_sem(self):
         """Revisão, R2: o fim do arquivo também é byte a byte."""
