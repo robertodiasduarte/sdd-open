@@ -63,7 +63,7 @@ Com a tese gravada e um trecho que a frente contraria, o mesmo bloco ganha a ori
 > A decisão é sua: seguir com a frente pede o motivo em uma frase.
 > A conta é de ordem de grandeza: serve para separar 5 semanas de 30 anos, não 5 de 6 meses.
 
-Sem a tese, o lembrete é: "📝 Falta a tese do projeto (3 perguntas sobre o aplicativo, uma vez só)." Nunca chame isso
+Sem a tese, o lembrete é: "📝 Falta a tese do projeto (3 perguntas sobre o aplicativo, uma vez só):", com as 3 perguntas numeradas embaixo. Nunca chame isso
 de erro.
 
 Não fale em commit, push, refspec ou plumbing sem traduzir: "uma linha gravada na fila", "enviar para o GitHub".

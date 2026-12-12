@@ -544,7 +544,11 @@ def tese_da_ref(raiz, ref):
         return None, e
 
 
-FALTA_TESE = "📝 Falta a tese do projeto (3 perguntas sobre o aplicativo, uma vez só)."
+PERGUNTAS_TESE = ("Que problema este aplicativo resolve, e para quem?",
+                  "O que muda para a equipe ou para o cliente quando ele estiver funcionando?",
+                  "Como o escritório quer ser conhecido?")
+FALTA_TESE = "\n".join(["📝 Falta a tese do projeto (3 perguntas sobre o aplicativo, uma vez só):"]
+                       + ["   %d. %s" % (i, q) for i, q in enumerate(PERGUNTAS_TESE, 1)])
 
 
 def linha_da_tese(raiz, ref):

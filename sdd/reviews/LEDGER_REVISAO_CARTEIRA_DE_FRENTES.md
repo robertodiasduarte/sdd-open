@@ -37,3 +37,6 @@ revisor2: dispensado rodada=D1 — sem superfície de risco
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=4 | roadmap.sh quadro --json: fila.ref é REF_NOME (o nome da branch, linha 1136), não um commit; a conta gravada pelo verbo conta entra na mesma branch e o lista a lê depois do fetch | nao | EXTERNAL_REVIEW_20261211-193040 |
 | R1 | HIGH | APLICADA | rodada=5 | carteira.sh conferir lê a tese só quando a conta cita tese_trecho; tese fora do molde na padrão não barra conta sem trecho nem obrigatória; teste: test_at010_tese_fora_do_molde_nao_barra_conta_que_nao_a_cita, vermelho antes | sim | EXTERNAL_REVIEW_20261212-065111 |
 revisor2: dispensado rodada=5 — sem superfície de risco
+| R1 | MED | APLICADA | rodada=6 | carteira.sh: o lembrete da tese que falta (lista e tese) traz as 3 perguntas numeradas, como pede o AT-004; teste: test_at004_depois_entra_so_com_a_conta_e_o_lista_lembra, vermelho antes | nao | EXTERNAL_REVIEW_20261212-065520 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=6 | TETO_TEXTO = 300 é constante global do carteira.sh (linha 78), usada também em entradas; o caso "longa" do test_at008_tese_suja_recusada_sem_gravar_nada passa com a recusa "passa de 300 caracteres" | nao | EXTERNAL_REVIEW_20261212-065520 |
+revisor2: dispensado rodada=6 — sem superfície de risco

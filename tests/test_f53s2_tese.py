@@ -176,6 +176,13 @@ class AT004_Depois(BaseTese):
         rc, out = self.lista()
         self.assertEqual(rc, 0, out)
         self.assertTrue(out.startswith("📝 Falta a tese do projeto"), out)
+        # revisão rodada 6, R1: o lembrete traz as 3 perguntas, como as da skill
+        skill = SKILL.read_text(encoding="utf-8")
+        for q in ("Que problema este aplicativo resolve, e para quem?",
+                  "O que muda para a equipe ou para o cliente quando ele estiver funcionando?",
+                  "Como o escritório quer ser conhecido?"):
+            self.assertIn(q, out.split("\n\n")[0])
+            self.assertIn(q, skill)
 
     def test_at004_lista_com_tese_e_com_nao_sei(self):
         self.tese_no_bare(texto_tese(marca="nao sei"))
