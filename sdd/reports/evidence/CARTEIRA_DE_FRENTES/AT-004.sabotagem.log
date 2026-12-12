@@ -1,0 +1,25 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT009_Casos.test_at004_nunca_se_paga
+# sabotagem: sdd/bin/carteira.sh: «if liq <= 0:» → «if liq < 0:» (cópia de HEAD d2f4bc2)
+# sem a sabotagem: exit 0
+
+======================================================================
+FAIL: test_at004_nunca_se_paga (test_f53_carteira_de_frentes.AT009_Casos) (caso='ganho igual')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rSlJcL/copia/tests/test_f53_carteira_de_frentes.py", line 128, in test_at004_nunca_se_paga
+    self.assertEqual(rc, 0, saida)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<stdin>", line 399, in <module>
+  File "<stdin>", line 235, in calcular
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/fractions.py", line 699, in forward
+    return monomorphic_operator(a, b)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/fractions.py", line 847, in _div
+    raise ZeroDivisionError('Fraction(%s, 0)' % db)
+ZeroDivisionError: Fraction(1, 0)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.112s
+
+FAILED (failures=1)
+[exit=1]

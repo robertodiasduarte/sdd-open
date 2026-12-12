@@ -1,0 +1,54 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT009_Casos.test_at012_fronteiras_e_float
+# sabotagem: sdd/bin/carteira.sh: «v = "nao fazer" if p > NAO_FAZER_ACIMA else» → «v = "nao fazer" if p >= NAO_FAZER_ACIMA else» (cópia de HEAD d2f4bc2)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at012_fronteiras_e_float (test_f53_carteira_de_frentes.AT009_Casos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.T6ceLr/copia/tests/test_f53_carteira_de_frentes.py", line 151, in test_at012_fronteiras_e_float
+    self.assertEqual((doc["payback_meses"], doc["veredito"]), ("36", "estacionar"), saida)
+AssertionError: Tuples differ: ('36', 'nao fazer') != ('36', 'estacionar')
+
+First differing element 1:
+'nao fazer'
+'estacionar'
+
+- ('36', 'nao fazer')
++ ('36', 'estacionar') : {
+  "formula": 1,
+  "veredito": "nao fazer",
+  "nunca": false,
+  "melhor_caso": false,
+  "falta": null,
+  "ganho_horas_mes": "23/30",
+  "manter_horas_mes": "1/10",
+  "liquido_horas_mes": "2/3",
+  "implantacao_horas": "24",
+  "implantacao_informada": false,
+  "payback_meses": "36",
+  "prazo": "cerca de 3 anos",
+  "equilibrio_vezes_mes": 630,
+  "vezes_mes": "230",
+  "custo_unidade": {
+    "em": "minutos",
+    "hoje": "0,2",
+    "solucao": "0,03"
+  },
+  "poupa_horas": 24,
+  "texto": [
+    "**⛔ Não fazer.**",
+    "Se paga em cerca de 3 anos (o payback: o tempo para recuperar as 24 horas da implantação), já descontado o custo de manter.",
+    "Só se paga em 12 meses com pelo menos 630 vezes por mês (o ponto de equilíbrio); hoje são 230.",
+    "Tempo de cada vez: hoje 0,2 minutos; com a solução, 0,03 minutos.",
+    "A conta é de ordem de grandeza: serve para separar 5 semanas de 30 anos, não 5 de 6 meses."
+  ]
+}
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.149s
+
+FAILED (failures=1)
+[exit=1]

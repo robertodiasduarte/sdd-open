@@ -1,14 +1,14 @@
 feature_id: CODIGO_DE_CATALOGO
 feature_codigo: F59.1
 slice_id: s2
-versao: 2.49.0
+versao: 2.50.0
 data: 2026-12-11
 estado: shipado
 veredito: CONCERNS
 waived: null
 dod: "AT-001 a AT-008 verdes (16 testes da s2), vermelhos antes do código (AT-005 já verde: contrato que fica); 4 sabotagens pegas; Verify Gate --strict 0 com publish-gate e a suíte inteira; report-lint, gate-shell-evidencia e ledger da revisão verdes"
 descricao: "a feature e a fatia ganham código pela posição na fila: roadmap.sh codigo <FEATURE> dá CODIGO: F<n>.<k> (e F<n>.<k>/s<m> para o DEFINE de uma fatia); o quadro --json e o estado --json ganham codigos e o codigo de cada fatia (só acréscimo); o lint avisa o código gravado que descolou da posição; o DEFINE ganha a linha Código, o ledger o campo feature_codigo e as 4 skills de fase terminam o Status com o código"
-deploy: release automática pelo workflow release.yml (push na main com a tag v2.49.0 no mesmo commit)
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.50.0 no mesmo commit)
 trilha: completa
 review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261211-204513 sha256=bed44fba4117ac5f13ccb173f0e73af7a3dbe04cec57c9dff331e7fca499d094 diversidade=vendor"
 avisos:

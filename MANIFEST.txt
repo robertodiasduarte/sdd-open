@@ -360,6 +360,7 @@ sdd/bin/adapters/sessao-codex.py
 sdd/bin/adversarial-review-gate.sh
 sdd/bin/adversarial-review.sh
 sdd/bin/avaliador-guard.sh
+sdd/bin/carteira.sh
 sdd/bin/contexto-lint.sh
 sdd/bin/contraste.sh
 sdd/bin/custo-feature.sh
@@ -717,6 +718,7 @@ sdd/review/stubs/respostas/auditor-sem-bloco.md
 sdd/review/stubs/respostas/revisor.md
 sdd/templates/BRAINSTORM_TEMPLATE.md
 sdd/templates/BUILD_REPORT_TEMPLATE.md
+sdd/templates/CONTA_FRENTE_TEMPLATE.md
 sdd/templates/DEFINE_TEMPLATE.md
 sdd/templates/DESIGN_TEMPLATE.md
 sdd/templates/FICHA_FRENTE_TEMPLATE.md
@@ -738,6 +740,7 @@ sdd/templates/fragments/VERIFY_GATE.md
 sdd/templates/fragments/WORKER_BRIEF.md
 sdd/templates/workflows/seguranca-semanal.yml
 tests/apoio.py
+tests/fixtures/carteira/casos.json
 tests/fixtures/seguranca_lab.py
 tests/test_agnostico.py
 tests/test_alarme.py
@@ -832,6 +835,7 @@ tests/test_f41_s3_custo_no_quadro.py
 tests/test_f41_s4_fase_reservada.py
 tests/test_f42_quadro_token_arquivo.py
 tests/test_f51_assinatura.py
+tests/test_f53_carteira_de_frentes.py
 tests/test_f55_assinatura_instalacao.py
 tests/test_f59_codigo_de_catalogo.py
 tests/test_f59s2_codigo_da_feature.py

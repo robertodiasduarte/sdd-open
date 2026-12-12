@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.4.0"
+  version: "1.5.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,7 +14,7 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.4.0 · dez/2026`
+`sdd-roadmap v1.5.0 · dez/2026`
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -64,13 +64,14 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 |---|---|---|
 | `bash sdd/bin/roadmap.sh estado\|quadro\|proximo\|lint` | lê a fila da branch padrão; nunca grava, nunca vai à rede | `0` · `2` fila malformada · `10` nada a fazer · `11` sem fila · `20` bloqueado · `64` uso |
 | `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]` | muda a fila num commit sobre `origin/<padrão>`; sem `--push`, só mostra | `0` · `2` mudança inválida · `10` nada muda · `11` sem fila · `20` push recusado duas vezes ou sem rede · `64` uso |
+| `bash sdd/bin/carteira.sh conta --de <arquivo>` · `conferir <arquivo>` · `lista` | a conta da frente, a conferência do arquivo da conta e as frentes "não fazer" e "sem conta"; não grava nada | `0` · `2` conta inválida · `11` sem fila (lista) · `64` uso |
 
 Verbos do gravador: `criar --de <arquivo>` · `incluir --nome <nome> --features <A,B> [--depois-de <IDs>]
 [--branch <b>] [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
-[--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>] [--investigacao <arquivo>]`
-(sem ID: o gravador dá o código `F<n>`, o próximo número, e o mostra na linha `CODIGO: F<n>`; sem `--push`,
-`CODIGO PROVISÓRIO`, que pode mudar no envio) ·
-`ficha <ID> --de <arquivo>` (grava ou troca a ficha da frente) · `investigacao <ID> --de <arquivo>` (grava ou troca a
+[--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>] [--investigacao <arquivo>]
+[--conta <arquivo>]` (sem ID: o gravador dá o código `F<n>`, o próximo número, e o mostra na linha `CODIGO: F<n>`; sem
+`--push`, `CODIGO PROVISÓRIO`, que pode mudar no envio) · `ficha <ID> --de <arquivo>` (grava ou troca a ficha da frente) · `conta <ID> --de <arquivo>`
+(grava ou troca a conta da frente) · `investigacao <ID> --de <arquivo>` (grava ou troca a
 investigação inicial) ·
 `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
 [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]` (valor `""` apaga; apetite: `20 h`,
@@ -128,20 +129,63 @@ fila não foi gravada: <motivo>; peça a sdd-roadmap depois") e a frente segue a
 Frente nova: nome, features (uma ao menos; a feature é o nome em CAIXA_ALTA dos documentos dela), dependência só se
 for real, por quê em uma linha, e a posição (sem posição: no fim). Feature nova numa frente que existe: `feature`.
 
-**A ficha da frente** (`sdd/frentes/<ID>.md`, molde `sdd/templates/FICHA_FRENTE_TEMPLATE.md`) é montada com o aluno,
-**uma pergunta curta por vez**, nesta ordem; a resposta **não sei** deixa a seção (ou a etiqueta) vazia e segue:
+A inclusão começa pela **conta da frente** (`sdd/contas/<ID>.md`, molde `sdd/templates/CONTA_FRENTE_TEMPLATE.md`): em
+quanto tempo ela se paga, já descontado o custo de manter. Depois vem a ficha, só se a frente entra. Diga ao aluno
+quantas perguntas são: 5 até o veredito, mais 2 ou 3 se a frente entrar. Nesta ordem, **uma pergunta por vez**:
 
-1. **Objetivo** — "Em uma ou duas frases: o que esta frente entrega quando estiver pronta?"
-2. **Benefícios** — "Para quem é, e o que melhora para essa pessoa?"
-3. **Principais funções** — "O que ela faz? Uma linha por função."
-4. **Prioridade** — alta, média ou baixa. Diga que é etiqueta: não muda a ordem da fila.
-5. **Esforço** — formiga (até 1 dia), girafa (2 a 5 dias) ou elefante (mais de 1 semana).
+1. **Obrigatória?** Reconheça pela descrição e confirme, sem pergunta a mais: "Parece conserto de algo que já está no
+   ar: entra sem conta, com um teto de horas. Certo?" Obrigatória é lei, segurança ou defeito em algo já publicado. Sim
+   ⇒ o aluno diz o defeito (ou a lei, ou o risco) numa frase e o teto em horas (`--apetite "6 h"`); a conta leva
+   `tipo: obrigatoria`, `obrigatoria: lei|seguranca|defeito`, `descricao`, `veredito: obrigatoria` e `escolha:
+   obrigatoria`; siga para a ficha (passo 7).
+2. **Esforço** — formiga (até 1 dia), girafa (2 a 5 dias) ou elefante (mais de 1 semana). Se o aluno souber as horas
+   da implantação, grave em `implantacao_horas` (vale mais que a etiqueta).
+3. **As 4 perguntas da conta**, uma por vez, com "pergunta 1 de 4" (2 de 4…), o exemplo e a unidade, sempre com a saída
+   **não sei**. Depois de cada resposta de número, repita o que entendeu, com a unidade ("600 por mês, 2 minutos cada:
+   20 horas por mês"), antes da próxima:
+   1. "Hoje, quem faz isso e como? Diga o cargo, não o nome (ex.: o auxiliar baixa o extrato e confere linha por linha
+      na planilha)." ⇒ `quem_faz`.
+   2. "Quantas vezes por mês isso acontece, e quanto tempo leva cada vez? (ex.: 600 transações, 2 minutos cada). Se o
+      ganho for dinheiro, diga quanto entra ou deixa de sair por mês." ⇒ `vezes_mes` e `minutos_vez`; dinheiro por vez ⇒
+      `reais_vez`; multa evitada ⇒ `multa_valor` e `multa_vezes_ano`.
+   3. "Quanto vale a hora de quem faz? (ex.: R$ 50). Pode responder 'não sei' se as outras respostas vierem em horas."
+      ⇒ `valor_hora`. Resposta em reais sem a hora: "Quanto você ganha por hora hoje, em qualquer trabalho? Pode ser
+      uma conta aproximada."
+   4. "Depois de pronta, quanto ela custa por mês para manter? Some ferramenta ou IA (assinatura e consumo), gente
+      revisando, e o tempo com exceções e acompanhamento (ex.: R$ 300 e 6 horas). Se a ferramenta cobra por uso,
+      multiplique o preço de cada uso pelas vezes por mês de hoje." ⇒ `manter_reais` e `manter_horas` (0 vale).
+4. **Reais no arquivo.** Uma vez por inclusão, só quando alguma resposta veio em reais, antes de gravar: "Este valor fica
+   guardado no projeto. Se o repositório for público, qualquer pessoa o vê. Prefere responder em horas?"
+5. **A conta.** Escreva o rascunho num arquivo temporário (as respostas, `formula: 1` e `data`) e rode `bash
+   sdd/bin/carteira.sh conta --de <rascunho>`. Mostre o bloco que ele imprime, como está: o veredito, "se paga em" (o
+   **payback**: o tempo para recuperar as horas investidas), o **ponto de equilíbrio** (as vezes por mês para se pagar
+   em 12 meses), o custo de cada vez e a frase de que a conta é de **ordem de grandeza**. Os números vêm sempre do
+   script, nunca da conta de cabeça. Os 4 vereditos: ✅ fazer agora (se paga em até 12 meses) · ✂️ fatiar (elefante,
+   ou mais de 40 horas) · ⏸️ estacionar (de 12 a 36 meses) · ⛔ não fazer (acima de 36 meses, ou nunca se paga). "Sem
+   conta" (faltou um número) e "no melhor caso" (faltou o custo de manter) não são erro: a frente entra assim mesmo, e
+   a revisão semanal pergunta de novo.
+6. **A escolha.** Grave `veredito` (o que o script devolveu, sem mudar) e `escolha`. Aceitar é o caminho comum;
+   seguir outro: "A decisão é sua. Em uma frase, por que seguir outro caminho? Fica registrado para você comparar
+   depois." ⇒ `motivo`. Fatiar ⇒ "Qual é o menor pedaço que já devolve alguma coisa?" e ofereça refazer a conta só do
+   pedaço. **Não fazer** aceito ⇒ o motivo numa frase (ele sai no quadro: sem valores em reais), o resumo, o OK e
+   `incluir --nome … --features … --conta <arquivo>`: a frente entra já descartada, com as horas poupadas
+   ("Fora da fila: você poupou cerca de 60 horas."). Termina aqui, sem ficha.
+7. **A ficha da frente** (`sdd/frentes/<ID>.md`, molde `sdd/templates/FICHA_FRENTE_TEMPLATE.md`), uma pergunta curta por
+   vez; a resposta **não sei** deixa a seção vazia e segue:
+   1. **Objetivo** — "Em uma ou duas frases: o que esta frente entrega quando estiver pronta?"
+   2. **Principais funções** — "O que ela faz? Uma linha por função."
+
+   **Benefícios** e **Prioridade** não são perguntados: os Benefícios saem rascunhados da 1ª resposta da conta (para
+   quem é e o que melhora), e a prioridade sai do veredito (fazer agora ou fatiar ⇒ alta; estacionar ⇒ baixa; é
+   etiqueta, não muda a ordem da fila). Os dois aparecem no resumo antes do OK, onde o aluno corrige se quiser.
 
 Diagnóstico, Decisões e Perguntas abertas entram quando o aluno já os trouxe na conversa (não pergunte de novo); o
-Prompt de início você escreve a partir do objetivo e das funções, para a sessão que vai abrir a frente. Antes de
-gravar, avise numa linha: **só Objetivo, Benefícios e Principais funções aparecem no quadro publicado**; o resto fica no
-repositório. E não ponha **dado pessoal** de terceiros (nome, CPF, e-mail, telefone de cliente) na ficha: ela fica no
-histórico do git, e regravá-la não apaga o que já foi gravado.
+Prompt de início você escreve a partir do objetivo e das funções, para a sessão que vai abrir a frente, e cita a conta
+(`sdd/contas/<ID>.md`), para o Brainstorm e o Define não perguntarem os números de novo. Antes de gravar, avise numa
+linha: **só Objetivo, Benefícios e Principais funções aparecem no quadro publicado**; o resto fica no repositório, e o
+quadro nunca mostra valores em reais (o gravador recusa "R$ 1.600" nesses textos: escreva em horas). E não ponha **dado
+pessoal** de terceiros (nome, CPF, e-mail, telefone de cliente) na ficha nem na conta: elas ficam no histórico do git,
+e regravá-las não apaga o que já foi gravado.
 
 **A investigação inicial** (`sdd/investigacoes/<ID>.md`) é o que se pesquisou **antes** de começar a frente: como o
 sistema funciona hoje, quantos casos, o que já existe. Pergunte uma vez: "Já existe uma investigação feita antes de
@@ -151,11 +195,13 @@ mostra só a data em que ela entrou, e o resto fica no repositório. Avise antes
 terceiros (nome, CPF, e-mail, telefone de cliente; só contagens), porque ela fica no histórico do git; e, num
 repositório público, o texto fica visível para qualquer pessoa.
 
-No título da ficha e onde citaria o número (o Prompt de início), escreva `{{CODIGO}}`: o gravador põe ali o código que
-der à frente. Grave num arquivo temporário e rode `incluir --nome … [--prioridade <p>] [--esforco <e>] --ficha <arquivo>
-[--investigacao <arquivo>]` (a fila, a ficha e a investigação no mesmo commit, com o mesmo OK da regra de toda
-gravação). Investigação de uma frente que já existe: `investigacao <ID> --de <arquivo>`. Frente que já existe: `ficha <ID> --de <arquivo>`
-para criar ou trocar a ficha, `editar <ID> --prioridade <p> --esforco <e>` para as etiquetas. O `lint` avisa quando uma
+No título da ficha e onde citaria o número (o Prompt de início, a citação da conta `sdd/contas/{{CODIGO}}.md`),
+escreva `{{CODIGO}}`: o gravador põe ali o código que der à frente. Grave num arquivo temporário e rode `incluir --nome
+… [--prioridade <p>] [--esforco <e>] --conta <arquivo> --ficha <arquivo> [--investigacao <arquivo>]` (a fila, a conta, a ficha e a investigação no mesmo commit, com o mesmo OK da
+regra de toda gravação). Investigação de uma frente que já existe: `investigacao <ID> --de <arquivo>`. Frente que já
+existe: `ficha <ID> --de <arquivo>` para criar ou trocar a ficha, `conta <ID> --de <arquivo>` para a conta (o "sem
+conta" que ganhou os números), `editar <ID> --prioridade <p> --esforco <e>` para as etiquetas. O gravador confere a
+conta com o `carteira.sh conferir` e recusa a linha com quebra ou caractere de controle. O `lint` avisa quando uma
 frente de prioridade alta está abaixo de uma baixa: a saída é `mover` ou mudar a etiqueta, nunca reordenar sozinho.
 
 ### Reordenar
@@ -188,7 +234,9 @@ deixa de indicá-las até alguém tirar a dependência ou descartá-las também.
 
 `lint` (consertar os erros e os avisos) → `estado` (alguma frente parada há tempo? passou do apetite, a linha
 `- apetite: 20 h até 2026-12-15` que `editar <ID> --apetite` grava? decida:
-continuar, reordenar, encerrar ou descartar) → reordenar se preciso → `proximo`. Uma decisão por vez.
+continuar, reordenar, encerrar ou descartar) → `bash sdd/bin/carteira.sh lista` (as frentes "não fazer", com as horas
+poupadas, e as "sem conta": alguma frente sem conta ganhou os números? refaça a conta e grave com `conta <ID> --de`)
+→ reordenar se preciso → `proximo`. Uma decisão por vez.
 
 ### Ideia nova
 
@@ -203,6 +251,10 @@ resto ⇒ frente nova no fim da fila. Perguntas de ordem, uma por vez: valor, ur
 - **Um OK antes do envio** — o commit vai para a branch que todas as frentes leem; quem decide a ordem é a pessoa.
 - **Descartar não libera quem depende** — descartar não é entregar: a frente que dependia dela ficaria sem base.
 - **Nenhum status escrito** — "quase pronto" escrito à mão descola do repositório; o `estado` deriva tudo na hora.
+- **A conta vem do script, nunca de cabeça** — a conta de cabeça esquece o custo de todo mês e erra a aritmética; o
+  `carteira.sh` faz a conta em frações exatas, a mesma que os testes conferem contra o arquivo de casos.
+- **Conta antes da ficha** — formulário longo vira resposta de qualquer jeito; o "não fazer" para em 5 perguntas, e a
+  frente que entra ganha Benefícios e Prioridade rascunhados da conta.
 
 ## Encerramento (obrigatório)
 

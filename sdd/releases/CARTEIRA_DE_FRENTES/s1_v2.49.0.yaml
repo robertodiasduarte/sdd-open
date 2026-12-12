@@ -1,0 +1,21 @@
+feature_id: CARTEIRA_DE_FRENTES
+slice_id: s1
+versao: 2.49.0
+data: 2026-12-11
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-013 verdes (39 testes da F53), vermelhos antes do código (AT-011 já verde); 5 sabotagens pegas; Verify Gate --strict 0 com publish-gate e a suíte inteira; report-lint, gate-shell-evidencia e ledger da revisão verdes"
+descricao: "a conta da frente: ao incluir, a sdd-roadmap faz 4 perguntas e o carteira.sh calcula payback (já descontado o custo de manter), ponto de equilíbrio, custo por unidade e um de 4 vereditos; a conta vai para sdd/contas/F<n>.md no mesmo commit da fila; não fazer grava o motivo e as horas poupadas (carteira.sh lista); nenhum valor em reais sai no quadro --json"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.49.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261211-193040 sha256=1ea75dcf16947a7c9617803b90e85168986a79a597f53c5e321d28c65524db21 diversidade=vendor"
+avisos:
+  - "a fatia 2 (a tese do projeto) e a fatia 3 (orçado × realizado) ficam para as próximas releases: estado parcial"
+  - "a F59 publicou a v2.48.0 no meio do build: rebase, a conta reaplicada sobre o incluir sem ID; sdd-roadmap 1.5.0"
+  - "revisão do código em 3 rodadas mais uma de conferência; o laço fechou PRONTO, com o equilíbrio da multa rebatido nas 4"
+  - "dois Verify Gates finais caíram no subteste SIGINT da F23 porque foram lançados com & (o processo nasce ignorando o SIGINT); provado com o teste sozinho; o gate --strict sem & saiu 0 (3958 testes)"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+flow:
+  autonomous: true

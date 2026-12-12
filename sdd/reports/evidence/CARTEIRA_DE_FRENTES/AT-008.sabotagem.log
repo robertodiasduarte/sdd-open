@@ -1,0 +1,105 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT008_Reais.test_at008_quadro_mascara_o_que_ja_esta_gravado
+# sabotagem: sdd/bin/roadmap.sh: «return RS_NUM.sub("R$ …", s) if isinstance(s, str) else s» → «return s» (cópia de HEAD d2f4bc2)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at008_quadro_mascara_o_que_ja_esta_gravado (test_f53_carteira_de_frentes.AT008_Reais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.6ag4WP/copia/tests/test_f53_carteira_de_frentes.py", line 436, in test_at008_quadro_mascara_o_que_ja_esta_gravado
+    self.assertIsNone(RS_NUM.search(out), out)
+AssertionError: <re.Match object; span=(783, 787), match='R$ 1'> is not None : {
+  "formato": 1,
+  "comando": "quadro",
+  "fila": {
+    "ref": "origin/main",
+    "commit": "12bf3653606eafe765d7030b9640f913970c8f7b",
+    "data": "2026-11-01",
+    "ensaio": false
+  },
+  "corte": null,
+  "proximo": {
+    "id": "F1",
+    "acao": "Brainstorm",
+    "nota": null
+  },
+  "referencias_quebradas": 0,
+  "resumo": {
+    "abertas": 0,
+    "sem_comecar": 1,
+    "encerradas": 1
+  },
+  "frentes": [
+    {
+      "id": "F1",
+      "nome": "Um",
+      "posicao": 1,
+      "estado": "sem_comecar",
+      "coluna": "proximo",
+      "fase": null,
+      "features": [
+        "F1_UM"
+      ],
+      "depois_de": [],
+      "espera": [],
+      "branch": null,
+      "onde": null,
+      "ultimo_movimento": null,
+      "fatias": [],
+      "proxima": null,
+      "por_que": "economiza R$ 1.600",
+      "decisao": null,
+      "apetite": null,
+      "prioridade": null,
+      "esforco": null,
+      "ficha": null,
+      "cadastro": "2026-11-01",
+      "conclusao": null,
+      "investigacao": null
+    },
+    {
+      "id": "F2",
+      "nome": "Dois",
+      "posicao": 2,
+      "estado": "encerrada",
+      "coluna": "descartada",
+      "fase": null,
+      "features": [
+        "F2_DOIS"
+      ],
+      "depois_de": [
+        "F1"
+      ],
+      "espera": [],
+      "branch": null,
+      "onde": null,
+      "ultimo_movimento": null,
+      "fatias": [],
+      "proxima": "cobrar R$1600",
+      "por_que": null,
+      "decisao": {
+        "tipo": "descartada",
+        "data": "2026-12-01",
+        "motivo": "não fazer: custa R$ 300; poupa 8 h"
+      },
+      "apetite": null,
+      "prioridade": null,
+      "esforco": null,
+      "ficha": {
+        "objetivo": "Painel de honorários.",
+        "beneficios": "O escritório economiza R$ 1.600 por mês.",
+        "funcoes": "Soma R$1600 de honorários."
+      },
+      "cadastro": "2026-11-01",
+      "conclusao": "2026-12-01",
+      "investigacao": null
+    }
+  ]
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.632s
+
+FAILED (failures=1)
+[exit=1]

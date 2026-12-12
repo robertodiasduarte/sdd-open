@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT009_Casos.test_at002_conciliacao_e_painel)
+FAIL: test_at002_conciliacao_e_painel (test_f53_carteira_de_frentes.AT009_Casos)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes/sdd/bin/carteira.sh: No such file or directory
+Ran 1 test in 0.005s
+FAILED (failures=1)
+
+[exit=1]

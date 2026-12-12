@@ -1,0 +1,19 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT008_Reais)
+FAIL: test_at008_ficha_com_reais_recusada (test_f53_carteira_de_frentes.AT008_Reais)
+AssertionError: 0 != 2 : ENVIADO: 62f60c6 na origin/main (roadmap: incluir F9)
+FAIL: test_at008_gravador_recusa_reais_nos_textos_publicos (test_f53_carteira_de_frentes.AT008_Reais) (opcao='--por-que')
+AssertionError: 0 != 2 : ENVIADO: cf8f26d na origin/main (roadmap: incluir F9)
+FAIL: test_at008_gravador_recusa_reais_nos_textos_publicos (test_f53_carteira_de_frentes.AT008_Reais) (opcao='--proxima')
+AssertionError: 'O quadro publicado não mostra valores em reais' not found in '🛑 roadmap-gravar: a frente F9 já está na fila\n→ escolha outro id, ou use editar para mudar a que existe.\nRESULTADO: REPROVOU\n'
+FAIL: test_at008_gravador_recusa_reais_nos_textos_publicos (test_f53_carteira_de_frentes.AT008_Reais) (opcao='--nome')
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: --nome repetida
+FAIL: test_at008_gravador_recusa_reais_nos_textos_publicos (test_f53_carteira_de_frentes.AT008_Reais)
+AssertionError: 0 != 2 : ENVIADO: 38a0599 na origin/main (roadmap: editar F1)
+FAIL: test_at008_nao_fazer_com_reais_no_motivo (test_f53_carteira_de_frentes.AT008_Reais)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes/sdd/bin/carteira.sh: No such file or directory
+FAIL: test_at008_quadro_mascara_o_que_ja_esta_gravado (test_f53_carteira_de_frentes.AT008_Reais)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes/sdd/bin/carteira.sh: No such file or directory
+Ran 4 tests in 2.292s
+FAILED (failures=7)
+
+[exit=1]

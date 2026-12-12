@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53_carteira_de_frentes.AT001_Skill)
+FAIL: test_at001_quatro_perguntas_uma_por_vez (test_f53_carteira_de_frentes.AT001_Skill)
+AssertionError: False is not true : [-1, -1, -1, -1]
+Ran 1 test in 0.001s
+FAILED (failures=1)
+
+[exit=1]

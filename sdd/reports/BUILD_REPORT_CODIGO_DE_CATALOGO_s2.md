@@ -157,7 +157,7 @@ nenhum
 
 ## Final Status
 
-Pronto para a release s2 (v2.49.0), com o OK do Roberto.
+Pronto para a release s2 (v2.50.0; a F53 publicou a v2.49.0 antes), com o OK do Roberto.
 
 ---
 

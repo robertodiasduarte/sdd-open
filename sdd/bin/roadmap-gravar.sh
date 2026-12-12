@@ -20,8 +20,15 @@
 #                                                                       F<n>.md junto. Na ficha e na investigação,
 #                                                                       {{CODIGO}} vira o código; a saída diz
 #                                                                       CODIGO: F<n> (sem --push, CODIGO PROVISÓRIO)
+#                     [--conta <arquivo>]                               com --conta, sdd/contas/F<n>.md junto (F53); a
+#                                                                       escolha "nao fazer" grava na frente a decisao
+#                                                                       "descartada <data>, não fazer: <motivo>; poupa <N> h"
 #   roadmap-gravar.sh ficha <ID> --de <arquivo>                         grava ou troca a ficha da frente (só ela;
 #                                                                       {{CODIGO}} vira o <ID>)
+#   roadmap-gravar.sh conta <ID> --de <arquivo>                         grava ou troca a conta da frente (F53; com
+#                                                                       "nao fazer" e a frente sem decisão, a decisão junto)
+#       A conta (molde sdd/templates/CONTA_FRENTE_TEMPLATE.md) passa por carteira.sh conferir; linha com caractere de
+#       controle é recusada. --nome, --por-que, --proxima e --motivo com "R$" e número são recusados: saem no quadro.
 #   roadmap-gravar.sh investigacao <ID> --de <arquivo>                  grava ou troca a investigação inicial (só ela):
 #                                                                       texto em UTF-8, não vazio, até 100 KB
 #   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
@@ -73,7 +80,7 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
         _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
     except (AttributeError, ValueError):
         pass
-import datetime, difflib, os, re, subprocess, sys, tempfile
+import datetime, difflib, json, os, re, subprocess, sys, tempfile
 
 FILA = "sdd/ROADMAP.md"
 ID = re.compile(r"^[A-Za-z0-9_]+$")
@@ -87,6 +94,10 @@ INVESTIGACOES = "sdd/investigacoes"   # F40: a investigação inicial, permanent
 TETO_INVESTIGACAO = 100 * 1024     # bytes: texto de pesquisa, não anexo
 CODIGO = re.compile(r"^F([1-9][0-9]*)$")   # F59: o código da frente, dado pelo gravador no incluir
 MARCADOR = "{{CODIGO}}"                    # F59: na ficha e na investigação, vira o código da frente
+CONTAS = "sdd/contas"              # F53: a conta da frente, uma por frente (<ID>.md); o quadro nunca a lê
+RS_NUM = re.compile(r"R\$\s*\d[\d.,]*")   # F53: valor em reais (Decision 5)
+CONTROLE = re.compile(r"[\x00-\x08\x0a-\x1f\x7f]")   # S17: \r, \n e os outros abaixo de 0x20 (a tabulação passa)
+PUBLICAS = {"--nome": "nome", "--por-que": "por que", "--proxima": "próxima", "--motivo": "motivo"}
 PALAVRA = {0: "OK", 2: "REPROVOU", 10: "NADA A FAZER", 11: "PULADO", 20: "BLOQUEADO", 64: "ERRO DE USO"}
 
 
@@ -145,13 +156,14 @@ def git_bytes(*args, entrada=None, env=None):
 
 
 # --- argumentos ---------------------------------------------------------------------------------------------------
-VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao")
+VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao", "conta")
 COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
-             "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha", "--investigacao")
+             "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha", "--investigacao",
+             "--conta")
 args = sys.argv[1:]
 if not args or args[0] not in VERBOS:
     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha ou investigacao (-h mostra o uso).")
+        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao ou conta (-h mostra o uso).")
 VERBO = args[0]
 POS, OPC, PUSH = [], {}, False
 resto = args[1:]
@@ -172,8 +184,13 @@ while resto:
     else:
         POS.append(a)
 for k, v in OPC.items():
-    if isinstance(v, str) and ("\n" in v or "\r" in v):
-        uso("o valor de %s tem quebra de linha" % k, "cada chave da fila cabe numa linha só.")
+    if isinstance(v, str) and CONTROLE.search(v):
+        uso("o valor de %s tem quebra de linha ou caractere de controle" % k, "cada chave da fila cabe numa linha só.")
+for k, campo in PUBLICAS.items():
+    m = RS_NUM.search(OPC.get(k) or "")
+    if m:
+        recusa('O quadro publicado não mostra valores em reais (%s: "%s"); nada foi enviado' % (campo, m.group(0)),
+               'escreva em horas ("20 horas por mês") ou tire o valor.')
 
 RAIZ = OPC.pop("--raiz", os.getcwd())
 if not os.path.isdir(RAIZ):
@@ -219,10 +236,10 @@ def exige(n, como):
 PERMITIDAS = {
     "criar": ("--de",), "incluir": ("--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que",
                                     "--apetite", "--antes-de", "--prioridade", "--esforco", "--ficha",
-                                    "--investigacao"),
+                                    "--investigacao", "--conta"),
     "feature": (), "mover": ("--antes-de", "--topo", "--fim"),
     "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite", "--prioridade", "--esforco"),
-    "ficha": ("--de",), "investigacao": ("--de",),
+    "ficha": ("--de",), "investigacao": ("--de",), "conta": ("--de",),
     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
 }
 for k in OPC:
@@ -240,6 +257,10 @@ elif VERBO == "ficha":
     exige(1, "o <ID> da frente e --de <arquivo>")
     if "--de" not in OPC:
         uso("ficha pede --de <arquivo>", "escreva a ficha num arquivo (molde sdd/templates/FICHA_FRENTE_TEMPLATE.md).")
+elif VERBO == "conta":
+    exige(1, "o <ID> da frente e --de <arquivo>")
+    if "--de" not in OPC:
+        uso("conta pede --de <arquivo>", "escreva a conta num arquivo (molde sdd/templates/CONTA_FRENTE_TEMPLATE.md).")
 elif VERBO == "investigacao":
     exige(1, "o <ID> da frente e --de <arquivo>")
     if "--de" not in OPC:
@@ -316,6 +337,16 @@ elif VERBO == "incluir" and "--investigacao" in OPC:
     INVEST_NOVA = ler_ficha_arquivo(OPC["--investigacao"], "a investigação")
 if INVEST_NOVA is not None:
     INVEST_NOVA = normalizar(INVEST_NOVA)
+
+# F53: a conta da frente (sdd/contas/<ID>.md) vai no mesmo commit; "nao fazer" grava a decisão na frente
+CONTA_NOVA = None
+NAO_FAZER = None   # a decisão "não fazer: <motivo>; poupa <N> h", quando a escolha da conta é nao fazer
+if VERBO == "conta":
+    CONTA_NOVA = ler_ficha_arquivo(OPC["--de"], "a conta")
+elif VERBO == "incluir" and "--conta" in OPC:
+    CONTA_NOVA = ler_ficha_arquivo(OPC["--conta"], "a conta")
+if CONTA_NOVA is not None:
+    CONTA_NOVA = normalizar(CONTA_NOVA)
 if "--prioridade" in OPC and OPC["--prioridade"].strip().lower() == "media":
     OPC["--prioridade"] = "média"   # a fila guarda com acento; o leitor aceita os dois
 
@@ -418,6 +449,8 @@ def aplicar(texto):
                    "branch": OPC.get("--branch", "").strip(), "proxima": OPC.get("--proxima", "").strip(),
                    "por que": OPC.get("--por-que", "").strip(), "apetite": OPC.get("--apetite", "").strip(),
                    "prioridade": OPC.get("--prioridade", "").strip(), "esforco": OPC.get("--esforco", "").strip()}
+        if NAO_FAZER:
+            valores["decisao"] = NAO_FAZER
         ls += ["- %s: %s" % (k, valores[k]) for k in ORDEM if valores.get(k)]
         pos = len(f.blocos)
         if "--antes-de" in OPC:
@@ -428,6 +461,11 @@ def aplicar(texto):
     f.bloco(fid)
     if VERBO in ("ficha", "investigacao"):
         return texto   # a fila não muda; o documento vai no commit (FICHA_NOVA ou INVEST_NOVA)
+    if VERBO == "conta":
+        if NAO_FAZER and f.ler(fid, "decisao") is None:
+            f.por_chave(fid, "decisao", NAO_FAZER)   # o "sem conta" que ganhou os números e deu não fazer
+            return f.texto()
+        return texto
     if VERBO == "feature":
         atual = [x.strip() for x in (f.ler(fid, "features") or "").split(",") if x.strip()]
         if POS[1] in atual:
@@ -592,19 +630,21 @@ def buscar():
                "salve o sdd/ROADMAP.md em UTF-8 (com a pessoa, na branch padrão) e rode de novo; nada foi enviado.")
 
 
-FID = MSG = CAMINHO_FICHA = CAMINHO_INVEST = FICHA_DA_VEZ = INVEST_DA_VEZ = None
+FID = MSG = CAMINHO_FICHA = CAMINHO_INVEST = FICHA_DA_VEZ = INVEST_DA_VEZ = CAMINHO_CONTA = CONTA_DA_VEZ = None
 
 
 def preparar(fid):
     """F59: o estado que depende do código da frente. No incluir, refeito a cada tentativa (o código pode mudar no
     reenvio); nos outros verbos, uma vez, com o <ID> dado. O marcador vira o código antes de validar e de gravar."""
-    global FID, MSG, CAMINHO_FICHA, CAMINHO_INVEST, FICHA_DA_VEZ, INVEST_DA_VEZ
+    global FID, MSG, CAMINHO_FICHA, CAMINHO_INVEST, FICHA_DA_VEZ, INVEST_DA_VEZ, CAMINHO_CONTA, CONTA_DA_VEZ
     FID = fid
     MSG = "roadmap: criar a fila" if VERBO == "criar" else "roadmap: %s %s" % (VERBO, fid)
     CAMINHO_FICHA = "%s/%s.md" % (FICHAS, fid) if fid else None
     CAMINHO_INVEST = "%s/%s.md" % (INVESTIGACOES, fid) if fid else None
     FICHA_DA_VEZ = FICHA_NOVA.replace(MARCADOR, fid) if FICHA_NOVA is not None else None
     INVEST_DA_VEZ = INVEST_NOVA.replace(MARCADOR, fid) if INVEST_NOVA is not None else None
+    CAMINHO_CONTA = "%s/%s.md" % (CONTAS, fid) if fid else None   # F53
+    CONTA_DA_VEZ = CONTA_NOVA.replace(MARCADOR, fid) if CONTA_NOVA is not None else None
 
 
 def proximo_codigo(base, texto):
@@ -643,6 +683,65 @@ def validar_investigacao(texto):
                "resuma a investigação (o detalhe bruto fica fora do repositório) e rode de novo.")
 
 
+def rodar_carteira(*args, junto=True):
+    """O carteira.sh ao lado deste script; junto=False deixa o stderr à parte (o stdout do --json é só o documento)."""
+    leitor = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "carteira.sh")
+    bash = os.environ.get("SDD_ROADMAP_BASH") or "bash"
+    try:
+        return subprocess.run([bash, leitor] + list(args), stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT if junto else subprocess.PIPE,
+                              stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
+    except OSError:
+        uso("não consegui rodar %s" % leitor, "confira se sdd/bin/carteira.sh existe ao lado deste script.")
+
+
+def validar_conta(texto):
+    """F53: a conta passa pela recusa de caractere de controle (S17) e pelo carteira.sh conferir, o mesmo juiz da conta.
+    Devolve a decisão "descartada <data>, não fazer: …; poupa N h" quando a escolha é nao fazer, senão None."""
+    for n, linha in enumerate(texto.split("\n"), 1):
+        if CONTROLE.search(linha.replace("\t", " ")):
+            recusa("a conta tem caractere de controle na linha %d; nada foi enviado" % n,
+                   "cada valor da conta cabe numa linha só, sem quebra de linha nem caractere de controle: "
+                   "reescreva a linha %d." % n)
+    d = tempfile.mkdtemp(prefix="sdd-roadmap-conta-")
+    try:
+        caminho = os.path.join(d, "conta.md")
+        with open(caminho, "w", encoding="utf-8", newline="") as h:
+            h.write(texto)
+        p = rodar_carteira("conferir", caminho)
+        if p.returncode not in (0, 2):
+            uso("o carteira.sh saiu %d ao conferir a conta: %s" % (p.returncode, (p.stdout.strip().splitlines() or ["?"])[0]),
+                "confira o sdd/bin/carteira.sh ao lado deste script.")
+        if p.returncode == 2:
+            for l in p.stdout.splitlines():
+                if not l.startswith("RESULTADO:"):
+                    print(l.replace(caminho, "a conta"))
+            recusa("a conta está fora do molde; nada foi enviado",
+                   "corrija a conta (molde sdd/templates/CONTA_FRENTE_TEMPLATE.md) e rode de novo.")
+        # revisão 1, R1: lê como o carteira.sh lê (sem BOM, sem comentário, linha com recuo)
+        limpo = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), texto.lstrip("\ufeff"),
+                       flags=re.S)                             # rodada 2, R1: a quebra do comentário fica
+        campos = {}                                            # rodada 3, R2: linha a linha, strip() como o carteira.sh
+        for l in limpo.replace("\r\n", "\n").split("\n"):
+            m = re.match(r"^-\s+(escolha|motivo|data):[ \t]*(.*)$", l.strip())
+            if m:
+                campos[m.group(1)] = m.group(2).strip()
+        if campos.get("escolha") != "nao fazer":
+            return None
+        motivo = campos.get("motivo", "")
+        m = RS_NUM.search(motivo)
+        if m:
+            recusa('O quadro publicado não mostra valores em reais (motivo do não fazer: "%s"); nada foi enviado'
+                   % m.group(0), 'escreva em horas ("20 horas por mês") ou tire o valor.')
+        p = rodar_carteira("conta", "--de", caminho, "--json", junto=False)
+        poupa = json.loads(p.stdout)["poupa_horas"] if p.returncode == 0 else None
+        return "descartada %s, não fazer: %s; poupa %d h" % (campos["data"], motivo, poupa or 0)
+    finally:
+        for n in os.listdir(d):
+            os.remove(os.path.join(d, n))
+        os.rmdir(d)
+
+
 def bloco_de(texto, fid):
     """As linhas com conteúdo do bloco da frente (a vazia do fim não conta)."""
     if texto is None:
@@ -653,9 +752,11 @@ def bloco_de(texto, fid):
     return None
 
 
-primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit) da 1ª tentativa
+primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual) da 1ª tentativa
 if INVEST_NOVA is not None:
     validar_investigacao(INVEST_NOVA)
+if CONTA_NOVA is not None:
+    NAO_FAZER = validar_conta(CONTA_NOVA)
 if VERBO != "incluir":
     preparar(POS[0] if POS else None)
     if FICHA_DA_VEZ is not None:
@@ -678,9 +779,11 @@ for tentativa in (1, 2):
             validar_ficha(FICHA_DA_VEZ)
     ficha_atual = ficha_em(base) if FICHA_NOVA is not None else None
     invest_atual = doc_em(base, CAMINHO_INVEST) if INVEST_NOVA is not None else None
+    conta_atual = doc_em(base, CAMINHO_CONTA) if CONTA_NOVA is not None else None
     if primeiro is not None and VERBO != "incluir":
         if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_DA_VEZ)
-                and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)):
+                and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)
+                and (CONTA_NOVA is None or conta_atual == CONTA_DA_VEZ)):
             # o 1º push entrou e só a resposta se perdeu, ou outra sessão gravou o mesmo: o resultado é o pedido
             # (revisão D2, item 4b)
             print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
@@ -698,6 +801,8 @@ for tentativa in (1, 2):
             mudou = [FID]   # F38: outra sessão gravou a ficha desta frente; regravar apagaria a dela
         if INVEST_NOVA is not None and invest_atual != primeiro[3]:
             mudou = [FID]   # F40: idem para a investigação inicial
+        if CONTA_NOVA is not None and conta_atual != primeiro[6]:
+            mudou = [FID]   # F53: idem para a conta
         if mudou:
             # outra sessão mexeu na mesma frente: reaplicar apagaria a mudança dela sem avisar (revisão D2, item 4a)
             print("🛑 roadmap-gravar: a frente %s mudou na origin/%s enquanto esta gravação era enviada; nada foi enviado."
@@ -722,11 +827,19 @@ for tentativa in (1, 2):
             print("a investigação de %s já está assim na origin/%s." % (FID, PADRAO))
             fim(10)
         arquivos[CAMINHO_INVEST] = INVEST_DA_VEZ
-    if VERBO in ("ficha", "investigacao"):
+    if CONTA_NOVA is not None:
+        if VERBO == "incluir" and conta_atual is not None:
+            recusa("já existe a conta %s na origin/%s" % (CAMINHO_CONTA, PADRAO),
+                   "inclua sem --conta e troque a conta com: roadmap-gravar.sh conta %s --de <arquivo>." % FID)
+        if VERBO == "conta" and conta_atual == CONTA_DA_VEZ and novo == texto:
+            print("a conta de %s já está assim na origin/%s." % (FID, PADRAO))
+            fim(10)
+        arquivos[CAMINHO_CONTA] = CONTA_DA_VEZ
+    if VERBO in ("ficha", "investigacao") or (VERBO == "conta" and novo == texto):
         del arquivos[FILA]   # a fila não muda: o commit leva só o documento
     commit = montar_commit(base, arquivos, MSG)
     if primeiro is None:
-        primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit)
+        primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit, conta_atual)
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
                                       lineterm=""):
@@ -738,6 +851,10 @@ for tentativa in (1, 2):
         if INVEST_NOVA is not None:
             for l in difflib.unified_diff((invest_atual or "").splitlines(), INVEST_DA_VEZ.splitlines(),
                                           "a/" + CAMINHO_INVEST, "b/" + CAMINHO_INVEST, lineterm=""):
+                print(l)
+        if CONTA_NOVA is not None:
+            for l in difflib.unified_diff((conta_atual or "").splitlines(), CONTA_DA_VEZ.splitlines(),
+                                          "a/" + CAMINHO_CONTA, "b/" + CAMINHO_CONTA, lineterm=""):
                 print(l)
         print("")
         if VERBO == "incluir":
@@ -751,6 +868,8 @@ for tentativa in (1, 2):
         if VERBO == "incluir":
             print("CODIGO: %s" % FID)
         print("ENVIADO: %s na origin/%s (%s)" % (commit[:7], PADRAO, MSG))
+        if NAO_FAZER and novo != texto:
+            print("Fora da fila: você poupou cerca de %s horas." % re.search(r"poupa (\d+) h$", NAO_FAZER).group(1))
         fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
     print("⚠️  push recusado (tentativa %d de 2): %s" % (tentativa, primeira(err)))
 print("🛑 roadmap-gravar: o push foi recusado duas vezes; nada foi enviado.")

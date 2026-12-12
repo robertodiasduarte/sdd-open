@@ -216,7 +216,7 @@ texto. O da F33 S3 acrescenta `codigos` ao conjunto `FRENTE` ("F59 s2: só acré
 (LM-061).
 
 **Choice:** `sdd-define` 2.12.0 · `sdd-design` 2.14.0 · `sdd-build` 2.20.0 · `sdd-release` 2.29.0 (minor: regra nova) ·
-Open v2.49.0 (minor: verbo e chaves novos). Pinos: `test_f27_textos.py`, `test_contrato_build_release.py`,
+Open v2.50.0 (a v2.49.0 saiu com a F53, no meio do build) (minor: verbo e chaves novos). Pinos: `test_f27_textos.py`, `test_contrato_build_release.py`,
 `test_f19_textos.py`, `test_f14_textos.py`, `test_f15_slots_textos.py`, `test_f18_f20_textos.py`,
 `test_f36s6_continuo.py`. A linha de versão de cada skill (`sdd-build v2.19.0 · dez/2026`) acompanha.
 
@@ -380,7 +380,7 @@ def codigo_da_fatia(c):
 1. `sdd-define` começa: `roadmap.sh codigo CODIGO_DE_CATALOGO_s2` → `CODIGO: F59.1/s2`; o Status termina com
    `· F59.1/s2` e a Metadata do DEFINE ganha `| **Código** | F59.1/s2 |`.
 2. `sdd-design` e `sdd-build` rodam o verbo uma vez e mostram o mesmo código no Status.
-3. `sdd-release` grava `feature_codigo: F59.1` no ledger `sdd/releases/CODIGO_DE_CATALOGO/s2_v2.49.0.yaml`.
+3. `sdd-release` grava `feature_codigo: F59.1` no ledger `sdd/releases/CODIGO_DE_CATALOGO/s2_v2.50.0.yaml`.
 4. `quadro --json` publica `codigos: {"CODIGO_DE_CATALOGO": "F59.1"}` e, na fatia, `codigo: "F59.1/s2"`.
 5. Alguém reordena a linha `features` à mão: o `lint` avisa cada DEFINE e ledger cujo código descolou.
 
