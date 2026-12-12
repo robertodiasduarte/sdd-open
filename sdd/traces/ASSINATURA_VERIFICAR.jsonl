@@ -6,3 +6,4 @@
 {"ts":"2026-12-12T10:49:28Z","feature":"ASSINATURA_VERIFICAR","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-12T10:50:53Z","feature":"ASSINATURA_VERIFICAR","src":"fase","evento":"inicio","fase":"ux-review"}
 {"ts":"2026-12-12T10:50:53Z","feature":"ASSINATURA_VERIFICAR","src":"fase","evento":"fim","fase":"ux-review"}
+{"ts":"2026-12-12T10:51:38Z","feature":"ASSINATURA_VERIFICAR","src":"fase","evento":"inicio","fase":"design"}
