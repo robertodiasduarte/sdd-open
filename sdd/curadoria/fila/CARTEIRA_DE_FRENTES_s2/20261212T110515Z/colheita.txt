@@ -1,0 +1,13 @@
+TABELA_SEM_CABECALHO DESIGN_CARTEIRA_DE_FRENTES_s2.md:275 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-064 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES_s2.md:40 · fp=e222f9b8ba
+DELTA LM-012 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES_s2.md:41 · fp=8d2e56bf44
+DELTA LM-014 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES_s2.md:42 · fp=7ea0f6e8be
+DELTA LM-015 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES_s2.md:42 · fp=97aa9a4454
+DELTA LM-068 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES_s2.md:43 · fp=b86ad86c3c
+CANDIDATO #1 → LM-079 · secao=Reviews / harness · sup=`ledger da revisão` `fatia` `sdd-fluxo.sh loop` `teto` · evidencia=sdd/reports/BUILD_REPORT_CARTEIRA_DE_FRENTES_s2.md (Issues 1: rodada 5 BLOQUEADO por teto na 1ª rodada da fatia) · fp=a80a469487
+   delta: ADD Reviews / harness :: sup: `ledger da revisão` `fatia` `sdd-fluxo.sh loop` `teto` :: O ledger da revisão é um por frente, e as rodadas do código seguem a numeração da fatia anterior; o `sdd-fluxo.sh loop` conta o teto de 3 pelo número da rodada, e a 1ª rodada da fatia 2 (rodada 5) já sai BLOQUEADO por teto. **Do instead:** na fatia m > 1, passe `--teto <última rodada da fatia anterior + 3>` e diga no BUILD_REPORT de onde vem o número; nunca reinicie a numeração no mesmo ledger. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=5 (ajudou=5 mordeu=0) candidatos=1 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

@@ -1,6 +1,6 @@
 # Custo da frente — F53
 
-> Gerado por `sdd/bin/custo-feature.sh --frente F53` em 2026-12-12 00:20 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.
+> Gerado por `sdd/bin/custo-feature.sh --frente F53` em 2026-12-12 12:22 UTC. Soma dos `sdd/reports/CUSTO_<FEATURE>.md` das features da frente (linha `features:` da fila). Só números. Valores em US$; `n/d` = sem relatório, sem registro ou sem preço, nunca zero; os valores escritos se somam sem novo arredondamento.
 
 ## Por feature
 
