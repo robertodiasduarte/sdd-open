@@ -1,0 +1,15 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_instalacao.py' && python3 -B -m unittest discover -s tests -p 'test_f51_assinatura.py' && python3 -B -m unittest discover -s tests -p 'test_f22_upgrade.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_sdd_open.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py'
+# commit 3117a8e, com a frente
+Ran 42 tests in 180.045s
+OK
+Ran 23 tests in 100.931s
+OK
+Ran 20 tests in 178.761s
+OK
+Ran 40 tests in 59.241s
+OK
+Ran 56 tests in 295.297s
+OK
+Ran 23 tests in 0.039s
+OK
+[exit=0]

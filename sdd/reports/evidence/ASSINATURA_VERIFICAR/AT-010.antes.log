@@ -1,0 +1,33 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_instalacao.py' && python3 -B -m unittest discover -s tests -p 'test_f51_assinatura.py' && python3 -B -m unittest discover -s tests -p 'test_f22_upgrade.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_sdd_open.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py'
+# árvore: origin/main ca7e2cc, sem o código da frente; cada suíte rodada em sequência, com o rc de cada uma abaixo
+## test_f55_assinatura_instalacao
+Ran 42 tests in 213.144s
+
+OK
+rc=0
+## test_f51_assinatura
+Ran 23 tests in 113.613s
+
+OK
+rc=0
+## test_f22_upgrade
+Ran 20 tests in 177.377s
+
+OK (skipped=1)
+rc=0
+## test_f22_versao
+Ran 40 tests in 65.029s
+
+OK
+rc=0
+## test_sdd_open
+Ran 56 tests in 332.828s
+
+OK
+rc=0
+## test_docs
+Ran 23 tests in 0.049s
+
+OK
+rc=0
+[exit=0]

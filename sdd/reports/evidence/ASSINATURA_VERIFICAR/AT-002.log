@@ -1,0 +1,7 @@
+$ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT002_FraseConferidaNoComeco)
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.127s
+
+OK
+[exit=0]

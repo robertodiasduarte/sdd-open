@@ -1,0 +1,100 @@
+$ cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT008_VerificarReprovado
+# sabotagem: bin/lib/assinatura.sh: «--signer-workflow "${SDD_SIGNER}" >/dev/null 2>&1; then» → «--signer-workflow "${SDD_SIGNER}" >/dev/null 2>&1 || true; then» (cópia de HEAD 3117a8e)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_assinatura_reprovada (test_f55_assinatura_verificar.AT008_VerificarReprovado.test_assinatura_reprovada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.YTtYIM/copia/tests/test_f55_assinatura_verificar.py", line 152, in setUp
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : ▶ init — plano
++ AGENTS.md (novo)
++ sdd/ (templates, fixtures, bin, hooks, playbook, config) (novo)
++ sdd/open-instalado.txt (registro da versão v9.8.6: o upgrade o usa para saber o que você editou) (novo)
++ core.hooksPath = sdd/hooks — 5 regras + relatório + alarme passam a conferir cada commit (teto do arquivo de contexto, credencial, playbook, byte NUL, branch padrão); git commit --no-verify pula uma vez (novo)
++ .agents/skills/sdd-auditoria-harness (novo)
++ .agents/skills/sdd-brainstorm (novo)
++ .agents/skills/sdd-build (novo)
++ .agents/skills/sdd-checar-ambiente (novo)
++ .agents/skills/sdd-configurar-revisores (novo)
++ .agents/skills/sdd-define (novo)
++ .agents/skills/sdd-desempenho-banco (novo)
++ .agents/skills/sdd-design (novo)
++ .agents/skills/sdd-drive (novo)
++ .agents/skills/sdd-engenharia-reversa-saas (novo)
++ .agents/skills/sdd-governanca (novo)
++ .agents/skills/sdd-handoff (novo)
++ .agents/skills/sdd-higiene-dado (novo)
++ .agents/skills/sdd-iniciar-repo (novo)
++ .agents/skills/sdd-investigar (novo)
++ .agents/skills/sdd-iterate (novo)
++ .agents/skills/sdd-kb (novo)
++ .agents/skills/sdd-loop-builder (novo)
++ .agents/skills/sdd-new-session (novo)
++ .agents/skills/sdd-playbook (novo)
++ .agents/skills/sdd-prompt-builder (novo)
++ .agents/skills/sdd-release (novo)
++ .agents/skills/sdd-roadmap (novo)
++ .agents/skills/sdd-seguranca (novo)
++ .agents/skills/sdd-ux-review (novo)
++ .agents/skills/ux-review-builder (novo)
+30 a criar · 0 a atualizar · 0 já corretos
+… assinatura: conferindo o pacote v9.8.6 (baixa 2 MB da Release)
+🛑 assinatura: o pacote baixado da Release v9.8.6 não confere com a assinatura. Nada foi escrito no projeto.
+RESULTADO: ERRO
+→ tente de novo em alguns minutos; se repetir, não instale e avise em github.com/robertodiasduarte/sdd-open/issues
+
+
+======================================================================
+FAIL: test_pacote_publicado_sem_a_lista_de_instalaveis (test_f55_assinatura_verificar.AT008_VerificarReprovado.test_pacote_publicado_sem_a_lista_de_instalaveis)
+Um pacote que não abre nunca vira "0 arquivos iguais" nem marca o registro como conferido.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.YTtYIM/copia/tests/test_f55_assinatura_verificar.py", line 152, in setUp
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : ▶ init — plano
++ AGENTS.md (novo)
++ sdd/ (templates, fixtures, bin, hooks, playbook, config) (novo)
++ sdd/open-instalado.txt (registro da versão v9.8.6: o upgrade o usa para saber o que você editou) (novo)
++ core.hooksPath = sdd/hooks — 5 regras + relatório + alarme passam a conferir cada commit (teto do arquivo de contexto, credencial, playbook, byte NUL, branch padrão); git commit --no-verify pula uma vez (novo)
++ .agents/skills/sdd-auditoria-harness (novo)
++ .agents/skills/sdd-brainstorm (novo)
++ .agents/skills/sdd-build (novo)
++ .agents/skills/sdd-checar-ambiente (novo)
++ .agents/skills/sdd-configurar-revisores (novo)
++ .agents/skills/sdd-define (novo)
++ .agents/skills/sdd-desempenho-banco (novo)
++ .agents/skills/sdd-design (novo)
++ .agents/skills/sdd-drive (novo)
++ .agents/skills/sdd-engenharia-reversa-saas (novo)
++ .agents/skills/sdd-governanca (novo)
++ .agents/skills/sdd-handoff (novo)
++ .agents/skills/sdd-higiene-dado (novo)
++ .agents/skills/sdd-iniciar-repo (novo)
++ .agents/skills/sdd-investigar (novo)
++ .agents/skills/sdd-iterate (novo)
++ .agents/skills/sdd-kb (novo)
++ .agents/skills/sdd-loop-builder (novo)
++ .agents/skills/sdd-new-session (novo)
++ .agents/skills/sdd-playbook (novo)
++ .agents/skills/sdd-prompt-builder (novo)
++ .agents/skills/sdd-release (novo)
++ .agents/skills/sdd-roadmap (novo)
++ .agents/skills/sdd-seguranca (novo)
++ .agents/skills/sdd-ux-review (novo)
++ .agents/skills/ux-review-builder (novo)
+30 a criar · 0 a atualizar · 0 já corretos
+… assinatura: conferindo o pacote v9.8.6 (baixa 2 MB da Release)
+🛑 assinatura: o pacote baixado da Release v9.8.6 não confere com a assinatura. Nada foi escrito no projeto.
+RESULTADO: ERRO
+→ tente de novo em alguns minutos; se repetir, não instale e avise em github.com/robertodiasduarte/sdd-open/issues
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.581s
+
+FAILED (failures=2)
+[exit=1]

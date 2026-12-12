@@ -1,0 +1,7 @@
+$ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT009_SkillsETextos)
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.025s
+
+OK
+[exit=0]

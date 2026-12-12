@@ -1,0 +1,39 @@
+$ cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT006_VerificarComDiferenca
+# sabotagem: bin/sdd-open.sh: «if [ -n "${dif}" ]; then» → «if false; then» (cópia de HEAD 3117a8e)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_lista_e_nao_escreve (test_f55_assinatura_verificar.AT006_VerificarComDiferenca.test_lista_e_nao_escreve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.N9ugfz/copia/tests/test_f55_assinatura_verificar.py", line 270, in test_lista_e_nao_escreve
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-z7uctje8/meu-projeto
+… assinatura: conferindo o pacote v9.8.6 (baixa 2 MB da Release)
+✅ assinatura: o pacote v9.8.6 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração
+✅ os 328 arquivos do SDD Open neste projeto são iguais aos da v9.8.6 publicada.
+RESULTADO: CONFERIDO
+→ o registro foi atualizado: as skills passam a mostrar "Assinatura RDD conferida na verificação".
+
+
+======================================================================
+FAIL: test_mais_de_dez (test_f55_assinatura_verificar.AT006_VerificarComDiferenca.test_mais_de_dez)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.N9ugfz/copia/tests/test_f55_assinatura_verificar.py", line 285, in test_mais_de_dez
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-mp0vsxl7/meu-projeto
+… assinatura: conferindo o pacote v9.8.6 (baixa 2 MB da Release)
+✅ assinatura: o pacote v9.8.6 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração
+✅ os 328 arquivos do SDD Open neste projeto são iguais aos da v9.8.6 publicada.
+RESULTADO: CONFERIDO
+→ o registro foi atualizado: as skills passam a mostrar "Assinatura RDD conferida na verificação".
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 8.893s
+
+FAILED (failures=2)
+[exit=1]

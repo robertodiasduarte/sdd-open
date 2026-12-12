@@ -13,3 +13,4 @@
 {"ts":"2026-12-12T11:43:27Z","feature":"ASSINATURA_VERIFICAR","src":"fase","evento":"fim","fase":"design"}
 {"ts":"2026-12-12T11:43:28Z","feature":"ASSINATURA_VERIFICAR","src":"fase","evento":"inicio","fase":"build"}
 {"ts":"2026-12-12T11:43:28Z","feature":"ASSINATURA_VERIFICAR","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-12T12:12:34Z","feature":"ASSINATURA_VERIFICAR","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_ASSINATURA_VERIFICAR.md"}

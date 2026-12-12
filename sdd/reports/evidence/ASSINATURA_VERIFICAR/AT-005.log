@@ -1,0 +1,7 @@
+$ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT005_VerificarTudoIgual)
+......
+----------------------------------------------------------------------
+Ran 6 tests in 21.847s
+
+OK
+[exit=0]

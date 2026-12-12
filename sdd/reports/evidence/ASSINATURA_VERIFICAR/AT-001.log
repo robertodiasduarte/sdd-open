@@ -1,0 +1,7 @@
+$ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT001_LinhaGravadoNoRegistro)
+..
+----------------------------------------------------------------------
+Ran 2 tests in 10.235s
+
+OK
+[exit=0]

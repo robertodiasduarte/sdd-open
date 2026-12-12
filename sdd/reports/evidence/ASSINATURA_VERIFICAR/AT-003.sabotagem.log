@@ -1,0 +1,100 @@
+$ cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT003_FraseNaoConferidaEmTodaFase
+# sabotagem: sdd/bin/assinatura-frase.sh: «if [ "$(linha 'assinatura:')" = "assinatura: conferida" ]; then» → «if [ -n "$(linha 'assinatura:')" ]; then» (cópia de HEAD 3117a8e)
+# sem a sabotagem: exit 0
+FFFFFF
+======================================================================
+FAIL: test_nao_conferida_com_o_lugar (test_f55_assinatura_verificar.AT003_FraseNaoConferidaEmTodaFase.test_nao_conferida_com_o_lugar) (args=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B86FcN/copia/tests/test_f55_assinatura_verificar.py", line 108, in test_nao_conferida_com_o_lugar
+    self.assertEqual(self.frase(reg, *args),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     "⚠️ Assinatura RDD não conferida na instalação (v2.50.0, 15/12/2026). Para conferir "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "agora: %s\n" % CMD)
+                     ^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' != '⚠️ Assinatura RDD não conferida na instal[88 chars]ar\n'
++ ⚠️ Assinatura RDD não conferida na instalação (v2.50.0, 15/12/2026). Para conferir agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+
+
+======================================================================
+FAIL: test_nao_conferida_com_o_lugar (test_f55_assinatura_verificar.AT003_FraseNaoConferidaEmTodaFase.test_nao_conferida_com_o_lugar) (args=('--inicio',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B86FcN/copia/tests/test_f55_assinatura_verificar.py", line 108, in test_nao_conferida_com_o_lugar
+    self.assertEqual(self.frase(reg, *args),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     "⚠️ Assinatura RDD não conferida na instalação (v2.50.0, 15/12/2026). Para conferir "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "agora: %s\n" % CMD)
+                     ^^^^^^^^^^^^^^^^^^^^
+AssertionError: '🔏 Assinatura RDD conferida na instalação [98 chars]ar\n' != '⚠️ Assinatura RDD não conferida na instal[88 chars]ar\n'
+- 🔏 Assinatura RDD conferida na instalação (v2.50.0, 15/12/2026). Para verificar a integridade agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+? ^                                                                    ^   ---- --------------
++ ⚠️ Assinatura RDD não conferida na instalação (v2.50.0, 15/12/2026). Para conferir agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+? ^^               ++++                                                     ^^^^
+
+
+======================================================================
+FAIL: test_sem_linha_sem_registro_e_conferida_com_sobra (test_f55_assinatura_verificar.AT003_FraseNaoConferidaEmTodaFase.test_sem_linha_sem_registro_e_conferida_com_sobra) [não conferida sem a data] (args=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B86FcN/copia/tests/test_f55_assinatura_verificar.py", line 122, in test_sem_linha_sem_registro_e_conferida_com_sobra
+    self.assertEqual(self.frase(reg, *args),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     "⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: %s\n" % CMD)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' != '⚠️ Assinatura RDD não conferida neste pro[66 chars]ar\n'
++ ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+
+
+======================================================================
+FAIL: test_sem_linha_sem_registro_e_conferida_com_sobra (test_f55_assinatura_verificar.AT003_FraseNaoConferidaEmTodaFase.test_sem_linha_sem_registro_e_conferida_com_sobra) [não conferida sem a data] (args=('--inicio',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B86FcN/copia/tests/test_f55_assinatura_verificar.py", line 122, in test_sem_linha_sem_registro_e_conferida_com_sobra
+    self.assertEqual(self.frase(reg, *args),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     "⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: %s\n" % CMD)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '🔏 Assinatura RDD conferida (v2.50.0). Par[72 chars]ar\n' != '⚠️ Assinatura RDD não conferida neste pro[66 chars]ar\n'
+- 🔏 Assinatura RDD conferida (v2.50.0). Para verificar a integridade agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+? ^                          ^^^ ------      ^   ---- --------------
++ ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+? ^^               ++++           ^^^^^^^^^^^^^       ^^^^
+
+
+======================================================================
+FAIL: test_sem_linha_sem_registro_e_conferida_com_sobra (test_f55_assinatura_verificar.AT003_FraseNaoConferidaEmTodaFase.test_sem_linha_sem_registro_e_conferida_com_sobra) [conferida com sobra] (args=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B86FcN/copia/tests/test_f55_assinatura_verificar.py", line 122, in test_sem_linha_sem_registro_e_conferida_com_sobra
+    self.assertEqual(self.frase(reg, *args),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     "⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: %s\n" % CMD)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' != '⚠️ Assinatura RDD não conferida neste pro[66 chars]ar\n'
++ ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+
+
+======================================================================
+FAIL: test_sem_linha_sem_registro_e_conferida_com_sobra (test_f55_assinatura_verificar.AT003_FraseNaoConferidaEmTodaFase.test_sem_linha_sem_registro_e_conferida_com_sobra) [conferida com sobra] (args=('--inicio',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.B86FcN/copia/tests/test_f55_assinatura_verificar.py", line 122, in test_sem_linha_sem_registro_e_conferida_com_sobra
+    self.assertEqual(self.frase(reg, *args),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     "⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: %s\n" % CMD)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '🔏 Assinatura RDD conferida (v2.50.0). Par[72 chars]ar\n' != '⚠️ Assinatura RDD não conferida neste pro[66 chars]ar\n'
+- 🔏 Assinatura RDD conferida (v2.50.0). Para verificar a integridade agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+? ^                          ^^^ ------      ^   ---- --------------
++ ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash ~/sdd-open/bin/sdd-open.sh verificar
+? ^^               ++++           ^^^^^^^^^^^^^       ^^^^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.121s
+
+FAILED (failures=6)
+[exit=1]
