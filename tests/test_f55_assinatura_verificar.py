@@ -393,6 +393,7 @@ class AT009_SkillsETextos(unittest.TestCase):
     def test_verbo_desconhecido_cita_o_verificar(self):
         import subprocess
         r = subprocess.run([BASH, str(RAIZ / "bin/sdd-open.sh"), "verifcar"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace",
                            stdin=subprocess.DEVNULL, timeout=60)
         self.assertEqual(r.returncode, 64, r.stdout + r.stderr)
         self.assertIn("upgrade ou verificar", r.stdout + r.stderr)
