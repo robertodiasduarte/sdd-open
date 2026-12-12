@@ -145,7 +145,8 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 4 
 (`EXTERNAL_REVIEW_20261211-201039`, codex revisor sem achados, deepseek auditor): N1 (HIGH, "o lint não varre os ledgers")
 rebatida com evidência — `PRINCIPAL` é indexado por feature e o AT-004 passa exigindo o aviso do ledger. Rodada 2 (`EXTERNAL_REVIEW_20261211-204513`, depois de
 mover o caso do verbo para o AT-002): revisor sem achados; N1 do auditor (MED, "espaços na linha Código") rebatida com
-evidência — o regex já tira os espaços das pontas.
+evidência — o regex já tira os espaços das pontas. Rodada 3 (`EXTERNAL_REVIEW_20261211-214149`), sobre o merge com a
+main depois da F53: sem achados.
 
 ---
 

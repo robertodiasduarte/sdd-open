@@ -10,9 +10,10 @@ dod: "AT-001 a AT-008 verdes (16 testes da s2), vermelhos antes do código (AT-0
 descricao: "a feature e a fatia ganham código pela posição na fila: roadmap.sh codigo <FEATURE> dá CODIGO: F<n>.<k> (e F<n>.<k>/s<m> para o DEFINE de uma fatia); o quadro --json e o estado --json ganham codigos e o codigo de cada fatia (só acréscimo); o lint avisa o código gravado que descolou da posição; o DEFINE ganha a linha Código, o ledger o campo feature_codigo e as 4 skills de fase terminam o Status com o código"
 deploy: release automática pelo workflow release.yml (push na main com a tag v2.50.0 no mesmo commit)
 trilha: completa
-review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261211-204513 sha256=bed44fba4117ac5f13ccb173f0e73af7a3dbe04cec57c9dff331e7fca499d094 diversidade=vendor"
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261211-214149 sha256=28b3eff4c3288f0a38b7a8a67afb16b5b79048b2ba49f1007da99207ebc24047 diversidade=vendor"
 avisos:
-  - "revisão externa do código em 2 rodadas (codex revisor, deepseek auditor): o revisor sem achados nas duas; um achado novo do auditor em cada uma, os dois rebatidos com evidência"
+  - "revisão externa do código em 3 rodadas (codex revisor, deepseek auditor): o revisor sem achados nas três; um achado novo do auditor nas rodadas 1 e 2, os dois rebatidos com evidência; a rodada 3, sobre o merge com a main, sem achados"
+  - "a main andou durante o gate (F53 publicou a v2.49.0): merge na branch da frente, conflito de uma linha no JSON do roadmap.sh (máscara da F53 e codigo da fatia, as duas mantidas); a s2 sai na v2.50.0, com o Verify Gate --strict refeito sobre o merge"
   - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
   - "raio de impacto feito na própria sessão: custo-feature.sh lê só features do JSON, roadmap-publicar.sh repassa o JSON inteiro, ficha-publicado.py ignora chave nova do ledger; sdd/invariants.md não fala da fila"
   - "docs/cli-conventions.md não cita o ID posicional do incluir como erro de uso (64), pendência da s1 que continua"

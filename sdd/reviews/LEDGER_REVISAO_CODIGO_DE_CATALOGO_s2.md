@@ -23,3 +23,9 @@ Revisão do código (rodada 2, depois de mover o caso do verbo para o AT-002): r
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | LINHA_CODIGO (sdd/bin/roadmap.sh:108) já tira os espaços: os \s* em volta do grupo preguiçoso descartam os espaços das pontas: a célula "   F5.1/s2    " vira 'F5.1/s2' (conferido com python3); o AT004 usa a linha do molde e passa | nao | EXTERNAL_REVIEW_20261211-204513 |
 
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 29 arquivos (limiar 8))
+
+Revisão do código (rodada 3, depois do merge da main com a F53): revisor codex (gpt-6.1-sol), auditor openrouter:deepseek/deepseek-v4-flash.
+
+sem achados: rodada=3 EXTERNAL_REVIEW_20261211-214149
+
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 29 arquivos (limiar 8))
