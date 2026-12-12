@@ -61,7 +61,7 @@ A 1ª etapa da F55 (v2.47.1) passou a conferir a assinatura no `init` e no `upgr
 | ID | Padrão | Critério (EARS) | Gate (`kind`) |
 |----|--------|-----------------|---------------|
 | AT-001 | Event-driven | **When** o `init` (1ª instalação) ou o `upgrade` grava o registro, the `sdd-open.sh` **shall** gravar, logo abaixo da linha `assinatura:`, uma linha com o tipo ("instalação" ou "atualização") e a data do dia, e `registro_versao`, `registro_impressoes`, `sdd/bin/versao-nova.sh` e o `upgrade` da v2.50.0 **shall** ler esse registro como liam o de antes. | test |
-| AT-002 | Event-driven | **When** o script da frase roda no começo da frente (no `/sdd-brainstorm`, ou no `/sdd-define` quando a frente não tem BRAINSTORM) e o registro tem `assinatura: conferida`, the script **shall** imprimir uma linha 🔏 com "Assinatura RDD conferida", o tipo, a versão e a data do registro, e o comando do `verificar`; com o registro sem a linha da data, a mesma frase sem tipo nem data; nas outras fases, nada. | test |
+| AT-002 | Event-driven | **When** o script da frase roda no começo da frente (no `/sdd-brainstorm`, ou no `/sdd-define` quando a frente não tem BRAINSTORM) e o registro tem `assinatura: conferida`, the script **shall** imprimir uma linha 🔏 com "Assinatura RDD conferida", o tipo, a versão e a data do registro, e o comando do `verificar`; com o registro sem a linha da data, a mesma frase sem tipo nem data; nas outras fases, nada; valor do registro fora do formato (versão `vX.Y.Z`, data `AAAA-MM-DD`, tipo de uma lista fixa) não é repetido. | test |
 | AT-003 | State-driven | **While** o registro não tem `assinatura: conferida` (não conferida, sem a linha, ou sem registro), the script da frase **shall** imprimir a linha ⚠️ "Assinatura RDD não conferida" com o comando do `verificar` em todas as fases. | test |
 | AT-004 | Optional feature | **Where** existe `~/sdd-open/bin/sdd-open.sh`, the script da frase **shall** mostrar o comando `bash ~/sdd-open/bin/sdd-open.sh verificar`; onde não existe, o comando com o caminho trocado por "a pasta onde você baixou o SDD Open". | test |
 | AT-005 | Event-driven | **When** o `verificar` roda num projeto e a assinatura do pacote publicado da versão do registro confere e todo arquivo coberto pelo registro é igual ao publicado, the `sdd-open.sh` **shall** dizer que está tudo igual ao publicado, regravar só a linha `assinatura: conferida` e a linha da data com "verificação", manter as impressões byte a byte e sair 0. | test |
@@ -84,10 +84,6 @@ A 1ª etapa da F55 (v2.47.1) passou a conferir a assinatura no `init` e no `upgr
 - [x] (1-escopo) O que o `verificar` compara? → tudo o que o registro cobre, contra a versão do registro; decisão do Roberto; integrado em AT-005 e AT-006
 - [x] (6-edge cases) O `verificar` atualiza o registro? → só quando tudo passa, e só as duas linhas; decisão do Roberto; integrado em AT-005 a AT-008
 - [x] (1-escopo) Fora desta etapa → restaurar arquivos, frase em inglês, as duas pendências da 1ª etapa, frase nas skills avulsas; decisão do Roberto; integrado em Out of Scope
-
-### Session 2026-12-12 (governança)
-
-- [ ] [NEEDS CLARIFICATION: governança não rodou — rode só os passos 11 e 12 do sdd-define numa sessão nova, ou dispense com motivo]
 
 ### Decidi sozinho
 
@@ -154,9 +150,9 @@ Cobertura:
 | **CONTEXTO de domínio** | nenhum (pulado: o projeto não tem `sdd/patterns/dominio.md`) | recomendação `pular` do `contexto-lint.sh --sugerir` |
 | **Investigação** | N.A. — o Diagnóstico da ficha `sdd/frentes/F55.md` e o Context Gathered do BRAINSTORM (leitores do registro, com o arquivo) cumprem esse papel | — |
 | **Código** | F55.3 | `roadmap.sh codigo ASSINATURA_VERIFICAR` |
-| **Governança** | pendente | passo 11 |
-| **Segurança** | pendente | passo 12 |
-| **Desempenho** | pendente | passo 13 |
+| **Governança** | N.A. — o DEFINE trata da conferência de assinatura e integridade do pacote (registro, frase e `verificar`), sem dinheiro, saldo, lançamento, nota fiscal, tributo, folha nem dado pessoal | revisor fresco, 2026-12-12 |
+| **Segurança** | N.A. — linha de comando sem login, rota pública, dado de terceiros, envio de arquivo, IA ou banco; o registro é escrito pelo pacote, e o script da frase só repete valores no formato esperado (AT-002), para o agente nunca ler texto livre vindo dele | 2026-12-12 |
+| **Desempenho** | N.A. — sem banco: nenhuma tabela, migration ou consulta | 2026-12-12 |
 
 ---
 
@@ -194,6 +190,7 @@ Nenhuma.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-12 | define-agent | Versão inicial, a partir do BRAINSTORM |
+| 1.1 | 2026-12-12 | define-agent | Governança, segurança e desempenho N.A.; AT-002 só repete valores no formato |
 
 ---
 
