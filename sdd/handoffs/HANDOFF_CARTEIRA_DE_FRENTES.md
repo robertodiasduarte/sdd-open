@@ -9,9 +9,9 @@
 |-----------|-------|
 | **Feature** | CARTEIRA_DE_FRENTES (frente F53) |
 | **Objetivo** | antes de uma frente entrar na fila, uma conta por script diz se ela se paga (payback já descontado o custo de manter, ponto de equilíbrio, custo por unidade) e dá um de 4 vereditos; "não fazer" fica registrado com as horas poupadas; a tese do projeto (3 perguntas, uma vez por aplicativo) põe teto em estacionar na frente que a contradiz |
-| **Status** | 🚢 fatias 1 (v2.49.0) e 2 (v2.51.0) publicadas (parcial); falta a fatia 3 (orçado × realizado), quando houver alunos com frentes publicadas |
+| **Status** | 🏁 encerrada em 2026-12-12: fatias 1 (v2.49.0) e 2 (v2.51.0) publicadas; a fatia 3 (orçado × realizado) fica para quando houver alunos com frentes publicadas há 30 dias, retomada pelo prompt abaixo (worktree e branch apagadas: recriar pela sdd-new-session) |
 | **Última sessão** | 2026-12-12 |
-| **Branch / pasta** | `f53-carteira-de-frentes` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes` |
+| **Branch / pasta** | `f53-carteira-de-frentes` (apagada em 2026-12-12, tudo na main) |
 | **Artefatos** | `sdd/features/DEFINE_CARTEIRA_DE_FRENTES.md` · `sdd/features/DESIGN_CARTEIRA_DE_FRENTES.md` · `sdd/reports/BUILD_REPORT_CARTEIRA_DE_FRENTES.md` · `sdd/releases/CARTEIRA_DE_FRENTES/s1_v2.49.0.yaml` · fatia 2: `DEFINE_…_s2.md` · `DESIGN_…_s2.md` · `BUILD_REPORT_CARTEIRA_DE_FRENTES_s2.md` · `s2_v2.51.0.yaml` |
 | **Verify Gate** | 🟢 0 com `--strict` nas duas fatias: s1 3958 testes (`evidence/CARTEIRA_DE_FRENTES/GATE.log`), s2 4003 testes (`evidence/CARTEIRA_DE_FRENTES_s2/GATE.log`) |
 
@@ -132,7 +132,8 @@
 ## Ship
 
 - **Publicar:** a fatia 3 por `/sdd-release`, depois do OK.
-- **Limpar:** a frente só fecha depois da fatia 3; a worktree fica.
+- **Limpar:** a frente foi encerrada em 2026-12-12 com a fatia 3 adiada, e a worktree apagada; na retomada, reabrir
+  a frente na fila (ou incluir uma nova para a fatia 3) e, no fim, encerrar e apagar a worktree.
 
 ---
 
@@ -144,7 +145,7 @@ que já há alunos com frentes publicadas há 30 dias ou mais (a fatia depende d
 Pipeline: /sdd-define → /sdd-ux-review → /sdd-design → /sdd-build → /sdd-release, com o push só depois do OK
 dele (ou autorizado por ele quando tudo estiver verde).
 
-Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f53-carteira-de-frentes · branch f53-carteira-de-frentes.
+Pasta: recriar pela sdd-new-session (worktree em ~/rdd-worktrees, branch f53-carteira-de-frentes a partir da main).
 Leia primeiro: esta ficha, sdd/frentes/F53.md (a pergunta aberta da fatia 3), sdd/investigacoes/F53.md e os
 DEFINE das fatias 1 e 2 (sdd/features/ ou sdd/archive/CARTEIRA_DE_FRENTES/).
 Setup: git fetch origin && git reset --keep origin/main; árvore limpa.
