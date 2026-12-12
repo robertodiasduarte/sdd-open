@@ -82,7 +82,8 @@
   o release", com o push previamente autorizado "quando tudo ok".
 - 2026-12-11 — a F59 publicou a v2.48.0 (incluir sem ID, `sdd-roadmap` 1.4.0) no meio do build: rebase, a conta
   reaplicada sobre o incluir novo, `sdd-roadmap` 1.5.0 e Open v2.49.0.
-- 2026-12-12 — push na main com a tag v2.49.0 (`c604671`).
+- 2026-12-12 — push na main com a tag v2.49.0 (`c604671`); Release v2.49.0 no ar às 01:45Z (run 48904813224,
+  Linux, Windows e Mac verdes; o job do macOS levou 1h26, contra 59 min na F59).
 
 ## Recomendações
 
