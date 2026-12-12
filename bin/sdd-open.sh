@@ -1335,9 +1335,13 @@ verificar() {
     resultado "NÃO CONFERIDO" "${ASSINATURA_CONSERTO:+${ASSINATURA_CONSERTO}, e }rode o verificar de novo"; return 20
   fi
   # os instaláveis do publicado: falta no projeto ⇒ falta; impressão diferente, também sem \r (checkout CRLF) ⇒ mudou
-  instalaveis "${ASSINATURA_PUB}" > "${tmp}/lista"
-  impressoes "${ASSINATURA_PUB}" < "${tmp}/lista" > "${tmp}/pub" \
-    || { rm -rf "${tmp}"; die "não consegui calcular as impressões do pacote publicado" "rode de novo; nada foi escrito no projeto" 1; }
+  # o pacote assinado sem a lista de instaláveis nunca vira "0 arquivos iguais": é o pacote que não abriu (2, como na F51)
+  if ! instalaveis "${ASSINATURA_PUB}" > "${tmp}/lista" || [ ! -s "${tmp}/lista" ] \
+     || ! impressoes "${ASSINATURA_PUB}" < "${tmp}/lista" > "${tmp}/pub"; then
+    rm -rf "${tmp}"
+    printf '🛑 assinatura: não consegui abrir o pacote %s baixado para comparar com este projeto. Nada foi escrito no projeto.\n' "${vp}"
+    resultado "REPROVOU" "confira o espaço em disco e rode de novo"; return 2
+  fi
   : > "${tmp}/dif"
   while IFS= read -r f; do
     [ -n "${f}" ] || continue

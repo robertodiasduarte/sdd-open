@@ -320,6 +320,7 @@ N.A. — sem banco.
 
 | Rodada | Nota | Decisão | Evidência |
 |---|---|---|---|
+| D1 | sem achados (codex revisou, deepseek auditou; "aprovado com ressalvas": o código ainda não existia) | — | `sdd/reports/reviews/EXTERNAL_REVIEW_20261212-075446/` · `sdd/reviews/LEDGER_REVISAO_ASSINATURA_VERIFICAR.md` |
 
 ---
 

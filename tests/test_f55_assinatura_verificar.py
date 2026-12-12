@@ -295,6 +295,24 @@ class AT008_VerificarReprovado(_Projeto):
         self.assertIn("tente de novo em alguns minutos", out)
         self.assertEqual(self.registro(self.p), antes)
 
+    def test_pacote_publicado_sem_a_lista_de_instalaveis(self):
+        """Um pacote que não abre nunca vira "0 arquivos iguais" nem marca o registro como conferido."""
+        import tarfile
+        rel = self.tmp / "rel-sem-manifest" / V1
+        rel.mkdir(parents=True)
+        with tarfile.open(str(self.rel / V1 / ("sdd-open-%s.tar.gz" % V1))) as tf:
+            tf.extractall(str(self.tmp / "x"))
+        (self.tmp / "x" / ("sdd-open-%s" % V1) / "MANIFEST.txt").unlink()
+        with tarfile.open(str(rel / ("sdd-open-%s.tar.gz" % V1)), "w:gz") as tf:
+            tf.add(str(self.tmp / "x" / ("sdd-open-%s" % V1)), arcname="sdd-open-%s" % V1)
+        (rel / "atestado.sigstore.json").write_text("{}\n", encoding="utf-8")
+        antes = self.registro(self.p)
+        rc, out = self.verificar(dict(self.env, SDD_OPEN_DL_BASE=(self.tmp / "rel-sem-manifest").as_uri()))
+        self.assertEqual(rc, 2, out)
+        self.assertIn("não consegui abrir o pacote %s" % V1, out)
+        self.assertIn("RESULTADO: REPROVOU", out)
+        self.assertEqual(self.registro(self.p), antes)
+
 
 # ── as skills e os textos ────────────────────────────────────────────────────────────────────────────────────────────
 class AT009_SkillsETextos(unittest.TestCase):
