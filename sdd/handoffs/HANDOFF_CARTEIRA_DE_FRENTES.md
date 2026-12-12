@@ -54,7 +54,8 @@
    (`sdd/frentes/F53.md`): como o agente lembra do orçado × realizado depois de 30 dias.
 - 🐛 nenhum.
 - ✨ métricas de código não medidas (lizard e jscpd ausentes).
-- ✨ os 5 alunos: o prompt para testarem a conta ainda não foi escrito.
+- ✨ os 5 alunos: o prompt está em `sdd/features/TESTE_5_ALUNOS_CARTEIRA_DE_FRENTES.md`; falta mandar e juntar os
+  5 retornos (a tabela do arquivo diz como ler; resultado antes da fatia 3).
 - Avisos da release que não abortaram: lint, landmines, drift, testes do diff e smokes pulados (slots vazios, o
   repositório do pacote não tem `sdd/config.yaml`); dois Verify Gates finais caíram no subteste SIGINT da F23 porque
   foram lançados com `&` (candidato ao playbook no BUILD_REPORT); a F59 publicou a v2.48.0 no meio do build (rebase).
