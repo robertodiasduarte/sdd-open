@@ -178,6 +178,7 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: elefante
 - branch: f53-carteira-de-frentes
+- decisao: encerrada 2026-12-12, fatias 1 (v2.49.0, a conta da frente) e 2 (v2.51.0, a tese do projeto) publicadas; veredito CONCERNS; a fatia 3 (orçado × realizado) fica para quando houver alunos com frentes publicadas há 30 dias, com o teste dos 5 alunos antes (prompt na ficha)
 
 ## F57 Trava de segredo nos logs de evidência
 - features: TRAVA_SEGREDO_EVIDENCIA
