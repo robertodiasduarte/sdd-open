@@ -31,7 +31,8 @@
 
 | Superfície | LM-nnn | Veredito | Como / onde |
 |------------|--------|----------|-------------|
-| as do DESIGN (`## Landmines aplicáveis`) | LM-001, LM-002, LM-015, LM-038, LM-043, LM-048, LM-059, LM-061, LM-062, LM-064 | ✔ tratado | como a tabela do DESIGN diz; a `sdd-release` ficou com 492 linhas; nenhuma versão de skill subiu |
+| as do DESIGN (`## Landmines aplicáveis`) | LM-001, LM-002, LM-015, LM-038, LM-043, LM-048, LM-059, LM-062, LM-064 | ✔ tratado | como a tabela do DESIGN diz; a `sdd-release` ficou com 492 linhas |
+| versão de skill alterada | LM-061 | mordeu | lido ao contrário no Build: as 6 skills mudaram sem subir a versão, e o `check-versions` reprovaria no CI; o raio de impacto da release pegou, e `3a7e6e2` subiu as versões com os 13 testes que fixam o número |
 | suíte rodando com edição na árvore | LM-003 | ✔ tratado | o 2º gate começou antes de um conserto e foi parado; o gate da evidência roda sobre `3117a8e`, sem edição no meio |
 
 ---
@@ -40,8 +41,11 @@
 
 <<<CANDIDATO_PLAYBOOK
 secao: Reviews / harness
-texto: Temporário de escrita com nome fixo (`arquivo.sddtmp`) segue um atalho deixado com esse nome, e o `rm -f` antes dele pode falhar calado (pasta sem escrita): a escrita atravessa o atalho. Do instead: apague o temporário e confira que ele não existe mais (`[ ! -e ] && [ ! -L ]`) antes de escrever; sem isso, não escreva.
-evidencia: sdd/reviews/LEDGER_REVISAO_ASSINATURA_VERIFICAR.md (rodadas 1 e 2, R1) · tests/test_f55_assinatura_verificar.py (test_atalho_no_lugar_do_temporario_nao_leva_a_escrita, test_atalho_que_nao_sai_nao_e_seguido)
+sup: `sddtmp` `rm -f` `atalho` `mv`
+regra: Temporário de escrita com nome fixo (`arquivo.sddtmp`) segue um atalho deixado com esse nome, e o `rm -f` antes dele pode falhar calado (pasta sem escrita): a escrita atravessa o atalho. **Do instead:** apague o temporário e confira que ele não existe mais (`[ ! -e ] && [ ! -L ]`) antes de escrever; sem isso, não escreva.
+evidencia: tests/test_f55_assinatura_verificar.py (test_atalho_no_lugar_do_temporario_nao_leva_a_escrita, test_atalho_que_nao_sai_nao_e_seguido)
+ficha: —
+mordeu_antes: —
 >>>
 
 ---
