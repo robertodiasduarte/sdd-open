@@ -415,7 +415,14 @@ N.A. — sem banco.
 
 ## Advisor Ledger
 
-(preenchido pela revisão D<n>)
+Rodada D5 (2026-12-12, `EXTERNAL_REVIEW_20261212-062748`; D1 a D4 são da fatia 1 no mesmo ledger): revisor `codex`
+(gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4-flash`, US$ 0,0026, diversidade de vendor. O `review-design`
+disse dispensável (2 arquivos novos, sem superfície de segurança); rodada assim mesmo, porque o prompt da fatia pede a
+revisão externa PRONTO. Nenhum achado do revisor nem do auditor; o laço saiu PRONTO na 1ª rodada.
+
+| Achado | Severidade | Veredito | Evidência |
+|---|---|---|---|
+| — | — | — | 0 achados |
 
 ---
 

@@ -5,6 +5,7 @@
 
 Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4-flash`.
 
+revisor2: dispensado rodada=D5 — sem superfície de risco
 revisor2: dispensado rodada=4 — sem superfície de risco
 revisor2: dispensado rodada=3 — sem superfície de risco
 revisor2: dispensado rodada=2 — sem superfície de risco
