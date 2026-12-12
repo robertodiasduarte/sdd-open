@@ -1,0 +1,19 @@
+TABELA_SEM_CABECALHO DESIGN_ASSINATURA_VERIFICAR.md:184 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-001 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=dadb03d513
+DELTA LM-002 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=cea718ccd0
+DELTA LM-015 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=c8589b62a6
+DELTA LM-038 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=44330d9f36
+DELTA LM-043 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=e66e464283
+DELTA LM-048 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=2b8b135504
+DELTA LM-059 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=9c124c5156
+DELTA LM-062 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=30e6357864
+DELTA LM-064 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:34 · fp=a0d2ce8dc9
+DELTA LM-061 mordeu+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:35 · fp=a34a8390ed
+DELTA LM-003 ajudou+1 · conf=2026-12-12 · evidencia=BUILD_REPORT_ASSINATURA_VERIFICAR.md:36 · fp=2fc00f280a
+CANDIDATO #1 → LM-079 · secao=Reviews / harness · sup=`sddtmp` `rm -f` `atalho` `mv` · evidencia=tests/test_f55_assinatura_verificar.py (test_atalho_no_lugar_do_temporario_nao_leva_a_escrita, test_atalho_que_nao_sai_nao_e_seguido) · fp=47704b44ab
+   delta: ADD Reviews / harness :: sup: `sddtmp` `rm -f` `atalho` `mv` :: Temporário de escrita com nome fixo (`arquivo.sddtmp`) segue um atalho deixado com esse nome, e o `rm -f` antes dele pode falhar calado (pasta sem escrita): a escrita atravessa o atalho. **Do instead:** apague o temporário e confira que ele não existe mais (`[ ! -e ] && [ ! -L ]`) antes de escrever; sem isso, não escreva. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=11 (ajudou=10 mordeu=1) candidatos=1 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

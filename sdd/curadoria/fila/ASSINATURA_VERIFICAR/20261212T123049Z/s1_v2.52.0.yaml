@@ -1,0 +1,24 @@
+feature_id: ASSINATURA_VERIFICAR
+slice_id: s1
+versao: 2.52.0
+data: 2026-12-12
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-009 verdes (29 testes da frente), vermelhos antes do código; AT-010 (não-regressão) verde na main sem a frente e no código final; 4 sabotagens pegas sobre o código final; Verify Gate --strict 0 em 3117a8e; publish-gate e check-versions verdes; report-lint, gate-shell-evidencia e ledger da revisão verdes"
+descricao: "no começo de cada fase, as 6 skills repetem uma linha 🔏 (assinatura conferida, com o lugar, a versão e a data) ou ⚠️ (não conferida), com o comando para conferir; o registro ganha a linha gravado: (instalação, atualização ou verificação, com a data); o comando novo sdd-open.sh verificar compara todo arquivo do pacote no projeto com a mesma versão publicada, assinatura conferida, e só regrava o registro quando tudo é igual; nenhum texto promete que a skill é segura"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.52.0 no mesmo commit)
+trilha: completa
+feature_codigo: F55.3
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261212-085346 sha256=f64298956f318795345d3757f3daa32cf2353135784f43c4fb94770940d3d911 diversidade=vendor"
+avisos:
+  - "raio de impacto: as 6 skills tinham mudado sem subir a versão (o check-versions e o CI reprovariam), o teste novo estava fora do MANIFEST.txt e a mensagem de verbo desconhecido não citava o verificar; corrigido em 3a7e6e2, com a rodada 4 da revisão sem achados"
+  - "sdd-brainstorm 2.7.0, sdd-define 2.13.0, sdd-ux-review 2.8.0, sdd-design 2.15.0, sdd-build 2.21.0, sdd-release 2.30.0"
+  - "a main andou durante o Build (v2.51.0 e 2 commits de papel de outra frente); rebase sem conflito; o gate é de 3117a8e, e depois dele só entraram documentos de outra frente"
+  - "docs/upgrade.md não descreve a linha gravado: do registro (lacuna de texto, sem quebra)"
+  - "as marcas de fase do design ao build foram gravadas juntas no fim: o custo do build sai somado ao do design"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+  - "roadmap.sh lint: 5 avisos, 0 erros"
+flow:
+  autonomous: true
