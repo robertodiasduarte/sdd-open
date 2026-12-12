@@ -348,6 +348,20 @@ class AT010_Compatibilidade(BaseTese):
         self.assertEqual(rc, 0, out)
         self.assertEqual(self.mudou_no_commit(), ["sdd/contas/F3.md"])
 
+    def test_at010_tese_fora_do_molde_nao_barra_conta_que_nao_a_cita(self):
+        # revisão rodada 5, R1: a tese gravada fora do molde só pesa na conta que a cita
+        self.tese_no_bare(texto_tese().replace("- marca: o escritório que atende pessoalmente cada cliente e "
+                                               "explica os números\n", ""))
+        conta = self.arquivo(self.completa(caso("conciliacao com IA")["entrada"]))
+        rc, out = self.grava("incluir", "--nome", "X", "--features", "F9_X", "--conta", str(conta), "--push")
+        self.assertEqual(rc, 0, out)
+        ruim = self.arq_tese(self.no_bare("sdd/TESE.md"), "ruim.md")
+        rc, out, err = self.carteira("conferir", str(self.arquivo(self.completa(com_tese()), "cita.md")),
+                                     "--tese", str(ruim))
+        self.assertEqual(rc, 2, out + err)
+        rc, out, err = self.carteira("tese", cwd=self.a)
+        self.assertEqual(rc, 2, out + err)
+
     def test_at010_versao_da_skill(self):
         self.assertIn('version: "1.6.0"', SKILL.read_text(encoding="utf-8"))
         t = COMO_FALAR.read_text(encoding="utf-8")

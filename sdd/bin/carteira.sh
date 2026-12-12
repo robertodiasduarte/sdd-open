@@ -480,7 +480,8 @@ def conferir_trecho(trecho, secoes):
 
 def conferir(campos, secoes=None):
     """As regras do arquivo gravado (Decision 2): o resultado calculado, ou Invalida. Com tese_trecho, o trecho
-    conferido contra as seções da tese (fatia 2, Decision 3); sem a tese, recusa."""
+    conferido contra as seções da tese (fatia 2, Decision 3); sem a tese, recusa. secoes pode ser uma função: a
+    tese só é lida quando a conta a cita, e uma tese fora do molde não barra a conta que não a cita."""
     if campos.get("formula") != FORMULA:
         raise Invalida("formula fora do molde: \"%s\"" % campos.get("formula", ""),
                        "a versão da fórmula desta conta é: - formula: %s" % FORMULA)
@@ -506,7 +507,7 @@ def conferir(campos, secoes=None):
         if secoes is None:
             raise Invalida("A conta cita a tese, mas não há tese gravada",
                            "grave a tese junto (incluir … --tese <arquivo>) ou tire tese_trecho e tese_porque.")
-        conferir_trecho(r["tese"]["trecho"], secoes)
+        conferir_trecho(r["tese"]["trecho"], secoes() if callable(secoes) else secoes)
     return r
 
 
@@ -669,7 +670,7 @@ if CMD == "conferir":
         uso("conferir pede o caminho do arquivo da conta e, se ela cita a tese, --tese <arquivo>",
             "ex.: bash sdd/bin/carteira.sh conferir /tmp/conta.md --tese /tmp/tese.md")
     try:
-        secoes = ler_tese(ler_arquivo(resto[2])) if len(resto) == 3 else None
+        secoes = (lambda: ler_tese(ler_arquivo(resto[2]))) if len(resto) == 3 else None
         r = conferir(ler_linhas(ler_arquivo(resto[0])), secoes)
     except Invalida as e:
         reprovar(e)
