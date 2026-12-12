@@ -48,7 +48,7 @@ revisão do DESIGN: exigida (4 arquivos novos); feita nas rodadas D1 a D4, laço
 
 ```text
 <<<CANDIDATO_PLAYBOOK
-secao: Processo
+secao: Reviews / harness
 sup: `rebase` `release` `roadmap-gravar.sh`
 regra: Duas frentes em paralelo no mesmo script de base (o gravador da fila) colidem na release, e a versão da skill que uma já publicou deixa de valer para a outra. **Do instead:** antes do Verify Gate final, `git fetch` e compare `origin/main` com a base da branch; se a main andou no mesmo arquivo, rebaseie e reaplique sobre a estrutura nova antes de rodar gate, sabotagens e revisão.
 evidencia: sdd/reports/BUILD_REPORT_CARTEIRA_DE_FRENTES.md (Issues 2: a F59 publicou a v2.48.0 com o incluir sem ID durante o build)
@@ -59,12 +59,12 @@ mordeu_antes: —
 
 ```text
 <<<CANDIDATO_PLAYBOOK
-secao: Processo
+secao: Reviews / harness
 sup: `sinal` `SIGINT` `&` `teste de tempo` `gate`
 regra: Lançar o Verify Gate (ou qualquer suíte) com `&` num shell não interativo faz cada processo nascer ignorando o SIGINT, e um teste que manda Ctrl-C ao processo (o `test_sinal_na_serie_mata_o_agente` da F23) falha só ali, parecendo instável. **Do instead:** rode a suíte em primeiro plano ou pelo segundo plano da ferramenta do agente, nunca com `&` ou `nohup … &`; um vermelho de sinal visto só no gate se confere rodando o teste das duas formas antes de culpar a carga (LM-031).
 evidencia: sdd/reports/BUILD_REPORT_CARTEIRA_DE_FRENTES.md (Issues 4: o mesmo subteste caiu em 2 gates lançados com &, e passou em primeiro plano)
 ficha: —
-mordeu_antes: LM-031 (parecia carga)
+mordeu_antes: —
 >>>
 ```
 
