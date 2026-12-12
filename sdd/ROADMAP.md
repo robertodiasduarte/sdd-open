@@ -51,6 +51,7 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 - branch: f55-assinatura-na-instalacao
+- decisao: encerrada 2026-12-12, as duas etapas publicadas: v2.47.1 (instalação e atualização pela versão publicada, assinatura conferida) e v2.52.1 (frase 🔏/⚠️ e comando verificar); veredito CONCERNS; v2.47.0 e v2.52.0 ficaram sem Release
 
 ## F56 Testes do Mac dentro do tempo e documentos sem a suíte inteira
 - features: CI_MAC_FATIADO
