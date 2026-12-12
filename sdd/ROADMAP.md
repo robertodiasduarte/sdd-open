@@ -45,7 +45,7 @@ corte: v2.31.1
 - branch: f50-playbook-id-4-caracteres
 
 ## F55 Assinatura conferida na instalação e na atualização
-- features: ASSINATURA_NA_INSTALACAO, ASSINATURA_INSTALACAO
+- features: ASSINATURA_NA_INSTALACAO, ASSINATURA_INSTALACAO, ASSINATURA_VERIFICAR
 - proxima: /sdd-brainstorm da 2ª etapa (frase 🔏/⚠️ e comando verificar); a 1ª etapa saiu na v2.47.1
 - por que: quem segue o guia instala e atualiza pela main, e a assinatura não é conferida
 - prioridade: alta
