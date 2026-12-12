@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/verify-gate.sh --p
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.12.0"
+  version: "2.13.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "1"
@@ -14,7 +14,7 @@ metadata:
 # sdd-define — Fase 1
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-define v2.12.0 · dez/2026`
+`sdd-define v2.13.0 · dez/2026`
 
 **Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh` (com `--inicio` quando a frente não tem `sdd/features/BRAINSTORM_{FEATURE}.md`) e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
 

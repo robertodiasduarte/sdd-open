@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Design
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-design v2.14.0 · dez/2026`
+`sdd-design v2.15.0 · dez/2026`
 
 ## Quick start
 

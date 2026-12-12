@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Independe de stack visual; usa 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.7.1"
-  updated: "2026-11"
+  version: "2.8.0"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "UX"
 ---
@@ -14,7 +14,7 @@ metadata:
 # sdd-ux-review — gate de UX/CX
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-ux-review v2.7.1 · nov/2026`
+`sdd-ux-review v2.8.0 · dez/2026`
 
 **Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh` e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
 

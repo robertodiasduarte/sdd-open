@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.14.0"
+  version: "2.15.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "2"
@@ -14,7 +14,7 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.14.0 · dez/2026`
+`sdd-design v2.15.0 · dez/2026`
 
 **Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh` e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
 

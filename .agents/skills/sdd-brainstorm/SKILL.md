@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; funciona em qualquer agente que
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.6.0"
-  updated: "2026-11"
+  version: "2.7.0"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "0"
 ---
@@ -14,7 +14,7 @@ metadata:
 # sdd-brainstorm — Fase 0 (opcional)
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-brainstorm v2.6.0 · nov/2026`
+`sdd-brainstorm v2.7.0 · dez/2026`
 
 **Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh --inicio` e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
 

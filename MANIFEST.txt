@@ -840,6 +840,7 @@ tests/test_f51_assinatura.py
 tests/test_f53_carteira_de_frentes.py
 tests/test_f53s2_tese.py
 tests/test_f55_assinatura_instalacao.py
+tests/test_f55_assinatura_verificar.py
 tests/test_f59_codigo_de_catalogo.py
 tests/test_f59s2_codigo_da_feature.py
 tests/test_fluxo.py

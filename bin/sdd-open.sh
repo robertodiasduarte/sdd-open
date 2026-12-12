@@ -81,7 +81,7 @@ done
 case "${VERBO}" in
   ""|help|-h|--help) ajuda; exit 0 ;;
   init|sync|doctor|upgrade|verificar) : ;;
-  *) die "verbo desconhecido: ${VERBO}" "use init, sync, doctor ou upgrade (rode sem argumentos para a ajuda)" 64 ;;
+  *) die "verbo desconhecido: ${VERBO}" "use init, sync, doctor, upgrade ou verificar (rode sem argumentos para a ajuda)" 64 ;;
 esac
 
 # ── pré-condições (antes de qualquer escrita) ──────────────────────────────────

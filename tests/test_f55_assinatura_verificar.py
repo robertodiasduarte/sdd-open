@@ -390,6 +390,13 @@ class AT009_SkillsETextos(unittest.TestCase):
             for palavra in ("segur", "safe", "secure"):
                 self.assertNotIn(palavra, a.lower(), a)
 
+    def test_verbo_desconhecido_cita_o_verificar(self):
+        import subprocess
+        r = subprocess.run([BASH, str(RAIZ / "bin/sdd-open.sh"), "verifcar"], capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, timeout=60)
+        self.assertEqual(r.returncode, 64, r.stdout + r.stderr)
+        self.assertIn("upgrade ou verificar", r.stdout + r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

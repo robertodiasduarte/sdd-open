@@ -24,7 +24,7 @@ RESULTADO: <PALAVRA>
 ```
 
 Palavras usadas: `INSTALADO` · `SINCRONIZADO` · `ATUALIZADO` · `ATUALIZADO, N PARA MESCLAR` (sdd-open.sh upgrade; ver [upgrade.md](pt-BR/upgrade.md)) · `EM DIA` · `DIVERGENTE (n)` · `DRY-RUN` ·
-`CANCELADO` · `DIAGNÓSTICO CONCLUÍDO` · `ERRO` (sdd-open.sh) · `VERDE` · `VERMELHO` · `INCONCLUSIVO` ·
+`CANCELADO` · `DIAGNÓSTICO CONCLUÍDO` · `ERRO` · `CONFERIDO` · `DIFERENTE` · `REPROVOU` · `NÃO CONFERIDO` (sdd-open.sh; os quatro últimos são do `verificar`) · `VERDE` · `VERMELHO` · `INCONCLUSIVO` ·
 `ASSINATURA HUMANA` · `CLARIFICAR` · `SPEC INVÁLIDA` (verify-gate.sh, report-lint.py) · `PULADO` ·
 `ERRO DE USO` (gate-baseline.sh, gate-shell-evidencia.sh, avaliador-guard.sh, test-baseline.sh, sabotagem.sh, metricas-diff.sh) ·
 `COMMIT RECUSADO` (sdd/hooks/pre-commit; ver [hooks.md](hooks.md)) · `PRONTO` · `CONTINUAR` · `BLOQUEADO` ·
@@ -66,7 +66,7 @@ RESULTADO: ERRO
 | Script | Códigos |
 |---|---|
 | `verify-gate.sh` (`--checar`: só `0`, `5` e `64`, sem rodar o `cmd`) | `0` verde · `2` vermelho · `3` inconclusivo · `4` assinatura humana · `5` clarificar (marcador ativo, ou linha `Governança` sem valor final — GOVERNANÇA NÃO REVISADA) · `64` spec inválida — `--strict` remapeia 3/4/5 → `1` |
-| `sdd-open.sh` | `0` ok/ajuda/cancelado/dry-run · `1` divergente ou sem permissão · `2` (`init` e `upgrade`) o pacote não confere com o publicado, nada foi escrito · `64` uso/pré-condição · `65` marcadores do AGENTS.md · `66` JSON inválido · `upgrade`: `0` atualizado, em dia, dry-run ou cancelado · `1` falha de escrita (rode de novo, ele retoma) · `64` sem registro e sem `--de`, `--de` que não é pacote, pacote mais velho que o projeto ou de versão desconhecida |
+| `sdd-open.sh` | `0` ok/ajuda/cancelado/dry-run · `1` divergente ou sem permissão · `2` (`init` e `upgrade`) o pacote não confere com o publicado, nada foi escrito · `64` uso/pré-condição · `65` marcadores do AGENTS.md · `66` JSON inválido · `upgrade`: `0` atualizado, em dia, dry-run ou cancelado · `1` falha de escrita (rode de novo, ele retoma) · `64` sem registro e sem `--de`, `--de` que não é pacote, pacote mais velho que o projeto ou de versão desconhecida · `verificar`: `0` conferido (tudo igual ao publicado; regrava só as linhas `assinatura:` e `gravado:` do registro) · `1` diferente (lista o que difere; nada foi escrito) ou falha ao regravar o registro · `2` a assinatura reprovou ou o pacote publicado não abre · `20` não conferido (sem registro, sem `gh`, sem rede, versão sem Release) |
 | `versao-nova.sh` | `0` em dia · `10` saiu versão nova · `20` não conferida (sem rede, recusa, teto de 5 s, nenhuma versão, projeto sem registro) · `30` checagem desligada · `64` uso — nunca bloqueia quem chama |
 | `playbook-lint.sh` | `0` ok · `1` zero hits / colapso · `2` formato inválido · `64` uso |
 | `skill-lint.py` · `report-lint.py` · `design-lint.py` · `handoff-lint.py` · `kb-dominios.py` | `0` ok · `1` violações · `64` uso (no `skill-lint.py`, também opção desconhecida; `--conversa` liga a conferência da camada de conversa; no `report-lint.py`, `--pendente` sai `1` quando acha `avaliador: PENDENTE`) |
