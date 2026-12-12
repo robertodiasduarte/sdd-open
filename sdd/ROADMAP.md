@@ -196,3 +196,4 @@ corte: v2.31.1
 - por que: ID de frente é texto livre e feature não tem código: renomear desliga o histórico
 - prioridade: média
 - esforco: girafa
+- decisao: encerrada 2026-12-11, s1 (v2.48.0) e s2 (v2.50.0) publicadas; código da frente, da feature e da fatia
