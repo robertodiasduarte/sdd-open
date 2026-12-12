@@ -53,8 +53,6 @@
 1. **Fatia 3 (orçado × realizado)**: quando houver alunos com frentes publicadas; pergunta aberta na ficha da frente
    (`sdd/frentes/F53.md`): como o agente lembra do orçado × realizado depois de 30 dias.
 - 🐛 nenhum.
-- ✨ `sdd/WORKFLOW_CONTRACTS.yaml` atrasado: não traz `roadmap.sh ref` nem os verbos `tese`, `ficha`, `codigo`,
-  `investigacao` e `conta` do gravador (atraso anterior à fatia 2; nenhum teste o fixa; achado do raio de impacto).
 - ✨ métricas de código não medidas (lizard e jscpd ausentes).
 - ✨ os 5 alunos: o prompt para testarem a conta ainda não foi escrito.
 - Avisos da release que não abortaram: lint, landmines, drift, testes do diff e smokes pulados (slots vazios, o
