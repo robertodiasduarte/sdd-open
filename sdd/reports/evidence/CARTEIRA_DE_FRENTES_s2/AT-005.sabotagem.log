@@ -1,0 +1,28 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT005_Teto)
+# sabotagem: sdd/bin/carteira.sh: «        if r["veredito"] in TETO_TESE:» → «        if False:» (cópia de HEAD 4a11d3e)
+# sem a sabotagem: exit 0
+FF.
+======================================================================
+FAIL: test_at005_gravador_aceita_o_trecho_da_tese_gravada (test_f53s2_tese.AT005_Teto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.q8wAny/copia/tests/test_f53s2_tese.py", line 212, in test_at005_gravador_aceita_o_trecho_da_tese_gravada
+    self.assertIn("- veredito: estacionar", self.no_bare("sdd/contas/F3.md"))
+AssertionError: '- veredito: estacionar' not found in '# Conta da frente F3\n\n- formula: 1\n- data: 2026-12-11\n- tipo: conta\n- quem_faz: o auxiliar classifica cada transação\n- vezes_mes: 600\n- minutos_vez: 2\n- valor_hora: 50\n- manter_reais: 300\n- manter_horas: 6\n- esforco: girafa\n- implantacao_horas: 40\n- veredito: fazer agora\n- escolha: fazer agora\n- tese_trecho: atende pessoalmente cada cliente\n- tese_porque: a frente troca o atendimento por um robô\n'
+
+======================================================================
+FAIL: test_at005_hierarquia_do_alerta (test_f53s2_tese.AT005_Teto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.q8wAny/copia/tests/test_f53s2_tese.py", line 203, in test_at005_hierarquia_do_alerta
+    self.assertEqual(linhas[0], "**⏸️ Estacionar.** (pela tese; sem ela, ✅ Fazer agora)")
+AssertionError: '**✅ Fazer agora.**' != '**⏸️ Estacionar.** (pela tese; sem ela, ✅ Fazer agora)'
+- **✅ Fazer agora.**
++ **⏸️ Estacionar.** (pela tese; sem ela, ✅ Fazer agora)
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.399s
+
+FAILED (failures=2)
+[exit=1]
