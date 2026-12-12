@@ -226,7 +226,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código (4 roda
 | AT-009 | The system **shall continue to** sair do `roadmap.sh quadro` e do `quadro --json` sem nenhum trecho da tese, com `sdd/TESE.md` na branch padrão, e com o mesmo conjunto de chaves por frente que sem ela | `evidence/CARTEIRA_DE_FRENTES_s2/AT-009.antes.log` | true | `evidence/CARTEIRA_DE_FRENTES_s2/AT-009.log` |
 | AT-010 | The system **shall continue to** dar o mesmo resultado para as contas sem `tese_trecho` (os 22 casos da fatia 1), para filas sem tese, para o `incluir` sem `--tese` e para o `conta <ID> --de` | `evidence/CARTEIRA_DE_FRENTES_s2/AT-010.antes.log` | true | `evidence/CARTEIRA_DE_FRENTES_s2/AT-010.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`) · `evidence/CARTEIRA_DE_FRENTES_s2/GATE.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`, 4003 testes, 10 pulados) · `evidence/CARTEIRA_DE_FRENTES_s2/GATE.log`
 
 ---
 
