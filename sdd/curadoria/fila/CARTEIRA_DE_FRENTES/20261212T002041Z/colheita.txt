@@ -1,0 +1,17 @@
+TABELA_SEM_CABECALHO DESIGN_CARTEIRA_DE_FRENTES.md:261 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-012 ajudou+1 · conf=2026-12-11 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES.md:39 · fp=70d509bd17
+DELTA LM-054 ajudou+1 · conf=2026-12-11 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES.md:40 · fp=bf195f9cfd
+DELTA LM-030 ajudou+1 · conf=2026-12-11 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES.md:41 · fp=5b7dd46ee3
+DELTA LM-014 ajudou+1 · conf=2026-12-11 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES.md:42 · fp=604f08f34f
+DELTA LM-015 ajudou+1 · conf=2026-12-11 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES.md:42 · fp=baacb86f8f
+DELTA LM-017 ajudou+1 · conf=2026-12-11 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES.md:42 · fp=646eaaf370
+DELTA LM-064 ajudou+1 · conf=2026-12-11 · evidencia=BUILD_REPORT_CARTEIRA_DE_FRENTES.md:43 · fp=253d864d6c
+CANDIDATO #1 → LM-079 · secao=Reviews / harness · sup=`rebase` `release` `roadmap-gravar.sh` · evidencia=sdd/reports/BUILD_REPORT_CARTEIRA_DE_FRENTES.md (Issues 2: a F59 publicou a v2.48.0 com o incluir sem ID durante o build) · fp=6ce088a4bf
+   delta: ADD Reviews / harness :: sup: `rebase` `release` `roadmap-gravar.sh` :: Duas frentes em paralelo no mesmo script de base (o gravador da fila) colidem na release, e a versão da skill que uma já publicou deixa de valer para a outra. **Do instead:** antes do Verify Gate final, `git fetch` e compare `origin/main` com a base da branch; se a main andou no mesmo arquivo, rebaseie e reaplique sobre a estrutura nova antes de rodar gate, sabotagens e revisão. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-080 · secao=Reviews / harness · sup=`sinal` `SIGINT` `&` `teste de tempo` `gate` · evidencia=sdd/reports/BUILD_REPORT_CARTEIRA_DE_FRENTES.md (Issues 4: o mesmo subteste caiu em 2 gates lançados com &, e passou em primeiro plano) · fp=20c27f4453
+   delta: ADD Reviews / harness :: sup: `sinal` `SIGINT` `&` `teste de tempo` `gate` :: Lançar o Verify Gate (ou qualquer suíte) com `&` num shell não interativo faz cada processo nascer ignorando o SIGINT, e um teste que manda Ctrl-C ao processo (o `test_sinal_na_serie_mata_o_agente` da F23) falha só ali, parecendo instável. **Do instead:** rode a suíte em primeiro plano ou pelo segundo plano da ferramenta do agente, nunca com `&` ou `nohup … &`; um vermelho de sinal visto só no gate se confere rodando o teste das duas formas antes de culpar a carga (LM-031). → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=7 (ajudou=7 mordeu=0) candidatos=2 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

@@ -51,7 +51,7 @@
   repositório do pacote não tem `sdd/config.yaml`); dois Verify Gates finais caíram no subteste SIGINT da F23 porque
   foram lançados com `&` (candidato ao playbook no BUILD_REPORT); a F59 publicou a v2.48.0 no meio do build (rebase).
 - Alertas de segurança: nenhum (varredura `NADA ACHADO`; sem banco).
-- Curadoria: na fila (`sdd/curadoria/fila/CARTEIRA_DE_FRENTES/20261212T001922Z`), com 2 candidatos ao playbook.
+- Curadoria: na fila (`sdd/curadoria/fila/CARTEIRA_DE_FRENTES/20261212T002041Z`), com 2 candidatos ao playbook.
 
 ## Definition of Done
 
