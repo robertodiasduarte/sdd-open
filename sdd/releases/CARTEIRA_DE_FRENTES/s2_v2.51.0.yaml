@@ -1,0 +1,21 @@
+feature_id: CARTEIRA_DE_FRENTES
+slice_id: s2
+versao: 2.51.0
+data: 2026-12-12
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes (28 testes da fatia 2, 39 da fatia 1), vermelhos antes do código (AT-009 e AT-010, de não-regressão, verdes); 4 sabotagens da fatia 2 e as 5 da fatia 1 pegas sobre o código final; Verify Gate --strict 0 com publish-gate e a suíte inteira; report-lint, gate-shell-evidencia e ledger da revisão verdes"
+descricao: "a tese do projeto: na primeira inclusão, a sdd-roadmap faz 3 perguntas sobre o aplicativo (uma vez só; depois não bloqueia) e grava sdd/TESE.md no mesmo commit; a frente que contradiz a tese, por trecho citado palavra por palavra e conferido pelo carteira.sh, tem o veredito com teto em estacionar (fazer agora e fatiar); contrariar pede motivo; a tese nunca sai no quadro; sdd-roadmap 1.6.0 e roadmap.sh ref"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.51.0 no mesmo commit)
+trilha: completa
+feature_codigo: F53.1/s2
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261212-070525 sha256=15e2455cdee819abd1e35a7eedbe02536c2059155995858b1415fc8f1223c559 diversidade=vendor"
+avisos:
+  - "a fatia 3 (orçado × realizado) fica para a próxima release: estado parcial"
+  - "revisão do código em 4 rodadas (5 a 8, numeração do ledger da frente); 3 achados aplicados com teste vermelho antes, 3 rebatidos com evidência; o laço fechou PRONTO com --teto 7 (as 3 rodadas da fatia), e a rodada 8 foi de conferência"
+  - "AT-009 reescrito no DEFINE como não-regressão (o quadro nunca leu a tese); o critério não mudou"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+flow:
+  autonomous: true
