@@ -49,3 +49,12 @@ marca (o porquê está em `sdd/templates/fragments/MARCA_FASE.md`).
 ====
 ### 1. Contexto
 >>>> depois
+
+## SKILL.md
+<<<< antes
+`sdd-brainstorm v2.6.0 · nov/2026`
+
+**Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh --inicio` e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
+====
+`sdd-brainstorm v2.6.0 · nov/2026`
+>>>> depois
