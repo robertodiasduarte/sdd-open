@@ -143,7 +143,9 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 4 
 
 `sdd/reviews/LEDGER_REVISAO_CODIGO_DE_CATALOGO_s2.md`: rodada D1 do DESIGN (R1 rebatida) e rodada 1 do código
 (`EXTERNAL_REVIEW_20261211-201039`, codex revisor sem achados, deepseek auditor): N1 (HIGH, "o lint não varre os ledgers")
-rebatida com evidência — `PRINCIPAL` é indexado por feature e o AT-004 passa exigindo o aviso do ledger.
+rebatida com evidência — `PRINCIPAL` é indexado por feature e o AT-004 passa exigindo o aviso do ledger. Rodada 2 (`EXTERNAL_REVIEW_20261211-204513`, depois de
+mover o caso do verbo para o AT-002): revisor sem achados; N1 do auditor (MED, "espaços na linha Código") rebatida com
+evidência — o regex já tira os espaços das pontas.
 
 ---
 
