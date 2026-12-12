@@ -254,6 +254,15 @@ class AT006_Trecho(BaseTese):
                                    "--tese", str(self.arq_tese()))
         self.assertEqual(rc, 0, out)
 
+    def test_at006_trecho_e_porque_vazios_recusados(self):
+        # revisão rodada 7, N1: as duas chaves presentes e vazias não passam por conta sem citação
+        for extra in ({"tese_trecho": "", "tese_porque": ""}, {"tese_trecho": "", "tese_porque": PORQUE}):
+            with self.subTest(extra=extra):
+                conta = self.arquivo(self.completa(caso("conciliacao com IA")["entrada"], **extra), "vazia.md")
+                rc, out, err = self.carteira("conferir", str(conta), "--tese", str(self.arq_tese()))
+                self.assertEqual(rc, 2, out + err)
+                self.assertIn("pela metade", out + err)
+
     def test_at006_conferir_direto(self):
         conta = self.arquivo(self.completa(com_tese()))
         rc, out, err = self.carteira("conferir", str(conta))

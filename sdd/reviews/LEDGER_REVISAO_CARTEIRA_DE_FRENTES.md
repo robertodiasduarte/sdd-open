@@ -40,3 +40,5 @@ revisor2: dispensado rodada=5 — sem superfície de risco
 | R1 | MED | APLICADA | rodada=6 | carteira.sh: o lembrete da tese que falta (lista e tese) traz as 3 perguntas numeradas, como pede o AT-004; teste: test_at004_depois_entra_so_com_a_conta_e_o_lista_lembra, vermelho antes | nao | EXTERNAL_REVIEW_20261212-065520 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=6 | TETO_TEXTO = 300 é constante global do carteira.sh (linha 78), usada também em entradas; o caso "longa" do test_at008_tese_suja_recusada_sem_gravar_nada passa com a recusa "passa de 300 caracteres" | nao | EXTERNAL_REVIEW_20261212-065520 |
 revisor2: dispensado rodada=6 — sem superfície de risco
+| N1 | MED | APLICADA | rodada=7 | carteira.sh entradas: tese_trecho e tese_porque presentes têm de vir os dois preenchidos (DESIGN, chaves opcionais: não vazias); teste: test_at006_trecho_e_porque_vazios_recusados, vermelho antes | nao | EXTERNAL_REVIEW_20261212-070031 |
+revisor2: dispensado rodada=7 — sem superfície de risco

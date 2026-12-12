@@ -185,7 +185,7 @@ def entradas(campos):
                        "use esforco: formiga, girafa ou elefante.")
     c["esforco"] = campos["esforco"]
     trecho, porque = campos.get("tese_trecho", "").strip(), campos.get("tese_porque", "").strip()
-    if bool(trecho) != bool(porque) or ("tese_trecho" in campos) != ("tese_porque" in campos):
+    if ("tese_trecho" in campos or "tese_porque" in campos) and not (trecho and porque):
         raise Invalida("a conta cita a tese pela metade (tese_trecho e tese_porque andam juntos)",
                        "escreva as duas linhas, o trecho copiado da tese e o porquê numa frase, ou tire as duas.")
     if trecho:
