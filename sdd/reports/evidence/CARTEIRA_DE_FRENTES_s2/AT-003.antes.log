@@ -1,0 +1,10 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT003_Gravador)
+FAIL: test_at003_incluir_tese_com_tese_existente_recusado (test_f53s2_tese.AT003_Gravador)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: opção desconhecida: --tese
+FAIL: test_at003_tese_no_mesmo_commit_da_inclusao (test_f53s2_tese.AT003_Gravador)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: opção desconhecida: --tese
+FAIL: test_at003_verbo_tese_troca_so_a_tese (test_f53s2_tese.AT003_Gravador)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: tese
+Ran 3 tests in 1.258s
+FAILED (failures=3)
+[exit=1]

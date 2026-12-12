@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT007_Motivo)
+FAIL: test_at007_contrariar_o_teto_pede_motivo (test_f53s2_tese.AT007_Motivo)
+AssertionError: 2 != 0 : 🛑 chave desconhecida na linha 12: tese_trecho.
+Ran 1 test in 0.472s
+FAILED (failures=1)
+[exit=1]

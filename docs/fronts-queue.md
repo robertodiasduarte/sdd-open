@@ -201,6 +201,32 @@ come from the script, never from mental math:
   card. `quadro --json` masks any `R$ <number>` already recorded as `R$ …`, with the same keys. Needs package
   `v2.49.0` or newer.
 
+### The project thesis: `sdd/TESE.md`
+
+Once per app, before the first account, `sdd-roadmap` (1.6.0) asks **3 questions, one at a time**: what problem the
+app solves and for whom (the kind of client, never names); what changes for the team or the client; how the firm
+wants to be known. The script decides whether to ask, not the agent's memory:
+
+| Command | Does | Exit codes |
+|---|---|---|
+| `carteira.sh tese [--raiz <dir>]` | the thesis read from the queue's ref (`roadmap.sh ref`): the apps and the `nao sei` answers | `0` recorded · `2` off the template · `10` no thesis · `11` no queue · `64` |
+| `carteira.sh conferir-tese <file>` | checks the thesis: one `## <app>` section with `problema`, `muda`, `marca` and `data`, one line per answer, up to 300 characters, no control characters | `0` · `2` · `64` |
+| `carteira.sh conferir <account> --tese <file>` | an account that quotes the thesis: the quote must be in it | `0` · `2` · `64` |
+| `roadmap.sh ref [--raiz <dir>]` | `REF: <name>`, the ref the queue (and the thesis) are read from, also with an empty queue | `0` · `11` no queue · `64` |
+
+- **Once.** Without `sdd/TESE.md` on the default branch, adding a front asks the 3 questions before the account; with
+  it, none. "Later" never blocks: the front goes in with the account only, and the first line of `carteira.sh lista`
+  reminds ("📝 Falta a tese do projeto"). The thesis is born in the same commit as the front (`incluir … --tese
+  <file>`; refused when it already exists) and only changes through `roadmap-gravar.sh tese --de <file>`, when the
+  student asks. The agent never rewrites it on its own.
+- **No extra question per front.** The agent checks the front against the thesis and only warns when it copies, word
+  for word, a passage of an answer (3 words or more, never `nao sei`) that the front contradicts. The account records
+  `tese_trecho` and `tese_porque`, and the verdict gets a ceiling: **fazer agora** and **fatiar** become
+  **estacionar**; the rest stays. Taking another path asks for the reason, like any verdict. The writer checks the
+  quote against the thesis that will be on the default branch after the push and refuses one that is not in it.
+- **Nothing on the board.** The board and `quadro --json` never read `sdd/TESE.md`: each front's keys do not change.
+  The thesis lives in git; in a public repository, anyone can see it. Needs package `v2.51.0` or newer.
+
 ## Publishing the board: `roadmap-publicar.sh`
 
 To show the board somewhere else (a learning platform, a team page), put a command of yours in the

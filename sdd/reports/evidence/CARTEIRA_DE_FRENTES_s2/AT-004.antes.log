@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT004_Depois)
+FAIL: test_at004_depois_entra_so_com_a_conta_e_o_lista_lembra (test_f53s2_tese.AT004_Depois)
+AssertionError: False is not true : Nenhuma frente fora da fila ainda.
+FAIL: test_at004_lista_com_tese_e_com_nao_sei (test_f53s2_tese.AT004_Depois)
+AssertionError: False is not true : Nenhuma frente fora da fila ainda.
+Ran 2 tests in 1.537s
+FAILED (failures=2)
+[exit=1]

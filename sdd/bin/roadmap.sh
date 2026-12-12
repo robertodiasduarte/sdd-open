@@ -23,6 +23,9 @@
 #                                         na linha features da frente F<n>; <FEATURE>_s<m> (DEFINE de fatia) dá
 #                                         "CODIGO: F<n>.<k>/s<m>" (o nome inteiro vale primeiro). Fora da fila, ou
 #                                         frente com ID em texto: 10, sem linha CODIGO:. Não lê o disco.
+#   roadmap.sh ref [--raiz <pasta>]       F53 s2: "REF: <nome>", a ref de onde a fila é lida (origin/<padrão> ou
+#                                         <padrão>), também com a fila vazia; sem a fila: 11. O carteira.sh lê a tese
+#                                         (sdd/TESE.md) desta mesma ref.
 #       --json (só no estado e no quadro): o stdout é só um documento JSON ("formato": 1, o mesmo nos dois, sem caminho
 #       nem comando); avisos e RESULTADO vão ao stderr; fora do exit 0, o stdout fica vazio. Da ficha, só saem
 #       objetivo, benefícios e principais funções (até 600 caracteres cada); o resto da ficha nunca sai.
@@ -226,9 +229,9 @@ SAIDA = None      # --json: o stdout de verdade; o resto do script escreve no st
 if "--json" in args:   # antes de qualquer mensagem, também a de comando desconhecido (revisão do código, item 4)
     SAIDA, sys.stdout = sys.stdout, sys.stderr
     args = [a for a in args if a != "--json"]
-if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo"):
+if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref"):
     uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use estado, quadro, proximo, lint, ficha ou codigo (-h mostra o uso).")
+        "use estado, quadro, proximo, lint, ficha, codigo ou ref (-h mostra o uso).")
 CMD = args[0]
 RAIZ = os.getcwd()
 ENSAIO = None
@@ -348,6 +351,9 @@ if rc != 0:
     print("sem %s em %s: o roadmap não está em uso neste projeto." % (FILA, REF_NOME))
     print("RESULTADO: PULADO")
     sys.exit(11)
+if CMD == "ref":   # F53 s2 (Decision 5): a ref da fila num lugar só, também com a fila vazia
+    print("REF: %s" % REF_NOME)
+    fim(0, "OK")
 
 
 # --- leitor estrito da fila (Decision 3) --------------------------------------------------------------------------

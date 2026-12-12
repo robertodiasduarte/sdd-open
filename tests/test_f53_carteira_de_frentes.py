@@ -528,7 +528,7 @@ class AT010_Texto(unittest.TestCase):
 
     def test_at010_versao_da_skill(self):
         t = SKILL.read_text(encoding="utf-8")
-        self.assertIn('version: "1.5.0"', t)
+        self.assertRegex(t, r'version: "1\.([5-9]|\d\d)\.\d+"')   # 1.5.0 na fatia 1; a fatia 2 sobe a minor
 
 
 if __name__ == "__main__":

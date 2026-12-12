@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT005_Teto)
+FAIL: test_at005_gravador_aceita_o_trecho_da_tese_gravada (test_f53s2_tese.AT005_Teto)
+AssertionError: 2 != 0 : 🛑 chave desconhecida na linha 12: tese_trecho.
+FAIL: test_at005_hierarquia_do_alerta (test_f53s2_tese.AT005_Teto)
+AssertionError: 2 != 0 : 🛑 chave desconhecida na linha 12: tese_trecho.
+Ran 3 tests in 0.961s
+FAILED (failures=2)
+[exit=1]

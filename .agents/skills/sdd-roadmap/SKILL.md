@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.5.0"
+  version: "1.6.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,7 +14,7 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.5.0 · dez/2026`
+`sdd-roadmap v1.6.0 · dez/2026`
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -64,14 +64,15 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 |---|---|---|
 | `bash sdd/bin/roadmap.sh estado\|quadro\|proximo\|lint` | lê a fila da branch padrão; nunca grava, nunca vai à rede | `0` · `2` fila malformada · `10` nada a fazer · `11` sem fila · `20` bloqueado · `64` uso |
 | `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]` | muda a fila num commit sobre `origin/<padrão>`; sem `--push`, só mostra | `0` · `2` mudança inválida · `10` nada muda · `11` sem fila · `20` push recusado duas vezes ou sem rede · `64` uso |
-| `bash sdd/bin/carteira.sh conta --de <arquivo>` · `conferir <arquivo>` · `lista` | a conta da frente, a conferência do arquivo da conta e as frentes "não fazer" e "sem conta"; não grava nada | `0` · `2` conta inválida · `11` sem fila (lista) · `64` uso |
+| `bash sdd/bin/carteira.sh conta --de <arquivo>` · `conferir <arquivo> [--tese <arquivo>]` · `tese` · `conferir-tese <arquivo>` · `lista` | a conta da frente, a conferência do arquivo da conta, a tese do projeto (`sdd/TESE.md`) e as frentes "não fazer" e "sem conta"; não grava nada | `0` · `2` conta ou tese inválida · `10` sem a tese (`tese`) · `11` sem fila · `64` uso |
 
 Verbos do gravador: `criar --de <arquivo>` · `incluir --nome <nome> --features <A,B> [--depois-de <IDs>]
 [--branch <b>] [--proxima <texto>] [--por-que <texto>] [--apetite <valor>] [--antes-de <ID>]
 [--prioridade alta|média|baixa] [--esforco formiga|girafa|elefante] [--ficha <arquivo>] [--investigacao <arquivo>]
-[--conta <arquivo>]` (sem ID: o gravador dá o código `F<n>`, o próximo número, e o mostra na linha `CODIGO: F<n>`; sem
+[--conta <arquivo>] [--tese <arquivo>]` (sem ID: o gravador dá o código `F<n>`, o próximo número, e o mostra na linha `CODIGO: F<n>`; sem
 `--push`, `CODIGO PROVISÓRIO`, que pode mudar no envio) · `ficha <ID> --de <arquivo>` (grava ou troca a ficha da frente) · `conta <ID> --de <arquivo>`
-(grava ou troca a conta da frente) · `investigacao <ID> --de <arquivo>` (grava ou troca a
+(grava ou troca a conta da frente) · `tese --de <arquivo>` (grava ou troca a tese do projeto, só quando o aluno pede) ·
+`investigacao <ID> --de <arquivo>` (grava ou troca a
 investigação inicial) ·
 `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
 [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]` (valor `""` apaga; apetite: `20 h`,
@@ -129,9 +130,31 @@ fila não foi gravada: <motivo>; peça a sdd-roadmap depois") e a frente segue a
 Frente nova: nome, features (uma ao menos; a feature é o nome em CAIXA_ALTA dos documentos dela), dependência só se
 for real, por quê em uma linha, e a posição (sem posição: no fim). Feature nova numa frente que existe: `feature`.
 
-A inclusão começa pela **conta da frente** (`sdd/contas/<ID>.md`, molde `sdd/templates/CONTA_FRENTE_TEMPLATE.md`): em
-quanto tempo ela se paga, já descontado o custo de manter. Depois vem a ficha, só se a frente entra. Diga ao aluno
-quantas perguntas são: 5 até o veredito, mais 2 ou 3 se a frente entrar. Nesta ordem, **uma pergunta por vez**:
+A inclusão começa pela **tese do projeto**, uma vez por aplicativo, e pela **conta da frente** (`sdd/contas/<ID>.md`,
+molde `sdd/templates/CONTA_FRENTE_TEMPLATE.md`): em quanto tempo ela se paga, já descontado o custo de manter. Depois
+vem a ficha, só se a frente entra. Diga ao aluno quantas perguntas são: 3 sobre o aplicativo (uma vez só, enquanto
+falta a tese), 5 até o veredito, mais 2 ou 3 se a frente entrar. Nesta ordem, **uma pergunta por vez**:
+
+0. **A tese do projeto** (`sdd/TESE.md`, molde `sdd/templates/TESE_TEMPLATE.md`). Rode `bash sdd/bin/carteira.sh tese`:
+   é a saída dele que decide, nunca a sua memória. **0** (gravada) ⇒ siga para o passo 1, sem pergunta da tese. **2**
+   (fora do molde) ⇒ uma frase ("a tese está fora do molde: <causa>; consertamos depois pelo verbo tese") e siga.
+   **11** ⇒ o projeto não tem fila (ofereça a **Adoção**). **10** (sem a tese) ⇒ antes da 1ª pergunta: "Antes da
+   conta, 3 perguntas sobre o aplicativo. É uma vez só: depois, as frentes novas vão direto para a conta. Se preferir,
+   responda 'depois' e eu pergunto na revisão semanal." Depois, com "pergunta 1 de 3" (2 de 3…), sempre com as
+   saídas **não sei** e **depois**:
+   1. "Que problema este aplicativo resolve, e para quem? Diga o tipo de cliente ou de equipe, não nomes (ex.: o
+      fechamento atrasa para os clientes do Simples, porque a conciliação é manual)." ⇒ `problema`.
+   2. "O que muda para a equipe ou para o cliente quando ele estiver funcionando? (ex.: o cliente recebe o fechamento
+      até o dia 5; a equipe para de digitar extrato)." ⇒ `muda`.
+   3. "Como o escritório quer ser conhecido? (ex.: o escritório que responde no mesmo dia e explica os números em
+      português claro)." ⇒ `marca`.
+
+   **Não sei** ⇒ `nao sei` naquela resposta, sem comentário. **Depois** na 1ª pergunta ⇒ nada da tese é gravado, e a
+   frente entra só com a conta. **Depois** no meio ⇒ o que já foi respondido fica, o que falta vira `nao sei`. A seção
+   leva o nome do aplicativo (`## <nome>`) e a `data`. No resumo antes do OK, mostre as 3 respostas e diga: "Fica em
+   sdd/TESE.md; não sai no quadro publicado e não pergunto de novo." O aviso de repositório público do passo 4 vale
+   também para a tese. Ela vai no mesmo commit da frente: `incluir … --tese <arquivo>`. Com a tese gravada, sem
+   pergunta da tese: o passo 0 termina no `carteira.sh tese` saindo 0.
 
 1. **Obrigatória?** Reconheça pela descrição e confirme, sem pergunta a mais: "Parece conserto de algo que já está no
    ar: entra sem conta, com um teto de horas. Certo?" Obrigatória é lei, segurança ou defeito em algo já publicado. Sim
@@ -164,6 +187,13 @@ quantas perguntas são: 5 até o veredito, mais 2 ou 3 se a frente entrar. Nesta
    ou mais de 40 horas) · ⏸️ estacionar (de 12 a 36 meses) · ⛔ não fazer (acima de 36 meses, ou nunca se paga). "Sem
    conta" (faltou um número) e "no melhor caso" (faltou o custo de manter) não são erro: a frente entra assim mesmo, e
    a revisão semanal pergunta de novo.
+   **Conferir contra a tese** (só com a tese gravada e a frente não obrigatória; nenhuma pergunta a mais): leia a tese
+   (`carteira.sh tese`) e compare com a frente. Só alerte quando puder copiar, **palavra por palavra**, um trecho de
+   `problema`, `muda` ou `marca` que a frente contraria (3 palavras ou mais, nunca `nao sei`): grave `tese_trecho` (o
+   trecho, sem aspas) e `tese_porque` (por quê, numa frase) no rascunho e rode o `conta` de novo. O script põe o teto:
+   fazer agora e fatiar viram ⏸️ estacionar; o bloco mostra a origem ("pela tese; sem ela, ✅ Fazer agora"), o
+   trecho e "A decisão é sua". Sem trecho para citar, sem alerta: nunca alerte por impressão. O gravador confere o
+   trecho contra a tese e recusa o que não está nela.
 6. **A escolha.** Grave `veredito` (o que o script devolveu, sem mudar) e `escolha`. Aceitar é o caminho comum;
    seguir outro: "A decisão é sua. Em uma frase, por que seguir outro caminho? Fica registrado para você comparar
    depois." ⇒ `motivo`. Fatiar ⇒ "Qual é o menor pedaço que já devolve alguma coisa?" e ofereça refazer a conta só do
@@ -198,7 +228,9 @@ repositório público, o texto fica visível para qualquer pessoa.
 No título da ficha e onde citaria o número (o Prompt de início, a citação da conta `sdd/contas/{{CODIGO}}.md`),
 escreva `{{CODIGO}}`: o gravador põe ali o código que der à frente. Grave num arquivo temporário e rode `incluir --nome
 … [--prioridade <p>] [--esforco <e>] --conta <arquivo> --ficha <arquivo> [--investigacao <arquivo>]` (a fila, a conta, a ficha e a investigação no mesmo commit, com o mesmo OK da
-regra de toda gravação). Investigação de uma frente que já existe: `investigacao <ID> --de <arquivo>`. Frente que já
+regra de toda gravação). Investigação de uma frente que já existe: `investigacao <ID> --de <arquivo>`. A tese só muda quando o aluno pede: **o agente nunca reescreve a tese sozinho**, nem
+para "melhorar" o texto; a troca é pelo `tese --de <arquivo>`, com o diff e o OK da regra de toda gravação (o
+`incluir --tese` é recusado quando a tese já existe). Frente que já
 existe: `ficha <ID> --de <arquivo>` para criar ou trocar a ficha, `conta <ID> --de <arquivo>` para a conta (o "sem
 conta" que ganhou os números), `editar <ID> --prioridade <p> --esforco <e>` para as etiquetas. O gravador confere a
 conta com o `carteira.sh conferir` e recusa a linha com quebra ou caractere de controle. O `lint` avisa quando uma
@@ -236,7 +268,9 @@ deixa de indicá-las até alguém tirar a dependência ou descartá-las também.
 `- apetite: 20 h até 2026-12-15` que `editar <ID> --apetite` grava? decida:
 continuar, reordenar, encerrar ou descartar) → `bash sdd/bin/carteira.sh lista` (as frentes "não fazer", com as horas
 poupadas, e as "sem conta": alguma frente sem conta ganhou os números? refaça a conta e grave com `conta <ID> --de`)
-→ reordenar se preciso → `proximo`. Uma decisão por vez.
+(a 1ª linha é a tese: "📝 Falta a tese do projeto" ⇒ ofereça as 3 perguntas do passo 0 agora e grave pelo `tese --de
+<arquivo>`; "📝 Tese do projeto: falta <resposta> em <aplicativo>" ⇒ ofereça só a que falta) → reordenar se preciso
+→ `proximo`. Uma decisão por vez.
 
 ### Ideia nova
 
@@ -253,6 +287,10 @@ resto ⇒ frente nova no fim da fila. Perguntas de ordem, uma por vez: valor, ur
 - **Nenhum status escrito** — "quase pronto" escrito à mão descola do repositório; o `estado` deriva tudo na hora.
 - **A conta vem do script, nunca de cabeça** — a conta de cabeça esquece o custo de todo mês e erra a aritmética; o
   `carteira.sh` faz a conta em frações exatas, a mesma que os testes conferem contra o arquivo de casos.
+- **A tese é pedida pela ausência do arquivo** — a memória do agente não passa de uma sessão para outra; o
+  `carteira.sh tese` lê a branch padrão, então a pergunta volta enquanto a tese falta e nunca se repete depois.
+- **O alerta só com o trecho copiado da tese** — "não combina com o escritório" é opinião do agente; a frase do
+  próprio aluno, conferida pelo script, é regra, e o teto em estacionar erra pouco quando o alerta é falso.
 - **Conta antes da ficha** — formulário longo vira resposta de qualquer jeito; o "não fazer" para em 5 perguntas, e a
   frente que entra ganha Benefícios e Prioridade rascunhados da conta.
 

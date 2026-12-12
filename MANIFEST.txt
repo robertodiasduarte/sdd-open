@@ -725,6 +725,7 @@ sdd/templates/FICHA_FRENTE_TEMPLATE.md
 sdd/templates/HANDOFF_TEMPLATE.md
 sdd/templates/LEDGER_REVISAO_TEMPLATE.md
 sdd/templates/ROADMAP_TEMPLATE.md
+sdd/templates/TESE_TEMPLATE.md
 sdd/templates/UX_REVIEW_TEMPLATE.md
 sdd/templates/fragments/ADVISOR_CONSULT.md
 sdd/templates/fragments/CLARIFY.md
@@ -836,6 +837,7 @@ tests/test_f41_s4_fase_reservada.py
 tests/test_f42_quadro_token_arquivo.py
 tests/test_f51_assinatura.py
 tests/test_f53_carteira_de_frentes.py
+tests/test_f53s2_tese.py
 tests/test_f55_assinatura_instalacao.py
 tests/test_f59_codigo_de_catalogo.py
 tests/test_f59s2_codigo_da_feature.py

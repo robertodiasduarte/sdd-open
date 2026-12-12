@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT001_Skill)
+FAIL: test_at001_a_skill_pede_a_tese_pela_saida_do_script (test_f53s2_tese.AT001_Skill)
+AssertionError: False is not true : [-1, -1, -1]
+FAIL: test_at001_saida_10_sem_tese_e_0_com_tese (test_f53s2_tese.AT001_Skill)
+AssertionError: 64 != 10 : 🛑 carteira: comando desconhecido: tese
+Ran 2 tests in 0.566s
+FAILED (failures=2)
+[exit=1]

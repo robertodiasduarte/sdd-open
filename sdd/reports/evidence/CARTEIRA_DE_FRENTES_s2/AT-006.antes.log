@@ -1,0 +1,13 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f53s2_tese.AT006_Trecho)
+ERROR: test_at006_espacos_em_sequencia_valem_e_a_tese_da_mesma_inclusao_vale (test_f53s2_tese.AT006_Trecho)
+ERROR: test_at006_nao_sei_nao_se_cita (test_f53s2_tese.AT006_Trecho)
+ERROR: test_at006_trecho_invalido_recusado (test_f53s2_tese.AT006_Trecho) (trecho='atende por WhatsApp cada cliente')
+ERROR: test_at006_trecho_invalido_recusado (test_f53s2_tese.AT006_Trecho) (trecho='cada cliente')
+ERROR: test_at006_trecho_invalido_recusado (test_f53s2_tese.AT006_Trecho) (trecho='Atende pessoalmente cada cliente')
+FAIL: test_at006_conferir_direto (test_f53s2_tese.AT006_Trecho)
+AssertionError: 2 != 0 : 🛑 chave desconhecida na linha 12: tese_trecho.
+FAIL: test_at006_sem_tese_gravada_recusado (test_f53s2_tese.AT006_Trecho)
+AssertionError: 2 != 0 : 🛑 chave desconhecida na linha 12: tese_trecho.
+Ran 5 tests in 1.828s
+FAILED (failures=2, errors=5)
+[exit=1]

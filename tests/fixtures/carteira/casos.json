@@ -1,6 +1,6 @@
 {
   "formula": 1,
-  "nota": "Fonte única da fórmula da conta da frente (DEFINE_CARTEIRA_DE_FRENTES, Regras da conta). Cada caso: as linhas do arquivo da conta (entrada) e o que o carteira.sh conta --json devolve (esperado, só as chaves listadas). Frações exatas como texto (\"40/3\").",
+  "nota": "Fonte única da fórmula da conta da frente (DEFINE_CARTEIRA_DE_FRENTES, Regras da conta). Cada caso: as linhas do arquivo da conta (entrada) e o que o carteira.sh conta --json devolve (esperado, só as chaves listadas). Frações exatas como texto (\"40/3\"). Fatia 2: os casos \"teto da tese\" trazem tese_trecho e tese_porque; o teto põe fazer agora e fatiar em estacionar, e veredito_sem_tese guarda o de antes.",
   "casos": [
     {
       "nome": "conciliacao (AT-002)",
@@ -180,6 +180,66 @@
                   "valor_hora": "80", "manter_reais": "0", "manter_horas": "0", "esforco": "girafa",
                   "implantacao_horas": "0"},
       "recusa": "implantacao_horas"
+    },
+    {
+      "nome": "teto da tese: fazer agora vira estacionar (s2 AT-005)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar classifica cada transação", "vezes_mes": "600",
+                  "minutos_vez": "2", "valor_hora": "50", "manter_reais": "300", "manter_horas": "6",
+                  "esforco": "girafa", "implantacao_horas": "40",
+                  "tese_trecho": "atende pessoalmente cada cliente", "tese_porque": "a frente troca o atendimento por um robô"},
+      "esperado": {"veredito": "estacionar", "veredito_sem_tese": "fazer agora", "payback_meses": "5",
+                   "prazo": "cerca de 5 meses",
+                   "tese": {"trecho": "atende pessoalmente cada cliente", "porque": "a frente troca o atendimento por um robô"}},
+      "texto_contem": "(pela tese; sem ela, ✅ Fazer agora)"
+    },
+    {
+      "nome": "teto da tese: fatiar vira estacionar (s2 AT-005)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar classifica cada transação", "vezes_mes": "600",
+                  "minutos_vez": "2", "valor_hora": "50", "manter_reais": "0", "manter_horas": "0",
+                  "esforco": "elefante",
+                  "tese_trecho": "atende pessoalmente cada cliente", "tese_porque": "a frente troca o atendimento por um robô"},
+      "esperado": {"veredito": "estacionar", "veredito_sem_tese": "fatiar",
+                   "tese": {"trecho": "atende pessoalmente cada cliente", "porque": "a frente troca o atendimento por um robô"}},
+      "texto_contem": "⚠️ Contradiz a tese: \"atende pessoalmente cada cliente\" — a frente troca o atendimento por um robô."
+    },
+    {
+      "nome": "teto da tese: estacionar fica (s2 AT-005)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere a nota", "vezes_mes": "230", "minutos_vez": "0,2",
+                  "valor_hora": "nao sei", "manter_reais": "0", "manter_horas": "0,1", "esforco": "girafa",
+                  "tese_trecho": "atende pessoalmente cada cliente", "tese_porque": "a frente troca o atendimento por um robô"},
+      "esperado": {"veredito": "estacionar", "veredito_sem_tese": "estacionar", "payback_meses": "36",
+                   "tese": {"trecho": "atende pessoalmente cada cliente", "porque": "a frente troca o atendimento por um robô"}},
+      "texto_contem": "A decisão é sua: seguir com a frente pede o motivo em uma frase."
+    },
+    {
+      "nome": "teto da tese: nao fazer fica (s2 AT-005)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar classifica cada transação", "vezes_mes": "300",
+                  "minutos_vez": "2", "valor_hora": "50", "manter_reais": "300", "manter_horas": "6",
+                  "esforco": "girafa",
+                  "tese_trecho": "atende pessoalmente cada cliente", "tese_porque": "a frente troca o atendimento por um robô"},
+      "esperado": {"veredito": "nao fazer", "veredito_sem_tese": "nao fazer", "nunca": true,
+                   "tese": {"trecho": "atende pessoalmente cada cliente", "porque": "a frente troca o atendimento por um robô"}}
+    },
+    {
+      "nome": "teto da tese: melhor caso fica sem conta (s2 AT-005)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar confere o extrato", "vezes_mes": "40", "minutos_vez": "30",
+                  "valor_hora": "80", "manter_reais": "nao sei", "manter_horas": "nao sei", "esforco": "girafa",
+                  "tese_trecho": "atende pessoalmente cada cliente", "tese_porque": "a frente troca o atendimento por um robô"},
+      "esperado": {"veredito": "sem conta", "veredito_sem_tese": "sem conta", "melhor_caso": true,
+                   "tese": {"trecho": "atende pessoalmente cada cliente", "porque": "a frente troca o atendimento por um robô"}}
+    },
+    {
+      "nome": "teto da tese: obrigatoria com o trecho recusada (s2 AT-005)",
+      "entrada": {"tipo": "obrigatoria", "obrigatoria": "defeito", "descricao": "o relatório publicado soma o mês errado",
+                  "tese_trecho": "atende pessoalmente cada cliente", "tese_porque": "a frente troca o atendimento por um robô"},
+      "recusa": "tese_trecho"
+    },
+    {
+      "nome": "teto da tese: trecho sem o porque recusado (s2 AT-006)",
+      "entrada": {"tipo": "conta", "quem_faz": "o auxiliar classifica cada transação", "vezes_mes": "600",
+                  "minutos_vez": "2", "valor_hora": "50", "manter_reais": "300", "manter_horas": "6",
+                  "esforco": "girafa", "tese_trecho": "atende pessoalmente cada cliente"},
+      "recusa": "tese_porque"
     }
   ]
 }

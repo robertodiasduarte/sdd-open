@@ -367,8 +367,8 @@ if CMD == "ref":
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | AT-005 | `sdd/bin/carteira.sh` | `        if r["veredito"] in TETO_TESE:` | `        if False:` | caso com trecho e payback de 5 meses sai "fazer agora" |
-| AT-006 | `sdd/bin/carteira.sh` | `    if len(t.split()) < 3 or t.casefold() == NAO_SEI:` | `    if False:` | trecho de 2 palavras é aceito |
-| AT-008 | `sdd/bin/carteira.sh` | a linha do `CONTROLE.search` do `ler_tese` | `if False:` | tese com `\r` no meio de um valor é gravada |
+| AT-006 | `sdd/bin/carteira.sh` | `    if len(t.split()) < TESE_MIN_PALAVRAS or nao_sei(t):` | `    if False:` | trecho de 2 palavras é aceito |
+| AT-008 | `sdd/bin/carteira.sh` | `        if CONTROLE.search(bruta.replace("\t", " ")):` | `        if False:` | tese com `\r` no meio de um valor é gravada |
 | AT-003 | `sdd/bin/roadmap-gravar.sh` | `if VERBO == "incluir" and tese_atual is not None:` | `if False:` | `incluir --tese` sobrescreve a tese que já existe |
 
 ---

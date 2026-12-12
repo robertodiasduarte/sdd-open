@@ -24,7 +24,11 @@ Quem chama a roadmap quer saber o que fazer agora, ou mudar a ordem das frentes.
 - estacionar — "se paga entre 12 e 36 meses: entra na fila, com prioridade baixa";
 - não fazer — "não se paga em 36 meses, ou nunca se paga: fica registrada fora da fila, com as horas poupadas";
 - sem conta — "faltou um número para a conta; a frente entra assim mesmo e a revisão semanal pergunta de novo";
-- obrigatória — "lei, segurança ou defeito em algo já publicado: entra sem conta, com um teto de horas".
+- obrigatória — "lei, segurança ou defeito em algo já publicado: entra sem conta, com um teto de horas";
+- tese do projeto — "3 respostas sobre o aplicativo (o problema e para quem, o que muda, como o escritório quer ser
+  conhecido), dadas uma vez só; ficam em sdd/TESE.md e não saem no quadro publicado";
+- contradiz a tese — "a frente vai contra uma frase da sua tese, citada palavra por palavra; ela fica no máximo em
+  estacionar, e a decisão é sua".
 
 ## Exemplo — pergunta curta da ficha (Incluir)
 
@@ -48,6 +52,19 @@ Os outros estados, nas palavras do script: "➖ Sem conta: faltou o valor da hor
 na revisão semanal eu pergunto de novo." · "➖ Sem veredito ainda: no melhor caso, sem o custo de manter, ela se paga
 em cerca de 2 meses." · "⛔ Não fazer: o custo de manter (12 horas por mês) é maior ou igual ao que ela devolve (10
 horas). Ela nunca se paga." Nunca chame esses estados de erro.
+
+## Exemplo — o alerta da tese (Incluir)
+
+Com a tese gravada e um trecho que a frente contraria, o mesmo bloco ganha a origem do veredito e o trecho citado:
+
+> **⏸️ Estacionar.** (pela tese; sem ela, ✅ Fazer agora)
+> ⚠️ Contradiz a tese: "atende pessoalmente cada cliente" — a frente troca o atendimento por um robô.
+> Se paga em cerca de 5 meses (o payback: o tempo para recuperar as 40 horas da implantação), já descontado o custo de manter.
+> A decisão é sua: seguir com a frente pede o motivo em uma frase.
+> A conta é de ordem de grandeza: serve para separar 5 semanas de 30 anos, não 5 de 6 meses.
+
+Sem a tese, o lembrete é: "📝 Falta a tese do projeto (3 perguntas sobre o aplicativo, uma vez só)." Nunca chame isso
+de erro.
 
 Não fale em commit, push, refspec ou plumbing sem traduzir: "uma linha gravada na fila", "enviar para o GitHub".
 

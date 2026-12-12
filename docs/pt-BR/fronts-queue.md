@@ -197,6 +197,31 @@ cabeça:
   `quadro --json` mascara como `R$ …` todo `R$ <número>` já gravado, com as mesmas chaves. Pede o pacote `v2.49.0` ou
   mais novo.
 
+### A tese do projeto: `sdd/TESE.md`
+
+Uma vez por aplicativo, antes da primeira conta, a `sdd-roadmap` (1.6.0) faz **3 perguntas, uma por vez**: que
+problema o aplicativo resolve e para quem (o tipo de cliente, nunca nomes); o que muda para a equipe ou para o cliente;
+como o escritório quer ser conhecido. Quem decide se pergunta é o script, não a memória do agente:
+
+| Comando | Faz | Exit codes |
+|---|---|---|
+| `carteira.sh tese [--raiz <pasta>]` | a tese lida da ref da fila (`roadmap.sh ref`): os aplicativos e as respostas `nao sei` | `0` gravada · `2` fora do molde · `10` sem a tese · `11` sem fila · `64` |
+| `carteira.sh conferir-tese <arquivo>` | confere a tese: uma seção `## <aplicativo>` com `problema`, `muda`, `marca` e `data`, uma linha por resposta, até 300 caracteres, sem caractere de controle | `0` · `2` · `64` |
+| `carteira.sh conferir <conta> --tese <arquivo>` | a conta que cita a tese: o trecho tem de estar nela | `0` · `2` · `64` |
+| `roadmap.sh ref [--raiz <pasta>]` | `REF: <nome>`, a ref de onde a fila (e a tese) são lidas, também com a fila vazia | `0` · `11` sem fila · `64` |
+
+- **Uma vez só.** Sem `sdd/TESE.md` na padrão, a inclusão faz as 3 perguntas antes da conta; com ela, nenhuma.
+  "Depois" não bloqueia: a frente entra só com a conta, e a 1ª linha do `carteira.sh lista` lembra ("📝 Falta a tese
+  do projeto"). A tese nasce no mesmo commit da frente (`incluir … --tese <arquivo>`; recusado se ela já existe) e só
+  muda pelo `roadmap-gravar.sh tese --de <arquivo>`, quando o aluno pede. O agente nunca a reescreve sozinho.
+- **Nenhuma pergunta a mais por frente.** O agente confere a frente contra a tese e só alerta quando copia, palavra por
+  palavra, um trecho de uma resposta (3 palavras ou mais, nunca `nao sei`) que a frente contraria. A conta grava
+  `tese_trecho` e `tese_porque`, e o veredito ganha um teto: **fazer agora** e **fatiar** viram **estacionar**; o
+  resto fica. Seguir outro caminho pede o motivo, como em qualquer veredito. O gravador confere o trecho contra a tese
+  que estará na padrão depois do envio e recusa o que não está nela.
+- **Nada no quadro.** O quadro e o `quadro --json` nunca leem `sdd/TESE.md`: as chaves de cada frente não mudam. A
+  tese fica no git; num repositório público, qualquer pessoa a vê. Pede o pacote `v2.51.0` ou mais novo.
+
 ## Publicar o quadro: `roadmap-publicar.sh`
 
 Para mostrar o quadro em outro lugar (uma plataforma de ensino, uma página do time), ponha um comando seu no slot

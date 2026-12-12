@@ -23,6 +23,12 @@
 #                     [--conta <arquivo>]                               com --conta, sdd/contas/F<n>.md junto (F53); a
 #                                                                       escolha "nao fazer" grava na frente a decisao
 #                                                                       "descartada <data>, não fazer: <motivo>; poupa <N> h"
+#                     [--tese <arquivo>]                                com --tese, sdd/TESE.md junto (F53 s2: a tese nasce
+#                                                                       na 1ª inclusão; recusado se ela já existe)
+#   roadmap-gravar.sh tese --de <arquivo>                               grava ou troca a tese do projeto (só ela), depois
+#                                                                       do OK do aluno; o agente nunca a reescreve sozinho
+#       A tese (molde sdd/templates/TESE_TEMPLATE.md) passa por carteira.sh conferir-tese; a conta que cita a tese
+#       (tese_trecho) é conferida contra a tese que estará na padrão depois do envio (a do --tese, ou a da padrão).
 #   roadmap-gravar.sh ficha <ID> --de <arquivo>                         grava ou troca a ficha da frente (só ela;
 #                                                                       {{CODIGO}} vira o <ID>)
 #   roadmap-gravar.sh conta <ID> --de <arquivo>                         grava ou troca a conta da frente (F53; com
@@ -156,14 +162,16 @@ def git_bytes(*args, entrada=None, env=None):
 
 
 # --- argumentos ---------------------------------------------------------------------------------------------------
-VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao", "conta")
+VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao", "conta",
+          "tese")
 COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
              "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha", "--investigacao",
-             "--conta")
+             "--conta", "--tese")
 args = sys.argv[1:]
 if not args or args[0] not in VERBOS:
     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao ou conta (-h mostra o uso).")
+        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra "
+        "o uso).")
 VERBO = args[0]
 POS, OPC, PUSH = [], {}, False
 resto = args[1:]
@@ -236,10 +244,10 @@ def exige(n, como):
 PERMITIDAS = {
     "criar": ("--de",), "incluir": ("--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que",
                                     "--apetite", "--antes-de", "--prioridade", "--esforco", "--ficha",
-                                    "--investigacao", "--conta"),
+                                    "--investigacao", "--conta", "--tese"),
     "feature": (), "mover": ("--antes-de", "--topo", "--fim"),
     "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite", "--prioridade", "--esforco"),
-    "ficha": ("--de",), "investigacao": ("--de",), "conta": ("--de",),
+    "ficha": ("--de",), "investigacao": ("--de",), "conta": ("--de",), "tese": ("--de",),
     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
 }
 for k in OPC:
@@ -261,6 +269,10 @@ elif VERBO == "conta":
     exige(1, "o <ID> da frente e --de <arquivo>")
     if "--de" not in OPC:
         uso("conta pede --de <arquivo>", "escreva a conta num arquivo (molde sdd/templates/CONTA_FRENTE_TEMPLATE.md).")
+elif VERBO == "tese":
+    exige(0, "--de <arquivo> e nenhum outro argumento (a tese é do projeto, não de uma frente)")
+    if "--de" not in OPC:
+        uso("tese pede --de <arquivo>", "escreva a tese num arquivo (molde sdd/templates/TESE_TEMPLATE.md).")
 elif VERBO == "investigacao":
     exige(1, "o <ID> da frente e --de <arquivo>")
     if "--de" not in OPC:
@@ -347,6 +359,16 @@ elif VERBO == "incluir" and "--conta" in OPC:
     CONTA_NOVA = ler_ficha_arquivo(OPC["--conta"], "a conta")
 if CONTA_NOVA is not None:
     CONTA_NOVA = normalizar(CONTA_NOVA)
+
+# F53 s2: a tese do projeto (sdd/TESE.md) vai no mesmo commit da inclusão, ou sozinha pelo verbo tese
+TESE = "sdd/TESE.md"
+TESE_NOVA = None
+if VERBO == "tese":
+    TESE_NOVA = ler_ficha_arquivo(OPC["--de"], "a tese")
+elif VERBO == "incluir" and "--tese" in OPC:
+    TESE_NOVA = ler_ficha_arquivo(OPC["--tese"], "a tese")
+if TESE_NOVA is not None:
+    TESE_NOVA = normalizar(TESE_NOVA)
 if "--prioridade" in OPC and OPC["--prioridade"].strip().lower() == "media":
     OPC["--prioridade"] = "média"   # a fila guarda com acento; o leitor aceita os dois
 
@@ -437,6 +459,8 @@ def aplicar(texto):
     if texto is None:
         print("sem %s na origin/%s: não há fila para mudar." % (FILA, PADRAO))
         fim(11, "crie a fila com: bash sdd/bin/roadmap-gravar.sh criar --de <rascunho> (a skill sdd-roadmap conduz).")
+    if VERBO == "tese":
+        return texto   # F53 s2: a fila não muda; a tese vai no commit
     f = Fila(texto)
     fid = FID
     if VERBO == "incluir":
@@ -638,7 +662,7 @@ def preparar(fid):
     reenvio); nos outros verbos, uma vez, com o <ID> dado. O marcador vira o código antes de validar e de gravar."""
     global FID, MSG, CAMINHO_FICHA, CAMINHO_INVEST, FICHA_DA_VEZ, INVEST_DA_VEZ, CAMINHO_CONTA, CONTA_DA_VEZ
     FID = fid
-    MSG = "roadmap: criar a fila" if VERBO == "criar" else "roadmap: %s %s" % (VERBO, fid)
+    MSG = {"criar": "roadmap: criar a fila", "tese": "roadmap: tese"}.get(VERBO) or "roadmap: %s %s" % (VERBO, fid)
     CAMINHO_FICHA = "%s/%s.md" % (FICHAS, fid) if fid else None
     CAMINHO_INVEST = "%s/%s.md" % (INVESTIGACOES, fid) if fid else None
     FICHA_DA_VEZ = FICHA_NOVA.replace(MARCADOR, fid) if FICHA_NOVA is not None else None
@@ -695,9 +719,33 @@ def rodar_carteira(*args, junto=True):
         uso("não consegui rodar %s" % leitor, "confira se sdd/bin/carteira.sh existe ao lado deste script.")
 
 
-def validar_conta(texto):
+def validar_tese(texto):
+    """F53 s2 (Decision 1): a tese passa pelo carteira.sh conferir-tese, o leitor único da tese (S17 incluído)."""
+    d = tempfile.mkdtemp(prefix="sdd-roadmap-tese-")
+    try:
+        caminho = os.path.join(d, "tese.md")
+        with open(caminho, "w", encoding="utf-8", newline="") as h:
+            h.write(texto)
+        p = rodar_carteira("conferir-tese", caminho)
+        if p.returncode not in (0, 2):
+            uso("o carteira.sh saiu %d ao conferir a tese: %s" % (p.returncode, (p.stdout.strip().splitlines() or ["?"])[0]),
+                "confira o sdd/bin/carteira.sh ao lado deste script (ele precisa do conferir-tese: v2.51 ou mais nova).")
+        if p.returncode == 2:
+            for l in p.stdout.splitlines():
+                if not l.startswith("RESULTADO:"):
+                    print(l.replace(caminho, "a tese"))
+            recusa("a tese está fora do molde; nada foi enviado",
+                   "corrija a tese (molde sdd/templates/TESE_TEMPLATE.md) e rode de novo.")
+    finally:
+        for n in os.listdir(d):
+            os.remove(os.path.join(d, n))
+        os.rmdir(d)
+
+
+def validar_conta(texto, tese=None):
     """F53: a conta passa pela recusa de caractere de controle (S17) e pelo carteira.sh conferir, o mesmo juiz da conta.
-    Devolve a decisão "descartada <data>, não fazer: …; poupa N h" quando a escolha é nao fazer, senão None."""
+    F53 s2: com a tese que estará na padrão depois do envio, o conferir recebe --tese (o trecho citado tem de estar
+    nela). Devolve a decisão "descartada <data>, não fazer: …; poupa N h" quando a escolha é nao fazer, senão None."""
     for n, linha in enumerate(texto.split("\n"), 1):
         if CONTROLE.search(linha.replace("\t", " ")):
             recusa("a conta tem caractere de controle na linha %d; nada foi enviado" % n,
@@ -708,7 +756,12 @@ def validar_conta(texto):
         caminho = os.path.join(d, "conta.md")
         with open(caminho, "w", encoding="utf-8", newline="") as h:
             h.write(texto)
-        p = rodar_carteira("conferir", caminho)
+        extra = []
+        if tese is not None:
+            extra = ["--tese", os.path.join(d, "tese.md")]
+            with open(extra[1], "w", encoding="utf-8", newline="") as h:
+                h.write(tese)
+        p = rodar_carteira("conferir", caminho, *extra)
         if p.returncode not in (0, 2):
             uso("o carteira.sh saiu %d ao conferir a conta: %s" % (p.returncode, (p.stdout.strip().splitlines() or ["?"])[0]),
                 "confira o sdd/bin/carteira.sh ao lado deste script.")
@@ -752,11 +805,11 @@ def bloco_de(texto, fid):
     return None
 
 
-primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual) da 1ª tentativa
+primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual, tese_atual) da 1ª tentativa
 if INVEST_NOVA is not None:
     validar_investigacao(INVEST_NOVA)
-if CONTA_NOVA is not None:
-    NAO_FAZER = validar_conta(CONTA_NOVA)
+if TESE_NOVA is not None:
+    validar_tese(TESE_NOVA)
 if VERBO != "incluir":
     preparar(POS[0] if POS else None)
     if FICHA_DA_VEZ is not None:
@@ -780,10 +833,15 @@ for tentativa in (1, 2):
     ficha_atual = ficha_em(base) if FICHA_NOVA is not None else None
     invest_atual = doc_em(base, CAMINHO_INVEST) if INVEST_NOVA is not None else None
     conta_atual = doc_em(base, CAMINHO_CONTA) if CONTA_NOVA is not None else None
+    tese_atual = doc_em(base, TESE)   # F53 s2: a tese desta tentativa (o trecho da conta é conferido contra ela)
+    if CONTA_NOVA is not None:
+        # F53 s2 (Decision 4): por tentativa, com a tese que estará na padrão depois do envio
+        NAO_FAZER = validar_conta(CONTA_NOVA, TESE_NOVA if TESE_NOVA is not None else tese_atual)
     if primeiro is not None and VERBO != "incluir":
         if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_DA_VEZ)
                 and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)
-                and (CONTA_NOVA is None or conta_atual == CONTA_DA_VEZ)):
+                and (CONTA_NOVA is None or conta_atual == CONTA_DA_VEZ)
+                and (TESE_NOVA is None or tese_atual == TESE_NOVA)):
             # o 1º push entrou e só a resposta se perdeu, ou outra sessão gravou o mesmo: o resultado é o pedido
             # (revisão D2, item 4b)
             print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
@@ -803,10 +861,12 @@ for tentativa in (1, 2):
             mudou = [FID]   # F40: idem para a investigação inicial
         if CONTA_NOVA is not None and conta_atual != primeiro[6]:
             mudou = [FID]   # F53: idem para a conta
+        if TESE_NOVA is not None and tese_atual != primeiro[7]:
+            mudou = ["a tese"]   # F53 s2: outra sessão gravou a tese; regravar apagaria a dela
         if mudou:
             # outra sessão mexeu na mesma frente: reaplicar apagaria a mudança dela sem avisar (revisão D2, item 4a)
-            print("🛑 roadmap-gravar: a frente %s mudou na origin/%s enquanto esta gravação era enviada; nada foi enviado."
-                  % (mudou[0], PADRAO))
+            print("🛑 roadmap-gravar: %s mudou na origin/%s enquanto esta gravação era enviada; nada foi enviado."
+                  % (mudou[0] if mudou[0] == "a tese" else "a frente " + mudou[0], PADRAO))
             fim(20, "rode bash sdd/bin/roadmap.sh estado, veja a fila nova e peça a mudança de novo se ela ainda vale.")
     novo = aplicar(texto)
     validar(novo)
@@ -835,11 +895,19 @@ for tentativa in (1, 2):
             print("a conta de %s já está assim na origin/%s." % (FID, PADRAO))
             fim(10)
         arquivos[CAMINHO_CONTA] = CONTA_DA_VEZ
-    if VERBO in ("ficha", "investigacao") or (VERBO == "conta" and novo == texto):
+    if TESE_NOVA is not None:
+        if VERBO == "incluir" and tese_atual is not None:
+            recusa("já existe a tese %s na origin/%s" % (TESE, PADRAO),
+                   "inclua sem --tese; para trocar a tese, com o OK do aluno: roadmap-gravar.sh tese --de <arquivo>.")
+        if VERBO == "tese" and tese_atual == TESE_NOVA:
+            print("a tese já está assim na origin/%s." % PADRAO)
+            fim(10)
+        arquivos[TESE] = TESE_NOVA
+    if VERBO in ("ficha", "investigacao", "tese") or (VERBO == "conta" and novo == texto):
         del arquivos[FILA]   # a fila não muda: o commit leva só o documento
     commit = montar_commit(base, arquivos, MSG)
     if primeiro is None:
-        primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit, conta_atual)
+        primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit, conta_atual, tese_atual)
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
                                       lineterm=""):
@@ -855,6 +923,10 @@ for tentativa in (1, 2):
         if CONTA_NOVA is not None:
             for l in difflib.unified_diff((conta_atual or "").splitlines(), CONTA_DA_VEZ.splitlines(),
                                           "a/" + CAMINHO_CONTA, "b/" + CAMINHO_CONTA, lineterm=""):
+                print(l)
+        if TESE_NOVA is not None:
+            for l in difflib.unified_diff((tese_atual or "").splitlines(), TESE_NOVA.splitlines(),
+                                          "a/" + TESE, "b/" + TESE, lineterm=""):
                 print(l)
         print("")
         if VERBO == "incluir":

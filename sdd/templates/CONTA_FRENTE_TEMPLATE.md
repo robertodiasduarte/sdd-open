@@ -27,5 +27,8 @@
      - multa_valor: <valor da multa> e - multa_vezes_ano: <vezes num ano> (no lugar de vezes_mes e minutos_vez)
      - implantacao_horas: <horas para construir, se o aluno souber>      (sem ela: formiga 8, girafa 24, elefante 60)
      - motivo: <uma frase>  (obrigatório quando a escolha difere do veredito, e quando a escolha é nao fazer)
+     - tese_trecho: <a frase da tese que a frente contraria, copiada palavra por palavra, 3 palavras ou mais>
+       e - tese_porque: <por que a frente a contraria, numa frase>  (as duas juntas, só quando o agente alerta; o
+       veredito fica no máximo em estacionar, e o gravador confere o trecho contra sdd/TESE.md)
      Frente obrigatória (lei, segurança ou defeito em algo já publicado): só formula, data, tipo: obrigatoria,
      obrigatoria: lei|seguranca|defeito, descricao: <numa frase>, veredito: obrigatoria e escolha: obrigatoria. -->
