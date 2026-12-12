@@ -16,6 +16,11 @@ Rodada 2, do código (US$ 0,0020): 1 achado grave (o `rm` do temporário que fal
 Rodada 3, do código (US$ 0,0021): o revisor sem achados; 1 novo do auditor, rebatido com medição.
 Rodada 4, do código depois do raio de impacto da release (US$ 0,0032): versão das 6 skills, teste no MANIFEST e o
 verificar nos textos da CLI; sem achados.
+Rodada 5, do conserto depois da v2.52.0 reprovar no CI (US$ 0,5527, com o 2º revisor): o subprocess do teste do
+verbo passa encoding; sem achados.
+A rodada 5 não conta: o revisor e o 2º revisor saíram rasos (menos de 30 s, diff de 1 linha). Rodada 6, o diff
+inteiro da frente (--base ad56489, 33 arquivos, US$ 0,0029): o revisor sem achados; 1 novo do auditor, rebatido com
+medição.
 
 sem achados: rodada=D1 EXTERNAL_REVIEW_20261212-075446
 sem achados: rodada=4 EXTERNAL_REVIEW_20261212-085346
@@ -24,6 +29,7 @@ revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 17 arq
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 17 arquivos (limiar 8))
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 33 arquivos (limiar 8))
+revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 33 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -32,3 +38,4 @@ revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 33 arq
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=1 | o registro vai para o git, que só guarda o bit de execução; registro_escrever (init e upgrade) grava pelo mesmo .sddtmp + mv desde a v2.17 (bin/lib/versao.sh) | nao | EXTERNAL_REVIEW_20261212-081012 |
 | R1 | HIGH | APLICADA | rodada=2 | teste: `test_atalho_que_nao_sai_nao_e_seguido` · bin/lib/versao.sh (sem_temporario: sem tirar o temporário, não escreve) | nao | EXTERNAL_REVIEW_20261212-081457 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | o $(…) tira a quebra do fim: com quebra, tail -c 1 dá vazio e nada é removido (medido); test_regrava_so_as_duas_linhas compara o registro inteiro, quebra final incluída | nao | EXTERNAL_REVIEW_20261212-081831 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=6 | medido: no macOS 26.7, `printf 'a\nb\na\n' \| /usr/bin/grep -m1 a` imprime 1 linha com rc 0 (BSD grep 2.6.0, GNU compatible); o AT-002 (🔏 conferida) passa no Mac e passou no job macOS do run 48974388774 | nao | EXTERNAL_REVIEW_20261212-113014 |

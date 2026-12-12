@@ -1,0 +1,25 @@
+feature_id: ASSINATURA_VERIFICAR
+slice_id: s1
+versao: 2.52.1
+data: 2026-12-12
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "o mesmo da v2.52.0 (s1_v2.52.0.yaml), mais: o teste do verbo desconhecido passa encoding ao subprocess (o test_windows reprovou a v2.52.0 no release.yml); suíte inteira local com 4.032 testes e exit 0 em 1ccd8b1; Verify Gate --strict 0 no commit da release; revisão do diff inteiro da frente (rodada 6) PRONTO"
+descricao: "no começo de cada fase, as 6 skills repetem uma linha 🔏 (assinatura conferida, com o lugar, a versão e a data) ou ⚠️ (não conferida), com o comando para conferir; o registro ganha a linha gravado: (instalação, atualização ou verificação, com a data); o comando novo sdd-open.sh verificar compara todo arquivo do pacote no projeto com a mesma versão publicada, assinatura conferida, e só regrava o registro quando tudo é igual; nenhum texto promete que a skill é segura"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.52.1 no mesmo commit)
+trilha: completa
+feature_codigo: F55.3
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261212-113014 sha256=0ac87121df94aa00bf7d2d539eefb2dfe1fbd1870d9cf4c7e5ba04f3d15ff7d7 diversidade=vendor"
+avisos:
+  - "a v2.52.0 (789684c, ledger s1_v2.52.0.yaml) NÃO foi publicada: o release.yml reprovou no test_windows (subprocess em modo texto sem encoding num teste novo); a tag v2.52.0 ficou no remoto sem Release (apagar tag remota não está autorizado)"
+  - "antes do push da v2.52.0 rodaram só as suítes do gate; a suíte inteira, que pegaria a falha, rodou depois (LM-014)"
+  - "a rodada 5 da revisão (diff de 1 linha) saiu rasa e não conta; a rodada 6 revisou o diff inteiro da frente (--base ad56489): 1 achado do auditor (grep -m1 no macOS), rebatido com medição"
+  - "raio de impacto: versão das 6 skills, teste fora do MANIFEST.txt e o verificar nos textos da CLI; corrigidos em 3a7e6e2"
+  - "sdd-brainstorm 2.7.0, sdd-define 2.13.0, sdd-ux-review 2.8.0, sdd-design 2.15.0, sdd-build 2.21.0, sdd-release 2.30.0"
+  - "docs/upgrade.md não descreve a linha gravado: do registro (lacuna de texto, sem quebra)"
+  - "as marcas de fase do design ao build foram gravadas juntas no fim: o custo do build sai somado ao do design"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+flow:
+  autonomous: true

@@ -149,13 +149,13 @@ Desvio: o trecho do AT-003 no DESIGN (`grep -qx 'assinatura: conferida'`) mudou 
 
 ## Veredito do avaliador
 
-avaliador: N.A. (1 camada). No lugar dele, as sabotagens e as 5 rodadas de revisão externa (D1 e 4 do código).
+avaliador: N.A. (1 camada). No lugar dele, as sabotagens e as rodadas de revisão externa (D1 e 5 válidas do código).
 
 ---
 
 ## Advisor Ledger
 
-**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ASSINATURA_VERIFICAR.md` (D1 e 4 rodadas do código)
+**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ASSINATURA_VERIFICAR.md` (D1 e 6 rodadas do código; a 5 foi rasa e não conta)
 **Proveniência:** revisor codex (gpt-6.1-sol), auditor openrouter deepseek-v4-flash; diversidade de vendor.
 
 | # | Nota | Severidade | Veredito | Evidência |
@@ -167,6 +167,7 @@ avaliador: N.A. (1 camada). No lugar dele, as sabotagens e as 5 rodadas de revis
 | R1 (rodada 2) | `rm` do temporário que falha deixava a escrita seguir o atalho | HIGH | APLICADA | `test_atalho_que_nao_sai_nao_e_seguido` |
 | N1 (rodada 3) | a quebra final sairia sempre | HIGH | REBATIDA_EVIDENCIA | medido: com quebra, `tail -c 1` em `$(…)` é vazio; `test_regrava_so_as_duas_linhas` compara o arquivo inteiro |
 | rodada 4 | versão das skills, MANIFEST e textos da CLI (do raio de impacto) | — | sem achados | `EXTERNAL_REVIEW_20261212-085346` |
+| N1 (rodada 6) | `grep -m1` não existiria no macOS | HIGH | REBATIDA_EVIDENCIA | medido no macOS 26.7 (BSD grep, rc 0, 1 linha); o AT-002 passa no Mac |
 | build | pacote publicado sem a lista de instaláveis viraria "0 arquivos iguais" | — | APLICADA | `test_pacote_publicado_sem_a_lista_de_instalaveis` (achado ao ler as regras de qualidade, Q01) |
 
 ---
@@ -187,6 +188,7 @@ nenhum: Segurança N.A. no Define; nenhum item recusado ou adiado.
 | 4 | arquivos editados com o 2º gate rodando (LM-003) | gate parado e refeito no commit final (`dacc153`) | 1 rodada do gate |
 | 5 | o raio de impacto da release achou: as 6 skills mudaram sem subir a versão (o LM-061 foi lido ao contrário: ele manda subir e trocar o número nos testes), o teste novo fora do `MANIFEST.txt` (G3 do publish-gate) e a mensagem de verbo desconhecido sem o `verificar` | versões subidas (brainstorm 2.7.0, define 2.13.0, ux-review 2.8.0, design 2.15.0, build 2.21.0, release 2.30.0) com os 13 testes que fixam o número; MANIFEST, mensagem e `docs/cli-conventions.md` corrigidos; rodada 4 da revisão sem achados; gate e evidências refeitos | 1 rodada do gate |
 | 6 | a `main` andou 12 commits (v2.51.0, de outra frente) durante o Build | rebase sem conflito; o AT-010 antes roda as suítes na árvore da `main` nova, e o gate final roda sobre o rebase | — |
+| 7 | a v2.52.0 reprovou no `release.yml` (Linux, macOS e a fatia 14 do Windows): o teste novo do verbo desconhecido chamava o `subprocess` em modo texto sem `encoding`, e o `test_windows` (LM-014) varre todo arquivo do `MANIFEST.txt`; antes do push só rodaram as suítes do gate, não a suíte inteira | `1ccd8b1` passa `encoding="utf-8", errors="replace"`; a suíte inteira local passou (4.032 testes, `evidence/ASSINATURA_VERIFICAR/suite_inteira.log`); rodada 6 da revisão sobre o diff inteiro da frente; publicado como v2.52.1, e a tag v2.52.0 fica sem Release | 1 ciclo do CI |
 
 ---
 
