@@ -16,6 +16,8 @@ metadata:
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
 `sdd-define v2.12.0 · dez/2026`
 
+**Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh` (com `--inicio` quando a frente não tem `sdd/features/BRAINSTORM_{FEATURE}.md`) e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
+
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
 

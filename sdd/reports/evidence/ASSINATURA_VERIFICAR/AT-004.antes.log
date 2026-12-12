@@ -1,0 +1,8 @@
+$ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT004_ComandoPelaPastaDoGuia)
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.016s
+
+FAILED (failures=3)
+[exit=1]

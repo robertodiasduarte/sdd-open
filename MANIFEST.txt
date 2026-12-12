@@ -359,6 +359,7 @@ sdd/bin/adapters/sessao-claude.py
 sdd/bin/adapters/sessao-codex.py
 sdd/bin/adversarial-review-gate.sh
 sdd/bin/adversarial-review.sh
+sdd/bin/assinatura-frase.sh
 sdd/bin/avaliador-guard.sh
 sdd/bin/carteira.sh
 sdd/bin/contexto-lint.sh

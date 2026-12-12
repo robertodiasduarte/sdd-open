@@ -5,6 +5,7 @@
 #   bash <pacote>/bin/sdd-open.sh sync  [--vendors a,b,c] [--yes] [--dry-run] [--check]
 #   bash <pacote>/bin/sdd-open.sh doctor
 #   bash <pacote novo>/bin/sdd-open.sh upgrade [--de <pasta|tag>] [--yes] [--dry-run] [--verbose]
+#   bash <pacote>/bin/sdd-open.sh verificar
 #
 # Fonte única: .agents/skills/sdd-*/ (o que você edita). Adaptadores por vendor são CÓPIAS
 # marcadas "sdd-open:generated" — sync as reescreve. sdd/ é território do usuário: sync nunca
@@ -40,6 +41,8 @@ sdd-open — Spec-Driven Development agnóstico de agente
           confere a assinatura do pacote como o upgrade
   sync    regenera os adaptadores a partir de .agents/skills/ (sdd/ nunca é tocado)
   doctor  mostra o que está instalado, o que cada agente vai enxergar e se saiu versão nova
+  verificar confere se os arquivos do SDD Open neste projeto são iguais aos da versão publicada que ele tem:
+          baixa essa versão, confere a assinatura com o gh e compara; não muda nenhum arquivo seu
   upgrade atualiza o projeto para a versão deste pacote: copia o que é do pacote e você não editou,
           lista o que você editou (com a versão nova ao lado) e não commita nada; antes, confere a
           assinatura do pacote na Release (com o gh) e sai 2, sem escrever nada, se ela reprova
@@ -77,7 +80,7 @@ done
 
 case "${VERBO}" in
   ""|help|-h|--help) ajuda; exit 0 ;;
-  init|sync|doctor|upgrade) : ;;
+  init|sync|doctor|upgrade|verificar) : ;;
   *) die "verbo desconhecido: ${VERBO}" "use init, sync, doctor ou upgrade (rode sem argumentos para a ajuda)" 64 ;;
 esac
 
@@ -779,7 +782,7 @@ registro_do_init() {
   [ "${VERSAO_PKG}" != "desconhecida" ] || return 0
   tem_sha256 || return 0
   imp="$(instalaveis "${PKG}" | impressoes "${PKG}")" || { warn "não consegui calcular as impressões do pacote: o registro de versão não foi gravado"; return 0; }
-  printf '%s\n' "${imp}" | registro_escrever "${ROOT}/${REGISTRO_REL}" "${VERSAO_PKG}" "${ASSINATURA_LINHA}" \
+  printf '%s\n' "${imp}" | registro_escrever "${ROOT}/${REGISTRO_REL}" "${VERSAO_PKG}" "${ASSINATURA_LINHA}" instalação \
     || die "${falha_escrita} (${REGISTRO_REL})" "verifique permissões e espaço em disco; rode init de novo" 1
 }
 
@@ -1280,7 +1283,7 @@ upgrade() {
     [ -z "${falhou}" ] || die "${falhou} — ${falha}" "confira as permissões e o espaço em disco" 1
   fi
   # 6. por último, o registro
-  registro_escrever "${reg}" "${vk}" "${ASSINATURA_LINHA}" < "${tmp}/novo" || die "${falha}" "confira as permissões de ${REGISTRO_REL}" 1
+  registro_escrever "${reg}" "${vk}" "${ASSINATURA_LINHA}" atualização < "${tmp}/novo" || die "${falha}" "confira as permissões de ${REGISTRO_REL}" 1
   ok "copiados: ${n_novo} novo(s) e ${n_intacto} do pacote sem edição sua · registro ${REGISTRO_REL} na ${vk}"
 
   # 7. adaptadores (sync) e diagnóstico
@@ -1306,10 +1309,80 @@ upgrade() {
   return 0
 }
 
+# F55, 2ª etapa: o projeto é igual ao publicado? Baixa e confere a Release da versão do registro e compara com ela os
+# instaláveis do pacote publicado (a lista vem do pacote conferido, não do registro, que está em prova). Tudo igual ⇒
+# regrava só as linhas assinatura: e gravado: do registro. Nunca escreve outra coisa no projeto.
+# 0 CONFERIDO · 1 DIFERENTE · 2 REPROVOU · 20 NÃO CONFERIDO
+verificar() {
+  local reg="${ROOT}/${REGISTRO_REL}" vp tmp rc=0 dif n f h
+  printf '▶ sdd-open verificar — projeto: %s\n' "${ROOT}"
+  vp="$(registro_versao "${reg}")"
+  if [ -z "${vp}" ]; then
+    printf '⚠️  assinatura: não conferida — este projeto não tem o registro de versão (%s); nada foi escrito no projeto.\n' "${REGISTRO_REL}"
+    resultado "NÃO CONFERIDO" "rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo"; return 20
+  fi
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/sdd-verificar.XXXXXX" 2>/dev/null)" \
+    || die "sem pasta temporária para conferir a assinatura" "confira o TMPDIR e rode de novo; nada foi escrito" 1
+  assinatura_conferir "${vp}" "${tmp}" verificar || rc=$?
+  if [ "${rc}" = 2 ]; then
+    rm -rf "${tmp}"
+    printf '🛑 %s\n' "${ASSINATURA_MSG}"
+    resultado "REPROVOU" "${ASSINATURA_CONSERTO}"; return 2
+  fi
+  printf '%s\n' "${ASSINATURA_MSG}"
+  if [ -z "${ASSINATURA_PUB}" ]; then
+    rm -rf "${tmp}"
+    resultado "NÃO CONFERIDO" "${ASSINATURA_CONSERTO:+${ASSINATURA_CONSERTO}, e }rode o verificar de novo"; return 20
+  fi
+  # os instaláveis do publicado: falta no projeto ⇒ falta; impressão diferente, também sem \r (checkout CRLF) ⇒ mudou
+  instalaveis "${ASSINATURA_PUB}" > "${tmp}/lista"
+  impressoes "${ASSINATURA_PUB}" < "${tmp}/lista" > "${tmp}/pub" \
+    || { rm -rf "${tmp}"; die "não consegui calcular as impressões do pacote publicado" "rode de novo; nada foi escrito no projeto" 1; }
+  : > "${tmp}/dif"
+  while IFS= read -r f; do
+    [ -n "${f}" ] || continue
+    if [ ! -f "${ROOT}/${f}" ] || [ -L "${ROOT}/${f}" ]; then printf 'falta: %s\n' "${f}" >> "${tmp}/dif"; continue; fi
+    printf '%s\n' "${f}" >> "${tmp}/existem"
+  done < "${tmp}/lista"
+  if [ -s "${tmp}/existem" ]; then
+    impressoes "${ROOT}" < "${tmp}/existem" > "${tmp}/proj" \
+      || { rm -rf "${tmp}"; die "não consegui ler os arquivos do projeto" "confira as permissões de leitura e rode de novo; nada foi escrito" 1; }
+    awk -v P="${tmp}/pub" 'BEGIN { while ((getline l < P) > 0) pub[substr(l, 67)] = substr(l, 1, 64) }
+      { k = substr($0, 67); if (pub[k] != substr($0, 1, 64)) print k }' "${tmp}/proj" > "${tmp}/suspeitos"
+    while IFS= read -r f; do
+      [ -n "${f}" ] || continue
+      h="$(tr -d '\r' < "${ROOT}/${f}" | sha256_entrada)" || h=""
+      if [ "${h}  ${f}" != "$(grep -F "  ${f}" "${tmp}/pub" | awk -v k="${f}" 'substr($0, 67) == k' | head -1)" ]; then
+        printf 'mudou: %s\n' "${f}" >> "${tmp}/dif"
+      fi
+    done < "${tmp}/suspeitos"
+  fi
+  dif="$(LC_ALL=C sort -t: -k2 "${tmp}/dif")"
+  if [ -n "${dif}" ]; then
+    n="$(printf '%s\n' "${dif}" | grep -c .)"
+    printf '⚠️  %s arquivo(s) do SDD Open neste projeto diferem da %s publicada:\n' "${n}" "${vp}"
+    printf '%s\n' "${dif}" | head -10 | sed 's/^/  /'
+    if [ "${n}" -gt 10 ]; then printf '  e mais %s\n' "$((n - 10))"; fi
+    f="$(printf '%s\n' "${dif}" | head -1 | sed 's/^[a-z]*: //')"
+    rm -rf "${tmp}"
+    resultado "DIFERENTE" "se foi você ou o seu agente que mudou, está tudo certo: o upgrade guarda as suas edições. Se não reconhece a mudança, veja quem mudou e quando: git log -p -- $(para_colar "${f}"). Nada foi escrito no projeto."
+    return 1
+  fi
+  n="$(grep -c . "${tmp}/lista")"
+  rm -rf "${tmp}"
+  registro_marcar "${reg}" conferida verificação \
+    || die "não consegui regravar ${REGISTRO_REL}" "confira as permissões e rode de novo" 1
+  ok "os ${n} arquivos do SDD Open neste projeto são iguais aos da ${vp} publicada."
+  resultado "CONFERIDO" 'o registro foi atualizado: as skills passam a mostrar "Assinatura RDD conferida na verificação".'
+  return 0
+}
+
 # ── execução ───────────────────────────────────────────────────────────────────
 case "${VERBO}" in
   upgrade)
     upgrade; exit $? ;;
+  verificar)
+    verificar; exit $? ;;
   doctor)
     doctor; resultado "DIAGNÓSTICO CONCLUÍDO" "se algum item está ⚠️, a linha diz qual comando resolve."; exit 0 ;;
   sync)

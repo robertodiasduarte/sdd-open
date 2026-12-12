@@ -1,0 +1,8 @@
+$ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT007_VerificarNaoConferido)
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 14.323s
+
+FAILED (failures=4)
+[exit=1]

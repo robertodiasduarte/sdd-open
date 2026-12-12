@@ -17,6 +17,8 @@ metadata:
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
 `sdd-release v2.29.0 · dez/2026`
 
+**Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh` e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
+
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
 **Projeto sem `sdd/bin/`** (sem o `init`; ex.: GitHub + Vercel com as skills soltas)? Siga `references/MODO_INICIANTE.md`.

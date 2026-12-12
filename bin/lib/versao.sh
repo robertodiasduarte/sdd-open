@@ -136,15 +136,31 @@ registro_versao() {
 # registro_impressoes ARQUIVO → só as linhas "<sha>  <caminho>" do registro, normalizadas.
 registro_impressoes() { tr -d '\r' < "${1}" | grep -E '^[0-9a-f]{64} [ *]' | registro_normaliza; }
 
-# registro_escrever DESTINO VERSAO [ASSINATURA] ← stdin: as impressões. Escreve num .sddtmp e troca com mv (nunca
+# registro_hoje → a data de hoje, AAAA-MM-DD (SDD_OPEN_HOJE é a costura de teste).
+registro_hoje() { printf '%s\n' "${SDD_OPEN_HOJE:-$(date +%Y-%m-%d)}"; }
+
+# registro_escrever DESTINO VERSAO [ASSINATURA] [TIPO] ← stdin: as impressões. Escreve num .sddtmp e troca com mv (nunca
 # pela metade). ASSINATURA (F51 no upgrade, F55 no init): "conferida" ou "não conferida (<motivo>)", na linha assinatura:.
+# TIPO (F55, 2ª etapa): instalação ou atualização, na linha "gravado: <tipo> <AAAA-MM-DD>", logo abaixo. Nenhum leitor
+# a procura: todos escolhem a linha pelo começo (versao: ou 64 hex).
 registro_escrever() {
-  local dest="${1}" v="${2}" a="${3:-}"
+  local dest="${1}" v="${2}" a="${3:-}" t="${4:-}"
   {
     printf '# Registro do SDD Open: a versão instalada e a impressão (sha256) de cada arquivo que veio do pacote.\n'
     printf '# Gravado pelo init (1ª instalação) e pelo upgrade. Não edite; apagar faz o próximo upgrade pedir --de.\n'
     printf 'versao: %s\n' "${v}"
     if [ -n "${a}" ]; then printf 'assinatura: %s\n' "${a}"; fi
+    if [ -n "${t}" ]; then printf 'gravado: %s %s\n' "${t}" "$(registro_hoje)"; fi
     cat
   } > "${dest}.sddtmp" && mv "${dest}.sddtmp" "${dest}"
+}
+
+# registro_marcar ARQUIVO ASSINATURA TIPO → troca só as linhas assinatura: e gravado: (F55, 2ª etapa: o verificar), logo
+# depois da 1ª linha versao:. O resto sai byte a byte (as impressões não passam pelo registro_normaliza). Nunca pela metade.
+registro_marcar() {
+  local a="${1}"
+  awk -v A="assinatura: ${2}" -v G="gravado: ${3} $(registro_hoje)" '
+    /^assinatura:/ || /^gravado:/ { next }
+    { print }
+    /^versao:/ && !feito { print A; print G; feito = 1 }' "${a}" > "${a}.sddtmp" && mv "${a}.sddtmp" "${a}"
 }

@@ -16,6 +16,8 @@ metadata:
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
 `sdd-ux-review v2.7.1 · nov/2026`
 
+**Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh` e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
+
 Traduzir requisitos em experiência **antes** que arquitetura e código endureçam. "Interface"
 inclui tela, linha de comando, arquivo gerado, e-mail: qualquer coisa que uma pessoa lê e
 precisa entender sem ajuda.

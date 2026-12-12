@@ -6,9 +6,10 @@
 # de uma pasta (clone ou pacote extraído). Por isso: baixa o .tar.gz e o atestado da Release da versão do pacote,
 # confere com o gh (sem login, por --bundle), e só então extrai e compara com a pasta tudo o que pode chegar ao projeto.
 #
-# assinatura_conferir VK TMP VERBO  (VERBO: init ou upgrade; só muda as palavras da mensagem)
+# assinatura_conferir VK TMP VERBO  (VERBO: init, upgrade ou verificar; init e upgrade só mudam as palavras)
 #   0  conferida, ou não conferida (sem gh, gh antigo, sem rede, versão sem Release): ASSINATURA_LINHA e
-#      ASSINATURA_MSG preenchidas; quem chama segue
+#      ASSINATURA_MSG preenchidas; quem chama segue. No verificar (F55, 2ª etapa), conferida não compara a pasta do
+#      pacote: o pacote extraído fica em ASSINATURA_PUB, dentro de TMP, e quem chama o compara com o projeto
 #   2  reprovou (a assinatura não confere, a pasta difere do publicado, ou o pacote assinado não abriu): ASSINATURA_MSG e ASSINATURA_CONSERTO
 # Decide pelo código de saída do gh, nunca pelo texto: fora da tela ele não imprime nada (prova da F51).
 #
@@ -18,7 +19,7 @@ SDD_DL_PADRAO="https://github.com/robertodiasduarte/sdd-open/releases/download"
 SDD_REPO_OFICIAL="robertodiasduarte/sdd-open"
 SDD_SIGNER="robertodiasduarte/sdd-open/.github/workflows/release.yml"
 
-ASSINATURA_LINHA=""; ASSINATURA_MSG=""; ASSINATURA_CONSERTO=""
+ASSINATURA_LINHA=""; ASSINATURA_MSG=""; ASSINATURA_CONSERTO=""; ASSINATURA_PUB=""
 
 ASSINATURA_SEGUE="o upgrade segue"
 
@@ -79,13 +80,20 @@ assinatura_conferir() {
   pasta="$(para_colar "${PKG}")"; ASSINATURA_SEGUE="o upgrade segue"
   if [ "${verbo}" = init ]; then
     ASSINATURA_SEGUE="a instalação segue"; nao="não instale"; repita="repita o init (se ele já instalou, rode o upgrade)"
+  elif [ "${verbo}" = verificar ]; then
+    ASSINATURA_SEGUE="nada foi escrito no projeto"
   fi
-  ASSINATURA_LINHA=""; ASSINATURA_MSG=""; ASSINATURA_CONSERTO=""
+  ASSINATURA_LINHA=""; ASSINATURA_MSG=""; ASSINATURA_CONSERTO=""; ASSINATURA_PUB=""
   case "${vk}" in
     desconhecida)
       assinatura_nao "versão desconhecida" "não sei a versão deste pacote" "baixe o pacote pelos comandos de instalar do README"
       return 0 ;;
     *-*-g*)
+      if [ "${verbo}" = verificar ]; then
+        assinatura_nao "versão sem Release" "a versão ${vk} deste projeto não tem Release" \
+          "atualize pelos comandos de atualizar do README"
+        return 0
+      fi
       assinatura_nao "versão sem Release" "a versão ${vk} do clone não tem Release" \
         "para usar a versão publicada: git -C ${pasta} fetch, depois git -C ${pasta} checkout publicada, depois git -C ${pasta} pull, e ${repita}"
       return 0 ;;
@@ -128,6 +136,7 @@ assinatura_conferir() {
        --signer-workflow "${SDD_SIGNER}" >/dev/null 2>&1; then
     ASSINATURA_MSG="assinatura: o pacote baixado da Release ${vk} não confere com a assinatura. Nada foi escrito no projeto."
     ASSINATURA_CONSERTO="tente de novo em alguns minutos; se repetir, ${nao} e avise em github.com/${SDD_REPO_OFICIAL}/issues"
+    [ "${verbo}" != verificar ] || ASSINATURA_CONSERTO="tente de novo em alguns minutos; se repetir, avise em github.com/${SDD_REPO_OFICIAL}/issues"
     rm -rf "${d}"; return 2
   fi
   # Daqui em diante a pasta do aluno é que está em prova: o que impede a comparação para (2), nunca "não conferida".
@@ -137,6 +146,11 @@ assinatura_conferir() {
     || { ASSINATURA_MSG="assinatura: não consegui abrir o pacote ${vk} baixado para comparar com a pasta ${PKG}. Nada foi escrito no projeto."
          ASSINATURA_CONSERTO="confira o espaço em disco e rode de novo"
          rm -rf "${d}"; return 2; }
+  if [ "${verbo}" = verificar ]; then
+    ASSINATURA_PUB="${d}/x/sdd-open-${vk}"; ASSINATURA_LINHA="conferida"
+    ASSINATURA_MSG="✅ assinatura: o pacote ${vk} é o publicado em github.com/${SDD_REPO_OFICIAL}, sem alteração"
+    return 0
+  fi
   conferiveis_impressoes "${PKG}" > "${d}/pasta" || :
   dif="$(awk -v P="${d}/pub" '
     BEGIN { while ((getline l < P) > 0) pub[substr(l, 67)] = substr(l, 1, 64) }

@@ -60,7 +60,7 @@ A 1ª etapa da F55 (v2.47.1) passou a conferir a assinatura no `init` e no `upgr
 
 | ID | Padrão | Critério (EARS) | Gate (`kind`) |
 |----|--------|-----------------|---------------|
-| AT-001 | Event-driven | **When** o `init` (1ª instalação) ou o `upgrade` grava o registro, the `sdd-open.sh` **shall** gravar, logo abaixo da linha `assinatura:`, uma linha com o tipo ("instalação" ou "atualização") e a data do dia, e `registro_versao`, `registro_impressoes`, `sdd/bin/versao-nova.sh` e o `upgrade` da v2.50.0 **shall** ler esse registro como liam o de antes. | test |
+| AT-001 | Event-driven | **When** o `init` (1ª instalação) ou o `upgrade` grava o registro, the `sdd-open.sh` **shall** gravar, logo abaixo da linha `assinatura:`, uma linha com o tipo ("instalação" ou "atualização") e a data do dia, e `registro_versao`, `registro_impressoes` e `sdd/bin/versao-nova.sh` (que esta frente não muda) e o `upgrade` seguinte **shall** ler esse registro como liam o de antes. | test |
 | AT-002 | Event-driven | **When** o script da frase roda no começo da frente (no `/sdd-brainstorm`, ou no `/sdd-define` quando a frente não tem BRAINSTORM) e o registro tem `assinatura: conferida`, the script **shall** imprimir uma linha 🔏 com "Assinatura RDD conferida", o tipo, a versão e a data do registro, e o comando do `verificar`; com o registro sem a linha da data, a mesma frase sem tipo nem data; nas outras fases, nada; valor do registro fora do formato (versão `vX.Y.Z`, data `AAAA-MM-DD`, tipo de uma lista fixa) não é repetido. | test |
 | AT-003 | State-driven | **While** o registro não tem `assinatura: conferida` (não conferida, sem a linha, ou sem registro), the script da frase **shall** imprimir a linha ⚠️ "Assinatura RDD não conferida" com o comando do `verificar` em todas as fases. | test |
 | AT-004 | Optional feature | **Where** existe `~/sdd-open/bin/sdd-open.sh`, the script da frase **shall** mostrar o comando `bash ~/sdd-open/bin/sdd-open.sh verificar`; onde não existe, o comando com o caminho trocado por "a pasta onde você baixou o SDD Open". | test |
@@ -108,7 +108,7 @@ verify_gate:
 
 Cobertura:
 - AT-001 a AT-009: `tests/test_f55_assinatura_verificar.py` (novo), uma classe por AT; nasce vermelho contra `413d0d6`.
-- AT-001 lê o registro novo com as funções da v2.50.0 (o `bin/lib/versao.sh` e o `versao-nova.sh` de `git show v2.50.0:`).
+- AT-001 lê o registro novo com `registro_versao`, `registro_impressoes` e o `versao-nova.sh`, e o `upgrade` seguinte o lê no teste da atualização (o checkout do CI não garante a tag v2.50.0 para um `git show`).
 - AT-002 a AT-004 rodam o script da frase com `HOME` trocado, nos 4 estados do registro e nas 6 fases.
 - AT-005 a AT-008 rodam o `sdd-open.sh verificar` de verdade, com o `gh` e a Release de mentira das suítes da F51 e da F55.
 - AT-010: as 6 suítes existentes.
@@ -191,6 +191,7 @@ Nenhuma.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-12 | define-agent | Versão inicial, a partir do BRAINSTORM |
 | 1.1 | 2026-12-12 | define-agent | Governança, segurança e desempenho N.A.; AT-002 só repete valores no formato |
+| 1.2 | 2026-12-12 | build-agent | AT-001: os leitores de hoje em vez do `git show v2.50.0:` |
 
 ---
 

@@ -1,0 +1,8 @@
+$ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT008_VerificarReprovado)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 5.653s
+
+FAILED (failures=1)
+[exit=1]

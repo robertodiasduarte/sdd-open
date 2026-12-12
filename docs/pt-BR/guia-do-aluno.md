@@ -84,6 +84,8 @@ sobrescrito: se você já tem um `AGENTS.md`, o SDD Open só cuida do trecho ent
 
 O `init` confere a assinatura do pacote antes de instalar, se o programa `gh` estiver no computador
 ([como instalar](../../README.pt-BR.md#-conferir-a-assinatura)). Sem ele, o `init` avisa e instala do mesmo jeito.
+No começo de cada frente, a skill mostra uma linha com 🔏 (a assinatura foi conferida) ou ⚠️ (não foi). Para
+conferir quando quiser, peça ao agente para rodar o comando que aparece nessa linha.
 
 **Projeto que ainda não usa git?** O `init` para e diz "rode `git init` aqui". Antes, confira que a
 pasta **não** está dentro do iCloud, OneDrive, Dropbox ou Google Drive (eles corrompem o histórico do

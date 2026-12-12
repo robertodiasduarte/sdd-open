@@ -1,0 +1,8 @@
+$ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT009_SkillsETextos)
+AssertionError: 0 != 1 : sdd-release
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=6, errors=1)
+[exit=1]

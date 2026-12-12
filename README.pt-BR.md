@@ -165,6 +165,8 @@ as páginas que você entrega a elas.
 
 Se o motivo for "não tem Release", a sua pasta do SDD Open não está numa versão publicada: rode os comandos de atualizar.
 
+**Conferir quando quiser.** No começo de cada frente, a skill mostra se a assinatura foi conferida (🔏) ou não (⚠️), e quando. Para conferir agora, na pasta do projeto: `bash ~/sdd-open/bin/sdd-open.sh verificar`. Ele baixa a versão publicada que o projeto tem, confere a assinatura e compara com ela os arquivos do SDD Open do projeto: diz que estão iguais ou lista o que mudou, que pode ser edição sua. A frase é só um lembrete; quem confere é o `verificar`.
+
 Os passos abaixo são para quem baixa o pacote à mão.
 
 1. Instale o `gh`, o programa do GitHub para o terminal. É uma vez só e não precisa de conta no GitHub.
