@@ -145,6 +145,7 @@ registro_hoje() { printf '%s\n' "${SDD_OPEN_HOJE:-$(date +%Y-%m-%d)}"; }
 # a procura: todos escolhem a linha pelo começo (versao: ou 64 hex).
 registro_escrever() {
   local dest="${1}" v="${2}" a="${3:-}" t="${4:-}"
+  rm -f "${dest}.sddtmp"   # um atalho deixado com esse nome levaria a escrita para outro arquivo (revisão, R1)
   {
     printf '# Registro do SDD Open: a versão instalada e a impressão (sha256) de cada arquivo que veio do pacote.\n'
     printf '# Gravado pelo init (1ª instalação) e pelo upgrade. Não edite; apagar faz o próximo upgrade pedir --de.\n'
@@ -156,11 +157,17 @@ registro_escrever() {
 }
 
 # registro_marcar ARQUIVO ASSINATURA TIPO → troca só as linhas assinatura: e gravado: (F55, 2ª etapa: o verificar), logo
-# depois da 1ª linha versao:. O resto sai byte a byte (as impressões não passam pelo registro_normaliza). Nunca pela metade.
+# depois da 1ª linha versao:. O resto sai byte a byte (as impressões não passam pelo registro_normaliza), inclusive a falta
+# da quebra de linha no fim. Nunca pela metade; um atalho deixado com o nome do temporário é apagado antes (revisão, R1).
 registro_marcar() {
-  local a="${1}"
+  local a="${1}" t="${1}.sddtmp" c
+  rm -f "${t}"
   awk -v A="assinatura: ${2}" -v G="gravado: ${3} $(registro_hoje)" '
     /^assinatura:/ || /^gravado:/ { next }
     { print }
-    /^versao:/ && !feito { print A; print G; feito = 1 }' "${a}" > "${a}.sddtmp" && mv "${a}.sddtmp" "${a}"
+    /^versao:/ && !feito { print A; print G; feito = 1 }' "${a}" > "${t}" || { rm -f "${t}"; return 1; }
+  if [ -n "$(tail -c 1 "${a}")" ]; then   # o original não terminava em quebra de linha: o awk pôs uma (revisão, R2)
+    c="$(cat "${t}")" && printf '%s' "${c}" > "${t}" || { rm -f "${t}"; return 1; }
+  fi
+  mv "${t}" "${a}"
 }

@@ -214,6 +214,27 @@ class AT005_VerificarTudoIgual(_Projeto):
         self.assertEqual(rc, 0, out)
         self.assertIn(re.search(r"(?m)^[0-9a-f]{64} \*.*$", t).group(0), self.registro(self.p))
 
+    def test_atalho_no_lugar_do_temporario_nao_leva_a_escrita(self):
+        """Revisão, R1: um atalho com o nome do temporário apontaria a escrita para outro arquivo."""
+        alvo = self.tmp / "notas.txt"
+        alvo.write_text("minhas notas\n", encoding="utf-8")
+        (self.p / "sdd/open-instalado.txt.sddtmp").symlink_to(alvo)
+        rc, out = self.verificar()
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(alvo.read_text(encoding="utf-8"), "minhas notas\n")
+        self.assertFalse((self.p / "sdd/open-instalado.txt").is_symlink())
+        self.assertIn("\nassinatura: conferida\ngravado: verificação %s\n" % HOJE, self.registro(self.p))
+
+    def test_registro_sem_quebra_no_fim_fica_sem(self):
+        """Revisão, R2: o fim do arquivo também é byte a byte."""
+        reg = self.p / "sdd/open-instalado.txt"
+        reg.write_bytes(reg.read_bytes().rstrip(b"\n"))
+        antes = reg.read_bytes()
+        rc, out = self.verificar()
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(reg.read_bytes(), antes.replace(b"assinatura: conferida\ngravado: instala\xc3\xa7\xc3\xa3o",
+                                                         b"assinatura: conferida\ngravado: verifica\xc3\xa7\xc3\xa3o"))
+
     def test_arquivo_com_crlf_nao_e_diferenca(self):
         f = self.p / ".agents/skills/sdd-define/SKILL.md"
         f.write_bytes(f.read_bytes().replace(b"\n", b"\r\n"))
