@@ -1,0 +1,19 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:278 · fp=5aa28fb399,6d811cd532
+DELTA LM-002 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:279 · fp=5f914aac4e,ec7554b562
+DELTA LM-058 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:280 · fp=d0c4c77855,5ed885b135
+DELTA LM-061 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:281 · fp=5e92690fc5,1e5a590079
+DELTA LM-038 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:282 · fp=72bb000755,44c70a4520
+DELTA LM-003 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:284 · fp=0421d53deb
+DELTA LM-018 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:285 · fp=30dee93703,3ad8611a46
+DELTA LM-012 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:286 · fp=b6c21b2f65
+DELTA LM-014 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:288 · fp=cfcbfe67c5,48e45ab765
+DELTA LM-042 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:289 · fp=9be17cdd66
+DELTA LM-009 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:290 · fp=900dd9bf78,0046a373db
+DELTA LM-068 ajudou+1 · conf=2026-12-11 · evidencia=DESIGN_CODIGO_DE_CATALOGO_s2.md:291 · fp=abe602f63b
+CANDIDATO #1 → LM-079 · secao=Reviews / harness · sup=`MODO_WEB.md` `MODO_INICIANTE.md` `linha de identificação` `starter` · evidencia=sdd/reports/evidence/CODIGO_DE_CATALOGO_s2/AT-007.log · fp=0302d1b2de
+   delta: ADD Reviews / harness :: sup: `MODO_WEB.md` `MODO_INICIANTE.md` `linha de identificação` `starter` :: Subir a versão de uma skill de fase (`sdd-define`, `sdd-design`, `sdd-build`, `sdd-release`) sem mudar a linha `<skill> vX.Y.Z · <mês>/<ano>` do `web/MODO_WEB.md` (ou do `references/MODO_INICIANTE.md` da release) faz o gerador do starter sair 65 ("o modo tem de trazer, uma vez, a mesma linha de identificação do SKILL.md") e derruba o teste do starter da F33 S3. **Do instead:** ao subir a versão de uma skill, `grep -rn "<skill> v<antiga>" .agents/skills/<skill>/` e troque todas as linhas de identificação no mesmo commit. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=12 (ajudou=12 mordeu=0) candidatos=1 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

@@ -9,16 +9,17 @@
 |-----------|-------|
 | **Feature** | CODIGO_DE_CATALOGO (frente F59) |
 | **Objetivo** | toda frente ganha um código curto e imutável (`F<n>`) dado pelo gravador; na s2, a feature ganha `F<n>.<k>` |
-| **Status** | 🚢 s1 publicada na v2.48.0 (parcial); falta a s2 |
+| **Status** | ✅ shipado: s1 na v2.48.0, s2 na v2.50.0 |
 | **Última sessão** | 2026-12-11 |
 | **Branch / pasta** | `f59-codigo-de-catalogo` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f59-codigo-de-catalogo` |
-| **Artefatos** | `sdd/features/DEFINE_CODIGO_DE_CATALOGO.md` · `sdd/features/DESIGN_CODIGO_DE_CATALOGO.md` · `sdd/reports/BUILD_REPORT_CODIGO_DE_CATALOGO.md` · `sdd/releases/CODIGO_DE_CATALOGO/s1_v2.48.0.yaml` |
-| **Verify Gate** | 🟢 0 na 2ª rodada (`sdd/reports/evidence/CODIGO_DE_CATALOGO/GATE.log`), com publish-gate e a suíte inteira |
+| **Artefatos** | `sdd/archive/CODIGO_DE_CATALOGO/` (DEFINE, DESIGN, BUILD_REPORT e ledger de revisão da s1 e da s2) · `sdd/releases/CODIGO_DE_CATALOGO/s1_v2.48.0.yaml` · `sdd/releases/CODIGO_DE_CATALOGO/s2_v2.50.0.yaml` |
+| **Verify Gate** | 🟢 0 na s2, estrito, depois do merge com a main (`sdd/reports/evidence/CODIGO_DE_CATALOGO_s2/GATE.log`) |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
-- 2026-12-11 · s1 · 2.48.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.48.0 no mesmo commit) · trilha completa · 2450d70
+- 2026-12-11 · s2 · 2.50.0 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.50.0 no mesmo commit) · trilha completa · sha n/d
+- 2026-12-11 · s1 · 2.48.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.48.0 no mesmo commit) · trilha completa · 1332062
 <!-- publicado:fim -->
 
 ## Feito
@@ -39,16 +40,19 @@
 
 ## Falta
 
-1. **s2**: DEFINE `DEFINE_CODIGO_DE_CATALOGO_s2.md` (código da feature `F<n>.<k>` na fila, no DEFINE, no ledger e no
-   quadro), com o escopo já fixado na seção "Fatia s2" do DEFINE da s1.
 - 🐛 nenhum.
 - ✨ `docs/cli-conventions.md` não cita o ID posicional do `incluir` como erro de uso (64); a `fronts-queue.md` cita.
 - ✨ métricas de código não medidas (lizard e jscpd ausentes).
+- ✨ o custo da frente (`CUSTO_FRENTE_F59.md`) soma só `CUSTO_CODIGO_DE_CATALOGO.md`: a s2 tem relatório próprio
+  (`CUSTO_CODIGO_DE_CATALOGO_s2.md`, US$ ≈16.14 nominal) e fica fora do total, porque a fila lista só a feature.
 - Avisos da release que não abortaram: lint, landmines, drift, testes do diff e smokes pulados (slots vazios, o
   repositório do pacote não tem `sdd/config.yaml`); a 1ª rodada da revisão pós-build falhou no codex (exit 67, cota)
   e foi refeita com qwen3.7-plus + deepseek-v4-flash pela OpenRouter, 0 achados.
 - Alertas de segurança: nenhum (varredura `NADA ACHADO`; sem banco).
-- Curadoria: na fila (`sdd/curadoria/fila/CODIGO_DE_CATALOGO/20261211T200514Z`).
+- Avisos da release s2: 3 rodadas da revisão pós-build (as 2 primeiras com N1 rebatido com evidência, a 3ª sobre o
+  merge com a main sem achados); a main andou para a v2.49.0 (F53) durante o gate, e a s2 saiu na v2.50.0.
+- Curadoria: na fila (`sdd/curadoria/fila/CODIGO_DE_CATALOGO/20261211T200514Z` e
+  `sdd/curadoria/fila/CODIGO_DE_CATALOGO_s2/20261212T013620Z`).
 
 ## Definition of Done
 
@@ -58,6 +62,8 @@
 - [x] lint avisa texto depois da 1ª `F<n>` e zero à esquerda (AT-006); frentes em texto seguem valendo (AT-007)
 - [x] skills, molde e docs sem "incluir <ID>" (AT-008)
 - [x] Verify Gate 0 · revisão pós-build decidida · BUILD_REPORT com lint 0 · release s1 publicada (v2.48.0)
+- [x] s2: `roadmap.sh codigo`, `codigos`/`codigo` no JSON, linha Código no DEFINE, `feature_codigo` no ledger, Status
+  das 4 skills e aviso do lint (AT-001 a AT-008) · release s2 publicada (v2.50.0)
 
 ## ⛔ Landmines desta feature
 
@@ -69,7 +75,7 @@
 
 ## Casos e testes em aberto
 
-- nenhum na s1.
+- nenhum.
 
 ## Eventos
 
@@ -80,13 +86,18 @@
   v2.48.0 (`2450d70`); Release v2.48.0 no ar às 21:04Z (run 48865044094, Linux, Windows e Mac verdes).
 - 2026-12-11 — Build: a regra antiga "texto igual ⇒ ENVIADO" ficou nos verbos que não são `incluir` (contrato do
   teste da F33 S2); o teste da F40 da investigação já existente passou a esperar F4 (o número dela fica ocupado).
+- 2026-12-11 — Roberto decidiu deixar os 59 ledgers antigos sem `feature_codigo` (sem aviso nem preenchimento).
+- 2026-12-11 — Roberto deu o OK da release s2 (inclusive o push, quando tudo verde); merge da main com a F53, push
+  na main com a tag v2.50.0 (`6bbe267`).
 
 ## Recomendações
 
-- No DEFINE da s2, decidir primeiro a feature que aparece em duas frentes e o ledger antigo sem `feature_codigo`.
+- Numerar as frentes antigas (sem `F<n>`) fica para outra frente, como decidido no DEFINE da s1.
 
 ## Veredito
 
+- 🟡 CONCERNS na s2: só avisos (slots vazios, 3 rodadas de revisão, versão trocada pelo merge); nenhum achado
+  crítico, nada dispensado.
 - 🟡 CONCERNS na s1: só avisos (slots vazios, falha do codex na revisão); nenhum achado crítico, nada dispensado.
 
 ## Setup
@@ -96,34 +107,39 @@
 
 ## Tarefas
 
-1. **DEFINE da s2** — Pronto quando: `sdd/features/DEFINE_CODIGO_DE_CATALOGO_s2.md` tem Clarity ≥ 12 e o bloco do gate.
+1. **Conferir a Release v2.50.0** — Pronto quando: `gh release view v2.50.0` mostra o pacote e as somas.
 
 ## Ship
 
-- **Publicar:** a s2 por `/sdd-release`, depois do OK.
-- **Limpar:** a frente só fecha depois da s2; a worktree fica.
+- **Publicar:** feito (s1 v2.48.0, s2 v2.50.0).
+- **Limpar:** `git worktree remove /Users/robertoduarte/rdd-worktrees/sdd-open-f59-codigo-de-catalogo` e
+  `git branch -D f59-codigo-de-catalogo`, depois de conferir a Release.
 
 ---
 
 ## Prompt de retomada
 
 ```text
-Retomar a feature CODIGO_DE_CATALOGO (frente F59), fatia s2.
+Retomar a feature CODIGO_DE_CATALOGO (frente F59): as duas fatias estão publicadas (v2.48.0 e v2.50.0).
 
-Contexto: a s1 foi publicada na v2.48.0 (o roadmap-gravar.sh dá o código da frente F<n> no incluir). A s2 dá o código
-da feature (F<n>.<k>, pela posição na linha features) na fila, no DEFINE, no ledger e no quadro.
 Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f59-codigo-de-catalogo · branch f59-codigo-de-catalogo.
-Leia primeiro: sdd/handoffs/HANDOFF_CODIGO_DE_CATALOGO.md e a seção "Fatia s2" de sdd/features/DEFINE_CODIGO_DE_CATALOGO.md.
-Estado do gate: s1 verde (Verify Gate 0 em 2026-12-11); a s2 ainda não tem DEFINE.
+Leia primeiro: sdd/handoffs/HANDOFF_CODIGO_DE_CATALOGO.md.
+Estado do gate: verde na s2 (Verify Gate estrito 0 em 2026-12-11).
 
-Próxima ação: git fetch origin && git merge origin/main e /sdd-define da s2 (DEFINE_CODIGO_DE_CATALOGO_s2.md).
-Não faça: mudar o formato da fila (formato: 1); chave nova no quadro --json sem o teste de compatibilidade.
-Landmines: teste novo vai no MANIFEST.txt; a troca do starter da sdd-new-session acompanha o texto do item 5.
+Próxima ação: conferir a Release v2.50.0 (run do release.yml no commit 6bbe267) e limpar a worktree.
+Não faça: repetir um run vermelho (conserte e publique por push novo); editar ledger antigo de release.
+Landmines: teste novo vai no MANIFEST.txt; chave nova no quadro --json pede o teste de compatibilidade.
 ```
 
 ---
 
 ## Histórico de slices
+
+### s2 — 2026-12-11
+
+- Define, Design (revisão D1, R1 rebatida), Build e Release numa sessão. A main andou (F53, v2.49.0) durante o gate:
+  merge, conflito no `roadmap.sh` resolvido mantendo os dois lados, versão trocada para v2.50.0, gate e revisão
+  refeitos.
 
 ### s1 — 2026-12-11
 
