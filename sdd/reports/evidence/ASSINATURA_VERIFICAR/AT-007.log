@@ -1,7 +1,7 @@
 $ (cd tests && python3 -B -m unittest test_f55_assinatura_verificar.AT007_VerificarNaoConferido)
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 13.499s
+Ran 4 tests in 14.343s
 
 OK
 [exit=0]

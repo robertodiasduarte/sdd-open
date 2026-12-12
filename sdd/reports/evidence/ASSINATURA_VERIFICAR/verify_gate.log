@@ -1,41 +1,41 @@
 ▶ Verify Gate [test]: test -f tests/test_f55_assinatura_verificar.py && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_verificar.py' && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_instalacao.py' && python3 -B -m unittest discover -s tests -p 'test_f51_assinatura.py' && python3 -B -m unittest discover -s tests -p 'test_f22_upgrade.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_sdd_open.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py'
    │ .............................
    │ ----------------------------------------------------------------------
-   │ Ran 29 tests in 73.180s
+   │ Ran 29 tests in 74.642s
    │ 
    │ OK
-   │ .........................................⏱ 21.1 s: /bin/bash -e -c set -u +e
+   │ .........................................⏱ 17.4 s: /bin/bash -e -c set -u +e
    │ T="$(mktemp -d)"; cd "$T" && git init -q && git config user.email ci@example.com && git config user.name ci
    │ bash "$GITHUB_WORKSPACE/bi (test_f55_assinatura_instalacao.AT011_NaoRegressao.test_smoke_do_publish_gate_repetido_depois_da_release)
    │ .
    │ ----------------------------------------------------------------------
-   │ Ran 42 tests in 215.450s
+   │ Ran 42 tests in 201.671s
    │ 
    │ OK
    │ .......................
    │ ----------------------------------------------------------------------
-   │ Ran 23 tests in 115.727s
+   │ Ran 23 tests in 114.821s
    │ 
    │ OK
-   │ .............⏱ 11.1 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
+   │ .............⏱ 11.4 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
    │ .......
    │ ----------------------------------------------------------------------
-   │ Ran 20 tests in 181.489s
+   │ Ran 20 tests in 192.728s
    │ 
    │ OK
    │ ........................................
    │ ----------------------------------------------------------------------
-   │ Ran 40 tests in 61.079s
+   │ Ran 40 tests in 60.451s
    │ 
    │ OK
    │ ........................................................
    │ ----------------------------------------------------------------------
-   │ Ran 56 tests in 287.926s
+   │ Ran 56 tests in 308.062s
    │ 
    │ OK
    │ .......................
    │ ----------------------------------------------------------------------
-   │ Ran 23 tests in 0.039s
+   │ Ran 23 tests in 0.054s
    │ 
    │ OK
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).

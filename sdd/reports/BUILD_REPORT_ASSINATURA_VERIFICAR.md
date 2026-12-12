@@ -143,7 +143,7 @@ pelo motivo certo (exit 0 do script em todas).
 Desvio: o trecho do AT-003 no DESIGN (`grep -qx 'assinatura: conferida'`) mudou no Build para a comparação
 `[ "$(linha 'assinatura:')" = "assinatura: conferida" ]`; a sabotagem usou o trecho de hoje, com o mesmo efeito.
 
-**Verify Gate (`sdd/bin/verify-gate.sh --strict <DEFINE>`):** GATE VERDE, exit 0, no commit `3117a8e` (depois do rebase sobre a `main` da v2.51.0 e dos consertos do raio de impacto) (`evidence/ASSINATURA_VERIFICAR/verify_gate.log`).
+**Verify Gate (`sdd/bin/verify-gate.sh --strict <DEFINE>`):** GATE VERDE, exit 0, no commit `831ccfe` (o da v2.52.1) (depois do rebase sobre a `main` da v2.51.0 e dos consertos do raio de impacto) (`evidence/ASSINATURA_VERIFICAR/verify_gate.log`).
 
 ---
 
