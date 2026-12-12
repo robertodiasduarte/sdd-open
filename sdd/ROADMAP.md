@@ -46,7 +46,7 @@ corte: v2.31.1
 
 ## F55 Assinatura conferida na instalação e na atualização
 - features: ASSINATURA_NA_INSTALACAO, ASSINATURA_INSTALACAO, ASSINATURA_VERIFICAR
-- proxima: /sdd-brainstorm da 2ª etapa (frase 🔏/⚠️ e comando verificar); a 1ª etapa saiu na v2.47.1
+- proxima: 2ª etapa (ASSINATURA_VERIFICAR) em pipeline autônomo até o release
 - por que: quem segue o guia instala e atualiza pela main, e a assinatura não é conferida
 - prioridade: alta
 - esforco: girafa
