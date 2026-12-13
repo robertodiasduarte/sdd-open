@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos s
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.30.0"
+  version: "2.31.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,7 +15,7 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.30.0 · dez/2026`
+`sdd-release v2.31.0 · dez/2026`
 
 **Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh` e repita a linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
 
@@ -355,7 +355,7 @@ Toda mensagem daqui em diante diz que a publicação já terminou: uma espera se
     o do commit publicado, não o da frente) grava o bloco `## Publicado` da ficha a partir dos ledgers
     (exit 2 ⇒ um ledger ilegível: a linha dele diz `n/d`; cite-o no relatório). Depois, pela `sdd-handoff`, você escreve
     **só** o que o ledger não diz: `## Falta` (pendências em 🐛 bug fix e ✨ melhoria, os avisos da Fase 0 que não
-    abortaram), os alertas de segurança, a linha do app publicado (`seguranca-app.sh --ficha`, em `## Falta`, nunca 🐛 nem em Alertas: `references/seguranca.md`), a
+    abortaram), os alertas de segurança, a linha do app publicado (`seguranca-app.sh --ficha`, em `## Falta`, nunca 🐛 nem em Alertas: `references/seguranca.md`) e a linha da plataforma (`seguranca-plataforma-ficha.py`), a
     linha `Curadoria:` do item 13, o veredito 0d (WAIVED com registro completo) e, com `PUBLICA` no item 7, a pendência
     ✨ de tirar os documentos do gatilho do deploy, e o Status (✅ com `estado: shipado`; senão 🚢). Nada do que está no
     bloco Publicado se repete no "Histórico de slices". Ledger com `trilha: curta` ⇒ **ficha curta**: Ficha, Publicado e Falta, até 20 linhas.

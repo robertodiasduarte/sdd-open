@@ -1,0 +1,515 @@
+{
+  "versao": "1.0.0",
+  "plataforma": "cloudflare",
+  "conferido_em": "2026-12-13",
+  "regra_da_nota": "0 a 10; pesos essencial 3, recomendado 2, máximo 1; só itens que valem para o tipo do app; teto 5 enquanto faltar algum essencial; item não lido conta como não feito.",
+  "token": {
+    "variavel": "SEGURANCA_CF_TOKEN",
+    "tipo": "token de usuário (Configurações do usuário › Credenciais de API › Tokens de API; não a tela \"Tokens de API da conta\")",
+    "validade_dias": 7,
+    "conferido_em": "2026-12-13",
+    "link_fonte": "developers.cloudflare.com/fundamentals/api/how-to/account-owned-token-template (modificada em 21/09/2026): link de token de usuário aceita só chaves curtas; chave que não casa é descartada em silêncio",
+    "fonte": "token real criado em 13/12/2026 (resumo do painel em português e nomes da API) · sdd/reports/evidence/VERCEL_CLOUDFLARE_SECURITY_S3/achados-painel-cloudflare-2026-12-13.md",
+    "permissoes": [
+      { "politica": "zona", "painel": "Zona", "api": "Zone Read", "chave_link": "zone" },
+      { "politica": "zona", "painel": "Configurações de zona", "api": "Zone Settings Read", "chave_link": "zone_settings" },
+      { "politica": "zona", "painel": "DNS (não \"Configurações de DNS\")", "api": "DNS Read", "chave_link": "dns" },
+      { "politica": "zona", "painel": "SSL e certificados", "api": "SSL and Certificates Read", "chave_link": "ssl_and_certificates" },
+      { "politica": "zona", "painel": "WAF da zona", "api": "Zone WAF Read", "chave_link": "" },
+      { "politica": "zona", "painel": "Regras de transformação", "api": "Zone Transform Rules Read", "chave_link": "" },
+      { "politica": "zona", "painel": "Bot Management", "api": "Bot Management Read", "chave_link": "" },
+      { "politica": "zona", "painel": "Segurança do lado do cliente (o antigo Page Shield)", "api": "Domain Page Shield Read", "chave_link": "" },
+      { "politica": "conta", "painel": "Configurações da conta", "api": "Account Settings Read", "chave_link": "account_settings" },
+      { "politica": "conta", "painel": "Tokens de API", "api": "Account API Tokens Read", "chave_link": "account_api_tokens" },
+      { "politica": "usuario", "painel": "Tokens de API", "api": "API Tokens Read", "chave_link": "" }
+    ],
+    "permissoes_app_interno": [
+      { "politica": "conta", "painel": "Access: aplicativos e políticas", "api": "Access: Apps and Policies Read", "chave_link": "" }
+    ]
+  },
+  "itens": [
+    {
+      "id": "PLANO", "nome": "Plano da Cloudflare compatível com o app", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 2, "plano": "pro", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "O plano da zona decide quais proteções existem: WAF completo, Super Bot Fight e OWASP são do Pro para cima.",
+        "no_escritorio": "É o porte do alarme: o básico avisa, o profissional reage e registra.",
+        "ligar_quando": "App com login de clientes ou só da equipe: Pro. Site público sem login: o Free basta.",
+        "custo": "Assinatura mensal do Pro por zona.",
+        "risco": "No Free, o conjunto de regras gerenciadas é reduzido e não há OWASP nem Super Bot Fight.",
+        "recomendacao": "Pro para app de clientes e app interno; Free para site público.",
+        "caminho_painel": "Painel da Cloudflare › sua zona › Visão geral › Plano (ou Faturamento › Assinaturas)",
+        "como_fazer": "Na zona do app, abra a área do plano e mude para o Pro; confirme o pagamento.",
+        "desfazer": "Volte ao Free no mesmo lugar; as regras que só existem no Pro deixam de valer."
+      },
+      "conferido_em": "2026-12-13", "fonte": "INSUMO §0 (objetivo v3) · docs waf/managed-rules §Availability · I-53"
+    },
+    {
+      "id": "CF-01", "nome": "SSL Full (strict)", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 3, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "A Cloudflare só conversa com o servidor do app se o certificado dele for válido; o modo Flexible deixa esse trecho sem criptografia.",
+        "no_escritorio": "É o malote lacrado até o destino, e não só até a metade do caminho.",
+        "ligar_quando": "Sempre, assim que o servidor do app tiver certificado válido.",
+        "custo": "Se o certificado da origem vencer, o site inteiro mostra o erro 526.",
+        "risco": "No Flexible o navegador mostra o cadeado, mas o tráfego segue aberto entre a Cloudflare e o servidor.",
+        "recomendacao": "Full (strict), com certificado da origem monitorado (CF-04).",
+        "caminho_painel": "Zona › SSL/TLS › Visão geral › Modo de criptografia",
+        "como_fazer": "Escolha Full (strict) e salve.",
+        "desfazer": "Volte para Full no mesmo lugar.",
+        "risco_alto": "⚠️ pode tirar o site do ar: se o servidor do app não tiver certificado válido, o site mostra o erro 526.",
+        "teste_depois": "Abra o site numa aba anônima e navegue por 2 ou 3 páginas; erro 526 ⇒ volte para Full e cuide do certificado da origem."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/ssl-modes · I-21"
+    },
+    {
+      "id": "CF-02a", "nome": "Sempre usar HTTPS (Always Use HTTPS)", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 4, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Todo acesso por http:// é levado para https://.",
+        "no_escritorio": "É mandar todo visitante pela porta com recepcionista, nunca pela dos fundos.",
+        "ligar_quando": "Sempre.",
+        "custo": "Nenhum para sites com HTTPS funcionando.",
+        "risco": "Quem digita http:// navega sem criptografia e pode ter a sessão roubada na rede.",
+        "recomendacao": "Ligado.",
+        "caminho_painel": "Zona › SSL/TLS › Certificados de borda › Sempre usar HTTPS",
+        "como_fazer": "Ligue a chave.",
+        "desfazer": "Desligue a chave no mesmo lugar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/always-use-https · I-21"
+    },
+    {
+      "id": "CF-03", "nome": "TLS mínimo 1.2 e TLS 1.3 ligado", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 11, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Recusa as versões antigas do protocolo de criptografia e liga a mais nova.",
+        "no_escritorio": "É deixar de aceitar o cofre de fechadura velha que qualquer chaveiro abre.",
+        "ligar_quando": "Sempre.",
+        "custo": "Navegadores muito antigos (anteriores a 2014) deixam de abrir o site.",
+        "risco": "TLS 1.0 e 1.1 têm falhas conhecidas.",
+        "recomendacao": "Mínimo 1.2 e TLS 1.3 ligado.",
+        "caminho_painel": "Zona › SSL/TLS › Certificados de borda › Versão mínima do TLS e TLS 1.3",
+        "como_fazer": "Escolha TLS 1.2 como mínimo e ligue o TLS 1.3.",
+        "desfazer": "Volte a versão mínima no mesmo lugar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/minimum-tls · I-21"
+    },
+    {
+      "id": "CF-04", "nome": "Certificado do servidor do app monitorado", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 13, "plano": "todos", "fonte_leitura": "pergunta",
+      "contexto_nao_vale": ["origem_gerenciada"],
+      "ficha": {
+        "o_que_e": "O certificado do servidor do app (a origem) tem renovação automática ou alguém é avisado antes de ele vencer.",
+        "no_escritorio": "É a agenda de vencimento do certificado digital do escritório: vencer sem aviso para tudo.",
+        "ligar_quando": "Sempre que o app roda num servidor ou hospedagem seu (não vale para app hospedado na Vercel).",
+        "custo": "Configurar a renovação ou trocar pelo certificado de origem da Cloudflare, que dura até 15 anos.",
+        "risco": "Certificado vencido na origem = erro 526 no site inteiro (aconteceu com a gente em 24/10/2026).",
+        "recomendacao": "Certificado de origem da Cloudflare (Origin CA) ou renovação automática na hospedagem.",
+        "caminho_painel": "Zona › SSL/TLS › Servidor de origem › Criar certificado (ou o painel da hospedagem)",
+        "como_fazer": "Crie o certificado de origem, instale na hospedagem e anote a validade; ou confirme que a hospedagem renova sozinha.",
+        "desfazer": "Volte ao certificado anterior na hospedagem."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/origin-ca · incidente 526 de 24/10/2026 · I-25"
+    },
+    {
+      "id": "CF-06", "nome": "IP do servidor escondido (proxy ligado)", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 5, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Os registros do site passam pela Cloudflare (nuvem laranja) e nenhum registro sem proxy revela o mesmo endereço.",
+        "no_escritorio": "É não deixar o endereço do cofre escrito na porta da frente.",
+        "ligar_quando": "Sempre, nos registros do site.",
+        "custo": "Serviços que não são web (FTP, e-mail) não passam pelo proxy; use outro nome para eles.",
+        "risco": "Quem descobre o endereço do servidor ataca direto e passa por cima de todo o WAF.",
+        "recomendacao": "Nuvem laranja em todo registro do site; nenhum registro cinza com o mesmo endereço.",
+        "caminho_painel": "Zona › DNS › Registros",
+        "como_fazer": "Ligue a nuvem laranja nos registros do site; apague ou troque o endereço dos registros cinza que repetem o mesmo servidor.",
+        "desfazer": "Volte a nuvem para cinza no registro."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs dns/proxy-status · I-24"
+    },
+    {
+      "id": "CF-11", "nome": "WAF com regras gerenciadas da Cloudflare", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 6, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Conjunto pronto de regras que barra ataques conhecidos. No Free vem o conjunto gratuito; do Pro para cima, o completo.",
+        "no_escritorio": "É o porteiro com a lista de golpes conhecidos da praça.",
+        "ligar_quando": "Sempre.",
+        "custo": "Raro falso positivo; a regra que atrapalhar pode ser desligada sozinha.",
+        "risco": "Ataques conhecidos chegam ao app sem filtro.",
+        "recomendacao": "Cloudflare Managed Ruleset ligado (Pro+); no Free, manter o Managed Free Ruleset.",
+        "caminho_painel": "Zona › Segurança › Regras de segurança › Regras gerenciadas",
+        "como_fazer": "Ligue o Cloudflare Managed Ruleset com a ação padrão.",
+        "desfazer": "Desligue o conjunto no mesmo lugar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs waf/managed-rules §Availability · I-28 · I-53"
+    },
+    {
+      "id": "CF-13", "nome": "Aviso de senha vazada no login", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 8, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "A Cloudflare marca o login feito com senha que já vazou em outro site, e uma regra pode desafiar ou bloquear.",
+        "no_escritorio": "É conferir se a chave apresentada não está na lista de chaves roubadas.",
+        "ligar_quando": "Sempre que o app tem login.",
+        "custo": "Nenhum para ligar; a regra de bloqueio pede cuidado com o limite.",
+        "risco": "Quem usa senha repetida vira alvo fácil de teste em massa de senhas.",
+        "recomendacao": "Ligado, com uma regra que desafia o login com senha vazada.",
+        "caminho_painel": "Zona › Segurança › Configurações › Detecção de credenciais vazadas",
+        "como_fazer": "Ligue a detecção; depois crie uma regra com a condição \"senha vazada\" e a ação desafio.",
+        "desfazer": "Desligue a detecção no mesmo lugar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs waf/detections/leaked-credentials · I-33 · I-54"
+    },
+    {
+      "id": "CF-14", "nome": "Regras para WordPress", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 10, "plano": "todos", "fonte_leitura": "api",
+      "contexto_nao_vale": ["sem_wordpress"],
+      "ficha": {
+        "o_que_e": "Três regras personalizadas: bloquear o xmlrpc.php, desafiar o /wp-login.php e bloquear arquivos sensíveis (wp-config, .env, .git, .sql, .bak).",
+        "no_escritorio": "É trancar a porta de serviço que ninguém usa e pedir crachá na sala do cofre.",
+        "ligar_quando": "Site em WordPress.",
+        "custo": "Desafiar o /wp-admin inteiro quebra o painel logado: desafie só o /wp-login.php.",
+        "risco": "xmlrpc e login são os alvos preferidos de robô de senha; arquivo de configuração exposto entrega a senha do banco.",
+        "recomendacao": "As três regras; se o site não é WordPress, responda e o item sai da nota.",
+        "caminho_painel": "Zona › Segurança › Regras de segurança › Regras personalizadas",
+        "como_fazer": "Crie: (1) caminho igual a /xmlrpc.php → Bloquear; (2) caminho contém /wp-login.php → Desafio gerenciado; (3) caminho contém /wp-config ou /.env ou /.git/ ou .sql ou .bak → Bloquear.",
+        "desfazer": "Desligue ou apague a regra."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs waf/custom-rules/use-cases · I-29"
+    },
+    {
+      "id": "CF-18", "nome": "Bloqueio de robôs automatizados", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 7, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Bot Fight Mode (Free) ou Super Bot Fight Mode (Pro+) desafia robôs automatizados; a checagem de integridade do navegador barra cabeçalhos falsos.",
+        "no_escritorio": "É o porteiro que pede documento a quem chega de madrugada em fila.",
+        "ligar_quando": "Sempre, depois de liberar as integrações legítimas (regra de skip, CF-15).",
+        "custo": "Integração que chama o site (cron, webhook) pode ser barrada se não tiver o skip antes.",
+        "risco": "Robôs testam senhas, raspam conteúdo e gastam recurso do servidor.",
+        "recomendacao": "Pro+: robôs definitivamente automatizados em desafio gerenciado; verificação do navegador ligada.",
+        "caminho_painel": "Zona › Segurança › Configurações › Robôs (e Browser Integrity Check)",
+        "como_fazer": "Crie antes o skip das integrações (CF-15); depois ligue o modo de robôs e ponha \"definitivamente automatizados\" em desafio gerenciado; ligue a verificação de integridade do navegador.",
+        "desfazer": "Desligue o modo de robôs no mesmo lugar.",
+        "risco_alto": "⚠️ pode parar integrações: ligue o Super Bot Fight só depois do skip das integrações (cron, webhook).",
+        "teste_depois": "Rode uma vez cada integração que chama o site (cron, webhook) e confira que ela respondeu; abra o site numa aba anônima."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs bots/get-started · I-32"
+    },
+    {
+      "id": "CF-21", "nome": "Cabeçalhos de segurança enviados pela Cloudflare", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 9, "plano": "todos", "fonte_leitura": "api",
+      "contexto_nao_vale": ["cabecalhos_no_codigo"],
+      "ficha": {
+        "o_que_e": "Uma regra de transformação acrescenta os cabeçalhos que protegem o visitante: X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.",
+        "no_escritorio": "São as instruções coladas no envelope: não abrir em outro lugar, não trocar o conteúdo.",
+        "ligar_quando": "Quando o código do app não envia esses cabeçalhos (se envia, eles contam na Nota de segurança do app).",
+        "custo": "Referrer-Policy same-origin, a do botão pronto do painel, impede vídeo do Vimeo com privacidade por domínio.",
+        "risco": "Sem eles, o site pode ser embutido em página falsa e o navegador adivinha o tipo de arquivo.",
+        "recomendacao": "X-Frame-Options SAMEORIGIN, nosniff, Referrer-Policy strict-origin-when-cross-origin e Permissions-Policy; remova X-Powered-By.",
+        "caminho_painel": "Zona › Regras › Regras de transformação › Modificar cabeçalho de resposta",
+        "como_fazer": "Crie uma regra para todas as requisições que defina X-Frame-Options = SAMEORIGIN, X-Content-Type-Options = nosniff, Referrer-Policy = strict-origin-when-cross-origin e Permissions-Policy = camera=(), microphone=(), geolocation=().",
+        "desfazer": "Desligue a regra.",
+        "risco_alto": "⚠️ pode quebrar vídeos e páginas embutidas: não use o botão pronto \"Adicionar cabeçalhos de segurança\" (ele envia Referrer-Policy same-origin).",
+        "teste_depois": "Abra, logado, uma página com vídeo e outra com formulário; tudo precisa carregar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs rules/transform/response-header-modification · critérios das sondas A13 · I-31 · I-98"
+    },
+    {
+      "id": "CF-23", "nome": "Portas fora do HTTP fechadas no servidor", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 14, "plano": "todos", "fonte_leitura": "pergunta",
+      "contexto_nao_vale": ["origem_gerenciada"],
+      "ficha": {
+        "o_que_e": "A Cloudflare protege só o tráfego web; banco de dados, SSH ou painel abertos no servidor ficam fora dela.",
+        "no_escritorio": "É trancar a janela além da porta: o porteiro só cuida da porta.",
+        "ligar_quando": "Sempre que o app roda num servidor ou hospedagem seu.",
+        "custo": "Acesso administrativo passa a exigir VPN ou lista de IPs.",
+        "risco": "MySQL na porta 3306 aberta para a internet fica exposto a qualquer um.",
+        "recomendacao": "No firewall da hospedagem, só as portas 80 e 443 abertas para a internet.",
+        "caminho_painel": "Painel da hospedagem › Firewall (fora da Cloudflare)",
+        "como_fazer": "Na hospedagem, feche as portas que não são web ou restrinja ao IP do escritório.",
+        "desfazer": "Reabra a porta no firewall da hospedagem."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs fundamentals/reference/network-ports · INSUMO CF-23"
+    },
+    {
+      "id": "AC-01", "nome": "Login em duas etapas (MFA) na conta da Cloudflare", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 12, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Todo membro da conta entra com senha e um segundo fator (passkey, chave física ou app autenticador).",
+        "no_escritorio": "É a segunda chave do cofre: quem descobre a senha ainda não entra.",
+        "ligar_quando": "Sempre, em todo membro.",
+        "custo": "Um passo a mais no login; guarde os códigos de recuperação.",
+        "risco": "Senha vazada dá acesso ao DNS e a todas as regras do domínio.",
+        "recomendacao": "Passkey ou chave física; app autenticador como alternativa.",
+        "caminho_painel": "Configurações do usuário › Autenticação",
+        "como_fazer": "Adicione um método de duas etapas e guarde os códigos de recuperação; peça o mesmo a cada membro.",
+        "desfazer": "Remova o método na mesma tela; não remova sem outro método ligado."
+      },
+      "conferido_em": "2026-12-13", "fonte": "API accounts/members (two_factor_authentication_enabled) · I-38"
+    },
+    {
+      "id": "AC-04", "nome": "Tokens de API com data de validade", "nivel": "essencial",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 1, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Todo token de API ativo tem data para vencer e um nome que diz para que serve.",
+        "no_escritorio": "É a procuração com prazo: a que não vence continua valendo depois que ninguém lembra dela.",
+        "ligar_quando": "Sempre.",
+        "custo": "Renovar o token quando vencer.",
+        "risco": "Token antigo, esquecido num plugin ou num computador, segue podendo mexer na zona.",
+        "recomendacao": "Validade em todo token; revogue os que ninguém usa.",
+        "caminho_painel": "Configurações do usuário › Credenciais de API › Tokens de API (e Configurações da conta › Tokens de API da conta)",
+        "como_fazer": "Para cada token sem validade: se ninguém usa, clique em ⋯ › Revogar; se ainda usa, ⋯ › Editar e defina a validade.",
+        "desfazer": "Token revogado não volta: crie outro com as mesmas permissões."
+      },
+      "conferido_em": "2026-12-13", "fonte": "API user/tokens e accounts/tokens (expires_on) · token-usuario-2026-12-13.md"
+    },
+    {
+      "id": "CF-02b", "nome": "Reescrever links para HTTPS (Automatic HTTPS Rewrites)", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 15, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Links http:// dentro das páginas viram https:// quando há versão segura.",
+        "no_escritorio": "É corrigir os endereços antigos no papel timbrado antes de mandar.",
+        "ligar_quando": "Sempre; ajuda sites com conteúdo antigo.",
+        "custo": "Nenhum.",
+        "risco": "Imagem ou script carregado por http:// gera aviso de conteúdo misto e pode ser trocado no caminho.",
+        "recomendacao": "Ligado.",
+        "caminho_painel": "Zona › SSL/TLS › Certificados de borda › Regravações automáticas de HTTPS",
+        "como_fazer": "Ligue a chave.",
+        "desfazer": "Desligue a chave no mesmo lugar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/automatic-https-rewrites · I-21"
+    },
+    {
+      "id": "CF-05", "nome": "HSTS (só HTTPS, lembrado pelo navegador)", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 22, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "O navegador passa a usar só HTTPS no domínio por um período (max-age).",
+        "no_escritorio": "É a instrução permanente ao banco de só aceitar ordem assinada: não se cancela por telefone.",
+        "ligar_quando": "Quando o HTTPS de todos os subdomínios usados estiver funcionando.",
+        "custo": "Desligar no painel não desfaz nos navegadores que já receberam; a menor opção é 1 mês.",
+        "risco": "Sem HSTS, o primeiro acesso por http:// pode ser interceptado.",
+        "recomendacao": "6 meses (15552000 s), sem incluir subdomínios e sem preload até inventariar todos.",
+        "caminho_painel": "Zona › SSL/TLS › Certificados de borda › HTTP Strict Transport Security (HSTS)",
+        "como_fazer": "Ative com max-age de 6 meses, sem incluir subdomínios e sem preload; mantenha o nosniff ligado.",
+        "desfazer": "Desligue no painel; os navegadores que já receberam continuam exigindo HTTPS até o prazo acabar.",
+        "risco_alto": "⚠️ não dá para desfazer nos navegadores por até 6 meses: confira antes que todo subdomínio usado abre em HTTPS.",
+        "teste_depois": "Abra o site e cada subdomínio usado numa aba anônima com https://; todos precisam abrir sem aviso."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/http-strict-transport-security · I-22"
+    },
+    {
+      "id": "CF-07", "nome": "DNSSEC", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 19, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Assina as respostas do DNS para ninguém falsificar o endereço do site; precisa do registro DS no órgão do domínio (registro.br no .br).",
+        "no_escritorio": "É a firma reconhecida na resposta do DNS.",
+        "ligar_quando": "Sempre; o passo final é no registro do domínio.",
+        "custo": "Um DS errado no registro do domínio tira o site do ar.",
+        "risco": "Sem DNSSEC, uma resposta falsa de DNS pode levar o visitante a outro servidor.",
+        "recomendacao": "Ligar na Cloudflare e copiar o DS para o registro do domínio.",
+        "caminho_painel": "Zona › DNS › Configurações › DNSSEC (e o painel do registro do domínio)",
+        "como_fazer": "Ative o DNSSEC na Cloudflare, copie os dados do DS e cadastre no registro do domínio; espere o status virar ativo.",
+        "desfazer": "Primeiro apague o DS no registro do domínio, espere 1 dia, depois desative na Cloudflare.",
+        "risco_alto": "⚠️ pode tirar o site do ar: DS copiado errado faz o domínio parar de resolver.",
+        "teste_depois": "Depois de cadastrar o DS, abra o site numa aba anônima e confira, no dia seguinte, que o status na Cloudflare ficou ativo."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs dns/dnssec · I-23"
+    },
+    {
+      "id": "CF-08", "nome": "Registro CAA (quem pode emitir certificado)", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 23, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Lista as autoridades que podem emitir certificado para o domínio.",
+        "no_escritorio": "É dizer ao cartório quem pode reconhecer a sua firma.",
+        "ligar_quando": "Sempre.",
+        "custo": "Esquecer a autoridade que a Cloudflare usa impede a renovação do certificado.",
+        "risco": "Qualquer autoridade pode emitir certificado para o seu domínio.",
+        "recomendacao": "CAA com as autoridades que a Cloudflare usa (por exemplo letsencrypt.org e pki.goog).",
+        "caminho_painel": "Zona › DNS › Registros › Adicionar registro › CAA",
+        "como_fazer": "Adicione registros CAA \"issue\" para cada autoridade usada.",
+        "desfazer": "Apague o registro CAA."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/caa-records · I-25"
+    },
+    {
+      "id": "CF-09", "nome": "SPF e DMARC do e-mail", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 16, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Registros que dizem quem pode mandar e-mail em nome do domínio e o que fazer com o e-mail falso.",
+        "no_escritorio": "É o papel timbrado com a lista de quem pode assinar.",
+        "ligar_quando": "Sempre que o domínio manda ou recebe e-mail.",
+        "custo": "DMARC rígido logo de início pode mandar e-mail legítimo para o spam; comece com p=none e relatório.",
+        "risco": "O domínio vira isca de golpe por e-mail em nome do escritório.",
+        "recomendacao": "SPF terminando em -all (ou ~all) e DMARC em p=quarantine ou p=reject. O DKIM não aparece pela API: confira no provedor de e-mail.",
+        "caminho_painel": "Zona › DNS › Registros (TXT no domínio e em _dmarc)",
+        "como_fazer": "Crie o TXT do SPF com os serviços que enviam e-mail; crie o TXT _dmarc começando em p=none com relatório, depois suba para quarantine.",
+        "desfazer": "Volte o DMARC para p=none."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs dns/manage-dns-records/reference/dns-record-types · I-26 · I-90"
+    },
+    {
+      "id": "CF-10", "nome": "Faxina de registros órfãos", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 24, "plano": "todos", "fonte_leitura": "pergunta",
+      "ficha": {
+        "o_que_e": "Apagar registros que apontam para serviço que você não usa mais. O programa lista os candidatos; só você sabe se ainda usa.",
+        "no_escritorio": "É dar baixa na chave de uma sala que foi devolvida.",
+        "ligar_quando": "A cada trimestre e quando trocar de serviço.",
+        "custo": "Apagar um registro ainda usado para o serviço (por exemplo, e-mail que deixa de chegar).",
+        "risco": "Subdomínio apontando para serviço desativado pode ser tomado por outra pessoa.",
+        "recomendacao": "Para cada candidato: ainda usa? Não ⇒ apague. Não sabe ⇒ pergunte a quem cuida do serviço.",
+        "caminho_painel": "Zona › DNS › Registros",
+        "como_fazer": "Para cada nome listado, confirme se o serviço ainda é usado; apague os que não são.",
+        "desfazer": "Recrie o registro com o mesmo nome e conteúdo (anote antes de apagar)."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs dns/manage-dns-records · I-27 · I-90"
+    },
+    {
+      "id": "CF-12", "nome": "Regras da OWASP (OWASP Core Ruleset)", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 20, "plano": "pro", "fonte_leitura": "api",
+      "alternativa": "Alternativa grátis: regras personalizadas que bloqueiam os caminhos sensíveis (veja CF-14) e o WAF gratuito ligado (CF-11).",
+      "ficha": {
+        "o_que_e": "Conjunto da OWASP contra ataques comuns (injeção de SQL, XSS), por pontuação.",
+        "no_escritorio": "É o checklist padrão do fechamento: não substitui corrigir o app.",
+        "ligar_quando": "No Pro para cima, começando em registrar por uma semana.",
+        "custo": "Falso positivo em formulário que aceita HTML (salvar post no WordPress).",
+        "risco": "Ataques comuns chegam ao app sem essa camada.",
+        "recomendacao": "Ligar em registrar por 1 semana, revisar e depois mudar para desafio ou bloqueio.",
+        "caminho_painel": "Zona › Segurança › Regras de segurança › Regras gerenciadas › Cloudflare OWASP Core Ruleset",
+        "como_fazer": "Ligue o conjunto com a ação Registrar; depois de uma semana sem falso positivo, mude para Desafio gerenciado.",
+        "desfazer": "Desligue o conjunto.",
+        "risco_alto": "⚠️ pode bloquear formulários legítimos: comece em Registrar, nunca direto em Bloquear.",
+        "teste_depois": "Depois de mudar para desafio, salve um post e envie um formulário logado; os dois precisam funcionar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs waf/managed-rules/reference/owasp-core-ruleset · I-28 · I-53"
+    },
+    {
+      "id": "CF-17", "nome": "Limite de requisições (rate limit)", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 18, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Desafia ou bloqueia quem faz requisições demais num intervalo. Free: 1 regra, contagem de 10 s e bloqueio de 10 s. Pro: 2 regras, contagem até 1 min e bloqueio até 1 h.",
+        "no_escritorio": "É a senha de atendimento: quem pega 50 senhas seguidas é chamado para conversar.",
+        "ligar_quando": "Sempre que o app tem login ou páginas caras de gerar.",
+        "custo": "Limite baixo demais no site inteiro desafia visitantes normais; tire arquivos estáticos e integrações da regra. No Free, o bloqueio de 10 s quase não protege o login: use também uma regra personalizada com desafio no caminho do login.",
+        "risco": "Robô de senha e raspagem rodam à vontade.",
+        "recomendacao": "Uma regra por IP nas páginas dinâmicas (ex.: 60 por minuto → desafio gerenciado), sem estáticos e sem integrações.",
+        "caminho_painel": "Zona › Segurança › Regras de segurança › Regras de limitação de taxa",
+        "como_fazer": "Crie a regra para as páginas dinâmicas, excluindo .css, .js, imagens e o caminho das integrações; ação desafio gerenciado.",
+        "desfazer": "Desligue a regra.",
+        "risco_alto": "⚠️ pode barrar visitantes reais: limite baixo demais desafia todo mundo no primeiro acesso.",
+        "teste_depois": "Navegue por 10 páginas seguidas numa aba anônima; não pode aparecer desafio."
+      },
+      "conferido_em": "2026-12-13", "fonte": "developers.cloudflare.com/waf/rate-limiting-rules §Availability (modificada em 25/08/2026) · I-30 · I-96"
+    },
+    {
+      "id": "CF-19", "nome": "Bloqueio de robôs de IA", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente"], "prioridade": 21, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Bloqueia os robôs que coletam conteúdo para treinar IA.",
+        "no_escritorio": "É não deixar que copiem o arquivo do cliente para estudo alheio.",
+        "ligar_quando": "App com dados de clientes ou da equipe; em site público é decisão de negócio (fica fora da nota).",
+        "custo": "Assistentes de IA deixam de ler as páginas bloqueadas.",
+        "risco": "Páginas do app podem ser copiadas para treino de modelos.",
+        "recomendacao": "Bloquear em app de clientes e app interno.",
+        "caminho_painel": "Zona › Segurança › Configurações › Robôs › Bloquear robôs de IA",
+        "como_fazer": "Ligue o bloqueio de robôs de IA para todas as páginas.",
+        "desfazer": "Desligue no mesmo lugar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs bots/concepts/bot/ai-bots · I-32 · I-89"
+    },
+    {
+      "id": "CF-24", "nome": "Alertas de DDoS, certificado e origem", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 17, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "A Cloudflare avisa por e-mail quando há ataque, quando o certificado vai vencer e quando o servidor cai.",
+        "no_escritorio": "É o alarme ligado à central, e não só a sirene na porta.",
+        "ligar_quando": "Sempre.",
+        "custo": "Alguns e-mails a mais; alerta de DDoS L4 e avançado dependem do plano.",
+        "risco": "Você descobre o problema pelo cliente, não pelo alerta.",
+        "recomendacao": "Um alerta de cada grupo: ataque DDoS, certificado e origem fora do ar.",
+        "caminho_painel": "Conta › Notificações › Adicionar",
+        "como_fazer": "Crie três notificações: ataque DDoS HTTP, evento de certificado SSL universal e monitoramento da origem.",
+        "desfazer": "Desligue a notificação."
+      },
+      "conferido_em": "2026-12-13", "fonte": "API alerting/v3/available_alerts (tipos conferidos em 13/12) · I-37"
+    },
+    {
+      "id": "AC-06", "nome": "Log de auditoria revisado todo mês", "nivel": "recomendado",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 25, "plano": "todos", "fonte_leitura": "pergunta",
+      "ficha": {
+        "o_que_e": "Alguém olha uma vez por mês quem mudou o quê na conta.",
+        "no_escritorio": "É conferir o livro de visitas no fim do mês.",
+        "ligar_quando": "Sempre.",
+        "custo": "15 minutos por mês.",
+        "risco": "Uma mudança não autorizada passa despercebida.",
+        "recomendacao": "Revisão mensal com 1 linha de registro do que foi visto.",
+        "caminho_painel": "Configurações da conta › Logs de auditoria",
+        "como_fazer": "Abra o log, filtre o último mês e confira as mudanças de DNS, regras e membros.",
+        "desfazer": "Não se aplica."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs fundamentals/account/account-security/review-audit-logs · INSUMO AC-06"
+    },
+    {
+      "id": "CF-22", "nome": "Trava de origem (só a Cloudflare chega ao servidor)", "nivel": "maximo",
+      "vale_para": ["interno", "cliente"], "prioridade": 26, "plano": "todos", "fonte_leitura": "api",
+      "contexto_nao_vale": ["origem_gerenciada"],
+      "ficha": {
+        "o_que_e": "O servidor só aceita conexão que vem da Cloudflare (Authenticated Origin Pulls), e não de quem descobriu o endereço.",
+        "no_escritorio": "É a porta do cofre que só abre com o crachá da portaria.",
+        "ligar_quando": "Quando você controla o servidor do app.",
+        "custo": "Configurar o certificado no servidor; erro de configuração derruba o site.",
+        "risco": "Quem descobre o endereço do servidor contorna todo o WAF.",
+        "recomendacao": "Ligar com o certificado da zona e conferir no servidor.",
+        "caminho_painel": "Zona › SSL/TLS › Servidor de origem › Authenticated Origin Pulls",
+        "como_fazer": "Instale o certificado de cliente da Cloudflare no servidor, configure o servidor para exigi-lo e depois ligue a opção na Cloudflare.",
+        "desfazer": "Desligue a opção na Cloudflare e depois a exigência no servidor.",
+        "risco_alto": "⚠️ pode tirar o site do ar se o servidor exigir o certificado antes de a Cloudflare enviar.",
+        "teste_depois": "Abra o site numa aba anônima depois de cada passo."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/authenticated-origin-pull · I-34"
+    },
+    {
+      "id": "CF-25", "nome": "Monitor de scripts no navegador (Page Shield)", "nivel": "maximo",
+      "vale_para": ["interno", "cliente", "publico"], "prioridade": 27, "plano": "todos", "fonte_leitura": "api",
+      "ficha": {
+        "o_que_e": "Acompanha os scripts de terceiros que as páginas carregam e avisa quando aparece um novo (hoje chama Segurança do lado do cliente).",
+        "no_escritorio": "É saber quem entrou no escritório com crachá de terceiro.",
+        "ligar_quando": "Sempre; existe em todos os planos.",
+        "custo": "Nenhum para ligar.",
+        "risco": "Script de terceiro trocado pode roubar o que o cliente digita.",
+        "recomendacao": "Ligado.",
+        "caminho_painel": "Zona › Segurança › Segurança do lado do cliente",
+        "como_fazer": "Ligue o monitoramento.",
+        "desfazer": "Desligue no mesmo lugar."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs client-side-security · I-35 · I-55"
+    },
+    {
+      "id": "CF-16", "nome": "Login da Cloudflare na área administrativa (Access)", "nivel": "maximo",
+      "vale_para": ["interno"], "prioridade": 28, "plano": "todos", "fonte_leitura": "api",
+      "situacao": "nao_verificado",
+      "ficha": {
+        "o_que_e": "A área administrativa do app só abre depois de um login da Cloudflare (Zero Trust Access).",
+        "no_escritorio": "É a recepção que confere o crachá antes do elevador.",
+        "ligar_quando": "App interno, só da equipe.",
+        "custo": "Um login a mais para a equipe. O limite gratuito de usuários do Zero Trust não foi confirmado na documentação oficial em 13/12/2026 (não verificado): confira no painel antes de contar com ele.",
+        "risco": "O painel administrativo fica aberto para a internet inteira.",
+        "recomendacao": "Uma aplicação do Access cobrindo o caminho administrativo, com login por e-mail da equipe.",
+        "caminho_painel": "Zero Trust › Access › Aplicativos › Adicionar",
+        "como_fazer": "Crie uma aplicação do tipo self-hosted para o caminho administrativo e uma política que permita só os e-mails da equipe.",
+        "desfazer": "Apague a aplicação do Access."
+      },
+      "conferido_em": "2026-12-13", "fonte": "docs cloudflare-one/applications · I-36 · I-95 (limite gratuito não verificado)"
+    }
+  ],
+  "fora_da_nota": [
+    { "id": "AC-05", "nome": "Tokens de leitura separados dos de escrita", "motivo": "a skill já exige um token só de leitura", "orientacao": "A skill já exige um token só de leitura para o diagnóstico; mantenha os tokens que alteram (deploy, purga) separados e com validade.", "conferido_em": "2026-12-13", "fonte": "DEFINE S3 (ajuste de 13/12) · INSUMO AC-05" },
+    { "id": "CF-15", "nome": "Skip para integrações legítimas", "motivo": "só vale para quem tem integração", "orientacao": "Se um cron ou webhook chama o site, crie antes uma regra de skip por caminho e cabeçalho secreto que pule regras personalizadas, nível de segurança e Super Bot Fight; só então ligue os robôs (CF-18).", "conferido_em": "2026-12-13", "fonte": "INSUMO CF-15 · I-29" },
+    { "id": "CF-20", "nome": "Modo Estou sob ataque (Under Attack)", "motivo": "saber usar, sem estado para pontuar", "orientacao": "Só em emergência: Zona › Visão geral › Modo Estou sob ataque. Desafia todo visitante e quebra service workers; desligue assim que passar.", "conferido_em": "2026-12-13", "fonte": "INSUMO CF-20 · I-21" },
+    { "id": "CF-26", "nome": "MCP da Cloudflare com governança", "motivo": "saber usar", "orientacao": "O MCP oficial da Cloudflare cobre a API inteira e escreve; para diagnóstico, prefira um token só de leitura e recuse pedido de escopo de escrita que você não planejou.", "conferido_em": "2026-12-13", "fonte": "INSUMO CF-26 · I-20 · I-73" },
+    { "id": "AC-02", "nome": "Uma conta por pessoa", "motivo": "prática, sem leitura", "orientacao": "Cada pessoa com o seu login; nada de senha compartilhada. Convide pelo menu de membros da conta.", "conferido_em": "2026-12-13", "fonte": "INSUMO AC-02" },
+    { "id": "AC-03", "nome": "Revisar membros a cada trimestre", "motivo": "prática, sem leitura", "orientacao": "A cada trimestre e na saída de qualquer pessoa, remova quem não precisa mais em Configurações da conta › Membros.", "conferido_em": "2026-12-13", "fonte": "INSUMO AC-03" },
+    { "id": "AC-08", "nome": "Repositório com MFA e varredura de segredos", "motivo": "fica no GitHub, fora da Cloudflare", "orientacao": "No GitHub: MFA obrigatório, secret scanning e push protection ligados. Em repositório privado, secret scanning e push protection dependem do plano do GitHub (Secret Protection, pago); em repositório público são grátis.", "conferido_em": "2026-12-13", "fonte": "INSUMO AC-08" },
+    { "id": "CF-ASN", "nome": "Bloqueio por rede de origem (ASN)", "motivo": "decisão de cada site, sem regra geral", "orientacao": "Bloquear a rede de um provedor de nuvem (por ASN) corta raspagem em massa, mas pode barrar ferramentas legítimas: decida olhando os eventos do WAF.", "conferido_em": "2026-12-13", "fonte": "I-88" },
+    { "id": "CF-GEO", "nome": "Desafio por país", "motivo": "decisão de negócio", "orientacao": "Desafiar países onde você não tem clientes reduz ataque, mas atrapalha cliente em viagem; deixe fora a API e as integrações.", "conferido_em": "2026-12-13", "fonte": "I-88" },
+    { "id": "CF-NIVEL", "nome": "Nível de segurança (security level)", "motivo": "saber usar", "orientacao": "O nível de segurança antigo desafia por reputação de IP; com WAF e robôs bem configurados, ele pode ficar no mínimo.", "conferido_em": "2026-12-13", "fonte": "I-88 · I-21" }
+  ]
+}

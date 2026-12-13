@@ -5,7 +5,7 @@ compatibility: "Funciona em qualquer agente, inclusive na web sem terminal: cada
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.7.1"
+  version: "1.8.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Seg"
@@ -14,7 +14,7 @@ metadata:
 # sdd-seguranca — segurança do app, da ideia à publicação
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-seguranca v1.7.1 · dez/2026`
+`sdd-seguranca v1.8.0 · dez/2026`
 
 A IA constrói o caminho feliz e esquece a tranca. Esta skill lembra a tranca na fase em que ela custa menos:
 pergunta no Define, decide no Design, previne no Build e confere antes de publicar. A fonte de tudo é
@@ -65,6 +65,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 - `/sdd-seguranca app <URL publicada>` — modo **app publicado**.
 - `/sdd-seguranca nota` — modo **nota do app**: a nota de 0 a 10, medida no próprio projeto.
 - `/sdd-seguranca skill <pasta ou endereço>` — modo **skill de terceiros**, antes de instalar uma skill baixada.
+- Configuração da Vercel ou da Cloudflare (firewall, proteção, token, zona) ⇒ skill `sdd-seguranca-plataforma`, não esta.
 - "vazou a chave", "a tabela ficou aberta", "um cliente viu o dado de outro" — modo **incidente**: vá direto
   para `references/INCIDENTE.md`, passo 1, sem perguntar mais nada antes de fechar a porta.
 

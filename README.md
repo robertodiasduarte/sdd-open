@@ -64,14 +64,14 @@ No `~/sdd-open` folder? First run the `git clone` from Install, above.
 | **Investigating the front** | before changing a behaviour that already exists, look at how your own system works **today** — code and data, read-only: `INVESTIGACAO_{F}.md` answers 7 fixed questions (how it works today, how many real cases, every variant, every path, what similar thing exists, missing or dirty data, decisions) with each claim's class and evidence, checked by a lint that refuses writing queries, personal data and secrets. Temporary: it belongs to the front and is archived at release; skipping it is one line in the DEFINE and never blocks | skill `sdd-investigar` |
 | **Handoff by feature card** | one file per feature in the repository, with a self-contained resume prompt — no dependency on any agent's memory | skill `sdd-handoff` · `sdd/handoffs/` |
 
-## The 26 skills
+## The 27 skills
 
 | Block | Skills | When |
 |---|---|---|
 | **Prepare** | `sdd-checar-ambiente` · `sdd-iniciar-repo` · `sdd-higiene-dado` · `sdd-new-session` · `sdd-configurar-revisores` · `sdd-roadmap` | once per computer and per project (is everything ready? put it in git, a commit alarm against client data, who reviews and who audits — the CLIs you already have or OpenRouter, step by step, the key never in the chat); the new-session for every work front; the roadmap for the order of the fronts |
 | **Create** | `sdd-kb` (optional) · `sdd-engenharia-reversa-saas` (optional) · `sdd-investigar` (optional) · `sdd-brainstorm` · `sdd-define` · `sdd-governanca` · `sdd-seguranca` · `sdd-desempenho-banco` · `sdd-ux-review` · `sdd-design` · `sdd-build` | once per feature — the SDD flow |
 | **Close** | `sdd-handoff` · `sdd-release` | at the end of each session and of each front |
-| **Cross-cutting** | `sdd-iterate` · `sdd-playbook` · `sdd-prompt-builder` · `sdd-loop-builder` · `sdd-drive` · `sdd-auditoria-harness` · `ux-review-builder` | when the case calls for it (`ux-review-builder`: once per project, the UX standard that `sdd-ux-review` reads) |
+| **Cross-cutting** | `sdd-iterate` · `sdd-playbook` · `sdd-prompt-builder` · `sdd-loop-builder` · `sdd-drive` · `sdd-auditoria-harness` · `ux-review-builder` · `sdd-seguranca-plataforma` | when the case calls for it (`ux-review-builder`: once per project, the UX standard that `sdd-ux-review` reads; `sdd-seguranca-plataforma`: the security score of your Vercel and Cloudflare setup, read only, needs Node ≥ 18) |
 
 New to git and the terminal? The [student guide](docs/pt-BR/guia-do-aluno.md) (PT) walks the whole
 path, from the first install to the first release.

@@ -1,0 +1,57 @@
+{
+ "success": true,
+ "errors": [],
+ "messages": [],
+ "result": [
+  {
+   "id": "registro01",
+   "type": "A",
+   "name": "escritorio-modelo.example",
+   "content": "192.0.2.10",
+   "proxied": true
+  },
+  {
+   "id": "registro02",
+   "type": "CNAME",
+   "name": "www.escritorio-modelo.example",
+   "content": "escritorio-modelo.example",
+   "proxied": true
+  },
+  {
+   "id": "registro03",
+   "type": "MX",
+   "name": "escritorio-modelo.example",
+   "content": "mx.example.com",
+   "proxied": false,
+   "priority": 10
+  },
+  {
+   "id": "registro04",
+   "type": "TXT",
+   "name": "escritorio-modelo.example",
+   "content": "\"v=spf1 include:_spf.example.com ~all\"",
+   "proxied": false
+  },
+  {
+   "id": "registro05",
+   "type": "CAA",
+   "name": "escritorio-modelo.example",
+   "content": "0 issue \"letsencrypt.org\"",
+   "proxied": false
+  },
+  {
+   "id": "registro06",
+   "type": "NS",
+   "name": "escritorio-modelo.example",
+   "content": "ana.ns.cloudflare.com",
+   "proxied": false
+  }
+ ],
+ "result_info": {
+  "page": 1,
+  "per_page": 500,
+  "count": 6,
+  "total_count": 6,
+  "total_pages": 1
+ }
+}

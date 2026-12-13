@@ -1,0 +1,22 @@
+{
+ "success": true,
+ "errors": [],
+ "messages": [],
+ "result": [
+  {
+   "id": "membro01",
+   "status": "accepted",
+   "user": {
+    "email": "pessoa@example.com",
+    "two_factor_authentication_enabled": true
+   }
+  }
+ ],
+ "result_info": {
+  "page": 1,
+  "per_page": 50,
+  "count": 1,
+  "total_count": 1,
+  "total_pages": 1
+ }
+}

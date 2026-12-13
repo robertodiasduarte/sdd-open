@@ -1,0 +1,20 @@
+{
+ "success": true,
+ "errors": [],
+ "messages": [],
+ "result": [
+  {
+   "id": "alerta01",
+   "name": "ataque na camada 7",
+   "alert_type": "dos_attack_l7",
+   "enabled": true,
+   "mechanisms": {
+    "email": [
+     {
+      "id": "pessoa@example.com"
+     }
+    ]
+   }
+  }
+ ]
+}

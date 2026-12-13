@@ -27,7 +27,7 @@ def versao(skill: str) -> str:
 class Versoes(unittest.TestCase):
     def test_versoes(self):
         for skill, v in (("sdd-desempenho-banco", "1.0.2"), ("sdd-define", "2.13.0"), ("sdd-design", "2.15.0"),
-                         ("sdd-release", "2.30.0")):
+                         ("sdd-release", "2.31.0")):
             with self.subTest(skill=skill):
                 self.assertEqual(versao(skill), v)
                 self.assertIn("`%s v%s · %s/2026" % (skill, v, {"sdd-desempenho-banco": "dez", "sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-design": "dez", "sdd-build": "dez"}.get(skill, "nov")), ler(".agents/skills/%s/SKILL.md" % skill))
@@ -123,8 +123,8 @@ class Pacote(unittest.TestCase):
         self.assertIn("sdd-desempenho-banco", ler("scripts/starter/lista.txt").splitlines())
 
     def test_readme_docs_e_guia(self):
-        for rel, frases in (("README.md", ("## The 26 skills", "`sdd-seguranca` · `sdd-desempenho-banco`", "docs/performance.md")),
-                            ("README.pt-BR.md", ("## As 26 skills", "`sdd-seguranca` · `sdd-desempenho-banco`", "docs/pt-BR/performance.md")),
+        for rel, frases in (("README.md", ("## The 27 skills", "`sdd-seguranca` · `sdd-desempenho-banco`", "docs/performance.md")),
+                            ("README.pt-BR.md", ("## As 27 skills", "`sdd-seguranca` · `sdd-desempenho-banco`", "docs/pt-BR/performance.md")),
                             ("docs/pt-BR/guia-do-aluno.md", ("#### sdd-desempenho-banco",)),
                             ("docs/cli-conventions.md", ("| `desempenho-varredura.sh` |", "| `desempenho-diagnostico.sh` |",
                                                          "**nunca `2`**"))):

@@ -76,4 +76,14 @@ O `--ficha` nunca sai 64 por estado do projeto (catálogo ausente, DEFINE ilegí
 não foi lido; 64 é só chamada errada (sem `--define`, opção desconhecida). Os gatilhos valem com maiúscula, acento ou
 espaço (`Rota pública` é `rota-publica`).
 
+
+### Nota da plataforma
+
+Logo abaixo da linha do app publicado, a da plataforma (Vercel e Cloudflare), também em `## Falta`, também pronta:
+`python3 sdd/bin/seguranca-plataforma-ficha.py` (sem rede, sem token, sem Node; lê só o relatório local da skill
+`sdd-seguranca-plataforma` e os sinais `.vercel/`, `vercel.json` e `wrangler.*` na raiz). Copie as linhas da saída
+padrão como estão: uma por plataforma, com a nota e a data de refazer, "vencida", "nunca medida" ou "relatório
+ilegível". Sem sinal e sem relatório, nada sai e nada entra na ficha. Nunca bloqueia a publicação: sai 0, e 64 só
+com chamada errada. Nunca rode a skill na release: ela pede token e rede; quem mede é a pessoa, a pedido.
+
 Se algo vazar: modo incidente da `sdd-seguranca`.

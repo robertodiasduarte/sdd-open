@@ -1,0 +1,20 @@
+{
+ "firewallEnabled": true,
+ "attackMode": {
+  "enabled": false
+ },
+ "botProtection": {
+  "enabled": true,
+  "action": "challenge"
+ },
+ "aiBots": {
+  "enabled": true,
+  "action": "deny"
+ },
+ "owasp": {
+  "enabled": false,
+  "action": null,
+  "requiresUpgrade": true,
+  "upgrade": "security-plus"
+ }
+}

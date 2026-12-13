@@ -1,0 +1,11 @@
+{
+ "teams": [
+  {
+   "id": "team_EXEMPLO0001",
+   "slug": "time-exemplo",
+   "name": "Time Exemplo",
+   "plan": "pro",
+   "current": true
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "success": true,
+ "errors": [],
+ "messages": [],
+ "result": {
+  "id": "cccccccccccccccccccccccccccc0001",
+  "name": "leitura-escritorio-modelo",
+  "status": "active",
+  "expires_on": "2027-03-01T00:00:00Z",
+  "policies": [
+   {
+    "id": "politica-zona",
+    "effect": "allow",
+    "permission_groups": [
+     {
+      "id": "grupo00",
+      "name": "Zone Read"
+     },
+     {
+      "id": "grupo01",
+      "name": "Zone Settings Read"
+     },
+     {
+      "id": "grupo02",
+      "name": "DNS Read"
+     },
+     {
+      "id": "grupo03",
+      "name": "SSL and Certificates Read"
+     },
+     {
+      "id": "grupo04",
+      "name": "Zone WAF Read"
+     },
+     {
+      "id": "grupo05",
+      "name": "Zone Transform Rules Read"
+     },
+     {
+      "id": "grupo06",
+      "name": "Bot Management Read"
+     },
+     {
+      "id": "grupo07",
+      "name": "Domain Page Shield Read"
+     }
+    ],
+    "resources": {
+     "com.cloudflare.api.account.zone.aaaaaaaaaaaaaaaaaaaaaaaaaaaa0001": "*"
+    }
+   },
+   {
+    "id": "politica-conta",
+    "effect": "allow",
+    "permission_groups": [
+     {
+      "id": "grupo08",
+      "name": "Account Settings Read"
+     },
+     {
+      "id": "grupo09",
+      "name": "Account API Tokens Read"
+     }
+    ],
+    "resources": {
+     "com.cloudflare.api.account.bbbbbbbbbbbbbbbbbbbbbbbbbbbb0001": "*"
+    }
+   },
+   {
+    "id": "politica-usuario",
+    "effect": "allow",
+    "permission_groups": [
+     {
+      "id": "grupo10",
+      "name": "API Tokens Read"
+     }
+    ],
+    "resources": {
+     "com.cloudflare.api.user.exemplo": "*"
+    }
+   }
+  ]
+ }
+}

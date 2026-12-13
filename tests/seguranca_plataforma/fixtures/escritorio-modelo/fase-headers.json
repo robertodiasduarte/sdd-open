@@ -1,0 +1,29 @@
+{
+ "success": true,
+ "errors": [],
+ "messages": [],
+ "result": {
+  "id": "zona-headers",
+  "rules": [
+   {
+    "id": "regra02",
+    "action": "rewrite",
+    "expression": "true",
+    "description": "cabeçalhos de segurança",
+    "enabled": true,
+    "action_parameters": {
+     "headers": {
+      "X-Frame-Options": {
+       "operation": "set",
+       "value": "DENY"
+      },
+      "Referrer-Policy": {
+       "operation": "set",
+       "value": "strict-origin-when-cross-origin"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

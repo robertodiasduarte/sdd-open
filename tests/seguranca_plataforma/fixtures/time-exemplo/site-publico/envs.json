@@ -1,0 +1,18 @@
+{
+ "envs": [
+  {
+   "key": "NEXT_PUBLIC_API_SECRET",
+   "type": "encrypted",
+   "target": [
+    "production"
+   ]
+  },
+  {
+   "key": "NEXT_PUBLIC_SITE_URL",
+   "type": "plain",
+   "target": [
+    "production"
+   ]
+  }
+ ]
+}

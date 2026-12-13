@@ -1,0 +1,32 @@
+{
+ "managed": [],
+ "rules": [
+  {
+   "id": "rl-limite do login",
+   "name": "limite do login",
+   "active": true,
+   "conditionGroup": [
+    {
+     "conditions": [
+      {
+       "type": "path",
+       "op": "pre",
+       "value": "/api/"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "mitigate": {
+     "action": "rate_limit",
+     "rateLimit": {
+      "requests": 60,
+      "window": "1m"
+     }
+    }
+   }
+  }
+ ],
+ "hasDraft": false,
+ "pendingChanges": 0
+}

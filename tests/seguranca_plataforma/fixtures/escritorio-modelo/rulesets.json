@@ -1,0 +1,31 @@
+{
+ "success": true,
+ "errors": [],
+ "messages": [],
+ "result": [
+  {
+   "id": "gerenciado01",
+   "name": "Cloudflare Managed Free Ruleset",
+   "kind": "managed",
+   "phase": "http_request_firewall_managed"
+  },
+  {
+   "id": "gerenciado02",
+   "name": "Cloudflare OWASP Core Ruleset",
+   "kind": "managed",
+   "phase": "http_request_firewall_managed"
+  },
+  {
+   "id": "zona-custom",
+   "name": "default",
+   "kind": "zone",
+   "phase": "http_request_firewall_custom"
+  },
+  {
+   "id": "zona-headers",
+   "name": "default",
+   "kind": "zone",
+   "phase": "http_response_headers_transform"
+  }
+ ]
+}

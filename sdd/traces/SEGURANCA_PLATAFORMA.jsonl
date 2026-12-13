@@ -3,3 +3,5 @@
 {"ts":"2026-12-13T15:49:49Z","feature":"SEGURANCA_PLATAFORMA","src":"fase","evento":"inicio","fase":"define"}
 {"ts":"2026-12-13T15:55:39Z","feature":"SEGURANCA_PLATAFORMA","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-13T15:56:52Z","feature":"SEGURANCA_PLATAFORMA","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-13T16:04:13Z","feature":"SEGURANCA_PLATAFORMA","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-13T16:04:13Z","feature":"SEGURANCA_PLATAFORMA","src":"fase","evento":"inicio","fase":"build"}

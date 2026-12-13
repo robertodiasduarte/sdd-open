@@ -887,6 +887,19 @@ if [ -f "${RAIZ}/sdd/bin/seguranca-skill.py" ]; then
   fi
 fi
 
+# ── 9b. Node para a sdd-seguranca-plataforma (F63) ───────────────────────────
+# Só com a skill instalada no projeto. A skill roda em Node ≥ 18 (a Vercel CLI que ela lê também exige Node).
+# Nunca 🔴: sem Node, o resto do SDD funciona; só a nota da plataforma não roda.
+if [ -n "${RAIZ}" ] && [ -d "${RAIZ}/.agents/skills/sdd-seguranca-plataforma" ]; then
+  NODE_MAIOR=""
+  tem node && NODE_MAIOR="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null </dev/null | tr -d '\r')"
+  case "${NODE_MAIOR}" in ''|*[!0-9]*) NODE_MAIOR=0 ;; esac
+  if [ "${NODE_MAIOR}" -lt 18 ]; then
+    add_arrumar "Node ≥ 18 é necessário para a sdd-seguranca-plataforma" \
+                "instale o Node LTS (nodejs.org) e abra o terminal de novo"
+  fi
+fi
+
 # ── 8. revisores da revisão adversarial (F28) ────────────────────────────────
 # Só em projeto com a revisão do SDD Open (o starter não tem). Nunca 🔴: a revisão se dispensa com motivo. A chave do
 # OpenRouter só tem a existência testada; o valor nunca é lido. O slot do time (sdd/config.yaml) vence o git config.

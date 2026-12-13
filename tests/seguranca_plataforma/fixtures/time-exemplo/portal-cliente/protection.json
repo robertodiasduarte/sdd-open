@@ -1,0 +1,7 @@
+{
+ "name": "portal-cliente",
+ "ssoProtection": {
+  "deploymentType": "all_except_custom_domains"
+ },
+ "gitForkProtection": true
+}

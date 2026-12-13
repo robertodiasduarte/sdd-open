@@ -1,0 +1,21 @@
+{
+ "success": true,
+ "errors": [],
+ "messages": [],
+ "result": [
+  {
+   "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaa0001",
+   "name": "escritorio-modelo.example",
+   "status": "active",
+   "paused": false,
+   "account": {
+    "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbb0001",
+    "name": "Conta Exemplo"
+   },
+   "plan": {
+    "legacy_id": "free",
+    "name": "Free Website"
+   }
+  }
+ ]
+}

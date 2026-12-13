@@ -1,0 +1,26 @@
+{
+ "envs": [
+  {
+   "key": "DATABASE_URL",
+   "type": "sensitive",
+   "target": [
+    "production",
+    "preview"
+   ]
+  },
+  {
+   "key": "PAGAMENTO_API_KEY",
+   "type": "sensitive",
+   "target": [
+    "production"
+   ]
+  },
+  {
+   "key": "NEXT_PUBLIC_SITE_URL",
+   "type": "encrypted",
+   "target": [
+    "production"
+   ]
+  }
+ ]
+}

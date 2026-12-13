@@ -1,0 +1,14 @@
+{
+ "name": "app-interno",
+ "protectedSourcemaps": true,
+ "optionsAllowlist": null,
+ "passwordProtection": null,
+ "ssoProtection": null,
+ "trustedIps": null,
+ "gitForkProtection": true,
+ "directoryListing": false,
+ "protectionBypass": {},
+ "crons": {
+  "definitions": 0
+ }
+}

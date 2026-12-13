@@ -1,0 +1,17 @@
+{
+ "success": true,
+ "errors": [],
+ "messages": [],
+ "result": {
+  "id": "zona-custom",
+  "rules": [
+   {
+    "id": "regra01",
+    "action": "block",
+    "expression": "(http.request.uri.path contains \"/.env\")",
+    "description": "bloqueia arquivo de configuração",
+    "enabled": true
+   }
+  ]
+ }
+}

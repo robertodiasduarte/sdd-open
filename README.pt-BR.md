@@ -64,14 +64,14 @@ Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de Instalar, acima.
 | **Investigação da frente** | antes de alterar um comportamento que já existe, ver como o **seu** sistema funciona **hoje** — código e dados, só leitura: `INVESTIGACAO_{F}.md` responde 7 perguntas fixas (como funciona hoje, quantos casos reais, todas as variantes, todos os caminhos, o que já existe parecido, dados faltantes ou sujos, decisões), cada afirmação com classe e evidência, conferido por um lint que recusa consulta que grava, dado pessoal e segredo. Temporário: é da frente e vai para o arquivo na publicação; pular é uma linha no DEFINE e nunca trava | skill `sdd-investigar` |
 | **Handoff por ficha** | um arquivo por feature no repositório, com prompt de retomada autossuficiente — sem depender da memória de nenhum agente | skill `sdd-handoff` · `sdd/handoffs/` |
 
-## As 26 skills
+## As 27 skills
 
 | Bloco | Skills | Quando |
 |---|---|---|
 | **Preparar** | `sdd-checar-ambiente` · `sdd-iniciar-repo` · `sdd-higiene-dado` · `sdd-new-session` · `sdd-configurar-revisores` · `sdd-roadmap` | uma vez por computador e por projeto (está tudo pronto? pôr no git, alarme de commit contra dado de cliente, quem revisa e quem audita — as CLIs que você já tem ou o OpenRouter, passo a passo, a chave nunca na conversa); a new-session a cada frente de trabalho; a roadmap, para a ordem das frentes |
 | **Criar** | `sdd-kb` (opcional) · `sdd-engenharia-reversa-saas` (opcional) · `sdd-investigar` (opcional) · `sdd-brainstorm` · `sdd-define` · `sdd-governanca` · `sdd-seguranca` · `sdd-desempenho-banco` · `sdd-ux-review` · `sdd-design` · `sdd-build` | uma vez por feature — o fluxo SDD |
 | **Fechar** | `sdd-handoff` · `sdd-release` | no fim de cada sessão e de cada frente |
-| **Transversais** | `sdd-iterate` · `sdd-playbook` · `sdd-prompt-builder` · `sdd-loop-builder` · `sdd-drive` · `sdd-auditoria-harness` · `ux-review-builder` | quando o caso pedir (`ux-review-builder`: uma vez por projeto, o padrão de UX que a `sdd-ux-review` lê) |
+| **Transversais** | `sdd-iterate` · `sdd-playbook` · `sdd-prompt-builder` · `sdd-loop-builder` · `sdd-drive` · `sdd-auditoria-harness` · `ux-review-builder` · `sdd-seguranca-plataforma` | quando o caso pedir (`ux-review-builder`: uma vez por projeto, o padrão de UX que a `sdd-ux-review` lê; `sdd-seguranca-plataforma`: a nota de segurança da configuração da Vercel e da Cloudflare, só leitura, pede Node ≥ 18) |
 
 Nunca usou git nem terminal? O [guia do aluno](docs/pt-BR/guia-do-aluno.md) mostra o caminho
 inteiro, da primeira instalação à primeira publicação.

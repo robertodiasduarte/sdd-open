@@ -1,0 +1,702 @@
+{
+ "versao": "1.0.0",
+ "plataforma": "vercel",
+ "conferido_em": "2026-12-12",
+ "regra_da_nota": "0 a 10; pesos essencial 3, recomendado 2, máximo 1; só itens que valem para o tipo do app; teto 5 enquanto faltar algum essencial; item não lido conta como não feito.",
+ "itens": [
+  {
+   "id": "AC-01",
+   "nome": "Login em duas etapas (MFA) na conta da Vercel",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 1,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Exige um segundo fator (passkey, chave física ou app autenticador) além da senha para entrar na conta.",
+    "no_escritorio": "É a segunda chave do cofre: quem descobre a senha ainda não entra.",
+    "ligar_quando": "Sempre, em toda conta do time.",
+    "custo": "Um passo a mais no login; guarde os códigos de recuperação.",
+    "risco": "Senha vazada dá acesso a todos os projetos, variáveis e domínios.",
+    "recomendacao": "Ligar com passkey ou chave física; app autenticador como alternativa.",
+    "caminho_painel": "Account Settings → Authentication",
+    "como_fazer": "Clique em adicionar método, escolha passkey (ou app autenticador), siga o assistente e guarde os códigos de recuperação.",
+    "desfazer": "Na mesma tela é possível remover o método; não remova sem outro método ligado."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Vercel CLI security check (members-no-mfa) · I-105"
+  },
+  {
+   "id": "PLANO",
+   "nome": "Plano compatível com o tipo do app",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 2,
+   "plano": "pro",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "O plano define quais proteções existem: teto de gasto, regras gerenciadas e retenção de registros só existem nos planos pagos.",
+    "no_escritorio": "Atender cliente com plano gratuito é como abrir escritório sem contrato de prestação de serviço: funciona até o primeiro problema.",
+    "ligar_quando": "App interno ou para clientes: Pro no mínimo. Site público pessoal pode ficar no Hobby.",
+    "custo": "US$ 20 por membro por mês no Pro (conferir o preço atual na página de preços da Vercel).",
+    "risco": "No Hobby não há teto de gasto e os termos de uso restringem o uso comercial.",
+    "recomendacao": "Pro para app interno ou de clientes.",
+    "caminho_painel": "Team Settings → Billing",
+    "como_fazer": "Escolha o plano Pro e confirme a forma de pagamento.",
+    "desfazer": "Team Settings → Billing permite voltar ao Hobby ao fim do ciclo; recursos do Pro deixam de valer."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Vercel CLI teams ls · INSUMO §0 (decisão do Roberto, 12/12)"
+  },
+  {
+   "id": "VC-09",
+   "nome": "Nenhum segredo enviado ao navegador",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 3,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Variáveis com prefixo público (NEXT_PUBLIC_, VITE_, PUBLIC_) são embutidas no código que vai para o navegador de qualquer visitante.",
+    "no_escritorio": "É o que você imprime no folheto: qualquer pessoa lê.",
+    "ligar_quando": "Sempre. Pode ir ao navegador só a URL pública e a chave publishable (anon) do Supabase, com RLS correto.",
+    "custo": "Nenhum: o app passa a buscar o segredo no servidor.",
+    "risco": "Chave de IA, service_role ou senha de banco no navegador é chave entregue a qualquer visitante.",
+    "recomendacao": "Tirar o prefixo público de todo segredo e trocar (rotacionar) a chave que já foi exposta.",
+    "caminho_painel": "Project → Settings → Environment Variables",
+    "como_fazer": "Renomeie a variável sem o prefixo público, use-a só no código do servidor, publique de novo e troque a chave no fornecedor.",
+    "desfazer": "Voltar o nome antigo expõe o segredo de novo; não desfaça."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 13 · Vercel CLI env ls e security check · I-40"
+  },
+  {
+   "id": "VC-08",
+   "nome": "Segredos guardados como Secret",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 4,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "A Vercel separa variáveis em Secret (só escrita, ninguém lê depois de gravar) e Config (legível no painel e pela API).",
+    "no_escritorio": "O cofre (Secret) e o mural (Config).",
+    "ligar_quando": "Sempre que a variável for senha, chave ou token.",
+    "custo": "Depois de gravado, o valor não aparece mais: guarde-o no gerenciador de senhas.",
+    "risco": "Segredo como Config pode ser lido por quem acessa o painel ou um token da conta.",
+    "recomendacao": "Senha, chave e token como Secret (sensitive); Config só para o que pode ser lido.",
+    "caminho_painel": "Project → Settings → Environment Variables",
+    "como_fazer": "Apague a variável legível e crie de novo marcando Sensitive, com o mesmo nome; publique de novo.",
+    "desfazer": "Recriar como Config volta a deixar o valor legível."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 13 · Vercel CLI env ls · I-40, I-13"
+  },
+  {
+   "id": "VC-01",
+   "nome": "Pré-visualizações protegidas (Vercel Authentication)",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 5,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Exige login como membro do time para abrir as pré-visualizações e as URLs geradas; a produção segue pública (Standard Protection).",
+    "no_escritorio": "A fachada fica aberta ao mercado; os bastidores exigem crachá.",
+    "ligar_quando": "Sempre.",
+    "custo": "Quem testa uma pré-visualização precisa estar no time.",
+    "risco": "Pré-visualizações com telas novas e dados de teste abertas a quem achar a URL.",
+    "recomendacao": "Standard Protection ligada.",
+    "caminho_painel": "Project → Settings → Deployment Protection",
+    "como_fazer": "Ligue Vercel Authentication com o escopo Standard Protection e salve.",
+    "desfazer": "Na mesma tela, desligue ou mude o escopo."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 12 · docs deployment-protection · I-05, I-60"
+  },
+  {
+   "id": "VC-14",
+   "nome": "Firewall com regra personalizada",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 6,
+   "plano": "todos (Hobby 3 regras, Pro 40)",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "O firewall classifica cada requisição em permitida, negada, desafiada ou registrada, segundo as regras que você cria.",
+    "no_escritorio": "É a portaria: anota quem entra, confere quem parece estranho e barra quem tenta invadir.",
+    "ligar_quando": "Sempre; comece por uma regra em modo registrar para conhecer o tráfego.",
+    "custo": "Regra mal calibrada pode barrar cliente legítimo; por isso começa registrando.",
+    "risco": "Sem regra, nada é filtrado além da proteção padrão.",
+    "recomendacao": "Uma regra em modo registrar (log) nos caminhos sensíveis, revisada toda semana.",
+    "caminho_painel": "Project → Firewall → Configure",
+    "como_fazer": "Crie uma regra, escolha a condição (por exemplo, caminho /api/), ação Log, salve e publique as mudanças.",
+    "desfazer": "Na lista de regras, desative ou apague a regra e publique."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 14 · docs vercel-waf · I-64, I-104"
+  },
+  {
+   "id": "VC-15",
+   "nome": "Proteção contra robôs (Bot Protection)",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 7,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Identifica tráfego automatizado e o registra ou desafia.",
+    "no_escritorio": "Separar cliente de robô na porta.",
+    "ligar_quando": "Depois de liberar as automações legítimas (cron, webhooks, monitor de disponibilidade).",
+    "custo": "Automação legítima não liberada antes passa a ser desafiada.",
+    "risco": "Robôs testam senhas e raspam dados sem freio.",
+    "recomendacao": "Ligar em modo registrar, conferir uma semana, depois desafiar.",
+    "caminho_painel": "Project → Firewall → Bot Management",
+    "como_fazer": "Libere antes as automações legítimas; depois ligue Bot Protection em Log; após uma semana sem falso positivo, mude para Challenge.",
+    "desfazer": "Na mesma tela, desligue ou volte para Log."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 14 · docs managed-rulesets · I-63, I-104"
+  },
+  {
+   "id": "AC-08",
+   "nome": "Repositório do GitHub protegido",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 8,
+   "plano": "todos",
+   "fonte_leitura": "pergunta",
+   "ficha": {
+    "o_que_e": "O código chega à Vercel pelo GitHub: a conta precisa de MFA, e o repositório, de secret scanning e push protection.",
+    "no_escritorio": "A porta dos fundos do escritório precisa da mesma tranca que a da frente.",
+    "ligar_quando": "Sempre.",
+    "custo": "Push com segredo passa a ser bloqueado até você tirar o segredo. Em repositório privado, secret scanning e push protection dependem do plano do GitHub (Secret Protection, pago); em repositório público são grátis.",
+    "risco": "Conta do GitHub invadida publica código malicioso direto em produção.",
+    "recomendacao": "MFA na conta; secret scanning com push protection no repositório, se o plano do GitHub permitir (em repositório privado, pede o Secret Protection).",
+    "caminho_painel": "GitHub → Settings → Password and authentication; repositório → Settings → Code security",
+    "como_fazer": "Ligue o MFA na conta; no repositório, ligue Secret scanning e Push protection.",
+    "desfazer": "Na mesma tela, desligue; não recomendado."
+   },
+   "conferido_em": "2026-12-13",
+   "fonte": "INSUMO §5 AC-08"
+  },
+  {
+   "id": "VC-12",
+   "nome": "Dados do projeto fora do treinamento de IA",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 9,
+   "plano": "a conferir",
+   "fonte_leitura": "pergunta",
+   "ficha": {
+    "o_que_e": "Opção que autoriza (ou não) a Vercel a usar código e dados do projeto para treinar IA.",
+    "no_escritorio": "Decidir se o escritório repassa documentos internos a terceiros.",
+    "ligar_quando": "Sempre desmarcado em app com dado de cliente.",
+    "custo": "Nenhum.",
+    "risco": "Código e dados do app usados fora do seu controle.",
+    "recomendacao": "Desmarcado.",
+    "caminho_painel": "Team Settings (ou Project Settings) → procure a opção de uso de dados para IA",
+    "como_fazer": "Se a opção existir, desmarque e salve. Se não achar, responda 'não sei' e confira de novo na próxima leitura.",
+    "desfazer": "Marque de novo a opção."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 13 · opção não achada na documentação em 12/12 (I-93)"
+  },
+  {
+   "id": "VC-03",
+   "nome": "Source maps protegidos",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 10,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Impede que visitantes baixem o mapa que liga o código compactado ao original.",
+    "no_escritorio": "Guardar o rascunho técnico do sistema.",
+    "ligar_quando": "Sempre (já vem ligado em projeto novo).",
+    "custo": "Nenhum. Atenção: o JavaScript do navegador continua legível; segredo nenhum pode estar nele.",
+    "risco": "O código original fica fácil de ler e de procurar falhas.",
+    "recomendacao": "Ligado.",
+    "caminho_painel": "Project → Settings → Deployment Protection",
+    "como_fazer": "Ligue Protected Source Maps e salve.",
+    "desfazer": "Na mesma tela, desligue."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 12 · docs protected-source-maps · I-62, I-103"
+  },
+  {
+   "id": "AC-04",
+   "nome": "Tokens de API com validade",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 11,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Cada token tem escopo mínimo, validade definida e nome que diz para que serve.",
+    "no_escritorio": "Procuração com prazo e finalidade, não procuração geral.",
+    "ligar_quando": "Sempre.",
+    "custo": "Renovar o token quando vencer.",
+    "risco": "Token vazado sem validade dá acesso à conta para sempre.",
+    "recomendacao": "Validade de até 90 dias e um token por uso.",
+    "caminho_painel": "Account Settings → Tokens",
+    "como_fazer": "Apague o token sem validade e crie outro com validade e nome do uso.",
+    "desfazer": "Crie de novo o token, se algo parar."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Vercel CLI security check (pats-no-expiration) · INSUMO §5"
+  },
+  {
+   "id": "VC-22",
+   "nome": "Teto de gasto (Spend Management)",
+   "nivel": "essencial",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 12,
+   "plano": "pro",
+   "fonte_leitura": "pergunta",
+   "ficha": {
+    "o_que_e": "Define um limite de gasto mensal e um alerta antes de atingi-lo.",
+    "no_escritorio": "O limite do cartão corporativo: ataque também vira fatura.",
+    "ligar_quando": "Sempre nos planos pagos.",
+    "custo": "Com o teto atingido, o app pode pausar.",
+    "risco": "Um ataque ou um erro de código vira fatura alta.",
+    "recomendacao": "Teto com alerta em 50% e 80%.",
+    "caminho_painel": "Team Settings → Billing → Spend Management",
+    "como_fazer": "Ligue o Spend Management, defina o valor e os alertas, salve.",
+    "desfazer": "Na mesma tela, aumente o valor ou desligue."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 15 · docs spend-management · I-69"
+  },
+  {
+   "id": "VC-10",
+   "nome": "Segredos separados por ambiente",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 13,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Produção, pré-visualização e desenvolvimento usam segredos diferentes.",
+    "no_escritorio": "A senha do caixa não é a mesma do cofre de treino.",
+    "ligar_quando": "Sempre que houver pré-visualização.",
+    "custo": "Criar e guardar uma credencial a mais por ambiente.",
+    "risco": "Uma pré-visualização com falha expõe a credencial de produção.",
+    "recomendacao": "Segredo de produção só em Production; pré-visualização com credencial de teste.",
+    "caminho_painel": "Project → Settings → Environment Variables",
+    "como_fazer": "Edite a variável, deixe só Production marcado e crie outra, com credencial de teste, para Preview.",
+    "desfazer": "Marque Preview de novo na variável."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 13 · Vercel CLI env ls · I-11, I-12"
+  },
+  {
+   "id": "VC-18",
+   "nome": "Limite de requisições (rate limit)",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 14,
+   "plano": "todos (Hobby 1 regra, Pro 40)",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Limita quantas requisições o mesmo cliente (IP) faz num intervalo.",
+    "no_escritorio": "Quantas vezes a mesma pessoa vai ao caixa num período.",
+    "ligar_quando": "Nas rotas de login, recuperação de senha e chamadas de IA.",
+    "custo": "Escritório inteiro sai pelo mesmo IP: calibre medindo o tráfego real.",
+    "risco": "Robô testa milhares de senhas ou gasta seus créditos de IA.",
+    "recomendacao": "Começar registrando; depois desafiar ou bloquear, com folga de 3 a 4 vezes o uso medido.",
+    "caminho_painel": "Project → Firewall → Configure → New Rule → Rate Limit",
+    "como_fazer": "Crie a regra no caminho sensível, ação Log, janela de 1 minuto; após medir, mude para Deny.",
+    "desfazer": "Desative a regra e publique."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 15 · docs rate-limiting · I-65"
+  },
+  {
+   "id": "VC-16",
+   "nome": "Robôs de IA bloqueados",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente"
+   ],
+   "prioridade": 15,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Bloqueia ou permite rastreadores de IA que copiam conteúdo.",
+    "no_escritorio": "Quem pode copiar o arquivo do escritório para treinar terceiros.",
+    "ligar_quando": "App interno ou de clientes: bloquear. Site público é decisão de negócio.",
+    "custo": "Nenhum em app com login.",
+    "risco": "Telas e textos do app coletados por terceiros.",
+    "recomendacao": "Bloquear em app com login.",
+    "caminho_painel": "Project → Firewall → Bot Management → AI Bots",
+    "como_fazer": "Ligue AI Bots com a ação Deny e publique.",
+    "desfazer": "Volte a ação para Allow."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "docs managed-rulesets · I-63"
+  },
+  {
+   "id": "VC-05",
+   "nome": "Proteção contra fork (Git Fork Protection)",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 16,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Pull request vindo de fork não roda build com os segredos do projeto sem aprovação.",
+    "no_escritorio": "Documento de terceiro não entra no fechamento sem conferência.",
+    "ligar_quando": "Sempre (essencial em repositório público).",
+    "custo": "Aprovar à mão o build de contribuição externa.",
+    "risco": "Um fork malicioso lê os segredos durante o build.",
+    "recomendacao": "Ligado.",
+    "caminho_painel": "Project → Settings → Security",
+    "como_fazer": "Ligue Git Fork Protection e salve.",
+    "desfazer": "Na mesma tela, desligue."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "docs security-settings · I-103"
+  },
+  {
+   "id": "VC-06",
+   "nome": "Exceções de acesso só com motivo",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 17,
+   "plano": "varia por recurso",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Password Protection, links compartilhados, OPTIONS Allowlist e bypass de automação abrem exceções na proteção.",
+    "no_escritorio": "As exceções do financeiro: para casos raros, com motivo e data.",
+    "ligar_quando": "Só quando há motivo; cada uma com data de revisão.",
+    "custo": "Desligar uma exceção usada pode parar um robô de teste.",
+    "risco": "Exceção esquecida vira uma entrada sem tranca.",
+    "recomendacao": "Nenhuma ligada por padrão; o segredo do bypass é credencial.",
+    "caminho_painel": "Project → Settings → Deployment Protection",
+    "como_fazer": "Desligue a exceção sem uso; para o bypass de automação, apague o segredo que nenhum robô usa.",
+    "desfazer": "Ligue de novo a exceção ou gere um novo segredo de bypass."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 12 · docs usage-and-pricing · I-41"
+  },
+  {
+   "id": "VC-11",
+   "nome": "Rotas de cron com segredo (CRON_SECRET)",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 18,
+   "plano": "todos",
+   "fonte_leitura": "pergunta",
+   "ficha": {
+    "o_que_e": "Rotas chamadas por agendamento conferem o CRON_SECRET que a Vercel envia no cabeçalho Authorization.",
+    "no_escritorio": "Só o despertador do escritório pode disparar a rotina da madrugada.",
+    "ligar_quando": "Sempre que o app tiver cron.",
+    "custo": "Uma linha de código na rota.",
+    "risco": "Qualquer pessoa dispara a rotina (envio de e-mail, cobrança, limpeza).",
+    "recomendacao": "Conferir o CRON_SECRET no código de toda rota de cron.",
+    "caminho_painel": "Código do app (rota do cron) + Project → Settings → Environment Variables",
+    "como_fazer": "Crie a variável CRON_SECRET (Sensitive) e, na rota, recuse a chamada sem 'Bearer <CRON_SECRET>'.",
+    "desfazer": "Remover a conferência reabre a rota."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "docs cron-jobs · I-68",
+   "aceita_nao_se_aplica": true
+  },
+  {
+   "id": "VC-24",
+   "nome": "Relatório de vulnerabilidades (Security Review)",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 19,
+   "plano": "a conferir",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Lista dependências e configurações vulneráveis do projeto.",
+    "no_escritorio": "A revisão mensal dos controles internos.",
+    "ligar_quando": "Ativar e revisar uma vez por mês.",
+    "custo": "Tempo de revisão mensal.",
+    "risco": "Vulnerabilidade conhecida fica sem correção.",
+    "recomendacao": "Ativado, com 0 achados críticos ou altos abertos.",
+    "caminho_painel": "Team → Security",
+    "como_fazer": "Ative o Security Review e corrija os achados críticos e altos pelo SDD.",
+    "desfazer": "Desative na mesma tela."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 16 · Vercel CLI security vulnerabilities · I-106"
+  },
+  {
+   "id": "VC-17",
+   "nome": "Regras gerenciadas da OWASP",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 20,
+   "plano": "enterprise (ou Pro em projeto Priority)",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Conjunto pronto contra ataques comuns (SQL injection, XSS).",
+    "no_escritorio": "O checklist padrão do fechamento; não substitui corrigir o app.",
+    "ligar_quando": "Quando o plano tiver; começar em registro.",
+    "custo": "Falso positivo em formulário que aceita HTML ou código.",
+    "risco": "Ataques comuns chegam ao app sem filtro.",
+    "recomendacao": "Ligar em modo registrar e revisar.",
+    "caminho_painel": "Project → Firewall → Managed Rulesets → OWASP",
+    "como_fazer": "Ligue o conjunto OWASP em Log; após revisar, mude para Deny.",
+    "desfazer": "Desligue o conjunto."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 14 · docs managed-rulesets · I-63"
+  },
+  {
+   "id": "AC-05",
+   "nome": "Tokens de leitura separados dos de escrita",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 21,
+   "plano": "todos",
+   "fonte_leitura": "pergunta",
+   "ficha": {
+    "o_que_e": "O token usado por agentes e diagnósticos é diferente do usado para publicar.",
+    "no_escritorio": "Quem confere o caixa não assina cheque.",
+    "ligar_quando": "Sempre que um agente ou ferramenta acessa a conta.",
+    "custo": "Gerenciar mais de um token.",
+    "risco": "Ferramenta de diagnóstico com token de escrita pode alterar a conta por engano.",
+    "recomendacao": "Um token por uso, com nome e validade.",
+    "caminho_painel": "Account Settings → Tokens",
+    "como_fazer": "Crie um token só para diagnóstico, com validade curta, e não use o de publicação nas ferramentas.",
+    "desfazer": "Apague o token extra."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "INSUMO §5 AC-05"
+  },
+  {
+   "id": "AC-06",
+   "nome": "Registro de atividades revisado",
+   "nivel": "recomendado",
+   "vale_para": [
+    "interno",
+    "cliente",
+    "publico"
+   ],
+   "prioridade": 22,
+   "plano": "todos (log de auditoria completo no Enterprise)",
+   "fonte_leitura": "pergunta",
+   "ficha": {
+    "o_que_e": "Revisar mensalmente quem mudou o quê na conta.",
+    "no_escritorio": "Conferir o livro de ocorrências.",
+    "ligar_quando": "Todo mês.",
+    "custo": "Dez minutos por mês.",
+    "risco": "Mudança não autorizada passa despercebida.",
+    "recomendacao": "Revisão mensal do registro de atividades.",
+    "caminho_painel": "Team → Activity (Audit Log no Enterprise)",
+    "como_fazer": "Abra o registro de atividades e confira as mudanças do último mês.",
+    "desfazer": "Nada a desfazer."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "INSUMO §5 AC-06"
+  },
+  {
+   "id": "VC-02",
+   "nome": "Produção fechada ao time (All Deployments)",
+   "nivel": "maximo",
+   "vale_para": [
+    "interno"
+   ],
+   "prioridade": 23,
+   "plano": "todos",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Estende a proteção ao domínio de produção: só quem é do time abre o app.",
+    "no_escritorio": "Até a fachada exige crachá.",
+    "ligar_quando": "Só app interno.",
+    "custo": "Ninguém de fora acessa, nem cliente.",
+    "risco": "App interno aberto a qualquer pessoa na internet.",
+    "recomendacao": "Ligar em app interno.",
+    "caminho_painel": "Project → Settings → Deployment Protection",
+    "como_fazer": "Mude o escopo para All Deployments e salve.",
+    "desfazer": "Volte o escopo para Standard Protection."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 12 · docs deployment-protection · I-60"
+  },
+  {
+   "id": "VC-07",
+   "nome": "Acesso só de IPs conhecidos",
+   "nivel": "maximo",
+   "vale_para": [
+    "interno"
+   ],
+   "prioridade": 24,
+   "plano": "enterprise (Trusted IPs) ou regra de firewall",
+   "fonte_leitura": "cli",
+   "ficha": {
+    "o_que_e": "Só endereços cadastrados acessam o app.",
+    "no_escritorio": "O sistema só abre na internet do escritório.",
+    "ligar_quando": "App interno com IP fixo.",
+    "custo": "Home office e celular ficam de fora.",
+    "risco": "Credencial vazada funciona de qualquer lugar.",
+    "recomendacao": "Trusted IPs no Enterprise; nos outros planos, regra de firewall que nega IP desconhecido.",
+    "caminho_painel": "Project → Settings → Deployment Protection → Trusted IPs (ou Firewall → regra por IP)",
+    "como_fazer": "Cadastre os IPs fixos do escritório e salve.",
+    "desfazer": "Remova a restrição na mesma tela."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "Aulas 12 e 17 · I-61"
+  },
+  {
+   "id": "AC-07",
+   "nome": "Login único do time (SSO)",
+   "nivel": "maximo",
+   "vale_para": [
+    "interno"
+   ],
+   "prioridade": 25,
+   "plano": "enterprise",
+   "fonte_leitura": "pergunta",
+   "ficha": {
+    "o_que_e": "O acesso ao time passa pelo provedor de identidade da empresa.",
+    "no_escritorio": "Desligou o funcionário, desligou todos os acessos de uma vez.",
+    "ligar_quando": "App interno em empresa com provedor de identidade.",
+    "custo": "Plano Enterprise.",
+    "risco": "Ex-funcionário com acesso esquecido.",
+    "recomendacao": "SSO no Enterprise.",
+    "caminho_painel": "Team Settings → Security → SAML Single Sign-On",
+    "como_fazer": "Configure o SAML com o provedor da empresa.",
+    "desfazer": "Desligue o SAML na mesma tela."
+   },
+   "conferido_em": "2026-12-12",
+   "fonte": "INSUMO §5 AC-07"
+  }
+ ],
+ "fora_da_nota": [
+  {
+   "id": "VC-20",
+   "nome": "Attack Mode",
+   "motivo": "saber usar, sem estado para pontuar",
+   "orientacao": "Durante um ataque, ligue em Project → Firewall → Attack Mode por 1 h; desligue depois. Incomoda visitantes e pode quebrar service workers.",
+   "conferido_em": "2026-12-12",
+   "fonte": "docs attack-challenge-mode · I-66"
+  },
+  {
+   "id": "VC-23",
+   "nome": "Voltar à versão anterior (Instant Rollback)",
+   "motivo": "saber usar",
+   "orientacao": "Treine uma vez: Project → Deployments → versão anterior → Instant Rollback.",
+   "conferido_em": "2026-12-12",
+   "fonte": "INSUMO VC-23"
+  },
+  {
+   "id": "VC-26",
+   "nome": "Agentes e MCP com governança",
+   "motivo": "saber usar",
+   "orientacao": "Agente diagnostica e propõe; alteração só com a sua aprovação e antes/depois visível.",
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 16 · I-72"
+  },
+  {
+   "id": "VC-04",
+   "nome": "Registros de build protegidos",
+   "motivo": "a Vercel mantém sempre ligado",
+   "orientacao": "Nada a fazer: logs de build e código-fonte só abrem para o time.",
+   "conferido_em": "2026-12-12",
+   "fonte": "docs security-settings · I-67"
+  },
+  {
+   "id": "VC-13",
+   "nome": "Logs de execução só para o time",
+   "motivo": "a Vercel mantém sempre ligado",
+   "orientacao": "Nada a configurar; não grave CPF, CNPJ, token nem corpo de requisição em console.log.",
+   "conferido_em": "2026-12-12",
+   "fonte": "Aula 13 · I-67"
+  },
+  {
+   "id": "VC-21",
+   "nome": "Cabeçalhos de segurança",
+   "motivo": "conta na Nota de segurança do app",
+   "orientacao": "Quando saem do código do app, são medidos pela skill sdd-seguranca (Nota de segurança do app).",
+   "conferido_em": "2026-12-12",
+   "fonte": "decisão do Roberto, 12/12 · I-14"
+  }
+ ]
+}

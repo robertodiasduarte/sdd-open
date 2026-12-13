@@ -1,0 +1,26 @@
+{
+ "envs": [
+  {
+   "key": "DATABASE_URL",
+   "type": "sensitive",
+   "target": [
+    "production"
+   ]
+  },
+  {
+   "key": "DATABASE_URL",
+   "type": "sensitive",
+   "target": [
+    "preview"
+   ]
+  },
+  {
+   "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+   "type": "encrypted",
+   "target": [
+    "production",
+    "preview"
+   ]
+  }
+ ]
+}

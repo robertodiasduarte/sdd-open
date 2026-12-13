@@ -1,0 +1,29 @@
+{
+ "report": {
+  "env-vars-exposed-web-app-fwk": {
+   "violationsCount": 0,
+   "totalCount": 4,
+   "samples": [],
+   "sampleType": [
+    "project",
+    "env-var"
+   ]
+  },
+  "members-no-mfa": {
+   "violationsCount": 0,
+   "totalCount": 2,
+   "samples": [],
+   "sampleType": [
+    "member"
+   ]
+  },
+  "pats-no-expiration": {
+   "violationsCount": 0,
+   "totalCount": 1,
+   "samples": [],
+   "sampleType": [
+    "token"
+   ]
+  }
+ }
+}

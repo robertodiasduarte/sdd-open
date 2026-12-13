@@ -1,0 +1,9 @@
+{
+ "AC-08": "sim",
+ "VC-12": "sim",
+ "VC-22": "sim",
+ "VC-11": "nao_se_aplica",
+ "AC-05": "nao",
+ "AC-06": "nao_sei",
+ "AC-07": "nao"
+}
