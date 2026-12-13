@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.4 - 2026-12
+
+- Código de frente, fatia, tarefa ou decisão sempre com uma frase curta do que é, toda vez que aparece (F62, s2, AT-005, D-4).
+
 ## 1.6.0 - 2026-11
 
 - Pastas do SDD Open: o padrão e o modelo em `sdd/`, o DEFINE em `sdd/features/`, o UX_REVIEW em `sdd/reviews/`

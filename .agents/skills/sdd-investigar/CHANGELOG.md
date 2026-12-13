@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - 2026-12
+
+- Código de frente, fatia, tarefa ou decisão sempre com uma frase curta do que é, toda vez que aparece (F62, s2, AT-005, D-4).
+
 ## 1.0.2 - 2026-12
 
 - O caminho de dados fica com o aluno: o agente consulta só pela ferramenta de leitura que o aluno já abriu no

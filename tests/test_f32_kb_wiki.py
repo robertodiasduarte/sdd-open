@@ -492,7 +492,7 @@ class AT011RegrasDeTexto(unittest.TestCase):
         self.assertLessEqual(len(self.skill.splitlines()), 500)
 
     def test_um_caso_negativo_por_item_de_seguranca(self):
-        self.assertEqual(self.casos.get("version"), "2.3.1")
+        self.assertEqual(self.casos.get("version"), "2.3.2")
         negativos = [c for c in self.casos["cases"] if c.get("type") == "negative_control"]
         for item in ("S17", "S18", "S20"):
             self.assertTrue([c for c in negativos if c.get("seguranca") == item], item)

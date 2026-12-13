@@ -1,5 +1,9 @@
 # Histórico
 
+## 1.2.3 — dez/2026
+
+- Código de frente, fatia, tarefa ou decisão sempre com uma frase curta do que é, toda vez que aparece (F62, s2, AT-005, D-4).
+
 ## 1.2.0 — nov/2026
 
 - A pasta de saída é sempre `sdd/features/`, como as outras fases (antes, sem `sdd/config.yaml`, `sdd/` na raiz);

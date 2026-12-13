@@ -16,8 +16,8 @@ def skill(nome: str) -> str:
 
 class Versoes(unittest.TestCase):
     def test_versoes_e_linha_de_identificacao(self):
-        for nome, versao in (("sdd-seguranca", "1.8.0"), ("sdd-brainstorm", "2.7.0"), ("sdd-define", "2.13.0"),
-                             ("sdd-design", "2.15.0"), ("sdd-build", "2.21.0"), ("sdd-release", "2.31.0")):
+        for nome, versao in (("sdd-seguranca", "1.8.1"), ("sdd-brainstorm", "2.7.1"), ("sdd-define", "2.13.1"),
+                             ("sdd-design", "2.15.1"), ("sdd-build", "2.21.1"), ("sdd-release", "2.31.1")):
             texto = skill(nome)
             with self.subTest(skill=nome):
                 self.assertIn('version: "%s"' % versao, texto)

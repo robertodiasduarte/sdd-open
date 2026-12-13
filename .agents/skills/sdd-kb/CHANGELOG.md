@@ -1,5 +1,9 @@
 # Changelog — sdd-kb
 
+## 2.3.2 — dez/2026
+
+- Código de frente, fatia, tarefa ou decisão sempre com uma frase curta do que é, toda vez que aparece (F62, s2, AT-005, D-4).
+
 ## 2.3.1 — nov/2026
 
 - O check de link quebrado deixa de ler como prosa o bloco de código indentado (4 espaços ou tab, depois de linha em
