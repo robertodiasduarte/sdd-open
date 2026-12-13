@@ -30,6 +30,8 @@ class CodigoComFrase(unittest.TestCase):
                 i = next(k for k, l in enumerate(linhas) if l.startswith(TERMO))
                 self.assertTrue(linhas[i + 1].startswith(REGRA))
                 self.assertIn("toda vez que aparece, não só na primeira", linhas[i + 1])
+                # Revisão rodada 3, R1: a exceção das opções de pergunta (item 5) junto da regra curta.
+                self.assertIn("Nas opções de uma pergunta, o código vai no fim, entre parênteses (item 5", linhas[i + 1])
 
     def test_regra_uma_vez_so_por_skill(self):
         for p in com_termo():

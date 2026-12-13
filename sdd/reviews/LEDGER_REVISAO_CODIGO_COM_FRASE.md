@@ -10,3 +10,4 @@ sem resultado: rodada=1 EXTERNAL_REVIEW_20261213-174222 — revisão rasa (0 ach
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
 | R1@claude | LOW | APLICADA | rodada=2 | o MODO_WEB de build, define e design e o MODO_INICIANTE da release têm bloco de fala próprio e anunciavam a versão nova sem a regra; teste: tests/test_codigo_com_frase.py::CodigoComFrase::test_variantes_com_bloco_de_fala_proprio_tambem_tem_a_regra (vermelho antes: evidence/CODIGO_COM_FRASE/REVISAO-R2-R1.antes.log) | sim | EXTERNAL_REVIEW_20261213-174355 |
+| R1@claude | LOW | APLICADA | rodada=3 | a regra curta dizia "sempre" sem a exceção das opções de pergunta (item 5 do PERGUNTA_DECISAO.md); a frase da exceção entra nas 29 cópias; teste: tests/test_codigo_com_frase.py::CodigoComFrase::test_regra_logo_depois_do_termo_em_cada_skill (vermelho antes: evidence/CODIGO_COM_FRASE/REVISAO-R3-R1.antes.log) | nao | EXTERNAL_REVIEW_20261213-174612 |
