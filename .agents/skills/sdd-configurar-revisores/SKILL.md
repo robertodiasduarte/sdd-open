@@ -4,15 +4,15 @@ license: MIT
 description: "Configura, com o aluno, os revisores da revisão adversarial do SDD Open (review.revisor1 e review.auditor): mede o estado deste computador sem mudar nada (slots, chave do OpenRouter no ambiente, perfil do terminal, CLIs instaladas), recomenda o caminho (as CLIs que o aluno já tem, o OpenRouter com dois modelos diferentes, ou uma engine só, com a consequência dita), conduz passo a passo a conta, o crédito, a chave com limite de gasto e a gravação da chave no perfil, sem a chave passar pela conversa, grava a escolha no git config deste computador com o OK do aluno e termina com a prova sem gastar. Use quando uma fase disser que faltam revisores, quando o adversarial-review.sh sair 64 por slot vazio ou 65 por credencial do OpenRouter, quando o aluno disser /sdd-configurar-revisores, \"configurar os revisores\", \"OpenRouter\", ou pedir para continuar a configuração depois de reabrir o agente."
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.1"
-  updated: "2026-11"
+  version: "1.0.2"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
 ---
 
 # Configurar os revisores
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-configurar-revisores v1.0.1 · nov/2026`
+`sdd-configurar-revisores v1.0.2 · dez/2026`
 
 Deixar a revisão adversarial pronta para rodar neste computador, sem deixar o aluno sem próximo passo em nenhum
 estado. **Quem mede é o script** `scripts/diagnosticar.sh` (a pasta desta skill é a que contém este `SKILL.md`):
@@ -47,6 +47,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 - Uma etapa por resposta: termine na decisão e pare.
 - Termo técnico só com a explicação junto, na primeira vez, inclusive os do Status.
+- Código de frente, fatia, tarefa ou decisão (F62, s2, AT-005, D-4) sempre com uma frase curta do que é, toda vez que aparece, não só na primeira: "a F62 (a fila que não perde detalhe)", "a s2 (o verbo `decisao`)".
 - Saída de comando nunca crua: quantos, quais, o que preocupa; nomes até 10, com "e mais N". Comando só
   quando o aluno precisa rodá-lo, um por passo numerado, com o que esperar na tela.
 - Explique o porquê com o motivo do aluno, em vez de mencionar passos da skill ("conforme o passo N").

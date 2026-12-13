@@ -72,6 +72,19 @@ Não invente opções para uma pergunta aberta. Diga como responder e deixe a sa
 Só quando a etapa precisa delas juntas, até 5, numeradas; a pessoa pode responder pelos números
 ("1 sim, 2 mostrar antes"). Cada uma segue o formato acima.
 
+## Códigos com frase
+
+Frentes, fatias, tarefas e decisões têm código curto (F62, s2, AT-005, D-4, G14), e quem lê não guarda o
+que cada um é: sem a frase, a resposta seguinte é "o que é a F62?". Por isso, em toda resposta, cada
+código vem com uma frase curta do que ele é, **toda vez que aparece**, não só na primeira:
+
+- "a F62 (a fila que não perde detalhe)", "a s2 (o verbo `decisao`)", "o AT-005 (o anexo com segredo é
+  recusado)", "a D-4 (decisão datada)";
+- a frase sai do nome da frente na fila, do título da fatia na ficha ou da linha do teste no DEFINE;
+  sem fonte, descreva em até 8 palavras;
+- nas opções de uma pergunta, vale o item 5: o código vai no fim, entre parênteses, e a frase do efeito
+  já diz o que ele é.
+
 ## Parada ⏸️
 
 Quando a etapa não pode seguir sem uma ação da pessoa (instalar algo, fazer login, abrir uma sessão

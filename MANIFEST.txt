@@ -753,6 +753,7 @@ tests/test_bash32.py
 tests/test_checar.py
 tests/test_check_versions.py
 tests/test_claude_adapter.py
+tests/test_codigo_com_frase.py
 tests/test_contexto_lint.py
 tests/test_contraste.py
 tests/test_contrato_build_release.py

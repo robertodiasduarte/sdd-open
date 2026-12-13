@@ -1,0 +1,48 @@
+"""Conserto CODIGO_COM_FRASE: código de frente, fatia, tarefa ou decisão sempre com uma frase do que é.
+
+Confere o texto que o agente lê: a regra no bloco "Como falar com o aluno" de toda skill que já tem a regra
+do termo técnico, logo depois dela, e a seção dona no PERGUNTA_DECISAO.md. Não confere a obediência do agente.
+"""
+from __future__ import annotations
+
+import unittest
+
+from apoio import RAIZ
+
+SKILLS = RAIZ / ".agents/skills"
+FRAGMENTO = RAIZ / "sdd/templates/fragments/PERGUNTA_DECISAO.md"
+TERMO = "- Termo técnico só com a explicação junto, na primeira vez"
+REGRA = "- Código de frente, fatia, tarefa ou decisão (F62, s2, AT-005, D-4) sempre com uma frase curta do que é, "
+
+
+def com_termo():
+    return sorted(p for p in SKILLS.glob("*/SKILL.md") if TERMO in p.read_text(encoding="utf-8"))
+
+
+class CodigoComFrase(unittest.TestCase):
+    def test_sao_25_skills_com_a_regra_do_termo(self):
+        self.assertEqual(len(com_termo()), 25)
+
+    def test_regra_logo_depois_do_termo_em_cada_skill(self):
+        for p in com_termo():
+            with self.subTest(skill=p.parent.name):
+                linhas = p.read_text(encoding="utf-8").split("\n")
+                i = next(k for k, l in enumerate(linhas) if l.startswith(TERMO))
+                self.assertTrue(linhas[i + 1].startswith(REGRA))
+                self.assertIn("toda vez que aparece, não só na primeira", linhas[i + 1])
+
+    def test_regra_uma_vez_so_por_skill(self):
+        for p in com_termo():
+            with self.subTest(skill=p.parent.name):
+                self.assertEqual(p.read_text(encoding="utf-8").count(REGRA), 1)
+
+    def test_fragmento_dono_tem_a_secao(self):
+        texto = FRAGMENTO.read_text(encoding="utf-8")
+        secao = texto.split("\n## Códigos com frase\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("**toda vez que aparece**", secao)
+        self.assertIn("vale o item 5", secao)
+        self.assertLess(texto.index("## Códigos com frase"), texto.index("## Parada"))
+
+
+if __name__ == "__main__":
+    unittest.main()
