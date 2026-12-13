@@ -17,16 +17,16 @@
 
 A skill `seguranca-plataforma` da RDD entra no Open como `sdd-seguranca-plataforma`, num porte fiel em Node. Ela dá a
 nota de segurança da Vercel e da Cloudflare só lendo a conta: lista fechada de comandos e só GET. As 165 provas da
-fonte foram reescritas sobre dado fictício (`time-exemplo` e `escritorio-modelo.example`), mais 13 novas, num total de
-178, e a ponte Python as liga ao Verify Gate. A release ganha a linha "Nota da plataforma" em `## Falta`
+fonte foram reescritas sobre dado fictício (`time-exemplo` e `escritorio-modelo.example`), mais 26 novas (13 do Build e
+13 dos consertos da revisão externa), num total de 191, e a ponte Python as liga ao Verify Gate. A release ganha a linha "Nota da plataforma" em `## Falta`
 (`sdd/bin/seguranca-plataforma-ficha.py`, sem rede). O `checar.sh` avisa quando falta Node ≥ 20. O pacote passa a ter
 27 skills.
 
 | Metric | Value |
 |--------|-------|
 | **Tasks Completed** | 20/20 (File Manifest do DESIGN) |
-| **Files Created** | 88 (19 da skill, 69 das provas e fixtures) + ficha + ponte |
-| **Tests Passing** | 32/32 na ponte (1 pulado sem `PUBLISH_GATE_EXTRA_PATTERNS`; verde com ela) · 178/178 em Node |
+| **Files Created** | 90 (19 da skill, 71 das provas e fixtures) + ficha + ponte |
+| **Tests Passing** | 34/34 na ponte (1 pulado sem `PUBLISH_GATE_EXTRA_PATTERNS`; verde com ela) · 191/191 em Node |
 | **Agents Used** | 1 subagente (porte das provas em Node) |
 
 ---
@@ -79,6 +79,10 @@ mordeu_antes: LM-061
 | 2 | idem | no `.mjs`, host só conta dentro de texto entre aspas | desvio aprovado | `relatorio.app` é acesso a propriedade |
 | 3 | idem (lista privada) | sem `.git` (pacote extraído), a prova usa `grep -r` em vez de `git grep` | desvio aprovado | a cópia da evidência não tem `.git` |
 | 4 | `catalogo-vercel.json` | "vira porta aberta" → "vira uma entrada sem tranca" | desvio aprovado | o termo é vetado pelo `test_seguranca_catalogo` (decisão da F18) |
+| 5 | SKILL, `checar.sh`, ponte, DEFINE (AT-009), DESIGN, guia, READMEs, AGENTS | Node ≥ 18 → Node ≥ 20 | decidi sozinho | o 18 saiu de suporte, o `parseArgs` pede 18.3 e o `--test-reporter` 18.15; com 20 o requisito declarado e o que o código usa coincidem (revisão, rodada 2) |
+| 6 | `diagnostico.mjs` | a pasta do relatório ganha um `.gitignore` próprio, criado só se não existir | decidi sozinho | o relatório da conta não pode ir para o git por engano (revisão, rodada 1) |
+| 7 | catálogos e `token-cloudflare.md` | sem o relato do incidente, o caso real do token, o caminho do repositório privado e as referências internas nos campos `fonte` | decidi sozinho | dado da conta da RDD não entra no Open (regra da frente; revisão, rodada 1) |
+| 8 | `regras.mjs`, `leitura.mjs`, `relatorio.mjs`, `executor.mjs` | o código deixa de ser cópia byte a byte: CF-06 (site sem proxy, A ou CNAME), CF-14 (só regra pelo caminho, sem condição a mais), CF-21 (frame-ancestors sem curinga), IPv6 conferido por `net.isIPv6`, token fora do processo da Vercel CLI, valor de segredo nos nomes mascarado | decidi sozinho | defeitos achados pela revisão externa; a cópia da RDD tem os mesmos e será apagada |
 
 ---
 
@@ -86,9 +90,9 @@ mordeu_antes: LM-061
 
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
-| `.agents/skills/sdd-seguranca-plataforma/` (19 arquivos) | — | (direct) | ✅ | código e catálogos copiados byte a byte, salvo a ressalva do AC-08 e o texto do item 4 do drift |
-| `tests/seguranca_plataforma/` (23 `.mjs` + 46 fixtures) | 2027 (`.mjs`) | @subagente | ✅ | 178 provas |
-| `tests/test_f63_seguranca_plataforma.py` | 485 | (direct) | ✅ | ponte e ATs 001 a 010 |
+| `.agents/skills/sdd-seguranca-plataforma/` (19 arquivos) | — | (direct) | ✅ | código e catálogos da RDD como base, com a ressalva do AC-08 e os itens 4 a 8 do drift |
+| `tests/seguranca_plataforma/` (25 `.mjs` + 46 fixtures) | 2199 (`.mjs`) | @subagente | ✅ | 191 provas (`at023` e `at024`: consertos da revisão) |
+| `tests/test_f63_seguranca_plataforma.py` | 524 | (direct) | ✅ | ponte e ATs 001 a 010 |
 | `sdd/bin/seguranca-plataforma-ficha.py` | 146 | (direct) | ✅ | Decision 4 |
 
 ---

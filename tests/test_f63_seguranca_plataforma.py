@@ -23,7 +23,7 @@ CLI = RAIZ / "bin/sdd-open.sh"
 COMANDO = "/sdd-seguranca-plataforma"
 
 # provas em Node que passam, por AT (o nome de cada prova começa com o AT). Mudou a conta? Mude aqui, de propósito.
-ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 95, "AT-005": 90}
+ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 98, "AT-005": 92}
 DURACAO = [0.0]
 
 
@@ -180,6 +180,11 @@ NAO_TLD = {"mjs", "js", "json", "md", "py", "sh", "txt", "exe", "cmd", "php", "h
            "relatorio", "catalogo", "versao", "dns", "app", "log", "set", "get", "map", "has", "add", "push", "join", "src", "country"}
 
 
+# Fora do código (fixtures JSON), sufixo nenhum é isento: md, sh, id, name, zone também são TLDs de verdade. Só os campos
+# das expressões da Cloudflare e o prefixo das permissões passam.
+CAMPOS_DE_EXPRESSAO = ("http.", "ip.", "cf.", "ssl.", "raw.", "com.cloudflare.")
+
+
 def ip_permitido(ip) -> bool:
     """Só faixas de documentação, loopback e o endereço não especificado; IPv4 de documentação mapeado em IPv6 também."""
     if any(ip in r for r in FAIXAS_DOC) or ip.is_loopback or ip.is_unspecified:
@@ -198,8 +203,9 @@ def achados_de_higiene(nome: str, texto: str) -> list:
     for m in re.finditer(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b(?![@\w-]|\.\w)", alvo_host, re.I):   # e-mail fica com a regra de e-mail; ponto final não esconde o host
         h = m.group(0).lower()
         partes = h.split(".")
-        if h.startswith("com.cloudflare.") or not re.fullmatch(r"[a-z]{2,24}", partes[-1]) or (
-                partes[-1] in NAO_TLD and partes[-1] not in TLDS):
+        codigo = nome.endswith((".mjs", ".py"))
+        if not re.fullmatch(r"[a-z]{2,24}", partes[-1]) or h.startswith(CAMPOS_DE_EXPRESSAO) or (
+                codigo and partes[-1] in NAO_TLD and partes[-1] not in TLDS):
             continue   # identificador com pontos (com.cloudflare.api.account, http.request.uri.path, lib.mjs)
         if partes[-1] == "example" or re.search(r"(^|\.)example\.(com|org|net)$", h):
             continue
@@ -251,7 +257,7 @@ class AT006Higiene(unittest.TestCase):
                  "ipv4_privado": "10.0.0.1", "ipv6": "2606:4700::1111", "token20": "Ab1" * 6 + "Zz",
                  "email": "fulano" + "@" + "empresa.com.br", "time": "team_" + "Ab3" * 8,
                  "token": "x" + "9aZ" * 10, "digitos": "123456" + "7890123",
-                 "host_com": "com.cliente-real.com.br", "host_ponto": "Veja loja-verdadeira.com.br.", "ipv4_ponto": "em 8.8.4.4.", "ipv6_mapeado": "::ffff:8.8.4.4"}
+                 "host_com": "com.cliente-real.com.br", "host_ponto": "Veja loja-verdadeira.com.br.", "ipv4_ponto": "em 8.8.4.4.", "ipv6_mapeado": "::ffff:8.8.4.4", "tld_md": "painel.loja-real.md", "tld_name": "fulano.name"}
         for tipo, trecho in casos.items():
             with self.subTest(tipo=tipo):
                 self.assertNotEqual(achados_de_higiene("caso.json", '{"v": "%s"}' % trecho), [])

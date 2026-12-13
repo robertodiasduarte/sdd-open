@@ -459,8 +459,8 @@
         "risco": "Quem descobre o endereço do servidor contorna todo o WAF.",
         "recomendacao": "Ligar com o certificado da zona e conferir no servidor.",
         "caminho_painel": "Zona › SSL/TLS › Servidor de origem › Authenticated Origin Pulls",
-        "como_fazer": "Instale o certificado de cliente da Cloudflare no servidor, configure o servidor para exigi-lo e depois ligue a opção na Cloudflare.",
-        "desfazer": "Desligue a opção na Cloudflare e depois a exigência no servidor.",
+        "como_fazer": "Ligue a opção na Cloudflare (ela passa a enviar o certificado), instale no servidor o certificado de cliente da Cloudflare e só então configure o servidor para exigi-lo.",
+        "desfazer": "Tire primeiro a exigência no servidor e só depois desligue a opção na Cloudflare.",
         "risco_alto": "⚠️ pode tirar o site do ar se o servidor exigir o certificado antes de a Cloudflare enviar.",
         "teste_depois": "Abra o site numa aba anônima depois de cada passo."
       },

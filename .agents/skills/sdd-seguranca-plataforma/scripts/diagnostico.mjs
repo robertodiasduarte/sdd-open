@@ -11,6 +11,7 @@
 // Saída: 0 ok · 1 parou para não gravar segredo · 2 erro · 3 CLI ou token ausente · 4 token recusado · 64 uso
 import { parseArgs } from 'node:util';
 import { readFile, writeFile, mkdir, rename, rm, lstat } from 'node:fs/promises';
+import { realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TIPOS_DE_APP, RESPOSTAS_VALIDAS } from './lib/estados.mjs';
@@ -363,7 +364,9 @@ async function principal(argv) {
   return SAIDA.ok;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Chamado por um caminho com link simbólico, argv[1] e o módulo só coincidem depois de resolvidos os dois.
+const real = (caminho) => { try { return realpathSync(caminho); } catch { return resolve(caminho); } };
+if (process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.url))) {
   principal(process.argv.slice(2)).then(
     (codigo) => { process.exitCode = codigo; },
     (erro) => { console.error(`Erro inesperado (${erro?.message ?? erro}). Nada foi gravado.`); process.exitCode = SAIDA.erro; },

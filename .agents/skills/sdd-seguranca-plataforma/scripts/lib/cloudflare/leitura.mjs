@@ -242,7 +242,8 @@ export async function lerZonaCloudflare(executor, { zona: zonaLida, dominio, tip
   if (tipo === 'interno') {
     await ler('access', { zona }, (r) => {
       exigir(Array.isArray(r.dados), 'aplicativos do Access');
-      estado.access = { apps: r.dados.length };
+      // Só a aplicação self-hosted põe login na frente de um endereço do site; atalho (bookmark) e SaaS não protegem nada.
+      estado.access = { apps: r.dados.filter((a) => a?.type === 'self_hosted' && typeof a?.domain === 'string' && a.domain).length };
     });
   }
   return { estado, falhas, comandos };

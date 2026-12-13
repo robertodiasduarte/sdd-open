@@ -51,8 +51,9 @@ function executa(fase, gerenciados, nome) {
 }
 const contem = (texto, trecho) => texto.toLowerCase().includes(trecho);
 // CF-14 lê a expressão sem avaliá-la. Conta só a regra que olha o caminho (http.request.uri) e não junta outra condição
-// com and, &&, not ou !: uma condição a mais (um IP, um país) pode fazer a regra nunca pegar o ataque. Lado seguro.
-const CONDICAO_A_MAIS = /\band\b|&&|\bnot\b|!(?!=)/i;
+// com and, &&, not, ! nem nega o caminho (ne, !=): uma condição a mais (um IP, um país) pode fazer a regra nunca pegar
+// o ataque, e a negação bloqueia tudo menos ele. Lado seguro.
+const CONDICAO_A_MAIS = /\band\b|&&|\bnot\b|!|\bne\b/i;
 const soPeloCaminho = (expressao, trecho) => {
   const e = String(expressao ?? '');
   return contem(e, trecho) && contem(e, 'http.request.uri') && !CONDICAO_A_MAIS.test(e);
@@ -204,7 +205,8 @@ export const REGRAS_CLOUDFLARE = Object.freeze({
   'CF-25': ({ estado }) => exige(['Page Shield', estado.pageShield])
     ?? (estado.pageShield.enabled === true ? feito() : falta()),
   'CF-16': ({ estado }) => exige(['Access', estado.access])
-    ?? (estado.access.apps > 0 ? feito(`${estado.access.apps} aplicativo(s) protegido(s)`) : falta('nenhum aplicativo no Access')),
+    ?? (estado.access.apps > 0 ? feito(`${estado.access.apps} aplicativo(s) self-hosted no Access; confira se um cobre o caminho administrativo`)
+      : falta('nenhum aplicativo self-hosted no Access')),
   'AC-01': ({ estado }) => exige(['membros', estado.membros])
     ?? (estado.membros.semMfa === 0 ? feito() : falta(`${estado.membros.semMfa} membro(s) sem MFA`)),
   'AC-04': ({ estado }) => avaliarTokens(estado.tokens),

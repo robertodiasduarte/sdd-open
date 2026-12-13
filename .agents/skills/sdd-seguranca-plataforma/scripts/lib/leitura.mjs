@@ -108,9 +108,11 @@ export function lerVulnerabilidades(resposta) {
 
 export function lerVariaveis(dados, cofre) {
   exigir(Array.isArray(dados?.envs), 'variáveis');
+  // Primeiro todo valor vai para o cofre; só depois a forma é conferida. Uma variável malformada no meio da lista
+  // derruba a seção, mas nunca deixa sem máscara o valor das que vêm depois dela.
+  for (const v of dados.envs) guardarSegredo(cofre, v?.value, v?.key);
   return dados.envs.map((v) => {
     exigir(typeof v?.key === 'string' && typeof v?.type === 'string' && Array.isArray(v?.target), 'variáveis');
-    guardarSegredo(cofre, v?.value, v?.key);
     return { key: String(v?.key ?? ''), type: String(v?.type ?? ''), target: Array.isArray(v?.target) ? v.target.map(String) : [] };
   });
 }
