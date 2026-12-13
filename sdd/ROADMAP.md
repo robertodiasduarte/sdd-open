@@ -6,6 +6,12 @@
 formato: 1
 corte: v2.31.1
 
+## F62 Roadmap que não perde detalhe: fatia planejada, anexo e decisão datada
+- features: ROADMAP_SEM_PERDA_DE_DETALHE
+- por que: numa sessão de investigação intensa (13/12), o desenho de uma fatia ficou sem commit, a ordem das fatias foi escrita em 5 lugares e uma investigação teve de ser copiada à mão para 3 frentes
+- prioridade: alta
+- esforco: elefante
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -211,9 +217,3 @@ corte: v2.31.1
 - por que: ataques de 2026 (ARTEX, worms do npm, injeção em agentes) miram o agente de código; nada confere o .mcp.json do projeto, o acesso do agente ao .env nem a espera por versão nova de pacote (investigação RDD, D-4, 13/12)
 - prioridade: média
 - esforco: girafa
-
-## F62 Roadmap que não perde detalhe: fatia planejada, anexo e decisão datada
-- features: ROADMAP_SEM_PERDA_DE_DETALHE
-- por que: numa sessão de investigação intensa (13/12), o desenho de uma fatia ficou sem commit, a ordem das fatias foi escrita em 5 lugares e uma investigação teve de ser copiada à mão para 3 frentes
-- prioridade: alta
-- esforco: elefante
