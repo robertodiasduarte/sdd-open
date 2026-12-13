@@ -1,0 +1,5 @@
+$ (origin/main f72ed20 + o teste novo) python3 -m unittest test_codigo_com_frase
+Ran 4 tests in 0.030s
+
+FAILED (failures=48, errors=1)
+[exit=1]

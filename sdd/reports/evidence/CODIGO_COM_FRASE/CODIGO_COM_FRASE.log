@@ -1,0 +1,5 @@
+$ (commit 18c7602) python3 -m unittest test_codigo_com_frase
+Ran 5 tests in 0.015s
+
+OK
+[exit=0]

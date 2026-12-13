@@ -1,0 +1,5 @@
+$ (commit 7fba8db, antes da rodada 3, + o teste novo) python3 -m unittest test_codigo_com_frase.CodigoComFrase.test_regra_logo_depois_do_termo_em_cada_skill
+Ran 1 test in 0.011s
+
+FAILED (failures=25)
+[exit=1]
