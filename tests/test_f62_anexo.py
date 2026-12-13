@@ -220,6 +220,12 @@ class AT005_Varredura(Base):
             self.recusa(verbo, "linha 1\n" + chave_privada(), "MIIBOgIBAAJBAK", "chave privada")
             self.recusa(verbo, "token = \"%s\"\n" % tok, tok, "segredo")
 
+    def test_o_texto_final_com_o_codigo_trocado_e_o_conferido(self):
+        # revisão do código, rodada 2, R1: um dado partido pelo {{CODIGO}} só aparece depois da troca
+        email = "fulana." + "{{CODIGO}}" + "@" + "escritorio-real.com.br"
+        for verbo, fid in (("investigacao", "F1"), ("incluir", "F3")):
+            self.recusa(verbo, "contato: %s\n" % email, email.replace("{{CODIGO}}", fid), "e-mail")
+
     def test_a_dispensa_do_cpf_de_exemplo_vale(self):
         texto = "<!-- docs-varredura: aceito — CPF de exemplo do caso -->\ncliente %s\n" % cpf_valido()
         rc, out = self.anexo("F1", "--de", self.arquivo("caso.md", texto), "--push")
@@ -292,6 +298,13 @@ class AT007_Prompt(Base):
         linhas = com.rstrip("\n").splitlines()
         self.assertEqual(linhas[-2], "")
         self.assertEqual(linhas[-1], "Anexos da frente (sdd/anexos/F2/): desenho-s3.md, pesquisa-web.md")
+
+    def test_subpasta_nao_entra_na_lista(self):
+        # revisão do código, rodada 2, R2: só os arquivos diretos da pasta da frente são anexos
+        self.no_semente("sdd/anexos/F2/pesquisa-web.md", LIMPO)
+        self.no_semente("sdd/anexos/F2/fontes/pagina.md", LIMPO)
+        linhas = self.prompt().rstrip("\n").splitlines()
+        self.assertEqual(linhas[-1], "Anexos da frente (sdd/anexos/F2/): pesquisa-web.md")
 
 
 class AT008_Concorrencia(Base):

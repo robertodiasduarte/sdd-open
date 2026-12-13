@@ -340,8 +340,10 @@ if CMD == "ficha":
         fim(10, "NADA A FAZER", "preencha a seção pela skill sdd-roadmap, se quiser um prompt pronto para a frente.")
     print(prompt)
     # F62: os anexos da frente (sdd/anexos/<ID>/), lidos da mesma ref, numa linha depois do prompt
-    rc, nomes, _ = git("ls-tree", "--name-only", REF, "--", "sdd/anexos/%s/" % FICHA_ID)
-    anexos = sorted(os.path.basename(n) for n in nomes.splitlines() if n.strip()) if rc == 0 else []
+    # (revisão do código, rodada 2, R2: só os arquivos diretos; uma subpasta não é anexo)
+    rc, nomes, _ = git("ls-tree", REF, "--", "sdd/anexos/%s/" % FICHA_ID)
+    anexos = sorted(os.path.basename(n.split("\t", 1)[1]) for n in nomes.splitlines()
+                    if "\t" in n and n.split()[1] == "blob") if rc == 0 else []
     if anexos:
         print("")
         print("Anexos da frente (sdd/anexos/%s/): %s" % (FICHA_ID, ", ".join(anexos)))

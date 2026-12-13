@@ -927,9 +927,19 @@ def bloco_de(texto, fid):
 
 
 primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual, tese_atual, anexo_atual)
+INVEST_VARRIDAS = set()
+
+
+def varrer_invest():
+    """F62 (revisão do código, rodada 2, R1): a investigação é conferida como vai ao commit, com o {{CODIGO}} já
+    trocado; no incluir, o código pode mudar entre as tentativas, e cada texto novo é conferido de novo."""
+    if INVEST_DA_VEZ is not None and INVEST_DA_VEZ not in INVEST_VARRIDAS:
+        varrer(INVEST_DA_VEZ, "%s.md" % FID, "a investigação")
+        INVEST_VARRIDAS.add(INVEST_DA_VEZ)
+
+
 if INVEST_NOVA is not None:
     validar_investigacao(INVEST_NOVA)
-    varrer(INVEST_NOVA, "%s.md" % (POS[0] if POS else "investigacao"), "a investigação")   # F62
 if ANEXO_NOVA is not None:
     validar_investigacao(ANEXO_NOVA, "o anexo", "escreva o documento de apoio")
     varrer(ANEXO_NOVA, ARQ_ANEXO, "o anexo")
@@ -939,6 +949,7 @@ if VERBO != "incluir":
     preparar(POS[0] if POS else None)
     if FICHA_DA_VEZ is not None:
         validar_ficha(FICHA_DA_VEZ)
+    varrer_invest()
 for tentativa in (1, 2):
     base, texto = buscar()
     if primeiro is not None and VERBO == "incluir" and base == primeiro[5]:
@@ -955,6 +966,7 @@ for tentativa in (1, 2):
         preparar(fid)
         if FICHA_DA_VEZ is not None:
             validar_ficha(FICHA_DA_VEZ)
+        varrer_invest()
     ficha_atual = ficha_em(base) if FICHA_NOVA is not None else None
     invest_atual = doc_em(base, CAMINHO_INVEST) if INVEST_NOVA is not None else None
     conta_atual = doc_em(base, CAMINHO_CONTA) if CONTA_NOVA is not None else None
