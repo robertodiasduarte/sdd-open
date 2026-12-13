@@ -1,0 +1,125 @@
+$ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT005
+# sabotagem: .agents/skills/sdd-seguranca-plataforma/scripts/lib/executor.mjs: «default: throw new Error(`chave fora da lista fechada: ${chave}`);» → «default: return [chave];» (cópia de HEAD a1ef788)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_at005_provas_node (test_f63_seguranca_plataforma.AT005TokenESegredo.test_at005_provas_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/copia/tests/test_f63_seguranca_plataforma.py", line 159, in test_at005_provas_node
+    self.confere()
+    ~~~~~~~~~~~~^^
+  File "<tmp>/copia/tests/test_f63_seguranca_plataforma.py", line 83, in confere
+    self.assertEqual(rc, 0, saida[-4000:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : rkdown
+  ---
+  duration_ms: 123.196459
+  type: 'test'
+  ...
+# Subtest: AT-004 origem gerenciada tira da nota o certificado da origem, a trava de origem e as portas
+ok 164 - AT-004 origem gerenciada tira da nota o certificado da origem, a trava de origem e as portas
+  ---
+  duration_ms: 58.516792
+  type: 'test'
+  ...
+# Subtest: AT-004 cabeçalhos no código tiram o CF-21; site sem WordPress tira o CF-14; sem declaração os dois valem
+ok 165 - AT-004 cabeçalhos no código tiram o CF-21; site sem WordPress tira o CF-14; sem declaração os dois valem
+  ---
+  duration_ms: 41.748917
+  type: 'test'
+  ...
+# Subtest: AT-004 pelo programa: --origem gerenciada sobe a nota sem teto porque CF-04, CF-22 e CF-23 saem
+ok 166 - AT-004 pelo programa: --origem gerenciada sobe a nota sem teto porque CF-04, CF-22 e CF-23 saem
+  ---
+  duration_ms: 318.902
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-06: A sem proxy com o mesmo IP de um com proxy reprova; outro IP sem proxy não
+ok 167 - AT-004 CF-06: A sem proxy com o mesmo IP de um com proxy reprova; outro IP sem proxy não
+  ---
+  duration_ms: 15.204
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-06 compara em memória e devolve só nomes
+ok 168 - AT-004 CF-06 compara em memória e devolve só nomes
+  ---
+  duration_ms: 0.137208
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-05 na fronteira: 15552000 s é feito, 1 s a menos é falta
+ok 169 - AT-004 CF-05 na fronteira: 15552000 s é feito, 1 s a menos é falta
+  ---
+  duration_ms: 13.680375
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-21: com os 4 cabeçalhos é feito; uma regra posterior que os remove faz o item cair para falta
+ok 170 - AT-004 CF-21: com os 4 cabeçalhos é feito; uma regra posterior que os remove faz o item cair para falta
+  ---
+  duration_ms: 15.604375
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-21 da zona fictícia: falta só o Permissions-Policy (o nosniff vem da zona)
+ok 171 - AT-004 CF-21 da zona fictícia: falta só o Permissions-Policy (o nosniff vem da zona)
+  ---
+  duration_ms: 7.637291
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-06: registro A sem conteúdo é formato inesperado (nao_lido), nunca feito
+ok 172 - AT-004 CF-06: registro A sem conteúdo é formato inesperado (nao_lido), nunca feito
+  ---
+  duration_ms: 6.911458
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-21: os cabeçalhos numa regra com condição (só /admin) não contam; regra para todas as requisições conta
+ok 173 - AT-004 CF-21: os cabeçalhos numa regra com condição (só /admin) não contam; regra para todas as requisições conta
+  ---
+  duration_ms: 15.635333
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-21: regra posterior com condição que enfraquece X-Frame-Options derruba o item para falta
+ok 174 - AT-004 CF-21: regra posterior com condição que enfraquece X-Frame-Options derruba o item para falta
+  ---
+  duration_ms: 7.354959
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-11 só conta o WAF que vale para todo o site: condição, override que desliga ou skip antes derrubam
+ok 175 - AT-004 CF-11 só conta o WAF que vale para todo o site: condição, override que desliga ou skip antes derrubam
+  ---
+  duration_ms: 29.714458
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-11 no Free: conjunto gratuito desligado por override ou skip antes não vale como ligado
+ok 176 - AT-004 CF-11 no Free: conjunto gratuito desligado por override ou skip antes não vale como ligado
+  ---
+  duration_ms: 0.13075
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-14: regra de WordPress depois de um skip para todas as requisições não conta
+ok 177 - AT-004 CF-14: regra de WordPress depois de um skip para todas as requisições não conta
+  ---
+  duration_ms: 0.063084
+  type: 'test'
+  ...
+# Subtest: AT-004 CF-11 no Free: skip desligado não derruba; execute do gratuito com condição parcial não vale
+ok 178 - AT-004 CF-11 no Free: skip desligado não derruba; execute do gratuito com condição parcial não vale
+  ---
+  duration_ms: 0.051833
+  type: 'test'
+  ...
+1..178
+# tests 178
+# suites 0
+# pass 177
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1771.896625
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.874s
+
+FAILED (failures=1)
+[exit=1]

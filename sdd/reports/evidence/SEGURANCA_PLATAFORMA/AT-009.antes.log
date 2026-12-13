@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT009
+FF...
+======================================================================
+FAIL: test_at009_com_a_skill_e_sem_node_avisa (test_f63_seguranca_plataforma.AT009Checar.test_at009_com_a_skill_e_sem_node_avisa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 456, in test_at009_com_a_skill_e_sem_node_avisa
+    self.assertIn(self.AVISO, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'Node ≥ 18 é necessário para a sdd-seguranca-plataforma' not found in '🔴 Impede o trabalho\n- O git não tem nome configurado — o primeiro commit vai falhar.\n  git config --global user.name "Seu Nome"\n- O git não tem e-mail configurado — o primeiro commit vai falhar.\n  git config --global user.email "voce@example.com"\n\n⚠️ Vale arrumar\n- O repositório não tem remoto — nada que você fizer sai desta máquina, e as frentes nascem dele.\n  git remote add origin <url do repositório>   (projeto ainda sem repositório no GitHub? a skill sdd-iniciar-repo cria um privado e envia)\n- O programa do GitHub para o terminal (gh) não está instalado — sem ele, publicar o projeto e logar no GitHub ficam manuais.\n  brew install gh   (sem Homebrew: instalador em https://cli.github.com); depois feche e abra o terminal\n\n✅ Repo meu-app, branch master, nenhuma frente aberta, nenhum agente de código no terminal · sdd-checar-ambiente v1.10.2 · dez/2026\n'
+
+======================================================================
+FAIL: test_at009_node_antigo_avisa_e_node_novo_nao (test_f63_seguranca_plataforma.AT009Checar.test_at009_node_antigo_avisa_e_node_novo_nao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 461, in test_at009_node_antigo_avisa_e_node_novo_nao
+    self.assertIn(self.AVISO, self.checar("16"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Node ≥ 18 é necessário para a sdd-seguranca-plataforma' not found in '🔴 Impede o trabalho\n- O git não tem nome configurado — o primeiro commit vai falhar.\n  git config --global user.name "Seu Nome"\n- O git não tem e-mail configurado — o primeiro commit vai falhar.\n  git config --global user.email "voce@example.com"\n\n⚠️ Vale arrumar\n- O repositório não tem remoto — nada que você fizer sai desta máquina, e as frentes nascem dele.\n  git remote add origin <url do repositório>   (projeto ainda sem repositório no GitHub? a skill sdd-iniciar-repo cria um privado e envia)\n- O programa do GitHub para o terminal (gh) não está instalado — sem ele, publicar o projeto e logar no GitHub ficam manuais.\n  brew install gh   (sem Homebrew: instalador em https://cli.github.com); depois feche e abra o terminal\n\n✅ Repo meu-app, branch master, nenhuma frente aberta, nenhum agente de código no terminal · sdd-checar-ambiente v1.10.2 · dez/2026\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.501s
+
+FAILED (failures=2)
+[exit=1]

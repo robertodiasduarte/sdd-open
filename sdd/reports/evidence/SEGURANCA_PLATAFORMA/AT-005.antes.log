@@ -1,0 +1,31 @@
+$ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT005
+FF
+======================================================================
+FAIL: test_at005_provas_node (test_f63_seguranca_plataforma.AT005TokenESegredo.test_at005_provas_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 159, in test_at005_provas_node
+    self.confere()
+    ~~~~~~~~~~~~^^
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 81, in confere
+    self.assertEqual(len(oks), ESPERADO[self.AT], "%s: %d provas passaram, esperadas %d\n%s"
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     % (self.AT, len(oks), ESPERADO[self.AT], "\n".join(oks)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 83 : AT-005: 0 provas passaram, esperadas 83
+
+
+======================================================================
+FAIL: test_at005_token_nunca_por_argumento (test_f63_seguranca_plataforma.AT005TokenESegredo.test_at005_token_nunca_por_argumento)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 164, in test_at005_token_nunca_por_argumento
+    self.assertIn("SEGURANCA_CF_TOKEN", codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SEGURANCA_CF_TOKEN' not found in ''
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.380s
+
+FAILED (failures=2)
+[exit=1]

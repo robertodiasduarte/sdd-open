@@ -1,0 +1,22 @@
+$ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT003
+F
+======================================================================
+FAIL: test_at003_provas_node (test_f63_seguranca_plataforma.AT003GabaritoCloudflare.test_at003_provas_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 145, in test_at003_provas_node
+    self.confere()
+    ~~~~~~~~~~~~^^
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 81, in confere
+    self.assertEqual(len(oks), ESPERADO[self.AT], "%s: %d provas passaram, esperadas %d\n%s"
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     % (self.AT, len(oks), ESPERADO[self.AT], "\n".join(oks)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 3 : AT-003: 0 provas passaram, esperadas 3
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.356s
+
+FAILED (failures=1)
+[exit=1]
