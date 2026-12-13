@@ -218,3 +218,11 @@ corte: v2.31.1
 - por que: ataques de 2026 (ARTEX, worms do npm, injeção em agentes) miram o agente de código; nada confere o .mcp.json do projeto, o acesso do agente ao .env nem a espera por versão nova de pacote (investigação RDD, D-4, 13/12)
 - prioridade: média
 - esforco: girafa
+
+## F63 Segurança da plataforma: diagnóstico Vercel e Cloudflare no SDD Open
+- features: SEGURANCA_PLATAFORMA
+- branch: f63-seguranca-plataforma
+- proxima: /sdd-brainstorm sdd/features/INSUMO_F63_SEGURANCA_PLATAFORMA.md
+- por que: a skill seguranca-plataforma da RDD (S1 Vercel, S3 Cloudflare, publicadas 13/12) passa a fazer parte do SDD Open, decisão do Roberto 13/12; hoje o aluno não tem como conferir a plataforma onde o app roda
+- prioridade: alta
+- esforco: girafa
