@@ -122,12 +122,15 @@ nome `rel` e roda `<bash> <SDD_ROADMAP_BIN>/docs-varredura.sh --pasta <tmp>`, co
   "a varredura achou dado que não pode ficar público em <rótulo>; nada foi enviado", conserto "tire o dado (o trecho
   não é mostrado de propósito) e rode de novo; um CPF/CNPJ de exemplo pode ser dispensado com
   `docs-varredura: aceito — <motivo>` na linha".
-- **2, ou o `.sh` ausente** ⇒ sem `--aceito-nao-conferido`: `recusa` com o conserto "instale o gitleaks (brew install
+- **`.sh` ausente** (projeto que copiou só o gravador) ⇒ `recusa` (2) com e sem a opção: a varredura não está
+  instalada, e nada pode ser conferido. Conserto: "copie sdd/bin/docs-varredura.sh e docs-varredura.py do SDD Open
+  para o lado do gravador".
+- **2** ⇒ sem `--aceito-nao-conferido`: `recusa` com o conserto "instale o gitleaks (brew install
   gitleaks) e rode de novo; ou, com o OK da pessoa, passe --aceito-nao-conferido". Com a opção: importa
   `docs-varredura.py` (`importlib.util.spec_from_file_location`, como `scripts/docs-migracao.py:51-53`) e roda
   `regras_do_arquivo(rel, dados, False)`; achado ⇒ a mesma recusa do 1; limpo ⇒ imprime
   `⚠️  a busca de segredo (gitleaks) não rodou em <rótulo>; as outras regras da varredura passaram.` e segue. Sem o
-  `.py` ao lado (projeto que copiou só o gravador) ⇒ recusa mesmo com a opção: nada pode ser conferido.
+  `.py` ao lado (ou a importação falhando) ⇒ recusa mesmo com a opção, pelo mesmo motivo.
 - Outro exit ⇒ `uso` (64) com a 1ª linha da saída.
 
 **Rationale:** o juiz é um só (a varredura dos documentos); o gravador não ganha regra própria. Importar a função dá
@@ -265,11 +268,11 @@ def varrer(texto, rel, rotulo):
         with open(os.path.join(d, rel), "wb") as h:
             h.write(texto.encode("utf-8"))
         sh = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "docs-varredura.sh")
-        rc, saida = 2, ""
-        if os.path.isfile(sh):
-            p = subprocess.run([os.environ.get("SDD_ROADMAP_BASH") or "bash", sh, "--pasta", d], stdout=subprocess.PIPE,
-                               stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
-            rc, saida = p.returncode, p.stdout
+        if not os.path.isfile(sh):
+            recusa("o docs-varredura não está ao lado do gravador: nada pode ser conferido; nada foi enviado", "…")
+        p = subprocess.run([os.environ.get("SDD_ROADMAP_BASH") or "bash", sh, "--pasta", d], stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
+        rc, saida = p.returncode, p.stdout
         if rc == 0:
             return
         if rc == 1:
@@ -373,7 +376,8 @@ candidato a pattern: gravador de documento da frente (investigação, conta, ane
 |------------|-------------------|--------|
 | frente fora da fila, texto inválido, nome vazio, extensão fora da lista | `recusa` (2) com o conserto | Não |
 | varredura VERMELHO | `recusa` (2), sem o trecho | Não |
-| varredura NÃO CONFERIDO ou ausente | `recusa` (2) salvo a opção; regras próprias com a opção | Não |
+| varredura NÃO CONFERIDO | `recusa` (2) salvo a opção; regras próprias com a opção | Não |
+| `docs-varredura.sh` ou `.py` ausente | `recusa` (2), com e sem a opção | Não |
 | push recusado | busca e refaz uma vez; anexo mudado por outra sessão ⇒ 20 | 1 vez |
 
 ---
@@ -414,8 +418,14 @@ rótulo; a linha ⚠️ quando o gitleaks não rodou.
 
 ## Advisor Ledger
 
+Rodada D1 (2026-12-13, `sdd/reports/reviews/EXTERNAL_REVIEW_20261213-125539`): revisor `codex` (gpt-6.1-sol); o
+auditor `openrouter:deepseek/deepseek-v4-flash` não rodou (exit 65, `OPENROUTER_API_KEY` fora do ambiente desta
+sessão). Diversidade: nenhuma (só o revisor). O `review-design` disse dispensável; rodada assim mesmo, porque o verbo
+grava num repositório que pode ser público.
+
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| R1 | O DESIGN deixava seguir sem o `docs-varredura.sh` com a opção e o `.py` presente, contra o AT-006 | HIGH | APLICADA | Decision 3 e Pattern 2: `.sh` ausente recusa com e sem a opção |
 
 ---
 
@@ -423,6 +433,7 @@ rótulo; a linha ⚠️ quando o gitleaks não rodou.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-13 | design-agent | R1 da revisão externa aplicada (`.sh` ausente recusa sempre) |
 | 1.0 | 2026-12-13 | design-agent | Decisions 1 a 5, manifest de 7 arquivos |
 
 ---
