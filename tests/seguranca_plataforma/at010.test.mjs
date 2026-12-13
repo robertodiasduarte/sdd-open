@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
-import { join, relative, extname } from 'node:path';
+import { join, relative, extname, sep } from 'node:path';
 import { copiarFixture, diagnosticar, diagnosticarProjeto, comPlano, RAIZ_SKILL, rodarCli } from './apoio.mjs';
 import { carregarCatalogo } from '../../.agents/skills/sdd-seguranca-plataforma/scripts/diagnostico.mjs';
 
@@ -53,7 +53,7 @@ test('AT-004 catálogo: todo item com os 9 campos da ficha, conferido_em e fonte
 });
 
 test('AT-004 bundle publicável: ≤ 120 arquivos, sem acento, sem .xlsx e sem citação órfã no SKILL.md', async () => {
-  const arquivos = (await listar(RAIZ_SKILL)).map((a) => relative(RAIZ_SKILL, a));
+  const arquivos = (await listar(RAIZ_SKILL)).map((a) => relative(RAIZ_SKILL, a).split(sep).join('/'));
   assert.ok(arquivos.length <= LIMITE_DE_ARQUIVOS, `${arquivos.length} arquivos`);
   for (const a of arquivos) {
     assert.match(a, /^[A-Za-z0-9._/-]+$/, `nome fora do ASCII: ${a}`);

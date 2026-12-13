@@ -9,7 +9,7 @@
     "validade_dias": 7,
     "conferido_em": "2026-12-13",
     "link_fonte": "developers.cloudflare.com/fundamentals/api/how-to/account-owned-token-template (modificada em 21/09/2026): link de token de usuário aceita só chaves curtas; chave que não casa é descartada em silêncio",
-    "fonte": "token real criado em 13/12/2026 (resumo do painel em português e nomes da API) · sdd/reports/evidence/VERCEL_CLOUDFLARE_SECURITY_S3/achados-painel-cloudflare-2026-12-13.md",
+    "fonte": "painel e API da Cloudflare, conferidos em 13/12/2026",
     "permissoes": [
       { "politica": "zona", "painel": "Zona", "api": "Zone Read", "chave_link": "zone" },
       { "politica": "zona", "painel": "Configurações de zona", "api": "Zone Settings Read", "chave_link": "zone_settings" },
@@ -42,7 +42,7 @@
         "como_fazer": "Na zona do app, abra a área do plano e mude para o Pro; confirme o pagamento.",
         "desfazer": "Volte ao Free no mesmo lugar; as regras que só existem no Pro deixam de valer."
       },
-      "conferido_em": "2026-12-13", "fonte": "INSUMO §0 (objetivo v3) · docs waf/managed-rules §Availability · I-53"
+      "conferido_em": "2026-12-13", "fonte": "docs waf/managed-rules §Availability"
     },
     {
       "id": "CF-01", "nome": "SSL Full (strict)", "nivel": "essencial",
@@ -60,7 +60,7 @@
         "risco_alto": "⚠️ pode tirar o site do ar: se o servidor do app não tiver certificado válido, o site mostra o erro 526.",
         "teste_depois": "Abra o site numa aba anônima e navegue por 2 ou 3 páginas; erro 526 ⇒ volte para Full e cuide do certificado da origem."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/ssl-modes · I-21"
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/ssl-modes"
     },
     {
       "id": "CF-02a", "nome": "Sempre usar HTTPS (Always Use HTTPS)", "nivel": "essencial",
@@ -76,7 +76,7 @@
         "como_fazer": "Ligue a chave.",
         "desfazer": "Desligue a chave no mesmo lugar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/always-use-https · I-21"
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/always-use-https"
     },
     {
       "id": "CF-03", "nome": "TLS mínimo 1.2 e TLS 1.3 ligado", "nivel": "essencial",
@@ -92,7 +92,7 @@
         "como_fazer": "Escolha TLS 1.2 como mínimo e ligue o TLS 1.3.",
         "desfazer": "Volte a versão mínima no mesmo lugar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/minimum-tls · I-21"
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/minimum-tls"
     },
     {
       "id": "CF-04", "nome": "Certificado do servidor do app monitorado", "nivel": "essencial",
@@ -103,13 +103,13 @@
         "no_escritorio": "É a agenda de vencimento do certificado digital do escritório: vencer sem aviso para tudo.",
         "ligar_quando": "Sempre que o app roda num servidor ou hospedagem seu (não vale para app hospedado na Vercel).",
         "custo": "Configurar a renovação ou trocar pelo certificado de origem da Cloudflare, que dura até 15 anos.",
-        "risco": "Certificado vencido na origem = erro 526 no site inteiro (aconteceu com a gente em 24/10/2026).",
+        "risco": "Certificado vencido na origem = erro 526 no site inteiro.",
         "recomendacao": "Certificado de origem da Cloudflare (Origin CA) ou renovação automática na hospedagem.",
         "caminho_painel": "Zona › SSL/TLS › Servidor de origem › Criar certificado (ou o painel da hospedagem)",
         "como_fazer": "Crie o certificado de origem, instale na hospedagem e anote a validade; ou confirme que a hospedagem renova sozinha.",
         "desfazer": "Volte ao certificado anterior na hospedagem."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/origin-ca · incidente 526 de 24/10/2026 · I-25"
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/origin-ca"
     },
     {
       "id": "CF-06", "nome": "IP do servidor escondido (proxy ligado)", "nivel": "essencial",
@@ -125,7 +125,7 @@
         "como_fazer": "Ligue a nuvem laranja nos registros do site; apague ou troque o endereço dos registros cinza que repetem o mesmo servidor.",
         "desfazer": "Volte a nuvem para cinza no registro."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs dns/proxy-status · I-24"
+      "conferido_em": "2026-12-13", "fonte": "docs dns/proxy-status"
     },
     {
       "id": "CF-11", "nome": "WAF com regras gerenciadas da Cloudflare", "nivel": "essencial",
@@ -141,7 +141,7 @@
         "como_fazer": "Ligue o Cloudflare Managed Ruleset com a ação padrão.",
         "desfazer": "Desligue o conjunto no mesmo lugar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs waf/managed-rules §Availability · I-28 · I-53"
+      "conferido_em": "2026-12-13", "fonte": "docs waf/managed-rules §Availability"
     },
     {
       "id": "CF-13", "nome": "Aviso de senha vazada no login", "nivel": "essencial",
@@ -157,7 +157,7 @@
         "como_fazer": "Ligue a detecção; depois crie uma regra com a condição \"senha vazada\" e a ação desafio.",
         "desfazer": "Desligue a detecção no mesmo lugar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs waf/detections/leaked-credentials · I-33 · I-54"
+      "conferido_em": "2026-12-13", "fonte": "docs waf/detections/leaked-credentials"
     },
     {
       "id": "CF-14", "nome": "Regras para WordPress", "nivel": "essencial",
@@ -174,7 +174,7 @@
         "como_fazer": "Crie: (1) caminho igual a /xmlrpc.php → Bloquear; (2) caminho contém /wp-login.php → Desafio gerenciado; (3) caminho contém /wp-config ou /.env ou /.git/ ou .sql ou .bak → Bloquear.",
         "desfazer": "Desligue ou apague a regra."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs waf/custom-rules/use-cases · I-29"
+      "conferido_em": "2026-12-13", "fonte": "docs waf/custom-rules/use-cases"
     },
     {
       "id": "CF-18", "nome": "Bloqueio de robôs automatizados", "nivel": "essencial",
@@ -192,7 +192,7 @@
         "risco_alto": "⚠️ pode parar integrações: ligue o Super Bot Fight só depois do skip das integrações (cron, webhook).",
         "teste_depois": "Rode uma vez cada integração que chama o site (cron, webhook) e confira que ela respondeu; abra o site numa aba anônima."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs bots/get-started · I-32"
+      "conferido_em": "2026-12-13", "fonte": "docs bots/get-started"
     },
     {
       "id": "CF-21", "nome": "Cabeçalhos de segurança enviados pela Cloudflare", "nivel": "essencial",
@@ -211,7 +211,7 @@
         "risco_alto": "⚠️ pode quebrar vídeos e páginas embutidas: não use o botão pronto \"Adicionar cabeçalhos de segurança\" (ele envia Referrer-Policy same-origin).",
         "teste_depois": "Abra, logado, uma página com vídeo e outra com formulário; tudo precisa carregar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs rules/transform/response-header-modification · critérios das sondas A13 · I-31 · I-98"
+      "conferido_em": "2026-12-13", "fonte": "docs rules/transform/response-header-modification"
     },
     {
       "id": "CF-23", "nome": "Portas fora do HTTP fechadas no servidor", "nivel": "essencial",
@@ -228,7 +228,7 @@
         "como_fazer": "Na hospedagem, feche as portas que não são web ou restrinja ao IP do escritório.",
         "desfazer": "Reabra a porta no firewall da hospedagem."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs fundamentals/reference/network-ports · INSUMO CF-23"
+      "conferido_em": "2026-12-13", "fonte": "docs fundamentals/reference/network-ports"
     },
     {
       "id": "AC-01", "nome": "Login em duas etapas (MFA) na conta da Cloudflare", "nivel": "essencial",
@@ -244,7 +244,7 @@
         "como_fazer": "Adicione um método de duas etapas e guarde os códigos de recuperação; peça o mesmo a cada membro.",
         "desfazer": "Remova o método na mesma tela; não remova sem outro método ligado."
       },
-      "conferido_em": "2026-12-13", "fonte": "API accounts/members (two_factor_authentication_enabled) · I-38"
+      "conferido_em": "2026-12-13", "fonte": "API accounts/members (two_factor_authentication_enabled)"
     },
     {
       "id": "AC-04", "nome": "Tokens de API com data de validade", "nivel": "essencial",
@@ -276,7 +276,7 @@
         "como_fazer": "Ligue a chave.",
         "desfazer": "Desligue a chave no mesmo lugar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/automatic-https-rewrites · I-21"
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/automatic-https-rewrites"
     },
     {
       "id": "CF-05", "nome": "HSTS (só HTTPS, lembrado pelo navegador)", "nivel": "recomendado",
@@ -294,7 +294,7 @@
         "risco_alto": "⚠️ não dá para desfazer nos navegadores por até 6 meses: confira antes que todo subdomínio usado abre em HTTPS.",
         "teste_depois": "Abra o site e cada subdomínio usado numa aba anônima com https://; todos precisam abrir sem aviso."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/http-strict-transport-security · I-22"
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/additional-options/http-strict-transport-security"
     },
     {
       "id": "CF-07", "nome": "DNSSEC", "nivel": "recomendado",
@@ -312,7 +312,7 @@
         "risco_alto": "⚠️ pode tirar o site do ar: DS copiado errado faz o domínio parar de resolver.",
         "teste_depois": "Depois de cadastrar o DS, abra o site numa aba anônima e confira, no dia seguinte, que o status na Cloudflare ficou ativo."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs dns/dnssec · I-23"
+      "conferido_em": "2026-12-13", "fonte": "docs dns/dnssec"
     },
     {
       "id": "CF-08", "nome": "Registro CAA (quem pode emitir certificado)", "nivel": "recomendado",
@@ -328,7 +328,7 @@
         "como_fazer": "Adicione registros CAA \"issue\" para cada autoridade usada.",
         "desfazer": "Apague o registro CAA."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/caa-records · I-25"
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/edge-certificates/caa-records"
     },
     {
       "id": "CF-09", "nome": "SPF e DMARC do e-mail", "nivel": "recomendado",
@@ -344,7 +344,7 @@
         "como_fazer": "Crie o TXT do SPF com os serviços que enviam e-mail; crie o TXT _dmarc começando em p=none com relatório, depois suba para quarantine.",
         "desfazer": "Volte o DMARC para p=none."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs dns/manage-dns-records/reference/dns-record-types · I-26 · I-90"
+      "conferido_em": "2026-12-13", "fonte": "docs dns/manage-dns-records/reference/dns-record-types"
     },
     {
       "id": "CF-10", "nome": "Faxina de registros órfãos", "nivel": "recomendado",
@@ -360,7 +360,7 @@
         "como_fazer": "Para cada nome listado, confirme se o serviço ainda é usado; apague os que não são.",
         "desfazer": "Recrie o registro com o mesmo nome e conteúdo (anote antes de apagar)."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs dns/manage-dns-records · I-27 · I-90"
+      "conferido_em": "2026-12-13", "fonte": "docs dns/manage-dns-records"
     },
     {
       "id": "CF-12", "nome": "Regras da OWASP (OWASP Core Ruleset)", "nivel": "recomendado",
@@ -379,7 +379,7 @@
         "risco_alto": "⚠️ pode bloquear formulários legítimos: comece em Registrar, nunca direto em Bloquear.",
         "teste_depois": "Depois de mudar para desafio, salve um post e envie um formulário logado; os dois precisam funcionar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs waf/managed-rules/reference/owasp-core-ruleset · I-28 · I-53"
+      "conferido_em": "2026-12-13", "fonte": "docs waf/managed-rules/reference/owasp-core-ruleset"
     },
     {
       "id": "CF-17", "nome": "Limite de requisições (rate limit)", "nivel": "recomendado",
@@ -397,7 +397,7 @@
         "risco_alto": "⚠️ pode barrar visitantes reais: limite baixo demais desafia todo mundo no primeiro acesso.",
         "teste_depois": "Navegue por 10 páginas seguidas numa aba anônima; não pode aparecer desafio."
       },
-      "conferido_em": "2026-12-13", "fonte": "developers.cloudflare.com/waf/rate-limiting-rules §Availability (modificada em 25/08/2026) · I-30 · I-96"
+      "conferido_em": "2026-12-13", "fonte": "developers.cloudflare.com/waf/rate-limiting-rules §Availability (modificada em 25/08/2026)"
     },
     {
       "id": "CF-19", "nome": "Bloqueio de robôs de IA", "nivel": "recomendado",
@@ -413,7 +413,7 @@
         "como_fazer": "Ligue o bloqueio de robôs de IA para todas as páginas.",
         "desfazer": "Desligue no mesmo lugar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs bots/concepts/bot/ai-bots · I-32 · I-89"
+      "conferido_em": "2026-12-13", "fonte": "docs bots/concepts/bot/ai-bots"
     },
     {
       "id": "CF-24", "nome": "Alertas de DDoS, certificado e origem", "nivel": "recomendado",
@@ -429,7 +429,7 @@
         "como_fazer": "Crie três notificações: ataque DDoS HTTP, evento de certificado SSL universal e monitoramento da origem.",
         "desfazer": "Desligue a notificação."
       },
-      "conferido_em": "2026-12-13", "fonte": "API alerting/v3/available_alerts (tipos conferidos em 13/12) · I-37"
+      "conferido_em": "2026-12-13", "fonte": "API alerting/v3/available_alerts (tipos conferidos em 13/12)"
     },
     {
       "id": "AC-06", "nome": "Log de auditoria revisado todo mês", "nivel": "recomendado",
@@ -445,7 +445,7 @@
         "como_fazer": "Abra o log, filtre o último mês e confira as mudanças de DNS, regras e membros.",
         "desfazer": "Não se aplica."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs fundamentals/account/account-security/review-audit-logs · INSUMO AC-06"
+      "conferido_em": "2026-12-13", "fonte": "docs fundamentals/account/account-security/review-audit-logs"
     },
     {
       "id": "CF-22", "nome": "Trava de origem (só a Cloudflare chega ao servidor)", "nivel": "maximo",
@@ -464,7 +464,7 @@
         "risco_alto": "⚠️ pode tirar o site do ar se o servidor exigir o certificado antes de a Cloudflare enviar.",
         "teste_depois": "Abra o site numa aba anônima depois de cada passo."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/authenticated-origin-pull · I-34"
+      "conferido_em": "2026-12-13", "fonte": "docs ssl/origin-configuration/authenticated-origin-pull"
     },
     {
       "id": "CF-25", "nome": "Monitor de scripts no navegador (Page Shield)", "nivel": "maximo",
@@ -480,7 +480,7 @@
         "como_fazer": "Ligue o monitoramento.",
         "desfazer": "Desligue no mesmo lugar."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs client-side-security · I-35 · I-55"
+      "conferido_em": "2026-12-13", "fonte": "docs client-side-security"
     },
     {
       "id": "CF-16", "nome": "Login da Cloudflare na área administrativa (Access)", "nivel": "maximo",
@@ -497,19 +497,19 @@
         "como_fazer": "Crie uma aplicação do tipo self-hosted para o caminho administrativo e uma política que permita só os e-mails da equipe.",
         "desfazer": "Apague a aplicação do Access."
       },
-      "conferido_em": "2026-12-13", "fonte": "docs cloudflare-one/applications · I-36 · I-95 (limite gratuito não verificado)"
+      "conferido_em": "2026-12-13", "fonte": "docs cloudflare-one/applications · (limite gratuito não verificado)"
     }
   ],
   "fora_da_nota": [
-    { "id": "AC-05", "nome": "Tokens de leitura separados dos de escrita", "motivo": "a skill já exige um token só de leitura", "orientacao": "A skill já exige um token só de leitura para o diagnóstico; mantenha os tokens que alteram (deploy, purga) separados e com validade.", "conferido_em": "2026-12-13", "fonte": "DEFINE S3 (ajuste de 13/12) · INSUMO AC-05" },
-    { "id": "CF-15", "nome": "Skip para integrações legítimas", "motivo": "só vale para quem tem integração", "orientacao": "Se um cron ou webhook chama o site, crie antes uma regra de skip por caminho e cabeçalho secreto que pule regras personalizadas, nível de segurança e Super Bot Fight; só então ligue os robôs (CF-18).", "conferido_em": "2026-12-13", "fonte": "INSUMO CF-15 · I-29" },
-    { "id": "CF-20", "nome": "Modo Estou sob ataque (Under Attack)", "motivo": "saber usar, sem estado para pontuar", "orientacao": "Só em emergência: Zona › Visão geral › Modo Estou sob ataque. Desafia todo visitante e quebra service workers; desligue assim que passar.", "conferido_em": "2026-12-13", "fonte": "INSUMO CF-20 · I-21" },
-    { "id": "CF-26", "nome": "MCP da Cloudflare com governança", "motivo": "saber usar", "orientacao": "O MCP oficial da Cloudflare cobre a API inteira e escreve; para diagnóstico, prefira um token só de leitura e recuse pedido de escopo de escrita que você não planejou.", "conferido_em": "2026-12-13", "fonte": "INSUMO CF-26 · I-20 · I-73" },
-    { "id": "AC-02", "nome": "Uma conta por pessoa", "motivo": "prática, sem leitura", "orientacao": "Cada pessoa com o seu login; nada de senha compartilhada. Convide pelo menu de membros da conta.", "conferido_em": "2026-12-13", "fonte": "INSUMO AC-02" },
-    { "id": "AC-03", "nome": "Revisar membros a cada trimestre", "motivo": "prática, sem leitura", "orientacao": "A cada trimestre e na saída de qualquer pessoa, remova quem não precisa mais em Configurações da conta › Membros.", "conferido_em": "2026-12-13", "fonte": "INSUMO AC-03" },
-    { "id": "AC-08", "nome": "Repositório com MFA e varredura de segredos", "motivo": "fica no GitHub, fora da Cloudflare", "orientacao": "No GitHub: MFA obrigatório, secret scanning e push protection ligados. Em repositório privado, secret scanning e push protection dependem do plano do GitHub (Secret Protection, pago); em repositório público são grátis.", "conferido_em": "2026-12-13", "fonte": "INSUMO AC-08" },
-    { "id": "CF-ASN", "nome": "Bloqueio por rede de origem (ASN)", "motivo": "decisão de cada site, sem regra geral", "orientacao": "Bloquear a rede de um provedor de nuvem (por ASN) corta raspagem em massa, mas pode barrar ferramentas legítimas: decida olhando os eventos do WAF.", "conferido_em": "2026-12-13", "fonte": "I-88" },
-    { "id": "CF-GEO", "nome": "Desafio por país", "motivo": "decisão de negócio", "orientacao": "Desafiar países onde você não tem clientes reduz ataque, mas atrapalha cliente em viagem; deixe fora a API e as integrações.", "conferido_em": "2026-12-13", "fonte": "I-88" },
-    { "id": "CF-NIVEL", "nome": "Nível de segurança (security level)", "motivo": "saber usar", "orientacao": "O nível de segurança antigo desafia por reputação de IP; com WAF e robôs bem configurados, ele pode ficar no mínimo.", "conferido_em": "2026-12-13", "fonte": "I-88 · I-21" }
+    { "id": "AC-05", "nome": "Tokens de leitura separados dos de escrita", "motivo": "a skill já exige um token só de leitura", "orientacao": "A skill já exige um token só de leitura para o diagnóstico; mantenha os tokens que alteram (deploy, purga) separados e com validade.", "conferido_em": "2026-12-13", "fonte": "DEFINE S3 (ajuste de 13/12)" },
+    { "id": "CF-15", "nome": "Skip para integrações legítimas", "motivo": "só vale para quem tem integração", "orientacao": "Se um cron ou webhook chama o site, crie antes uma regra de skip por caminho e cabeçalho secreto que pule regras personalizadas, nível de segurança e Super Bot Fight; só então ligue os robôs (CF-18).", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" },
+    { "id": "CF-20", "nome": "Modo Estou sob ataque (Under Attack)", "motivo": "saber usar, sem estado para pontuar", "orientacao": "Só em emergência: Zona › Visão geral › Modo Estou sob ataque. Desafia todo visitante e quebra service workers; desligue assim que passar.", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" },
+    { "id": "CF-26", "nome": "MCP da Cloudflare com governança", "motivo": "saber usar", "orientacao": "O MCP oficial da Cloudflare cobre a API inteira e escreve; para diagnóstico, prefira um token só de leitura e recuse pedido de escopo de escrita que você não planejou.", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" },
+    { "id": "AC-02", "nome": "Uma conta por pessoa", "motivo": "prática, sem leitura", "orientacao": "Cada pessoa com o seu login; nada de senha compartilhada. Convide pelo menu de membros da conta.", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" },
+    { "id": "AC-03", "nome": "Revisar membros a cada trimestre", "motivo": "prática, sem leitura", "orientacao": "A cada trimestre e na saída de qualquer pessoa, remova quem não precisa mais em Configurações da conta › Membros.", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" },
+    { "id": "AC-08", "nome": "Repositório com MFA e varredura de segredos", "motivo": "fica no GitHub, fora da Cloudflare", "orientacao": "No GitHub: MFA obrigatório, secret scanning e push protection ligados. Em repositório privado, secret scanning e push protection dependem do plano do GitHub (Secret Protection, pago); em repositório público são grátis.", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" },
+    { "id": "CF-ASN", "nome": "Bloqueio por rede de origem (ASN)", "motivo": "decisão de cada site, sem regra geral", "orientacao": "Bloquear a rede de um provedor de nuvem (por ASN) corta raspagem em massa, mas pode barrar ferramentas legítimas: decida olhando os eventos do WAF.", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" },
+    { "id": "CF-GEO", "nome": "Desafio por país", "motivo": "decisão de negócio", "orientacao": "Desafiar países onde você não tem clientes reduz ataque, mas atrapalha cliente em viagem; deixe fora a API e as integrações.", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" },
+    { "id": "CF-NIVEL", "nome": "Nível de segurança (security level)", "motivo": "saber usar", "orientacao": "O nível de segurança antigo desafia por reputação de IP; com WAF e robôs bem configurados, ele pode ficar no mínimo.", "conferido_em": "2026-12-13", "fonte": "decisão de projeto da skill" }
   ]
 }

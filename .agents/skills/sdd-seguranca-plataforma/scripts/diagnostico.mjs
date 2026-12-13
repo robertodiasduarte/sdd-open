@@ -153,7 +153,8 @@ export async function executarDiagnostico({ tipo, scope, projeto, respostas = {}
   const json = JSON.stringify(relatorio, null, 2);
   const markdown = escreverMarkdown(relatorio, catalogo);
   const resumo = escreverResumo(relatorio);
-  conferirSemSegredo(`${json}\n${markdown}\n${resumo}`, leitura.listaNegra);
+  conferirSemSegredo(`${json}\n${markdown}\n${resumo}`, leitura.listaNegra, [IPV4, EMAIL]);
+  conferirSemSegredo([...relatorio.itens.flatMap((i) => i.nomes_da_conta), ...relatorio.recusas.map((r) => r.comando)].join('\n'), [], [IPV6]);
   return { codigo: SAIDA.ok, relatorio, json, markdown, resumo, falhas: leitura.falhas, scopeForaDosTimes: leitura.scopeForaDosTimes };
 }
 
@@ -286,7 +287,14 @@ async function principal(argv) {
       'cabecalhos-no-codigo': { type: 'string' }, wordpress: { type: 'string' }, 'respostas-cloudflare': { type: 'string' },
       'anterior-cloudflare': { type: 'string' }, 'fixture-cloudflare': { type: 'string' },
     } }).values;
-  } catch (erro) { console.error(erro.message); return SAIDA.uso; }
+  } catch (erro) {
+    // A mensagem do parseArgs repete o argumento recebido, que pode ser o token colado por engano: nunca a imprima.
+    const opcao = /'(--?[a-z-]+)'/.exec(String(erro.message))?.[1];
+    const conhecida = erro.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION' && opcao && /^--[a-z-]{1,40}$/.test(opcao);
+    console.error(conhecida ? `opção desconhecida: ${opcao}. Veja o uso no topo de scripts/diagnostico.mjs.`
+      : 'chamada errada: confira as opções no topo de scripts/diagnostico.mjs (o valor recebido não é repetido aqui; o token vai só na variável SEGURANCA_CF_TOKEN).');
+    return SAIDA.uso;
+  }
 
   const catalogo = await carregarCatalogo();
   const catalogoCloudflare = await carregarCatalogoCloudflare();
@@ -351,6 +359,8 @@ async function principal(argv) {
     arquivos.push(['relatorio.md', r.markdown]);
   }
   await mkdir(pasta, { recursive: true });
+  // O relatório diz o que está desligado na conta: fica na máquina, fora do git (um .gitignore só desta pasta).
+  await writeFile(join(pasta, '.gitignore'), '*\n', { flag: 'wx' }).catch((e) => { if (e.code !== 'EEXIST') throw e; });
   await gravarRelatorio(pasta, arquivos);
   console.log(resumo);
   if (r?.scopeForaDosTimes) console.log(`AVISO o --scope "${a.scope}" não é o slug de nenhum time da conta; confira com: vercel teams ls`);

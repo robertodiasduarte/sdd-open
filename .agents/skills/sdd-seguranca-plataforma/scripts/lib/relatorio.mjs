@@ -70,7 +70,9 @@ export function montarRelatorio({ catalogo, app, tipo, plano, itens, nota, rotei
   const copiado = (texto) => limparDado(mascararValores(texto, valoresDaConta));
   // Nome de variável é citado como o aluno o escreveu (o VC-09 precisa dele exato); a máscara vale para o resto.
   const variaveis = new Set(nomesDeVariavel);
-  const nomeCopiado = (texto) => (variaveis.has(texto) ? limparDado(texto) : copiado(texto));
+  // Exceção: nome que traz o valor de um segredo (4 caracteres ou mais) é mascarado; o segredo vale mais que o nome exato.
+  const valoresLongos = valoresDaConta.filter((v) => String(v).trim().length >= 4);
+  const nomeCopiado = (texto) => (variaveis.has(texto) ? limparDado(mascararValores(texto, valoresLongos)) : copiado(texto));
   const relatorio = {
     versao_catalogo: catalogo.versao,
     // A chave só existe no relatório da Cloudflare: o da Vercel fica no formato da S1.
@@ -120,7 +122,7 @@ export function escreverMarkdown(relatorio, catalogo, { comPlataformaNoPasso = f
   }
   linhas.push('## Itens', '', '| Estado | Item | Nível | Detalhe |', '|---|---|---|---|');
   for (const i of relatorio.itens.filter((x) => x.valido)) {
-    const nomes = i.nomes_da_conta.length ? ` (${i.nomes_da_conta.map((n) => `\`${n}\``).join(', ')})` : '';
+    const nomes = i.nomes_da_conta.length ? ` (${i.nomes_da_conta.map((n) => marcarDado(n)).join(', ')})` : '';
     const aviso = i.aviso ? ` ⚠️ ${i.aviso}` : '';
     linhas.push(`| ${rotuloDoEstado(i.estado)} | ${i.nome} (${i.id}) | ${SIMBOLO_DO_NIVEL[i.nivel]} | ${i.detalhe}${nomes}${aviso} |`);
   }

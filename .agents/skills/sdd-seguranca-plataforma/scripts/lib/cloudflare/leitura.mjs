@@ -72,7 +72,9 @@ export function lerDns(registros, listaNegra, dominio) {
   exigir(enderecos.every((r) => typeof r.content === 'string' && r.content.length > 0), 'registros DNS (A/AAAA sem conteúdo)');
   for (const r of enderecos) listaNegra.add(String(r.content));
   const comProxy = new Set(enderecos.filter((r) => r.proxied === true).map((r) => r.content));
-  const expostos = enderecos.filter((r) => !r.proxied && comProxy.has(r.content)).map((r) => r.name);
+  const doSite = (r) => r.name === dominio || r.name === `www.${dominio}`;
+  // Exposto: sem proxy no mesmo endereço de um com proxy, ou o próprio site (domínio ou www) num A/AAAA sem proxy.
+  const expostos = [...new Set(enderecos.filter((r) => !r.proxied && (comProxy.has(r.content) || doSite(r))).map((r) => r.name))];
   const txt = registros.filter((r) => r.type === 'TXT');
   const spf = txt.some((r) => r.name === dominio && /^v=spf1\b.*[-~]all$/i.test(semAspas(r.content)));
   const dmarc = txt.some((r) => r.name === `_dmarc.${dominio}` && /\bp=(quarantine|reject)\b/i.test(semAspas(r.content)));

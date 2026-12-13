@@ -238,8 +238,8 @@ test('AT-005 zona pausada ou pendente: saída 2 explicando que a Cloudflare não
   }
 });
 
-test('AT-005 aviso do token com IPv6 comprimido (::1, ::ffff:a00:1): o endereço não sai no resumo', async () => {
-  for (const endereco of ['::1', '::ffff:a00:1']) {
+test('AT-005 aviso do token com IPv6 comprimido (::1, ::ffff:c000:221): o endereço não sai no resumo', async () => {
+  for (const endereco of ['::1', '::ffff:c000:221']) {
     const r = await diagnosticarZona({ fixture: { alterar: { 'token-usuario': comGrupo(`Zone Read ${endereco}`) } } });
     assert.equal(r.codigo, 0);
     assert.ok(!r.resumo.includes(endereco), endereco);

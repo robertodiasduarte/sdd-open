@@ -108,13 +108,20 @@ function base({ recusas, chamadas, rodarPermitido }) {
   };
 }
 
+// A Vercel CLI não precisa do token da Cloudflare: ele nunca vai para o processo dela.
+export function ambienteDaCli(ambiente = process.env) {
+  const env = { ...ambiente, FORCE_COLOR: '0' };
+  delete env.SEGURANCA_CF_TOKEN;
+  return env;
+}
+
 export function criarExecutorCli({ binario = 'vercel', processo = execFile, plataforma = process.platform } = {}) {
   const recusas = [];
   const chamadas = [];
   const rodarPermitido = (chave, args) => new Promise((resolve) => {
     const inicio = Date.now();
     const { arquivo, argumentos } = comandoDoSistema(binario, args, plataforma);
-    processo(arquivo, argumentos, { timeout: LIMITE_MS, maxBuffer: LIMITE_SAIDA_BYTES, env: { ...process.env, FORCE_COLOR: '0' } },
+    processo(arquivo, argumentos, { timeout: LIMITE_MS, maxBuffer: LIMITE_SAIDA_BYTES, env: ambienteDaCli() },
       (falha, stdout, stderr) => {
         const ms = Date.now() - inicio;
         if (falha) {

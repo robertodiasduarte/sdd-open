@@ -405,7 +405,7 @@ portado leva no nome o AT do Open (`AT-004 …`), para a ponte contar.
 |---|---|---|---|---|
 | AT-002 | `.agents/skills/sdd-seguranca-plataforma/scripts/lib/estados.mjs` | `export const TETO_SEM_ESSENCIAL = 5;` | `export const TETO_SEM_ESSENCIAL = 6;` | portal-cliente dá 6,0 em vez de 5,0 |
 | AT-005 | `.agents/skills/sdd-seguranca-plataforma/scripts/lib/executor.mjs` | `default: throw new Error(\`chave fora da lista fechada: ${chave}\`);` | `default: return [chave];` | comando fora da lista aceito |
-| AT-006 | `tests/test_f63_seguranca_plataforma.py` | `REDES_DOC = ` | `REDES_DOC = ["0.0.0.0/0"] or ` | a fixture sabotada com IP público passa |
+| AT-006 | `tests/test_f63_seguranca_plataforma.py` | `FAIXAS_DOC = ` | `FAIXAS_DOC = [ipaddress.ip_network("0.0.0.0/0")] or ` | a fixture sabotada com IP público passa |
 | AT-007 | `sdd/bin/seguranca-plataforma-ficha.py` | `if rel["refazer_ate"] < hoje:` | `if False:` | relatório vencido aparece como em dia |
 
 ---

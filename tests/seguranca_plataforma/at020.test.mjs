@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
-import { join, relative, extname } from 'node:path';
+import { join, relative, extname, sep } from 'node:path';
 import { carregarCatalogoCloudflare } from '../../.agents/skills/sdd-seguranca-plataforma/scripts/diagnostico.mjs';
 import { REGRAS_CLOUDFLARE } from '../../.agents/skills/sdd-seguranca-plataforma/scripts/lib/cloudflare/regras.mjs';
 import { ehLeitura } from '../../.agents/skills/sdd-seguranca-plataforma/scripts/lib/cloudflare/token.mjs';
@@ -59,7 +59,7 @@ test('AT-004 a lista de permissões do token é só de leitura e cobre as 3 pol�
 });
 
 test('AT-004 bundle segue publicável: até 120 arquivos, nomes sem acento e nenhum .xlsx', async () => {
-  const arquivos = (await listar(RAIZ_SKILL)).map((a) => relative(RAIZ_SKILL, a));
+  const arquivos = (await listar(RAIZ_SKILL)).map((a) => relative(RAIZ_SKILL, a).split(sep).join('/'));
   assert.ok(arquivos.length <= LIMITE_DE_ARQUIVOS, `${arquivos.length} arquivos`);
   for (const a of arquivos) {
     assert.match(a, /^[\x20-\x7e]+$/, `nome com acento: ${a}`);

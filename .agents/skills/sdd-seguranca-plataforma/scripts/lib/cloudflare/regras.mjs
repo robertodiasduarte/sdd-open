@@ -109,7 +109,7 @@ export const REGRAS_CLOUDFLARE = Object.freeze({
       : falta(estado.settings.hsts.enabled ? `max-age ${estado.settings.hsts.max_age} abaixo de ${HSTS_IDADE_MINIMA}` : 'HSTS desligado')),
   'CF-06': ({ estado }) => exige(['DNS', estado.dns])
     ?? (estado.dns.expostos.length === 0 ? feito()
-      : falta('registro sem proxy aponta para o mesmo endereço de um com proxy', estado.dns.expostos)),
+      : falta('registro sem proxy deixa à vista o endereço do servidor (o do site, ou o mesmo de um com proxy)', estado.dns.expostos)),
   'CF-07': ({ estado }) => exige(['DNSSEC', estado.dnssec])
     ?? (estado.dnssec.status === 'active' ? feito()
       : estado.dnssec.status === 'pending' ? falta('falta o DS no registro do domínio') : falta('DNSSEC desligado')),

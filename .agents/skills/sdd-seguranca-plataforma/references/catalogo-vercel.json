@@ -28,7 +28,7 @@
     "desfazer": "Na mesma tela é possível remover o método; não remova sem outro método ligado."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Vercel CLI security check (members-no-mfa) · I-105"
+   "fonte": "Vercel CLI security check (members-no-mfa)"
   },
   {
    "id": "PLANO",
@@ -54,7 +54,7 @@
     "desfazer": "Team Settings → Billing permite voltar ao Hobby ao fim do ciclo; recursos do Pro deixam de valer."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Vercel CLI teams ls · INSUMO §0 (decisão do Roberto, 12/12)"
+   "fonte": "Vercel CLI teams ls"
   },
   {
    "id": "VC-09",
@@ -80,7 +80,7 @@
     "desfazer": "Voltar o nome antigo expõe o segredo de novo; não desfaça."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 13 · Vercel CLI env ls e security check · I-40"
+   "fonte": "Vercel CLI env ls e security check"
   },
   {
    "id": "VC-08",
@@ -106,7 +106,7 @@
     "desfazer": "Recriar como Config volta a deixar o valor legível."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 13 · Vercel CLI env ls · I-40, I-13"
+   "fonte": "Vercel CLI env ls"
   },
   {
    "id": "VC-01",
@@ -132,7 +132,7 @@
     "desfazer": "Na mesma tela, desligue ou mude o escopo."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 12 · docs deployment-protection · I-05, I-60"
+   "fonte": "docs deployment-protection"
   },
   {
    "id": "VC-14",
@@ -158,7 +158,7 @@
     "desfazer": "Na lista de regras, desative ou apague a regra e publique."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 14 · docs vercel-waf · I-64, I-104"
+   "fonte": "docs vercel-waf"
   },
   {
    "id": "VC-15",
@@ -184,7 +184,7 @@
     "desfazer": "Na mesma tela, desligue ou volte para Log."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 14 · docs managed-rulesets · I-63, I-104"
+   "fonte": "docs managed-rulesets"
   },
   {
    "id": "AC-08",
@@ -210,7 +210,7 @@
     "desfazer": "Na mesma tela, desligue; não recomendado."
    },
    "conferido_em": "2026-12-13",
-   "fonte": "INSUMO §5 AC-08"
+   "fonte": "decisão de projeto da skill"
   },
   {
    "id": "VC-12",
@@ -236,7 +236,7 @@
     "desfazer": "Marque de novo a opção."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 13 · opção não achada na documentação em 12/12 (I-93)"
+   "fonte": "opção não achada na documentação em 12/12"
   },
   {
    "id": "VC-03",
@@ -262,7 +262,7 @@
     "desfazer": "Na mesma tela, desligue."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 12 · docs protected-source-maps · I-62, I-103"
+   "fonte": "docs protected-source-maps"
   },
   {
    "id": "AC-04",
@@ -288,7 +288,7 @@
     "desfazer": "Crie de novo o token, se algo parar."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Vercel CLI security check (pats-no-expiration) · INSUMO §5"
+   "fonte": "Vercel CLI security check (pats-no-expiration)"
   },
   {
    "id": "VC-22",
@@ -314,7 +314,7 @@
     "desfazer": "Na mesma tela, aumente o valor ou desligue."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 15 · docs spend-management · I-69"
+   "fonte": "docs spend-management"
   },
   {
    "id": "VC-10",
@@ -340,7 +340,7 @@
     "desfazer": "Marque Preview de novo na variável."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 13 · Vercel CLI env ls · I-11, I-12"
+   "fonte": "Vercel CLI env ls"
   },
   {
    "id": "VC-18",
@@ -366,7 +366,7 @@
     "desfazer": "Desative a regra e publique."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 15 · docs rate-limiting · I-65"
+   "fonte": "docs rate-limiting"
   },
   {
    "id": "VC-16",
@@ -391,7 +391,7 @@
     "desfazer": "Volte a ação para Allow."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "docs managed-rulesets · I-63"
+   "fonte": "docs managed-rulesets"
   },
   {
    "id": "VC-05",
@@ -417,7 +417,7 @@
     "desfazer": "Na mesma tela, desligue."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "docs security-settings · I-103"
+   "fonte": "docs security-settings"
   },
   {
    "id": "VC-06",
@@ -443,7 +443,7 @@
     "desfazer": "Ligue de novo a exceção ou gere um novo segredo de bypass."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 12 · docs usage-and-pricing · I-41"
+   "fonte": "docs usage-and-pricing"
   },
   {
    "id": "VC-11",
@@ -469,7 +469,7 @@
     "desfazer": "Remover a conferência reabre a rota."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "docs cron-jobs · I-68",
+   "fonte": "docs cron-jobs",
    "aceita_nao_se_aplica": true
   },
   {
@@ -496,7 +496,7 @@
     "desfazer": "Desative na mesma tela."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 16 · Vercel CLI security vulnerabilities · I-106"
+   "fonte": "Vercel CLI security vulnerabilities"
   },
   {
    "id": "VC-17",
@@ -522,7 +522,7 @@
     "desfazer": "Desligue o conjunto."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 14 · docs managed-rulesets · I-63"
+   "fonte": "docs managed-rulesets"
   },
   {
    "id": "AC-05",
@@ -548,7 +548,7 @@
     "desfazer": "Apague o token extra."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "INSUMO §5 AC-05"
+   "fonte": "decisão de projeto da skill"
   },
   {
    "id": "AC-06",
@@ -574,7 +574,7 @@
     "desfazer": "Nada a desfazer."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "INSUMO §5 AC-06"
+   "fonte": "decisão de projeto da skill"
   },
   {
    "id": "VC-02",
@@ -598,7 +598,7 @@
     "desfazer": "Volte o escopo para Standard Protection."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 12 · docs deployment-protection · I-60"
+   "fonte": "docs deployment-protection"
   },
   {
    "id": "VC-07",
@@ -622,7 +622,7 @@
     "desfazer": "Remova a restrição na mesma tela."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "Aulas 12 e 17 · I-61"
+   "fonte": "decisão de projeto da skill"
   },
   {
    "id": "AC-07",
@@ -646,7 +646,7 @@
     "desfazer": "Desligue o SAML na mesma tela."
    },
    "conferido_em": "2026-12-12",
-   "fonte": "INSUMO §5 AC-07"
+   "fonte": "decisão de projeto da skill"
   }
  ],
  "fora_da_nota": [
@@ -656,7 +656,7 @@
    "motivo": "saber usar, sem estado para pontuar",
    "orientacao": "Durante um ataque, ligue em Project → Firewall → Attack Mode por 1 h; desligue depois. Incomoda visitantes e pode quebrar service workers.",
    "conferido_em": "2026-12-12",
-   "fonte": "docs attack-challenge-mode · I-66"
+   "fonte": "docs attack-challenge-mode"
   },
   {
    "id": "VC-23",
@@ -664,7 +664,7 @@
    "motivo": "saber usar",
    "orientacao": "Treine uma vez: Project → Deployments → versão anterior → Instant Rollback.",
    "conferido_em": "2026-12-12",
-   "fonte": "INSUMO VC-23"
+   "fonte": "decisão de projeto da skill"
   },
   {
    "id": "VC-26",
@@ -672,7 +672,7 @@
    "motivo": "saber usar",
    "orientacao": "Agente diagnostica e propõe; alteração só com a sua aprovação e antes/depois visível.",
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 16 · I-72"
+   "fonte": "decisão de projeto da skill"
   },
   {
    "id": "VC-04",
@@ -680,7 +680,7 @@
    "motivo": "a Vercel mantém sempre ligado",
    "orientacao": "Nada a fazer: logs de build e código-fonte só abrem para o time.",
    "conferido_em": "2026-12-12",
-   "fonte": "docs security-settings · I-67"
+   "fonte": "docs security-settings"
   },
   {
    "id": "VC-13",
@@ -688,7 +688,7 @@
    "motivo": "a Vercel mantém sempre ligado",
    "orientacao": "Nada a configurar; não grave CPF, CNPJ, token nem corpo de requisição em console.log.",
    "conferido_em": "2026-12-12",
-   "fonte": "Aula 13 · I-67"
+   "fonte": "decisão de projeto da skill"
   },
   {
    "id": "VC-21",
@@ -696,7 +696,7 @@
    "motivo": "conta na Nota de segurança do app",
    "orientacao": "Quando saem do código do app, são medidos pela skill sdd-seguranca (Nota de segurança do app).",
    "conferido_em": "2026-12-12",
-   "fonte": "decisão do Roberto, 12/12 · I-14"
+   "fonte": "decisão de projeto da skill"
   }
  ]
 }

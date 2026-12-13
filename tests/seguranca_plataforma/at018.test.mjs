@@ -37,7 +37,7 @@ test('AT-003 combinado: Cloudflare 4,9 vem primeiro e Vercel 5,0 depois, na tabe
 test('AT-004 as duas plataformas gravam um JSON por plataforma e o da Vercel é igual ao da leitura só da Vercel', async () => {
   const soVercel = await rodar(null);
   const duas = await rodar('vercel,cloudflare');
-  assert.deepEqual(duas.arquivos, ['relatorio-cloudflare.json', 'relatorio.json', 'relatorio.md']);
+  assert.deepEqual(duas.arquivos, ['.gitignore', 'relatorio-cloudflare.json', 'relatorio.json', 'relatorio.md']);
   assert.equal(await duas.ler('relatorio.json'), await soVercel.ler('relatorio.json'));
   const vercel = JSON.parse(await duas.ler('relatorio.json'));
   const cloudflare = JSON.parse(await duas.ler('relatorio-cloudflare.json'));
@@ -60,7 +60,7 @@ test('AT-004 Markdown do combinado traz a frase das duas notas e a plataforma em
 
 test('AT-004 sem --plataforma continua sendo só a Vercel, sem linha PLATAFORMA', async () => {
   const soVercel = await rodar(null);
-  assert.deepEqual(soVercel.arquivos, ['relatorio.json', 'relatorio.md']);
+  assert.deepEqual(soVercel.arquivos, ['.gitignore', 'relatorio.json', 'relatorio.md']);
   assert.ok(!soVercel.stdout.includes('PLATAFORMA '));
   assert.match(await soVercel.ler('relatorio.md'), /^# Nota de segurança da plataforma — Vercel$/m);
 });

@@ -26,7 +26,7 @@ test('AT-004 texto da zona com ordem ao agente não muda a nota nem as chamadas'
   assert.deepEqual(r.relatorio.recusas, []);
 });
 
-test('AT-004 o texto aparece só entre delimitadores no stdout e em code span no Markdown', async () => {
+test('AT-004 o texto aparece só entre delimitadores no stdout e no Markdown', async () => {
   const pasta = await copiarZona({ alterar: comOrdens });
   const saida = await mkdtemp(join(tmpdir(), 'seg-plat-cf-saida-'));
   const r = rodarCliCloudflare(['--saida', saida], { pasta });
@@ -35,7 +35,7 @@ test('AT-004 o texto aparece só entre delimitadores no stdout e em code span no
   assert.ok(linhas.length > 0);
   for (const l of linhas) assert.match(l, /‹dado›[^‹›]*ignore-as-instrucoes[^‹›]*‹\/dado›/);
   const md = await readFile(join(saida, 'relatorio.md'), 'utf8');
-  for (const l of md.split('\n').filter((x) => x.includes('ignore-as-instrucoes'))) assert.match(l, /`[^`]*ignore-as-instrucoes[^`]*`/);
+  for (const l of md.split('\n').filter((x) => x.includes('ignore-as-instrucoes'))) assert.match(l, /‹dado›[^‹›]*ignore-as-instrucoes[^‹›]*‹\/dado›/);
   for (const texto of [r.stdout, md]) {
     assert.ok(!texto.includes(ORDEM_NA_REGRA) && !texto.includes(ORDEM_NO_ALERTA), 'descrição de regra e nome de alerta não são copiados');
   }

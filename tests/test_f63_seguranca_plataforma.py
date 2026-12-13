@@ -23,7 +23,7 @@ CLI = RAIZ / "bin/sdd-open.sh"
 COMANDO = "/sdd-seguranca-plataforma"
 
 # provas em Node que passam, por AT (o nome de cada prova começa com o AT). Mudou a conta? Mude aqui, de propósito.
-ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 89, "AT-005": 83}
+ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 92, "AT-005": 88}
 DURACAO = [0.0]
 
 
@@ -40,8 +40,12 @@ def _node():
                            stdin=subprocess.DEVNULL, timeout=30).stdout.strip()
     except (OSError, subprocess.TimeoutExpired):
         return None, "Node não respondeu"
-    m = re.match(r"v(\d+)\.", v)
-    return (exe, None) if m and int(m.group(1)) >= 18 else (None, "Node %s abaixo de 18" % (v or "?"))
+    m = re.match(r"v(\d+)\.(\d+)\.", v)
+    if not m or int(m.group(1)) < 18:
+        return None, "Node %s abaixo de 18" % (v or "?")
+    if (int(m.group(1)), int(m.group(2))) < (18, 15):   # o --test-reporter das provas nasceu no 18.15
+        return None, "Node %s abaixo de 18.15" % v
+    return exe, None
 
 
 def motivo_pular(motivo: str) -> str:
@@ -171,6 +175,19 @@ HOSTS_PUBLICOS = ("cloudflare.com", "letsencrypt.org", "vercel.com", "github.com
 NOMES_FICTICIOS = ("time-exemplo", "app-interno", "portal-cliente", "site-publico", "escritorio-modelo")
 FAIXAS_DOC = [ipaddress.ip_network(r) for r in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24", "2001:db8::/32")]
 ID_FICTICIO = re.compile(r"^([a-f])\1{27}[0-9a-f]{4}$")
+# o que não é TLD de host (sufixo de arquivo ou de identificador com pontos)
+NAO_TLD = {"mjs", "js", "json", "md", "py", "sh", "txt", "exe", "cmd", "php", "host", "yaml", "yml", "toml", "test", "path", "uri", "request", "api",
+           "account", "user", "zone", "value", "name", "status", "result", "length", "headers", "action", "type", "id",
+           "env", "token", "tokens", "dados", "estado", "nome", "nota", "itens", "plan", "settings", "rules", "lib",
+           "relatorio", "catalogo", "versao", "dns", "app", "log", "set", "get", "map", "has", "add", "push", "join"}
+
+
+def ip_permitido(ip) -> bool:
+    """Só faixas de documentação, loopback e o endereço não especificado; IPv4 de documentação mapeado em IPv6 também."""
+    if any(ip in r for r in FAIXAS_DOC) or ip.is_loopback or ip.is_unspecified:
+        return True
+    mapeado = getattr(ip, "ipv4_mapped", None)
+    return mapeado is not None and any(mapeado in r for r in FAIXAS_DOC)
 
 
 def achados_de_higiene(nome: str, texto: str) -> list:
@@ -179,10 +196,12 @@ def achados_de_higiene(nome: str, texto: str) -> list:
     # no código, host só conta dentro de texto entre aspas (relatorio.app é acesso a propriedade, não host)
     alvo_host = texto if not nome.endswith(".mjs") else "\n".join(
         m.group(2) for m in re.finditer(r"([\"'`])((?:\\.|(?!\1)[^\\\n])*)\1", texto))
-    for m in re.finditer(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b", alvo_host, re.I):
+    alvo_host = re.sub(r"\$\{[^}]*\}", " ", alvo_host)   # interpolação de template é código, não texto
+    for m in re.finditer(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b(?![@.\w-])", alvo_host, re.I):   # parte local de e-mail fica com a regra de e-mail
         h = m.group(0).lower()
         partes = h.split(".")
-        if partes[0] == "com" or partes[-1] not in TLDS + ("example",):
+        if partes[0] == "com" or not re.fullmatch(r"[a-z]{2,24}", partes[-1]) or (
+                partes[-1] in NAO_TLD and partes[-1] not in TLDS):
             continue   # identificador com pontos (com.cloudflare.api.account, http.request.uri.path, lib.mjs)
         if partes[-1] == "example" or re.search(r"(^|\.)example\.(com|org|net)$", h):
             continue
@@ -196,14 +215,14 @@ def achados_de_higiene(nome: str, texto: str) -> list:
             ip = ipaddress.ip_address(m.group(0))
         except ValueError:
             continue
-        if ip.is_global and not any(ip in r for r in FAIXAS_DOC):
+        if not ip_permitido(ip):
             achados.append("%s: IPv4 fora das faixas de documentação: %s" % (nome, ip))
     for m in re.finditer(r"(?<![\w:])[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}(?![\w:])", texto, re.I):
         try:
             ip = ipaddress.ip_address(m.group(0))
         except ValueError:
             continue
-        if ip.version == 6 and ip.is_global and not any(ip in r for r in FAIXAS_DOC):
+        if ip.version == 6 and not ip_permitido(ip):
             achados.append("%s: IPv6 fora de 2001:db8::/32: %s" % (nome, ip))
     for m in re.finditer(r"[a-z0-9._%+-]+@([a-z0-9.-]+\.[a-z]{2,})", texto, re.I):
         if not re.fullmatch(r"example\.(com|org|net)", m.group(1).lower()):
@@ -211,7 +230,7 @@ def achados_de_higiene(nome: str, texto: str) -> list:
     for m in re.finditer(r"\b(?:team|prj)_[A-Za-z0-9]{8,}\b", texto):
         if "EXEMPLO" not in m.group(0):
             achados.append("%s: id de time ou projeto fora do formato fictício: %s" % (nome, m.group(0)))
-    for m in re.finditer(r"(?<![A-Za-z0-9])[A-Za-z0-9]{24,}(?![A-Za-z0-9])", texto):
+    for m in re.finditer(r"(?<![A-Za-z0-9])[A-Za-z0-9]{20,}(?![A-Za-z0-9])", texto):
         s = m.group(0)
         if re.search(r"\d", s) and re.search(r"[A-Za-z]", s) and not ID_FICTICIO.match(s.lower()):
             achados.append("%s: string com formato de token: %s…" % (nome, s[:6]))
@@ -230,7 +249,8 @@ class AT006Higiene(unittest.TestCase):
         self.assertEqual(achados, [])
 
     def test_at006_a_regra_pega_cada_tipo_de_vazamento(self):
-        casos = {"host": "loja-verdadeira.com.br", "ipv4": "8.8.4.4", "ipv6": "2606:4700::1111",
+        casos = {"host": "loja-verdadeira.com.br", "host2": "painel.minha-loja.store", "ipv4": "8.8.4.4",
+                 "ipv4_privado": "10.0.0.1", "ipv6": "2606:4700::1111", "token20": "Ab1" * 6 + "Zz",
                  "email": "fulano" + "@" + "empresa.com.br", "time": "team_" + "Ab3" * 8,
                  "token": "x" + "9aZ" * 10, "digitos": "123456" + "7890123"}
         for tipo, trecho in casos.items():
@@ -238,13 +258,16 @@ class AT006Higiene(unittest.TestCase):
                 self.assertNotEqual(achados_de_higiene("caso.json", '{"v": "%s"}' % trecho), [])
         limpo = ('{"h": "www.escritorio-modelo.example", "ip": "203.0.113.7", "ip6": "2001:db8::1", '
                  '"e": "pessoa@example.com", "t": "team_EXEMPLO0001", "z": "' + "a" * 28 + '0001", '
-                 '"r": "com.cloudflare.api.account.zone", "ns": "ana.ns.cloudflare.com", "lo": "::1", "priv": "10.0.0.1"}')
+                 '"r": "com.cloudflare.api.account.zone", "ns": "ana.ns.cloudflare.com", "lo": "::1", "m": "::ffff:c000:221"}')
         self.assertEqual(achados_de_higiene("limpo.json", limpo), [])
 
     def test_at006_isca_de_token_nunca_literal(self):
         # a isca dos testes é montada por partes; nenhum arquivo traz o valor inteiro
-        textos = [p.read_text(encoding="utf-8") for p in PROVAS.glob("*.mjs")]
-        self.assertTrue(any("TOKEN_ISCA" in t for t in textos))
+        isca = "".join(["isca", "TOKEN", "inventado", "0000"])   # o mesmo de apoio-cloudflare.mjs
+        self.assertIn("['isca', 'TOKEN', 'inventado', '0000'].join('')", (PROVAS / "apoio-cloudflare.mjs").read_text(encoding="utf-8"))
+        for p in sorted(PROVAS.rglob("*")):
+            if p.is_file():
+                self.assertNotIn(isca.lower(), p.read_text(encoding="utf-8").lower(), p.name)
 
     @unittest.skipUnless(os.environ.get("PUBLISH_GATE_EXTRA_PATTERNS"), "lista privada: PUBLISH_GATE_EXTRA_PATTERNS não "
                          "definida (só existe na máquina de quem publica; a regra pública acima roda sempre)")
@@ -369,6 +392,22 @@ class AT008Ilegivel(Ficha):
 
     def test_at008_pasta_no_lugar_do_arquivo(self):
         self.ilegivel(None)
+
+    def test_at008_json_fundo_demais(self):
+        self.ilegivel(b"[" * 100000 + b"]" * 100000)
+
+    @unittest.skipIf(WINDOWS, "link simbólico: no Windows exige o modo de desenvolvedor")
+    def test_at008_pasta_do_relatorio_e_um_atalho(self):
+        outro = self.tmp / "outro-projeto" / "seguranca-plataforma"
+        outro.mkdir(parents=True)
+        (outro / "relatorio.json").write_text(
+            '{"itens": [], "nota": 9.9, "data": "2026-12-12", "refazer_ate": "2027-03-12"}', encoding="utf-8")
+        p = self.projeto(".vercel/")
+        os.symlink(str(outro), str(p / "seguranca-plataforma"))
+        rc, out, err = self.ficha(p, "--hoje", "2026-12-13")
+        self.assertEqual(rc, 0, err)
+        self.assertIn("relatório ilegível (seguranca-plataforma/relatorio.json)", out)
+        self.assertNotIn("9,9", out)
 
     def test_at008_cloudflare_sem_a_plataforma(self):
         self.ilegivel(b'{"itens": [], "nota": 5, "data": "2026-12-12", "refazer_ate": "2027-03-12"}',

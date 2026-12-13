@@ -115,9 +115,9 @@ Quando terminar a conferência:
 2. Se não for reler nesta semana, revogue o token: **Tokens de API › ⋯ › Revogar**. Um token revogado não volta.
    Para reler depois, crie outro com a mesma lista.
 
-## Exemplo real do que o item "Tokens com data de validade" pega
+## Exemplo do que o item "Tokens com data de validade" pega
 
-Num caso real, a leitura achou um token de usuário chamado "WordPress", criado havia mais de um ano para um plugin.
-Ele não tinha validade, ainda podia alterar as configurações da zona e não era usado havia mais de 7 meses. Um token
+Um caso comum: um token de usuário criado há muito tempo para um plugin, sem validade, que ainda pode alterar as
+configurações da zona e que ninguém usa há meses. Um token
 esquecido assim continua podendo mudar o site, e quem o encontrar num backup antigo do plugin pode usá-lo. O passo
 do roteiro é revogá-lo ou dar uma data de validade a ele.
