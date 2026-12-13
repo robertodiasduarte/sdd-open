@@ -157,9 +157,10 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE/GAT
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-13 · sdd/bin/adversarial-review.sh
-**VERDICT do advisor:** APROVADO na rodada 3 ("A revisão não encontrou defeitos"); `sdd-fluxo.sh loop`: BLOQUEADO por teto, com a revisão contada como inválida porque o auditor nunca rodou (`auditor_exit=65`)
+**VERDICT do advisor:** APROVADO na rodada 4, revisor e auditor completos, 0 achados (`sdd-fluxo.sh loop --teto 4`: PRONTO; `adversarial-review.sh --conferir`: CONFERE, diversidade vendor)
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE.md`
-**Proveniência:** revisor `codex` (gpt-6.1-sol) nas 4 rodadas (D1, 1, 2, 3); auditor `openrouter:deepseek/deepseek-v4-flash` falhou por credencial em todas (OPENROUTER_API_KEY fora do ambiente da sessão); nenhuma engine trocada
+**Proveniência:** revisor `codex` (gpt-6.1-sol) nas 5 rodadas (D1, 1 a 4); auditor `openrouter:deepseek/deepseek-v4-flash` falhou por credencial nas rodadas D1 a 3 (OPENROUTER_API_KEY fora do ambiente da sessão) e rodou na 4 (US$ 0,0018); nenhuma engine trocada; revisor2 dispensado na rodada 4 (sem superfície de risco)
+**Teto:** o laço tem teto de 3 rodadas; a rodada 4 foi só a revisão completa do mesmo código da 3, com o auditor, e rodou com `--teto 4`
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -168,7 +169,8 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE/GAT
 | 1 | R2: o anexo já na padrão saía 20 quando outra frente mudou no meio | MED | APLICADA | `test_o_mesmo_pedido_com_a_fila_mudada_por_outra_sessao_sai_0`, vermelho antes |
 | 2 | R1: a investigação era varrida antes da troca do `{{CODIGO}}` | HIGH | APLICADA | `EXTERNAL_REVIEW_20261213-141100`; `test_o_texto_final_com_o_codigo_trocado_e_o_conferido`, vermelho antes |
 | 2 | R2: subpasta de `sdd/anexos/<ID>/` aparecia como anexo no prompt | LOW | APLICADA | `test_subpasta_nao_entra_na_lista`, vermelho antes |
-| 3 | sem achados | - | - | `EXTERNAL_REVIEW_20261213-141817` |
+| 3 | sem achados (só o revisor) | - | - | `EXTERNAL_REVIEW_20261213-141817` |
+| 4 | sem achados (revisor e auditor) | - | - | `EXTERNAL_REVIEW_20261213-152628` |
 
 ---
 
@@ -187,7 +189,7 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE/GAT
 | 1 | as 3 sabotagens saíram INCONCLUSIVO na 1ª chamada: o `--cmd` rodava `-m unittest tests.test_f62_anexo` na raiz da cópia, e o import de `apoio` falhava | `--cmd 'cd tests && … -m unittest test_f62_anexo.<Classe>'`; candidato ao playbook | pequeno |
 | 2 | o AT-009 saía vermelho no antes: o `quadro --json` traz o sha do commit | o teste compara com os shas normalizados (`sem_commit`) | pequeno |
 | 3 | o teste da F53 fatia 2 fixava a `sdd-roadmap` 1.6.0 (LM-061) | "1.6.0 ou maior" | pequeno |
-| 4 | o auditor da revisão externa não rodou em nenhuma rodada (credencial) | registrado no ledger e no Advisor Ledger; a dispensa ou a nova rodada é decisão da pessoa na release | - |
+| 4 | o auditor da revisão externa não rodou nas rodadas D1 a 3 (credencial fora do ambiente) | o Roberto apontou `~/.config/rdd-eval.env`; a rodada 4 carregou só a variável no comando e completou | pequeno |
 | 5 | os 10 `AT-nnn.antes.log` da 1ª gravação mostravam a falha dos testes, mas terminavam em `[exit=0]` (o exit gravado não era o do comando) e sem o `-v` do log de depois; o `report-lint` recusou | refeitos numa cópia limpa da `origin/main` com o teste final e o mesmo comando do log de depois: 9 vermelhos (exit 1) e o AT-009 verde; os logs de depois refeitos no código final | pequeno |
 
 ---
@@ -209,7 +211,7 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE/GAT
 **Contrato de aceite (passo 1.5 da `sdd-build`):** N.A. (1 camada)
 **Veredito do avaliador (C1):**
 
-avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código (3 rodadas) e as 3 sabotagens, refeitas no commit final.
+avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código (4 rodadas, a última com o auditor) e as 3 sabotagens, refeitas no commit final.
 
 ---
 
