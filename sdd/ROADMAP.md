@@ -199,3 +199,9 @@ corte: v2.31.1
 - prioridade: média
 - esforco: girafa
 - decisao: encerrada 2026-12-11, s1 (v2.48.0) e s2 (v2.50.0) publicadas; código da frente, da feature e da fatia
+
+## F60 Chave secreta barrada no commit e antes de publicar
+- features: CHAVE_SECRETA_NO_COMMIT
+- por que: a sb_secret_ do Supabase passa pela S11 e pelo segredos.py sem aviso, e o alarme de commit não procura chave de API (investigação RDD INVESTIGACAO_SEGURANCA_AMEACAS_AGENTICAS, D-2, 13/12)
+- prioridade: alta
+- esforco: formiga
