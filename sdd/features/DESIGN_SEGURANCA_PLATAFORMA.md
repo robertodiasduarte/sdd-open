@@ -25,7 +25,7 @@
    tests/*.mjs ──────────── reescritos sobre o gabarito fictício ──▶ tests/seguranca_plataforma/*.test.mjs
    tests/fixtures/** ────── NÃO vêm (conta real) ────────────────▶   tests/seguranca_plataforma/fixtures/{time-exemplo,escritorio-modelo}/
 
- tests/test_f63_seguranca_plataforma.py  ── roda `node --test` (Node ≥ 18) e as provas de higiene, ficha e textos
+ tests/test_f63_seguranca_plataforma.py  ── roda `node --test` (Node ≥ 20) e as provas de higiene, ficha e textos
  sdd/bin/seguranca-plataforma-ficha.py   ── linha "nota da plataforma" para ## Falta (Python 3.9, sem rede)
         ▲
         └── .agents/skills/sdd-release (item da ficha)  ·  sdd-seguranca (ponteiro)  ·  sdd-checar-ambiente (aviso Node)
@@ -37,7 +37,7 @@
 
 | Component | Purpose | Technology |
 |-----------|---------|------------|
-| Skill `sdd-seguranca-plataforma` | diagnóstico só de leitura da Vercel (CLI) e da Cloudflare (API GET), nota 0–10 por plataforma, roteiro e relatório local | Node ≥ 18, ESM `.mjs`, sem dependência npm |
+| Skill `sdd-seguranca-plataforma` | diagnóstico só de leitura da Vercel (CLI) e da Cloudflare (API GET), nota 0–10 por plataforma, roteiro e relatório local | Node ≥ 20, ESM `.mjs`, sem dependência npm |
 | Provas em Node | comportamento da skill sobre fixtures fictícias | `node --test` |
 | Ponte Python | roda as provas em Node pela suíte `unittest`, pula sem Node, confere higiene e textos | Python 3.9 stdlib |
 | Linha da ficha | lembra de medir a plataforma na release | Python 3.9 stdlib |
@@ -64,10 +64,10 @@ mais testes no arquivo correspondente).
 | **Status** | Accepted | · | **Date** | 2026-12-13 |
 
 **Context:** a suíte do repositório é `python3 -m unittest`; o CI e o gate só rodam isso. `tests/` entra no pacote.
-**Choice:** `tests/test_f63_seguranca_plataforma.py` acha um `node` ≥ 18 (`shutil.which` + `node --version`), roda
+**Choice:** `tests/test_f63_seguranca_plataforma.py` acha um `node` ≥ 20 (`shutil.which` + `node --version`), roda
 `node --test --test-reporter=tap tests/seguranca_plataforma/` uma vez por classe (cache no módulo) e cada classe de AT
 confere, no TAP, que os testes com o prefixo dela passaram (`ok N - AT-002 …`) e que o número esperado deles rodou.
-Sem Node ou com Node < 18, as classes que dependem dele chamam `skipTest` com o motivo e a contagem ("Node ≥ 18
+Sem Node ou com Node < 20, as classes que dependem dele chamam `skipTest` com o motivo e a contagem ("Node ≥ 20
 ausente: 87 provas em Node da sdd-seguranca-plataforma puladas", N = soma de `ESPERADO`); as de texto, higiene e ficha rodam sempre.
 **Rationale:** um gate só; o Windows e o Mac rodam como sempre; nenhum `package.json`.
 **Alternatives Rejected:** 1. passo próprio de `node --test` no CI — o gate local não o veria · 2. provas dentro da
@@ -120,7 +120,7 @@ pasta no lugar do arquivo, erro de leitura (`OSError`) — vira a linha "relató
 (bin/sdd-open.sh:1009-1017); o `skill-lint.py --conversa` exige `## Como falar com o aluno`, a linha de versão e
 `references/como-falar.md`.
 **Choice:** o arquivo não vem. O SKILL.md ganha frontmatter do Open (`name`, `description` ≤ 1024, `compatibility`
-com Node ≥ 18 e Vercel CLI, `license: MIT`, `metadata` com `author`, `version: "1.0.0"`, `updated: "2026-12"`,
+com Node ≥ 20 e Vercel CLI, `license: MIT`, `metadata` com `author`, `version: "1.0.0"`, `updated: "2026-12"`,
 `source`, `fase: "Seg"`), a linha `sdd-seguranca-plataforma v1.0.0 · dez/2026`, a linha de assinatura e a seção de
 conversa com a tabela de etapas (1 Tipo e onde roda · 2 Ler · 3 Nota · 4 Roteiro · 5 Reler). As regras, o
 diagnóstico e a nota da SKILL.md de origem ficam, com "aluno contador" trocado por "quem publica o app". O
@@ -136,7 +136,7 @@ preenchido e um exemplo com pergunta (`Sua decisão`, recomendada primeiro, `nã
 
 **Context:** 4 testes e 2 títulos fixam "26 skills"; o guia do aluno pede `#### <nome>` por skill.
 **Choice:** trocar 26 por 27 nesses pontos (os testes que conferem o título também), acrescentar a skill na tabela
-dos 2 READMEs e uma seção `#### sdd-seguranca-plataforma` no `docs/pt-BR/guia-do-aluno.md`, dizendo que pede Node ≥ 18
+dos 2 READMEs e uma seção `#### sdd-seguranca-plataforma` no `docs/pt-BR/guia-do-aluno.md`, dizendo que pede Node ≥ 20
 e é para quem já publica. Não entra no `sdd-starter` (scripts/starter/lista.txt fica igual).
 **Rationale:** LM-061: número fixo em teste quebra calado.
 **Alternatives Rejected:** 1. trocar a contagem por `>= 26` — afrouxa asserção (proibido pelo AT-010).
@@ -152,7 +152,7 @@ existente do item da ficha que já cita `seguranca-app.sh --ficha` (nenhuma linh
 para `references/seguranca.md`, numa subseção "Nota da plataforma". Na `sdd-seguranca`, uma linha na seção de modos:
 "configuração da Vercel ou da Cloudflare (firewall, proteção, token, zona) ⇒ skill `sdd-seguranca-plataforma`". Na
 `sdd-checar-ambiente`, o `checar.sh` acrescenta, só com `.agents/skills/sdd-seguranca-plataforma/` presente e sem
-`node` ≥ 18, um `add_arrumar` "Node ≥ 18 é necessário para a sdd-seguranca-plataforma" (o texto do AT-009) com o conserto
+`node` ≥ 20, um `add_arrumar` "Node ≥ 20 é necessário para a sdd-seguranca-plataforma" (o texto do AT-009) com o conserto
 "instale o Node LTS (nodejs.org) e abra o terminal de novo". As 3 skills sobem a versão (patch ou minor).
 **Rationale:** avisar sem bloquear e sem estourar o teto.
 **Alternatives Rejected:** 1. aviso no Passo 0 da `sdd-new-session` — é a S6.
@@ -264,7 +264,7 @@ investigada (fixture, régua ou conta) antes de mudar qualquer lado; nunca se aj
 | 13 | `sdd/bin/seguranca-plataforma-ficha.py` | Create | linha "nota da plataforma" | build | — |
 | 14 | `.agents/skills/sdd-release/SKILL.md` e `references/seguranca.md` | Modify | item da ficha cita a linha nova | build | 13 |
 | 15 | `.agents/skills/sdd-seguranca/SKILL.md` | Modify | ponteiro para a skill nova | build | 8 |
-| 16 | `.agents/skills/sdd-checar-ambiente/SKILL.md` e `scripts/checar.sh` | Modify | aviso de Node ≥ 18 | build | 8 |
+| 16 | `.agents/skills/sdd-checar-ambiente/SKILL.md` e `scripts/checar.sh` | Modify | aviso de Node ≥ 20 | build | 8 |
 | 17 | `MANIFEST.txt` | Modify | arquivos novos do pacote | build | 1–13 |
 | 18 | `README.md`, `README.pt-BR.md`, `docs/pt-BR/guia-do-aluno.md` | Modify | 27 skills e a seção da skill | build | 8 |
 | 19 | testes com a contagem 26 e as versões das 3 skills tocadas (`test_skill_lint.py`, `test_conversa.py`, `test_docs.py`, `test_f21_textos.py`, `test_f27_textos.py` e os que o `grep` achar) | Modify | 26 → 27; versões novas | build | 8, 14–16 |
@@ -323,7 +323,7 @@ def _node():
         return None, "Node ausente"
     v = subprocess.run([exe, "--version"], capture_output=True, encoding="utf-8", errors="replace").stdout.strip()
     m = re.match(r"v(\d+)\.", v)
-    return (exe, None) if m and int(m.group(1)) >= 18 else (None, f"Node {v or '?'} abaixo de 18")
+    return (exe, None) if m and int(m.group(1)) >= 20 else (None, f"Node {v or '?'} abaixo de 20")
 
 _TAP = None
 def tap():
@@ -414,7 +414,7 @@ portado leva no nome o AT do Open (`AT-004 …`), para a ponte contar.
 
 | Error | Handling |
 |---|---|
-| Node ausente ou < 18 | provas puladas com motivo; `checar.sh` avisa só com a skill instalada |
+| Node ausente ou < 20 | provas puladas com motivo; `checar.sh` avisa só com a skill instalada |
 | relatório ilegível (JSON inválido, não UTF-8, campo ausente, pasta, erro de leitura) | linha "relatório ilegível", exit 0 |
 | `node --test` passa de 120 s | classe falha com a mensagem do tempo; o `_TAP` guarda código 124 |
 | `--raiz` inexistente ou argumento desconhecido | exit 64 com causa e conserto |

@@ -888,14 +888,14 @@ if [ -f "${RAIZ}/sdd/bin/seguranca-skill.py" ]; then
 fi
 
 # ── 9b. Node para a sdd-seguranca-plataforma (F63) ───────────────────────────
-# Só com a skill instalada no projeto. A skill roda em Node ≥ 18 (a Vercel CLI que ela lê também exige Node).
+# Só com a skill instalada no projeto. A skill roda em Node ≥ 20 (a Vercel CLI que ela lê também exige Node).
 # Nunca 🔴: sem Node, o resto do SDD funciona; só a nota da plataforma não roda.
 if [ -n "${RAIZ}" ] && [ -d "${RAIZ}/.agents/skills/sdd-seguranca-plataforma" ]; then
   NODE_MAIOR=""
   tem node && NODE_MAIOR="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null </dev/null | tr -d '\r')"
   case "${NODE_MAIOR}" in ''|*[!0-9]*) NODE_MAIOR=0 ;; esac
-  if [ "${NODE_MAIOR}" -lt 18 ]; then
-    add_arrumar "Node ≥ 18 é necessário para a sdd-seguranca-plataforma" \
+  if [ "${NODE_MAIOR}" -lt 20 ]; then
+    add_arrumar "Node ≥ 20 é necessário para a sdd-seguranca-plataforma" \
                 "instale o Node LTS (nodejs.org) e abra o terminal de novo"
   fi
 fi

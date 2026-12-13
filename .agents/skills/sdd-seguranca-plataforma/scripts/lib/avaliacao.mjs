@@ -142,7 +142,7 @@ export function avaliarItens(catalogo, leitura, { tipo, respostas = {}, regras =
     const regra = regras[item.id];
     const resposta = () => responder(item, respostas);
     const r = item.fonte_leitura === 'pergunta' && !regra ? resposta()
-      : regra ? regra({ estado: leitura.estado, tipo, resposta, item }) : naoLido('sem regra de leitura');
+      : regra ? regra({ estado: leitura.estado, tipo, resposta, item, contexto }) : naoLido('sem regra de leitura');
     if (tipo === 'publico' && r.estado === 'plano_nao_tem') {
       return { ...base, valido: false, estado: 'nao_vale', detalhe: 'site público pode ficar no plano gratuito', nomes: [] };
     }

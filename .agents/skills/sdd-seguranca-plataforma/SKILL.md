@@ -1,7 +1,7 @@
 ---
 name: sdd-seguranca-plataforma
 description: "Nota de segurança da plataforma (0 a 10) de um app publicado na Vercel e/ou com o domínio na Cloudflare, do SDD Open: lê a conta só para conferir (lista fechada de comandos da Vercel CLI; só GET na API da Cloudflare, com token só de leitura), explica cada configuração e conduz um passo a passo para subir a nota, sem alterar nada na conta. Use quando pedirem para conferir a segurança da Vercel ou da Cloudflare (proteção de pré-visualização, firewall, variáveis, zona, DNS, SSL, WAF, robôs, token de API), quando a ficha da sdd-release disser 'Nota da plataforma: nunca medida' ou 'vencida', ou quando disserem /sdd-seguranca-plataforma. Não use para a segurança do código do app (cabeçalhos do código, banco, login): isso é a Nota de segurança do app, da sdd-seguranca."
-compatibility: "Requer Node ≥ 18 (o 18 ou mais novo). Para a Vercel, a Vercel CLI instalada e logada (vercel whoami). Para a Cloudflare, um token de usuário só de leitura na variável SEGURANCA_CF_TOKEN. Só lê; nunca altera a conta."
+compatibility: "Requer Node ≥ 20 (o 20 ou mais novo). Para a Vercel, a Vercel CLI instalada e logada (vercel whoami). Para a Cloudflare, um token de usuário só de leitura na variável SEGURANCA_CF_TOKEN. Só lê; nunca altera a conta."
 license: MIT
 metadata:
   author: Roberto Dias Duarte
@@ -77,7 +77,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
    painel, seguindo `references/token-cloudflare.md`. O token fica só na variável `SEGURANCA_CF_TOKEN` do terminal,
    nunca num argumento de comando (ficaria no histórico). Se um valor com cara de token aparecer na conversa, não
    repita e conduza: revogar, criar outro, guardar pelo terminal.
-6. **Sem Node 18 ou mais novo, pare** (⏸️): `node --version` mostra a versão; instale o Node LTS (nodejs.org) e abra o
+6. **Sem Node 20 ou mais novo, pare** (⏸️): `node --version` mostra a versão; instale o Node LTS (nodejs.org) e abra o
    terminal de novo. Nada foi lido.
 
 ## Como conduzir

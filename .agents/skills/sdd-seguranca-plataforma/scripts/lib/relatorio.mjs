@@ -1,5 +1,6 @@
 // Relatório: JSON de formato fixo, Markdown para o aluno e resumo curto para o agente.
 // Texto lido da conta é dado: limpo, curto e sempre entre delimitadores. Nada é gravado se um segredo aparecer.
+import { isIPv6 } from 'node:net';
 import { ESTADOS, NOME_DO_TIPO, SIMBOLO_DO_NIVEL, DIAS_PARA_REFAZER, rotuloDoEstado } from './estados.mjs';
 
 const TAMANHO_MAXIMO_DE_DADO = 120;
@@ -11,7 +12,15 @@ export class SegredoNaSaida extends Error {}
 export const NOME_DA_PLATAFORMA = Object.freeze({ vercel: 'Vercel', cloudflare: 'Cloudflare' });
 // Guarda extra do módulo Cloudflare (Decision 3 da S3): IP e e-mail nunca saem, mesmo que algo os tenha copiado.
 export const IPV4 = /\b(?:\d{1,3}\.){3}\d{1,3}\b/;
-export const IPV6 = /\b[0-9a-f]{1,4}(?::[0-9a-f]{0,4}){2,7}\b/i;
+// IPv6 tem formas demais para uma regex só (::1, 2001:db8::, ::ffff:192.0.2.1) e uma regex larga pega hora (12:30:45).
+// Por isso cada trecho de hexadecimais, pontos e dois-pontos com 2 ou mais ':' é conferido pelo próprio Node (isIPv6).
+const CANDIDATO_IPV6 = /(?<![\w.:])[0-9a-f.:]*:[0-9a-f.:]*(?![\w:])/gi;
+const ipv6Valido = (trecho) => (trecho.match(/:/g) ?? []).length >= 2 && isIPv6(trecho.replace(/\.+$/, ''));
+export function trocarIPv6(texto, por = '***') {
+  return String(texto ?? '').replace(CANDIDATO_IPV6, (t) => (ipv6Valido(t) ? t.replace(/^(.*?)(\.*)$/, `${por}$2`) : t));
+}
+// Mesmo formato de uma regex para conferirSemSegredo: só o test.
+export const IPV6 = Object.freeze({ test: (texto) => (String(texto ?? '').match(CANDIDATO_IPV6) ?? []).some(ipv6Valido) });
 export const EMAIL = /[^\s@‹›]+@[^\s@‹›]+\.[a-z]{2,}/i;
 
 export function limparDado(texto) {

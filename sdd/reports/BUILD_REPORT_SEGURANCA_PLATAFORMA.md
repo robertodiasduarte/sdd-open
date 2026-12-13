@@ -19,7 +19,7 @@ A skill `seguranca-plataforma` da RDD entra no Open como `sdd-seguranca-platafor
 nota de segurança da Vercel e da Cloudflare só lendo a conta: lista fechada de comandos e só GET. As 165 provas da
 fonte foram reescritas sobre dado fictício (`time-exemplo` e `escritorio-modelo.example`), mais 13 novas, num total de
 178, e a ponte Python as liga ao Verify Gate. A release ganha a linha "Nota da plataforma" em `## Falta`
-(`sdd/bin/seguranca-plataforma-ficha.py`, sem rede). O `checar.sh` avisa quando falta Node ≥ 18. O pacote passa a ter
+(`sdd/bin/seguranca-plataforma-ficha.py`, sem rede). O `checar.sh` avisa quando falta Node ≥ 20. O pacote passa a ter
 27 skills.
 
 | Metric | Value |

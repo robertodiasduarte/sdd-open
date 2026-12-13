@@ -19,7 +19,7 @@ import { lerConta } from './lib/leitura.mjs';
 import { avaliarItens } from './lib/avaliacao.mjs';
 import { calcularNota } from './lib/nota.mjs';
 import { montarRoteiro } from './lib/roteiro.mjs';
-import { montarRelatorio, escreverMarkdown, escreverResumo, conferirSemSegredo, SegredoNaSaida, IPV4, IPV6, EMAIL, marcarDado, mascararValores } from './lib/relatorio.mjs';
+import { montarRelatorio, escreverMarkdown, escreverResumo, conferirSemSegredo, SegredoNaSaida, IPV4, IPV6, EMAIL, trocarIPv6, marcarDado, mascararValores } from './lib/relatorio.mjs';
 import { escreverMarkdownCombinado, escreverResumoCombinado } from './lib/relatorio-combinado.mjs';
 import { criarExecutorApi, criarBuscaDeFixture, conferirDominio } from './lib/cloudflare/api.mjs';
 import { conferirToken, PASSOS_TOKEN_AUSENTE, tokenComFormatoValido, dataBr } from './lib/cloudflare/token.mjs';
@@ -167,11 +167,6 @@ export function montarContexto({ origem, cabecalhosNoCodigo, wordpress }) {
   ].filter(Boolean);
 }
 
-// IPv6 que começa por :: (::1, ::ffff:a00:1) escapa do IPV6 da S1, que exige um grupo antes; só a limpeza da Cloudflare o usa.
-const IPV6_COMPRIMIDO = /(?<![0-9a-z:])::(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6})?(?![0-9a-z:])/i;
-// E o que termina em :: (2001:db8::), que o \b do IPV6 da S1 também não pega.
-const IPV6_TERMINA_EM_DOIS_PONTOS = /(?<![0-9a-z:])[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6}::(?![0-9a-z:])/i;
-
 const recusaDoToken = (mensagem) => ({ codigo: SAIDA.tokenRecusado, mensagem: `Não usei o token da Cloudflare: ${mensagem}` });
 
 // Os avisos citam nomes vindos da API: passam pela mesma limpeza da recusa (token, IP e e-mail viram ***).
@@ -188,7 +183,7 @@ export async function executarDiagnosticoCloudflare({ tipo, zona: dominio, respo
   // minúsculas), e-mails e IPs vistos. Na S1, valor copiado vira ***; aqui só o token é mascarado: IP e e-mail na
   // saída param o programa (Decision 3). A recusa do token também passa pela máscara: ela cita nomes vindos da API.
   const formasDoToken = [...new Set([token, token.toLowerCase(), token.toUpperCase(), JSON.stringify(token).slice(1, -1)])];
-  const semDadoDaConta = (texto) => [IPV4, IPV6, IPV6_COMPRIMIDO, IPV6_TERMINA_EM_DOIS_PONTOS, EMAIL].reduce((t, padrao) => t.replace(new RegExp(padrao.source, `${padrao.flags}g`), '***'), texto);
+  const semDadoDaConta = (texto) => [IPV4, EMAIL].reduce((t, padrao) => t.replace(new RegExp(padrao.source, `${padrao.flags}g`), '***'), trocarIPv6(texto));
   const limpar = (texto) => semDadoDaConta(mascararValores(texto, formasDoToken));
   const recusar = (mensagem) => recusaDoToken(limpar(mensagem));
   const conferido = await conferirToken(executor, { catalogo, tipo });

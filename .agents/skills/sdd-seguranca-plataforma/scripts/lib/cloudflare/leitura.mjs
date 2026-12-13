@@ -75,6 +75,9 @@ export function lerDns(registros, listaNegra, dominio) {
   const doSite = (r) => r.name === dominio || r.name === `www.${dominio}`;
   // Exposto: sem proxy no mesmo endereço de um com proxy, ou o próprio site (domínio ou www) num A/AAAA sem proxy.
   const expostos = [...new Set(enderecos.filter((r) => !r.proxied && (comProxy.has(r.content) || doSite(r))).map((r) => r.name))];
+  // O site (domínio ou www) num CNAME sem proxy não passa pela Cloudflare e mostra para onde aponta; quando a origem é
+  // de uma plataforma (Vercel, Netlify), isso é o normal e a regra tira o caso pela declaração origem_gerenciada.
+  const siteSemProxy = [...new Set(registros.filter((r) => r.type === 'CNAME' && r.proxied !== true && doSite(r)).map((r) => r.name))];
   const txt = registros.filter((r) => r.type === 'TXT');
   const spf = txt.some((r) => r.name === dominio && /^v=spf1\b.*[-~]all$/i.test(semAspas(r.content)));
   const dmarc = txt.some((r) => r.name === `_dmarc.${dominio}` && /\bp=(quarantine|reject)\b/i.test(semAspas(r.content)));
@@ -84,6 +87,7 @@ export function lerDns(registros, listaNegra, dominio) {
   return {
     total: registros.length,
     expostos,
+    siteSemProxy,
     caa: registros.filter((r) => r.type === 'CAA').length,
     spf,
     dmarc,

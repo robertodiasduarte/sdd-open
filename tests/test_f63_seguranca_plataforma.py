@@ -1,7 +1,7 @@
 """F63 — a skill sdd-seguranca-plataforma no SDD Open (DEFINE_SEGURANCA_PLATAFORMA, AT-001 a AT-010).
 
 As provas de comportamento da skill são em Node (tests/seguranca_plataforma/*.test.mjs, `node --test`); esta ponte roda
-todas de uma vez, lê o TAP e confere, por AT, quantas passaram (ESPERADO). Sem Node ≥ 18 elas são puladas com a conta
+todas de uma vez, lê o TAP e confere, por AT, quantas passaram (ESPERADO). Sem Node ≥ 20 elas são puladas com a conta
 do que foi pulado (AT-009). Higiene das fixtures, linha da ficha, aviso do checar e textos rodam sempre, em Python.
 """
 import ipaddress
@@ -23,7 +23,7 @@ CLI = RAIZ / "bin/sdd-open.sh"
 COMANDO = "/sdd-seguranca-plataforma"
 
 # provas em Node que passam, por AT (o nome de cada prova começa com o AT). Mudou a conta? Mude aqui, de propósito.
-ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 92, "AT-005": 88}
+ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 95, "AT-005": 90}
 DURACAO = [0.0]
 
 
@@ -41,10 +41,8 @@ def _node():
     except (OSError, subprocess.TimeoutExpired):
         return None, "Node não respondeu"
     m = re.match(r"v(\d+)\.(\d+)\.", v)
-    if not m or int(m.group(1)) < 18:
-        return None, "Node %s abaixo de 18" % (v or "?")
-    if (int(m.group(1)), int(m.group(2))) < (18, 15):   # o --test-reporter das provas nasceu no 18.15
-        return None, "Node %s abaixo de 18.15" % v
+    if not m or int(m.group(1)) < 20:   # o 18 saiu de suporte; parseArgs e --test-reporter já vêm em qualquer 20
+        return None, "Node %s abaixo de 20" % (v or "?")
     return exe, None
 
 
@@ -100,7 +98,7 @@ class AT001Estrutura(Sandbox):
         cab = texto.split("\n---\n", 1)[0]
         self.assertIn("name: sdd-seguranca-plataforma", cab)
         self.assertRegex(cab, r'version: "\d+\.\d+\.\d+"')
-        self.assertRegex(cab, r"compatibility: .*Node ≥ 18")
+        self.assertRegex(cab, r"compatibility: .*Node ≥ 20")
 
     def test_at001_skill_lint_conversa(self):
         rc, out, err = self.roda([PYTHON, "-B", RAIZ / "sdd/bin/skill-lint.py", "--conversa", SKILL / "SKILL.md"], RAIZ)
@@ -179,7 +177,7 @@ ID_FICTICIO = re.compile(r"^([a-f])\1{27}[0-9a-f]{4}$")
 NAO_TLD = {"mjs", "js", "json", "md", "py", "sh", "txt", "exe", "cmd", "php", "host", "yaml", "yml", "toml", "test", "path", "uri", "request", "api",
            "account", "user", "zone", "value", "name", "status", "result", "length", "headers", "action", "type", "id",
            "env", "token", "tokens", "dados", "estado", "nome", "nota", "itens", "plan", "settings", "rules", "lib",
-           "relatorio", "catalogo", "versao", "dns", "app", "log", "set", "get", "map", "has", "add", "push", "join"}
+           "relatorio", "catalogo", "versao", "dns", "app", "log", "set", "get", "map", "has", "add", "push", "join", "src", "country"}
 
 
 def ip_permitido(ip) -> bool:
@@ -197,10 +195,10 @@ def achados_de_higiene(nome: str, texto: str) -> list:
     alvo_host = texto if not nome.endswith(".mjs") else "\n".join(
         m.group(2) for m in re.finditer(r"([\"'`])((?:\\.|(?!\1)[^\\\n])*)\1", texto))
     alvo_host = re.sub(r"\$\{[^}]*\}", " ", alvo_host)   # interpolação de template é código, não texto
-    for m in re.finditer(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b(?![@.\w-])", alvo_host, re.I):   # parte local de e-mail fica com a regra de e-mail
+    for m in re.finditer(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b(?![@\w-]|\.\w)", alvo_host, re.I):   # e-mail fica com a regra de e-mail; ponto final não esconde o host
         h = m.group(0).lower()
         partes = h.split(".")
-        if partes[0] == "com" or not re.fullmatch(r"[a-z]{2,24}", partes[-1]) or (
+        if h.startswith("com.cloudflare.") or not re.fullmatch(r"[a-z]{2,24}", partes[-1]) or (
                 partes[-1] in NAO_TLD and partes[-1] not in TLDS):
             continue   # identificador com pontos (com.cloudflare.api.account, http.request.uri.path, lib.mjs)
         if partes[-1] == "example" or re.search(r"(^|\.)example\.(com|org|net)$", h):
@@ -210,14 +208,14 @@ def achados_de_higiene(nome: str, texto: str) -> list:
         if h.endswith(".vercel.app") and any(n in h for n in NOMES_FICTICIOS):
             continue
         achados.append("%s: host fora de .example: %s" % (nome, h))
-    for m in re.finditer(r"(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?![\w.])", texto):
+    for m in re.finditer(r"(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?![\w]|\.\d)", texto):
         try:
             ip = ipaddress.ip_address(m.group(0))
         except ValueError:
             continue
         if not ip_permitido(ip):
             achados.append("%s: IPv4 fora das faixas de documentação: %s" % (nome, ip))
-    for m in re.finditer(r"(?<![\w:])[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}(?![\w:])", texto, re.I):
+    for m in re.finditer(r"(?<![\w:])[0-9a-f:]*:[0-9a-f:]*(?:\d{1,3}(?:\.\d{1,3}){3})?(?![\w:]|\.\d)", texto, re.I):   # com ::ffff:IPv4
         try:
             ip = ipaddress.ip_address(m.group(0))
         except ValueError:
@@ -252,7 +250,8 @@ class AT006Higiene(unittest.TestCase):
         casos = {"host": "loja-verdadeira.com.br", "host2": "painel.minha-loja.store", "ipv4": "8.8.4.4",
                  "ipv4_privado": "10.0.0.1", "ipv6": "2606:4700::1111", "token20": "Ab1" * 6 + "Zz",
                  "email": "fulano" + "@" + "empresa.com.br", "time": "team_" + "Ab3" * 8,
-                 "token": "x" + "9aZ" * 10, "digitos": "123456" + "7890123"}
+                 "token": "x" + "9aZ" * 10, "digitos": "123456" + "7890123",
+                 "host_com": "com.cliente-real.com.br", "host_ponto": "Veja loja-verdadeira.com.br.", "ipv4_ponto": "em 8.8.4.4.", "ipv6_mapeado": "::ffff:8.8.4.4"}
         for tipo, trecho in casos.items():
             with self.subTest(tipo=tipo):
                 self.assertNotEqual(achados_de_higiene("caso.json", '{"v": "%s"}' % trecho), [])
@@ -454,12 +453,12 @@ class AT009SemNode(Sandbox):
         finally:
             shutil.which = original
             _TAP = guardado
-        self.assertIn("Node v16.20.0 abaixo de 18", str(ctx.exception))
+        self.assertIn("Node v16.20.0 abaixo de 20", str(ctx.exception))
 
 
 @unittest.skipIf(WINDOWS, "PATH sem node: no Windows o PATH restrito usa as pastas de verdade")
 class AT009Checar(Sandbox):
-    AVISO = "Node ≥ 18 é necessário para a sdd-seguranca-plataforma"
+    AVISO = "Node ≥ 20 é necessário para a sdd-seguranca-plataforma"
 
     def setUp(self):
         super().setUp()
@@ -498,6 +497,7 @@ class AT009Checar(Sandbox):
     def test_at009_node_antigo_avisa_e_node_novo_nao(self):
         (self.proj / ".agents/skills/sdd-seguranca-plataforma").mkdir(parents=True)
         self.assertIn(self.AVISO, self.checar("16"))
+        self.assertIn(self.AVISO, self.checar("18"))   # o 18 saiu de suporte; a skill pede 20
         self.assertNotIn(self.AVISO, self.checar("22"))
 
 

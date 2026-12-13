@@ -44,14 +44,14 @@ público.
 | **MUST** | A skill continua só de leitura: lista fechada de comandos e rotas, token com escrita recusado, valor de segredo nunca na saída. |
 | **MUST** | A `sdd-release` grava em `## Falta` uma linha "nota da plataforma", sem rede, sem token e sem bloquear. |
 | **MUST** | A skill entra no pacote como as outras: `MANIFEST.txt`, contagem de skills, READMEs, guia do aluno, cópias geradas pelo `sync`. |
-| **SHOULD** | A `sdd-seguranca` aponta para a skill nova quando a pergunta é sobre Vercel ou Cloudflare; a `sdd-checar-ambiente` avisa quando falta Node ≥ 18. |
+| **SHOULD** | A `sdd-seguranca` aponta para a skill nova quando a pergunta é sobre Vercel ou Cloudflare; a `sdd-checar-ambiente` avisa quando falta Node ≥ 20. |
 | **SHOULD** | AC-08 com a ressalva do plano do GitHub nos dois catálogos. |
 
 ---
 
 ## Success Criteria
 
-- [ ] 100% das provas portadas passam com Node ≥ 18 sobre as fixtures fictícias, em no máximo 60 s no Mac de desenvolvimento.
+- [ ] 100% das provas portadas passam com Node ≥ 20 sobre as fixtures fictícias, em no máximo 60 s no Mac de desenvolvimento.
 - [ ] 4 de 4 notas fictícias (3 projetos + 1 zona) iguais às da tabela feita à mão, com cobertura e pontos.
 - [ ] 0 nomes de host fora de `.example`, 0 IPs fora das faixas de documentação e 0 e-mails fora de `example.*` nas fixtures e nos testes novos.
 - [ ] 0 ocorrências da lista privada de identificadores da RDD (arquivo fora do repositório) em todo o repositório, quando a lista está disponível.
@@ -64,7 +64,7 @@ público.
 
 | ID | Padrão | Critério (EARS) | Gate (`kind`) |
 |----|--------|-----------------|---------------|
-| AT-001 | Ubiquitous | The SDD Open **shall** trazer `.agents/skills/sdd-seguranca-plataforma/` com `SKILL.md` (frontmatter com `name`, `metadata.version` e `compatibility` que declara Node ≥ 18), `references/` com os 2 catálogos, o roteiro e o guia do token, e `scripts/` com o diagnóstico; sem `agents/openai.yaml`; o `skill-lint.py --conversa`, o `check-versions.py`, o `MANIFEST.txt`, a contagem de skills (27), os 2 READMEs e o guia do aluno **shall** reconhecê-la, e o `sync --check` **shall** sair 0. | test |
+| AT-001 | Ubiquitous | The SDD Open **shall** trazer `.agents/skills/sdd-seguranca-plataforma/` com `SKILL.md` (frontmatter com `name`, `metadata.version` e `compatibility` que declara Node ≥ 20), `references/` com os 2 catálogos, o roteiro e o guia do token, e `scripts/` com o diagnóstico; sem `agents/openai.yaml`; o `skill-lint.py --conversa`, o `check-versions.py`, o `MANIFEST.txt`, a contagem de skills (27), os 2 READMEs e o guia do aluno **shall** reconhecê-la, e o `sync --check` **shall** sair 0. | test |
 | AT-002 | Event-driven | **When** o diagnóstico da Vercel roda sobre os 3 projetos do `time-exemplo` (cada um com o seu tipo de app), the skill **shall** dar a nota, a cobertura e os pontos da tabela do gabarito fictício, e o 1º passo do roteiro indicado nela. | test |
 | AT-003 | Event-driven | **When** o diagnóstico da Cloudflare roda sobre `escritorio-modelo.example`, sozinho e junto com um projeto da Vercel (`--plataforma vercel,cloudflare`), the skill **shall** dar a nota, a cobertura e o 1º passo da tabela do gabarito, uma nota por plataforma, a menor primeiro. | test |
 | AT-004 | Ubiquitous | The skill **shall continue to** cumprir os comportamentos provados na RDD, agora sobre as fixtures fictícias: lista fechada de comandos da Vercel CLI e de rotas GET da Cloudflare, `--anterior` com o que mudou, teto 5 com essencial pendente, respostas `sim/nao/nao_sei/nao_se_aplica`, fichas por `--ficha`, texto lido da conta sempre entre `‹dado›` e `‹/dado›` (nunca tratado como ordem), códigos de saída 0/1/2/3/4/64. | test |
@@ -72,7 +72,7 @@ público.
 | AT-006 | Unwanted | **If** uma fixture ou um teste da skill traz nome de host fora de `.example`, IPv4 fora de 192.0.2.0/24, 198.51.100.0/24 e 203.0.113.0/24, IPv6 fora de 2001:db8::/32, e-mail fora de `example.*`, id de time fora do formato fictício, ou uma string com formato de token que não seja a isca marcada como inventada, **then** the prova de higiene **shall** falhar e citar o arquivo; **where** a variável `PUBLISH_GATE_EXTRA_PATTERNS` (a mesma do `publish-gate.sh`) aponta para a lista privada de padrões, a prova **shall** também falhar se qualquer padrão dela casar em qualquer arquivo rastreado do repositório. | test (negativo) |
 | AT-007 | Event-driven | **When** a `sdd-release` fecha a ficha de um projeto que tem sinal de Vercel ou Cloudflare (pasta `.vercel/`, `vercel.json`, `wrangler.*` ou um relatório da skill), the `seguranca-plataforma-ficha` **shall** imprimir uma linha "nota da plataforma" por plataforma, com a nota e a data do último relatório ou "nunca medida", e o comando `/sdd-seguranca-plataforma`; com o relatório vencido (`refazer_ate` no passado), **shall** dizer "vencida"; sem sinal, **shall** não imprimir nada; sempre sem rede e com exit 0. | test |
 | AT-008 | Unwanted | **If** o relatório da skill está ilegível, num formato que não é o desta skill ou é uma pasta, **then** the `seguranca-plataforma-ficha` **shall** imprimir a linha "relatório ilegível" com o caminho e sair 0, sem bloquear a release; **if** a chamada é errada, **then** **shall** sair 64. | test (negativo) |
-| AT-009 | Optional feature | **Where** o Node está ausente ou abaixo de 18, the suíte **shall** pular as provas em Node com uma linha que diz quantas foram puladas e por quê, sem falhar; e a `sdd-checar-ambiente` **shall** avisar "Node ≥ 18 é necessário para a sdd-seguranca-plataforma" só quando a skill está instalada, sem bloquear. | test |
+| AT-009 | Optional feature | **Where** o Node está ausente ou abaixo de 20, the suíte **shall** pular as provas em Node com uma linha que diz quantas foram puladas e por quê, sem falhar; e a `sdd-checar-ambiente` **shall** avisar "Node ≥ 20 é necessário para a sdd-seguranca-plataforma" só quando a skill está instalada, sem bloquear. | test |
 | AT-010 | Ubiquitous | The `sdd-seguranca` **shall** apontar para a `sdd-seguranca-plataforma` quando o assunto é a configuração da Vercel ou da Cloudflare; o AC-08 dos 2 catálogos **shall** dizer que o push protection em repositório privado depende do plano do GitHub; e o `seguranca-skill.py` sobre a skill nova **shall** sair 0 ou 1. As suítes existentes **shall continue to** passar sem afrouxar asserção. | test |
 
 **Padrões considerados:** While — N.A.: a skill não tem modo de operação que mude a resposta (o tipo de app é argumento,
@@ -147,7 +147,7 @@ Cobertura:
 |------|------------|--------|
 | Security | Repositório público: nenhum IP, e-mail, id de conta ou de zona, token ou nome DNS real, nem em documento | fixtures escritas do formato documentado das APIs, nunca por troca de nomes das reais |
 | Security | Só leitura: a skill orienta e nunca aplica; leitura real de conta, se houver, só GET | o porte não mexe na lista fechada nem nas rotas, salvo para corrigir defeito |
-| Technical | Node ≥ 18 só nesta skill; scripts de shell em bash 3.2; validadores em Python 3.9 stdlib | a linha da ficha é Python ou bash, nunca Node |
+| Technical | Node ≥ 20 só nesta skill; scripts de shell em bash 3.2; validadores em Python 3.9 stdlib | a linha da ficha é Python ou bash, nunca Node |
 | Technical | Nome com prefixo `sdd-` | só `sdd-*` passa em init, sync, lint, assinatura e upgrade |
 | Process | Skill nova nasce em `.agents/skills/`; cópias só por `sdd-open.sh sync` | nunca editar `.claude/skills` nem `.cursor/skills` à mão |
 | Process | Folga do job do Mac (limite de 120 min) e do Windows (16 fatias de 45 min) | as provas em Node têm de caber em 60 s |
@@ -174,7 +174,7 @@ Cobertura:
 
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
-| A-001 | Os runners do GitHub (ubuntu, macos, windows) têm Node ≥ 18 no PATH | as provas em Node seriam puladas no CI, e o gate só valeria na máquina local | [ ] conferir no Build pelo log do CI ou pela documentação das imagens |
+| A-001 | Os runners do GitHub (ubuntu, macos, windows) têm Node ≥ 20 no PATH | as provas em Node seriam puladas no CI, e o gate só valeria na máquina local | [ ] conferir no Build pelo log do CI ou pela documentação das imagens |
 | A-002 | O `seguranca-skill.py` não reprova o `fetch` só com GET da skill | a auditoria de skills (test_f36s4) ficaria vermelha | [ ] rodar no Build |
 | A-003 | As 165 provas da RDD cabem em ≤ 60 s | o Windows estouraria a fatia | [ ] medir no Build |
 

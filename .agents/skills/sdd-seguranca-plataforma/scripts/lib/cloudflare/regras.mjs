@@ -50,6 +50,13 @@ function executa(fase, gerenciados, nome) {
   return false;
 }
 const contem = (texto, trecho) => texto.toLowerCase().includes(trecho);
+// CF-14 lê a expressão sem avaliá-la. Conta só a regra que olha o caminho (http.request.uri) e não junta outra condição
+// com and, &&, not ou !: uma condição a mais (um IP, um país) pode fazer a regra nunca pegar o ataque. Lado seguro.
+const CONDICAO_A_MAIS = /\band\b|&&|\bnot\b|!(?!=)/i;
+const soPeloCaminho = (expressao, trecho) => {
+  const e = String(expressao ?? '');
+  return contem(e, trecho) && contem(e, 'http.request.uri') && !CONDICAO_A_MAIS.test(e);
+};
 
 // Conta só o que vale para toda resposta: regra com condição (um caminho, um host) não prova que o visitante recebe o
 // cabeçalho, e a ficha manda criar a regra "para todas as requisições". Regra com condição que mexe num cabeçalho
@@ -67,11 +74,18 @@ function cabecalhosEnviados(fase) {
   return enviados;
 }
 
+// frame-ancestors só conta quando restringe: com valor, sem curinga (* ou *.algo) e sem esquema solto (https:).
+function molduraRestrita(csp) {
+  const m = /(?:^|;)\s*frame-ancestors\b([^;]*)/.exec(csp ?? '');
+  if (!m) return false;
+  const fontes = m[1].trim().split(/\s+/).filter(Boolean);
+  return fontes.length > 0 && fontes.every((f) => !f.includes('*') && !/^[a-z][a-z0-9+.-]*:$/.test(f));
+}
+
 // Critérios de valor das sondas A13 (sdd/bin/seguranca-app.sh), aplicados à regra lida na API.
 function cabecalhosQueFaltam(enviados, nosniffDaZona) {
   const faltam = [];
-  const moldura = MOLDURA_PROIBIDA.has(enviados['x-frame-options'])
-    || contem(enviados['content-security-policy'] ?? '', 'frame-ancestors');
+  const moldura = MOLDURA_PROIBIDA.has(enviados['x-frame-options']) || molduraRestrita(enviados['content-security-policy']);
   if (!moldura) faltam.push('X-Frame-Options');
   if (!REFERRER_ACEITO.has(enviados['referrer-policy'])) faltam.push('Referrer-Policy');
   if (!enviados['permissions-policy']) faltam.push('Permissions-Policy');
@@ -107,9 +121,14 @@ export const REGRAS_CLOUDFLARE = Object.freeze({
   'CF-05': ({ estado }) => exige(['configurações', estado.settings])
     ?? (estado.settings.hsts.enabled && estado.settings.hsts.max_age >= HSTS_IDADE_MINIMA ? feito()
       : falta(estado.settings.hsts.enabled ? `max-age ${estado.settings.hsts.max_age} abaixo de ${HSTS_IDADE_MINIMA}` : 'HSTS desligado')),
-  'CF-06': ({ estado }) => exige(['DNS', estado.dns])
-    ?? (estado.dns.expostos.length === 0 ? feito()
-      : falta('registro sem proxy deixa à vista o endereço do servidor (o do site, ou o mesmo de um com proxy)', estado.dns.expostos)),
+  'CF-06': ({ estado, contexto = [] }) => {
+    const r = exige(['DNS', estado.dns]);
+    if (r) return r;
+    const site = contexto.includes('origem_gerenciada') ? [] : (estado.dns.siteSemProxy ?? []);
+    const expostos = [...new Set([...estado.dns.expostos, ...site])];
+    return expostos.length === 0 ? feito()
+      : falta('registro sem proxy deixa à vista o endereço do servidor (o do site, ou o mesmo de um com proxy)', expostos);
+  },
   'CF-07': ({ estado }) => exige(['DNSSEC', estado.dnssec])
     ?? (estado.dnssec.status === 'active' ? feito()
       : estado.dnssec.status === 'pending' ? falta('falta o DS no registro do domínio') : falta('DNSSEC desligado')),
@@ -149,9 +168,9 @@ export const REGRAS_CLOUDFLARE = Object.freeze({
     const r = exige(['regras personalizadas', estado.fases.custom]);
     if (r) return r;
     const ativas = regrasQueRodam(estado.fases.custom);
-    const xmlrpc = ativas.some((x) => x.action === 'block' && contem(x.expression, 'xmlrpc.php'));
-    const login = ativas.some((x) => ACOES_DE_DESAFIO.has(x.action) && contem(x.expression, 'wp-login.php'));
-    const caminhos = ativas.some((x) => x.action === 'block' && (contem(x.expression, 'wp-config') || contem(x.expression, '.env')));
+    const xmlrpc = ativas.some((x) => x.action === 'block' && soPeloCaminho(x.expression, 'xmlrpc.php'));
+    const login = ativas.some((x) => ACOES_DE_DESAFIO.has(x.action) && soPeloCaminho(x.expression, 'wp-login.php'));
+    const caminhos = ativas.some((x) => x.action === 'block' && (soPeloCaminho(x.expression, 'wp-config') || soPeloCaminho(x.expression, '.env')));
     const faltam = [!xmlrpc && 'bloqueio do xmlrpc.php', !login && 'desafio no wp-login.php', !caminhos && 'bloqueio de wp-config e .env'].filter(Boolean);
     return faltam.length ? falta(`falta ${faltam.join(', ')}; se o site não é WordPress, diga e o item sai da nota`) : feito();
   },

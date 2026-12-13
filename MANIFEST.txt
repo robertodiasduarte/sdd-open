@@ -938,6 +938,7 @@ tests/seguranca_plataforma/at020.test.mjs
 tests/seguranca_plataforma/at021.test.mjs
 tests/seguranca_plataforma/at022.test.mjs
 tests/seguranca_plataforma/at023.test.mjs
+tests/seguranca_plataforma/at024.test.mjs
 tests/seguranca_plataforma/fixtures/escritorio-modelo/access.json
 tests/seguranca_plataforma/fixtures/escritorio-modelo/alertas.json
 tests/seguranca_plataforma/fixtures/escritorio-modelo/aop.json

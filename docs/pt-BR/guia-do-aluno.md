@@ -582,7 +582,7 @@ está começando não sabe o nome da skill, sabe em que momento está.
 |---|---|
 | **Para que serve** | Dá uma nota de 0 a 10 à configuração de segurança da sua conta na Vercel e na Cloudflare (proteção das prévias, firewall, chaves, zona) e um roteiro do que fazer primeiro. Só lê: nunca muda nada na conta. |
 | **Quando usar** | Quando o app já está publicado na Vercel ou passa pela Cloudflare. A publicação (`sdd-release`) lembra na ficha quando a nota nunca foi medida ou venceu (refaça a cada 90 dias). |
-| **Quando não usar** | Para o código do app: isso é a `sdd-seguranca`. Sem Node ≥ 18 no computador ela não roda (o `sdd-checar-ambiente` avisa). É uma skill para quem já publica, não para o primeiro projeto. |
+| **Quando não usar** | Para o código do app: isso é a `sdd-seguranca`. Sem Node ≥ 20 no computador ela não roda (o `sdd-checar-ambiente` avisa). É uma skill para quem já publica, não para o primeiro projeto. |
 | **Como pedir** | *"use a skill sdd-seguranca-plataforma"* · *"qual a nota de segurança da minha Vercel?"* |
 | **O que produz** | Um relatório local na pasta `seguranca-plataforma/` do projeto, com a nota, o que falta e a data de refazer. Valor de chave, IP e e-mail nunca entram nele. |
 | **O que vai perguntar** | O tipo do app (interno, para clientes ou público) e, para a Cloudflare, um token só de leitura que você mesmo cria. |
