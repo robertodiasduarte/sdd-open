@@ -1,0 +1,21 @@
+feature_id: SEGURANCA_PLATAFORMA
+slice_id: s1
+versao: 2.54.1
+data: 2026-12-13
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "o mesmo da v2.54.0, mais o conserto do prazo da Cloudflare (86910ff) com prova que reproduz o defeito em qualquer sistema (vermelha no código antigo); 200 provas em Node e a ponte verdes; Verify Gate --strict 0 sobre o código final"
+descricao: "publica a skill sdd-seguranca-plataforma (o conteúdo da v2.54.0) com o prazo das leituras da Cloudflare num temporizador que segura o processo; a v2.54.0 ficou só como tag, sem Release: o CI do Windows cancelou 6 provas porque o Node encerrava no meio de uma leitura parada"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.54.1 no mesmo commit)
+trilha: completa
+feature_codigo: F63.1
+review_externo: "dispensado — o Roberto decidiu publicar (D4, 13/12) depois da rodada 4 de EXTERNAL_REVIEW_20261213-152934, acima do teto de 3; o conserto do prazo (86910ff), achado pelo CI do Windows depois do push, também não passou por revisão externa"
+avisos:
+  - "v2.54.0 (c0216cd): tag enviada, Release não criada; o job de release espera os testes, e 4 fatias do Windows ficaram vermelhas por 6 provas canceladas (0 falhas de asserção)"
+  - "o conserto do prazo (86910ff) e os 5 consertos da rodada 4 (eec6ff1) não foram revisados de fora"
+  - "suíte inteira não refeita depois do conserto do prazo: a mudança fica em api.mjs, que só as provas da skill importam; ponte, provas em Node e Verify Gate refeitos"
+  - "sdd-seguranca-plataforma 1.0.0, sdd-seguranca 1.8.0, sdd-checar-ambiente 1.11.0, sdd-release 2.31.0"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+flow:
+  autonomous: true
