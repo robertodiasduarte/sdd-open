@@ -135,6 +135,19 @@ class AT002_Nome(Base):
         self.assertEqual(self.caminho("a.md", "--nome", "../../ROADMAP"), "sdd/anexos/F1/roadmap.md")
         self.assertEqual(self.caminho("a.md", "--nome", "x/../y"), "sdd/anexos/F1/x-y.md")
 
+    def test_nome_reservado_do_windows_recusado(self):
+        # revisão do código, R1: com1.md, nul.txt etc. são dispositivos no Windows; recusa com o conserto, sem enviar
+        for nome in ("COM1", "nul", "Lpt9", "aux", "con", "PRN"):
+            antes = self.commits_main()
+            rc, out = self.anexo("F1", "--de", self.arquivo("a.md", LIMPO), "--nome", nome, "--push")
+            self.assertEqual(rc, 2, out)
+            self.assertIn("reservado", out)
+            self.assertIn("--nome", out)
+            self.assertNotIn("Traceback", out)
+            self.assertEqual(self.commits_main(), antes)
+        self.assertEqual(self.caminho("a.md", "--nome", "com10"), "sdd/anexos/F1/com10.md")
+        self.assertEqual(self.caminho("a.md", "--nome", "console"), "sdd/anexos/F1/console.md")
+
 
 class AT003_Regravar(Base):
     def test_troca_so_aquele_e_igual_sai_10(self):
@@ -282,10 +295,15 @@ class AT007_Prompt(Base):
 
 
 class AT008_Concorrencia(Base):
-    def entre_tentativas(self, texto: str) -> None:
+    def entre_tentativas(self, texto: str, mexe_na_fila: bool = False) -> None:
         """Outra sessão grava o anexo entre a busca e o push: o remoto recusa o 1º push e põe o commit dela na main."""
         b = self.clone("b")
         self.escreve(b, "sdd/anexos/F1/desenho.md", texto)
+        if mexe_na_fila:
+            # revisão do código, R2: a outra sessão também muda outra frente da fila no mesmo commit
+            fila = (b / "sdd" / "ROADMAP.md").read_text(encoding="utf-8")
+            self.assertIn("- prioridade: alta", fila)
+            self.escreve(b, "sdd/ROADMAP.md", fila.replace("- prioridade: alta", "- prioridade: media"))
         self.commit(b, "roadmap: anexo F1 desenho.md")
         self.git(b, "push", "-q", "origin", "HEAD:refs/heads/outra")
         sha = self.git(b, "rev-parse", "HEAD").strip()
@@ -310,6 +328,14 @@ class AT008_Concorrencia(Base):
         rc, out = self.anexo("F1", "--de", self.arquivo("desenho.md", "MINHA_SESSAO\n"), "--push")
         self.assertEqual(rc, 0, out)
         self.assertIn("já tem esta mudança", out)
+
+    def test_o_mesmo_pedido_com_a_fila_mudada_por_outra_sessao_sai_0(self):
+        self.no_semente("sdd/anexos/F1/desenho.md", LIMPO)
+        self.entre_tentativas("MINHA_SESSAO\n", mexe_na_fila=True)
+        rc, out = self.anexo("F1", "--de", self.arquivo("desenho.md", "MINHA_SESSAO\n"), "--push")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("já tem esta mudança", out)
+        self.assertIn("- prioridade: media", self.no_bare())
 
 
 class AT009_QuadroIgual(Base):

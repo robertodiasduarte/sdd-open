@@ -1,9 +1,10 @@
 $ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT008_Concorrencia (em tests/)
 test_o_da_outra_sessao_nao_e_sobrescrito (test_f62_anexo.AT008_Concorrencia) ... ok
+test_o_mesmo_pedido_com_a_fila_mudada_por_outra_sessao_sai_0 (test_f62_anexo.AT008_Concorrencia) ... ok
 test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_anexo.AT008_Concorrencia) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 2.527s
+Ran 3 tests in 3.884s
 
 OK
 [exit=0]

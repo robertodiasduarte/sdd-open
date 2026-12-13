@@ -385,6 +385,10 @@ def nome_anexo(nome, caminho):
     if not base:
         recusa("o nome do anexo ficou vazio (valem letras sem acento, números e hífen); nada foi enviado",
                "passe um nome em --nome, ex.: --nome pesquisa-web.")
+    if re.fullmatch(r"con|prn|aux|nul|com[0-9]|lpt[0-9]", base):
+        # revisão do código, R1: no Windows esses nomes são dispositivos, com qualquer extensão
+        recusa("o nome %s é reservado no Windows e o anexo não abriria lá; nada foi enviado" % base,
+               "passe outro nome em --nome, ex.: --nome %s-notas." % base)
     return base, ext
 
 
@@ -959,6 +963,11 @@ for tentativa in (1, 2):
     if CONTA_NOVA is not None:
         # F53 s2 (Decision 4): por tentativa, com a tese que estará na padrão depois do envio
         NAO_FAZER = validar_conta(CONTA_NOVA, TESE_NOVA if TESE_NOVA is not None else tese_atual)
+    if primeiro is not None and VERBO == "anexo" and anexo_atual == ANEXO_NOVA:
+        # F62 (revisão do código, R2): o anexo não mexe na fila; o pedido está na padrão mesmo que outra sessão tenha
+        # mudado outra frente no meio
+        print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
+        fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
     if primeiro is not None and VERBO != "incluir":
         if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_DA_VEZ)
                 and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)
