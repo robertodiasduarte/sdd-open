@@ -148,7 +148,7 @@ export async function executarDiagnostico({ tipo, scope, projeto, respostas = {}
   const roteiro = montarRoteiro(itens, catalogo);
   const relatorio = montarRelatorio({
     catalogo, app: projeto, tipo, plano: leitura.estado.plano, itens, nota, roteiro, data,
-    comandos: leitura.comandos, recusas: executor.recusas, anterior, valoresDaConta: [...leitura.listaNegra, ...leitura.listaCurta],
+    comandos: leitura.comandos, recusas: executor.recusas, anterior, valoresDaConta: [...leitura.listaNegra, ...leitura.listaCurta], valoresSensiveis: [...(leitura.sensiveis ?? [])],
     nomesDeVariavel: (leitura.estado.variaveis ?? []).map((v) => v.key),
   });
   const json = JSON.stringify(relatorio, null, 2);
@@ -302,7 +302,9 @@ async function principal(argv) {
     let fichas = pedidas.map((p) => imprimirFicha(catalogos[p], a.ficha)).filter(Boolean);
     if (!fichas.length && !a.plataforma) fichas = [imprimirFicha(catalogoCloudflare, a.ficha)].filter(Boolean);
     const ficha = fichas.length ? fichas.join('\n\n') : null;
-    if (!ficha) { console.error(`ficha não encontrada: ${a.ficha}`); return SAIDA.uso; }
+    // O que veio em --ficha só é repetido se tiver forma de id (VC-09, CF-14, PLANO): um token colado ali não volta.
+    const citado = /^[A-Z]{2,5}(-\d{2})?$/.test(a.ficha) ? `: ${a.ficha}` : ' (use o id do item, como VC-09 ou CF-14)';
+    if (!ficha) { console.error(`ficha não encontrada${citado}`); return SAIDA.uso; }
     console.log(ficha);
     return SAIDA.ok;
   }
@@ -354,9 +356,11 @@ async function principal(argv) {
     resumo = r.resumo;
     arquivos.push(['relatorio.md', r.markdown]);
   }
+  // O relatório diz o que está desligado na conta: fica na máquina, fora do git. O .gitignore com * só vai para a pasta
+  // que este programa cria; numa pasta que já existia (--saida . por exemplo) ele tiraria do git o projeto inteiro.
+  const pastaNova = await lstat(pasta).then(() => false, () => true);
   await mkdir(pasta, { recursive: true });
-  // O relatório diz o que está desligado na conta: fica na máquina, fora do git (um .gitignore só desta pasta).
-  await writeFile(join(pasta, '.gitignore'), '*\n', { flag: 'wx' }).catch((e) => { if (e.code !== 'EEXIST') throw e; });
+  if (pastaNova) await writeFile(join(pasta, '.gitignore'), '*\n', { flag: 'wx' }).catch((e) => { if (e.code !== 'EEXIST') throw e; });
   await gravarRelatorio(pasta, arquivos);
   console.log(resumo);
   if (r?.scopeForaDosTimes) console.log(`AVISO o --scope "${a.scope}" não é o slug de nenhum time da conta; confira com: vercel teams ls`);

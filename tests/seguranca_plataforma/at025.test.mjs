@@ -28,7 +28,7 @@ const regra = (campos) => ({ ativa: true, action: 'block', expression: 'true', d
 test('AT-004 CF-14: regra que nega o caminho (ne, !=) não é bloqueio do caminho', () => {
   const custom = (xmlrpc) => [regra({ expression: xmlrpc }),
     regra({ action: 'managed_challenge', expression: '(http.request.uri.path eq "/wp-login.php")' }),
-    regra({ expression: '(http.request.uri.path contains ".env")' })];
+    regra({ expression: '(http.request.uri.path contains ".env" or http.request.uri.path contains "wp-config")' })];
   const cf14 = (xmlrpc) => REGRAS_CLOUDFLARE['CF-14']({ estado: { fases: { custom: custom(xmlrpc) } } }).estado;
   assert.equal(cf14('(http.request.uri.path eq "/xmlrpc.php")'), 'feito');
   assert.equal(cf14('(http.request.uri.path ne "/xmlrpc.php")'), 'falta');

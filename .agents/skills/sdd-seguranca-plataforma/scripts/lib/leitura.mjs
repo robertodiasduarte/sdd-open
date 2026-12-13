@@ -19,13 +19,15 @@ function exigir(condicao, onde) {
 // lista conferida na saída inteira (achou ⇒ para). Valor curto casaria com texto fixo do
 // relatório ("cliente", "true"), então é mascarado no que foi copiado da conta (ver mascararValores) e nunca trava o
 // diagnóstico por coincidência. Abaixo de 3 caracteres, só a palavra inteira é mascarada (DEFINE AT-006, piso de 3).
-function guardarSegredo(cofre, valor, nomeDaVariavel = '') {
+function guardarSegredo(cofre, valor, nomeDaVariavel = '', tipo = '') {
   if (typeof valor !== 'string' || valor.trim().length === 0) return;
   // O nome do app e do time já estão no relatório por definição; tratá-los como segredo impediria o diagnóstico.
   if (cofre.nomesConhecidos?.has(valor.trim().toLowerCase())) return;
   const nome = String(nomeDaVariavel).toUpperCase();
   if (PREFIXOS_PUBLICOS.some((p) => nome.startsWith(p)) && !SEGREDO_NO_NAVEGADOR.test(nome)) return;
   (valor.trim().length >= TAMANHO_DE_SEGREDO_LONGO ? cofre.longos : cofre.curtos).add(valor);
+  // Variável cifrada ou sensível: o valor é segredo de verdade, mesmo curto (o nome que o contém é mascarado).
+  if (tipo && tipo !== 'plain') cofre.sensiveis?.add(valor);
 }
 
 export function lerPlano(dados, scope) {
@@ -110,7 +112,7 @@ export function lerVariaveis(dados, cofre) {
   exigir(Array.isArray(dados?.envs), 'variáveis');
   // Primeiro todo valor vai para o cofre; só depois a forma é conferida. Uma variável malformada no meio da lista
   // derruba a seção, mas nunca deixa sem máscara o valor das que vêm depois dela.
-  for (const v of dados.envs) guardarSegredo(cofre, v?.value, v?.key);
+  for (const v of dados.envs) guardarSegredo(cofre, v?.value, v?.key, v?.type);
   return dados.envs.map((v) => {
     exigir(typeof v?.key === 'string' && typeof v?.type === 'string' && Array.isArray(v?.target), 'variáveis');
     return { key: String(v?.key ?? ''), type: String(v?.type ?? ''), target: Array.isArray(v?.target) ? v.target.map(String) : [] };
@@ -119,7 +121,7 @@ export function lerVariaveis(dados, cofre) {
 
 export function lerProjeto(dados, cofre) {
   exigir(dados && typeof dados.protectedSourcemaps !== 'undefined', 'projeto');
-  for (const v of dados?.env ?? []) guardarSegredo(cofre, v?.value, v?.key);
+  for (const v of dados?.env ?? []) guardarSegredo(cofre, v?.value, v?.key, v?.type);
   const bypass = dados?.protectionBypass && typeof dados.protectionBypass === 'object' ? dados.protectionBypass : {};
   for (const chave of Object.keys(bypass)) guardarSegredo(cofre, chave);
   const pwd = dados?.passwordProtection;
@@ -141,7 +143,7 @@ const LEITORES = [
 ];
 
 export async function lerConta(executor, { scope, app }) {
-  const cofre = { longos: new Set(), curtos: new Set(), nomesConhecidos: new Set([scope, app].map((n) => String(n).toLowerCase())) };
+  const cofre = { longos: new Set(), curtos: new Set(), sensiveis: new Set(), nomesConhecidos: new Set([scope, app].map((n) => String(n).toLowerCase())) };
   const falhas = {};
   const comandos = [];
   const estado = { plano: null, protecao: null, firewall: null, regras: null, checagem: null, vulns: null, variaveis: null, projeto: null };
@@ -181,5 +183,5 @@ export async function lerConta(executor, { scope, app }) {
   } else {
     falhas.project = 'sem o id do time (a leitura do plano falhou)';
   }
-  return { estado, falhas, comandos, scopeForaDosTimes, listaNegra: cofre.longos, listaCurta: cofre.curtos };
+  return { estado, falhas, comandos, scopeForaDosTimes, listaNegra: cofre.longos, listaCurta: cofre.curtos, sensiveis: cofre.sensiveis };
 }

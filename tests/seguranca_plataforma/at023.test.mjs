@@ -85,14 +85,18 @@ test('AT-005 o token da Cloudflare nunca vai para o processo da Vercel CLI', asy
   assert.equal(vistos[0].FORCE_COLOR, '0');
 });
 
-test('AT-004 a pasta do relatório traz um .gitignore que a tira do git, sem apagar um que já exista', async () => {
+test('AT-004 só a pasta que o programa cria ganha o .gitignore; pasta que já existia fica como estava', async () => {
   const pasta = await copiarFixture('portal-cliente');
-  const saida = await mkdtemp(join(tmpdir(), 'seg-plat-git-'));
+  const saida = join(await mkdtemp(join(tmpdir(), 'seg-plat-git-')), 'seguranca-plataforma');
   const r = rodarVercel(pasta, saida);
   assert.equal(r.codigo, 0, r.stderr);
   assert.equal(await readFile(join(saida, '.gitignore'), 'utf8'), '*\n');
-  const outra = await mkdtemp(join(tmpdir(), 'seg-plat-git2-'));
-  await writeFile(join(outra, '.gitignore'), 'meu\n');
-  assert.equal(rodarVercel(pasta, outra).codigo, 0);
-  assert.equal(await readFile(join(outra, '.gitignore'), 'utf8'), 'meu\n');
+  // --saida . num projeto: um * ali tiraria do git o projeto inteiro
+  const projeto = await mkdtemp(join(tmpdir(), 'seg-plat-git2-'));
+  assert.equal(rodarVercel(pasta, projeto).codigo, 0);
+  assert.ok(!(await readdir(projeto)).includes('.gitignore'));
+  const comArquivo = await mkdtemp(join(tmpdir(), 'seg-plat-git3-'));
+  await writeFile(join(comArquivo, '.gitignore'), 'meu\n');
+  assert.equal(rodarVercel(pasta, comArquivo).codigo, 0);
+  assert.equal(await readFile(join(comArquivo, '.gitignore'), 'utf8'), 'meu\n');
 });

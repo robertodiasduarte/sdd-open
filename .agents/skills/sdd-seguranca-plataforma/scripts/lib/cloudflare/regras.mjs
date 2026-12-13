@@ -171,7 +171,9 @@ export const REGRAS_CLOUDFLARE = Object.freeze({
     const ativas = regrasQueRodam(estado.fases.custom);
     const xmlrpc = ativas.some((x) => x.action === 'block' && soPeloCaminho(x.expression, 'xmlrpc.php'));
     const login = ativas.some((x) => ACOES_DE_DESAFIO.has(x.action) && soPeloCaminho(x.expression, 'wp-login.php'));
-    const caminhos = ativas.some((x) => x.action === 'block' && (soPeloCaminho(x.expression, 'wp-config') || soPeloCaminho(x.expression, '.env')));
+    // wp-config e .env: os dois bloqueados, numa regra só ou em duas.
+    const bloqueia = (trecho) => ativas.some((x) => x.action === 'block' && soPeloCaminho(x.expression, trecho));
+    const caminhos = bloqueia('wp-config') && bloqueia('.env');
     const faltam = [!xmlrpc && 'bloqueio do xmlrpc.php', !login && 'desafio no wp-login.php', !caminhos && 'bloqueio de wp-config e .env'].filter(Boolean);
     return faltam.length ? falta(`falta ${faltam.join(', ')}; se o site não é WordPress, diga e o item sai da nota`) : feito();
   },

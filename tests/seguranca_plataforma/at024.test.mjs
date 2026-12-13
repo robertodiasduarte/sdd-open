@@ -65,7 +65,7 @@ test('AT-004 CF-21: frame-ancestors com curinga ou sem valor não protege; com n
 test('AT-004 CF-14: condição a mais (IP, país) ou campo que não é o caminho não conta como bloqueio', () => {
   const custom = (xmlrpc) => [regra({ action: 'block', expression: xmlrpc }),
     regra({ action: 'managed_challenge', expression: '(http.request.uri.path eq "/wp-login.php")' }),
-    regra({ action: 'block', expression: '(http.request.uri.path contains ".env")' })];
+    regra({ action: 'block', expression: '(http.request.uri.path contains ".env" or http.request.uri.path contains "wp-config")' })];
   const cf14 = (xmlrpc) => REGRAS_CLOUDFLARE['CF-14']({ estado: { fases: { custom: custom(xmlrpc) } } }).estado;
   assert.equal(cf14('(http.request.uri.path eq "/xmlrpc.php")'), 'feito');
   assert.equal(cf14('(http.request.uri.path eq "/xmlrpc.php" and ip.src eq 192.0.2.1)'), 'falta');

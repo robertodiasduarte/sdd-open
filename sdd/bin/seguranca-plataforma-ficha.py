@@ -76,10 +76,10 @@ def argumentos(args):
 def ler_relatorio(caminho: Path, plataforma: str):
     """None = não existe; "ilegivel" = existe mas não é um relatório desta skill; dict = relatório válido."""
     pasta = caminho.parent
+    if not os.path.lexists(caminho):   # sem arquivo, nada a ler, mesmo que a pasta seja um atalho
+        return None
     if os.path.islink(pasta):   # a pasta do relatório é um atalho: pode ser o relatório de outro projeto
         return "ilegivel"
-    if not os.path.lexists(caminho):
-        return None
     if caminho.is_symlink() or not caminho.is_file():
         return "ilegivel"
     try:

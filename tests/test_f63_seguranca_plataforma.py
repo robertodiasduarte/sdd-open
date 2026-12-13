@@ -23,7 +23,7 @@ CLI = RAIZ / "bin/sdd-open.sh"
 COMANDO = "/sdd-seguranca-plataforma"
 
 # provas em Node que passam, por AT (o nome de cada prova começa com o AT). Mudou a conta? Mude aqui, de propósito.
-ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 98, "AT-005": 92}
+ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 99, "AT-005": 94}
 DURACAO = [0.0]
 
 
@@ -413,6 +413,16 @@ class AT008Ilegivel(Ficha):
         self.assertEqual(rc, 0, err)
         self.assertIn("relatório ilegível (seguranca-plataforma/relatorio.json)", out)
         self.assertNotIn("9,9", out)
+
+    def test_at008_atalho_nao_inventa_linha_da_plataforma_sem_sinal(self):
+        outro = self.tmp / "outro-projeto" / "seguranca-plataforma"
+        outro.mkdir(parents=True)
+        (outro / "relatorio.json").write_text('{"itens": []}', encoding="utf-8")
+        p = self.projeto(".vercel/")
+        os.symlink(str(outro), str(p / "seguranca-plataforma"))
+        rc, out, err = self.ficha(p, "--hoje", "2026-12-13")
+        self.assertEqual(rc, 0, err)
+        self.assertNotIn("Cloudflare", out)   # sem sinal e sem arquivo: nenhuma linha da Cloudflare
 
     def test_at008_cloudflare_sem_a_plataforma(self):
         self.ilegivel(b'{"itens": [], "nota": 5, "data": "2026-12-12", "refazer_ate": "2027-03-12"}',

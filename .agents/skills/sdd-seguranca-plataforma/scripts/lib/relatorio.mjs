@@ -75,12 +75,15 @@ function compararComAnterior(anterior, atual) {
   return { nota_anterior: notaAnterior, delta: notaAnterior === null ? null : Math.round((atual.nota - notaAnterior) * 10) / 10, mudancas };
 }
 
-export function montarRelatorio({ catalogo, app, tipo, plano, itens, nota, roteiro, data, comandos, recusas, anterior, valoresDaConta = [], nomesDeVariavel = [] }) {
+export function montarRelatorio({ catalogo, app, tipo, plano, itens, nota, roteiro, data, comandos, recusas, anterior, valoresDaConta = [], nomesDeVariavel = [], valoresSensiveis = [] }) {
   const copiado = (texto) => limparDado(mascararValores(texto, valoresDaConta));
   // Nome de variável é citado como o aluno o escreveu (o VC-09 precisa dele exato); a máscara vale para o resto.
   const variaveis = new Set(nomesDeVariavel);
-  // Exceção: nome que traz o valor de um segredo (4 caracteres ou mais) é mascarado; o segredo vale mais que o nome exato.
-  const valoresLongos = valoresDaConta.filter((v) => String(v).trim().length >= 4);
+  // Exceção: nome que traz o valor de um segredo é mascarado; o segredo vale mais que o nome exato. Conta o valor de 4
+  // caracteres ou mais e, de variável cifrada ou sensível, também o de 3 (o corte de mascararValores). Valor comum de
+  // variável plain (MODO=API, DEBUG=1) não esconde o nome.
+  const sensiveis = new Set(valoresSensiveis);
+  const valoresLongos = valoresDaConta.filter((v) => String(v).trim().length >= 4 || (sensiveis.has(v) && String(v).trim().length >= 3));
   const nomeCopiado = (texto) => (variaveis.has(texto) ? limparDado(mascararValores(texto, valoresLongos)) : copiado(texto));
   const relatorio = {
     versao_catalogo: catalogo.versao,

@@ -87,7 +87,7 @@ test('AT-004 pelo programa: grava relatorio-cloudflare.json e relatorio.md, sem 
   const saida = await mkdtemp(join(tmpdir(), 'seg-plat-cf-saida-'));
   const r = rodarCliCloudflare(['--saida', saida, ...ARGS_DO_GABARITO]);
   assert.equal(r.codigo, 0, r.stderr);
-  assert.deepEqual((await readdir(saida)).sort(), ['.gitignore', 'relatorio-cloudflare.json', 'relatorio.md']);
+  assert.deepEqual((await readdir(saida)).sort(), ['relatorio-cloudflare.json', 'relatorio.md']);
   const json = JSON.parse(await readFile(join(saida, 'relatorio-cloudflare.json'), 'utf8'));
   assert.equal(json.nota, 4.9);
   assert.match(r.stdout, /^PLATAFORMA cloudflare ‹dado›escritorio-modelo\.example‹\/dado›$/m);
