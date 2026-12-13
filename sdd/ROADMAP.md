@@ -205,3 +205,9 @@ corte: v2.31.1
 - por que: a sb_secret_ do Supabase passa pela S11 e pelo segredos.py sem aviso, e o alarme de commit não procura chave de API (investigação RDD INVESTIGACAO_SEGURANCA_AMEACAS_AGENTICAS, D-2, 13/12)
 - prioridade: alta
 - esforco: formiga
+
+## F61 Agente de código do aluno seguro: MCP, .env e pacotes novos
+- features: AGENTE_DO_ALUNO_SEGURO
+- por que: ataques de 2026 (ARTEX, worms do npm, injeção em agentes) miram o agente de código; nada confere o .mcp.json do projeto, o acesso do agente ao .env nem a espera por versão nova de pacote (investigação RDD, D-4, 13/12)
+- prioridade: média
+- esforco: girafa
