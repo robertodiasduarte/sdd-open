@@ -36,6 +36,14 @@ class CodigoComFrase(unittest.TestCase):
             with self.subTest(skill=p.parent.name):
                 self.assertEqual(p.read_text(encoding="utf-8").count(REGRA), 1)
 
+    def test_variantes_com_bloco_de_fala_proprio_tambem_tem_a_regra(self):
+        # Revisão rodada 2, R1: o MODO_WEB de build, define e design e o MODO_INICIANTE da release têm bloco
+        # de fala próprio e anunciam a mesma versão do SKILL.md.
+        for rel in ("sdd-build/web/MODO_WEB.md", "sdd-define/web/MODO_WEB.md", "sdd-design/web/MODO_WEB.md",
+                    "sdd-release/references/MODO_INICIANTE.md"):
+            with self.subTest(arquivo=rel):
+                self.assertEqual((SKILLS / rel).read_text(encoding="utf-8").count(REGRA), 1)
+
     def test_fragmento_dono_tem_a_secao(self):
         texto = FRAGMENTO.read_text(encoding="utf-8")
         secao = texto.split("\n## Códigos com frase\n", 1)[1].split("\n## ", 1)[0]

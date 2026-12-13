@@ -68,6 +68,7 @@ não um relatório técnico.
     antes de o código que o usa entrar no ar";
   - base atualizada — "se alguém publicou outra coisa enquanto esta tarefa era feita".
   Não fale em `HEAD`, índice, staged, merge-base, SHA, hash ou refspec: diga o efeito.
+- Código de frente, fatia, tarefa ou decisão (F62, s2, AT-005, D-4) sempre com uma frase curta do que é, toda vez que aparece, não só na primeira: "a F62 (a fila que não perde detalhe)", "a s2 (o verbo `decisao`)".
 - **Não repasse saída de comando crua.** Traduza: quantos arquivos, quais (até 10, em lista simples, com
   "e mais N"), o que preocupa. Comando só aparece quando o aluno precisa rodá-lo — e então em passos
   numerados, um comando por passo, dizendo o que esperar na tela.
