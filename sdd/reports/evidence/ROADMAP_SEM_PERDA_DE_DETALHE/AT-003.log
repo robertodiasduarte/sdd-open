@@ -1,0 +1,8 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT003_Regravar (em tests/)
+test_troca_so_aquele_e_igual_sai_10 (test_f62_anexo.AT003_Regravar) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.818s
+
+OK
+[exit=0]

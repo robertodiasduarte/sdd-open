@@ -37,6 +37,15 @@
 #       controle é recusada. --nome, --por-que, --proxima e --motivo com "R$" e número são recusados: saem no quadro.
 #   roadmap-gravar.sh investigacao <ID> --de <arquivo>                  grava ou troca a investigação inicial (só ela):
 #                                                                       texto em UTF-8, não vazio, até 100 KB
+#   roadmap-gravar.sh anexo <ID> --de <arquivo> [--nome <nome>]         grava ou troca um documento de apoio da frente
+#                                                                       (F62): sdd/anexos/<ID>/<nome>.<ext>, um commit só
+#                                                                       com ele; <nome> do --nome ou do arquivo, só
+#                                                                       [a-z0-9-] (até 60); <ext> md, txt, csv, json, yaml
+#                                                                       ou yml; texto em UTF-8, não vazio, até 100 KB
+#       Anexo e investigação passam pelo docs-varredura.sh (ao lado) antes do envio: achado (segredo, e-mail de
+#       pessoa, CPF/CNPJ válido, certificado, chave privada, compactado) recusa sem mostrar o trecho. Sem o gitleaks
+#       (NÃO CONFERIDO), recusa; --aceito-nao-conferido (só com o OK da pessoa) grava assim mesmo, com as outras regras
+#       da varredura valendo. Sem o docs-varredura ao lado, recusa sempre.
 #   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
 #   roadmap-gravar.sh mover <ID> (--antes-de <ID> | --topo | --fim)     muda a posição
 #   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]
@@ -49,7 +58,8 @@
 #       --raiz <pasta>: o projeto (padrão: a pasta atual).
 #       Busca origin/<project.default_branch> (main sem o slot); push recusado ⇒ busca e refaz uma vez; nunca força.
 #       0 OK (enviado, ou mostrado sem --push) · 2 REPROVOU (a fila ou a ficha ficaria inválida, frente que não
-#       existe, id repetido, decisão dupla, ficha ou investigação que já existe no incluir, investigação vazia, grande ou fora de UTF-8) · 10 NADA A FAZER (nada muda) · 11 PULADO (sem sdd/ROADMAP.md na padrão; use criar)
+#       existe, id repetido, decisão dupla, ficha ou investigação que já existe no incluir, investigação ou anexo vazio, grande, binário, com achado da
+#       varredura ou não conferido) · 10 NADA A FAZER (nada muda) · 11 PULADO (sem sdd/ROADMAP.md na padrão; use criar)
 #       20 BLOQUEADO (busca falhou, ou push recusado duas vezes) · 64 ERRO DE USO (verbo, opção, sem origin, sem
 #       identidade do git, criar com a fila já existente)
 # USO-FIM
@@ -86,7 +96,7 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
         _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
     except (AttributeError, ValueError):
         pass
-import datetime, difflib, json, os, re, subprocess, sys, tempfile
+import datetime, difflib, importlib.util, json, os, re, shutil, subprocess, sys, tempfile, unicodedata
 
 FILA = "sdd/ROADMAP.md"
 ID = re.compile(r"^[A-Za-z0-9_]+$")
@@ -97,7 +107,9 @@ ORDEM = ("features", "depois de", "branch", "proxima", "por que", "apetite", "pr
 SINONIMO = {"esforço": "esforco"}
 FICHAS = "sdd/frentes"
 INVESTIGACOES = "sdd/investigacoes"   # F40: a investigação inicial, permanente
-TETO_INVESTIGACAO = 100 * 1024     # bytes: texto de pesquisa, não anexo
+TETO_INVESTIGACAO = 100 * 1024     # bytes: texto de pesquisa (F62: o mesmo teto do anexo)
+ANEXOS = "sdd/anexos"              # F62: os documentos de apoio da frente (<ID>/<nome>.<ext>); o quadro nunca os lê
+EXT_ANEXO = ("md", "txt", "csv", "json", "yaml", "yml")
 CODIGO = re.compile(r"^F([1-9][0-9]*)$")   # F59: o código da frente, dado pelo gravador no incluir
 MARCADOR = "{{CODIGO}}"                    # F59: na ficha e na investigação, vira o código da frente
 CONTAS = "sdd/contas"              # F53: a conta da frente, uma por frente (<ID>.md); o quadro nunca a lê
@@ -163,15 +175,15 @@ def git_bytes(*args, entrada=None, env=None):
 
 # --- argumentos ---------------------------------------------------------------------------------------------------
 VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao", "conta",
-          "tese")
+          "tese", "anexo")
 COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
              "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha", "--investigacao",
              "--conta", "--tese")
 args = sys.argv[1:]
 if not args or args[0] not in VERBOS:
     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra "
-        "o uso).")
+        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h "
+        "mostra o uso).")
 VERBO = args[0]
 POS, OPC, PUSH = [], {}, False
 resto = args[1:]
@@ -179,7 +191,7 @@ while resto:
     a = resto.pop(0)
     if a == "--push":
         PUSH = True
-    elif a in ("--topo", "--fim"):
+    elif a in ("--topo", "--fim", "--aceito-nao-conferido"):
         OPC[a] = True
     elif a in COM_VALOR:
         if not resto or (resto[0].startswith("--") and resto[0] != "--"):
@@ -195,6 +207,8 @@ for k, v in OPC.items():
     if isinstance(v, str) and CONTROLE.search(v):
         uso("o valor de %s tem quebra de linha ou caractere de controle" % k, "cada chave da fila cabe numa linha só.")
 for k, campo in PUBLICAS.items():
+    if VERBO == "anexo":
+        break   # F62: o --nome do anexo vira nome de arquivo (reduzido a [a-z0-9-]) e nunca sai no quadro
     m = RS_NUM.search(OPC.get(k) or "")
     if m:
         recusa('O quadro publicado não mostra valores em reais (%s: "%s"); nada foi enviado' % (campo, m.group(0)),
@@ -244,10 +258,11 @@ def exige(n, como):
 PERMITIDAS = {
     "criar": ("--de",), "incluir": ("--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que",
                                     "--apetite", "--antes-de", "--prioridade", "--esforco", "--ficha",
-                                    "--investigacao", "--conta", "--tese"),
+                                    "--investigacao", "--conta", "--tese", "--aceito-nao-conferido"),
     "feature": (), "mover": ("--antes-de", "--topo", "--fim"),
     "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite", "--prioridade", "--esforco"),
-    "ficha": ("--de",), "investigacao": ("--de",), "conta": ("--de",), "tese": ("--de",),
+    "ficha": ("--de",), "investigacao": ("--de", "--aceito-nao-conferido"), "conta": ("--de",), "tese": ("--de",),
+    "anexo": ("--de", "--nome", "--aceito-nao-conferido"),
     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
 }
 for k in OPC:
@@ -277,6 +292,12 @@ elif VERBO == "investigacao":
     exige(1, "o <ID> da frente e --de <arquivo>")
     if "--de" not in OPC:
         uso("investigacao pede --de <arquivo>", "escreva a investigação inicial num arquivo de texto (markdown).")
+elif VERBO == "anexo":
+    exige(1, "o <ID> da frente e --de <arquivo>")
+    if "--de" not in OPC:
+        uso("anexo pede --de <arquivo>", "escreva o documento de apoio num arquivo de texto (markdown, csv, json…).")
+    if not ID.match(POS[0]):
+        uso("o ID da frente fora do molde: %s" % POS[0], "passe o código da frente, ex.: F62.")
 elif VERBO == "feature":
     exige(2, "<ID> <FEATURE>")
     POS[1] = POS[1].strip()
@@ -349,6 +370,28 @@ elif VERBO == "incluir" and "--investigacao" in OPC:
     INVEST_NOVA = ler_ficha_arquivo(OPC["--investigacao"], "a investigação")
 if INVEST_NOVA is not None:
     INVEST_NOVA = normalizar(INVEST_NOVA)
+
+# F62: o documento de apoio (sdd/anexos/<ID>/<nome>.<ext>); o nome sai do --nome ou do arquivo
+def nome_anexo(nome, caminho):
+    """(nome, extensão) do anexo: o nome reduzido a [a-z0-9-] (sem acento, até 60) e a extensão da lista de texto."""
+    raiz_nome, ext = os.path.splitext(os.path.basename(caminho))
+    ext = ext[1:].lower() or "md"
+    if ext not in EXT_ANEXO:
+        recusa("a extensão .%s não é de texto que o anexo aceite; nada foi enviado" % ext,
+               "salve o documento como %s e rode de novo." % ", ".join("." + e for e in EXT_ANEXO))
+    base = nome if nome is not None else raiz_nome
+    base = "".join(c for c in unicodedata.normalize("NFKD", base) if not unicodedata.combining(c)).lower()
+    base = re.sub(r"[^a-z0-9]+", "-", base).strip("-")[:60].strip("-")
+    if not base:
+        recusa("o nome do anexo ficou vazio (valem letras sem acento, números e hífen); nada foi enviado",
+               "passe um nome em --nome, ex.: --nome pesquisa-web.")
+    return base, ext
+
+
+ANEXO_NOVA = ARQ_ANEXO = None
+if VERBO == "anexo":
+    ARQ_ANEXO = "%s.%s" % nome_anexo(OPC.get("--nome"), OPC["--de"])
+    ANEXO_NOVA = normalizar(ler_ficha_arquivo(OPC["--de"], "o anexo"))
 
 # F53: a conta da frente (sdd/contas/<ID>.md) vai no mesmo commit; "nao fazer" grava a decisão na frente
 CONTA_NOVA = None
@@ -483,8 +526,8 @@ def aplicar(texto):
         f.blocos.insert(pos, [fid, ls])
         return f.texto()
     f.bloco(fid)
-    if VERBO in ("ficha", "investigacao"):
-        return texto   # a fila não muda; o documento vai no commit (FICHA_NOVA ou INVEST_NOVA)
+    if VERBO in ("ficha", "investigacao", "anexo"):
+        return texto   # a fila não muda; o documento vai no commit (FICHA_NOVA, INVEST_NOVA ou ANEXO_NOVA)
     if VERBO == "conta":
         if NAO_FAZER and f.ler(fid, "decisao") is None:
             f.por_chave(fid, "decisao", NAO_FAZER)   # o "sem conta" que ganhou os números e deu não fazer
@@ -655,12 +698,14 @@ def buscar():
 
 
 FID = MSG = CAMINHO_FICHA = CAMINHO_INVEST = FICHA_DA_VEZ = INVEST_DA_VEZ = CAMINHO_CONTA = CONTA_DA_VEZ = None
+CAMINHO_ANEXO = None
 
 
 def preparar(fid):
     """F59: o estado que depende do código da frente. No incluir, refeito a cada tentativa (o código pode mudar no
     reenvio); nos outros verbos, uma vez, com o <ID> dado. O marcador vira o código antes de validar e de gravar."""
     global FID, MSG, CAMINHO_FICHA, CAMINHO_INVEST, FICHA_DA_VEZ, INVEST_DA_VEZ, CAMINHO_CONTA, CONTA_DA_VEZ
+    global CAMINHO_ANEXO
     FID = fid
     MSG = {"criar": "roadmap: criar a fila", "tese": "roadmap: tese"}.get(VERBO) or "roadmap: %s %s" % (VERBO, fid)
     CAMINHO_FICHA = "%s/%s.md" % (FICHAS, fid) if fid else None
@@ -669,6 +714,9 @@ def preparar(fid):
     INVEST_DA_VEZ = INVEST_NOVA.replace(MARCADOR, fid) if INVEST_NOVA is not None else None
     CAMINHO_CONTA = "%s/%s.md" % (CONTAS, fid) if fid else None   # F53
     CONTA_DA_VEZ = CONTA_NOVA.replace(MARCADOR, fid) if CONTA_NOVA is not None else None
+    if VERBO == "anexo":   # F62: o anexo vai como veio (o {{CODIGO}} não é trocado)
+        CAMINHO_ANEXO = "%s/%s/%s" % (ANEXOS, fid, ARQ_ANEXO)
+        MSG = "roadmap: anexo %s %s" % (fid, ARQ_ANEXO)
 
 
 def proximo_codigo(base, texto):
@@ -694,17 +742,86 @@ def ficha_em(base):
     return doc_em(base, CAMINHO_FICHA)
 
 
-def validar_investigacao(texto):
-    """F40: conferência mínima — texto, não vazio, até TETO_INVESTIGACAO bytes (o conteúdo nunca sai no quadro)."""
+def validar_investigacao(texto, o_que="a investigação", escreva="escreva a investigação inicial"):
+    """F40: conferência mínima — texto, não vazio, até TETO_INVESTIGACAO bytes (o conteúdo nunca sai no quadro).
+    F62: o mesmo juiz do anexo (o_que="o anexo")."""
     if not texto.strip():
-        recusa("a investigação está vazia; nada foi enviado", "escreva a investigação inicial e rode de novo.")
+        recusa("%s está vazi%s; nada foi enviado" % (o_que, o_que[0]), "%s e rode de novo." % escreva)
     if "\x00" in texto:
-        recusa("a investigação não é texto (tem byte nulo); nada foi enviado",
-               "grave a investigação como texto (markdown); anexo binário não entra.")
+        recusa("%s não é texto (tem byte nulo); nada foi enviado" % o_que,
+               "grave %s como texto (markdown); anexo binário não entra." % o_que)
     tam = len(texto.encode("utf-8"))
     if tam > TETO_INVESTIGACAO:
-        recusa("a investigação tem %d bytes, acima do teto de %d; nada foi enviado" % (tam, TETO_INVESTIGACAO),
-               "resuma a investigação (o detalhe bruto fica fora do repositório) e rode de novo.")
+        recusa("%s tem %d bytes, acima do teto de %d; nada foi enviado" % (o_que, tam, TETO_INVESTIGACAO),
+               "resuma %s (o detalhe bruto fica fora do repositório) e rode de novo." % o_que)
+
+
+def achados_da_varredura(linhas, rel, rotulo):
+    """F62: repassa as linhas 🔴 da varredura com o rótulo no lugar do arquivo temporário, e recusa (o trecho nunca)."""
+    for l in linhas:
+        if l.startswith("🔴") or l.startswith("   …"):
+            print(l.replace(rel, rotulo))
+    recusa("a varredura achou em %s dado que não pode ficar no repositório; nada foi enviado" % rotulo,
+           "tire o dado (o trecho não é mostrado de propósito) e rode de novo; um CPF/CNPJ de exemplo pode ser "
+           "dispensado com \"docs-varredura: aceito — <motivo>\" na linha dele ou na de cima.")
+
+
+def regras_proprias():
+    """F62 (G16): as regras do docs-varredura.py que não dependem do gitleaks, ou None sem o arquivo."""
+    caminho = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "docs-varredura.py")
+    if not os.path.isfile(caminho):
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("docs_varredura", caminho)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.regras_do_arquivo
+    except Exception:   # versão antiga ou arquivo estragado: nada pode ser conferido
+        return None
+
+
+def varrer(texto, rel, rotulo):
+    """F62 (Decision 3): o texto a gravar passa pelo docs-varredura.sh --pasta antes do envio, sozinho numa pasta
+    temporária. 0 segue; 1 recusa; 2 (sem o gitleaks) recusa, salvo --aceito-nao-conferido, quando as regras próprias
+    da varredura ainda valem; sem o docs-varredura ao lado, recusa sempre."""
+    sh = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "docs-varredura.sh")
+    sem = ("o docs-varredura não está ao lado do gravador: nada pode ser conferido em %s; nada foi enviado" % rotulo,
+           "copie sdd/bin/docs-varredura.sh e docs-varredura.py do SDD Open para o lado do gravador (o init do "
+           "sdd-open completa o que falta em sdd/bin/) e rode de novo.")
+    if not os.path.isfile(sh):
+        recusa(*sem)
+    d = tempfile.mkdtemp(prefix="sdd-roadmap-varredura-")
+    try:
+        dados = texto.encode("utf-8")
+        with open(os.path.join(d, rel), "wb") as h:
+            h.write(dados)
+        try:
+            p = subprocess.run([os.environ.get("SDD_ROADMAP_BASH") or "bash", sh, "--pasta", d], stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
+        except OSError:
+            recusa(*sem)
+        saida = p.stdout.replace(d + os.sep, "").replace(d + "/", "").replace(d, "a pasta temporária")
+        if p.returncode == 0:
+            return
+        if p.returncode == 1:
+            achados_da_varredura(saida.splitlines(), rel, rotulo)
+        if p.returncode != 2:
+            uso("a varredura saiu %d ao conferir %s: %s" % (p.returncode, rotulo, (saida.strip().splitlines() or ["?"])[0]),
+                "rode bash sdd/bin/docs-varredura.sh -h e confira o Python e o gitleaks; nada foi enviado.")
+        if "--aceito-nao-conferido" not in OPC:
+            recusa("a varredura não conferiu %s: sem o gitleaks, o segredo não é procurado; nada foi enviado" % rotulo,
+                   "instale o gitleaks (brew install gitleaks) e rode de novo; ou, com o OK da pessoa, passe "
+                   "--aceito-nao-conferido (as outras regras da varredura continuam valendo).")
+        regras = regras_proprias()
+        if regras is None:
+            recusa(*sem)
+        lista = regras(rel, dados, False)
+        if lista:
+            achados_da_varredura(["🔴 %s · %s" % ("%s:%d" % (r, n) if n else r, regra) for r, n, regra in lista],
+                                 rel, rotulo)
+        print("⚠️  a busca de segredo (gitleaks) não rodou em %s; as outras regras da varredura passaram." % rotulo)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
 
 def rodar_carteira(*args, junto=True):
@@ -805,9 +922,13 @@ def bloco_de(texto, fid):
     return None
 
 
-primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual, tese_atual) da 1ª tentativa
+primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual, tese_atual, anexo_atual)
 if INVEST_NOVA is not None:
     validar_investigacao(INVEST_NOVA)
+    varrer(INVEST_NOVA, "%s.md" % (POS[0] if POS else "investigacao"), "a investigação")   # F62
+if ANEXO_NOVA is not None:
+    validar_investigacao(ANEXO_NOVA, "o anexo", "escreva o documento de apoio")
+    varrer(ANEXO_NOVA, ARQ_ANEXO, "o anexo")
 if TESE_NOVA is not None:
     validar_tese(TESE_NOVA)
 if VERBO != "incluir":
@@ -833,6 +954,7 @@ for tentativa in (1, 2):
     ficha_atual = ficha_em(base) if FICHA_NOVA is not None else None
     invest_atual = doc_em(base, CAMINHO_INVEST) if INVEST_NOVA is not None else None
     conta_atual = doc_em(base, CAMINHO_CONTA) if CONTA_NOVA is not None else None
+    anexo_atual = doc_em(base, CAMINHO_ANEXO) if ANEXO_NOVA is not None else None   # F62
     tese_atual = doc_em(base, TESE)   # F53 s2: a tese desta tentativa (o trecho da conta é conferido contra ela)
     if CONTA_NOVA is not None:
         # F53 s2 (Decision 4): por tentativa, com a tese que estará na padrão depois do envio
@@ -841,7 +963,8 @@ for tentativa in (1, 2):
         if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_DA_VEZ)
                 and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)
                 and (CONTA_NOVA is None or conta_atual == CONTA_DA_VEZ)
-                and (TESE_NOVA is None or tese_atual == TESE_NOVA)):
+                and (TESE_NOVA is None or tese_atual == TESE_NOVA)
+                and (ANEXO_NOVA is None or anexo_atual == ANEXO_NOVA)):
             # o 1º push entrou e só a resposta se perdeu, ou outra sessão gravou o mesmo: o resultado é o pedido
             # (revisão D2, item 4b)
             print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
@@ -861,6 +984,8 @@ for tentativa in (1, 2):
             mudou = [FID]   # F40: idem para a investigação inicial
         if CONTA_NOVA is not None and conta_atual != primeiro[6]:
             mudou = [FID]   # F53: idem para a conta
+        if ANEXO_NOVA is not None and anexo_atual != primeiro[8]:
+            mudou = [FID]   # F62: idem para o anexo
         if TESE_NOVA is not None and tese_atual != primeiro[7]:
             mudou = ["a tese"]   # F53 s2: outra sessão gravou a tese; regravar apagaria a dela
         if mudou:
@@ -903,11 +1028,16 @@ for tentativa in (1, 2):
             print("a tese já está assim na origin/%s." % PADRAO)
             fim(10)
         arquivos[TESE] = TESE_NOVA
-    if VERBO in ("ficha", "investigacao", "tese") or (VERBO == "conta" and novo == texto):
+    if ANEXO_NOVA is not None:
+        if anexo_atual == ANEXO_NOVA:
+            print("o anexo %s já está assim na origin/%s." % (CAMINHO_ANEXO, PADRAO))
+            fim(10)
+        arquivos[CAMINHO_ANEXO] = ANEXO_NOVA
+    if VERBO in ("ficha", "investigacao", "tese", "anexo") or (VERBO == "conta" and novo == texto):
         del arquivos[FILA]   # a fila não muda: o commit leva só o documento
     commit = montar_commit(base, arquivos, MSG)
     if primeiro is None:
-        primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit, conta_atual, tese_atual)
+        primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit, conta_atual, tese_atual, anexo_atual)
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
                                       lineterm=""):
@@ -923,6 +1053,10 @@ for tentativa in (1, 2):
         if CONTA_NOVA is not None:
             for l in difflib.unified_diff((conta_atual or "").splitlines(), CONTA_DA_VEZ.splitlines(),
                                           "a/" + CAMINHO_CONTA, "b/" + CAMINHO_CONTA, lineterm=""):
+                print(l)
+        if ANEXO_NOVA is not None:
+            for l in difflib.unified_diff((anexo_atual or "").splitlines(), ANEXO_NOVA.splitlines(),
+                                          "a/" + CAMINHO_ANEXO, "b/" + CAMINHO_ANEXO, lineterm=""):
                 print(l)
         if TESE_NOVA is not None:
             for l in difflib.unified_diff((tese_atual or "").splitlines(), TESE_NOVA.splitlines(),

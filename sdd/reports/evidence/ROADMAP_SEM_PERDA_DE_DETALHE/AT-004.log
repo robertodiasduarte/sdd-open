@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT004_Recusas (em tests/)
+test_no_teto_exato_passa (test_f62_anexo.AT004_Recusas) ... ok
+test_recusa_sem_commit (test_f62_anexo.AT004_Recusas) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.919s
+
+OK
+[exit=0]

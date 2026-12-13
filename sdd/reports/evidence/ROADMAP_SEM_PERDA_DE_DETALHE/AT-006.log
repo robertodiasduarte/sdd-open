@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT006_NaoConferido (em tests/)
+test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_anexo.AT006_NaoConferido) ... ok
+test_sem_varredura_ao_lado_recusa_com_e_sem_a_opcao (test_f62_anexo.AT006_NaoConferido) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.242s
+
+OK
+[exit=0]

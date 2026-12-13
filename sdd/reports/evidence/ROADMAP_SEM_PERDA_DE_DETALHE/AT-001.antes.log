@@ -1,0 +1,6 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT001_Grava (em tests/)
+----------------------------------------------------------------------
+Ran 2 tests in 0.663s
+
+FAILED (failures=2)
+[exit=0]

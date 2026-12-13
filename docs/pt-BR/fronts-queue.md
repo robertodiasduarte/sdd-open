@@ -100,6 +100,7 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim), com o código dado pelo gravador (veja abaixo); com `--ficha`, a fila e `sdd/frentes/F<n>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/F<n>.md` |
 | `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |
 | `investigacao <ID> --de <arquivo>` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB) |
+| `anexo <ID> --de <arquivo> [--nome <nome>] [--aceito-nao-conferido]` | grava ou troca um documento de apoio da frente em `sdd/anexos/<ID>/<nome>.<ext>` (um commit só com ele; nome reduzido a `[a-z0-9-]`, até 60; `md`, `txt`, `csv`, `json`, `yaml` ou `yml`; até 100 KB) |
 | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
 | `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <valor>]` | muda uma chave (`""` apaga) |
@@ -156,6 +157,12 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   `sdd-investigar`, não sai na release. Só muda pelo gravador (`incluir … --investigacao` ou `investigacao <ID> --de`),
   não conta como documento de fase, e o JSON leva só a data em que ela entrou; o `lint` avisa a investigação sem
   frente na fila. Sem dado pessoal de terceiros: ela fica no histórico do git. Pede o pacote `v2.39.0` ou mais novo.
+- **Anexos.** `sdd/anexos/<ID>/`: os documentos de apoio da frente (insumo, pesquisa com as fontes, avaliação, desenho
+  de uma fatia), vários por frente, gravados de qualquer pasta pelo verbo `anexo`. O `ficha <ID> --prompt` termina com
+  a linha `Anexos da frente (sdd/anexos/<ID>/): …`; o quadro e o JSON não os mostram. Antes do envio, o anexo e a
+  investigação passam pelo `docs-varredura.sh`: segredo, e-mail de pessoa, CPF/CNPJ válido, certificado, chave privada
+  ou compactado recusam, sem mostrar o trecho. Sem o gitleaks a varredura sai não conferida e o gravador recusa;
+  `--aceito-nao-conferido`, com o OK da pessoa, grava com as outras regras valendo. Pede o pacote `v2.53.0` ou mais novo.
 - **Revisão semanal.** `lint` → `estado` → `carteira.sh lista` (alguma frente "sem conta" ganhou os números?) →
   reordenar → `proximo`, uma decisão por vez.
 - **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`.

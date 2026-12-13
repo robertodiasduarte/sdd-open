@@ -1,0 +1,10 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT005_Varredura (em tests/)
+test_a_dispensa_do_cpf_de_exemplo_vale (test_f62_anexo.AT005_Varredura) ... ok
+test_dado_de_pessoa_e_segredo_recusados_nos_tres_caminhos (test_f62_anexo.AT005_Varredura) ... ok
+test_investigacao_limpa_continua_gravando (test_f62_anexo.AT005_Varredura) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.565s
+
+OK
+[exit=0]

@@ -16,7 +16,8 @@
 #                                         Em andamento · Publicado (descartadas fora das colunas)
 #   roadmap.sh lint    [--raiz <pasta>]   erros de escrita na fila (reprova) e descolamento do disco (avisa)
 #   roadmap.sh ficha <ID> [--prompt] [--raiz <pasta>]   a ficha da frente (sdd/frentes/<ID>.md) lida da branch padrão;
-#                                         --prompt: só o "Prompt de início" (vazio: 10; sem ficha: 11)
+#                                         --prompt: só o "Prompt de início" (vazio: 10; sem ficha: 11), e
+#                                         depois a linha dos anexos da frente (sdd/anexos/<ID>/), se houver (F62)
 #   roadmap.sh ficha --checar <arquivo>   confere uma ficha: as 7 seções, nesta ordem (molde:
 #                                         sdd/templates/FICHA_FRENTE_TEMPLATE.md); 0 válida · 2 reprovou
 #   roadmap.sh codigo <FEATURE> [--raiz <pasta>]   F59 s2: "CODIGO: F<n>.<k>", k a posição (a partir de 1) da feature
@@ -338,6 +339,12 @@ if CMD == "ficha":
         print("a ficha de %s está com o Prompt de início vazio." % FICHA_ID)
         fim(10, "NADA A FAZER", "preencha a seção pela skill sdd-roadmap, se quiser um prompt pronto para a frente.")
     print(prompt)
+    # F62: os anexos da frente (sdd/anexos/<ID>/), lidos da mesma ref, numa linha depois do prompt
+    rc, nomes, _ = git("ls-tree", "--name-only", REF, "--", "sdd/anexos/%s/" % FICHA_ID)
+    anexos = sorted(os.path.basename(n) for n in nomes.splitlines() if n.strip()) if rc == 0 else []
+    if anexos:
+        print("")
+        print("Anexos da frente (sdd/anexos/%s/): %s" % (FICHA_ID, ", ".join(anexos)))
     sys.exit(0)
 
 if ENSAIO:

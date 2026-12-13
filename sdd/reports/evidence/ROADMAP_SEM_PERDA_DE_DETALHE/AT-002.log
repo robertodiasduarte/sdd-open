@@ -1,0 +1,10 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT002_Nome (em tests/)
+test_corte_em_60 (test_f62_anexo.AT002_Nome) ... ok
+test_nome_com_barra_e_pontos_nao_sai_da_pasta (test_f62_anexo.AT002_Nome) ... ok
+test_reducao_do_nome_e_extensao (test_f62_anexo.AT002_Nome) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.933s
+
+OK
+[exit=0]

@@ -1,0 +1,6 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT002_Nome (em tests/)
+----------------------------------------------------------------------
+Ran 3 tests in 0.959s
+
+FAILED (failures=3)
+[exit=0]

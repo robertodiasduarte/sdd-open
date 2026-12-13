@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT007_Prompt (em tests/)
+test_com_anexos_a_ultima_linha_lista_em_ordem (test_f62_anexo.AT007_Prompt) ... ok
+test_sem_anexo_o_prompt_de_sempre (test_f62_anexo.AT007_Prompt) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.386s
+
+OK
+[exit=0]

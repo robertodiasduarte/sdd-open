@@ -1,0 +1,6 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT003_Regravar (em tests/)
+----------------------------------------------------------------------
+Ran 1 test in 0.300s
+
+FAILED (failures=1)
+[exit=0]

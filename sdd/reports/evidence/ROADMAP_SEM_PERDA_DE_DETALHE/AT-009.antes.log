@@ -1,0 +1,6 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT009_QuadroIgual (em tests/)
+----------------------------------------------------------------------
+Ran 1 test in 1.390s
+
+OK
+[exit=0]

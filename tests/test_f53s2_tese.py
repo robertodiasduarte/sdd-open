@@ -9,6 +9,7 @@ rede), com as bases da fatia 1 e da F33S2. Os casos do teto moram no arquivo ún
 from __future__ import annotations
 
 import json
+import re
 import unittest
 
 from apoio import BASH
@@ -379,7 +380,10 @@ class AT010_Compatibilidade(BaseTese):
         self.assertEqual(rc, 2, out + err)
 
     def test_at010_versao_da_skill(self):
-        self.assertIn('version: "1.6.0"', SKILL.read_text(encoding="utf-8"))
+        # a 1.6.0 trouxe a tese; versão posterior (F62: 1.7.0) também vale (LM-061)
+        m = re.search(r'version: "(\d+)\.(\d+)\.(\d+)"', SKILL.read_text(encoding="utf-8"))
+        self.assertIsNotNone(m)
+        self.assertGreaterEqual(tuple(int(x) for x in m.groups()), (1, 6, 0))
         t = COMO_FALAR.read_text(encoding="utf-8")
         self.assertIn("tese", t)
 

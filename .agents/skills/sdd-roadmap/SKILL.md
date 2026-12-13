@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.6.0"
+  version: "1.7.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,7 +14,7 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.6.0 · dez/2026`
+`sdd-roadmap v1.7.0 · dez/2026`
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -73,7 +73,8 @@ Verbos do gravador: `criar --de <arquivo>` · `incluir --nome <nome> --features 
 `--push`, `CODIGO PROVISÓRIO`, que pode mudar no envio) · `ficha <ID> --de <arquivo>` (grava ou troca a ficha da frente) · `conta <ID> --de <arquivo>`
 (grava ou troca a conta da frente) · `tese --de <arquivo>` (grava ou troca a tese do projeto, só quando o aluno pede) ·
 `investigacao <ID> --de <arquivo>` (grava ou troca a
-investigação inicial) ·
+investigação inicial) · `anexo <ID> --de <arquivo> [--nome <nome>]` (grava ou troca um documento de apoio da frente em
+`sdd/anexos/<ID>/`) ·
 `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
 [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]` (valor `""` apaga; apetite: `20 h`,
 `até 2026-12-15` ou os dois) · `encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]`.
@@ -224,6 +225,15 @@ Ela é permanente (não sai na release, ao contrário do `INVESTIGACAO_<F>.md` d
 mostra só a data em que ela entrou, e o resto fica no repositório. Avise antes de gravar: sem **dado pessoal** de
 terceiros (nome, CPF, e-mail, telefone de cliente; só contagens), porque ela fica no histórico do git; e, num
 repositório público, o texto fica visível para qualquer pessoa.
+
+**Documento de apoio (anexo)** (`sdd/anexos/<ID>/<nome>.<ext>`, vários por frente): o que a conversa levantou e a
+frente vai precisar, como o insumo, a pesquisa com os endereços das fontes, a avaliação de viabilidade ou o desenho
+de uma fatia. Grave-o com `anexo <ID> --de <arquivo> [--nome <nome>]` antes de a sessão acabar, sobretudo no checkout
+principal, onde só o gravador grava; o mesmo nome troca só aquele anexo. Texto (md, txt, csv, json, yaml), até
+100 KB; o Prompt de início da ficha lista os anexos. Mostre a mudança e peça o OK antes do `--push`, como em toda
+gravação. O gravador passa o anexo e a investigação pela varredura de dado pessoal e segredo: achado recusa, e você
+diz à pessoa a regra e a linha. Sem o gitleaks a varredura sai não conferida: `--aceito-nao-conferido` só com o OK
+explícito da pessoa, depois de dizer que o segredo não foi procurado (as outras regras continuam valendo).
 
 No título da ficha e onde citaria o número (o Prompt de início, a citação da conta `sdd/contas/{{CODIGO}}.md`),
 escreva `{{CODIGO}}`: o gravador põe ali o código que der à frente. Grave num arquivo temporário e rode `incluir --nome

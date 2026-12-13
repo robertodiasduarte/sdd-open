@@ -100,6 +100,7 @@ forces.
 | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>] [--investigacao <file>]` | adds a front (no position: at the end), with the code the writer gives (see below); with `--ficha`, the queue and `sdd/frentes/F<n>.md` in the same commit; with `--investigacao`, also `sdd/investigacoes/F<n>.md` |
 | `ficha <ID> --de <file>` | writes or replaces the front's card (one commit with only it) |
 | `investigacao <ID> --de <file>` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB) |
+| `anexo <ID> --de <file> [--nome <name>] [--aceito-nao-conferido]` | writes or replaces a supporting document of the front at `sdd/anexos/<ID>/<name>.<ext>` (one commit with only it; name reduced to `[a-z0-9-]`, up to 60; `md`, `txt`, `csv`, `json`, `yaml` or `yml`; up to 100 KB) |
 | `feature <ID> <FEATURE>` | adds a feature to a front |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
 | `editar <ID> [--nome\|--branch\|--depois-de\|--proxima\|--por-que\|--apetite\|--prioridade\|--esforco <value>]` | changes a key (`""` removes it) |
@@ -166,6 +167,13 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   or `investigacao <ID> --de`), does not count as a phase document, and the JSON carries only the date it came in;
   `lint` warns about an investigation with no front in the queue. No third-party personal data: it stays in git
   history. Needs package `v2.39.0` or newer.
+- **Attachments.** `sdd/anexos/<ID>/`: the front's supporting documents (input, research with its sources, feasibility
+  assessment, design of a slice), several per front, written from any folder by the `anexo` verb. `ficha <ID> --prompt`
+  ends with the line `Anexos da frente (sdd/anexos/<ID>/): …`; the board and the JSON do not show them. Before sending,
+  the attachment and the investigation go through `docs-varredura.sh`: a secret, a person's e-mail, a valid CPF/CNPJ, a
+  certificate, a private key or an archive is refused, without printing the excerpt. Without gitleaks the scan comes
+  out not checked and the writer refuses; `--aceito-nao-conferido`, with the person's OK, writes with the other rules
+  still applied. Needs package `v2.53.0` or newer.
 
 ## The front's account: `carteira.sh`
 

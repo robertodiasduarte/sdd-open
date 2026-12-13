@@ -1,0 +1,8 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT009_QuadroIgual (em tests/)
+test_quadro_e_estado_iguais_com_e_sem_anexos (test_f62_anexo.AT009_QuadroIgual) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.621s
+
+OK
+[exit=0]
