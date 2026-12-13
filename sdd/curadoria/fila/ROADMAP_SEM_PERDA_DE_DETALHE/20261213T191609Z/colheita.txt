@@ -1,0 +1,17 @@
+TABELA_SEM_CABECALHO DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE.md:211 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-020 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:39 · fp=ae485547e6
+DELTA LM-054 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:39 · fp=5b1a636829
+DELTA LM-012 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:40 · fp=8a1df97922
+DELTA LM-037 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:41 · fp=bb210bbe7f
+DELTA LM-061 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:42 · fp=fa0213add9
+DELTA LM-038 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:43 · fp=ac090cbc9f
+DELTA LM-034 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:44 · fp=23beb1580f
+DELTA LM-042 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:44 · fp=1dced5bcc7
+DELTA LM-014 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md:45 · fp=fe9deca99f
+CANDIDATO #1 → LM-079 · secao=Reviews / harness · sup=`sabotagem.sh` `--cmd` `tests/apoio.py` · evidencia=sdd/reports/BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md (Issues 1: as 3 sabotagens saíram INCONCLUSIVO pelo import; com `cd tests`, VERDE) · fp=dd8c11a32b
+   delta: ADD Reviews / harness :: sup: `sabotagem.sh` `--cmd` `tests/apoio.py` :: O `--cmd` da sabotagem roda na raiz de uma cópia sem `.git`; um teste que importa `apoio` (ou outro módulo de `tests/`) por `python3 -m unittest tests.x` falha no import e a sabotagem sai INCONCLUSIVO. **Do instead:** passe `--cmd 'cd tests && … -m unittest test_x.Classe'`, como o Verify Gate faz com `discover -s tests`. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=9 (ajudou=9 mordeu=0) candidatos=1 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
