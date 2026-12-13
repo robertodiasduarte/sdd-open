@@ -67,8 +67,8 @@ mais testes no arquivo correspondente).
 **Choice:** `tests/test_f63_seguranca_plataforma.py` acha um `node` ≥ 18 (`shutil.which` + `node --version`), roda
 `node --test --test-reporter=tap tests/seguranca_plataforma/` uma vez por classe (cache no módulo) e cada classe de AT
 confere, no TAP, que os testes com o prefixo dela passaram (`ok N - AT-002 …`) e que o número esperado deles rodou.
-Sem Node ou com Node < 18, as classes que dependem dele chamam `skipTest` com o motivo ("Node ≥ 18 ausente: N provas
-puladas"); as de texto, higiene e ficha rodam sempre.
+Sem Node ou com Node < 18, as classes que dependem dele chamam `skipTest` com o motivo e a contagem ("Node ≥ 18
+ausente: 87 provas em Node da sdd-seguranca-plataforma puladas", N = soma de `ESPERADO`); as de texto, higiene e ficha rodam sempre.
 **Rationale:** um gate só; o Windows e o Mac rodam como sempre; nenhum `package.json`.
 **Alternatives Rejected:** 1. passo próprio de `node --test` no CI — o gate local não o veria · 2. provas dentro da
 pasta da skill — iriam para o projeto do aluno a cada `init`.
@@ -97,15 +97,17 @@ trecho casado. A lista privada do Roberto fica em `~/.config/sdd/` (fora do repo
 **Context:** a release já grava a linha do app publicado (`seguranca-app.sh --ficha`); a linha nova não pode usar rede, token nem Node.
 **Choice:** `sdd/bin/seguranca-plataforma-ficha.py [--raiz <pasta>] [--hoje AAAA-MM-DD]` procura, sem seguir link
 simbólico, `seguranca-plataforma/relatorio.json` (Vercel) e `seguranca-plataforma/relatorio-cloudflare.json`
-(Cloudflare) na raiz e os sinais `.vercel/`, `vercel.json`, `wrangler.toml`, `wrangler.json`, `wrangler.jsonc`.
+(Cloudflare) na raiz e os sinais `.vercel/`, `vercel.json` e qualquer arquivo `wrangler.*` na raiz (glob).
 Imprime, por plataforma com sinal ou relatório, uma linha:
 `- 🛡️ Nota da plataforma (Vercel): 6,4 em 12/12/2026, refaça até 12/03/2027 — /sdd-seguranca-plataforma`;
 `… (Vercel): vencida — medida em 01/06/2026, venceu em 30/08/2026 — /sdd-seguranca-plataforma`;
 `… (Cloudflare): nunca medida — /sdd-seguranca-plataforma`;
 `… (Vercel): relatório ilegível (seguranca-plataforma/relatorio.json) — rode /sdd-seguranca-plataforma de novo`.
 Sem sinal e sem relatório, nada. Exit 0 sempre, salvo argumento errado (64). A data usa `data` e `refazer_ate` do
-relatório; a nota, `nota` com vírgula. Relatório "desta skill" = JSON com `itens` (lista), `nota` (número) e `data`
-(AAAA-MM-DD); a Cloudflare tem também `plataforma: "cloudflare"`.
+relatório; a nota, `nota` com vírgula. Relatório "desta skill" = JSON com `itens` (lista), `nota` (número), `data` e `refazer_ate`
+(as duas AAAA-MM-DD, datas reais); a Cloudflare tem também `plataforma: "cloudflare"`. Qualquer outra coisa —
+campo ausente ou de outro tipo, JSON inválido (`JSONDecodeError`), bytes que não são UTF-8 (`UnicodeDecodeError`),
+pasta no lugar do arquivo, erro de leitura (`OSError`) — vira a linha "relatório ilegível", nunca exceção.
 **Rationale:** mesmo molde do `seguranca-app.sh --ficha`; não muda gate.
 **Alternatives Rejected:** 1. bash — ler JSON em bash 3.2 sem `jq` é frágil · 2. rodar a skill na release — pede token e rede.
 **Consequences:** zona só na Cloudflare, sem arquivo no projeto, só aparece depois do 1º relatório.
@@ -150,7 +152,7 @@ existente do item da ficha que já cita `seguranca-app.sh --ficha` (nenhuma linh
 para `references/seguranca.md`, numa subseção "Nota da plataforma". Na `sdd-seguranca`, uma linha na seção de modos:
 "configuração da Vercel ou da Cloudflare (firewall, proteção, token, zona) ⇒ skill `sdd-seguranca-plataforma`". Na
 `sdd-checar-ambiente`, o `checar.sh` acrescenta, só com `.agents/skills/sdd-seguranca-plataforma/` presente e sem
-`node` ≥ 18, um `add_arrumar` "Node 18 ou mais novo é necessário para a sdd-seguranca-plataforma" com o conserto
+`node` ≥ 18, um `add_arrumar` "Node ≥ 18 é necessário para a sdd-seguranca-plataforma" (o texto do AT-009) com o conserto
 "instale o Node LTS (nodejs.org) e abra o terminal de novo". As 3 skills sobem a versão (patch ou minor).
 **Rationale:** avisar sem bloquear e sem estourar o teto.
 **Alternatives Rejected:** 1. aviso no Passo 0 da `sdd-new-session` — é a S6.
@@ -310,7 +312,7 @@ roda pelo `adversarial-review.sh`.
 ### Pattern 1: ponte Python → `node --test`
 
 ```python
-import re, shutil, subprocess, unittest
+import re, shutil, subprocess, time, unittest
 from apoio import RAIZ  # tests/apoio.py
 
 PROVAS = RAIZ / "tests" / "seguranca_plataforma"
@@ -329,10 +331,16 @@ def tap():
     if _TAP is None:
         exe, motivo = _node()
         if not exe:
-            raise unittest.SkipTest(f"{motivo}: as provas em Node da sdd-seguranca-plataforma foram puladas")
-        r = subprocess.run([exe, "--test", "--test-reporter=tap", *sorted(map(str, PROVAS.glob("*.test.mjs")))],
-                           capture_output=True, encoding="utf-8", errors="replace", timeout=300)
-        _TAP = (r.returncode, r.stdout + r.stderr)
+            raise unittest.SkipTest(f"{motivo}: {sum(ESPERADO.values())} provas em Node da sdd-seguranca-plataforma puladas")
+        inicio = time.monotonic()
+        try:
+            r = subprocess.run([exe, "--test", "--test-reporter=tap", *sorted(map(str, PROVAS.glob("*.test.mjs")))],
+                               capture_output=True, encoding="utf-8", errors="replace", timeout=120)
+        except subprocess.TimeoutExpired:
+            _TAP = (124, "node --test passou de 120 s: as provas não terminaram")
+        else:
+            _TAP = (r.returncode, r.stdout + r.stderr)
+        DURACAO[0] = time.monotonic() - inicio  # o BUILD_REPORT registra; o teto de 60 s é medido no Mac
     return _TAP
 ```
 
@@ -407,7 +415,8 @@ portado leva no nome o AT do Open (`AT-004 …`), para a ponte contar.
 | Error | Handling |
 |---|---|
 | Node ausente ou < 18 | provas puladas com motivo; `checar.sh` avisa só com a skill instalada |
-| relatório ilegível | linha "relatório ilegível", exit 0 |
+| relatório ilegível (JSON inválido, não UTF-8, campo ausente, pasta, erro de leitura) | linha "relatório ilegível", exit 0 |
+| `node --test` passa de 120 s | classe falha com a mensagem do tempo; o `_TAP` guarda código 124 |
 | `--raiz` inexistente ou argumento desconhecido | exit 64 com causa e conserto |
 
 ---
@@ -450,6 +459,12 @@ O relatório local (`relatorio.json`, `relatorio.md`) e o resumo (`NOTA`, `COBER
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|------------|----------|-----------|
+| R1@claude | `refazer_ate` fora do formato válido | MED | APLICADA | Decision 4 |
+| R2@claude | skip sem a contagem | MED | APLICADA | Decision 2, Pattern 1 |
+| R3@claude | texto do aviso diverge do AT-009 | LOW | APLICADA | Decision 7 |
+| R4@claude | timeout sem tratamento; 60 s sem medida | LOW | APLICADA | Pattern 1, Error Handling |
+| N1 | `wrangler.*` restrito a 3 nomes | MED | APLICADA | Decision 4 |
+| N2 | `JSONDecodeError` sem tratamento | MED | APLICADA | Decision 4, Error Handling |
 
 ---
 
@@ -458,6 +473,7 @@ O relatório local (`relatorio.json`, `relatorio.md`) e o resumo (`NOTA`, `COBER
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-13 | design-agent | Versão inicial |
+| 1.1 | 2026-12-13 | design-agent | Revisão D1: `refazer_ate` obrigatório e exceções de leitura viram "ilegível" (R1, N2), contagem no skip (R2), texto do aviso igual ao AT-009 (R3), `TimeoutExpired` e medição dos 60 s (R4), `wrangler.*` por glob (N1) |
 
 ---
 
