@@ -1,0 +1,34 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT002_Nome
+# sabotagem: sdd/bin/roadmap-gravar.sh: «re.sub(r"[^a-z0-9]+", "-", base)» → «re.sub(r"[ ]+", "-", base)» (cópia de HEAD 33d25f5)
+# sem a sabotagem: exit 0
+.FF
+======================================================================
+FAIL: test_nome_com_barra_e_pontos_nao_sai_da_pasta (test_f62_anexo.AT002_Nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.lU0e5B/copia/tests/test_f62_anexo.py", line 135, in test_nome_com_barra_e_pontos_nao_sai_da_pasta
+    self.assertEqual(self.caminho("a.md", "--nome", "../../ROADMAP"), "sdd/anexos/F1/roadmap.md")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.lU0e5B/copia/tests/test_f62_anexo.py", line 119, in caminho
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: git update-index falhou: error: Invalid path 'sdd/anexos/F1/../../roadmap.md'
+→ confira o repositório e rode de novo; nada foi enviado.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_reducao_do_nome_e_extensao (test_f62_anexo.AT002_Nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.lU0e5B/copia/tests/test_f62_anexo.py", line 124, in test_reducao_do_nome_e_extensao
+    self.assertEqual(self.caminho("Pesquisa Web (13-12).MD"), "sdd/anexos/F1/pesquisa-web-13-12.md")
+AssertionError: 'sdd/anexos/F1/pesquisa-web-(13-12).md' != 'sdd/anexos/F1/pesquisa-web-13-12.md'
+- sdd/anexos/F1/pesquisa-web-(13-12).md
+?                            -     -
++ sdd/anexos/F1/pesquisa-web-13-12.md
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.804s
+
+FAILED (failures=2)
+[exit=1]

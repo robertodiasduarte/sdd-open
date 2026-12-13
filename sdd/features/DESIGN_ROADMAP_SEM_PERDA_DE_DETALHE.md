@@ -364,8 +364,8 @@ candidato a pattern: gravador de documento da frente (investigação, conta, ane
 
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
-| AT-005 | `sdd/bin/roadmap-gravar.sh` | `        if rc == 1:` | `        if rc == 99:` | o e-mail e o CPF passam e o commit entra |
-| AT-006 | `sdd/bin/roadmap-gravar.sh` | `        lista = regras(rel, texto.encode("utf-8"), False)` | `        lista = []` | o CPF passa com `--aceito-nao-conferido` |
+| AT-005 | `sdd/bin/roadmap-gravar.sh` | `        if p.returncode == 1:` | `        if p.returncode == 99:` | o e-mail e o CPF passam e o commit entra |
+| AT-006 | `sdd/bin/roadmap-gravar.sh` | `        lista = regras(rel, dados, False)` | `        lista = []` | o CPF passa com `--aceito-nao-conferido` |
 | AT-002 | `sdd/bin/roadmap-gravar.sh` | `re.sub(r"[^a-z0-9]+", "-", base)` | `re.sub(r"[ ]+", "-", base)` | o nome com `..` e barra vira caminho fora da pasta da frente |
 
 ---
