@@ -1,0 +1,22 @@
+feature_id: ROADMAP_SEM_PERDA_DE_DETALHE
+slice_id: s1
+versao: 2.53.0
+data: 2026-12-13
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes (25 testes da F62), cada um com o vermelho antes gravado numa cópia da origin/main; 3 sabotagens pegas no commit final; Verify Gate --strict 0 com a suíte inteira (4.057 testes) no commit 98011bd, o código da release; 4 rodadas de revisão do código, 4 achados aplicados com teste, a última completa com o auditor e sem achados; sdd-roadmap 1.7.0"
+descricao: "o gravador da fila ganha o verbo anexo: vários documentos de apoio por frente em sdd/anexos/<ID>/<nome>.<ext>, gravados na branch padrão num commit só e de qualquer pasta; antes do envio, o anexo e a investigação passam pela varredura de dado e segredo (achado recusa sem mostrar o trecho; sem o gitleaks, só com --aceito-nao-conferido e as outras regras valendo); o Prompt de início da frente termina com a lista dos anexos; nada disso aparece no quadro"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.53.0 no mesmo commit)
+trilha: completa
+feature_codigo: F62.1
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261213-152628 sha256=096c56d6c19db4d85914dfc748e7740ddfcf6d8bc2a53e1385c5e55f66d17b3e diversidade=vendor"
+avisos:
+  - "fatia 1 de 4 da F62: as fatias 2 (decisão datada), 3 (fatia planejada na fila) e 4 (investigação com mais de um destino) seguem na frente"
+  - "G14 da governança adiado no DEFINE (registrado em GOVERNANCA_REVIEW_ROADMAP_SEM_PERDA_DE_DETALHE.md)"
+  - "o auditor da revisão não rodou nas rodadas D1 a 3 (OPENROUTER_API_KEY fora do ambiente da sessão); a rodada 4, com a chave, revisou o código final completo"
+  - "os AT-nnn.antes.log da 1ª gravação tinham o exit errado; refeitos numa cópia da origin/main antes da release"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+flow:
+  autonomous: true
