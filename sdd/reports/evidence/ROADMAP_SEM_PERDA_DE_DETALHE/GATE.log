@@ -1,11 +1,11 @@
-$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE.md
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE.md
 ⚠️  investigação: linha ausente ou sem valor final (encontrado: sdd/investigacoes/F62.md · conferida em 2026-12-13); o gate segue.
    Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
 ▶ Verify Gate [test]: test -f tests/test_f62_anexo.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f62*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'
    │ PASS: check-versions — 26 skills com versão coerente, comparadas a origin/main.
    │ RESULTADO: VERDE
    │ → siga para o próximo passo.
-   │ publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.dIQ2NXLO56 — mode: ci
+   │ publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.YSXLvVx1FJ — mode: ci
    │ ──────────────────────────────────────────────────────────────────
    │ G1 secrets (gitleaks)
    │   ✅ no secrets detected
@@ -21,27 +21,27 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE.m
    │   ✅ docs present, cross-linked, attribution in place
    │ ──────────────────────────────────────────────────────────────────
    │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
-   │ .....................
+   │ .........................
    │ ----------------------------------------------------------------------
-   │ Ran 21 tests in 21.649s
+   │ Ran 25 tests in 30.124s
    │ 
    │ OK
-   │ ......................................s..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s....................................................................................................................................................................................................................................................................................................................................................⏱ 12.7 s: /bin/bash /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/bin/sdd-open.sh init --yes --vendors claude,codex (test_f16w2_processos.Contagem.test_init_lanca_no_maximo_3_programas_por_arquivo_gerado)
-   │ ......................................................................................................................................................⏱ 10.2 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-f22u-ez3hcz8f/novo/bin/sdd-open.sh upgrade --yes (test_f22_upgrade.ComRegistro.test_checkout_com_crlf_nao_vira_edicao)
-   │ .............⏱ 11.4 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
-   │ ..............................................................................................................................................................................................................................................................................................................................s.....................................................................................................................................⏱ 10.2 s: /bin/bash /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/.agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh --testar (test_f28_revisores.Testar.test_R19_teto_de_10_s_pela_chamada_inteira)
+   │ ......................................s..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s....................................................................................................................................................................................................................................................................................................................................................⏱ 16.2 s: /bin/bash /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/bin/sdd-open.sh init --yes --vendors claude,codex (test_f16w2_processos.Contagem.test_init_lanca_no_maximo_3_programas_por_arquivo_gerado)
+   │ ...................................................................................................................................................................⏱ 13.5 s: git commit -q --allow-empty -m instala v2.12.1 (test_f22_upgrade.PacoteReal.test_upgrade_de_v2_12_1)
+   │ ..............................................................................................................................................................................................................................................................................................................................s.....................................................................................................................................⏱ 10.3 s: /bin/bash /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/.agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh --testar (test_f28_revisores.Testar.test_R19_teto_de_10_s_pela_chamada_inteira)
    │ .....................................................s.....s..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s..................................................s.......................................................................................................s......................................................................................................................................../Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f41_s4_fase_reservada.py:62: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/sdd/bin/marca-fase.sh' mode='r' encoding='utf-8'>
    │   marca = open(MARCA, encoding="utf-8").read()
    │ ResourceWarning: Enable tracemalloc to get the object allocation traceback
    │ /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f41_s4_fase_reservada.py:65: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/sdd/bin/custo-feature.sh' mode='r' encoding='utf-8'>
    │   custo = open(CUSTO, encoding="utf-8").read()
    │ ResourceWarning: Enable tracemalloc to get the object allocation traceback
-   │ ....................................................................................................................................................................................⏱ 17.9 s: /bin/bash -e -c set -u +e
+   │ ...............................................................................................................................................................⏱ 11.7 s: /bin/bash /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-6tacskiy/baixado/sdd-open-v9.8.6/bin/sdd-open.sh init --yes --vendors claude (test_f55_assinatura_instalacao.AT005_InitConfere.test_confere_antes_de_perguntar_e_grava)
+   │ .....................⏱ 18.9 s: /bin/bash -e -c set -u +e
    │ T="$(mktemp -d)"; cd "$T" && git init -q && git config user.email ci@example.com && git config user.name ci
    │ bash "$GITHUB_WORKSPACE/bi (test_f55_assinatura_instalacao.AT011_NaoRegressao.test_smoke_do_publish_gate_repetido_depois_da_release)
-   │ ......................................................................................................................................................................................................................................................................................................................................................................................................................................................................s...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.......................................................................................................................................................................................................................................................
+   │ ..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................s...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.......................................................................................................................................................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 4053 tests in 3176.948s
+   │ Ran 4057 tests in 3411.832s
    │ 
    │ OK (skipped=10)
    │ AT-001 fila só na worktree (PASS 3 · FAIL 0)
@@ -221,42 +221,42 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE.m
    │ R3 conferir confere o valor (PASS 6 · FAIL 0)
    │ R1 conferir e a quebra de linha (PASS 6 · FAIL 0)
    │ R2 conferir com arquivo ilegível (PASS 3 · FAIL 0)
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=4, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53182)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=5, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53187)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=7, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53190)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=8, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53400)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=9, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53401)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=10, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53402)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=11, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53434)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=12, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53435)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=13, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53436)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=15, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53449)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=16, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53450)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=17, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53451)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=18, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53465)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=19, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53466)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=20, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53467)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=24, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53496)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=25, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53497)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=26, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53498)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=27, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53507)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=28, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53508)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=29, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53509)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=30, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53510)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=31, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53511)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=32, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53512)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=33, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53513)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=34, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53514)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=35, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53515)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=14, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53937)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=21, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53938)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=45, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53939)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=46, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53977)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=47, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53978)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=48, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 53979)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=49, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 54010)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=50, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 54011)>
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=51, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 54012)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=4, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62085)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=5, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62086)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=7, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62087)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=8, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62114)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=9, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62115)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=10, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62116)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=11, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62135)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=12, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62136)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=13, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62137)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=15, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62177)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=16, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62178)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=17, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62179)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=18, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62209)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=19, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62210)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=20, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62211)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=24, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62271)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=25, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62272)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=26, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62273)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=27, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62283)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=28, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62284)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=29, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62285)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=30, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62286)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=31, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62287)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=32, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62288)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=33, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62289)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=34, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62290)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=35, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 62291)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=14, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 64892)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=21, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 64897)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=45, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 64902)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=46, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 64980)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=47, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 64981)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=48, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 64982)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=49, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 65178)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=50, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 65179)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=51, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 65180)>
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
 RESULTADO: VERDE
 → siga para o próximo passo.

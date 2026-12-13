@@ -1,6 +1,31 @@
-$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT004_Recusas (em tests/)
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT004_Recusas (em tests/)
+test_no_teto_exato_passa (test_f62_anexo.AT004_Recusas) ... FAIL
+test_recusa_sem_commit (test_f62_anexo.AT004_Recusas) ... FAIL
+
+======================================================================
+FAIL: test_no_teto_exato_passa (test_f62_anexo.AT004_Recusas)
 ----------------------------------------------------------------------
-Ran 2 tests in 0.623s
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 193, in test_no_teto_exato_passa
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusa_sem_commit (test_f62_anexo.AT004_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 187, in test_recusa_sem_commit
+    self.assertEqual(rc, esperado, "%s: %s" % (args, out))
+AssertionError: 64 != 2 : ('F9', '--de', '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-sgukuv2z/a.md'): 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.690s
 
 FAILED (failures=2)
-[exit=0]
+[exit=1]

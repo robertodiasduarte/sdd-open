@@ -4,7 +4,7 @@ test_skill_sdd_roadmap (test_f62_anexo.AT010_Docs) ... ok
 test_uso_do_gravador (test_f62_anexo.AT010_Docs) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.004s
+Ran 3 tests in 0.001s
 
 OK
 [exit=0]

@@ -1,6 +1,31 @@
-$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT001_Grava (em tests/)
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT001_Grava (em tests/)
+test_as_duas_amostras_um_commit_cada_so_o_anexo (test_f62_anexo.AT001_Grava) ... FAIL
+test_sem_push_mostra_e_nao_envia (test_f62_anexo.AT001_Grava) ... FAIL
+
+======================================================================
+FAIL: test_as_duas_amostras_um_commit_cada_so_o_anexo (test_f62_anexo.AT001_Grava)
 ----------------------------------------------------------------------
-Ran 2 tests in 0.663s
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 97, in test_as_duas_amostras_um_commit_cada_so_o_anexo
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_sem_push_mostra_e_nao_envia (test_f62_anexo.AT001_Grava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 109, in test_sem_push_mostra_e_nao_envia
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.670s
 
 FAILED (failures=2)
-[exit=0]
+[exit=1]

@@ -5,7 +5,7 @@ test_nome_reservado_do_windows_recusado (test_f62_anexo.AT002_Nome) ... ok
 test_reducao_do_nome_e_extensao (test_f62_anexo.AT002_Nome) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 5.627s
+Ran 4 tests in 6.219s
 
 OK
 [exit=0]

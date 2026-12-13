@@ -4,7 +4,7 @@ test_sem_anexo_o_prompt_de_sempre (test_f62_anexo.AT007_Prompt) ... ok
 test_subpasta_nao_entra_na_lista (test_f62_anexo.AT007_Prompt) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 2.134s
+Ran 3 tests in 2.248s
 
 OK
 [exit=0]

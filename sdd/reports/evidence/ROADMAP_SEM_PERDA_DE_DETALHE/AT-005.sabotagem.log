@@ -1,22 +1,35 @@
 $ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT005_Varredura
-# sabotagem: sdd/bin/roadmap-gravar.sh: «        if p.returncode == 1:» → «        if p.returncode == 99:» (cópia de HEAD 33d25f5)
+# sabotagem: sdd/bin/roadmap-gravar.sh: «        if p.returncode == 1:» → «        if p.returncode == 99:» (cópia de HEAD d8aeb4d)
 # sem a sabotagem: exit 0
-.F.
+.F.F
 ======================================================================
 FAIL: test_dado_de_pessoa_e_segredo_recusados_nos_tres_caminhos (test_f62_anexo.AT005_Varredura)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.b62cJo/copia/tests/test_f62_anexo.py", line 205, in test_dado_de_pessoa_e_segredo_recusados_nos_tres_caminhos
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.p0LbWA/copia/tests/test_f62_anexo.py", line 218, in test_dado_de_pessoa_e_segredo_recusados_nos_tres_caminhos
     self.recusa(verbo, "cliente %s\n" % cpf, cpf, "CPF")
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.b62cJo/copia/tests/test_f62_anexo.py", line 195, in recusa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.p0LbWA/copia/tests/test_f62_anexo.py", line 208, in recusa
     self.assertEqual(rc, 2, out)
 AssertionError: 64 != 2 : 🛑 roadmap-gravar: a varredura saiu 1 ao conferir o anexo: 🔴 doc.md:1 · CPF com dígito verificador válido
 → rode bash sdd/bin/docs-varredura.sh -h e confira o Python e o gitleaks; nada foi enviado.
 RESULTADO: ERRO DE USO
 
 
+======================================================================
+FAIL: test_o_texto_final_com_o_codigo_trocado_e_o_conferido (test_f62_anexo.AT005_Varredura)
 ----------------------------------------------------------------------
-Ran 3 tests in 1.605s
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.p0LbWA/copia/tests/test_f62_anexo.py", line 227, in test_o_texto_final_com_o_codigo_trocado_e_o_conferido
+    self.recusa(verbo, "contato: %s\n" % email, email.replace("{{CODIGO}}", fid), "e-mail")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.p0LbWA/copia/tests/test_f62_anexo.py", line 208, in recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: a varredura saiu 1 ao conferir a investigação: 🔴 F1.md:1 · e-mail fora dos domínios de exemplo
+→ rode bash sdd/bin/docs-varredura.sh -h e confira o Python e o gitleaks; nada foi enviado.
+RESULTADO: ERRO DE USO
 
-FAILED (failures=1)
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.421s
+
+FAILED (failures=2)
 [exit=1]

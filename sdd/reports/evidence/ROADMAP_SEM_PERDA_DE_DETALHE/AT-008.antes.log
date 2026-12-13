@@ -1,6 +1,43 @@
-$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT008_Concorrencia (em tests/)
-----------------------------------------------------------------------
-Ran 2 tests in 1.298s
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT008_Concorrencia (em tests/)
+test_o_da_outra_sessao_nao_e_sobrescrito (test_f62_anexo.AT008_Concorrencia) ... FAIL
+test_o_mesmo_pedido_com_a_fila_mudada_por_outra_sessao_sai_0 (test_f62_anexo.AT008_Concorrencia) ... FAIL
+test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_anexo.AT008_Concorrencia) ... FAIL
 
-FAILED (failures=2)
-[exit=0]
+======================================================================
+FAIL: test_o_da_outra_sessao_nao_e_sobrescrito (test_f62_anexo.AT008_Concorrencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 335, in test_o_da_outra_sessao_nao_e_sobrescrito
+    self.assertEqual(rc, 20, out)
+AssertionError: 64 != 20 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_o_mesmo_pedido_com_a_fila_mudada_por_outra_sessao_sai_0 (test_f62_anexo.AT008_Concorrencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 349, in test_o_mesmo_pedido_com_a_fila_mudada_por_outra_sessao_sai_0
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_anexo.AT008_Concorrencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 342, in test_o_mesmo_pedido_ja_na_padrao_sai_0
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.720s
+
+FAILED (failures=3)
+[exit=1]

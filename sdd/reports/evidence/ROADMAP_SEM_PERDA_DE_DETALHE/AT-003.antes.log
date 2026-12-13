@@ -1,6 +1,19 @@
-$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT003_Regravar (em tests/)
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT003_Regravar (em tests/)
+test_troca_so_aquele_e_igual_sai_10 (test_f62_anexo.AT003_Regravar) ... FAIL
+
+======================================================================
+FAIL: test_troca_so_aquele_e_igual_sai_10 (test_f62_anexo.AT003_Regravar)
 ----------------------------------------------------------------------
-Ran 1 test in 0.300s
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 155, in test_troca_so_aquele_e_igual_sai_10
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.323s
 
 FAILED (failures=1)
-[exit=0]
+[exit=1]

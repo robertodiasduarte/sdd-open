@@ -1,6 +1,48 @@
-$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT005_Varredura (em tests/)
-----------------------------------------------------------------------
-Ran 3 tests in 1.199s
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT005_Varredura (em tests/)
+test_a_dispensa_do_cpf_de_exemplo_vale (test_f62_anexo.AT005_Varredura) ... FAIL
+test_dado_de_pessoa_e_segredo_recusados_nos_tres_caminhos (test_f62_anexo.AT005_Varredura) ... FAIL
+test_investigacao_limpa_continua_gravando (test_f62_anexo.AT005_Varredura) ... ok
+test_o_texto_final_com_o_codigo_trocado_e_o_conferido (test_f62_anexo.AT005_Varredura) ... FAIL
 
-FAILED (failures=2)
-[exit=0]
+======================================================================
+FAIL: test_a_dispensa_do_cpf_de_exemplo_vale (test_f62_anexo.AT005_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 232, in test_a_dispensa_do_cpf_de_exemplo_vale
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_dado_de_pessoa_e_segredo_recusados_nos_tres_caminhos (test_f62_anexo.AT005_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 218, in test_dado_de_pessoa_e_segredo_recusados_nos_tres_caminhos
+    self.recusa(verbo, "cliente %s\n" % cpf, cpf, "CPF")
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 208, in recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_o_texto_final_com_o_codigo_trocado_e_o_conferido (test_f62_anexo.AT005_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 227, in test_o_texto_final_com_o_codigo_trocado_e_o_conferido
+    self.recusa(verbo, "contato: %s\n" % email, email.replace("{{CODIGO}}", fid), "e-mail")
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 208, in recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 18e7420 na origin/main (roadmap: investigacao F1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.864s
+
+FAILED (failures=3)
+[exit=1]

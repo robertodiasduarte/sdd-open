@@ -1,6 +1,61 @@
-$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_anexo.AT002_Nome (em tests/)
-----------------------------------------------------------------------
-Ran 3 tests in 0.959s
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_anexo.AT002_Nome (em tests/)
+test_corte_em_60 (test_f62_anexo.AT002_Nome) ... FAIL
+test_nome_com_barra_e_pontos_nao_sai_da_pasta (test_f62_anexo.AT002_Nome) ... FAIL
+test_nome_reservado_do_windows_recusado (test_f62_anexo.AT002_Nome) ... FAIL
+test_reducao_do_nome_e_extensao (test_f62_anexo.AT002_Nome) ... FAIL
 
-FAILED (failures=3)
-[exit=0]
+======================================================================
+FAIL: test_corte_em_60 (test_f62_anexo.AT002_Nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 131, in test_corte_em_60
+    novo = self.caminho("a.md", "--nome", "b" * 80)
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 119, in caminho
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_nome_com_barra_e_pontos_nao_sai_da_pasta (test_f62_anexo.AT002_Nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 135, in test_nome_com_barra_e_pontos_nao_sai_da_pasta
+    self.assertEqual(self.caminho("a.md", "--nome", "../../ROADMAP"), "sdd/anexos/F1/roadmap.md")
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 119, in caminho
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_nome_reservado_do_windows_recusado (test_f62_anexo.AT002_Nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 143, in test_nome_reservado_do_windows_recusado
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_reducao_do_nome_e_extensao (test_f62_anexo.AT002_Nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 124, in test_reducao_do_nome_e_extensao
+    self.assertEqual(self.caminho("Pesquisa Web (13-12).MD"), "sdd/anexos/F1/pesquisa-web-13-12.md")
+  File "<cópia da origin/main>/tests/test_f62_anexo.py", line 119, in caminho
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: anexo
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta ou tese (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.328s
+
+FAILED (failures=4)
+[exit=1]
