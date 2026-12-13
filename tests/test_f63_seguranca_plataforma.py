@@ -252,11 +252,16 @@ class AT006Higiene(unittest.TestCase):
         lista = Path(os.environ["PUBLISH_GATE_EXTRA_PATTERNS"])
         self.assertTrue(lista.is_file(), "PUBLISH_GATE_EXTRA_PATTERNS não aponta para um arquivo")
         casou = []
+        # num checkout, os arquivos rastreados; num pacote extraído (sem .git), todos os arquivos da pasta
+        no_git = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=str(RAIZ), capture_output=True,
+                                encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL).returncode == 0
         for n, rx in enumerate(lista.read_text(encoding="utf-8").splitlines(), 1):
             if not rx.strip() or rx.startswith("#"):
                 continue
-            r = subprocess.run(["git", "grep", "-I", "-i", "-E", "-l", "-e", rx], cwd=str(RAIZ), capture_output=True,
-                               encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
+            cmd = (["git", "grep", "-I", "-i", "-E", "-l", "-e", rx] if no_git
+                   else ["grep", "-r", "-I", "-i", "-E", "-l", "--exclude-dir=.git", "-e", rx, "."])
+            r = subprocess.run(cmd, cwd=str(RAIZ), capture_output=True, encoding="utf-8", errors="replace",
+                               stdin=subprocess.DEVNULL)
             self.assertIn(r.returncode, (0, 1), "padrão da linha %d inválido" % n)
             # o padrão nunca é impresso: ele é o próprio dado privado
             casou += ["linha %d da lista privada casa em %s" % (n, f) for f in r.stdout.split()]
