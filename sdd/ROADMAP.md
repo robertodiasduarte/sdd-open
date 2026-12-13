@@ -233,3 +233,10 @@ corte: v2.31.1
 - por que: o aluno não tem onde ver, de uma vez, o que está configurado, o que ficou vazio e o que cada vazio faz o método pular; descobre só na Release
 - prioridade: alta
 - esforco: girafa
+
+## F65 Ajuda do SDD Open: dúvidas com fonte citada e mapa do método
+- features: AJUDA
+- proxima: /sdd-new-session e /sdd-brainstorm: decidir de onde a skill lê o conteúdo
+- por que: o conteúdo já existe no guia do aluno, mas o aluno não chega a ele de dentro do agente, que responde sobre o pacote de memória; a dúvida espera o grupo ou a aula
+- prioridade: alta
+- esforco: girafa
