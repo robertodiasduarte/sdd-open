@@ -1,0 +1,21 @@
+feature_id: CODIGO_COM_FRASE
+slice_id: s1
+versao: 2.54.2
+data: 2026-12-13
+estado: completo
+veredito: CONCERNS
+waived: null
+dod: "sem DEFINE — SDD formal dispensado (conserto de texto); teste novo tests/test_codigo_com_frase.py (5 testes) vermelho na origin/main e verde no código final; os 2 achados da revisão aplicados com teste e vermelho antes gravado; suíte inteira no gate (evidence/CODIGO_COM_FRASE/GATE.log)"
+descricao: "código de frente, fatia, tarefa ou decisão (F62, s2, AT-005, D-4) sempre com uma frase curta do que é, toda vez que aparece: a regra entra logo depois da do termo técnico nas 25 skills que a têm e nas 4 variantes com bloco de fala próprio (modo web de build, define e design; modo iniciante da release), com versão de patch nova; o PERGUNTA_DECISAO.md ganha a seção dona"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.54.2 no mesmo commit)
+trilha: completa
+review_externo: "dispensado — rodada 4 sem achados em 26-29 s, abaixo do limiar de 30 s (EXTERNAL_REVIEW_20261213-174907 e EXTERNAL_REVIEW_20261213-175040); rodadas 2 e 3 completas, 2 achados aplicados com teste; decisão da pessoa em 2026-12-13"
+avisos:
+  - "conserto pedido no meio da F62, antes da fatia 2 dela; não é fatia da F62"
+  - "a main andou durante o conserto (v2.54.0 e v2.54.1); rebase feito e a skill nova sdd-seguranca-plataforma recebeu a regra"
+  - "a revisão externa da rodada final foi dispensada pela pessoa: rasa pelo limiar de tempo, com aprovação dos 3 papéis"
+  - "depois da dispensa, a 1ª suíte inteira (commit 18c7602) deu 41 falhas: testes antigos que fixam a versão exata de cada skill e o modo web gerado do build com 501 linhas (teto 500); consertado em 8b0b199 (só versões nos testes, a entrada nos 4 CHANGELOG.md de skill e uma linha do MODO_WEB do build juntada), sem nova revisão externa"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+flow:
+  autonomous: true
