@@ -116,9 +116,13 @@ export function criarExecutorApi({ token, fetch: buscar = globalThis.fetch, praz
       }
       chamadas.push(validacao.chave);
       const inicio = Date.now();
+      // Prazo com temporizador próprio, que segura o processo até a resposta ou o prazo: o de AbortSignal.timeout não
+      // segura, e o Node pode encerrar no meio de uma leitura parada (visto no Windows), sem relatório e sem erro.
+      const controle = new AbortController();
+      const relogio = setTimeout(() => controle.abort(new DOMException('prazo', 'TimeoutError')), prazoMs);
       try {
         const resposta = await buscar(url, {
-          method: metodo, redirect: 'error', signal: AbortSignal.timeout(prazoMs),
+          method: metodo, redirect: 'error', signal: controle.signal,
           headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
         });
         const r = interpretarResposta(resposta.status, await resposta.text());
@@ -126,6 +130,8 @@ export function criarExecutorApi({ token, fetch: buscar = globalThis.fetch, praz
       } catch (erro) {
         const prazo = erro?.name === 'TimeoutError' || erro?.name === 'AbortError';
         return { ok: false, erro: prazo ? 'prazo' : 'rede', motivo: prazo ? `a API não respondeu em ${prazoMs / 1000} s` : 'falha de rede ao chamar a API', ms: Date.now() - inicio };
+      } finally {
+        clearTimeout(relogio);
       }
     },
     async ler(chave, ids) {

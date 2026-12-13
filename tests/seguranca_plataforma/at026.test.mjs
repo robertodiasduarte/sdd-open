@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { copiarFixture, rodarCli, SCOPE, DATA } from './apoio.mjs';
 import { TOKEN_ISCA } from './apoio-cloudflare.mjs';
@@ -36,4 +37,16 @@ test('AT-004 CF-14: bloquear só o .env (ou só o wp-config) não conta como os 
   assert.equal(cf14(regra('block', '(http.request.uri.path contains ".env")')), 'falta');
   assert.equal(cf14(regra('block', '(http.request.uri.path contains "wp-config")')), 'falta');
   assert.equal(cf14(regra('block', '(http.request.uri.path contains ".env")'), regra('block', '(http.request.uri.path contains "wp-config")')), 'feito');
+});
+
+test('AT-004 leitura parada da Cloudflare termina por prazo, sem o Node encerrar no meio', async () => {
+  const api = new URL('../../.agents/skills/sdd-seguranca-plataforma/scripts/lib/cloudflare/api.mjs', import.meta.url).href;
+  // Nada além do prazo segura o processo: um fetch que nunca responde e um await no topo do módulo.
+  const codigo = `import { criarExecutorApi } from ${JSON.stringify(api)};
+const parado = (url, opcoes) => new Promise((_, rejeitar) => opcoes.signal.addEventListener('abort', () => rejeitar(opcoes.signal.reason)));
+const r = await criarExecutorApi({ token: 'x', fetch: parado, prazoMs: 50 }).ler('membros', { conta: '${'b'.repeat(28)}0001' });
+console.log(r.erro);`;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', codigo], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stdout.trim(), 'prazo');
 });

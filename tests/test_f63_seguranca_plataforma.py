@@ -23,7 +23,7 @@ CLI = RAIZ / "bin/sdd-open.sh"
 COMANDO = "/sdd-seguranca-plataforma"
 
 # provas em Node que passam, por AT (o nome de cada prova começa com o AT). Mudou a conta? Mude aqui, de propósito.
-ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 99, "AT-005": 94}
+ESPERADO = {"AT-002": 3, "AT-003": 3, "AT-004": 100, "AT-005": 94}
 DURACAO = [0.0]
 
 
