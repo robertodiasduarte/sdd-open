@@ -1,25 +1,31 @@
 $ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT006
-.FF.
+.FE.
+======================================================================
+ERROR: test_at006_isca_de_token_nunca_literal (test_f63_seguranca_plataforma.AT006Higiene.test_at006_isca_de_token_nunca_literal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 272, in test_at006_isca_de_token_nunca_literal
+    self.assertIn("['isca', 'TOKEN', 'inventado', '0000'].join('')", (PROVAS / "apoio-cloudflare.mjs").read_text(encoding="utf-8"))
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/privatetests/seguranca_plataforma/apoio-cloudflare.mjs'
+
 ======================================================================
 FAIL: test_at006_fixtures_e_testes_so_com_dado_ficticio (test_f63_seguranca_plataforma.AT006Higiene.test_at006_fixtures_e_testes_so_com_dado_ficticio)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 227, in test_at006_fixtures_e_testes_so_com_dado_ficticio
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 250, in test_at006_fixtures_e_testes_so_com_dado_ficticio
     self.assertGreater(len(arquivos), 40)
     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 not greater than 40
 
-======================================================================
-FAIL: test_at006_isca_de_token_nunca_literal (test_f63_seguranca_plataforma.AT006Higiene.test_at006_isca_de_token_nunca_literal)
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 247, in test_at006_isca_de_token_nunca_literal
-    self.assertTrue(any("TOKEN_ISCA" in t for t in textos))
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: False is not true
+Ran 4 tests in 15.444s
 
-----------------------------------------------------------------------
-Ran 4 tests in 15.492s
-
-FAILED (failures=2)
+FAILED (failures=1, errors=1)
 [exit=1]

@@ -1,10 +1,20 @@
 $ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT008
-FFFFFFFFFFFFFFFFFFFFF
+FFFFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_at008_atalho_nao_inventa_linha_da_plataforma_sem_sinal (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_atalho_nao_inventa_linha_da_plataforma_sem_sinal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 424, in test_at008_atalho_nao_inventa_linha_da_plataforma_sem_sinal
+    self.assertEqual(rc, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
+
+
 ======================================================================
 FAIL: test_at008_chamada_errada_sai_64 (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_chamada_errada_sai_64) (args=('--hoje', '2026-02-30'))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 382, in test_at008_chamada_errada_sai_64
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 436, in test_at008_chamada_errada_sai_64
     self.assertEqual(rc, 64, out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 64 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -14,7 +24,7 @@ AssertionError: 2 != 64 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/P
 FAIL: test_at008_chamada_errada_sai_64 (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_chamada_errada_sai_64) (args=('--hoje',))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 382, in test_at008_chamada_errada_sai_64
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 436, in test_at008_chamada_errada_sai_64
     self.assertEqual(rc, 64, out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 64 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -24,17 +34,17 @@ AssertionError: 2 != 64 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/P
 FAIL: test_at008_chamada_errada_sai_64 (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_chamada_errada_sai_64) (args=('--nada',))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 382, in test_at008_chamada_errada_sai_64
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 436, in test_at008_chamada_errada_sai_64
     self.assertEqual(rc, 64, out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 64 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
 
 
 ======================================================================
-FAIL: test_at008_chamada_errada_sai_64 (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_chamada_errada_sai_64) (args=('--raiz', '<tmp>/nao-existe'))
+FAIL: test_at008_chamada_errada_sai_64 (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_chamada_errada_sai_64) (args=('--raiz', '<tmp>'))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 382, in test_at008_chamada_errada_sai_64
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 436, in test_at008_chamada_errada_sai_64
     self.assertEqual(rc, 64, out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 64 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -44,12 +54,12 @@ AssertionError: 2 != 64 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/P
 FAIL: test_at008_cloudflare_sem_a_plataforma (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_cloudflare_sem_a_plataforma)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 374, in test_at008_cloudflare_sem_a_plataforma
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 428, in test_at008_cloudflare_sem_a_plataforma
     self.ilegivel(b'{"itens": [], "nota": 5, "data": "2026-12-12", "refazer_ate": "2027-03-12"}',
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                   "relatorio-cloudflare.json")
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -59,10 +69,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=0)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -72,10 +82,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=1)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -85,10 +95,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=2)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -98,10 +108,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=3)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -111,10 +121,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=4)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -124,10 +134,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=5)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -137,10 +147,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=6)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -150,10 +160,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=7)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -163,10 +173,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=8)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -176,10 +186,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=9)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -189,10 +199,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=10)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -202,10 +212,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=11)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -215,10 +225,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=12)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -228,10 +238,10 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=13)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -241,10 +251,33 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_formatos_que_nao_sao_desta_skill (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_formatos_que_nao_sao_desta_skill) (caso=14)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 367, in test_at008_formatos_que_nao_sao_desta_skill
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 395, in test_at008_formatos_que_nao_sao_desta_skill
     self.ilegivel(c)
     ~~~~~~~~~~~~~^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
+    self.assertEqual(rc, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at008_json_fundo_demais (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_json_fundo_demais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 402, in test_at008_json_fundo_demais
+    self.ilegivel(b"[" * 100000 + b"]" * 100000)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
+    self.assertEqual(rc, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at008_pasta_do_relatorio_e_um_atalho (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_pasta_do_relatorio_e_um_atalho)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 413, in test_at008_pasta_do_relatorio_e_um_atalho
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
@@ -254,17 +287,17 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 FAIL: test_at008_pasta_no_lugar_do_arquivo (test_f63_seguranca_plataforma.AT008Ilegivel.test_at008_pasta_no_lugar_do_arquivo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 371, in test_at008_pasta_no_lugar_do_arquivo
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 399, in test_at008_pasta_no_lugar_do_arquivo
     self.ilegivel(None)
     ~~~~~~~~~~~~~^^^^^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 351, in ilegivel
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 379, in ilegivel
     self.assertEqual(rc, 0, err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/privatesdd/bin/seguranca-plataforma-ficha.py': [Errno 2] No such file or directory
 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.351s
+Ran 7 tests in 0.470s
 
-FAILED (failures=21)
+FAILED (failures=24)
 [exit=1]

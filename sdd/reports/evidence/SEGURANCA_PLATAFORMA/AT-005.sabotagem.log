@@ -1,125 +1,131 @@
 $ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT005
-# sabotagem: .agents/skills/sdd-seguranca-plataforma/scripts/lib/executor.mjs: «default: throw new Error(`chave fora da lista fechada: ${chave}`);» → «default: return [chave];» (cópia de HEAD a1ef788)
+# sabotagem: .agents/skills/sdd-seguranca-plataforma/scripts/lib/executor.mjs: «default: throw new Error(`chave fora da lista fechada: ${chave}`);» → «default: return [chave];» (cópia de HEAD 48cbe1e)
 # sem a sabotagem: exit 0
 F.
 ======================================================================
 FAIL: test_at005_provas_node (test_f63_seguranca_plataforma.AT005TokenESegredo.test_at005_provas_node)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/copia/tests/test_f63_seguranca_plataforma.py", line 159, in test_at005_provas_node
+  File "<tmp>", line 161, in test_at005_provas_node
     self.confere()
     ~~~~~~~~~~~~^^
-  File "<tmp>/copia/tests/test_f63_seguranca_plataforma.py", line 83, in confere
+  File "<tmp>", line 85, in confere
     self.assertEqual(rc, 0, saida[-4000:])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 1 != 0 : rkdown
+AssertionError: 1 != 0 : y (e nenhum com proxy) deixa o servidor à vista
   ---
-  duration_ms: 123.196459
+  duration_ms: 20.530958
   type: 'test'
   ...
-# Subtest: AT-004 origem gerenciada tira da nota o certificado da origem, a trava de origem e as portas
-ok 164 - AT-004 origem gerenciada tira da nota o certificado da origem, a trava de origem e as portas
+# Subtest: AT-004 CF-06: registro de outro nome sem proxy (e-mail, painel) não acusa o site
+ok 184 - AT-004 CF-06: registro de outro nome sem proxy (e-mail, painel) não acusa o site
   ---
-  duration_ms: 58.516792
+  duration_ms: 14.12275
   type: 'test'
   ...
-# Subtest: AT-004 cabeçalhos no código tiram o CF-21; site sem WordPress tira o CF-14; sem declaração os dois valem
-ok 165 - AT-004 cabeçalhos no código tiram o CF-21; site sem WordPress tira o CF-14; sem declaração os dois valem
+# Subtest: AT-005 o token da Cloudflare nunca vai para o processo da Vercel CLI
+ok 185 - AT-005 o token da Cloudflare nunca vai para o processo da Vercel CLI
   ---
-  duration_ms: 41.748917
+  duration_ms: 0.612292
   type: 'test'
   ...
-# Subtest: AT-004 pelo programa: --origem gerenciada sobe a nota sem teto porque CF-04, CF-22 e CF-23 saem
-ok 166 - AT-004 pelo programa: --origem gerenciada sobe a nota sem teto porque CF-04, CF-22 e CF-23 saem
+# Subtest: AT-004 só a pasta que o programa cria ganha o .gitignore; pasta que já existia fica como estava
+ok 186 - AT-004 só a pasta que o programa cria ganha o .gitignore; pasta que já existia fica como estava
   ---
-  duration_ms: 318.902
+  duration_ms: 272.219
   type: 'test'
   ...
-# Subtest: AT-004 CF-06: A sem proxy com o mesmo IP de um com proxy reprova; outro IP sem proxy não
-ok 167 - AT-004 CF-06: A sem proxy com o mesmo IP de um com proxy reprova; outro IP sem proxy não
+# Subtest: AT-005 IPv6 em forma curta (::1, 2001:db8::, ::ffff:IPv4) é achado; hora e nome com :: não são
+ok 187 - AT-005 IPv6 em forma curta (::1, 2001:db8::, ::ffff:IPv4) é achado; hora e nome com :: não são
   ---
-  duration_ms: 15.204
+  duration_ms: 5.973709
   type: 'test'
   ...
-# Subtest: AT-004 CF-06 compara em memória e devolve só nomes
-ok 168 - AT-004 CF-06 compara em memória e devolve só nomes
+# Subtest: AT-005 Vercel: nome com IPv6 curto para o programa (1); nome com hora passa
+ok 188 - AT-005 Vercel: nome com IPv6 curto para o programa (1); nome com hora passa
   ---
-  duration_ms: 0.137208
+  duration_ms: 478.415292
   type: 'test'
   ...
-# Subtest: AT-004 CF-05 na fronteira: 15552000 s é feito, 1 s a menos é falta
-ok 169 - AT-004 CF-05 na fronteira: 15552000 s é feito, 1 s a menos é falta
+# Subtest: AT-004 CF-06: o site num CNAME sem proxy acusa, salvo com origem gerenciada
+ok 189 - AT-004 CF-06: o site num CNAME sem proxy acusa, salvo com origem gerenciada
   ---
-  duration_ms: 13.680375
+  duration_ms: 48.076167
   type: 'test'
   ...
-# Subtest: AT-004 CF-21: com os 4 cabeçalhos é feito; uma regra posterior que os remove faz o item cair para falta
-ok 170 - AT-004 CF-21: com os 4 cabeçalhos é feito; uma regra posterior que os remove faz o item cair para falta
+# Subtest: AT-004 CF-21: frame-ancestors com curinga ou sem valor não protege; com none ou self protege
+ok 190 - AT-004 CF-21: frame-ancestors com curinga ou sem valor não protege; com none ou self protege
   ---
-  duration_ms: 15.604375
+  duration_ms: 0.873
   type: 'test'
   ...
-# Subtest: AT-004 CF-21 da zona fictícia: falta só o Permissions-Policy (o nosniff vem da zona)
-ok 171 - AT-004 CF-21 da zona fictícia: falta só o Permissions-Policy (o nosniff vem da zona)
+# Subtest: AT-004 CF-14: condição a mais (IP, país) ou campo que não é o caminho não conta como bloqueio
+ok 191 - AT-004 CF-14: condição a mais (IP, país) ou campo que não é o caminho não conta como bloqueio
   ---
-  duration_ms: 7.637291
+  duration_ms: 0.445291
   type: 'test'
   ...
-# Subtest: AT-004 CF-06: registro A sem conteúdo é formato inesperado (nao_lido), nunca feito
-ok 172 - AT-004 CF-06: registro A sem conteúdo é formato inesperado (nao_lido), nunca feito
+# Subtest: AT-005 variável malformada no meio da lista não deixa sem máscara o valor das que vêm depois
+ok 192 - AT-005 variável malformada no meio da lista não deixa sem máscara o valor das que vêm depois
   ---
-  duration_ms: 6.911458
+  duration_ms: 126.942792
   type: 'test'
   ...
-# Subtest: AT-004 CF-21: os cabeçalhos numa regra com condição (só /admin) não contam; regra para todas as requisições conta
-ok 173 - AT-004 CF-21: os cabeçalhos numa regra com condição (só /admin) não contam; regra para todas as requisições conta
+# Subtest: AT-004 CF-14: regra que nega o caminho (ne, !=) não é bloqueio do caminho
+ok 193 - AT-004 CF-14: regra que nega o caminho (ne, !=) não é bloqueio do caminho
   ---
-  duration_ms: 15.635333
+  duration_ms: 0.84675
   type: 'test'
   ...
-# Subtest: AT-004 CF-21: regra posterior com condição que enfraquece X-Frame-Options derruba o item para falta
-ok 174 - AT-004 CF-21: regra posterior com condição que enfraquece X-Frame-Options derruba o item para falta
+# Subtest: AT-004 CF-16: atalho (bookmark) no Access não é login na frente do site; self-hosted é
+ok 194 - AT-004 CF-16: atalho (bookmark) no Access não é login na frente do site; self-hosted é
   ---
-  duration_ms: 7.354959
+  duration_ms: 52.329291
   type: 'test'
   ...
-# Subtest: AT-004 CF-11 só conta o WAF que vale para todo o site: condição, override que desliga ou skip antes derrubam
-ok 175 - AT-004 CF-11 só conta o WAF que vale para todo o site: condição, override que desliga ou skip antes derrubam
+# Subtest: AT-004 CF-22: o roteiro liga o envio na Cloudflare antes de o servidor exigir, e desfaz na ordem inversa
+ok 195 - AT-004 CF-22: o roteiro liga o envio na Cloudflare antes de o servidor exigir, e desfaz na ordem inversa
   ---
-  duration_ms: 29.714458
+  duration_ms: 1.005
   type: 'test'
   ...
-# Subtest: AT-004 CF-11 no Free: conjunto gratuito desligado por override ou skip antes não vale como ligado
-ok 176 - AT-004 CF-11 no Free: conjunto gratuito desligado por override ou skip antes não vale como ligado
+# Subtest: AT-005 chamado por um link simbólico, o diagnóstico roda (não sai 0 calado)
+ok 196 - AT-005 chamado por um link simbólico, o diagnóstico roda (não sai 0 calado)
   ---
-  duration_ms: 0.13075
+  duration_ms: 95.924042
   type: 'test'
   ...
-# Subtest: AT-004 CF-14: regra de WordPress depois de um skip para todas as requisições não conta
-ok 177 - AT-004 CF-14: regra de WordPress depois de um skip para todas as requisições não conta
+# Subtest: AT-005 segredo de 3 caracteres de variável cifrada não sai no nome de outra variável
+ok 197 - AT-005 segredo de 3 caracteres de variável cifrada não sai no nome de outra variável
   ---
-  duration_ms: 0.063084
+  duration_ms: 123.803709
   type: 'test'
   ...
-# Subtest: AT-004 CF-11 no Free: skip desligado não derruba; execute do gratuito com condição parcial não vale
-ok 178 - AT-004 CF-11 no Free: skip desligado não derruba; execute do gratuito com condição parcial não vale
+# Subtest: AT-005 token colado em --ficha não volta no erro
+ok 198 - AT-005 token colado em --ficha não volta no erro
   ---
-  duration_ms: 0.051833
+  duration_ms: 184.050125
   type: 'test'
   ...
-1..178
-# tests 178
+# Subtest: AT-004 CF-14: bloquear só o .env (ou só o wp-config) não conta como os dois
+ok 199 - AT-004 CF-14: bloquear só o .env (ou só o wp-config) não conta como os dois
+  ---
+  duration_ms: 0.606333
+  type: 'test'
+  ...
+1..199
+# tests 199
 # suites 0
-# pass 177
+# pass 198
 # fail 1
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1771.896625
+# duration_ms 2309.085792
 
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.874s
+Ran 2 tests in 2.405s
 
 FAILED (failures=1)
 [exit=1]

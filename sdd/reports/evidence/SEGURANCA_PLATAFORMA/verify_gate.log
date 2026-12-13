@@ -1,37 +1,37 @@
 ▶ Verify Gate [test]: test -f tests/test_f63_seguranca_plataforma.py && python3 -B -m unittest discover -s tests -p 'test_f63_seguranca_plataforma.py' && python3 -B -m unittest discover -s tests -p 'test_skill_lint.py' && python3 -B -m unittest discover -s tests -p 'test_conversa.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py' && python3 -B -m unittest discover -s tests -p 'test_f36s4_auditar_skills.py' && python3 -B -m unittest discover -s tests -p 'test_f36_seguranca_app.py' && python3 -B -m unittest discover -s tests -p 'test_sdd_open.py'
-   │ .............s..................
+   │ .............s.....................
    │ ----------------------------------------------------------------------
-   │ Ran 32 tests in 13.352s
+   │ Ran 35 tests in 14.341s
    │ 
    │ OK (skipped=1)
    │ .............................
    │ ----------------------------------------------------------------------
-   │ Ran 29 tests in 1.105s
+   │ Ran 29 tests in 1.111s
    │ 
    │ OK
    │ ...................
    │ ----------------------------------------------------------------------
-   │ Ran 19 tests in 0.042s
+   │ Ran 19 tests in 0.048s
    │ 
    │ OK
    │ .......................
    │ ----------------------------------------------------------------------
-   │ Ran 23 tests in 0.046s
+   │ Ran 23 tests in 0.053s
    │ 
    │ OK
    │ ...................................s.........
    │ ----------------------------------------------------------------------
-   │ Ran 45 tests in 9.669s
+   │ Ran 45 tests in 10.382s
    │ 
    │ OK (skipped=1)
    │ ..............................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 78 tests in 67.939s
+   │ Ran 78 tests in 68.303s
    │ 
    │ OK
    │ ........................................................
    │ ----------------------------------------------------------------------
-   │ Ran 56 tests in 362.781s
+   │ Ran 56 tests in 393.813s
    │ 
    │ OK
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).

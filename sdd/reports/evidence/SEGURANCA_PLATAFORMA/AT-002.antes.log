@@ -4,10 +4,10 @@ F
 FAIL: test_at002_provas_node (test_f63_seguranca_plataforma.AT002GabaritoVercel.test_at002_provas_node)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 138, in test_at002_provas_node
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 140, in test_at002_provas_node
     self.confere()
     ~~~~~~~~~~~~^^
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 81, in confere
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 83, in confere
     self.assertEqual(len(oks), ESPERADO[self.AT], "%s: %d provas passaram, esperadas %d\n%s"
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                      % (self.AT, len(oks), ESPERADO[self.AT], "\n".join(oks)))
@@ -16,7 +16,7 @@ AssertionError: 0 != 3 : AT-002: 0 provas passaram, esperadas 3
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.146s
+Ran 1 test in 0.148s
 
 FAILED (failures=1)
 [exit=1]

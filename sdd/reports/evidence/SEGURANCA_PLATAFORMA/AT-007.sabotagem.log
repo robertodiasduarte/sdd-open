@@ -1,12 +1,12 @@
 $ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT007
-# sabotagem: sdd/bin/seguranca-plataforma-ficha.py: «    if rel["refazer_ate"] < hoje:» → «    if False:» (cópia de HEAD a1ef788)
+# sabotagem: sdd/bin/seguranca-plataforma-ficha.py: «    if rel["refazer_ate"] < hoje:» → «    if False:» (cópia de HEAD 48cbe1e)
 # sem a sabotagem: exit 0
 .....F
 ======================================================================
 FAIL: test_at007_vencida (test_f63_seguranca_plataforma.AT007LinhaDaFicha.test_at007_vencida)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/copia/tests/test_f63_seguranca_plataforma.py", line 309, in test_at007_vencida
+  File "<tmp>", line 337, in test_at007_vencida
     self.assertEqual(out.strip(), "- 🛡️ Nota da plataforma (Vercel): vencida — medida em 12/12/2026, venceu em "
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                   "12/03/2027 — " + COMANDO)
@@ -19,7 +19,7 @@ AssertionError: '- 🛡️[25 chars]el): 6,4 em 12/12/2026, refaça até 12/03/2
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.119s
+Ran 6 tests in 0.148s
 
 FAILED (failures=1)
 [exit=1]
