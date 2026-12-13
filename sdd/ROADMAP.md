@@ -226,3 +226,10 @@ corte: v2.31.1
 - por que: a skill seguranca-plataforma da RDD (S1 Vercel, S3 Cloudflare, publicadas 13/12) passa a fazer parte do SDD Open, decisão do Roberto 13/12; hoje o aluno não tem como conferir a plataforma onde o app roda
 - prioridade: alta
 - esforco: girafa
+
+## F64 Configuração do projeto guiada: diagnóstico e gravação conferida
+- features: CONFIGURAR_PROJETO
+- proxima: /sdd-new-session e /sdd-brainstorm: decidir onde mora a descrição dos parâmetros
+- por que: o aluno não tem onde ver, de uma vez, o que está configurado, o que ficou vazio e o que cada vazio faz o método pular; descobre só na Release
+- prioridade: alta
+- esforco: girafa
