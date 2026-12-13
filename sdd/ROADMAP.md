@@ -11,6 +11,7 @@ corte: v2.31.1
 - por que: numa sessão de investigação intensa (13/12), o desenho de uma fatia ficou sem commit, a ordem das fatias foi escrita em 5 lugares e uma investigação teve de ser copiada à mão para 3 frentes
 - prioridade: alta
 - esforco: elefante
+- branch: f62-roadmap-sem-perda-de-detalhe
 
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
