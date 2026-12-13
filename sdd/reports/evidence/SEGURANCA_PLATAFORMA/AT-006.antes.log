@@ -1,7 +1,25 @@
 $ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT006
-....
+.FF.
+======================================================================
+FAIL: test_at006_fixtures_e_testes_so_com_dado_ficticio (test_f63_seguranca_plataforma.AT006Higiene.test_at006_fixtures_e_testes_so_com_dado_ficticio)
 ----------------------------------------------------------------------
-Ran 4 tests in 18.400s
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 227, in test_at006_fixtures_e_testes_so_com_dado_ficticio
+    self.assertGreater(len(arquivos), 40)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than 40
 
-OK
-[exit=0]
+======================================================================
+FAIL: test_at006_isca_de_token_nunca_literal (test_f63_seguranca_plataforma.AT006Higiene.test_at006_isca_de_token_nunca_literal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 247, in test_at006_isca_de_token_nunca_literal
+    self.assertTrue(any("TOKEN_ISCA" in t for t in textos))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 15.492s
+
+FAILED (failures=2)
+[exit=1]

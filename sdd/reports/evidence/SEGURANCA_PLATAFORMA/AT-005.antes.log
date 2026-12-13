@@ -25,7 +25,7 @@ Traceback (most recent call last):
 AssertionError: 'SEGURANCA_CF_TOKEN' not found in ''
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.380s
+Ran 2 tests in 0.138s
 
 FAILED (failures=2)
 [exit=1]

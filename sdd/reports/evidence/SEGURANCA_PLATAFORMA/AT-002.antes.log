@@ -16,7 +16,7 @@ AssertionError: 0 != 3 : AT-002: 0 provas passaram, esperadas 3
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.384s
+Ran 1 test in 0.146s
 
 FAILED (failures=1)
 [exit=1]

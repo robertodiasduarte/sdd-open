@@ -90,16 +90,10 @@ AssertionError: False is not true : .agents/skills
 FAIL: test_at001_manifest_tem_todos_os_arquivos (test_f63_seguranca_plataforma.AT001Estrutura.test_at001_manifest_tem_todos_os_arquivos)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/privatetests/test_f63_seguranca_plataforma.py", line 110, in test_at001_manifest_tem_todos_os_arquivos
-    self.assertEqual([r for r in rels if r not in manifest], [])
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Lists differ: ['tests/seguranca_plataforma/apoio-cloudfl[4516 chars].py'] != []
-
-First list contains 70 additional elements.
-First extra element 0:
-'tests/seguranca_plataforma/apoio-cloudflare.mjs'
-
-Diff is 4778 characters long. Set self.maxDiff to None to see it.
+  File "/privatetests/test_f63_seguranca_plataforma.py", line 109, in test_at001_manifest_tem_todos_os_arquivos
+    self.assertGreater(len(rels), 60)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 1 not greater than 60
 
 ======================================================================
 FAIL: test_at001_readmes_guia_e_agents (test_f63_seguranca_plataforma.AT001Estrutura.test_at001_readmes_guia_e_agents)
@@ -123,7 +117,7 @@ RESULTADO: VERMELHO
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 5.180s
+Ran 5 tests in 4.445s
 
 FAILED (failures=11, errors=1)
 [exit=1]

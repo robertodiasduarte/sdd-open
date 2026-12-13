@@ -1,7 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f63_seguranca_plataforma.py -k AT009
 .....
 ----------------------------------------------------------------------
-Ran 5 tests in 2.303s
+Ran 5 tests in 1.505s
 
 OK
 [exit=0]

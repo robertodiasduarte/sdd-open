@@ -19,7 +19,7 @@ Traceback (most recent call last):
 AssertionError: 'Node ≥ 18 é necessário para a sdd-seguranca-plataforma' not found in '🔴 Impede o trabalho\n- O git não tem nome configurado — o primeiro commit vai falhar.\n  git config --global user.name "Seu Nome"\n- O git não tem e-mail configurado — o primeiro commit vai falhar.\n  git config --global user.email "voce@example.com"\n\n⚠️ Vale arrumar\n- O repositório não tem remoto — nada que você fizer sai desta máquina, e as frentes nascem dele.\n  git remote add origin <url do repositório>   (projeto ainda sem repositório no GitHub? a skill sdd-iniciar-repo cria um privado e envia)\n- O programa do GitHub para o terminal (gh) não está instalado — sem ele, publicar o projeto e logar no GitHub ficam manuais.\n  brew install gh   (sem Homebrew: instalador em https://cli.github.com); depois feche e abra o terminal\n\n✅ Repo meu-app, branch master, nenhuma frente aberta, nenhum agente de código no terminal · sdd-checar-ambiente v1.10.2 · dez/2026\n'
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.501s
+Ran 5 tests in 1.062s
 
 FAILED (failures=2)
 [exit=1]

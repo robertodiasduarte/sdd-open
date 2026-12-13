@@ -16,7 +16,7 @@ AssertionError: 0 != 89 : AT-004: 0 provas passaram, esperadas 89
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.496s
+Ran 1 test in 0.136s
 
 FAILED (failures=1)
 [exit=1]
