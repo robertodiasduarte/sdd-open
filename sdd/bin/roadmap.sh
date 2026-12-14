@@ -318,13 +318,15 @@ def imprimir_fatias_prompt(fid, texto, estados=None, so_ledger=(), existem=None)
         return
     lidas, erros = fat.ler(texto)
     vivas = [x for x in lidas if x.descarte is None]
-    if vivas or so_ledger:
+    if lidas or so_ledger:
         print("")
         print("Fatias da frente (%s/%s.md):" % (fat.PASTA, fid))
         for l in so_ledger:   # revisão do código, rodada 2, R1
             print(l)
         for x in vivas:
             print(linha_fatia(x, (estados or {}).get(x.m) or "planejada", existem))   # revisão, rodada 4, R2
+        if not vivas and not so_ledger:   # revisão, rodada 6, R1
+            print("(nenhuma em aberto; as descartadas ficam no arquivo)")
     if erros:
         print("⚠️ %s/%s.md tem %d linha(s) fora do molde: rode roadmap.sh fatias %s" % (fat.PASTA, fid, len(erros), fid))
 
@@ -1122,11 +1124,11 @@ def fatias_lidas(fid):
 
 
 def publicadas_da_frente(f):
-    """{m: ledger} das fatias publicadas da última feature da frente (a do gravador), o ledger mais recente de cada."""
+    """{m: ledger} das fatias publicadas por qualquer feature da frente, o ledger mais recente de cada (o que saiu
+    por uma feature anterior continua publicado)."""
     d = DER[f.id]
-    feat = f.features[-1][0] if f.features else None
     pub = {}
-    if feat and feat in d["feats"]:
+    for feat in (x for x, _ in f.features if x in d["feats"]):
         for c in d["feats"][feat].ledgers.values():
             m = re.match(r"^s([1-9][0-9]*)$", (c or {}).get("slice_id", ""))
             if m and (int(m.group(1)) not in pub or c["chave"] >= pub[int(m.group(1))]["chave"]):
@@ -1138,19 +1140,18 @@ def estado_das_fatias(f, lidas):
     """{m: estado} de cada linha do arquivo: descartada > publicada > em construção (documento de fase da fatia na
     padrão ou na branch aberta da frente; o sem sufixo é a s1) > planejada."""
     d = DER[f.id]
-    feat = f.features[-1][0] if f.features else None
     pub = publicadas_da_frente(f)
     arvores = [PRINCIPAL] + ([ARV_BRANCH.get(d["disco"][1]["ref"], {})] if d["disco"] else [])
     est = {}
     for x in lidas:
-        nome_doc = feat if x.m == 1 else "%s_s%d" % (feat, x.m)
+        docs = [feat if x.m == 1 else "%s_s%d" % (feat, x.m) for feat, _ in f.features]
         if x.descarte:
             est[x.m] = "descartada %s: %s" % x.descarte
         elif x.m in pub:
             c = pub[x.m]
             est[x.m] = "publicada %s%s" % (c["rotulo"], "" if c.get("estado") == "shipado" else
                                            " (%s)" % (c.get("estado") or "sem estado"))
-        elif feat and any(nome_doc in a and a[nome_doc].fases for a in arvores):
+        elif any(n in a and a[n].fases for a in arvores for n in docs):
             est[x.m] = "em construção"
         else:
             est[x.m] = "planejada"

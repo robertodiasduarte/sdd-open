@@ -94,8 +94,9 @@ código inteiro `F<n>.<k>/s<m>` na linha — rejeitada porque a frente com ID em
 | **Status** | Accepted | · | **Date** | 2026-12-14 |
 
 **Context:** a fila não escreve estado; a s1 de uma feature é a dos documentos sem sufixo (padrão da F41 e da F59).
-**Choice:** feature = a última da linha `features:` da frente. Ocupados na padrão (gravador): os `s<m>` do arquivo, os
-`slice_id` `s<m>` dos ledgers `sdd/releases/<FEATURE>/*.yaml`, e os documentos de fase (`sdd/features`, `sdd/archive`,
+**Choice:** features = todas as da linha `features:` da frente (até a versão 1.0, só a última: o raio de impacto da
+release mostrou que uma frente que ganha a 2ª feature mostrava como planejado o que já tinha saído). Ocupados na padrão (gravador): os `s<m>` do arquivo, os
+`slice_id` `s<m>` dos ledgers `sdd/releases/<FEATURE>/*.yaml` de cada uma, e os documentos de fase (`sdd/features`, `sdd/archive`,
 `sdd/reports`) de `<FEATURE>` (s1) e `<FEATURE>_s<m>`. Código novo = 1 + o maior ocupado. Estado (leitor), por fatia
 `s<m>`: `descartada` (sufixo) > `publicada` (há ledger `s<m>` da feature; o rótulo e o estado do mais recente) > `em
 construção` (há documento de fase de `<FEATURE>_s<m>` — ou de `<FEATURE>` para s1 — na padrão ou na branch aberta da
@@ -143,7 +144,8 @@ diferentes se bloqueariam.
 
 **Context:** I-46: um clone atrasado grava com regras velhas; decisão do Roberto: recusar só o comprovadamente velho.
 **Choice:** `conferir_versao(base)`, na 1ª tentativa, logo depois de `buscar()`, em todo verbo, com e sem `--push`.
-Para cada `n` em `roadmap-gravar.sh`, `roadmap.sh`, `decisoes.py`, `fatias.py`, `docs-varredura.sh` que existe em
+Para cada `n` em `roadmap-gravar.sh`, `roadmap.sh`, `decisoes.py`, `fatias.py`, `carteira.sh`, `docs-varredura.sh`,
+`docs-varredura.py` que existe em
 `SDD_ROADMAP_BIN`: `atual = git rev-parse <base>:sdd/bin/<n>` (falha ⇒ pula o arquivo); `local = git hash-object
 --path=sdd/bin/<n> <arquivo>` (com os filtros do projeto: CRLF do Windows vira o blob do repositório); igual ⇒ ok;
 senão, o histórico: `git log --format=%x00%cs --raw --no-abbrev --no-renames <base> -- sdd/bin/<n>` dá, por commit, os
@@ -214,8 +216,10 @@ entrega.
 | 9 | `tests/test_f62_fatia.py` | Create | AT-001 a AT-010 | 1, 2, 3, 4, 5, 7, 8 |
 | 10 | `tests/test_contrato_build_release.py`, `test_f14_drive_textos.py`, `test_f14_textos.py`, `test_f15_slots_textos.py`, `test_f18_f20_textos.py`, `test_f19_textos.py`, `test_f27_textos.py`, `test_f36s5_didatico.py`, `test_f36s6_continuo.py` | Modify | o número da `sdd-release` (LM-061) | 5 |
 | 11 | `MANIFEST.txt` | Modify | as linhas de #1 e #9 | 1, 9 |
+| 12 | `sdd/WORKFLOW_CONTRACTS.yaml` | Modify | os comandos, os verbos e a conferência de versão (raio de impacto da release) | 2, 3 |
+| 13 | `docs/cli-conventions.md` | Modify | os exits do `fatias` e do gravador velho (idem) | 2, 3 |
 
-**Total Files:** 11
+**Total Files:** 13
 
 ---
 
@@ -418,6 +422,7 @@ revisão externa conferida antes do push).
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-14 | release-agent | Decisions 3 e 6: todas as features da frente; `carteira.sh` e `docs-varredura.py` na conferência de versão |
 | 1.0 | 2026-12-14 | design-agent | Decisions 1 a 8, manifest de 11 arquivos |
 
 ---

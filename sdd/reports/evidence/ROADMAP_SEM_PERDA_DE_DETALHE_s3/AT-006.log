@@ -2,13 +2,14 @@ $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f
 test_estado_acrescenta_as_nao_publicadas (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
 test_ficha_prompt_avisa_a_dependencia_que_nao_existe (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
 test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
+test_ficha_prompt_so_com_descartadas_mantem_o_bloco (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
 test_ficha_prompt_termina_com_as_fatias (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
 test_ficha_prompt_traz_as_publicadas_so_do_ledger (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
 test_linha_fatias_tambem_sem_ledger (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
 test_proximo_diz_a_primeira_planejada (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 5.637s
+Ran 8 tests in 7.412s
 
 OK
 [exit=0]

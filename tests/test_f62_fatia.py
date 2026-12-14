@@ -41,6 +41,9 @@ class Base(s1.Base):
     def linhas(self, rel: str = ARQ) -> list[str]:
         return [l for l in (self.no_bare(rel) or "").splitlines() if l.startswith("- s")]
 
+    def duas_features(self) -> None:
+        self.com_fila(f38.FILA.replace("- features: F1_LOJA", "- features: F1_LOJA, F1_CUPOM"))
+
     def ledger(self, m: int, estado: str = "shipado", feat: str = "F1_LOJA") -> None:
         self.no_semente("sdd/releases/%s/s%d_v1.%d.0.yaml" % (feat, m, m), LEDGER % (estado, m, m, m))
 
@@ -69,6 +72,13 @@ class AT001_Incluir(Base):
         self.assertEqual(self.linhas(), ["- s5 · frete · o frete"])
         self.ok("F1", "--nome", "cupom", "--entrega", "o cupom", "--depois-de", "s5")
         self.assertEqual(self.linhas()[-1], "- s6 · cupom · o cupom · depois de s5")
+
+    def test_codigo_conta_todas_as_features_da_frente(self):
+        # raio de impacto: a s3 saiu pela 1ª feature; a feature nova não faz o código voltar a 1
+        self.duas_features()
+        self.ledger(3)
+        self.ok("F1", "--nome", "a", "--entrega", "o a")
+        self.assertEqual(self.linhas(), ["- s4 · a · o a"])
 
     def test_dependencia_de_uma_publicada_vale(self):
         self.ledger(1)
@@ -152,6 +162,14 @@ class AT003_Recusas(Base):
         self.ledger(1)
         self.semeia("- s1 · a · o a", "- s2 · b · o b · depois de s1", "- s3 · c · o c · depois de s2",
                     "- s4 · d · o d · descartada 2026-12-01: saiu")
+
+    def test_descartar_publicada_por_uma_feature_anterior_recusa(self):
+        self.duas_features()
+        antes = self.commits_main()
+        rc, out = self.fatia("F1", "s1", "--descartar", "--motivo", "x", "--push")
+        self.assertEqual(rc, 2, out)
+        self.assertIn("já foi publicada", out)
+        self.assertEqual(self.commits_main(), antes)
 
     def test_recusa_sem_commit(self):
         antes = self.commits_main()
@@ -281,6 +299,20 @@ class AT005_Leitor(Base):
         self.assertEqual(rc, 0, out)
         self.assertIn("s2 · em construção · b · o b", out)
 
+    def test_frente_com_duas_features_conta_as_publicadas_de_todas(self):
+        # raio de impacto: o que saiu pela 1ª feature continua publicado depois que a frente ganha a 2ª
+        self.duas_features()
+        self.ledger(1)
+        self.ledger(5)
+        self.no_semente("sdd/features/DEFINE_F1_LOJA_s2.md", "# define\n")
+        self.semeia("- s1 · a · o a", "- s2 · b · o b", "- s3 · c · o c")
+        rc, out = self.le("fatias", "F1")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("s1 · publicada v1.1.0", out)
+        self.assertIn("s2 · em construção", out)
+        self.assertIn("s3 · planejada", out)
+        self.assertIn("s5 · publicada v1.5.0", out)
+
     def test_sem_fatias_fora_da_fila_e_fora_do_molde(self):
         rc, out = self.le("fatias", "F2")
         self.assertEqual(rc, 10, out)
@@ -374,6 +406,17 @@ class AT006_EstadoProximoPrompt(Base):
         self.assertIn("s2 · planejada · b · o b · depois de s1\n", out)
         self.assertIn("s3 · planejada · c · o c · depois de s9 ⚠️ depende de s9, que não existe", out)
 
+    def test_ficha_prompt_so_com_descartadas_mantem_o_bloco(self):
+        # revisão do código, rodada 6, R1
+        self.no_semente("sdd/frentes/F2.md", f38.ficha())
+        self.semeia("- s1 · a · o a · descartada 2026-12-01: x", rel="sdd/fatias/F2.md")
+        rc, out = self.le("ficha", "F2", "--prompt")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual([l for l in out.rstrip("\n").splitlines() if l][-2:], [
+            "Fatias da frente (sdd/fatias/F2.md):",
+            "(nenhuma em aberto; as descartadas ficam no arquivo)",
+        ])
+
     def test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo(self):
         self.no_semente("sdd/frentes/F3.md", f38.ficha(titulo="# F3 Agenda"))
         self.semeia("- s1 · a · o a", "linha solta", rel="sdd/fatias/F3.md")
@@ -463,6 +506,7 @@ class AT008_Versao(Base):
             self.assertIn("sdd/bin/roadmap-gravar.sh", out + err)
             self.assertIn("versão antiga", out + err)
             self.assertIn("git pull", out + err)
+            self.assertIn("de propósito", out + err)
         self.assertEqual(self.commits_main(), antes)
 
     def test_versao_antiga_trocada_num_merge_tambem_recusa(self):
@@ -510,6 +554,25 @@ class AT008_Versao(Base):
         rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--push"])
         self.assertEqual(rc, 2, out + err)
         self.assertIn("sdd/bin/fatias.py", out + err)
+
+    def vizinho_antigo(self, nome: str) -> None:
+        copia = self.copia_do_bin()
+        txt = (RAIZ / "sdd" / "bin" / nome).read_text(encoding="utf-8")
+        self.no_semente("sdd/bin/" + nome, txt)
+        self.no_semente("sdd/bin/" + nome, txt + "# nova\n")
+        antes = self.commits_main()
+        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--push"])
+        self.assertEqual(rc, 2, out + err)
+        self.assertIn("sdd/bin/" + nome, out + err)
+        self.assertIn("versão antiga", out + err)
+        self.assertEqual(self.commits_main(), antes)
+
+    def test_varredura_antiga_tambem_recusa(self):
+        # raio de impacto: as regras da varredura moram no .py, não no .sh que o chama
+        self.vizinho_antigo("docs-varredura.py")
+
+    def test_carteira_antiga_tambem_recusa(self):
+        self.vizinho_antigo("carteira.sh")
 
     def test_diferente_e_fora_do_historico_avisa_e_grava(self):
         self.no_semente("sdd/bin/roadmap-gravar.sh", "# um gravador de outra frente\n")
@@ -583,6 +646,11 @@ class AT010_Docs(unittest.TestCase):
         t = (SKILLS / "sdd-release" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("roadmap.sh fatias", t)
         self.assertLessEqual(len(t.splitlines()), 500)
+
+    def test_contrato_de_maquina(self):
+        t = (RAIZ / "sdd" / "WORKFLOW_CONTRACTS.yaml").read_text(encoding="utf-8")
+        for linha in ('      - "fatia"\n', '    - "fatias"\n', "sdd/fatias/<ID>.md"):
+            self.assertIn(linha, t)
 
     def test_docs(self):
         for doc in ("docs/fronts-queue.md", "docs/pt-BR/fronts-queue.md"):

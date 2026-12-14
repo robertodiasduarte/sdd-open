@@ -190,7 +190,7 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   decisions. Needs package `v2.56.0` or newer.
 - **Planned slices.** `sdd/fatias/<ID>.md`: one line per slice, in the planned order, written only by the `fatia` verb —
   `- s<m> · <name> · <what it delivers>[ · depois de s<j>][ · descartada YYYY-MM-DD: <reason>]`. The writer gives the
-  code (1 + the highest in the file, in the ledgers and in the phase documents of the front's last feature). Editing
+  code (1 + the highest in the file, in the ledgers and in the phase documents of every feature of the front). Editing
   changes only line `s<m>` (and its position, with `--antes-de` or `--fim`); dropping keeps the line, with the date and
   the reason, and a published slice is never dropped. Name up to 80 characters, without `·`; what it delivers up to
   300; reason up to 200; the three go through `docs-varredura`, without the `docs-varredura: aceito` waiver. The state
@@ -202,7 +202,7 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   format. `quadro` and `--json` never read `sdd/fatias/`. A front with its slices written as text in the card is
   moved by hand, one call per slice. Needs package `v2.57.0` or newer.
 - **Writer version.** In every verb, with or without `--push`, the writer and the neighbours it runs (`roadmap.sh`,
-  `decisoes.py`, `fatias.py`, `docs-varredura.sh`) are compared with `sdd/bin/<name>` of `origin/<default>`: equal to
+  `decisoes.py`, `fatias.py`, `carteira.sh`, `docs-varredura.sh` and `.py`) are compared with `sdd/bin/<name>` of `origin/<default>`: equal to
   an old version in its history ⇒ 2, nothing sent (update the folder: `git pull`, or `git merge origin/<default>` in a
   front); different and outside the history ⇒ one warning line, and it writes; missing in the default branch ⇒ nothing.
 - **Removing personal data that got in.** Attachments, investigations, decisions and planned slices (`sdd/fatias/`)

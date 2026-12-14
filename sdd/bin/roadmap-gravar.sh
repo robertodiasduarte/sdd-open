@@ -70,7 +70,7 @@
 #                                                                       s<j>][ · descartada <data>: <motivo>]", na ordem
 #                                                                       planejada. Incluir: o código s<m> é dado aqui (1 +
 #                                                                       o maior do arquivo, dos ledgers e dos documentos
-#                                                                       da última feature da frente). Editar: só a linha
+#                                                                       das features da frente). Editar: só a linha
 #                                                                       s<m> muda (e a posição, com --antes-de ou --fim).
 #                                                                       Descartar: a linha fica, com a data e o motivo; a
 #                                                                       publicada não se descarta. Nome até 80, sem "·";
@@ -79,7 +79,7 @@
 #                                                                       (planejada, em construção, publicada) não se
 #                                                                       escreve: lê-se em roadmap.sh fatias <ID>.
 #       Versão do gravador (F62 s3), em todo verbo, com e sem --push: o gravador e os vizinhos que ele roda (roadmap.sh,
-#       decisoes.py, fatias.py, docs-varredura.sh) são comparados com o sdd/bin/<nome> da origin/<padrão>. Igual a uma
+#       decisoes.py, fatias.py, carteira.sh, docs-varredura.sh e .py) são comparados com o sdd/bin/<nome> da origin/<padrão>. Igual a uma
 #       versão antiga do histórico dela ⇒ 2 (atualize a pasta: git pull, ou git merge origin/<padrão> numa frente);
 #       diferente e fora do histórico ⇒ aviso e grava; ausente na padrão ⇒ nada.
 #   roadmap-gravar.sh feature <ID> <FEATURE>                           acrescenta uma feature à frente
@@ -1146,20 +1146,21 @@ RE_FASE_DOC = re.compile(r"^(?:ESCOPO|BRAINSTORM|DEFINE|DESIGN|BUILD_REPORT)_(.+
 RE_LEDGER_NOME = re.compile(r"^(s[1-9][0-9]*)_")
 
 
-def feature_da_fatia(texto):
-    """A última feature da linha features: da frente (Decision 3), ou recusa."""
+def features_da_fatia(texto):
+    """As features da linha features: da frente (Decision 3), ou recusa."""
     feats = [x.strip() for x in (Fila(texto).ler(FID, "features") or "").split(",") if x.strip()]
     if not feats:
         recusa("a frente %s não tem feature na fila; nada foi enviado" % FID,
                "a fatia é de uma feature: acrescente-a com roadmap-gravar.sh feature %s <FEATURE>." % FID)
-    return feats[-1]
+    return feats
 
 
-def fatias_da_padrao(base, feat):
-    """(publicadas, ocupados): os s<m> com ledger da feature na padrão, e todos os s<m> que já têm ledger ou documento de
-    fase (o documento sem sufixo é a s1)."""
+def fatias_da_padrao(base, feats):
+    """(publicadas, ocupados): os s<m> com ledger de alguma feature da frente na padrão, e todos os s<m> que já têm
+    ledger ou documento de fase (o documento sem sufixo é a s1)."""
     publicadas = set()
-    for nome in git_ok("ls-tree", "-r", "--name-only", base, "--", "sdd/releases/%s/" % feat).splitlines():
+    for nome in git_ok("ls-tree", "-r", "--name-only", base, "--",
+                       *["sdd/releases/%s/" % f for f in feats]).splitlines():
         arq = os.path.basename(nome)
         if not arq.endswith(".yaml") or arq.startswith("CURATOR"):
             continue
@@ -1175,10 +1176,11 @@ def fatias_da_padrao(base, feat):
         m = RE_FASE_DOC.match(os.path.basename(nome))
         if not m:
             continue
-        if m.group(1) == feat:
-            ocupados.add(1)
-        elif m.group(1).startswith(feat + "_s") and re.match(r"^[1-9][0-9]*$", m.group(1)[len(feat) + 2:]):
-            ocupados.add(int(m.group(1)[len(feat) + 2:]))
+        for feat in feats:
+            if m.group(1) == feat:
+                ocupados.add(1)
+            elif m.group(1).startswith(feat + "_s") and re.match(r"^[1-9][0-9]*$", m.group(1)[len(feat) + 2:]):
+                ocupados.add(int(m.group(1)[len(feat) + 2:]))
     return publicadas, ocupados
 
 
@@ -1196,8 +1198,7 @@ def montar_fatia(atual, base, texto):
             print("🔴 %s:%d · %s" % (CAMINHO_FAT, n, motivo))
         recusa("o arquivo %s na origin/%s está fora do molde; nada foi enviado" % (CAMINHO_FAT, PADRAO),
                "corrija o arquivo com a pessoa, na branch padrão (as linhas acima dizem onde), e rode de novo.")
-    feat = feature_da_fatia(texto)
-    publicadas, ocupados = fatias_da_padrao(base, feat)
+    publicadas, ocupados = fatias_da_padrao(base, features_da_fatia(texto))
     no_arquivo = {f.m: f for f in lidas}
     existem = set(no_arquivo) | publicadas
     dep, antes = codigo_opc("--depois-de"), codigo_opc("--antes-de")
@@ -1270,7 +1271,8 @@ def fatia_ja_aplicada(atual):
 
 
 # --- F62 s3: a conferência da versão do gravador (Decision 6) -------------------------------------------------------
-VIZINHOS = ("roadmap-gravar.sh", "roadmap.sh", "decisoes.py", "fatias.py", "docs-varredura.sh")
+VIZINHOS = ("roadmap-gravar.sh", "roadmap.sh", "decisoes.py", "fatias.py", "carteira.sh", "docs-varredura.sh",
+            "docs-varredura.py")
 
 
 def historico_de(base, rel):
@@ -1310,7 +1312,8 @@ def conferir_versao(base):
             print("🛑 roadmap-gravar: o %s desta pasta é uma versão antiga do da origin/%s (trocada em %s); nada foi "
                   "enviado." % (rel, PADRAO, quando))
             fim(2, "atualize esta pasta com a branch padrão (git pull na %s; numa frente, git merge origin/%s) e rode de "
-                   "novo." % (PADRAO, PADRAO))
+                   "novo; se o arquivo antigo está aí de propósito (ex.: reinstalado do pacote), envie-o antes para a "
+                   "origin/%s." % (PADRAO, PADRAO, PADRAO))
         print("⚠️  o %s desta pasta difere do da origin/%s e não é uma versão dela: gravando com o desta pasta."
               % (rel, PADRAO))
 

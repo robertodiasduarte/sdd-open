@@ -61,10 +61,10 @@ commits atrás gravou com regras que a branch padrão já tinha mudado, sem avis
   branco; depois, uma linha por fatia, na ordem planejada.
 - **Linha.** `- s<m> · <nome> · <o que entrega>`, seguida, se houver, de ` · depois de s<j>` e, se descartada, de
   ` · descartada AAAA-MM-DD: <motivo>`, nesta ordem.
-- **Feature.** A fatia é da última feature da linha `features:` da frente na fila (o `k` do código `F<n>.<k>/s<m>` da
-  F59). A s1 de uma feature é a dos documentos sem sufixo; a `s<m>` com m ≥ 2, a dos documentos `<FEATURE>_s<m>`.
-- **Código.** Na inclusão, `<m>` = 1 + o maior entre: os `s<m>` do arquivo; os `slice_id` `s<m>` dos ledgers da feature
-  (`sdd/releases/<FEATURE>/`); e os documentos de fase da feature na padrão (`<FEATURE>` sem sufixo conta como s1,
+- **Feature.** A numeração das fatias é da frente: vale o que qualquer feature da linha `features:` publicou ou
+  começou (o `k` do código `F<n>.<k>/s<m>` da F59 continua o da feature do ledger). A s1 de uma feature é a dos documentos sem sufixo; a `s<m>` com m ≥ 2, a dos documentos `<FEATURE>_s<m>`.
+- **Código.** Na inclusão, `<m>` = 1 + o maior entre: os `s<m>` do arquivo; os `slice_id` `s<m>` dos ledgers das features da frente
+  (`sdd/releases/<FEATURE>/`); e os documentos de fase delas na padrão (`<FEATURE>` sem sufixo conta como s1,
   `<FEATURE>_s<m>` como `s<m>`). O código de uma linha nunca muda.
 - **Nome.** `--nome`: uma linha, não vazio, até 80 caracteres, sem `·`.
 - **O que entrega.** `--entrega`: uma linha, não vazio, até 300 caracteres; pode ter ` · `; não pode terminar como um
@@ -130,7 +130,7 @@ commits atrás gravou com regras que a branch padrão já tinha mudado, sem avis
 | AT-005 | Event-driven | **When** a frente tem fatias, `roadmap.sh fatias <ID>` **shall** listar as publicadas fora do arquivo (do ledger) e depois as linhas do arquivo, cada uma com o estado derivado (`publicada <rótulo>`, `em construção`, `planejada`, `descartada <data>: <motivo>`), o nome, o que entrega e a dependência; e `fatias --checar <arquivo>` **shall** sair 0 no molde e 2 com a linha e o motivo fora dele (código repetido, dependência da própria linha ou em ciclo, linha sem os campos); e, **if** uma linha depende de um código que não está no arquivo nem publicado, **then** `fatias <ID>` **shall** marcá-la com ⚠️ | test |
 | AT-006 | Event-driven | **When** a frente tem fatias no arquivo, `roadmap.sh estado` **shall** acrescentar à linha `fatias:` as não publicadas e não descartadas (`s<m> em construção (<nome>)`, `s<m> planejada (<nome>)`), a próxima ação de uma frente sem `proxima:` que hoje seria "decidir a próxima fatia" **shall** ser `s<m> <nome>` da primeira planejada, e `ficha <ID> --prompt` **shall** terminar com `Fatias da frente (sdd/fatias/<ID>.md):` e as fatias não descartadas | test |
 | AT-007 | Event-driven | **When** o 1º push é recusado porque outra sessão mudou `sdd/fatias/<ID>.md`, the system **shall**, na inclusão, refazer a linha sobre a padrão nova com o próximo código e dizer que o código mudou, e, no editar e no descartar, **shall** recusar com exit 20 se a linha `s<m>` mudou nesse meio; e, se a padrão já tem o resultado pedido, **shall** sair 0 dizendo que o envio tinha entrado | test |
-| AT-008 | Unwanted | **If** o gravador, ou um arquivo que ele roda ao lado (`roadmap.sh`, `decisoes.py`, o módulo das fatias, `docs-varredura.sh`), é igual a uma versão antiga do `sdd/bin/<nome>` no histórico da `origin/<padrão>`, **then** the system **shall** recusar com exit 2, em qualquer verbo e mesmo sem `--push`, dizendo o arquivo e como atualizar a pasta, sem enviar nada; **where** ele é diferente e fora do histórico, **shall** imprimir uma linha de aviso e gravar; e, **where** a padrão não tem o arquivo, **shall** gravar sem aviso | test |
+| AT-008 | Unwanted | **If** o gravador, ou um arquivo que ele roda ao lado (`roadmap.sh`, `decisoes.py`, o módulo das fatias, `carteira.sh`, `docs-varredura.sh` e `.py`), é igual a uma versão antiga do `sdd/bin/<nome>` no histórico da `origin/<padrão>`, **then** the system **shall** recusar com exit 2, em qualquer verbo e mesmo sem `--push`, dizendo o arquivo e como atualizar a pasta, sem enviar nada; **where** ele é diferente e fora do histórico, **shall** imprimir uma linha de aviso e gravar; e, **where** a padrão não tem o arquivo, **shall** gravar sem aviso | test |
 | AT-009 | Ubiquitous | The system **shall continue to** dar o mesmo `quadro`, `quadro --json`, `estado` e `ficha --prompt` sem `sdd/fatias/`, o mesmo `sdd/ROADMAP.md` depois de qualquer gravação do verbo `fatia`, e a mesma saída dos outros verbos quando o gravador é o da padrão | test |
 | AT-010 | Ubiquitous | The system **shall** documentar o verbo e a conferência de versão no `-h` do gravador e do leitor, na skill `sdd-roadmap` (quando usar; o código dado pelo gravador; o OK antes do `--push`; descartar em vez de apagar; a migração à mão de uma ficha com fatias em texto; o que fazer quando o gravador recusa por versão antiga; sem dado pessoal de terceiros no nome, no que entrega e no motivo), na `sdd-release` (o handoff cita `roadmap.sh fatias <ID>` em vez de reescrever a ordem) e em `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`, com o caminho do pedido de eliminação de dado pessoal (G14) valendo também para `sdd/fatias/` | test |
 
@@ -149,7 +149,7 @@ coberto no AT-004 (`--aceito-nao-conferido`) e no AT-008 (gravador diferente ou 
 - [x] (escopo) Migração das fichas com fatias em texto → sem migrador; a F62 grava a s4 pelo verbo depois da release, mostrando a linha antes; o guia diz como passar à mão (Roberto)
 - [x] (edge cases) Gravador mais velho que o da padrão → recusa; diferente e fora do histórico → aviso e grava; ausente na padrão → nada (Roberto)
 - [x] (dados) O estado não se escreve: deriva dos documentos e dos ledgers; só "descartada" é escrita (decisão do agente, regra da fila)
-- [x] (dados) A fatia é da última feature da frente; publicadas sem linha continuam vindo do ledger (decisão do agente)
+- [x] (dados) A numeração das fatias é da frente, somando todas as features dela (corrigido no Release); publicadas sem linha continuam vindo do ledger (decisão do agente)
 - [x] (restrições) Tetos: nome 80, o que entrega 300, motivo 200 caracteres (decisão do agente: o nome é um título; o detalhe vai para um anexo)
 - [x] (edge cases) Duas sessões na mesma frente → a inclusão refaz o código; editar e descartar param com 20 se a linha mudou (decisão do agente, o padrão do `editar` da fila)
 - [x] (terminologia) `fatia` é o verbo novo; a linha `proxima:` continua sendo o próximo passo, e vale sobre a fatia planejada na próxima ação (decisão do agente)
@@ -243,7 +243,7 @@ o arquivo e sem o código, o verbo `fatia` sai 64 (verbo desconhecido) e `roadma
 
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
-| A-001 | Quase toda frente tem uma feature; a fatia da última feature basta | numa frente com várias, a fatia de uma feature anterior fica com o código da última | [x] das 27 frentes, as de mais de uma feature são antigas (F33, F23) e já publicaram por feature |
+| A-001 | Os códigos `s<m>` não se repetem entre as features de uma frente | duas features que publicaram `s1` viram uma linha só, com o ledger mais recente | [x] caiu a premissa anterior ("a última feature basta"): há frentes recentes com várias (F55, F36); o leitor e o gravador passaram a somar todas |
 | A-002 | Quem roda o gravador tem o gitleaks (a mesma dependência da s1 e da s2) | sem ele, toda gravação pede `--aceito-nao-conferido` e o OK | [ ] |
 | A-003 | Comparar o arquivo da pasta com o histórico da padrão distingue a cópia velha da cópia em desenvolvimento | uma cópia velha com uma mudança local só avisa | [ ] a conferir no Build com o histórico deste repositório |
 
@@ -257,7 +257,7 @@ o arquivo e sem o código, o verbo `fatia` sai 64 (verbo desconhecido) e `roadma
 | Users | 3 | quem planeja, quem abre a frente, quem grava de uma pasta atrasada |
 | Goals | 3 | 5 decisões do Roberto no brainstorm |
 | Success | 3 | amostras reais, contagens verificáveis |
-| Scope | 2 | YAGNI e a s4 listados; o limite da última feature fica escrito no guia |
+| Scope | 2 | YAGNI e a s4 listados |
 | **Total** | **14/15** | |
 
 ---
@@ -275,6 +275,7 @@ início e as mensagens de recusa, no padrão das mensagens do gravador (`🛑 ro
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-14 | release-agent | raio de impacto: as fatias somam todas as features da frente (antes, só a última); a conferência de versão cobre também `carteira.sh` e `docs-varredura.py` |
 | 1.2 | 2026-12-14 | design-agent | AT-005: o `--checar` lê um arquivo solto e não vê as publicadas; a dependência que não existe é conferida pelo gravador (AT-003) e marcada pelo `fatias <ID>` |
 | 1.1 | 2026-12-14 | define-agent | governança: G14 na 2ª camada aplicado (AT-010); segurança: S10 e S17 já atendidos |
 | 1.0 | 2026-12-14 | define-agent | AT-001 a AT-010, fatia 3 |

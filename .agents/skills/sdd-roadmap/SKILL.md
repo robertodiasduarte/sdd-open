@@ -65,7 +65,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 | Comando | Faz | Exit codes |
 |---|---|---|
-| `bash sdd/bin/roadmap.sh estado\|quadro\|proximo\|lint` | lê a fila da branch padrão; nunca grava, nunca vai à rede | `0` · `2` fila malformada · `10` nada a fazer · `11` sem fila · `20` bloqueado · `64` uso |
+| `bash sdd/bin/roadmap.sh estado\|quadro\|proximo\|lint\|fatias <ID>` | lê a fila da branch padrão; nunca grava, nunca vai à rede | `0` · `2` fila malformada · `10` nada a fazer · `11` sem fila · `20` bloqueado · `64` uso |
 | `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]` | muda a fila num commit sobre `origin/<padrão>`; sem `--push`, só mostra | `0` · `2` mudança inválida ou gravador velho · `10` nada muda · `11` sem fila · `20` push recusado duas vezes ou sem rede · `64` uso |
 | `bash sdd/bin/carteira.sh conta --de <arquivo>` · `conferir <arquivo> [--tese <arquivo>]` · `tese` · `conferir-tese <arquivo>` · `lista` | a conta da frente, a conferência do arquivo da conta, a tese do projeto (`sdd/TESE.md`) e as frentes "não fazer" e "sem conta"; não grava nada | `0` · `2` conta ou tese inválida · `10` sem a tese (`tese`) · `11` sem fila · `64` uso |
 
@@ -77,7 +77,7 @@ Verbos do gravador: `criar --de <arquivo>` · `incluir --nome <nome> --features 
 (grava ou troca a conta da frente) · `tese --de <arquivo>` (grava ou troca a tese do projeto, só quando o aluno pede) ·
 `investigacao <ID> --de <arquivo>` (grava ou troca a
 investigação inicial) · `anexo <ID> --de <arquivo> [--nome <nome>]` (grava ou troca um documento de apoio da frente em
-`sdd/anexos/<ID>/`) · `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` ou
+`sdd/anexos/<ID>/`) · `fatia <ID> …` (a fatia planejada, abaixo) · `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` ou
 `decisao <ID> --confirma DEC-<n> --por <quem>` (acrescenta uma decisão datada a `sdd/decisoes/<ID>.md`) ·
 `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
 [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]` (valor `""` apaga; apetite: `20 h`,
@@ -254,7 +254,7 @@ foi encerrada ou descartada (verbos `encerrar` e `descartar`).
 **Fatia planejada** (`sdd/fatias/<ID>.md`, uma linha por fatia, na ordem planejada): quando a conversa decide as
 próximas fatias de uma frente, cada uma vira uma linha com o nome, o que entrega e, se houver, de qual depende. Grave
 com `fatia <ID> --nome "<nome>" --entrega "<o que entrega>" [--depois-de s<j>] [--antes-de s<j>]`: o código `s<m>` é o
-gravador que dá (1 + o maior do arquivo, dos ledgers e dos documentos da última feature da frente); não escolha nem
+gravador que dá (1 + o maior do arquivo, dos ledgers e dos documentos das features da frente); não escolha nem
 reserve um. Para mudar: `fatia <ID> s<m> --entrega "…"` (ou `--nome`, `--depois-de s<j>`, `--depois-de ""`, e a
 posição com `--antes-de s<j>` ou `--fim`). Fatia que saiu do plano: `fatia <ID> s<m> --descartar --motivo "…"`; a linha
 fica, com a data e o motivo, e nunca se apaga (a publicada não se descarta). O estado (planejada, em construção,

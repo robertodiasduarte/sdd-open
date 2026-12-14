@@ -26,10 +26,10 @@ revisão do DESIGN: sem rodada (o `review-design` disse DISPENSAVEL; a revisão 
 | Metric | Value |
 |--------|-------|
 | **Tasks Completed** | 10/10 |
-| **Files Created** | 2 (`sdd/bin/fatias.py`, `tests/test_f62_fatia.py`), mais 17 alterados |
+| **Files Created** | 2 (`sdd/bin/fatias.py`, `tests/test_f62_fatia.py`), mais 19 alterados |
 | **Lines of Code** | cerca de 1400 inserções em código, testes, skills e docs |
 | **Build Time** | 1 sessão (2026-12-14) |
-| **Tests Passing** | 48 testes da s3; F62 inteira (100) e vizinhas da fila OK; suíte inteira no Verify Gate |
+| **Tests Passing** | 55 testes da s3; F62 inteira (107) e vizinhas da fila OK; suíte inteira no Verify Gate |
 | **Agents Used** | 0 (direct) |
 
 ---
@@ -89,6 +89,7 @@ nenhum
 | 2 | `sdd/bin/roadmap-gravar.sh` | o histórico da versão usa `--full-history -m` (revisão, rodada 1, R1) | desvio aprovado | coberto pelo AT-008 |
 | 3 | `sdd/bin/fatias.py` | o sufixo de descarte é o primeiro da linha; cada linha guarda o próprio fim de linha (revisão, rodadas 1, 3 e 4) | desvio aprovado | coberto pelo AT-002 |
 | 4 | `sdd/bin/roadmap.sh` | o Prompt de início traz as publicadas só do ledger e o ⚠️ da dependência (revisão, rodadas 2 e 4) | desvio aprovado | coberto pelo AT-006 |
+| 6 | `sdd/bin/roadmap.sh` e `sdd/bin/roadmap-gravar.sh` | o raio de impacto da release: as fatias somam todas as features da frente (antes só a última, o que fazia uma publicada voltar a planejada), e a conferência de versão cobre `carteira.sh` e `docs-varredura.py`; o contrato e `docs/cli-conventions.md` atualizados | desvio aprovado (DEFINE 1.3, DESIGN 1.1) | AT-001, AT-003, AT-005, AT-008, AT-010; vermelho antes em `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/REVISAO-R6-R1-RAIO.antes.log` |
 | 5 | tabela de sabotagens do DESIGN | os trechos exatos fixados no código real (o do AT-002 mudou na rodada 3) | revisar a spec | os 4 logs citam o trecho usado |
 
 ---
@@ -98,7 +99,7 @@ nenhum
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
 | `sdd/bin/fatias.py` | 192 | (direct) | ✅ | o molde da linha, num lugar só |
-| `tests/test_f62_fatia.py` | 597 | (direct) | ✅ | AT-001 a AT-010 |
+| `tests/test_f62_fatia.py` | 665 | (direct) | ✅ | AT-001 a AT-010 |
 | `sdd/reports/evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/` | - | (direct) | ✅ | antes, depois, sabotagens, gate e o vermelho de cada conserto da revisão |
 
 ---
@@ -126,7 +127,7 @@ N/A - não configurado
 ### Testes
 
 ```text
-s3: 48 testes OK. F62 inteira (anexo, decisao, fatia): 100 OK. Vizinhas da fila (F33, F38, F40, F53, F59) e os
+s3: 55 testes OK. F62 inteira (anexo, decisao, fatia): 107 OK. Vizinhas da fila (F33, F38, F40, F53, F59) e os
 9 testes de versão: OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/GATE.log).
 ```
 
@@ -221,7 +222,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 4 
 | AT-005 | **When** a frente tem fatias, `roadmap.sh fatias <ID>` **shall** listar as publicadas fora do arquivo (do ledger) e depois as linhas do arquivo, cada uma com o estado derivado (`publicada <rótulo>`, `em construção`, `planejada`, `descartada <data>: <motivo>`), o nome, o que entrega e a dependência; e `fatias --checar <arquivo>` **shall** sair 0 no molde e 2 com a linha e o motivo fora dele (código repetido, dependência da própria linha ou em ciclo, linha sem os campos); e, **if** uma linha depende de um código que não está no arquivo nem publicado, **then** `fatias <ID>` **shall** marcá-la com ⚠️ | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-005.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-005.log` |
 | AT-006 | **When** a frente tem fatias no arquivo, `roadmap.sh estado` **shall** acrescentar à linha `fatias:` as não publicadas e não descartadas (`s<m> em construção (<nome>)`, `s<m> planejada (<nome>)`), a próxima ação de uma frente sem `proxima:` que hoje seria "decidir a próxima fatia" **shall** ser `s<m> <nome>` da primeira planejada, e `ficha <ID> --prompt` **shall** terminar com `Fatias da frente (sdd/fatias/<ID>.md):` e as fatias não descartadas | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-006.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-006.log` |
 | AT-007 | **When** o 1º push é recusado porque outra sessão mudou `sdd/fatias/<ID>.md`, the system **shall**, na inclusão, refazer a linha sobre a padrão nova com o próximo código e dizer que o código mudou, e, no editar e no descartar, **shall** recusar com exit 20 se a linha `s<m>` mudou nesse meio; e, se a padrão já tem o resultado pedido, **shall** sair 0 dizendo que o envio tinha entrado | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-007.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-007.log` |
-| AT-008 | **If** o gravador, ou um arquivo que ele roda ao lado (`roadmap.sh`, `decisoes.py`, o módulo das fatias, `docs-varredura.sh`), é igual a uma versão antiga do `sdd/bin/<nome>` no histórico da `origin/<padrão>`, **then** the system **shall** recusar com exit 2, em qualquer verbo e mesmo sem `--push`, dizendo o arquivo e como atualizar a pasta, sem enviar nada; **where** ele é diferente e fora do histórico, **shall** imprimir uma linha de aviso e gravar; e, **where** a padrão não tem o arquivo, **shall** gravar sem aviso | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-008.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-008.log` · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-008.sabotagem.log` |
+| AT-008 | **If** o gravador, ou um arquivo que ele roda ao lado (`roadmap.sh`, `decisoes.py`, o módulo das fatias, `carteira.sh`, `docs-varredura.sh` e `.py`), é igual a uma versão antiga do `sdd/bin/<nome>` no histórico da `origin/<padrão>`, **then** the system **shall** recusar com exit 2, em qualquer verbo e mesmo sem `--push`, dizendo o arquivo e como atualizar a pasta, sem enviar nada; **where** ele é diferente e fora do histórico, **shall** imprimir uma linha de aviso e gravar; e, **where** a padrão não tem o arquivo, **shall** gravar sem aviso | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-008.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-008.log` · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-008.sabotagem.log` |
 | AT-009 | The system **shall continue to** dar o mesmo `quadro`, `quadro --json`, `estado` e `ficha --prompt` sem `sdd/fatias/`, o mesmo `sdd/ROADMAP.md` depois de qualquer gravação do verbo `fatia`, e a mesma saída dos outros verbos quando o gravador é o da padrão | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-009.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-009.log` |
 | AT-010 | The system **shall** documentar o verbo e a conferência de versão no `-h` do gravador e do leitor, na skill `sdd-roadmap` (quando usar; o código dado pelo gravador; o OK antes do `--push`; descartar em vez de apagar; a migração à mão de uma ficha com fatias em texto; o que fazer quando o gravador recusa por versão antiga; sem dado pessoal de terceiros no nome, no que entrega e no motivo), na `sdd-release` (o handoff cita `roadmap.sh fatias <ID>` em vez de reescrever a ordem) e em `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`, com o caminho do pedido de eliminação de dado pessoal (G14) valendo também para `sdd/fatias/` | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-010.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-010.log` |
 

@@ -7,7 +7,7 @@ test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDe
 test_ultima_linha_sem_quebra_fica_sem_quebra (test_f62_fatia.AT002_EditarDescartar) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 7.606s
+Ran 6 tests in 8.826s
 
 OK
 [exit=0]
