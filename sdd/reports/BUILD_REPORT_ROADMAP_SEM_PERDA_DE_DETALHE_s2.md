@@ -62,7 +62,7 @@ nenhum
 | 6 | `sdd-roadmap` 1.8.0 | (direct) | ✅ Complete | - | quando usar; o OK antes do `--push`; sem dado pessoal de terceiros |
 | 7 | `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md` | (direct) | ✅ Complete | - | o verbo, os 2 limites e o caminho do G14 |
 | 8 | `tests/test_f62_decisao.py` e `MANIFEST.txt` | (direct) | ✅ Complete | - | AT-001 a AT-010 |
-| 9 | revisão do código | (direct) | ✅ Complete | - | RODADAS_AQUI |
+| 9 | revisão do código | (direct) | ✅ Complete | - | 4 rodadas: 5 achados aplicados nas rodadas 1 a 3, 2 do auditor rebatidos com prova; rodada 4 sem achados do revisor |
 
 **Legend:** ✅ Complete | 🔄 In Progress | ⏳ Pending | ❌ Blocked
 
@@ -87,6 +87,7 @@ nenhum
 | 2 | `sdd/bin/roadmap-gravar.sh` | os trechos das sabotagens do AT-002, AT-004 e AT-005 ajustados ao código real | revisar a spec | tabela de sabotagens do DESIGN atualizada |
 | 3 | `sdd/bin/roadmap-gravar.sh` | o `--confirma` recusa uma proposta com a dispensa da varredura (revisão, rodada 1, R1) | desvio aprovado | coberto pelo AT-005 |
 | 4 | `sdd/bin/roadmap-gravar.sh` | `--data ""` é data fora do molde, não hoje (revisão, rodada 1, R2) | desvio aprovado | coberto pelo AT-004 |
+| 5 | `sdd/bin/decisoes.py` | o nome em "decidida por" e "proposta por" começa por caractere visível que não é "·" (revisão, rodadas 2 e 3) | desvio aprovado | coberto pelo AT-007 |
 
 ---
 
@@ -147,7 +148,21 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/
 
 ## Advisor Ledger
 
-ADVISOR_AQUI
+**Consulta:** delivery-review · 2026-12-13 · sdd/bin/adversarial-review.sh
+**VERDICT do advisor:** APROVADO na rodada 4, revisor e auditor completos, 0 achados do revisor (`sdd-fluxo.sh loop --teto 4`: PRONTO; `adversarial-review.sh --conferir`: CONFERE, diversidade vendor)
+**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md`
+**Proveniência:** revisor `codex` (gpt-6.1-sol) nas 4 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` nas 4 (chave carregada só no comando); desempate `claude` na rodada 1; nenhuma engine trocada; revisor2 dispensado nas 4 (sem superfície de risco)
+**Teto:** o laço tem teto de 3 rodadas; a rodada 4 só conferiu o conserto leve da 3 e rodou com `--teto 4`
+
+| # | Nota | Severidade | Veredito | Evidência |
+|---|------|-----------|----------|-----------|
+| 1 | R1: o `--confirma` copiaria uma proposta editada à mão com a dispensa da varredura | HIGH | APLICADA | `EXTERNAL_REVIEW_20261213-215444`; `test_a_proposta_editada_a_mao_com_a_dispensa_nao_e_confirmada`, vermelho antes |
+| 1 | R2: `--data ""` virava a data de hoje | MED | APLICADA | `test_recusa_sem_commit`, vermelho antes |
+| 1 | R3: o teste sem gitleaks era pulado junto com a classe | MED | APLICADA | `test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias` |
+| 1 | N1 (auditor): `sem_codigo` "não visível" | HIGH | REBATIDA_EVIDENCIA | função Python no nível do módulo; o AT-008 passa |
+| 2 | R1: "decidida por" ou "proposta por" com o nome em branco passava no `--checar` e sumia do prompt | MED | APLICADA | `EXTERNAL_REVIEW_20261213-220218`; `test_checar`, vermelho antes |
+| 3 | R1: o nome podia começar pelo próprio "·" | LOW | APLICADA | `EXTERNAL_REVIEW_20261213-220614`; `test_checar`, vermelho antes |
+| 4 | sem achados do revisor; N1 (auditor): "substitui DEC-n" no meio do texto | HIGH | REBATIDA_EVIDENCIA | `EXTERNAL_REVIEW_20261213-220925`; o SUBST é ancorado no fim; `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R4-N1.log` |
 
 ---
 
@@ -166,6 +181,7 @@ ADVISOR_AQUI
 | 1 | o 1º `AT-009.antes.log` saiu vermelho: a classe tinha um teste do verbo novo | refeito só com o teste do quadro, que é o "continua igual" | pequeno |
 | 2 | o `REVISAO-R1-R2-R3.antes.log` saiu com erro de lista: o zsh não divide `$var` | refeito com `bash -c` numa cópia do código de antes dos consertos | pequeno |
 | 3 | os documentos da fatia saíram com a data de UTC (2026-12-14) | trocada pela data local, 2026-12-13 | pequeno |
+| 4 | o 1º Verify Gate, sobre o código de antes dos consertos, foi interrompido no meio da suíte (sinal de término, rc=143), sem teste vermelho; rodava ao mesmo tempo que a revisão | refeito sozinho, sobre o código final | médio |
 
 ---
 
@@ -176,6 +192,7 @@ ADVISOR_AQUI
 | o `--confirma` recusa uma proposta com a dispensa da varredura | revisão, rodada 1, R1 | uma proposta editada à mão não vira decidida com a dispensa |
 | `--data ""` recusado como data fora do molde | revisão, rodada 1, R2 | vale também em `encerrar` e `descartar` |
 | o pulo por falta do gitleaks só nos testes que precisam dele | revisão, rodada 1, R3 | o caminho sem gitleaks roda sempre |
+| o molde exige um nome visível depois de "por" | revisão, rodadas 2 e 3 | um arquivo editado à mão com o nome em branco dá erro no `--checar` e o aviso no prompt |
 
 ---
 
@@ -204,7 +221,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 3 
 | AT-009 | The system **shall continue to** dar o mesmo `quadro` e `quadro --json` com e sem `sdd/decisoes/`, a mesma chave `decisao:` da fila nos verbos `encerrar` e `descartar`, e a mesma saída dos outros verbos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-009.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-009.log` |
 | AT-010 | The system **shall** documentar o verbo no `-h` do gravador, na skill `sdd-roadmap` (quando usar; `proposta` por padrão e `decidida` só com a resposta da pessoa; o OK antes do `--push`; sem dado pessoal de terceiros; a diferença da chave `decisao:` da fila), no molde da ficha (seção "Decisões") e em `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`, com o caminho para um pedido de eliminação de dado pessoal (G14) e os 2 limites conhecidos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-010.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-010.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** GATE_AQUI · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`, 4123 testes, 11 pulados, sobre o código final `9961bb1`) · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log`
 
 ---
 
