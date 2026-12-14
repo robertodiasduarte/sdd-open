@@ -64,6 +64,14 @@ corte: v2.31.1
 - prioridade: média
 - esforco: girafa
 
+## F72 Espera por versão nova de pacote, com exceção para correção urgente
+- features: ESPERA_VERSAO_PACOTE
+- depois de: F67
+- proxima: /sdd-brainstorm depois da Ronda (F67)
+- por que: saiu da F61 (decisão do Roberto 14/12): worms do npm de 2026 roubam chaves nas primeiras horas de uma versão envenenada
+- prioridade: média
+- esforco: formiga
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -290,11 +298,3 @@ corte: v2.31.1
 - por que: o conteúdo já existe no guia do aluno, mas o aluno não chega a ele de dentro do agente, que responde sobre o pacote de memória; a dúvida espera o grupo ou a aula
 - prioridade: alta
 - esforco: girafa
-
-## F72 Espera por versão nova de pacote, com exceção para correção urgente
-- features: ESPERA_VERSAO_PACOTE
-- depois de: F67
-- proxima: /sdd-brainstorm depois da Ronda (F67)
-- por que: saiu da F61 (decisão do Roberto 14/12): worms do npm de 2026 roubam chaves nas primeiras horas de uma versão envenenada
-- prioridade: média
-- esforco: formiga
