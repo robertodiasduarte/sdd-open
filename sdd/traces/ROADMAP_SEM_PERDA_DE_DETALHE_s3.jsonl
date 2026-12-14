@@ -3,3 +3,5 @@
 {"ts":"2026-12-14T08:04:49Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"fase","evento":"inicio","fase":"define"}
 {"ts":"2026-12-14T08:06:33Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"verify-gate","kind":"","exit":5,"define":"sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s3.md"}
 {"ts":"2026-12-14T08:07:53Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-14T08:07:58Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-14T08:11:21Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"fase","evento":"fim","fase":"design"}
