@@ -1,0 +1,61 @@
+$ bash /private/tmp/claude-501/s/760547773890/scratchpad/aval/sonda_atrasado.sh
+VERSION pasta: v2.55.1-50-g17f6bdc8
+inst registro: versao: v2.55.1-50-g17f6bdc8
+== pacote=pasta inst upgrade --yes: rc=64 foto_igual=sim
+🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o upgrade instalaria a versão velha. Nada foi escrito.
+RESULTADO: ERRO
+→ baixe o pacote em https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.99.0 e rode o mesmo comando da pasta nova · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+== pacote=pasta inst upgrade --dry-run: rc=64 foto_igual=sim
+🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o upgrade instalaria a versão velha. Nada foi escrito.
+RESULTADO: ERRO
+→ baixe o pacote em https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.99.0 e rode o mesmo comando da pasta nova · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+== pacote=pasta vazio init --yes --vendors claude: rc=64 foto_igual=sim
+🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o init instalaria a versão velha. Nada foi escrito.
+RESULTADO: ERRO
+→ baixe o pacote em https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.99.0 e rode o mesmo comando da pasta nova · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+== pacote=pasta vazio init --dry-run --vendors claude: rc=64 foto_igual=sim
+🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o init instalaria a versão velha. Nada foi escrito.
+RESULTADO: ERRO
+→ baixe o pacote em https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.99.0 e rode o mesmo comando da pasta nova · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+== pacote=clone inst upgrade --yes: rc=64 foto_igual=sim
+🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o upgrade instalaria a versão velha. Nada foi escrito.
+RESULTADO: ERRO
+→ git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado fetch, depois git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado checkout publicada, depois git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado pull, depois rode o mesmo comando de novo · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+== pacote=clone inst upgrade --dry-run: rc=64 foto_igual=sim
+🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o upgrade instalaria a versão velha. Nada foi escrito.
+RESULTADO: ERRO
+→ git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado fetch, depois git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado checkout publicada, depois git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado pull, depois rode o mesmo comando de novo · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+== pacote=clone vazio init --yes --vendors claude: rc=64 foto_igual=sim
+🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o init instalaria a versão velha. Nada foi escrito.
+RESULTADO: ERRO
+→ git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado fetch, depois git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado checkout publicada, depois git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado pull, depois rode o mesmo comando de novo · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+== pacote=clone vazio init --dry-run --vendors claude: rc=64 foto_igual=sim
+🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o init instalaria a versão velha. Nada foi escrito.
+RESULTADO: ERRO
+→ git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado fetch, depois git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado checkout publicada, depois git -C /Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado pull, depois rode o mesmo comando de novo · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+== A-003: publicada em v2.55.1 (pacote v2.55.1-N) => segue
+rc=0 0 linhas 🛑; RESULTADO: DRY-RUN
+== AT-005: sem rede (remoto inexistente) vs desligada, init --yes em cópias no MESMO caminho
+rc off=0 rede=0; fotos iguais: sim
+linhas ℹ️ versão do pacote (rede): 1
+ℹ️  versão do pacote: não conferida — o endereço recusou a consulta; o init segue
+diff saída (off vs rede):
+0a1
+> ℹ️  versão do pacote: não conferida — o endereço recusou a consulta; o init segue
+272c273
+< ℹ️  versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)
+---
+> ℹ️  versão nova: não conferida — o endereço recusou a consulta (o resto do diagnóstico vale)
+== AT-005: open.check_updates: false no config do projeto instalado, upgrade --dry-run vs SDD_OPEN_CHECK_UPDATES=0
+SAÍDAS DIFERENTES
+1,5c1,4
+< ▶ upgrade v2.55.1-50-g17f6bdc8 → v2.55.1-50-g17f6bdc8 — plano
+< = 350 iguais ao pacote novo (nada a fazer)
+< RESULTADO: EM DIA
+< → nada a fazer: o projeto já tem tudo o que o pacote v2.55.1-50-g17f6bdc8 entrega.
+< rc=0
+---
+> 🛑 este pacote (v2.55.1-50-g17f6bdc8) está atrás da última versão publicada (v2.99.0): o upgrade instalaria a versão velha. Nada foi escrito.
+> RESULTADO: ERRO
+> → baixe o pacote em https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.99.0 e rode o mesmo comando da pasta nova · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0
+> rc=64

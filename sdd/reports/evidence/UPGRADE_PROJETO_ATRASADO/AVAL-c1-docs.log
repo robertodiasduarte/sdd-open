@@ -1,0 +1,26 @@
+$ /usr/bin/python3 -I sonda_docs.py .
+en texto pronto: 512 caracteres (com quebras), 512 juntando linhas
+en link pt-BR/atualize-seu-sdd-open.md -> OK
+en link upgrade.md -> OK
+en link upgrade.md#the-commands -> OK
+en link upgrade.md#the-commands -> OK
+en 'upgrade --dry-run' presente
+en 'v2.55.0' presente
+en 'SDD_OPEN_CHECK_UPDATES=0' presente
+en 'checkout publicada' presente
+pt texto pronto: 512 caracteres (com quebras), 512 juntando linhas
+pt link ../update-your-sdd-open.md -> OK
+pt link upgrade.md -> OK
+pt link upgrade.md#os-comandos -> OK
+pt link upgrade.md#os-comandos -> OK
+pt 'upgrade --dry-run' presente
+pt 'v2.55.0' presente
+pt 'SDD_OPEN_CHECK_UPDATES=0' presente
+pt 'checkout publicada' presente
+docs/upgrade.md liga update-your: True · liga atualize: False · seção pacote atrasado: True
+docs/pt-BR/upgrade.md liga update-your: False · liga atualize: True · seção pacote atrasado: True
+$ grep -c 'na-ficha' .agents/skills/sdd-roadmap/SKILL.md
+1
+$ grep -n 'atualize-seu\|update-your\|pt-BR\|README' MANIFEST.txt | grep -i 'atualiz\|update-your'
+244:docs/pt-BR/atualize-seu-sdd-open.md
+266:docs/update-your-sdd-open.md
