@@ -13,7 +13,7 @@
 |-----------|-------|
 | **Feature** | ROADMAP_SEM_PERDA_DE_DETALHE_s2 (frente F62, fatia 2) |
 | **Código** | F62.1/s2 |
-| **Date** | 2026-12-14 |
+| **Date** | 2026-12-13 |
 | **Author** | define-agent (pipeline autônomo até a release, a pedido do Roberto; só decisão crítica vai a ele) |
 | **Status** | Ready for Design |
 | **Clarity Score** | 14/15 |
@@ -121,7 +121,7 @@ coberto no AT-005 (`--aceito-nao-conferido`).
 
 ## Clarifications
 
-### Session 2026-12-14
+### Session 2026-12-13
 
 - [x] (dados) Formato da linha → código DEC-<n> dado pelo gravador, data, estado e quem; `substitui` no fim (Roberto; o código DEC-, e não D<n>, na revisão das decisões da sessão)
 - [x] (dados) Onde mora → arquivo próprio da frente, `sdd/decisoes/<ID>.md`, só por acréscimo (Roberto)
@@ -136,7 +136,7 @@ coberto no AT-005 (`--aceito-nao-conferido`).
 - [x] (terminologia) O verbo é `decisao` (nome da ficha da frente); a chave `decisao:` da fila continua sendo a de encerrar e descartar, e o guia separa as duas (decisão do agente)
 - [x] (restrições) Teto do texto → 500 caracteres; do `--por` → 60 (decisão do agente: uma decisão é uma frase; o detalhe vai para um anexo)
 
-### Session 2026-12-14 (governança)
+### Session 2026-12-13 (governança)
 
 - [x] (governança) revisor fresco: REVISADO · 0 lacunas · 18 N.A. · 1 já coberto (G16, pelo AT-005) · 1 na 2ª camada (G14) (`sdd/reviews/GOVERNANCA_REVIEW_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md`)
 - [x] (governança) G14 aplicado → AT-005: no verbo `decisao`, a dispensa de CPF/CNPJ por comentário (`docs-varredura: aceito — <motivo>`) não vale, porque o texto é uma linha só e a dispensa viajaria com o dado; e AT-010: o caminho do pedido de eliminação no guia (Roberto escolheu o parágrafo; a recusa da dispensa, decisão do agente pela recomendação do revisor)
@@ -210,10 +210,10 @@ o arquivo e sem o código, o verbo `decisao` sai 64 (verbo desconhecido).
 | **IaC Impact** | None | — |
 | **LLM Prompts** | false | texto de skill para o agente; o script não chama modelo |
 | **CONTEXTO de domínio** | nenhum (pulado: sem `sdd/patterns/dominio.md`) | como na s1 |
-| **Investigação** | sdd/investigacoes/F62.md · conferida em 2026-12-14 | linhas de código reconferidas contra a `origin/main` 7351b18 |
-| **Governança** | GOVERNANCA_REVIEW_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md · 1 aplicada · 0 recusadas · 0 adiadas | 2026-12-14 |
-| **Segurança** | 0 aplicados · 0 recusados · 0 adiados (S10 e S17 já atendidos: AT-005, AT-004) | 2026-12-14 — gatilho dado-de-terceiros |
-| **Desempenho** | N.A. — sem tabela, migration, consulta nem função de banco | 2026-12-14 |
+| **Investigação** | sdd/investigacoes/F62.md · conferida em 2026-12-13 | linhas de código reconferidas contra a `origin/main` 7351b18 |
+| **Governança** | GOVERNANCA_REVIEW_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md · 1 aplicada · 0 recusadas · 0 adiadas | 2026-12-13 |
+| **Segurança** | 0 aplicados · 0 recusados · 0 adiados (S10 e S17 já atendidos: AT-005, AT-004) | 2026-12-13 — gatilho dado-de-terceiros |
+| **Desempenho** | N.A. — sem tabela, migration, consulta nem função de banco | 2026-12-13 |
 
 ---
 
@@ -252,8 +252,8 @@ recusa, no padrão das mensagens do gravador (`🛑 roadmap-gravar: …` e `→ 
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.1 | 2026-12-14 | define-agent | governança: G14 aplicado (AT-005, AT-010); segurança: S10 e S17 já atendidos |
-| 1.0 | 2026-12-14 | define-agent | AT-001 a AT-010, fatia 2 |
+| 1.1 | 2026-12-13 | define-agent | governança: G14 aplicado (AT-005, AT-010); segurança: S10 e S17 já atendidos |
+| 1.0 | 2026-12-13 | define-agent | AT-001 a AT-010, fatia 2 |
 
 ---
 

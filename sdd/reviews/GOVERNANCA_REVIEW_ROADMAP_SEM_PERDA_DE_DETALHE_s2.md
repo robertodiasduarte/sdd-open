@@ -2,7 +2,7 @@
 
 | Feature | Data | Padrão do projeto | DEFINE |
 |---|---|---|---|
-| ROADMAP_SEM_PERDA_DE_DETALHE_s2 | 2026-12-14 | uso = clientes também · multi_cnpj = não · IA grava sozinha = não · guarda = outro prazo — enquanto o repositório existir | /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md |
+| ROADMAP_SEM_PERDA_DE_DETALHE_s2 | 2026-12-13 | uso = clientes também · multi_cnpj = não · IA grava sozinha = não · guarda = outro prazo — enquanto o repositório existir | /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md |
 
 Usando o padrão do projeto: uso = clientes também, multi_cnpj = não, IA grava sozinha = não, responsável técnico = Roberto Dias Duarte — sem CRC: o SDD Open não faz escrituração, guarda = outro prazo — enquanto o repositório existir: o histórico do git, as tags e os anexos das Releases são o registro do produto, públicos e permanentes.
 
@@ -53,11 +53,11 @@ Nenhuma. O único tema achado é dado pessoal (e segredo) numa linha de decisão
 
 | Item | Quem | Quando | Por quê |
 |---|---|---|---|
-| G14 — o nome em `--por` e a cópia do texto no `--confirma` | agente, com o pipeline delegado pelo Roberto | 2026-12-14 | a skill pede só o primeiro nome ou o papel; a proposta copiada já passou pela varredura |
+| G14 — o nome em `--por` e a cópia do texto no `--confirma` | agente, com o pipeline delegado pelo Roberto | 2026-12-13 | a skill pede só o primeiro nome ou o papel; a proposta copiada já passou pela varredura |
 
 ## Aplicado no DEFINE
 
-- G14 → AT-005 (a dispensa `docs-varredura: aceito` não vale no verbo `decisao`) e AT-010 (o caminho do pedido de eliminação no guia da fila), 2026-12-14
+- G14 → AT-005 (a dispensa `docs-varredura: aceito` não vale no verbo `decisao`) e AT-010 (o caminho do pedido de eliminação no guia da fila), 2026-12-13
 
 ---
 

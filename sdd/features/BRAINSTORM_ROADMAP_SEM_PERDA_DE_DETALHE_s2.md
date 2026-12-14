@@ -7,11 +7,11 @@
 | Attribute | Value |
 |-----------|-------|
 | **Feature** | ROADMAP_SEM_PERDA_DE_DETALHE_s2 |
-| **Date** | 2026-12-14 |
+| **Date** | 2026-12-13 |
 | **Author** | brainstorm-agent (sessão com o Roberto, pipeline autônomo até a release a pedido dele) |
 | **Status** | Ready for Define |
 | **Frente** | F62, fatia 2 de 4 (s1: anexo, na v2.53.0; s2: decisão datada; s3: fatia planejada; s4: investigação com mais de um destino) |
-| **Investigação** | `sdd/investigacoes/F62.md` (D-4; I-02, I-06, I-22, I-26, I-33, I-52); linhas de código reconferidas contra a `origin/main` 7351b18 em 2026-12-14 |
+| **Investigação** | `sdd/investigacoes/F62.md` (D-4; I-02, I-06, I-22, I-26, I-33, I-52); linhas de código reconferidas contra a `origin/main` 7351b18 em 2026-12-13 |
 
 ---
 
@@ -49,15 +49,15 @@ os anexos, e se o Brainstorm e o Define também gravam pelo verbo (preferência 
 
 | # | Question | Answer | Impact |
 |---|----------|--------|--------|
-| 1 | Formato da linha? | Código dado pelo gravador (DEC-1, DEC-2…), data, estado e quem: `- DEC-3 · 2026-12-14 · decidida por Roberto · <texto> · substitui DEC-1`. Sem `--decidida`, grava `proposta`; `decidida` só com o nome de quem decidiu. Mudar de ideia é linha nova com `substitui`; a antiga fica (Roberto, 2026-12-14) | corrige o "decidida" antes da hora (I-26); nada se apaga |
-| 2 | Onde mora? | Arquivo próprio da frente, `sdd/decisoes/<ID>.md`, só com essas linhas (Roberto, 2026-12-14) | regravar a ficha nunca apaga decisão; ficha e decisão não brigam entre sessões |
-| 3 | Aparece no Prompt de início? | Sim: as que valem (sem as substituídas), por inteiro, cada uma marcada decidida ou proposta a confirmar (Roberto, 2026-12-14) | a sessão nova recebe as decisões sem abrir arquivo |
+| 1 | Formato da linha? | Código dado pelo gravador (DEC-1, DEC-2…), data, estado e quem: `- DEC-3 · 2026-12-13 · decidida por Roberto · <texto> · substitui DEC-1`. Sem `--decidida`, grava `proposta`; `decidida` só com o nome de quem decidiu. Mudar de ideia é linha nova com `substitui`; a antiga fica (Roberto, 2026-12-13) | corrige o "decidida" antes da hora (I-26); nada se apaga |
+| 2 | Onde mora? | Arquivo próprio da frente, `sdd/decisoes/<ID>.md`, só com essas linhas (Roberto, 2026-12-13) | regravar a ficha nunca apaga decisão; ficha e decisão não brigam entre sessões |
+| 3 | Aparece no Prompt de início? | Sim: as que valem (sem as substituídas), por inteiro, cada uma marcada decidida ou proposta a confirmar (Roberto, 2026-12-13) | a sessão nova recebe as decisões sem abrir arquivo |
 | 4 | O Brainstorm e o Define também gravam pelo verbo? | Não, fica de fora (preferência do Roberto, dada no pedido) | a fatia fica pequena |
-| 5 | A conferência da versão do gravador (D-5, I-46), empurrada da s1 para cá, entra? | Não: vai para a s3, que também mexe no gravador (Roberto, 2026-12-14) | a fatia fica pequena |
-| 7 | O código é D1, D2… ou outro? | `DEC-1`, `DEC-2`…: "D1" já é a classe de pergunta "não se desfaz" (D1 a D5 do `PERGUNTA_DECISAO.md`) e "D-4" já é proposta de investigação (Roberto, 2026-12-14, na revisão das decisões da sessão) | nenhum código do repositório com dois sentidos |
-| 8 | Confirmar uma proposta exige redigitar o texto? | Não: `--confirma DEC-<n> --por <quem>` copia o texto da proposta, letra por letra, e grava a linha decidida, que a substitui (Roberto, 2026-12-14) | o texto confirmado é o proposto |
-| 9 | As decisões desta sessão entram no arquivo novo? | Sim, depois da release: as 6 da F62, pelo verbo, mostradas ao Roberto antes de cada envio (Roberto, 2026-12-14) | 1º uso real do verbo |
-| 6 | O G14 da governança (pedido de eliminação de dado pessoal num registro público), adiado na s1? | Fecha com um parágrafo no guia da fila: o caminho à mão (reescrever o histórico é decisão do dono do repositório); a varredura antes da entrada continua sendo a barreira (Roberto, 2026-12-14) | o tema vale para anexo, investigação e decisão |
+| 5 | A conferência da versão do gravador (D-5, I-46), empurrada da s1 para cá, entra? | Não: vai para a s3, que também mexe no gravador (Roberto, 2026-12-13) | a fatia fica pequena |
+| 7 | O código é D1, D2… ou outro? | `DEC-1`, `DEC-2`…: "D1" já é a classe de pergunta "não se desfaz" (D1 a D5 do `PERGUNTA_DECISAO.md`) e "D-4" já é proposta de investigação (Roberto, 2026-12-13, na revisão das decisões da sessão) | nenhum código do repositório com dois sentidos |
+| 8 | Confirmar uma proposta exige redigitar o texto? | Não: `--confirma DEC-<n> --por <quem>` copia o texto da proposta, letra por letra, e grava a linha decidida, que a substitui (Roberto, 2026-12-13) | o texto confirmado é o proposto |
+| 9 | As decisões desta sessão entram no arquivo novo? | Sim, depois da release: as 6 da F62, pelo verbo, mostradas ao Roberto antes de cada envio (Roberto, 2026-12-13) | 1º uso real do verbo |
+| 6 | O G14 da governança (pedido de eliminação de dado pessoal num registro público), adiado na s1? | Fecha com um parágrafo no guia da fila: o caminho à mão (reescrever o histórico é decisão do dono do repositório); a varredura antes da entrada continua sendo a barreira (Roberto, 2026-12-13) | o tema vale para anexo, investigação e decisão |
 
 ---
 
@@ -69,7 +69,7 @@ os anexos, e se o Brainstorm e o Define também gravam pelo verbo (preferência 
 | Quem pode mudar? | Quem pode enviar à branch padrão, pelo gravador, com o OK da pessoa antes do `--push` |
 | Quanto alguém pode pedir? | Sem login e sem chamada paga; uma linha por envio; o texto passa pela varredura de segredo e de dado pessoal, como o anexo |
 
-Confirmado pelo Roberto em 2026-12-14 ("o mesmo da s1").
+Confirmado pelo Roberto em 2026-12-13 ("o mesmo da s1").
 
 ---
 
@@ -120,7 +120,7 @@ descartar; várias decisões não cabem, e a fila ficaria cheia de texto que nã
 | Attribute | Value |
 |-----------|-------|
 | **Chosen** | Approach A |
-| **User Confirmation** | Roberto, 2026-12-14 (arquivo próprio da frente; as que valem no Prompt de início) |
+| **User Confirmation** | Roberto, 2026-12-13 (arquivo próprio da frente; as que valem no Prompt de início) |
 | **Reasoning** | acréscimo de verdade; a sessão nova recebe as decisões pelo prompt que já existe |
 
 ---

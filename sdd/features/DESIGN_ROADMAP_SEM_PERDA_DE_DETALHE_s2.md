@@ -10,7 +10,7 @@
 |-----------|-------|
 | **Feature** | ROADMAP_SEM_PERDA_DE_DETALHE_s2 (frente F62, fatia 2) |
 | **Código** | F62.1/s2 |
-| **Date** | 2026-12-14 |
+| **Date** | 2026-12-13 |
 | **Author** | design-agent (pipeline autônomo a pedido do Roberto) |
 | **DEFINE** | `sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md` (v1.1) |
 | **Status** | Ready for Build |
@@ -54,7 +54,7 @@ quadro / quadro --json: nunca lê sdd/decisoes/ (D-6)
 
 ### Decision 1: O verbo `decisao` segue o caminho do `anexo`, por acréscimo
 
-| **Status** | Accepted | · | **Date** | 2026-12-14 |
+| **Status** | Accepted | · | **Date** | 2026-12-13 |
 
 **Context:** o `anexo` já grava um documento da frente num commit só, sem mexer na fila, de qualquer pasta.
 **Choice:** `decisao <ID>` lê `sdd/decisoes/<ID>.md` da `origin/<padrão>` buscada, acrescenta 1 linha (ou cria o
@@ -67,7 +67,7 @@ acréscimo que a ficha não tem.
 
 ### Decision 2: Um módulo só para o molde, `sdd/bin/decisoes.py`
 
-| **Status** | Accepted | · | **Date** | 2026-12-14 |
+| **Status** | Accepted | · | **Date** | 2026-12-13 |
 
 **Context:** o gravador escreve a linha e o leitor a lê; dois parsers descolam (a I-45 em miniatura).
 **Choice:** `decisoes.py`, importado pelos dois com `importlib` a partir da pasta do script (`SDD_ROADMAP_BIN`), como o
@@ -81,7 +81,7 @@ roadmap.sh` quando a frente tem o arquivo, nunca o omite em silêncio.
 
 ### Decision 3: O molde da linha
 
-| **Status** | Accepted | · | **Date** | 2026-12-14 |
+| **Status** | Accepted | · | **Date** | 2026-12-13 |
 
 **Context:** o texto pode ter ` · ` (o repositório usa o sinal em todo lugar).
 **Choice:** `^- DEC-(n) · (AAAA-MM-DD) · (decidida por Q|proposta por Q|proposta) · (resto)$`, `Q` sem `·`; do resto,
@@ -95,7 +95,7 @@ substituindo o mesmo código.
 
 ### Decision 4: Varredura da linha, sem a dispensa
 
-| **Status** | Accepted | · | **Date** | 2026-12-14 |
+| **Status** | Accepted | · | **Date** | 2026-12-13 |
 
 **Context:** G14 aplicado: a dispensa `docs-varredura: aceito` na mesma linha deixaria um CPF válido passar para sempre.
 **Choice:** o gravador recusa (2) texto ou `--por` que contenha `docs-varredura:` (sem diferenciar maiúsculas), antes
@@ -108,7 +108,7 @@ varrida.
 
 ### Decision 5: Reenvio por acréscimo
 
-| **Status** | Accepted | · | **Date** | 2026-12-14 |
+| **Status** | Accepted | · | **Date** | 2026-12-13 |
 
 **Context:** no `anexo`, mudança de outra sessão no mesmo arquivo para (20), porque regravar apagaria a dela.
 Acrescentar não apaga.
@@ -122,7 +122,7 @@ gravou uma decisão)`; alvo de `--substitui` ou `--confirma` que deixou de valer
 
 ### Decision 6: O que o leitor mostra
 
-| **Status** | Accepted | · | **Date** | 2026-12-14 |
+| **Status** | Accepted | · | **Date** | 2026-12-13 |
 
 **Context:** a sessão nova recebe só o `ficha --prompt`.
 **Choice:** depois do prompt e da linha dos anexos: linha em branco, `Decisões da frente (sdd/decisoes/<ID>.md):`, as
@@ -137,7 +137,7 @@ e 2. `decisoes --checar <arquivo>`: 0 ou 2.
 
 ### Decision 7: Skill, molde, docs e versões
 
-| **Status** | Accepted | · | **Date** | 2026-12-14 |
+| **Status** | Accepted | · | **Date** | 2026-12-13 |
 
 **Choice:** `sdd-roadmap` 1.7.1 → 1.8.0: o verbo, quando usar (uma escolha feita na conversa; proposta do agente =
 `proposta`; `--decidida --por` só com a resposta da pessoa nesta conversa; `--confirma` quando ela aceita uma proposta),
@@ -172,7 +172,7 @@ forks guardam cópia) e os 2 limites. Open v2.55.0 (o registro da release em `sd
 
 ## Landmines aplicáveis
 
-Varredura rodada em 2026-12-14 com os termos roadmap-gravar, roadmap.sh, fila, docs-varredura, MANIFEST,
+Varredura rodada em 2026-12-13 com os termos roadmap-gravar, roadmap.sh, fila, docs-varredura, MANIFEST,
 check-versions, versão da skill, modo web, UTF-8 e ficha.
 
 | LM | Veredito | Como |
@@ -334,8 +334,8 @@ externa conferida antes do push).
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.1 | 2026-12-14 | build-agent | o projeto não tem CHANGELOG na raiz: a versão vai no registro da release; manifest de 9 arquivos |
-| 1.0 | 2026-12-14 | design-agent | Decisions 1 a 7, manifest de 10 arquivos |
+| 1.1 | 2026-12-13 | build-agent | o projeto não tem CHANGELOG na raiz: a versão vai no registro da release; manifest de 9 arquivos |
+| 1.0 | 2026-12-13 | design-agent | Decisions 1 a 7, manifest de 10 arquivos |
 
 ---
 
