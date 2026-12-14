@@ -226,7 +226,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 4 
 | AT-009 | The system **shall continue to** dar o mesmo `quadro`, `quadro --json`, `estado` e `ficha --prompt` sem `sdd/fatias/`, o mesmo `sdd/ROADMAP.md` depois de qualquer gravação do verbo `fatia`, e a mesma saída dos outros verbos quando o gravador é o da padrão | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-009.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-009.log` |
 | AT-010 | The system **shall** documentar o verbo e a conferência de versão no `-h` do gravador e do leitor, na skill `sdd-roadmap` (quando usar; o código dado pelo gravador; o OK antes do `--push`; descartar em vez de apagar; a migração à mão de uma ficha com fatias em texto; o que fazer quando o gravador recusa por versão antiga; sem dado pessoal de terceiros no nome, no que entrega e no motivo), na `sdd-release` (o handoff cita `roadmap.sh fatias <ID>` em vez de reescrever a ordem) e em `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`, com o caminho do pedido de eliminação de dado pessoal (G14) valendo também para `sdd/fatias/` | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-010.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/AT-010.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`, 4213 testes, 11 pulados, sobre `092ebc56`) · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/GATE.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`, 4220 testes, 11 pulados, sobre `5af28ecd`) · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/GATE.log`
 
 ---
 

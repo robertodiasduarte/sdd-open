@@ -1,0 +1,23 @@
+feature_id: ROADMAP_SEM_PERDA_DE_DETALHE
+slice_id: s3
+versao: 2.57.0
+data: 2026-12-14
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes (55 testes da s3), cada um com o vermelho antes gravado numa cópia da origin/main com o mesmo comando (AT-009 verde antes: continua igual); 4 sabotagens pegas; Verify Gate --strict 0 com a suíte inteira (4220 testes, 11 pulados) no commit 5af28ecd; 7 rodadas de revisão do código, 8 achados aplicados com teste e 5 rebatidos com prova, a última conferida sobre o código final; raio de impacto em 3 superfícies, com 1 quebra consertada antes da release (frente com várias features); sdd-roadmap 1.9.0 e sdd-release 2.32.0"
+descricao: "a fatia planejada na fila: o gravador ganha o verbo fatia (incluir, editar, descartar) sobre sdd/fatias/<ID>.md, uma linha por fatia na ordem planejada, com código s<m> dado pelo gravador; o descarte deixa a linha, com data e motivo; roadmap.sh fatias <ID> lista com o estado calculado (publicada, em construção, planejada, descartada), a linha fatias: do estado, o proximo e o fim do Prompt de início leem o arquivo; o quadro publicado não muda; o gravador recusa gravar quando ele ou um arquivo que ele roda é uma versão antiga do da branch padrão"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.57.0 no mesmo commit)
+trilha: completa
+feature_codigo: F62.1
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261214-080441 sha256=5f9b5d2052c1a816895cb0ae483981e7d3719ffe6867fc7c8a99c4a132fb4361 diversidade=vendor"
+avisos:
+  - "fatia 3 de 4 da F62: a fatia 4 (investigação com mais de um destino) segue na frente; esta Release leva junto a fatia 2, cuja Release não saiu"
+  - "o 1º Verify Gate desta base saiu vermelho em 2 testes de tempo (test_checar, janela de login; test_deploy_do_sha, teto de 1 min) com o Mac dormindo no meio; os dois passam sozinhos e a suíte inteira foi refeita"
+  - "o raio de impacto achou uma frente que ganha a 2ª feature mostrando como planejada a fatia já publicada: as fatias passaram a somar todas as features (DEFINE 1.3, decisão do agente)"
+  - "frente com o último ledger shipado aparece encerrada mesmo com fatia planejada, e o proximo não a oferece (regra antiga que a fatia planejada expõe)"
+  - "o gate avisa 'investigação: linha ausente' com a linha preenchida por sdd/investigacoes/F62.md: ele não reconhece a investigação da frente (não bloqueia)"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "publish-gate no modo ci, o do repositório público (o mesmo do release.yml)"
+flow:
+  autonomous: true
