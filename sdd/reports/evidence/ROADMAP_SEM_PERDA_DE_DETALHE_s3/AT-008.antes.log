@@ -10,7 +10,7 @@ test_vizinho_antigo_tambem_recusa (test_f62_fatia.AT008_Versao) ... ERROR
 ERROR: test_crlf_na_pasta_e_lf_na_padrao_e_igual (test_f62_fatia.AT008_Versao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 454, in test_crlf_na_pasta_e_lf_na_padrao_e_igual
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 466, in test_crlf_na_pasta_e_lf_na_padrao_e_igual
     lf = (RAIZ / "sdd" / "bin" / "fatias.py").read_bytes()
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
     with self.open(mode='rb') as f:
@@ -24,7 +24,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501
 ERROR: test_vizinho_antigo_tambem_recusa (test_f62_fatia.AT008_Versao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 464, in test_vizinho_antigo_tambem_recusa
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 476, in test_vizinho_antigo_tambem_recusa
     fat = (RAIZ / "sdd" / "bin" / "fatias.py").read_text(encoding="utf-8")
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
     with self.open(mode='r', encoding=encoding, errors=errors) as f:
@@ -38,7 +38,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501
 FAIL: test_ausente_na_padrao_grava_sem_aviso (test_f62_fatia.AT008_Versao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 479, in test_ausente_na_padrao_grava_sem_aviso
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 491, in test_ausente_na_padrao_grava_sem_aviso
     out = self.ok("F1", "--nome", "a", "--entrega", "o a")
   File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 37, in ok
     self.assertEqual(rc, 0, out)
@@ -51,7 +51,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_diferente_e_fora_do_historico_avisa_e_grava (test_f62_fatia.AT008_Versao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 473, in test_diferente_e_fora_do_historico_avisa_e_grava
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 485, in test_diferente_e_fora_do_historico_avisa_e_grava
     out = self.ok("F1", "--nome", "a", "--entrega", "o a")
   File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 37, in ok
     self.assertEqual(rc, 0, out)
@@ -64,7 +64,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_gravador_igual_a_uma_versao_antiga_recusa_em_todo_verbo (test_f62_fatia.AT008_Versao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 419, in test_gravador_igual_a_uma_versao_antiga_recusa_em_todo_verbo
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 431, in test_gravador_igual_a_uma_versao_antiga_recusa_em_todo_verbo
     self.assertEqual(rc, 2, out + err)
 AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: fatia
 → use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
@@ -75,7 +75,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_versao_antiga_trocada_num_merge_tambem_recusa (test_f62_fatia.AT008_Versao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 447, in test_versao_antiga_trocada_num_merge_tambem_recusa
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 459, in test_versao_antiga_trocada_num_merge_tambem_recusa
     self.assertEqual(rc, 2, out + err)
 AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: fatia
 → use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
@@ -83,7 +83,7 @@ RESULTADO: ERRO DE USO
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 2.604s
+Ran 6 tests in 2.467s
 
 FAILED (failures=4, errors=2)
 [exit=1]

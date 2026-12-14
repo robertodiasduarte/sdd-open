@@ -331,6 +331,18 @@ class AT006_EstadoProximoPrompt(Base):
             "s2 · planejada · b · o b · depois de s1",
         ])
 
+    def test_ficha_prompt_traz_as_publicadas_so_do_ledger(self):
+        # revisão do código, rodada 2, R1: a s1 só tem ledger; a sessão nova precisa vê-la antes das do arquivo
+        self.no_semente("sdd/frentes/F1.md", f38.ficha(titulo="# F1 Loja"))
+        self.semeia("- s2 · b · o b")
+        rc, com = self.le("ficha", "F1", "--prompt")
+        self.assertEqual(rc, 0, com)
+        self.assertEqual([l for l in com.rstrip("\n").splitlines() if l][-3:], [
+            "Fatias da frente (sdd/fatias/F1.md):",
+            "s1 · publicada v1.1.0 (parcial)",
+            "s2 · planejada · b · o b",
+        ])
+
     def test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo(self):
         self.no_semente("sdd/frentes/F3.md", f38.ficha(titulo="# F3 Agenda"))
         self.semeia("- s1 · a · o a", "linha solta", rel="sdd/fatias/F3.md")

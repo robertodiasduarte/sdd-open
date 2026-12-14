@@ -5,7 +5,7 @@ test_editar_muda_so_a_linha (test_f62_fatia.AT002_EditarDescartar) ... ok
 test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 4.250s
+Ran 4 tests in 4.503s
 
 OK
 [exit=0]

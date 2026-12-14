@@ -308,8 +308,9 @@ def linha_fatia(x, estado, existem=None):
     return linha
 
 
-def imprimir_fatias_prompt(fid, texto, estados=None):
-    """F62 s3: o bloco das fatias no ficha --prompt (as não descartadas); sem a derivação, o que o arquivo diz."""
+def imprimir_fatias_prompt(fid, texto, estados=None, so_ledger=()):
+    """F62 s3: o bloco das fatias no ficha --prompt: as publicadas que só têm ledger (so_ledger, linhas prontas) e as
+    não descartadas do arquivo; sem a derivação, o que o arquivo diz."""
     fat = modulo_fatias()
     if fat is None:
         print("")
@@ -317,9 +318,11 @@ def imprimir_fatias_prompt(fid, texto, estados=None):
         return
     lidas, erros = fat.ler(texto)
     vivas = [x for x in lidas if x.descarte is None]
-    if vivas:
+    if vivas or so_ledger:
         print("")
         print("Fatias da frente (%s/%s.md):" % (fat.PASTA, fid))
+        for l in so_ledger:   # revisão do código, rodada 2, R1
+            print(l)
         for x in vivas:
             print(linha_fatia(x, (estados or {}).get(x.m) or "planejada"))
     if erros:
@@ -1154,6 +1157,15 @@ def estado_das_fatias(f, lidas):
     return est
 
 
+def so_ledger_da_frente(f, lidas):
+    """As linhas "s<m> · publicada <rótulo>[ (estado)]" das publicadas que não estão no arquivo, em ordem."""
+    pub = publicadas_da_frente(f)
+    no_arquivo = {x.m for x in lidas}
+    return ["s%d · publicada %s%s" % (m, pub[m]["rotulo"], "" if pub[m].get("estado") == "shipado" else
+                                      " (%s)" % (pub[m].get("estado") or "sem estado"))
+            for m in sorted(pub) if m not in no_arquivo]
+
+
 def primeira_planejada(f):
     lidas = fatias_lidas(f.id)
     if not lidas:
@@ -1165,7 +1177,7 @@ def primeira_planejada(f):
 if CMD == "ficha":   # só chega aqui com FATIAS_PEDIDO (Decision 7d)
     f = POR_ID[FICHA_ID]
     lidas, _ = modulo_fatias().ler(FATIAS_PEDIDO) if modulo_fatias() else ([], [])
-    imprimir_fatias_prompt(FICHA_ID, FATIAS_PEDIDO, estado_das_fatias(f, lidas))
+    imprimir_fatias_prompt(FICHA_ID, FATIAS_PEDIDO, estado_das_fatias(f, lidas), so_ledger_da_frente(f, lidas))
     sys.exit(0)
 
 if CMD == "fatias":
@@ -1174,16 +1186,14 @@ if CMD == "fatias":
         uso("falta sdd/bin/fatias.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
     lidas, erros_fat = fatias_lidas(FICHA_ID) or ([], [])
     pub = publicadas_da_frente(f)
-    so_ledger = sorted(m for m in pub if m not in {x.m for x in lidas})
+    so_ledger = so_ledger_da_frente(f, lidas)
     if not lidas and not so_ledger and not erros_fat:
         print("a frente %s não tem fatias (nem ledger de fatia, nem sdd/fatias/%s.md em %s)." % (FICHA_ID, FICHA_ID,
                                                                                                REF_NOME))
         fim(10, "NADA A FAZER", "para planejar uma: bash sdd/bin/roadmap-gravar.sh fatia %s --nome \"…\" --entrega "
             "\"…\" (a skill sdd-roadmap conduz)." % FICHA_ID)
-    for m in so_ledger:
-        c = pub[m]
-        print("s%d · publicada %s%s" % (m, c["rotulo"], "" if c.get("estado") == "shipado" else
-                                        " (%s)" % (c.get("estado") or "sem estado")))
+    for l in so_ledger:
+        print(l)
     est = estado_das_fatias(f, lidas)
     existem = {x.m for x in lidas} | set(pub)
     for x in lidas:

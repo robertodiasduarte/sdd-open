@@ -2,6 +2,7 @@ $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f
 test_estado_acrescenta_as_nao_publicadas (test_f62_fatia.AT006_EstadoProximoPrompt) ... FAIL
 test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo (test_f62_fatia.AT006_EstadoProximoPrompt) ... FAIL
 test_ficha_prompt_termina_com_as_fatias (test_f62_fatia.AT006_EstadoProximoPrompt) ... FAIL
+test_ficha_prompt_traz_as_publicadas_so_do_ledger (test_f62_fatia.AT006_EstadoProximoPrompt) ... FAIL
 test_linha_fatias_tambem_sem_ledger (test_f62_fatia.AT006_EstadoProximoPrompt) ... FAIL
 test_proximo_diz_a_primeira_planejada (test_f62_fatia.AT006_EstadoProximoPrompt) ... FAIL
 
@@ -17,7 +18,7 @@ AssertionError: 'fatias: s1 v1.1.0 (parcial) · s2 em construção (b) · s3 pla
 FAIL: test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo (test_f62_fatia.AT006_EstadoProximoPrompt)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 339, in test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 351, in test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo
     self.assertIn("s1 · planejada · a · o a", out)
 AssertionError: 's1 · planejada · a · o a' not found in 'PROMPT_SECRETO comece pelo editor.\n'
 
@@ -43,6 +44,27 @@ First extra element 1:
 +  's2 · planejada · b · o b · depois de s1']
 
 ======================================================================
+FAIL: test_ficha_prompt_traz_as_publicadas_so_do_ledger (test_f62_fatia.AT006_EstadoProximoPrompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 340, in test_ficha_prompt_traz_as_publicadas_so_do_ledger
+    self.assertEqual([l for l in com.rstrip("\n").splitlines() if l][-3:], [
+AssertionError: Lists differ: ['PROMPT_SECRETO comece pelo editor.'] != ['Fatias da frente (sdd/fatias/F1.md):', 's[55 chars]o b']
+
+First differing element 0:
+'PROMPT_SECRETO comece pelo editor.'
+'Fatias da frente (sdd/fatias/F1.md):'
+
+Second list contains 2 additional elements.
+First extra element 1:
+'s1 · publicada v1.1.0 (parcial)'
+
+- ['PROMPT_SECRETO comece pelo editor.']
++ ['Fatias da frente (sdd/fatias/F1.md):',
++  's1 · publicada v1.1.0 (parcial)',
++  's2 · planejada · b · o b']
+
+======================================================================
 FAIL: test_linha_fatias_tambem_sem_ledger (test_f62_fatia.AT006_EstadoProximoPrompt)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
@@ -59,7 +81,7 @@ Traceback (most recent call last):
 AssertionError: 'próxima ação: s2 frete' not found in 'PROXIMO: F1 Loja · próxima ação: decidir a próxima fatia\n→ /sdd-new-session\nRESULTADO: OK\n'
 
 ----------------------------------------------------------------------
-Ran 5 tests in 3.684s
+Ran 6 tests in 4.122s
 
-FAILED (failures=5)
+FAILED (failures=6)
 [exit=1]
