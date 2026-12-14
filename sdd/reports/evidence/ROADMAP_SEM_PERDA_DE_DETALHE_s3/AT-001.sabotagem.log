@@ -1,0 +1,28 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT001_Incluir)
+# sabotagem: sdd/bin/roadmap-gravar.sh: «    ocupados = set(publicadas)» → «    ocupados = set()» (cópia de HEAD 1e3a4432)
+# sem a sabotagem: exit 0
+test_antes_de_poe_a_linha_no_lugar (test_f62_fatia.AT001_Incluir) ... ok
+test_codigo_sobe_do_maior_do_arquivo_ledger_e_documento (test_f62_fatia.AT001_Incluir) ... ok
+test_dependencia_de_uma_publicada_vale (test_f62_fatia.AT001_Incluir) ... FAIL
+test_primeira_fatia_cria_o_arquivo_num_commit_so (test_f62_fatia.AT001_Incluir) ... ok
+test_sem_push_mostra_e_nao_envia (test_f62_fatia.AT001_Incluir) ... ok
+
+======================================================================
+FAIL: test_dependencia_de_uma_publicada_vale (test_f62_fatia.AT001_Incluir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RipzkZ/copia/tests/test_f62_fatia.py", line 74, in test_dependencia_de_uma_publicada_vale
+    self.ok("F1", "--nome", "b", "--entrega", "o b", "--depois-de", "s1")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.RipzkZ/copia/tests/test_f62_fatia.py", line 37, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : 🔴 sdd/fatias/F1.md:5 · s1 depende dela mesma
+🛑 roadmap-gravar: a mudança deixaria sdd/fatias/F1.md fora do molde; nada foi enviado
+→ a dependência fecharia um ciclo: aponte outra fatia em --depois-de.
+RESULTADO: REPROVOU
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.523s
+
+FAILED (failures=1)
+[exit=1]

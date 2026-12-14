@@ -1,0 +1,56 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT002_EditarDescartar)
+# sabotagem: sdd/bin/fatias.py: «    ls[_indices(ls)[m]] = linha» → «    ls = [linha]» (cópia de HEAD 1e3a4432)
+# sem a sabotagem: exit 0
+test_descartar_deixa_a_linha_com_data_e_motivo (test_f62_fatia.AT002_EditarDescartar) ... ERROR
+test_editar_a_posicao (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+test_editar_muda_so_a_linha (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+
+======================================================================
+ERROR: test_descartar_deixa_a_linha_com_data_e_motivo (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.L8upzD/copia/tests/test_f62_fatia.py", line 113, in test_descartar_deixa_a_linha_com_data_e_motivo
+    self.assertEqual(self.linhas()[2], "- s3 · c · o c · descartada %s: virou outra frente" % HOJE)
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_editar_a_posicao (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.L8upzD/copia/tests/test_f62_fatia.py", line 106, in test_editar_a_posicao
+    self.ok("F1", "s3", "--antes-de", "s1")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.L8upzD/copia/tests/test_f62_fatia.py", line 37, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<stdin>", line 1302, in <module>
+  File "<stdin>", line 1112, in montar_fatia
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.L8upzD/copia/sdd/bin/fatias.py", line 183, in mover
+    ls.insert(idx[antes_de] if antes_de is not None else max(idx.values() or [len(ls) - 1]) + 1, linha)
+              ~~~^^^^^^^^^^
+KeyError: 1
+
+
+======================================================================
+FAIL: test_editar_muda_so_a_linha (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.L8upzD/copia/tests/test_f62_fatia.py", line 100, in test_editar_muda_so_a_linha
+    self.assertEqual(self.linhas(), ["- s1 · a · o a", "- s2 · b · o b novo · depois de s1", "- s3 · c · o c"])
+AssertionError: Lists differ: ['- s2 · b · o b novo · depois de s1'] != ['- s1 · a · o a', '- s2 · b · o b novo · depois de s1', '- s3 · c · o c']
+
+First differing element 0:
+'- s2 · b · o b novo · depois de s1'
+'- s1 · a · o a'
+
+Second list contains 2 additional elements.
+First extra element 1:
+'- s2 · b · o b novo · depois de s1'
+
+- ['- s2 · b · o b novo · depois de s1']
++ ['- s1 · a · o a', '- s2 · b · o b novo · depois de s1', '- s3 · c · o c']
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.074s
+
+FAILED (failures=2, errors=1)
+[exit=1]

@@ -1,0 +1,34 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT004_Varredura)
+# sabotagem: sdd/bin/roadmap-gravar.sh: «            varrer(FAT_LINHA + "\n", "fatia.md", "a fatia")» → «            pass» (cópia de HEAD 1e3a4432)
+# sem a sabotagem: exit 0
+test_a_dispensa_nao_vale_na_fatia (test_f62_fatia.AT004_Varredura) ... ok
+test_dado_pessoal_recusado_sem_o_trecho (test_f62_fatia.AT004_Varredura) ... FAIL
+test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_fatia.AT004_Varredura) ... FAIL
+
+======================================================================
+FAIL: test_dado_pessoal_recusado_sem_o_trecho (test_f62_fatia.AT004_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.vaKOUp/copia/tests/test_f62_fatia.py", line 200, in test_dado_pessoal_recusado_sem_o_trecho
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 4b40d8c na origin/main (roadmap: fatia F1 s2)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_fatia.AT004_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.vaKOUp/copia/tests/test_f62_fatia.py", line 214, in test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 72cfa95 na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.719s
+
+FAILED (failures=2)
+[exit=1]
