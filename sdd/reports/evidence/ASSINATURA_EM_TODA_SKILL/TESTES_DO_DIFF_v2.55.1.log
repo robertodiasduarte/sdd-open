@@ -1,0 +1,6 @@
+$ bash sdd/bin/test-baseline.sh --touched --cmd "python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py'"
+▶ testes: python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py'
+✅ nenhuma falha nova (0 conhecida(s)).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

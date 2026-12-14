@@ -134,7 +134,7 @@ teste novo (auditor de skills sem piora) roda no Verify Gate.
 | AT-004 | a comparação de versões virou `false` (nunca avisa o atraso) | `evidence/ASSINATURA_EM_TODA_SKILL/AT-004.sabotagem.log` |
 
 **Verify Gate (`sdd/bin/verify-gate.sh --strict <DEFINE>`):** GATE VERDE, exit 0, no commit `baa067c`, o da versão final
-(`evidence/ASSINATURA_EM_TODA_SKILL/verify-gate-2.log`; o 1º, no `ae0c3b8`, em `verify-gate-1.log`).
+(`evidence/ASSINATURA_EM_TODA_SKILL/verify-gate-2.log`; o 1º, no `ae0c3b8`, em `verify-gate-1.log`). Depois do conserto do Windows, GATE VERDE de novo (`evidence/ASSINATURA_EM_TODA_SKILL/verify-gate-v2.55.1.log`).
 
 ---
 
@@ -168,6 +168,7 @@ avaliador: N.A. (1 camada). No lugar dele, as sabotagens e as rodadas de revisã
 | R4@codex · R1@claude (rodada 2) | a regra da resposta saudável da checar-ambiente ainda dizia "Status e ✅" | MED | APLICADA | `test_lista_completa_de_pastas` |
 | R2@claude (rodada 2) | pacote baixado em `~/sdd-open` sem `.git` recebia a pasta genérica | LOW | APLICADA | `test_pacote_baixado_em_sdd_open_sem_git` (DEFINE 1.5) |
 | R1@claude (rodada 3) | `abertura.sh` sem bit de execução | LOW | REBATIDA_EVIDENCIA | toda chamada é por `bash`; o `versao-nova.sh` também é 100644 |
+| R1@claude (rodada 4) | no Git Bash, `C:/...` e `/c/...` não casariam | MED | REBATIDA_EVIDENCIA | os dois lados passam por `cd … && pwd -P`; `test_cache_dentro_do_projeto_nao_e_gravado` roda no CI do Windows |
 
 Rodadas do código: `EXTERNAL_REVIEW_20261213-213947`, `EXTERNAL_REVIEW_20261213-215752` e `EXTERNAL_REVIEW_20261213-221202`
 (a 3ª é a da versão final: `adversarial-review.sh --conferir` CONFERE). Cada conserto tem teste que fica vermelho no
@@ -192,6 +193,7 @@ nenhum: Segurança N.A. no Define; nenhum item recusado ou adiado.
 | 5 | o revisor codex respondeu vazio em segundos na revisão do DESIGN | não conta como revisão; o 2º revisor e o auditor cobriram | — |
 | 6 | a suíte inteira foi parada duas vezes porque a árvore mudou no meio (consertos das rodadas 1 e 2; LM-003) | refeita no commit final, sem edição durante a rodada | 2 rodadas da suíte |
 | 7 | os 5 changelogs próprios de skill (engenharia-reversa, higiene-dado, investigar, kb, ux-review-builder) não tinham a entrada da versão nova | entrada da F66 em cada um, na versão do SKILL.md | — |
+| 8 | o CI da v2.55.0 reprovou 2 das 16 fatias do Windows (6 testes do cache): com o caminho `C:\...\cache`, a conferência de "cache dentro do projeto" da rodada 1 cortava por `/`, caía na pasta atual (o projeto) e não gravava; a tag v2.55.0 ficou sem Release | `4ff285e` troca `\` por `/` antes da conferência, com `test_caminho_com_barra_invertida_grava_o_cache` (vermelho sem o conserto, no Mac); rodada 4 da revisão; publicado como v2.55.1 (decisão do Roberto, opção A) | 1 ciclo do CI |
 
 ---
 
