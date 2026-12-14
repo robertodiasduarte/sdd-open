@@ -22,6 +22,11 @@
 #   roadmap.sh decisoes <ID> [--raiz <pasta>]   F62 s2: todas as decisões datadas da frente, da branch padrão, cada
 #                                         uma com "vale" ou "substituída por DEC-<m>"; sem o arquivo: 11
 #   roadmap.sh decisoes --checar <arquivo>   confere o molde das decisões (sdd/bin/decisoes.py); 0 válido · 2 reprovou
+#   roadmap.sh decisoes --na-ficha [<ID>] [--raiz <pasta>]   F73: o texto de "## Decisões" das fichas da branch padrão
+#                                         (de cada frente da fila, ou só da <ID>), um item por marcador ou parágrafo:
+#                                         "<ID> · <k> · <texto>", e por frente com item "<ID>: <n> decisão(ões) no
+#                                         registro sdd/decisoes/<ID>.md". Só lê. 0 com item · 10 sem item · 11 sem
+#                                         fila ou <ID> sem ficha · 64 <ID> fora do molde ou junto de --checar
 #   roadmap.sh ficha --checar <arquivo>   confere uma ficha: as 7 seções, nesta ordem (molde:
 #                                         sdd/templates/FICHA_FRENTE_TEMPLATE.md); 0 válida · 2 reprovou
 #   roadmap.sh codigo <FEATURE> [--raiz <pasta>]   F59 s2: "CODIGO: F<n>.<k>", k a posição (a partir de 1) da feature
@@ -243,6 +248,7 @@ ENSAIO = None
 SO_FILA = False
 FICHA_ID = CHECAR = ALVO = None
 SO_PROMPT = False
+NA_FICHA = False   # F73: decisoes --na-ficha
 resto = args[1:]
 if SAIDA and CMD not in ("estado", "quadro"):
     uso("--json só vale com estado e quadro", "rode estado --json ou quadro --json.")
@@ -257,6 +263,8 @@ while resto:
         CHECAR = resto[1]; resto = resto[2:]
     elif resto[0] == "--prompt" and CMD == "ficha":
         SO_PROMPT = True; resto = resto[1:]
+    elif resto[0] == "--na-ficha" and CMD == "decisoes":
+        NA_FICHA = True; resto = resto[1:]
     elif CMD in ("ficha", "decisoes") and FICHA_ID is None and not resto[0].startswith("-"):
         FICHA_ID = resto[0]; resto = resto[1:]
     elif CMD == "codigo" and ALVO is None and not resto[0].startswith("-"):
@@ -264,7 +272,7 @@ while resto:
     else:
         uso("opção desconhecida: %s" % resto[0],
             "as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro), no lint --so-fila e, na "
-            "ficha, <ID>, --prompt e --checar <arquivo>.")
+            "ficha, <ID>, --prompt e --checar <arquivo>; em decisoes, <ID>, --checar <arquivo> e --na-ficha [<ID>].")
 def modulo_decisoes():
     """F62 s2: o molde das decisões, de sdd/bin/decisoes.py ao lado deste script (o gravador lê o mesmo); None sem ele."""
     caminho = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "decisoes.py")
@@ -300,6 +308,11 @@ def imprimir_decisoes(texto_dec, fid):
         print("⚠️ %s/%s.md tem %d linha(s) fora do molde: rode roadmap.sh decisoes %s" % (dec.PASTA, fid, len(erros), fid))
 
 
+if CMD == "decisoes" and NA_FICHA:   # F73 (Decision 3): o leitor roda depois da fila lida, mais abaixo
+    if CHECAR is not None:
+        uso("--na-ficha não se junta a --checar", "rode decisoes --na-ficha [<ID>] ou decisoes --checar <arquivo>.")
+    if FICHA_ID is not None and not ID.match(FICHA_ID):
+        uso("id de frente fora do molde: %s" % FICHA_ID, "use só letras, números e _ no id (ex.: F33).")
 if CMD == "decisoes" and CHECAR is not None:
     if FICHA_ID:
         uso("--checar não se junta a <ID>", "rode decisoes --checar <arquivo> sozinho.")
@@ -318,7 +331,7 @@ if CMD == "decisoes" and CHECAR is not None:
         fim(2, "REPROVOU", "corrija as linhas acima (o molde: - DEC-<n> · AAAA-MM-DD · <estado> · <texto>).")
     print("decisões válidas: %s." % CHECAR)
     fim(0, "OK")
-if CMD == "decisoes" and (not FICHA_ID or not ID.match(FICHA_ID)):
+if CMD == "decisoes" and not NA_FICHA and (not FICHA_ID or not ID.match(FICHA_ID)):
     uso("decisoes pede o <ID> de uma frente (ex.: F62) ou --checar <arquivo>", "veja o uso com -h.")
 if CMD == "ficha" and CHECAR is not None:
     if FICHA_ID or SO_PROMPT:
@@ -377,7 +390,7 @@ else:
     uso("a branch padrão %s não existe (nem origin/%s)" % (PADRAO, PADRAO),
         "confira project.default_branch em sdd/config.yaml ou crie a branch.")
 
-if CMD == "decisoes":
+if CMD == "decisoes" and not NA_FICHA:
     dec = modulo_decisoes()
     if dec is None:
         uso("falta sdd/bin/decisoes.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
@@ -695,6 +708,72 @@ if CMD == "codigo":
         fim(10, "NADA A FAZER", "o código existe nas frentes F<n>; grave o DEFINE e o ledger sem ele.")
     print("CODIGO: %s%s" % (cod, "/" + fatia if fatia else ""))
     fim(0, "OK")
+
+
+# --- decisões que estão no texto das fichas (F73, Decision 3) ---------------------------------------------------------
+def itens_de_decisoes(texto_ficha):
+    """Os itens de "## Decisões": cada marcador (- , * , 1. ) começa um item e as linhas seguintes do mesmo parágrafo
+    se juntam a ele; parágrafo sem marcador é um item. Fora: comentário HTML, marcador que só tinha comentário. CRLF é
+    LF; a seção acaba no próximo "## " fora de cerca de código."""
+    if texto_ficha.startswith("\ufeff"):
+        texto_ficha = texto_ficha[1:]
+    linhas, dentro, cerca = [], False, False
+    for l in texto_ficha.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        if l.startswith("```"):
+            cerca = not cerca
+        if not cerca and re.match(r"## ", l):
+            dentro = unicodedata.normalize("NFC", l.rstrip()) == "## Decisões"
+            continue
+        if dentro:
+            linhas.append(l)
+    limpo = re.sub(r"<!--.*?-->", "", "\n".join(linhas), flags=re.S)
+    itens, atual = [], None
+    for linha in limpo.split("\n"):
+        s = linha.strip()
+        m = re.match(r"(?:[-*]|\d+\.)(?:\s+(.*)|$)", s)
+        if not s or (m and not (m.group(1) or "").strip()):
+            atual = None
+            continue
+        if m or atual is None:
+            atual = [m.group(1) if m else s]
+            itens.append(atual)
+        else:
+            atual.append(s)
+    return [re.sub(r"\s+", " ", " ".join(i)).strip() for i in itens]
+
+
+if CMD == "decisoes" and NA_FICHA:
+    dec = modulo_decisoes()
+    if dec is None:
+        uso("falta sdd/bin/decisoes.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
+    if FICHA_ID is not None:
+        rc, texto_ficha, _ = git("show", "%s:%s/%s.md" % (REF, FICHAS, FICHA_ID))
+        if rc != 0:
+            print("a frente %s não tem ficha em %s (%s/%s.md)." % (FICHA_ID, REF_NOME, FICHAS, FICHA_ID))
+            fim(11, "PULADO", "sem ficha, não há texto de decisões a passar para o registro.")
+        textos = [(FICHA_ID, texto_ficha)]
+    else:
+        textos = []
+        for f in FRENTES:
+            rc, texto_ficha, _ = git("show", "%s:%s/%s.md" % (REF, FICHAS, f.id))
+            if rc == 0:
+                textos.append((f.id, texto_ficha))
+    total = 0
+    for fid, texto_ficha in textos:
+        itens = itens_de_decisoes(texto_ficha)
+        if not itens:
+            continue
+        for k, texto in enumerate(itens, 1):
+            print("%s · %d · %s" % (fid, k, texto))
+        total += len(itens)
+        rc, texto_dec, _ = git("show", "%s:%s/%s.md" % (REF, dec.PASTA, fid))
+        n = len(dec.ler(texto_dec)[0]) if rc == 0 else 0
+        print("%s: %d decisão(ões) no registro %s/%s.md" % (fid, n, dec.PASTA, fid))
+    if not total:
+        print("nenhuma decisão no texto de \"## Decisões\" das fichas em %s." % REF_NOME)
+        fim(10, "NADA A FAZER", "o registro datado (sdd/decisoes/<ID>.md) é o lugar das decisões novas.")
+    fim(0, "OK", "para passar uma ao registro, com o OK da pessoa: bash sdd/bin/roadmap-gravar.sh decisao <ID> --texto "
+        "\"…\" (a skill sdd-roadmap conduz, uma por vez).")
 
 
 # --- leitura do disco (Decisions 4 a 7) ---------------------------------------------------------------------------
