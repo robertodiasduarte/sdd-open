@@ -258,3 +258,11 @@ corte: v2.31.1
 - por que: a F63 pôs a sdd-seguranca-plataforma no Open, mas só a pedido; a ronda mostra a nota ao abrir a frente (S6 da RDD, decisão do Roberto 13/12); começa pela revisão externa dos consertos da F63 não revisados de fora
 - prioridade: alta
 - esforco: girafa
+
+## F68 Contas e chaves: MFA, chave-isca e troca de chave por serviço
+- features: CONTAS_E_CHAVES
+- depois de: F67
+- proxima: /sdd-brainstorm depois da F67
+- por que: contas e chaves são o risco mais concreto do app publicado (MFA, chave vazada); S7 da RDD, decisão do Roberto 13/12: vem depois da Ronda
+- prioridade: média
+- esforco: girafa
