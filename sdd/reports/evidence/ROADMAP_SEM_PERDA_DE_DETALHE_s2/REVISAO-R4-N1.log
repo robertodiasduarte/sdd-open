@@ -1,0 +1,5 @@
+$ python3 n1.py  (o "· substitui DEC-1" no meio do texto não vira substituição)
+DEC-1 substitui=None texto='a'
+DEC-2 substitui=None texto='a decisão · substitui DEC-1 · e segue'
+erros: []
+[exit=0]

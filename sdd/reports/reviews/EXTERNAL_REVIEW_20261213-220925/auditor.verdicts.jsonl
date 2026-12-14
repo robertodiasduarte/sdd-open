@@ -1,0 +1,2 @@
+{"achado": "(nenhum achado)", "veredito": "AGREE", "justificativa": "as revisões não listam achados; o veredito é vazio por ausência de alegação de defeito."}
+{"achado": "N1", "veredito": "NOVO", "severidade": "HIGH", "arquivo": "sdd/bin/decisoes.py", "linha": 17, "resumo": "o regex FIM_PROIBIDO só captura \"substitui\" no final da linha, permitindo texto com \"substitui\" no meio que o leitor interpreta como substituição válida, quebrando a regra do molde."}

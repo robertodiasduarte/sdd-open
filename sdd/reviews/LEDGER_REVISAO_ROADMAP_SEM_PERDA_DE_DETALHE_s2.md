@@ -8,6 +8,7 @@ Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -17,3 +18,4 @@ revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 9 arqu
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | o auditor leu sem_codigo como função de bash; é Python, no nível do módulo do heredoc (sdd/bin/roadmap-gravar.sh, def sem_codigo logo depois de montar_decisao), e o reenvio que a usa passa: tests/test_f62_decisao.py::AT008_Concorrencia::test_o_mesmo_pedido_ja_na_padrao_sai_0 | nao | EXTERNAL_REVIEW_20261213-215444 |
 | R1 | MED | APLICADA | rodada=2 | o auditor discordou lendo `quem.strip() or None`, mas o estado ficava "proposta por" (ou "decidida por") com o nome em branco, sem erro no --checar e fora do Prompt de início; agora o molde pede um nome que começa por caractere visível; teste: tests/test_f62_decisao.py::AT007_Leitor::test_checar (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R2-R1.antes.log) | sim | EXTERNAL_REVIEW_20261213-220218 |
 | R1 | LOW | APLICADA | rodada=3 | o 1º caractere do nome aceitava o próprio "·" (`decidida por · · a` passava no --checar); agora é `[^·\s]`; teste: tests/test_f62_decisao.py::AT007_Leitor::test_checar (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R3-R1.antes.log) | nao | EXTERNAL_REVIEW_20261213-220614 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=4 | o auditor leu o SUBST como solto; ele é ancorado no fim (`^(.*\S) · substitui DEC-([1-9][0-9]*)$`, sdd/bin/decisoes.py:18): "a decisão · substitui DEC-1 · e segue" fica como texto, substitui=None, sem erro; prova: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R4-N1.log | nao | EXTERNAL_REVIEW_20261213-220925 |
