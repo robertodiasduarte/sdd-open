@@ -1,0 +1,23 @@
+feature_id: ROADMAP_SEM_PERDA_DE_DETALHE
+slice_id: s2
+versao: 2.56.0
+data: 2026-12-14
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes (27 testes da s2), cada um com o vermelho antes gravado numa cópia da origin/main com o mesmo comando (AT-009 verde antes: continua igual); 3 sabotagens pegas; Verify Gate --strict 0 com a suíte inteira (4.164 testes, 11 pulados) no commit b73ba29, o código da release sobre a main da v2.55.0; 7 rodadas de revisão do código, 6 achados aplicados com teste e 2 do auditor rebatidos com prova, as rodadas 4, 5 e 7 sem achados do revisor; raio de impacto em 3 superfícies sem consumidor quebrado; sdd-roadmap 1.8.0"
+descricao: "o gravador da fila ganha o verbo decisao: decisão datada por acréscimo em sdd/decisoes/<ID>.md, com código DEC-<n> dado pelo gravador, proposta por padrão e decidida só com quem decidiu (--por); substituir (--substitui) e confirmar uma proposta sem redigitar (--confirma) gravam uma linha nova e a antiga fica; texto e nome passam pela varredura de dado e segredo; o Prompt de início da frente termina com as decisões que valem; roadmap.sh decisoes lista todas e --checar confere o arquivo; nada disso aparece no quadro; o guia da fila ganha o caminho para pedir a eliminação de um dado pessoal (G14)"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.56.0 no mesmo commit)
+trilha: completa
+feature_codigo: F62.1
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261214-001540 sha256=0581cfeda806dcc0a3bdcfee5ab8b706d813c80bd574f1fcf623972bbf6eb066 diversidade=vendor"
+avisos:
+  - "fatia 2 de 4 da F62: as fatias 3 (fatia planejada na fila, com a conferência da versão do gravador) e 4 (investigação com mais de um destino) seguem na frente"
+  - "a varredura dos documentos lê como e-mail a linha nova de um decorador do unittest (o sinal de mais colado na arroba) num diff.patch de revisão: o diff.patch da revisão rodada 1 ficou fora do git"
+  - "outra frente publicou a v2.55.0 no meio da release; a frente foi refeita sobre a main nova (sdd-roadmap 1.8.0 com a linha de abertura), saiu na v2.56.0, e a revisão (rodadas 6 e 7) e o Verify Gate foram refeitos na base integrada"
+  - "o 1º Verify Gate foi interrompido no meio da suíte (rc=143) enquanto a revisão rodava; refeito sozinho, verde"
+  - "texto a afinar, sem quebra: a skill sdd-new-session diz 'nunca mostre as Decisões' (a seção da ficha, não sdd/decisoes/); o aviso de linha fora do molde no prompt sai sem a linha em branco antes; docs/cli-conventions.md e sdd/WORKFLOW_CONTRACTS.yaml ainda não citam os exits de decisoes"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+flow:
+  autonomous: true

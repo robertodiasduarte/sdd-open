@@ -28,7 +28,7 @@ revisão do DESIGN: sem rodada (o DESIGN registra: a revisão externa roda sobre
 | **Files Created** | 2 (`sdd/bin/decisoes.py`, `tests/test_f62_decisao.py`), mais 7 alterados |
 | **Lines of Code** | cerca de 760 inserções em código, testes, skill e docs |
 | **Build Time** | 1 sessão (2026-12-13) |
-| **Tests Passing** | 26 testes da s2; vizinhas do gravador OK; suíte inteira no Verify Gate |
+| **Tests Passing** | 27 testes da s2; vizinhas do gravador OK; suíte inteira no Verify Gate |
 | **Agents Used** | 0 (direct) |
 
 ---
@@ -62,7 +62,7 @@ nenhum
 | 6 | `sdd-roadmap` 1.8.0 | (direct) | ✅ Complete | - | quando usar; o OK antes do `--push`; sem dado pessoal de terceiros |
 | 7 | `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md` | (direct) | ✅ Complete | - | o verbo, os 2 limites e o caminho do G14 |
 | 8 | `tests/test_f62_decisao.py` e `MANIFEST.txt` | (direct) | ✅ Complete | - | AT-001 a AT-010 |
-| 9 | revisão do código | (direct) | ✅ Complete | - | 5 rodadas: 5 achados aplicados nas rodadas 1 a 3, 2 do auditor rebatidos com prova; rodadas 4 e 5 sem achados do revisor |
+| 9 | revisão do código | (direct) | ✅ Complete | - | 7 rodadas: 6 achados aplicados (rodadas 1 a 3 e 6), 2 do auditor rebatidos com prova; rodadas 4, 5 e 7 sem achados do revisor |
 
 **Legend:** ✅ Complete | 🔄 In Progress | ⏳ Pending | ❌ Blocked
 
@@ -124,7 +124,7 @@ N/A - não configurado
 ### Testes
 
 ```text
-s2: 26 testes OK. Vizinhas do gravador (F62 anexo, F38, F33 fatia 2): OK, 108 testes com a s2.
+s2: 27 testes OK. Vizinhas do gravador (F62 anexo, F38, F33 fatia 2): OK, 108 testes com a s2.
 Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log).
 ```
 
@@ -149,10 +149,10 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-13 · sdd/bin/adversarial-review.sh
-**VERDICT do advisor:** APROVADO na rodada 5, revisor e auditor completos, 0 achados (`sdd-fluxo.sh loop --teto 5`: PRONTO; `adversarial-review.sh --conferir`: CONFERE, diversidade vendor)
+**VERDICT do advisor:** APROVADO na rodada 7, revisor e auditor completos, 0 achados (`sdd-fluxo.sh loop --teto 7`: PRONTO; `adversarial-review.sh --conferir`: CONFERE, diversidade vendor)
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md`
-**Proveniência:** revisor `codex` (gpt-6.1-sol) nas 5 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` nas 5 (chave carregada só no comando); desempate `claude` na rodada 1; nenhuma engine trocada; revisor2 dispensado nas 5 (sem superfície de risco)
-**Teto:** o laço tem teto de 3 rodadas; a rodada 4 conferiu o conserto leve da 3 (`--teto 4`) e a 5, o teste do AT-009 refeito para não depender do verbo novo (`--teto 5`)
+**Proveniência:** revisor `codex` (gpt-6.1-sol) nas 7 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` nas 7 (chave carregada só no comando); desempate `claude` na rodada 1; nenhuma engine trocada; revisor2 dispensado nas 7 (sem superfície de risco)
+**Teto:** o laço tem teto de 3 rodadas; a rodada 4 conferiu o conserto leve da 3 (`--teto 4`) e a 5, o teste do AT-009 refeito para não depender do verbo novo (`--teto 5`); a 6 revisou a frente integrada sobre a main nova (outra frente publicou a v2.55.0 no meio) e achou o R1 do reenvio, conferido pela 7 (`--teto 7`)
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -164,6 +164,8 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/
 | 3 | R1: o nome podia começar pelo próprio "·" | LOW | APLICADA | `EXTERNAL_REVIEW_20261213-220614`; `test_checar`, vermelho antes |
 | 4 | sem achados do revisor; N1 (auditor): "substitui DEC-n" no meio do texto | HIGH | REBATIDA_EVIDENCIA | `EXTERNAL_REVIEW_20261213-220925`; o SUBST é ancorado no fim; `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R4-N1.log` |
 | 5 | sem achados (revisor e auditor) | - | - | `EXTERNAL_REVIEW_20261213-230605` |
+| 6 | R1: no reenvio depois de um push recusado, uma linha igual já substituída contava como o 1º envio, e a decisão pedida não era gravada | HIGH | APLICADA | `EXTERNAL_REVIEW_20261214-001103`; `test_a_igual_ja_substituida_nao_conta_como_enviada`, vermelho antes |
+| 7 | sem achados (revisor e auditor) | - | - | `EXTERNAL_REVIEW_20261214-001540` |
 
 ---
 
@@ -184,6 +186,7 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/
 | 3 | os documentos da fatia saíram com a data de UTC (2026-12-14) | trocada pela data local, 2026-12-13 | pequeno |
 | 4 | o 1º Verify Gate, sobre o código de antes dos consertos, foi interrompido no meio da suíte (sinal de término, rc=143), sem teste vermelho; rodava ao mesmo tempo que a revisão | refeito sozinho, sobre o código final | médio |
 | 5 | os `AT-nnn.antes.log` rodavam o comando sem o `-v` do log de depois, e o teste do `encerrar` (AT-009) usava o verbo novo para preparar a decisão, o que o fazia falhar na main; o `report-lint` recusou | os 10 refeitos numa cópia da `origin/main` com o teste final e o mesmo comando: 9 vermelhos (exit 1) e o AT-009 verde; o teste do `encerrar` passou a gravar a decisão direto no repositório de teste, como o do quadro | médio |
+| 6 | outra frente publicou a v2.55.0 na main no meio da release, mexendo na mesma linha de versão da `sdd-roadmap` (1.7.2, com a linha de abertura) | os commits da frente refeitos sobre a main nova; a skill ficou na 1.8.0 com a linha de abertura apontando 1.8.0; esta fatia sai na v2.56.0; revisão (rodadas 6 e 7) e Verify Gate refeitos na base integrada | médio |
 
 ---
 
@@ -194,6 +197,7 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/
 | o `--confirma` recusa uma proposta com a dispensa da varredura | revisão, rodada 1, R1 | uma proposta editada à mão não vira decidida com a dispensa |
 | `--data ""` recusado como data fora do molde | revisão, rodada 1, R2 | vale também em `encerrar` e `descartar` |
 | o pulo por falta do gitleaks só nos testes que precisam dele | revisão, rodada 1, R3 | o caminho sem gitleaks roda sempre |
+| no reenvio, só a linha que ainda vale conta como o 1º envio | revisão, rodada 6, R1 | coberto pelo AT-008 |
 | o molde exige um nome visível depois de "por" | revisão, rodadas 2 e 3 | um arquivo editado à mão com o nome em branco dá erro no `--checar` e o aviso no prompt |
 
 ---
@@ -223,7 +227,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 3 
 | AT-009 | The system **shall continue to** dar o mesmo `quadro` e `quadro --json` com e sem `sdd/decisoes/`, a mesma chave `decisao:` da fila nos verbos `encerrar` e `descartar`, e a mesma saída dos outros verbos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-009.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-009.log` |
 | AT-010 | The system **shall** documentar o verbo no `-h` do gravador, na skill `sdd-roadmap` (quando usar; `proposta` por padrão e `decidida` só com a resposta da pessoa; o OK antes do `--push`; sem dado pessoal de terceiros; a diferença da chave `decisao:` da fila), no molde da ficha (seção "Decisões") e em `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`, com o caminho para um pedido de eliminação de dado pessoal (G14) e os 2 limites conhecidos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-010.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-010.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`, 4123 testes, 11 pulados, sobre o código final `56b99c3`) · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`, 4164 testes, 11 pulados, sobre o código final `b73ba29`) · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log`
 
 ---
 
