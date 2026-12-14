@@ -250,3 +250,11 @@ corte: v2.31.1
 - por que: o conteúdo já existe no guia do aluno, mas o aluno não chega a ele de dentro do agente, que responde sobre o pacote de memória; a dúvida espera o grupo ou a aula
 - prioridade: alta
 - esforco: girafa
+
+## F67 Ronda de segurança: a nota da plataforma ao abrir a frente
+- features: RONDA_SEGURANCA
+- depois de: F63
+- proxima: revisão externa das regras da Cloudflare; depois /sdd-brainstorm
+- por que: a F63 pôs a sdd-seguranca-plataforma no Open, mas só a pedido; a ronda mostra a nota ao abrir a frente (S6 da RDD, decisão do Roberto 13/12); começa pela revisão externa dos consertos da F63 não revisados de fora
+- prioridade: alta
+- esforco: girafa
