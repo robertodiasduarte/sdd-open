@@ -64,7 +64,7 @@ pacote é a v1.7.1) três vezes numa sessão sem nenhum aviso de atraso nem de c
 | ID | Padrão | Critério (EARS) | Gate (`kind`) |
 |----|--------|-----------------|---------------|
 | AT-001 | Ubiquitous | Every `SKILL.md` em `.agents/skills/*/` **shall** ter, logo depois da linha da versão, a instrução de abertura que roda `bash sdd/bin/abertura.sh --skill <nome> --versao <versão>` com o `name:` e a `version:` do próprio frontmatter (a `sdd-brainstorm` com `--inicio`; a `sdd-define` com `--inicio` quando não há BRAINSTORM da frente) e o plano B pelo `versao-nova.sh`; o teste parte da lista de pastas e falha se qualquer uma ficar sem. | test |
-| AT-002 | Event-driven | **When** o `abertura.sh` roda num projeto com `assinatura: conferida` e versão em dia, the script **shall** imprimir uma linha `🔏 SDD Open vX.Y.Z · assinatura conferida <lugar> (<data>) · em dia`; com `--inicio`, a linha 🔏 da F55 como ela é hoje. | test |
+| AT-002 | Event-driven | **When** o `abertura.sh` roda num projeto com `assinatura: conferida` e versão em dia, the script **shall** imprimir uma linha `🔏 SDD Open vX.Y.Z · Assinatura RDD conferida <lugar> em <dd/mm/aaaa> · em dia` (textos de cada estado na UX review); com `--inicio`, a linha 🔏 da F55 como ela é hoje. | test |
 | AT-003 | State-driven | **While** o registro não tem `assinatura: conferida` (não conferida, sem a linha, ou sem registro), the script **shall** imprimir a linha ⚠️ da F55, sem mudança, em toda chamada. | test |
 | AT-004 | Event-driven | **When** a última versão publicada é maior que a do registro, the script **shall** imprimir uma linha ⚠️ com a versão do projeto, a última publicada e o comando de atualização (os passos do clone e o `upgrade` quando existe `~/sdd-open/bin/sdd-open.sh`; senão, o endereço da Release e o `upgrade` da pasta baixada). | test |
 | AT-005 | Unwanted | **If** a versão passada em `--versao` difere da `version:` de `.agents/skills/<nome>/SKILL.md` do projeto, **then** the script **shall** imprimir uma linha ⚠️ com as duas versões e o caminho para usar a do projeto: o `sync` quando uma cópia gerada do projeto tem a versão carregada; senão, a `/sdd-checar-ambiente`. | test |
@@ -193,6 +193,7 @@ Nenhuma.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-13 | define-agent | Versão inicial, a partir do BRAINSTORM |
 | 1.1 | 2026-12-13 | define-agent | Governança (revisor fresco), segurança e desempenho N.A. |
+| 1.2 | 2026-12-13 | ux-review-agent | AT-002 com o texto da UX review |
 
 ---
 
