@@ -62,7 +62,7 @@ nenhum
 | 6 | `sdd-roadmap` 1.8.0 | (direct) | ✅ Complete | - | quando usar; o OK antes do `--push`; sem dado pessoal de terceiros |
 | 7 | `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md` | (direct) | ✅ Complete | - | o verbo, os 2 limites e o caminho do G14 |
 | 8 | `tests/test_f62_decisao.py` e `MANIFEST.txt` | (direct) | ✅ Complete | - | AT-001 a AT-010 |
-| 9 | revisão do código | (direct) | ✅ Complete | - | 4 rodadas: 5 achados aplicados nas rodadas 1 a 3, 2 do auditor rebatidos com prova; rodada 4 sem achados do revisor |
+| 9 | revisão do código | (direct) | ✅ Complete | - | 5 rodadas: 5 achados aplicados nas rodadas 1 a 3, 2 do auditor rebatidos com prova; rodadas 4 e 5 sem achados do revisor |
 
 **Legend:** ✅ Complete | 🔄 In Progress | ⏳ Pending | ❌ Blocked
 
@@ -149,10 +149,10 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-13 · sdd/bin/adversarial-review.sh
-**VERDICT do advisor:** APROVADO na rodada 4, revisor e auditor completos, 0 achados do revisor (`sdd-fluxo.sh loop --teto 4`: PRONTO; `adversarial-review.sh --conferir`: CONFERE, diversidade vendor)
+**VERDICT do advisor:** APROVADO na rodada 5, revisor e auditor completos, 0 achados (`sdd-fluxo.sh loop --teto 5`: PRONTO; `adversarial-review.sh --conferir`: CONFERE, diversidade vendor)
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md`
-**Proveniência:** revisor `codex` (gpt-6.1-sol) nas 4 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` nas 4 (chave carregada só no comando); desempate `claude` na rodada 1; nenhuma engine trocada; revisor2 dispensado nas 4 (sem superfície de risco)
-**Teto:** o laço tem teto de 3 rodadas; a rodada 4 só conferiu o conserto leve da 3 e rodou com `--teto 4`
+**Proveniência:** revisor `codex` (gpt-6.1-sol) nas 5 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` nas 5 (chave carregada só no comando); desempate `claude` na rodada 1; nenhuma engine trocada; revisor2 dispensado nas 5 (sem superfície de risco)
+**Teto:** o laço tem teto de 3 rodadas; a rodada 4 conferiu o conserto leve da 3 (`--teto 4`) e a 5, o teste do AT-009 refeito para não depender do verbo novo (`--teto 5`)
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -163,6 +163,7 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/
 | 2 | R1: "decidida por" ou "proposta por" com o nome em branco passava no `--checar` e sumia do prompt | MED | APLICADA | `EXTERNAL_REVIEW_20261213-220218`; `test_checar`, vermelho antes |
 | 3 | R1: o nome podia começar pelo próprio "·" | LOW | APLICADA | `EXTERNAL_REVIEW_20261213-220614`; `test_checar`, vermelho antes |
 | 4 | sem achados do revisor; N1 (auditor): "substitui DEC-n" no meio do texto | HIGH | REBATIDA_EVIDENCIA | `EXTERNAL_REVIEW_20261213-220925`; o SUBST é ancorado no fim; `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R4-N1.log` |
+| 5 | sem achados (revisor e auditor) | - | - | `EXTERNAL_REVIEW_20261213-230605` |
 
 ---
 
@@ -222,7 +223,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 3 
 | AT-009 | The system **shall continue to** dar o mesmo `quadro` e `quadro --json` com e sem `sdd/decisoes/`, a mesma chave `decisao:` da fila nos verbos `encerrar` e `descartar`, e a mesma saída dos outros verbos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-009.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-009.log` |
 | AT-010 | The system **shall** documentar o verbo no `-h` do gravador, na skill `sdd-roadmap` (quando usar; `proposta` por padrão e `decidida` só com a resposta da pessoa; o OK antes do `--push`; sem dado pessoal de terceiros; a diferença da chave `decisao:` da fila), no molde da ficha (seção "Decisões") e em `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`, com o caminho para um pedido de eliminação de dado pessoal (G14) e os 2 limites conhecidos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-010.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-010.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`, 4123 testes, 11 pulados, sobre o código final `9961bb1`) · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 (`--strict`, 4123 testes, 11 pulados, sobre o código final `56b99c3`) · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log`
 
 ---
 
