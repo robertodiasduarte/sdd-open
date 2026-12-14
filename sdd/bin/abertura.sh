@@ -87,6 +87,7 @@ maior=""
 if [ -z "${DESLIGADA}" ] && [ -n "${proj}" ] && [ -f "${BIN}/versao-nova.sh" ]; then
   REMOTO="${SDD_OPEN_REMOTO:-https://github.com/robertodiasduarte/sdd-open.git}"
   dir="${SDD_OPEN_CACHE:-${XDG_CACHE_HOME:-${HOME:-/nao-existe}/.cache}/sdd-open}"
+  dir="${dir//\\//}"   # Windows (C:\...\cache): a conferência abaixo corta o caminho por /
   arq="${dir}/ultima-versao-$(printf '%s' "${REMOTO}" | cksum | cut -d' ' -f1)"
   hoje="$(date +%Y-%m-%d)"; agora="$(date +%s)"
   usar=""; d=""; ep=""; val=""

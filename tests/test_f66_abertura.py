@@ -357,6 +357,14 @@ class CacheDoDia(Projeto):
         self.assertEqual(linhas, ["🔏 SDD Open v2.54.2 · Assinatura RDD conferida na instalação em 01/12/2026 · em dia"])
         self.assertEqual(self.consultas(), 2, "a falha de 1970 já venceu: consulta de novo")
 
+    def test_caminho_com_barra_invertida_grava_o_cache(self):
+        # no Windows o caminho chega como C:\\...\\cache; a conferência de "dentro do projeto" corta por /
+        env = dict(self.env_ab, SDD_OPEN_CACHE=str(self.cache).replace("/", "\\") if os.sep == "/" else str(self.cache))
+        self.abre(env=env)
+        self.abre(env=env)
+        self.assertEqual(self.consultas(), 1, "a 2ª chamada usa o cache")
+        self.assertEqual(len(list(self.cache.glob("ultima-versao-*"))), 1)
+
     def test_atalho_no_lugar_do_cache_nao_e_lido(self):
         self.cache.mkdir()
         alvo = self.tmp / "alvo.txt"
