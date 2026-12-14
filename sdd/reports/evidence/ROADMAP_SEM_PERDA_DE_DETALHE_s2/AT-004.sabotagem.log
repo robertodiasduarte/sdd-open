@@ -1,0 +1,20 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_decisao.AT004_Recusas.test_recusa_sem_commit
+# sabotagem: sdd/bin/roadmap-gravar.sh: «    if ("--decidida" in OPC or "--confirma" in OPC) and QUEM is None:» → «    if False:» (cópia de HEAD 3a8e8c12)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_recusa_sem_commit (test_f62_decisao.AT004_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.wTNhia/copia/tests/test_f62_decisao.py", line 133, in test_recusa_sem_commit
+    self.assertEqual(rc, esperado, "%s: %s" % (args, out))
+AssertionError: 0 != 2 : ('F1', '--texto', 'x', '--decidida'): ENVIADO: 118b50f na origin/main (roadmap: decisao F1 DEC-4)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.928s
+
+FAILED (failures=1)
+[exit=1]

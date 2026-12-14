@@ -272,9 +272,9 @@ def modulo_decisoes():
 
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
-| AT-005 | `sdd/bin/roadmap-gravar.sh` | `    if "docs-varredura:" in` | `    if "docs-varredura:X" in` | a dispensa passa e o CPF entra |
+| AT-005 | `sdd/bin/roadmap-gravar.sh` | `        if _v is not None and "docs-varredura:" in _v.lower():` | `        if _v is not None and "docs-varredura:X" in _v.lower():` | a dispensa passa e o CPF entra |
 | AT-002 | `sdd/bin/decisoes.py` | `    return antigo + linha + "\n"` | `    return linha + "\n"` | as linhas antigas somem |
-| AT-004 | `sdd/bin/roadmap-gravar.sh` | `        if "--por" not in OPC:` | `        if False:` | `--decidida` sem `--por` grava |
+| AT-004 | `sdd/bin/roadmap-gravar.sh` | `    if ("--decidida" in OPC or "--confirma" in OPC) and QUEM is None:` | `    if False:` | `--decidida` sem `--por` grava |
 
 ---
 
