@@ -275,3 +275,10 @@ corte: v2.31.1
 - por que: a falha que mais expõe dado de cliente e que nenhum scanner de fora vê; RLS ligada não prova isolamento (revisão independente de 14/12 da investigação de segurança da RDD)
 - prioridade: alta
 - esforco: girafa
+
+## F70 Limites de gasto que bloqueiam: teto por usuário e operação cara desligável
+- features: LIMITES_DE_GASTO
+- proxima: /sdd-new-session e /sdd-brainstorm
+- por que: um robô numa rota sem limite gera conta de IA, banco ou hospedagem em horas; alerta de cobrança avisa, não bloqueia (revisão independente de 14/12)
+- prioridade: alta
+- esforco: girafa
