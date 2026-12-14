@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v test_f66_abertura.NaoConferida
+test_tres_estados_com_a_frase_da_f55 (test_f66_abertura.NaoConferida.test_tres_estados_com_a_frase_da_f55) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.739s
+
+OK
+[exit=0]

@@ -1,0 +1,11 @@
+$ cd tests && python3 -B -m unittest -v test_f66_abertura.InstrucaoEmTodaSkill
+test_abertura_e_teste_no_manifest (test_f66_abertura.InstrucaoEmTodaSkill.test_abertura_e_teste_no_manifest) ... ok
+test_inicio_so_no_comeco_da_frente (test_f66_abertura.InstrucaoEmTodaSkill.test_inicio_so_no_comeco_da_frente) ... ok
+test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) ... ok
+test_o_starter_nao_leva_a_linha (test_f66_abertura.InstrucaoEmTodaSkill.test_o_starter_nao_leva_a_linha) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK
+[exit=0]

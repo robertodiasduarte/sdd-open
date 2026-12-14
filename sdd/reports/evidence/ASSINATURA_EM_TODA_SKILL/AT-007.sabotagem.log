@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py'
+# sabotagem: sdd/bin/abertura.sh: «if [ "${d}" = "${hoje}" ]» → «if false» (cópia de HEAD b20fe119)
+# sem a sabotagem: exit 0
+...F.............................
+======================================================================
+FAIL: test_duas_chamadas_uma_consulta (test_f66_abertura.CacheDoDia.test_duas_chamadas_uma_consulta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.5nNBVZ/copia/tests/test_f66_abertura.py", line 302, in test_duas_chamadas_uma_consulta
+    self.assertEqual(self.consultas(), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 33 tests in 20.563s
+
+FAILED (failures=1)
+[exit=1]

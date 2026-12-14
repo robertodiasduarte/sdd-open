@@ -1,0 +1,40 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py'
+# sabotagem: sdd/bin/abertura.sh: «[[ "$(chave "${proj}")" < "$(chave "${maior}")" ]]» → «false» (cópia de HEAD b20fe119)
+# sem a sabotagem: exit 0
+...............FF.E..............
+======================================================================
+ERROR: test_sem_o_clone (test_f66_abertura.Desatualizado.test_sem_o_clone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.2cC4XX/copia/tests/test_f66_abertura.py", line 209, in test_sem_o_clone
+    self.assertIn("este projeto está na v2.47.2, e a última publicada é a v2.54.2", linhas[1])
+                                                                                    ~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_com_o_clone_do_guia (test_f66_abertura.Desatualizado.test_com_o_clone_do_guia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.2cC4XX/copia/tests/test_f66_abertura.py", line 198, in test_com_o_clone_do_guia
+    self.assertEqual(linhas[0], "🔏 SDD Open v2.47.2 · Assinatura RDD conferida na instalação em 01/12/2026")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '🔏 SD[16 chars] Assinatura RDD conferida na instalação em 01/12/2026 · em dia' != '🔏 SD[16 chars] Assinatura RDD conferida na instalação em 01/12/2026'
+- 🔏 SDD Open v2.47.2 · Assinatura RDD conferida na instalação em 01/12/2026 · em dia
+?                                                                          ---------
++ 🔏 SDD Open v2.47.2 · Assinatura RDD conferida na instalação em 01/12/2026
+
+
+======================================================================
+FAIL: test_nao_conferida_e_atrasada (test_f66_abertura.Desatualizado.test_nao_conferida_e_atrasada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.2cC4XX/copia/tests/test_f66_abertura.py", line 216, in test_nao_conferida_e_atrasada
+    self.assertEqual(len(linhas), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 33 tests in 19.080s
+
+FAILED (failures=2, errors=1)
+[exit=1]

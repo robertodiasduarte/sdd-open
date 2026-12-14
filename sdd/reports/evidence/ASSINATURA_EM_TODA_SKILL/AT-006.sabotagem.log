@@ -1,0 +1,31 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py'
+# sabotagem: sdd/bin/abertura.sh: «DESLIGADA=1; fi» → «DESLIGADA=""; fi» (cópia de HEAD b20fe119)
+# sem a sabotagem: exit 0
+...................F.............
+======================================================================
+FAIL: test_pela_variavel (test_f66_abertura.Desligada.test_pela_variavel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yE8WUr/copia/tests/test_f66_abertura.py", line 281, in test_pela_variavel
+    self.confere(dict(self.env_ab, SDD_OPEN_CHECK_UPDATES="0"))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yE8WUr/copia/tests/test_f66_abertura.py", line 277, in confere
+    self.assertEqual(linhas, ["🔏 SDD Open v2.47.2 · Assinatura RDD conferida na instalação em 01/12/2026 · aviso de versão desligado"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['🔏 S[65 chars]/2026', '⚠️ SDD Open desatualizado: este proje[300 chars]ar)'] != ['🔏 S[65 chars]/2026 · aviso de versão desligado']
+
+First differing element 0:
+'🔏 SD[35 chars]ferida na instalação em 01/12/2026'
+'🔏 SD[35 chars]ferida na instalação em 01/12/2026 · aviso de versão desligado'
+
+First list contains 1 additional elements.
+First extra element 1:
+'⚠️ SDD Open desatualizado: este projeto está na v2.47.2, e a última publicada é a v2.54.2. Para atualizar: baixe a v2.54.2 em https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.54.2 e rode, na pasta do projeto, bash <a pasta onde você extraiu o SDD Open>/bin/sdd-open.sh upgrade (ele mostra o que muda e pergunta antes de gravar)'
+
+Diff is 734 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 33 tests in 19.205s
+
+FAILED (failures=1)
+[exit=1]

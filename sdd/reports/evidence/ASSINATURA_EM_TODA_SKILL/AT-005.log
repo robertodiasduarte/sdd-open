@@ -1,0 +1,13 @@
+$ cd tests && python3 -B -m unittest -v test_f66_abertura.CopiaDaSkill
+test_copia_de_fora_do_projeto_pede_checar_ambiente (test_f66_abertura.CopiaDaSkill.test_copia_de_fora_do_projeto_pede_checar_ambiente) ... ok
+test_copia_do_cursor_tambem_conta (test_f66_abertura.CopiaDaSkill.test_copia_do_cursor_tambem_conta) ... ok
+test_copia_gerada_velha_pede_sync (test_f66_abertura.CopiaDaSkill.test_copia_gerada_velha_pede_sync) ... ok
+test_mesma_versao_nao_avisa (test_f66_abertura.CopiaDaSkill.test_mesma_versao_nao_avisa) ... ok
+test_skill_fora_do_projeto_nao_avisa (test_f66_abertura.CopiaDaSkill.test_skill_fora_do_projeto_nao_avisa) ... ok
+test_versao_do_projeto_fora_do_formato_nao_e_repetida (test_f66_abertura.CopiaDaSkill.test_versao_do_projeto_fora_do_formato_nao_e_repetida) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.339s
+
+OK
+[exit=0]

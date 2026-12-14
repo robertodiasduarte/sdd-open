@@ -1,0 +1,9 @@
+$ cd tests && python3 -B -m unittest -v test_f66_abertura.Desligada
+test_pela_variavel (test_f66_abertura.Desligada.test_pela_variavel) ... ok
+test_pelo_config (test_f66_abertura.Desligada.test_pelo_config) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.178s
+
+OK
+[exit=0]
