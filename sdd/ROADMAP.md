@@ -60,6 +60,15 @@ corte: v2.31.1
 - branch: f55-assinatura-na-instalacao
 - decisao: encerrada 2026-12-12, as duas etapas publicadas: v2.47.1 (instalação e atualização pela versão publicada, assinatura conferida) e v2.52.1 (frase 🔏/⚠️ e comando verificar); veredito CONCERNS; v2.47.0 e v2.52.0 ficaram sem Release
 
+## F66 Assinatura e versão à vista em toda skill
+- features: ASSINATURA_EM_TODA_SKILL
+- branch: f66-assinatura-em-toda-skill
+- proxima: /sdd-brainstorm: frequência da linha e se a consulta de versão vai à rede em toda skill
+- por que: a prova de assinatura só aparece em 7 das 27 skills e o aviso de versão desatualizada em 2; um projeto 7 versões atrás rodou skills antigas sem nenhum aviso
+- apetite: 16 h
+- prioridade: alta
+- esforco: girafa
+
 ## F56 Testes do Mac dentro do tempo e documentos sem a suíte inteira
 - features: CI_MAC_FATIADO
 - proxima: /sdd-define, fechando antes as perguntas abertas da ficha
