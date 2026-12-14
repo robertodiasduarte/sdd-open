@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f73_upgrade_atrasado.SaltoDaV2472.test_at001_salto_num_upgrade_so)
+test_at001_salto_num_upgrade_so (test_f73_upgrade_atrasado.SaltoDaV2472) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 12.641s
+
+OK
+[exit=0]

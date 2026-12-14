@@ -1,0 +1,7 @@
+$ /usr/bin/python3 scripts/check-versions.py --base origin/main ; git rev-list --left-right --count HEAD...origin/main
+PASS: check-versions — 27 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]
+21	0
+[origin/main ancestral de HEAD: exit=0]

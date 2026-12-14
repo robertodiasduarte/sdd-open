@@ -1,0 +1,35 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f73_upgrade_atrasado.TextosDaFrente.test_at008_paginas_atualize)
+test_at008_paginas_atualize (test_f73_upgrade_atrasado.TextosDaFrente) ... 
+======================================================================
+ERROR: test_at008_paginas_atualize (test_f73_upgrade_atrasado.TextosDaFrente) (lingua='pt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/760547773890/scratchpad/base/tests/test_f73_upgrade_atrasado.py", line 385, in test_at008_paginas_atualize
+    texto = pag.read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/760547773890/scratchpad/base/docs/pt-BR/atualize-seu-sdd-open.md'
+
+======================================================================
+ERROR: test_at008_paginas_atualize (test_f73_upgrade_atrasado.TextosDaFrente) (lingua='en')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/760547773890/scratchpad/base/tests/test_f73_upgrade_atrasado.py", line 385, in test_at008_paginas_atualize
+    texto = pag.read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/760547773890/scratchpad/base/docs/update-your-sdd-open.md'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=2)
+[exit=1]

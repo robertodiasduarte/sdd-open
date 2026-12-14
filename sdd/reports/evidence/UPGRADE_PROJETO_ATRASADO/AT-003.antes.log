@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f73_upgrade_atrasado.SaltoNoCiSemTag)
+test_at003_no_ci_sem_a_tag_falha_em_vez_de_pular (test_f73_upgrade_atrasado.SaltoNoCiSemTag) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.243s
+
+OK
+[exit=0]

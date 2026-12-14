@@ -1,0 +1,31 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f73_upgrade_atrasado.DecisoesNaFicha)
+test_at006_exits (test_f73_upgrade_atrasado.DecisoesNaFicha) ... FAIL
+test_at006_lista_itens_e_contagem_do_registro (test_f73_upgrade_atrasado.DecisoesNaFicha) ... FAIL
+
+======================================================================
+FAIL: test_at006_exits (test_f73_upgrade_atrasado.DecisoesNaFicha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/760547773890/scratchpad/base/tests/test_f73_upgrade_atrasado.py", line 336, in test_at006_exits
+    self.assertEqual(rc, 10, out)
+AssertionError: 64 != 10 : 🛑 roadmap: opção desconhecida: --na-ficha
+→ as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro), no lint --so-fila e, na ficha, <ID>, --prompt e --checar <arquivo>.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at006_lista_itens_e_contagem_do_registro (test_f73_upgrade_atrasado.DecisoesNaFicha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/760547773890/scratchpad/base/tests/test_f73_upgrade_atrasado.py", line 311, in test_at006_lista_itens_e_contagem_do_registro
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap: opção desconhecida: --na-ficha
+→ as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro), no lint --so-fila e, na ficha, <ID>, --prompt e --checar <arquivo>.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.124s
+
+FAILED (failures=2)
+[exit=1]

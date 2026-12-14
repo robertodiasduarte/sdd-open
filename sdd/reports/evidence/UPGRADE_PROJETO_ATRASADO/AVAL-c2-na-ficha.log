@@ -1,0 +1,60 @@
+$ bash /private/tmp/claude-501/s/760547773890/scratchpad/c2/naficha.sh
+== decisoes --na-ficha 
+F1 · 1 · Ana decidiu: preço fixo em 10/12/2026 continua aqui
+F1 · 2 · sem frete grátis
+F1 · 3 · checkout em uma página
+F1 · 4 · Parágrafo solto.
+F1 · 5 · ``` ## não corta ```
+F1 · 6 · depois da cerca
+F1: 1 decisão(ões) no registro sdd/decisoes/F1.md
+→ para passar uma ao registro, com o OK da pessoa: bash sdd/bin/roadmap-gravar.sh decisao <ID> --texto "…" (a skill sdd-roadmap conduz, uma por vez).
+RESULTADO: OK
+[exit=0]
+== decisoes --na-ficha F1
+F1 · 1 · Ana decidiu: preço fixo em 10/12/2026 continua aqui
+F1 · 2 · sem frete grátis
+F1 · 3 · checkout em uma página
+F1 · 4 · Parágrafo solto.
+F1 · 5 · ``` ## não corta ```
+F1 · 6 · depois da cerca
+F1: 1 decisão(ões) no registro sdd/decisoes/F1.md
+→ para passar uma ao registro, com o OK da pessoa: bash sdd/bin/roadmap-gravar.sh decisao <ID> --texto "…" (a skill sdd-roadmap conduz, uma por vez).
+RESULTADO: OK
+[exit=0]
+== decisoes --na-ficha F2
+nenhuma decisão no texto de "## Decisões" das fichas em main.
+→ o registro datado (sdd/decisoes/<ID>.md) é o lugar das decisões novas.
+RESULTADO: NADA A FAZER
+[exit=10]
+== decisoes --na-ficha F3
+a frente F3 não tem ficha em main (sdd/frentes/F3.md).
+→ sem ficha, não há texto de decisões a passar para o registro.
+RESULTADO: PULADO
+[exit=11]
+== decisoes --na-ficha F9
+a frente F9 não tem ficha em main (sdd/frentes/F9.md).
+→ sem ficha, não há texto de decisões a passar para o registro.
+RESULTADO: PULADO
+[exit=11]
+== decisoes --na-ficha ../x
+🛑 roadmap: id de frente fora do molde: ../x
+→ use só letras, números e _ no id (ex.: F33).
+RESULTADO: ERRO DE USO
+[exit=64]
+== decisoes --na-ficha F1 --checar x.md
+🛑 roadmap: --na-ficha não se junta a --checar
+→ rode decisoes --na-ficha [<ID>] ou decisoes --checar <arquivo>.
+RESULTADO: ERRO DE USO
+[exit=64]
+== decisoes --na-ficha --checar x.md
+🛑 roadmap: --na-ficha não se junta a --checar
+→ rode decisoes --na-ficha [<ID>] ou decisoes --checar <arquivo>.
+RESULTADO: ERRO DE USO
+[exit=64]
+foto igual=SIM
+== sem fila
+sem sdd/ROADMAP.md em main: o roadmap não está em uso neste projeto.
+RESULTADO: PULADO
+[exit=11]
+TMP=/private/tmp/claude-501/s/760547773890/scratchpad/c2/nf.sfhb
+[exit=0]

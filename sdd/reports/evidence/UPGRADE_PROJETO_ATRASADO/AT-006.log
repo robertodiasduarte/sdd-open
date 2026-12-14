@@ -1,0 +1,9 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f73_upgrade_atrasado.DecisoesNaFicha)
+test_at006_exits (test_f73_upgrade_atrasado.DecisoesNaFicha) ... ok
+test_at006_lista_itens_e_contagem_do_registro (test_f73_upgrade_atrasado.DecisoesNaFicha) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.933s
+
+OK
+[exit=0]
