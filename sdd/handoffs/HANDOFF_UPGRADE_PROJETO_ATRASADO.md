@@ -1,7 +1,7 @@
 # HANDOFF: UPGRADE_PROJETO_ATRASADO (frente F73, projeto atrasado chega à versão atual)
 
 > Estado em 2026-12-14. Pipeline autônomo do anexo `sdd/anexos/F73/prompt-pipeline.md`. Nada publicado, nada
-> enviado para a `main` além das 3 propostas de decisão (DEC-2 a DEC-4), pelo gravador da fila, como o prompt manda.
+> enviado para a `main` além das decisões DEC-2 a DEC-5, pelo gravador da fila, como o prompt manda.
 
 ## Onde estamos (atualizado)
 
