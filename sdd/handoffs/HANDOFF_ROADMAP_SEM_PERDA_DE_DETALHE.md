@@ -27,7 +27,7 @@
 - **Fatiamento decidido pelo Roberto:** 4 fatias, anexo primeiro. s1 anexo (D-1, D-9); s2 decisão datada (D-4); s3 fatia planejada na fila (D-2, D-7, D-8); s4 investigação com mais de um destino (D-3). Os itens menores (D-5) entram na fatia em que encostam.
 - **s1 no ar (v2.53.0):** verbo `anexo` (documento de apoio em `sdd/anexos/<ID>/`), com varredura de dado e segredo.
 - **s2 no ar (código e tag v2.56.0 na main):** verbo `decisao` e `roadmap.sh decisoes`; as decisões que valem no Prompt de início.
-- **s3 enviada (v2.57.0, commit `00374ab2`, 2026-12-14):** verbo `fatia` e `roadmap.sh fatias`; o estado de cada fatia é calculado; o gravador recusa quando a pasta tem uma versão antiga dele ou de um arquivo que ele roda (D-5, I-46). Decisões gravadas na fila (DEC-7 a DEC-11) e a fatia s4 planejada pelo próprio verbo novo. A Release é criada pelo workflow `release.yml`; às 15h11 ele ainda rodava, sem falha (runs 49355452123 e 49355452090): conferir com `gh release list`. Sessão encerrada: ficha da frente na fila atualizada (commit `6edd28b`) e quadro publicado, sem o custo.
+- **s3 enviada (v2.57.0, commit `00374ab2`, 2026-12-14):** verbo `fatia` e `roadmap.sh fatias`; o estado de cada fatia é calculado; o gravador recusa quando a pasta tem uma versão antiga dele ou de um arquivo que ele roda (D-5, I-46). Decisões gravadas na fila (DEC-7 a DEC-11) e a fatia s4 planejada pelo próprio verbo novo. A Release v2.57.0 foi publicada pelo workflow `release.yml` em 2026-12-14, às 16h43 (runs 49355452123 e 49355452090, os dois com os 19 jobs verdes). Sessão encerrada: ficha da frente na fila atualizada (commit `6edd28b`) e quadro publicado, sem o custo.
 - **F66 (a linha de abertura em toda skill):** consertada; a Release v2.55.1 saiu em 2026-12-14.
 
 ## Decidido pelo agente na s3 (sem perguntar; dizer se algum não vale)
@@ -38,7 +38,7 @@
 ## Falta
 
 - ✨ **Fatia 4: a investigação com mais de um destino** (D-3).
-- 🐛 **A Release v2.56.0 não saiu** (o código e a tag estão na main); a da v2.57.0 leva o código da s2 junto. Conferir que ela saiu.
+- 🐛 **A Release v2.56.0 não saiu** (o código e a tag estão na main); a v2.57.0, publicada, leva o código da s2 junto.
 - ✨ **Frente toda publicada com fatia planejada aparece encerrada:** se o último ledger da feature for `shipado`, o `estado` a fecha e o `proximo` não oferece a fatia que falta. Regra antiga, que a fatia planejada passa a expor.
 - ✨ **O gate não reconhece a investigação da frente** (`sdd/investigacoes/<ID>.md`) na linha Investigação do DEFINE: avisa "ausente" mesmo preenchida (não bloqueia).
 - ✨ **Dois testes de tempo reprovam quando o Mac dorme no meio da suíte** (`test_checar`, janela de login; `test_deploy_do_sha`, teto de 1 min): passam sozinhos.
@@ -57,7 +57,7 @@
 - [x] Revisão externa completa (revisor e auditor) sobre o código final, sem achados
 - [x] Fatia 2: Verify Gate `--strict` 0 e revisão externa conferida (7 rodadas, a última sem achados)
 - [x] Fatia 3: Verify Gate 0 sobre a base final, revisão conferida (7 rodadas), release enviada com a tag v2.57.0
-- [ ] Release v2.57.0 publicada no GitHub (workflow `release.yml`)
+- [x] Release v2.57.0 publicada no GitHub (workflow `release.yml`), 2026-12-14 às 16h43
 - [ ] Fatia 4
 
 ## ⛔ Landmines desta feature
@@ -92,6 +92,6 @@
 Frente F62 (a fila que não perde detalhe), fatia 4 (a investigação com mais de um destino, D-3). Responda em PT-BR; o
 Roberto é leigo: explique simples, com prós e contras, e recomende. Leia sdd/handoffs/HANDOFF_ROADMAP_SEM_PERDA_DE_DETALHE.md,
 as decisões (bash sdd/bin/roadmap.sh decisoes F62), as fatias (bash sdd/bin/roadmap.sh fatias F62) e
-sdd/investigacoes/F62.md. Antes: conferir que a Release v2.57.0 saiu (gh release list). Depois: /sdd-new-session e
+sdd/investigacoes/F62.md. A Release v2.57.0 já saiu (2026-12-14). Comece por /sdd-new-session e
 /sdd-brainstorm com o nome ROADMAP_SEM_PERDA_DE_DETALHE_s4.
 ```
