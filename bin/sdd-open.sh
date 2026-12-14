@@ -895,6 +895,27 @@ aplicar() {
   return 0
 }
 
+# F73: o pacote está atrás da última publicada? Antes de escrever qualquer coisa (upgrade e init), também com --dry-run.
+# A consulta é a do doctor (versao-nova.sh do pacote: anônima, 5 s, desligável). 10 ⇒ para com exit 64, nada escrito;
+# 20 ⇒ uma linha ℹ️ e segue; 30 e 0 ⇒ segue calado. Pacote sem versao-nova.sh ou de versão desconhecida ⇒ segue.
+pacote_em_dia() { # $1=verbo
+  local v rc cmd
+  [ "${VERSAO_PKG}" != "desconhecida" ] && [ -f "${PKG}/sdd/bin/versao-nova.sh" ] || return 0
+  v="$("${BASH}" "${PKG}/sdd/bin/versao-nova.sh" --raiz "${ROOT}" --atual "${VERSAO_PKG}" --curto 2>/dev/null)"; rc=$?
+  case "${rc}" in
+    10)
+      if raiz_de_clone "${PKG}"; then
+        cmd="git -C $(para_colar "${PKG}") fetch, depois git -C $(para_colar "${PKG}") checkout publicada, depois git -C $(para_colar "${PKG}") pull, depois rode o mesmo comando de novo"
+      else
+        cmd="baixe o pacote em ${SDD_RELEASES_URL}/tag/${v} e rode o mesmo comando da pasta nova"
+      fi
+      die "este pacote (${VERSAO_PKG}) está atrás da última versão publicada (${v}): o ${1} instalaria a versão velha. Nada foi escrito." \
+          "${cmd} · para seguir com este pacote assim mesmo: SDD_OPEN_CHECK_UPDATES=0" 64 ;;
+    20) info "versão do pacote: não conferida — ${v:-sem resposta}; o ${1} segue" ;;
+  esac
+  return 0
+}
+
 # F22: a versão do projeto (registro) e a do pacote numa linha; se saiu versão nova, uma 2ª linha com o caminho. A
 # consulta é do versao-nova.sh DO PACOTE (vale também para projeto instalado antes dele), com teto de 5 s; sem rede
 # é informação (ℹ️), nunca atenção. O exit do doctor não muda em nenhum caso.
@@ -1113,6 +1134,7 @@ upgrade() {
     "baixe o pacote pela Release (${SDD_RELEASES_URL}) ou rode o upgrade do clone (git clone -b publicada ${SDD_REMOTO_PADRAO})" 64
   tem_sha256 || die "sem sha256sum, shasum nem python3: não consigo comparar os arquivos" \
     "instale um deles (o Git Bash já traz o sha256sum) e rode de novo" 64
+  pacote_em_dia upgrade
   # Pasta de trabalho de upgrade anterior com mais de 1 dia é sobra (como o calço do python.sh): sai antes da nova.
   find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'sdd-upgrade.*' -mmin +1440 -exec rm -rf {} + 2>/dev/null || :
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/sdd-upgrade.XXXXXX" 2>/dev/null)" \
@@ -1418,6 +1440,7 @@ case "${VERBO}" in
     fi ;;
 esac
 
+if [ "${VERBO}" = "init" ]; then versao_do_pacote "${PKG}"; pacote_em_dia init; fi
 say "${VERBO} — plano"
 planejar
 plano_resumo
