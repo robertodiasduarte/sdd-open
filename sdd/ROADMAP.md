@@ -13,6 +13,15 @@ corte: v2.31.1
 - esforco: elefante
 - branch: f62-roadmap-sem-perda-de-detalhe
 
+## F73 Projeto atrasado chega à versão atual
+- features: UPGRADE_PROJETO_ATRASADO
+- branch: f73-upgrade-projeto-atrasado
+- proxima: /sdd-brainstorm na worktree; depois sdd-drive até pronto para publicar
+- por que: projeto instalado antes da v2.55 não tem o verbo decisao nem o aviso de versão; a RDD, na v2.47.2, é a prova
+- apetite: 16 h
+- prioridade: alta
+- esforco: girafa
+
 ## F60 Chave secreta barrada no commit e antes de publicar
 - features: CHAVE_SECRETA_NO_COMMIT
 - por que: a sb_secret_ do Supabase passa pela S11 e pelo segredos.py sem aviso, e o alarme de commit não procura chave de API (investigação RDD INVESTIGACAO_SEGURANCA_AMEACAS_AGENTICAS, D-2, 13/12)
