@@ -1,0 +1,12 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT005_Leitor)
+test_checar (test_f62_fatia.AT005_Leitor) ... ok
+test_em_construcao_pela_branch_aberta_da_frente (test_f62_fatia.AT005_Leitor) ... ok
+test_fatias_lista_com_o_estado_derivado (test_f62_fatia.AT005_Leitor) ... ok
+test_frente_com_duas_features_conta_as_publicadas_de_todas (test_f62_fatia.AT005_Leitor) ... ok
+test_sem_fatias_fora_da_fila_e_fora_do_molde (test_f62_fatia.AT005_Leitor) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.337s
+
+OK
+[exit=0]

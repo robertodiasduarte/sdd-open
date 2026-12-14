@@ -61,7 +61,28 @@
 #                                                                       dispensa "docs-varredura: aceito". Lê: roadmap.sh
 #                                                                       decisoes <ID>. Não confundir com a chave decisao:
 #                                                                       da fila (encerrar e descartar).
-#   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
+#   roadmap-gravar.sh fatia <ID> --nome <nome> --entrega <texto> [--depois-de s<j>] [--antes-de s<j>]
+#   roadmap-gravar.sh fatia <ID> s<m> [--nome <n>] [--entrega <t>] [--depois-de s<j>|""] [--antes-de s<j> | --fim]
+#   roadmap-gravar.sh fatia <ID> s<m> --descartar --motivo <texto> [--data AAAA-MM-DD]
+#                                                                       a fatia planejada da frente (F62 s3), em
+#                                                                       sdd/fatias/<ID>.md, num commit só com ele:
+#                                                                       "- s<m> · <nome> · <o que entrega>[ · depois de
+#                                                                       s<j>][ · descartada <data>: <motivo>]", na ordem
+#                                                                       planejada. Incluir: o código s<m> é dado aqui (1 +
+#                                                                       o maior do arquivo, dos ledgers e dos documentos
+#                                                                       das features da frente). Editar: só a linha
+#                                                                       s<m> muda (e a posição, com --antes-de ou --fim).
+#                                                                       Descartar: a linha fica, com a data e o motivo; a
+#                                                                       publicada não se descarta. Nome até 80, sem "·";
+#                                                                       o que entrega até 300; motivo até 200; os três
+#                                                                       passam pela varredura, sem a dispensa. O estado
+#                                                                       (planejada, em construção, publicada) não se
+#                                                                       escreve: lê-se em roadmap.sh fatias <ID>.
+#       Versão do gravador (F62 s3), em todo verbo, com e sem --push: o gravador e os vizinhos que ele roda (roadmap.sh,
+#       decisoes.py, fatias.py, carteira.sh, docs-varredura.sh e .py) são comparados com o sdd/bin/<nome> da origin/<padrão>. Igual a uma
+#       versão antiga do histórico dela ⇒ 2 (atualize a pasta: git pull, ou git merge origin/<padrão> numa frente);
+#       diferente e fora do histórico ⇒ aviso e grava; ausente na padrão ⇒ nada.
+#   roadmap-gravar.sh feature <ID> <FEATURE>                           acrescenta uma feature à frente
 #   roadmap-gravar.sh mover <ID> (--antes-de <ID> | --topo | --fim)     muda a posição
 #   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]
 #                                                                       valor "" apaga a chave
@@ -72,7 +93,7 @@
 #       --push: envia o commit para origin/<padrão>. Sem ele, mostra a mudança e não envia nada.
 #       --raiz <pasta>: o projeto (padrão: a pasta atual).
 #       Busca origin/<project.default_branch> (main sem o slot); push recusado ⇒ busca e refaz uma vez; nunca força.
-#       0 OK (enviado, ou mostrado sem --push) · 2 REPROVOU (a fila ou a ficha ficaria inválida, frente que não
+#       0 OK (enviado, ou mostrado sem --push) · 2 REPROVOU (gravador velho, a fila ou a ficha ficaria inválida, frente que não
 #       existe, id repetido, decisão dupla, ficha ou investigação que já existe no incluir, investigação ou anexo vazio, grande, binário, com achado da
 #       varredura ou não conferido) · 10 NADA A FAZER (nada muda) · 11 PULADO (sem sdd/ROADMAP.md na padrão; use criar)
 #       20 BLOQUEADO (busca falhou, ou push recusado duas vezes) · 64 ERRO DE USO (verbo, opção, sem origin, sem
@@ -190,14 +211,15 @@ def git_bytes(*args, entrada=None, env=None):
 
 # --- argumentos ---------------------------------------------------------------------------------------------------
 VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao", "conta",
-          "tese", "anexo", "decisao")
+          "tese", "anexo", "decisao", "fatia")
 COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
              "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha", "--investigacao",
-             "--conta", "--tese", "--texto", "--por", "--substitui", "--confirma")
+             "--conta", "--tese", "--texto", "--por", "--substitui", "--confirma", "--entrega")
 args = sys.argv[1:]
 if not args or args[0] not in VERBOS:
     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h "
+        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao "
+        "ou fatia (-h "
         "mostra o uso).")
 VERBO = args[0]
 POS, OPC, PUSH = [], {}, False
@@ -206,7 +228,7 @@ while resto:
     a = resto.pop(0)
     if a == "--push":
         PUSH = True
-    elif a in ("--topo", "--fim", "--aceito-nao-conferido", "--decidida"):
+    elif a in ("--topo", "--fim", "--aceito-nao-conferido", "--decidida", "--descartar"):
         OPC[a] = True
     elif a in COM_VALOR:
         if not resto or (resto[0].startswith("--") and resto[0] != "--"):
@@ -222,8 +244,8 @@ for k, v in OPC.items():
     if isinstance(v, str) and CONTROLE.search(v):
         uso("o valor de %s tem quebra de linha ou caractere de controle" % k, "cada chave da fila cabe numa linha só.")
 for k, campo in PUBLICAS.items():
-    if VERBO == "anexo":
-        break   # F62: o --nome do anexo vira nome de arquivo (reduzido a [a-z0-9-]) e nunca sai no quadro
+    if VERBO in ("anexo", "fatia"):
+        break   # F62: o --nome do anexo vira nome de arquivo e o da fatia fica em sdd/fatias/; nenhum sai no quadro
     m = RS_NUM.search(OPC.get(k) or "")
     if m:
         recusa('O quadro publicado não mostra valores em reais (%s: "%s"); nada foi enviado' % (campo, m.group(0)),
@@ -279,6 +301,8 @@ PERMITIDAS = {
     "ficha": ("--de",), "investigacao": ("--de", "--aceito-nao-conferido"), "conta": ("--de",), "tese": ("--de",),
     "anexo": ("--de", "--nome", "--aceito-nao-conferido"),
     "decisao": ("--texto", "--decidida", "--por", "--substitui", "--confirma", "--data", "--aceito-nao-conferido"),
+    "fatia": ("--nome", "--entrega", "--depois-de", "--antes-de", "--fim", "--descartar", "--motivo", "--data",
+              "--aceito-nao-conferido"),
     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
 }
 for k in OPC:
@@ -325,6 +349,45 @@ elif VERBO == "decisao":
     elif "--texto" not in OPC:
         uso("decisao pede --texto <texto> (ou --confirma DEC-<n> --por <quem>)",
             "escreva a decisão numa frase: decisao <ID> --texto \"…\".")
+elif VERBO == "fatia":
+    # F62 s3 (Decision 4): <ID> sozinho inclui; <ID> s<m> edita, ou descarta com --descartar
+    if len(POS) not in (1, 2):
+        uso("fatia pede o <ID> da frente (incluir) ou o <ID> e o código s<m> da fatia (editar, descartar)",
+            "veja o uso com -h.")
+    if not ID.match(POS[0]):
+        uso("o ID da frente fora do molde: %s" % POS[0], "passe o código da frente, ex.: F62.")
+    for _k in ("--antes-de", "--depois-de"):
+        _v = OPC.get(_k)
+        if _v is not None and not re.match(r"^s[1-9][0-9]*$", _v.strip()) and not (_k == "--depois-de" and
+                                                                                   len(POS) == 2 and not _v.strip()):
+            uso("%s fora do molde: %s" % (_k, _v), "passe o código de uma fatia, ex.: %s s2." % _k)
+    if len(POS) == 1:
+        if not ("--nome" in OPC and "--entrega" in OPC):
+            uso("incluir uma fatia pede --nome e --entrega",
+                "ex.: fatia F62 --nome \"fatia planejada\" --entrega \"o verbo fatia e a lista no estado\".")
+        _fora = [k for k in ("--fim", "--descartar", "--motivo", "--data") if k in OPC]
+        if _fora:
+            uso("%s não vale para incluir uma fatia" % _fora[0],
+                "para editar ou descartar, passe o código da fatia: fatia <ID> s<m> ….")
+    else:
+        if not re.match(r"^s[1-9][0-9]*$", POS[1]):
+            uso("o código da fatia fora do molde: %s" % POS[1], "passe o código s<m>, ex.: fatia F62 s3 ….")
+        if "--descartar" in OPC:
+            _fora = [k for k in ("--nome", "--entrega", "--depois-de", "--antes-de", "--fim") if k in OPC]
+            if _fora:
+                uso("%s não se junta a --descartar" % _fora[0], "descarte numa chamada e edite noutra.")
+            if not (OPC.get("--motivo") or "").strip():
+                recusa("descartar uma fatia pede --motivo; nada foi enviado",
+                       "diga em poucas palavras por que a fatia saiu do plano: a linha fica, com o motivo.")
+        else:
+            _fora = [k for k in ("--motivo", "--data") if k in OPC]
+            if _fora:
+                uso("%s só vale com --descartar" % _fora[0], "para descartar: fatia <ID> s<m> --descartar --motivo ….")
+            if not any(k in OPC for k in ("--nome", "--entrega", "--depois-de", "--antes-de", "--fim")):
+                uso("editar uma fatia pede ao menos uma de --nome, --entrega, --depois-de, --antes-de ou --fim",
+                    "ex.: fatia F62 s4 --entrega \"…\".")
+            if "--antes-de" in OPC and "--fim" in OPC:
+                uso("--antes-de e --fim juntos", "passe uma posição só.")
 elif VERBO == "feature":
     exige(2, "<ID> <FEATURE>")
     POS[1] = POS[1].strip()
@@ -343,8 +406,8 @@ if VERBO == "mover" and sum(1 for k in ("--antes-de", "--topo", "--fim") if k in
     uso("mover pede uma posição: --antes-de <ID>, --topo ou --fim", "passe uma das três.")
 if VERBO == "editar" and not OPC:
     uso("editar pede ao menos uma chave", "ex.: editar F33 --branch feat/f33-roadmap")
-if VERBO in ("encerrar", "descartar", "decisao"):
-    if VERBO != "decisao" and not OPC.get("--motivo", "").strip():
+if VERBO in ("encerrar", "descartar", "decisao") or (VERBO == "fatia" and "--descartar" in OPC):
+    if VERBO in ("encerrar", "descartar") and not OPC.get("--motivo", "").strip():
         uso("%s pede --motivo" % VERBO, "diga em poucas palavras por que a frente %s." %
             ("acabou" if VERBO == "encerrar" else "saiu"))
     DATA = OPC["--data"] if "--data" in OPC else datetime.date.today().isoformat()   # "" é data fora do molde
@@ -354,9 +417,10 @@ if VERBO in ("encerrar", "descartar", "decisao"):
         datetime.date.fromisoformat(DATA)
     except ValueError:
         uso("data fora do molde: %s" % DATA, "use AAAA-MM-DD.")
-    if VERBO == "decisao" and DATA > datetime.date.today().isoformat():
+    if VERBO in ("decisao", "fatia") and DATA > datetime.date.today().isoformat():
         recusa("a data %s está no futuro; nada foi enviado" % DATA,
-               "a decisão é datada do dia em que foi tomada: passe uma data até hoje, ou tire o --data.")
+               "a %s é datada do dia em que foi tomada: passe uma data até hoje, ou tire o --data."
+               % ("decisão" if VERBO == "decisao" else "decisão de descartar"))
 
 
 # F62 s2: a decisão datada (sdd/decisoes/<ID>.md); o molde mora em decisoes.py, ao lado, também lido pelo roadmap.sh
@@ -404,6 +468,33 @@ if VERBO == "decisao":
             if not _m:
                 uso("%s fora do molde: %s" % (_k, OPC[_k]), "passe o código da decisão, ex.: %s DEC-2." % _k)
             ALVO_DEC = int(_m.group(1))
+
+# F62 s3: a fatia planejada (sdd/fatias/<ID>.md); o molde mora em fatias.py, ao lado, também lido pelo roadmap.sh
+FAT = None
+FAT_M = None   # o código s<m> pedido no editar e no descartar (no incluir, o gravador dá o código)
+if VERBO == "fatia":
+    _fat_py = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "fatias.py")
+    if not os.path.isfile(_fat_py):
+        uso("falta o fatias.py ao lado do gravador",
+            "copie sdd/bin/fatias.py do SDD Open para o lado do gravador (o init do sdd-open completa o que falta "
+            "em sdd/bin/) e rode de novo; nada foi enviado.")
+    _spec = importlib.util.spec_from_file_location("sdd_fatias", _fat_py)
+    FAT = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(FAT)
+    if len(POS) == 2:
+        FAT_M = int(POS[1][1:])
+    for _k, _juiz in (("--nome", FAT.recusa_nome), ("--entrega", FAT.recusa_entrega), ("--motivo", FAT.recusa_motivo)):
+        if _k in OPC:
+            OPC[_k] = OPC[_k].strip()
+            _motivo = _juiz(OPC[_k])
+            if _motivo:
+                recusa("%s; nada foi enviado" % _motivo,
+                       "o nome é um título curto e o \"o que entrega\" uma frase; o detalhe vai para um anexo "
+                       "(roadmap-gravar.sh anexo).")
+            if "docs-varredura:" in OPC[_k].lower():
+                # G14 (como na decisão da s2): a dispensa viajaria com o dado numa linha pública
+                recusa("a fatia traz a dispensa \"docs-varredura:\", que não vale aqui; nada foi enviado",
+                       "tire a dispensa e o dado que ela protegia: um CPF/CNPJ de exemplo vai num anexo.")
 
 
 
@@ -607,7 +698,7 @@ def aplicar(texto):
         f.blocos.insert(pos, [fid, ls])
         return f.texto()
     f.bloco(fid)
-    if VERBO in ("ficha", "investigacao", "anexo", "decisao"):
+    if VERBO in ("ficha", "investigacao", "anexo", "decisao", "fatia"):
         return texto   # a fila não muda; o documento vai no commit (FICHA_NOVA, INVEST_NOVA ou ANEXO_NOVA)
     if VERBO == "conta":
         if NAO_FAZER and f.ler(fid, "decisao") is None:
@@ -779,14 +870,14 @@ def buscar():
 
 
 FID = MSG = CAMINHO_FICHA = CAMINHO_INVEST = FICHA_DA_VEZ = INVEST_DA_VEZ = CAMINHO_CONTA = CONTA_DA_VEZ = None
-CAMINHO_ANEXO = CAMINHO_DEC = None
+CAMINHO_ANEXO = CAMINHO_DEC = CAMINHO_FAT = None
 
 
 def preparar(fid):
     """F59: o estado que depende do código da frente. No incluir, refeito a cada tentativa (o código pode mudar no
     reenvio); nos outros verbos, uma vez, com o <ID> dado. O marcador vira o código antes de validar e de gravar."""
     global FID, MSG, CAMINHO_FICHA, CAMINHO_INVEST, FICHA_DA_VEZ, INVEST_DA_VEZ, CAMINHO_CONTA, CONTA_DA_VEZ
-    global CAMINHO_ANEXO, CAMINHO_DEC
+    global CAMINHO_ANEXO, CAMINHO_DEC, CAMINHO_FAT
     FID = fid
     MSG = {"criar": "roadmap: criar a fila", "tese": "roadmap: tese"}.get(VERBO) or "roadmap: %s %s" % (VERBO, fid)
     CAMINHO_FICHA = "%s/%s.md" % (FICHAS, fid) if fid else None
@@ -800,6 +891,8 @@ def preparar(fid):
         MSG = "roadmap: anexo %s %s" % (fid, ARQ_ANEXO)
     if VERBO == "decisao":   # F62 s2: a mensagem leva o código da decisão, que só sai com o arquivo da padrão
         CAMINHO_DEC = "%s/%s.md" % (DEC.PASTA, fid)
+    if VERBO == "fatia":     # F62 s3: a mensagem leva o código da fatia, que no incluir só sai com o arquivo da padrão
+        CAMINHO_FAT = "%s/%s.md" % (FAT.PASTA, fid)
 
 
 def proximo_codigo(base, texto):
@@ -1048,6 +1141,183 @@ def sem_codigo(linha):
     return re.sub(r"^- DEC-[0-9]+ · ", "", linha)
 
 
+# --- F62 s3: a fatia planejada -------------------------------------------------------------------------------------
+RE_FASE_DOC = re.compile(r"^(?:ESCOPO|BRAINSTORM|DEFINE|DESIGN|BUILD_REPORT)_(.+)\.md$")
+RE_LEDGER_NOME = re.compile(r"^(s[1-9][0-9]*)_")
+
+
+def features_da_fatia(texto):
+    """As features da linha features: da frente (Decision 3), ou recusa."""
+    feats = [x.strip() for x in (Fila(texto).ler(FID, "features") or "").split(",") if x.strip()]
+    if not feats:
+        recusa("a frente %s não tem feature na fila; nada foi enviado" % FID,
+               "a fatia é de uma feature: acrescente-a com roadmap-gravar.sh feature %s <FEATURE>." % FID)
+    return feats
+
+
+def fatias_da_padrao(base, feats):
+    """(publicadas, ocupados): os s<m> com ledger de alguma feature da frente na padrão, e todos os s<m> que já têm
+    ledger ou documento de fase (o documento sem sufixo é a s1)."""
+    publicadas = set()
+    for nome in git_ok("ls-tree", "-r", "--name-only", base, "--",
+                       *["sdd/releases/%s/" % f for f in feats]).splitlines():
+        arq = os.path.basename(nome)
+        if not arq.endswith(".yaml") or arq.startswith("CURATOR"):
+            continue
+        rc, dados, _ = git_bytes("show", "%s:%s" % (base, nome))
+        m = re.search(r"^slice_id:\s*[\"']?(s[1-9][0-9]*)[\"']?\s*(?:#.*)?$",
+                      dados.decode("utf-8", errors="replace"), re.M) if rc == 0 else None
+        m = m or RE_LEDGER_NOME.match(arq)
+        if m:
+            publicadas.add(int(m.group(1)[1:]))
+    ocupados = set(publicadas)
+    for nome in git_ok("ls-tree", "-r", "--name-only", base, "--", "sdd/features", "sdd/archive",
+                       "sdd/reports").splitlines():
+        m = RE_FASE_DOC.match(os.path.basename(nome))
+        if not m:
+            continue
+        for feat in feats:
+            if m.group(1) == feat:
+                ocupados.add(1)
+            elif m.group(1).startswith(feat + "_s") and re.match(r"^[1-9][0-9]*$", m.group(1)[len(feat) + 2:]):
+                ocupados.add(int(m.group(1)[len(feat) + 2:]))
+    return publicadas, ocupados
+
+
+def codigo_opc(k):
+    v = (OPC.get(k) or "").strip()
+    return int(v[1:]) if v else None
+
+
+def montar_fatia(atual, base, texto):
+    """F62 s3: (linha nova, código, arquivo novo) sobre o arquivo da padrão desta tentativa; recusa o que o DEFINE
+    recusa e o arquivo fora do molde (o gravador nunca regrava um arquivo que o leitor reprova)."""
+    lidas, erros = FAT.ler(atual or "")
+    if erros:
+        for n, motivo in erros[:5]:
+            print("🔴 %s:%d · %s" % (CAMINHO_FAT, n, motivo))
+        recusa("o arquivo %s na origin/%s está fora do molde; nada foi enviado" % (CAMINHO_FAT, PADRAO),
+               "corrija o arquivo com a pessoa, na branch padrão (as linhas acima dizem onde), e rode de novo.")
+    publicadas, ocupados = fatias_da_padrao(base, features_da_fatia(texto))
+    no_arquivo = {f.m: f for f in lidas}
+    existem = set(no_arquivo) | publicadas
+    dep, antes = codigo_opc("--depois-de"), codigo_opc("--antes-de")
+    ver = "veja as fatias com: bash sdd/bin/roadmap.sh fatias %s." % FID
+    if antes is not None and antes not in no_arquivo:
+        recusa("a fatia s%d não está em %s; nada foi enviado" % (antes, CAMINHO_FAT),
+               "--antes-de aponta uma fatia do arquivo; %s" % ver)
+    if FAT_M is None:   # incluir
+        m = FAT.proximo(ocupados | set(no_arquivo))
+        if dep is not None and dep not in existem:
+            recusa("a fatia s%d não existe; nada foi enviado" % dep, "--depois-de aponta uma fatia que existe; " + ver)
+        linha = FAT.montar(m, OPC["--nome"], OPC["--entrega"], dep)
+        novo = FAT.incluir(atual, FID, linha, antes)
+    else:
+        m = FAT_M
+        if m not in no_arquivo:
+            recusa("a fatia s%d não está em %s; nada foi enviado" % (m, CAMINHO_FAT),
+                   "só uma fatia do arquivo se edita ou descarta; " + ver)
+        f = no_arquivo[m]
+        if f.descarte is not None:
+            recusa("a fatia s%d já está descartada; nada foi enviado" % m,
+                   "a linha fica como está; para voltar ao plano, inclua uma fatia nova.")
+        if "--descartar" in OPC:
+            if m in publicadas:
+                recusa("a fatia s%d já foi publicada e não se descarta; nada foi enviado" % m,
+                       "a publicação é fato (o ledger); planeje o que muda numa fatia nova.")
+            linha = FAT.montar(m, f.nome, f.entrega, f.depende, (DATA, OPC["--motivo"]))
+        else:
+            if "--depois-de" in OPC:
+                if dep is not None and (dep == m or dep not in existem):
+                    recusa("a fatia s%d não pode depender de s%d; nada foi enviado" % (m, dep),
+                           "--depois-de aponta outra fatia que existe; " + ver)
+            else:
+                dep = f.depende
+            linha = FAT.montar(m, OPC.get("--nome", f.nome), OPC.get("--entrega", f.entrega), dep)
+        novo = FAT.trocar(atual, m, linha)
+        if antes is not None:
+            if antes == m:
+                recusa("mover s%d antes dela mesma; nada foi enviado" % m, "passe outra fatia em --antes-de.")
+            novo = FAT.mover(novo, m, antes)
+        elif "--fim" in OPC:
+            novo = FAT.mover(novo, m, None)
+        if novo == atual:
+            print("nada muda na fatia s%d de %s." % (m, FID))
+            fim(10)
+    erros_novos = FAT.ler(novo)[1]
+    if erros_novos:
+        for n, motivo in erros_novos[:5]:
+            print("🔴 %s:%d · %s" % (CAMINHO_FAT, n, motivo))
+        recusa("a mudança deixaria %s fora do molde; nada foi enviado" % CAMINHO_FAT,
+               "a dependência fecharia um ciclo: aponte outra fatia em --depois-de.")
+    return linha, m, novo
+
+
+def fatia_ja_aplicada(atual):
+    """O editar ou o descartar pedido já está no arquivo da padrão: a linha s<m> é a que montamos e, com --antes-de ou
+    --fim, ela está nessa posição. Outras linhas podem ter mudado (revisão do código, rodada 1, R3)."""
+    lidas = FAT.ler(atual or "")[0]
+    codigos = [f.m for f in lidas]
+    alvo = next((f for f in lidas if f.m == FAT_M), None)
+    if alvo is None or alvo.bruta != FAT_LINHA:
+        return False
+    antes = codigo_opc("--antes-de")
+    i = codigos.index(FAT_M)
+    if antes is not None:
+        return i + 1 < len(codigos) and codigos[i + 1] == antes
+    if "--fim" in OPC:
+        return i == len(codigos) - 1
+    return True
+
+
+# --- F62 s3: a conferência da versão do gravador (Decision 6) -------------------------------------------------------
+VIZINHOS = ("roadmap-gravar.sh", "roadmap.sh", "decisoes.py", "fatias.py", "carteira.sh", "docs-varredura.sh",
+            "docs-varredura.py")
+
+
+def historico_de(base, rel):
+    """{blob que a padrão já teve em <rel> e trocou: data do commit que o trocou}, de um git log só."""
+    # revisão do código, rodada 1, R1: --full-history -m também mostra a troca feita na resolução de um merge
+    rc, saida, _ = git("log", "--format=%x00%cs", "--raw", "--no-abbrev", "--no-renames", "--full-history", "-m", base,
+                       "--", rel)
+    antigos, data = {}, None
+    for l in (saida.splitlines() if rc == 0 else []):
+        if l.startswith("\x00"):
+            data = l[1:].strip()
+        elif l.startswith(":"):
+            campos = l.split("\t", 1)[0].split()
+            if len(campos) >= 4 and data:
+                antigos.setdefault(campos[2], data)   # do mais novo ao mais velho: vale a 1ª troca vista
+    return antigos
+
+
+def conferir_versao(base):
+    """Recusa (2) quando o gravador ou um vizinho que ele roda é igual a uma versão antiga do sdd/bin/<nome> da padrão;
+    avisa e segue quando é diferente e fora do histórico; segue calado quando igual ou ausente na padrão."""
+    pasta = os.environ.get("SDD_ROADMAP_BIN", "")
+    for n in VIZINHOS:
+        local = os.path.join(pasta, n)
+        if not os.path.isfile(local):
+            continue
+        rel = "sdd/bin/" + n
+        rc, atual, _ = git("rev-parse", "--verify", "-q", "%s:%s" % (base, rel))
+        if rc != 0:
+            continue
+        rc, meu, _ = git("hash-object", "--path=" + rel, local)
+        meu, atual = meu.strip(), atual.strip()
+        if rc != 0 or meu == atual:
+            continue
+        quando = historico_de(base, rel).get(meu)
+        if quando:
+            print("🛑 roadmap-gravar: o %s desta pasta é uma versão antiga do da origin/%s (trocada em %s); nada foi "
+                  "enviado." % (rel, PADRAO, quando))
+            fim(2, "atualize esta pasta com a branch padrão (git pull na %s; numa frente, git merge origin/%s) e rode de "
+                   "novo; se o arquivo antigo está aí de propósito (ex.: reinstalado do pacote), envie-o antes para a "
+                   "origin/%s." % (PADRAO, PADRAO, PADRAO))
+        print("⚠️  o %s desta pasta difere do da origin/%s e não é uma versão dela: gravando com o desta pasta."
+              % (rel, PADRAO))
+
+
 DEC_VARRIDAS = set()
 primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual, tese_atual, anexo_atual)
 INVEST_VARRIDAS = set()
@@ -1073,8 +1343,12 @@ if VERBO != "incluir":
     if FICHA_DA_VEZ is not None:
         validar_ficha(FICHA_DA_VEZ)
     varrer_invest()
+FAT_VARRIDAS = set()
+FAT_LINHA = None
 for tentativa in (1, 2):
     base, texto = buscar()
+    if tentativa == 1:
+        conferir_versao(base)   # F62 s3 (Decision 6): em todo verbo, com e sem --push
     if primeiro is not None and VERBO == "incluir" and base == primeiro[5]:
         # F59 (revisão do DESIGN, N1): o 1º push entrou e só a resposta se perdeu; a prova é a ponta da padrão ser o
         # próprio commit enviado (conteúdo igual vindo de outra sessão não é o nosso envio)
@@ -1112,7 +1386,21 @@ for tentativa in (1, 2):
         if any(_estado[d.n] is None and sem_codigo(d.bruta) == sem_codigo(DEC_LINHA) for d in _lidas):
             print("ENVIADO: a origin/%s já tem esta decisão (o 1º envio tinha entrado)." % PADRAO)
             fim(0, "nas outras pastas, git fetch origin para ver a decisão nova.")
-    if primeiro is not None and VERBO != "incluir" and VERBO != "decisao":
+    fat_atual = doc_em(base, CAMINHO_FAT) if VERBO == "fatia" else None   # F62 s3
+    if primeiro is not None and VERBO == "fatia":
+        # F62 s3 (Decision 5): a ponta da padrão é o nosso commit, ou o arquivo já é o que pedimos ⇒ o 1º envio entrou;
+        # no editar e no descartar, a linha s<m> mudada por outra sessão ⇒ para, sem apagar a mudança dela
+        _lidas = {f.m: f for f in FAT.ler(fat_atual or "")[0]}
+        _antes = {f.m: f for f in FAT.ler(primeiro[8] or "")[0]}
+        if base == primeiro[5] or (FAT_M is not None and fatia_ja_aplicada(fat_atual)):
+            print("ENVIADO: a origin/%s já tem esta mudança da fatia (o 1º envio tinha entrado)." % PADRAO)
+            fim(0, "nas outras pastas, git fetch origin para ver as fatias novas.")
+        if FAT_M is not None and (_lidas.get(FAT_M) and _lidas[FAT_M].bruta) != (_antes.get(FAT_M) and _antes[FAT_M].bruta):
+            print("🛑 roadmap-gravar: a fatia s%d de %s mudou na origin/%s enquanto esta gravação era enviada; nada foi "
+                  "enviado." % (FAT_M, FID, PADRAO))
+            fim(20, "rode bash sdd/bin/roadmap.sh fatias %s, veja a fatia nova e peça a mudança de novo se ela ainda vale."
+                % FID)
+    if primeiro is not None and VERBO not in ("incluir", "decisao", "fatia"):
         if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_DA_VEZ)
                 and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)
                 and (CONTA_NOVA is None or conta_atual == CONTA_DA_VEZ)
@@ -1159,6 +1447,16 @@ for tentativa in (1, 2):
             DEC_VARRIDAS.add(DEC_LINHA)
         MSG = "roadmap: decisao %s DEC-%d" % (FID, DEC_N)
         arquivos[CAMINHO_DEC] = dec_novo
+    if VERBO == "fatia":
+        codigo_antes = primeiro[4] if primeiro is not None else None
+        FAT_LINHA, FAT_N, fat_novo = montar_fatia(fat_atual, base, texto)
+        if codigo_antes is not None and codigo_antes != "s%d" % FAT_N:
+            print("⚠️  o código mudou: %s → s%d (outra sessão gravou uma fatia)" % (codigo_antes, FAT_N))
+        if FAT_LINHA not in FAT_VARRIDAS:
+            varrer(FAT_LINHA + "\n", "fatia.md", "a fatia")
+            FAT_VARRIDAS.add(FAT_LINHA)
+        MSG = "roadmap: fatia %s s%d" % (FID, FAT_N)
+        arquivos[CAMINHO_FAT] = fat_novo
     if FICHA_NOVA is not None:
         if VERBO == "incluir" and ficha_atual is not None:
             recusa("já existe a ficha %s na origin/%s" % (CAMINHO_FICHA, PADRAO),
@@ -1196,13 +1494,15 @@ for tentativa in (1, 2):
             print("o anexo %s já está assim na origin/%s." % (CAMINHO_ANEXO, PADRAO))
             fim(10)
         arquivos[CAMINHO_ANEXO] = ANEXO_NOVA
-    if VERBO in ("ficha", "investigacao", "tese", "anexo", "decisao") or (VERBO == "conta" and novo == texto):
+    if VERBO in ("ficha", "investigacao", "tese", "anexo", "decisao", "fatia") or (VERBO == "conta" and novo == texto):
         del arquivos[FILA]   # a fila não muda: o commit leva só o documento
     commit = montar_commit(base, arquivos, MSG)
     if primeiro is None:
         primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit, conta_atual, tese_atual, anexo_atual)
         if VERBO == "decisao":   # F62 s2: o código e o arquivo desta tentativa, para o reenvio
             primeiro = (texto, novo, None, None, "DEC-%d" % DEC_N, commit, None, None, dec_atual)
+        if VERBO == "fatia":     # F62 s3: o código e o arquivo desta tentativa, para o reenvio
+            primeiro = (texto, novo, None, None, "s%d" % FAT_N, commit, None, None, fat_atual)
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
                                       lineterm=""):
@@ -1226,6 +1526,10 @@ for tentativa in (1, 2):
         if VERBO == "decisao":
             for l in difflib.unified_diff((dec_atual or "").splitlines(), dec_novo.splitlines(),
                                           "a/" + CAMINHO_DEC, "b/" + CAMINHO_DEC, lineterm=""):
+                print(l)
+        if VERBO == "fatia":
+            for l in difflib.unified_diff((fat_atual or "").splitlines(), fat_novo.splitlines(),
+                                          "a/" + CAMINHO_FAT, "b/" + CAMINHO_FAT, lineterm=""):
                 print(l)
         if TESE_NOVA is not None:
             for l in difflib.unified_diff((tese_atual or "").splitlines(), TESE_NOVA.splitlines(),

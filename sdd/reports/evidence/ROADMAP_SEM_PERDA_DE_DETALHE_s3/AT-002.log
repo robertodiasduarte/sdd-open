@@ -1,0 +1,13 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT002_EditarDescartar)
+test_descartar_deixa_a_linha_com_data_e_motivo (test_f62_fatia.AT002_EditarDescartar) ... ok
+test_editar_a_posicao (test_f62_fatia.AT002_EditarDescartar) ... ok
+test_editar_muda_so_a_linha (test_f62_fatia.AT002_EditarDescartar) ... ok
+test_fim_de_linha_misturado_fica_byte_a_byte (test_f62_fatia.AT002_EditarDescartar) ... ok
+test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar) ... ok
+test_ultima_linha_sem_quebra_fica_sem_quebra (test_f62_fatia.AT002_EditarDescartar) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.826s
+
+OK
+[exit=0]

@@ -364,7 +364,7 @@ def secao(texto: str, titulo: str, nivel: str) -> str:
 class TextosDaFrente(unittest.TestCase):
     def test_at007_modo_da_sdd_roadmap(self):
         texto = SKILL.read_text(encoding="utf-8")
-        self.assertIn('version: "1.9.0"', texto)
+        self.assertIn('version: "1.10.0"', texto)
         modo = re.sub(r"\s+", " ", secao(texto, "Decisões que estão nas fichas", "###"))
         for frase in ("roadmap.sh decisoes --na-ficha", "o que já está no registro não é proposto de novo",
                       "uma decisão por vez", "**sem** `--push`", "regra de toda gravação", "`--decidida --por <quem>`",

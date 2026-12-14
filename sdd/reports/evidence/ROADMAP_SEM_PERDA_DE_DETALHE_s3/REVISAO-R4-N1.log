@@ -1,0 +1,6 @@
+$ bash sdd/bin/roadmap.sh fatias --checar ciclo.md  (s1 ↔ s2, s3 depois de s1)
+🔴 ciclo.md:1 · s1 está num ciclo de dependência
+🔴 ciclo.md:2 · s2 está num ciclo de dependência
+→ corrija as linhas acima (o molde: - s<m> · <nome> · <o que entrega>[ · depois de s<j>]).
+RESULTADO: REPROVOU
+[exit=2]

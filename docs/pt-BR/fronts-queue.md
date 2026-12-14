@@ -101,6 +101,7 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |
 | `investigacao <ID> --de <arquivo>` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB) |
 | `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <quem>` | acrescenta uma decisão datada a `sdd/decisoes/<ID>.md` (um commit só com ele; veja abaixo) |
+| `fatia <ID> --nome <nome> --entrega <texto> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--depois-de s<j>\|""] [--antes-de s<j> \| --fim]` · `fatia <ID> s<m> --descartar --motivo <texto>` | inclui, edita ou descarta uma fatia planejada em `sdd/fatias/<ID>.md` (um commit só com ele; veja abaixo) |
 | `anexo <ID> --de <arquivo> [--nome <nome>] [--aceito-nao-conferido]` | grava ou troca um documento de apoio da frente em `sdd/anexos/<ID>/<nome>.<ext>` (um commit só com ele; nome reduzido a `[a-z0-9-]`, até 60; `md`, `txt`, `csv`, `json`, `yaml` ou `yml`; até 100 KB) |
 | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
@@ -175,10 +176,27 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   `roadmap.sh decisoes --checar <arquivo>` confere o molde. `roadmap.sh decisoes --na-ficha [<ID>]` lista, só lendo,
   o texto de `## Decisões` das fichas da branch padrão (`<ID> · <k> · <texto>`, com a contagem do registro da frente),
   para a `sdd-roadmap` propor gravar cada uma com `decisao`, uma por vez e com OK. Não é a chave `decisao:` da fila
-  (encerrada ou descartada). Dois limites: o gravador não sabe quem decidiu de verdade (o `--por` é o que o agente
-  digita; a barreira é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o
-  Prompt de início sem as decisões. Pede o pacote `v2.56.0` ou mais novo.
-- **Tirar um dado pessoal que entrou.** Anexo, investigação e decisão ficam no histórico do git: regravar o arquivo
+  (encerrada ou descartada). Dois limites: o gravador não sabe quem decidiu de verdade (o `--por` é o que o agente digita; a barreira
+  é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o Prompt de início
+  sem as decisões. Pede o pacote `v2.56.0` ou mais novo.
+- **Fatias planejadas.** `sdd/fatias/<ID>.md`: uma linha por fatia, na ordem planejada, gravada só pelo verbo `fatia` —
+  `- s<m> · <nome> · <o que entrega>[ · depois de s<j>][ · descartada AAAA-MM-DD: <motivo>]`. O gravador dá o código
+  (1 + o maior do arquivo, dos ledgers e dos documentos de fase de todas as features da frente). Editar muda só a linha
+  `s<m>` (e a posição, com `--antes-de` ou `--fim`); descartar deixa a linha, com a data e o motivo, e a publicada não se
+  descarta. Nome até 80 caracteres, sem `·`; o que entrega até 300; motivo até 200; os três passam pelo
+  `docs-varredura`, sem a dispensa `docs-varredura: aceito`. O estado não se escreve: `roadmap.sh fatias <ID>` o deriva
+  (`publicada <rótulo>` pelo ledger, `em construção` quando há documento de fase da fatia na padrão ou na branch aberta
+  da frente, `planejada`, ou o `descartada` escrito) e marca com ⚠️ a dependência que não existe; o `estado` acrescenta
+  as não publicadas à linha `fatias:`, o `proximo` diz `s<m> <nome>` da primeira planejada em vez de "decidir a próxima
+  fatia" (só sem `proxima:`) e o `ficha <ID> --prompt` termina com a lista. `roadmap.sh fatias --checar <arquivo>`
+  confere o molde. O `quadro` e o `--json` nunca leem `sdd/fatias/`. Frente com as fatias em texto na ficha passa-as à
+  mão, uma por chamada. Pede o pacote `v2.57.0` ou mais novo.
+- **Versão do gravador.** Em todo verbo, com e sem `--push`, o gravador e os vizinhos que ele roda (`roadmap.sh`,
+  `decisoes.py`, `fatias.py`, `carteira.sh`, `docs-varredura.sh` e `.py`) são comparados com o `sdd/bin/<nome>` da `origin/<padrão>`: igual a
+  uma versão antiga do histórico dela ⇒ 2, nada enviado (atualize a pasta: `git pull`, ou `git merge origin/<padrão>`
+  numa frente); diferente e fora do histórico ⇒ uma linha de aviso, e grava; ausente na padrão ⇒ nada.
+- **Tirar um dado pessoal que entrou.** Anexo, investigação, decisão e fatia planejada (`sdd/fatias/`) ficam no
+  histórico do git: regravar o arquivo
   não apaga a versão antiga. Se um dado pessoal entrou, tirá-lo é decisão do dono do repositório: reescrever o
   histórico com `git filter-repo` (por exemplo, `git filter-repo --replace-text <arquivo>`), enviar a branch padrão
   com força e pedir a quem tem clone ou fork que clone de novo; até lá, eles guardam uma cópia. A varredura antes do

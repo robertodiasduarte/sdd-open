@@ -1,0 +1,88 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT002_EditarDescartar)
+# sabotagem: sdd/bin/fatias.py: «    ls[i] = linha + _fim(ls[i])» → «    ls = [linha]» (cópia de HEAD 50d58bba)
+# sem a sabotagem: exit 0
+test_descartar_deixa_a_linha_com_data_e_motivo (test_f62_fatia.AT002_EditarDescartar) ... ERROR
+test_editar_a_posicao (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+test_editar_muda_so_a_linha (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+test_fim_de_linha_misturado_fica_byte_a_byte (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar) ... ok
+test_ultima_linha_sem_quebra_fica_sem_quebra (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+
+======================================================================
+ERROR: test_descartar_deixa_a_linha_com_data_e_motivo (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nzGYF1/copia/tests/test_f62_fatia.py", line 145, in test_descartar_deixa_a_linha_com_data_e_motivo
+    self.assertEqual(self.linhas()[2], "- s3 · c · o c · descartada %s: virou outra frente" % HOJE)
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_editar_a_posicao (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nzGYF1/copia/tests/test_f62_fatia.py", line 138, in test_editar_a_posicao
+    self.ok("F1", "s3", "--antes-de", "s1")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nzGYF1/copia/tests/test_f62_fatia.py", line 38, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<stdin>", line 1324, in <module>
+  File "<stdin>", line 1113, in montar_fatia
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nzGYF1/copia/sdd/bin/fatias.py", line 191, in mover
+    ls.insert(idx[antes_de] if antes_de is not None else max(idx.values() or [len(ls) - 1]) + 1, linha)
+              ~~~^^^^^^^^^^
+KeyError: 1
+
+
+======================================================================
+FAIL: test_editar_muda_so_a_linha (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nzGYF1/copia/tests/test_f62_fatia.py", line 111, in test_editar_muda_so_a_linha
+    self.assertEqual(self.linhas(), ["- s1 · a · o a", "- s2 · b · o b novo · depois de s1", "- s3 · c · o c"])
+AssertionError: Lists differ: ['- s2 · b · o b novo · depois de s1'] != ['- s1 · a · o a', '- s2 · b · o b novo · depois de s1', '- s3 · c · o c']
+
+First differing element 0:
+'- s2 · b · o b novo · depois de s1'
+'- s1 · a · o a'
+
+Second list contains 2 additional elements.
+First extra element 1:
+'- s2 · b · o b novo · depois de s1'
+
+- ['- s2 · b · o b novo · depois de s1']
++ ['- s1 · a · o a', '- s2 · b · o b novo · depois de s1', '- s3 · c · o c']
+
+======================================================================
+FAIL: test_fim_de_linha_misturado_fica_byte_a_byte (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nzGYF1/copia/tests/test_f62_fatia.py", line 121, in test_fim_de_linha_misturado_fica_byte_a_byte
+    self.ok("F1", "s3", "--antes-de", "s1")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nzGYF1/copia/tests/test_f62_fatia.py", line 38, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : 🛑 roadmap-gravar: a fatia s1 não está em sdd/fatias/F1.md; nada foi enviado
+→ --antes-de aponta uma fatia do arquivo; veja as fatias com: bash sdd/bin/roadmap.sh fatias F1.
+RESULTADO: REPROVOU
+
+
+======================================================================
+FAIL: test_ultima_linha_sem_quebra_fica_sem_quebra (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.nzGYF1/copia/tests/test_f62_fatia.py", line 133, in test_ultima_linha_sem_quebra_fica_sem_quebra
+    self.assertEqual(bruto, CABECALHO + "- s1 · a · o a novo\n- s2 · b · o b")
+AssertionError: '- s1 · a · o a novo' != '# Fatias da frente F1\n\n<!-- Gravado só [119 chars] o b'
+- - s1 · a · o a novo
++ # Fatias da frente F1
+
+<!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem das linhas é a ordem planejada. -->
+
+- s1 · a · o a novo
+- s2 · b · o b
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.597s
+
+FAILED (failures=4, errors=1)
+[exit=1]

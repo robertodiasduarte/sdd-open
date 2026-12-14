@@ -216,6 +216,8 @@ roadmap:
     - "ficha"
     - "codigo"
     - "ref"
+    - "decisoes"
+    - "fatias"
   chaves:
     - "formato"
     - "corte"
@@ -268,6 +270,9 @@ roadmap:
       - "investigacao"
       - "conta"
       - "tese"
+      - "anexo"
+      - "decisao"
+      - "fatia"
     envio: "só com --push; recusado ⇒ busca e reaplica o verbo uma vez; a mesma frente mudada em outra sessão ⇒ 20; nunca força"
     exits:
       ok: "0"
@@ -276,7 +281,8 @@ roadmap:
       pulado: "11"
       bloqueado: "20"
       uso: "64"
-    garantias: "num commit sobre origin/<padrão> buscada mudam só sdd/ROADMAP.md e, quando o verbo os traz, sdd/frentes/<ID>.md (--ficha, ficha), sdd/investigacoes/<ID>.md (--investigacao, investigacao), sdd/contas/<ID>.md (--conta, conta) e sdd/TESE.md (--tese, tese); nenhuma pasta, índice ou branch local muda"
+    garantias: "num commit sobre origin/<padrão> buscada mudam só sdd/ROADMAP.md e, quando o verbo os traz, sdd/frentes/<ID>.md (--ficha, ficha), sdd/investigacoes/<ID>.md (--investigacao, investigacao), sdd/contas/<ID>.md (--conta, conta), sdd/TESE.md (--tese, tese), sdd/anexos/<ID>/ (anexo), sdd/decisoes/<ID>.md (decisao) e sdd/fatias/<ID>.md (fatia); nenhuma pasta, índice ou branch local muda"
+    versao: "em todo verbo: o gravador ou um vizinho que ele roda igual a uma versão antiga do da origin/<padrão> ⇒ 2, nada enviado; diferente e fora do histórico ⇒ aviso e grava"
     conta: "a conta e a tese são conferidas pelo carteira.sh (conferir --tese, conferir-tese) antes do commit, a cada tentativa; R$ seguido de número num texto que sai no quadro é recusado"
   carteira:
     script: "`sdd/bin/carteira.sh`"

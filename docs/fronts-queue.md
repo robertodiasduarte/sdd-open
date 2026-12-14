@@ -101,6 +101,7 @@ forces.
 | `ficha <ID> --de <file>` | writes or replaces the front's card (one commit with only it) |
 | `investigacao <ID> --de <file>` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB) |
 | `decisao <ID> --texto <text> [--decidida] [--por <who>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <who>` | appends a dated decision to `sdd/decisoes/<ID>.md` (one commit with only it; see below) |
+| `fatia <ID> --nome <name> --entrega <text> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--depois-de s<j>\|""] [--antes-de s<j> \| --fim]` · `fatia <ID> s<m> --descartar --motivo <text>` | adds, edits or drops a planned slice in `sdd/fatias/<ID>.md` (one commit with only it; see below) |
 | `anexo <ID> --de <file> [--nome <name>] [--aceito-nao-conferido]` | writes or replaces a supporting document of the front at `sdd/anexos/<ID>/<name>.<ext>` (one commit with only it; name reduced to `[a-z0-9-]`, up to 60; `md`, `txt`, `csv`, `json`, `yaml` or `yml`; up to 100 KB) |
 | `feature <ID> <FEATURE>` | adds a feature to a front |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
@@ -189,7 +190,25 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   same as the queue key `decisao:` (closed or dropped). Two limits: the writer cannot know who really decided (`--por` is what the agent types; the barrier is the
   person's OK on the full line); and an outdated clone, with an old `roadmap.sh`, shows the start prompt without the
   decisions. Needs package `v2.56.0` or newer.
-- **Removing personal data that got in.** Attachments, investigations and decisions live in git history: rewriting
+- **Planned slices.** `sdd/fatias/<ID>.md`: one line per slice, in the planned order, written only by the `fatia` verb —
+  `- s<m> · <name> · <what it delivers>[ · depois de s<j>][ · descartada YYYY-MM-DD: <reason>]`. The writer gives the
+  code (1 + the highest in the file, in the ledgers and in the phase documents of every feature of the front). Editing
+  changes only line `s<m>` (and its position, with `--antes-de` or `--fim`); dropping keeps the line, with the date and
+  the reason, and a published slice is never dropped. Name up to 80 characters, without `·`; what it delivers up to
+  300; reason up to 200; the three go through `docs-varredura`, without the `docs-varredura: aceito` waiver. The state
+  is not written: `roadmap.sh fatias <ID>` derives it (`publicada <label>` from the ledger, `em construção` when a
+  phase document of the slice exists in the default branch or in the front's open branch, `planejada`, or the written
+  `descartada`) and marks with ⚠️ a dependency that does not exist; `estado` adds the unpublished ones to the
+  `fatias:` line, `proximo` says `s<m> <name>` of the first planned one instead of "decidir a próxima fatia" (only
+  without `proxima:`), and `ficha <ID> --prompt` ends with the list. `roadmap.sh fatias --checar <file>` checks the
+  format. `quadro` and `--json` never read `sdd/fatias/`. A front with its slices written as text in the card is
+  moved by hand, one call per slice. Needs package `v2.57.0` or newer.
+- **Writer version.** In every verb, with or without `--push`, the writer and the neighbours it runs (`roadmap.sh`,
+  `decisoes.py`, `fatias.py`, `carteira.sh`, `docs-varredura.sh` and `.py`) are compared with `sdd/bin/<name>` of `origin/<default>`: equal to
+  an old version in its history ⇒ 2, nothing sent (update the folder: `git pull`, or `git merge origin/<default>` in a
+  front); different and outside the history ⇒ one warning line, and it writes; missing in the default branch ⇒ nothing.
+- **Removing personal data that got in.** Attachments, investigations, decisions and planned slices (`sdd/fatias/`)
+  live in git history: rewriting
   the queue file does not erase the old version. If personal data got in, removing it is the repository owner's
   decision: rewrite history with `git filter-repo` (for example `git filter-repo --replace-text <file>`), force-push
   the default branch, and ask whoever has a clone or a fork to clone again; until then, they keep a copy. The scan

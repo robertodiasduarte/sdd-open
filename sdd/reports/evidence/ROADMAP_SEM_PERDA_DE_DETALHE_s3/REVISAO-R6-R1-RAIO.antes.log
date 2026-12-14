@@ -1,0 +1,106 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT001_Incluir.test_codigo_conta_todas_as_features_da_frente test_f62_fatia.AT003_Recusas.test_descartar_publicada_por_uma_feature_anterior_recusa test_f62_fatia.AT005_Leitor.test_frente_com_duas_features_conta_as_publicadas_de_todas test_f62_fatia.AT006_EstadoProximoPrompt.test_ficha_prompt_so_com_descartadas_mantem_o_bloco test_f62_fatia.AT008_Versao.test_varredura_antiga_tambem_recusa test_f62_fatia.AT008_Versao.test_carteira_antiga_tambem_recusa test_f62_fatia.AT010_Docs.test_contrato_de_maquina)
+test_codigo_conta_todas_as_features_da_frente (test_f62_fatia.AT001_Incluir) ... FAIL
+test_descartar_publicada_por_uma_feature_anterior_recusa (test_f62_fatia.AT003_Recusas) ... FAIL
+test_frente_com_duas_features_conta_as_publicadas_de_todas (test_f62_fatia.AT005_Leitor) ... FAIL
+test_ficha_prompt_so_com_descartadas_mantem_o_bloco (test_f62_fatia.AT006_EstadoProximoPrompt) ... FAIL
+test_varredura_antiga_tambem_recusa (test_f62_fatia.AT008_Versao) ... FAIL
+test_carteira_antiga_tambem_recusa (test_f62_fatia.AT008_Versao) ... FAIL
+test_contrato_de_maquina (test_f62_fatia.AT010_Docs) ... FAIL
+
+======================================================================
+FAIL: test_codigo_conta_todas_as_features_da_frente (test_f62_fatia.AT001_Incluir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 81, in test_codigo_conta_todas_as_features_da_frente
+    self.assertEqual(self.linhas(), ["- s4 · a · o a"])
+AssertionError: Lists differ: ['- s1 · a · o a'] != ['- s4 · a · o a']
+
+First differing element 0:
+'- s1 · a · o a'
+'- s4 · a · o a'
+
+- ['- s1 · a · o a']
+?      ^
+
++ ['- s4 · a · o a']
+?      ^
+
+
+======================================================================
+FAIL: test_descartar_publicada_por_uma_feature_anterior_recusa (test_f62_fatia.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 170, in test_descartar_publicada_por_uma_feature_anterior_recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 69fcd5e na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_frente_com_duas_features_conta_as_publicadas_de_todas (test_f62_fatia.AT005_Leitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 311, in test_frente_com_duas_features_conta_as_publicadas_de_todas
+    self.assertIn("s1 · publicada v1.1.0", out)
+AssertionError: 's1 · publicada v1.1.0' not found in 's1 · planejada · a · o a\ns2 · planejada · b · o b\ns3 · planejada · c · o c\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_ficha_prompt_so_com_descartadas_mantem_o_bloco (test_f62_fatia.AT006_EstadoProximoPrompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 415, in test_ficha_prompt_so_com_descartadas_mantem_o_bloco
+    self.assertEqual([l for l in out.rstrip("\n").splitlines() if l][-2:], [
+AssertionError: Lists differ: ['PROMPT_SECRETO comece pelo editor.'] != ['Fatias da frente (sdd/fatias/F2.md):', '([48 chars]vo)']
+
+First differing element 0:
+'PROMPT_SECRETO comece pelo editor.'
+'Fatias da frente (sdd/fatias/F2.md):'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'(nenhuma em aberto; as descartadas ficam no arquivo)'
+
+- ['PROMPT_SECRETO comece pelo editor.']
++ ['Fatias da frente (sdd/fatias/F2.md):',
++  '(nenhuma em aberto; as descartadas ficam no arquivo)']
+
+======================================================================
+FAIL: test_varredura_antiga_tambem_recusa (test_f62_fatia.AT008_Versao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 572, in test_varredura_antiga_tambem_recusa
+    self.vizinho_antigo("docs-varredura.py")
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 565, in vizinho_antigo
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : ENVIADO: cd7fc67 na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_carteira_antiga_tambem_recusa (test_f62_fatia.AT008_Versao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 575, in test_carteira_antiga_tambem_recusa
+    self.vizinho_antigo("carteira.sh")
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 565, in vizinho_antigo
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : ENVIADO: ee01dbb na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_contrato_de_maquina (test_f62_fatia.AT010_Docs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/pre/tests/test_f62_fatia.py", line 653, in test_contrato_de_maquina
+    self.assertIn(linha, t)
+AssertionError: '      - "fatia"\n' not found in '# sdd/WORKFLOW_CONTRACTS.yaml — contrato de máquina das peças que passam de uma fase a outra.\n# Formato: só `chave: "texto"`, mapas aninhados por 2 espaços e listas `- "texto"` (lido pela stdlib, sem\n# biblioteca de YAML). tests/test_f12_textos.py confere que todo caminho entre crases existe e que os campos,\n# seções e blocos daqui batem com os briefs, o lint e o passo 11 do sdd-define.\n\nversion: "1"\n\nverify_gate:\n  runner: "`sdd/bin/verify-gate.sh`"\n  fragment: "`sdd/templates/fragments/VERIFY_GATE.md`"\n  produced_by: "`.agents/skills/sdd-define/SKILL.md` passo 8: todo DEFINE sai com um bloco ## Verify Gate executável"\n  consumed_by:\n    - "`.agents/skills/sdd-build/SKILL.md`: gate autoritativo e bloqueante; exit 2 aborta o build"\n    - "`.agents/skills/sdd-release/SKILL.md`: gate bloqueante da publicação"\n  exits:\n    ok: "0"\n    vermelho: "2"\n    inconclusivo: "3"\n    assinatura_humana: "4"\n    clarificar: "5"\n    spec_invalida: "64"\n  clarificar_motivos:\n    - "marcador ativo de ambiguidade (colchete + NEEDS CLARIFICATION + dois-pontos) fora de cerca"\n    - "linha Governança ausente ou sem valor final no ## Technical Context"\n  governanca_valores_finais:\n    - "N.A. — <motivo>"\n    - "GOVERNANCA_REVIEW_<F>.md · a aplicadas · r recusadas · d adiadas"\n    - "dispensada — <motivo>"\n\ncartografo:\n  brief: "`.agents/skills/sdd-define/references/cartografo.md`"\n  script: "`sdd/bin/contexto-lint.sh`"\n  fronteira: "`sdd/bin/governanca-fronteira.sh`"\n  activation: "passo 1.5 do sdd-define: contexto-lint.sh --sugerir decide gerar | reusar | pular"\n  campos:\n    - "ctx"\n    - "saida"\n    - "worktree"\n    - "dominio"\n  campo_redespacho: "lint"\n  snapshot: "<pasta temporária>/sdd-fronteira-<hash da raiz>/<F>/cartografo-<slug>/"\n  permitido: "sdd/contexto/<slug>.md"\n  secoes:\n    - "Escopo"\n    - "Dados"\n    - "Operações"\n    - "Interfaces"\n    - "Regras vigentes"\n    - "Landmines"\n    - "Histórico SDD"\n  retorno: "<<<CONTEXTO"\n  redespachos: "1"\n  falha: "o Define segue com CONTEXTO de domínio: nenhum (<motivo>)"\n  max_dominios: "2"\n\nrevisor_governanca:\n  brief: "`.agents/skills/sdd-governanca/references/revisor.md`"\n  skill: "`.agents/skills/sdd-governanca/SKILL.md`"\n  fronteira: "`sdd/bin/governanca-fronteira.sh`"\n  activation: "passo 11 do sdd-define, sempre, inclusive com --parar; o marcador é gravado antes do despacho"\n  campos:\n    - "define"\n    - "skill"\n    - "padrao"\n    - "worktree"\n    - "saida"\n  snapshot: "<pasta temporária>/sdd-fronteira-<hash da raiz>/<F>/governanca/"\n  permitido: "sdd/reviews/GOVERNANCA_REVIEW_<F>.md"\n  retorno: "<<<GOVERNANCA"\n  validador: "`sdd/bin/governanca-bloco.py`"\n  resultados:\n    - "NA"\n    - "REVISADO"\n    - "PADRAO_AUSENTE"\n    - "FALHA"\n  redespachos: "1"\n  falha: "o marcador fica no DEFINE e o verify-gate.sh sai 5"\n  prova_script: "gravado em sdd/tests/governanca/ e ligado ao cmd do Verify Gate pelo passo 11 do sdd-define; o Design só lista"\n\ncurador:\n  brief: "`.agents/skills/sdd-playbook/references/curator.md`"\n  script: "`sdd/bin/playbook-curator.sh`"\n  fronteira: "`sdd/bin/governanca-fronteira.sh`"\n  activation: "lote de curadoria da sdd-playbook (references/lote.md), sob demanda, uma vez por entrada da fila que o --conferir-entrada aprovou; a sdd-release só colhe (--enfileirar)"\n  campos:\n    - "feature"\n    - "staging"\n    - "colheita"\n    - "playbook"\n    - "worktree"\n  staging: "<pasta temporária>/sdd-curadoria-<hash da raiz>/LOTE_<F>_<entrada>/"\n  snapshot: "<pasta temporária>/sdd-fronteira-<hash da raiz>/<F>/curador-<entrada>/"\n  permitido: "sdd/reports/briefs/BRIEF_curador_<F>_<entrada>.md"\n  retorno: "<<<CURADORIA"\n  validador: "`sdd/bin/playbook-curator.sh` --conferir-bloco"\n  colunas:\n    - "#"\n    - "Tipo"\n    - "LM"\n    - "Delta"\n    - "Evidência"\n    - "Em linguagem simples"\n    - "Recomendação"\n  tipos:\n    - "contador"\n    - "sugestao"\n    - "add"\n    - "refine"\n    - "tombstone"\n    - "promover"\n    - "inv"\n  recomendacoes:\n    - "AUTO"\n    - "ACEITAR"\n    - "DESCARTAR"\n    - "NAO_JULGADO"\n    - "PERGUNTA OBRIGATÓRIA"\n  finais:\n    - "REJEITADOS:"\n    - "NAO_JULGADO:"\n    - "IGNORADOS/JA_COLHIDOS:"\n    - "CONTAMINAÇÃO:"\n  campo_redespacho: "conferencia"\n  selo: "playbook-curator.sh --selar <staging>, gravado na pasta do snapshot antes do despacho"\n  auto: "só contador com AUTO igual a uma linha DELTA da colheita (ID, verbo, +1 e arquivo:linha); sugestao vai para pergunta"\n  cabecalho_licao:\n    - "fonte"\n    - "lm-nnn"\n    - "id"\n  cabecalho_veredito:\n    - "veredito"\n    - "tratamento"\n  registro: "sdd/releases/<F>/CURATOR-colhidos.txt (linhas com fp= já julgadas; não contam de novo)"\n  redespachos: "1"\n  falha: "a ficha registra Curadoria: FALHOU e nada é aplicado; a publicação não é afetada"\n  invariantes: "`sdd/invariants.md`"\n\nsdd_drive:\n  script: "`sdd/bin/sdd-drive.sh`"\n  skill: "`.agents/skills/sdd-drive/SKILL.md`"\n  brief: "`.agents/skills/sdd-drive/references/executor.md`"\n  campos:\n    - "define"\n    - "design"\n    - "progress"\n    - "tarefa"\n    - "worktree"\n  retorno: "<<<RODADA"\n  exits:\n    concluido: "0"\n    continuar: "10"\n    parada: "20"\n    aguardando_humano: "40"\n    falha: "2"\n    uso: "64"\n  acoes:\n    - "ESPERAR"\n    - "DESIGN"\n    - "REVISAO_DESIGN"\n    - "RODADA"\n    - "CORRIGIR"\n    - "COMMITAR"\n    - "VERIFICAR"\n    - "AVALIAR_E_RELATAR"\n  motivos:\n    - "gate-verde"\n    - "simulacao"\n    - "orcamento-rodadas"\n    - "manual-ux"\n    - "clarificacao-pendente"\n    - "define-invalido"\n    - "gate-inconclusivo"\n    - "gate-alterado"\n    - "bloqueio-humano"\n    - "aguardando-sessao"\n    - "estado-invalido"\n    - "branch-padrao"\n  barreira: "nenhum verbo publica; publicar é a sdd-release, com o OK da pessoa"\n\nslot:\n  script: "`sdd/bin/slot.sh`"\n  chaves:\n    - "smoke.before_ok_cmd"\n    - "smoke.before_push_cmd"\n    - "smoke.after_deploy_cmd"\n    - "schema.check_cmd"\n  consumed_by:\n    - "`.agents/skills/sdd-release/SKILL.md`: itens 6b, 7b e 10 (os 3 smokes)"\n    - "`.agents/skills/sdd-build/references/aplicar-migration.md`: seção 2b, antes da prévia (schema.check_cmd)"\n  variaveis:\n    - "SDD_MOMENTO"\n    - "SDD_FEATURE"\n    - "SDD_BASE"\n    - "SDD_COMMIT"\n    - "SDD_ARVORE"\n    - "SDD_SLOT_DIR"\n  exits:\n    ok: "0"\n    reprovou: "2"\n    inconclusivo: "3"\n    nada_a_medir: "10"\n    pulado: "11"\n    uso: "64"\n  argumentos: "os arquivos vão no fim do comando, um por argumento"\n\nroadmap:\n  script: "`sdd/bin/roadmap.sh`"\n  fila: "sdd/ROADMAP.md do projeto (não vem no pacote), lida da branch padrão: origin/<project.default_branch>, ou a local"\n  molde: "`sdd/templates/ROADMAP_TEMPLATE.md`"\n  doc: "`docs/fronts-queue.md`"\n  comandos:\n    - "estado"\n    - "quadro"\n    - "proximo"\n    - "lint"\n    - "ficha"\n    - "codigo"\n    - "ref"\n  chaves:\n    - "formato"\n    - "corte"\n    - "features"\n    - "depois de"\n    - "branch"\n    - "proxima"\n    - "por que"\n    - "apetite"\n    - "decisao"\n  exits:\n    ok: "0"\n    reprovou: "2"\n    nada_a_fazer: "10"\n    pulado: "11"\n    bloqueado: "20"\n    uso: "64"\n  garantias: "só leitura, sem rede; sem a fila, os comandos saem 11 sem aviso"\n  ficha: "ficha <ID> [--prompt]: a ficha da frente (sdd/frentes/<ID>.md) lida da branch padrão; ficha --checar <arquivo> confere as 7 seções"\n  codigo: "codigo <FEATURE>: CODIGO: F<n>.<k>, k a posição da feature na linha features: da frente (com _s<m>, a fatia)"\n  ref: "ref: REF: <nome>, a ref de onde a fila é lida (origin/<padrão> ou <padrão>), também com a fila vazia; o carteira.sh lê a tese dela"\n  so_fila: "lint --so-fila: só o texto da fila e o corte, sem o disco; 0 ou 2 (o gravador valida assim)"\n  descartada: "dependência descartada não libera: a dependente nunca é a próxima; sem outra candidata, proximo sai 20"\n  retomar: "a 1ª candidata sem começar com candidata aberta abaixo: proximo devolve a aberta e a nota \'há frente aberta abaixo de <ID>\'"\n  linha_da_checar: "worktree sem linha na fila: <branch> (   (trecho ASCII que o checar.sh da sdd-checar-ambiente procura)"\n  quadro: "colunas Depois · Próximo (a frente do proximo, se não começou) · Em andamento (abertas) · Publicado (encerradas); descartada fora das colunas"\n  apetite: "- apetite: <N> h | até AAAA-MM-DD | <N> h até AAAA-MM-DD; N de 1 a 9999; só mostrado, nada é calculado"\n  json: "--json no estado e no quadro: o mesmo documento, formato 1, campos só por acréscimo; stdout só com o JSON, RESULTADO no stderr; nenhum caminho, comando, nome de máquina ou de pessoa"\n  publicador:\n    script: "`sdd/bin/roadmap-publicar.sh`"\n    slot: "roadmap.publicar_cmd (sdd/config.yaml; vazio por padrão)"\n    entrada: "o JSON do quadro no stdin; bash -c na raiz; teto de 60 s"\n    exits:\n      ok: "0"\n      pulado: "11"\n      nao_publicado: "20"\n      uso: "64"\n    garantias: "nunca para quem chama; nunca mostra o comando nem a saída dele; slot vazio, sem fila ou fila sem frentes ⇒ 11 sem rodar nada"\n  gravador:\n    script: "`sdd/bin/roadmap-gravar.sh`"\n    verbos:\n      - "criar"\n      - "incluir"\n      - "feature"\n      - "mover"\n      - "editar"\n      - "encerrar"\n      - "descartar"\n      - "ficha"\n      - "investigacao"\n      - "conta"\n      - "tese"\n    envio: "só com --push; recusado ⇒ busca e reaplica o verbo uma vez; a mesma frente mudada em outra sessão ⇒ 20; nunca força"\n    exits:\n      ok: "0"\n      reprovou: "2"\n      nada_a_fazer: "10"\n      pulado: "11"\n      bloqueado: "20"\n      uso: "64"\n    garantias: "num commit sobre origin/<padrão> buscada mudam só sdd/ROADMAP.md e, quando o verbo os traz, sdd/frentes/<ID>.md (--ficha, ficha), sdd/investigacoes/<ID>.md (--investigacao, investigacao), sdd/contas/<ID>.md (--conta, conta) e sdd/TESE.md (--tese, tese); nenhuma pasta, índice ou branch local muda"\n    conta: "a conta e a tese são conferidas pelo carteira.sh (conferir --tese, conferir-tese) antes do commit, a cada tentativa; R$ seguido de número num texto que sai no quadro é recusado"\n  carteira:\n    script: "`sdd/bin/carteira.sh`"\n    molde_conta: "`sdd/templates/CONTA_FRENTE_TEMPLATE.md`"\n    molde_tese: "`sdd/templates/TESE_TEMPLATE.md`"\n    comandos:\n      - "conta"\n      - "conferir"\n      - "conferir-tese"\n      - "tese"\n      - "lista"\n    exits:\n      ok: "0"\n      reprovou: "2"\n      nada_a_fazer: "10"\n      pulado: "11"\n      uso: "64"\n    garantias: "a conta em frações exatas, nunca de cabeça; leitor único da conta (sdd/contas/<ID>.md) e da tese (sdd/TESE.md); só lê, sem rede; o quadro e o quadro --json nunca leem a tese nem um valor em reais"\n    tese: "frente que cita um trecho da tese (tese_trecho e tese_porque, palavra por palavra, 3 palavras ou mais) tem teto em estacionar: fazer agora e fatiar viram estacionar"\n  skill: "`.agents/skills/sdd-roadmap/SKILL.md`"\n\nledger_revisao:\n  arquivo: "`sdd/reviews/LEDGER_REVISAO_{F}.md`"\n  molde: "`sdd/templates/LEDGER_REVISAO_TEMPLATE.md`"\n  criterio: "`sdd/review/CRITERIO_DANO.md`"\n  colunas:\n    - "achado"\n    - "sev"\n    - "veredito"\n    - "rodada"\n    - "evidência"\n    - "dano"\n    - "revisão"\n  dano:\n    - "sim"\n    - "nao"\n    - "?"\n  rodada_sem_achados: "sem achados: rodada=<N> EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS>"\n  written_by:\n    - "`.agents/skills/sdd-build/SKILL.md`: passo 5c, depois de cada rodada"\n  consumed_by:\n    - "`sdd/bin/ledger-revisao-lint.sh`: todas as células"\n    - "`sdd/bin/sdd-fluxo.sh` loop --ledger: as 4 primeiras células"\n    - "`sdd/bin/eval-revisores.sh`: todas as células"\n    - "`.agents/skills/sdd-release/SKILL.md`: 0a, item 8"\n  lint_exits:\n    ok: "0"\n    violacao: "2"\n    uso: "64"\n\neval_revisores:\n  script: "`sdd/bin/eval-revisores.sh`"\n  le:\n    - "<review.output_dir>/EXTERNAL_REVIEW_*/META.txt e os arquivos de vereditos"\n    - "`sdd/reviews/LEDGER_REVISAO_*.md`"\n    - "`sdd/review/registry.tsv` (coluna cobranca)"\n  escreve: "nada"\n  rede: "nunca"\n  exits:\n    medido: "0"\n    sem_dados: "2"\n    uso: "64"\n\nraio_de_impacto:\n  brief: "`.agents/skills/sdd-release/references/raio-de-impacto.md`"\n  activation: "passo 0b da sdd-release: um agente fresco por superfície; sem subagente, em sequência na mesma sessão"\n  campos:\n    - "superficie"\n    - "antes"\n    - "depois"\n    - "invariantes"\n    - "worktree"\n  retorno: "<<<RAIO"\n\ninvestigacao:\n  skill: "`.agents/skills/sdd-investigar/`"\n  script: "`sdd/bin/investigacao-lint.sh` (invólucro) → `.agents/skills/sdd-investigar/scripts/investigacao_lint.py`"\n  documento: "sdd/features/INVESTIGACAO_<F>.md; molde `.agents/skills/sdd-investigar/assets/INVESTIGACAO_TEMPLATE.md`"\n  secoes:\n    - "1. Como funciona hoje"\n    - "2. Quantos casos reais"\n    - "3. Todas as variantes"\n    - "4. Todos os caminhos"\n    - "5. O que já existe parecido"\n    - "6. Dados faltantes ou sujos"\n    - "7. Decisões, perguntas abertas e fora do escopo"\n  classes:\n    - "codigo"\n    - "dados"\n    - "documentado"\n    - "informado"\n    - "inferido"\n    - "nao_verificado"\n  exits:\n    ok: "0"\n    vencido: "1"\n    reprovou: "2"\n    uso: "64"\n  linhas: "FALHA <classe>: … · AVISO <classe>: … · VENCIDA I-nn (…) · RESULTADO: · →"\n  validade: "codigo vence quando um arquivo citado muda entre o Commit do cabeçalho e --ref; dados, com mais de investigacao.validade_dados_dias dias (padrão 7)"\n  aviso_gate: "verify-gate.sh: linha com \'investigação: linha ausente\' quando o DEFINE não tem | **Investigação** | com valor final; o exit não muda"\n  aviso_trilha: "trilha.sh: linha \'AVISO: investigação:\' na curta que toca .sql, .prisma, migrations/ ou schema.* sem o documento; o exit não muda; a sdd-release grava aviso_investigacao no ledger"\n  travessia: "copiar-docs.sh: MOVIDO (copiado, conferido e removido do checkout principal, só fora do índice do git); no índice ⇒ COPIADO"\n'
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.439s
+
+FAILED (failures=7)
+[exit=1]

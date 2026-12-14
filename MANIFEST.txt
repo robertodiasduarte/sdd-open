@@ -848,6 +848,7 @@ tests/test_f59_codigo_de_catalogo.py
 tests/test_f59s2_codigo_da_feature.py
 tests/test_f62_anexo.py
 tests/test_f62_decisao.py
+tests/test_f62_fatia.py
 tests/test_fluxo.py
 tests/test_gate_baseline.py
 tests/test_gate_shell_evidencia.py
@@ -895,6 +896,7 @@ scripts/montar-pacote.sh
 scripts/avancar-publicada.sh
 scripts/docs-migracao.py
 sdd/bin/decisoes.py
+sdd/bin/fatias.py
 sdd/bin/docs-varredura.py
 sdd/bin/docs-varredura.sh
 .agents/skills/sdd-release/scripts/anexar-bruto.sh

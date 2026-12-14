@@ -1,0 +1,90 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT008_Versao)
+# sabotagem: sdd/bin/roadmap-gravar.sh: «        if quando:» → «        if False:» (cópia de HEAD 50d58bba)
+# sem a sabotagem: exit 0
+test_ausente_na_padrao_grava_sem_aviso (test_f62_fatia.AT008_Versao) ... ok
+test_carteira_antiga_tambem_recusa (test_f62_fatia.AT008_Versao) ... FAIL
+test_crlf_na_pasta_e_lf_na_padrao_e_igual (test_f62_fatia.AT008_Versao) ... ok
+test_diferente_e_fora_do_historico_avisa_e_grava (test_f62_fatia.AT008_Versao) ... ok
+test_gravador_igual_a_uma_versao_antiga_recusa_em_todo_verbo (test_f62_fatia.AT008_Versao) ... FAIL
+test_varredura_antiga_tambem_recusa (test_f62_fatia.AT008_Versao) ... FAIL
+test_versao_antiga_trocada_num_merge_tambem_recusa (test_f62_fatia.AT008_Versao) ... FAIL
+test_vizinho_antigo_tambem_recusa (test_f62_fatia.AT008_Versao) ... FAIL
+
+======================================================================
+FAIL: test_carteira_antiga_tambem_recusa (test_f62_fatia.AT008_Versao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.VzaTRj/copia/tests/test_f62_fatia.py", line 575, in test_carteira_antiga_tambem_recusa
+    self.vizinho_antigo("carteira.sh")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.VzaTRj/copia/tests/test_f62_fatia.py", line 565, in vizinho_antigo
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : ⚠️  o sdd/bin/carteira.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+ENVIADO: ee01dbb na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_gravador_igual_a_uma_versao_antiga_recusa_em_todo_verbo (test_f62_fatia.AT008_Versao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.VzaTRj/copia/tests/test_f62_fatia.py", line 505, in test_gravador_igual_a_uma_versao_antiga_recusa_em_todo_verbo
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : ⚠️  o sdd/bin/roadmap-gravar.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+--- a/sdd/fatias/F1.md
++++ b/sdd/fatias/F1.md
+@@ -0,0 +1,5 @@
++# Fatias da frente F1
++
++<!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem das linhas é a ordem planejada. -->
++
++- s1 · a · o a
+
+não enviado: a fila nova está pronta sobre a origin/main (378b579).
+→ para gravar, rode o mesmo comando com --push (a skill sdd-roadmap pede o OK antes).
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_varredura_antiga_tambem_recusa (test_f62_fatia.AT008_Versao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.VzaTRj/copia/tests/test_f62_fatia.py", line 572, in test_varredura_antiga_tambem_recusa
+    self.vizinho_antigo("docs-varredura.py")
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.VzaTRj/copia/tests/test_f62_fatia.py", line 565, in vizinho_antigo
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : ⚠️  o sdd/bin/docs-varredura.py desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+ENVIADO: cd7fc67 na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_versao_antiga_trocada_num_merge_tambem_recusa (test_f62_fatia.AT008_Versao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.VzaTRj/copia/tests/test_f62_fatia.py", line 534, in test_versao_antiga_trocada_num_merge_tambem_recusa
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : ⚠️  o sdd/bin/roadmap-gravar.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+ENVIADO: 13adc64 na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_vizinho_antigo_tambem_recusa (test_f62_fatia.AT008_Versao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.VzaTRj/copia/tests/test_f62_fatia.py", line 555, in test_vizinho_antigo_tambem_recusa
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : ⚠️  o sdd/bin/fatias.py desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+ENVIADO: 885441e na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.594s
+
+FAILED (failures=5)
+[exit=1]

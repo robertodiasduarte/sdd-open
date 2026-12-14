@@ -1,0 +1,87 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT007_Reenvio)
+test_a_linha_igual_fora_da_posicao_pedida_sai_20 (test_f62_fatia.AT007_Reenvio) ... FAIL
+test_descartar_com_outra_linha_mudada_segue (test_f62_fatia.AT007_Reenvio) ... FAIL
+test_editar_a_linha_mudada_no_meio_sai_20 (test_f62_fatia.AT007_Reenvio) ... FAIL
+test_incluir_refaz_com_o_proximo_codigo (test_f62_fatia.AT007_Reenvio) ... FAIL
+test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0 (test_f62_fatia.AT007_Reenvio) ... FAIL
+test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_fatia.AT007_Reenvio) ... FAIL
+
+======================================================================
+FAIL: test_a_linha_igual_fora_da_posicao_pedida_sai_20 (test_f62_fatia.AT007_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 483, in test_a_linha_igual_fora_da_posicao_pedida_sai_20
+    self.assertEqual(rc, 20, out)
+AssertionError: 64 != 20 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_descartar_com_outra_linha_mudada_segue (test_f62_fatia.AT007_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 464, in test_descartar_com_outra_linha_mudada_segue
+    self.ok("F1", "s1", "--descartar", "--motivo", "saiu")
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 38, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_editar_a_linha_mudada_no_meio_sai_20 (test_f62_fatia.AT007_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 459, in test_editar_a_linha_mudada_no_meio_sai_20
+    self.assertEqual(rc, 20, out)
+AssertionError: 64 != 20 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_incluir_refaz_com_o_proximo_codigo (test_f62_fatia.AT007_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 452, in test_incluir_refaz_com_o_proximo_codigo
+    out = self.ok("F1", "--nome", "MINHA_SESSAO", "--entrega", "o meu")
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 38, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0 (test_f62_fatia.AT007_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 475, in test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0
+    out = self.ok("F1", "s1", "--entrega", "o a novo")
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 38, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_fatia.AT007_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 469, in test_o_mesmo_pedido_ja_na_padrao_sai_0
+    out = self.ok("F1", "s1", "--entrega", "o a novo")
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 38, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.612s
+
+FAILED (failures=6)
+[exit=1]

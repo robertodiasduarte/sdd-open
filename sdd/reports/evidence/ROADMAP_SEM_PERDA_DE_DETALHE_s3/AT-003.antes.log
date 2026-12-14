@@ -1,0 +1,69 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT003_Recusas)
+test_arquivo_fora_do_molde_recusa (test_f62_fatia.AT003_Recusas) ... FAIL
+test_descartar_publicada_por_uma_feature_anterior_recusa (test_f62_fatia.AT003_Recusas) ... FAIL
+test_nada_muda_sai_10 (test_f62_fatia.AT003_Recusas) ... FAIL
+test_no_teto_exato_passa (test_f62_fatia.AT003_Recusas) ... FAIL
+test_recusa_sem_commit (test_f62_fatia.AT003_Recusas) ... FAIL
+
+======================================================================
+FAIL: test_arquivo_fora_do_molde_recusa (test_f62_fatia.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 232, in test_arquivo_fora_do_molde_recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_descartar_publicada_por_uma_feature_anterior_recusa (test_f62_fatia.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 170, in test_descartar_publicada_por_uma_feature_anterior_recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_nada_muda_sai_10 (test_f62_fatia.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 221, in test_nada_muda_sai_10
+    self.assertEqual(rc, 10, "%s: %s" % (args, out))
+AssertionError: 64 != 10 : ('F1', 's2', '--nome', 'b'): 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_no_teto_exato_passa (test_f62_fatia.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 225, in test_no_teto_exato_passa
+    self.ok("F1", "--nome", "n" * 80, "--entrega", "e" * 300)
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 38, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusa_sem_commit (test_f62_fatia.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes3/tests/test_f62_fatia.py", line 212, in test_recusa_sem_commit
+    self.assertEqual(rc, esperado, "%s: %s" % (args, out))
+AssertionError: 64 != 2 : ('F9', '--nome', 'x', '--entrega', 'y'): 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.415s
+
+FAILED (failures=5)
+[exit=1]
