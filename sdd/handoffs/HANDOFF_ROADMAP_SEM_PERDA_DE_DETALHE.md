@@ -11,7 +11,7 @@
 | **Última sessão** | 2026-12-14 |
 | **Branch / pasta** | `f62-roadmap-sem-perda-de-detalhe` · `~/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe` |
 | **Artefatos** | `sdd/features/BRAINSTORM_ROADMAP_SEM_PERDA_DE_DETALHE.md` · `sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE.md` · `sdd/features/DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE.md` · `sdd/reports/BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE.md` · `sdd/reviews/GOVERNANCA_REVIEW_ROADMAP_SEM_PERDA_DE_DETALHE.md` · `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE.md` · s2 e s3: os mesmos nomes com `_s2` e `_s3` |
-| **Verify Gate** | s1: `--strict` exit 0 sobre `98011bd` (4.057 testes) · s2: `--strict` exit 0 sobre `b73ba29`, na base da v2.55.0 (4.164 testes) · s3: `--strict` exit 0 antes de atualizar a base (4.213 testes), a repetir sobre a main nova |
+| **Verify Gate** | s1: `--strict` exit 0 sobre `98011bd` (4.057 testes) · s2: `--strict` exit 0 sobre `b73ba29`, na base da v2.55.0 (4.164 testes) · s3: a rodada das 08:10 saiu vermelha (4.220 testes, 2 falhas de tempo, com o Mac dormindo no meio; as duas passam sozinhas); rodando de novo desde 12:40, resultado em `sdd/reports/evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/GATE.log` |
 | **Curadoria** | na fila: s1 `sdd/curadoria/fila/ROADMAP_SEM_PERDA_DE_DETALHE/20261213T191609Z` (9 deltas, 1 candidato) · s2 `sdd/curadoria/fila/ROADMAP_SEM_PERDA_DE_DETALHE_s2/20261214T041026Z` (3 deltas, 0 candidatos) |
 
 ## Publicado
@@ -27,14 +27,15 @@
 - **s1 no ar (v2.53.0):** verbo `anexo` (documento de apoio em `sdd/anexos/<ID>/`), com varredura de dado e segredo.
 - **s2 no ar (código e tag v2.56.0 na main):** verbo `decisao` e `roadmap.sh decisoes`; as decisões que valem no Prompt de início.
 
-## Onde a fatia 3 parou (2026-12-14, commits locais, nada enviado)
+## Onde a fatia 3 parou (2026-12-14, 08:10: commits locais, nada enviado)
 
-- **Feito:** o verbo `fatia` (incluir, editar, descartar) grava `sdd/fatias/<ID>.md`; o gravador recusa quando a pasta tem uma versão antiga dele (D-5, I-46); `roadmap.sh fatias <ID>`, a linha `fatias:` do `estado`, o `proximo` e o fim do Prompt de início leem o arquivo; `sdd-roadmap` 1.9.0, `sdd-release` 2.32.0 e os dois guias da fila.
-- **Provas:** 48 testes novos; antes e depois de cada requisito; 4 defeitos plantados pegos pelos testes; revisão externa em 5 rodadas (8 achados consertados, 3 rebatidos com prova, a 5ª sem achados), ledger em `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s3.md`.
-- **Falta, na ordem:** (1) refazer a frente sobre a `main` nova (ela só ganhou gravações da fila e documentos, sem código); (2) rodar de novo a revisão externa e o Verify Gate; (3) release `v2.57.0`, conferindo se a tag continua livre, com `push --atomic` da `main` e da tag anotada; (4) depois da release, gravar as decisões da s3 e a fatia s4 (linhas abaixo).
+- **Feito:** o verbo `fatia` (incluir, editar, descartar) grava `sdd/fatias/<ID>.md`; o gravador recusa quando a pasta tem uma versão antiga dele ou de um arquivo que ele roda (D-5, I-46); `roadmap.sh fatias <ID>`, a linha `fatias:` do `estado`, o `proximo` e o fim do Prompt de início leem o arquivo; `sdd-roadmap` 1.9.0, `sdd-release` 2.32.0, os dois guias da fila e o contrato. A frente está sobre a `main` de 2026-12-14 08:00.
+- **Provas:** 55 testes da fatia e 547 vizinhos verdes; antes e depois de cada critério; 4 defeitos plantados pegos pelos testes; revisão externa em 7 rodadas, a última sobre o código final e conferida (ledger em `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s3.md`).
+- **Rodando agora:** o Verify Gate pela segunda vez, sozinho, sob o `caffeinate` (cerca de 1 hora). A primeira reprovou em `test_checar` (janela de login, 13 s para um teto de 12 s) e `test_deploy_do_sha` (teto de 1 minuto estourado), arquivos que a fatia não toca.
+- **Falta, na ordem:** (1) gate verde; (2) release `v2.57.0` (conferências restantes: segurança, documentos, desempenho e testes do diff; ledger da release; `push --atomic` da `main` com a tag anotada; conferir a Release no GitHub); (3) gravar as decisões da s3 e a fatia s4 (linhas abaixo); (4) commit de papel e ficha.
 - **F66 (a linha de abertura em toda skill):** consertada. A Release v2.55.1 saiu em 2026-12-14, então a da s3 tem como sair.
 
-## Linhas a gravar depois da release (esperando o OK do Roberto)
+## Linhas a gravar depois da release (aprovadas pelo Roberto em 2026-12-14: "ok. pode gracar e publicar")
 
 ```text
 decisao F62 (decidida por Roberto):
@@ -51,7 +52,7 @@ entrega: a frente pode ter várias investigações e apontar para a de outra fre
 
 ## Decidido pelo agente na s3 (sem perguntar; dizer se algum não vale)
 
-- Perfil de risco igual ao da s1 e s2; amostras públicas deste repositório; o estado de cada fatia é calculado, não escrito; a fatia vale para a última feature da frente; tetos de 80 (nome), 300 (entrega) e 200 (motivo) caracteres; revisão do DESIGN dispensada (o script disse que dava).
+- Perfil de risco igual ao da s1 e s2; amostras públicas deste repositório; o estado de cada fatia é calculado, não escrito; as fatias somam todas as features da frente (antes era só a última: na conferência da release, uma fatia já publicada voltava a aparecer como planejada quando a frente ganhava um segundo nome); tetos de 80 (nome), 300 (entrega) e 200 (motivo) caracteres; revisão do DESIGN dispensada (o script disse que dava).
 
 ## Falta
 
@@ -59,7 +60,8 @@ entrega: a frente pode ter várias investigações e apontar para a de outra fre
 - ✨ **Fatia 3: publicar** o que está em "Onde a fatia 3 parou".
 - ✨ **Fatia 4: a investigação com mais de um destino** (D-3).
 - ✨ **A varredura dos documentos lê como e-mail** a linha nova de um decorador do unittest num `diff.patch` de revisão (o sinal de mais colado na arroba): o `diff.patch` da revisão rodada 1 da s2 ficou fora do git.
-- ✨ **Texto a afinar na s2, sem quebra** (raio de impacto): a `sdd-new-session` diz "nunca mostre as Decisões" (a seção da ficha, não `sdd/decisoes/`); o aviso de linha fora do molde no prompt sai sem a linha em branco antes; `docs/cli-conventions.md` e `sdd/WORKFLOW_CONTRACTS.yaml` ainda não citam os exits de `decisoes`.
+- ✨ **Texto a afinar na s2, sem quebra** (raio de impacto): a `sdd-new-session` diz "nunca mostre as Decisões" (a seção da ficha, não `sdd/decisoes/`); o aviso de linha fora do molde no prompt sai sem a linha em branco antes; `docs/cli-conventions.md` ainda não cita os exits de `decisoes`.
+- ✨ **Frente toda publicada com fatia planejada aparece encerrada:** se o último ledger da feature for `shipado`, o `estado` a fecha e o `proximo` não oferece a fatia que falta. Regra antiga, que a fatia planejada passa a expor.
 - ✨ **Apagar um anexo** não tem verbo: ficou fora da s1 (YAGNI do BRAINSTORM). Hoje só por commit à mão.
 - ✨ **O gate não reconhece a investigação da frente** (`sdd/investigacoes/<ID>.md`) na linha Investigação do DEFINE: avisa "ausente" mesmo preenchida (não bloqueia).
 - 🧹 A fila da curadoria tem 8 publicações esperando julgamento: quando puder, rode o lote da `sdd-playbook`.
@@ -104,14 +106,16 @@ Leia sdd/handoffs/HANDOFF_ROADMAP_SEM_PERDA_DE_DETALHE.md (seções "Onde a fati
 sdd/reports/BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s3.md e sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s3.md.
 Modo: pipeline autônomo até a release, inclusive o push, autorizado pelo Roberto se o gate, a revisão externa e o
 ledger estiverem verdes. Decisões críticas (D1 a D5 do PERGUNTA_DECISAO.md) se perguntam.
-1. Ver o Verify Gate: bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s3.md
-   (sozinho, em segundo plano, cerca de 1 h).
-2. git fetch; a main andou: refazer a frente sobre origin/main, rodar a revisão externa
-   (bash sdd/bin/adversarial-review.sh --feature ROADMAP_SEM_PERDA_DE_DETALHE_s3; a OPENROUTER_API_KEY está em
-   ~/.config/rdd-eval.env: carregar só essa linha, sem imprimir) e o gate de novo.
+1. Ver o fim de sdd/reports/evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/GATE.log. Verde ([exit=0], e o código não mudou
+   desde então) segue; sem resultado, rodar: bash sdd/bin/verify-gate.sh --strict
+   sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s3.md (sozinho, em segundo plano, cerca de 1 h).
+2. git fetch. A main andou só com anotações da fila (nenhum código): rebasear, refazer as conferências rápidas
+   (versões, pacote, testes da F62, bash sdd/bin/adversarial-review.sh --conferir) e publicar sem repetir a suíte; se
+   alguma reclamar, ou se entrou código, refazer revisão e gate (a OPENROUTER_API_KEY está em ~/.config/rdd-eval.env:
+   carregar só essa linha, sem imprimir).
 3. /sdd-release da v2.57.0 (conferir se a tag está livre), push --atomic da main com a tag anotada.
-4. Depois da release: gravar as linhas de "Linhas a gravar depois da release" pelos verbos decisao e fatia, mostrando
-   antes de cada envio e só depois do push da release.
+4. Depois da release: gravar as linhas de "Linhas a gravar depois da release" (já aprovadas) pelos verbos decisao e
+   fatia, mostrando antes de cada envio.
 Alertas: não mexer no código da F66; não pôr dado do repositório privado em documento do Open; o diff.patch da
 revisão fica fora do git se trouxer trecho que a varredura lê como e-mail.
 ```
