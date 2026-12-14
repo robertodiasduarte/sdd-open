@@ -241,6 +241,7 @@ docs/performance.md
 docs/playbook-curation.md
 docs/pt-BR/adaptation-guide.md
 docs/pt-BR/adversarial-review.md
+docs/pt-BR/atualize-seu-sdd-open.md
 docs/pt-BR/chained-flow.md
 docs/pt-BR/comparison.md
 docs/pt-BR/context-and-governance.md
@@ -262,6 +263,7 @@ docs/roadmap.md
 docs/sdd-drive.md
 docs/security.md
 docs/upgrade.md
+docs/update-your-sdd-open.md
 docs/verify-gate-contract.md
 scripts/check-versions.py
 scripts/gerar-starter.py
@@ -996,3 +998,4 @@ tests/test_f63_seguranca_plataforma.py
 tests/test_hotfix_snyk_falso_positivo.py
 sdd/bin/abertura.sh
 tests/test_f66_abertura.py
+tests/test_f73_upgrade_atrasado.py
