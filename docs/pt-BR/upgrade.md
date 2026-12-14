@@ -6,6 +6,9 @@ Quando sai versão nova do SDD Open, o projeto não muda sozinho: o `init` nunca
 só regenera os adaptadores. Quem leva a versão nova para o projeto é o `upgrade`. Ele copia o que é do pacote e você
 não editou, deixa a versão nova **ao lado** de cada arquivo que você editou, e não commita nada.
 
+Quer só o passo a passo curto e um texto pronto para avisar os alunos? Veja
+[Atualize seu SDD Open](atualize-seu-sdd-open.md).
+
 ## Como você fica sabendo
 
 - O `doctor` diz a versão do projeto, a do pacote e a última publicada:
@@ -38,6 +41,21 @@ bash ~/sdd-open/bin/sdd-open.sh upgrade                 # mostra o plano de novo
 
 Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de [Instalar](quickstart.md#1-instalar).
 Com o pacote baixado da página de Releases, troque `~/sdd-open` pela pasta extraída (`sdd-open-v2.18.0`).
+
+## Pacote atrasado
+
+Antes de escrever qualquer coisa, o `upgrade` e o `init` (também com `--dry-run`) conferem se a pasta do pacote é a
+última versão publicada, com a mesma consulta do `doctor`. Se saiu uma versão maior que a do pacote, eles param com
+`🛑 este pacote (<versão>) está atrás da última versão publicada (<versão>)`, saem com código `64` e não mudam nenhum
+byte do projeto: sem essa parada, instalariam a versão velha. O conserto vem na linha de baixo. Com o pacote num
+clone, rode os 3 comandos `git -C ~/sdd-open …` de [Os comandos](#os-comandos) (`fetch`, `checkout publicada` e
+`pull`) e o mesmo comando de novo. Com a pasta baixada da Release, baixe a Release da versão publicada e rode o mesmo
+comando da pasta nova.
+
+Sem internet (ou com a consulta recusada), a conferência não acontece: aparece uma linha
+`ℹ️  versão do pacote: não conferida — <motivo>` e o comando segue. Com a checagem desligada (`check_updates: false`
+ou `SDD_OPEN_CHECK_UPDATES=0`), ele segue sem linha nova; é assim também que se segue de propósito com um pacote
+atrasado.
 
 ## A assinatura
 
@@ -110,5 +128,5 @@ parecer a versão do projeto (menos da metade dos arquivos batem), o plano avisa
 
 `0` atualizado, em dia, simulação ou cancelado · `1` falha de escrita (rode de novo, ele retoma) · `2` o pacote não
 confere com o publicado (nada foi escrito) · `64` uso ou pré-condição: sem registro e sem `--de`, `--de` que não é
-pacote, pacote mais velho que o projeto, projeto da `main` com arquivos ainda não publicados, versão do pacote
-desconhecida.
+pacote, pacote mais velho que o projeto, pacote atrás da última versão publicada, projeto da `main` com arquivos
+ainda não publicados, versão do pacote desconhecida.
