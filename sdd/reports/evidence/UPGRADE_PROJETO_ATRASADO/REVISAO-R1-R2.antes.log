@@ -1,0 +1,32 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f73_upgrade_atrasado.DecisoesNaFicha.test_at006_titulo_em_comentario_e_cerca_maior_nao_cortam_a_secao)
+test_at006_titulo_em_comentario_e_cerca_maior_nao_cortam_a_secao (test_f73_upgrade_atrasado.DecisoesNaFicha) ... FAIL
+
+======================================================================
+FAIL: test_at006_titulo_em_comentario_e_cerca_maior_nao_cortam_a_secao (test_f73_upgrade_atrasado.DecisoesNaFicha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado/tests/test_f73_upgrade_atrasado.py", line 341, in test_at006_titulo_em_comentario_e_cerca_maior_nao_cortam_a_secao
+    self.assertEqual(itens[:2], ["F3 · 1 · primeira", "F3 · 2 · segunda"], out)
+AssertionError: Lists differ: ['F3 · 1 · primeira', 'F3 · 2 · <!--'] != ['F3 · 1 · primeira', 'F3 · 2 · segunda']
+
+First differing element 1:
+'F3 · 2 · <!--'
+'F3 · 2 · segunda'
+
+- ['F3 · 1 · primeira', 'F3 · 2 · <!--']
+?                                 ^^^^
+
++ ['F3 · 1 · primeira', 'F3 · 2 · segunda']
+?                                 ^^^^^^^
+ : F3 · 1 · primeira
+F3 · 2 · <!--
+F3: 0 decisão(ões) no registro sdd/decisoes/F3.md
+→ para passar uma ao registro, com o OK da pessoa: bash sdd/bin/roadmap-gravar.sh decisao <ID> --texto "…" (a skill sdd-roadmap conduz, uma por vez).
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.753s
+
+FAILED (failures=1)
+[exit=1]

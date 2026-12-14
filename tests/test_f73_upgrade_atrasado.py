@@ -330,6 +330,20 @@ class DecisoesNaFicha(f38.Base):
         self.assertEqual(rc, 0, out)
         self.assertIn("F1: 2 decisão(ões) no registro sdd/decisoes/F1.md", out)
 
+    def test_at006_titulo_em_comentario_e_cerca_maior_nao_cortam_a_secao(self):
+        # revisão externa R1 e R2: "## " dentro de comentário de várias linhas, e "```" dentro de cerca de 4 crases,
+        # não acabam a seção; o comentário não vaza para o item
+        self.no_semente("sdd/frentes/F3.md", "# F3\n\n## Decisões\n\n- primeira\n\n<!--\n## Notas\nrascunho\n-->\n\n"
+                        "- segunda\n\n````\n```\n## Exemplo\n````\n\n- terceira\n\n## Perguntas abertas\n\n- fora\n")
+        rc, out = self.le("F3")
+        self.assertEqual(rc, 0, out)
+        itens = [l for l in out.splitlines() if l.startswith("F3 · ")]
+        self.assertEqual(itens[:2], ["F3 · 1 · primeira", "F3 · 2 · segunda"], out)
+        self.assertEqual(itens[-1], "F3 · %d · terceira" % len(itens), out)
+        self.assertNotIn("<!--", out)
+        self.assertNotIn("rascunho", out)
+        self.assertNotIn("fora", out)
+
     def test_at006_exits(self):
         antes = self.foto(self.a)
         rc, out = self.le("F2")   # ficha só com o comentário do molde

@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f73_upgrade_atrasado.DecisoesNaFicha.test_at006_titulo_em_comentario_e_cerca_maior_nao_cortam_a_secao)
+test_at006_titulo_em_comentario_e_cerca_maior_nao_cortam_a_secao (test_f73_upgrade_atrasado.DecisoesNaFicha) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.759s
+
+OK
+[exit=0]

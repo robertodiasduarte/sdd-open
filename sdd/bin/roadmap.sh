@@ -26,7 +26,8 @@
 #                                         (de cada frente da fila, ou só da <ID>), um item por marcador ou parágrafo:
 #                                         "<ID> · <k> · <texto>", e por frente com item "<ID>: <n> decisão(ões) no
 #                                         registro sdd/decisoes/<ID>.md". Só lê. 0 com item · 10 sem item · 11 sem
-#                                         fila ou <ID> sem ficha · 64 <ID> fora do molde ou junto de --checar
+#                                         fila ou <ID> sem ficha · 2 fila malformada · 64 <ID> fora do molde ou
+#                                         junto de --checar
 #   roadmap.sh fatias <ID> [--raiz <pasta>]   F62 s3: as fatias da frente, da branch padrão: as publicadas que só têm
 #                                         ledger, depois as linhas de sdd/fatias/<ID>.md, cada uma com o estado derivado
 #                                         (publicada <rótulo>, em construção, planejada, descartada <data>: <motivo>);
@@ -803,19 +804,25 @@ if CMD == "codigo":
 def itens_de_decisoes(texto_ficha):
     """Os itens de "## Decisões": cada marcador (- , * , 1. ) começa um item e as linhas seguintes do mesmo parágrafo
     se juntam a ele; parágrafo sem marcador é um item. Fora: comentário HTML, marcador que só tinha comentário. CRLF é
-    LF; a seção acaba no próximo "## " fora de cerca de código."""
+    LF; a seção acaba no próximo "## " fora de comentário e de cerca de código (a cerca fecha só com o mesmo caractere,
+    pelo menos tantos quanto abriram e nada mais na linha)."""
     if texto_ficha.startswith("\ufeff"):
         texto_ficha = texto_ficha[1:]
-    linhas, dentro, cerca = [], False, False
-    for l in texto_ficha.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
-        if l.startswith("```"):
-            cerca = not cerca
-        if not cerca and re.match(r"## ", l):
+    texto_ficha = re.sub(r"<!--.*?-->", "", texto_ficha.replace("\r\n", "\n").replace("\r", "\n"), flags=re.S)
+    linhas, dentro, cerca = [], False, None
+    for l in texto_ficha.split("\n"):
+        m = re.match(r" {0,3}(`{3,}|~{3,})", l)
+        if m and cerca is None:
+            cerca = m.group(1)
+        elif (m and cerca and m.group(1)[0] == cerca[0] and len(m.group(1)) >= len(cerca)
+              and not l.strip(cerca[0] + " \t")):
+            cerca = None
+        elif cerca is None and re.match(r"## ", l):
             dentro = unicodedata.normalize("NFC", l.rstrip()) == "## Decisões"
             continue
         if dentro:
             linhas.append(l)
-    limpo = re.sub(r"<!--.*?-->", "", "\n".join(linhas), flags=re.S)
+    limpo = "\n".join(linhas)
     itens, atual = [], None
     for linha in limpo.split("\n"):
         s = linha.strip()
