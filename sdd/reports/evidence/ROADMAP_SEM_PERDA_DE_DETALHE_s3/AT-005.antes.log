@@ -8,7 +8,7 @@ test_sem_fatias_fora_da_fila_e_fora_do_molde (test_f62_fatia.AT005_Leitor) ... F
 FAIL: test_checar (test_f62_fatia.AT005_Leitor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 276, in test_checar
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 288, in test_checar
     self.assertEqual(rc, 0, out)
 AssertionError: 64 != 0 : 🛑 roadmap: comando desconhecido: fatias
 → use estado, quadro, proximo, lint, ficha, codigo, ref ou decisoes (-h mostra o uso).
@@ -19,7 +19,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_em_construcao_pela_branch_aberta_da_frente (test_f62_fatia.AT005_Leitor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 259, in test_em_construcao_pela_branch_aberta_da_frente
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 271, in test_em_construcao_pela_branch_aberta_da_frente
     self.assertEqual(rc, 0, out)
 AssertionError: 64 != 0 : 🛑 roadmap: comando desconhecido: fatias
 → use estado, quadro, proximo, lint, ficha, codigo, ref ou decisoes (-h mostra o uso).
@@ -30,7 +30,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_fatias_lista_com_o_estado_derivado (test_f62_fatia.AT005_Leitor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 242, in test_fatias_lista_com_o_estado_derivado
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 254, in test_fatias_lista_com_o_estado_derivado
     self.assertEqual(rc, 0, out)
 AssertionError: 64 != 0 : 🛑 roadmap: comando desconhecido: fatias
 → use estado, quadro, proximo, lint, ficha, codigo, ref ou decisoes (-h mostra o uso).
@@ -41,7 +41,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_sem_fatias_fora_da_fila_e_fora_do_molde (test_f62_fatia.AT005_Leitor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 264, in test_sem_fatias_fora_da_fila_e_fora_do_molde
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 276, in test_sem_fatias_fora_da_fila_e_fora_do_molde
     self.assertEqual(rc, 10, out)
 AssertionError: 64 != 10 : 🛑 roadmap: comando desconhecido: fatias
 → use estado, quadro, proximo, lint, ficha, codigo, ref ou decisoes (-h mostra o uso).
@@ -49,7 +49,7 @@ RESULTADO: ERRO DE USO
 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 1.810s
+Ran 4 tests in 1.887s
 
 FAILED (failures=4)
 [exit=1]

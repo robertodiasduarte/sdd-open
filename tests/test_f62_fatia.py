@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime
 import shutil
+import subprocess
 import unittest
 
 from apoio import BASH, RAIZ
@@ -101,6 +102,17 @@ class AT002_EditarDescartar(Base):
         self.ok("F1", "s2", "--nome", "bê", "--depois-de", "")
         self.assertEqual(self.linhas()[1], "- s2 · bê · o b novo")
         self.assertEqual(self.topo_msg(), "roadmap: fatia F1 s2")
+
+    def test_fim_de_linha_misturado_fica_byte_a_byte(self):
+        # revisão do código, rodada 3, R1: cada linha que não muda guarda o próprio fim de linha
+        texto = CABECALHO + "- s1 · a · o a\r\n- s2 · b · o b\n- s3 · c · o c\r\n"
+        self.no_semente(ARQ, texto)
+        self.ok("F1", "s2", "--entrega", "o b novo")
+        self.ok("F1", "s3", "--antes-de", "s1")
+        self.ok("F1", "--nome", "d", "--entrega", "o d")
+        bruto = subprocess.run(["git", "show", "main:" + ARQ], cwd=str(self.bare), stdout=subprocess.PIPE,
+                               check=True).stdout.decode("utf-8")
+        self.assertEqual(bruto, CABECALHO + "- s3 · c · o c\r\n- s1 · a · o a\r\n- s2 · b · o b novo\n- s4 · d · o d\n")
 
     def test_editar_a_posicao(self):
         self.ok("F1", "s3", "--antes-de", "s1")

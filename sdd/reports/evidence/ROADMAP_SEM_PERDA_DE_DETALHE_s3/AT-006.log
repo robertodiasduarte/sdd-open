@@ -7,7 +7,7 @@ test_linha_fatias_tambem_sem_ledger (test_f62_fatia.AT006_EstadoProximoPrompt) .
 test_proximo_diz_a_primeira_planejada (test_f62_fatia.AT006_EstadoProximoPrompt) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 4.772s
+Ran 6 tests in 4.830s
 
 OK
 [exit=0]

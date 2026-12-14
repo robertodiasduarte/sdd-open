@@ -7,6 +7,7 @@ Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4
 
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 19 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 19 arquivos (limiar 8))
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 19 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -16,3 +17,4 @@ revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 19 arq
 | R1 | MED | APLICADA | rodada=2 | o ficha --prompt mostrava só as linhas do arquivo; a sessão nova não via as publicadas que só têm ledger (a s1 e a s2 da F62); agora o bloco começa por elas, como o roadmap.sh fatias; teste: tests/test_f62_fatia.py::AT006_EstadoProximoPrompt::test_ficha_prompt_traz_as_publicadas_so_do_ledger (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/REVISAO-R2-R1.antes.log) | nao | EXTERNAL_REVIEW_20261214-053917 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | com --full-history -m, o merge que tira ou troca o arquivo é comparado com cada pai, e o blob que sai aparece como antigo (campo 3 do --raw); o blob que fica no merge é o atual (igual, nada a conferir) ou sai depois, numa troca que o registra; prova: tests/test_f62_fatia.py::AT008_Versao::test_versao_antiga_trocada_num_merge_tambem_recusa | nao | EXTERNAL_REVIEW_20261214-053917 |
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=2 | não existe FEAT_DISP no sdd/bin/roadmap.sh (grep: 0); cada comando roda num processo e sai antes de outro usar a derivação, e o lint reprova uma feature em duas frentes; o estado, o quadro e o proximo continuam derivando todas: tests/test_f62_fatia.py::AT009_ContinuaIgual | nao | EXTERNAL_REVIEW_20261214-053917 |
+| R1 | HIGH | APLICADA | rodada=3 | o auditor discordou da gravidade (o gravador grava LF), mas um arquivo editado à mão com CRLF e LF misturados tinha os fins de linha uniformizados no editar e no incluir; agora cada linha guarda o próprio fim de linha e a nova leva o que o arquivo mais usa; teste: tests/test_f62_fatia.py::AT002_EditarDescartar::test_fim_de_linha_misturado_fica_byte_a_byte (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/REVISAO-R3-R1.antes.log) | nao | EXTERNAL_REVIEW_20261214-054432 |

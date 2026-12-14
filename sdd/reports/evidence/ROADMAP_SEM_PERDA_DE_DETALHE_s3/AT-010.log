@@ -5,7 +5,7 @@ test_skill_sdd_roadmap (test_f62_fatia.AT010_Docs) ... ok
 test_uso_do_gravador_e_do_leitor (test_f62_fatia.AT010_Docs) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.001s
+Ran 4 tests in 0.002s
 
 OK
 [exit=0]

@@ -1,0 +1,35 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT002_EditarDescartar.test_fim_de_linha_misturado_fica_byte_a_byte)
+test_fim_de_linha_misturado_fica_byte_a_byte (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+
+======================================================================
+FAIL: test_fim_de_linha_misturado_fica_byte_a_byte (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_fatia.py", line 115, in test_fim_de_linha_misturado_fica_byte_a_byte
+    self.assertEqual(bruto, CABECALHO + "- s3 · c · o c\r\n- s1 · a · o a\r\n- s2 · b · o b novo\n- s4 · d · o d\n")
+AssertionError: '# Fa[13 chars]e F1\r\n\r\n<!-- Gravado só pelo gravador (roa[147 chars]\r\n' != '# Fa[13 chars]e F1\n\n<!-- Gravado só pelo gravador (roadmap[135 chars] d\n'
+- # Fatias da frente F1
+?                      -
++ # Fatias da frente F1
+- 
++ 
+- <!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem das linhas é a ordem planejada. -->
+?                                                                                                     -
++ <!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem das linhas é a ordem planejada. -->
+- 
++ 
+  - s3 · c · o c
+  - s1 · a · o a
+- - s2 · b · o b novo
+?                    -
++ - s2 · b · o b novo
+- - s4 · d · o d
+?               -
++ - s4 · d · o d
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.809s
+
+FAILED (failures=1)
+[exit=1]

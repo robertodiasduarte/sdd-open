@@ -45,11 +45,15 @@ def montar(m: int, nome: str, entrega: str, depende: int | None = None,
 
 
 def _linhas(texto: str) -> tuple[list[str], str]:
-    eol = "\r\n" if "\r\n" in texto else "\n"
-    ls = [l.rstrip("\r") for l in texto.split("\n")]
-    if ls and ls[-1] == "":
-        ls.pop()
-    return ls, eol
+    """(as linhas, cada uma com o próprio fim de linha; o fim de linha de uma linha nova, o que o arquivo mais usa).
+    A linha que não muda volta byte a byte, também num arquivo com CRLF e LF misturados (revisão do código, rodada 3)."""
+    ls = re.findall(r"[^\n]*\n|[^\n]+$", texto)
+    crlf = texto.count("\r\n")
+    return ls, "\r\n" if crlf > texto.count("\n") - crlf else "\n"
+
+
+def _fim(l: str) -> str:
+    return l[len(l.rstrip("\r\n")):]
 
 
 def _ciclo(fatias: list[Fatia]) -> dict[int, int]:
@@ -137,7 +141,7 @@ def recusa_motivo(motivo: str) -> str | None:
 
 
 def _juntar(ls: list[str], eol: str) -> str:
-    return eol.join(ls) + eol
+    return "".join(l if l.endswith("\n") else l + eol for l in ls)
 
 
 def _indices(ls: list[str]) -> dict[int, int]:
@@ -171,7 +175,8 @@ def incluir(antigo: str | None, fid: str, linha: str, antes_de: int | None = Non
 def trocar(antigo: str, m: int, linha: str) -> str:
     """O arquivo com a linha s<m> trocada no lugar; as outras ficam como estão."""
     ls, eol = _linhas(antigo)
-    ls[_indices(ls)[m]] = linha
+    i = _indices(ls)[m]
+    ls[i] = linha + _fim(ls[i])
     return _juntar(ls, eol)
 
 

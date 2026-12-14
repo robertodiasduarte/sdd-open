@@ -10,7 +10,7 @@ test_proximo_diz_a_primeira_planejada (test_f62_fatia.AT006_EstadoProximoPrompt)
 FAIL: test_estado_acrescenta_as_nao_publicadas (test_f62_fatia.AT006_EstadoProximoPrompt)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 301, in test_estado_acrescenta_as_nao_publicadas
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 313, in test_estado_acrescenta_as_nao_publicadas
     self.assertIn("fatias: s1 v1.1.0 (parcial) · s2 em construção (b) · s3 planejada (c)", out)
 AssertionError: 'fatias: s1 v1.1.0 (parcial) · s2 em construção (b) · s3 planejada (c)' not found in 'Roadmap · fila lida da origin/main (704ebe4, 01/11) · última busca há 0 dias\n\n▶ 1. F1 Loja — aberta · fase Release · prioridade baixa · esforço formiga (até 1 dia) · último movimento 01/11\n       fatias: s1 v1.1.0 (parcial)\n  2. F2 Blog — sem começar · prioridade alta · esforço girafa (2 a 5 dias)\n\n1 frente aberta (F1) · 1 na fila sem começar (F2) · 0 encerradas\nRESULTADO: OK\n'
 
@@ -18,7 +18,7 @@ AssertionError: 'fatias: s1 v1.1.0 (parcial) · s2 em construção (b) · s3 pla
 FAIL: test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo (test_f62_fatia.AT006_EstadoProximoPrompt)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 351, in test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 363, in test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo
     self.assertIn("s1 · planejada · a · o a", out)
 AssertionError: 's1 · planejada · a · o a' not found in 'PROMPT_SECRETO comece pelo editor.\n'
 
@@ -26,7 +26,7 @@ AssertionError: 's1 · planejada · a · o a' not found in 'PROMPT_SECRETO comec
 FAIL: test_ficha_prompt_termina_com_as_fatias (test_f62_fatia.AT006_EstadoProximoPrompt)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 328, in test_ficha_prompt_termina_com_as_fatias
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 340, in test_ficha_prompt_termina_com_as_fatias
     self.assertEqual([l for l in com.rstrip("\n").splitlines() if l][-3:], [
 AssertionError: Lists differ: ['PROMPT_SECRETO comece pelo editor.'] != ['Fatias da frente (sdd/fatias/F1.md):', 's[80 chars] s1']
 
@@ -47,7 +47,7 @@ First extra element 1:
 FAIL: test_ficha_prompt_traz_as_publicadas_so_do_ledger (test_f62_fatia.AT006_EstadoProximoPrompt)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 340, in test_ficha_prompt_traz_as_publicadas_so_do_ledger
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 352, in test_ficha_prompt_traz_as_publicadas_so_do_ledger
     self.assertEqual([l for l in com.rstrip("\n").splitlines() if l][-3:], [
 AssertionError: Lists differ: ['PROMPT_SECRETO comece pelo editor.'] != ['Fatias da frente (sdd/fatias/F1.md):', 's[55 chars]o b']
 
@@ -68,7 +68,7 @@ First extra element 1:
 FAIL: test_linha_fatias_tambem_sem_ledger (test_f62_fatia.AT006_EstadoProximoPrompt)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 307, in test_linha_fatias_tambem_sem_ledger
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 319, in test_linha_fatias_tambem_sem_ledger
     self.assertIn("fatias: s1 planejada (a)", out)
 AssertionError: 'fatias: s1 planejada (a)' not found in 'Roadmap · fila lida da origin/main (f741e66, 01/11) · última busca há 0 dias\n\n▶ 1. F1 Loja — aberta · fase Release · prioridade baixa · esforço formiga (até 1 dia) · último movimento 01/11\n       fatias: s1 v1.1.0 (parcial)\n  2. F2 Blog — sem começar · prioridade alta · esforço girafa (2 a 5 dias)\n\n1 frente aberta (F1) · 1 na fila sem começar (F2) · 0 encerradas\nRESULTADO: OK\n'
 
@@ -76,12 +76,12 @@ AssertionError: 'fatias: s1 planejada (a)' not found in 'Roadmap · fila lida da
 FAIL: test_proximo_diz_a_primeira_planejada (test_f62_fatia.AT006_EstadoProximoPrompt)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 315, in test_proximo_diz_a_primeira_planejada
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 327, in test_proximo_diz_a_primeira_planejada
     self.assertIn("próxima ação: s2 frete", out)
 AssertionError: 'próxima ação: s2 frete' not found in 'PROXIMO: F1 Loja · próxima ação: decidir a próxima fatia\n→ /sdd-new-session\nRESULTADO: OK\n'
 
 ----------------------------------------------------------------------
-Ran 6 tests in 4.122s
+Ran 6 tests in 4.302s
 
 FAILED (failures=6)
 [exit=1]
