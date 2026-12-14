@@ -84,8 +84,20 @@ sobrescrito: se você já tem um `AGENTS.md`, o SDD Open só cuida do trecho ent
 
 O `init` confere a assinatura do pacote antes de instalar, se o programa `gh` estiver no computador
 ([como instalar](../../README.pt-BR.md#-conferir-a-assinatura)). Sem ele, o `init` avisa e instala do mesmo jeito.
-No começo de cada frente, a skill mostra uma linha com 🔏 (a assinatura foi conferida) ou ⚠️ (não foi). Para
-conferir quando quiser, peça ao agente para rodar o comando que aparece nessa linha.
+Toda skill abre com uma linha de abertura, logo depois da versão dela:
+🔏 quando a assinatura foi conferida, com a versão do projeto e se ela está em dia; ⚠️ quando não foi. No começo de cada frente, a linha traz também o comando para
+conferir quando quiser: peça ao agente para rodá-lo. A linha é um lembrete; quem confere é esse comando.
+
+Às vezes vem mais uma linha com ⚠️, sempre com o que fazer:
+
+- **SDD Open desatualizado:** saiu uma versão mais nova que a do projeto. A linha diz as duas versões e o comando para
+  atualizar, que mostra o que muda e pergunta antes de gravar. Não precisa parar o que está fazendo.
+- **A skill que o agente carregou é outra versão:** o agente está usando uma cópia da skill diferente da que está no
+  projeto. A linha diz as duas versões e o conserto: regenerar as cópias e abrir uma conversa nova com o agente, ou
+  pedir a `/sdd-checar-ambiente`, que mostra onde está a outra cópia.
+
+A consulta de versão é a mesma do `doctor`: anônima, uma vez por dia, e desligável (`open: check_updates: false` no
+`sdd/config.yaml`).
 
 **Projeto que ainda não usa git?** O `init` para e diz "rode `git init` aqui". Antes, confira que a
 pasta **não** está dentro do iCloud, OneDrive, Dropbox ou Google Drive (eles corrompem o histórico do

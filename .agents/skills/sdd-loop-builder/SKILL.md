@@ -5,7 +5,7 @@ compatibility: Skill de documento — não requer ferramenta externa. Consumida 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.4"
+  version: "1.0.5"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "3-apoio"
@@ -14,7 +14,9 @@ metadata:
 # Loop Builder
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-loop-builder v1.0.4 · dez/2026`
+`sdd-loop-builder v1.0.5 · dez/2026`
+
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-loop-builder --versao 1.0.5` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Especificar o sistema que decide o que perguntar ao modelo, como conferir e quando parar. A `sdd-prompt-builder` entrega
 o contrato de **uma** saída; esta skill entrega o contrato do **processo**. Os prompts de cada estágio nascem depois,

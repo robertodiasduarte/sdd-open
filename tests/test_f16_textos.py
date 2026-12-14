@@ -67,11 +67,11 @@ class Instalacao(unittest.TestCase):
 
 class Versoes(unittest.TestCase):
     def test_as_3_skills_sobem_de_versao(self):
-        for nome, versao in (("sdd-checar-ambiente", "1.11.1"), ("sdd-iniciar-repo", "1.2.4"), ("sdd-new-session", "1.16.1")):
+        for nome, versao in (("sdd-checar-ambiente", "1.11.2"), ("sdd-iniciar-repo", "1.2.5"), ("sdd-new-session", "1.16.2")):
             with self.subTest(skill=nome):
                 texto = skill(nome)
                 self.assertIn('  version: "%s"' % versao, texto)
-                self.assertIn("`%s v%s · %s/2026`" % (nome, versao, "dez" if nome in ("sdd-checar-ambiente", "sdd-new-session") else "nov"), texto)   # F36 S4 · F38
+                self.assertIn("`%s v%s · %s/2026`" % (nome, versao, "dez"), texto)   # F36 S4 · F38 · F66: as 3 subiram em dez/2026
 
 
 class IniciarRepo(unittest.TestCase):

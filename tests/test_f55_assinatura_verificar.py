@@ -359,13 +359,15 @@ class AT009_SkillsETextos(unittest.TestCase):
         for s in SKILLS:
             with self.subTest(s):
                 t = (RAIZ / ".agents/skills" / s / "SKILL.md").read_text(encoding="utf-8")
-                linhas = [l for l in t.splitlines() if "sdd/bin/assinatura-frase.sh" in l]
+                # F66: a frase chega pela abertura (sdd/bin/abertura.sh chama o assinatura-frase.sh), agora em toda skill
+                linhas = [l for l in t.splitlines() if "sdd/bin/abertura.sh" in l]
                 self.assertEqual(len(linhas), 1, s)
                 l = linhas[0]
-                self.assertIn("se o projeto tem", l.lower())
-                self.assertIn("como está", l)
+                self.assertIn("sem esse arquivo no projeto", l.lower())
+                self.assertIn("como estão", l)
                 if s == "sdd-brainstorm":
-                    self.assertIn("bash sdd/bin/assinatura-frase.sh --inicio", l)
+                    self.assertIn("bash sdd/bin/abertura.sh --skill sdd-brainstorm --versao ", l)
+                    self.assertIn(" --inicio`", l)
                 elif s == "sdd-define":
                     self.assertIn("--inicio", l)
                     self.assertIn("BRAINSTORM_", l)

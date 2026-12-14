@@ -72,7 +72,7 @@ pacote é a v1.7.1) três vezes numa sessão sem nenhum aviso de atraso nem de c
 | AT-007 | Event-driven | **When** o script roda de novo no mesmo dia, the script **shall** usar o resultado guardado (fora do projeto) sem consultar o repositório; uma falha guardada vale 1 hora; um cache com conteúdo fora do formato é ignorado. | test |
 | AT-008 | Unwanted | **If** falta rede, o repositório não responde, o cache não grava, o registro está corrompido ou os argumentos vêm errados, **then** the script **shall** sair 0, sem pergunta, em até 7 s, sem escrever no projeto e sem repetir valor fora do formato. | test (matriz) |
 | AT-009 | Ubiquitous | The guia do aluno, o README (pt-BR e inglês) e o guia de atualização (pt-BR e inglês) **shall** descrever a linha e cada aviso, e nenhum texto novo **shall** dizer que a linha prova a assinatura ou a integridade. | test |
-| AT-010 | Non-regression | The `assinatura-frase.sh`, o `versao-nova.sh`, o doctor, a `sdd-new-session` e a `sdd-release` **shall continue to** funcionar como na v2.54.2; as suítes existentes passam sem afrouxar asserção e o auditor de skills não piora a nota de nenhuma skill. | test |
+| AT-010 | Non-regression | The `assinatura-frase.sh`, o `versao-nova.sh`, o doctor, a `sdd-new-session` e a `sdd-release` **shall continue to** funcionar como na v2.54.2 (só sem repetir o aviso de atraso que a abertura já deu na mesma resposta); as suítes existentes passam sem afrouxar asserção e o auditor de skills não piora a nota de nenhuma skill. | test |
 
 **Padrões considerados:** While — AT-003 (estado do registro). If/Then — AT-005 e AT-008. Where — AT-006 (consulta desligada).
 
@@ -123,7 +123,7 @@ Cobertura:
 - Comparar com o clone `~/sdd-open` quando não há rede.
 - Procurar cópias globais da skill (a `/sdd-checar-ambiente`, F25, faz).
 - Contar quantas versões de atraso.
-- Mudar o comportamento de qualquer skill além da abertura; mudar o `versao-nova.sh`; mudar os textos da F55.
+- Mudar o comportamento de qualquer skill além da abertura e do aviso de versão (a `sdd-new-session` e a `sdd-release` deixam de repetir o aviso que a abertura já deu na mesma resposta); mudar o `versao-nova.sh`; mudar os textos da F55.
 - A tese (`sdd/TESE.md`) e a fila fora do gravador.
 
 ---
@@ -194,6 +194,7 @@ Nenhuma.
 | 1.0 | 2026-12-13 | define-agent | Versão inicial, a partir do BRAINSTORM |
 | 1.1 | 2026-12-13 | define-agent | Governança (revisor fresco), segurança e desempenho N.A. |
 | 1.2 | 2026-12-13 | ux-review-agent | AT-002 com o texto da UX review |
+| 1.4 | 2026-12-13 | design-agent | Revisão do DESIGN D1: escopo do aviso sem repetição em Out of Scope e AT-010 |
 | 1.3 | 2026-12-13 | design-agent | Revisão do DESIGN: AT-006 com o texto da UX review; gate com o `test_gerar_starter`; A-002 conferida; Status |
 
 ---

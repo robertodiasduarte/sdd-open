@@ -14,6 +14,12 @@ nothing.
   `⚠️ saiu a v2.18.0 (seu projeto está na v2.17.0)` and the command to upgrade.
 - `sdd-new-session` (when opening a work front) and `sdd-release` (at the start of a release) pass the same notice on in
   one sentence. They never stop or ask: you upgrade when you want to.
+- Every skill starts with the opening line (`sdd/bin/abertura.sh`, since v2.55.0): when the project is out of date, it
+  adds the line `⚠️ SDD Open desatualizado`, with the project version, the latest published one and the commands below
+  on a single line. It checks at most once a day and keeps the answer outside the project, in your user's cache folder.
+  The same opening warns when the skill the agent loaded is a different version from the project's, and says the fix.
+- A project installed before v2.55.0 only shows the opening line after its first `upgrade`: its skills are the old
+  version's. Until then, the notice comes from `doctor`, `sdd-new-session` and `sdd-release`.
 - The check is an anonymous `git ls-remote` of the public repository, with a 5-second ceiling. Nothing from your
   project is sent. Offline, `doctor` says `ℹ️ versão nova: não conferida` and carries on.
 - To turn it off: `open:` → `check_updates: false` in `sdd/config.yaml` (whole project), or `SDD_OPEN_CHECK_UPDATES=0`

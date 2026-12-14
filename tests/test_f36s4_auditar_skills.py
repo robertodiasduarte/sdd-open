@@ -521,7 +521,7 @@ class TestAT010Textos(Base):
         self.assertIn("references/SKILLS_TERCEIROS.md", skill)
         self.assertIn("git clone --depth 1", skill)
         self.assertIn("nunca abra os arquivos da skill", skill)
-        self.assertIn('version: "1.8.1"', skill)   # F43
+        self.assertIn('version: "1.8.2"', skill)   # F43
         self.assertLessEqual(len(skill.splitlines()), 500)
 
     def test_at010_referencia_cita_todo_id_do_script(self):
@@ -539,7 +539,7 @@ class TestAT010Textos(Base):
             self.assertIn(arq, manifest)
         checar = (RAIZ / ".agents/skills/sdd-checar-ambiente/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("**9. Skills de terceiros sem conferência**", checar)
-        self.assertIn('version: "1.11.1"', checar)
+        self.assertIn('version: "1.11.2"', checar)
 
 
 class TestReleaseWindowsHome(unittest.TestCase):

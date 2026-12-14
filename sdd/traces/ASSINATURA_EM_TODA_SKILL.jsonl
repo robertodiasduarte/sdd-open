@@ -9,3 +9,5 @@
 {"ts":"2026-12-14T00:13:10Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"fase","evento":"inicio","fase":"ux-review"}
 {"ts":"2026-12-14T00:13:57Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"fase","evento":"fim","fase":"ux-review"}
 {"ts":"2026-12-14T00:13:57Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-14T00:16:20Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-14T00:16:20Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"fase","evento":"inicio","fase":"build"}

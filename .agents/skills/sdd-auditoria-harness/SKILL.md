@@ -4,7 +4,7 @@ description: "Audita read-only o harness SDD de um repositório para FAXINA E DE
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.2.6"
+  version: "1.2.7"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
 ---
@@ -12,7 +12,9 @@ metadata:
 # Auditoria Read-Only do Harness SDD
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-auditoria-harness v1.2.6 · dez/2026`
+`sdd-auditoria-harness v1.2.7 · dez/2026`
+
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-auditoria-harness --versao 1.2.7` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 ## Como falar com o aluno
 

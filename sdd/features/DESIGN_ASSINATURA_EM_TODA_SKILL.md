@@ -293,6 +293,9 @@ Nenhuma; a linha é a própria saída.
 
 | Rodada | Nota | Status | Evidência |
 |---|---|---|---|
+| D1 | R1@claude: Decision 7 fora do escopo escrito | APLICADA | DEFINE 1.4 (Out of Scope e AT-010) · `sdd/reviews/LEDGER_REVISAO_ASSINATURA_EM_TODA_SKILL.md` |
+| D1 | R2@claude: validar o `version:` lido | REBATIDA_EVIDENCIA | `sdd/bin/abertura.sh` (`versao_de`, só X.Y.Z) |
+| D1 | N1 (auditor): skill ausente no projeto | REBATIDA_EVIDENCIA | `versao_de` devolve vazio; teste `test_skill_fora_do_projeto_nao_avisa` |
 
 ---
 

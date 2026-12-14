@@ -165,7 +165,7 @@ as páginas que você entrega a elas.
 
 Se o motivo for "não tem Release", a sua pasta do SDD Open não está numa versão publicada: rode os comandos de atualizar.
 
-**Conferir quando quiser.** No começo de cada frente, a skill mostra se a assinatura foi conferida (🔏) ou não (⚠️), e quando. Para conferir agora, na pasta do projeto: `bash ~/sdd-open/bin/sdd-open.sh verificar`. Ele baixa a versão publicada que o projeto tem, confere a assinatura e compara com ela os arquivos do SDD Open do projeto: diz que estão iguais ou lista o que mudou, que pode ser edição sua. A frase é só um lembrete; quem confere é o `verificar`.
+**Conferir quando quiser.** Toda skill abre com uma linha de abertura, que diz se a assinatura foi conferida (🔏) ou não (⚠️), e quando, a versão do projeto e se ela está em dia; quando o projeto está desatualizado, ou quando a skill que o agente carregou é outra versão que a do projeto, vem mais uma linha com o comando para resolver. Para conferir agora, na pasta do projeto: `bash ~/sdd-open/bin/sdd-open.sh verificar`. Ele baixa a versão publicada que o projeto tem, confere a assinatura e compara com ela os arquivos do SDD Open do projeto: diz que estão iguais ou lista o que mudou, que pode ser edição sua. A frase é só um lembrete; quem confere é o `verificar`.
 
 Os passos abaixo são para quem baixa o pacote à mão.
 

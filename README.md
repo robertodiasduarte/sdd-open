@@ -163,7 +163,7 @@ back) and **W011** in `sdd-kb` and `ux-review-builder`, which read the documents
 
 If the reason is "não tem Release" (no Release), your SDD Open folder is not on a published version: run the update commands.
 
-**Check whenever you want.** At the start of each front, the skill shows whether the signature was checked (🔏) or not (⚠️), and when. To check now, in the project folder: `bash ~/sdd-open/bin/sdd-open.sh verificar`. It downloads the published version the project has, checks the signature and compares the project's SDD Open files with it: it says they match or lists what changed, which may be your own edit. The line is only a reminder; the check is `verificar`.
+**Check whenever you want.** Every skill starts with an opening line that shows whether the signature was checked (🔏) or not (⚠️), and when, the project version and whether it is up to date; when the project is out of date, or when the skill the agent loaded is a different version from the project's, one more line comes with the command to fix it. To check now, in the project folder: `bash ~/sdd-open/bin/sdd-open.sh verificar`. It downloads the published version the project has, checks the signature and compares the project's SDD Open files with it: it says they match or lists what changed, which may be your own edit. The line is only a reminder; the check is `verificar`.
 
 The steps below are for downloading the package by hand.
 

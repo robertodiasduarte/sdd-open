@@ -13,6 +13,12 @@ não editou, deixa a versão nova **ao lado** de cada arquivo que você editou, 
   `⚠️ saiu a v2.18.0 (seu projeto está na v2.17.0)` e o comando para atualizar.
 - A `sdd-new-session` (ao abrir uma frente) e a `sdd-release` (no começo da publicação) repassam o mesmo aviso em uma
   frase. Não param nem perguntam nada: você atualiza quando quiser.
+- Toda skill abre com a linha de abertura (`sdd/bin/abertura.sh`, desde a v2.55.0): com o projeto desatualizado, ela
+  traz a linha `⚠️ SDD Open desatualizado`, com a versão do projeto, a última publicada e os comandos abaixo numa linha
+  só. Ela consulta no máximo uma vez por dia e guarda a resposta fora do projeto, na pasta de cache do seu usuário. A
+  mesma abertura avisa quando a skill que o agente carregou é outra versão que a do projeto, e diz o conserto.
+- Projeto instalado antes da v2.55.0 só mostra a linha de abertura depois do 1º `upgrade`: as skills dele são as da
+  versão antiga. Até lá, o aviso vem do `doctor`, da `sdd-new-session` e da `sdd-release`.
 - A consulta é um `git ls-remote` anônimo do repositório público, com teto de 5 segundos. Nada do seu projeto é
   enviado. Sem internet, o `doctor` diz `ℹ️ versão nova: não conferida` e segue normalmente.
 - Para desligar: `open:` → `check_updates: false` no `sdd/config.yaml` (o projeto todo), ou

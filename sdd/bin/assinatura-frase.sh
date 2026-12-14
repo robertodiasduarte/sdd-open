@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # assinatura-frase.sh — a frase da assinatura para o começo de cada fase (F55, 2ª etapa).
 #
-#   bash sdd/bin/assinatura-frase.sh [--inicio] [--raiz <pasta do projeto>]
+#   bash sdd/bin/assinatura-frase.sh [--inicio | --curto] [--raiz <pasta do projeto>]
 #
 # Lê o registro sdd/open-instalado.txt (gravado pelo sdd-open.sh) e imprime uma linha, que a skill repete como está:
-#   🔏 conferida  — só com --inicio (o começo da frente: o brainstorm, ou o define sem brainstorm)
+#   🔏 conferida  — com --inicio (o começo da frente: o brainstorm, ou o define sem brainstorm), com o comando verificar;
+#                   com --curto (F66, a abertura de toda skill), a forma curta, sem o comando; sem nenhum dos dois, nada
 #   ⚠️ não conferida (sem a linha "assinatura: conferida", ou sem registro) — sempre
 # Só repete valores no formato (versão vX.Y.Z, lugar de uma lista fixa, data AAAA-MM-DD): o agente nunca lê texto livre
 # vindo do registro. Nunca escreve, nunca usa a rede, nunca pergunta e sempre sai 0. A frase é um lembrete; quem
@@ -14,12 +15,13 @@
 
 set -u
 
-RAIZ="."; INICIO=""
+RAIZ="."; INICIO=""; CURTO=""
 while [ $# -gt 0 ]; do
   case "${1}" in
     --inicio) INICIO=1; shift ;;
+    --curto) CURTO=1; shift ;;
     --raiz) RAIZ="${2:-.}"; shift 2 2>/dev/null || shift ;;
-    -h|--help) sed -n '2,12p' "${0}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,13p' "${0}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) shift ;;
   esac
 done
@@ -52,6 +54,14 @@ else
 fi
 
 if [ -n "${conferida}" ] && [ -n "${v}" ]; then
+  if [ -z "${INICIO}" ] && [ -n "${CURTO}" ]; then
+    if [ -n "${lugar}" ]; then
+      printf '🔏 SDD Open %s · Assinatura RDD conferida %s em %s\n' "${v}" "${lugar}" "${data}"
+    else
+      printf '🔏 SDD Open %s · Assinatura RDD conferida\n' "${v}"
+    fi
+    exit 0
+  fi
   [ -n "${INICIO}" ] || exit 0
   if [ -n "${lugar}" ]; then
     printf '🔏 Assinatura RDD conferida %s (%s, %s). Para verificar a integridade agora: %s\n' "${lugar}" "${v}" "${data}" "${cmd}"

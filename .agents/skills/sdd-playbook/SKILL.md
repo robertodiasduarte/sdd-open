@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20 (sdd/bin/playbook-lint.sh); a cu
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.3.3"
+  version: "2.3.4"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "transversal"
@@ -15,7 +15,9 @@ metadata:
 # sdd-playbook — landmines com ID, contadores e delta updates
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-playbook v2.3.3 · dez/2026`
+`sdd-playbook v2.3.4 · dez/2026`
+
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-playbook --versao 2.3.4` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Fonte: ACE (Agentic Context Engineering, arXiv 2510.04618). O que portamos: **delta updates
 itemizados** (sem eles o ganho do paper cai de +12,5 para +3,6) e um **papel que julga separado

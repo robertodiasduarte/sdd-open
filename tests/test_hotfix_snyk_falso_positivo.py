@@ -74,11 +74,11 @@ class AT003_SenhaColada(unittest.TestCase):
 class AT005_Versao(unittest.TestCase):
     def test_versao_1_0_2_nos_3_lugares(self):
         s = (RAIZ / PASTA / "SKILL.md").read_text(encoding="utf-8")
-        self.assertRegex(s, re.compile(r'^  version: "1\.0\.3"$', re.M))
-        self.assertIn("`sdd-investigar v1.0.3 · dez/2026`", s)
+        self.assertRegex(s, re.compile(r'^  version: "1\.0\.4"$', re.M))
+        self.assertIn("`sdd-investigar v1.0.4 · dez/2026`", s)
         self.assertRegex(s, re.compile(r'^  updated: "2026-12"$', re.M))
         casos = json.loads((RAIZ / PASTA / "evals/cases.json").read_text(encoding="utf-8"))
-        self.assertEqual(casos["version"], "1.0.3")
+        self.assertEqual(casos["version"], "1.0.4")
 
     def test_changelog_tem_a_1_0_2(self):
         c = RAIZ / PASTA / "CHANGELOG.md"

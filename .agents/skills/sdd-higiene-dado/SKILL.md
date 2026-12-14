@@ -5,15 +5,17 @@ description: "Instala, com o OK explícito de quem usa o computador, um alarme d
 metadata:
   author: Roberto Dias Duarte
   methodology: Metodologia de Roberto Dias Duarte
-  version: "1.2.3"
-  updated: "2026-11"
+  version: "1.2.4"
+  updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
 ---
 
 # Higiene de dado
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-higiene-dado v1.2.3 · nov/2026`
+`sdd-higiene-dado v1.2.4 · dez/2026`
+
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-higiene-dado --versao 1.2.4` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um alarme que roda a cada `git commit` no computador de quem trabalha com dado de cliente. Ele
 não impede o trabalho: recusa o commit suspeito, explica, e deixa a pessoa decidir.

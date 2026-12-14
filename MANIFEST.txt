@@ -992,3 +992,5 @@ tests/test_f26_docs_na_main.py
 tests/test_f26_marca_starter.py
 tests/test_f63_seguranca_plataforma.py
 tests/test_hotfix_snyk_falso_positivo.py
+sdd/bin/abertura.sh
+tests/test_f66_abertura.py

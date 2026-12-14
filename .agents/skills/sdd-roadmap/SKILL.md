@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.7.1"
+  version: "1.7.2"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,7 +14,9 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.7.1 · dez/2026`
+`sdd-roadmap v1.7.2 · dez/2026`
+
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.7.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,

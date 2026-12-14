@@ -355,13 +355,13 @@ class ContinuaIgual(s5.Base):
 class Textos(s1.Base):
     def test_at010_skills_docs_manifest_versoes(self):
         skill = (RAIZ / ".agents/skills/sdd-seguranca/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "1.8.1"', skill)   # F43
+        self.assertIn('version: "1.8.2"', skill)   # F43
         self.assertIn("seguranca-semanal.sh instalar", skill)
         falar = (RAIZ / ".agents/skills/sdd-seguranca/references/como-falar.md").read_text(encoding="utf-8")
         for termo in ("rodada semanal", "issue"):
             self.assertIn(termo, falar.lower())
         release = (RAIZ / ".agents/skills/sdd-release/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "2.31.1"', release)
+        self.assertIn('version: "2.31.2"', release)
         ref = (RAIZ / ".agents/skills/sdd-release/references/seguranca.md").read_text(encoding="utf-8")
         self.assertIn("seguranca-semanal.sh instalar", ref)
         for doc in ("docs/security.md", "docs/pt-BR/security.md"):

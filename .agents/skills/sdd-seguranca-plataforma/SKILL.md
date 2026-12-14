@@ -5,7 +5,7 @@ compatibility: "Requer Node ≥ 20 (o 20 ou mais novo). Para a Vercel, a Vercel 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.1"
+  version: "1.0.2"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Seg"
@@ -14,9 +14,9 @@ metadata:
 # sdd-seguranca-plataforma — Nota de segurança da plataforma (Vercel e Cloudflare)
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-seguranca-plataforma v1.0.1 · dez/2026`
+`sdd-seguranca-plataforma v1.0.2 · dez/2026`
 
-**Assinatura.** Se o projeto tem `sdd/bin/assinatura-frase.sh`, rode `bash sdd/bin/assinatura-frase.sh` e repita a
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-seguranca-plataforma --versao 1.0.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
 
 Você conduz quem já publicou um app na Vercel, um site com o domínio na Cloudflare, ou os dois. A pessoa entende do

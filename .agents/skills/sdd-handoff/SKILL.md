@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Não depende de memória propri
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.7.1"
+  version: "2.7.2"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "transversal"
@@ -14,7 +14,9 @@ metadata:
 # sdd-handoff — ficha da feature + passar o bastão
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-handoff v2.7.1 · dez/2026`
+`sdd-handoff v2.7.2 · dez/2026`
+
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-handoff --versao 2.7.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Duas responsabilidades, sempre nesta ordem:
 

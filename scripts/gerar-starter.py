@@ -324,6 +324,20 @@ def sem_fluxo_encadeado(texto: str, skill: str) -> str:
     return "\n".join(linhas[:ini] + linhas[fim:])
 
 
+def sem_abertura(texto: str, skill: str) -> str:
+    """F66: a linha `**Abertura.** …` roda `sdd/bin/abertura.sh`, que só o init do sdd-open cria: no starter ela sai,
+    com a linha vazia que a segue (no máximo 1 por skill)."""
+    linhas = texto.split("\n")
+    achadas = [i for i, ln in enumerate(linhas) if ln.startswith("**Abertura.** ")]
+    if not achadas:
+        return texto
+    if len(achadas) > 1:
+        raise Falha(65, "%s/SKILL.md tem %d linhas '**Abertura.**'; esperado no máximo 1" % (skill, len(achadas)))
+    i = achadas[0]
+    fim = i + 2 if i + 1 < len(linhas) and linhas[i + 1] == "" else i + 1
+    return "\n".join(linhas[:i] + linhas[fim:])
+
+
 # ── skill de modo (Decision 2 do DESIGN_F17B_STARTER_ETAPA2) ─────────────────
 # Arquivo citado pelo modo = `references/…`, `assets/…` ou `scripts/…` com extensão, relativo à skill. Limite
 # conhecido: um `scripts/x.sh` do projeto do aluno citado no texto também casa e, sem esse arquivo na skill, o
@@ -544,7 +558,7 @@ def montar(arvore: Path, saida: Path, tag: str, commit: str) -> list[str]:
             shutil.copytree(origem, destino)
         n_trocas = aplicar_trocas(destino, dados / "trocas" / ("%s.md" % skill))
         s = destino / "SKILL.md"
-        gravar_se_mudou(s, sem_fluxo_encadeado(ler(s), skill))
+        gravar_se_mudou(s, sem_abertura(sem_fluxo_encadeado(ler(s), skill), skill))
         trazer_moldes(destino, moldes)
         for p in arquivos(destino):
             if eh_texto(p):

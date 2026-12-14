@@ -136,7 +136,8 @@ frase, sem pergunta: "Há 7 publicações esperando o julgamento das lições; q
 ## Versão nova do SDD Open (FASE 0, item 0)
 
 O `bash sdd/bin/versao-nova.sh` saiu 10: diga uma frase, com as 2 versões da linha que ele imprimiu, no relatório da
-FASE 0 e no bloco do OK, e siga. Nunca é pergunta, nunca para nem muda o OK:
+FASE 0 e no bloco do OK, e siga (no relatório, só se a abertura da skill ainda não mostrou o aviso de SDD Open
+desatualizado). Nunca é pergunta, nunca para nem muda o OK:
 
 "Saiu a versão v2.18.0 do SDD Open (este projeto está na v2.17.0). Não precisa parar agora; quando quiser, peça ao
 agente para atualizar."

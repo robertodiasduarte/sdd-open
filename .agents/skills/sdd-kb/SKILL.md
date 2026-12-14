@@ -5,7 +5,7 @@ compatibility: Requer python3 >= 3.9 (só stdlib) para o validador e bash >= 3.2
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.3.2"
+  version: "2.3.3"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
 ---
@@ -13,7 +13,9 @@ metadata:
 # SDD KB
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-kb v2.3.2 · dez/2026`
+`sdd-kb v2.3.3 · dez/2026`
+
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-kb --versao 2.3.3` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 ## Quick start
 
