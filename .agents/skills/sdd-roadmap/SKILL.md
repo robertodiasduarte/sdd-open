@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.8.0"
+  version: "1.9.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,9 +14,9 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.8.0 · dez/2026`
+`sdd-roadmap v1.9.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.8.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.9.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -66,7 +66,7 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 | Comando | Faz | Exit codes |
 |---|---|---|
 | `bash sdd/bin/roadmap.sh estado\|quadro\|proximo\|lint` | lê a fila da branch padrão; nunca grava, nunca vai à rede | `0` · `2` fila malformada · `10` nada a fazer · `11` sem fila · `20` bloqueado · `64` uso |
-| `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]` | muda a fila num commit sobre `origin/<padrão>`; sem `--push`, só mostra | `0` · `2` mudança inválida · `10` nada muda · `11` sem fila · `20` push recusado duas vezes ou sem rede · `64` uso |
+| `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]` | muda a fila num commit sobre `origin/<padrão>`; sem `--push`, só mostra | `0` · `2` mudança inválida ou gravador velho · `10` nada muda · `11` sem fila · `20` push recusado duas vezes ou sem rede · `64` uso |
 | `bash sdd/bin/carteira.sh conta --de <arquivo>` · `conferir <arquivo> [--tese <arquivo>]` · `tese` · `conferir-tese <arquivo>` · `lista` | a conta da frente, a conferência do arquivo da conta, a tese do projeto (`sdd/TESE.md`) e as frentes "não fazer" e "sem conta"; não grava nada | `0` · `2` conta ou tese inválida · `10` sem a tese (`tese`) · `11` sem fila · `64` uso |
 
 Verbos do gravador: `criar --de <arquivo>` · `incluir --nome <nome> --features <A,B> [--depois-de <IDs>]
@@ -250,6 +250,22 @@ anexo. Sem **dado pessoal** de terceiros: a varredura recusa CPF, e-mail e segre
 vale aqui, porque a linha nunca sai do histórico. O Prompt de início da ficha traz as decididas e as propostas que
 valem; `roadmap.sh decisoes <ID>` mostra todas. Não confunda com a chave `decisao:` da fila, que só diz que a frente
 foi encerrada ou descartada (verbos `encerrar` e `descartar`).
+
+**Fatia planejada** (`sdd/fatias/<ID>.md`, uma linha por fatia, na ordem planejada): quando a conversa decide as
+próximas fatias de uma frente, cada uma vira uma linha com o nome, o que entrega e, se houver, de qual depende. Grave
+com `fatia <ID> --nome "<nome>" --entrega "<o que entrega>" [--depois-de s<j>] [--antes-de s<j>]`: o código `s<m>` é o
+gravador que dá (1 + o maior do arquivo, dos ledgers e dos documentos da última feature da frente); não escolha nem
+reserve um. Para mudar: `fatia <ID> s<m> --entrega "…"` (ou `--nome`, `--depois-de s<j>`, `--depois-de ""`, e a
+posição com `--antes-de s<j>` ou `--fim`). Fatia que saiu do plano: `fatia <ID> s<m> --descartar --motivo "…"`; a linha
+fica, com a data e o motivo, e nunca se apaga (a publicada não se descarta). O estado (planejada, em construção,
+publicada) não se escreve: `roadmap.sh fatias <ID>` o deriva, o `estado` o mostra na linha `fatias:` e o Prompt de
+início da ficha termina com a lista. Antes do `--push`, mostre a linha (o ensaio sem `--push` a imprime) e peça o OK.
+Frente com as fatias escritas em texto na ficha ou no `proxima:`: passe-as à mão, uma por chamada, com o OK da pessoa
+em cada uma; o texto antigo fica onde está. Sem **dado pessoal** de terceiros no nome, no que entrega e no motivo: a
+varredura recusa CPF, e-mail e segredo, sem a dispensa `docs-varredura:`. Se o gravador recusar por **versão antiga**
+(o `roadmap-gravar.sh` ou um vizinho desta pasta é igual a uma versão que a branch padrão já trocou), não contorne:
+atualize a pasta (`git pull` na branch padrão; numa frente, `git merge origin/<padrão>`) e rode de novo; o aviso de
+"difere" (uma frente mexendo no gravador) só informa.
 
 No título da ficha e onde citaria o número (o Prompt de início, a citação da conta `sdd/contas/{{CODIGO}}.md`),
 escreva `{{CODIGO}}`: o gravador põe ali o código que der à frente. Grave num arquivo temporário e rode `incluir --nome

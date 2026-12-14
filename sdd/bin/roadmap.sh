@@ -22,6 +22,14 @@
 #   roadmap.sh decisoes <ID> [--raiz <pasta>]   F62 s2: todas as decisões datadas da frente, da branch padrão, cada
 #                                         uma com "vale" ou "substituída por DEC-<m>"; sem o arquivo: 11
 #   roadmap.sh decisoes --checar <arquivo>   confere o molde das decisões (sdd/bin/decisoes.py); 0 válido · 2 reprovou
+#   roadmap.sh fatias <ID> [--raiz <pasta>]   F62 s3: as fatias da frente, da branch padrão: as publicadas que só têm
+#                                         ledger, depois as linhas de sdd/fatias/<ID>.md, cada uma com o estado derivado
+#                                         (publicada <rótulo>, em construção, planejada, descartada <data>: <motivo>);
+#                                         dependência que não existe: ⚠️. 0 OK · 10 nenhuma fatia · 2 arquivo fora do
+#                                         molde ou frente fora da fila. Com o arquivo, o estado acrescenta à linha
+#                                         fatias: as não publicadas, o proximo diz "s<m> <nome>" da 1ª planejada no
+#                                         lugar de "decidir a próxima fatia" e o ficha --prompt termina com a lista
+#   roadmap.sh fatias --checar <arquivo>   confere o molde das fatias (sdd/bin/fatias.py); 0 válido · 2 reprovou
 #   roadmap.sh ficha --checar <arquivo>   confere uma ficha: as 7 seções, nesta ordem (molde:
 #                                         sdd/templates/FICHA_FRENTE_TEMPLATE.md); 0 válida · 2 reprovou
 #   roadmap.sh codigo <FEATURE> [--raiz <pasta>]   F59 s2: "CODIGO: F<n>.<k>", k a posição (a partir de 1) da feature
@@ -234,9 +242,9 @@ SAIDA = None      # --json: o stdout de verdade; o resto do script escreve no st
 if "--json" in args:   # antes de qualquer mensagem, também a de comando desconhecido (revisão do código, item 4)
     SAIDA, sys.stdout = sys.stdout, sys.stderr
     args = [a for a in args if a != "--json"]
-if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref", "decisoes"):
+if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref", "decisoes", "fatias"):
     uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use estado, quadro, proximo, lint, ficha, codigo, ref ou decisoes (-h mostra o uso).")
+        "use estado, quadro, proximo, lint, ficha, codigo, ref, decisoes ou fatias (-h mostra o uso).")
 CMD = args[0]
 RAIZ = os.getcwd()
 ENSAIO = None
@@ -253,11 +261,11 @@ while resto:
         ENSAIO = os.path.abspath(resto[1]); resto = resto[2:]
     elif resto[0] == "--so-fila" and CMD == "lint":
         SO_FILA = True; resto = resto[1:]
-    elif resto[0] == "--checar" and CMD in ("ficha", "decisoes") and len(resto) > 1:
+    elif resto[0] == "--checar" and CMD in ("ficha", "decisoes", "fatias") and len(resto) > 1:
         CHECAR = resto[1]; resto = resto[2:]
     elif resto[0] == "--prompt" and CMD == "ficha":
         SO_PROMPT = True; resto = resto[1:]
-    elif CMD in ("ficha", "decisoes") and FICHA_ID is None and not resto[0].startswith("-"):
+    elif CMD in ("ficha", "decisoes", "fatias") and FICHA_ID is None and not resto[0].startswith("-"):
         FICHA_ID = resto[0]; resto = resto[1:]
     elif CMD == "codigo" and ALVO is None and not resto[0].startswith("-"):
         ALVO = resto[0]; resto = resto[1:]
@@ -274,6 +282,48 @@ def modulo_decisoes():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def modulo_fatias():
+    """F62 s3: o molde das fatias, de sdd/bin/fatias.py ao lado deste script (o gravador lê o mesmo); None sem ele."""
+    caminho = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "fatias.py")
+    if not os.path.isfile(caminho):
+        return None
+    spec = importlib.util.spec_from_file_location("sdd_fatias", caminho)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+FATIAS_PEDIDO = None   # F62 s3 (Decision 7d): o texto de sdd/fatias/<ID>.md quando o ficha --prompt também o mostra
+
+
+def linha_fatia(x, estado, existem=None):
+    """Uma fatia como o leitor a mostra: s<m> · <estado> · <nome> · <entrega>[ · depois de s<j>][ ⚠️ …]."""
+    linha = "s%d · %s · %s · %s" % (x.m, estado, x.nome, x.entrega)
+    if x.depende is not None:
+        linha += " · depois de s%d" % x.depende
+        if existem is not None and x.depende not in existem:
+            linha += " ⚠️ depende de s%d, que não existe" % x.depende
+    return linha
+
+
+def imprimir_fatias_prompt(fid, texto, estados=None):
+    """F62 s3: o bloco das fatias no ficha --prompt (as não descartadas); sem a derivação, o que o arquivo diz."""
+    fat = modulo_fatias()
+    if fat is None:
+        print("")
+        print("⚠️ não consegui ler as fatias da frente: falta sdd/bin/fatias.py ao lado do roadmap.sh")
+        return
+    lidas, erros = fat.ler(texto)
+    vivas = [x for x in lidas if x.descarte is None]
+    if vivas:
+        print("")
+        print("Fatias da frente (%s/%s.md):" % (fat.PASTA, fid))
+        for x in vivas:
+            print(linha_fatia(x, (estados or {}).get(x.m) or "planejada"))
+    if erros:
+        print("⚠️ %s/%s.md tem %d linha(s) fora do molde: rode roadmap.sh fatias %s" % (fat.PASTA, fid, len(erros), fid))
 
 
 def imprimir_decisoes(texto_dec, fid):
@@ -318,6 +368,26 @@ if CMD == "decisoes" and CHECAR is not None:
         fim(2, "REPROVOU", "corrija as linhas acima (o molde: - DEC-<n> · AAAA-MM-DD · <estado> · <texto>).")
     print("decisões válidas: %s." % CHECAR)
     fim(0, "OK")
+if CMD == "fatias" and CHECAR is not None:
+    if FICHA_ID:
+        uso("--checar não se junta a <ID>", "rode fatias --checar <arquivo> sozinho.")
+    fat = modulo_fatias()
+    if fat is None:
+        uso("falta sdd/bin/fatias.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
+    try:
+        with open(CHECAR, "rb") as h:
+            texto_fat = h.read().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        uso("não consegui ler %s em UTF-8 (%s)" % (CHECAR, e.__class__.__name__), "confira o caminho e salve em UTF-8.")
+    _, erros_fat = fat.ler(texto_fat)
+    if erros_fat:
+        for n, motivo in erros_fat:
+            print("🔴 %s:%d · %s" % (CHECAR, n, motivo))
+        fim(2, "REPROVOU", "corrija as linhas acima (o molde: - s<m> · <nome> · <o que entrega>[ · depois de s<j>]).")
+    print("fatias válidas: %s." % CHECAR)
+    fim(0, "OK")
+if CMD == "fatias" and (not FICHA_ID or not ID.match(FICHA_ID)):
+    uso("fatias pede o <ID> de uma frente (ex.: F62) ou --checar <arquivo>", "veja o uso com -h.")
 if CMD == "decisoes" and (not FICHA_ID or not ID.match(FICHA_ID)):
     uso("decisoes pede o <ID> de uma frente (ex.: F62) ou --checar <arquivo>", "veja o uso com -h.")
 if CMD == "ficha" and CHECAR is not None:
@@ -428,7 +498,19 @@ if CMD == "ficha":
     rc, texto_dec, _ = git("show", "%s:sdd/decisoes/%s.md" % (REF, FICHA_ID))   # F62 s2
     if rc == 0:
         imprimir_decisoes(texto_dec, FICHA_ID)
-    sys.exit(0)
+    rc, texto_fat, _ = git("show", "%s:sdd/fatias/%s.md" % (REF, FICHA_ID))   # F62 s3 (Decision 7d)
+    if rc != 0:
+        sys.exit(0)
+    FATIAS_PEDIDO = texto_fat   # segue para a fila e a derivação (só desta frente); o bloco sai depois
+
+
+def sem_derivar():
+    """F62 s3: sem a fila, ou com ela fora do molde, o ficha --prompt mostra as fatias como o arquivo diz e sai 0."""
+    if FATIAS_PEDIDO is not None:
+        imprimir_fatias_prompt(FICHA_ID, FATIAS_PEDIDO)
+        sys.exit(0)
+
+
 
 if ENSAIO:
     try:
@@ -438,6 +520,7 @@ if ENSAIO:
 else:
     rc, TEXTO, _ = git("show", REF + ":" + FILA)
 if rc != 0:
+    sem_derivar()
     print("sem %s em %s: o roadmap não está em uso neste projeto." % (FILA, REF_NOME))
     print("RESULTADO: PULADO")
     sys.exit(11)
@@ -652,6 +735,7 @@ def imprimir_erros(lista):
 
 
 if ERROS:
+    sem_derivar()
     imprimir_erros(ERROS + REFERENCIAS)
     print("")
     print(plural(len(ERROS) + len(REFERENCIAS), "erro", "erros"))
@@ -912,7 +996,15 @@ def feats_da_frente(f):
     return base
 
 
-ler_ledgers(REF, PRINCIPAL, [x for f in FRENTES for x, _ in f.features])
+if CMD in ("ficha", "fatias") and FICHA_ID not in {f.id for f in FRENTES}:   # F62 s3
+    sem_derivar()
+    print("a frente %s não está na fila (%s em %s)." % (FICHA_ID, FILA, REF_NOME))
+    fim(2, "REPROVOU", "veja as frentes com: bash sdd/bin/roadmap.sh estado.")
+if CMD in ("ficha", "fatias"):
+    FRENTES_DERIVADAS = [f for f in FRENTES if f.id == FICHA_ID]   # Decision 7d: só a frente pedida
+else:
+    FRENTES_DERIVADAS = FRENTES
+ler_ledgers(REF, PRINCIPAL, [x for f in FRENTES_DERIVADAS for x, _ in f.features])
 
 
 def ultimo(feat):
@@ -1003,9 +1095,104 @@ def derivar(f):
                  "ledgers": ledgers, "disco": disco, "dia": d, "iso": iso, "comecada": comecada}
 
 
-for f in FRENTES:
+for f in FRENTES_DERIVADAS:
     derivar(f)
 POR_ID = {f.id: f for f in FRENTES}
+
+
+# --- fatias planejadas (F62 s3, Decision 7) ---------------------------------------------------------------------
+_FAT_NA_REF = None
+
+
+def fatias_lidas(fid):
+    """(fatias, erros) de sdd/fatias/<fid>.md na ref, ou None sem o arquivo (ou sem o módulo). O quadro e o --json
+    nunca chamam (Decision 7e)."""
+    global _FAT_NA_REF
+    if _FAT_NA_REF is None:
+        _FAT_NA_REF = {os.path.basename(n)[:-3] for n in git_ok("ls-tree", "--name-only", REF, "--",
+                                                               "sdd/fatias/").splitlines() if n.endswith(".md")}
+    fat = modulo_fatias()
+    if fid not in _FAT_NA_REF or fat is None:
+        return None
+    rc, texto, _ = git("show", "%s:sdd/fatias/%s.md" % (REF, fid))
+    return fat.ler(texto) if rc == 0 else None
+
+
+def publicadas_da_frente(f):
+    """{m: ledger} das fatias publicadas da última feature da frente (a do gravador), o ledger mais recente de cada."""
+    d = DER[f.id]
+    feat = f.features[-1][0] if f.features else None
+    pub = {}
+    if feat and feat in d["feats"]:
+        for c in d["feats"][feat].ledgers.values():
+            m = re.match(r"^s([1-9][0-9]*)$", (c or {}).get("slice_id", ""))
+            if m and (int(m.group(1)) not in pub or c["chave"] >= pub[int(m.group(1))]["chave"]):
+                pub[int(m.group(1))] = c
+    return pub
+
+
+def estado_das_fatias(f, lidas):
+    """{m: estado} de cada linha do arquivo: descartada > publicada > em construção (documento de fase da fatia na
+    padrão ou na branch aberta da frente; o sem sufixo é a s1) > planejada."""
+    d = DER[f.id]
+    feat = f.features[-1][0] if f.features else None
+    pub = publicadas_da_frente(f)
+    arvores = [PRINCIPAL] + ([ARV_BRANCH.get(d["disco"][1]["ref"], {})] if d["disco"] else [])
+    est = {}
+    for x in lidas:
+        nome_doc = feat if x.m == 1 else "%s_s%d" % (feat, x.m)
+        if x.descarte:
+            est[x.m] = "descartada %s: %s" % x.descarte
+        elif x.m in pub:
+            c = pub[x.m]
+            est[x.m] = "publicada %s%s" % (c["rotulo"], "" if c.get("estado") == "shipado" else
+                                           " (%s)" % (c.get("estado") or "sem estado"))
+        elif feat and any(nome_doc in a and a[nome_doc].fases for a in arvores):
+            est[x.m] = "em construção"
+        else:
+            est[x.m] = "planejada"
+    return est
+
+
+def primeira_planejada(f):
+    lidas = fatias_lidas(f.id)
+    if not lidas:
+        return None
+    est = estado_das_fatias(f, lidas[0])
+    return next((x for x in lidas[0] if est[x.m] == "planejada"), None)
+
+
+if CMD == "ficha":   # só chega aqui com FATIAS_PEDIDO (Decision 7d)
+    f = POR_ID[FICHA_ID]
+    lidas, _ = modulo_fatias().ler(FATIAS_PEDIDO) if modulo_fatias() else ([], [])
+    imprimir_fatias_prompt(FICHA_ID, FATIAS_PEDIDO, estado_das_fatias(f, lidas))
+    sys.exit(0)
+
+if CMD == "fatias":
+    f = POR_ID[FICHA_ID]
+    if modulo_fatias() is None:
+        uso("falta sdd/bin/fatias.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
+    lidas, erros_fat = fatias_lidas(FICHA_ID) or ([], [])
+    pub = publicadas_da_frente(f)
+    so_ledger = sorted(m for m in pub if m not in {x.m for x in lidas})
+    if not lidas and not so_ledger and not erros_fat:
+        print("a frente %s não tem fatias (nem ledger de fatia, nem sdd/fatias/%s.md em %s)." % (FICHA_ID, FICHA_ID,
+                                                                                               REF_NOME))
+        fim(10, "NADA A FAZER", "para planejar uma: bash sdd/bin/roadmap-gravar.sh fatia %s --nome \"…\" --entrega "
+            "\"…\" (a skill sdd-roadmap conduz)." % FICHA_ID)
+    for m in so_ledger:
+        c = pub[m]
+        print("s%d · publicada %s%s" % (m, c["rotulo"], "" if c.get("estado") == "shipado" else
+                                        " (%s)" % (c.get("estado") or "sem estado")))
+    est = estado_das_fatias(f, lidas)
+    existem = {x.m for x in lidas} | set(pub)
+    for x in lidas:
+        print(linha_fatia(x, est[x.m], existem))
+    if erros_fat:
+        for n, motivo in erros_fat:
+            print("🔴 sdd/fatias/%s.md:%d · %s" % (FICHA_ID, n, motivo))
+        fim(2, "REPROVOU", "as linhas fora do molde não são lidas; corrija o arquivo com a pessoa, na branch padrão.")
+    fim(0, "OK")
 
 
 def fichas_da_padrao():
@@ -1164,7 +1351,8 @@ def proxima_acao(f):
     if fase == "Build":
         return "Release", "/sdd-release"
     if any(u and u.get("estado") != "shipado" for u in d["ults"].values()):
-        return (f.proxima or "decidir a próxima fatia"), "/sdd-new-session"
+        x = None if f.proxima or SAIDA or CMD not in ("estado", "proximo") else primeira_planejada(f)   # F62 s3
+        return (f.proxima or ("s%d %s" % (x.m, x.nome) if x else "decidir a próxima fatia")), "/sdd-new-session"
     disco = d["disco"]
     if disco:
         if disco[0] == "worktree":
@@ -1351,10 +1539,14 @@ if CMD == "estado":
     for i, f in enumerate(FRENTES, 1):
         d = DER[f.id]
         print("%s%d. %s %s — %s" % ("▶ " if f is p else "  ", i, f.id, f.nome, " · ".join(partes(f))))
-        if d["ledgers"]:
+        lidas = fatias_lidas(f.id)   # F62 s3: as do arquivo que não são publicadas nem descartadas
+        est = estado_das_fatias(f, lidas[0]) if lidas else {}
+        vivas = ["s%d %s (%s)" % (x.m, est[x.m], x.nome) for x in (lidas[0] if lidas else [])
+                 if est[x.m] in ("em construção", "planejada")]
+        if d["ledgers"] or vivas:
             print("       fatias: " + " · ".join(
-                "%s %s%s" % (c["slice_id"], c["rotulo"], "" if c.get("estado") == "shipado" else
-                             " (%s)" % (c.get("estado") or "sem estado")) for c in d["ledgers"]))
+                ["%s %s%s" % (c["slice_id"], c["rotulo"], "" if c.get("estado") == "shipado" else
+                              " (%s)" % (c.get("estado") or "sem estado")) for c in d["ledgers"]] + vivas))
         if f.proxima and d["estado"] != "encerrada":
             print("       próxima: " + f.proxima)
     print("")
