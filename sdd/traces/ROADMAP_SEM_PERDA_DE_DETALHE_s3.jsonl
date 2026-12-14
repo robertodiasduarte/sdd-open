@@ -1,3 +1,5 @@
 {"ts":"2026-12-14T07:57:51Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"fase","evento":"inicio","fase":"brainstorm"}
 {"ts":"2026-12-14T08:03:30Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"fase","evento":"fim","fase":"brainstorm"}
 {"ts":"2026-12-14T08:04:49Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-14T08:06:33Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"verify-gate","kind":"","exit":5,"define":"sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s3.md"}
+{"ts":"2026-12-14T08:07:53Z","feature":"ROADMAP_SEM_PERDA_DE_DETALHE_s3","src":"fase","evento":"fim","fase":"define"}
