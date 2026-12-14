@@ -17,7 +17,11 @@
 #   roadmap.sh lint    [--raiz <pasta>]   erros de escrita na fila (reprova) e descolamento do disco (avisa)
 #   roadmap.sh ficha <ID> [--prompt] [--raiz <pasta>]   a ficha da frente (sdd/frentes/<ID>.md) lida da branch padrão;
 #                                         --prompt: só o "Prompt de início" (vazio: 10; sem ficha: 11), e
-#                                         depois a linha dos anexos da frente (sdd/anexos/<ID>/), se houver (F62)
+#                                         depois a linha dos anexos da frente (sdd/anexos/<ID>/), se houver (F62),
+#                                         e as decisões que valem (sdd/decisoes/<ID>.md): decididas, depois propostas
+#   roadmap.sh decisoes <ID> [--raiz <pasta>]   F62 s2: todas as decisões datadas da frente, da branch padrão, cada
+#                                         uma com "vale" ou "substituída por DEC-<m>"; sem o arquivo: 11
+#   roadmap.sh decisoes --checar <arquivo>   confere o molde das decisões (sdd/bin/decisoes.py); 0 válido · 2 reprovou
 #   roadmap.sh ficha --checar <arquivo>   confere uma ficha: as 7 seções, nesta ordem (molde:
 #                                         sdd/templates/FICHA_FRENTE_TEMPLATE.md); 0 válida · 2 reprovou
 #   roadmap.sh codigo <FEATURE> [--raiz <pasta>]   F59 s2: "CODIGO: F<n>.<k>", k a posição (a partir de 1) da feature
@@ -76,7 +80,7 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
         _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
     except (AttributeError, ValueError):
         pass
-import datetime, json, os, re, subprocess, sys, unicodedata
+import datetime, importlib.util, json, os, re, subprocess, sys, unicodedata
 
 FILA = "sdd/ROADMAP.md"
 CHAVES = ("features", "depois de", "branch", "proxima", "por que", "apetite", "prioridade", "esforco", "decisao")
@@ -230,9 +234,9 @@ SAIDA = None      # --json: o stdout de verdade; o resto do script escreve no st
 if "--json" in args:   # antes de qualquer mensagem, também a de comando desconhecido (revisão do código, item 4)
     SAIDA, sys.stdout = sys.stdout, sys.stderr
     args = [a for a in args if a != "--json"]
-if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref"):
+if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref", "decisoes"):
     uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use estado, quadro, proximo, lint, ficha, codigo ou ref (-h mostra o uso).")
+        "use estado, quadro, proximo, lint, ficha, codigo, ref ou decisoes (-h mostra o uso).")
 CMD = args[0]
 RAIZ = os.getcwd()
 ENSAIO = None
@@ -249,11 +253,11 @@ while resto:
         ENSAIO = os.path.abspath(resto[1]); resto = resto[2:]
     elif resto[0] == "--so-fila" and CMD == "lint":
         SO_FILA = True; resto = resto[1:]
-    elif resto[0] == "--checar" and CMD == "ficha" and len(resto) > 1:
+    elif resto[0] == "--checar" and CMD in ("ficha", "decisoes") and len(resto) > 1:
         CHECAR = resto[1]; resto = resto[2:]
     elif resto[0] == "--prompt" and CMD == "ficha":
         SO_PROMPT = True; resto = resto[1:]
-    elif CMD == "ficha" and FICHA_ID is None and not resto[0].startswith("-"):
+    elif CMD in ("ficha", "decisoes") and FICHA_ID is None and not resto[0].startswith("-"):
         FICHA_ID = resto[0]; resto = resto[1:]
     elif CMD == "codigo" and ALVO is None and not resto[0].startswith("-"):
         ALVO = resto[0]; resto = resto[1:]
@@ -261,6 +265,61 @@ while resto:
         uso("opção desconhecida: %s" % resto[0],
             "as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro), no lint --so-fila e, na "
             "ficha, <ID>, --prompt e --checar <arquivo>.")
+def modulo_decisoes():
+    """F62 s2: o molde das decisões, de sdd/bin/decisoes.py ao lado deste script (o gravador lê o mesmo); None sem ele."""
+    caminho = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "decisoes.py")
+    if not os.path.isfile(caminho):
+        return None
+    spec = importlib.util.spec_from_file_location("sdd_decisoes", caminho)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def imprimir_decisoes(texto_dec, fid):
+    """F62 s2 (Decision 6): o bloco das decisões que valem no ficha --prompt; nada quando nenhuma vale."""
+    dec = modulo_decisoes()
+    if dec is None:
+        print("")
+        print("⚠️ não consegui ler as decisões da frente: falta sdd/bin/decisoes.py ao lado do roadmap.sh")
+        return
+    lidas, erros = dec.ler(texto_dec)
+    estado = dec.vale(lidas)
+    decididas = [d for d in lidas if estado[d.n] is None and d.estado == "decidida"]
+    propostas = [d for d in lidas if estado[d.n] is None and d.estado == "proposta"]
+    if decididas or propostas:
+        print("")
+        print("Decisões da frente (%s/%s.md):" % (dec.PASTA, fid))
+        for d in decididas:
+            print(d.sem_substitui())
+        if propostas:
+            print("Propostas, a confirmar com a pessoa:")
+            for d in propostas:
+                print(d.sem_substitui())
+    if erros:
+        print("⚠️ %s/%s.md tem %d linha(s) fora do molde: rode roadmap.sh decisoes %s" % (dec.PASTA, fid, len(erros), fid))
+
+
+if CMD == "decisoes" and CHECAR is not None:
+    if FICHA_ID:
+        uso("--checar não se junta a <ID>", "rode decisoes --checar <arquivo> sozinho.")
+    dec = modulo_decisoes()
+    if dec is None:
+        uso("falta sdd/bin/decisoes.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
+    try:
+        with open(CHECAR, "rb") as h:
+            texto_dec = h.read().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        uso("não consegui ler %s em UTF-8 (%s)" % (CHECAR, e.__class__.__name__), "confira o caminho e salve em UTF-8.")
+    _, erros_dec = dec.ler(texto_dec)
+    if erros_dec:
+        for n, motivo in erros_dec:
+            print("🔴 %s:%d · %s" % (CHECAR, n, motivo))
+        fim(2, "REPROVOU", "corrija as linhas acima (o molde: - DEC-<n> · AAAA-MM-DD · <estado> · <texto>).")
+    print("decisões válidas: %s." % CHECAR)
+    fim(0, "OK")
+if CMD == "decisoes" and (not FICHA_ID or not ID.match(FICHA_ID)):
+    uso("decisoes pede o <ID> de uma frente (ex.: F62) ou --checar <arquivo>", "veja o uso com -h.")
 if CMD == "ficha" and CHECAR is not None:
     if FICHA_ID or SO_PROMPT:
         uso("--checar não se junta a <ID> nem a --prompt", "rode ficha --checar <arquivo> sozinho.")
@@ -318,6 +377,25 @@ else:
     uso("a branch padrão %s não existe (nem origin/%s)" % (PADRAO, PADRAO),
         "confira project.default_branch em sdd/config.yaml ou crie a branch.")
 
+if CMD == "decisoes":
+    dec = modulo_decisoes()
+    if dec is None:
+        uso("falta sdd/bin/decisoes.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
+    rc, texto_dec, _ = git("show", "%s:%s/%s.md" % (REF, dec.PASTA, FICHA_ID))
+    if rc != 0:
+        print("a frente %s não tem decisões datadas em %s (%s/%s.md)." % (FICHA_ID, REF_NOME, dec.PASTA, FICHA_ID))
+        fim(11, "PULADO", "para gravar uma: bash sdd/bin/roadmap-gravar.sh decisao %s --texto \"…\" (a skill sdd-roadmap "
+            "conduz)." % FICHA_ID)
+    lidas, erros_dec = dec.ler(texto_dec)
+    estado = dec.vale(lidas)
+    for d in lidas:
+        print("%s  → %s" % (d.bruta, "vale" if estado[d.n] is None else "substituída por DEC-%d" % estado[d.n]))
+    if erros_dec:
+        for n, motivo in erros_dec:
+            print("🔴 %s/%s.md:%d · %s" % (dec.PASTA, FICHA_ID, n, motivo))
+        fim(2, "REPROVOU", "as linhas fora do molde não são lidas; corrija o arquivo com a pessoa, na branch padrão.")
+    fim(0, "OK")
+
 if CMD == "ficha":
     rc, texto_ficha, _ = git("show", REF + ":" + FICHAS + "/" + FICHA_ID + ".md")
     if rc != 0:
@@ -347,6 +425,9 @@ if CMD == "ficha":
     if anexos:
         print("")
         print("Anexos da frente (sdd/anexos/%s/): %s" % (FICHA_ID, ", ".join(anexos)))
+    rc, texto_dec, _ = git("show", "%s:sdd/decisoes/%s.md" % (REF, FICHA_ID))   # F62 s2
+    if rc == 0:
+        imprimir_decisoes(texto_dec, FICHA_ID)
     sys.exit(0)
 
 if ENSAIO:

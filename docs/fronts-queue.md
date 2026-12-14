@@ -100,6 +100,7 @@ forces.
 | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>] [--investigacao <file>]` | adds a front (no position: at the end), with the code the writer gives (see below); with `--ficha`, the queue and `sdd/frentes/F<n>.md` in the same commit; with `--investigacao`, also `sdd/investigacoes/F<n>.md` |
 | `ficha <ID> --de <file>` | writes or replaces the front's card (one commit with only it) |
 | `investigacao <ID> --de <file>` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB) |
+| `decisao <ID> --texto <text> [--decidida] [--por <who>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <who>` | appends a dated decision to `sdd/decisoes/<ID>.md` (one commit with only it; see below) |
 | `anexo <ID> --de <file> [--nome <name>] [--aceito-nao-conferido]` | writes or replaces a supporting document of the front at `sdd/anexos/<ID>/<name>.<ext>` (one commit with only it; name reduced to `[a-z0-9-]`, up to 60; `md`, `txt`, `csv`, `json`, `yaml` or `yml`; up to 100 KB) |
 | `feature <ID> <FEATURE>` | adds a feature to a front |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
@@ -174,6 +175,23 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   certificate, a private key or an archive is refused, without printing the excerpt. Without gitleaks the scan comes
   out not checked and the writer refuses; `--aceito-nao-conferido`, with the person's OK, writes with the other rules
   still applied. Needs package `v2.53.0` or newer.
+- **Dated decisions.** `sdd/decisoes/<ID>.md`: one line per decision, append-only, written by the `decisao` verb —
+  `- DEC-<n> · YYYY-MM-DD · <state> · <text>[ · substitui DEC-<m>]`, state `decidida por <who>`, `proposta por <who>`
+  or `proposta`. The writer gives the code; without `--decidida` the line is a proposal; `--decidida` requires `--por`.
+  `--substitui DEC-<m>` makes the new line replace one that is still valid; `--confirma DEC-<m> --por <who>` turns a
+  proposal into a decision, copying its text. Text on one line, up to 500 characters; `--por` up to 60, without `·`;
+  `--data` defaults to today and is never in the future. Text and `--por` go through `docs-varredura`, and the
+  `docs-varredura: aceito` waiver is refused here. `ficha <ID> --prompt` ends with the decided lines and then the
+  proposals still valid; `roadmap.sh decisoes <ID>` lists every line with `vale` or `substituída por DEC-<m>`, and
+  `roadmap.sh decisoes --checar <file>` checks the format. Not the same as the queue key `decisao:` (closed or
+  dropped). Two limits: the writer cannot know who really decided (`--por` is what the agent types; the barrier is the
+  person's OK on the full line); and an outdated clone, with an old `roadmap.sh`, shows the start prompt without the
+  decisions. Needs package `v2.55.0` or newer.
+- **Removing personal data that got in.** Attachments, investigations and decisions live in git history: rewriting
+  the queue file does not erase the old version. If personal data got in, removing it is the repository owner's
+  decision: rewrite history with `git filter-repo` (for example `git filter-repo --replace-text <file>`), force-push
+  the default branch, and ask whoever has a clone or a fork to clone again; until then, they keep a copy. The scan
+  before sending stays the barrier.
 
 ## The front's account: `carteira.sh`
 

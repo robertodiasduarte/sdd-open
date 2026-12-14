@@ -28,7 +28,9 @@
 
 ## Decisões
 
-<!-- O que já foi decidido e por quê. Fica só no repositório. -->
+<!-- O que já foi decidido e por quê. Fica só no repositório. Decisão nova, com data, estado (decidida ou proposta)
+     e quem decidiu, vai por acréscimo em sdd/decisoes/<ID>.md, que regravar a ficha não apaga:
+     bash sdd/bin/roadmap-gravar.sh decisao <ID> --texto "…" (a skill sdd-roadmap conduz). -->
 
 ## Perguntas abertas
 

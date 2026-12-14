@@ -100,6 +100,7 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim), com o código dado pelo gravador (veja abaixo); com `--ficha`, a fila e `sdd/frentes/F<n>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/F<n>.md` |
 | `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |
 | `investigacao <ID> --de <arquivo>` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB) |
+| `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <quem>` | acrescenta uma decisão datada a `sdd/decisoes/<ID>.md` (um commit só com ele; veja abaixo) |
 | `anexo <ID> --de <arquivo> [--nome <nome>] [--aceito-nao-conferido]` | grava ou troca um documento de apoio da frente em `sdd/anexos/<ID>/<nome>.<ext>` (um commit só com ele; nome reduzido a `[a-z0-9-]`, até 60; `md`, `txt`, `csv`, `json`, `yaml` ou `yml`; até 100 KB) |
 | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
@@ -163,6 +164,23 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   investigação passam pelo `docs-varredura.sh`: segredo, e-mail de pessoa, CPF/CNPJ válido, certificado, chave privada
   ou compactado recusam, sem mostrar o trecho. Sem o gitleaks a varredura sai não conferida e o gravador recusa;
   `--aceito-nao-conferido`, com o OK da pessoa, grava com as outras regras valendo. Pede o pacote `v2.53.0` ou mais novo.
+- **Decisões datadas.** `sdd/decisoes/<ID>.md`: uma linha por decisão, só por acréscimo, gravada pelo verbo `decisao` —
+  `- DEC-<n> · AAAA-MM-DD · <estado> · <texto>[ · substitui DEC-<m>]`, estado `decidida por <quem>`,
+  `proposta por <quem>` ou `proposta`. O gravador dá o código; sem `--decidida` a linha é proposta; `--decidida` exige
+  `--por`. `--substitui DEC-<m>` faz a linha nova substituir uma que ainda vale; `--confirma DEC-<m> --por <quem>`
+  transforma uma proposta em decisão, copiando o texto dela. Texto numa linha, até 500 caracteres; `--por` até 60, sem
+  `·`; `--data` é hoje por padrão e nunca no futuro. Texto e `--por` passam pelo `docs-varredura`, e a dispensa
+  `docs-varredura: aceito` é recusada aqui. O `ficha <ID> --prompt` termina com as decididas e depois as propostas que
+  valem; `roadmap.sh decisoes <ID>` lista todas, com `vale` ou `substituída por DEC-<m>`, e
+  `roadmap.sh decisoes --checar <arquivo>` confere o molde. Não é a chave `decisao:` da fila (encerrada ou
+  descartada). Dois limites: o gravador não sabe quem decidiu de verdade (o `--por` é o que o agente digita; a barreira
+  é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o Prompt de início
+  sem as decisões. Pede o pacote `v2.55.0` ou mais novo.
+- **Tirar um dado pessoal que entrou.** Anexo, investigação e decisão ficam no histórico do git: regravar o arquivo
+  não apaga a versão antiga. Se um dado pessoal entrou, tirá-lo é decisão do dono do repositório: reescrever o
+  histórico com `git filter-repo` (por exemplo, `git filter-repo --replace-text <arquivo>`), enviar a branch padrão
+  com força e pedir a quem tem clone ou fork que clone de novo; até lá, eles guardam uma cópia. A varredura antes do
+  envio continua sendo a barreira.
 - **Revisão semanal.** `lint` → `estado` → `carteira.sh lista` (alguma frente "sem conta" ganhou os números?) →
   reordenar → `proximo`, uma decisão por vez.
 - **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`.

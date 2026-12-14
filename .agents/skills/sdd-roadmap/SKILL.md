@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.7.2"
+  version: "1.8.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,9 +14,9 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.7.2 · dez/2026`
+`sdd-roadmap v1.8.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.7.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.8.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -77,7 +77,8 @@ Verbos do gravador: `criar --de <arquivo>` · `incluir --nome <nome> --features 
 (grava ou troca a conta da frente) · `tese --de <arquivo>` (grava ou troca a tese do projeto, só quando o aluno pede) ·
 `investigacao <ID> --de <arquivo>` (grava ou troca a
 investigação inicial) · `anexo <ID> --de <arquivo> [--nome <nome>]` (grava ou troca um documento de apoio da frente em
-`sdd/anexos/<ID>/`) ·
+`sdd/anexos/<ID>/`) · `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` ou
+`decisao <ID> --confirma DEC-<n> --por <quem>` (acrescenta uma decisão datada a `sdd/decisoes/<ID>.md`) ·
 `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
 [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]` (valor `""` apaga; apetite: `20 h`,
 `até 2026-12-15` ou os dois) · `encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]`.
@@ -237,6 +238,18 @@ principal, onde só o gravador grava; o mesmo nome troca só aquele anexo. Texto
 gravação. O gravador passa o anexo e a investigação pela varredura de dado pessoal e segredo: achado recusa, e você
 diz à pessoa a regra e a linha. Sem o gitleaks a varredura sai não conferida: `--aceito-nao-conferido` só com o OK
 explícito da pessoa, depois de dizer que o segredo não foi procurado (as outras regras continuam valendo).
+
+**Decisão datada** (`sdd/decisoes/<ID>.md`, só por acréscimo): uma escolha feita na conversa sobre a frente (ordem das
+fatias, escopo, o que fica de fora) vira uma linha com código (`DEC-1`, `DEC-2`…), data, estado e quem. Grave com
+`decisao <ID> --texto "<a decisão numa frase>"`. O que você (o agente) propõe é **proposta**: sem `--decidida`, com
+`--por agente`. `--decidida --por <quem>` só quando a pessoa respondeu nesta conversa, e o `--por` é o primeiro nome ou
+o papel que ela der. Quando ela aceita uma proposta, `--confirma DEC-<n> --por <quem>` (o texto vem da proposta, sem
+redigitar); quando muda de ideia, uma decisão nova com `--substitui DEC-<n>`: nenhuma linha se apaga. Antes do
+`--push`, mostre a linha inteira (o ensaio sem `--push` a imprime) e peça o OK. Até 500 caracteres; o detalhe vai num
+anexo. Sem **dado pessoal** de terceiros: a varredura recusa CPF, e-mail e segredo, e a dispensa `docs-varredura:` não
+vale aqui, porque a linha nunca sai do histórico. O Prompt de início da ficha traz as decididas e as propostas que
+valem; `roadmap.sh decisoes <ID>` mostra todas. Não confunda com a chave `decisao:` da fila, que só diz que a frente
+foi encerrada ou descartada (verbos `encerrar` e `descartar`).
 
 No título da ficha e onde citaria o número (o Prompt de início, a citação da conta `sdd/contas/{{CODIGO}}.md`),
 escreva `{{CODIGO}}`: o gravador põe ali o código que der à frente. Grave num arquivo temporário e rode `incluir --nome

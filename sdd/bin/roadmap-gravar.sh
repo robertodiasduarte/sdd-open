@@ -46,6 +46,21 @@
 #       pessoa, CPF/CNPJ válido, certificado, chave privada, compactado) recusa sem mostrar o trecho. Sem o gitleaks
 #       (NÃO CONFERIDO), recusa; --aceito-nao-conferido (só com o OK da pessoa) grava assim mesmo, com as outras regras
 #       da varredura valendo. Sem o docs-varredura ao lado, recusa sempre.
+#   roadmap-gravar.sh decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>] [--data AAAA-MM-DD]
+#   roadmap-gravar.sh decisao <ID> --confirma DEC-<n> --por <quem> [--data AAAA-MM-DD]
+#                                                                       acrescenta uma decisão datada da frente (F62 s2) a
+#                                                                       sdd/decisoes/<ID>.md, só por acréscimo, num commit
+#                                                                       só com ele: "- DEC-<n> · <data> · <estado> · <texto>",
+#                                                                       o código dado aqui. Sem --decidida, "proposta" (com
+#                                                                       "por <quem>" se veio --por); --decidida exige --por.
+#                                                                       --substitui: a linha nova diz qual deixa de valer;
+#                                                                       --confirma: a proposta vira decidida, com o texto
+#                                                                       dela copiado. Texto numa linha, até 500 caracteres;
+#                                                                       --por até 60, sem "·"; data padrão hoje, nunca no
+#                                                                       futuro. Texto e --por passam pela varredura, sem a
+#                                                                       dispensa "docs-varredura: aceito". Lê: roadmap.sh
+#                                                                       decisoes <ID>. Não confundir com a chave decisao:
+#                                                                       da fila (encerrar e descartar).
 #   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
 #   roadmap-gravar.sh mover <ID> (--antes-de <ID> | --topo | --fim)     muda a posição
 #   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]
@@ -175,14 +190,14 @@ def git_bytes(*args, entrada=None, env=None):
 
 # --- argumentos ---------------------------------------------------------------------------------------------------
 VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao", "conta",
-          "tese", "anexo")
+          "tese", "anexo", "decisao")
 COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
              "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha", "--investigacao",
-             "--conta", "--tese")
+             "--conta", "--tese", "--texto", "--por", "--substitui", "--confirma")
 args = sys.argv[1:]
 if not args or args[0] not in VERBOS:
     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h "
+        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h "
         "mostra o uso).")
 VERBO = args[0]
 POS, OPC, PUSH = [], {}, False
@@ -191,7 +206,7 @@ while resto:
     a = resto.pop(0)
     if a == "--push":
         PUSH = True
-    elif a in ("--topo", "--fim", "--aceito-nao-conferido"):
+    elif a in ("--topo", "--fim", "--aceito-nao-conferido", "--decidida"):
         OPC[a] = True
     elif a in COM_VALOR:
         if not resto or (resto[0].startswith("--") and resto[0] != "--"):
@@ -263,6 +278,7 @@ PERMITIDAS = {
     "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite", "--prioridade", "--esforco"),
     "ficha": ("--de",), "investigacao": ("--de", "--aceito-nao-conferido"), "conta": ("--de",), "tese": ("--de",),
     "anexo": ("--de", "--nome", "--aceito-nao-conferido"),
+    "decisao": ("--texto", "--decidida", "--por", "--substitui", "--confirma", "--data", "--aceito-nao-conferido"),
     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
 }
 for k in OPC:
@@ -298,6 +314,17 @@ elif VERBO == "anexo":
         uso("anexo pede --de <arquivo>", "escreva o documento de apoio num arquivo de texto (markdown, csv, json…).")
     if not ID.match(POS[0]):
         uso("o ID da frente fora do molde: %s" % POS[0], "passe o código da frente, ex.: F62.")
+elif VERBO == "decisao":
+    exige(1, "o <ID> da frente e --texto <texto> (ou --confirma DEC-<n> --por <quem>)")
+    if not ID.match(POS[0]):
+        uso("o ID da frente fora do molde: %s" % POS[0], "passe o código da frente, ex.: F62.")
+    if "--confirma" in OPC:
+        if any(k in OPC for k in ("--texto", "--substitui", "--decidida")):
+            uso("--confirma não se junta a --texto, --substitui nem --decidida",
+                "para confirmar uma proposta: decisao <ID> --confirma DEC-<n> --por <quem> (o texto vem da proposta).")
+    elif "--texto" not in OPC:
+        uso("decisao pede --texto <texto> (ou --confirma DEC-<n> --por <quem>)",
+            "escreva a decisão numa frase: decisao <ID> --texto \"…\".")
 elif VERBO == "feature":
     exige(2, "<ID> <FEATURE>")
     POS[1] = POS[1].strip()
@@ -316,8 +343,8 @@ if VERBO == "mover" and sum(1 for k in ("--antes-de", "--topo", "--fim") if k in
     uso("mover pede uma posição: --antes-de <ID>, --topo ou --fim", "passe uma das três.")
 if VERBO == "editar" and not OPC:
     uso("editar pede ao menos uma chave", "ex.: editar F33 --branch feat/f33-roadmap")
-if VERBO in ("encerrar", "descartar"):
-    if not OPC.get("--motivo", "").strip():
+if VERBO in ("encerrar", "descartar", "decisao"):
+    if VERBO != "decisao" and not OPC.get("--motivo", "").strip():
         uso("%s pede --motivo" % VERBO, "diga em poucas palavras por que a frente %s." %
             ("acabou" if VERBO == "encerrar" else "saiu"))
     DATA = OPC.get("--data") or datetime.date.today().isoformat()
@@ -327,6 +354,56 @@ if VERBO in ("encerrar", "descartar"):
         datetime.date.fromisoformat(DATA)
     except ValueError:
         uso("data fora do molde: %s" % DATA, "use AAAA-MM-DD.")
+    if VERBO == "decisao" and DATA > datetime.date.today().isoformat():
+        recusa("a data %s está no futuro; nada foi enviado" % DATA,
+               "a decisão é datada do dia em que foi tomada: passe uma data até hoje, ou tire o --data.")
+
+
+# F62 s2: a decisão datada (sdd/decisoes/<ID>.md); o molde mora em decisoes.py, ao lado, também lido pelo roadmap.sh
+DEC = None
+if VERBO == "decisao":
+    _dec_py = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "decisoes.py")
+    if not os.path.isfile(_dec_py):
+        uso("falta o decisoes.py ao lado do gravador",
+            "copie sdd/bin/decisoes.py do SDD Open para o lado do gravador (o init do sdd-open completa o que falta "
+            "em sdd/bin/) e rode de novo; nada foi enviado.")
+    _spec = importlib.util.spec_from_file_location("sdd_decisoes", _dec_py)
+    DEC = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(DEC)
+    QUEM = OPC.get("--por")
+    if QUEM is not None:
+        QUEM = QUEM.strip()
+        if not QUEM or len(QUEM) > DEC.TETO_QUEM or "·" in QUEM:
+            recusa("--por precisa de um nome de até %d caracteres, sem \"·\"; nada foi enviado" % DEC.TETO_QUEM,
+                   "passe o primeiro nome ou o papel de quem decidiu ou propôs, ex.: --por Roberto.")
+    if ("--decidida" in OPC or "--confirma" in OPC) and QUEM is None:
+        recusa("decidida pede quem decidiu; nada foi enviado",
+               "passe --por <quem> com o nome que a pessoa deu nesta conversa; sem a resposta dela, grave como "
+               "proposta (sem --decidida).")
+    TEXTO_DEC = OPC.get("--texto")
+    if TEXTO_DEC is not None:
+        TEXTO_DEC = TEXTO_DEC.strip()
+        if not TEXTO_DEC:
+            recusa("o texto da decisão está vazio; nada foi enviado", "escreva a decisão numa frase em --texto.")
+        if len(TEXTO_DEC) > DEC.TETO_TEXTO:
+            recusa("o texto da decisão tem %d caracteres, acima do teto de %d; nada foi enviado"
+                   % (len(TEXTO_DEC), DEC.TETO_TEXTO),
+                   "resuma a decisão numa frase; o detalhe vai para um anexo (roadmap-gravar.sh anexo).")
+        if DEC.FIM_PROIBIDO.search(TEXTO_DEC):
+            recusa("o texto termina em \"substitui DEC-<n>\", que o leitor tomaria pela substituição; nada foi enviado",
+                   "para substituir uma decisão, use --substitui DEC-<n>; ou reescreva o fim do texto.")
+    for _v in (TEXTO_DEC, QUEM):
+        if _v is not None and "docs-varredura:" in _v.lower():
+            # G14 (governança da s2): a dispensa viajaria com o dado numa linha que nunca se apaga
+            recusa("a decisão traz a dispensa \"docs-varredura:\", que não vale aqui; nada foi enviado",
+                   "tire a dispensa e o dado que ela protegia: um CPF/CNPJ de exemplo vai num anexo, não numa decisão.")
+    ALVO_DEC = None
+    for _k in ("--substitui", "--confirma"):
+        if _k in OPC:
+            _m = DEC.CODIGO.match(OPC[_k].strip())
+            if not _m:
+                uso("%s fora do molde: %s" % (_k, OPC[_k]), "passe o código da decisão, ex.: %s DEC-2." % _k)
+            ALVO_DEC = int(_m.group(1))
 
 
 
@@ -530,7 +607,7 @@ def aplicar(texto):
         f.blocos.insert(pos, [fid, ls])
         return f.texto()
     f.bloco(fid)
-    if VERBO in ("ficha", "investigacao", "anexo"):
+    if VERBO in ("ficha", "investigacao", "anexo", "decisao"):
         return texto   # a fila não muda; o documento vai no commit (FICHA_NOVA, INVEST_NOVA ou ANEXO_NOVA)
     if VERBO == "conta":
         if NAO_FAZER and f.ler(fid, "decisao") is None:
@@ -702,14 +779,14 @@ def buscar():
 
 
 FID = MSG = CAMINHO_FICHA = CAMINHO_INVEST = FICHA_DA_VEZ = INVEST_DA_VEZ = CAMINHO_CONTA = CONTA_DA_VEZ = None
-CAMINHO_ANEXO = None
+CAMINHO_ANEXO = CAMINHO_DEC = None
 
 
 def preparar(fid):
     """F59: o estado que depende do código da frente. No incluir, refeito a cada tentativa (o código pode mudar no
     reenvio); nos outros verbos, uma vez, com o <ID> dado. O marcador vira o código antes de validar e de gravar."""
     global FID, MSG, CAMINHO_FICHA, CAMINHO_INVEST, FICHA_DA_VEZ, INVEST_DA_VEZ, CAMINHO_CONTA, CONTA_DA_VEZ
-    global CAMINHO_ANEXO
+    global CAMINHO_ANEXO, CAMINHO_DEC
     FID = fid
     MSG = {"criar": "roadmap: criar a fila", "tese": "roadmap: tese"}.get(VERBO) or "roadmap: %s %s" % (VERBO, fid)
     CAMINHO_FICHA = "%s/%s.md" % (FICHAS, fid) if fid else None
@@ -721,6 +798,8 @@ def preparar(fid):
     if VERBO == "anexo":   # F62: o anexo vai como veio (o {{CODIGO}} não é trocado)
         CAMINHO_ANEXO = "%s/%s/%s" % (ANEXOS, fid, ARQ_ANEXO)
         MSG = "roadmap: anexo %s %s" % (fid, ARQ_ANEXO)
+    if VERBO == "decisao":   # F62 s2: a mensagem leva o código da decisão, que só sai com o arquivo da padrão
+        CAMINHO_DEC = "%s/%s.md" % (DEC.PASTA, fid)
 
 
 def proximo_codigo(base, texto):
@@ -926,6 +1005,45 @@ def bloco_de(texto, fid):
     return None
 
 
+def montar_decisao(atual):
+    """F62 s2: (linha nova, código, arquivo novo) sobre o arquivo da padrão desta tentativa; recusa alvo que não vale
+    e arquivo fora do molde (o gravador nunca acrescenta a um arquivo que o leitor reprova)."""
+    lidas, erros = DEC.ler(atual or "")
+    if erros:
+        for n, motivo in erros[:5]:
+            print("🔴 %s:%d · %s" % (CAMINHO_DEC, n, motivo))
+        recusa("o arquivo %s na origin/%s está fora do molde; nada foi enviado" % (CAMINHO_DEC, PADRAO),
+               "corrija o arquivo com a pessoa, na branch padrão (as linhas acima dizem onde), e rode de novo.")
+    estado = DEC.vale(lidas)
+    texto, est, quem, alvo = TEXTO_DEC, ("decidida" if "--decidida" in OPC else "proposta"), QUEM, ALVO_DEC
+    if ALVO_DEC is not None:
+        if ALVO_DEC not in estado:
+            recusa("a decisão DEC-%d não existe em %s; nada foi enviado" % (ALVO_DEC, CAMINHO_DEC),
+                   "veja as decisões com: bash sdd/bin/roadmap.sh decisoes %s." % FID)
+        if estado[ALVO_DEC] is not None:
+            recusa("a decisão DEC-%d já não vale (substituída por DEC-%d); nada foi enviado"
+                   % (ALVO_DEC, estado[ALVO_DEC]),
+                   "aponte a que vale hoje (bash sdd/bin/roadmap.sh decisoes %s)." % FID)
+    if "--confirma" in OPC:
+        proposta = next(d for d in lidas if d.n == ALVO_DEC)
+        if proposta.estado != "proposta":
+            recusa("a DEC-%d já está decidida; nada foi enviado" % ALVO_DEC,
+                   "--confirma vale para uma proposta; para mudar uma decisão, use --texto … --substitui DEC-%d."
+                   % ALVO_DEC)
+        texto, est = proposta.texto, "decidida"
+    n = DEC.proximo(lidas)
+    linha = DEC.nova_linha(n, DATA, est, quem, texto, alvo)
+    if any(estado[d.n] is None and sem_codigo(d.bruta) == sem_codigo(linha) for d in lidas):
+        print("a decisão já está assim em %s na origin/%s." % (CAMINHO_DEC, PADRAO))
+        fim(10)
+    return linha, n, DEC.juntar(atual, linha, FID)
+
+
+def sem_codigo(linha):
+    return re.sub(r"^- DEC-[0-9]+ · ", "", linha)
+
+
+DEC_VARRIDAS = set()
 primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual, tese_atual, anexo_atual)
 INVEST_VARRIDAS = set()
 
@@ -980,7 +1098,13 @@ for tentativa in (1, 2):
         # mudado outra frente no meio
         print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
         fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
-    if primeiro is not None and VERBO != "incluir":
+    dec_atual = doc_em(base, CAMINHO_DEC) if VERBO == "decisao" else None   # F62 s2
+    if primeiro is not None and VERBO == "decisao" and dec_atual != primeiro[8]:
+        # F62 s2 (Decision 5): acrescentar não apaga a linha da outra sessão; se a pedida já está lá, o envio entrou
+        if any(sem_codigo(d.bruta) == sem_codigo(DEC_LINHA) for d in DEC.ler(dec_atual or "")[0]):
+            print("ENVIADO: a origin/%s já tem esta decisão (o 1º envio tinha entrado)." % PADRAO)
+            fim(0, "nas outras pastas, git fetch origin para ver a decisão nova.")
+    if primeiro is not None and VERBO != "incluir" and VERBO != "decisao":
         if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_DA_VEZ)
                 and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)
                 and (CONTA_NOVA is None or conta_atual == CONTA_DA_VEZ)
@@ -1017,6 +1141,16 @@ for tentativa in (1, 2):
     novo = aplicar(texto)
     validar(novo)
     arquivos = {FILA: novo}
+    if VERBO == "decisao":
+        codigo_antes = primeiro[4] if primeiro is not None else None
+        DEC_LINHA, DEC_N, dec_novo = montar_decisao(dec_atual)
+        if codigo_antes is not None and codigo_antes != "DEC-%d" % DEC_N:
+            print("⚠️  o código mudou: %s → DEC-%d (outra sessão gravou uma decisão)" % (codigo_antes, DEC_N))
+        if DEC_LINHA not in DEC_VARRIDAS:
+            varrer(DEC_LINHA + "\n", "decisao.md", "a decisão")
+            DEC_VARRIDAS.add(DEC_LINHA)
+        MSG = "roadmap: decisao %s DEC-%d" % (FID, DEC_N)
+        arquivos[CAMINHO_DEC] = dec_novo
     if FICHA_NOVA is not None:
         if VERBO == "incluir" and ficha_atual is not None:
             recusa("já existe a ficha %s na origin/%s" % (CAMINHO_FICHA, PADRAO),
@@ -1054,11 +1188,13 @@ for tentativa in (1, 2):
             print("o anexo %s já está assim na origin/%s." % (CAMINHO_ANEXO, PADRAO))
             fim(10)
         arquivos[CAMINHO_ANEXO] = ANEXO_NOVA
-    if VERBO in ("ficha", "investigacao", "tese", "anexo") or (VERBO == "conta" and novo == texto):
+    if VERBO in ("ficha", "investigacao", "tese", "anexo", "decisao") or (VERBO == "conta" and novo == texto):
         del arquivos[FILA]   # a fila não muda: o commit leva só o documento
     commit = montar_commit(base, arquivos, MSG)
     if primeiro is None:
         primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit, conta_atual, tese_atual, anexo_atual)
+        if VERBO == "decisao":   # F62 s2: o código e o arquivo desta tentativa, para o reenvio
+            primeiro = (texto, novo, None, None, "DEC-%d" % DEC_N, commit, None, None, dec_atual)
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
                                       lineterm=""):
@@ -1078,6 +1214,10 @@ for tentativa in (1, 2):
         if ANEXO_NOVA is not None:
             for l in difflib.unified_diff((anexo_atual or "").splitlines(), ANEXO_NOVA.splitlines(),
                                           "a/" + CAMINHO_ANEXO, "b/" + CAMINHO_ANEXO, lineterm=""):
+                print(l)
+        if VERBO == "decisao":
+            for l in difflib.unified_diff((dec_atual or "").splitlines(), dec_novo.splitlines(),
+                                          "a/" + CAMINHO_DEC, "b/" + CAMINHO_DEC, lineterm=""):
                 print(l)
         if TESE_NOVA is not None:
             for l in difflib.unified_diff((tese_atual or "").splitlines(), TESE_NOVA.splitlines(),
