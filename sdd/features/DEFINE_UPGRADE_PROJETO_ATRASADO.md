@@ -89,7 +89,7 @@ versão velha sem dizer nada.
       `sdd/decisoes/F1.md` que `decisoes --checar` aceita (exit 0)
 - [ ] O teste roda no `publish-gate.yml` (unittest discover) e, no CI sem a tag, falha em vez de pular
 - [ ] Pacote atrasado: 0 arquivos escritos no projeto, exit 64, nos 2 verbos (`upgrade`, `init`)
-- [ ] Ensaio na cópia descartável da RDD gravado em `sdd/reports/evidence/F73/ENSAIO_RDD.md` (só contagens e nomes do pacote)
+- [ ] Ensaio na cópia descartável da RDD feito; o relatório fica fora do repositório (pasta temporária da sessão) e vai só no resumo ao Roberto (DEC-5, decidida por Roberto)
 - [ ] 0 regressões na suíte inteira
 
 ---
@@ -122,6 +122,7 @@ N.A. considerados: **While** — nenhum estado contínuo (cada comando roda e te
 - [x] (UX) Pacote atrasado também no `init` → sim, mesma checagem e mesmo texto (agente: o diagnóstico da ficha cita o clone atrasado instalando o gravador antigo)
 - [x] (edge cases) Sem rede ou checagem desligada → segue como hoje; rede nunca vira requisito (agente)
 - [x] (edge cases) Escapar da parada de propósito → `SDD_OPEN_CHECK_UPDATES=0` (a mesma chave de hoje); nenhuma flag nova (agente, YAGNI)
+- [x] (privacidade) Relatório do ensaio da RDD fora do Open → DEC-5 (Roberto, 2026-12-14)
 - [x] (dados) Versão fixa do teste de CI → v2.47.2, a da RDD e o piso da ficha (agente)
 - [x] (terminologia) `decisoes --na-ficha` e não `--da-ficha`: a ficha é onde o texto está, não a origem de um formato (agente)
 
