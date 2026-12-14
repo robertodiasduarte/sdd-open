@@ -125,10 +125,12 @@ class InstrucaoEmTodaSkill(unittest.TestCase):
                 v = VERSAO_FM.search(s).group(1)
                 linha = instrucao(d.name, v)
                 self.assertEqual(s.count("**Abertura.** "), 1, "uma instrução só")
-                self.assertIn("\n" + linha + "\n", s)
+                self.assertIn("\n" + linha + "\n\n", s, "nada da instrução antiga logo abaixo")
                 self.assertNotIn("**Assinatura.** ", s, "a instrução da F55 foi trocada pela abertura")
                 if d.name != "sdd-checar-ambiente":   # a dela vai no topo: a versão só sai no fim do relatório
                     self.assertIn("`%s v%s · dez/2026`\n\n%s\n" % (d.name, v, linha), s)
+                else:   # o contrato da resposta diz onde as linhas entram
+                    self.assertIn("as linhas da abertura, quando houver, vêm logo depois dela.", s)
 
     def test_inicio_so_no_comeco_da_frente(self):
         for d in pastas_de_skill():
@@ -336,6 +338,16 @@ class CacheDoDia(Projeto):
         self.abre(env=env)
         self.assertEqual(self.consultas(), 3, "epoch no futuro (relógio que voltou) não segura a consulta")
 
+    def test_epoch_com_zero_a_esquerda_nao_derruba_a_linha(self):
+        # 08 não é octal válido: sem o 10#, a conta aborta o script antes de imprimir a assinatura
+        self.abre()
+        d = self.arquivo().read_text(encoding="utf-8").split(" ")[0]
+        self.arquivo().write_text("%s 08 falhou\n" % d, encoding="utf-8")
+        rc, linhas, _ = self.abre()
+        self.assertEqual(rc, 0)
+        self.assertEqual(linhas, ["🔏 SDD Open v2.54.2 · Assinatura RDD conferida na instalação em 01/12/2026 · em dia"])
+        self.assertEqual(self.consultas(), 2, "a falha de 1970 já venceu: consulta de novo")
+
     def test_atalho_no_lugar_do_cache_nao_e_lido(self):
         self.cache.mkdir()
         alvo = self.tmp / "alvo.txt"
@@ -382,6 +394,59 @@ class NuncaBloqueia(Projeto):
                 for proibido in ("rm -rf", "\x1b", "../", "\x00"):
                     self.assertNotIn(proibido, texto)
                 self.assertLessEqual(len(linhas), 3)
+
+    def test_cache_dentro_do_projeto_nao_e_gravado(self):
+        self.registro(REG_CONFERIDA)
+        for rel in ("cache-sdd", "sdd/novo/cache", "."):
+            with self.subTest(cache=rel):
+                antes = foto(self.proj)
+                rc, linhas, _ = self.abre(env=dict(self.env_ab, SDD_OPEN_CACHE=str(self.proj / rel)))
+                self.assertEqual(rc, 0)
+                self.assertEqual(len(linhas), 1)
+                self.assertEqual(foto(self.proj), antes, "nada escrito no projeto")
+                self.assertFalse((self.proj / "cache-sdd").exists())
+                self.assertFalse((self.proj / "sdd/novo").exists(), "nem a pasta é criada")
+
+    def test_opcao_sem_valor_nao_engole_a_seguinte(self):
+        self.registro(REG_CONFERIDA)
+        _, linhas, _ = self.abre("--skill", "sdd-brainstorm", "--versao", "--inicio")
+        self.assertEqual(linhas, [self.frase("--inicio")])
+
+    def test_matriz_dos_24_estados(self):
+        # 3 da assinatura × 4 da versão × 2 da cópia; o pior caso são 3 linhas
+        self.skill(".agents/skills", "sdd-roadmap", "1.7.2")
+        regs = {"conferida": "versao: %s\nassinatura: conferida\ngravado: instalação 2026-12-01\n",
+                "não conferida": "versao: %s\nassinatura: não conferida\ngravado: atualização 2026-12-01\n",
+                "sem registro": None}
+        versoes = {"em dia": ("v2.54.2", {}), "atrasado": ("v2.47.2", {}),
+                   "falha": ("v2.54.2", {"SDD_OPEN_REMOTO": str(self.tmp / "nao-existe")}),
+                   "desligada": ("v2.47.2", {"SDD_OPEN_CHECK_UPDATES": "0"})}
+        for a, reg in regs.items():
+            for v, (ver, extra) in versoes.items():
+                for copia in ("1.7.2", "1.3.0"):
+                    with self.subTest(assinatura=a, versao=v, carregada=copia):
+                        if self.cache.exists():
+                            shutil.rmtree(str(self.cache))
+                        self.registro(reg % ver if reg else None)
+                        rc, linhas, gasto = self.abre("--skill", "sdd-roadmap", "--versao", copia,
+                                                      env=dict(self.env_ab, **extra))
+                        self.assertEqual(rc, 0)
+                        self.assertLess(gasto, 7.0)
+                        atraso = reg is not None and v == "atrasado"
+                        esperado = 1 + int(atraso) + int(copia != "1.7.2")
+                        self.assertEqual(len(linhas), esperado, linhas)
+                        self.assertTrue(linhas[0].startswith("🔏 " if a == "conferida" else "⚠️ Assinatura RDD"))
+                        if atraso:
+                            self.assertTrue(linhas[1].startswith("⚠️ SDD Open desatualizado"))
+                        if copia != "1.7.2":
+                            self.assertTrue(linhas[-1].startswith("⚠️ A sdd-roadmap que o agente carregou é a v1.3.0"))
+                        if a == "conferida":
+                            fim = {"em dia": " · em dia", "falha": " · versão nova: não deu para conferir agora",
+                                   "desligada": " · aviso de versão desligado"}.get(v)
+                            if fim:
+                                self.assertTrue(linhas[0].endswith(fim), linhas[0])
+                            else:
+                                self.assertFalse(linhas[0].endswith(" · em dia"))
 
     def test_stdin_fechado_nao_pergunta(self):
         self.registro(REG_CONFERIDA)

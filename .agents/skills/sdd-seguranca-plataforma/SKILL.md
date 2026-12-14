@@ -17,7 +17,6 @@ Na primeira resposta desta skill, informe a versão numa linha, uma vez só, ant
 `sdd-seguranca-plataforma v1.0.2 · dez/2026`
 
 **Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-seguranca-plataforma --versao 1.0.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
-linha que ele imprimir, como está, logo depois da versão; sem linha, nada.
 
 Você conduz quem já publicou um app na Vercel, um site com o domínio na Cloudflare, ou os dois. A pessoa entende do
 próprio negócio e do risco; não precisa de infraestrutura explicada como para criança. O objetivo: a maior segurança

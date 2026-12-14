@@ -23,9 +23,11 @@ RAIZ="."; INICIO=""; SKILL=""; VSKILL=""
 while [ $# -gt 0 ]; do
   case "${1}" in
     --inicio) INICIO=1; shift ;;
-    --skill) SKILL="${2:-}"; shift 2 2>/dev/null || shift ;;
-    --versao) VSKILL="${2:-}"; shift 2 2>/dev/null || shift ;;
-    --raiz) RAIZ="${2:-.}"; shift 2 2>/dev/null || shift ;;
+    --skill|--versao|--raiz)
+      # opção sem valor (a seguinte começa com --) não engole a próxima
+      op="${1}"; val="${2:-}"; shift
+      case "${val}" in --*|'') val="" ;; *) shift ;; esac
+      case "${op}" in --skill) SKILL="${val}" ;; --versao) VSKILL="${val}" ;; --raiz) RAIZ="${val:-.}" ;; esac ;;
     -h|--help) sed -n '2,17p' "${0}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) shift ;;
   esac
@@ -98,7 +100,7 @@ if [ -z "${DESLIGADA}" ] && [ -n "${proj}" ] && [ -f "${BIN}/versao-nova.sh" ]; 
       if eh_versao "${val}"; then
         if [ "${d}" = "${hoje}" ]; then usar=1; maior="${val}"; fi
       elif [ "${val}" = "falhou" ]; then
-        idade=$((agora - ep))
+        idade=$((agora - 10#${ep}))   # 10#: epoch com zero à esquerda não vira octal
         if [ "${idade}" -ge 0 ] && [ "${idade}" -lt 3600 ]; then usar=1; fi
       fi
     fi
@@ -112,7 +114,15 @@ if [ -z "${DESLIGADA}" ] && [ -n "${proj}" ] && [ -f "${BIN}/versao-nova.sh" ]; 
     esac
     if [ -z "${DESLIGADA}" ]; then
       if [ -n "${maior}" ]; then novo="${hoje} ${agora} ${maior}"; else novo="${hoje} ${agora} falhou"; fi
-      if mkdir -p "${dir}" 2>/dev/null; then
+      # cache dentro do projeto (SDD_OPEN_CACHE apontando para ele) não é gravado: o script não escreve no projeto.
+      # Confere pelo ancestral que já existe, antes de criar qualquer pasta.
+      rp="$(cd "${RAIZ}" 2>/dev/null && pwd -P)"; anc="${dir}"
+      while [ -n "${anc}" ] && [ ! -d "${anc}" ]; do
+        case "${anc}" in */*) anc="${anc%/*}" ;; *) anc="." ;; esac
+      done
+      ra="$(cd "${anc:-/}" 2>/dev/null && pwd -P)"
+      if [ -n "${rp}" ] && [ -n "${ra}" ] && [ "${ra}" != "${rp}" ] && [ "${ra#"${rp}"/}" = "${ra}" ] \
+         && mkdir -p "${dir}" 2>/dev/null; then
         tmp="$(mktemp "${dir}/.ultima-versao.XXXXXX" 2>/dev/null)" && {
           printf '%s\n' "${novo}" > "${tmp}" 2>/dev/null && mv -f "${tmp}" "${arq}" 2>/dev/null
           rm -f "${tmp}" 2>/dev/null

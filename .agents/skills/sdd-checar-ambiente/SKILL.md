@@ -29,7 +29,7 @@ Quem usa esta skill, em geral, nunca usou git nem terminal.
 | 3 | Limpar | Skills duplicadas: o plano, a pergunta e a limpeza (só quando o aluno pede) |
 
 Aqui o relatório do `checar.sh` já é a tradução para o aluno: a resposta é o Status e, logo abaixo,
-o relatório inteiro, nas palavras do script. As outras partes valem na conversa que segue, quando o
+o relatório inteiro, nas palavras do script. A versão desta skill sai no fim da linha ✅ do relatório; as linhas da abertura, quando houver, vêm logo depois dela. As outras partes valem na conversa que segue, quando o
 aluno pergunta por um item.
 
 Toda resposta, nesta ordem (pule a parte sem conteúdo):

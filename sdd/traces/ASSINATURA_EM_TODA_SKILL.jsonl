@@ -11,3 +11,4 @@
 {"ts":"2026-12-14T00:13:57Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-14T00:16:20Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"fase","evento":"fim","fase":"design"}
 {"ts":"2026-12-14T00:16:20Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-14T00:36:05Z","feature":"ASSINATURA_EM_TODA_SKILL","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_ASSINATURA_EM_TODA_SKILL.md"}
