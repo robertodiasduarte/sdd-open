@@ -221,7 +221,8 @@ corte: v2.31.1
 - features: CHAVE_SECRETA_NO_COMMIT
 - por que: a sb_secret_ do Supabase passa pela S11 e pelo segredos.py sem aviso, e o alarme de commit não procura chave de API (investigação RDD INVESTIGACAO_SEGURANCA_AMEACAS_AGENTICAS, D-2, 13/12)
 - prioridade: alta
-- esforco: formiga
+- esforco: girafa
+- proxima: /sdd-new-session e /sdd-define: commit, publicação e roteiro de troca de chave
 
 ## F61 Agente de código do aluno seguro: MCP, .env e pacotes novos
 - features: AGENTE_DO_ALUNO_SEGURO
