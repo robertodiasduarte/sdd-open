@@ -11,6 +11,7 @@ revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 19 arq
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 19 arquivos (limiar 8))
 revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 19 arquivos (limiar 8))
 revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 19 arquivos (limiar 8))
+revisor2: dispensado rodada=7 — sem superfície de risco (regra antiga: 21 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -25,5 +26,7 @@ revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 19 arq
 | R2 | MED | APLICADA | rodada=4 | o Prompt de início não trazia o ⚠️ da dependência que não existe, que o roadmap.sh fatias mostra; agora passa os códigos do arquivo e das publicadas; teste: tests/test_f62_fatia.py::AT006_EstadoProximoPrompt::test_ficha_prompt_avisa_a_dependencia_que_nao_existe (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261214-055132 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=4 | o _ciclo anda a partir de cada fatia e marca toda fatia cujo caminho volta a ela, então as duas pontas do ciclo saem com erro; prova: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/REVISAO-R4-N1.log (s1 e s2 acusadas, exit 2) e tests/test_f62_fatia.py::AT005_Leitor::test_checar | nao | EXTERNAL_REVIEW_20261214-055132 |
 | R1 | LOW | APLICADA | rodada=6 | com todas as fatias descartadas e nenhuma publicada, o ficha --prompt não imprimia o bloco; agora imprime o título e uma linha dizendo que não há fatia em aberto; teste: tests/test_f62_fatia.py::AT006_EstadoProximoPrompt::test_ficha_prompt_so_com_descartadas_mantem_o_bloco (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/REVISAO-R6-R1-RAIO.antes.log) | nao | EXTERNAL_REVIEW_20261214-074106 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=7 | o DATA é validado sempre (o try não depende de if DATA) e "" é data fora do molde: exit 64, nada enviado; prova: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s3/REVISAO-R7-N1.log e tests/test_f62_fatia.py::AT003_Recusas::test_recusa_sem_commit (data 01/12/2026 sai 64) | nao | EXTERNAL_REVIEW_20261214-080441 |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=7 | sem sdd/fatias/<ID>.md o ficha --prompt tem de sair igual a antes (AT-009, shall continue to); o bloco é da frente que tem fatias no arquivo (AT-006); prova: tests/test_f62_fatia.py::AT009_ContinuaIgual::test_estado_e_prompt_de_outra_frente_iguais | nao | EXTERNAL_REVIEW_20261214-080441 |
 
 sem achados: rodada=5 EXTERNAL_REVIEW_20261214-055722

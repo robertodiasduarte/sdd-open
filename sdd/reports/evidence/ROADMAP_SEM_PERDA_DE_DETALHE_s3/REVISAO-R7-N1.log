@@ -1,0 +1,12 @@
+$ (cd tests && python3 -B prova_n1.py)   # o script: semeia a s1 e roda o descartar com --data ""
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.600s
+
+OK
+fatia F1 s1 --descartar --motivo x --data "" --push  ->  rc=64
+🛑 roadmap-gravar: data fora do molde: 
+→ use AAAA-MM-DD.
+RESULTADO: ERRO DE USO
+commits novos na padrão: 0 · fila de fatias: ['- s1 · a · o a']
+[exit=0]
