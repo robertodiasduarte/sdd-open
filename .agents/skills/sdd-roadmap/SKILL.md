@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.8.0"
+  version: "1.9.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,9 +14,9 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.8.0 · dez/2026`
+`sdd-roadmap v1.9.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.8.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.9.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -297,6 +297,17 @@ poupadas, e as "sem conta": alguma frente sem conta ganhou os números? refaça 
 (a 1ª linha é a tese: "📝 Falta a tese do projeto" ⇒ ofereça as 3 perguntas do passo 0 agora e grave pelo `tese --de
 <arquivo>`; "📝 Tese do projeto: falta <resposta> em <aplicativo>" ⇒ ofereça só a que falta) → reordenar se preciso
 → `proximo`. Uma decisão por vez.
+
+### Decisões que estão nas fichas
+
+Projeto que veio de antes do verbo `decisao` (ou depois de um `upgrade`): as decisões ficaram no texto de `## Decisões`
+das fichas, sem data nem autor. Rode o leitor `bash sdd/bin/roadmap.sh decisoes --na-ficha [<ID>]` (só lê; `10` ⇒ nada
+a passar) e compare cada item com `roadmap.sh decisoes <ID>`: o que já está no registro não é proposto de novo. Para
+cada item que falta, **uma decisão por vez**: mostre a linha que o gravador escreveria, com `decisao <ID> --texto …`
+**sem** `--push`, e siga a regra de toda gravação (o OK, depois o `--push`). `--decidida --por <quem>` só quando a
+ficha diz quem decidiu, com o primeiro nome ou o papel (nunca o nome completo de terceiro); `--data` só quando a ficha
+diz a data; senão é proposta, `--por agente`. Nunca grave em lote, nunca edite nem apague o texto da ficha: ele fica
+como está, e o registro passa a ser a fonte datada.
 
 ### Ideia nova
 
