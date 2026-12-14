@@ -30,7 +30,7 @@ revisão do DESIGN: 1 rodada, revisor de contexto fresco (modo `contrato`): 11 n
 | **Files Created** | 3 (`tests/test_f73_upgrade_atrasado.py`, `docs/pt-BR/atualize-seu-sdd-open.md`, `docs/update-your-sdd-open.md`), mais 8 alterados |
 | **Lines of Code** | 714 inserções e 13 remoções em código, testes, skill e docs |
 | **Build Time** | 1 sessão (2026-12-14), drive em 2 rodadas de teste final |
-| **Tests Passing** | 10 da F73; regressão do upgrade, do init e da fila no AT-009; suíte inteira (4230, 11 pulados) no gate da rodada 2 |
+| **Tests Passing** | 12 da F73; regressão do upgrade, do init e da fila no AT-009; suíte inteira (4230, 11 pulados) no gate da rodada 2 |
 | **Agents Used** | 11 executores (1 por arquivo), 1 revisor de governança, 1 revisor do DESIGN, 2 avaliadores |
 
 ---
@@ -73,6 +73,7 @@ nenhum
 | 10 | `tests/test_f73_upgrade_atrasado.py` | executor-drive | ✅ Complete | - | AT-001 a AT-008; costura `SDD_F73_TAG` |
 | 11 | `MANIFEST.txt` | executor-drive | ✅ Complete | - | 3 linhas novas |
 | 12 | merge da `origin/main` (v2.57.0) | (direct) | ✅ Complete | - | achado A1 do avaliador, ciclo 1; `sdd-roadmap` 1.10.0 |
+| 13 | revisão externa do código, 3 rodadas | (direct) | ✅ Complete | - | 3 achados aplicados com teste, 3 rebatidos com prova |
 
 ---
 
@@ -92,6 +93,7 @@ nenhum
 | # | Onde | O que divergiu do DESIGN | Decisão | Ação |
 |---|---|---|---|---|
 | 1 | `.agents/skills/sdd-roadmap/SKILL.md` | versão 1.10.0 em vez de 1.9.0: a `origin/main` avançou para a v2.57.0 com a `sdd-roadmap` 1.9.0 da F62 s3 | desvio aprovado (achado A1 do avaliador) | merge `b010f933`; `check-versions --base origin/main` VERDE |
+| 3 | `sdd/bin/roadmap.sh` | o leitor do `--na-ficha` tira o comentário só fora de cerca e fecha a cerca pelo mesmo caractere e tamanho (revisão, rodadas 1 e 2) | desvio aprovado | AT-006, 2 testes novos |
 | 2 | `sdd/bin/roadmap.sh` | o merge juntou `--na-ficha` e o `fatias` da F62 s3 no uso, no parser e na mensagem de opção | desvio aprovado | AT-006 e `test_f62_fatia` verdes |
 
 ---
@@ -130,7 +132,7 @@ N/A - não configurado
 ### Testes
 
 ```text
-F73: 10 testes OK. AT-009 (upgrade, init e fila): 13 módulos verdes antes e depois (exit 0). Suíte inteira no gate da rodada 2:
+F73: 12 testes OK (2 da revisão externa). AT-009 (upgrade, init e fila): 13 módulos verdes antes e depois (exit 0). Suíte inteira no gate da rodada 2:
 4230 testes OK, 11 pulados (evidence/UPGRADE_PROJETO_ATRASADO/DRIVE-gate-r2.log). check-versions --base origin/main e
 publish-gate (G1 a G5) verdes.
 ```
@@ -172,6 +174,20 @@ publish-gate (G1 a G5) verdes.
 | 9 | contagem do registro por linhas cruas | LOW | APLICADA | `dec.ler` |
 | 10 | contagem "por frente" × "por frente com item" | LOW | APLICADA | DEFINE alinhado |
 | 11 | âncora inglesa do link | LOW | APLICADA | `#the-commands` |
+
+**Revisão externa do código:** `sdd/bin/adversarial-review.sh`, revisor `codex` (gpt-6.1-sol), auditor
+`openrouter:deepseek/deepseek-v4-flash`, 3 rodadas; 2º revisor dispensado nas 3 (sem superfície de risco). Ledger:
+`sdd/reviews/LEDGER_REVISAO_UPGRADE_PROJETO_ATRASADO.md`. Última rodada sobre o código final: `EXTERNAL_REVIEW_20261214-190150`
+(`--conferir`: CONFERE).
+
+| # | Nota | Severidade | Veredito | Evidência |
+|---|------|-----------|----------|-----------|
+| 1 | R1: "## " em comentário de várias linhas acabava a seção do `--na-ficha` | MED | APLICADA | `test_at006_titulo_em_comentario_e_cerca_maior_nao_cortam_a_secao`, vermelho antes (`REVISAO-R1-R2.antes.log`) |
+| 1 | R2: cerca de 4 crases fechava com 3 | MED | APLICADA | o mesmo teste |
+| 2 | R1: no `init`, a linha do doctor difere entre a desligada pelo config e pela variável | MED | REBATIDA_EVIDENCIA | a linha é do doctor, anterior à F73; o `pacote_em_dia` é calado nos dois; o auditor discordou |
+| 2 | N1 (auditor): comentário dentro de bloco de código saía do item | MED | APLICADA | `test_at006_comentario_dentro_da_cerca_fica_no_item`, vermelho antes (`REVISAO-R2-N1.antes.log`) |
+| 3 | N1 (auditor): o clone do teste sem `origin` viraria pasta | HIGH | REBATIDA_EVIDENCIA | `raiz_de_clone` não olha o `origin`; `AT-004.log` exit 0 |
+| 3 | N2 (auditor): a variável em 1 passaria por cima do config | MED | REBATIDA_EVIDENCIA | `versao-nova.sh:48` só desliga com 0; `AT-005.log` exit 0 |
 
 ---
 
