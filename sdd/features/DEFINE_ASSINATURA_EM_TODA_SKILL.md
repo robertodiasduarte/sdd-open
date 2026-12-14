@@ -10,7 +10,7 @@
 | **Feature** | ASSINATURA_EM_TODA_SKILL |
 | **Date** | 2026-12-13 |
 | **Author** | define-agent (sessão autônoma pedida pelo Roberto) |
-| **Status** | Ready for UX Review |
+| **Status** | Ready for Build |
 | **Clarity Score** | 14/15 |
 | **Entrada** | `sdd/features/BRAINSTORM_ASSINATURA_EM_TODA_SKILL.md` |
 
@@ -68,7 +68,7 @@ pacote é a v1.7.1) três vezes numa sessão sem nenhum aviso de atraso nem de c
 | AT-003 | State-driven | **While** o registro não tem `assinatura: conferida` (não conferida, sem a linha, ou sem registro), the script **shall** imprimir a linha ⚠️ da F55, sem mudança, em toda chamada. | test |
 | AT-004 | Event-driven | **When** a última versão publicada é maior que a do registro, the script **shall** imprimir uma linha ⚠️ com a versão do projeto, a última publicada e o comando de atualização (os passos do clone e o `upgrade` quando existe `~/sdd-open/bin/sdd-open.sh`; senão, o endereço da Release e o `upgrade` da pasta baixada). | test |
 | AT-005 | Unwanted | **If** a versão passada em `--versao` difere da `version:` de `.agents/skills/<nome>/SKILL.md` do projeto, **then** the script **shall** imprimir uma linha ⚠️ com as duas versões e o caminho para usar a do projeto: o `sync` quando uma cópia gerada do projeto tem a versão carregada; senão, a `/sdd-checar-ambiente`. | test |
-| AT-006 | Optional feature | **Where** a consulta está desligada (`open.check_updates: false` ou `SDD_OPEN_CHECK_UPDATES=0`), the script **shall** não consultar a rede nem o cache e dizer "consulta de versão desligada" na linha curta. | test |
+| AT-006 | Optional feature | **Where** a consulta está desligada (`open.check_updates: false` ou `SDD_OPEN_CHECK_UPDATES=0`), the script **shall** não consultar a rede nem o cache e dizer "aviso de versão desligado" na linha curta. | test |
 | AT-007 | Event-driven | **When** o script roda de novo no mesmo dia, the script **shall** usar o resultado guardado (fora do projeto) sem consultar o repositório; uma falha guardada vale 1 hora; um cache com conteúdo fora do formato é ignorado. | test |
 | AT-008 | Unwanted | **If** falta rede, o repositório não responde, o cache não grava, o registro está corrompido ou os argumentos vêm errados, **then** the script **shall** sair 0, sem pergunta, em até 7 s, sem escrever no projeto e sem repetir valor fora do formato. | test (matriz) |
 | AT-009 | Ubiquitous | The guia do aluno, o README (pt-BR e inglês) e o guia de atualização (pt-BR e inglês) **shall** descrever a linha e cada aviso, e nenhum texto novo **shall** dizer que a linha prova a assinatura ou a integridade. | test |
@@ -104,7 +104,7 @@ pacote é a v1.7.1) três vezes numa sessão sem nenhum aviso de atraso nem de c
 ```yaml
 verify_gate:
   kind: test
-  cmd: "test -f tests/test_f66_abertura.py && python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py' && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_verificar.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_conversa.py' && python3 -B -m unittest discover -s tests -p 'test_check_versions.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py' && python3 -B -m unittest discover -s tests -p 'test_f36s4_auditar_skills.py'"
+  cmd: "test -f tests/test_f66_abertura.py && python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py' && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_verificar.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_conversa.py' && python3 -B -m unittest discover -s tests -p 'test_check_versions.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py' && python3 -B -m unittest discover -s tests -p 'test_f36s4_auditar_skills.py' && python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py'"
   pass_when: "exit 0"
   threshold: "—"
   manual_fallback: "—"
@@ -113,7 +113,7 @@ verify_gate:
 Cobertura:
 - AT-001 a AT-009: `tests/test_f66_abertura.py` (novo), uma classe por AT; nasce vermelho contra `57f54ae` (sem `abertura.sh`, sem a instrução).
 - AT-002 a AT-008 rodam o `abertura.sh` de verdade com `HOME`, cache e `SDD_OPEN_REMOTO` trocados (repositório local com tags, como no `test_f22_versao.py`); a contagem de consultas vem de um `git` de mentira no `PATH` que anota cada chamada e repassa ao git real.
-- AT-010: as suítes da F55, da F22, de conversa, de versões, de docs e do auditor; e, no `test_f66_abertura.py`, a nota do auditor de cada skill contra a linha de base gravada no teste.
+- AT-010: as suítes da F55, da F22, de conversa, de versões, de docs, do auditor e do gerador do starter (o DESIGN muda o `gerar-starter.py`, LM-035); e, no `test_f66_abertura.py`, a nota do auditor de cada skill contra a linha de base gravada no teste.
 
 ---
 
@@ -163,7 +163,7 @@ Cobertura:
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
 | A-001 | Projetos desde a v2.17.0 têm `sdd/bin/versao-nova.sh` | o plano B não vale para eles | [x] `git tag --contains d1eda3e` → v2.17.0 |
-| A-002 | As cópias geradas das skills ficam em pastas do projeto que o `sync` regenera (`.claude/skills`, `.cursor/skills` e afins) | o aviso apontaria o `sync` errado | [ ] conferir no Design pelo `sdd-open.sh` |
+| A-002 | As cópias geradas das skills ficam em `.claude/skills` e `.cursor/skills`, as únicas que o `sync` regenera | o aviso apontaria o `sync` errado | [x] `bin/sdd-open.sh:771-772` e `:882-889` (o Codex e o Gemini leem `.agents/skills/` direto) |
 | A-003 | Acrescentar a instrução não muda a nota do auditor de skills | condição de parada 6 da frente | [ ] medir no Build contra `auditor-antes` |
 
 ---
@@ -194,9 +194,10 @@ Nenhuma.
 | 1.0 | 2026-12-13 | define-agent | Versão inicial, a partir do BRAINSTORM |
 | 1.1 | 2026-12-13 | define-agent | Governança (revisor fresco), segurança e desempenho N.A. |
 | 1.2 | 2026-12-13 | ux-review-agent | AT-002 com o texto da UX review |
+| 1.3 | 2026-12-13 | design-agent | Revisão do DESIGN: AT-006 com o texto da UX review; gate com o `test_gerar_starter`; A-002 conferida; Status |
 
 ---
 
 ## Next Step
 
-**Ready for:** `/sdd-ux-review sdd/features/DEFINE_ASSINATURA_EM_TODA_SKILL.md` (a linha de abertura e os avisos são a interface desta frente)
+**Ready for:** `/sdd-build sdd/features/DESIGN_ASSINATURA_EM_TODA_SKILL.md` (UX review e DESIGN feitos)

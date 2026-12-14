@@ -66,7 +66,7 @@ se lê o cache; a rede continua barrada pelo próprio `versao-nova.sh`.
 
 **Context:** 27 skills × 5 s de rede seria inaceitável.
 **Choice:** arquivo `${SDD_OPEN_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/sdd-open}/ultima-versao-<cksum do endereço>`
-com uma linha `AAAA-MM-DD <epoch> <vX.Y.Z|falhou>`. Vale: versão na mesma data local; `falhou` por 3600 s. Lido só se
+com uma linha `AAAA-MM-DD <epoch> <vX.Y.Z|falhou>`. Vale: versão na mesma data local; `falhou` por 3600 s, contados de um epoch que não está no futuro (relógio que volta ⇒ consulta de novo). Lido só se
 casar `^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]+ (v[0-9]+\.[0-9]+\.[0-9]+|falhou)$`. Gravado com arquivo temporário e `mv`;
 erro de escrita é ignorado.
 **Rationale:** 1 consulta por dia; sem internet, 5 s por hora no máximo.
@@ -96,7 +96,7 @@ publicada; linha de cópia só com versão diferente. O sufixo da linha curta di
 ou `.cursor/skills` do projeto tem a skill com a versão carregada; senão, a `/sdd-checar-ambiente` (F25).
 **Rationale:** a skill sabe a própria versão; o projeto sabe a dele; a F25 já cuida de cópias fora do projeto.
 **Alternatives Rejected:** 1. varrer pastas pessoais — rejeitada porque a F25 faz e com autorização.
-**Consequences:** projeto sem a skill em `.agents/skills/` não recebe aviso de cópia.
+**Consequences:** projeto sem a skill em `.agents/skills/` não recebe aviso de cópia. O `sync` só gera `.claude/skills` e `.cursor/skills` (`bin/sdd-open.sh:771-772`); o Codex e o Gemini leem `.agents/skills/` direto.
 
 ### Decision 5: O starter não leva a linha
 
@@ -301,6 +301,7 @@ Nenhuma; a linha é a própria saída.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-13 | design-agent | Versão inicial |
+| 1.1 | 2026-12-13 | design-agent | 1ª tentativa da revisão do DESIGN (sem auditor): 2 aplicadas no DEFINE, 2 rebatidas com evidência, 1 aplicada no Status |
 
 ---
 
