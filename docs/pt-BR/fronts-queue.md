@@ -172,10 +172,12 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   `·`; `--data` é hoje por padrão e nunca no futuro. Texto e `--por` passam pelo `docs-varredura`, e a dispensa
   `docs-varredura: aceito` é recusada aqui. O `ficha <ID> --prompt` termina com as decididas e depois as propostas que
   valem; `roadmap.sh decisoes <ID>` lista todas, com `vale` ou `substituída por DEC-<m>`, e
-  `roadmap.sh decisoes --checar <arquivo>` confere o molde. Não é a chave `decisao:` da fila (encerrada ou
-  descartada). Dois limites: o gravador não sabe quem decidiu de verdade (o `--por` é o que o agente digita; a barreira
-  é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o Prompt de início
-  sem as decisões. Pede o pacote `v2.56.0` ou mais novo.
+  `roadmap.sh decisoes --checar <arquivo>` confere o molde. `roadmap.sh decisoes --na-ficha [<ID>]` lista, só lendo,
+  o texto de `## Decisões` das fichas da branch padrão (`<ID> · <k> · <texto>`, com a contagem do registro da frente),
+  para a `sdd-roadmap` propor gravar cada uma com `decisao`, uma por vez e com OK. Não é a chave `decisao:` da fila
+  (encerrada ou descartada). Dois limites: o gravador não sabe quem decidiu de verdade (o `--por` é o que o agente
+  digita; a barreira é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o
+  Prompt de início sem as decisões. Pede o pacote `v2.56.0` ou mais novo.
 - **Tirar um dado pessoal que entrou.** Anexo, investigação e decisão ficam no histórico do git: regravar o arquivo
   não apaga a versão antiga. Se um dado pessoal entrou, tirá-lo é decisão do dono do repositório: reescrever o
   histórico com `git filter-repo` (por exemplo, `git filter-repo --replace-text <arquivo>`), enviar a branch padrão
