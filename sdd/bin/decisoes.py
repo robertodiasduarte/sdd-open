@@ -14,7 +14,7 @@ import re
 PASTA = "sdd/decisoes"
 COMENTARIO = "<!-- Gravado só pelo gravador (roadmap-gravar.sh decisao); só por acréscimo: nunca edite uma linha. -->"
 LINHA = re.compile(r"^- DEC-([1-9][0-9]*) · ([0-9]{4}-[0-9]{2}-[0-9]{2}) · "
-                   r"(decidida por \S[^·\n]*?|proposta por \S[^·\n]*?|proposta) · (.+)$")
+                   r"(decidida por [^·\s][^·\n]*?|proposta por [^·\s][^·\n]*?|proposta) · (.+)$")
 SUBST = re.compile(r"^(.*\S) · substitui DEC-([1-9][0-9]*)$")
 FIM_PROIBIDO = re.compile(r"·\s*substitui\s+DEC-[0-9]+\s*$", re.I)
 CODIGO = re.compile(r"^DEC-([1-9][0-9]*)$")

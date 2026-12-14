@@ -1,0 +1,19 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT007_Leitor)  (código de antes do conserto R1 da rodada 3)
+test_checar (test_f62_decisao.AT007_Leitor) ... FAIL
+test_decisoes_lista_com_o_estado (test_f62_decisao.AT007_Leitor) ... ok
+
+======================================================================
+FAIL: test_checar (test_f62_decisao.AT007_Leitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_decisao.py", line 258, in test_checar
+    self.assertEqual(rc, 2, "%s: %s" % (nome, out))
+AssertionError: 0 != 2 : quem é o ponto: decisões válidas: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-zkrcktur/ruim.md.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.959s
+
+FAILED (failures=1)
+[exit=1]

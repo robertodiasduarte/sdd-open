@@ -3,7 +3,7 @@ test_checar (test_f62_decisao.AT007_Leitor) ... ok
 test_decisoes_lista_com_o_estado (test_f62_decisao.AT007_Leitor) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.812s
+Ran 2 tests in 1.935s
 
 OK
 [exit=0]

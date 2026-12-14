@@ -251,6 +251,7 @@ class AT007_Leitor(Base):
             "decidida sem quem": "- DEC-1 · 2026-12-13 · decidida · a\n",
             "decidida por em branco": "- DEC-1 · 2026-12-13 · decidida por   · a\n",
             "proposta por em branco": "- DEC-1 · 2026-12-13 · proposta por   · a\n",
+            "quem é o ponto": "- DEC-1 · 2026-12-13 · decidida por · · a\n",
         }
         for nome, texto in ruins.items():
             rc, out = self.le("decisoes", "--checar", self.arquivo("ruim.md", texto))

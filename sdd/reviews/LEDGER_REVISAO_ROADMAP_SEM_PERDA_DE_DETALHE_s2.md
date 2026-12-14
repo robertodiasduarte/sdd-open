@@ -7,6 +7,7 @@ Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4
 
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -15,3 +16,4 @@ revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 9 arqu
 | R3 | MED | APLICADA | rodada=1 | o skipUnless do gitleaks saiu da classe e ficou só nos 2 testes que precisam dele; o caminho sem gitleaks roda sempre; teste: tests/test_f62_decisao.py::AT005_Varredura::test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias | nao | EXTERNAL_REVIEW_20261213-215444 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | o auditor leu sem_codigo como função de bash; é Python, no nível do módulo do heredoc (sdd/bin/roadmap-gravar.sh, def sem_codigo logo depois de montar_decisao), e o reenvio que a usa passa: tests/test_f62_decisao.py::AT008_Concorrencia::test_o_mesmo_pedido_ja_na_padrao_sai_0 | nao | EXTERNAL_REVIEW_20261213-215444 |
 | R1 | MED | APLICADA | rodada=2 | o auditor discordou lendo `quem.strip() or None`, mas o estado ficava "proposta por" (ou "decidida por") com o nome em branco, sem erro no --checar e fora do Prompt de início; agora o molde pede um nome que começa por caractere visível; teste: tests/test_f62_decisao.py::AT007_Leitor::test_checar (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R2-R1.antes.log) | sim | EXTERNAL_REVIEW_20261213-220218 |
+| R1 | LOW | APLICADA | rodada=3 | o 1º caractere do nome aceitava o próprio "·" (`decidida por · · a` passava no --checar); agora é `[^·\s]`; teste: tests/test_f62_decisao.py::AT007_Leitor::test_checar (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R3-R1.antes.log) | nao | EXTERNAL_REVIEW_20261213-220614 |

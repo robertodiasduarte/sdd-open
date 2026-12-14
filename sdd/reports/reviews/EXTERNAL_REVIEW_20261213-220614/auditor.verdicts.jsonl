@@ -1,0 +1,1 @@
+{"achado": "R1", "veredito": "DISAGREE_EVIDENCE", "justificativa": "O único achado afirma que \\S permite \"·\" como autor, mas a regex usa \\S seguido de [^·\\n]*?, o que impede \"·\" no nome; a linha com \"decidida por · · escolha\" não casa com o molde e é tratada como erro, como previsto no código em decisoes.py:57."}
