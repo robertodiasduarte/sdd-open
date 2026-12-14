@@ -805,12 +805,21 @@ def itens_de_decisoes(texto_ficha):
     """Os itens de "## Decisões": cada marcador (- , * , 1. ) começa um item e as linhas seguintes do mesmo parágrafo
     se juntam a ele; parágrafo sem marcador é um item. Fora: comentário HTML, marcador que só tinha comentário. CRLF é
     LF; a seção acaba no próximo "## " fora de comentário e de cerca de código (a cerca fecha só com o mesmo caractere,
-    pelo menos tantos quanto abriram e nada mais na linha)."""
+    pelo menos tantos quanto abriram e nada mais na linha); dentro da cerca, "<!--" é texto do bloco."""
     if texto_ficha.startswith("\ufeff"):
         texto_ficha = texto_ficha[1:]
-    texto_ficha = re.sub(r"<!--.*?-->", "", texto_ficha.replace("\r\n", "\n").replace("\r", "\n"), flags=re.S)
-    linhas, dentro, cerca = [], False, None
-    for l in texto_ficha.split("\n"):
+    linhas, dentro, cerca, comentario = [], False, None, False
+    for l in texto_ficha.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        if cerca is None:   # comentário HTML só fora de cerca: dentro dela, "<!--" é texto do bloco
+            if comentario:
+                if "-->" not in l:
+                    continue
+                l, comentario = l.split("-->", 1)[1], False
+            l = re.sub(r"<!--.*?-->", "", l)
+            if "<!--" in l:
+                l, comentario = l.split("<!--", 1)[0], True
+                if not l.strip():
+                    continue
         m = re.match(r" {0,3}(`{3,}|~{3,})", l)
         if m and cerca is None:
             cerca = m.group(1)

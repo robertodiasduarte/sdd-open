@@ -344,6 +344,15 @@ class DecisoesNaFicha(f38.Base):
         self.assertNotIn("rascunho", out)
         self.assertNotIn("fora", out)
 
+    def test_at006_comentario_dentro_da_cerca_fica_no_item(self):
+        # revisão externa, rodada 2, N1: o "<!-- -->" dentro de um bloco de código é texto do bloco, não comentário
+        self.no_semente("sdd/frentes/F4.md", "# F4\n\n## Decisões\n\n- antes\n\n```html\n<!-- exemplo -->\n```\n\n"
+                        "- depois <!-- some --> fica\n\n## Fim\n")
+        rc, out = self.le("F4")
+        self.assertEqual(rc, 0, out)
+        itens = [l for l in out.splitlines() if l.startswith("F4 · ")]
+        self.assertEqual(itens, ["F4 · 1 · antes", "F4 · 2 · ```html <!-- exemplo --> ```", "F4 · 3 · depois fica"], out)
+
     def test_at006_exits(self):
         antes = self.foto(self.a)
         rc, out = self.le("F2")   # ficha só com o comentário do molde

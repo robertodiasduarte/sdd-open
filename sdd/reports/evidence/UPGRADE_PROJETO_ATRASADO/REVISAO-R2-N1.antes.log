@@ -1,0 +1,36 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f73_upgrade_atrasado.DecisoesNaFicha.test_at006_comentario_dentro_da_cerca_fica_no_item)
+test_at006_comentario_dentro_da_cerca_fica_no_item (test_f73_upgrade_atrasado.DecisoesNaFicha) ... FAIL
+
+======================================================================
+FAIL: test_at006_comentario_dentro_da_cerca_fica_no_item (test_f73_upgrade_atrasado.DecisoesNaFicha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f73-upgrade-projeto-atrasado/tests/test_f73_upgrade_atrasado.py", line 354, in test_at006_comentario_dentro_da_cerca_fica_no_item
+    self.assertEqual(itens, ["F4 · 1 · antes", "F4 · 2 · ```html <!-- exemplo --> ```", "F4 · 3 · depois fica"], out)
+AssertionError: Lists differ: ['F4 [15 chars]F4 · 2 · ```html', 'F4 · 3 · ```', 'F4 · 4 · depois fica'] != ['F4 [15 chars]F4 · 2 · ```html <!-- exemplo --> ```', 'F4 · 3 · depois fica']
+
+First differing element 1:
+'F4 · 2 · ```html'
+'F4 · 2 · ```html <!-- exemplo --> ```'
+
+First list contains 1 additional elements.
+First extra element 3:
+'F4 · 4 · depois fica'
+
+- ['F4 · 1 · antes', 'F4 · 2 · ```html', 'F4 · 3 · ```', 'F4 · 4 · depois fica']
++ ['F4 · 1 · antes',
++  'F4 · 2 · ```html <!-- exemplo --> ```',
++  'F4 · 3 · depois fica'] : F4 · 1 · antes
+F4 · 2 · ```html
+F4 · 3 · ```
+F4 · 4 · depois fica
+F4: 0 decisão(ões) no registro sdd/decisoes/F4.md
+→ para passar uma ao registro, com o OK da pessoa: bash sdd/bin/roadmap-gravar.sh decisao <ID> --texto "…" (a skill sdd-roadmap conduz, uma por vez).
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.868s
+
+FAILED (failures=1)
+[exit=1]
