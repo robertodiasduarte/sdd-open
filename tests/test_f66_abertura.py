@@ -131,6 +131,7 @@ class InstrucaoEmTodaSkill(unittest.TestCase):
                     self.assertIn("`%s v%s · dez/2026`\n\n%s\n" % (d.name, v, linha), s)
                 else:   # o contrato da resposta diz onde as linhas entram
                     self.assertIn("as linhas da abertura, quando houver, vêm logo depois dela.", s)
+                    self.assertIn("a resposta inteira é **o Status, a linha ✅ e, logo abaixo dela, as linhas da abertura**", s)
 
     def test_inicio_so_no_comeco_da_frente(self):
         for d in pastas_de_skill():
@@ -211,6 +212,14 @@ class Desatualizado(Projeto):
         self.assertIn("este projeto está na v2.47.2, e a última publicada é a v2.54.2", linhas[1])
         self.assertIn("https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.54.2", linhas[1])
         self.assertIn("bash <a pasta onde você extraiu o SDD Open>/bin/sdd-open.sh upgrade", linhas[1])
+
+    def test_pacote_baixado_em_sdd_open_sem_git(self):
+        self.clone_do_guia(git=False)
+        self.registro(REG_CONFERIDA.replace("v2.54.2", "v2.47.2"))
+        _, linhas, _ = self.abre()
+        self.assertIn("releases/tag/v2.54.2, extraia por cima de ~/sdd-open e rode, na pasta do projeto, "
+                      "bash ~/sdd-open/bin/sdd-open.sh upgrade (ele mostra", linhas[1])
+        self.assertNotIn("git -C", linhas[1])
 
     def test_nao_conferida_e_atrasada(self):
         self.registro("versao: v2.47.2\n")
@@ -406,6 +415,38 @@ class NuncaBloqueia(Projeto):
                 self.assertEqual(foto(self.proj), antes, "nada escrito no projeto")
                 self.assertFalse((self.proj / "cache-sdd").exists())
                 self.assertFalse((self.proj / "sdd/novo").exists(), "nem a pasta é criada")
+
+    def test_destino_do_cache_que_e_atalho_ou_pasta(self):
+        self.registro(REG_CONFERIDA)
+        self.abre()
+        arq = next(self.cache.glob("ultima-versao-*"))
+        alvo = self.proj / "sdd"
+        for tipo in ("atalho para pasta do projeto", "pasta"):
+            with self.subTest(destino=tipo):
+                if arq.is_symlink() or arq.is_file():
+                    arq.unlink()
+                elif arq.is_dir():
+                    shutil.rmtree(str(arq))
+                if tipo == "pasta":
+                    arq.mkdir()
+                else:
+                    try:
+                        os.symlink(str(alvo), str(arq))
+                    except (OSError, NotImplementedError):
+                        continue
+                antes = foto(self.proj)
+                rc, linhas, _ = self.abre()
+                self.assertEqual((rc, len(linhas)), (0, 1))
+                self.assertEqual(foto(self.proj), antes, "nada escrito no projeto")
+                if tipo == "pasta":
+                    self.assertEqual(list(arq.iterdir()), [], "nada gravado dentro da pasta")
+
+    def test_cache_com_ponto_ponto_que_cai_no_projeto(self):
+        self.registro(REG_CONFERIDA)
+        cam = os.path.join(str(self.tmp), "fora", "nao-existe", "..", "..", "proj", "c")
+        rc, linhas, _ = self.abre(env=dict(self.env_ab, SDD_OPEN_CACHE=cam))
+        self.assertEqual((rc, len(linhas)), (0, 1))
+        self.assertFalse((self.proj / "c").exists(), "nem a pasta é criada no projeto")
 
     def test_opcao_sem_valor_nao_engole_a_seguinte(self):
         self.registro(REG_CONFERIDA)

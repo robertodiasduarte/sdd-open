@@ -47,10 +47,10 @@ eh_versao() { case "${1}" in v[0-9]*.[0-9]*.[0-9]*) ;; *) return 1 ;; esac
   case "${1#v}" in *[!0-9.]*|*..*|.*|*.|*.*.*.*) return 1 ;; esac; return 0; }
 
 if [ -f "${HOME:-/nao-existe}/sdd-open/bin/sdd-open.sh" ]; then
-  PKG='~/sdd-open'; PKG_GIT=""
+  PKG='~/sdd-open'; PKG_GIT=""; PKG_DIR='~/sdd-open'; EXTRAIR=', extraia por cima de ~/sdd-open'
   [ -e "${HOME}/sdd-open/.git" ] && PKG_GIT=1
 else
-  PKG='<a pasta onde você baixou o SDD Open>'; PKG_GIT=""
+  PKG='<a pasta onde você baixou o SDD Open>'; PKG_GIT=""; PKG_DIR='<a pasta onde você extraiu o SDD Open>'; EXTRAIR=''
 fi
 
 # ── 1. A assinatura ────────────────────────────────────────────────────────────────────────────────
@@ -116,7 +116,9 @@ if [ -z "${DESLIGADA}" ] && [ -n "${proj}" ] && [ -f "${BIN}/versao-nova.sh" ]; 
       if [ -n "${maior}" ]; then novo="${hoje} ${agora} ${maior}"; else novo="${hoje} ${agora} falhou"; fi
       # cache dentro do projeto (SDD_OPEN_CACHE apontando para ele) não é gravado: o script não escreve no projeto.
       # Confere pelo ancestral que já existe, antes de criar qualquer pasta.
+      # Caminho com .. não é gravado (o ancestral que existe não diria onde ele termina).
       rp="$(cd "${RAIZ}" 2>/dev/null && pwd -P)"; anc="${dir}"
+      case "/${dir}/" in */../*) rp="" ;; esac
       while [ -n "${anc}" ] && [ ! -d "${anc}" ]; do
         case "${anc}" in */*) anc="${anc%/*}" ;; *) anc="." ;; esac
       done
@@ -124,7 +126,10 @@ if [ -z "${DESLIGADA}" ] && [ -n "${proj}" ] && [ -f "${BIN}/versao-nova.sh" ]; 
       if [ -n "${rp}" ] && [ -n "${ra}" ] && [ "${ra}" != "${rp}" ] && [ "${ra#"${rp}"/}" = "${ra}" ] \
          && mkdir -p "${dir}" 2>/dev/null; then
         tmp="$(mktemp "${dir}/.ultima-versao.XXXXXX" 2>/dev/null)" && {
-          printf '%s\n' "${novo}" > "${tmp}" 2>/dev/null && mv -f "${tmp}" "${arq}" 2>/dev/null
+          # destino que é atalho ou pasta: o mv entraria nele; tira o atalho, e pasta não é gravada
+          [ -L "${arq}" ] && rm -f "${arq}" 2>/dev/null
+          { [ ! -e "${arq}" ] || [ -f "${arq}" ]; } && [ ! -L "${arq}" ] \
+            && printf '%s\n' "${novo}" > "${tmp}" 2>/dev/null && mv -f "${tmp}" "${arq}" 2>/dev/null
           rm -f "${tmp}" 2>/dev/null
         }
       fi
@@ -150,7 +155,7 @@ if [ -n "${atrasado}" ]; then
     cmd="git -C ~/sdd-open fetch && git -C ~/sdd-open checkout publicada && git -C ~/sdd-open pull && bash ~/sdd-open/bin/sdd-open.sh upgrade"
     printf '⚠️ SDD Open desatualizado: este projeto está na %s, e a última publicada é a %s. Para atualizar, na pasta do projeto: %s (ele mostra o que muda e pergunta antes de gravar)\n' "${proj}" "${maior}" "${cmd}"
   else
-    printf '⚠️ SDD Open desatualizado: este projeto está na %s, e a última publicada é a %s. Para atualizar: baixe a %s em https://github.com/robertodiasduarte/sdd-open/releases/tag/%s e rode, na pasta do projeto, bash <a pasta onde você extraiu o SDD Open>/bin/sdd-open.sh upgrade (ele mostra o que muda e pergunta antes de gravar)\n' "${proj}" "${maior}" "${maior}" "${maior}"
+    printf '⚠️ SDD Open desatualizado: este projeto está na %s, e a última publicada é a %s. Para atualizar: baixe a %s em https://github.com/robertodiasduarte/sdd-open/releases/tag/%s%s e rode, na pasta do projeto, bash %s/bin/sdd-open.sh upgrade (ele mostra o que muda e pergunta antes de gravar)\n' "${proj}" "${maior}" "${maior}" "${maior}" "${EXTRAIR}" "${PKG_DIR}"
   fi
 fi
 

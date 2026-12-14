@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4 - 2026-12
+
+- Abertura: logo depois da versão, a skill repete a linha do `sdd/bin/abertura.sh`: a assinatura, se o SDD Open do projeto está em dia e se a cópia carregada é a do projeto (F66).
+
 ## 1.2.0 - 2026-10
 
 - Modo "hooks do projeto": quando o sdd-open instalou os hooks dele (`core.hooksPath = sdd/hooks`, com o

@@ -312,13 +312,13 @@ ordem, **omitindo os vazios**:
 4. **✅ Resumo em uma linha**, terminando com a identificação desta skill — ex.:
    `✅ Pronto: repo meu-app, branch main, 2 frentes abertas, Claude Code 2.1 · sdd-checar-ambiente v1.11.2 · dez/2026`
 
-Se estiver tudo certo, a resposta inteira é **o Status e a linha ✅** — nenhuma outra frase antes nem
-depois: nada de "Tudo limpo", de lista do que foi verificado ou de oferta de ajuda. Ambiente saudável
+Se estiver tudo certo, a resposta inteira é **o Status, a linha ✅ e, logo abaixo dela, as linhas da abertura** —
+nenhuma outra frase antes nem depois: nada de "Tudo limpo", de lista do que foi verificado ou de oferta de ajuda. Ambiente saudável
 não merece parágrafo; quem quer detalhe pergunta.
 
 ## Exemplos
 
-Saudável (a resposta inteira são estas duas linhas):
+Saudável (a resposta inteira são estas duas linhas e, logo abaixo, as da abertura, quando houver):
 
 ```text
 Ambiente: ✅ 1 Verificar · ✅ 2 Explicar

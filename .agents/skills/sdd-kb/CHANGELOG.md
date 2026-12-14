@@ -1,5 +1,9 @@
 # Changelog — sdd-kb
 
+## 2.3.3 — dez/2026
+
+- Abertura: logo depois da versão, a skill repete a linha do `sdd/bin/abertura.sh`: a assinatura, se o SDD Open do projeto está em dia e se a cópia carregada é a do projeto (F66).
+
 ## 2.3.2 — dez/2026
 
 - Código de frente, fatia, tarefa ou decisão sempre com uma frase curta do que é, toda vez que aparece (F62, s2, AT-005, D-4).
