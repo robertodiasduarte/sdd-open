@@ -4,7 +4,7 @@ test_gravador_igual_ao_da_padrao_nao_muda_a_saida (test_f62_fatia.AT009_Continua
 test_quadro_e_json_iguais_com_e_sem_o_arquivo (test_f62_fatia.AT009_ContinuaIgual) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 3.161s
+Ran 3 tests in 3.418s
 
 OK
 [exit=0]

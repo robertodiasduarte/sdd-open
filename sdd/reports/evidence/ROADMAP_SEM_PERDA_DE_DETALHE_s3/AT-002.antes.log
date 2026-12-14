@@ -2,6 +2,7 @@ $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f
 test_descartar_deixa_a_linha_com_data_e_motivo (test_f62_fatia.AT002_EditarDescartar) ... FAIL
 test_editar_a_posicao (test_f62_fatia.AT002_EditarDescartar) ... FAIL
 test_editar_muda_so_a_linha (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar) ... FAIL
 
 ======================================================================
 FAIL: test_descartar_deixa_a_linha_com_data_e_motivo (test_f62_fatia.AT002_EditarDescartar)
@@ -42,8 +43,21 @@ AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
 RESULTADO: ERRO DE USO
 
 
+======================================================================
+FAIL: test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar)
 ----------------------------------------------------------------------
-Ran 3 tests in 1.174s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 120, in test_motivo_com_outro_descarte_no_meio_le_inteiro
+    self.ok("F1", "s2", "--descartar", "--motivo", "substituída · descartada 2026-12-01: teste")
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 37, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
 
-FAILED (failures=3)
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.637s
+
+FAILED (failures=4)
 [exit=1]

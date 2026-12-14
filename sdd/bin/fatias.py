@@ -16,7 +16,7 @@ import re
 PASTA = "sdd/fatias"
 COMENTARIO = "<!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem das linhas é a ordem planejada. -->"
 LINHA = re.compile(r"^- s([1-9][0-9]*) · ([^·\n]*[^·\s]) · (\S.*)$")
-DESCARTE = re.compile(r"^(.*\S) · descartada ([0-9]{4}-[0-9]{2}-[0-9]{2}): (\S.*)$")
+DESCARTE = re.compile(r"^(.*?\S) · descartada ([0-9]{4}-[0-9]{2}-[0-9]{2}): (\S.*)$")
 DEPENDE = re.compile(r"^(.*\S) · depois de s([1-9][0-9]*)$")
 FIM_PROIBIDO = re.compile(r"·\s*(depois\s+de\s+s[0-9]+\s*$|descartada\b)", re.I)
 CODIGO = re.compile(r"^s([1-9][0-9]*)$")

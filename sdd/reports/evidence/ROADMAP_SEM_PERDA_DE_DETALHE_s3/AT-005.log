@@ -5,7 +5,7 @@ test_fatias_lista_com_o_estado_derivado (test_f62_fatia.AT005_Leitor) ... ok
 test_sem_fatias_fora_da_fila_e_fora_do_molde (test_f62_fatia.AT005_Leitor) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 2.717s
+Ran 4 tests in 2.687s
 
 OK
 [exit=0]

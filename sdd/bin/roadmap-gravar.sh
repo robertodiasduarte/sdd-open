@@ -1252,13 +1252,32 @@ def montar_fatia(atual, base, texto):
     return linha, m, novo
 
 
+def fatia_ja_aplicada(atual):
+    """O editar ou o descartar pedido já está no arquivo da padrão: a linha s<m> é a que montamos e, com --antes-de ou
+    --fim, ela está nessa posição. Outras linhas podem ter mudado (revisão do código, rodada 1, R3)."""
+    lidas = FAT.ler(atual or "")[0]
+    codigos = [f.m for f in lidas]
+    alvo = next((f for f in lidas if f.m == FAT_M), None)
+    if alvo is None or alvo.bruta != FAT_LINHA:
+        return False
+    antes = codigo_opc("--antes-de")
+    i = codigos.index(FAT_M)
+    if antes is not None:
+        return i + 1 < len(codigos) and codigos[i + 1] == antes
+    if "--fim" in OPC:
+        return i == len(codigos) - 1
+    return True
+
+
 # --- F62 s3: a conferência da versão do gravador (Decision 6) -------------------------------------------------------
 VIZINHOS = ("roadmap-gravar.sh", "roadmap.sh", "decisoes.py", "fatias.py", "docs-varredura.sh")
 
 
 def historico_de(base, rel):
     """{blob que a padrão já teve em <rel> e trocou: data do commit que o trocou}, de um git log só."""
-    rc, saida, _ = git("log", "--format=%x00%cs", "--raw", "--no-abbrev", "--no-renames", base, "--", rel)
+    # revisão do código, rodada 1, R1: --full-history -m também mostra a troca feita na resolução de um merge
+    rc, saida, _ = git("log", "--format=%x00%cs", "--raw", "--no-abbrev", "--no-renames", "--full-history", "-m", base,
+                       "--", rel)
     antigos, data = {}, None
     for l in (saida.splitlines() if rc == 0 else []):
         if l.startswith("\x00"):
@@ -1322,7 +1341,7 @@ if VERBO != "incluir":
         validar_ficha(FICHA_DA_VEZ)
     varrer_invest()
 FAT_VARRIDAS = set()
-FAT_LINHA = FAT_NOVO1 = None
+FAT_LINHA = None
 for tentativa in (1, 2):
     base, texto = buscar()
     if tentativa == 1:
@@ -1370,7 +1389,7 @@ for tentativa in (1, 2):
         # no editar e no descartar, a linha s<m> mudada por outra sessão ⇒ para, sem apagar a mudança dela
         _lidas = {f.m: f for f in FAT.ler(fat_atual or "")[0]}
         _antes = {f.m: f for f in FAT.ler(primeiro[8] or "")[0]}
-        if base == primeiro[5] or (FAT_M is not None and fat_atual == FAT_NOVO1):
+        if base == primeiro[5] or (FAT_M is not None and fatia_ja_aplicada(fat_atual)):
             print("ENVIADO: a origin/%s já tem esta mudança da fatia (o 1º envio tinha entrado)." % PADRAO)
             fim(0, "nas outras pastas, git fetch origin para ver as fatias novas.")
         if FAT_M is not None and (_lidas.get(FAT_M) and _lidas[FAT_M].bruta) != (_antes.get(FAT_M) and _antes[FAT_M].bruta):
@@ -1481,7 +1500,6 @@ for tentativa in (1, 2):
             primeiro = (texto, novo, None, None, "DEC-%d" % DEC_N, commit, None, None, dec_atual)
         if VERBO == "fatia":     # F62 s3: o código e o arquivo desta tentativa, para o reenvio
             primeiro = (texto, novo, None, None, "s%d" % FAT_N, commit, None, None, fat_atual)
-            FAT_NOVO1 = fat_novo
     if not PUSH:
         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
                                       lineterm=""):

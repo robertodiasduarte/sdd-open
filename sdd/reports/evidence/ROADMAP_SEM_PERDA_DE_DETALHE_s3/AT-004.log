@@ -4,7 +4,7 @@ test_dado_pessoal_recusado_sem_o_trecho (test_f62_fatia.AT004_Varredura) ... ok
 test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_fatia.AT004_Varredura) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 3.273s
+Ran 3 tests in 3.220s
 
 OK
 [exit=0]

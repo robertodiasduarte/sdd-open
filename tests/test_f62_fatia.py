@@ -115,6 +115,14 @@ class AT002_EditarDescartar(Base):
         self.assertEqual(self.linhas()[1], "- s2 · b · o b · depois de s1 · descartada 2026-12-01: junto da s1")
         self.assertEqual(len(self.linhas()), 3)
 
+    def test_motivo_com_outro_descarte_no_meio_le_inteiro(self):
+        # revisão do código, rodada 1, R2: o sufixo de descarte é o primeiro, e o motivo fica inteiro
+        self.ok("F1", "s2", "--descartar", "--motivo", "substituída · descartada 2026-12-01: teste")
+        rc, out = self.le("fatias", "F1")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("s2 · descartada %s: substituída · descartada 2026-12-01: teste · b · o b · depois de s1" % HOJE,
+                      out)
+
 
 class AT003_Recusas(Base):
     def setUp(self):
@@ -375,6 +383,19 @@ class AT007_Reenvio(Base):
         out = self.ok("F1", "s1", "--entrega", "o a novo")
         self.assertIn("o 1º envio tinha entrado", out)
 
+    def test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0(self):
+        # revisão do código, rodada 1, R3: vale a linha pedida (e a posição pedida), não o arquivo inteiro
+        self.entre_tentativas(CABECALHO + "- s1 · a · o a novo\n- s2 · b · o b\n")
+        out = self.ok("F1", "s1", "--entrega", "o a novo")
+        self.assertIn("o 1º envio tinha entrado", out)
+        self.assertEqual(self.linhas(), ["- s1 · a · o a novo", "- s2 · b · o b"])
+
+    def test_a_linha_igual_fora_da_posicao_pedida_sai_20(self):
+        self.no_semente(ARQ, self.base_fat + "- s2 · b · o b\n")
+        self.entre_tentativas(CABECALHO + "- s1 · a · o a novo\n- s2 · b · o b\n")
+        rc, out = self.fatia("F1", "s1", "--entrega", "o a novo", "--fim", "--push")
+        self.assertEqual(rc, 20, out)
+
 
 class AT008_Versao(Base):
     def copia_do_bin(self) -> str:
@@ -400,6 +421,43 @@ class AT008_Versao(Base):
             self.assertIn("versão antiga", out + err)
             self.assertIn("git pull", out + err)
         self.assertEqual(self.commits_main(), antes)
+
+    def test_versao_antiga_trocada_num_merge_tambem_recusa(self):
+        # revisão do código, rodada 1, R1: a padrão foi de B para C num merge com conflito; B continua antiga
+        copia = self.copia_do_bin()
+        with open(copia, encoding="utf-8", newline="") as h:
+            velho = h.read()
+        rel, sem = "sdd/bin/roadmap-gravar.sh", self.semente
+        self.no_semente(rel, "# A\n")
+        self.git(sem, "branch", "lado")
+        self.no_semente(rel, velho)
+        self.git(sem, "checkout", "-q", "lado")
+        self.escreve(sem, rel, "# D\n")
+        self.commit(sem, "lado")
+        self.git(sem, "checkout", "-q", "main")
+        rc, _, _ = self.roda(["git", "merge", "-q", "--no-edit", "lado"], sem)
+        self.assertNotEqual(rc, 0, "o merge devia ter conflito")
+        self.escreve(sem, rel, "# C\n")
+        self.git(sem, "add", rel)
+        self.git(sem, "commit", "-q", "--no-edit")
+        self.git(sem, "push", "-q", str(self.bare), "main:refs/heads/main")
+        self.git(self.a, "fetch", "-q", "origin")
+        antes = self.commits_main()
+        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--push"])
+        self.assertEqual(rc, 2, out + err)
+        self.assertIn("versão antiga", out + err)
+        self.assertEqual(self.commits_main(), antes)
+
+    def test_crlf_na_pasta_e_lf_na_padrao_e_igual(self):
+        copia = self.copia_do_bin()
+        fat = self.tmp / "bin-copia" / "fatias.py"
+        lf = (RAIZ / "sdd" / "bin" / "fatias.py").read_bytes()
+        fat.write_bytes(lf.replace(b"\n", b"\r\n"))
+        self.no_semente("sdd/bin/fatias.py", lf.decode("utf-8"))
+        self.git(self.a, "config", "core.autocrlf", "true")
+        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a"])
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("difere", out + err)
 
     def test_vizinho_antigo_tambem_recusa(self):
         copia = self.copia_do_bin()

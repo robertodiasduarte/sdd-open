@@ -1,0 +1,44 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_fatia.AT002_EditarDescartar.test_motivo_com_outro_descarte_no_meio_le_inteiro test_f62_fatia.AT007_Reenvio.test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0 test_f62_fatia.AT008_Versao.test_versao_antiga_trocada_num_merge_tambem_recusa)
+test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0 (test_f62_fatia.AT007_Reenvio) ... FAIL
+test_versao_antiga_trocada_num_merge_tambem_recusa (test_f62_fatia.AT008_Versao) ... FAIL
+
+======================================================================
+FAIL: test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_fatia.py", line 123, in test_motivo_com_outro_descarte_no_meio_le_inteiro
+    self.assertIn("s2 · descartada %s: substituída · descartada 2026-12-01: teste · b · o b · depois de s1" % HOJE,
+AssertionError: 's2 · descartada 2026-12-14: substituída · descartada 2026-12-01: teste · b · o b · depois de s1' not found in 's1 · planejada · a · o a\ns2 · descartada 2026-12-01: teste · b · o b · depois de s1 · descartada 2026-12-14: substituída\ns3 · planejada · c · o c\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0 (test_f62_fatia.AT007_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_fatia.py", line 389, in test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0
+    out = self.ok("F1", "s1", "--entrega", "o a novo")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_fatia.py", line 37, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 20 != 0 : ⚠️  push recusado (tentativa 1 de 2): ! [remote rejected] 0475d805bcea1a969818117f67ce55b747bbb968 -> main (pre-receive hook declined)
+🛑 roadmap-gravar: a fatia s1 de F1 mudou na origin/main enquanto esta gravação era enviada; nada foi enviado.
+→ rode bash sdd/bin/roadmap.sh fatias F1, veja a fatia nova e peça a mudança de novo se ela ainda vale.
+RESULTADO: BLOQUEADO
+
+
+======================================================================
+FAIL: test_versao_antiga_trocada_num_merge_tambem_recusa (test_f62_fatia.AT008_Versao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_fatia.py", line 447, in test_versao_antiga_trocada_num_merge_tambem_recusa
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 0 != 2 : ⚠️  o sdd/bin/roadmap-gravar.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+ENVIADO: e10e23a na origin/main (roadmap: fatia F1 s1)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.157s
+
+FAILED (failures=3)
+[exit=1]
