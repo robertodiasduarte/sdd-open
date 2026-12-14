@@ -1,0 +1,6 @@
+$ cd tests && python3 -B -m unittest test_f66_abertura.NuncaBloqueia   # na árvore de 57f54ae (antes da F66), com o teste novo
+ERROR: test_matriz (test_f66_abertura.NuncaBloqueia.test_matriz)
+ERROR: test_stdin_fechado_nao_pergunta (test_f66_abertura.NuncaBloqueia.test_stdin_fechado_nao_pergunta)
+Ran 2 tests in 0.002s
+FAILED (errors=2)
+[exit=1]

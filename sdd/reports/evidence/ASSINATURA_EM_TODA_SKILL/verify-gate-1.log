@@ -1,0 +1,46 @@
+⚠️  investigação: linha ausente ou sem valor final (encontrado: `sdd/investigacoes/F66.md` · conferida em 2026-12-13); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+▶ Verify Gate [test]: test -f tests/test_f66_abertura.py && python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py' && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_verificar.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_conversa.py' && python3 -B -m unittest discover -s tests -p 'test_check_versions.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py' && python3 -B -m unittest discover -s tests -p 'test_f36s4_auditar_skills.py' && python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py'
+   │ .................................
+   │ ----------------------------------------------------------------------
+   │ Ran 33 tests in 19.161s
+   │ 
+   │ OK
+   │ .............................
+   │ ----------------------------------------------------------------------
+   │ Ran 29 tests in 67.042s
+   │ 
+   │ OK
+   │ ........................................
+   │ ----------------------------------------------------------------------
+   │ Ran 40 tests in 64.544s
+   │ 
+   │ OK
+   │ ...................
+   │ ----------------------------------------------------------------------
+   │ Ran 19 tests in 0.043s
+   │ 
+   │ OK
+   │ ................
+   │ ----------------------------------------------------------------------
+   │ Ran 16 tests in 2.068s
+   │ 
+   │ OK
+   │ .......................
+   │ ----------------------------------------------------------------------
+   │ Ran 23 tests in 0.046s
+   │ 
+   │ OK
+   │ ...................................s.........
+   │ ----------------------------------------------------------------------
+   │ Ran 45 tests in 9.376s
+   │ 
+   │ OK (skipped=1)
+   │ ..................................
+   │ ----------------------------------------------------------------------
+   │ Ran 34 tests in 136.487s
+   │ 
+   │ OK
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.

@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest test_f66_abertura.ConferidaEmDia   # na árvore de 57f54ae (antes da F66), com o teste novo
+ERROR: test_com_inicio_a_frase_da_f55 (test_f66_abertura.ConferidaEmDia.test_com_inicio_a_frase_da_f55)
+ERROR: test_registro_sem_a_linha_gravado (test_f66_abertura.ConferidaEmDia.test_registro_sem_a_linha_gravado)
+ERROR: test_sem_os_scripts_irmaos_nao_quebra (test_f66_abertura.ConferidaEmDia.test_sem_os_scripts_irmaos_nao_quebra)
+ERROR: test_uma_linha_curta (test_f66_abertura.ConferidaEmDia.test_uma_linha_curta)
+Ran 4 tests in 0.003s
+FAILED (errors=4)
+[exit=1]

@@ -16,7 +16,7 @@ import time
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, Sandbox
+from apoio import BASH, RAIZ, Sandbox, caminho_bash
 
 SKILLS = RAIZ / ".agents" / "skills"
 ABERTURA = RAIZ / "sdd/bin/abertura.sh"
@@ -63,7 +63,8 @@ class Projeto(Sandbox):
         self.log = self.tmp / "git.log"
         real = shutil.which("git")
         g = self.falso / "git"
-        g.write_text('#!/bin/sh\nprintf "%%s\\n" "$*" >> "%s"\nexec "%s" "$@"\n' % (self.log, real), encoding="utf-8")
+        g.write_text('#!/bin/sh\nprintf "%%s\\n" "$*" >> "%s"\nexec "%s" "$@"\n' % (caminho_bash(self.log), caminho_bash(real)),
+                     encoding="utf-8")
         g.chmod(g.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         self.publico = self.remoto("v2.47.2", "v2.54.2")
         self.env_ab = {k: v for k, v in self.env.items() if k not in ("XDG_CACHE_HOME", "SDD_OPEN_CHECK_UPDATES")}

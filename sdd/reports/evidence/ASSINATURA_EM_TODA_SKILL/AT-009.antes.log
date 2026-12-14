@@ -1,0 +1,10 @@
+$ cd tests && python3 -B -m unittest test_f66_abertura.Documentos   # na árvore de 57f54ae (antes da F66), com o teste novo
+FAIL: test_descrevem_a_linha_e_cada_aviso (test_f66_abertura.Documentos.test_descrevem_a_linha_e_cada_aviso) (doc='docs/pt-BR/guia-do-aluno.md')
+FAIL: test_descrevem_a_linha_e_cada_aviso (test_f66_abertura.Documentos.test_descrevem_a_linha_e_cada_aviso) (doc='docs/pt-BR/upgrade.md')
+FAIL: test_descrevem_a_linha_e_cada_aviso (test_f66_abertura.Documentos.test_descrevem_a_linha_e_cada_aviso) (doc='README.pt-BR.md')
+FAIL: test_descrevem_a_linha_e_cada_aviso (test_f66_abertura.Documentos.test_descrevem_a_linha_e_cada_aviso) (doc='docs/upgrade.md')
+FAIL: test_descrevem_a_linha_e_cada_aviso (test_f66_abertura.Documentos.test_descrevem_a_linha_e_cada_aviso) (doc='README.md')
+FAIL: test_new_session_e_release_nao_repetem_o_aviso (test_f66_abertura.Documentos.test_new_session_e_release_nao_repetem_o_aviso)
+Ran 3 tests in 0.004s
+FAILED (failures=6)
+[exit=1]

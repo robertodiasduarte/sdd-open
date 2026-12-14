@@ -1,0 +1,5 @@
+$ cd tests && python3 -B -m unittest test_f66_abertura.Regressao   # na árvore de 57f54ae (antes da F66), com o teste novo
+FAIL: test_frase_da_f55_sem_curto_continua_calada (test_f66_abertura.Regressao.test_frase_da_f55_sem_curto_continua_calada)
+Ran 2 tests in 2.546s
+FAILED (failures=1)
+[exit=1]

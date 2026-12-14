@@ -1,0 +1,9 @@
+$ cd tests && python3 -B -m unittest test_f66_abertura.CacheDoDia   # na árvore de 57f54ae (antes da F66), com o teste novo
+ERROR: test_atalho_no_lugar_do_cache_nao_e_lido (test_f66_abertura.CacheDoDia.test_atalho_no_lugar_do_cache_nao_e_lido)
+ERROR: test_cache_de_outro_dia_consulta_de_novo (test_f66_abertura.CacheDoDia.test_cache_de_outro_dia_consulta_de_novo)
+ERROR: test_cache_fora_do_formato_e_ignorado (test_f66_abertura.CacheDoDia.test_cache_fora_do_formato_e_ignorado)
+ERROR: test_duas_chamadas_uma_consulta (test_f66_abertura.CacheDoDia.test_duas_chamadas_uma_consulta)
+ERROR: test_falha_vale_uma_hora (test_f66_abertura.CacheDoDia.test_falha_vale_uma_hora)
+Ran 5 tests in 0.004s
+FAILED (errors=5)
+[exit=1]

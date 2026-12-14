@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest test_f66_abertura.Desatualizado   # na árvore de 57f54ae (antes da F66), com o teste novo
+ERROR: test_com_o_clone_do_guia (test_f66_abertura.Desatualizado.test_com_o_clone_do_guia)
+ERROR: test_nao_conferida_e_atrasada (test_f66_abertura.Desatualizado.test_nao_conferida_e_atrasada)
+ERROR: test_projeto_a_frente_da_publicada_esta_em_dia (test_f66_abertura.Desatualizado.test_projeto_a_frente_da_publicada_esta_em_dia)
+ERROR: test_sem_o_clone (test_f66_abertura.Desatualizado.test_sem_o_clone)
+Ran 4 tests in 0.003s
+FAILED (errors=4)
+[exit=1]

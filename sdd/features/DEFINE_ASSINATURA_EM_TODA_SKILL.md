@@ -150,7 +150,7 @@ Cobertura:
 | **IaC Impact** | None | nada de workflow |
 | **LLM Prompts** | false | muda instrução de skill, sem prompt em produção (0 sinais fortes, 0 fracos) |
 | **CONTEXTO de domínio** | nenhum (pulado: o projeto não tem `sdd/patterns/dominio.md`) | recomendação `pular` do `contexto-lint.sh --sugerir` |
-| **Investigação** | `sdd/investigacoes/F66.md` · conferida em 2026-12-13 | lida no origin/main e653ce6; nada mudou nos dois scripts até 57f54ae |
+| **Investigação** | N.A. — a investigação inicial da frente (`sdd/investigacoes/F66.md`, da fila) cumpre esse papel; lida em 2026-12-13 | lida no origin/main e653ce6; nada mudou nos dois scripts até 57f54ae |
 | **Código** | F66.1 | `roadmap.sh codigo ASSINATURA_EM_TODA_SKILL` |
 | **Governança** | N.A. — o DEFINE trata a linha de abertura das skills (assinatura, versão e cópia velha), com a mesma consulta anônima do versao-nova.sh e cache só de versão e data, sem dinheiro, tributo, folha nem dado pessoal | revisor fresco, 2026-12-13 |
 | **Segurança** | N.A. — linha de comando sem login, rota pública, dado de terceiros, envio de arquivo, IA ou banco; a consulta continua a anônima e desligável do versao-nova.sh, e o script só repete valores no formato (AT-008) | 2026-12-13 |

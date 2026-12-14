@@ -1,0 +1,16 @@
+$ cd tests && python3 -B -m unittest test_f66_abertura.InstrucaoEmTodaSkill   # na árvore de 57f54ae (antes da F66), com o teste novo
+ERROR: test_inicio_so_no_comeco_da_frente (test_f66_abertura.InstrucaoEmTodaSkill.test_inicio_so_no_comeco_da_frente)
+FAIL: test_abertura_e_teste_no_manifest (test_f66_abertura.InstrucaoEmTodaSkill.test_abertura_e_teste_no_manifest)
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-auditoria-harness')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-brainstorm')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-build')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-checar-ambiente')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-configurar-revisores')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-define')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-desempenho-banco')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-design')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-drive')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-engenharia-reversa-saas')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-governanca')
+FAIL: test_lista_completa_de_pastas (test_f66_abertura.InstrucaoEmTodaSkill.test_lista_completa_de_pastas) (skill='sdd-handoff')
+[exit=1]

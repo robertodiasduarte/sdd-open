@@ -1,0 +1,5 @@
+$ cd tests && python3 -B -m unittest test_f66_abertura.NaoConferida   # na árvore de 57f54ae (antes da F66), com o teste novo
+ERROR: test_tres_estados_com_a_frase_da_f55 (test_f66_abertura.NaoConferida.test_tres_estados_com_a_frase_da_f55)
+Ran 1 test in 0.001s
+FAILED (errors=1)
+[exit=1]
