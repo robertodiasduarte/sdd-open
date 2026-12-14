@@ -1,0 +1,21 @@
+feature_id: SEGURANCA_PLATAFORMA
+slice_id: s1
+versao: 2.54.2
+data: 2026-12-13
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "o mesmo da v2.54.1: a skill sdd-seguranca-plataforma 1.0.0 com o conserto do prazo da Cloudflare (86910ff); a Release v2.54.2 (3bfe39a, da frente CODIGO_COM_FRASE) foi publicada por cima do commit a8c6700 e o contém inteiro; CI da v2.54.2 verde (run 49174386529: Linux com check-versions --base v2.54.1, macOS e as 16 fatias do Windows)"
+descricao: "a F63 entrou no ar dentro da Release v2.54.2; as tags v2.54.0 (c0216cd) e v2.54.1 (a8c6700) ficaram sem Release; nenhuma mudança de código depois da v2.54.1"
+deploy: release automática pelo workflow release.yml, disparada pela tag v2.54.2 de outra frente sobre a main que já continha a F63
+trilha: completa
+feature_codigo: F63.1
+review_externo: "dispensado — o Roberto decidiu publicar (D4, 13/12) depois da rodada 4 de EXTERNAL_REVIEW_20261213-152934, acima do teto de 3; o conserto do prazo (86910ff), achado pelo CI do Windows depois do push, também não passou por revisão externa"
+avisos:
+  - "v2.54.0 (c0216cd): tag enviada, Release não criada; 4 fatias do Windows vermelhas por 6 provas canceladas (0 falhas de asserção): o Node encerrava no meio de uma leitura parada"
+  - "v2.54.1 (a8c6700): tag enviada, Release não criada; a suíte passou (4092 testes) e o check-versions --base v2.54.0 reprovou: a skill mudou sem subir a versão; na v2.54.2 a base é a v2.54.1, onde a skill já estava igual, e a versão ficou 1.0.0"
+  - "o conserto do prazo (86910ff) e os 5 consertos da rodada 4 (eec6ff1) não foram revisados de fora; viram a 1ª tarefa da S6"
+  - "sdd-seguranca-plataforma 1.0.0, sdd-seguranca 1.8.0, sdd-checar-ambiente 1.11.0, sdd-release 2.31.0"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+flow:
+  autonomous: true

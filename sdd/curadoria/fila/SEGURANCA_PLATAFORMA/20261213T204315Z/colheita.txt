@@ -1,0 +1,15 @@
+DELTA LM-012 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:38 · fp=df584e6f13
+DELTA LM-037 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:39 · fp=dc8cdba884
+DELTA LM-054 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:40 · fp=844af71525
+DELTA LM-061 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:41 · fp=6fb8a896a3
+DELTA LM-014 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:42 · fp=c1700fd7b4
+DELTA LM-034 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:43 · fp=2caa177213
+DELTA LM-042 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:43 · fp=0a31ede206
+DELTA LM-038 ajudou+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:44 · fp=3c3757df86
+DELTA LM-061 mordeu+1 · conf=2026-12-13 · evidencia=BUILD_REPORT_SEGURANCA_PLATAFORMA.md:57 · fp=3e9d209875
+REJEITADO candidato em BUILD_REPORT_SEGURANCA_PLATAFORMA.md:51 — secao: 'Testes e evidência' não é uma das seções ativas · fp=0ab85644e9
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=9 (ajudou=8 mordeu=1) candidatos=0 rejeitados=1 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

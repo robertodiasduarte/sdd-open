@@ -1,0 +1,24 @@
+feature_id: SEGURANCA_PLATAFORMA
+slice_id: s1
+versao: 2.54.0
+data: 2026-12-13
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes, vermelhos antes do código (evidência por AT sobre o código final); 199 provas em Node e 35 na ponte, com a lista privada; 3 sabotagens pegas sobre o código final; Verify Gate --strict 0; publish-gate ci e port verdes no pacote; check-versions, report-lint, gate-shell-evidencia, ledger da revisão, seguranca-varredura e docs-varredura verdes; suíte inteira verde no código final, sobre a main com a v2.53.0 (4092 testes)"
+descricao: "skill nova sdd-seguranca-plataforma: a nota de segurança da configuração da Vercel e da Cloudflare (0 a 10 por plataforma, roteiro e relatório local), só lendo a conta, com lista fechada de comandos e só GET, porte da skill da RDD sobre dado fictício; a release ganha a linha Nota da plataforma em Falta (seguranca-plataforma-ficha.py, sem rede); a sdd-seguranca aponta para ela; o checar avisa quando falta Node 20"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.54.0 no mesmo commit)
+trilha: completa
+feature_codigo: F63.1
+review_externo: "dispensado — o Roberto decidiu publicar (D4, 13/12) depois da rodada 4 de EXTERNAL_REVIEW_20261213-152934, acima do teto de 3: os 5 achados dela foram aplicados, cada um com teste vermelho no código antigo, sem uma 5ª rodada sobre o código final"
+avisos:
+  - "os 5 consertos da rodada 4 da revisão externa (commit eec6ff1) não foram revisados de fora; a 1ª tarefa da S6 é uma revisão das regras da Cloudflare"
+  - "revisão externa: D1 + 4 rodadas do código, 44 achados (15 graves), 42 aplicados e 2 rebatidos para a S6 (relatório entre worktrees); US$ 17,73"
+  - "sdd-seguranca-plataforma 1.0.0, sdd-seguranca 1.8.0, sdd-checar-ambiente 1.11.0, sdd-release 2.31.0"
+  - "requisito Node ≥ 20 (o 18 saiu de suporte), decidido no Build e registrado no drift"
+  - "a conferência à mão do gabarito fictício pelo Roberto não foi feita; o código confirmou as 4 notas calculadas à mão"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "métricas de código não medidas (lizard e jscpd ausentes)"
+  - "roadmap.sh lint: 6 avisos, 0 erros"
+flow:
+  autonomous: true
