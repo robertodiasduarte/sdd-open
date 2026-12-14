@@ -290,3 +290,11 @@ corte: v2.31.1
 - por que: saiu da F68 (decisão do Roberto 14/12): revela vazamento que nenhuma conferência vê; pode esperar os controles preventivos
 - prioridade: média
 - esforco: girafa
+
+## F72 Espera por versão nova de pacote, com exceção para correção urgente
+- features: ESPERA_VERSAO_PACOTE
+- depois de: F67
+- proxima: /sdd-brainstorm depois da Ronda (F67)
+- por que: saiu da F61 (decisão do Roberto 14/12): worms do npm de 2026 roubam chaves nas primeiras horas de uma versão envenenada
+- prioridade: média
+- esforco: formiga
