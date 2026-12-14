@@ -1,0 +1,17 @@
+$ (projeto descartável: git init + bin/sdd-open.sh init --vendors claude --yes desta árvore; registro trocado para v2.47.2 conferida) SDD_OPEN_CACHE=<pasta fora do projeto> bash sdd/bin/abertura.sh --skill sdd-build --versao 2.21.2, com consulta real ao GitHub
+🔏 SDD Open v2.47.2 · Assinatura RDD conferida na instalação em 01/12/2026
+⚠️ SDD Open desatualizado: este projeto está na v2.47.2, e a última publicada é a v2.54.2. Para atualizar: baixe a v2.54.2 em https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.54.2 e rode, na pasta do projeto, bash <a pasta onde você extraiu o SDD Open>/bin/sdd-open.sh upgrade (ele mostra o que muda e pergunta antes de gravar)
+[rc=0]
+# 2ª chamada (cache do dia, sem rede), com a skill carregada de outra versão:
+🔏 SDD Open v2.47.2 · Assinatura RDD conferida na instalação em 01/12/2026
+⚠️ SDD Open desatualizado: este projeto está na v2.47.2, e a última publicada é a v2.54.2. Para atualizar: baixe a v2.54.2 em https://github.com/robertodiasduarte/sdd-open/releases/tag/v2.54.2 e rode, na pasta do projeto, bash <a pasta onde você extraiu o SDD Open>/bin/sdd-open.sh upgrade (ele mostra o que muda e pergunta antes de gravar)
+⚠️ A sdd-build que o agente carregou é a v2.20.0, mas a deste projeto é a v2.21.2. Para usar a do projeto: peça /sdd-checar-ambiente: ela mostra onde está a outra cópia e como tirá-la
+[rc=0]
+# desligado:
+🔏 SDD Open v2.47.2 · Assinatura RDD conferida na instalação em 01/12/2026 · aviso de versão desligado
+[rc=0]
+# o cache (fora do projeto):
+2026-12-13 v2.54.2
+# nada da abertura dentro do projeto:
+       0
+[exit=0]

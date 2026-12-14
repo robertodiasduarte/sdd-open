@@ -1,0 +1,6 @@
+$ bash sdd/bin/test-baseline.sh --touched --cmd "python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py' && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_verificar.py' && python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py' && python3 -B -m unittest discover -s tests -p 'test_hotfix_snyk_falso_positivo.py' && python3 -B -m unittest discover -s tests -p 'test_f16_textos.py' && python3 -B -m unittest discover -s tests -p 'test_matriz_new_session.py' && python3 -B -m unittest discover -s tests -p 'test_contrato_build_release.py' && python3 -B -m unittest discover -s tests -p 'test_correcoes_w0.py'"
+▶ testes: python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py' && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_verificar.py' && python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py' && python3 -B -m unittest discover -s tests -p 'test_hotfix_snyk_falso_positivo.py' && python3 -B -m unittest discover -s tests -p 'test_f16_textos.py' && python3 -B -m unittest discover -s tests -p 'test_matriz_new_session.py' && python3 -B -m unittest discover -s tests -p 'test_contrato_build_release.py' && python3 -B -m unittest discover -s tests -p 'test_correcoes_w0.py'
+✅ nenhuma falha nova (0 conhecida(s)).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

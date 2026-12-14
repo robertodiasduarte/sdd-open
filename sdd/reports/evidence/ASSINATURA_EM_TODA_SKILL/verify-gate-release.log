@@ -1,0 +1,44 @@
+▶ Verify Gate [test]: test -f tests/test_f66_abertura.py && python3 -B -m unittest discover -s tests -p 'test_f66_abertura.py' && python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_verificar.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_conversa.py' && python3 -B -m unittest discover -s tests -p 'test_check_versions.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py' && python3 -B -m unittest discover -s tests -p 'test_f36s4_auditar_skills.py' && python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py'
+   │ ........................................
+   │ ----------------------------------------------------------------------
+   │ Ran 40 tests in 27.148s
+   │ 
+   │ OK
+   │ .............................
+   │ ----------------------------------------------------------------------
+   │ Ran 29 tests in 69.918s
+   │ 
+   │ OK
+   │ ........................................
+   │ ----------------------------------------------------------------------
+   │ Ran 40 tests in 61.836s
+   │ 
+   │ OK
+   │ ...................
+   │ ----------------------------------------------------------------------
+   │ Ran 19 tests in 0.040s
+   │ 
+   │ OK
+   │ ................
+   │ ----------------------------------------------------------------------
+   │ Ran 16 tests in 1.923s
+   │ 
+   │ OK
+   │ .......................
+   │ ----------------------------------------------------------------------
+   │ Ran 23 tests in 0.040s
+   │ 
+   │ OK
+   │ ...................................s.........
+   │ ----------------------------------------------------------------------
+   │ Ran 45 tests in 9.161s
+   │ 
+   │ OK (skipped=1)
+   │ ..................................
+   │ ----------------------------------------------------------------------
+   │ Ran 34 tests in 128.468s
+   │ 
+   │ OK
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
