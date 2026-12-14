@@ -1,6 +1,35 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_decisao.AT002_CodigoEstado)  # na origin/main, sem o código da s2
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT002_CodigoEstado)
+test_codigo_continua_do_maior (test_f62_decisao.AT002_CodigoEstado) ... FAIL
+test_codigos_em_sequencia_e_linhas_antigas_intactas (test_f62_decisao.AT002_CodigoEstado) ... FAIL
+
+======================================================================
+FAIL: test_codigo_continua_do_maior (test_f62_decisao.AT002_CodigoEstado)
 ----------------------------------------------------------------------
-Ran 2 tests in 0.843s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 80, in test_codigo_continua_do_maior
+    self.ok("F1", "--texto", "nova")
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 33, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_codigos_em_sequencia_e_linhas_antigas_intactas (test_f62_decisao.AT002_CodigoEstado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 65, in test_codigos_em_sequencia_e_linhas_antigas_intactas
+    self.ok("F1", "--texto", "um")
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 33, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.707s
 
 FAILED (failures=2)
 [exit=1]

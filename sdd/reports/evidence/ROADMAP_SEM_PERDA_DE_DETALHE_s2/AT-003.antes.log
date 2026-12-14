@@ -1,6 +1,35 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_decisao.AT003_SubstituiConfirma)  # na origin/main, sem o código da s2
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT003_SubstituiConfirma)
+test_mesma_decisao_que_vale_sai_10 (test_f62_decisao.AT003_SubstituiConfirma) ... FAIL
+test_substitui_e_confirma_com_o_texto_identico (test_f62_decisao.AT003_SubstituiConfirma) ... FAIL
+
+======================================================================
+FAIL: test_mesma_decisao_que_vale_sai_10 (test_f62_decisao.AT003_SubstituiConfirma)
 ----------------------------------------------------------------------
-Ran 2 tests in 0.778s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 96, in test_mesma_decisao_que_vale_sai_10
+    self.ok("F1", "--texto", "igual")
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 33, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_substitui_e_confirma_com_o_texto_identico (test_f62_decisao.AT003_SubstituiConfirma)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 86, in test_substitui_e_confirma_com_o_texto_identico
+    self.ok("F1", "--texto", "ordem: anexo · decisão · fatia", "--por", "agente")
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 33, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.601s
 
 FAILED (failures=2)
 [exit=1]

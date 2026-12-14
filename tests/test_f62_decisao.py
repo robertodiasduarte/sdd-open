@@ -313,7 +313,7 @@ class AT009_QuadroIgual(Base):
                 self.assertNotIn(proibido, bruto, cmd)
 
     def test_encerrar_continua_gravando_a_chave_decisao_da_fila(self):
-        self.ok("F1", "--texto", "datada")
+        self.no_semente("sdd/decisoes/F1.md", CABECALHO + "- DEC-1 · 2026-12-13 · proposta · datada\n")
         rc, out = self.grava("encerrar", "F1", "--motivo", "entregue", "--data", "2026-12-13", "--push")
         self.assertEqual(rc, 0, out)
         self.assertIn("- decisao: encerrada 2026-12-13, entregue", self.no_bare())

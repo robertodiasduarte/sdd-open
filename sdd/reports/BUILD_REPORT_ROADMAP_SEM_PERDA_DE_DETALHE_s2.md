@@ -182,6 +182,7 @@ Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/
 | 2 | o `REVISAO-R1-R2-R3.antes.log` saiu com erro de lista: o zsh não divide `$var` | refeito com `bash -c` numa cópia do código de antes dos consertos | pequeno |
 | 3 | os documentos da fatia saíram com a data de UTC (2026-12-14) | trocada pela data local, 2026-12-13 | pequeno |
 | 4 | o 1º Verify Gate, sobre o código de antes dos consertos, foi interrompido no meio da suíte (sinal de término, rc=143), sem teste vermelho; rodava ao mesmo tempo que a revisão | refeito sozinho, sobre o código final | médio |
+| 5 | os `AT-nnn.antes.log` rodavam o comando sem o `-v` do log de depois, e o teste do `encerrar` (AT-009) usava o verbo novo para preparar a decisão, o que o fazia falhar na main; o `report-lint` recusou | os 10 refeitos numa cópia da `origin/main` com o teste final e o mesmo comando: 9 vermelhos (exit 1) e o AT-009 verde; o teste do `encerrar` passou a gravar a decisão direto no repositório de teste, como o do quadro | médio |
 
 ---
 

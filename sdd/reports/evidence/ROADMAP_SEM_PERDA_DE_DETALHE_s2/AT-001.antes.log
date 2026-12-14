@@ -1,6 +1,33 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_decisao.AT001_Grava)  # na origin/main, sem o código da s2
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT001_Grava)
+test_primeira_decisao_cria_o_arquivo_num_commit_so (test_f62_decisao.AT001_Grava) ... FAIL
+test_sem_push_mostra_e_nao_envia (test_f62_decisao.AT001_Grava) ... FAIL
+
+======================================================================
+FAIL: test_primeira_decisao_cria_o_arquivo_num_commit_so (test_f62_decisao.AT001_Grava)
 ----------------------------------------------------------------------
-Ran 2 tests in 0.714s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 45, in test_primeira_decisao_cria_o_arquivo_num_commit_so
+    self.ok("F1", "--texto", "a fatia sai em 4 partes")
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 33, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_sem_push_mostra_e_nao_envia (test_f62_decisao.AT001_Grava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 56, in test_sem_push_mostra_e_nao_envia
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.659s
 
 FAILED (failures=2)
 [exit=1]

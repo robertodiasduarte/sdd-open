@@ -1,6 +1,55 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_decisao.AT005_Varredura)  # na origin/main, sem o código da s2
-----------------------------------------------------------------------
-Ran 3 tests in 1.099s
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT005_Varredura)
+test_a_dispensa_nao_vale_na_decisao (test_f62_decisao.AT005_Varredura) ... FAIL
+test_a_proposta_editada_a_mao_com_a_dispensa_nao_e_confirmada (test_f62_decisao.AT005_Varredura) ... FAIL
+test_dado_pessoal_no_texto_e_no_por_recusado_sem_o_trecho (test_f62_decisao.AT005_Varredura) ... FAIL
+test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_decisao.AT005_Varredura) ... FAIL
 
-FAILED (failures=3)
+======================================================================
+FAIL: test_a_dispensa_nao_vale_na_decisao (test_f62_decisao.AT005_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 168, in test_a_dispensa_nao_vale_na_decisao
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_a_proposta_editada_a_mao_com_a_dispensa_nao_e_confirmada (test_f62_decisao.AT005_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 161, in test_a_proposta_editada_a_mao_com_a_dispensa_nao_e_confirmada
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_dado_pessoal_no_texto_e_no_por_recusado_sem_o_trecho (test_f62_decisao.AT005_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 151, in test_dado_pessoal_no_texto_e_no_por_recusado_sem_o_trecho
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_decisao.AT005_Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 175, in test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.456s
+
+FAILED (failures=4)
 [exit=1]

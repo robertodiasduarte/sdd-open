@@ -1,6 +1,47 @@
-$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f62_decisao.AT008_Concorrencia)  # na origin/main, sem o código da s2
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT008_Concorrencia)
+test_a_da_outra_sessao_fica_e_o_codigo_sobe (test_f62_decisao.AT008_Concorrencia) ... FAIL
+test_alvo_substituido_no_meio_recusa (test_f62_decisao.AT008_Concorrencia) ... FAIL
+test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_decisao.AT008_Concorrencia) ... FAIL
+
+======================================================================
+FAIL: test_a_da_outra_sessao_fica_e_o_codigo_sobe (test_f62_decisao.AT008_Concorrencia)
 ----------------------------------------------------------------------
-Ran 3 tests in 1.987s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 285, in test_a_da_outra_sessao_fica_e_o_codigo_sobe
+    out = self.ok("F1", "--texto", "MINHA_SESSAO")
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 33, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_alvo_substituido_no_meio_recusa (test_f62_decisao.AT008_Concorrencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 293, in test_alvo_substituido_no_meio_recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_decisao.AT008_Concorrencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 298, in test_o_mesmo_pedido_ja_na_padrao_sai_0
+    out = self.ok("F1", "--texto", "MINHA_SESSAO")
+  File "/private/tmp/claude-501/s/475087468676/scratchpad/wt-antes/tests/test_f62_decisao.py", line 33, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.647s
 
 FAILED (failures=3)
 [exit=1]
