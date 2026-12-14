@@ -68,6 +68,7 @@ corte: v2.31.1
 - apetite: 16 h
 - prioridade: alta
 - esforco: girafa
+- decisao: encerrada 2026-12-14, v2.55.1 publicada: toda skill abre com a linha da assinatura, do SDD Open em dia e da cópia da skill; veredito PASS; a v2.55.0 ficou sem Release (cache no Windows, consertado na v2.55.1); projeto anterior à v2.55.0 só ganha a abertura depois do 1º upgrade
 
 ## F56 Testes do Mac dentro do tempo e documentos sem a suíte inteira
 - features: CI_MAC_FATIADO
