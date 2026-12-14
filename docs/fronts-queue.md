@@ -186,7 +186,7 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   `roadmap.sh decisoes --checar <file>` checks the format. Not the same as the queue key `decisao:` (closed or
   dropped). Two limits: the writer cannot know who really decided (`--por` is what the agent types; the barrier is the
   person's OK on the full line); and an outdated clone, with an old `roadmap.sh`, shows the start prompt without the
-  decisions. Needs package `v2.55.0` or newer.
+  decisions. Needs package `v2.56.0` or newer.
 - **Removing personal data that got in.** Attachments, investigations and decisions live in git history: rewriting
   the queue file does not erase the old version. If personal data got in, removing it is the repository owner's
   decision: rewrite history with `git filter-repo` (for example `git filter-repo --replace-text <file>`), force-push

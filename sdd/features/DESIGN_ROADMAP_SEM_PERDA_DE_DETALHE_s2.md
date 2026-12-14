@@ -145,7 +145,7 @@ a linha inteira mostrada no pedido de OK antes do `--push`, sem dado pessoal de 
 ou o papel, a diferença da chave `decisao:` da fila. Molde da ficha: o comentário da seção "Decisões" aponta o verbo.
 `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`: o verbo, o comando `decisoes`, o pedido de eliminação (G14:
 reescrever o histórico é decisão do dono do repositório; o caminho com `git filter-repo` e o aviso de que clones e
-forks guardam cópia) e os 2 limites. Open v2.55.0 (o registro da release em `sdd/releases/`, pela sdd-release). Antes do gate: `grep -rnF '1.7.1' tests` (LM-061).
+forks guardam cópia) e os 2 limites. Open v2.56.0 (a v2.55.0 saiu antes por outra frente; o registro da release em `sdd/releases/`, pela sdd-release). Antes do gate: `grep -rnF '1.7.1' tests` (LM-061).
 **Rationale:** o OK da pessoa é a barreira contra o `--por` inventado (limite conhecido).
 **Alternatives Rejected:** 1. mexer na `sdd-new-session` — o prompt já chega por ela.
 **Consequences:** a sessão que decide sabe usar o verbo.

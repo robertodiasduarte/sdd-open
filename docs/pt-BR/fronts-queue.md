@@ -175,7 +175,7 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   `roadmap.sh decisoes --checar <arquivo>` confere o molde. Não é a chave `decisao:` da fila (encerrada ou
   descartada). Dois limites: o gravador não sabe quem decidiu de verdade (o `--por` é o que o agente digita; a barreira
   é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o Prompt de início
-  sem as decisões. Pede o pacote `v2.55.0` ou mais novo.
+  sem as decisões. Pede o pacote `v2.56.0` ou mais novo.
 - **Tirar um dado pessoal que entrou.** Anexo, investigação e decisão ficam no histórico do git: regravar o arquivo
   não apaga a versão antiga. Se um dado pessoal entrou, tirá-lo é decisão do dono do repositório: reescrever o
   histórico com `git filter-repo` (por exemplo, `git filter-repo --replace-text <arquivo>`), enviar a branch padrão

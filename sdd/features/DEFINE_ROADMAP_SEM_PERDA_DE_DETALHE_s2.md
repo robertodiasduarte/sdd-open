@@ -197,7 +197,7 @@ o arquivo e sem o código, o verbo `decisao` sai 64 (verbo desconhecido).
 | Segurança | O gravador nunca imprime o trecho achado pela varredura | AT-005 |
 | Technical | bash 3.2 + Python 3.9 stdlib; Windows pela `sdd/bin/lib/python.sh`; saída UTF-8 (LM-014, LM-015); rede só no fetch e no push | sem dependência nova |
 | Fonte | Edita-se em `.agents/skills/`, `sdd/bin/` e `sdd/templates/`; arquivo novo entra no MANIFEST.txt | Design lista o raio |
-| Versão | `sdd-roadmap` 1.7.1 → 1.8.0 e a próxima versão livre do Open (v2.55.0 hoje), conferida na hora; `check-versions.py` no gate | Design lista as versões |
+| Versão | `sdd-roadmap` 1.7.1 → 1.8.0 e a próxima versão livre do Open (v2.55.0 no Define; a v2.55.0 saiu antes por outra frente, e esta fatia publica a v2.56.0), conferida na hora; `check-versions.py` no gate | Design lista as versões |
 
 ---
 
