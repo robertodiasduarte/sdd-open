@@ -13,6 +13,13 @@ corte: v2.31.1
 - esforco: elefante
 - branch: f62-roadmap-sem-perda-de-detalhe
 
+## F60 Chave secreta barrada no commit e antes de publicar
+- features: CHAVE_SECRETA_NO_COMMIT
+- por que: a sb_secret_ do Supabase passa pela S11 e pelo segredos.py sem aviso, e o alarme de commit não procura chave de API (investigação RDD INVESTIGACAO_SEGURANCA_AMEACAS_AGENTICAS, D-2, 13/12)
+- prioridade: alta
+- esforco: girafa
+- proxima: /sdd-new-session e /sdd-define: commit, publicação e roteiro de troca de chave
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -216,13 +223,6 @@ corte: v2.31.1
 - prioridade: média
 - esforco: girafa
 - decisao: encerrada 2026-12-11, s1 (v2.48.0) e s2 (v2.50.0) publicadas; código da frente, da feature e da fatia
-
-## F60 Chave secreta barrada no commit e antes de publicar
-- features: CHAVE_SECRETA_NO_COMMIT
-- por que: a sb_secret_ do Supabase passa pela S11 e pelo segredos.py sem aviso, e o alarme de commit não procura chave de API (investigação RDD INVESTIGACAO_SEGURANCA_AMEACAS_AGENTICAS, D-2, 13/12)
-- prioridade: alta
-- esforco: girafa
-- proxima: /sdd-new-session e /sdd-define: commit, publicação e roteiro de troca de chave
 
 ## F61 Agente de código sem acesso aos segredos e .mcp.json conferido
 - features: AGENTE_DO_ALUNO_SEGURO
