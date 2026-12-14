@@ -8,3 +8,4 @@
 {"ts":"2026-12-14T20:24:01Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_UPGRADE_PROJETO_ATRASADO.md"}
 {"ts":"2026-12-14T20:24:10Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"inicio","fase":"papel-avaliador"}
 {"ts":"2026-12-14T20:56:19Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"fim","fase":"papel-avaliador"}
+{"ts":"2026-12-14T21:42:31Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"inicio","fase":"release"}
