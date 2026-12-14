@@ -48,6 +48,14 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
+## F67 Ronda de segurança: a nota da plataforma ao abrir a frente
+- features: RONDA_SEGURANCA
+- depois de: F63
+- proxima: revisão externa das regras da Cloudflare; /sdd-brainstorm depois das frentes de prevenção; começa chamada à mão
+- por que: a F63 pôs a sdd-seguranca-plataforma no Open, mas só a pedido; a ronda mostra a nota ao abrir a frente (S6 da RDD, decisão do Roberto 13/12); começa pela revisão externa dos consertos da F63 não revisados de fora
+- prioridade: alta
+- esforco: girafa
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -272,14 +280,6 @@ corte: v2.31.1
 - features: AJUDA
 - proxima: /sdd-new-session e /sdd-brainstorm: decidir de onde a skill lê o conteúdo
 - por que: o conteúdo já existe no guia do aluno, mas o aluno não chega a ele de dentro do agente, que responde sobre o pacote de memória; a dúvida espera o grupo ou a aula
-- prioridade: alta
-- esforco: girafa
-
-## F67 Ronda de segurança: a nota da plataforma ao abrir a frente
-- features: RONDA_SEGURANCA
-- depois de: F63
-- proxima: revisão externa das regras da Cloudflare; /sdd-brainstorm depois das frentes de prevenção; começa chamada à mão
-- por que: a F63 pôs a sdd-seguranca-plataforma no Open, mas só a pedido; a ronda mostra a nota ao abrir a frente (S6 da RDD, decisão do Roberto 13/12); começa pela revisão externa dos consertos da F63 não revisados de fora
 - prioridade: alta
 - esforco: girafa
 
