@@ -3,15 +3,18 @@
 > Estado em 2026-12-14. Pipeline autônomo do anexo `sdd/anexos/F73/prompt-pipeline.md`. Nada publicado, nada
 > enviado para a `main` além das 3 propostas de decisão (DEC-2 a DEC-4), pelo gravador da fila, como o prompt manda.
 
-## Onde estamos
+## Onde estamos (atualizado)
 
 | Fase | Estado | Artefato |
 |---|---|---|
 | 1 Brainstorm | ✅ | `sdd/features/BRAINSTORM_UPGRADE_PROJETO_ATRASADO.md` |
-| 2 Define | ✅ gate `--print` 0 · sem NEEDS CLARIFICATION · governança REVISADO, 0 lacunas | `sdd/features/DEFINE_UPGRADE_PROJETO_ATRASADO.md`, `sdd/reviews/GOVERNANCA_REVIEW_UPGRADE_PROJETO_ATRASADO.md` |
-| 3 Drive | ▶️ rodada 1/3 · DESIGN gravado e commitado · **ação atual: `REVISAO_DESIGN`** (revisor fresco despachado) | `sdd/features/DESIGN_UPGRADE_PROJETO_ATRASADO.md` |
-| 4 Ensaio na RDD | ⬜ | `sdd/reports/evidence/F73/ENSAIO_RDD.md` (a fazer) |
+| 2 Define | ✅ (v1.1: ATs 002–006 afinados pela revisão do DESIGN; DEC-5) | `sdd/features/DEFINE_UPGRADE_PROJETO_ATRASADO.md` |
+| 3 Drive | ▶️ rodada 1/3 · DESIGN revisado (9 notas aplicadas, 2 rebatidas, Advisor Ledger) · build: tarefas 1 e 2 de 11 prontas, **tarefa 3 (`.agents/skills/sdd-roadmap/SKILL.md`) com executor** | `sdd/features/DESIGN_UPGRADE_PROJETO_ATRASADO.md`, `sdd/reports/progress/PROGRESS_UPGRADE_PROJETO_ATRASADO.md` (fora do git, como nas outras frentes) |
+| 4 Ensaio na RDD | ⬜ — **relatório fora do Open** (DEC-5, decidida por Roberto): pasta temporária da sessão, resultado só no resumo | — |
 | 5 Parada | ⬜ | resumo da seção 6 do prompt |
+
+Prontos: `bin/sdd-open.sh` (`pacote_em_dia`: upgrade e init param com 64 em pacote atrasado; commit 2c2ab3b6) e
+`sdd/bin/roadmap.sh` (`decisoes --na-ficha`; commit 5fd50f10). Suítes de upgrade, init e fila verdes depois de cada uma.
 
 ## O que já se sabe (medido)
 
@@ -34,6 +37,7 @@
 
 ## Decisões
 
+- DEC-5 · **decidida por Roberto**: ensaio da RDD fora do Open.
 - Gravadas na fila como **proposta por agente** (confirme com `bash sdd/bin/roadmap-gravar.sh decisao F73 --confirma DEC-n --por Roberto --push`):
   - DEC-2 salto de uma vez só · DEC-3 decisões das fichas = receita da `sdd-roadmap` + leitor · DEC-4 aviso = página + texto pronto, envio fora da frente
 - Decidi sozinho (rotina, no recibo dos documentos): a parada do pacote atrasado vale também para o `init`; sem rede
@@ -52,7 +56,8 @@ Frente F73 (projeto atrasado chega à versão atual), pasta ~/rdd-worktrees/sdd-
 branch f73-upgrade-projeto-atrasado. Confira com pwd. Leia sdd/handoffs/HANDOFF_UPGRADE_PROJETO_ATRASADO.md e
 sdd/anexos/F73/prompt-pipeline.md e continue o pipeline de onde parou, pela régua de decisão do prompt:
 bash sdd/bin/sdd-drive.sh --resume sdd/features/DEFINE_UPGRADE_PROJETO_ATRASADO.md e faça só a ação que ele
-mandar (se for REVISAO_DESIGN e o Advisor Ledger do DESIGN já tiver linhas, chame proximo). Depois do drive verde,
-faça o ensaio da seção 4 (cópia descartável da RDD, só contagens em sdd/reports/evidence/F73/ENSAIO_RDD.md) e pare
+mandar (RODADA = um executor novo por tarefa, brief .agents/skills/sdd-drive/references/executor.md com os 5 campos).
+Se a tarefa 3 ficou pela metade, o PROGRESS em disco diz; o drive reabre. Depois do drive verde,
+faça o ensaio da seção 4 (cópia descartável da RDD; relatório só na pasta temporária, nunca no repositório — DEC-5) e pare
 no resumo da seção 6. Não publique.
 ```
