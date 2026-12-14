@@ -114,6 +114,16 @@ class AT002_EditarDescartar(Base):
                                check=True).stdout.decode("utf-8")
         self.assertEqual(bruto, CABECALHO + "- s3 · c · o c\r\n- s1 · a · o a\r\n- s2 · b · o b novo\n- s4 · d · o d\n")
 
+    def test_ultima_linha_sem_quebra_fica_sem_quebra(self):
+        # revisão do código, rodada 4, R1: a última linha sem quebra de linha não muda quando outra é editada
+        self.no_semente(ARQ, CABECALHO + "- s1 · a · o a\n- s2 · b · o b")
+        self.ok("F1", "s1", "--entrega", "o a novo")
+        bruto = subprocess.run(["git", "show", "main:" + ARQ], cwd=str(self.bare), stdout=subprocess.PIPE,
+                               check=True).stdout.decode("utf-8")
+        self.assertEqual(bruto, CABECALHO + "- s1 · a · o a novo\n- s2 · b · o b")
+        self.ok("F1", "--nome", "c", "--entrega", "o c")
+        self.assertEqual(self.linhas(), ["- s1 · a · o a novo", "- s2 · b · o b", "- s3 · c · o c"])
+
     def test_editar_a_posicao(self):
         self.ok("F1", "s3", "--antes-de", "s1")
         self.assertEqual([l[:4] for l in self.linhas()], ["- s3", "- s1", "- s2"])
@@ -354,6 +364,15 @@ class AT006_EstadoProximoPrompt(Base):
             "s1 · publicada v1.1.0 (parcial)",
             "s2 · planejada · b · o b",
         ])
+
+    def test_ficha_prompt_avisa_a_dependencia_que_nao_existe(self):
+        # revisão do código, rodada 4, R2: o mesmo ⚠️ do roadmap.sh fatias
+        self.no_semente("sdd/frentes/F1.md", f38.ficha(titulo="# F1 Loja"))
+        self.semeia("- s2 · b · o b · depois de s1", "- s3 · c · o c · depois de s9")
+        rc, out = self.le("ficha", "F1", "--prompt")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("s2 · planejada · b · o b · depois de s1\n", out)
+        self.assertIn("s3 · planejada · c · o c · depois de s9 ⚠️ depende de s9, que não existe", out)
 
     def test_ficha_prompt_sem_a_frente_na_fila_mostra_o_arquivo(self):
         self.no_semente("sdd/frentes/F3.md", f38.ficha(titulo="# F3 Agenda"))

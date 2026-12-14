@@ -7,7 +7,7 @@ test_versao_antiga_trocada_num_merge_tambem_recusa (test_f62_fatia.AT008_Versao)
 test_vizinho_antigo_tambem_recusa (test_f62_fatia.AT008_Versao) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 4.723s
+Ran 6 tests in 4.751s
 
 OK
 [exit=0]

@@ -7,7 +7,7 @@ test_o_mesmo_pedido_ja_na_padrao_com_outra_linha_nova_sai_0 (test_f62_fatia.AT00
 test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_fatia.AT007_Reenvio) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 8.463s
+Ran 6 tests in 8.422s
 
 OK
 [exit=0]

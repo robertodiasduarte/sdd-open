@@ -7,7 +7,7 @@ test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_fatia
 FAIL: test_a_dispensa_nao_vale_na_fatia (test_f62_fatia.AT004_Varredura)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 227, in test_a_dispensa_nao_vale_na_fatia
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 237, in test_a_dispensa_nao_vale_na_fatia
     self.assertEqual(rc, 2, out)
 AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: fatia
 → use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
@@ -18,7 +18,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_dado_pessoal_recusado_sem_o_trecho (test_f62_fatia.AT004_Varredura)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 220, in test_dado_pessoal_recusado_sem_o_trecho
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 230, in test_dado_pessoal_recusado_sem_o_trecho
     self.assertEqual(rc, 2, out)
 AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: fatia
 → use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
@@ -29,7 +29,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_fatia.AT004_Varredura)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 234, in test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 244, in test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias
     self.assertEqual(rc, 2, out)
 AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: fatia
 → use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
@@ -37,7 +37,7 @@ RESULTADO: ERRO DE USO
 
 
 ----------------------------------------------------------------------
-Ran 3 tests in 1.116s
+Ran 3 tests in 1.094s
 
 FAILED (failures=3)
 [exit=1]

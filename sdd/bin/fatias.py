@@ -141,7 +141,9 @@ def recusa_motivo(motivo: str) -> str | None:
 
 
 def _juntar(ls: list[str], eol: str) -> str:
-    return "".join(l if l.endswith("\n") else l + eol for l in ls)
+    """Só a linha que deixou de ser a última ganha o fim de linha que faltava; a última fica como está (revisão do
+    código, rodada 4, R1)."""
+    return "".join(l if l.endswith("\n") or i == len(ls) - 1 else l + eol for i, l in enumerate(ls))
 
 
 def _indices(ls: list[str]) -> dict[int, int]:
@@ -161,6 +163,7 @@ def incluir(antigo: str | None, fid: str, linha: str, antes_de: int | None = Non
         return "# Fatias da frente %s\n\n%s\n\n%s\n" % (fid, COMENTARIO, linha)
     ls, eol = _linhas(antigo)
     idx = _indices(ls)
+    linha += eol
     if antes_de is not None:
         ls.insert(idx[antes_de], linha)
     elif idx:

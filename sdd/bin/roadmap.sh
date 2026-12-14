@@ -308,7 +308,7 @@ def linha_fatia(x, estado, existem=None):
     return linha
 
 
-def imprimir_fatias_prompt(fid, texto, estados=None, so_ledger=()):
+def imprimir_fatias_prompt(fid, texto, estados=None, so_ledger=(), existem=None):
     """F62 s3: o bloco das fatias no ficha --prompt: as publicadas que só têm ledger (so_ledger, linhas prontas) e as
     não descartadas do arquivo; sem a derivação, o que o arquivo diz."""
     fat = modulo_fatias()
@@ -324,7 +324,7 @@ def imprimir_fatias_prompt(fid, texto, estados=None, so_ledger=()):
         for l in so_ledger:   # revisão do código, rodada 2, R1
             print(l)
         for x in vivas:
-            print(linha_fatia(x, (estados or {}).get(x.m) or "planejada"))
+            print(linha_fatia(x, (estados or {}).get(x.m) or "planejada", existem))   # revisão, rodada 4, R2
     if erros:
         print("⚠️ %s/%s.md tem %d linha(s) fora do molde: rode roadmap.sh fatias %s" % (fat.PASTA, fid, len(erros), fid))
 
@@ -1177,7 +1177,8 @@ def primeira_planejada(f):
 if CMD == "ficha":   # só chega aqui com FATIAS_PEDIDO (Decision 7d)
     f = POR_ID[FICHA_ID]
     lidas, _ = modulo_fatias().ler(FATIAS_PEDIDO) if modulo_fatias() else ([], [])
-    imprimir_fatias_prompt(FICHA_ID, FATIAS_PEDIDO, estado_das_fatias(f, lidas), so_ledger_da_frente(f, lidas))
+    imprimir_fatias_prompt(FICHA_ID, FATIAS_PEDIDO, estado_das_fatias(f, lidas), so_ledger_da_frente(f, lidas),
+                           {x.m for x in lidas} | set(publicadas_da_frente(f)))
     sys.exit(0)
 
 if CMD == "fatias":

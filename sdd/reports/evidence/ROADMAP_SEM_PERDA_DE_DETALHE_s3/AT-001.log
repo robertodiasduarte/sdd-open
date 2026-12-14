@@ -6,7 +6,7 @@ test_primeira_fatia_cria_o_arquivo_num_commit_so (test_f62_fatia.AT001_Incluir) 
 test_sem_push_mostra_e_nao_envia (test_f62_fatia.AT001_Incluir) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 5.298s
+Ran 5 tests in 5.151s
 
 OK
 [exit=0]

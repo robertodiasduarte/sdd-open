@@ -4,12 +4,13 @@ test_editar_a_posicao (test_f62_fatia.AT002_EditarDescartar) ... FAIL
 test_editar_muda_so_a_linha (test_f62_fatia.AT002_EditarDescartar) ... FAIL
 test_fim_de_linha_misturado_fica_byte_a_byte (test_f62_fatia.AT002_EditarDescartar) ... FAIL
 test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar) ... FAIL
+test_ultima_linha_sem_quebra_fica_sem_quebra (test_f62_fatia.AT002_EditarDescartar) ... FAIL
 
 ======================================================================
 FAIL: test_descartar_deixa_a_linha_com_data_e_motivo (test_f62_fatia.AT002_EditarDescartar)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 124, in test_descartar_deixa_a_linha_com_data_e_motivo
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 134, in test_descartar_deixa_a_linha_com_data_e_motivo
     self.ok("F1", "s3", "--descartar", "--motivo", "virou outra frente")
   File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 38, in ok
     self.assertEqual(rc, 0, out)
@@ -22,7 +23,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_editar_a_posicao (test_f62_fatia.AT002_EditarDescartar)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 118, in test_editar_a_posicao
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 128, in test_editar_a_posicao
     self.ok("F1", "s3", "--antes-de", "s1")
   File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 38, in ok
     self.assertEqual(rc, 0, out)
@@ -61,7 +62,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_motivo_com_outro_descarte_no_meio_le_inteiro (test_f62_fatia.AT002_EditarDescartar)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 132, in test_motivo_com_outro_descarte_no_meio_le_inteiro
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 142, in test_motivo_com_outro_descarte_no_meio_le_inteiro
     self.ok("F1", "s2", "--descartar", "--motivo", "substituída · descartada 2026-12-01: teste")
   File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 38, in ok
     self.assertEqual(rc, 0, out)
@@ -70,8 +71,21 @@ AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
 RESULTADO: ERRO DE USO
 
 
+======================================================================
+FAIL: test_ultima_linha_sem_quebra_fica_sem_quebra (test_f62_fatia.AT002_EditarDescartar)
 ----------------------------------------------------------------------
-Ran 5 tests in 2.176s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 120, in test_ultima_linha_sem_quebra_fica_sem_quebra
+    self.ok("F1", "s1", "--entrega", "o a novo")
+  File "/private/tmp/claude-501/s/173336682263/scratchpad/antes/tests/test_f62_fatia.py", line 38, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: fatia
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h mostra o uso).
+RESULTADO: ERRO DE USO
 
-FAILED (failures=5)
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.673s
+
+FAILED (failures=6)
 [exit=1]
