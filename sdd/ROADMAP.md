@@ -224,11 +224,12 @@ corte: v2.31.1
 - esforco: girafa
 - proxima: /sdd-new-session e /sdd-define: commit, publicação e roteiro de troca de chave
 
-## F61 Agente de código do aluno seguro: MCP, .env e pacotes novos
+## F61 Agente de código sem acesso aos segredos e .mcp.json conferido
 - features: AGENTE_DO_ALUNO_SEGURO
 - por que: ataques de 2026 (ARTEX, worms do npm, injeção em agentes) miram o agente de código; nada confere o .mcp.json do projeto, o acesso do agente ao .env nem a espera por versão nova de pacote (investigação RDD, D-4, 13/12)
-- prioridade: média
+- prioridade: alta
 - esforco: girafa
+- proxima: /sdd-brainstorm; parte mínima, antes da Ronda (F67) rodar sozinha
 
 ## F63 Segurança da plataforma: diagnóstico Vercel e Cloudflare no SDD Open
 - features: SEGURANCA_PLATAFORMA
