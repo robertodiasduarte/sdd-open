@@ -56,6 +56,14 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
+## F71 Chave-isca: aviso quando alguém tenta usar uma chave roubada
+- features: CHAVE_ISCA
+- depois de: F67
+- proxima: /sdd-brainstorm depois da Ronda (F67)
+- por que: saiu da F68 (decisão do Roberto 14/12): revela vazamento que nenhuma conferência vê; pode esperar os controles preventivos
+- prioridade: média
+- esforco: girafa
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -281,14 +289,6 @@ corte: v2.31.1
 - proxima: /sdd-new-session e /sdd-brainstorm: decidir de onde a skill lê o conteúdo
 - por que: o conteúdo já existe no guia do aluno, mas o aluno não chega a ele de dentro do agente, que responde sobre o pacote de memória; a dúvida espera o grupo ou a aula
 - prioridade: alta
-- esforco: girafa
-
-## F71 Chave-isca: aviso quando alguém tenta usar uma chave roubada
-- features: CHAVE_ISCA
-- depois de: F67
-- proxima: /sdd-brainstorm depois da Ronda (F67)
-- por que: saiu da F68 (decisão do Roberto 14/12): revela vazamento que nenhuma conferência vê; pode esperar os controles preventivos
-- prioridade: média
 - esforco: girafa
 
 ## F72 Espera por versão nova de pacote, com exceção para correção urgente
