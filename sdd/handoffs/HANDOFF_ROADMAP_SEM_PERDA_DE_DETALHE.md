@@ -27,7 +27,7 @@
 - **Fatiamento decidido pelo Roberto:** 4 fatias, anexo primeiro. s1 anexo (D-1, D-9); s2 decisão datada (D-4); s3 fatia planejada na fila (D-2, D-7, D-8); s4 investigação com mais de um destino (D-3). Os itens menores (D-5) entram na fatia em que encostam.
 - **s1 no ar (v2.53.0):** verbo `anexo` (documento de apoio em `sdd/anexos/<ID>/`), com varredura de dado e segredo.
 - **s2 no ar (código e tag v2.56.0 na main):** verbo `decisao` e `roadmap.sh decisoes`; as decisões que valem no Prompt de início.
-- **s3 enviada (v2.57.0, commit `00374ab2`, 2026-12-14):** verbo `fatia` e `roadmap.sh fatias`; o estado de cada fatia é calculado; o gravador recusa quando a pasta tem uma versão antiga dele ou de um arquivo que ele roda (D-5, I-46). Decisões gravadas na fila (DEC-7 a DEC-11) e a fatia s4 planejada pelo próprio verbo novo. A Release é criada pelo workflow `release.yml`: conferir com `gh release list`.
+- **s3 enviada (v2.57.0, commit `00374ab2`, 2026-12-14):** verbo `fatia` e `roadmap.sh fatias`; o estado de cada fatia é calculado; o gravador recusa quando a pasta tem uma versão antiga dele ou de um arquivo que ele roda (D-5, I-46). Decisões gravadas na fila (DEC-7 a DEC-11) e a fatia s4 planejada pelo próprio verbo novo. A Release é criada pelo workflow `release.yml`; às 15h11 ele ainda rodava, sem falha (runs 49355452123 e 49355452090): conferir com `gh release list`. Sessão encerrada: ficha da frente na fila atualizada (commit `6edd28b`) e quadro publicado, sem o custo.
 - **F66 (a linha de abertura em toda skill):** consertada; a Release v2.55.1 saiu em 2026-12-14.
 
 ## Decidido pelo agente na s3 (sem perguntar; dizer se algum não vale)
@@ -45,6 +45,10 @@
 - ✨ **A varredura dos documentos lê como e-mail** a linha nova de um decorador do unittest num `diff.patch` de revisão: o da revisão rodada 1 da s2 ficou fora do git.
 - ✨ **Texto a afinar na s2, sem quebra:** a `sdd-new-session` diz "nunca mostre as Decisões" (a seção da ficha, não `sdd/decisoes/`); o aviso de linha fora do molde no prompt sai sem a linha em branco antes; `docs/cli-conventions.md` ainda não cita os exits de `decisoes`.
 - ✨ **Apagar um anexo** não tem verbo: ficou fora da s1 (YAGNI do BRAINSTORM).
+- 🐛 **O passo de custo da `sdd-release` grava "RESULTADO: OK" dentro da ficha da frente:** `roadmap.sh ficha <ID> > arquivo` leva a linha de resultado junto. Aconteceu nas releases da s1 e da s2; limpo à mão em 2026-12-14.
+- ✨ **O custo da frente soma só o relatório sem sufixo:** `CUSTO_FRENTE_F62.md` traz a s1; a s2 e a s3 ficam de fora.
+- ✨ **Cada gravação da fila dispara o publish-gate inteiro** (`publish-gate.yml` sem filtro de pasta) e a Release espera atrás na fila do GitHub.
+- ✨ **O `lint` trata o nome com sufixo como outra frente:** "feature sem frente na fila: ..._s2" e "..._s3".
 - 🧹 A fila da curadoria tem 10 publicações esperando julgamento: quando puder, rode o lote da `sdd-playbook`.
 
 ## Definition of Done
@@ -68,6 +72,7 @@
 
 ## Eventos
 
+- 2026-12-14 — Roberto: "atualize o roadmap, o quadro. documente. encerre. limpe." A frente F62 segue aberta (a fatia s4 está planejada); a pasta dela fica, porque guarda os registros locais das revisões externas, que o git ignora.
 - 2026-12-14 — s3 publicada (v2.57.0). A conferência da release achou uma fatia publicada voltando a "planejada" em frente com duas features: consertado antes de publicar. O 1º gate da base final reprovou em 2 testes de tempo com o Mac dormindo; o 2º passou inteiro.
 - 2026-12-14 — Roberto: "release, incluindo push, previamente autorizado quando tudo ok".
 - 2026-12-14 — Roberto, s3: aceitou as 5 recomendações do brainstorm (arquivo próprio; nada no quadro; um comando por mudança, com descarte com motivo; sem migrador; gravador antigo recusa).
