@@ -1,0 +1,53 @@
+worktree                     : /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe
+branch                       : f62-roadmap-sem-perda-de-detalhe
+protocolo                    : cadeia REVISOR → AUDITOR; paralelo não existe
+base                         : origin/main
+merge_base                   : 0aa262165156f131a4d1c9d408d50586b931ee4c
+head                         : ae37a9fd6babd3c131a2f064e6feb64f7e9d5fc7
+paths                        : -
+diff_sha256                  : 2d31afa5294234fd594a392714789b3168b987703ff9fc8569655caf4ac8c5ad
+diff                         : 63KB (9 arquivo(s))
+contexto                     : 67KB (4 doc SDD)
+docs_sdd                     : BRAINSTORM_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md, DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md, DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md, BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md
+contexto_cortado             : -
+diversidade                  : vendor
+reviewer_engine_default      : codex
+reviewer_engine_efetivo      : codex
+reviewer_fallback_usado      : nao
+reviewer_motivo              : -
+reviewer_exit                : 0
+reviewer_segundos            : 72
+reviewer_achados             : 1
+reviewer_tokens_entrada      : 60431
+reviewer_tokens_saida        : 2828
+reviewer_tokens_total        : 71323
+reviewer_tokens_cache_lido   : 8064
+reviewer_tokens_cache_criado : 0
+reviewer_modelo              : gpt-6.1-sol
+reviewer_custo               : assinatura
+revisor1_raso                : nao
+gatilho_2o_revisor           : diff sem gatilho de risco — 1 revisor
+gatilho_risco_motivo         : -
+gatilho_regra_antiga         : 9 arquivos (limiar 8)
+dispensas_a_mao              : -
+revisor2_engine              : -
+auditor_engine_default       : openrouter:deepseek/deepseek-v4-flash
+auditor_engine_efetivo       : openrouter:deepseek/deepseek-v4-flash
+auditor_fallback_usado       : nao
+auditor_motivo               : -
+auditor_exit                 : 0
+auditor_segundos             : 83
+auditor_vereditos            : 1
+auditor_tokens_entrada       : 47256
+auditor_tokens_saida         : 11026
+auditor_tokens_total         : 58282
+auditor_tokens_cache_lido    : -
+auditor_tokens_cache_criado  : -
+auditor_modelo               : deepseek/deepseek-v4-flash via StreamLake
+auditor_custo                : US$ 0.0049
+convergencia_1o_passe        : sim
+desempate_alvo               : -
+desempate_engine             : -
+desempate_decisao            : -
+custo_total                  : US$ 0.0049
+quando                       : 20261214-001103

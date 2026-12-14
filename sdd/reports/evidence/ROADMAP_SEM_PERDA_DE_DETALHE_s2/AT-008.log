@@ -1,7 +1,11 @@
 $ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT008_Concorrencia)
 test_a_da_outra_sessao_fica_e_o_codigo_sobe (test_f62_decisao.AT008_Concorrencia) ... ok
+test_a_igual_ja_substituida_nao_conta_como_enviada (test_f62_decisao.AT008_Concorrencia) ... ok
 test_alvo_substituido_no_meio_recusa (test_f62_decisao.AT008_Concorrencia) ... ok
 test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_decisao.AT008_Concorrencia) ... ok
-Ran 3 tests in 4.135s
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.542s
+
 OK
 [exit=0]

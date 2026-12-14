@@ -1106,7 +1106,10 @@ for tentativa in (1, 2):
     dec_atual = doc_em(base, CAMINHO_DEC) if VERBO == "decisao" else None   # F62 s2
     if primeiro is not None and VERBO == "decisao" and dec_atual != primeiro[8]:
         # F62 s2 (Decision 5): acrescentar não apaga a linha da outra sessão; se a pedida já está lá, o envio entrou
-        if any(sem_codigo(d.bruta) == sem_codigo(DEC_LINHA) for d in DEC.ler(dec_atual or "")[0]):
+        # revisão do código, rodada 6, R1: só uma linha que ainda vale é "o 1º envio"; a igual já substituída não conta
+        _lidas = DEC.ler(dec_atual or "")[0]
+        _estado = DEC.vale(_lidas)
+        if any(_estado[d.n] is None and sem_codigo(d.bruta) == sem_codigo(DEC_LINHA) for d in _lidas):
             print("ENVIADO: a origin/%s já tem esta decisão (o 1º envio tinha entrado)." % PADRAO)
             fim(0, "nas outras pastas, git fetch origin para ver a decisão nova.")
     if primeiro is not None and VERBO != "incluir" and VERBO != "decisao":

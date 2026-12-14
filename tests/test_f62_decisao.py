@@ -299,6 +299,16 @@ class AT008_Concorrencia(Base):
         self.assertIn("já tem esta decisão", out)
         self.assertEqual(len(self.linhas()), 2)
 
+    def test_a_igual_ja_substituida_nao_conta_como_enviada(self):
+        # revisão do código, rodada 6, R1: no reenvio, uma linha igual que já foi substituída não é "o 1º envio"
+        base = (CABECALHO + "- DEC-1 · %s · proposta · REPETIDA\n- DEC-2 · %s · proposta · outra · substitui DEC-1\n"
+                % (HOJE, HOJE))
+        self.no_semente(ARQ, base)
+        self.entre_tentativas(base + "- DEC-3 · %s · proposta · OUTRA_SESSAO\n" % HOJE)
+        out = self.ok("F1", "--texto", "REPETIDA")
+        self.assertNotIn("já tem esta decisão", out)
+        self.assertEqual(self.linhas()[-1], "- DEC-4 · %s · proposta · REPETIDA" % HOJE)
+
 
 class AT009_QuadroIgual(Base):
     def test_quadro_e_estado_iguais_com_e_sem_decisoes(self):

@@ -1,0 +1,1 @@
+{"achado": "R1", "veredito": "AGREE", "justificativa": "O reenvio usa sem_codigo sobre todas as linhas (inclusive substituídas), permitindo declarar sucesso ao encontrar uma linha histórica com o mesmo texto, contrariando o acréscimo."}

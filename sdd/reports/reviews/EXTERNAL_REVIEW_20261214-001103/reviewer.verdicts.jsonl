@@ -1,0 +1,1 @@
+{"achado": "R1", "arquivo": "sdd/bin/roadmap-gravar.sh", "linha": 1109, "severidade": "HIGH", "confianca": "CONFIRMED", "resumo": "O reenvio pode confundir uma decisão histórica já substituída com o pedido enviado e declarar sucesso sem gravar a nova decisão."}
