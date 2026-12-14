@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT005_Varredura)
+test_a_dispensa_nao_vale_na_decisao (test_f62_decisao.AT005_Varredura) ... ok
+test_dado_pessoal_no_texto_e_no_por_recusado_sem_o_trecho (test_f62_decisao.AT005_Varredura) ... ok
+test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias (test_f62_decisao.AT005_Varredura) ... ok
+Ran 3 tests in 3.247s
+OK
+[exit=0]

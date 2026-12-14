@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT009_QuadroIgual)
+test_encerrar_continua_gravando_a_chave_decisao_da_fila (test_f62_decisao.AT009_QuadroIgual) ... ok
+test_quadro_e_estado_iguais_com_e_sem_decisoes (test_f62_decisao.AT009_QuadroIgual) ... ok
+Ran 2 tests in 2.158s
+OK
+[exit=0]

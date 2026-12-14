@@ -1,0 +1,64 @@
+worktree                      : /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe
+branch                        : f62-roadmap-sem-perda-de-detalhe
+protocolo                     : cadeia REVISOR → AUDITOR; paralelo não existe
+base                          : origin/main
+merge_base                    : 7351b18e9d6e0d57ab5c3f8bd8b7af40c96dd321
+head                          : 0a3898c5cf780407a82ca6881b4d7ba085e50fa0
+paths                         : -
+diff_sha256                   : e587b7b5dd5ead5da44c6c83e35525eed317ef4b5ec8bf555d27c87c416e83ad
+diff                          : 61KB (9 arquivo(s))
+contexto                      : 50KB (3 doc SDD)
+docs_sdd                      : BRAINSTORM_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md, DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md, DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md
+contexto_cortado              : -
+diversidade                   : vendor
+reviewer_engine_default       : codex
+reviewer_engine_efetivo       : codex
+reviewer_fallback_usado       : nao
+reviewer_motivo               : -
+reviewer_exit                 : 0
+reviewer_segundos             : 187
+reviewer_achados              : 3
+reviewer_tokens_entrada       : 54174
+reviewer_tokens_saida         : 8902
+reviewer_tokens_total         : 71140
+reviewer_tokens_cache_lido    : 8064
+reviewer_tokens_cache_criado  : 0
+reviewer_modelo               : gpt-6.1-sol
+reviewer_custo                : assinatura
+revisor1_raso                 : nao
+gatilho_2o_revisor            : diff sem gatilho de risco — 1 revisor
+gatilho_risco_motivo          : -
+gatilho_regra_antiga          : 9 arquivos (limiar 8)
+dispensas_a_mao               : -
+revisor2_engine               : -
+auditor_engine_default        : openrouter:deepseek/deepseek-v4-flash
+auditor_engine_efetivo        : openrouter:deepseek/deepseek-v4-flash
+auditor_fallback_usado        : nao
+auditor_motivo                : -
+auditor_exit                  : 0
+auditor_segundos              : 8
+auditor_vereditos             : 4
+auditor_tokens_entrada        : 40938
+auditor_tokens_saida          : 1186
+auditor_tokens_total          : 42124
+auditor_tokens_cache_lido     : -
+auditor_tokens_cache_criado   : -
+auditor_modelo                : deepseek/deepseek-v4-flash via DeepInfra
+auditor_custo                 : US$ 0.0039
+convergencia_1o_passe         : nao
+desempate_alvo                : R1
+desempate_engine              : claude
+desempate_decisao             : DECISAO:REFUTADO
+desempate_fallback_usado      : nao
+desempate_motivo              : -
+desempate_exit                : 0
+desempate_segundos            : 13
+desempate_tokens_entrada      : 58806
+desempate_tokens_saida        : 1213
+desempate_tokens_total        : 60019
+desempate_tokens_cache_lido   : -
+desempate_tokens_cache_criado : -
+desempate_modelo              : claude-opus-5-5
+desempate_custo               : US$ 0.4868
+custo_total                   : US$ 0.4907
+quando                        : 20261213-215444

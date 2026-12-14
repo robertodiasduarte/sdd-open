@@ -1,0 +1,5 @@
+O achado não se sustenta, embora a justificativa do auditor esteja errada. `varrer()` em `sdd/bin/roadmap-gravar.sh:1148-1150` é a varredura da s1 "sem mudança" (Design, Integration Points). Segundo a Decision 4, o bloqueio de `docs-varredura:` existe justamente porque essa varredura honra a dispensa, e por isso ele vem "antes da varredura". Logo, a varredura final não cobre o G14.
+
+O que decide é o CONTEXTO. Na seção de governança do DEFINE está registrado como **risco aceito**: "O `--confirma` copia o texto da proposta, que já passou pela varredura ao ser gravada". No diff, toda proposta gravada pelo verbo passa pelo bloqueio de `"docs-varredura:" in _v.lower()` (bloco do `for _v in (TEXTO_DEC, QUEM)`). Uma proposta só traria a dispensa se o arquivo fosse editado à mão. Nesse caso o dado já estaria no histórico público antes do `--confirma`, e copiá-lo não acrescenta exposição nova. Pelas regras, decisão documentada no CONTEXTO SDD não é defeito.
+
+DECISAO:REFUTADO

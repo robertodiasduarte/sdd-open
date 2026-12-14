@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT003_SubstituiConfirma)
+test_mesma_decisao_que_vale_sai_10 (test_f62_decisao.AT003_SubstituiConfirma) ... ok
+test_substitui_e_confirma_com_o_texto_identico (test_f62_decisao.AT003_SubstituiConfirma) ... ok
+Ran 2 tests in 2.778s
+OK
+[exit=0]

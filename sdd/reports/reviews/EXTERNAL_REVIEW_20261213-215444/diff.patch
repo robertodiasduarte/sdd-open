@@ -1,0 +1,1053 @@
+diff --git a/.agents/skills/sdd-roadmap/SKILL.md b/.agents/skills/sdd-roadmap/SKILL.md
+index afabcc43..bcff29b4 100644
+--- a/.agents/skills/sdd-roadmap/SKILL.md
++++ b/.agents/skills/sdd-roadmap/SKILL.md
+@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/
+ license: MIT
+ metadata:
+   author: Roberto Dias Duarte
+-  version: "1.7.1"
++  version: "1.8.0"
+   updated: "2026-12"
+   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
+   fase: "cross"
+@@ -14,7 +14,7 @@ metadata:
+ # sdd-roadmap — a fila de frentes
+ 
+ Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
+-`sdd-roadmap v1.7.1 · dez/2026`
++`sdd-roadmap v1.8.0 · dez/2026`
+ 
+ A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
+ cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
+@@ -75,7 +75,8 @@ Verbos do gravador: `criar --de <arquivo>` · `incluir --nome <nome> --features
+ (grava ou troca a conta da frente) · `tese --de <arquivo>` (grava ou troca a tese do projeto, só quando o aluno pede) ·
+ `investigacao <ID> --de <arquivo>` (grava ou troca a
+ investigação inicial) · `anexo <ID> --de <arquivo> [--nome <nome>]` (grava ou troca um documento de apoio da frente em
+-`sdd/anexos/<ID>/`) ·
++`sdd/anexos/<ID>/`) · `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` ou
++`decisao <ID> --confirma DEC-<n> --por <quem>` (acrescenta uma decisão datada a `sdd/decisoes/<ID>.md`) ·
+ `feature <ID> <FEATURE>` · `mover <ID> (--antes-de <ID> | --topo | --fim)` · `editar <ID>
+ [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]` (valor `""` apaga; apetite: `20 h`,
+ `até 2026-12-15` ou os dois) · `encerrar|descartar <ID> --motivo <texto> [--data AAAA-MM-DD]`.
+@@ -236,6 +237,18 @@ gravação. O gravador passa o anexo e a investigação pela varredura de dado p
+ diz à pessoa a regra e a linha. Sem o gitleaks a varredura sai não conferida: `--aceito-nao-conferido` só com o OK
+ explícito da pessoa, depois de dizer que o segredo não foi procurado (as outras regras continuam valendo).
+ 
++**Decisão datada** (`sdd/decisoes/<ID>.md`, só por acréscimo): uma escolha feita na conversa sobre a frente (ordem das
++fatias, escopo, o que fica de fora) vira uma linha com código (`DEC-1`, `DEC-2`…), data, estado e quem. Grave com
++`decisao <ID> --texto "<a decisão numa frase>"`. O que você (o agente) propõe é **proposta**: sem `--decidida`, com
++`--por agente`. `--decidida --por <quem>` só quando a pessoa respondeu nesta conversa, e o `--por` é o primeiro nome ou
++o papel que ela der. Quando ela aceita uma proposta, `--confirma DEC-<n> --por <quem>` (o texto vem da proposta, sem
++redigitar); quando muda de ideia, uma decisão nova com `--substitui DEC-<n>`: nenhuma linha se apaga. Antes do
++`--push`, mostre a linha inteira (o ensaio sem `--push` a imprime) e peça o OK. Até 500 caracteres; o detalhe vai num
++anexo. Sem **dado pessoal** de terceiros: a varredura recusa CPF, e-mail e segredo, e a dispensa `docs-varredura:` não
++vale aqui, porque a linha nunca sai do histórico. O Prompt de início da ficha traz as decididas e as propostas que
++valem; `roadmap.sh decisoes <ID>` mostra todas. Não confunda com a chave `decisao:` da fila, que só diz que a frente
++foi encerrada ou descartada (verbos `encerrar` e `descartar`).
++
+ No título da ficha e onde citaria o número (o Prompt de início, a citação da conta `sdd/contas/{{CODIGO}}.md`),
+ escreva `{{CODIGO}}`: o gravador põe ali o código que der à frente. Grave num arquivo temporário e rode `incluir --nome
+ … [--prioridade <p>] [--esforco <e>] --conta <arquivo> --ficha <arquivo> [--investigacao <arquivo>]` (a fila, a conta, a ficha e a investigação no mesmo commit, com o mesmo OK da
+diff --git a/MANIFEST.txt b/MANIFEST.txt
+index 13ca80c9..47f68259 100644
+--- a/MANIFEST.txt
++++ b/MANIFEST.txt
+@@ -845,6 +845,7 @@ tests/test_f55_assinatura_verificar.py
+ tests/test_f59_codigo_de_catalogo.py
+ tests/test_f59s2_codigo_da_feature.py
+ tests/test_f62_anexo.py
++tests/test_f62_decisao.py
+ tests/test_fluxo.py
+ tests/test_gate_baseline.py
+ tests/test_gate_shell_evidencia.py
+@@ -891,6 +892,7 @@ tests/test_windows.py
+ scripts/montar-pacote.sh
+ scripts/avancar-publicada.sh
+ scripts/docs-migracao.py
++sdd/bin/decisoes.py
+ sdd/bin/docs-varredura.py
+ sdd/bin/docs-varredura.sh
+ .agents/skills/sdd-release/scripts/anexar-bruto.sh
+diff --git a/docs/fronts-queue.md b/docs/fronts-queue.md
+index 90660a6a..8d17acf6 100644
+--- a/docs/fronts-queue.md
++++ b/docs/fronts-queue.md
+@@ -100,6 +100,7 @@ forces.
+ | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>] [--investigacao <file>]` | adds a front (no position: at the end), with the code the writer gives (see below); with `--ficha`, the queue and `sdd/frentes/F<n>.md` in the same commit; with `--investigacao`, also `sdd/investigacoes/F<n>.md` |
+ | `ficha <ID> --de <file>` | writes or replaces the front's card (one commit with only it) |
+ | `investigacao <ID> --de <file>` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB) |
++| `decisao <ID> --texto <text> [--decidida] [--por <who>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <who>` | appends a dated decision to `sdd/decisoes/<ID>.md` (one commit with only it; see below) |
+ | `anexo <ID> --de <file> [--nome <name>] [--aceito-nao-conferido]` | writes or replaces a supporting document of the front at `sdd/anexos/<ID>/<name>.<ext>` (one commit with only it; name reduced to `[a-z0-9-]`, up to 60; `md`, `txt`, `csv`, `json`, `yaml` or `yml`; up to 100 KB) |
+ | `feature <ID> <FEATURE>` | adds a feature to a front |
+ | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
+@@ -174,6 +175,23 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
+   certificate, a private key or an archive is refused, without printing the excerpt. Without gitleaks the scan comes
+   out not checked and the writer refuses; `--aceito-nao-conferido`, with the person's OK, writes with the other rules
+   still applied. Needs package `v2.53.0` or newer.
++- **Dated decisions.** `sdd/decisoes/<ID>.md`: one line per decision, append-only, written by the `decisao` verb —
++  `- DEC-<n> · YYYY-MM-DD · <state> · <text>[ · substitui DEC-<m>]`, state `decidida por <who>`, `proposta por <who>`
++  or `proposta`. The writer gives the code; without `--decidida` the line is a proposal; `--decidida` requires `--por`.
++  `--substitui DEC-<m>` makes the new line replace one that is still valid; `--confirma DEC-<m> --por <who>` turns a
++  proposal into a decision, copying its text. Text on one line, up to 500 characters; `--por` up to 60, without `·`;
++  `--data` defaults to today and is never in the future. Text and `--por` go through `docs-varredura`, and the
++  `docs-varredura: aceito` waiver is refused here. `ficha <ID> --prompt` ends with the decided lines and then the
++  proposals still valid; `roadmap.sh decisoes <ID>` lists every line with `vale` or `substituída por DEC-<m>`, and
++  `roadmap.sh decisoes --checar <file>` checks the format. Not the same as the queue key `decisao:` (closed or
++  dropped). Two limits: the writer cannot know who really decided (`--por` is what the agent types; the barrier is the
++  person's OK on the full line); and an outdated clone, with an old `roadmap.sh`, shows the start prompt without the
++  decisions. Needs package `v2.55.0` or newer.
++- **Removing personal data that got in.** Attachments, investigations and decisions live in git history: rewriting
++  the queue file does not erase the old version. If personal data got in, removing it is the repository owner's
++  decision: rewrite history with `git filter-repo` (for example `git filter-repo --replace-text <file>`), force-push
++  the default branch, and ask whoever has a clone or a fork to clone again; until then, they keep a copy. The scan
++  before sending stays the barrier.
+ 
+ ## The front's account: `carteira.sh`
+ 
+diff --git a/docs/pt-BR/fronts-queue.md b/docs/pt-BR/fronts-queue.md
+index 838f0f4e..f8f473e3 100644
+--- a/docs/pt-BR/fronts-queue.md
++++ b/docs/pt-BR/fronts-queue.md
+@@ -100,6 +100,7 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
+ | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim), com o código dado pelo gravador (veja abaixo); com `--ficha`, a fila e `sdd/frentes/F<n>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/F<n>.md` |
+ | `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |
+ | `investigacao <ID> --de <arquivo>` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB) |
++| `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <quem>` | acrescenta uma decisão datada a `sdd/decisoes/<ID>.md` (um commit só com ele; veja abaixo) |
+ | `anexo <ID> --de <arquivo> [--nome <nome>] [--aceito-nao-conferido]` | grava ou troca um documento de apoio da frente em `sdd/anexos/<ID>/<nome>.<ext>` (um commit só com ele; nome reduzido a `[a-z0-9-]`, até 60; `md`, `txt`, `csv`, `json`, `yaml` ou `yml`; até 100 KB) |
+ | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
+ | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
+@@ -163,6 +164,23 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
+   investigação passam pelo `docs-varredura.sh`: segredo, e-mail de pessoa, CPF/CNPJ válido, certificado, chave privada
+   ou compactado recusam, sem mostrar o trecho. Sem o gitleaks a varredura sai não conferida e o gravador recusa;
+   `--aceito-nao-conferido`, com o OK da pessoa, grava com as outras regras valendo. Pede o pacote `v2.53.0` ou mais novo.
++- **Decisões datadas.** `sdd/decisoes/<ID>.md`: uma linha por decisão, só por acréscimo, gravada pelo verbo `decisao` —
++  `- DEC-<n> · AAAA-MM-DD · <estado> · <texto>[ · substitui DEC-<m>]`, estado `decidida por <quem>`,
++  `proposta por <quem>` ou `proposta`. O gravador dá o código; sem `--decidida` a linha é proposta; `--decidida` exige
++  `--por`. `--substitui DEC-<m>` faz a linha nova substituir uma que ainda vale; `--confirma DEC-<m> --por <quem>`
++  transforma uma proposta em decisão, copiando o texto dela. Texto numa linha, até 500 caracteres; `--por` até 60, sem
++  `·`; `--data` é hoje por padrão e nunca no futuro. Texto e `--por` passam pelo `docs-varredura`, e a dispensa
++  `docs-varredura: aceito` é recusada aqui. O `ficha <ID> --prompt` termina com as decididas e depois as propostas que
++  valem; `roadmap.sh decisoes <ID>` lista todas, com `vale` ou `substituída por DEC-<m>`, e
++  `roadmap.sh decisoes --checar <arquivo>` confere o molde. Não é a chave `decisao:` da fila (encerrada ou
++  descartada). Dois limites: o gravador não sabe quem decidiu de verdade (o `--por` é o que o agente digita; a barreira
++  é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o Prompt de início
++  sem as decisões. Pede o pacote `v2.55.0` ou mais novo.
++- **Tirar um dado pessoal que entrou.** Anexo, investigação e decisão ficam no histórico do git: regravar o arquivo
++  não apaga a versão antiga. Se um dado pessoal entrou, tirá-lo é decisão do dono do repositório: reescrever o
++  histórico com `git filter-repo` (por exemplo, `git filter-repo --replace-text <arquivo>`), enviar a branch padrão
++  com força e pedir a quem tem clone ou fork que clone de novo; até lá, eles guardam uma cópia. A varredura antes do
++  envio continua sendo a barreira.
+ - **Revisão semanal.** `lint` → `estado` → `carteira.sh lista` (alguma frente "sem conta" ganhou os números?) →
+   reordenar → `proximo`, uma decisão por vez.
+ - **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`.
+diff --git a/sdd/bin/decisoes.py b/sdd/bin/decisoes.py
+new file mode 100644
+index 00000000..6d4fa73b
+--- /dev/null
++++ b/sdd/bin/decisoes.py
+@@ -0,0 +1,106 @@
++"""decisoes.py — o molde das decisões datadas de uma frente (sdd/decisoes/<ID>.md), num lugar só (F62 s2).
++
++Lido pelo gravador (roadmap-gravar.sh decisao) e pelo leitor (roadmap.sh decisoes e ficha --prompt), que o importam
++da própria pasta: dois leitores do mesmo molde descolariam. Só Python 3.9 stdlib, sem rede e sem escrever nada.
++
++Linha: "- DEC-<n> · AAAA-MM-DD · <estado> · <texto>[ · substitui DEC-<m>]", com <estado> = "decidida por <quem>",
++"proposta por <quem>" ou "proposta". O arquivo só cresce: uma decisão vale enquanto nenhuma linha a substitui.
++Desenho: DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s2 (Decisions 2, 3 e 6).
++"""
++from __future__ import annotations
++
++import re
++
++PASTA = "sdd/decisoes"
++COMENTARIO = "<!-- Gravado só pelo gravador (roadmap-gravar.sh decisao); só por acréscimo: nunca edite uma linha. -->"
++LINHA = re.compile(r"^- DEC-([1-9][0-9]*) · ([0-9]{4}-[0-9]{2}-[0-9]{2}) · "
++                   r"(decidida por [^·\n]+?|proposta por [^·\n]+?|proposta) · (.+)$")
++SUBST = re.compile(r"^(.*\S) · substitui DEC-([1-9][0-9]*)$")
++FIM_PROIBIDO = re.compile(r"·\s*substitui\s+DEC-[0-9]+\s*$", re.I)
++CODIGO = re.compile(r"^DEC-([1-9][0-9]*)$")
++TETO_TEXTO = 500
++TETO_QUEM = 60
++
++
++class Decisao:
++    """Uma linha lida: código (int), data, estado ("decidida" ou "proposta"), quem (ou None), texto, substitui."""
++
++    def __init__(self, n: int, data: str, estado: str, quem: str | None, texto: str, substitui: int | None,
++                 linha: int, bruta: str) -> None:
++        self.n, self.data, self.estado, self.quem = n, data, estado, quem
++        self.texto, self.substitui, self.linha, self.bruta = texto, substitui, linha, bruta
++
++    def sem_substitui(self) -> str:
++        """A linha como está no arquivo, sem o " · substitui DEC-<m>" do fim (é o que o Prompt de início mostra)."""
++        return "- DEC-%d · %s · %s · %s" % (self.n, self.data, rotulo(self.estado, self.quem), self.texto)
++
++
++def rotulo(estado: str, quem: str | None) -> str:
++    return "%s por %s" % (estado, quem) if quem else estado
++
++
++def ler(texto: str) -> tuple[list[Decisao], list[tuple[int, str]]]:
++    """(decisões na ordem do arquivo, erros [(linha, motivo)]). O título, comentário de uma linha e linha em branco
++    passam; qualquer outra linha fora do molde é erro."""
++    decisoes: list[Decisao] = []
++    erros: list[tuple[int, str]] = []
++    vistos: dict[int, int] = {}
++    substituidos: dict[int, int] = {}
++    for i, bruta in enumerate(texto.replace("\r\n", "\n").split("\n"), 1):
++        l = bruta.rstrip()
++        if not l.strip() or l.startswith("# ") or (l.startswith("<!--") and l.endswith("-->")):
++            continue
++        m = LINHA.match(l)
++        if not m:
++            erros.append((i, "fora do molde (- DEC-<n> · AAAA-MM-DD · <estado> · <texto>)"))
++            continue
++        n, data, estado_txt, resto = int(m.group(1)), m.group(2), m.group(3).strip(), m.group(4)
++        estado, _, quem = estado_txt.partition(" por ")
++        if estado == "decidida" and not quem.strip():
++            erros.append((i, "decidida sem quem decidiu"))
++            continue
++        alvo = None
++        s = SUBST.match(resto)
++        if s:
++            resto, alvo = s.group(1), int(s.group(2))
++        if n in vistos:
++            erros.append((i, "o código DEC-%d repete o da linha %d" % (n, vistos[n])))
++            continue
++        if alvo is not None:
++            if alvo not in vistos:
++                erros.append((i, "substitui DEC-%d, que não existe antes desta linha" % alvo))
++                continue
++            if alvo in substituidos:
++                erros.append((i, "DEC-%d já foi substituída na linha %d" % (alvo, substituidos[alvo])))
++                continue
++            substituidos[alvo] = i
++        vistos[n] = i
++        decisoes.append(Decisao(n, data, estado, quem.strip() or None, resto, alvo, i, l))
++    return decisoes, erros
++
++
++def vale(decisoes: list[Decisao]) -> dict[int, int | None]:
++    """{código: None se vale, ou o código da linha que o substitui}."""
++    estado: dict[int, int | None] = {d.n: None for d in decisoes}
++    for d in decisoes:
++        if d.substitui is not None:
++            estado[d.substitui] = d.n
++    return estado
++
++
++def proximo(decisoes: list[Decisao]) -> int:
++    return max([d.n for d in decisoes] or [0]) + 1
++
++
++def nova_linha(n: int, data: str, estado: str, quem: str | None, texto: str, substitui: int | None) -> str:
++    linha = "- DEC-%d · %s · %s · %s" % (n, data, rotulo(estado, quem), texto)
++    return linha + (" · substitui DEC-%d" % substitui if substitui is not None else "")
++
++
++def juntar(antigo: str | None, linha: str, fid: str) -> str:
++    """O arquivo novo: o antigo byte a byte (com a quebra final garantida) mais a linha; sem o antigo, o cabeçalho."""
++    if antigo is None:
++        antigo = "# Decisões da frente %s\n\n%s\n\n" % (fid, COMENTARIO)
++    elif antigo and not antigo.endswith("\n"):
++        antigo += "\n"
++    return antigo + linha + "\n"
+diff --git a/sdd/bin/roadmap-gravar.sh b/sdd/bin/roadmap-gravar.sh
+index ce5ea37a..2d4f4e99 100644
+--- a/sdd/bin/roadmap-gravar.sh
++++ b/sdd/bin/roadmap-gravar.sh
+@@ -46,6 +46,21 @@
+ #       pessoa, CPF/CNPJ válido, certificado, chave privada, compactado) recusa sem mostrar o trecho. Sem o gitleaks
+ #       (NÃO CONFERIDO), recusa; --aceito-nao-conferido (só com o OK da pessoa) grava assim mesmo, com as outras regras
+ #       da varredura valendo. Sem o docs-varredura ao lado, recusa sempre.
++#   roadmap-gravar.sh decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>] [--data AAAA-MM-DD]
++#   roadmap-gravar.sh decisao <ID> --confirma DEC-<n> --por <quem> [--data AAAA-MM-DD]
++#                                                                       acrescenta uma decisão datada da frente (F62 s2) a
++#                                                                       sdd/decisoes/<ID>.md, só por acréscimo, num commit
++#                                                                       só com ele: "- DEC-<n> · <data> · <estado> · <texto>",
++#                                                                       o código dado aqui. Sem --decidida, "proposta" (com
++#                                                                       "por <quem>" se veio --por); --decidida exige --por.
++#                                                                       --substitui: a linha nova diz qual deixa de valer;
++#                                                                       --confirma: a proposta vira decidida, com o texto
++#                                                                       dela copiado. Texto numa linha, até 500 caracteres;
++#                                                                       --por até 60, sem "·"; data padrão hoje, nunca no
++#                                                                       futuro. Texto e --por passam pela varredura, sem a
++#                                                                       dispensa "docs-varredura: aceito". Lê: roadmap.sh
++#                                                                       decisoes <ID>. Não confundir com a chave decisao:
++#                                                                       da fila (encerrar e descartar).
+ #   roadmap-gravar.sh feature <ID> <FEATURE>                            acrescenta uma feature à frente
+ #   roadmap-gravar.sh mover <ID> (--antes-de <ID> | --topo | --fim)     muda a posição
+ #   roadmap-gravar.sh editar <ID> [--nome|--branch|--depois-de|--proxima|--por-que|--apetite|--prioridade|--esforco <valor>]
+@@ -175,14 +190,14 @@ def git_bytes(*args, entrada=None, env=None):
+ 
+ # --- argumentos ---------------------------------------------------------------------------------------------------
+ VERBOS = ("criar", "incluir", "feature", "mover", "editar", "encerrar", "descartar", "ficha", "investigacao", "conta",
+-          "tese", "anexo")
++          "tese", "anexo", "decisao")
+ COM_VALOR = ("--de", "--nome", "--features", "--depois-de", "--branch", "--proxima", "--por-que", "--apetite",
+              "--antes-de", "--motivo", "--data", "--raiz", "--prioridade", "--esforco", "--ficha", "--investigacao",
+-             "--conta", "--tese")
++             "--conta", "--tese", "--texto", "--por", "--substitui", "--confirma")
+ args = sys.argv[1:]
+ if not args or args[0] not in VERBOS:
+     uso("verbo desconhecido: %s" % (args[0] if args else "(nenhum)"),
+-        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese ou anexo (-h "
++        "use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo ou decisao (-h "
+         "mostra o uso).")
+ VERBO = args[0]
+ POS, OPC, PUSH = [], {}, False
+@@ -191,7 +206,7 @@ while resto:
+     a = resto.pop(0)
+     if a == "--push":
+         PUSH = True
+-    elif a in ("--topo", "--fim", "--aceito-nao-conferido"):
++    elif a in ("--topo", "--fim", "--aceito-nao-conferido", "--decidida"):
+         OPC[a] = True
+     elif a in COM_VALOR:
+         if not resto or (resto[0].startswith("--") and resto[0] != "--"):
+@@ -263,6 +278,7 @@ PERMITIDAS = {
+     "editar": ("--nome", "--branch", "--depois-de", "--proxima", "--por-que", "--apetite", "--prioridade", "--esforco"),
+     "ficha": ("--de",), "investigacao": ("--de", "--aceito-nao-conferido"), "conta": ("--de",), "tese": ("--de",),
+     "anexo": ("--de", "--nome", "--aceito-nao-conferido"),
++    "decisao": ("--texto", "--decidida", "--por", "--substitui", "--confirma", "--data", "--aceito-nao-conferido"),
+     "encerrar": ("--motivo", "--data"), "descartar": ("--motivo", "--data"),
+ }
+ for k in OPC:
+@@ -298,6 +314,17 @@ elif VERBO == "anexo":
+         uso("anexo pede --de <arquivo>", "escreva o documento de apoio num arquivo de texto (markdown, csv, json…).")
+     if not ID.match(POS[0]):
+         uso("o ID da frente fora do molde: %s" % POS[0], "passe o código da frente, ex.: F62.")
++elif VERBO == "decisao":
++    exige(1, "o <ID> da frente e --texto <texto> (ou --confirma DEC-<n> --por <quem>)")
++    if not ID.match(POS[0]):
++        uso("o ID da frente fora do molde: %s" % POS[0], "passe o código da frente, ex.: F62.")
++    if "--confirma" in OPC:
++        if any(k in OPC for k in ("--texto", "--substitui", "--decidida")):
++            uso("--confirma não se junta a --texto, --substitui nem --decidida",
++                "para confirmar uma proposta: decisao <ID> --confirma DEC-<n> --por <quem> (o texto vem da proposta).")
++    elif "--texto" not in OPC:
++        uso("decisao pede --texto <texto> (ou --confirma DEC-<n> --por <quem>)",
++            "escreva a decisão numa frase: decisao <ID> --texto \"…\".")
+ elif VERBO == "feature":
+     exige(2, "<ID> <FEATURE>")
+     POS[1] = POS[1].strip()
+@@ -316,8 +343,8 @@ if VERBO == "mover" and sum(1 for k in ("--antes-de", "--topo", "--fim") if k in
+     uso("mover pede uma posição: --antes-de <ID>, --topo ou --fim", "passe uma das três.")
+ if VERBO == "editar" and not OPC:
+     uso("editar pede ao menos uma chave", "ex.: editar F33 --branch feat/f33-roadmap")
+-if VERBO in ("encerrar", "descartar"):
+-    if not OPC.get("--motivo", "").strip():
++if VERBO in ("encerrar", "descartar", "decisao"):
++    if VERBO != "decisao" and not OPC.get("--motivo", "").strip():
+         uso("%s pede --motivo" % VERBO, "diga em poucas palavras por que a frente %s." %
+             ("acabou" if VERBO == "encerrar" else "saiu"))
+     DATA = OPC.get("--data") or datetime.date.today().isoformat()
+@@ -327,6 +354,56 @@ if VERBO in ("encerrar", "descartar"):
+         datetime.date.fromisoformat(DATA)
+     except ValueError:
+         uso("data fora do molde: %s" % DATA, "use AAAA-MM-DD.")
++    if VERBO == "decisao" and DATA > datetime.date.today().isoformat():
++        recusa("a data %s está no futuro; nada foi enviado" % DATA,
++               "a decisão é datada do dia em que foi tomada: passe uma data até hoje, ou tire o --data.")
++
++
++# F62 s2: a decisão datada (sdd/decisoes/<ID>.md); o molde mora em decisoes.py, ao lado, também lido pelo roadmap.sh
++DEC = None
++if VERBO == "decisao":
++    _dec_py = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "decisoes.py")
++    if not os.path.isfile(_dec_py):
++        uso("falta o decisoes.py ao lado do gravador",
++            "copie sdd/bin/decisoes.py do SDD Open para o lado do gravador (o init do sdd-open completa o que falta "
++            "em sdd/bin/) e rode de novo; nada foi enviado.")
++    _spec = importlib.util.spec_from_file_location("sdd_decisoes", _dec_py)
++    DEC = importlib.util.module_from_spec(_spec)
++    _spec.loader.exec_module(DEC)
++    QUEM = OPC.get("--por")
++    if QUEM is not None:
++        QUEM = QUEM.strip()
++        if not QUEM or len(QUEM) > DEC.TETO_QUEM or "·" in QUEM:
++            recusa("--por precisa de um nome de até %d caracteres, sem \"·\"; nada foi enviado" % DEC.TETO_QUEM,
++                   "passe o primeiro nome ou o papel de quem decidiu ou propôs, ex.: --por Roberto.")
++    if ("--decidida" in OPC or "--confirma" in OPC) and QUEM is None:
++        recusa("decidida pede quem decidiu; nada foi enviado",
++               "passe --por <quem> com o nome que a pessoa deu nesta conversa; sem a resposta dela, grave como "
++               "proposta (sem --decidida).")
++    TEXTO_DEC = OPC.get("--texto")
++    if TEXTO_DEC is not None:
++        TEXTO_DEC = TEXTO_DEC.strip()
++        if not TEXTO_DEC:
++            recusa("o texto da decisão está vazio; nada foi enviado", "escreva a decisão numa frase em --texto.")
++        if len(TEXTO_DEC) > DEC.TETO_TEXTO:
++            recusa("o texto da decisão tem %d caracteres, acima do teto de %d; nada foi enviado"
++                   % (len(TEXTO_DEC), DEC.TETO_TEXTO),
++                   "resuma a decisão numa frase; o detalhe vai para um anexo (roadmap-gravar.sh anexo).")
++        if DEC.FIM_PROIBIDO.search(TEXTO_DEC):
++            recusa("o texto termina em \"substitui DEC-<n>\", que o leitor tomaria pela substituição; nada foi enviado",
++                   "para substituir uma decisão, use --substitui DEC-<n>; ou reescreva o fim do texto.")
++    for _v in (TEXTO_DEC, QUEM):
++        if _v is not None and "docs-varredura:" in _v.lower():
++            # G14 (governança da s2): a dispensa viajaria com o dado numa linha que nunca se apaga
++            recusa("a decisão traz a dispensa \"docs-varredura:\", que não vale aqui; nada foi enviado",
++                   "tire a dispensa e o dado que ela protegia: um CPF/CNPJ de exemplo vai num anexo, não numa decisão.")
++    ALVO_DEC = None
++    for _k in ("--substitui", "--confirma"):
++        if _k in OPC:
++            _m = DEC.CODIGO.match(OPC[_k].strip())
++            if not _m:
++                uso("%s fora do molde: %s" % (_k, OPC[_k]), "passe o código da decisão, ex.: %s DEC-2." % _k)
++            ALVO_DEC = int(_m.group(1))
+ 
+ 
+ 
+@@ -530,7 +607,7 @@ def aplicar(texto):
+         f.blocos.insert(pos, [fid, ls])
+         return f.texto()
+     f.bloco(fid)
+-    if VERBO in ("ficha", "investigacao", "anexo"):
++    if VERBO in ("ficha", "investigacao", "anexo", "decisao"):
+         return texto   # a fila não muda; o documento vai no commit (FICHA_NOVA, INVEST_NOVA ou ANEXO_NOVA)
+     if VERBO == "conta":
+         if NAO_FAZER and f.ler(fid, "decisao") is None:
+@@ -702,14 +779,14 @@ def buscar():
+ 
+ 
+ FID = MSG = CAMINHO_FICHA = CAMINHO_INVEST = FICHA_DA_VEZ = INVEST_DA_VEZ = CAMINHO_CONTA = CONTA_DA_VEZ = None
+-CAMINHO_ANEXO = None
++CAMINHO_ANEXO = CAMINHO_DEC = None
+ 
+ 
+ def preparar(fid):
+     """F59: o estado que depende do código da frente. No incluir, refeito a cada tentativa (o código pode mudar no
+     reenvio); nos outros verbos, uma vez, com o <ID> dado. O marcador vira o código antes de validar e de gravar."""
+     global FID, MSG, CAMINHO_FICHA, CAMINHO_INVEST, FICHA_DA_VEZ, INVEST_DA_VEZ, CAMINHO_CONTA, CONTA_DA_VEZ
+-    global CAMINHO_ANEXO
++    global CAMINHO_ANEXO, CAMINHO_DEC
+     FID = fid
+     MSG = {"criar": "roadmap: criar a fila", "tese": "roadmap: tese"}.get(VERBO) or "roadmap: %s %s" % (VERBO, fid)
+     CAMINHO_FICHA = "%s/%s.md" % (FICHAS, fid) if fid else None
+@@ -721,6 +798,8 @@ def preparar(fid):
+     if VERBO == "anexo":   # F62: o anexo vai como veio (o {{CODIGO}} não é trocado)
+         CAMINHO_ANEXO = "%s/%s/%s" % (ANEXOS, fid, ARQ_ANEXO)
+         MSG = "roadmap: anexo %s %s" % (fid, ARQ_ANEXO)
++    if VERBO == "decisao":   # F62 s2: a mensagem leva o código da decisão, que só sai com o arquivo da padrão
++        CAMINHO_DEC = "%s/%s.md" % (DEC.PASTA, fid)
+ 
+ 
+ def proximo_codigo(base, texto):
+@@ -926,6 +1005,45 @@ def bloco_de(texto, fid):
+     return None
+ 
+ 
++def montar_decisao(atual):
++    """F62 s2: (linha nova, código, arquivo novo) sobre o arquivo da padrão desta tentativa; recusa alvo que não vale
++    e arquivo fora do molde (o gravador nunca acrescenta a um arquivo que o leitor reprova)."""
++    lidas, erros = DEC.ler(atual or "")
++    if erros:
++        for n, motivo in erros[:5]:
++            print("🔴 %s:%d · %s" % (CAMINHO_DEC, n, motivo))
++        recusa("o arquivo %s na origin/%s está fora do molde; nada foi enviado" % (CAMINHO_DEC, PADRAO),
++               "corrija o arquivo com a pessoa, na branch padrão (as linhas acima dizem onde), e rode de novo.")
++    estado = DEC.vale(lidas)
++    texto, est, quem, alvo = TEXTO_DEC, ("decidida" if "--decidida" in OPC else "proposta"), QUEM, ALVO_DEC
++    if ALVO_DEC is not None:
++        if ALVO_DEC not in estado:
++            recusa("a decisão DEC-%d não existe em %s; nada foi enviado" % (ALVO_DEC, CAMINHO_DEC),
++                   "veja as decisões com: bash sdd/bin/roadmap.sh decisoes %s." % FID)
++        if estado[ALVO_DEC] is not None:
++            recusa("a decisão DEC-%d já não vale (substituída por DEC-%d); nada foi enviado"
++                   % (ALVO_DEC, estado[ALVO_DEC]),
++                   "aponte a que vale hoje (bash sdd/bin/roadmap.sh decisoes %s)." % FID)
++    if "--confirma" in OPC:
++        proposta = next(d for d in lidas if d.n == ALVO_DEC)
++        if proposta.estado != "proposta":
++            recusa("a DEC-%d já está decidida; nada foi enviado" % ALVO_DEC,
++                   "--confirma vale para uma proposta; para mudar uma decisão, use --texto … --substitui DEC-%d."
++                   % ALVO_DEC)
++        texto, est = proposta.texto, "decidida"
++    n = DEC.proximo(lidas)
++    linha = DEC.nova_linha(n, DATA, est, quem, texto, alvo)
++    if any(estado[d.n] is None and sem_codigo(d.bruta) == sem_codigo(linha) for d in lidas):
++        print("a decisão já está assim em %s na origin/%s." % (CAMINHO_DEC, PADRAO))
++        fim(10)
++    return linha, n, DEC.juntar(atual, linha, FID)
++
++
++def sem_codigo(linha):
++    return re.sub(r"^- DEC-[0-9]+ · ", "", linha)
++
++
++DEC_VARRIDAS = set()
+ primeiro = None   # (texto, novo, ficha_atual, invest_atual, código, commit, conta_atual, tese_atual, anexo_atual)
+ INVEST_VARRIDAS = set()
+ 
+@@ -980,7 +1098,13 @@ for tentativa in (1, 2):
+         # mudado outra frente no meio
+         print("ENVIADO: a fila da origin/%s já tem esta mudança (o 1º envio tinha entrado)." % PADRAO)
+         fim(0, "nas outras pastas, git fetch origin para ver a fila nova.")
+-    if primeiro is not None and VERBO != "incluir":
++    dec_atual = doc_em(base, CAMINHO_DEC) if VERBO == "decisao" else None   # F62 s2
++    if primeiro is not None and VERBO == "decisao" and dec_atual != primeiro[8]:
++        # F62 s2 (Decision 5): acrescentar não apaga a linha da outra sessão; se a pedida já está lá, o envio entrou
++        if any(sem_codigo(d.bruta) == sem_codigo(DEC_LINHA) for d in DEC.ler(dec_atual or "")[0]):
++            print("ENVIADO: a origin/%s já tem esta decisão (o 1º envio tinha entrado)." % PADRAO)
++            fim(0, "nas outras pastas, git fetch origin para ver a decisão nova.")
++    if primeiro is not None and VERBO != "incluir" and VERBO != "decisao":
+         if (texto is not None and texto == primeiro[1] and (FICHA_NOVA is None or ficha_atual == FICHA_DA_VEZ)
+                 and (INVEST_NOVA is None or invest_atual == INVEST_DA_VEZ)
+                 and (CONTA_NOVA is None or conta_atual == CONTA_DA_VEZ)
+@@ -1017,6 +1141,16 @@ for tentativa in (1, 2):
+     novo = aplicar(texto)
+     validar(novo)
+     arquivos = {FILA: novo}
++    if VERBO == "decisao":
++        codigo_antes = primeiro[4] if primeiro is not None else None
++        DEC_LINHA, DEC_N, dec_novo = montar_decisao(dec_atual)
++        if codigo_antes is not None and codigo_antes != "DEC-%d" % DEC_N:
++            print("⚠️  o código mudou: %s → DEC-%d (outra sessão gravou uma decisão)" % (codigo_antes, DEC_N))
++        if DEC_LINHA not in DEC_VARRIDAS:
++            varrer(DEC_LINHA + "\n", "decisao.md", "a decisão")
++            DEC_VARRIDAS.add(DEC_LINHA)
++        MSG = "roadmap: decisao %s DEC-%d" % (FID, DEC_N)
++        arquivos[CAMINHO_DEC] = dec_novo
+     if FICHA_NOVA is not None:
+         if VERBO == "incluir" and ficha_atual is not None:
+             recusa("já existe a ficha %s na origin/%s" % (CAMINHO_FICHA, PADRAO),
+@@ -1054,11 +1188,13 @@ for tentativa in (1, 2):
+             print("o anexo %s já está assim na origin/%s." % (CAMINHO_ANEXO, PADRAO))
+             fim(10)
+         arquivos[CAMINHO_ANEXO] = ANEXO_NOVA
+-    if VERBO in ("ficha", "investigacao", "tese", "anexo") or (VERBO == "conta" and novo == texto):
++    if VERBO in ("ficha", "investigacao", "tese", "anexo", "decisao") or (VERBO == "conta" and novo == texto):
+         del arquivos[FILA]   # a fila não muda: o commit leva só o documento
+     commit = montar_commit(base, arquivos, MSG)
+     if primeiro is None:
+         primeiro = (texto, novo, ficha_atual, invest_atual, FID, commit, conta_atual, tese_atual, anexo_atual)
++        if VERBO == "decisao":   # F62 s2: o código e o arquivo desta tentativa, para o reenvio
++            primeiro = (texto, novo, None, None, "DEC-%d" % DEC_N, commit, None, None, dec_atual)
+     if not PUSH:
+         for l in difflib.unified_diff((texto or "").splitlines(), novo.splitlines(), "a/" + FILA, "b/" + FILA,
+                                       lineterm=""):
+@@ -1079,6 +1215,10 @@ for tentativa in (1, 2):
+             for l in difflib.unified_diff((anexo_atual or "").splitlines(), ANEXO_NOVA.splitlines(),
+                                           "a/" + CAMINHO_ANEXO, "b/" + CAMINHO_ANEXO, lineterm=""):
+                 print(l)
++        if VERBO == "decisao":
++            for l in difflib.unified_diff((dec_atual or "").splitlines(), dec_novo.splitlines(),
++                                          "a/" + CAMINHO_DEC, "b/" + CAMINHO_DEC, lineterm=""):
++                print(l)
+         if TESE_NOVA is not None:
+             for l in difflib.unified_diff((tese_atual or "").splitlines(), TESE_NOVA.splitlines(),
+                                           "a/" + TESE, "b/" + TESE, lineterm=""):
+diff --git a/sdd/bin/roadmap.sh b/sdd/bin/roadmap.sh
+index ccbc8a8c..e14bd78e 100644
+--- a/sdd/bin/roadmap.sh
++++ b/sdd/bin/roadmap.sh
+@@ -17,7 +17,11 @@
+ #   roadmap.sh lint    [--raiz <pasta>]   erros de escrita na fila (reprova) e descolamento do disco (avisa)
+ #   roadmap.sh ficha <ID> [--prompt] [--raiz <pasta>]   a ficha da frente (sdd/frentes/<ID>.md) lida da branch padrão;
+ #                                         --prompt: só o "Prompt de início" (vazio: 10; sem ficha: 11), e
+-#                                         depois a linha dos anexos da frente (sdd/anexos/<ID>/), se houver (F62)
++#                                         depois a linha dos anexos da frente (sdd/anexos/<ID>/), se houver (F62),
++#                                         e as decisões que valem (sdd/decisoes/<ID>.md): decididas, depois propostas
++#   roadmap.sh decisoes <ID> [--raiz <pasta>]   F62 s2: todas as decisões datadas da frente, da branch padrão, cada
++#                                         uma com "vale" ou "substituída por DEC-<m>"; sem o arquivo: 11
++#   roadmap.sh decisoes --checar <arquivo>   confere o molde das decisões (sdd/bin/decisoes.py); 0 válido · 2 reprovou
+ #   roadmap.sh ficha --checar <arquivo>   confere uma ficha: as 7 seções, nesta ordem (molde:
+ #                                         sdd/templates/FICHA_FRENTE_TEMPLATE.md); 0 válida · 2 reprovou
+ #   roadmap.sh codigo <FEATURE> [--raiz <pasta>]   F59 s2: "CODIGO: F<n>.<k>", k a posição (a partir de 1) da feature
+@@ -76,7 +80,7 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
+         _sdd_c.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+     except (AttributeError, ValueError):
+         pass
+-import datetime, json, os, re, subprocess, sys, unicodedata
++import datetime, importlib.util, json, os, re, subprocess, sys, unicodedata
+ 
+ FILA = "sdd/ROADMAP.md"
+ CHAVES = ("features", "depois de", "branch", "proxima", "por que", "apetite", "prioridade", "esforco", "decisao")
+@@ -230,9 +234,9 @@ SAIDA = None      # --json: o stdout de verdade; o resto do script escreve no st
+ if "--json" in args:   # antes de qualquer mensagem, também a de comando desconhecido (revisão do código, item 4)
+     SAIDA, sys.stdout = sys.stdout, sys.stderr
+     args = [a for a in args if a != "--json"]
+-if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref"):
++if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref", "decisoes"):
+     uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"),
+-        "use estado, quadro, proximo, lint, ficha, codigo ou ref (-h mostra o uso).")
++        "use estado, quadro, proximo, lint, ficha, codigo, ref ou decisoes (-h mostra o uso).")
+ CMD = args[0]
+ RAIZ = os.getcwd()
+ ENSAIO = None
+@@ -249,11 +253,11 @@ while resto:
+         ENSAIO = os.path.abspath(resto[1]); resto = resto[2:]
+     elif resto[0] == "--so-fila" and CMD == "lint":
+         SO_FILA = True; resto = resto[1:]
+-    elif resto[0] == "--checar" and CMD == "ficha" and len(resto) > 1:
++    elif resto[0] == "--checar" and CMD in ("ficha", "decisoes") and len(resto) > 1:
+         CHECAR = resto[1]; resto = resto[2:]
+     elif resto[0] == "--prompt" and CMD == "ficha":
+         SO_PROMPT = True; resto = resto[1:]
+-    elif CMD == "ficha" and FICHA_ID is None and not resto[0].startswith("-"):
++    elif CMD in ("ficha", "decisoes") and FICHA_ID is None and not resto[0].startswith("-"):
+         FICHA_ID = resto[0]; resto = resto[1:]
+     elif CMD == "codigo" and ALVO is None and not resto[0].startswith("-"):
+         ALVO = resto[0]; resto = resto[1:]
+@@ -261,6 +265,61 @@ while resto:
+         uso("opção desconhecida: %s" % resto[0],
+             "as opções são --raiz <pasta>, --fila <arquivo>, --json (estado e quadro), no lint --so-fila e, na "
+             "ficha, <ID>, --prompt e --checar <arquivo>.")
++def modulo_decisoes():
++    """F62 s2: o molde das decisões, de sdd/bin/decisoes.py ao lado deste script (o gravador lê o mesmo); None sem ele."""
++    caminho = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "decisoes.py")
++    if not os.path.isfile(caminho):
++        return None
++    spec = importlib.util.spec_from_file_location("sdd_decisoes", caminho)
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++def imprimir_decisoes(texto_dec, fid):
++    """F62 s2 (Decision 6): o bloco das decisões que valem no ficha --prompt; nada quando nenhuma vale."""
++    dec = modulo_decisoes()
++    if dec is None:
++        print("")
++        print("⚠️ não consegui ler as decisões da frente: falta sdd/bin/decisoes.py ao lado do roadmap.sh")
++        return
++    lidas, erros = dec.ler(texto_dec)
++    estado = dec.vale(lidas)
++    decididas = [d for d in lidas if estado[d.n] is None and d.estado == "decidida"]
++    propostas = [d for d in lidas if estado[d.n] is None and d.estado == "proposta"]
++    if decididas or propostas:
++        print("")
++        print("Decisões da frente (%s/%s.md):" % (dec.PASTA, fid))
++        for d in decididas:
++            print(d.sem_substitui())
++        if propostas:
++            print("Propostas, a confirmar com a pessoa:")
++            for d in propostas:
++                print(d.sem_substitui())
++    if erros:
++        print("⚠️ %s/%s.md tem %d linha(s) fora do molde: rode roadmap.sh decisoes %s" % (dec.PASTA, fid, len(erros), fid))
++
++
++if CMD == "decisoes" and CHECAR is not None:
++    if FICHA_ID:
++        uso("--checar não se junta a <ID>", "rode decisoes --checar <arquivo> sozinho.")
++    dec = modulo_decisoes()
++    if dec is None:
++        uso("falta sdd/bin/decisoes.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
++    try:
++        with open(CHECAR, "rb") as h:
++            texto_dec = h.read().decode("utf-8")
++    except (OSError, UnicodeDecodeError) as e:
++        uso("não consegui ler %s em UTF-8 (%s)" % (CHECAR, e.__class__.__name__), "confira o caminho e salve em UTF-8.")
++    _, erros_dec = dec.ler(texto_dec)
++    if erros_dec:
++        for n, motivo in erros_dec:
++            print("🔴 %s:%d · %s" % (CHECAR, n, motivo))
++        fim(2, "REPROVOU", "corrija as linhas acima (o molde: - DEC-<n> · AAAA-MM-DD · <estado> · <texto>).")
++    print("decisões válidas: %s." % CHECAR)
++    fim(0, "OK")
++if CMD == "decisoes" and (not FICHA_ID or not ID.match(FICHA_ID)):
++    uso("decisoes pede o <ID> de uma frente (ex.: F62) ou --checar <arquivo>", "veja o uso com -h.")
+ if CMD == "ficha" and CHECAR is not None:
+     if FICHA_ID or SO_PROMPT:
+         uso("--checar não se junta a <ID> nem a --prompt", "rode ficha --checar <arquivo> sozinho.")
+@@ -318,6 +377,25 @@ else:
+     uso("a branch padrão %s não existe (nem origin/%s)" % (PADRAO, PADRAO),
+         "confira project.default_branch em sdd/config.yaml ou crie a branch.")
+ 
++if CMD == "decisoes":
++    dec = modulo_decisoes()
++    if dec is None:
++        uso("falta sdd/bin/decisoes.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
++    rc, texto_dec, _ = git("show", "%s:%s/%s.md" % (REF, dec.PASTA, FICHA_ID))
++    if rc != 0:
++        print("a frente %s não tem decisões datadas em %s (%s/%s.md)." % (FICHA_ID, REF_NOME, dec.PASTA, FICHA_ID))
++        fim(11, "PULADO", "para gravar uma: bash sdd/bin/roadmap-gravar.sh decisao %s --texto \"…\" (a skill sdd-roadmap "
++            "conduz)." % FICHA_ID)
++    lidas, erros_dec = dec.ler(texto_dec)
++    estado = dec.vale(lidas)
++    for d in lidas:
++        print("%s  → %s" % (d.bruta, "vale" if estado[d.n] is None else "substituída por DEC-%d" % estado[d.n]))
++    if erros_dec:
++        for n, motivo in erros_dec:
++            print("🔴 %s/%s.md:%d · %s" % (dec.PASTA, FICHA_ID, n, motivo))
++        fim(2, "REPROVOU", "as linhas fora do molde não são lidas; corrija o arquivo com a pessoa, na branch padrão.")
++    fim(0, "OK")
++
+ if CMD == "ficha":
+     rc, texto_ficha, _ = git("show", REF + ":" + FICHAS + "/" + FICHA_ID + ".md")
+     if rc != 0:
+@@ -347,6 +425,9 @@ if CMD == "ficha":
+     if anexos:
+         print("")
+         print("Anexos da frente (sdd/anexos/%s/): %s" % (FICHA_ID, ", ".join(anexos)))
++    rc, texto_dec, _ = git("show", "%s:sdd/decisoes/%s.md" % (REF, FICHA_ID))   # F62 s2
++    if rc == 0:
++        imprimir_decisoes(texto_dec, FICHA_ID)
+     sys.exit(0)
+ 
+ if ENSAIO:
+diff --git a/sdd/templates/FICHA_FRENTE_TEMPLATE.md b/sdd/templates/FICHA_FRENTE_TEMPLATE.md
+index d2fb9bf1..70b42c53 100644
+--- a/sdd/templates/FICHA_FRENTE_TEMPLATE.md
++++ b/sdd/templates/FICHA_FRENTE_TEMPLATE.md
+@@ -28,7 +28,9 @@
+ 
+ ## Decisões
+ 
+-<!-- O que já foi decidido e por quê. Fica só no repositório. -->
++<!-- O que já foi decidido e por quê. Fica só no repositório. Decisão nova, com data, estado (decidida ou proposta)
++     e quem decidiu, vai por acréscimo em sdd/decisoes/<ID>.md, que regravar a ficha não apaga:
++     bash sdd/bin/roadmap-gravar.sh decisao <ID> --texto "…" (a skill sdd-roadmap conduz). -->
+ 
+ ## Perguntas abertas
+ 
+diff --git a/tests/test_f62_decisao.py b/tests/test_f62_decisao.py
+new file mode 100644
+index 00000000..296b96cc
+--- /dev/null
++++ b/tests/test_f62_decisao.py
+@@ -0,0 +1,341 @@
++"""F62 s2: o verbo decisao do gravador da fila e as decisões que valem no Prompt de início.
++
++`roadmap-gravar.sh decisao <ID> (--texto <t> [--decidida] [--por <quem>] [--substitui DEC-<n>] | --confirma DEC-<n>
++--por <quem>) [--data AAAA-MM-DD]` acrescenta uma linha a `sdd/decisoes/<ID>.md` na branch padrão; `roadmap.sh decisoes`
++lista e confere; `roadmap.sh ficha <ID> --prompt` termina com as decididas e as propostas que valem. Remoto temporário
++(molde da s1, `test_f62_anexo`). AT-001 a AT-010 do DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.
++
++O CPF e o e-mail de teste são montados em tempo de execução (LM-012, LM-054), como na s1.
++"""
++from __future__ import annotations
++
++import datetime
++import unittest
++
++from apoio import BASH, RAIZ
++import test_f38_ficha_da_frente as f38
++import test_f62_anexo as s1
++
++SKILLS = RAIZ / ".agents" / "skills"
++GRAVAR = RAIZ / "sdd" / "bin" / "roadmap-gravar.sh"
++ARQ = "sdd/decisoes/F1.md"
++HOJE = datetime.date.today().isoformat()
++CABECALHO = ("# Decisões da frente F1\n\n<!-- Gravado só pelo gravador (roadmap-gravar.sh decisao); só por acréscimo: "
++             "nunca edite uma linha. -->\n\n")
++
++
++class Base(s1.Base):
++    def decisao(self, *args: str, env: dict | None = None) -> tuple[int, str]:
++        return self.grava("decisao", *args, env=env)
++
++    def ok(self, *args: str) -> str:
++        rc, out = self.decisao(*args, "--push")
++        self.assertEqual(rc, 0, out)
++        return out
++
++    def linhas(self, rel: str = ARQ) -> list[str]:
++        return [l for l in (self.no_bare(rel) or "").splitlines() if l.startswith("- DEC-")]
++
++
++# ======================================================================================================================
++class AT001_Grava(Base):
++    def test_primeira_decisao_cria_o_arquivo_num_commit_so(self):
++        fila = self.no_bare()
++        antes = self.commits_main()
++        self.ok("F1", "--texto", "a fatia sai em 4 partes")
++        self.assertEqual(self.commits_main(), antes + 1)
++        self.assertEqual(self.arquivos_do_topo(), {ARQ})
++        self.assertEqual(self.topo_msg(), "roadmap: decisao F1 DEC-1")
++        self.assertEqual(self.no_bare(ARQ), CABECALHO + "- DEC-1 · %s · proposta · a fatia sai em 4 partes\n" % HOJE)
++        self.assertEqual(self.no_bare(), fila, "a fila mudou")
++        self.assertEqual(self.git(self.a, "status", "--porcelain").strip(), "", "a pasta de trabalho mudou")
++
++    def test_sem_push_mostra_e_nao_envia(self):
++        antes = self.commits_main()
++        rc, out = self.decisao("F1", "--texto", "anexo primeiro")
++        self.assertEqual(rc, 0, out)
++        self.assertEqual(self.commits_main(), antes)
++        self.assertIn("+++ b/" + ARQ, out)
++        self.assertIn("+- DEC-1 · %s · proposta · anexo primeiro" % HOJE, out)
++        self.assertIn("não enviado", out)
++
++
++class AT002_CodigoEstado(Base):
++    def test_codigos_em_sequencia_e_linhas_antigas_intactas(self):
++        self.ok("F1", "--texto", "um")
++        antes = self.no_bare(ARQ)
++        self.ok("F1", "--texto", "dois", "--por", "agente")
++        self.assertTrue(self.no_bare(ARQ).startswith(antes), "uma linha antiga mudou")
++        antes = self.no_bare(ARQ)
++        self.ok("F1", "--texto", "três", "--decidida", "--por", "Roberto", "--data", "2026-12-01")
++        self.assertTrue(self.no_bare(ARQ).startswith(antes), "uma linha antiga mudou")
++        self.assertEqual(self.linhas(), [
++            "- DEC-1 · %s · proposta · um" % HOJE,
++            "- DEC-2 · %s · proposta por agente · dois" % HOJE,
++            "- DEC-3 · 2026-12-01 · decidida por Roberto · três",
++        ])
++
++    def test_codigo_continua_do_maior(self):
++        self.no_semente(ARQ, CABECALHO + "- DEC-7 · 2026-12-01 · proposta · antiga\n")
++        self.ok("F1", "--texto", "nova")
++        self.assertEqual(self.linhas()[-1], "- DEC-8 · %s · proposta · nova" % HOJE)
++
++
++class AT003_SubstituiConfirma(Base):
++    def test_substitui_e_confirma_com_o_texto_identico(self):
++        self.ok("F1", "--texto", "ordem: anexo · decisão · fatia", "--por", "agente")
++        self.ok("F1", "--texto", "ordem antiga", "--decidida", "--por", "Roberto")
++        self.ok("F1", "--texto", "ordem nova", "--decidida", "--por", "Roberto", "--substitui", "DEC-2")
++        self.ok("F1", "--confirma", "DEC-1", "--por", "Roberto")
++        self.assertEqual(self.linhas()[2:], [
++            "- DEC-3 · %s · decidida por Roberto · ordem nova · substitui DEC-2" % HOJE,
++            "- DEC-4 · %s · decidida por Roberto · ordem: anexo · decisão · fatia · substitui DEC-1" % HOJE,
++        ])
++
++    def test_mesma_decisao_que_vale_sai_10(self):
++        self.ok("F1", "--texto", "igual")
++        antes = self.commits_main()
++        rc, out = self.decisao("F1", "--texto", "igual", "--push")
++        self.assertEqual(rc, 10, out)
++        self.assertEqual(self.commits_main(), antes)
++
++
++class AT004_Recusas(Base):
++    def test_recusa_sem_commit(self):
++        self.ok("F1", "--texto", "proposta um")
++        self.ok("F1", "--texto", "decidida dois", "--decidida", "--por", "Roberto")
++        self.ok("F1", "--texto", "troca", "--decidida", "--por", "Roberto", "--substitui", "DEC-2")
++        antes = self.commits_main()
++        futuro = (datetime.date.today() + datetime.timedelta(days=2)).isoformat()
++        casos = [
++            (("F9", "--texto", "x"), 2),
++            (("F1", "--texto", "x", "--decidida"), 2),
++            (("F1", "--confirma", "DEC-1"), 2),
++            (("F1", "--texto", "x", "--substitui", "DEC-9"), 2),
++            (("F1", "--texto", "x", "--substitui", "DEC-2"), 2),
++            (("F1", "--confirma", "DEC-3", "--por", "Roberto"), 2),
++            (("F1", "--confirma", "DEC-1", "--por", "R", "--texto", "x"), 64),
++            (("F1", "--confirma", "DEC-1", "--por", "R", "--substitui", "DEC-3"), 64),
++            (("F1", "--confirma", "DEC-1", "--por", "R", "--decidida"), 64),
++            (("F1", "--texto", "   "), 2),
++            (("F1", "--texto", "x" * 501), 2),
++            (("F1", "--texto", "a decisão · substitui DEC-1"), 2),
++            (("F1", "--texto", "x", "--por", "p" * 61), 2),
++            (("F1", "--texto", "x", "--por", "Ana · Bia"), 2),
++            (("F1", "--texto", "x", "--data", "13/12/2026"), 64),
++            (("F1", "--texto", "x", "--data", futuro), 2),
++            (("F1", "--texto", "x", "--substitui", "D2"), 64),
++            (("F1",), 64),
++            (("../x", "--texto", "x"), 64),
++        ]
++        for args, esperado in casos:
++            rc, out = self.decisao(*args, "--push")
++            self.assertEqual(rc, esperado, "%s: %s" % (args, out))
++            self.assertIn("RESULTADO: REPROVOU" if esperado == 2 else "RESULTADO: ERRO DE USO", out)
++            self.assertNotIn("Traceback", out)
++        self.assertEqual(self.commits_main(), antes)
++
++    def test_no_teto_exato_passa(self):
++        self.ok("F1", "--texto", "x" * 500, "--por", "p" * 60)
++
++
++@unittest.skipUnless(s1.TEM_GITLEAKS, "a varredura de segredo precisa do gitleaks")
++class AT005_Varredura(Base):
++    def test_dado_pessoal_no_texto_e_no_por_recusado_sem_o_trecho(self):
++        antes = self.commits_main()
++        cpf, email = s1.cpf_valido(), s1.email_de_pessoa()
++        for args, valor in ((("--texto", "cliente %s" % cpf), cpf), (("--texto", "contato %s" % email), email),
++                            (("--texto", "ok", "--por", email), email)):
++            rc, out = self.decisao("F1", *args, "--push")
++            self.assertEqual(rc, 2, out)
++            self.assertNotIn(valor, out, "o trecho apareceu na saída")
++            self.assertNotIn("sdd-roadmap-varredura", out)
++            self.assertIn("a decisão", out)
++        self.assertEqual(self.commits_main(), antes)
++
++    def test_a_dispensa_nao_vale_na_decisao(self):
++        rc, out = self.decisao("F1", "--texto", "cliente %s docs-varredura: aceito — exemplo" % s1.cpf_valido(), "--push")
++        self.assertEqual(rc, 2, out)
++        self.assertIn("docs-varredura:", out)
++        self.assertEqual(self.no_bare(ARQ), None)
++
++    def test_sem_gitleaks_recusa_e_com_a_opcao_aplica_as_regras_proprias(self):
++        env = self.env_sem_gitleaks()
++        rc, out = self.decisao("F1", "--texto", "limpa", "--push", env=env)
++        self.assertEqual(rc, 2, out)
++        self.assertIn("--aceito-nao-conferido", out)
++        cpf = s1.cpf_valido()
++        rc, out = self.decisao("F1", "--texto", "cliente %s" % cpf, "--aceito-nao-conferido", "--push", env=env)
++        self.assertEqual(rc, 2, out)
++        self.assertNotIn(cpf, out)
++        rc, out = self.decisao("F1", "--texto", "limpa", "--aceito-nao-conferido", "--push", env=env)
++        self.assertEqual(rc, 0, out)
++        self.assertIn("não rodou", out)
++
++
++class AT006_Prompt(Base):
++    def setUp(self):
++        super().setUp()
++        self.no_semente("sdd/frentes/F2.md", f38.ficha())
++
++    def prompt(self) -> str:
++        rc, out = self.le("ficha", "F2", "--prompt")
++        self.assertEqual(rc, 0, out)
++        return out
++
++    def test_sem_decisoes_o_prompt_de_sempre(self):
++        self.assertEqual(self.prompt().strip(), "PROMPT_SECRETO comece pelo editor.")
++
++    def test_decididas_depois_propostas_sem_as_substituidas(self):
++        sem = self.prompt()
++        self.no_semente("sdd/anexos/F2/desenho.md", s1.LIMPO)
++        texto = (CABECALHO.replace("F1", "F2")
++                 + "- DEC-1 · 2026-12-13 · proposta por agente · anexo primeiro\n"
++                 + "- DEC-2 · 2026-12-13 · decidida por Roberto · quatro fatias\n"
++                 + "- DEC-3 · 2026-12-14 · decidida por Roberto · anexo primeiro · substitui DEC-1\n"
++                 + "- DEC-4 · 2026-12-14 · proposta · versão do gravador na s3\n"
++                 + "- DEC-5 · 2026-12-14 · decidida por Roberto · três fatias · substitui DEC-2\n")
++        self.no_semente("sdd/decisoes/F2.md", texto)
++        com = self.prompt()
++        self.assertTrue(com.startswith(sem.rstrip("\n")), com)
++        fim = com.rstrip("\n").splitlines()
++        self.assertEqual(fim[-8:], [
++            "",
++            "Anexos da frente (sdd/anexos/F2/): desenho.md",
++            "",
++            "Decisões da frente (sdd/decisoes/F2.md):",
++            "- DEC-3 · 2026-12-14 · decidida por Roberto · anexo primeiro",
++            "- DEC-5 · 2026-12-14 · decidida por Roberto · três fatias",
++            "Propostas, a confirmar com a pessoa:",
++            "- DEC-4 · 2026-12-14 · proposta · versão do gravador na s3",
++        ])
++
++    def test_linha_fora_do_molde_avisa_sem_esconder_as_boas(self):
++        self.no_semente("sdd/decisoes/F2.md", CABECALHO + "- DEC-1 · 2026-12-13 · proposta · boa\nlixo solto\n")
++        out = self.prompt()
++        self.assertIn("- DEC-1 · 2026-12-13 · proposta · boa", out)
++        self.assertIn("1 linha(s) fora do molde", out)
++
++
++class AT007_Leitor(Base):
++    def test_decisoes_lista_com_o_estado(self):
++        self.ok("F1", "--texto", "um", "--por", "agente")
++        self.ok("F1", "--confirma", "DEC-1", "--por", "Roberto")
++        rc, out = self.le("decisoes", "F1")
++        self.assertEqual(rc, 0, out)
++        self.assertIn("- DEC-1 · %s · proposta por agente · um  → substituída por DEC-2" % HOJE, out)
++        self.assertIn("- DEC-2 · %s · decidida por Roberto · um · substitui DEC-1  → vale" % HOJE, out)
++        rc, out = self.le("decisoes", "F2")
++        self.assertEqual(rc, 11, out)
++
++    def test_checar(self):
++        boa = CABECALHO + "- DEC-1 · 2026-12-13 · proposta · a\n- DEC-2 · 2026-12-13 · decidida por R · a · substitui DEC-1\n"
++        rc, out = self.le("decisoes", "--checar", self.arquivo("boa.md", boa))
++        self.assertEqual(rc, 0, out)
++        ruins = {
++            "repetido": "- DEC-1 · 2026-12-13 · proposta · a\n- DEC-1 · 2026-12-13 · proposta · b\n",
++            "inexistente": "- DEC-1 · 2026-12-13 · proposta · a · substitui DEC-5\n",
++            "duas vezes": ("- DEC-1 · 2026-12-13 · proposta · a\n- DEC-2 · 2026-12-13 · proposta · b · substitui DEC-1\n"
++                           "- DEC-3 · 2026-12-13 · proposta · c · substitui DEC-1\n"),
++            "solta": "- DEC-1 · 2026-12-13 · proposta · a\ntexto solto\n",
++            "decidida sem quem": "- DEC-1 · 2026-12-13 · decidida · a\n",
++        }
++        for nome, texto in ruins.items():
++            rc, out = self.le("decisoes", "--checar", self.arquivo("ruim.md", texto))
++            self.assertEqual(rc, 2, "%s: %s" % (nome, out))
++            self.assertRegex(out, r"ruim\.md:\d+", nome)
++
++
++class AT008_Concorrencia(Base):
++    def entre_tentativas(self, texto: str) -> None:
++        """Outra sessão acrescenta uma decisão entre a busca e o push: o remoto recusa o 1º push e põe a dela na main."""
++        b = self.clone("b")
++        self.escreve(b, ARQ, texto)
++        self.commit(b, "roadmap: decisao F1 (outra sessão)")
++        self.git(b, "push", "-q", "origin", "HEAD:refs/heads/outra")
++        sha = self.git(b, "rev-parse", "HEAD").strip()
++        cont = self.tmp / "recusas"
++        cont.write_text("0", encoding="utf-8")
++        h = self.bare / "hooks" / "pre-receive"
++        h.write_text("#!/bin/sh\nif [ \"$(cat '%s')\" = 0 ]; then echo 1 > '%s'; "
++                     "env -u GIT_QUARANTINE_PATH git update-ref refs/heads/main %s; exit 1; fi\nexit 0\n"
++                     % (cont.as_posix(), cont.as_posix(), sha), encoding="utf-8")
++        h.chmod(0o755)
++
++    def setUp(self):
++        super().setUp()
++        self.base_dec = CABECALHO + "- DEC-1 · 2026-12-13 · proposta · primeira\n"
++        self.no_semente(ARQ, self.base_dec)
++
++    def test_a_da_outra_sessao_fica_e_o_codigo_sobe(self):
++        self.entre_tentativas(self.base_dec + "- DEC-2 · 2026-12-13 · proposta · OUTRA_SESSAO\n")
++        out = self.ok("F1", "--texto", "MINHA_SESSAO")
++        self.assertIn("o código mudou: DEC-2 → DEC-3", out)
++        self.assertEqual(self.linhas()[1:], ["- DEC-2 · 2026-12-13 · proposta · OUTRA_SESSAO",
++                                             "- DEC-3 · %s · proposta · MINHA_SESSAO" % HOJE])
++
++    def test_alvo_substituido_no_meio_recusa(self):
++        self.entre_tentativas(self.base_dec + "- DEC-2 · 2026-12-13 · decidida por Bia · outra · substitui DEC-1\n")
++        rc, out = self.decisao("F1", "--confirma", "DEC-1", "--por", "Roberto", "--push")
++        self.assertEqual(rc, 2, out)
++        self.assertIn("já não vale", out)
++
++    def test_o_mesmo_pedido_ja_na_padrao_sai_0(self):
++        self.entre_tentativas(self.base_dec + "- DEC-2 · %s · proposta · MINHA_SESSAO\n" % HOJE)
++        out = self.ok("F1", "--texto", "MINHA_SESSAO")
++        self.assertIn("já tem esta decisão", out)
++        self.assertEqual(len(self.linhas()), 2)
++
++
++class AT009_QuadroIgual(Base):
++    def test_quadro_e_estado_iguais_com_e_sem_decisoes(self):
++        antes = {cmd: self.doc_json(cmd) for cmd in ("quadro", "estado")}
++        self.no_semente("sdd/decisoes/F2.md", CABECALHO.replace("F1", "F2")
++                        + "- DEC-1 · 2026-12-13 · decidida por Roberto · DECISAO_CONTEUDO\n")
++        for cmd in ("quadro", "estado"):
++            rc, doc, bruto = self.doc_json(cmd)
++            self.assertEqual(rc, 0, bruto)
++            self.assertEqual(s1.sem_commit(doc), s1.sem_commit(antes[cmd][1]), cmd)
++            for proibido in ("DECISAO_CONTEUDO", "sdd/decisoes", "DEC-1"):
++                self.assertNotIn(proibido, bruto, cmd)
++
++    def test_encerrar_continua_gravando_a_chave_decisao_da_fila(self):
++        self.ok("F1", "--texto", "datada")
++        rc, out = self.grava("encerrar", "F1", "--motivo", "entregue", "--data", "2026-12-13", "--push")
++        self.assertEqual(rc, 0, out)
++        self.assertIn("- decisao: encerrada 2026-12-13, entregue", self.no_bare())
++
++
++class AT010_Docs(unittest.TestCase):
++    def test_uso_do_gravador_e_do_leitor(self):
++        t = GRAVAR.read_text(encoding="utf-8")
++        uso = t[t.index("# USO-INICIO"):t.index("# USO-FIM")]
++        for termo in ("decisao <ID> --texto", "--confirma DEC-<n>", "--substitui DEC-<n>", "sdd/decisoes/<ID>.md",
++                      "proposta"):
++            self.assertIn(termo, uso, termo)
++        ler = (RAIZ / "sdd" / "bin" / "roadmap.sh").read_text(encoding="utf-8")
++        self.assertIn("roadmap.sh decisoes <ID>", ler[ler.index("# USO-INICIO"):ler.index("# USO-FIM")])
++
++    def test_skill_sdd_roadmap(self):
++        t = (SKILLS / "sdd-roadmap" / "SKILL.md").read_text(encoding="utf-8")
++        self.assertIn("**Decisão datada**", t)
++        bloco = t[t.index("**Decisão datada**"):][:2500]
++        for termo in ("decisao <ID> --texto", "--confirma", "proposta", "--decidida", "--por", "OK", "--push",
++                      "dado pessoal", "decisao:"):
++            self.assertIn(termo, bloco, termo)
++
++    def test_molde_da_ficha(self):
++        t = (RAIZ / "sdd" / "templates" / "FICHA_FRENTE_TEMPLATE.md").read_text(encoding="utf-8")
++        secao = t[t.index("## Decisões"):t.index("## Perguntas abertas")]
++        self.assertIn("roadmap-gravar.sh decisao", secao)
++
++    def test_docs(self):
++        for doc in ("docs/fronts-queue.md", "docs/pt-BR/fronts-queue.md"):
++            t = (RAIZ / doc).read_text(encoding="utf-8")
++            for termo in ("decisao <ID> --texto", "sdd/decisoes/<ID>.md", "--confirma DEC-<n>", "roadmap.sh decisoes",
++                          "filter-repo"):
++                self.assertIn(termo, t, "%s sem %s" % (doc, termo))
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT004_Recusas)
+test_no_teto_exato_passa (test_f62_decisao.AT004_Recusas) ... ok
+test_recusa_sem_commit (test_f62_decisao.AT004_Recusas) ... ok
+Ran 2 tests in 4.148s
+OK
+[exit=0]

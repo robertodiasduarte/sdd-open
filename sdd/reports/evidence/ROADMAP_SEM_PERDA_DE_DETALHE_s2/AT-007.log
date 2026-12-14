@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT007_Leitor)
+test_checar (test_f62_decisao.AT007_Leitor) ... ok
+test_decisoes_lista_com_o_estado (test_f62_decisao.AT007_Leitor) ... ok
+Ran 2 tests in 1.907s
+OK
+[exit=0]

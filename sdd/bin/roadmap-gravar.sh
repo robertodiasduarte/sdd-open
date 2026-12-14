@@ -347,7 +347,7 @@ if VERBO in ("encerrar", "descartar", "decisao"):
     if VERBO != "decisao" and not OPC.get("--motivo", "").strip():
         uso("%s pede --motivo" % VERBO, "diga em poucas palavras por que a frente %s." %
             ("acabou" if VERBO == "encerrar" else "saiu"))
-    DATA = OPC.get("--data") or datetime.date.today().isoformat()
+    DATA = OPC["--data"] if "--data" in OPC else datetime.date.today().isoformat()   # "" é data fora do molde
     try:
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", DATA):
             raise ValueError
@@ -1030,6 +1030,11 @@ def montar_decisao(atual):
             recusa("a DEC-%d já está decidida; nada foi enviado" % ALVO_DEC,
                    "--confirma vale para uma proposta; para mudar uma decisão, use --texto … --substitui DEC-%d."
                    % ALVO_DEC)
+        if "docs-varredura:" in proposta.texto.lower():
+            # revisão do código, rodada 1, R1: uma proposta editada à mão não traz a dispensa para a linha decidida
+            recusa("a DEC-%d traz a dispensa \"docs-varredura:\", que não vale numa decisão; nada foi enviado" % ALVO_DEC,
+                   "grave a decisão com o texto sem a dispensa: decisao %s --texto … --decidida --por <quem> "
+                   "--substitui DEC-%d." % (FID, ALVO_DEC))
         texto, est = proposta.texto, "decidida"
     n = DEC.proximo(lidas)
     linha = DEC.nova_linha(n, DATA, est, quem, texto, alvo)

@@ -123,6 +123,7 @@ class AT004_Recusas(Base):
             (("F1", "--texto", "x", "--por", "p" * 61), 2),
             (("F1", "--texto", "x", "--por", "Ana · Bia"), 2),
             (("F1", "--texto", "x", "--data", "13/12/2026"), 64),
+            (("F1", "--texto", "x", "--data", ""), 64),
             (("F1", "--texto", "x", "--data", futuro), 2),
             (("F1", "--texto", "x", "--substitui", "D2"), 64),
             (("F1",), 64),
@@ -139,8 +140,8 @@ class AT004_Recusas(Base):
         self.ok("F1", "--texto", "x" * 500, "--por", "p" * 60)
 
 
-@unittest.skipUnless(s1.TEM_GITLEAKS, "a varredura de segredo precisa do gitleaks")
 class AT005_Varredura(Base):
+    @unittest.skipUnless(s1.TEM_GITLEAKS, "a varredura de segredo precisa do gitleaks")
     def test_dado_pessoal_no_texto_e_no_por_recusado_sem_o_trecho(self):
         antes = self.commits_main()
         cpf, email = s1.cpf_valido(), s1.email_de_pessoa()
@@ -153,6 +154,15 @@ class AT005_Varredura(Base):
             self.assertIn("a decisão", out)
         self.assertEqual(self.commits_main(), antes)
 
+    def test_a_proposta_editada_a_mao_com_a_dispensa_nao_e_confirmada(self):
+        # revisão do código, rodada 1, R1: o texto copiado pelo --confirma passa pela mesma recusa da dispensa
+        self.no_semente(ARQ, CABECALHO + "- DEC-1 · 2026-12-13 · proposta · exemplo docs-varredura: aceito — x\n")
+        rc, out = self.decisao("F1", "--confirma", "DEC-1", "--por", "Roberto", "--push")
+        self.assertEqual(rc, 2, out)
+        self.assertIn("docs-varredura:", out)
+        self.assertEqual(len(self.linhas()), 1)
+
+    @unittest.skipUnless(s1.TEM_GITLEAKS, "a varredura de segredo precisa do gitleaks")
     def test_a_dispensa_nao_vale_na_decisao(self):
         rc, out = self.decisao("F1", "--texto", "cliente %s docs-varredura: aceito — exemplo" % s1.cpf_valido(), "--push")
         self.assertEqual(rc, 2, out)

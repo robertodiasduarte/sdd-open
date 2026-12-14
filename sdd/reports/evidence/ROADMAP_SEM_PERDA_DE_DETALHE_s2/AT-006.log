@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_decisao.AT006_Prompt)
+test_decididas_depois_propostas_sem_as_substituidas (test_f62_decisao.AT006_Prompt) ... ok
+test_linha_fora_do_molde_avisa_sem_esconder_as_boas (test_f62_decisao.AT006_Prompt) ... ok
+test_sem_decisoes_o_prompt_de_sempre (test_f62_decisao.AT006_Prompt) ... ok
+Ran 3 tests in 1.935s
+OK
+[exit=0]

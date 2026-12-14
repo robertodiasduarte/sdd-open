@@ -1,0 +1,3 @@
+{"achado": "R1", "arquivo": "sdd/bin/roadmap-gravar.sh", "linha": 1033, "severidade": "HIGH", "confianca": "PLAUSIBLE", "resumo": "O texto copiado por --confirma não passa pelo bloqueio explícito de docs-varredura:, podendo preservar uma dispensa de dado pessoal."}
+{"achado": "R2", "arquivo": "sdd/bin/roadmap-gravar.sh", "linha": 350, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "--data vazio é convertido na data atual em vez de ser recusado como data fora do molde."}
+{"achado": "R3", "arquivo": "tests/test_f62_decisao.py", "linha": 142, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "O skipUnless da classe pula também o teste do comportamento sem gitleaks quando a ferramenta está ausente."}
