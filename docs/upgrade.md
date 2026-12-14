@@ -7,6 +7,9 @@ exists, and `sync` only regenerates the adapters. `upgrade` is what brings the n
 what belongs to the package and you did not edit, puts the new version **next to** each file you edited, and commits
 nothing.
 
+Just want the short step-by-step and a ready-made text to tell your students? See
+[Update your SDD Open](update-your-sdd-open.md).
+
 ## How you find out
 
 - `doctor` shows the project version, the package version and the latest published one:
@@ -40,6 +43,22 @@ bash ~/sdd-open/bin/sdd-open.sh upgrade                 # show the plan again an
 No `~/sdd-open` folder? First run the `git clone` from [Install](quickstart.md#1-install).
 With the package downloaded from the Releases page, replace `~/sdd-open` with the extracted folder
 (`sdd-open-v2.18.0`).
+
+## Package behind
+
+Before writing anything, `upgrade` and `init` (also with `--dry-run`) check whether the package folder is the latest
+published version, with the same query `doctor` uses. If a version newer than the package's has shipped, they stop with
+`🛑 este pacote (<versão>) está atrás da última versão publicada (<versão>)` (this package is behind the latest
+published version), exit with code `64` and do not change a single byte of the project: without this stop, they would
+install the old version. The fix comes on the next line. With the package in a clone, run the 3 `git -C ~/sdd-open …`
+commands from [The commands](#the-commands) (`fetch`, `checkout publicada` and `pull`) and the same command again. With
+the folder downloaded from the Release, download the Release of the published version and run the same command from the
+new folder.
+
+Offline (or with the query refused), the check does not happen: a line
+`ℹ️  versão do pacote: não conferida — <motivo>` (package version: not checked) appears and the command carries on.
+With the check turned off (`check_updates: false` or `SDD_OPEN_CHECK_UPDATES=0`), it carries on with no new line; that
+is also how to carry on on purpose with a package that is behind.
 
 ## The signature
 
@@ -114,4 +133,5 @@ does not look like the project's version (fewer than half of the files match), t
 
 `0` upgraded, up to date, dry run or cancelled · `1` write failure (run again, it resumes) · `2` the package does not
 match the published one (nothing was written) · `64` usage or precondition: no record and no `--de`, `--de` that is
-not a package, package older than the project, project from `main` with unpublished files, unknown package version.
+not a package, package older than the project, package behind the latest published version, project from `main` with
+unpublished files, unknown package version.
