@@ -27,6 +27,13 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
+## F61 Agente de código sem acesso aos segredos e .mcp.json conferido
+- features: AGENTE_DO_ALUNO_SEGURO
+- por que: ataques de 2026 (ARTEX, worms do npm, injeção em agentes) miram o agente de código; nada confere o .mcp.json do projeto, o acesso do agente ao .env nem a espera por versão nova de pacote (investigação RDD, D-4, 13/12)
+- prioridade: alta
+- esforco: girafa
+- proxima: /sdd-brainstorm; parte mínima, antes da Ronda (F67) rodar sozinha
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -230,13 +237,6 @@ corte: v2.31.1
 - prioridade: média
 - esforco: girafa
 - decisao: encerrada 2026-12-11, s1 (v2.48.0) e s2 (v2.50.0) publicadas; código da frente, da feature e da fatia
-
-## F61 Agente de código sem acesso aos segredos e .mcp.json conferido
-- features: AGENTE_DO_ALUNO_SEGURO
-- por que: ataques de 2026 (ARTEX, worms do npm, injeção em agentes) miram o agente de código; nada confere o .mcp.json do projeto, o acesso do agente ao .env nem a espera por versão nova de pacote (investigação RDD, D-4, 13/12)
-- prioridade: alta
-- esforco: girafa
-- proxima: /sdd-brainstorm; parte mínima, antes da Ronda (F67) rodar sozinha
 
 ## F63 Segurança da plataforma: diagnóstico Vercel e Cloudflare no SDD Open
 - features: SEGURANCA_PLATAFORMA
