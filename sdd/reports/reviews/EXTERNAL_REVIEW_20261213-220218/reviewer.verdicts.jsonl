@@ -1,0 +1,1 @@
+{"achado": "R1", "arquivo": "sdd/bin/decisoes.py", "linha": 58, "severidade": "MED", "confianca": "CONFIRMED", "resumo": "Uma proposta com autor composto apenas de espaços passa no --checar e é omitida do Prompt de início sem aviso."}

@@ -1,0 +1,18 @@
+$ python3 -B -m unittest -v test_f62_decisao.AT007_Leitor.test_checar  (código de antes do conserto R1 da rodada 2)
+test_checar (test_f62_decisao.AT007_Leitor) ... FAIL
+
+======================================================================
+FAIL: test_checar (test_f62_decisao.AT007_Leitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_decisao.py", line 257, in test_checar
+    self.assertEqual(rc, 2, "%s: %s" % (nome, out))
+AssertionError: 0 != 2 : decidida por em branco: decisões válidas: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-qw2b5xd2/ruim.md.
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.637s
+
+FAILED (failures=1)
+[exit=1]

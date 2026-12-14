@@ -1,0 +1,1 @@
+{"achado": "R1", "veredito": "DISAGREE_EVIDENCE", "justificativa": "O parser trata autor com espaços via strip() or None, gerando estado proposta válido (sem por), que o prompt exibe normalmente; não há omissão silenciosa."}
