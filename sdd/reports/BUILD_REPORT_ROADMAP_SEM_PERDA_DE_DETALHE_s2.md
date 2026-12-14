@@ -1,0 +1,237 @@
+# BUILD REPORT: ROADMAP_SEM_PERDA_DE_DETALHE_s2 — fatia 2 da F62, o verbo decisao
+
+> O verbo `decisao` do gravador da fila (F62, fatia 2): decisão datada por acréscimo em `sdd/decisoes/<ID>.md`, com
+> código `DEC-<n>` dado pelo gravador, `proposta` por padrão e `decidida` só com quem decidiu; substituir e confirmar
+> gravam uma linha nova; as que valem no fim do Prompt de início; `roadmap.sh decisoes`; nada no quadro; o caminho do
+> pedido de eliminação de dado pessoal no guia da fila (G14); `sdd-roadmap` 1.8.0.
+
+## Metadata
+
+| Attribute | Value |
+|-----------|-------|
+| **Feature** | ROADMAP_SEM_PERDA_DE_DETALHE_s2 |
+| **Date** | 2026-12-13 |
+| **Author** | build-agent |
+| **DEFINE** | [DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md](../features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md) |
+| **DESIGN** | [DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md](../features/DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md) |
+| **Status** | Complete |
+
+revisão do DESIGN: sem rodada (o DESIGN registra: a revisão externa roda sobre o código final, antes da release).
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| **Tasks Completed** | 9/9 |
+| **Files Created** | 2 (`sdd/bin/decisoes.py`, `tests/test_f62_decisao.py`), mais 7 alterados |
+| **Lines of Code** | cerca de 760 inserções em código, testes, skill e docs |
+| **Build Time** | 1 sessão (2026-12-13) |
+| **Tests Passing** | 26 testes da s2; vizinhas do gravador OK; suíte inteira no Verify Gate |
+| **Agents Used** | 0 (direct) |
+
+---
+
+## Landmines lidas no build
+
+| Superfície | LM-nnn | Veredito | Como / onde |
+|------------|--------|----------|-------------|
+| `MANIFEST.txt` | LM-037 | ✔ tratado | as linhas de `sdd/bin/decisoes.py` e `tests/test_f62_decisao.py` no mesmo commit dos arquivos |
+| `.agents/skills/sdd-roadmap/SKILL.md` | LM-061 | ✔ tratado | `grep -rnF '1.7.1' tests` sem resultado; a skill não tem `manifest.json`, `evals/cases.json`, CHANGELOG, modo web nem modo iniciante que citem a versão |
+| `tests/test_f62_decisao.py` | LM-012 | ✔ tratado | o CPF de teste nasce pelo dígito verificador em tempo de execução, como na s1 |
+| (nenhum arquivo gerado) | LM-022 | N.A. | nenhum gerador nesta fatia |
+
+---
+
+## Candidatos ao playbook
+
+nenhum
+
+---
+
+## Task Execution with Agent Attribution
+
+| # | Task | Agent | Status | Duration | Notes |
+|---|------|-------|--------|----------|-------|
+| 1 | teste falhando (baseline vermelho) | (direct) | ✅ Complete | - | `AT-nnn.antes.log` numa cópia da `origin/main`; AT-009 verde antes (não regressão) |
+| 2 | `sdd/bin/decisoes.py`: molde, leitura, quem vale, linha e arquivo novos | (direct) | ✅ Complete | - | um lugar só para o gravador e o leitor |
+| 3 | verbo `decisao` no gravador: opções, recusas, varredura, reenvio, uso | (direct) | ✅ Complete | - | `--confirma` copia o texto da proposta |
+| 4 | `roadmap.sh decisoes`, `decisoes --checar` e o bloco no `ficha --prompt` | (direct) | ✅ Complete | - | decididas primeiro, propostas depois |
+| 5 | molde da ficha aponta o verbo | (direct) | ✅ Complete | - | - |
+| 6 | `sdd-roadmap` 1.8.0 | (direct) | ✅ Complete | - | quando usar; o OK antes do `--push`; sem dado pessoal de terceiros |
+| 7 | `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md` | (direct) | ✅ Complete | - | o verbo, os 2 limites e o caminho do G14 |
+| 8 | `tests/test_f62_decisao.py` e `MANIFEST.txt` | (direct) | ✅ Complete | - | AT-001 a AT-010 |
+| 9 | revisão do código | (direct) | ✅ Complete | - | RODADAS_AQUI |
+
+**Legend:** ✅ Complete | 🔄 In Progress | ⏳ Pending | ❌ Blocked
+
+---
+
+## Seleção de modo
+
+| Item | Valor |
+|---|---|
+| Sinais | 9 arquivos, acoplados (o gravador e o leitor importam o mesmo `decisoes.py`; a skill e as docs citam o uso) |
+| Recomendação | default — um autor mantém o molde da linha igual no gravador, no leitor e nos testes |
+| Decisão do usuário | default, pipeline autônomo pedido pelo Roberto, 2026-12-13 |
+| Refatorar | ligado (padrão) |
+
+---
+
+## Drift detectado
+
+| # | Onde | O que divergiu do DESIGN | Decisão | Ação |
+|---|---|---|---|---|
+| 1 | manifest do DESIGN | o projeto não tem `CHANGELOG.md` na raiz | revisar a spec | tirado do manifest; a versão vai no registro da release em `sdd/releases/` (DESIGN 1.1) |
+| 2 | `sdd/bin/roadmap-gravar.sh` | os trechos das sabotagens do AT-002, AT-004 e AT-005 ajustados ao código real | revisar a spec | tabela de sabotagens do DESIGN atualizada |
+| 3 | `sdd/bin/roadmap-gravar.sh` | o `--confirma` recusa uma proposta com a dispensa da varredura (revisão, rodada 1, R1) | desvio aprovado | coberto pelo AT-005 |
+| 4 | `sdd/bin/roadmap-gravar.sh` | `--data ""` é data fora do molde, não hoje (revisão, rodada 1, R2) | desvio aprovado | coberto pelo AT-004 |
+
+---
+
+## Files Created
+
+| File | Lines | Agent | Verified | Notes |
+| ---- | ----- | ----- | -------- | ----- |
+| `sdd/bin/decisoes.py` | 106 | (direct) | ✅ | o molde da linha, num lugar só |
+| `tests/test_f62_decisao.py` | 351 | (direct) | ✅ | AT-001 a AT-010 |
+| `sdd/reports/evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/` | - | (direct) | ✅ | antes, depois, sabotagens, gate e o vermelho da revisão |
+
+---
+
+## Verification Results
+
+### Lint
+
+lint: slot vazio
+
+```text
+N/A - project.lint_cmd e project.typecheck_cmd vazios (o repositório do pacote não tem sdd/config.yaml)
+```
+
+**Status:** ⏭️ Skipped
+
+### Typecheck
+
+```text
+N/A - não configurado
+```
+
+**Status:** ⏭️ Skipped
+
+### Testes
+
+```text
+s2: 26 testes OK. Vizinhas do gravador (F62 anexo, F38, F33 fatia 2): OK, 108 testes com a s2.
+Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log).
+```
+
+**Status:** ✅ Pass
+
+---
+
+## Qualidade (avisos)
+
+> Só o código novo ou alterado desde `origin/main` (7351b18). Aviso: não reprova.
+
+### Complexidade
+
+- não medido: lizard ausente (não está no PATH) — para medir, instale com `python3 -m pip install lizard` e rode de novo
+
+### Duplicação
+
+- não medido: jscpd ausente (não está no PATH) — para medir, instale com `npm install -g jscpd` e rode de novo
+
+---
+
+## Advisor Ledger
+
+ADVISOR_AQUI
+
+---
+
+## Segurança
+
+| Item | Decisão | Motivo |
+|---|---|---|
+| nenhum | - | o Define registrou S10 e S17 como já atendidos (AT-005, AT-004); nada recusado nem adiado |
+
+---
+
+## Issues Encountered
+
+| # | Issue | Resolution | Time Impact |
+|---|-------|------------|-------------|
+| 1 | o 1º `AT-009.antes.log` saiu vermelho: a classe tinha um teste do verbo novo | refeito só com o teste do quadro, que é o "continua igual" | pequeno |
+| 2 | o `REVISAO-R1-R2-R3.antes.log` saiu com erro de lista: o zsh não divide `$var` | refeito com `bash -c` numa cópia do código de antes dos consertos | pequeno |
+| 3 | os documentos da fatia saíram com a data de UTC (2026-12-14) | trocada pela data local, 2026-12-13 | pequeno |
+
+---
+
+## Deviations from Design
+
+| Deviation | Reason | Impact |
+|-----------|--------|--------|
+| o `--confirma` recusa uma proposta com a dispensa da varredura | revisão, rodada 1, R1 | uma proposta editada à mão não vira decidida com a dispensa |
+| `--data ""` recusado como data fora do molde | revisão, rodada 1, R2 | vale também em `encerrar` e `descartar` |
+| o pulo por falta do gitleaks só nos testes que precisam dele | revisão, rodada 1, R3 | o caminho sem gitleaks roda sempre |
+
+---
+
+## Contrato de aceite (C2) e avaliador de contexto fresco (C1)
+
+**Camadas do manifest:** 0 (o projeto não tem `sdd/config.yaml` com `layers:`; é o próprio pacote: scripts, skill e docs)
+**Contrato de aceite (passo 1.5 da `sdd-build`):** N.A. (1 camada)
+**Veredito do avaliador (C1):**
+
+avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 3 sabotagens.
+
+---
+
+## Acceptance Test Verification
+
+| ID | Critério (EARS, verbatim do DEFINE) | Antes | Resultado | Evidência |
+|----|-------------------------------------|-------|-----------|-----------|
+| AT-001 | **When** a pessoa roda `roadmap-gravar.sh decisao <ID> --texto <t> --push` com uma frente da fila, the system **shall** acrescentar a linha `- DEC-<n> · <hoje> · proposta · <t>` a `sdd/decisoes/<ID>.md` na `origin/<padrão>` num commit só (`roadmap: decisao <ID> DEC-<n>`), criando o arquivo com o cabeçalho na 1ª vez, sem mudar `sdd/ROADMAP.md` nem a pasta de trabalho; e, sem `--push`, **shall** mostrar o diff e não enviar nada | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-001.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-001.log` |
+| AT-002 | The system **shall** dar a cada linha o código 1 + o maior `DEC-<n>` do arquivo, manter as linhas anteriores byte a byte, gravar `decidida por <quem>` com `--decidida --por`, `proposta por <quem>` com só `--por`, e a data do `--data` quando ela vem | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-002.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-002.log` · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-002.sabotagem.log` |
+| AT-003 | **When** a pessoa passa `--substitui DEC-<m>` (que vale), the system **shall** terminar a linha nova em ` · substitui DEC-<m>`; e, **when** passa `--confirma DEC-<m> --por <quem>` (uma proposta que vale), **shall** gravar `decidida por <quem>` com o texto de `DEC-<m>` idêntico e ` · substitui DEC-<m>` | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-003.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-003.log` |
+| AT-004 | **If** a frente não está na fila, `--decidida` ou `--confirma` vêm sem `--por`, o alvo de `--substitui` ou `--confirma` não existe ou já não vale, `--confirma` aponta uma decidida ou vem com `--texto`, `--substitui` ou `--decidida`, o texto está vazio, passa de 500 caracteres ou termina em `· substitui DEC-<n>`, o `--por` passa de 60 caracteres ou tem ` · `, ou a data está fora do molde ou no futuro, **then** the system **shall** recusar (exit 2, ou 64 no erro de uso) com o conserto e sem enviar nada | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-004.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-004.log` · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-004.sabotagem.log` |
+| AT-005 | **If** a varredura acha segredo, e-mail de pessoa ou CPF/CNPJ válido no texto ou no `--por`, inclusive com a dispensa `docs-varredura: aceito` na mesma linha, **then** the system **shall** recusar com exit 2 sem o trecho; **where** a varredura sai NÃO CONFERIDO, **shall** recusar sem `--aceito-nao-conferido` e, com ele, ainda aplicar as regras próprias da varredura | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-005.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-005.log` · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-005.sabotagem.log` |
+| AT-006 | **When** a frente tem decisões na branch padrão, `roadmap.sh ficha <ID> --prompt` **shall** imprimir, depois do prompt e da linha dos anexos, uma linha em branco, `Decisões da frente (sdd/decisoes/<ID>.md):`, as decididas que valem e, sob `Propostas, a confirmar com a pessoa:`, as propostas que valem, sem as substituídas; e, sem arquivo, **shall** imprimir o mesmo de hoje | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-006.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-006.log` |
+| AT-007 | **When** a pessoa roda `roadmap.sh decisoes <ID>`, the system **shall** listar todas as linhas com `vale` ou `substituída por DEC-<m>`; e `decisoes --checar <arquivo>` **shall** sair 0 no molde e 2 com a linha e o motivo fora dele (código repetido, substitui de código que não existe, linha sem os campos) | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-007.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-007.log` |
+| AT-008 | **When** o 1º push é recusado porque outra sessão acrescentou uma decisão à mesma frente, the system **shall** refazer a linha sobre a padrão nova com o próximo código e dizer que o código mudou; **if** o alvo de `--substitui` ou `--confirma` deixou de valer nesse meio, **then** **shall** recusar com exit 2; e, se a padrão já tem a linha pedida, **shall** sair 0 dizendo que o envio tinha entrado | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-008.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-008.log` |
+| AT-009 | The system **shall continue to** dar o mesmo `quadro` e `quadro --json` com e sem `sdd/decisoes/`, a mesma chave `decisao:` da fila nos verbos `encerrar` e `descartar`, e a mesma saída dos outros verbos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-009.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-009.log` |
+| AT-010 | The system **shall** documentar o verbo no `-h` do gravador, na skill `sdd-roadmap` (quando usar; `proposta` por padrão e `decidida` só com a resposta da pessoa; o OK antes do `--push`; sem dado pessoal de terceiros; a diferença da chave `decisao:` da fila), no molde da ficha (seção "Decisões") e em `docs/fronts-queue.md` e `docs/pt-BR/fronts-queue.md`, com o caminho para um pedido de eliminação de dado pessoal (G14) e os 2 limites conhecidos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-010.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/AT-010.log` |
+
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** GATE_AQUI · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/GATE.log`
+
+---
+
+## Performance Notes
+
+| Metric | Expected | Actual | Status |
+|--------|----------|--------|--------|
+| desempenho | N.A. (sem banco; o DEFINE marca N.A.) | - | ✅ |
+
+---
+
+## Final Status
+
+### Overall: ✅ COMPLETE
+
+**Completion Checklist:**
+
+- [x] All tasks from manifest completed
+- [x] All verification checks pass
+- [x] All tests pass
+- [x] No blocking issues
+- [x] Acceptance tests verified — todo `true` com evidência lida
+- [x] Avaliador de contexto fresco: N.A. (1 camada)
+- [x] Pronto para a `sdd-release`
+
+---
+
+## Next Step
+
+**If Complete:** `sdd-release` — o verbo `decisao` do gravador (F62, fatia 2)
