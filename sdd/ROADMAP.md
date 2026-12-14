@@ -41,6 +41,13 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
+## F70 Limites de gasto que bloqueiam: teto por usuário e operação cara desligável
+- features: LIMITES_DE_GASTO
+- proxima: /sdd-new-session e /sdd-brainstorm
+- por que: um robô numa rota sem limite gera conta de IA, banco ou hospedagem em horas; alerta de cobrança avisa, não bloqueia (revisão independente de 14/12)
+- prioridade: alta
+- esforco: girafa
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -273,13 +280,6 @@ corte: v2.31.1
 - depois de: F63
 - proxima: revisão externa das regras da Cloudflare; /sdd-brainstorm depois das frentes de prevenção; começa chamada à mão
 - por que: a F63 pôs a sdd-seguranca-plataforma no Open, mas só a pedido; a ronda mostra a nota ao abrir a frente (S6 da RDD, decisão do Roberto 13/12); começa pela revisão externa dos consertos da F63 não revisados de fora
-- prioridade: alta
-- esforco: girafa
-
-## F70 Limites de gasto que bloqueiam: teto por usuário e operação cara desligável
-- features: LIMITES_DE_GASTO
-- proxima: /sdd-new-session e /sdd-brainstorm
-- por que: um robô numa rota sem limite gera conta de IA, banco ou hospedagem em horas; alerta de cobrança avisa, não bloqueia (revisão independente de 14/12)
 - prioridade: alta
 - esforco: girafa
 
