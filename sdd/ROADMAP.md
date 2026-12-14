@@ -257,7 +257,7 @@ corte: v2.31.1
 ## F67 Ronda de segurança: a nota da plataforma ao abrir a frente
 - features: RONDA_SEGURANCA
 - depois de: F63
-- proxima: revisão externa das regras da Cloudflare; depois /sdd-brainstorm
+- proxima: revisão externa das regras da Cloudflare; /sdd-brainstorm depois das frentes de prevenção; começa chamada à mão
 - por que: a F63 pôs a sdd-seguranca-plataforma no Open, mas só a pedido; a ronda mostra a nota ao abrir a frente (S6 da RDD, decisão do Roberto 13/12); começa pela revisão externa dos consertos da F63 não revisados de fora
 - prioridade: alta
 - esforco: girafa
