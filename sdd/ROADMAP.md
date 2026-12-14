@@ -268,3 +268,10 @@ corte: v2.31.1
 - por que: contas e chaves são o risco mais concreto do app publicado (MFA, chave vazada); S7 da RDD, decisão do Roberto 13/12: vem depois da Ronda
 - prioridade: alta
 - esforco: girafa
+
+## F69 Isolamento entre usuários: um usuário não lê o dado de outro
+- features: ISOLAMENTO_ENTRE_USUARIOS
+- proxima: /sdd-new-session e /sdd-brainstorm
+- por que: a falha que mais expõe dado de cliente e que nenhum scanner de fora vê; RLS ligada não prova isolamento (revisão independente de 14/12 da investigação de segurança da RDD)
+- prioridade: alta
+- esforco: girafa
