@@ -235,6 +235,7 @@ corte: v2.31.1
 - por que: a skill seguranca-plataforma da RDD (S1 Vercel, S3 Cloudflare, publicadas 13/12) passa a fazer parte do SDD Open, decisão do Roberto 13/12; hoje o aluno não tem como conferir a plataforma onde o app roda
 - prioridade: alta
 - esforco: girafa
+- decisao: encerrada 2026-12-13, v2.54.2 publicada: a skill sdd-seguranca-plataforma (Vercel e Cloudflare, só leitura) no SDD Open; veredito CONCERNS; v2.54.0 e v2.54.1 ficaram sem Release; os consertos da rodada 4 e o do prazo, não revisados de fora, vão para a Ronda de segurança
 
 ## F64 Configuração do projeto guiada: diagnóstico e gravação conferida
 - features: CONFIGURAR_PROJETO
