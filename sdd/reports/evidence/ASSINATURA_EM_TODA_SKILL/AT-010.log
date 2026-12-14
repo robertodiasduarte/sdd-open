@@ -1,9 +1,37 @@
-$ cd tests && python3 -B -m unittest -v test_f66_abertura.Regressao
-test_auditor_nao_piora_nenhuma_skill (test_f66_abertura.Regressao.test_auditor_nao_piora_nenhuma_skill) ... ok
-test_frase_da_f55_sem_curto_continua_calada (test_f66_abertura.Regressao.test_frase_da_f55_sem_curto_continua_calada) ... ok
-
+$ python3 -B -m unittest discover -s tests -p 'test_f55_assinatura_verificar.py' && python3 -B -m unittest discover -s tests -p 'test_f22_versao.py' && python3 -B -m unittest discover -s tests -p 'test_conversa.py' && python3 -B -m unittest discover -s tests -p 'test_check_versions.py' && python3 -B -m unittest discover -s tests -p 'test_docs.py' && python3 -B -m unittest discover -s tests -p 'test_f36s4_auditar_skills.py' && python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py'
+.............................
 ----------------------------------------------------------------------
-Ran 2 tests in 2.474s
+Ran 29 tests in 71.340s
+
+OK
+........................................
+----------------------------------------------------------------------
+Ran 40 tests in 61.218s
+
+OK
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.040s
+
+OK
+................
+----------------------------------------------------------------------
+Ran 16 tests in 1.972s
+
+OK
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.040s
+
+OK
+...................................s.........
+----------------------------------------------------------------------
+Ran 45 tests in 8.807s
+
+OK (skipped=1)
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 130.536s
 
 OK
 [exit=0]

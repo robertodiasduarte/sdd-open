@@ -1,12 +1,7 @@
-$ cd tests && python3 -B -m unittest -v test_f66_abertura.CacheDoDia
-test_atalho_no_lugar_do_cache_nao_e_lido (test_f66_abertura.CacheDoDia.test_atalho_no_lugar_do_cache_nao_e_lido) ... ok
-test_cache_de_outro_dia_consulta_de_novo (test_f66_abertura.CacheDoDia.test_cache_de_outro_dia_consulta_de_novo) ... ok
-test_cache_fora_do_formato_e_ignorado (test_f66_abertura.CacheDoDia.test_cache_fora_do_formato_e_ignorado) ... ok
-test_duas_chamadas_uma_consulta (test_f66_abertura.CacheDoDia.test_duas_chamadas_uma_consulta) ... ok
-test_falha_vale_uma_hora (test_f66_abertura.CacheDoDia.test_falha_vale_uma_hora) ... ok
-
+$ cd tests && python3 -B -m unittest test_f66_abertura.CacheDoDia
+......
 ----------------------------------------------------------------------
-Ran 5 tests in 5.742s
+Ran 6 tests in 6.290s
 
 OK
 [exit=0]

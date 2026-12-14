@@ -1,10 +1,115 @@
-$ cd tests && python3 -B -m unittest test_f66_abertura.CopiaDaSkill   # na árvore de 57f54ae (antes da F66), com o teste novo
+$ cd tests && python3 -B -m unittest test_f66_abertura.CopiaDaSkill
+EEEEEE
+======================================================================
 ERROR: test_copia_de_fora_do_projeto_pede_checar_ambiente (test_f66_abertura.CopiaDaSkill.test_copia_de_fora_do_projeto_pede_checar_ambiente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 240, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_copia_do_cursor_tambem_conta (test_f66_abertura.CopiaDaSkill.test_copia_do_cursor_tambem_conta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 240, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_copia_gerada_velha_pede_sync (test_f66_abertura.CopiaDaSkill.test_copia_gerada_velha_pede_sync)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 240, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_mesma_versao_nao_avisa (test_f66_abertura.CopiaDaSkill.test_mesma_versao_nao_avisa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 240, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_skill_fora_do_projeto_nao_avisa (test_f66_abertura.CopiaDaSkill.test_skill_fora_do_projeto_nao_avisa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 240, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_versao_do_projeto_fora_do_formato_nao_e_repetida (test_f66_abertura.CopiaDaSkill.test_versao_do_projeto_fora_do_formato_nao_e_repetida)
-Ran 6 tests in 0.005s
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 240, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
 FAILED (errors=6)
 [exit=1]

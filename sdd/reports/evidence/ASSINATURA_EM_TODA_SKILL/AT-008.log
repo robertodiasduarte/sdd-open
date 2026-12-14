@@ -1,9 +1,7 @@
-$ cd tests && python3 -B -m unittest -v test_f66_abertura.NuncaBloqueia
-test_matriz (test_f66_abertura.NuncaBloqueia.test_matriz) ... ok
-test_stdin_fechado_nao_pergunta (test_f66_abertura.NuncaBloqueia.test_stdin_fechado_nao_pergunta) ... ok
-
+$ cd tests && python3 -B -m unittest test_f66_abertura.NuncaBloqueia
+.......
 ----------------------------------------------------------------------
-Ran 2 tests in 1.772s
+Ran 7 tests in 8.794s
 
 OK
 [exit=0]

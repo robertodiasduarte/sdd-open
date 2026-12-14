@@ -1,11 +1,7 @@
-$ cd tests && python3 -B -m unittest -v test_f66_abertura.Desatualizado
-test_com_o_clone_do_guia (test_f66_abertura.Desatualizado.test_com_o_clone_do_guia) ... ok
-test_nao_conferida_e_atrasada (test_f66_abertura.Desatualizado.test_nao_conferida_e_atrasada) ... ok
-test_projeto_a_frente_da_publicada_esta_em_dia (test_f66_abertura.Desatualizado.test_projeto_a_frente_da_publicada_esta_em_dia) ... ok
-test_sem_o_clone (test_f66_abertura.Desatualizado.test_sem_o_clone) ... ok
-
+$ cd tests && python3 -B -m unittest test_f66_abertura.Desatualizado
+.....
 ----------------------------------------------------------------------
-Ran 4 tests in 2.189s
+Ran 5 tests in 2.715s
 
 OK
 [exit=0]

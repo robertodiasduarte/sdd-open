@@ -1,8 +1,67 @@
-$ cd tests && python3 -B -m unittest test_f66_abertura.ConferidaEmDia   # na árvore de 57f54ae (antes da F66), com o teste novo
+$ cd tests && python3 -B -m unittest test_f66_abertura.ConferidaEmDia
+EEEE
+======================================================================
 ERROR: test_com_inicio_a_frase_da_f55 (test_f66_abertura.ConferidaEmDia.test_com_inicio_a_frase_da_f55)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_registro_sem_a_linha_gravado (test_f66_abertura.ConferidaEmDia.test_registro_sem_a_linha_gravado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_sem_os_scripts_irmaos_nao_quebra (test_f66_abertura.ConferidaEmDia.test_sem_os_scripts_irmaos_nao_quebra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_uma_linha_curta (test_f66_abertura.ConferidaEmDia.test_uma_linha_curta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+----------------------------------------------------------------------
 Ran 4 tests in 0.003s
+
 FAILED (errors=4)
 [exit=1]

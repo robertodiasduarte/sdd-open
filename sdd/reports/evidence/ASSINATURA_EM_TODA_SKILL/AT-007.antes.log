@@ -1,9 +1,115 @@
-$ cd tests && python3 -B -m unittest test_f66_abertura.CacheDoDia   # na árvore de 57f54ae (antes da F66), com o teste novo
+$ cd tests && python3 -B -m unittest test_f66_abertura.CacheDoDia
+EEEEEE
+======================================================================
 ERROR: test_atalho_no_lugar_do_cache_nao_e_lido (test_f66_abertura.CacheDoDia.test_atalho_no_lugar_do_cache_nao_e_lido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 302, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_cache_de_outro_dia_consulta_de_novo (test_f66_abertura.CacheDoDia.test_cache_de_outro_dia_consulta_de_novo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 302, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_cache_fora_do_formato_e_ignorado (test_f66_abertura.CacheDoDia.test_cache_fora_do_formato_e_ignorado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 302, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_duas_chamadas_uma_consulta (test_f66_abertura.CacheDoDia.test_duas_chamadas_uma_consulta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 302, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
+ERROR: test_epoch_com_zero_a_esquerda_nao_derruba_a_linha (test_f66_abertura.CacheDoDia.test_epoch_com_zero_a_esquerda_nao_derruba_a_linha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 302, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+======================================================================
 ERROR: test_falha_vale_uma_hora (test_f66_abertura.CacheDoDia.test_falha_vale_uma_hora)
-Ran 5 tests in 0.004s
-FAILED (errors=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 302, in setUp
+    super().setUp()
+    ~~~~~~~~~~~~~^^
+  File "/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/tests/test_f66_abertura.py", line 58, in setUp
+    shutil.copy2(str(RAIZ / "sdd/bin" / s), str(self.proj / "sdd/bin" / s))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/172965186348/scratchpad/arvore-antes/sdd/bin/abertura.sh'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+FAILED (errors=6)
 [exit=1]

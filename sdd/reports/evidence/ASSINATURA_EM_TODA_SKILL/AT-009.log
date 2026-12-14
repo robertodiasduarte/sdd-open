@@ -1,10 +1,7 @@
-$ cd tests && python3 -B -m unittest -v test_f66_abertura.Documentos
-test_descrevem_a_linha_e_cada_aviso (test_f66_abertura.Documentos.test_descrevem_a_linha_e_cada_aviso) ... ok
-test_nada_promete_prova (test_f66_abertura.Documentos.test_nada_promete_prova) ... ok
-test_new_session_e_release_nao_repetem_o_aviso (test_f66_abertura.Documentos.test_new_session_e_release_nao_repetem_o_aviso) ... ok
-
+$ cd tests && python3 -B -m unittest test_f66_abertura.Documentos
+...
 ----------------------------------------------------------------------
-Ran 3 tests in 0.003s
+Ran 3 tests in 0.002s
 
 OK
 [exit=0]

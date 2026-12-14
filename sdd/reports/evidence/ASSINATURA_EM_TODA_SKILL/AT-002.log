@@ -1,11 +1,7 @@
-$ cd tests && python3 -B -m unittest -v test_f66_abertura.ConferidaEmDia
-test_com_inicio_a_frase_da_f55 (test_f66_abertura.ConferidaEmDia.test_com_inicio_a_frase_da_f55) ... ok
-test_registro_sem_a_linha_gravado (test_f66_abertura.ConferidaEmDia.test_registro_sem_a_linha_gravado) ... ok
-test_sem_os_scripts_irmaos_nao_quebra (test_f66_abertura.ConferidaEmDia.test_sem_os_scripts_irmaos_nao_quebra) ... ok
-test_uma_linha_curta (test_f66_abertura.ConferidaEmDia.test_uma_linha_curta) ... ok
-
+$ cd tests && python3 -B -m unittest test_f66_abertura.ConferidaEmDia
+....
 ----------------------------------------------------------------------
-Ran 4 tests in 1.736s
+Ran 4 tests in 1.708s
 
 OK
 [exit=0]
