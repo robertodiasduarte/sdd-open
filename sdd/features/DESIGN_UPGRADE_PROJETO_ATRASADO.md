@@ -102,10 +102,12 @@ bloqueio que o comando real teria).
 da branch padrão pelo mesmo caminho do `ficha <ID>`; para cada frente (ou só a `<ID>`), pega o corpo entre
 `## Decisões` e o próximo `## `, tira os comentários HTML (`<!-- … -->`, também de várias linhas) e divide em itens:
 cada marcador (`- `, `* `, `1. `) começa um item, e as linhas seguintes do mesmo parágrafo se juntam a ele; parágrafo
-sem marcador é um item. Espaços repetidos viram um. Imprime `<ID> · <k> · <texto>` e, por frente com item,
-`<ID>: <n> decisão(ões) no registro sdd/decisoes/<ID>.md` (n = linhas `- DEC-` do arquivo na padrão; 0 sem arquivo).
-Exit 0 com item; 10 sem item (`RESULTADO: NADA A FAZER`); 11 sem fila; 64 `<ID>` fora do molde, ou `--na-ficha` com
-`--checar`.
+sem marcador é um item. Espaços repetidos viram um. Antes de cortar: CRLF vira LF; o fim da seção é o próximo `## ` **fora** de cerca de código (```); um marcador que
+fica vazio depois de tirar o comentário é descartado (não gruda no item anterior). Imprime `<ID> · <k> · <texto>` e,
+por frente com item, `<ID>: <n> decisão(ões) no registro sdd/decisoes/<ID>.md` (n = decisões lidas por `dec.ler` de
+`sdd/bin/decisoes.py`, o mesmo leitor do `decisoes <ID>`; 0 sem arquivo). Exit 0 com item; 10 sem item
+(`RESULTADO: NADA A FAZER`); 11 sem fila ou com a `<ID>` sem ficha na padrão; 64 `<ID>` fora do molde, ou
+`--na-ficha` com `--checar`.
 
 **Rationale:** mecânico e testável; a comparação semântica (já gravada ou não) é do agente, com o OK da pessoa.
 
@@ -138,11 +140,14 @@ necessária. Versão `1.8.0` → `1.9.0`. A skill tem 330 linhas (teto 500, LM-0
 **Choice:** `tests/test_f73_upgrade_atrasado.py`, classe `SaltoDaV2472(Sandbox)`: `git archive --prefix=sdd-open-v2.47.2/
 v2.47.2` do `RAIZ`, `init --yes --vendors claude` com o pacote velho (o `tests/apoio.py` já desliga a checagem e a
 rede), commit, edição de `.agents/skills/sdd-roadmap/SKILL.md` (que mudou depois da v2.47.2 e não é o gravador),
-commit, `upgrade --yes` com `RAIZ/bin/sdd-open.sh`. Sem a tag: `GITHUB_ACTIONS=true` ⇒ `self.fail(...)`; fora ⇒
-`skipTest(motivo)`. Windows ⇒ `skipIf(*SEM_PACOTE_ANTIGO)` não vale (a v2.47.2 roda no Git Bash); pula só se o
-`init` velho não rodar, dizendo isso. O AT-002 monta remoto local (bare) com `roadmap-gravar.sh criar` e `incluir`
-(fila mínima com F1), `decisao F1 --texto ... --push`, `git fetch`, e confere `roadmap.sh decisoes --checar` no
-arquivo lido do remoto (`git show origin/main:sdd/decisoes/F1.md` para um arquivo temporário).
+commit, `upgrade --yes` com `RAIZ/bin/sdd-open.sh`. A tag vem de `SDD_F73_TAG` (padrão `v2.47.2`; a costura serve
+só ao teste do ramo de falha). Sem a tag, ou com o `init` velho saindo ≠ 0: `GITHUB_ACTIONS=true` ⇒
+`self.fail(...)`; fora do CI, sem a tag ⇒ `skipTest(motivo)`; `init` velho que falha fora do CI também reprova.
+Um teste roda a classe por subprocesso com `GITHUB_ACTIONS=true` e `SDD_F73_TAG=v0.0.0` e confere rc ≠ 0, `FAILED`
+e nenhum `skipped`. O AT-002 cria, **antes** do upgrade e com o gravador da v2.47.2 (`criar` e `incluir`), a fila
+num remoto local (bare, `origin`); depois do salto confere o texto do uso (`decisao pede o <ID> da frente e
+--texto`), roda `decisao F1 --texto ... --push`, `git fetch` e `roadmap.sh decisoes --checar` sobre
+`git show origin/main:sdd/decisoes/F1.md` gravado num arquivo temporário.
 
 **Rationale:** o mesmo caminho do aluno, a versão da RDD, nada copiado da RDD.
 
@@ -167,8 +172,10 @@ ganha a seção "Pacote atrasado" e uma linha com o link da página nova.
 **Alternatives Rejected:** 1. só o `upgrade.md` — rejeitada porque é página de referência, longa para um aviso.
 
 **Consequences:** os blocos de comandos de atualizar são conferidos pelo `test_f55_assinatura_instalacao`
-(`ATUALIZAR`): a página nova **não** repete o bloco de 5 comandos; ela aponta para `upgrade.md#os-comandos` e
-traz só o `--dry-run` e o `upgrade` (o build confere a lista `ATUALIZAR` antes).
+(`ATUALIZAR`, exatamente 1 bloco bash com `pull` e `sdd-open.sh upgrade` em cada `upgrade.md`): a página nova
+**não** repete o bloco; aponta para `upgrade.md#os-comandos` (pt-BR) e `upgrade.md#the-commands` (inglês) e traz
+só o `--dry-run` e o `upgrade`; a seção "Pacote atrasado" do `upgrade.md` diz o conserto em texto corrido, sem
+bloco bash com `pull`.
 
 ---
 
@@ -256,21 +263,29 @@ pacote_em_dia() { # $1=verbo
 
 ```python
 def itens_de_decisoes(texto_ficha):
-    corpo = re.search(r"^## Decisões[ \t]*\n(.*?)(?=^## |\Z)", texto_ficha, re.M | re.S)
-    if not corpo:
-        return []
-    limpo = re.sub(r"<!--.*?-->", "", corpo.group(1), flags=re.S)
+    linhas, dentro, cerca = [], False, False
+    for l in texto_ficha.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        if l.startswith("```"):
+            cerca = not cerca
+        if not cerca and re.match(r"## ", l):
+            dentro = l.rstrip() == "## Decisões"
+            continue
+        if dentro:
+            linhas.append(l)
+    limpo = re.sub(r"<!--.*?-->", "", "\n".join(linhas), flags=re.S)
     itens, atual = [], None
-    for linha in limpo.splitlines():
+    for linha in limpo.split("\n"):
         s = linha.strip()
-        if not s:
-            atual = None; continue
-        m = re.match(r"(?:[-*]|\d+\.)\s+(.*)", s)
+        m = re.match(r"(?:[-*]|\d+\.)(?:\s+(.*)|$)", s)
+        if not s or (m and not (m.group(1) or "").strip()):
+            atual = None
+            continue
         if m or atual is None:
-            atual = [m.group(1) if m else s]; itens.append(atual)
+            atual = [m.group(1) if m else s]
+            itens.append(atual)
         else:
             atual.append(s)
-    return [re.sub(r"\s+", " ", " ".join(i)).strip() for i in itens if " ".join(i).strip()]
+    return [re.sub(r"\s+", " ", " ".join(i)).strip() for i in itens]
 ```
 
 candidato a pattern: nenhum (o projeto não tem `sdd/patterns/` para esta camada).
@@ -308,9 +323,9 @@ candidato a pattern: nenhum (o projeto não tem `sdd/patterns/` para esta camada
 
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
-| AT-004 | `bin/sdd-open.sh` | `    10)` | `    99)` | o upgrade de pacote atrasado escreve e sai 0 |
+| AT-004 | `bin/sdd-open.sh` | `está atrás da última versão publicada (${v}): o ${1} instalaria a versão velha. Nada foi escrito." \` | `está atrás" >&2; return 0; : \` | o upgrade de pacote atrasado escreve e sai 0 (âncora única: `grep -cF` = 1 antes de sabotar) |
 | AT-001 | `bin/sdd-open.sh` | `cp "${PKG}/${f}" "${ROOT}/${f}.sddtmp"` | `cp "${PKG}/${f}" "${ROOT}/${f}.sddtmp.x"` | o não editado não vira o do pacote |
-| AT-006 | `sdd/bin/roadmap.sh` | `re.sub(r"<!--.*?-->", "", corpo.group(1), flags=re.S)` | `corpo.group(1)` | o comentário do modelo vira item |
+| AT-006 | `sdd/bin/roadmap.sh` | `re.sub(r"<!--.*?-->", "", "\n".join(linhas), flags=re.S)` | `"\n".join(linhas)` | o comentário do modelo vira item |
 
 ---
 
@@ -356,7 +371,22 @@ As mensagens do `sdd-open.sh` (`🛑`/`ℹ️`/`RESULTADO:`) e o exit; o ensaio 
 
 ## Advisor Ledger
 
-Pendente: a revisão de contexto fresco do DESIGN (ação `REVISAO_DESIGN` do drive) registra cada nota aqui.
+Revisão de contexto fresco (agente novo, modo `contrato`, 2026-12-14); logs em
+`sdd/reports/evidence/UPGRADE_PROJETO_ATRASADO/AVAL-*.log`.
+
+| # | Nota | Severidade | Veredito | Evidência |
+|---|---|---|---|---|
+| 1 | AT-002 passava com "sem remoto origin" e a fila não vinha da v2.47 | HIGH | APLICADA | DEFINE AT-002 e Decision 5: origin + fila do gravador da v2.47.2, texto do uso conferido |
+| 2 | AT-003: ramo "falha no CI" nunca roda; init velho que falha virava skip | MEDIUM | APLICADA | Decision 5: costura `SDD_F73_TAG` e teste por subprocesso; init ≠ 0 reprova |
+| 3 | AT-004: consertos sem critério; âncora `    10)` repetida (`bin/sdd-open.sh:924`) | MEDIUM | APLICADA | DEFINE AT-004 (dry-run, bytes, 2 consertos); sabotagem com âncora única |
+| 4 | AT-005 sem base de comparação | MEDIUM | APLICADA | DEFINE AT-005: igual à execução com a checagem desligada, + 1 linha ℹ️ |
+| 5 | AT-006: CRLF, cerca, marcador só com comentário, `<ID>` sem ficha | LOW | APLICADA | Decision 3 e Pattern 2 |
+| 6 | `upgrade.md` com 2º bloco bash de atualizar reprova o `test_f55` | MEDIUM | APLICADA | Decision 6: conserto em texto corrido |
+| 7 | Ensaio da RDD grava número do privado num documento do Open | MEDIUM | REBATIDA_ESCOPO | pedido explícito da seção 4 do prompt do pipeline; conflito com a regra do Roberto levado a ele como pergunta; até a resposta, o relatório fica fora do repositório |
+| 8 | `doctor_versao` usa `.git` e o Pattern 1 usa `raiz_de_clone` | LOW | REBATIDA_ESCOPO | o doctor não muda nesta frente (`bin/sdd-open.sh:924`); `raiz_de_clone` é o teste correto (`bin/lib/versao.sh:21`) |
+| 9 | contagem do registro por linhas cruas diverge do `decisoes <ID>` | LOW | APLICADA | Decision 3: `dec.ler` |
+| 10 | linha da contagem "por frente" × "por frente com item" | LOW | APLICADA | DEFINE alinhado: por frente com item |
+| 11 | âncora inglesa do link | LOW | APLICADA | Decision 6: `#the-commands` |
 
 ---
 
@@ -364,6 +394,7 @@ Pendente: a revisão de contexto fresco do DESIGN (ação `REVISAO_DESIGN` do dr
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-14 | design-agent | revisão fresca: 9 notas aplicadas, 2 rebatidas por escopo (Advisor Ledger) |
 | 1.0 | 2026-12-14 | design-agent | Decisions 1 a 6, manifest de 11 arquivos |
 
 ---

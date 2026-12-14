@@ -1,0 +1,12 @@
+$ bash /private/tmp/claude-501/s/760547773890/scratchpad/salto.sh <árvore> <scratch>   (fixture do AT-001/AT-002 na árvore de hoje)
+init v2.47.2 rc=0
+versao: v2.47.2
+upgrade rc=0
+/private/tmp/claude-501/s/760547773890/scratchpad/up.out:RESULTADO: ATUALIZADO, 1 PARA MESCLAR
+sdd/open-instalado.txt:versao: v2.55.1-35-g534a0230
+editado intocado: sim
+SKILL.md.diff
+SKILL.md.novo
+.novo == pacote: sim
+commits novos: 0 · índice: 0
+decisao sem args rc=64 · 

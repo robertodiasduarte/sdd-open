@@ -1,0 +1,8 @@
+$ python3 /private/tmp/claude-501/s/760547773890/scratchpad/pat2.py sdd/templates/FICHA_FRENTE_TEMPLATE.md  (Pattern 2 do DESIGN, verbatim)
+template atual: []
+marcadores+parágrafo → ['A: usar X porque Y', 'B: não fazer Z', 'Parágrafo solto continua']
+CRLF → []
+subtítulo e tabela → ['### 2026-11 | quando | o quê | |---|---| | 01/11 | usar X |']
+comentário dentro do item → ['A usar X -']
+cerca de código com ## dentro → ['A ```']
+rc=0

@@ -1,0 +1,5 @@
+$ (no projeto pós-salto, sem origin) bash sdd/bin/roadmap-gravar.sh decisao
+🛑 roadmap-gravar: o projeto não tem o remoto origin
+→ a fila só muda por push na main do remoto; configure o origin (git remote add origin <url>) e rode de novo.
+RESULTADO: ERRO DE USO
+rc=64
