@@ -20,6 +20,13 @@ corte: v2.31.1
 - esforco: girafa
 - proxima: /sdd-new-session e /sdd-define: commit, publicação e roteiro de troca de chave
 
+## F68 Contas e chaves essenciais: MFA, recuperação e troca de chave
+- features: CONTAS_E_CHAVES
+- proxima: /sdd-brainstorm; antes da Ronda (F67), sem depender dela
+- por que: contas e chaves são o risco mais concreto do app publicado (MFA, chave vazada); S7 da RDD, decisão do Roberto 13/12: vem depois da Ronda
+- prioridade: alta
+- esforco: girafa
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -259,13 +266,6 @@ corte: v2.31.1
 - depois de: F63
 - proxima: revisão externa das regras da Cloudflare; /sdd-brainstorm depois das frentes de prevenção; começa chamada à mão
 - por que: a F63 pôs a sdd-seguranca-plataforma no Open, mas só a pedido; a ronda mostra a nota ao abrir a frente (S6 da RDD, decisão do Roberto 13/12); começa pela revisão externa dos consertos da F63 não revisados de fora
-- prioridade: alta
-- esforco: girafa
-
-## F68 Contas e chaves essenciais: MFA, recuperação e troca de chave
-- features: CONTAS_E_CHAVES
-- proxima: /sdd-brainstorm; antes da Ronda (F67), sem depender dela
-- por que: contas e chaves são o risco mais concreto do app publicado (MFA, chave vazada); S7 da RDD, decisão do Roberto 13/12: vem depois da Ronda
 - prioridade: alta
 - esforco: girafa
 
