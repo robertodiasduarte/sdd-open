@@ -34,6 +34,13 @@ corte: v2.31.1
 - esforco: girafa
 - proxima: /sdd-brainstorm; parte mínima, antes da Ronda (F67) rodar sozinha
 
+## F69 Isolamento entre usuários: um usuário não lê o dado de outro
+- features: ISOLAMENTO_ENTRE_USUARIOS
+- proxima: /sdd-new-session e /sdd-brainstorm
+- por que: a falha que mais expõe dado de cliente e que nenhum scanner de fora vê; RLS ligada não prova isolamento (revisão independente de 14/12 da investigação de segurança da RDD)
+- prioridade: alta
+- esforco: girafa
+
 ## F33 Roadmap
 - features: F33_ROADMAP, F33S2_ROADMAP_LIGACAO, F33S3_ROADMAP_QUADRO
 - branch: f33-s3-roadmap
@@ -266,13 +273,6 @@ corte: v2.31.1
 - depois de: F63
 - proxima: revisão externa das regras da Cloudflare; /sdd-brainstorm depois das frentes de prevenção; começa chamada à mão
 - por que: a F63 pôs a sdd-seguranca-plataforma no Open, mas só a pedido; a ronda mostra a nota ao abrir a frente (S6 da RDD, decisão do Roberto 13/12); começa pela revisão externa dos consertos da F63 não revisados de fora
-- prioridade: alta
-- esforco: girafa
-
-## F69 Isolamento entre usuários: um usuário não lê o dado de outro
-- features: ISOLAMENTO_ENTRE_USUARIOS
-- proxima: /sdd-new-session e /sdd-brainstorm
-- por que: a falha que mais expõe dado de cliente e que nenhum scanner de fora vê; RLS ligada não prova isolamento (revisão independente de 14/12 da investigação de segurança da RDD)
 - prioridade: alta
 - esforco: girafa
 
