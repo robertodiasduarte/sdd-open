@@ -262,10 +262,9 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
-## F68 Contas e chaves: MFA, chave-isca e troca de chave por serviço
+## F68 Contas e chaves essenciais: MFA, recuperação e troca de chave
 - features: CONTAS_E_CHAVES
-- depois de: F67
-- proxima: /sdd-brainstorm depois da F67
+- proxima: /sdd-brainstorm; antes da Ronda (F67), sem depender dela
 - por que: contas e chaves são o risco mais concreto do app publicado (MFA, chave vazada); S7 da RDD, decisão do Roberto 13/12: vem depois da Ronda
-- prioridade: média
+- prioridade: alta
 - esforco: girafa
