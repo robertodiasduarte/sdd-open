@@ -183,8 +183,10 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   `--data` defaults to today and is never in the future. Text and `--por` go through `docs-varredura`, and the
   `docs-varredura: aceito` waiver is refused here. `ficha <ID> --prompt` ends with the decided lines and then the
   proposals still valid; `roadmap.sh decisoes <ID>` lists every line with `vale` or `substituída por DEC-<m>`, and
-  `roadmap.sh decisoes --checar <file>` checks the format. Not the same as the queue key `decisao:` (closed or
-  dropped). Two limits: the writer cannot know who really decided (`--por` is what the agent types; the barrier is the
+  `roadmap.sh decisoes --checar <file>` checks the format. `roadmap.sh decisoes --na-ficha [<ID>]` lists, read-only,
+  the text under `## Decisões` in the cards on the default branch (`<ID> · <k> · <text>`, with the count in that
+  front's log), so `sdd-roadmap` can propose writing each one with `decisao`, one at a time and with an OK. Not the
+  same as the queue key `decisao:` (closed or dropped). Two limits: the writer cannot know who really decided (`--por` is what the agent types; the barrier is the
   person's OK on the full line); and an outdated clone, with an old `roadmap.sh`, shows the start prompt without the
   decisions. Needs package `v2.56.0` or newer.
 - **Removing personal data that got in.** Attachments, investigations and decisions live in git history: rewriting
