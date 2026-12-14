@@ -2,3 +2,5 @@
 {"ts":"2026-12-14T09:59:58Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"fim","fase":"brainstorm"}
 {"ts":"2026-12-14T10:00:43Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"inicio","fase":"define"}
 {"ts":"2026-12-14T10:03:36Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-14T10:03:43Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-14T10:06:04Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"fim","fase":"design"}
