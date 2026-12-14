@@ -1,0 +1,53 @@
+worktree                     : /Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe
+branch                       : f62-roadmap-sem-perda-de-detalhe
+protocolo                    : cadeia REVISOR → AUDITOR; paralelo não existe
+base                         : origin/main
+merge_base                   : 7351b18e9d6e0d57ab5c3f8bd8b7af40c96dd321
+head                         : 20f628bcddbc651cc59eef51ce858c13fd08e8a8
+paths                        : -
+diff_sha256                  : cca5371821f28d0e52e3c5a53847af0d24d62cb606155a6a937d37d91d94e27f
+diff                         : 63KB (9 arquivo(s))
+contexto                     : 67KB (4 doc SDD)
+docs_sdd                     : BRAINSTORM_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md, DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md, DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md, BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s2.md
+contexto_cortado             : -
+diversidade                  : vendor
+reviewer_engine_default      : codex
+reviewer_engine_efetivo      : codex
+reviewer_fallback_usado      : nao
+reviewer_motivo              : -
+reviewer_exit                : 0
+reviewer_segundos            : 89
+reviewer_achados             : 0
+reviewer_tokens_entrada      : 68216
+reviewer_tokens_saida        : 4040
+reviewer_tokens_total        : 72256
+reviewer_tokens_cache_lido   : 0
+reviewer_tokens_cache_criado : 0
+reviewer_modelo              : gpt-6.1-sol
+reviewer_custo               : assinatura
+revisor1_raso                : nao
+gatilho_2o_revisor           : diff sem gatilho de risco — 1 revisor
+gatilho_risco_motivo         : -
+gatilho_regra_antiga         : 9 arquivos (limiar 8)
+dispensas_a_mao              : -
+revisor2_engine              : -
+auditor_engine_default       : openrouter:deepseek/deepseek-v4-flash
+auditor_engine_efetivo       : openrouter:deepseek/deepseek-v4-flash
+auditor_fallback_usado       : nao
+auditor_motivo               : -
+auditor_exit                 : 0
+auditor_segundos             : 9
+auditor_vereditos            : 1
+auditor_tokens_entrada       : 46592
+auditor_tokens_saida         : 1323
+auditor_tokens_total         : 47915
+auditor_tokens_cache_lido    : -
+auditor_tokens_cache_criado  : -
+auditor_modelo               : deepseek/deepseek-v4-flash via DeepInfra
+auditor_custo                : US$ 0.0044
+convergencia_1o_passe        : sim
+desempate_alvo               : -
+desempate_engine             : -
+desempate_decisao            : -
+custo_total                  : US$ 0.0044
+quando                       : 20261213-230605
