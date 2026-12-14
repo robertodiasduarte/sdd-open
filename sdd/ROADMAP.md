@@ -282,3 +282,11 @@ corte: v2.31.1
 - por que: um robô numa rota sem limite gera conta de IA, banco ou hospedagem em horas; alerta de cobrança avisa, não bloqueia (revisão independente de 14/12)
 - prioridade: alta
 - esforco: girafa
+
+## F71 Chave-isca: aviso quando alguém tenta usar uma chave roubada
+- features: CHAVE_ISCA
+- depois de: F67
+- proxima: /sdd-brainstorm depois da Ronda (F67)
+- por que: saiu da F68 (decisão do Roberto 14/12): revela vazamento que nenhuma conferência vê; pode esperar os controles preventivos
+- prioridade: média
+- esforco: girafa
