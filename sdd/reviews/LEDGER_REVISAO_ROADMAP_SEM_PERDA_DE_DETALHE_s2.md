@@ -11,6 +11,7 @@ revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 9 arqu
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
 revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
 revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
+revisor2: dispensado rodada=7 — sem superfície de risco (regra antiga: 9 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -24,3 +25,4 @@ revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 9 arqu
 | R1 | HIGH | APLICADA | rodada=6 | no reenvio depois de um push recusado, uma linha igual já substituída contava como "o 1º envio" e a decisão pedida não era gravada; agora só conta a linha que ainda vale, como na 1ª tentativa; teste: tests/test_f62_decisao.py::AT008_Concorrencia::test_a_igual_ja_substituida_nao_conta_como_enviada (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s2/REVISAO-R6-R1.antes.log) | sim | EXTERNAL_REVIEW_20261214-001103 |
 
 sem achados: rodada=5 EXTERNAL_REVIEW_20261213-230605
+sem achados: rodada=7 EXTERNAL_REVIEW_20261214-001540
