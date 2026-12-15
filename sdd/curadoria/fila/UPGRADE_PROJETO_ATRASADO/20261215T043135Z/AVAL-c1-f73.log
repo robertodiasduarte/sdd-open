@@ -1,0 +1,17 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f73*.py' -v
+test_at006_exits (test_f73_upgrade_atrasado.DecisoesNaFicha) ... ok
+test_at006_lista_itens_e_contagem_do_registro (test_f73_upgrade_atrasado.DecisoesNaFicha) ... ok
+test_at004_pacote_atrasado_para_sem_escrever (test_f73_upgrade_atrasado.PacoteAtrasado) ... ok
+test_at005_desligada_pelo_config_e_em_dia_dao_a_mesma_saida (test_f73_upgrade_atrasado.PacoteAtrasado) ... ok
+test_at005_nao_conferida_uma_linha_e_segue (test_f73_upgrade_atrasado.PacoteAtrasado) ... ok
+test_at001_salto_num_upgrade_so (test_f73_upgrade_atrasado.SaltoDaV2472) ... ok
+test_at002_decisao_depois_do_salto (test_f73_upgrade_atrasado.SaltoDaV2472) ... ok
+test_at003_no_ci_sem_a_tag_falha_em_vez_de_pular (test_f73_upgrade_atrasado.SaltoNoCiSemTag) ... ok
+test_at007_modo_da_sdd_roadmap (test_f73_upgrade_atrasado.TextosDaFrente) ... ok
+test_at008_paginas_atualize (test_f73_upgrade_atrasado.TextosDaFrente) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 77.838s
+
+OK
+exit=0

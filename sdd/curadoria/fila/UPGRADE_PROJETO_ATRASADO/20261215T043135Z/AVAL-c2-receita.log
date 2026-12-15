@@ -1,0 +1,54 @@
+$ (projeto do salto) roadmap-gravar.sh decisao F1 --texto ... [sem --push] ; --por agente ; --decidida --por Ana --data ; git ls-remote antes/depois
+⚠️  o sdd/bin/roadmap-gravar.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+⚠️  o sdd/bin/roadmap.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+--- a/sdd/decisoes/F1.md
++++ b/sdd/decisoes/F1.md
+@@ -3,3 +3,4 @@
+ <!-- Gravado só pelo gravador (roadmap-gravar.sh decisao); só por acréscimo: nunca edite uma linha. -->
+ 
+ - DEC-1 · 2026-12-14 · proposta · sonda c2: abre com 2 produtos
++- DEC-2 · 2026-12-14 · proposta · preço fixo
+
+não enviado: a fila nova está pronta sobre a origin/main (fc17eb3).
+→ para gravar, rode o mesmo comando com --push (a skill sdd-roadmap pede o OK antes).
+RESULTADO: OK
+[exit=0]
+⚠️  o sdd/bin/roadmap-gravar.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+⚠️  o sdd/bin/roadmap.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+--- a/sdd/decisoes/F1.md
++++ b/sdd/decisoes/F1.md
+@@ -3,3 +3,4 @@
+ <!-- Gravado só pelo gravador (roadmap-gravar.sh decisao); só por acréscimo: nunca edite uma linha. -->
+ 
+ - DEC-1 · 2026-12-14 · proposta · sonda c2: abre com 2 produtos
++- DEC-2 · 2026-12-14 · proposta por agente · preço fixo
+
+não enviado: a fila nova está pronta sobre a origin/main (fc17eb3).
+→ para gravar, rode o mesmo comando com --push (a skill sdd-roadmap pede o OK antes).
+RESULTADO: OK
+[exit=0]
+⚠️  o sdd/bin/roadmap-gravar.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+⚠️  o sdd/bin/roadmap.sh desta pasta difere do da origin/main e não é uma versão dela: gravando com o desta pasta.
+--- a/sdd/decisoes/F1.md
++++ b/sdd/decisoes/F1.md
+@@ -3,3 +3,4 @@
+ <!-- Gravado só pelo gravador (roadmap-gravar.sh decisao); só por acréscimo: nunca edite uma linha. -->
+ 
+ - DEC-1 · 2026-12-14 · proposta · sonda c2: abre com 2 produtos
++- DEC-2 · 2026-12-10 · decidida por Ana · preço fixo
+
+não enviado: a fila nova está pronta sobre a origin/main (fc17eb3).
+→ para gravar, rode o mesmo comando com --push (a skill sdd-roadmap pede o OK antes).
+RESULTADO: OK
+[exit=0]
+remoto inalterado sem --push: SIM
+ M .agents/skills/sdd-auditoria-harness/SKILL.md
+ M .agents/skills/sdd-brainstorm/SKILL.md
+ M .agents/skills/sdd-build/web/MODO_WEB.md
+ M .agents/skills/sdd-checar-ambiente/SKILL.md
+ M .agents/skills/sdd-checar-ambiente/scripts/checar.sh
+ M .agents/skills/sdd-configurar-revisores/SKILL.md
+ M .agents/skills/sdd-define/SKILL.md
+ M .agents/skills/sdd-define/web/MODO_WEB.md
+ M .agents/skills/sdd-desempenho-banco/SKILL.md
+ M .agents/skills/sdd-design/SKILL.md

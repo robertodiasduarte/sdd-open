@@ -12,3 +12,5 @@
 {"ts":"2026-12-15T02:34:57Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_UPGRADE_PROJETO_ATRASADO.md"}
 {"ts":"2026-12-15T03:33:38Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_UPGRADE_PROJETO_ATRASADO.md"}
 {"ts":"2026-12-15T04:30:19Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_UPGRADE_PROJETO_ATRASADO.md"}
+{"ts":"2026-12-15T04:31:35Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"curator","kind":"colher","exit":0,"deltas":12,"ajudou":12,"mordeu":0,"candidatos":0,"rejeitados":0,"promocoes":2,"sugestoes":21}
+{"ts":"2026-12-15T06:14:43Z","feature":"UPGRADE_PROJETO_ATRASADO","src":"fase","evento":"fim","fase":"release"}

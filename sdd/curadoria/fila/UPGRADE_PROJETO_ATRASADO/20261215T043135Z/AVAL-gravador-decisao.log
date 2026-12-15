@@ -1,0 +1,13 @@
+$ (repo git vazio) bash <v2.47.2>/sdd/bin/roadmap-gravar.sh decisao; bash <árvore>/sdd/bin/roadmap-gravar.sh decisao; bash <árvore>/sdd/bin/roadmap-gravar.sh decisao F1
+🛑 roadmap-gravar: verbo desconhecido: decisao
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha ou investigacao (-h mostra o uso).
+RESULTADO: ERRO DE USO
+rc=64
+🛑 roadmap-gravar: o projeto não tem o remoto origin
+→ a fila só muda por push na main do remoto; configure o origin (git remote add origin <url>) e rode de novo.
+RESULTADO: ERRO DE USO
+rc=64
+🛑 roadmap-gravar: o projeto não tem o remoto origin
+→ a fila só muda por push na main do remoto; configure o origin (git remote add origin <url>) e rode de novo.
+RESULTADO: ERRO DE USO
+rc=64

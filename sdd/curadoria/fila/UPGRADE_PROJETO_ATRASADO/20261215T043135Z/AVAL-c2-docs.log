@@ -1,0 +1,42 @@
+$ ls docs/update-your-sdd-open.md docs/pt-BR/atualize-seu-sdd-open.md; grep links/termos; contagem do texto pronto
+docs/pt-BR/atualize-seu-sdd-open.md
+docs/update-your-sdd-open.md
+== docs/update-your-sdd-open.md
+3:(pt-BR/atualize-seu-sdd-open.md)
+menções v2.55.0: 2
+24:bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run       # show the plan, write nothing
+25:bash ~/sdd-open/bin/sdd-open.sh upgrade                 # show the plan again and ask [y/N]
+58:checked) and carries on. To carry on with a package behind on purpose, run with `SDD_OPEN_CHECK_UPDATES=0`.
+67:checkout publicada, pull) and, in the project folder, run bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run, then
+== docs/pt-BR/atualize-seu-sdd-open.md
+3:(../update-your-sdd-open.md)
+menções v2.55.0: 2
+23:bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run       # mostra o plano, sem escrever nada
+24:bash ~/sdd-open/bin/sdd-open.sh upgrade                 # mostra o plano de novo e pergunta [y/N]
+56:propósito com um pacote atrasado, rode com `SDD_OPEN_CHECK_UPDATES=0`.
+65:checkout publicada, pull) e, na pasta do projeto, rode bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run e depois
+== docs/upgrade.md
+11:(update-your-sdd-open.md)
+menções v2.55.0: 2
+28:- To turn it off: `open:` → `check_updates: false` in `sdd/config.yaml` (whole project), or `SDD_OPEN_CHECK_UPDATES=0`
+37:git -C ~/sdd-open checkout publicada                    # the branch that only has published versions
+39:bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run       # show the plan, write nothing
+40:bash ~/sdd-open/bin/sdd-open.sh upgrade                 # show the plan again and ask [y/N]
+== docs/pt-BR/upgrade.md
+10:(atualize-seu-sdd-open.md)
+menções v2.55.0: 2
+28:  `SDD_OPEN_CHECK_UPDATES=0` no ambiente (só aquele terminal).
+36:git -C ~/sdd-open checkout publicada                    # a branch que só tem versões publicadas
+38:bash ~/sdd-open/bin/sdd-open.sh upgrade --dry-run       # mostra o plano, sem escrever nada
+39:bash ~/sdd-open/bin/sdd-open.sh upgrade                 # mostra o plano de novo e pergunta [y/N]
+ok link docs/update-your-sdd-open.md -> pt-BR/atualize-seu-sdd-open.md
+ok link docs/update-your-sdd-open.md -> upgrade.md
+ok link docs/update-your-sdd-open.md -> upgrade.md
+ok link docs/update-your-sdd-open.md -> upgrade.md
+ok link docs/pt-BR/atualize-seu-sdd-open.md -> ../update-your-sdd-open.md
+ok link docs/pt-BR/atualize-seu-sdd-open.md -> upgrade.md
+ok link docs/pt-BR/atualize-seu-sdd-open.md -> upgrade.md
+ok link docs/pt-BR/atualize-seu-sdd-open.md -> upgrade.md
+$ python3: tamanho do bloco text da seção do texto pronto (2 idiomas)
+docs/update-your-sdd-open.md caracteres do texto pronto: 512 ≤600: True · com quebras como espaço: 512
+docs/pt-BR/atualize-seu-sdd-open.md caracteres do texto pronto: 512 ≤600: True · com quebras como espaço: 512

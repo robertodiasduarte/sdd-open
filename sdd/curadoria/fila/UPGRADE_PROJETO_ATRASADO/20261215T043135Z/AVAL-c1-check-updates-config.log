@@ -1,0 +1,9 @@
+$ bash /private/tmp/claude-501/s/760547773890/scratchpad/aval/sonda_config.sh
+215:open:
+216-  check_updates: false
+saídas idênticas (rc=0)
+▶ upgrade v2.55.1-50-g17f6bdc8 → v2.55.1-50-g17f6bdc8 — plano
+= 350 iguais ao pacote novo (nada a fazer)
+RESULTADO: EM DIA
+→ nada a fazer: o projeto já tem tudo o que o pacote v2.55.1-50-g17f6bdc8 entrega.
+rc=0

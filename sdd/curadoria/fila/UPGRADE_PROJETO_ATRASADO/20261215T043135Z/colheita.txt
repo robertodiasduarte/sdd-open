@@ -1,0 +1,39 @@
+TABELA_SEM_CABECALHO DESIGN_UPGRADE_PROJETO_ATRASADO.md:210 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-037 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:42 · fp=b203d4e9d4
+DELTA LM-061 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:43 · fp=d7c4ed61e4
+DELTA LM-038 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:44 · fp=84aeef6b15
+DELTA LM-044 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:45 · fp=979bd186d1
+DELTA LM-063 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:45 · fp=65c04d6560
+DELTA LM-001 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:46 · fp=6781e9b6c7
+DELTA LM-002 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:46 · fp=3397a06d1d
+DELTA LM-029 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:47 · fp=172d357f48
+DELTA LM-073 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:48 · fp=b94d40f262
+DELTA LM-031 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:49 · fp=d2fba6c2dd
+DELTA LM-070 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:49 · fp=ebb5d40260
+DELTA LM-018 ajudou+1 · conf=2026-12-15 · evidencia=BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:50 · fp=ec20517392
+SUGESTAO mordeu? LM-003 — termo `review` em BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:226 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=f5e4efeff6
+SUGESTAO mordeu? LM-040 — termo `avaliador` em BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md:207 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=898af52cc3,9725106f6c
+SUGESTAO mordeu? LM-038 — termo `sdd-release` em AVAL-c1-gate-pre.log:2 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=80f593e0ef
+SUGESTAO mordeu? LM-005 — termo `conserto` em AVAL-c1-suite.log:31 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=43b7c71890,87e32907bd
+SUGESTAO mordeu? LM-015 — termo `stdout` em AVAL-c1-suite.log:85 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=c59b470356,e49e629d1c
+SUGESTAO mordeu? LM-026 — termo `comando` em AVAL-c1-suite.log:79 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=24d1066730,a29ad9590c,099ef8d9b4,28c461eb8e
+SUGESTAO mordeu? LM-028 — termo `entrega` em AVAL-c1-suite.log:87 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=d9c4e284e8,a5556216e9,af6b94ac86
+SUGESTAO mordeu? LM-035 — termo `starter` em AVAL-c1-suite.log:70 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=7fe8fc9c38,2417928eff,7f55509b03,9540fafe73,79a4f1b3bb
+SUGESTAO mordeu? LM-065 — termo `revisão` em AVAL-c1-suite.log:127 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=9660b1f7a4
+SUGESTAO mordeu? LM-071 — termo `revisão` em AVAL-c1-suite.log:127 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=9831ef6eab
+SUGESTAO mordeu? LM-076 — termo `revisão` em AVAL-c1-suite.log:127 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=007fc426e7
+SUGESTAO mordeu? LM-022 — termo `check-versions` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-1615.md:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=e108091f64,edf0ac4834
+SUGESTAO mordeu? LM-050 — termo `Verify Gate` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-1615.md:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=91e8251f91
+SUGESTAO mordeu? LM-051 — termo `sdd/bin` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-1615.md:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=3d6362e20f
+SUGESTAO mordeu? LM-053 — termo `version` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-1615.md:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=b75e14cb0f,8cab267ca4
+SUGESTAO mordeu? LM-056 — termo `evidence` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-1615.md:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=4c5ba43fb3
+SUGESTAO mordeu? LM-061 — termo `version` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-1615.md:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=f297347c0c,9f7416ce05
+SUGESTAO mordeu? LM-012 — termo `publish-gate` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-2056.md:22 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=7ecc1594c8
+SUGESTAO mordeu? LM-037 — termo `publish-gate` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-2056.md:22 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=e7dd9f2934
+SUGESTAO mordeu? LM-058 — termo `unittest discover` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-2056.md:22 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=e5f3d633f5
+SUGESTAO mordeu? LM-077 — termo `publish-gate` em AVALIACAO_UPGRADE_PROJETO_ATRASADO_20261214-2056.md:22 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=a8288f47b4
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=12 (ajudou=12 mordeu=0) candidatos=0 rejeitados=0 promocoes=2 sugestoes=21
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
