@@ -248,6 +248,7 @@ editado for o próprio `roadmap.sh`, o `decisoes` só existe depois de mesclar o
 | AT-009 | The system **shall continue to** passar as suítes existentes do upgrade (`test_f22_*`, `test_f51_*`, `test_f55_*`), do init (`test_sdd_open.py`) e da fila (`test_f33*`, `test_f38*`, `test_f62*`) sem mudar o que elas conferem | `evidence/UPGRADE_PROJETO_ATRASADO/AT-009.antes.log` | true | `evidence/UPGRADE_PROJETO_ATRASADO/AT-009.log` · `evidence/UPGRADE_PROJETO_ATRASADO/DRIVE-gate-r2.log` |
 
 **Verify Gate (`sdd-drive.sh verificar`):** GATE VERDE na rodada 2, sobre `b010f933` · `evidence/UPGRADE_PROJETO_ATRASADO/DRIVE-gate-r2.log`
+**Verify Gate da release (`verify-gate.sh --strict`, código final):** exit 0, 4232 testes, 11 pulados, sobre `5f4ae85c` · `evidence/UPGRADE_PROJETO_ATRASADO/GATE.log`
 
 ---
 

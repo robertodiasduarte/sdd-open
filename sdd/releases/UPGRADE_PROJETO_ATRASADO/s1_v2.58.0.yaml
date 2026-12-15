@@ -1,0 +1,22 @@
+feature_id: UPGRADE_PROJETO_ATRASADO
+slice_id: s1
+versao: 2.58.0
+data: 2026-12-15
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-009 verdes, PASS do avaliador de contexto fresco no ciclo 2 (antes dos 3 consertos da revisão externa, que têm teste próprio com o vermelho antes gravado); Verify Gate --strict 0 com a suíte inteira (4232 testes, 11 pulados) no commit 5f4ae85c; 3 rodadas de revisão externa, 3 achados aplicados e 3 rebatidos com prova, a última sobre o código final; raio de impacto em 2 superfícies, sem quebra; sdd-roadmap 1.10.0"
+descricao: "projeto atrasado chega à versão atual: um teste monta a cada push um projeto da v2.47.2 e salta para a versão da árvore num upgrade só; o upgrade e o init param antes de escrever quando o pacote está atrás da última publicada, com o conserto para clone e para pasta baixada (sem rede ou com a checagem desligada, seguem); roadmap.sh decisoes --na-ficha lista as decisões escritas no texto das fichas, e a sdd-roadmap ganha a receita para gravá-las uma por vez, com OK; páginas Atualize seu SDD Open nos dois idiomas, com o texto pronto para os alunos"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.58.0 no mesmo commit)
+trilha: completa
+feature_codigo: F73.1
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261214-190150 sha256=a0f3ea4c7cd0080c7b95a6a3b89681713164fee8ce71084e41d14f14dc2b4eae diversidade=vendor"
+avisos:
+  - "o Verify Gate anterior, na mesma base, saiu vermelho em 12 testes da F62 porque a suíte atravessou a meia-noite (test_f62_decisao e test_f62_fatia fixam a data de hoje ao começar); os 82 testes dos dois módulos passaram sozinhos e a suíte inteira foi refeita, verde"
+  - "AT-001 a AT-003 já passavam antes da frente: o salto já funcionava; a entrega é a prova a cada push (DEC-6)"
+  - "no --na-ficha, um bloco de código dentro de Decisões vira um item da lista; a pessoa o recusa na receita"
+  - "o init consulta a versão publicada duas vezes (a checagem nova e o doctor do fim): sem rede, até 5 s a mais"
+  - "os quickstarts e o guia do aluno não citam a parada do pacote atrasado; a mensagem dela traz o conserto"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+flow:
+  autonomous: true
