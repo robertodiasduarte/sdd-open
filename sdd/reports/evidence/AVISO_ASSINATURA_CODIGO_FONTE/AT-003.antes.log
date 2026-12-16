@@ -1,0 +1,15 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at003
+F
+======================================================================
+FAIL: test_at003_os_tres_estados_continuam_com_o_aviso (test_f74_codigo_fonte.ProjetoInstalado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f74_codigo_fonte.py", line 207, in test_at003_os_tres_estados_continuam_com_o_aviso
+    self.assertTrue((p / LIB).is_file(), "o init instala a biblioteca")
+AssertionError: False is not true : o init instala a biblioteca
+
+----------------------------------------------------------------------
+Ran 1 test in 1.959s
+
+FAILED (failures=1)
+[exit=1]

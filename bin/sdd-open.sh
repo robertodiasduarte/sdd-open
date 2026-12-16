@@ -28,6 +28,9 @@ else sdd_python_pronto() { command -v python3 >/dev/null 2>&1; }; sdd_python_exi
 . "${PKG}/bin/lib/plan.sh"
 . "${PKG}/bin/lib/versao.sh"
 . "${PKG}/bin/lib/assinatura.sh"
+# F74: sem a biblioteca, nada é código-fonte (o verificar segue como antes)
+if [ -f "${PKG}/sdd/bin/lib/codigo-fonte.sh" ]; then . "${PKG}/sdd/bin/lib/codigo-fonte.sh"
+else eh_codigo_fonte() { return 1; }; fi
 
 MARCA='sdd-open:generated'
 VERBO="${1:-}"; [ $# -gt 0 ] && shift
@@ -1334,11 +1337,15 @@ upgrade() {
 # F55, 2ª etapa: o projeto é igual ao publicado? Baixa e confere a Release da versão do registro e compara com ela os
 # instaláveis do pacote publicado (a lista vem do pacote conferido, não do registro, que está em prova). Tudo igual ⇒
 # regrava só as linhas assinatura: e gravado: do registro. Nunca escreve outra coisa no projeto.
-# 0 CONFERIDO · 1 DIFERENTE · 2 REPROVOU · 20 NÃO CONFERIDO
+# 0 CONFERIDO · 1 DIFERENTE · 2 REPROVOU · 20 NÃO CONFERIDO, ou NÃO SE APLICA no código-fonte do SDD Open (F74)
 verificar() {
   local reg="${ROOT}/${REGISTRO_REL}" vp tmp rc=0 dif n f h
   printf '▶ sdd-open verificar — projeto: %s\n' "${ROOT}"
   vp="$(registro_versao "${reg}")"
+  if [ -z "${vp}" ] && eh_codigo_fonte "${ROOT}"; then
+    printf 'ℹ️  assinatura: não se aplica — esta pasta é o código-fonte do SDD Open, não um projeto que o instalou. Nada foi escrito.\n'
+    resultado "NÃO SE APLICA" "não precisa fazer nada aqui; para conferir uma instalação, rode o verificar na pasta do projeto"; return 20
+  fi
   if [ -z "${vp}" ]; then
     printf '⚠️  assinatura: não conferida — este projeto não tem o registro de versão (%s); nada foi escrito no projeto.\n' "${REGISTRO_REL}"
     resultado "NÃO CONFERIDO" "rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo"; return 20

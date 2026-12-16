@@ -1,0 +1,24 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at005
+.F
+======================================================================
+FAIL: test_at005_sinal_de_instalacao_vence (test_f74_codigo_fonte.SoParteDosSinais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f74_codigo_fonte.py", line 171, in test_at005_sinal_de_instalacao_vence
+    self.assertEqual(self.abre(self.fonte), [NEUTRA], "sem o sinal, volta a ser código-fonte")
+AssertionError: Lists differ: ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car'] != ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.']
+
+First differing element 0:
+'⚠️ Assinatura RDD não conferida neste pro[91 chars]icar'
+'ℹ️ Código-fonte do SDD Open: a assinatura[56 chars]ote.'
+
+- ['⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a '
+-  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
++ ['ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no '
++  'projeto que instala o pacote.'] : sem o sinal, volta a ser código-fonte
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.261s
+
+FAILED (failures=1)
+[exit=1]
