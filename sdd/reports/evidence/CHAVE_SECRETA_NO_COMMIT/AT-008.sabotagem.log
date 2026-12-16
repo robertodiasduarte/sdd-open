@@ -1,19 +1,19 @@
 $ cd tests && python3 -B -m unittest test_f60_chave_secreta.AT008UmaLista
-# sabotagem: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh: «sb_secret_[» → «sb_secreta_[» (cópia de HEAD cbb01f91)
+# sabotagem: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh: «sb_secret_[» → «sb_secreta_[» (cópia de HEAD ec55b85f)
 # sem a sabotagem: exit 0
 ...F
 ======================================================================
-FAIL: test_segredos_py_igual_e_alarme_traduzido (test_f60_chave_secreta.AT008UmaLista.test_segredos_py_igual_e_alarme_traduzido)
+FAIL: test_at008_segredos_py_igual_e_alarme_traduzido (test_f60_chave_secreta.AT008UmaLista.test_at008_segredos_py_igual_e_alarme_traduzido)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.UCnkDY/copia/tests/test_f60_chave_secreta.py", line 485, in test_segredos_py_igual_e_alarme_traduzido
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.7RVHHs/copia/tests/test_f60_chave_secreta.py", line 519, in test_at008_segredos_py_igual_e_alarme_traduzido
     self.assertEqual(expressao_do_alarme(PRE_COMMIT.read_text(encoding="utf-8")), traduz(s11()))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '----[184 chars]ecreta_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{10,[191 chars]10,}' != '----[184 chars]ecret_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{10,}[190 chars]10,}'
 Diff is 1053 characters long. Set self.maxDiff to None to see it.
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.974s
+Ran 4 tests in 1.195s
 
 FAILED (failures=1)
 [exit=1]

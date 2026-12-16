@@ -1,125 +1,116 @@
 $ cd tests && python3 -B -m unittest test_f60_chave_secreta.AT001Commit
-# sabotagem: sdd/hooks/pre-commit: «local modo="--so-chaves"» → «return 0» (cópia de HEAD 63e0a0e6)
+# sabotagem: sdd/hooks/pre-commit: «local modo="--so-chaves"» → «return 0» (cópia de HEAD ec55b85f)
 # sem a sabotagem: exit 0
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ghu', forma='solta')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ghu', forma='em variável')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ghu', forma='em variável')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ghu', forma='sem aspas no texto')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ghu', forma='sem aspas no texto')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='github_pat', forma='solta')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='github_pat', forma='solta')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='github_pat', forma='em variável')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='github_pat', forma='em variável')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='github_pat', forma='sem aspas no texto')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='github_pat', forma='sem aspas no texto')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='AKIA', forma='solta')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='AKIA', forma='solta')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='AKIA', forma='em variável')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='AKIA', forma='em variável')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='AKIA', forma='sem aspas no texto')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='AKIA', forma='sem aspas no texto')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ASIA', forma='solta')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ASIA', forma='solta')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ASIA', forma='em variável')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ASIA', forma='em variável')
+FAIL: test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ASIA', forma='sem aspas no texto')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 148, in test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado (test_f60_chave_secreta.AT001Commit.test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado) (ligado=True, formato='ASIA', forma='sem aspas no texto')
+FAIL: test_at001_chave_privada_na_mesma_linha_e_na_seguinte (test_f60_chave_secreta.AT001Commit.test_at001_chave_privada_na_mesma_linha_e_na_seguinte) (texto='Ire8oi7\n')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 148, in test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado
-    self.assertEqual(rc, 1, saida)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-AssertionError: 0 != 1 : 
-
-======================================================================
-FAIL: test_chave_privada_na_mesma_linha_e_na_seguinte (test_f60_chave_secreta.AT001Commit.test_chave_privada_na_mesma_linha_e_na_seguinte) (texto='Ire8oi7\n')
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 166, in test_chave_privada_na_mesma_linha_e_na_seguinte
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 166, in test_at001_chave_privada_na_mesma_linha_e_na_seguinte
     self.assertEqual((rc, saida.count("k.txt:1: chave privada")), (1, 1), saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Tuples differ: (0, 0) != (1, 1)
@@ -132,10 +123,10 @@ First differing element 0:
 + (1, 1) : 
 
 ======================================================================
-FAIL: test_chave_privada_na_mesma_linha_e_na_seguinte (test_f60_chave_secreta.AT001Commit.test_chave_privada_na_mesma_linha_e_na_seguinte) (texto='re8oi7"\n')
+FAIL: test_at001_chave_privada_na_mesma_linha_e_na_seguinte (test_f60_chave_secreta.AT001Commit.test_at001_chave_privada_na_mesma_linha_e_na_seguinte) (texto='re8oi7"\n')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 166, in test_chave_privada_na_mesma_linha_e_na_seguinte
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 166, in test_at001_chave_privada_na_mesma_linha_e_na_seguinte
     self.assertEqual((rc, saida.count("k.txt:1: chave privada")), (1, 1), saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Tuples differ: (0, 0) != (1, 1)
@@ -148,19 +139,19 @@ First differing element 0:
 + (1, 1) : 
 
 ======================================================================
-FAIL: test_corpo_novo_sob_cabecalho_antigo (test_f60_chave_secreta.AT001Commit.test_corpo_novo_sob_cabecalho_antigo)
+FAIL: test_at001_corpo_novo_sob_cabecalho_antigo (test_f60_chave_secreta.AT001Commit.test_at001_corpo_novo_sob_cabecalho_antigo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 176, in test_corpo_novo_sob_cabecalho_antigo
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 176, in test_at001_corpo_novo_sob_cabecalho_antigo
     self.assertEqual(rc, 1, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
 
 ======================================================================
-FAIL: test_duas_chaves_na_linha_e_no_meio_de_arquivo_grande (test_f60_chave_secreta.AT001Commit.test_duas_chaves_na_linha_e_no_meio_de_arquivo_grande)
+FAIL: test_at001_duas_chaves_na_linha_e_no_meio_de_arquivo_grande (test_f60_chave_secreta.AT001Commit.test_at001_duas_chaves_na_linha_e_no_meio_de_arquivo_grande)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 186, in test_duas_chaves_na_linha_e_no_meio_de_arquivo_grande
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 186, in test_at001_duas_chaves_na_linha_e_no_meio_de_arquivo_grande
     self.assertEqual((rc, saida.count("g.txt:201: chave")), (1, 2), saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Tuples differ: (0, 0) != (1, 2)
@@ -173,19 +164,28 @@ First differing element 0:
 + (1, 2) : 
 
 ======================================================================
-FAIL: test_script_ausente_avisa (test_f60_chave_secreta.AT001Commit.test_script_ausente_avisa)
+FAIL: test_at001_script_ausente_avisa (test_f60_chave_secreta.AT001Commit.test_at001_script_ausente_avisa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 217, in test_script_ausente_avisa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 217, in test_at001_script_ausente_avisa
     self.assertIn("a busca por chave secreta não rodou", saida)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'a busca por chave secreta não rodou' not found in ''
 
 ======================================================================
-FAIL: test_service_role_em_variavel_antiga_sai_uma_vez (test_f60_chave_secreta.AT001Commit.test_service_role_em_variavel_antiga_sai_uma_vez)
+FAIL: test_at001_script_de_versao_anterior_avisa_e_nao_confere_planilha (test_f60_chave_secreta.AT001Commit.test_at001_script_de_versao_anterior_avisa_e_nao_confere_planilha)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.67cUYj/copia/tests/test_f60_chave_secreta.py", line 158, in test_service_role_em_variavel_antiga_sai_uma_vez
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 225, in test_at001_script_de_versao_anterior_avisa_e_nao_confere_planilha
+    self.assertIn("é de versão anterior", saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'é de versão anterior' not found in ''
+
+======================================================================
+FAIL: test_at001_service_role_em_variavel_antiga_sai_uma_vez (test_f60_chave_secreta.AT001Commit.test_at001_service_role_em_variavel_antiga_sai_uma_vez)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.JEwAGY/copia/tests/test_f60_chave_secreta.py", line 158, in test_at001_service_role_em_variavel_antiga_sai_uma_vez
     self.assertEqual((rc, saida.count("a.env.ts:1: ")), (1, 1), saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Tuples differ: (0, 0) != (1, 1)
@@ -198,7 +198,7 @@ First differing element 0:
 + (1, 1) : 
 
 ----------------------------------------------------------------------
-Ran 9 tests in 14.129s
+Ran 10 tests in 14.228s
 
-FAILED (failures=110)
+FAILED (failures=111)
 [exit=1]

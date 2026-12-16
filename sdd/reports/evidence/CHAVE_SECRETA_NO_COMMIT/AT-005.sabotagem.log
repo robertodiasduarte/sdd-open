@@ -1,27 +1,50 @@
 $ cd tests && python3 -B -m unittest test_f60_chave_secreta.AT005Dispensa
-# sabotagem: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh: «return length(s) >= 3» → «return length(s) >= 0» (cópia de HEAD cbb01f91)
+# sabotagem: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh: «return length(s) >= 3» → «return length(s) >= 0» (cópia de HEAD ec55b85f)
 # sem a sabotagem: exit 0
-FF..
+FFFF..
 ======================================================================
-FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='motivo curto')
+FAIL: test_at005_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_at005_commit_e_publicacao) (caso='motivo curto')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.laV5Op/copia/tests/test_f60_chave_secreta.py", line 402, in test_commit_e_publicacao
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0YaRpL/copia/tests/test_f60_chave_secreta.py", line 433, in test_at005_commit_e_publicacao
     self.assertEqual(rc == 0, passa, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: True != False : 
 
 ======================================================================
-FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='só o fecho do comentário')
+FAIL: test_at005_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_at005_commit_e_publicacao) (caso='duas letras com acento')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.laV5Op/copia/tests/test_f60_chave_secreta.py", line 402, in test_commit_e_publicacao
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0YaRpL/copia/tests/test_f60_chave_secreta.py", line 433, in test_at005_commit_e_publicacao
+    self.assertEqual(rc == 0, passa, saida)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : 
+
+======================================================================
+FAIL: test_at005_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_at005_commit_e_publicacao) (caso='três letras com acento')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0YaRpL/copia/tests/test_f60_chave_secreta.py", line 430, in test_at005_commit_e_publicacao
+    self.assertEqual(rc == 0, passa, "%s: %s" % (qual, saida))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True : segredos: ▶ segredos — base: origin/main (24aa9a3) · olhei: 1 arquivo(s) no diff, 0 arquivo(s) novo(s), 1 commit(s) da frente
+🛑 S11 d.ts:1 · chave secreta do Supabase · sb_secret_…aAY7 · no diff
+✔ aceito S11 d.ts:1 — não
+RESULTADO: BLOQUEADO
+→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou: troque-a pelo roteiro .agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md. Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` na linha.
+
+
+======================================================================
+FAIL: test_at005_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_at005_commit_e_publicacao) (caso='só o fecho do comentário')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0YaRpL/copia/tests/test_f60_chave_secreta.py", line 433, in test_at005_commit_e_publicacao
     self.assertEqual(rc == 0, passa, saida)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: True != False : 
 
 ----------------------------------------------------------------------
-Ran 3 tests in 8.255s
+Ran 3 tests in 9.361s
 
-FAILED (failures=2)
+FAILED (failures=4)
 [exit=1]
