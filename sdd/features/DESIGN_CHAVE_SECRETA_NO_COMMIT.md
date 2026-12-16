@@ -54,7 +54,7 @@
 
 **Context:** a busca precisa rodar em todo projeto com os hooks, mesmo com o alarme desligado, e também no alarme copiado em `.git/hooks`.
 
-**Choice:** o `pre-commit.sh` ganha `--so-chaves`, que pula nome de arquivo, CPF e CNPJ. O dispatcher chama o script inteiro com `sdd.higieneDado=on` e com `--so-chaves` no resto. Argumento desconhecido ⇒ exit 64, tratado como aviso. Script ausente ⇒ aviso, também com o alarme desligado.
+**Choice:** o `pre-commit.sh` ganha `--so-chaves`, que pula nome de arquivo, CPF e CNPJ. O dispatcher chama o script inteiro com `sdd.higieneDado=on` e com `--so-chaves` no resto. Argumento desconhecido ⇒ exit 64, e qualquer saída diferente de 0 recusa o commit, como o dispatcher já faz hoje. Script ausente ⇒ aviso, também com o alarme desligado.
 
 **Rationale:** um código só; a mesma chave sai uma vez.
 
@@ -122,9 +122,9 @@
 
 **Context:** a regra de atribuição do `segredos.py` e a H3 barram `sb_publishable_` em `…API_KEY`.
 
-**Choice:** o valor **inteiro** precisa ser `sb_publishable_[A-Za-z0-9_-]+` ou um JWT cujo papel é `anon`. No Python, o JWT é decodificado e o `role` é lido. Na H3, em bash, vale o trecho `"anon"` nas 3 posições, desde que não haja trecho de `service_role`.
+**Choice:** o valor **inteiro** precisa ser `sb_publishable_[A-Za-z0-9_-]+` ou um JWT cujo papel é `anon`. No Python, o JWT é decodificado e o `role` é lido. Na H3, em bash, o JWT não é decodificado: a busca é pela forma **codificada em base64** de `"anon"`, que tem 3 escritas conforme a posição (`ImFub24i`, `Jhbm9uI`, `iYW5vbi`), desde que não haja nenhuma das 3 de `service_role`.
 
-**Rationale:** uma busca por pedaço liberaria uma senha que contivesse o prefixo.
+**Rationale:** uma busca por pedaço liberaria uma senha que contivesse o prefixo. As 3 escritas foram medidas em 16/12: 48 de 48 JWT `anon` reconhecidos e 0 de 96 de outros papéis.
 
 **Alternatives Rejected:**
 1. Isentar pelo nome da variável (`ANON`, `PUBLIC`) - quem erra a chave erra também o nome
@@ -361,7 +361,7 @@ O Build fixa o texto exato dos trechos das linhas 3 e 4 quando o código existir
 | Error Type | Handling Strategy | Retry? |
 |------------|-------------------|--------|
 | `pre-commit.sh` ausente | aviso, e o commit segue, como hoje com o alarme ligado | No |
-| awk ausente ou que falha | exit diferente de 0 e 1 ⇒ o commit é recusado com a causa: verificação que não rodou não é "limpo" | No |
+| awk ausente ou que falha | o `pre-commit.sh` confere o exit do `git diff` e o do awk (hoje ignora os dois) e sai 1 com a causa: verificação que não rodou não é "limpo" | No |
 | gitleaks antigo que não aceita a configuração | o aviso atual de saída inesperada | No |
 | achado do gitleaks sem arquivo ou linha legível | continua valendo | No |
 
@@ -405,6 +405,7 @@ N.A.: sem banco.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| N1 (D1) | a H3 buscaria `"anon"` literal, que não aparece num JWT codificado, e a chave pública seria barrada | HIGH | APLICADA | Decision 4 diz a forma em base64 e as 3 escritas, medidas; EXTERNAL_REVIEW_20261216-144157 |
 
 ---
 
@@ -413,6 +414,7 @@ N.A.: sem banco.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-16 | design-agent | Initial version |
+| 1.1 | 2026-12-16 | design-agent | Revisão externa D1: a forma codificada do papel `anon` (Decision 4); conferência com o código: saída do alarme diferente de 0 sempre recusa, e falha do awk não passa calada |
 
 ---
 
