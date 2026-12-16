@@ -107,7 +107,7 @@ class Base(Sandbox):
 
     def _formatMessage(self, msg, standardMsg):
         """A mensagem de uma falha vai para o log de evidência: nenhuma chave falsa sai inteira dela (LM-020)."""
-        return re.sub(r"[A-Za-z0-9+_-]{30,}", "<valor de teste>", super()._formatMessage(msg, standardMsg) or "")
+        return re.sub(r"[A-Za-z0-9+_-]{20,}", "<valor de teste>", super()._formatMessage(msg, standardMsg) or "")
 
     def tenta_commit(self, env: dict | None = None, *extra: str) -> tuple[int, str]:
         self.roda(["git", "add", "-A"], self.p)
