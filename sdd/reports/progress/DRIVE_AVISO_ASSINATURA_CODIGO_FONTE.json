@@ -47,8 +47,8 @@
   "chave": "",
   "n": 0
  },
- "motivo": "",
- "detalhe": "",
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 0 de 3.",
  "parada_gate": "",
  "avisou_paradas": false
 }
