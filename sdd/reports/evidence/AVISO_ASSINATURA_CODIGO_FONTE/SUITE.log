@@ -1,13 +1,10 @@
-$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p "test_*.py"   (resumo; commit a1139fd2)
-# linhas tiradas da saida da tarefa; o registro bruto foi sobrescrito por engano depois de lido
-suite rc=1
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p "test_*.py"   (resumo; clone limpo do commit 8784a999)
 ERROR: test_commit_de_600_arquivos_lanca_no_maximo_3_programas_por_arquivo (test_f16w2_processos.Contagem)
 ERROR: test_init_lanca_no_maximo_3_programas_por_arquivo_gerado (test_f16w2_processos.Contagem)
 ERROR: test_calco_velho_sai_e_o_novo_fica (test_python_resolver.Limpeza)
-Ran 4250 tests in 4127.781s
+Ran 4251 tests in 4059.975s
 FAILED (errors=3, skipped=11)
 [exit=1]
-
 # os 3 erros sao estouro de 120 s. Os mesmos modulos, isolados, 2 vezes na branch e 2 na base 50a1ca7a:
 == sdd-open-aviso-assinatura-codigo-fonte vez 1
 ERROR: test_commit_de_600_arquivos_lanca_no_maximo_3_programas_por_arquivo (test_f16w2_processos.Contagem)

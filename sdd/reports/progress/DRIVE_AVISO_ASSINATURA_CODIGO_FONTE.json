@@ -29,6 +29,14 @@
    "exit": 0,
    "log": "sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/DRIVE-gate-r2.log",
    "impressao": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f"
+  },
+  {
+   "n": 3,
+   "rodada": 1,
+   "commit": "8784a9994e64c40dc16baafb7810bcdcb74a69dc",
+   "exit": 0,
+   "log": "sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/DRIVE-gate-r3.log",
+   "impressao": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f"
   }
  ],
  "trocas_gate": [],
@@ -36,8 +44,8 @@
   "Construí as 9 tarefas nesta sessão, sem um agente novo por tarefa: são poucos arquivos, acoplados (modo default do sdd-build). Para desfazer: refazer a tarefa com references/executor.md."
  ],
  "repeticao": {
-  "chave": "COMMITAR|   - sdd/bin/lib/codigo-fonte.sh\n   - tests/test_f74_codigo_fonte.py|584e5f28ce99e98eccee809872e82124d7da7a01|d0836fc05c83a90093e7e27767b8f9c68b73e742fa47f359aee08b4fae23179f",
-  "n": 1
+  "chave": "",
+  "n": 0
  },
  "motivo": "",
  "detalhe": "",
