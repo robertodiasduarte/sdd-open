@@ -28,6 +28,7 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 - proxima: /sdd-new-session e /sdd-define: commit, publicação e roteiro de troca de chave
+- branch: f60-chave-secreta-barrada
 
 ## F68 Contas e chaves essenciais: MFA, recuperação e troca de chave
 - features: CONTAS_E_CHAVES
