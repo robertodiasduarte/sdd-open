@@ -128,7 +128,7 @@ divergirem. **Prós:** só bash, git, grep e awk. **Contras:** mais de uma cópi
 
 | # | Achado | Tratamento |
 |---|--------|------------|
-| 1 | O alarme vem desligado no `init`: quem só instala o SDD Open não ganha a proteção no commit | decisão do Roberto |
+| 1 | O alarme vem desligado no `init`: quem só instala o SDD Open não ganha a proteção no commit | entra (Roberto, 16/12): a busca por chave roda em todo projeto com os hooks do SDD Open; CPF, CNPJ e planilha seguem opcionais |
 | 2 | A publicação completa não lê os commits da frente nem a regra de atribuição | entra: a `sdd-release` passa a rodar também `--segredos` (AT-002) |
 | 3 | Alarme já copiado em `.git/hooks` continua na versão antiga | entra: o `alarme.sh verificar` diz que a cópia está velha e como atualizar (AT-007) |
 | 4 | JSON não aceita comentário: a dispensa na linha não tem onde ser escrita | limite registrado; a mensagem orienta a usar valor de exemplo ou variável |

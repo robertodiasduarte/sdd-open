@@ -37,7 +37,7 @@ passa também pela verificação antes de publicar. A chave pública, que pode a
 
 | Priority | Goal |
 |----------|------|
-| **MUST** | O alarme de commit recusa as chaves secretas da lista, sem Python nem gitleaks |
+| **MUST** | O commit recusa as chaves secretas da lista em todo projeto com os hooks do SDD Open, sem Python nem gitleaks |
 | **MUST** | A verificação antes de publicar recusa a mesma lista |
 | **MUST** | `anon` e `sb_publishable_` passam nas duas, com ou sem gitleaks |
 | **MUST** | O valor da chave nunca é impresso |
@@ -70,13 +70,14 @@ passa também pela verificação antes de publicar. A chave pública, que pode a
 
 ## Acceptance Tests
 
-"Alarme" é o `pre-commit.sh` da `sdd-higiene-dado`; "dispatcher" é o `sdd/hooks/pre-commit`; "publicação" é
+"Alarme" é a busca por chave no commit: roda no dispatcher (`sdd/hooks/pre-commit`) de todo projeto com os hooks do SDD
+Open, mesmo com `sdd.higieneDado` desligado, e também no `pre-commit.sh` da `sdd-higiene-dado` copiado em `.git/hooks`; "publicação" é
 o que a `sdd-release` roda antes do OK: a varredura padrão **e** `seguranca-varredura.sh --segredos`. Hoje o modo
 completo roda só a primeira, que não vê os commits da frente nem a chave em variável.
 
 | ID | Padrão | Critério (EARS) | Gate (`kind`) |
 |----|--------|-----------------|---------------|
-| AT-001 | Event-driven | **When** uma linha adicionada ao commit contém uma chave de qualquer formato da lista, solta ou em variável, the alarme **shall** recusar o commit (exit 1) e mostrar arquivo, linha e tipo | test |
+| AT-001 | Event-driven | **When** uma linha adicionada ao commit contém uma chave de qualquer formato da lista, solta ou em variável, the alarme **shall** recusar o commit (exit 1) e mostrar arquivo, linha e tipo, uma vez por achado, com `sdd.higieneDado` ligado ou desligado | test |
 | AT-002 | State-driven | **While** o alarme está desligado ou foi pulado, the publicação **shall** bloquear (exit 2) cada formato da lista, no diff, em arquivo novo e num commit já feito da frente, mesmo que outro commit tenha tirado a chave, nos modos completo e iniciante da `sdd-release` | test |
 | AT-003 | Unwanted | **If** o conteúdo só tem chave pública (`anon` ou `sb_publishable_`), solta, em variável `…ANON_KEY` ou em variável `…API_KEY`, **then** the alarme e a publicação **shall** sair 0 | test |
 | AT-004 | Optional feature | **Where** o gitleaks está instalado e o projeto não tem `.gitleaks.toml`, the dispatcher **shall** recusar `sb_secret_` e `service_role` e aceitar `anon` e `sb_publishable_` | test |
@@ -85,7 +86,7 @@ completo roda só a primeira, que não vê os commits da frente nem a chave em v
 | AT-007 | Unwanted | **If** o computador não tem Python nem gitleaks, ou o alarme roda copiado em `.git/hooks` sem achar o catálogo, **then** the alarme **shall** recusar os mesmos formatos da AT-001; se a cópia em `.git/hooks` é de versão anterior, o `alarme.sh verificar` diz isso e o comando que atualiza | test |
 | AT-008 | Ubiquitous | The expressão do alarme, a do `segredos.py` e a da ficha S11 **shall** ser iguais, e cada formato da tabela "A lista" **shall** ser recusado por ela; uma cópia alterada reprova o teste | test |
 | AT-009 | Event-driven | **When** uma chave é recusada, the mensagem do alarme e a da publicação **shall** apontar o roteiro de troca, e o roteiro **shall** trazer, nesta ordem, revogar ou trocar, atualizar a variável, publicar de novo e conferir que a antiga parou, com uma seção para a `sb_secret_` e outra para a `service_role` | test |
-| AT-010 | Non-regression | The alarme e a publicação **shall continue to** recusar CPF, CNPJ, `.env`, certificado e planilha como hoje, aceitar classe CSS que começa por `sk-` sem dígito e cabeçalho PEM sem corpo, e aceitar o commit que só remove uma chave | test |
+| AT-010 | Non-regression | The alarme e a publicação **shall continue to** recusar CPF, CNPJ, `.env`, certificado e planilha como hoje (só com `sdd.higieneDado` ligado), aceitar classe CSS que começa por `sk-` sem dígito e cabeçalho PEM sem corpo, e aceitar o commit que só remove uma chave | test |
 
 O roteiro do AT-009 não manda colar a chave na conversa, e a conferência "a antiga parou" é feita pela pessoa.
 
@@ -103,6 +104,8 @@ O roteiro do AT-009 não manda colar a chave na conversa, e a conferência "a an
 - [x] (restrições) como o alarme usa a lista? → cópia conferida por teste; AT-007 e AT-008
 - [x] (integrações) projeto com `.gitleaks.toml` próprio → vale o do projeto, como no motor em rodada local `[auto · de rotina]`; AT-004
 - [x] (UX) interface visual? → não há tela; o `/sdd-ux-review` não se aplica
+
+- [x] (escopo) a busca por chave depende do alarme opcional? → não: roda em todo projeto com os hooks do SDD Open; CPF, CNPJ e planilha seguem opcionais (Roberto, 16/12); AT-001
 
 ### Governança
 
@@ -138,7 +141,7 @@ frente (`sb_secret_` e `service_role` barradas, `anon` e `sb_publishable_` não)
 - Testar se uma chave funciona
 - Dispensa dentro de JSON, que não aceita comentário: a mensagem orienta a usar valor de exemplo ou variável
 - Chave `sk-` com menos de 32 caracteres ou sem dígito, que o motor reconhece a partir de 20: barrá-la recusaria nome de classe CSS
-- Conferir commit feito sem o alarme instalado: quem cobre é a publicação
+- Conferir commit feito sem hook nenhum instalado: quem cobre é a publicação
 
 ---
 
@@ -205,6 +208,7 @@ Nenhuma.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-16 | define-agent | Initial version |
 | 1.1 | 2026-12-16 | define-agent | avaliação do Brainstorm: AT-002 cobre o modo completo da release e os commits da frente; AT-007 cobre o alarme copiado de versão anterior; dois limites registrados |
+| 1.2 | 2026-12-16 | define-agent | a busca por chave roda no dispatcher, sem depender de `sdd.higieneDado` (decisão do Roberto) |
 
 ---
 
