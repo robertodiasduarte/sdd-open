@@ -1,0 +1,18 @@
+$ cd tests && python3 -B -m unittest test_f60_chave_secreta.AT002Publicacao
+# sabotagem: .agents/skills/sdd-release/SKILL.md: «seguranca-varredura.sh --segredos» → «seguranca-varredura.sh --stack» (cópia de HEAD cbb01f91)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_a_release_manda_rodar_as_duas (test_f60_chave_secreta.AT002Publicacao.test_a_release_manda_rodar_as_duas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.pkwBUt/copia/tests/test_f60_chave_secreta.py", line 249, in test_a_release_manda_rodar_as_duas
+    self.assertIn(2, rcs, comandos)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 not found in [0, 64] : ['bash sdd/bin/seguranca-varredura.sh --saida sdd/reports/evidence/{F}/SEGURANCA.log', 'bash sdd/bin/seguranca-varredura.sh --stack --saida sdd/reports/evidence/{F}/SEGREDOS.log']
+
+----------------------------------------------------------------------
+Ran 2 tests in 29.363s
+
+FAILED (failures=1)
+[exit=1]

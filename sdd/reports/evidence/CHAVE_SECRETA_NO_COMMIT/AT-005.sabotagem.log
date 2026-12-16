@@ -1,0 +1,27 @@
+$ cd tests && python3 -B -m unittest test_f60_chave_secreta.AT005Dispensa
+# sabotagem: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh: «return length(s) >= 3» → «return length(s) >= 0» (cópia de HEAD cbb01f91)
+# sem a sabotagem: exit 0
+FF..
+======================================================================
+FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='motivo curto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.laV5Op/copia/tests/test_f60_chave_secreta.py", line 402, in test_commit_e_publicacao
+    self.assertEqual(rc == 0, passa, saida)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : 
+
+======================================================================
+FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='só o fecho do comentário')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.laV5Op/copia/tests/test_f60_chave_secreta.py", line 402, in test_commit_e_publicacao
+    self.assertEqual(rc == 0, passa, saida)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : 
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.255s
+
+FAILED (failures=2)
+[exit=1]

@@ -1,0 +1,174 @@
+$ cd tests && python3 -B -m unittest test_f60_chave_secreta.AT006Mascara
+# sabotagem: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh: «tipo_de(v) " " mascara(v)» → «tipo_de(v) " " v» (cópia de HEAD 132cfa5d)
+# sem a sabotagem: exit 0
+FFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_chave_no_nome_do_arquivo (test_f60_chave_secreta.AT006Mascara.test_chave_no_nome_do_arquivo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 446, in test_chave_no_nome_do_arquivo
+    self.assertSemValor(saida, v)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 132, in assertSemValor
+    self.assertNotIn(valor, saida)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o que não deveria ir para o git:\n\n  n-ghp_…LiK7.ts:1: chave de acesso do GitHub <valor de teste>\n\nPor que importa: o que entra no git fica no histórico e vai junto em todo push.\nApagar depois não desfaz: quem já copiou o repositório continua com o dado.\n\nChave secreta:\n  1. Tire o valor do arquivo e leia-o de uma variável de ambiente.\n  2. A chave já saiu deste computador (push, conversa, print)? Apagar não basta: revogue ou troque a chave,\n     atualize a variável, publique de novo e confira que a antiga parou.\n     Passo a passo: .agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md\n  3. É chave falsa, de teste? Na linha, ou na de cima: sdd-seguranca: aceito S11 — <motivo>\n  Agente de IA: não mostre o valor e não escreva a dispensa sem o OK explícito da pessoa.\n\nComo corrigir:\n  1. Tire o arquivo deste commit:      git restore --staged "<arquivo>"\n  2. Se ele nunca deve ir para o git:  echo "<arquivo>" >> .gitignore\n  3. Se o dado é necessário, use um fictício ou anonimizado.\n\nSe você conferiu e o dado é fictício ou autorizado, grave mesmo assim:\n  git commit --no-verify\nIsso pula o alarme só neste commit. Agente de IA: não use --no-verify sem o OK\nexplícito da pessoa.\n\nRESULTADO: COMMIT RECUSADO\n→ [alarme] siga o "Como corrigir" da mensagem do alarme acima (tirar a chave ou o arquivo desta versão, .gitignore ou dado fictício)\n→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify\n  Agente de IA: não use --no-verify sem o OK explícito da pessoa.\n'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sb_secret')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…aAY7' not found in 'chave secreta do Supabase <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk-')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…P9h7' not found in 'chave sk- (OpenAI e parecidas) <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk-proj')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…JBc7' not found in 'chave sk- (OpenAI e parecidas) <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk-ant')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…k7H7' not found in 'chave sk- (OpenAI e parecidas) <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk-or')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…2zk7' not found in 'chave sk- (OpenAI e parecidas) <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='service_role 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…Q0i7' not found in 'chave service_role do Supabase <valor de teste>.<valor de teste>.<valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='service_role 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…Aio7' not found in 'chave service_role do Supabase <valor de teste>.<valor de teste>.<valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='service_role 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…mEp7' not found in 'chave service_role do Supabase <valor de teste>.<valor de teste>.<valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk_live')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…XOS7' not found in 'chave secreta do Stripe <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='rk_live')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…ye17' not found in 'chave secreta do Stripe <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='ghp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…LiK7' not found in 'chave de acesso do GitHub <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='gho')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…nBq7' not found in 'chave de acesso do GitHub <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='ghs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…rcg7' not found in 'chave de acesso do GitHub <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='ghu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…PEj7' not found in 'chave de acesso do GitHub <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='github_pat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…71Z7' not found in 'chave de acesso do GitHub <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='AKIA')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…MJ87' not found in 'chave de acesso da AWS <valor de teste>'
+
+======================================================================
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='ASIA')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EMy5n6/copia/tests/test_f60_chave_secreta.py", line 437, in test_mascara_tem_no_maximo_os_4_ultimos
+    self.assertIn("…" + v[-4:], masc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '…MQK7' not found in 'chave de acesso da AWS <valor de teste>'
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.284s
+
+FAILED (failures=18)
+[exit=1]
