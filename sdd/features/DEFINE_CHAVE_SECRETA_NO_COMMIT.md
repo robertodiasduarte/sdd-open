@@ -71,18 +71,19 @@ passa também pela verificação antes de publicar. A chave pública, que pode a
 ## Acceptance Tests
 
 "Alarme" é o `pre-commit.sh` da `sdd-higiene-dado`; "dispatcher" é o `sdd/hooks/pre-commit`; "publicação" é
-`seguranca-varredura.sh --segredos` e a varredura padrão, que leem a ficha S11 do catálogo.
+o que a `sdd-release` roda antes do OK: a varredura padrão **e** `seguranca-varredura.sh --segredos`. Hoje o modo
+completo roda só a primeira, que não vê os commits da frente nem a chave em variável.
 
 | ID | Padrão | Critério (EARS) | Gate (`kind`) |
 |----|--------|-----------------|---------------|
 | AT-001 | Event-driven | **When** uma linha adicionada ao commit contém uma chave de qualquer formato da lista, solta ou em variável, the alarme **shall** recusar o commit (exit 1) e mostrar arquivo, linha e tipo | test |
-| AT-002 | State-driven | **While** o alarme está desligado ou foi pulado, the publicação **shall** sair 2 para cada formato da lista, no diff, em arquivo novo e num commit já feito da frente | test |
+| AT-002 | State-driven | **While** o alarme está desligado ou foi pulado, the publicação **shall** bloquear (exit 2) cada formato da lista, no diff, em arquivo novo e num commit já feito da frente, mesmo que outro commit tenha tirado a chave, nos modos completo e iniciante da `sdd-release` | test |
 | AT-003 | Unwanted | **If** o conteúdo só tem chave pública (`anon` ou `sb_publishable_`), solta, em variável `…ANON_KEY` ou em variável `…API_KEY`, **then** the alarme e a publicação **shall** sair 0 | test |
 | AT-004 | Optional feature | **Where** o gitleaks está instalado e o projeto não tem `.gitleaks.toml`, the dispatcher **shall** recusar `sb_secret_` e `service_role` e aceitar `anon` e `sb_publishable_` | test |
 | AT-005 | Event-driven | **When** a linha da chave, ou a de cima, tem `sdd-seguranca: aceito S11 — <motivo>`, the alarme, o dispatcher (com gitleaks) e a publicação **shall** liberar só aquela linha; sem motivo, ou com a dispensa em outra linha, a recusa continua | test |
 | AT-006 | Unwanted | **If** uma chave é recusada ou liberada, **then** the saída do alarme, do dispatcher e da publicação **shall** não conter o valor dela, só o tipo e a máscara com no máximo os 4 últimos caracteres | test |
-| AT-007 | Unwanted | **If** o computador não tem Python nem gitleaks, ou o alarme roda copiado em `.git/hooks` sem achar o catálogo, **then** the alarme **shall** recusar os mesmos formatos da AT-001 | test |
-| AT-008 | Ubiquitous | The expressão do alarme, a do `segredos.py` e a da ficha S11 **shall** ser iguais, e cada formato de `VALOR_SECRETO` do motor **shall** ser recusado por ela; uma cópia alterada reprova o teste | test |
+| AT-007 | Unwanted | **If** o computador não tem Python nem gitleaks, ou o alarme roda copiado em `.git/hooks` sem achar o catálogo, **then** the alarme **shall** recusar os mesmos formatos da AT-001; se a cópia em `.git/hooks` é de versão anterior, o `alarme.sh verificar` diz isso e o comando que atualiza | test |
+| AT-008 | Ubiquitous | The expressão do alarme, a do `segredos.py` e a da ficha S11 **shall** ser iguais, e cada formato da tabela "A lista" **shall** ser recusado por ela; uma cópia alterada reprova o teste | test |
 | AT-009 | Event-driven | **When** uma chave é recusada, the mensagem do alarme e a da publicação **shall** apontar o roteiro de troca, e o roteiro **shall** trazer, nesta ordem, revogar ou trocar, atualizar a variável, publicar de novo e conferir que a antiga parou, com uma seção para a `sb_secret_` e outra para a `service_role` | test |
 | AT-010 | Non-regression | The alarme e a publicação **shall continue to** recusar CPF, CNPJ, `.env`, certificado e planilha como hoje, aceitar classe CSS que começa por `sk-` sem dígito e cabeçalho PEM sem corpo, e aceitar o commit que só remove uma chave | test |
 
@@ -135,6 +136,8 @@ frente (`sb_secret_` e `service_role` barradas, `anon` e `sb_publishable_` não)
 - Ler a pasta de build (`dist`) antes de publicar
 - Apagar chave do histórico do git
 - Testar se uma chave funciona
+- Dispensa dentro de JSON, que não aceita comentário: a mensagem orienta a usar valor de exemplo ou variável
+- Chave `sk-` com menos de 32 caracteres ou sem dígito, que o motor reconhece a partir de 20: barrá-la recusaria nome de classe CSS
 - Conferir commit feito sem o alarme instalado: quem cobre é a publicação
 
 ---
@@ -155,7 +158,7 @@ frente (`sb_secret_` e `service_role` barradas, `anon` e `sb_publishable_` não)
 
 | Aspect | Value | Notes |
 |--------|-------|-------|
-| **Deployment Location** | `.agents/skills/sdd-higiene-dado/`, `.agents/skills/sdd-seguranca/references/`, `.agents/skills/sdd-release/scripts/segredos.py`, `sdd/hooks/pre-commit`, `tests/` | onde as verificações já moram |
+| **Deployment Location** | `.agents/skills/sdd-higiene-dado/`, `.agents/skills/sdd-seguranca/references/`, `.agents/skills/sdd-release/` (SKILL, `references/seguranca.md`, `scripts/segredos.py`), `sdd/hooks/pre-commit`, `tests/` | onde as verificações já moram |
 | **KB Domains** | nenhum | o projeto não tem `sdd/kb/`; a skill sdd-kb cria uma base |
 | **IaC Impact** | None | só arquivos do pacote |
 | **LLM Prompts** | false | nomes de provedor aparecem só como formato de chave |
@@ -201,6 +204,7 @@ Nenhuma.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-16 | define-agent | Initial version |
+| 1.1 | 2026-12-16 | define-agent | avaliação do Brainstorm: AT-002 cobre o modo completo da release e os commits da frente; AT-007 cobre o alarme copiado de versão anterior; dois limites registrados |
 
 ---
 

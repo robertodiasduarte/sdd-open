@@ -28,6 +28,12 @@ Do CyberStrike (AGPL) só entram ideias, nunca código ou texto.
 | `sb_publishable_` solta | passa | passa |
 | `sb_publishable_` em variável `…API_KEY` | passa | barra por engano |
 
+- **Correção da avaliação de 16/12:** a coluna `segredos.py` acima vale para o modo iniciante da `sdd-release`. O modo
+  completo (0a, item 10) roda a varredura padrão, sem `--segredos`. Nela passam também a `sb_secret_` em variável e a
+  chave que entrou num commit e saiu em outro (ensaio com chave AWS falsa: padrão NADA ACHADO, `--segredos` BLOQUEADO).
+- Projeto recém-criado pelo `init`: os hooks ficam ligados, mas o alarme da `sdd-higiene-dado` não
+  (`sdd.higieneDado` vazio). Sem gitleaks, um `.ts` com chave AWS e `sb_secret_` falsas entrou no commit sem aviso.
+- A F57 (trava de segredo nos logs de evidência) pede no dispatcher a mesma recusa, sem gitleaks: há sobreposição.
 - As linhas do Diagnóstico da ficha conferem. A correção: a `sb_secret_` só passa na publicação quando o nome da
   variável não a denuncia.
 - Terceira verificação, fora da ficha: o H3 do dispatcher (`sdd/hooks/pre-commit`), com o gitleaks instalado e o projeto
@@ -115,6 +121,19 @@ divergirem. **Prós:** só bash, git, grep e awk. **Contras:** mais de uma cópi
 |---------|-----------|---------------|-----------|
 | Bloco 1: commit, publicação, chaves públicas, dispensa e limite do alarme | ✅ | "sim" (Roberto, 16/12) | No |
 | Bloco 2: roteiro, pacote gerado, fora de escopo e prova | ✅ | "sim" (Roberto, 16/12) | No |
+
+---
+
+## Avaliação antes do Design (2026-12-16)
+
+| # | Achado | Tratamento |
+|---|--------|------------|
+| 1 | O alarme vem desligado no `init`: quem só instala o SDD Open não ganha a proteção no commit | decisão do Roberto |
+| 2 | A publicação completa não lê os commits da frente nem a regra de atribuição | entra: a `sdd-release` passa a rodar também `--segredos` (AT-002) |
+| 3 | Alarme já copiado em `.git/hooks` continua na versão antiga | entra: o `alarme.sh verificar` diz que a cópia está velha e como atualizar (AT-007) |
+| 4 | JSON não aceita comentário: a dispensa na linha não tem onde ser escrita | limite registrado; a mensagem orienta a usar valor de exemplo ou variável |
+| 5 | Os 3 alinhamentos do `service_role` no JWT | conferido: 12 de 12 casos reconhecidos, 0 de 12 `anon` |
+| 6 | Chaves de demonstração do Supabase local podem ter forma de chave real | a conferir no Design; até lá, são barradas e liberadas pela dispensa |
 
 ---
 
