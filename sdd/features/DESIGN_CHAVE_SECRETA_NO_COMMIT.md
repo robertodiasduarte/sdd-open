@@ -406,6 +406,7 @@ N.A.: sem banco.
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
 | N1 (D1) | a H3 buscaria `"anon"` literal, que não aparece num JWT codificado, e a chave pública seria barrada | HIGH | APLICADA | Decision 4 diz a forma em base64 e as 3 escritas, medidas; EXTERNAL_REVIEW_20261216-144157 |
+| N1 (D2) | a cláusula "nenhuma das 3 de `service_role`" poderia barrar uma `anon` legítima | MED | REBATIDA_EVIDENCIA | a forma inclui as aspas do valor: 0 de 48 JWT `anon` medidos a trazem; EXTERNAL_REVIEW_20261216-144532 |
 
 ---
 
