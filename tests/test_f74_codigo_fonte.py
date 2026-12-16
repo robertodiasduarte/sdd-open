@@ -193,6 +193,14 @@ class SoParteDosSinais(_Fonte):
         self.git(p, "merge-base", "--is-ancestor", ORIGEM, "HEAD")   # o git, sem a guarda, acreditaria
         self.avisa(p)
 
+    def test_at006_arquivo_de_enxertos_que_finge_o_historico(self):
+        p = self.outro_repo()
+        self.git(p, "fetch", "-q", str(self.fonte), "HEAD:refs/heads/sdd-open")
+        (p / ".git/info").mkdir(exist_ok=True)
+        (p / ".git/info/grafts").write_text("%s %s\n" % (self.git(p, "rev-parse", "HEAD").strip(), ORIGEM), encoding="utf-8")
+        self.git(p, "merge-base", "--is-ancestor", ORIGEM, "HEAD")   # o git, sem a guarda, acreditaria
+        self.avisa(p)
+
     def test_at006_sem_a_biblioteca(self):
         (self.fonte / LIB).unlink(missing_ok=True)
         self.avisa(self.fonte)

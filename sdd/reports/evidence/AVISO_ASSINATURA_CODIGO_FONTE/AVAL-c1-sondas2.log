@@ -1,0 +1,59 @@
+$ bash probe2.sh <repositório>   # sondas próprias do avaliador, cada comando impresso com $
+===== AT-004 pacote real do montar-pacote.sh, dentro de um git
+
+$ K=$(bash $P/scripts/montar-pacote.sh | tail -1); cp -R "$K" pac; cd pac; head -1 VERSION; git init -q; git add -A; git commit -qm meu; bash sdd/bin/abertura.sh; bash bin/sdd-open.sh verificar
+🛑 montar-pacote: rode dentro de um repositório git.
+cp: : No such file or directory
+/bin/bash: line 0: cd: pac: No such file or directory
+head: VERSION: No such file or directory
+warning: adding embedded git repository: fonte
+hint: You've added another git repository inside your current repository.
+hint: Clones of the outer repository will not contain the contents of
+hint: the embedded repository and will not know how to obtain it.
+hint: If you meant to add a submodule, use:
+hint:
+hint: 	git submodule add <url> fonte
+hint:
+hint: If you added this path by mistake, you can remove it from the
+hint: index with:
+hint:
+hint: 	git rm --cached fonte
+hint:
+hint: See "git help submodule" for more information.
+hint: Disable this message with "git config set advice.addEmbeddedRepo false"
+bash: sdd/bin/abertura.sh: No such file or directory
+bash: bin/sdd-open.sh: No such file or directory
+[exit=127]
+===== achado: .git/info/grafts (reprodução mínima)
+
+$ mkdir proj && (cd fonte && tar cf - --exclude ./.git .) | tar xf - -C proj && cd proj && git init -q && git add -A && git commit -qm meu && git fetch -q ../fonte HEAD && bash sdd/bin/abertura.sh; echo "$(git rev-parse HEAD) 4669ca4290890ca1a21ccfde1659179b9ffedab2" > .git/info/grafts; bash sdd/bin/abertura.sh; bash bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.FUGVVqWZlb/proj
+ℹ️  assinatura: não se aplica — esta pasta é o código-fonte do SDD Open, não um projeto que o instalou. Nada foi escrito.
+RESULTADO: NÃO SE APLICA
+→ não precisa fazer nada aqui; para conferir uma instalação, rode o verificar na pasta do projeto
+[exit=20]
+
+$ cd proj && sed -i.bak 's|^  export GIT_NO_REPLACE_OBJECTS=1|  export GIT_NO_REPLACE_OBJECTS=1 GIT_GRAFT_FILE=/dev/null|' sdd/bin/lib/codigo-fonte.sh && echo 'com GIT_GRAFT_FILE=/dev/null:' && bash sdd/bin/abertura.sh; cp sdd/bin/lib/codigo-fonte.sh ../fonte/sdd/bin/lib/ && cd ../fonte && bash sdd/bin/abertura.sh
+com GIT_GRAFT_FILE=/dev/null:
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]
+===== AT-009
+
+$ cd $P && grep -nx "sdd/bin/lib/codigo-fonte.sh\|tests/test_f74_codigo_fonte.py" MANIFEST.txt; grep -n "NÃO SE APLICA\|ℹ️ Código-fonte" docs/upgrade.md docs/pt-BR/upgrade.md; grep -c "NÃO SE APLICA" docs/cli-conventions.md
+386:sdd/bin/lib/codigo-fonte.sh
+1005:tests/test_f74_codigo_fonte.py
+docs/upgrade.md:85:ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+docs/upgrade.md:89:`verificar` answers `RESULTADO: NÃO SE APLICA` (does not apply), with exit code `20`. Do not run `init` or `upgrade` in
+docs/pt-BR/upgrade.md:82:ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+docs/pt-BR/upgrade.md:85:O `verificar` responde `RESULTADO: NÃO SE APLICA`, com código `20`. Não rode `init` nem `upgrade` nessa pasta: eles
+1
+[exit=0]
+===== AT-010 suítes sem mudança
+
+$ cd $P && git diff --stat origin/main HEAD -- tests; git status --short -- tests
+ tests/test_f74_codigo_fonte.py | 249 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 249 insertions(+)
+[exit=0]

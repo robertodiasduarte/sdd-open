@@ -172,8 +172,9 @@ eh_codigo_fonte() (   # subshell: o cd e o unset não vazam para quem chama
   v=""; IFS= read -r v < VERSION || :
   case "${v}" in '$Format:'*) ;; *) exit 1 ;; esac
   unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES \
-        GIT_INDEX_FILE GIT_NAMESPACE GIT_GRAFT_FILE GIT_SHALLOW_FILE GIT_REPLACE_REF_BASE
+        GIT_INDEX_FILE GIT_NAMESPACE GIT_SHALLOW_FILE GIT_REPLACE_REF_BASE
   export GIT_NO_REPLACE_OBJECTS=1
+  export GIT_GRAFT_FILE=/dev/null
   [ "$(git rev-parse --is-inside-work-tree --show-cdup 2>/dev/null)" = true ] || exit 1
   git merge-base --is-ancestor "${SDD_COMMIT_ORIGEM}" HEAD >/dev/null 2>&1
 )
@@ -219,6 +220,7 @@ if [ ! -e "${reg}" ] && [ -f "${LIB}" ] && . "${LIB}" 2>/dev/null && eh_codigo_f
 |---|---|---|---|---|
 | `AT-004` | `sdd/bin/lib/codigo-fonte.sh` | `git merge-base --is-ancestor "${SDD_COMMIT_ORIGEM}" HEAD >/dev/null 2>&1` | `true` | a cópia da pasta noutro repositório perde o ⚠️ |
 | `AT-005` | `sdd/bin/lib/codigo-fonte.sh` | `for f in sdd/open-instalado.txt sdd/config.yaml; do` | `for f in nada; do` | o clone com `init` perde o ⚠️ |
+| `AT-006` | `sdd/bin/lib/codigo-fonte.sh` | `export GIT_GRAFT_FILE=/dev/null` | `:` | o histórico fingido pelo `.git/info/grafts` cala o ⚠️ |
 | `AT-006` | `sdd/bin/lib/codigo-fonte.sh` | `export GIT_NO_REPLACE_OBJECTS=1` | `:` | o histórico fingido por `git replace` cala o ⚠️ |
 
 ---
@@ -276,6 +278,7 @@ if [ ! -e "${reg}" ] && [ -f "${LIB}" ] && . "${LIB}" 2>/dev/null && eh_codigo_f
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-16 | design-agent | ignora o `.git/info/grafts` (achado A1 do avaliador) |
 | 1.0 | 2026-12-16 | design-agent | Initial version |
 
 ---

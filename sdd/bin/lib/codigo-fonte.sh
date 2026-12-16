@@ -27,10 +27,11 @@ eh_codigo_fonte() (
   done
   v=""; IFS= read -r v < VERSION || :
   case "${v}" in '$Format:'*) ;; *) exit 1 ;; esac
-  # o git desta pasta, e não o que o ambiente aponta; e o histórico de verdade, sem o que um git replace finge
+  # o git desta pasta, e não o que o ambiente aponta; e o histórico de verdade, sem o que um git replace ou o .git/info/grafts fingem
   unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_INDEX_FILE \
-        GIT_NAMESPACE GIT_GRAFT_FILE GIT_SHALLOW_FILE GIT_REPLACE_REF_BASE
+        GIT_NAMESPACE GIT_SHALLOW_FILE GIT_REPLACE_REF_BASE
   export GIT_NO_REPLACE_OBJECTS=1
+  export GIT_GRAFT_FILE=/dev/null
   [ "$(git rev-parse --is-inside-work-tree --show-cdup 2>/dev/null)" = true ] || exit 1
   git merge-base --is-ancestor "${SDD_COMMIT_ORIGEM}" HEAD >/dev/null 2>&1 || exit 1
 )

@@ -89,7 +89,7 @@ que sempre aparece deixa de ser lido, e é o mesmo que protege quem instalou o p
 | AT-003 | Non-regression | Num projeto criado por `sdd-open.sh init`, sem registro, com registro inválido ou com assinatura não conferida, the system **shall continue to** imprimir o ⚠️ com o texto de hoje | test |
 | AT-004 | Unwanted | **If** a pasta tem só parte dos sinais (pacote do `git archive`; cópia do clone sem `.git`, solta ou dentro de outro repositório; falta cada um dos arquivos da regra; `VERSION` expandido; objetos do SDD Open buscados sem serem ancestrais do `HEAD`; clone raso; subpasta do clone), **then** the system **shall** imprimir o ⚠️ | test |
 | AT-005 | Unwanted | **If** há sinal de instalação no clone (`sdd/open-instalado.txt`, válido ou não, ou `sdd/config.yaml`), **then** the system **shall** tratar a pasta como projeto e imprimir o ⚠️ | test |
-| AT-006 | Unwanted | **If** o ambiente aponta o git para outro repositório (`GIT_DIR`, `GIT_WORK_TREE`), há um `git replace` que finge o histórico, ou a biblioteca da regra falta, **then** the system **shall** imprimir o ⚠️ numa cópia sem o histórico | test |
+| AT-006 | Unwanted | **If** o ambiente aponta o git para outro repositório (`GIT_DIR`, `GIT_WORK_TREE`), há um `git replace` ou um `.git/info/grafts` que finge o histórico, ou a biblioteca da regra falta, **then** the system **shall** imprimir o ⚠️ numa cópia sem o histórico | test |
 | AT-007 | Event-driven | **When** `sdd-open.sh verificar` roda no código-fonte, the system **shall** dizer `RESULTADO: NÃO SE APLICA`, sair 20, não citar `upgrade` nem `doctor` e não escrever nada; num projeto sem registro **shall continue to** sair 20 com `NÃO CONFERIDO` e o conselho de hoje | test |
 | AT-008 | State-driven | **While** a pasta é código-fonte, the system **shall** continuar avisando quando a skill carregada não é a versão de `.agents/skills/` | test |
 | AT-009 | Ubiquitous | The system **shall** ter a biblioteca e o teste no `MANIFEST.txt`, o caso do código-fonte em `docs/upgrade.md` e `docs/pt-BR/upgrade.md`, e `NÃO SE APLICA` em `docs/cli-conventions.md` | test |
@@ -208,6 +208,7 @@ UX review pulado: não há tela; muda uma linha de texto da abertura e a saída 
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-16 | define-agent | AT-006 cobre também o `.git/info/grafts` (achado A1 do avaliador) |
 | 1.0 | 2026-12-16 | define-agent | AT-001 a AT-010 |
 
 ---
