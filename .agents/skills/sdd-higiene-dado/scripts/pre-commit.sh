@@ -80,7 +80,7 @@ function proxima(s, i,   v, p, d, r) {
 function mascara(v,   p) {
   if (v ~ /^-----BEGIN/) return v "…"
   p = ""
-  if (match(v, /^(sk-(proj-|svcacct-|admin-)?|[rs]k_live_|gh[posu]_|github_pat_|A[KS]IA|sb_secret_|eyJ|SERVICE_ROLE.*eyJ)/)) p = substr(v, 1, RLENGTH)
+  if (match(v, /^(sk-(proj-|svcacct-|admin-)?|[rs]k_live_|gh[posu]_|github_pat_|A[KS]IA|sb_secret_|eyJ|SERVICE_ROLE[^.]*eyJ)/)) p = substr(v, 1, RLENGTH)
   v = substr(v, length(p) + 1)
   return p "…" (length(v) >= 16 ? substr(v, length(v) - 3) : "")
 }
@@ -95,7 +95,10 @@ function tipo_de(v) {
 }
 function limpa(s,   o, i) {   # o nome do arquivo também pode trazer uma chave
   o = ""; i = 1
-  while (proxima(s, i)) { o = o substr(s, i, CI - i) mascara(substr(s, CI, CT)); i = CI + CT }
+  while (proxima(s, i)) {   # SERVICE_ROLE…=eyJ… casa só com o cabeçalho do JWT: as outras duas partes vão junto
+    if (substr(s, CI) ~ /^SERVICE_ROLE/ && match(substr(s, CI + CT), /^\.[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)?/)) CT += RLENGTH
+    o = o substr(s, i, CI - i) mascara(substr(s, CI, CT)); i = CI + CT
+  }
   return o substr(s, i)
 }
 '

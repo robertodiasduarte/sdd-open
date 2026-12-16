@@ -26,9 +26,9 @@ testes, num teste que esta frente não altera (ver Blockers).
 |--------|-------|
 | **Tasks Completed** | 25/25 |
 | **Files Created** | 2 (`tests/test_f60_chave_secreta.py`, `TROCA_DE_CHAVE.md`), mais 23 alterados do manifest e 12 testes de regressão |
-| **Lines of Code** | 3104 inserções e 92 remoções em 71 arquivos, com documentos e evidências |
+| **Lines of Code** | cerca de 3600 inserções em 73 arquivos, com documentos e evidências |
 | **Build Time** | 1 sessão (2026-12-16) |
-| **Tests Passing** | 46/46 da frente; suíte inteira: 4278 rodados, 1 erro, 11 pulados |
+| **Tests Passing** | 48/48 da frente; suíte inteira: 4278 rodados, 1 erro, 11 pulados |
 | **Agents Used** | 0 (direct) |
 
 ---
@@ -130,7 +130,7 @@ mordeu_antes: —
 | 1 | File Manifest | de 18 para 25 arquivos (versões, documentos de segurança, varredura e app de segurança) | revisar a spec | itens 19 a 25 no DESIGN |
 | 2 | `sdd/hooks/pre-commit` | o gitleaks roda sem `--redact`, porque a dispensa precisa do arquivo e da linha; o valor não é impresso | desvio aprovado | AT-004 e AT-006 |
 | 3 | 11 testes de versão e `tests/test_gerar_starter.py` | fora do manifest: versão nova das skills e endereço do roteiro no starter | desvio aprovado | verdes na suíte |
-| 4 | `pre-commit.sh` e `sdd/hooks/pre-commit` | correções das 3 rodadas da revisão | desvio aprovado | DESIGN 1.5 e ledger da revisão |
+| 4 | `pre-commit.sh` e `sdd/hooks/pre-commit` | correções das 4 rodadas da revisão | desvio aprovado | DESIGN 1.6 e ledger da revisão |
 
 ---
 
@@ -138,7 +138,7 @@ mordeu_antes: —
 
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
-| `tests/test_f60_chave_secreta.py` | 653 | (direct) | ✅ | 46 testes, AT-001 a AT-010 |
+| `tests/test_f60_chave_secreta.py` | 653 | (direct) | ✅ | 48 testes, AT-001 a AT-010 |
 | `.agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md` | 61 | (direct) | ✅ | roteiro geral, com o Supabase detalhado |
 
 ---
@@ -162,15 +162,17 @@ N/A - não configurado
 ### Testes
 
 ```text
-Frente: Ran 46 tests — OK
-Suíte inteira: Ran 4278 tests — FAILED (errors=1, skipped=11)
+Frente, código final: 48 testes — OK
+Suíte inteira (antes da rodada 4 da revisão): Ran 4278 tests — FAILED (errors=1, skipped=11)
 ERROR: test_calco_velho_sai_e_o_novo_fica (test_python_resolver.Limpeza) — passou de 120 s
 check-versions --base origin/main: VERDE
 ```
 
 **Status:** ❌ 1 erro, fora do que esta frente altera (ver Blockers)
 
-Alarme em Linux com mawk (Ubuntu 20.04 e Debian 12): conferido antes das correções da revisão e **não repetido** depois.
+Alarme em Linux com mawk (Ubuntu 20.04 e Debian 12): o alarme inteiro foi conferido antes das correções da revisão. No
+código final, só a máscara (`--mascarar`) foi repetida, no Debian 12 com mawk: igual à do Mac, sem parte da chave à mostra.
+O AT-004 rodou com o gitleaks real (8.30.1) e com o substituto.
 Windows e Linux com a versão final: ainda não conferidos; ficam para o CI, depois do envio.
 
 ---
@@ -191,12 +193,12 @@ Windows e Linux com a versão final: ainda não conferidos; ficam para o CI, dep
 
 ## Advisor Ledger
 
-**Consulta:** plan-review (2 rodadas) e delivery-review (3 rodadas) · 2026-12-16 · sdd/bin/adversarial-review.sh
-**VERDICT do advisor:** rodada 3 do código: nenhum achado grave; `sdd-fluxo.sh loop`: PRONTO
+**Consulta:** plan-review (2 rodadas) e delivery-review (3 rodadas completas e a 4ª sem auditor) · 2026-12-16 · sdd/bin/adversarial-review.sh
+**VERDICT do advisor:** rodada 4: aprovado pelos dois revisores, com 2 achados leves; o auditor passou do teto de tempo (exit 67), então a rodada não vale como revisão completa
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_CHAVE_SECRETA_NO_COMMIT.md`
-**Proveniência:** o revisor padrão, Codex, estava sem crédito (exit 67) e foi trocado por `openrouter:deepseek/deepseek-v4-pro`; auditor `openrouter:qwen/qwen3.7-plus`; segundo revisor `claude` nas 3 rodadas do código. Custo: cerca de US$ 9,56.
+**Proveniência:** o revisor padrão, Codex, estava sem crédito (exit 67) e foi trocado por `openrouter:deepseek/deepseek-v4-pro`; auditor `openrouter:qwen/qwen3.7-plus`; segundo revisor `claude` nas 4 rodadas do código. Custo: cerca de US$ 12,68.
 
-As 2 correções da rodada 3 entraram **depois** dela: a versão final do código (`a8a9a823`) ainda não passou por revisão externa.
+As 2 correções da rodada 4 entraram **depois** dela: a versão final do código ainda não tem revisão externa completa.
 
 | Rodada | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -218,6 +220,8 @@ As 2 correções da rodada 3 entraram **depois** dela: a versão final do códig
 | 3 | R1@claude: a recusa pelo nome do arquivo também passa pela máscara | LOW | APLICADA | `EXTERNAL_REVIEW_20261216-172937`; detalhe no ledger |
 | 3 | R2@claude: arquivo recusado pelo nome também tem a chave apontada, com linha, tipo e roteiro | LOW | APLICADA | `EXTERNAL_REVIEW_20261216-172937`; detalhe no ledger |
 | 3 | N1: o mesmo N1 da rodada 2: binascii.Error é subclasse de ValueError (issubclass devolve True no Python 3.9), então o except já o trata | MED | REBATIDA_EVIDENCIA | `EXTERNAL_REVIEW_20261216-172937`; detalhe no ledger |
+| 4 | R1@claude: a máscara da forma SERVICE_ROLE…=eyJ… deixava o miolo e a assinatura à mostra | LOW | APLICADA | `EXTERNAL_REVIEW_20261216-190358`; detalhe no ledger |
+| 4 | R2@claude: a máscara de reserva apagava pasta com nome parecido com chave | LOW | APLICADA | `EXTERNAL_REVIEW_20261216-190358`; detalhe no ledger |
 
 ---
 
@@ -235,7 +239,7 @@ As 2 correções da rodada 3 entraram **depois** dela: a versão final do códig
 |---|-------|------------|-------------|
 | 1 | no starter, o endereço do roteiro saía quebrado, porque o gerador reescreve os caminhos das skills | endereço montado em duas partes; `tests/test_gerar_starter.py` confere | 1 volta do gate |
 | 2 | o log da sabotagem do AT-006 gravou chaves falsas por extenso num commit local; parte pode ter ido ao revisor externo | commit desfeito, log refeito sem o valor | pequeno |
-| 3 | o commit local `089548f8` gravou uma senha inventada por extenso, porque a trava foi lida por `tail`, que esconde o exit; a revisão começou e foi parada | senha montada em execução; o histórico local ainda tem o commit (Blockers) | pequeno |
+| 3 | o commit local `089548f8` gravou uma senha inventada por extenso, porque a trava foi lida por `tail`, que esconde o exit; a revisão começou e foi parada | senha montada em execução; commits locais juntados com o OK do Roberto; `--segredos` sai 0 | pequeno |
 
 Nenhuma chave real foi usada nem gravada.
 
@@ -253,9 +257,8 @@ Nenhuma chave real foi usada nem gravada.
 
 | Blocker | Required Action | Owner |
 |---------|-----------------|-------|
-| Verify Gate exit 2: `test_calco_velho_sai_e_o_novo_fica` trava nesta máquina sob o Claude Code, porque uma proteção local do comando `rm` entra no PATH e chama a si mesma dentro do teste. O teste e os arquivos do resolvedor do Python são iguais aos da `origin/main` | rodar o gate num terminal comum, fora do Claude Code; exige exit 0 | Roberto |
-| `--segredos` sai 2 por causa do commit local `089548f8`, nunca enviado | autorizar juntar os commits locais `089548f8`, `e3e0cbac` e `a8a9a823` | Roberto |
-| a versão final não tem revisão externa | rodar mais uma revisão ou dispensar com motivo | Roberto |
+| Verify Gate exit 2: `test_calco_velho_sai_e_o_novo_fica` trava nesta máquina sob o Claude Code, porque uma proteção local do comando `rm` entra no PATH e chama a si mesma dentro do teste. O teste e os arquivos do resolvedor do Python são iguais aos da `origin/main`. Roberto rodou a classe do teste num terminal comum em 2026-12-16: OK | rodar o gate inteiro, na versão final, num terminal comum, fora do Claude Code; exige exit 0 | Roberto |
+| a versão final não tem revisão externa completa | rodar mais uma revisão ou dispensar com motivo | Roberto |
 
 ---
 
@@ -286,7 +289,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 5 
 
 As sabotagens rodaram antes das correções da revisão; os `AT-nnn.log` são do código final.
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 2 (4278 testes, 1 erro, 11 pulados, sobre `a8a9a823`) · `evidence/CHAVE_SECRETA_NO_COMMIT/GATE.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 2 (4278 testes, 1 erro, 11 pulados, antes da rodada 4 da revisão) · `evidence/CHAVE_SECRETA_NO_COMMIT/GATE.log`
 
 ---
 
@@ -316,4 +319,4 @@ As sabotagens rodaram antes das correções da revisão; os `AT-nnn.log` são do
 
 ## Next Step
 
-**If Blocked:** resolver os 3 bloqueios acima; com o gate em exit 0, seguir para a `sdd-release`.
+**If Blocked:** resolver os 2 bloqueios acima; com o gate em exit 0, seguir para a `sdd-release`.

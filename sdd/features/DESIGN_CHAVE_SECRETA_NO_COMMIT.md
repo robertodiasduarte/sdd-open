@@ -427,6 +427,7 @@ N.A.: sem banco.
 | 1.3 | 2026-12-16 | build-agent | Revisão do código, rodada 1: toda mensagem do hook passa por `pre-commit.sh --mascarar`, inclusive o nome do arquivo; aviso quando o script da higiene é de versão anterior; sem o roteiro no projeto, a mensagem traz o endereço dele no GitHub; o motivo da dispensa conta letras, não bytes. Suíte completa: o endereço é montado em duas partes, para o gerador do starter não o quebrar |
 | 1.4 | 2026-12-16 | build-agent | Revisão do código, rodada 2: script da higiene de versão anterior nunca vale como dispensa, e o aviso sai também com o alarme ligado; sem o script, só a chave é mascarada na mensagem; sem limite de chaves mostradas por arquivo |
 | 1.5 | 2026-12-16 | build-agent | Revisão do código, rodada 3: a recusa pelo nome do arquivo passa pela máscara, e arquivo recusado pelo nome também tem a chave apontada (menos o `.pem`, cuja recusa já é a chave) |
+| 1.6 | 2026-12-16 | build-agent | Revisão do código, rodada 4: a máscara da `service_role` em variável cobre as três partes da chave; a máscara de reserva não apaga pasta com nome parecido com chave |
 
 ---
 

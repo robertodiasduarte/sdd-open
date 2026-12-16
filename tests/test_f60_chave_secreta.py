@@ -249,6 +249,16 @@ class AT001Commit(Base):
                 self.assertSemValor(saida, v)
                 self.desfaz()
 
+    def test_at001_sem_o_script_pasta_parecida_com_chave_sai_inteira(self):
+        shutil.rmtree(str(self.p / HIGIENE))
+        for arquivo in ("src/task-management-service/config.json", "docs/go_live_checklist-2026.json"):
+            with self.subTest(arquivo=arquivo):
+                self.escreve(self.p, arquivo, SENHA_EM_CLARO)
+                rc, saida = self.tenta_commit()
+                self.assertEqual(rc, 1, saida)
+                self.assertIn(arquivo + ": credencial", saida)
+                self.desfaz()
+
     def test_at001_chave_em_arquivo_recusado_pelo_nome_sai_com_linha_e_roteiro(self):
         v = secretas(self.rng)["sb_secret"]
         for arquivo in (".env", "clientes.csv"):
@@ -517,6 +527,20 @@ class AT006Mascara(Base):
         rc, saida = self.tenta_commit()
         self.assertEqual(rc, 1)
         self.assertSemValor(saida, v)
+
+    def test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura(self):
+        for nome, v in secretas(self.rng).items():
+            if not nome.startswith("service_role"):
+                continue
+            with self.subTest(formato=nome):
+                self.escreve(self.p, "SERVICE_" + "ROLE_KEY=%s.json" % v, SENHA_EM_CLARO)
+                rc, saida = self.tenta_commit()
+                self.assertEqual(rc, 1, saida)
+                self.assertTrue("credencial" in saida, "a recusa da credencial não saiu")
+                for i, parte in enumerate(v.split(".")):
+                    self.assertTrue(parte not in saida, "a parte %d da chave saiu inteira" % i)
+                self.assertTrue(".json" in saida, "o fim do nome sumiu")
+                self.desfaz()
 
     def test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado(self):
         self.alarme(True)

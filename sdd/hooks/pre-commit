@@ -191,7 +191,9 @@ mascarado() { # $1=texto
     *sk-*|*_live_*|*gh[posu]_*|*github_pat_*|*AKIA*|*ASIA*|*sb_secret_*|*eyJ*)
       if [ -n "$HIG_NOVA" ] && limpo="$(printf '%s\n' "$1" | bash "$HIGIENE" --mascarar 2>/dev/null)"; then printf '%s' "$limpo"
       else   # sem o script: do prefixo em diante, 12 ou mais caracteres de chave viram ***; o resto do caminho fica
-        printf '%s\n' "$1" | LC_ALL=C sed -E 's/(sk-|_live_|gh[posu]_|github_pat_|AKIA|ASIA|sb_secret_|eyJ)[A-Za-z0-9_-]{12,}(\.[A-Za-z0-9_-]{12,})*/\1***/g'
+        # sk- e _live_ só em começo de palavra: "task-management-service" e "go_live_checklist" não são chave
+        printf '%s\n' "$1" | LC_ALL=C sed -E 's/(^|[^A-Za-z0-9_])(sk-|[rs]k_live_)[A-Za-z0-9_-]{12,}/\1\2***/g
+          s/(gh[posu]_|github_pat_|AKIA|ASIA|sb_secret_|eyJ)[A-Za-z0-9_-]{12,}(\.[A-Za-z0-9_-]{12,})*/\1***/g'
       fi ;;
     *) printf '%s' "$1" ;;
   esac

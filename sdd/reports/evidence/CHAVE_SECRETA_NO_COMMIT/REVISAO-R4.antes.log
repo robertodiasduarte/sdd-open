@@ -1,0 +1,52 @@
+$ cd tests && python3 -B -m unittest test_f60_chave_secreta.AT006Mascara.test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_pasta_parecida_com_chave_sai_inteira
+FFFFF
+======================================================================
+FAIL: test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura (test_f60_chave_secreta.AT006Mascara.test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura) (formato='service_role 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests/test_f60_chave_secreta.py", line 541, in test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura
+    self.assertTrue(parte not in saida, "a parte %d da chave saiu inteira" % i)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : a parte 1 da chave saiu inteira
+
+======================================================================
+FAIL: test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura (test_f60_chave_secreta.AT006Mascara.test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura) (formato='service_role 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests/test_f60_chave_secreta.py", line 541, in test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura
+    self.assertTrue(parte not in saida, "a parte %d da chave saiu inteira" % i)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : a parte 1 da chave saiu inteira
+
+======================================================================
+FAIL: test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura (test_f60_chave_secreta.AT006Mascara.test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura) (formato='service_role 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests/test_f60_chave_secreta.py", line 541, in test_at006_service_role_em_variavel_no_nome_sai_sem_o_miolo_e_sem_a_assinatura
+    self.assertTrue(parte not in saida, "a parte %d da chave saiu inteira" % i)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : a parte 1 da chave saiu inteira
+
+======================================================================
+FAIL: test_at001_sem_o_script_pasta_parecida_com_chave_sai_inteira (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_pasta_parecida_com_chave_sai_inteira) (arquivo='src/task-management-service/config.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests/test_f60_chave_secreta.py", line 259, in test_at001_sem_o_script_pasta_parecida_com_chave_sai_inteira
+    self.assertIn(arquivo + ": credencial", saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'src/<valor de teste>/config.json: credencial' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit recusado. Encontrei o que não pode entrar nesta versão:\n\n  🛑 [H3] src/task-***/config.json: credencial em texto claro (chave: password)\n\nPor que importa:\n  [H3] o que entra no git fica no histórico e vai junto em todo push; depois disso, rotacionar a credencial é o único conserto\n\nRESULTADO: COMMIT RECUSADO\n→ [H3] troque o valor por um placeholder (${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged "<arquivo>"; valor falso, de teste: sdd-seguranca: aceito S11 — <motivo>, na linha ou na de cima\n→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify\n  Agente de IA: não use --no-verify sem o OK explícito da pessoa.\n'
+
+======================================================================
+FAIL: test_at001_sem_o_script_pasta_parecida_com_chave_sai_inteira (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_pasta_parecida_com_chave_sai_inteira) (arquivo='docs/go_live_checklist-2026.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests/test_f60_chave_secreta.py", line 259, in test_at001_sem_o_script_pasta_parecida_com_chave_sai_inteira
+    self.assertIn(arquivo + ": credencial", saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'docs/<valor de teste>.json: credencial' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit recusado. Encontrei o que não pode entrar nesta versão:\n\n  🛑 [H3] docs/go_live_***.json: credencial em texto claro (chave: password)\n  🛑 [H3] src/task-***/config.json: credencial em texto claro (chave: password)\n\nPor que importa:\n  [H3] o que entra no git fica no histórico e vai junto em todo push; depois disso, rotacionar a credencial é o único conserto\n\nRESULTADO: COMMIT RECUSADO\n→ [H3] troque o valor por um placeholder (${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged "<arquivo>"; valor falso, de teste: sdd-seguranca: aceito S11 — <motivo>, na linha ou na de cima\n→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify\n  Agente de IA: não use --no-verify sem o OK explícito da pessoa.\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.863s
+
+FAILED (failures=5)
+[exit=1]

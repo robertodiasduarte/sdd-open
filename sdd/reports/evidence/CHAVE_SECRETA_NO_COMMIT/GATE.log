@@ -1,5 +1,5 @@
 $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_CHAVE_SECRETA_NO_COMMIT.md
-# sobre a8a9a823; avisos ResourceWarning tirados e linhas de progresso encurtadas
+# antes da rodada 4 da revisão; avisos ResourceWarning tirados e linhas de progresso encurtadas
 ▶ Verify Gate [test]: test -f tests/test_f60_chave_secreta.py && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f60*.py' && /usr/bin/python3 scripts/check-versions. […linha encurtada…]
    │ ..............................................
    │ ----------------------------------------------------------------------
