@@ -355,13 +355,11 @@ O `-U1` traz a linha de cima quando ela não mudou. Linha de contexto só conta 
 
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
-| AT-001 | `sdd/hooks/pre-commit` | `modo="--so-chaves"` | `return 0` | chave entra no commit com o alarme desligado |
+| AT-001 | `sdd/hooks/pre-commit` | `local modo="--so-chaves"` | `return 0` | chave entra no commit com o alarme desligado |
 | AT-002 | `.agents/skills/sdd-release/SKILL.md` | `seguranca-varredura.sh --segredos` | `seguranca-varredura.sh --stack` | a chave que entrou e saiu não é vista |
-| AT-005 | `.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh` | a conferência do motivo da dispensa | aceitar sem motivo | dispensa sem motivo libera |
-| AT-006 | `.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh` | a chamada da máscara | o valor achado | o valor aparece na saída |
-| AT-008 | `.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh` | `sb_secret_` na expressão | `sb_secreta_` | as cópias divergem |
-
-O Build fixa o texto exato dos trechos das linhas 3 e 4 quando o código existir, com a regra de 1 ocorrência.
+| AT-005 | `.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh` | `return length(s) >= 3` | `return length(s) >= 0` | dispensa sem motivo libera |
+| AT-006 | `.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh` | `tipo_de(v) " " mascara(v)` | `tipo_de(v) " " v` | o valor aparece na saída |
+| AT-008 | `.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh` | `sb_secret_[` | `sb_secreta_[` | as cópias divergem |
 
 ---
 
