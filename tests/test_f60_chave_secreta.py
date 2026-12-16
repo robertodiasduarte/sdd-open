@@ -25,6 +25,7 @@ PRE_COMMIT = RAIZ / HIGIENE / "scripts/pre-commit.sh"
 CATALOGO = RAIZ / SEGURANCA / "references/CATALOGO_SEGURANCA.md"
 ROTEIRO = SEGURANCA + "/references/TROCA_DE_CHAVE.md"
 SEGREDOS = RELEASE + "/scripts/segredos.py"
+SENHA_EM_CLARO = '{"pass%s": "%s"}\n' % ("word", "Tr0c4r-" + "Agora")   # montada aqui: a busca de segredos também lê este arquivo
 DISPENSA = "sdd-seguranca: aceito S11 — chave falsa de teste"
 FERRAMENTAS = ("bash", "sh", "git", "awk", "sed", "grep", "tr", "wc", "basename", "dirname", "mktemp",
                "cat", "head", "cmp", "od", "rm", "env", "cut", "sort", "uniq", "ls")
@@ -223,6 +224,51 @@ class AT001Commit(Base):
         rc, saida = self.tenta_commit()
         self.assertEqual(rc, 0, saida)
         self.assertIn("é de versão anterior", saida)
+
+    def test_at001_script_de_versao_anterior_nao_solta_a_credencial(self):
+        # o script antigo ignora os argumentos e sai 0: não pode valer como dispensa, nem esvaziar a mensagem
+        alvo = self.p / HIGIENE / "scripts/pre-commit.sh"
+        alvo.write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
+        for ligado in (True, False):
+            with self.subTest(alarme=ligado):
+                self.alarme(ligado)
+                self.escreve(self.p, "src/task-runner/config.json", SENHA_EM_CLARO)
+                rc, saida = self.tenta_commit()
+                self.assertEqual(rc, 1, saida)
+                self.assertIn("src/task-runner/config.json: credencial", saida)
+                self.assertIn("é de versão anterior", saida)
+
+    def test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave(self):
+        shutil.rmtree(str(self.p / HIGIENE))
+        for nome, v in secretas(self.rng).items():
+            with self.subTest(formato=nome):
+                self.escreve(self.p, "src/task-runner/%s.json" % v, SENHA_EM_CLARO)
+                rc, saida = self.tenta_commit()
+                self.assertEqual(rc, 1, saida)
+                self.assertIn("src/task-runner/", saida)
+                self.assertSemValor(saida, v)
+                self.desfaz()
+
+    def test_at001_chave_em_arquivo_recusado_pelo_nome_sai_com_linha_e_roteiro(self):
+        v = secretas(self.rng)["sb_secret"]
+        for arquivo in (".env", "clientes.csv"):
+            for ligado in (True, False):
+                with self.subTest(arquivo=arquivo, alarme=ligado):
+                    self.alarme(ligado)
+                    self.escreve(self.p, arquivo, "A=1\nB=%s\n" % v)
+                    rc, saida = self.tenta_commit()
+                    self.assertEqual(rc, 1, saida)
+                    self.assertEqual(saida.count("%s:2: chave secreta do Supabase" % arquivo), 1, saida)
+                    self.assertIn("TROCA_DE_CHAVE.md", saida)
+                    self.assertSemValor(saida, v)
+                    self.desfaz()
+
+    def test_at001_mais_de_dez_chaves_no_arquivo_saem_todas(self):
+        self.escreve(self.p, "app.ts", "".join('const x = "sb_%s_%s";\n' % ("secret", aleatorio(self.rng, 31)) for _ in range(14)))
+        rc, saida = self.tenta_commit()
+        self.assertEqual(rc, 1, saida)
+        for n in range(1, 15):
+            self.assertIn("app.ts:%d: chave" % n, saida)
 
 
 class AT002Publicacao(Base):
@@ -471,6 +517,17 @@ class AT006Mascara(Base):
         rc, saida = self.tenta_commit()
         self.assertEqual(rc, 1)
         self.assertSemValor(saida, v)
+
+    def test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado(self):
+        self.alarme(True)
+        for nome, v in secretas(self.rng).items():
+            with self.subTest(formato=nome):
+                self.escreve(self.p, "n-%s.csv" % v, "a,b\n")
+                rc, saida = self.tenta_commit()
+                self.assertEqual(rc, 1, saida)
+                self.assertIn("planilha nova", saida)
+                self.assertSemValor(saida, v)
+                self.desfaz()
 
 
 class AT007SemFerramentas(Base):

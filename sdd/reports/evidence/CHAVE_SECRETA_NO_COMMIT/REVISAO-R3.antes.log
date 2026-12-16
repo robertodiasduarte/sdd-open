@@ -1,0 +1,41 @@
+$ os 2 testes novos da rodada 3, no código antes da correção
+FAIL: test_at001_chave_em_arquivo_recusado_pelo_nome_sai_com_linha_e_roteiro (test_f60_chave_secreta.AT001Commit.test_at001_chave_em_arquivo_recusado_pelo_nome_sai_com_li
+AssertionError: 0 != 1 : 
+FAIL: test_at001_chave_em_arquivo_recusado_pelo_nome_sai_com_linha_e_roteiro (test_f60_chave_secreta.AT001Commit.test_at001_chave_em_arquivo_recusado_pelo_nome_sai_com_li
+AssertionError: 0 != 1 : 
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='sb
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='sk
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='sk
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='sk
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='sk
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='se
+AssertionError: '<valor de teste>.<valor de teste>.<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='se
+AssertionError: '<valor de teste>.<valor de teste>.<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='se
+AssertionError: '<valor de teste>.<valor de teste>.<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='sk
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='rk
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='gh
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='gh
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='gh
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='gh
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='gi
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='AK
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+FAIL: test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado (test_f60_chave_secreta.AT006Mascara.test_at006_chave_no_nome_de_planilha_com_o_alarme_ligado) (formato='AS
+AssertionError: '<valor de teste>' unexpectedly found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o
+Ran 2 tests in 6.092s
+FAILED (failures=19)

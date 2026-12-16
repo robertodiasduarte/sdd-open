@@ -1,0 +1,43 @@
+$ os 3 testes novos da rodada 2, no código antes da correção
+FAIL: test_at001_script_de_versao_anterior_nao_solta_a_credencial (test_f60_chave_secreta.AT001Commit.test_at001_script_de_versao_anterior_nao_solta_a_credencial) (alarme=True)
+AssertionError: 0 != 1 : 
+FAIL: test_at001_script_de_versao_anterior_nao_solta_a_credencial (test_f60_chave_secreta.AT001Commit.test_at001_script_de_versao_anterior_nao_solta_a_credencial) (alarme=False)
+AssertionError: 'src/task-runner/config.json: credencial' not found in 'On branch frente\nnothing to commit, working tree clean\n⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-h
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='sb_secret
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='sk-')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='sk-proj')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='sk-ant')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='sk-or')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='service_r
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='service_r
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='service_r
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='sk_live')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='rk_live')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='ghp')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='gho')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='ghs')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='ghu')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='github_pa
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='AKIA')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave (test_f60_chave_secreta.AT001Commit.test_at001_sem_o_script_a_credencial_sai_com_o_arquivo_e_sem_a_chave) (formato='ASIA')
+AssertionError: 'src/task-runner/' not found in '⚠️  sdd-open: a busca por chave secreta não rodou: .agents/skills/sdd-higiene-dado/scripts/pre-commit.sh não existe — rode init\n\nsdd-open: commit rec
+FAIL: test_at001_mais_de_dez_chaves_no_arquivo_saem_todas (test_f60_chave_secreta.AT001Commit.test_at001_mais_de_dez_chaves_no_arquivo_saem_todas)
+AssertionError: 'app.ts:11: chave' not found in '\nsdd-open: commit recusado pelo alarme da sdd-higiene-dado:\n\n\nsdd-higiene-dado: commit recusado. Encontrei o que não deveria ir para o git:\n\n  ap
+Ran 3 tests in 8.507s
+FAILED (failures=20)

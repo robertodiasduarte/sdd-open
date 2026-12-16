@@ -139,6 +139,11 @@ esac
     NOMES="${NOMES}${arq}"$'\n'
   fi
 done < <(git diff --cached --name-status -z --no-renames --diff-filter=ACM)
+if [ -n "${ACHADOS}" ]; then   # o nome do arquivo pode trazer uma chave; sem o awk, a recusa sai sem o nome
+  ACHADOS="$(set -o pipefail; printf '%s' "${ACHADOS}" | HD_CHAVES="${CHAVES_RE}" LC_ALL=C awk "${AWK_CHAVES}"'BEGIN { CHAVES = expande(ENVIRON["HD_CHAVES"]) } { print limpa($0) }' 2>/dev/null)" \
+    && [ -n "${ACHADOS}" ] || ACHADOS="  arquivo recusado pelo nome (não consegui mostrar qual: o awk falhou)"
+  ACHADOS="${ACHADOS}"$'\n'
+fi
 
 # ── 2. chave secreta e CPF/CNPJ nas linhas adicionadas ───────────────────────────────────────
 # Só arquivos de texto (o git marca binário como "Binary files differ" e não mostra linhas).
@@ -151,9 +156,7 @@ git -c core.quotePath=false diff --cached -U1 --no-color --no-renames --no-ext-d
   --src-prefix=a/ --dst-prefix=b/ --diff-filter=ACM 2>/dev/null \
 | HD_NOMES="${NOMES}" HD_SO_CHAVES="${SO_CHAVES}" HD_CHAVES="${CHAVES_RE}" LC_ALL=C awk "${AWK_DISPENSA}${AWK_CHAVES}"'
 function acusa(n, v) {
-  chaves[arq]++
-  if (chaves[arq] <= 10) print limpa(arq) ":" n ": " tipo_de(v) " " mascara(v)
-  else if (chaves[arq] == 11) print limpa(arq) ": (mais chaves no mesmo arquivo)"
+  print limpa(arq) ":" n ": " tipo_de(v) " " mascara(v)
 }
 function corpo_pem(s) { return s ~ CORPO }
 # Uma linha do arquivo novo; nova = 1 quando este commit a acrescenta.
@@ -201,9 +204,11 @@ BEGIN {
 cab && /^\+\+\+ / { arq = substr($0, 5); sub(/\t$/, "", arq); sub(/^b\//, "", arq); next }
 /^@@ / { cab = 0; split($3, h, ","); linha = substr(h[1], 2) + 0; cima = ""; pem = 0; next }
 cab || /^[-\\]/ { next }
-!/^\+/ { if (!(arq in pular)) confere(substr($0, 2), 0); linha++; next }
+# Arquivo já recusado pelo nome também tem a chave apontada; só o .pem não, porque a recusa dele já é a chave.
+function pula_chave() { return (arq in pular) && tolower(arq) ~ /\.pem$/ }
+!/^\+/ { if (!pula_chave()) confere(substr($0, 2), 0); linha++; next }
 {
-  if (!(arq in pular)) confere(substr($0, 2), 1)
+  if (!pula_chave()) confere(substr($0, 2), 1)
   if (!SO_CHAVES && !(arq in pular)) {
     n = split(substr($0, 2), tok, /[^0-9A-Za-z.\/_-]+/)
     for (i = 1; i <= n; i++) {

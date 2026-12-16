@@ -1,6 +1,6 @@
 $ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT007SemFerramentas)
 ...
-Ran 3 tests in 2.847s
+Ran 3 tests in 2.279s
 
 OK
 [exit=0]

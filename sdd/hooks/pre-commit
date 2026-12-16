@@ -59,6 +59,8 @@ fi
 ACHADOS=""; CLASSES=""; AVISOS=""
 HIGIENE=.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh
 HIG_OUT=""; HIG_RC=0
+# O script de versão anterior ignora os argumentos e pode sair 0: só se pergunta algo ao que conhece os modos.
+HIG_NOVA=""; [ -f "$HIGIENE" ] && grep -q -e '--so-chaves)' "$HIGIENE" && HIG_NOVA=1
 achado() # $1=classe $2=texto
 {
   ACHADOS="$ACHADOS  🛑 [$1] $(mascarado "$2")"$'\n'
@@ -187,8 +189,10 @@ mascarado() { # $1=texto
   local limpo
   case "$1" in
     *sk-*|*_live_*|*gh[posu]_*|*github_pat_*|*AKIA*|*ASIA*|*sb_secret_*|*eyJ*)
-      if [ -f "$HIGIENE" ] && limpo="$(printf '%s\n' "$1" | bash "$HIGIENE" --mascarar 2>/dev/null)"; then printf '%s' "$limpo"
-      else printf '%s' "(texto omitido: pode conter uma chave)"; fi ;;
+      if [ -n "$HIG_NOVA" ] && limpo="$(printf '%s\n' "$1" | bash "$HIGIENE" --mascarar 2>/dev/null)"; then printf '%s' "$limpo"
+      else   # sem o script: do prefixo em diante, 12 ou mais caracteres de chave viram ***; o resto do caminho fica
+        printf '%s\n' "$1" | LC_ALL=C sed -E 's/(sk-|_live_|gh[posu]_|github_pat_|AKIA|ASIA|sb_secret_|eyJ)[A-Za-z0-9_-]{12,}(\.[A-Za-z0-9_-]{12,})*/\1***/g'
+      fi ;;
     *) printf '%s' "$1" ;;
   esac
 }
@@ -196,7 +200,7 @@ mascarado() { # $1=texto
 resolvido() {
   local nome; nome="$(mascarado "$1")"   # a busca mostra o nome do arquivo já mascarado
   case "$HIG_OUT" in *"  $nome:$2: chave "*) return 0 ;; esac
-  [ -f "$HIGIENE" ] && bash "$HIGIENE" --dispensado "$1" "$2" 2>/dev/null
+  [ -n "$HIG_NOVA" ] && bash "$HIGIENE" --dispensado "$1" "$2" 2>/dev/null
 }
 regra_h3() {
   local f val chave achou n
@@ -341,9 +345,9 @@ regra_higiene() {
     else aviso "a busca por chave secreta não rodou: $HIGIENE não existe — rode init"; fi
     return 0
   fi
-  if [ -n "$modo" ] && ! grep -q -e '--so-chaves)' "$HIGIENE"; then   # versão anterior: conferiria CPF e planilha com o alarme desligado
+  if [ -z "$HIG_NOVA" ]; then
     aviso "a busca por chave secreta não rodou: $HIGIENE é de versão anterior — rode o upgrade do sdd-open"
-    return 0
+    [ -n "$modo" ] && return 0   # ele conferiria CPF e planilha com o alarme desligado
   fi
   HIG_OUT="$(bash "$HIGIENE" ${modo:+"$modo"} 2>&1)"; HIG_RC=$?
   [ "$HIG_RC" -eq 0 ] || [ -n "$HIG_OUT" ] || HIG_OUT="sdd-higiene-dado: commit recusado (o alarme saiu $HIG_RC)"
