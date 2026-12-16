@@ -19,7 +19,7 @@
   "Construí as 9 tarefas nesta sessão, sem um agente novo por tarefa: são poucos arquivos, acoplados (modo default do sdd-build). Para desfazer: refazer a tarefa com references/executor.md."
  ],
  "repeticao": {
-  "chave": "RODADA|tarefa: 1 de 9|8f9a0b064de10df2f2b43c49e50ab74ae2041a0b|8514eddf69fe9c8f585564a1d862a0ce18af1c1a92a10f65dfd4310d3ac6f177",
+  "chave": "VERIFICAR||45f0030c1bd8e01772fdbe53623afc5dc17e1275|8514eddf69fe9c8f585564a1d862a0ce18af1c1a92a10f65dfd4310d3ac6f177",
   "n": 1
  },
  "motivo": "",

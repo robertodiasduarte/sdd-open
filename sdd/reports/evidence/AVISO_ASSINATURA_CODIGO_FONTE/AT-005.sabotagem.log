@@ -1,0 +1,66 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at005
+# sabotagem: sdd/bin/lib/codigo-fonte.sh: «for f in sdd/open-instalado.txt sdd/config.yaml; do» → «for f in nada; do» (cópia de HEAD 45f0030c)
+# sem a sabotagem: exit 0
+
+======================================================================
+FAIL: test_at005_atalho_quebrado_tambem_e_sinal (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/open-instalado.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 181, in test_at005_atalho_quebrado_tambem_e_sinal
+    self.avisa(self.fonte)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+    self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
+AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
+
+First differing element 0:
+'ℹ️ Código-fonte do SDD Open: a assinatura[56 chars]ote.'
+'⚠️ Assinatura RDD não conferida neste pro[91 chars]icar'
+
+- ['ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no '
+-  'projeto que instala o pacote.']
++ ['⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a '
++  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
+
+======================================================================
+FAIL: test_at005_atalho_quebrado_tambem_e_sinal (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/config.yaml')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 181, in test_at005_atalho_quebrado_tambem_e_sinal
+    self.avisa(self.fonte)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+    self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
+AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
+
+First differing element 0:
+'ℹ️ Código-fonte do SDD Open: a assinatura[56 chars]ote.'
+'⚠️ Assinatura RDD não conferida neste pro[91 chars]icar'
+
+- ['ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no '
+-  'projeto que instala o pacote.']
++ ['⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a '
++  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
+
+======================================================================
+FAIL: test_at005_sinal_de_instalacao_vence (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/config.yaml', texto='vendors: claude\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 171, in test_at005_sinal_de_instalacao_vence
+    self.avisa(self.fonte, env=env)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+    self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
+AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
+
+First differing element 0:
+'ℹ️ Código-fonte do SDD Open: a assinatura[56 chars]ote.'
+'⚠️ Assinatura RDD não conferida neste pro[91 chars]icar'
+
+- ['ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no '
+-  'projeto que instala o pacote.']
++ ['⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a '
++  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.545s
+
+FAILED (failures=3)
+[exit=1]
