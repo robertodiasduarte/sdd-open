@@ -36,11 +36,11 @@
   "Construí as 9 tarefas nesta sessão, sem um agente novo por tarefa: são poucos arquivos, acoplados (modo default do sdd-build). Para desfazer: refazer a tarefa com references/executor.md."
  ],
  "repeticao": {
-  "chave": "",
-  "n": 0
+  "chave": "COMMITAR|   - sdd/bin/lib/codigo-fonte.sh\n   - tests/test_f74_codigo_fonte.py|584e5f28ce99e98eccee809872e82124d7da7a01|d0836fc05c83a90093e7e27767b8f9c68b73e742fa47f359aee08b4fae23179f",
+  "n": 1
  },
- "motivo": "bloqueio-humano",
- "detalhe": "O avaliador independente reprovou no 2º e último ciclo: em clone raso e parcial, a regra do código-fonte vai à rede (C2-A1). Falta autorizar o conserto e um 3º ciclo.",
+ "motivo": "",
+ "detalhe": "",
  "parada_gate": "",
  "avisou_paradas": false
 }

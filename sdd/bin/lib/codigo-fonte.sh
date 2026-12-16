@@ -32,6 +32,9 @@ eh_codigo_fonte() (
         GIT_NAMESPACE GIT_SHALLOW_FILE GIT_REPLACE_REF_BASE
   export GIT_NO_REPLACE_OBJECTS=1
   export GIT_GRAFT_FILE=/dev/null
+  # clone parcial sem o 1º commit: o git iria ao remoto buscá-lo. O 1º freio é do git novo; o 2º, nenhum protocolo
+  # com esse nome existe, vale também no antigo
+  export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=nenhum
   [ "$(git rev-parse --is-inside-work-tree --show-cdup 2>/dev/null)" = true ] || exit 1
   git merge-base --is-ancestor "${SDD_COMMIT_ORIGEM}" HEAD >/dev/null 2>&1 || exit 1
 )

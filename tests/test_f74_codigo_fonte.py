@@ -181,6 +181,24 @@ class SoParteDosSinais(_Fonte):
                 self.avisa(self.fonte)
                 a.unlink()
 
+    def test_at004_clone_raso_e_parcial_nao_vai_a_rede(self):
+        # falta o 1º commit e o git sabe de onde buscar: sem a guarda, o merge-base faria um fetch sozinho
+        self.git(self.fonte, "config", "uploadpack.allowFilter", "true")
+        self.git(self.fonte, "config", "uploadpack.allowAnySHA1InWant", "true")
+        p = self.tmp / "raso-parcial"
+        self.git(self.tmp, "clone", "-q", "--no-tags", "--no-checkout", "--depth", "1", "--filter=blob:none",
+                 self.fonte.as_uri(), str(p))
+        self.git(p, "checkout", "-q", "HEAD", "--", "VERSION", "MANIFEST.txt", ".gitattributes", "bin", "scripts", "sdd/bin",
+                 ".agents/skills/sdd-define")
+        self.por_cima(p)
+        objetos = p / ".git/objects"
+        antes = sorted(str(f.relative_to(objetos)) for f in objetos.rglob("*"))
+        self.avisa(p)
+        self.assertEqual(self.verificar(p)[0], 20)
+        self.assertEqual(sorted(str(f.relative_to(objetos)) for f in objetos.rglob("*")), antes, "foi à rede buscar objetos")
+        self.roda(["git", "merge-base", "--is-ancestor", ORIGEM, "HEAD"], p)
+        self.assertNotEqual(sorted(str(f.relative_to(objetos)) for f in objetos.rglob("*")), antes, "o caso não provaria nada")
+
     def test_at006_ambiente_do_git_apontando_para_o_clone(self):
         p = self.outro_repo()
         self.avisa(p, env=dict(self.env, GIT_DIR=str(self.fonte / ".git")))

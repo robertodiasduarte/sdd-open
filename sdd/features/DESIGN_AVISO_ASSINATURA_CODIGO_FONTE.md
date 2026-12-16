@@ -220,6 +220,7 @@ if [ ! -e "${reg}" ] && [ -f "${LIB}" ] && . "${LIB}" 2>/dev/null && eh_codigo_f
 |---|---|---|---|---|
 | `AT-004` | `sdd/bin/lib/codigo-fonte.sh` | `git merge-base --is-ancestor "${SDD_COMMIT_ORIGEM}" HEAD >/dev/null 2>&1` | `true` | a cópia da pasta noutro repositório perde o ⚠️ |
 | `AT-005` | `sdd/bin/lib/codigo-fonte.sh` | `for f in sdd/open-instalado.txt sdd/config.yaml; do` | `for f in nada; do` | o clone com `init` perde o ⚠️ |
+| `AT-004` | `sdd/bin/lib/codigo-fonte.sh` | `export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=nenhum` | `:` | a regra vai à rede em clone raso e parcial |
 | `AT-006` | `sdd/bin/lib/codigo-fonte.sh` | `export GIT_GRAFT_FILE=/dev/null` | `:` | o histórico fingido pelo `.git/info/grafts` cala o ⚠️ |
 | `AT-006` | `sdd/bin/lib/codigo-fonte.sh` | `export GIT_NO_REPLACE_OBJECTS=1` | `:` | o histórico fingido por `git replace` cala o ⚠️ |
 
@@ -278,6 +279,7 @@ if [ ! -e "${reg}" ] && [ -f "${LIB}" ] && . "${LIB}" 2>/dev/null && eh_codigo_f
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-16 | design-agent | a regra não busca objeto no remoto (achado C2-A1 do avaliador) |
 | 1.1 | 2026-12-16 | design-agent | ignora o `.git/info/grafts` (achado A1 do avaliador) |
 | 1.0 | 2026-12-16 | design-agent | Initial version |
 

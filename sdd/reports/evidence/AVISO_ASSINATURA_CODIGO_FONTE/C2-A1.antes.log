@@ -1,0 +1,25 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k raso_e_parcial   (biblioteca de 584e5f28, sem o conserto do C2-A1)
+F
+======================================================================
+FAIL: test_at004_clone_raso_e_parcial_nao_vai_a_rede (test_f74_codigo_fonte.SoParteDosSinais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f74_codigo_fonte.py", line 198, in test_at004_clone_raso_e_parcial_nao_vai_a_rede
+    self.assertEqual(sorted(str(f.relative_to(objetos)) for f in objetos.rglob("*")), antes, "foi à rede buscar objetos")
+AssertionError: Lists differ: ['inf[19 chars]ack-005a736f3b4d257c8cfc4b39077b111e012cbed0.i[40639 chars]rev'] != ['inf[19 chars]ack-017d7501fabeccb71a8d80ea6eec36ecde405239.i[40401 chars]rev']
+
+First differing element 2:
+'pack/pack-005a736f3b4d257c8cfc4b39077b111e012cbed0.idx'
+'pack/pack-017d7501fabeccb71a8d80ea6eec36ecde405239.idx'
+
+First list contains 4 additional elements.
+First extra element 682:
+'pack/pack-ff4b8332382864b2848e95ade9da09919510e870.idx'
+
+Diff is 42772 characters long. Set self.maxDiff to None to see it. : foi à rede buscar objetos
+
+----------------------------------------------------------------------
+Ran 1 test in 11.076s
+
+FAILED (failures=1)
+[exit=1]
