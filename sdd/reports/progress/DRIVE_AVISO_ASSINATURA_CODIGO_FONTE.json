@@ -1,0 +1,27 @@
+{
+ "versao": 2,
+ "feature": "AVISO_ASSINATURA_CODIGO_FONTE",
+ "define": "sdd/features/DEFINE_AVISO_ASSINATURA_CODIGO_FONTE.md",
+ "gate_sha": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f",
+ "gate_cmd": "test -f tests/test_f74_codigo_fonte.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f74*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f55*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f66*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f22_versao.py'",
+ "inicio": "d2edad4968537fba8dcee6339785fea92061dd5f",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        test -f tests/test_f74_codigo_fonte.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f74*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f55*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f66*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f22_versao.py'",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [],
+ "trocas_gate": [],
+ "recibos": [],
+ "repeticao": {
+  "chave": "",
+  "n": 0
+ },
+ "motivo": "",
+ "detalhe": "",
+ "parada_gate": "",
+ "avisou_paradas": false
+}
