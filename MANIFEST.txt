@@ -183,6 +183,7 @@
 .agents/skills/sdd-seguranca/references/INCIDENTE.md
 .agents/skills/sdd-seguranca/references/MOTOR_NOTA.md
 .agents/skills/sdd-seguranca/references/SKILLS_TERCEIROS.md
+.agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md
 .agents/skills/sdd-seguranca/references/como-falar.md
 .agents/skills/sdd-ux-review/SKILL.md
 .agents/skills/sdd-ux-review/references/como-falar.md
@@ -846,6 +847,7 @@ tests/test_f55_assinatura_instalacao.py
 tests/test_f55_assinatura_verificar.py
 tests/test_f59_codigo_de_catalogo.py
 tests/test_f59s2_codigo_da_feature.py
+tests/test_f60_chave_secreta.py
 tests/test_f62_anexo.py
 tests/test_f62_decisao.py
 tests/test_f62_fatia.py

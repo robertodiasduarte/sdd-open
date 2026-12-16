@@ -1,0 +1,15 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT008UmaLista)
+.FEE
+ERROR: test_copia_alterada_e_acusada (test_f60_chave_secreta.AT008UmaLista.test_copia_alterada_e_acusada)
+AttributeError: 'NoneType' object has no attribute 'group'
+
+ERROR: test_segredos_py_igual_e_alarme_traduzido (test_f60_chave_secreta.AT008UmaLista.test_segredos_py_igual_e_alarme_traduzido)
+AttributeError: 'NoneType' object has no attribute 'group'
+
+FAIL: test_cada_formato_casa_e_nenhuma_publica (test_f60_chave_secreta.AT008UmaLista.test_cada_formato_casa_e_nenhuma_publica)
+AssertionError: None is not true : sb_secret
+
+Ran 4 tests in 1.818s
+
+FAILED (failures=1, errors=2)
+[exit=1]

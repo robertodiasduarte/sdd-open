@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 - 2026-12
+
+- O alarme recusa também chave secreta de serviço nas linhas novas de qualquer arquivo: Supabase (`sb_secret_` e
+  `service_role`), OpenAI e parecidas, Stripe, GitHub, AWS e chave privada. Chave pública (`anon`, `sb_publishable_`)
+  passa, e o valor nunca aparece na mensagem (F60).
+- Nos projetos com os hooks do sdd-open, essa busca roda em todo commit, mesmo com o alarme desligado
+  (`pre-commit.sh --so-chaves`). CPF, CNPJ, `.env`, certificado e planilha continuam só com o alarme ligado.
+- Chave falsa, de teste, passa com `sdd-seguranca: aceito S11 — <motivo>` na linha ou na de cima.
+- `alarme.sh verificar` avisa quando o alarme copiado em `.git/hooks` é de versão anterior, com o comando que atualiza.
+- Se o git ou o awk falha durante a conferência, o commit é recusado com a causa; antes, passava sem aviso.
+
 ## 1.2.4 - 2026-12
 
 - Abertura: logo depois da versão, a skill repete a linha do `sdd/bin/abertura.sh`: a assinatura, se o SDD Open do projeto está em dia e se a cópia carregada é a do projeto (F66).

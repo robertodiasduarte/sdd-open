@@ -1,11 +1,11 @@
 ---
 name: sdd-higiene-dado
 license: MIT
-description: "Instala, com o OK explícito de quem usa o computador, um alarme de commit (pre-commit do git) que recusa o commit quando encontra CPF ou CNPJ com dígito verificador válido, arquivo de senhas (.env), certificado com chave privada (.pfx, .p12, .pem) ou planilha nova, explica por que e como corrigir, cita git commit --no-verify e diz como desinstalar. Use quando o usuário quiser proteger o repositório contra dado de cliente ou certificado A1 indo para o git, ao preparar a máquina do escritório para trabalhar com SDD, ou quando um commit for recusado por este alarme. Não se aplica a períodos (não consulta norma nem calcula). Não conserta histórico do git, não revoga certificado, não lê planilha .xlsx por dentro, não dá parecer sobre LGPD ou sigilo profissional; para diagnosticar o ambiente sem instalar nada, use sdd-checar-ambiente."
+description: "Instala, com o OK explícito de quem usa o computador, um alarme de commit (pre-commit do git) que recusa o commit quando encontra chave secreta de serviço, CPF ou CNPJ com dígito verificador válido, arquivo de senhas (.env), certificado com chave privada (.pfx, .p12, .pem) ou planilha nova, explica por que e como corrigir, cita git commit --no-verify e diz como desinstalar. Use quando o usuário quiser proteger o repositório contra dado de cliente ou certificado A1 indo para o git, ao preparar a máquina do escritório para trabalhar com SDD, ou quando um commit for recusado por este alarme. Não se aplica a períodos (não consulta norma nem calcula). Não conserta histórico do git, não revoga certificado, não lê planilha .xlsx por dentro, não dá parecer sobre LGPD ou sigilo profissional; para diagnosticar o ambiente sem instalar nada, use sdd-checar-ambiente."
 metadata:
   author: Roberto Dias Duarte
   methodology: Metodologia de Roberto Dias Duarte
-  version: "1.2.4"
+  version: "1.3.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
 ---
@@ -13,9 +13,9 @@ metadata:
 # Higiene de dado
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-higiene-dado v1.2.4 · dez/2026`
+`sdd-higiene-dado v1.3.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-higiene-dado --versao 1.2.4` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-higiene-dado --versao 1.3.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um alarme que roda a cada `git commit` no computador de quem trabalha com dado de cliente. Ele
 não impede o trabalho: recusa o commit suspeito, explica, e deixa a pessoa decidir.
@@ -23,7 +23,8 @@ não impede o trabalho: recusa o commit suspeito, explica, e deixa a pessoa deci
 O alarme mora num de dois lugares, e o `alarme.sh` descobre sozinho qual: num projeto comum, é um
 arquivo dentro de `.git/`; num projeto em que o sdd-open já instalou os hooks dele (`sdd/hooks`), o alarme
 é **ligado** nesses hooks por uma configuração do git (`sdd.higieneDado`), sem gravar nada em `.git/`, e
-o hook do projeto o chama no fim de cada commit.
+o hook do projeto o chama a cada commit. Nesses projetos, a busca por chave secreta roda sempre, com o alarme
+ligado ou não; ligar acrescenta CPF, CNPJ, `.env`, certificado e planilha.
 
 ## Quick start
 
@@ -136,7 +137,7 @@ técnico.
    - *outro alarme* (husky, lefthook, outro `core.hooksPath`, pre-commit escrito à mão) — **não instale**.
      Mostre o que o script disse, inclusive a linha para acrescentar à mão no alarme existente, e pare.
 2. **Explicar e pedir o OK.** Em poucas linhas, sem jargão:
-   - o que o alarme recusa: CPF ou CNPJ válidos nas linhas novas; `.env` (exceto `.env.example` e
+   - o que o alarme recusa: chave secreta de serviço, CPF ou CNPJ válidos nas linhas novas; `.env` (exceto `.env.example` e
      `.env.sample`); `.pfx`, `.p12` e `.pem` com chave privada; planilha nova (`.xlsx`, `.xls`, `.ods`,
      `.csv`) de qualquer tamanho;
    - onde ele fica: num projeto comum, grava um único arquivo, `.git/hooks/pre-commit`, que vale para
@@ -159,6 +160,10 @@ técnico.
    dado é fictício ou autorizado: salvo passando por cima do alarme, só desta vez). **Nunca rode
    `git commit --no-verify` por conta própria**: só quando a pessoa escolher **gravar mesmo assim** —
    dizendo, para aquele commit, que conferiu e quer gravar.
+   **Se foi uma chave secreta**, nunca mostre nem peça o valor. Pergunte se ela já saiu deste computador (push,
+   conversa, print). Sim ou não sei: siga o `references/TROCA_DE_CHAVE.md` da `sdd-seguranca` antes de mexer no
+   commit. Não: tire o valor do arquivo e leia-o de uma variável de ambiente. Chave falsa, de teste: só com o OK da
+   pessoa, escreva na linha `sdd-seguranca: aceito S11 — <motivo>`.
 5. **Desinstalar** quando a pessoa pedir: `bash "$SKILL_ROOT/scripts/alarme.sh" desinstalar`. O script
    remove só o alarme desta skill (o arquivo em `.git/`, ou a configuração que o liga nos hooks do
    projeto; os hooks do sdd-open ficam no lugar); se o arquivo for de outra origem, recusa e não mexe.

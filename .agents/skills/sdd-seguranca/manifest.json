@@ -11,6 +11,7 @@
   "nucleo": [
     "references/CATALOGO_SEGURANCA.md",
     "references/INCIDENTE.md",
+    "references/TROCA_DE_CHAVE.md",
     "references/MOTOR_NOTA.md",
     "references/SKILLS_TERCEIROS.md",
     "references/como-falar.md",

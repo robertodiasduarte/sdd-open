@@ -11,8 +11,9 @@
 #        mais `gitleaks protect --staged`, quando o gitleaks está instalado;
 #   [H4] sdd/playbook.md apagado, renomeado ou perdendo conhecimento (playbook-lint --anti-collapse);
 #   [REPORT] sdd/reports/BUILD_REPORT_*.md que não passa no sdd/bin/report-lint.py (conteúdo staged);
-#   e, por fim, o alarme da sdd-higiene-dado (CPF/CNPJ, .env, certificado, planilha) quando
-#   `git config sdd.higieneDado` = on.
+#   [alarme] chave secreta de serviço em qualquer arquivo, sempre, pela busca da sdd-higiene-dado; com
+#        `git config sdd.higieneDado` = on, também CPF/CNPJ, .env, certificado e planilha.
+# Chave falsa, de teste: na linha, ou na de cima, `sdd-seguranca: aceito S11 — <motivo>`.
 # Todas as regras rodam; os achados saem juntos, numa recusa só. Sucesso é silencioso.
 #
 # Limite: `git commit --no-verify` pula este hook. A verdade final é o report-lint da fase Release e o
@@ -56,6 +57,8 @@ if ! git diff --cached --name-only -z --diff-filter=ACMR > "$STAGED" 2>"$TMPD/er
 fi
 
 ACHADOS=""; CLASSES=""; AVISOS=""
+HIGIENE=.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh
+HIG_OUT=""; HIG_RC=0
 achado() # $1=classe $2=texto
 {
   ACHADOS="$ACHADOS  🛑 [$1] $2"$'\n'
@@ -166,23 +169,41 @@ credencial_real() { # $1=ocorrência → 0 quando é credencial de verdade (não
   case "$val" in *'${'*|*'{{'*|*'<'*|*'***'*) return 1 ;; esac                  # interpolação, template, mascarado
   case "$baixo" in *changeme*|*example*|*xxx*) return 1 ;; esac                  # placeholder declarado
   case "$valor" in [\^~\>\<=]*[0-9].[0-9]*|[0-9]*.[0-9]*.[0-9]*) return 1 ;; esac    # versão (^2.0.0 num package-lock)
+  chave_publica "$valor" && return 1
   return 0
 }
+# O valor inteiro é uma chave feita para o navegador: sb_publishable_… ou um JWT com o papel anon. O JWT vem em
+# base64, e "anon" (com as aspas) tem 3 escritas, conforme a posição; "service_role" também, e com uma delas é segredo.
+JWT_RE='^eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$'
+chave_publica() { # $1=valor
+  [[ "$1" =~ ^sb_publishable_[A-Za-z0-9_-]+$ ]] && return 0
+  [[ "$1" =~ $JWT_RE ]] || return 1
+  case "$1" in *InNlcnZpY2Vfcm9sZS*|*ic2VydmljZV9yb2xlI*|*JzZXJ2aWNlX3JvbGUi*) return 1 ;; esac
+  case "$1" in *ImFub24i*|*Jhbm9uI*|*iYW5vbi*) return 0 ;; esac
+  return 1
+}
+# O achado na linha $2 do arquivo $1 já saiu pela busca de chave, ou a linha traz a dispensa: não vira achado de novo.
+resolvido() {
+  case "$HIG_OUT" in *"  $1:$2: chave "*) return 0 ;; esac
+  [ -f "$HIGIENE" ] && bash "$HIGIENE" --dispensado "$1" "$2" 2>/dev/null
+}
 regra_h3() {
-  local f val chave achou
+  local f val chave achou n
   local re_conf='\.(json|ya?ml|toml|ini|cfg|conf)$|(^|/)\.env' re_env='(^|/)\.env' eh_env
   while IFS= read -r -d '' f; do
     # F16W2: o filtro pelo nome sem processo (casa_nome: linha a linha, em bytes, sem distinguir maiúscula)
     casa_nome "$re_conf" "$f" || continue
     eh_env=""; casa_nome "$re_env" "$f" && eh_env=1
-    git show ":$f" 2>/dev/null | LC_ALL=C grep -Eio "$CRED_RE" > "$TMPD/cred"
+    git show ":$f" 2>/dev/null | LC_ALL=C grep -nEio "$CRED_RE" > "$TMPD/cred"
     if [ -n "$eh_env" ]; then
-      git show ":$f" 2>/dev/null | LC_ALL=C grep -Eio "$ENV_RE" >> "$TMPD/cred"
+      git show ":$f" 2>/dev/null | LC_ALL=C grep -nEio "$ENV_RE" >> "$TMPD/cred"
     fi
     achou=""
     while IFS= read -r val; do
       [ -n "$val" ] || continue
+      n="${val%%:*}"; val="${val#*:}"
       credencial_real "$val" || continue
+      resolvido "$f" "$n" && continue
       achou="$val"; break
     done < "$TMPD/cred"
     [ -n "$achou" ] || continue
@@ -192,15 +213,50 @@ regra_h3() {
   gitleaks_staged
   return 0
 }
+GITLEAKS_DO_MOTOR="sdd/bin/seguranca-motor/gitleaks.toml"
+# Um achado por bloco "Finding:" da saída. Sai da lista só o bloco lido inteiro que já está resolvido; bloco sem arquivo
+# ou sem linha, ou total maior que o de blocos lidos, continua recusando. O gitleaks roda sem --redact porque a regra
+# genérica dele também acusa sb_publishable_: o valor (Secret:) só é comparado aqui, e nunca vai para a mensagem.
+gitleaks_achados() { # $1=saída do gitleaks
+  local l f="" n="" det="" segredo="" dentro="" lidos=0 total valor saida
+  saida="$(printf '%s\n' "$1" | LC_ALL=C sed $'s/\x1b\\[[0-9;]*m//g')"   # ele colore o valor mesmo fora do terminal
+  while IFS= read -r l; do
+    case "$l" in
+      Finding:*|FIM-DA-SAIDA)
+        if [ -n "$dentro" ]; then
+          lidos=$((lidos + 1))
+          if chave_publica "$segredo"; then :
+          elif [ -z "$f" ] || [ -z "$n" ] || ! resolvido "$f" "$n"; then achado H3 "gitleaks:${det:- leaks found}"; fi
+        fi
+        dentro=1; f=""; n=""; det=""; segredo="" ;;
+      File:*|Line:*|RuleID:*|Secret:*)
+        l="${l%"${l##*[![:space:]]}"}"
+        valor="${l#*:}"; valor="${valor#"${valor%%[![:space:]]*}"}"
+        case "$l" in Secret:*) segredo="$valor"; continue ;; File:*) f="$valor" ;; Line:*) n="$valor" ;; esac
+        det="$det ${l%%:*}: $valor" ;;
+    esac
+  done <<< "$saida"$'\n'"FIM-DA-SAIDA"
+  total="$(printf '%s\n' "$saida" | sed -n 's/.*leaks found: \([0-9][0-9]*\).*/\1/p' | head -1)"
+  if [ "$lidos" -eq 0 ] || [ "${total:-0}" -gt "$lidos" ]; then achado H3 "gitleaks: leaks found${total:+: $total}"; fi
+  return 0
+}
 gitleaks_staged() { # opcional: só quando o gitleaks está no PATH
   command -v gitleaks >/dev/null 2>&1 || return 0
-  local out rc det
-  out="$(gitleaks protect --staged -v --redact --no-banner 2>&1)"; rc=$?
+  local out rc cfg=""
+  # A configuração do motor de segurança conhece as chaves do Supabase e aceita a anon; a do projeto, se existe, manda.
+  if [ -f "$GITLEAKS_DO_MOTOR" ] && [ ! -f .gitleaks.toml ] && [ -z "${GITLEAKS_CONFIG:-}${GITLEAKS_CONFIG_TOML:-}" ]; then
+    cfg="$GITLEAKS_DO_MOTOR"
+  fi
+  out="$(gitleaks protect --staged -v --no-banner ${cfg:+-c "$cfg"} 2>&1)"; rc=$?
+  case "$out" in
+    *"Finding:"*|*"leaks found"*) ;;
+    *) if [ "$rc" -eq 1 ] && [ -n "$cfg" ]; then   # saiu 1 sem achado: versão que não lê esta configuração
+         out="$(gitleaks protect --staged -v --no-banner 2>&1)"; rc=$?
+       fi ;;
+  esac
   case "$rc" in
     0) ;;
-    1) det="$(printf '%s\n' "$out" | grep -E '^(File|RuleID|Line):' | head -6 | sed 's/[[:space:]]*$//' | tr '\n' ' ')"
-       [ -n "$det" ] || det="$(printf '%s\n' "$out" | grep -o 'leaks found: [0-9]*' | head -1)"
-       achado H3 "gitleaks: ${det:-leaks found}" ;;
+    1) gitleaks_achados "$out" ;;
     *) aviso "gitleaks saiu $rc (não é vazamento): a conferência do gitleaks foi pulada neste commit" ;;
   esac
   return 0
@@ -265,17 +321,16 @@ regra_report() {
   return 0
 }
 
-# ── alarme da sdd-higiene-dado (quando ligado) ────────────────────────────────────────────────────
-HIG_OUT=""; HIG_RC=0
+# ── chave secreta (sempre) e o alarme da sdd-higiene-dado (quando ligado) ────────────────────────────────────────────────────
 regra_higiene() {
-  local on script=.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh
-  on="$(git config --get sdd.higieneDado 2>/dev/null || true)"
-  [ "$on" = "on" ] || return 0
-  if [ ! -f "$script" ]; then
-    aviso "alarme da sdd-higiene-dado ligado (sdd.higieneDado=on), mas $script não existe — rode init"
+  local modo="--so-chaves"
+  [ "$(git config --get sdd.higieneDado 2>/dev/null || true)" = "on" ] && modo=""
+  if [ ! -f "$HIGIENE" ]; then
+    if [ -z "$modo" ]; then aviso "alarme da sdd-higiene-dado ligado (sdd.higieneDado=on), mas $HIGIENE não existe — rode init"
+    else aviso "a busca por chave secreta não rodou: $HIGIENE não existe — rode init"; fi
     return 0
   fi
-  HIG_OUT="$(bash "$script" 2>&1)"; HIG_RC=$?
+  HIG_OUT="$(bash "$HIGIENE" ${modo:+"$modo"} 2>&1)"; HIG_RC=$?
   [ "$HIG_RC" -eq 0 ] || [ -n "$HIG_OUT" ] || HIG_OUT="sdd-higiene-dado: commit recusado (o alarme saiu $HIG_RC)"
   return 0
 }
@@ -295,13 +350,14 @@ conserto() { # $1=classe → como corrigir, com o comando
     H6) printf '%s' "leve o que está preparado para uma frente nova: git switch -c <nome> (o que está staged vai junto) e commite lá; para a próxima feature, peça a sdd-new-session" ;;
     H2) printf '%s' "mova o conteúdo volumoso (changelog, histórico, dumps) para docs/ ou sdd/; ou ajuste project.context_file_max_kb em sdd/config.yaml" ;;
     H5) printf '%s' "escreva a grafia de escape (\\0, \\x00, \\u0000) no fonte: o valor em runtime é o mesmo e o arquivo continua texto" ;;
-    H3) printf '%s' "troque o valor por um placeholder (\${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged \"<arquivo>\"" ;;
+    H3) printf '%s' "troque o valor por um placeholder (\${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged \"<arquivo>\"; valor falso, de teste: sdd-seguranca: aceito S11 — <motivo>, na linha ou na de cima" ;;
     H4) printf '%s' "aposentar = mover para ## Tombstones mantendo o ID; reescrita grande = 2 ou mais commits; apagar ou renomear o playbook não é opção" ;;
     REPORT) printf '%s' "acrescente a tabela de critérios e a linha do avaliador (sdd/templates/fragments/EVIDENCIA.md) ou corrija a evidência citada; python3 sdd/bin/report-lint.py <arquivo> mostra cada classe" ;;
   esac
 }
 
-regra_h6; regra_h2; regra_h5; regra_h3; regra_h4; regra_report; regra_higiene
+regra_higiene   # primeiro: a H3 não repete o que a busca de chave já mostrou
+regra_h6; regra_h2; regra_h5; regra_h3; regra_h4; regra_report
 
 [ -n "$AVISOS" ] && printf '%s' "$AVISOS" >&2
 if [ -z "$ACHADOS" ] && [ "$HIG_RC" -eq 0 ]; then exit 0; fi
@@ -319,7 +375,7 @@ if [ -z "$ACHADOS" ] && [ "$HIG_RC" -eq 0 ]; then exit 0; fi
   [ "$HIG_RC" -ne 0 ] && printf '%s\n\n' "$HIG_OUT"
   printf 'RESULTADO: COMMIT RECUSADO\n'
   for c in $CLASSES; do printf '→ [%s] %s\n' "$c" "$(conserto "$c")"; done
-  [ "$HIG_RC" -ne 0 ] && printf '→ [alarme] siga o "Como corrigir" da mensagem do alarme acima (tirar o arquivo desta versão, .gitignore ou dado fictício)\n'
+  [ "$HIG_RC" -ne 0 ] && printf '→ [alarme] siga o "Como corrigir" da mensagem do alarme acima (tirar a chave ou o arquivo desta versão, .gitignore ou dado fictício)\n'
   printf '→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify\n'
   printf '  Agente de IA: não use --no-verify sem o OK explícito da pessoa.\n'
 } >&2

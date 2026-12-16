@@ -1,0 +1,52 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT006Mascara)
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk-proj')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk-ant')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk-or')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='service_role 0')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='service_role 1')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='service_role 2')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='sk_live')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='rk_live')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='ghp')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='gho')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='ghs')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='ghu')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='github_pat')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='AKIA')
+AssertionError: 0 != 1
+
+FAIL: test_mascara_tem_no_maximo_os_4_ultimos (test_f60_chave_secreta.AT006Mascara.test_mascara_tem_no_maximo_os_4_ultimos) (formato='ASIA')
+AssertionError: 0 != 1
+
+Ran 2 tests in 2.851s
+
+FAILED (failures=18)
+[exit=1]

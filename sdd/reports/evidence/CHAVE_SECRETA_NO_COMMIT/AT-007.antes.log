@@ -1,0 +1,52 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT007SemFerramentas)
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='sk-or')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='service_role 0')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='service_role 1')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='service_role 2')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='sk_live')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='rk_live')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='ghp')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='gho')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='ghs')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='ghu')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='github_pat')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='AKIA')
+AssertionError: 0 != 1 : 
+
+FAIL: test_copiado_em_git_hooks_sem_o_resto_do_pacote (test_f60_chave_secreta.AT007SemFerramentas.test_copiado_em_git_hooks_sem_o_resto_do_pacote) (formato='ASIA')
+AssertionError: 0 != 1 : 
+
+FAIL: test_opcao_desconhecida_sai_64 (test_f60_chave_secreta.AT007SemFerramentas.test_opcao_desconhecida_sai_64)
+AssertionError: 0 != 64 : 
+
+FAIL: test_verificar_avisa_da_copia_de_versao_anterior (test_f60_chave_secreta.AT007SemFerramentas.test_verificar_avisa_da_copia_de_versao_anterior)
+AssertionError: 'versão anterior' not found in 'Estado: o alarme desta skill já está instalado (versão 1.2.4).\nInstalar de novo atualiza para a versão 1.2.4. Para remover: bash "~/rdd-worktrees/sdd-open-f60-chave-secret
+
+Ran 3 tests in 3.580s
+
+FAILED (failures=19)
+[exit=1]

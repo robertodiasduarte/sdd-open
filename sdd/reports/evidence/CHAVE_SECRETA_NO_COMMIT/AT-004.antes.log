@@ -1,0 +1,52 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT004Gitleaks)
+AssertionError: 1 != 0 : 
+sdd-open: commit recusado. Encontrei o que não pode entrar nesta versão:
+
+  🛑 [H3] gitleaks: RuleID:      jwt File:        p.ts Line:        1 
+
+Por que importa:
+  [H3] o que entra no git fica no histórico e vai junto em todo push; depois disso, rotacionar a credencial é o único conserto
+
+RESULTADO: COMMIT RECUSADO
+→ [H3] troque o valor por um placeholder (${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged "<arquivo>"
+→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify
+  Agente de IA: não use --no-verify sem o OK explícito da pessoa.
+
+
+FAIL: test_gitleaks_de_verdade (test_f60_chave_secreta.AT004Gitleaks.test_gitleaks_de_verdade) (secreta='sb_secret')
+AssertionError: 1 != 0 : 
+sdd-open: commit recusado. Encontrei o que não pode entrar nesta versão:
+
+  🛑 [H3] gitleaks: RuleID:      jwt File:        p.ts Line:        1 
+
+Por que importa:
+  [H3] o que entra no git fica no histórico e vai junto em todo push; depois disso, rotacionar a credencial é o único conserto
+
+RESULTADO: COMMIT RECUSADO
+→ [H3] troque o valor por um placeholder (${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged "<arquivo>"
+→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify
+  Agente de IA: não use --no-verify sem o OK explícito da pessoa.
+
+
+FAIL: test_gitleaks_de_verdade (test_f60_chave_secreta.AT004Gitleaks.test_gitleaks_de_verdade) (secreta='service_role 0')
+AssertionError: 1 != 0 : 
+sdd-open: commit recusado. Encontrei o que não pode entrar nesta versão:
+
+  🛑 [H3] gitleaks: RuleID:      jwt File:        s.ts Line:        2 RuleID:      jwt File:        p.ts Line:        1 
+
+Por que importa:
+  [H3] o que entra no git fica no histórico e vai junto em todo push; depois disso, rotacionar a credencial é o único conserto
+
+RESULTADO: COMMIT RECUSADO
+→ [H3] troque o valor por um placeholder (${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged "<arquivo>"
+→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify
+  Agente de IA: não use --no-verify sem o OK explícito da pessoa.
+
+
+FAIL: test_usa_a_configuracao_do_motor_so_sem_a_do_projeto (test_f60_chave_secreta.AT004Gitleaks.test_usa_a_configuracao_do_motor_so_sem_a_do_projeto)
+AssertionError: '-c sdd/bin/seguranca-motor/gitleaks.toml' not found in 'protect --staged -v --redact --no-banner\n'
+
+Ran 7 tests in 5.828s
+
+FAILED (failures=8)
+[exit=1]

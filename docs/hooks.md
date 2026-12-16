@@ -6,8 +6,8 @@
 confirmation (`core.hooksPath = sdd/hooks`). They run in every worktree of the project and in every one of
 the seven supported agents, because they are plain `bash` + `git`.
 
-- **`sdd/hooks/pre-commit`** checks every commit against 5 rules, the build report and the data-hygiene
-  alarm. All rules run; the findings come out together, in one refusal. A clean commit is silent.
+- **`sdd/hooks/pre-commit`** checks every commit against 5 rules, a search for secret keys, the build
+  report and the data-hygiene alarm. All rules run; the findings come out together, in one refusal. A clean commit is silent.
 - **`sdd/hooks/pre-push`** only warns: when what you are pushing is behind `origin/<default branch>`, it
   says how many commits and what to do. It never blocks.
 
@@ -25,9 +25,10 @@ The plan line of `init` is the notice that the project starts refusing commits:
 | **H6** | a commit directly on `project.default_branch` (default `main`) when `origin/<branch>` already exists. Without a remote the rule does not apply: a brand-new project commits on `main` normally | `git switch -c <name>` takes the staged work to a new branch; for the next feature, ask `sdd-new-session` |
 | **H2** | a context file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, at any depth) above `project.context_file_max_kb` KB (empty = 100). That file enters the agent's context whole in every session | move the bulky content (changelog, history, dumps) to `docs/` or `sdd/`, or raise the slot in `sdd/config.yaml` |
 | **H5** | a NUL byte in a text file (`.md`, `.sh`, `.py`, `.json`, `.yml`, … or no extension with a shebang). Git and grep then treat the file as binary and the diff disappears for reviewers. UTF-16 text (PowerShell, Excel exports) is recognized by its BOM and passes | write the escape (`\0`, `\x00`, `\u0000`) in the source |
-| **H3** | a credential in clear text in `.json`, `.yml`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.conf` or `.env*` (`password`, `token`, `secret`, `key`… with a quoted value of 6+ characters; in `.env*` also the unquoted `KEY=value`). Placeholders pass: `${VAR}`, `{{ … }}`, `<…>`, `CHANGEME`, `example`, `***`, and version numbers (`^2.0.0` in a `package-lock.json`). The message shows the key, never the value. When `gitleaks` is installed, `gitleaks protect --staged` runs too | replace the value with a placeholder, or `git restore --staged "<file>"` |
+| **H3** | a credential in clear text in `.json`, `.yml`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.conf` or `.env*` (`password`, `token`, `secret`, `key`… with a quoted value of 6+ characters; in `.env*` also the unquoted `KEY=value`). Placeholders pass: `${VAR}`, `{{ … }}`, `<…>`, `CHANGEME`, `example`, `***`, and version numbers (`^2.0.0` in a `package-lock.json`). A key made for the browser also passes: `sb_publishable_…`, or a JWT whose role is `anon`. The message shows the name of the field, never the value. When `gitleaks` is installed, `gitleaks protect --staged` runs too, with `sdd/bin/seguranca-motor/gitleaks.toml` unless the project has its own `.gitleaks.toml` | replace the value with a placeholder, or `git restore --staged "<file>"` |
 | **H4** | `sdd/playbook.md` deleted, renamed, or losing knowledge (an `[LM-nnn]` disappearing, or 2 or more bullets and more than 20 % of them rewritten at once; a single changed bullet always passes — `playbook-lint.sh --anti-collapse`) | retire = move to `## Tombstones` keeping the ID; a big rewrite = 2 or more commits |
 | **REPORT** | a `BUILD_REPORT_*.md` directly under `sdd/reports/` that fails `sdd/bin/report-lint.py` (checked on the staged content; a `BUILD_REPORT_*.md` anywhere else — another workflow of the project, `sdd/archive/`, the fixtures, the template — is not judged) | add the criteria table and the evaluator line (`sdd/templates/fragments/EVIDENCIA.md`), fix the cited evidence, or, with `project.lint_cmd`/`typecheck_cmd` filled, record `LINT.log`/`TIPOS.log` |
+| **alarm: secret key** | always, in the added lines of any text file: Supabase (`sb_secret_`, `service_role`), OpenAI and similar (`sk-`), Stripe, GitHub, AWS, a private key with its body. Public keys pass. The value never appears, only the type and up to the last 4 characters | take the value out and read it from an environment variable; if the key already left the computer, replace it ([guide, in Portuguese](../.agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md)); for a fake test key, see below |
 | **alarm** | when `git config sdd.higieneDado` is `on`: CPF/CNPJ with a valid check digit, `.env`, `.pfx`/`.p12`/`.pem` with a private key, a new spreadsheet — the `sdd-higiene-dado` alarm, called by the hook | the alarm's own message says what to do |
 
 A refusal looks like this:
@@ -56,6 +57,13 @@ Rules that depend on something optional degrade with a `⚠️` and let the comm
 Note on REPORT: `report-lint.py` checks the cited evidence and the `AVALIACAO_*.md` **on disk**, not in the
 index. A report staged with logs not yet added passes the hook; the Release phase checks it again.
 
+## A fake key, for tests
+
+Write the exception with a reason on the line of the key, or on the line above:
+`sdd-seguranca: aceito S11 — fake key for the tests`. The key search, H3, `gitleaks` and the two checks before
+publishing all honor it, for that line only, and the checks before publishing list it. Without a reason it does not
+count. A real key is never excused: replace it.
+
 ## The limit: `--no-verify`
 
 A client-side hook is skipped by `git commit --no-verify` (and by tools that commit without running hooks,
@@ -67,7 +75,7 @@ An agent must never use `--no-verify` on its own; the last line of every refusal
 
 `sdd-higiene-dado` keeps its alarm in `.git/hooks/pre-commit` in a project without the hooks. In a project
 with them, `alarme.sh instalar` only sets `git config sdd.higieneDado on` and the dispatcher calls the alarm
-at the end of each commit; `desinstalar` unsets it. If the alarm was already installed when you ran `init`,
+on each commit; `desinstalar` unsets it. The search for secret keys does not depend on this setting. If the alarm was already installed when you ran `init`,
 `init` migrates it (sets the config on and says so); the old file stays in `.git/hooks/`, inert, until
 `desinstalar` removes it. Any other `core.hooksPath` (husky, lefthook) is still refused by the alarm.
 

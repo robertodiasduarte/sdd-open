@@ -768,7 +768,8 @@ def procurar_chave(texto, onde):
     s11 = expressao_s11()
     for m in (s11.finditer(texto) if s11 else []):
         CHAVE.append(m.group(0))
-        marca("A11-js", "%s em %s" % (escrever_valor("chave", m.group(0)), escrever_valor("url", onde)))
+        tipo = "chave de serviço do banco " if papel(m.group(0)) == "servico" else ""
+        marca("A11-js", "%s%s em %s" % (tipo, escrever_valor("chave", m.group(0)), escrever_valor("url", onde)))
         return
 
 

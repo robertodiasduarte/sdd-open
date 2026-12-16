@@ -18,7 +18,9 @@ USO-FIM
 
 Só biblioteca padrão, Python 3.9. Não usa rede e só lê.
 """
+import base64
 import hashlib
+import json
 import os
 import re
 import stat
@@ -28,15 +30,19 @@ import sys
 # A expressão do S11 do catálogo da sdd-seguranca (o arquivo CATALOGO_SEGURANCA.md dela), copiada: um teste do Open
 # compara as duas, e o seguranca-varredura.sh --segredos passa o catálogo, que então manda.
 S11_EMBUTIDA = (r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\bsk-(?:proj-|svcacct-|admin-)?(?=[A-Za-z0-9_-]*[0-9])"
-                r"[A-Za-z0-9_-]{32,}|\bsk_live_[A-Za-z0-9]{16,}|\bghp_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{30,}"
-                r"""|\bAKIA[0-9A-Z]{16}\b|SERVICE_ROLE[A-Z_]*['"]?\s*[:=]\s*['"]?eyJ[A-Za-z0-9_-]{10,}""")
+                r"[A-Za-z0-9_-]{32,}|\b[rs]k_live_[A-Za-z0-9]{16,}|\bgh[posu]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{30,}"
+                r"|\bA[KS]IA[0-9A-Z]{16}\b|\bsb_secret_[A-Za-z0-9_-]{20,}|\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*"
+                r"(?:InNlcnZpY2Vfcm9sZS|ic2VydmljZV9yb2xlI|JzZXJ2aWNlX3JvbGUi)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}"
+                r"""|SERVICE_ROLE[A-Z_]*['"]?\s*[:=]\s*['"]?eyJ[A-Za-z0-9_-]{10,}""")
 # (prefixo público que pode aparecer, tipo em palavras), na ordem: o primeiro que casa no começo do achado
 TIPOS = (
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "chave privada (PEM)"),
     (re.compile(r"sk-(?:proj-|svcacct-|admin-)?"), "chave sk- (OpenAI e parecidas)"),
-    (re.compile(r"sk_live_"), "chave secreta do Stripe"),
-    (re.compile(r"ghp_|github_pat_"), "token do GitHub"),
-    (re.compile(r"AKIA"), "chave de acesso da AWS"),
+    (re.compile(r"[rs]k_live_"), "chave secreta do Stripe"),
+    (re.compile(r"gh[posu]_|github_pat_"), "token do GitHub"),
+    (re.compile(r"A[KS]IA"), "chave de acesso da AWS"),
+    (re.compile(r"sb_secret_"), "chave secreta do Supabase"),
+    (re.compile(r"eyJ"), "chave service_role do Supabase"),
     (re.compile(r"""SERVICE_ROLE[A-Z_]*['"]?\s*[:=]\s*['"]?"""), "chave service_role do Supabase"),
 )
 CORPO_SOLTO = re.compile(r"^\s*[A-Za-z0-9+/]{40,}={0,2}\s*$")   # uma linha do corpo de uma chave PEM
@@ -57,6 +63,9 @@ ENV_NOME = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")  # NOME_DE_VARIAVEL (c
 PONTILHADO = re.compile(r"^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+$")  # self.token, config.secret
 ENV_EXEMPLO = (".example", ".sample", ".template")
 DISPENSA = re.compile(r"sdd-seguranca:\s*aceito\s+S11\s*(?:—|-)\s*(.*)$")
+# A chave que o serviço entrega para ir ao navegador não é segredo: só vale o valor inteiro com a forma dela (F60)
+PUBLICAVEL = re.compile(r"sb_publishable_[A-Za-z0-9_-]+")
+JWT = re.compile(r"eyJ[A-Za-z0-9_-]+\.(eyJ[A-Za-z0-9_-]+)\.[A-Za-z0-9_-]+")
 MAX_BYTES = 1024 * 1024
 FIM4 = 16   # só valor com 16 ou mais caracteres mostra os 4 últimos (4 de 8 seria meia senha)
 
@@ -185,6 +194,21 @@ def linhas_de(dado):
     return dado.decode(cod, "replace").replace("\r\n", "\n").split("\n")
 
 
+def chave_publica(valor):
+    """O valor inteiro é uma chave feita para o navegador: `sb_publishable_…` ou um JWT cujo papel é `anon`."""
+    if PUBLICAVEL.fullmatch(valor):
+        return True
+    m = JWT.fullmatch(valor)
+    if not m:
+        return False
+    corpo = m.group(1)
+    try:
+        dados = json.loads(base64.urlsafe_b64decode(corpo + "=" * (-len(corpo) % 4)))
+    except ValueError:   # base64, UTF-8 ou JSON inválido: continua tratado como segredo
+        return False
+    return isinstance(dados, dict) and dados.get("role") == "anon"
+
+
 # ── o que procurar numa linha ──────────────────────────────────────────────
 def achados_da_linha(rx, linha, seguinte):
     """[(tipo, segredo, máscara)] da linha; `seguinte` é a linha de baixo (o corpo de uma chave PEM). O segredo é o que
@@ -208,6 +232,8 @@ def achados_da_linha(rx, linha, seguinte):
         # reconheceria pela metade (revisão 10, R1)
         nome = rx.sub(lambda c: mascarar(c.group(0), prefixo_de(c.group(0))[0]), nome)
         if VALOR_NAO.search(valor) or ENV_NOME.match(valor) or PONTILHADO.match(valor) or len(set(valor)) == 1:
+            continue
+        if chave_publica(valor):
             continue
         if m.group("vs"):
             # solto: a parte literal (sem as referências) decide, com 8+ caracteres, letra e número (revisão final,
@@ -580,7 +606,7 @@ def main(argv):
         rc, palavra, seta = 2, "BLOQUEADO", (
             "não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit "
             "já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave "
-            "vazou (troque-a: modo incidente da sdd-seguranca). Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` "
+            "vazou: troque-a pelo roteiro .agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md. Falso positivo: `sdd-seguranca: aceito S11 — <motivo>` "
             "na linha.")
     elif nao_lidos:
         rc, palavra, seta = 1, "NÃO LI TUDO", ("a pessoa confere os arquivos acima (o agente não os abre atrás de "

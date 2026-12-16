@@ -1,0 +1,52 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT003Publicas)
+
+Diff is 766 characters long. Set self.maxDiff to None to see it. : 
+sdd-open: commit recusado. Encontrei o que não pode entrar nesta versão:
+
+  🛑 [H3] p.json: credencial em texto claro (chave: api_key)
+  🛑 [H3] p.yml: credencial em texto claro (chave: api_key)
+
+Por que importa:
+  [H3] o que entra no git fica no histórico e vai junto em todo push; depois disso, rotacionar a credencial é o único conserto
+
+RESULTADO: COMMIT RECUSADO
+→ [H3] troque o valor por um placeholder (${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged "<arquivo>"
+→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify
+  Agente de IA: não use --no-verify sem o OK explícito da pessoa.
+
+
+FAIL: test_publica_passa_no_commit_e_na_publicacao (test_f60_chave_secreta.AT003Publicas.test_publica_passa_no_commit_e_na_publicacao) (formato='anon 1')
+AssertionError: Tuples differ: (1, 'sdd-open: commit recusado. Encontrei [619 chars]oa.') != (0, '')
+
+First differing element 0:
+1
+0
+
+Diff is 766 characters long. Set self.maxDiff to None to see it. : 
+sdd-open: commit recusado. Encontrei o que não pode entrar nesta versão:
+
+  🛑 [H3] p.json: credencial em texto claro (chave: api_key)
+  🛑 [H3] p.yml: credencial em texto claro (chave: api_key)
+
+Por que importa:
+  [H3] o que entra no git fica no histórico e vai junto em todo push; depois disso, rotacionar a credencial é o único conserto
+
+RESULTADO: COMMIT RECUSADO
+→ [H3] troque o valor por um placeholder (${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged "<arquivo>"
+→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify
+  Agente de IA: não use --no-verify sem o OK explícito da pessoa.
+
+
+FAIL: test_publica_passa_no_commit_e_na_publicacao (test_f60_chave_secreta.AT003Publicas.test_publica_passa_no_commit_e_na_publicacao) (formato='anon 2')
+AssertionError: 2 != 0 : segredos▶ segredos — base: origin/main (42ddbc9) · olhei: 3 arquivo(s) no diff, 0 arquivo(s) novo(s), 0 commit(s) da frente
+🛑 S11 p.json:1 · atribuição de segredo (api_key) · api_key=…lxQ7 · no diff
+🛑 S11 p.ts:3 · atribuição de segredo (SUPABASE_API_KEY) · SUPABASE_API_KEY=…lxQ7 · no diff
+🛑 S11 p.yml:1 · atribuição de segredo (api_key) · api_key=…lxQ7 · no diff
+RESULTADO: BLOQUEADO
+→ não abra, não copie e não mostre o valor: diga à pessoa só o arquivo:linha e o tipo. Achado num commit já está no histórico: pare, porque reescrever histórico é decisão da pessoa; se já foi enviado, a chave vazou (troq
+
+
+Ran 2 tests in 3.860s
+
+FAILED (failures=4)
+[exit=1]

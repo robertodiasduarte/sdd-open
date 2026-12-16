@@ -575,7 +575,7 @@ for f, p, n in achados:
     do_item = [m for m in marcas if m.group(1) == f["id"]]
     if do_item:
         motivo = limpa_motivo(do_item[0].group(2))
-        if len(re.sub(r"\s", "", motivo)) >= 3:
+        if len(re.sub(r"\s", "", motivo)) >= 3 and not motivo.startswith("<motivo>"):   # o exemplo da ajuda não vale
             aceitos.append((f, p, n, motivo))
             continue
     if marcas:

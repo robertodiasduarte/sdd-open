@@ -1,0 +1,52 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT002Publicacao)
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='rk_live', onde='diff')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='rk_live', onde='novo')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='rk_live', onde='commit')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='gho', onde='diff')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='gho', onde='novo')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='gho', onde='commit')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ghs', onde='diff')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ghs', onde='novo')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ghs', onde='commit')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ghu', onde='diff')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ghu', onde='novo')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ghu', onde='commit')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ASIA', onde='diff')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ASIA', onde='novo')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+FAIL: test_diff_arquivo_novo_e_commit_desfeito (test_f60_chave_secreta.AT002Publicacao.test_diff_arquivo_novo_e_commit_desfeito) (formato='ASIA', onde='commit')
+AssertionError: 0 != 2 : {'padrão': (0, '▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 105 arquivo(s) varrido(s), 0 pulado(s)\nRESULTADO: NADA ACHADO\n→ siga; a varredura só acha o que dá para 
+
+Ran 2 tests in 26.006s
+
+FAILED (failures=28)
+[exit=1]

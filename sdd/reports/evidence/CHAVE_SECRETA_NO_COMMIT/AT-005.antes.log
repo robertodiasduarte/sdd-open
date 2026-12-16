@@ -1,0 +1,52 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT005Dispensa)
+
+
+FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='motivo do exemplo')
+AssertionError: True != False : padrão: ▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)
+RESULTADO: NADA ACHADO
+→ siga; a varredura só acha o que dá para ver por texto: a conferência à mão (--checklist) continua.
+
+
+FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='só o fecho do comentário')
+AssertionError: True != False : padrão: ▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)
+RESULTADO: NADA ACHADO
+→ siga; a varredura só acha o que dá para ver por texto: a conferência à mão (--checklist) continua.
+
+
+FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='duas linhas acima')
+AssertionError: True != False : padrão: ▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)
+RESULTADO: NADA ACHADO
+→ siga; a varredura só acha o que dá para ver por texto: a conferência à mão (--checklist) continua.
+
+
+FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='na de baixo')
+AssertionError: True != False : padrão: ▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)
+RESULTADO: NADA ACHADO
+→ siga; a varredura só acha o que dá para ver por texto: a conferência à mão (--checklist) continua.
+
+
+FAIL: test_commit_e_publicacao (test_f60_chave_secreta.AT005Dispensa.test_commit_e_publicacao) (caso='outro item')
+AssertionError: True != False : padrão: ▶ seguranca-varredura — stack: nenhuma (detectada) · base: origin/main · 106 arquivo(s) varrido(s), 0 pulado(s)
+RESULTADO: NADA ACHADO
+→ siga; a varredura só acha o que dá para ver por texto: a conferência à mão (--checklist) continua.
+
+
+FAIL: test_h3_respeita_a_dispensa (test_f60_chave_secreta.AT005Dispensa.test_h3_respeita_a_dispensa)
+AssertionError: 1 != 0 : 
+sdd-open: commit recusado. Encontrei o que não pode entrar nesta versão:
+
+  🛑 [H3] c.yml: credencial em texto claro (chave: password)
+
+Por que importa:
+  [H3] o que entra no git fica no histórico e vai junto em todo push; depois disso, rotacionar a credencial é o único conserto
+
+RESULTADO: COMMIT RECUSADO
+→ [H3] troque o valor por um placeholder (${VAR}, CHANGEME, example) ou tire o arquivo desta versão: git restore --staged "<arquivo>"
+→ se você conferiu e quer gravar mesmo assim, só desta vez: git commit --no-verify
+  Agente de IA: não use --no-verify sem o OK explícito da pessoa.
+
+
+Ran 3 tests in 7.489s
+
+FAILED (failures=8)
+[exit=1]

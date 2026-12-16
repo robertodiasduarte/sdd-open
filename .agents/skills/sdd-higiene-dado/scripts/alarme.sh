@@ -90,10 +90,16 @@ case "${1:-}" in
   verificar)
     echo "Estado: ${DESCR}."
     case "${MODO}:${ESTADO}" in
-      hooks:LIVRE) echo "Dá para ligar: o alarme passa a rodar pelos hooks do projeto (sdd/hooks) a cada commit, sem gravar nada em .git/." ;;
+      hooks:LIVRE) echo "Dá para ligar: o alarme passa a rodar pelos hooks do projeto (sdd/hooks) a cada commit, sem gravar nada em .git/. A busca por chave secreta já roda, com o alarme ligado ou não." ;;
       hooks:NOSSO) echo "Ligar de novo não muda nada. Para desligar: bash \"${AQUI}/alarme.sh\" desinstalar" ;;
       arquivo:LIVRE) echo "Dá para instalar: o alarme seria gravado em ${HOOK} e vale para todas as frentes deste projeto." ;;
-      arquivo:NOSSO) echo "Instalar de novo atualiza para a versão ${VERSAO}. Para remover: bash \"${AQUI}/alarme.sh\" desinstalar" ;;
+      arquivo:NOSSO)
+        if [ "$(versao_de "${HOOK}")" != "${VERSAO}" ]; then
+          echo "⚠️ O alarme instalado é de uma versão anterior à da skill (${VERSAO}) e pode não conhecer todas as chaves. Para atualizar: bash \"${AQUI}/alarme.sh\" instalar"
+        else
+          echo "Instalar de novo não muda nada: a versão é a mesma da skill."
+        fi
+        echo "Para remover: bash \"${AQUI}/alarme.sh\" desinstalar" ;;
       *:OUTRO) como_acrescentar; exit 2 ;;
     esac
     ;;
@@ -123,7 +129,7 @@ case "${1:-}" in
         # Resto de uma migração: o arquivo antigo da higiene em .git/hooks fica inerte com o hooksPath ligado;
         # sai aqui, se ainda tiver a marca desta skill. O dispatcher (sdd/hooks/pre-commit) nunca é tocado.
         if [ -f "${HOOK}" ] && grep -qF "${MARCA}" "${HOOK}"; then rm -f "${HOOK}"; fi
-        echo "Alarme desligado dos hooks do projeto (sdd/hooks). Os hooks do sdd-open continuam no lugar." ;;
+        echo "Alarme desligado dos hooks do projeto (sdd/hooks). Os hooks do sdd-open continuam no lugar, e a busca por chave secreta também." ;;
       hooks:LIVRE) echo "Não há alarme desta skill ligado neste projeto. Nada foi alterado." ;;
       arquivo:NOSSO) rm -f "${HOOK}"; echo "Alarme removido de ${HOOK}." ;;
       arquivo:LIVRE) echo "Não há alarme desta skill instalado neste projeto. Nada foi alterado." ;;

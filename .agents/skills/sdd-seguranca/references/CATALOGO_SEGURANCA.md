@@ -188,12 +188,12 @@ Dispensa de um achado da varredura: na linha dele, ou na de cima, um comentário
 - bloqueia: sim
 - agents: sim
 - gatilho: sempre
-- padrao: re:`-----BEGIN [A-Z ]*PRIVATE KEY-----|\bsk-(?:proj-|svcacct-|admin-)?(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]{32,}|\bsk_live_[A-Za-z0-9]{16,}|\bghp_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{30,}|\bAKIA[0-9A-Z]{16}\b|SERVICE_ROLE[A-Z_]*['"]?\s*[:=]\s*['"]?eyJ[A-Za-z0-9_-]{10,}`
+- padrao: re:`-----BEGIN [A-Z ]*PRIVATE KEY-----|\bsk-(?:proj-|svcacct-|admin-)?(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]{32,}|\b[rs]k_live_[A-Za-z0-9]{16,}|\bgh[posu]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{30,}|\bA[KS]IA[0-9A-Z]{16}\b|\bsb_secret_[A-Za-z0-9_-]{20,}|\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*(?:InNlcnZpY2Vfcm9sZS|ic2VydmljZV9yb2xlI|JzZXJ2aWNlX3JvbGUi)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}|SERVICE_ROLE[A-Z_]*['"]?\s*[:=]\s*['"]?eyJ[A-Za-z0-9_-]{10,}`
 - arquivos: *
 - frase: Nenhuma chave secreta aparece no código nem no repositório: ela mora em variável de ambiente do servidor, o `.env` fica no `.gitignore`, e o navegador só vê a chave pública do serviço.
 - evitar: Toda chamada que precisa de chave secreta passa por uma função de servidor; o código lê a chave pelo nome da variável, nunca pelo valor.
 - at: If o pacote publicado do navegador, ou o repositório, é examinado, then the system shall não conter nenhuma chave secreta.
-- confira: Com terminal, `bash sdd/bin/seguranca-varredura.sh --segredos` procura no diff, nos arquivos novos e nos commits da frente e mostra só arquivo:linha, o tipo e o valor mascarado; a IA nunca abre, copia nem mostra o valor de uma chave (nem com `grep` ou `git log -p`), porque ele iria para a conversa. Sem terminal, a pessoa procura no editor por `sk-`, `sk_live_`, `service_role`, `PRIVATE KEY` e `secret` e não cola o valor na conversa. Achou uma chave real? Ela vazou: troque-a antes de qualquer outra coisa (modo incidente).
+- confira: Com terminal, `bash sdd/bin/seguranca-varredura.sh --segredos` procura no diff, nos arquivos novos e nos commits da frente e mostra só arquivo:linha, o tipo e o valor mascarado; a IA nunca abre, copia nem mostra o valor de uma chave (nem com `grep` ou `git log -p`), porque ele iria para a conversa. Sem terminal, a pessoa procura no editor por `sk-`, `sk_live_`, `service_role`, `PRIVATE KEY` e `secret` e não cola o valor na conversa. Achou uma chave real? Ela vazou: troque-a antes de qualquer outra coisa, pelo roteiro `.agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md`.
 - ref: OWASP A07:2021 · CWE-798
 
 ### S12 — HTML vindo do usuário sem escapar

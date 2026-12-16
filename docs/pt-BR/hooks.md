@@ -6,8 +6,8 @@ O `init` instala dois hooks de git no projeto, versionados em `sdd/hooks/`, e os
 (`core.hooksPath = sdd/hooks`). Eles valem em toda worktree do projeto e em qualquer um dos sete agentes
 suportados, porque são só `bash` + `git`.
 
-- **`sdd/hooks/pre-commit`** confere cada commit com 5 regras, o relatório do build e o alarme de higiene de
-  dado. Todas as regras rodam; os achados saem juntos, numa recusa só. Commit limpo é silencioso.
+- **`sdd/hooks/pre-commit`** confere cada commit com 5 regras, a busca por chave secreta, o relatório do
+  build e o alarme de higiene de dado. Todas as regras rodam; os achados saem juntos, numa recusa só. Commit limpo é silencioso.
 - **`sdd/hooks/pre-push`** só avisa: quando o que você está empurrando está atrás de `origin/<branch padrão>`,
   diz quantos commits e o que fazer. Nunca bloqueia.
 
@@ -25,9 +25,10 @@ A linha do plano do `init` é o aviso de que o projeto passa a recusar commits:
 | **H6** | commit direto na `project.default_branch` (default `main`) quando `origin/<branch>` já existe. Sem remoto a regra não vale: um projeto recém-criado commita em `main` normalmente | `git switch -c <nome>` leva o que está preparado para uma branch nova; para a próxima feature, peça a `sdd-new-session` |
 | **H2** | arquivo de contexto (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, em qualquer pasta) acima de `project.context_file_max_kb` KB (vazio = 100). Esse arquivo entra inteiro no contexto do agente em toda sessão | mova o conteúdo volumoso (changelog, histórico, dumps) para `docs/` ou `sdd/`, ou aumente o slot em `sdd/config.yaml` |
 | **H5** | byte NUL em arquivo de texto (`.md`, `.sh`, `.py`, `.json`, `.yml`, … ou sem extensão com shebang). O git e o grep passam a tratar o arquivo como binário e o diff some para quem revisa. Texto em UTF-16 (PowerShell, exportação do Excel) é reconhecido pelo BOM e passa | escreva a grafia de escape (`\0`, `\x00`, `\u0000`) no fonte |
-| **H3** | credencial em texto claro em `.json`, `.yml`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.conf` ou `.env*` (`password`, `token`, `secret`, `key`… com valor entre aspas de 6+ caracteres; em `.env*` também o `CHAVE=valor` sem aspas). Placeholder passa: `${VAR}`, `{{ … }}`, `<…>`, `CHANGEME`, `example`, `***`, e número de versão (`^2.0.0` num `package-lock.json`). A mensagem mostra a chave, nunca o valor. Com o `gitleaks` instalado, `gitleaks protect --staged` roda também | troque o valor por um placeholder, ou `git restore --staged "<arquivo>"` |
+| **H3** | credencial em texto claro em `.json`, `.yml`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.conf` ou `.env*` (`password`, `token`, `secret`, `key`… com valor entre aspas de 6+ caracteres; em `.env*` também o `CHAVE=valor` sem aspas). Placeholder passa: `${VAR}`, `{{ … }}`, `<…>`, `CHANGEME`, `example`, `***`, e número de versão (`^2.0.0` num `package-lock.json`). Chave feita para o navegador também passa: `sb_publishable_…` ou um JWT com o papel `anon`. A mensagem mostra o nome do campo, nunca o valor. Com o `gitleaks` instalado, `gitleaks protect --staged` roda também, com o `sdd/bin/seguranca-motor/gitleaks.toml`, salvo se o projeto tem o próprio `.gitleaks.toml` | troque o valor por um placeholder, ou `git restore --staged "<arquivo>"` |
 | **H4** | `sdd/playbook.md` apagado, renomeado ou perdendo conhecimento (um `[LM-nnn]` que some, ou 2 ou mais bullets e mais de 20 % deles reescritos de uma vez; 1 bullet alterado sempre passa — `playbook-lint.sh --anti-collapse`) | aposentar = mover para `## Tombstones` mantendo o ID; reescrita grande = 2 ou mais commits |
 | **REPORT** | `BUILD_REPORT_*.md` direto em `sdd/reports/` que não passa no `sdd/bin/report-lint.py` (conferido no conteúdo staged; `BUILD_REPORT_*.md` de outra pasta — outro fluxo do projeto, `sdd/archive/`, as fixtures, o molde — não é julgado) | acrescente a tabela de critérios e a linha do avaliador (`sdd/templates/fragments/EVIDENCIA.md`), corrija a evidência citada ou, com `project.lint_cmd`/`typecheck_cmd` cheio, grave `LINT.log`/`TIPOS.log` |
+| **alarme: chave secreta** | sempre, nas linhas novas de qualquer arquivo de texto: Supabase (`sb_secret_`, `service_role`), OpenAI e parecidas (`sk-`), Stripe, GitHub, AWS, chave privada com o corpo. Chave pública passa. O valor nunca aparece, só o tipo e no máximo os 4 últimos caracteres | tire o valor e leia-o de uma variável de ambiente; se a chave já saiu do computador, troque-a ([roteiro](../../.agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md)); chave falsa de teste, veja abaixo |
 | **alarme** | quando `git config sdd.higieneDado` é `on`: CPF/CNPJ com dígito verificador válido, `.env`, `.pfx`/`.p12`/`.pem` com chave privada, planilha nova — o alarme da `sdd-higiene-dado`, chamado pelo hook | a mensagem do próprio alarme diz o que fazer |
 
 Uma recusa fica assim:
@@ -56,6 +57,12 @@ REPORT), `sdd/bin/playbook-lint.sh` ou `sdd/bin/report-lint.py` ausentes (o `ini
 Nota sobre REPORT: o `report-lint.py` confere a evidência citada e o `AVALIACAO_*.md` **no disco**, não no
 índice. Um relatório staged com logs ainda não adicionados passa no hook; a fase Release confere de novo.
 
+## Chave falsa, de teste
+
+Escreva a exceção com o motivo na linha da chave, ou na de cima: `sdd-seguranca: aceito S11 — chave falsa dos testes`.
+A busca por chave, a H3, o `gitleaks` e as duas verificações antes de publicar respeitam, só naquela linha, e as de
+antes de publicar listam a exceção. Sem motivo, não vale. Chave de verdade nunca se dispensa: troque-a.
+
 ## O limite: `--no-verify`
 
 Hook de cliente é pulado por `git commit --no-verify` (e por ferramentas que commitam sem rodar hooks, como o
@@ -66,8 +73,8 @@ usa `--no-verify` por conta própria; a última linha de toda recusa diz isso.
 ## O alarme de higiene de dado
 
 A `sdd-higiene-dado` guarda o alarme em `.git/hooks/pre-commit` num projeto sem os hooks. Num projeto com
-eles, `alarme.sh instalar` só liga `git config sdd.higieneDado on` e o dispatcher chama o alarme no fim de cada
-commit; `desinstalar` desliga. Se o alarme já estava instalado quando você rodou o `init`, o `init` o migra
+eles, `alarme.sh instalar` só liga `git config sdd.higieneDado on` e o dispatcher chama o alarme a cada
+commit; `desinstalar` desliga. A busca por chave secreta não depende dessa configuração. Se o alarme já estava instalado quando você rodou o `init`, o `init` o migra
 (liga a configuração e avisa); o arquivo antigo fica em `.git/hooks/`, inerte, até o `desinstalar` removê-lo.
 Qualquer outro `core.hooksPath` (husky, lefthook) continua recusado pelo alarme.
 

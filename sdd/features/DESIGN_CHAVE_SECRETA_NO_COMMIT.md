@@ -145,6 +145,8 @@
 
 **Choice:** o dispatcher passa `-c sdd/bin/seguranca-motor/gitleaks.toml` quando o arquivo existe, o projeto não tem `.gitleaks.toml` e não há `GITLEAKS_CONFIG`. Cada achado é lido por `File:` e `Line:`; sai da lista o que tem dispensa na linha ou na de cima do arquivo no índice, e o que o alarme já mostrou. Achado sem linha legível continua valendo. A H3 de arquivos de configuração também respeita a dispensa.
 
+A regra genérica do gitleaks também acusa uma `sb_publishable_` de valor bem aleatório (achado do build): por isso ele roda sem `--redact`, e o hook compara o campo `Secret:` inteiro com as formas públicas da Decision 4. O valor nunca vai para a mensagem. Se a versão instalada não lê a configuração, roda de novo sem ela.
+
 **Rationale:** o gitleaks 8.30.1 deu a linha certa nos 3 casos medidos, inclusive com espaço no nome do arquivo.
 
 **Alternatives Rejected:**
@@ -247,8 +249,15 @@
 | 16 | `docs/hooks.md` | Modify | a regra nova, em inglês | (general) | 15 |
 | 17 | `docs/pt-BR/hooks.md` | Modify | a regra nova, em português | (general) | 15 |
 | 18 | `MANIFEST.txt` | Modify | os dois arquivos novos | (general) | 1, 3 |
+| 19 | `sdd/bin/seguranca-varredura.sh` | Modify | o exemplo `<motivo>` não vale como dispensa, como no `segredos.py` | (general) | 2 |
+| 20 | `.agents/skills/sdd-release/references/MODO_INICIANTE.md` | Modify | versão | (general) | 8 |
+| 21 | `.agents/skills/sdd-higiene-dado/manifest.json` | Modify | versão | (general) | 12 |
+| 22 | `.agents/skills/sdd-higiene-dado/evals/cases.json` | Modify | versão | (general) | 12 |
+| 23 | `docs/security.md` | Modify | o que a S11 reconhece, em inglês | (general) | 2 |
+| 24 | `docs/pt-BR/security.md` | Modify | o que a S11 reconhece, em português | (general) | 2 |
+| 25 | `sdd/bin/seguranca-app.sh` | Modify | o relatório continua dizendo "chave de serviço do banco" | (general) | 2 |
 
-**Total Files:** 18
+**Total Files:** 25
 
 ---
 
@@ -362,7 +371,7 @@ O Build fixa o texto exato dos trechos das linhas 3 e 4 quando o código existir
 |------------|-------------------|--------|
 | `pre-commit.sh` ausente | aviso, e o commit segue, como hoje com o alarme ligado | No |
 | awk ausente ou que falha | o `pre-commit.sh` confere o exit do `git diff` e o do awk (hoje ignora os dois) e sai 1 com a causa: verificação que não rodou não é "limpo" | No |
-| gitleaks antigo que não aceita a configuração | o aviso atual de saída inesperada | No |
+| gitleaks que não aceita a configuração | roda de novo sem ela; se ainda sair 1, recusa, como hoje | Uma vez |
 | achado do gitleaks sem arquivo ou linha legível | continua valendo | No |
 
 ---
@@ -415,6 +424,7 @@ N.A.: sem banco.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-16 | design-agent | Initial version |
+| 1.2 | 2026-12-16 | build-agent | Achados do build: gitleaks sem `--redact` por causa da regra genérica (Decision 5); manifest com 7 arquivos a mais |
 | 1.1 | 2026-12-16 | design-agent | Revisão externa D1: a forma codificada do papel `anon` (Decision 4); conferência com o código: saída do alarme diferente de 0 sempre recusa, e falha do awk não passa calada |
 
 ---

@@ -1,0 +1,52 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f60_chave_secreta.AT001Commit)
+
+FAIL: test_chave_privada_na_mesma_linha_e_na_seguinte (test_f60_chave_secreta.AT001Commit.test_chave_privada_na_mesma_linha_e_na_seguinte) (texto='Ire8oi7\n')
+AssertionError: Tuples differ: (0, 0) != (1, 1)
+
+First differing element 0:
+0
+1
+
+- (0, 0)
++ (1, 1) : 
+
+FAIL: test_chave_privada_na_mesma_linha_e_na_seguinte (test_f60_chave_secreta.AT001Commit.test_chave_privada_na_mesma_linha_e_na_seguinte) (texto='re8oi7"\n')
+AssertionError: Tuples differ: (0, 0) != (1, 1)
+
+First differing element 0:
+0
+1
+
+- (0, 0)
++ (1, 1) : 
+
+FAIL: test_corpo_novo_sob_cabecalho_antigo (test_f60_chave_secreta.AT001Commit.test_corpo_novo_sob_cabecalho_antigo)
+AssertionError: 0 != 1 : 
+
+FAIL: test_duas_chaves_na_linha_e_no_meio_de_arquivo_grande (test_f60_chave_secreta.AT001Commit.test_duas_chaves_na_linha_e_no_meio_de_arquivo_grande)
+AssertionError: Tuples differ: (0, 0) != (1, 2)
+
+First differing element 0:
+0
+1
+
+- (0, 0)
++ (1, 2) : 
+
+FAIL: test_script_ausente_avisa (test_f60_chave_secreta.AT001Commit.test_script_ausente_avisa)
+AssertionError: 'a busca por chave secreta não rodou' not found in ''
+
+FAIL: test_service_role_em_variavel_antiga_sai_uma_vez (test_f60_chave_secreta.AT001Commit.test_service_role_em_variavel_antiga_sai_uma_vez)
+AssertionError: Tuples differ: (0, 0) != (1, 1)
+
+First differing element 0:
+0
+1
+
+- (0, 0)
++ (1, 1) : 
+
+Ran 9 tests in 16.482s
+
+FAILED (failures=110)
+[exit=1]

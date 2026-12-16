@@ -11,7 +11,7 @@ o texto da comunicação e o prazo aplicável são de quem responde pelo tratame
 
 | O que aconteceu | Fechar |
 |---|---|
-| chave secreta exposta (código, repositório, print, conversa) | revogue ou troque a chave no painel do serviço; atualize a variável de ambiente; publique de novo. Apagar o arquivo **não** basta: o histórico do git e as cópias continuam com ela |
+| chave secreta exposta (código, repositório, print, conversa) | revogue ou troque a chave no painel do serviço; atualize a variável de ambiente; publique de novo; confira que a antiga parou. Passo a passo, com o Supabase detalhado: `references/TROCA_DE_CHAVE.md`. Apagar o arquivo **não** basta: o histórico do git e as cópias continuam com ela |
 | tabela sem RLS ou com política aberta | ligue a RLS na tabela e troque a política aberta pela do dono; se não der agora, revogue a leitura do papel anônimo |
 | cadastro aberto, abuso de login ou de chamadas pagas | desligue o cadastro público, ligue o limite de tentativas, baixe o teto de uso |
 | agente de IA fazendo o que não devia | desligue o agente (o interruptor que o Design registrou) e revogue a credencial dele |

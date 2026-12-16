@@ -16,6 +16,17 @@ Lido pelos itens da `sdd-release` que citam este arquivo. A fonte dos itens é o
 | `0` | siga |
 | `64` ou `127` | **abortar** com a causa e a frase de atualizar `sdd/bin/` do item 5 (catálogo ausente: o `init` instala a `sdd-seguranca`) |
 
+Rode também `bash sdd/bin/seguranca-varredura.sh --segredos --saida sdd/reports/evidence/{F}/SEGREDOS.log`. A primeira
+lê o que muda no fim; esta lê também cada commit da frente (a chave que entrou e saiu vai junto no push) e a senha
+escrita numa variável. Nenhuma das duas mostra o valor.
+
+| Exit do `--segredos` | Ação |
+|---|---|
+| `2` | **abortar** (NON_WAIVABLE), citando cada `🛑 S11 arquivo:linha`. Num commit já feito, apagar a linha não resolve: reescrever o histórico é decisão da pessoa. Chave que já saiu do computador se troca pelo roteiro `.agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md` |
+| `1` | CONCERNS "não li tudo": a pessoa confere os arquivos que o script listou; o agente não os abre atrás de chave |
+| `0` | siga |
+| `64` ou `127` | **abortar** com a causa, como acima |
+
 Falso positivo sai pela dispensa na linha do código (`sdd-seguranca: aceito Snn — <motivo>`), que o script lista como
 `✔ aceito`; nunca por dispensa no OK. Chave real nunca se dispensa.
 
