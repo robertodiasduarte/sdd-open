@@ -27,7 +27,9 @@ set -u
 
 ACHADOS=""
 NOMES=$'\n'
-ROTEIRO=".agents/skills/sdd-seguranca/references/TROCA_DE_CHAVE.md"
+# Em duas partes: o gerador do starter reescreve o caminho inteiro de uma skill, e o endereço no GitHub sairia quebrado.
+ROTEIRO="sdd-seguranca/references/TROCA_DE_CHAVE.md"
+ROTEIRO=".agents/skills/${ROTEIRO}"
 achado() { ACHADOS="${ACHADOS}  $1"$'\n'; }
 
 # A dispensa vale com um motivo de 3 ou mais caracteres, como no segredos.py da sdd-release.

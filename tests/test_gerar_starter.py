@@ -183,6 +183,9 @@ class Gera(Base):
         com_marcador = [ln for ln in hook.splitlines() if "<pasta" in ln]
         self.assertEqual(len(com_marcador), 1, com_marcador)
         self.assertTrue(com_marcador[0].strip().startswith("DESINSTALAR='"), com_marcador)
+        # F60: no starter, o endereço do roteiro de troca também tem de ser o caminho real no GitHub
+        self.assertIn('ROTEIRO=".agents/skills/${ROTEIRO}"', hook)
+        self.assertIn('ROTEIRO="sdd-seguranca/references/TROCA_DE_CHAVE.md"', hook)
         rc, out, err = self.roda([BASH, "-n", hook_p], self.tmp)
         self.assertEqual(rc, 0, out + err)
         s = (self.starter / "skills/sdd-iniciar-repo/SKILL.md").read_text(encoding="utf-8")

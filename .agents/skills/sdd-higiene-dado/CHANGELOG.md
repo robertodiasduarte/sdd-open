@@ -9,6 +9,8 @@
   (`pre-commit.sh --so-chaves`). CPF, CNPJ, `.env`, certificado e planilha continuam só com o alarme ligado.
 - Chave falsa, de teste, passa com `sdd-seguranca: aceito S11 — <motivo>` na linha ou na de cima.
 - `alarme.sh verificar` avisa quando o alarme copiado em `.git/hooks` é de versão anterior, com o comando que atualiza.
+- O nome do arquivo também sai mascarado quando traz uma chave, e o motivo da dispensa precisa de 3 letras ou mais.
+- Sem a `sdd-seguranca` no projeto, a mensagem de recusa traz o endereço do roteiro de troca no GitHub.
 - Se o git ou o awk falha durante a conferência, o commit é recusado com a causa; antes, passava sem aviso.
 
 ## 1.2.4 - 2026-12

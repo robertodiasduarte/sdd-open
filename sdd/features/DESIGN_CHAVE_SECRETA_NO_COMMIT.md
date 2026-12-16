@@ -424,6 +424,7 @@ N.A.: sem banco.
 | 1.0 | 2026-12-16 | design-agent | Initial version |
 | 1.2 | 2026-12-16 | build-agent | Achados do build: gitleaks sem `--redact` por causa da regra genérica (Decision 5); manifest com 7 arquivos a mais |
 | 1.1 | 2026-12-16 | design-agent | Revisão externa D1: a forma codificada do papel `anon` (Decision 4); conferência com o código: saída do alarme diferente de 0 sempre recusa, e falha do awk não passa calada |
+| 1.3 | 2026-12-16 | build-agent | Revisão do código, rodada 1: toda mensagem do hook passa por `pre-commit.sh --mascarar`, inclusive o nome do arquivo; aviso quando o script da higiene é de versão anterior; sem o roteiro no projeto, a mensagem traz o endereço dele no GitHub; o motivo da dispensa conta letras, não bytes. Suíte completa: o endereço é montado em duas partes, para o gerador do starter não o quebrar |
 
 ---
 
