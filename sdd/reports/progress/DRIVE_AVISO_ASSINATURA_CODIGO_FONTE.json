@@ -21,6 +21,14 @@
    "exit": 0,
    "log": "sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/DRIVE-gate-r1.log",
    "impressao": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f"
+  },
+  {
+   "n": 2,
+   "rodada": 1,
+   "commit": "a1139fd23535c04661b88b0edd11eecc81d784ab",
+   "exit": 0,
+   "log": "sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/DRIVE-gate-r2.log",
+   "impressao": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f"
   }
  ],
  "trocas_gate": [],
@@ -31,8 +39,8 @@
   "chave": "",
   "n": 0
  },
- "motivo": "",
- "detalhe": "",
+ "motivo": "bloqueio-humano",
+ "detalhe": "O avaliador independente reprovou no 2º e último ciclo: em clone raso e parcial, a regra do código-fonte vai à rede (C2-A1). Falta autorizar o conserto e um 3º ciclo.",
  "parada_gate": "",
  "avisou_paradas": false
 }

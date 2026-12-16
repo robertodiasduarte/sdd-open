@@ -6,3 +6,8 @@
 {"ts":"2026-12-16T17:21:46Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"design"}
 {"ts":"2026-12-16T17:35:59Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_AVISO_ASSINATURA_CODIGO_FONTE.md"}
 {"ts":"2026-12-16T18:00:45Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_AVISO_ASSINATURA_CODIGO_FONTE.md"}
+{"ts":"2026-12-16T18:17:03Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_AVISO_ASSINATURA_CODIGO_FONTE.md"}
+{"ts":"2026-12-16T19:50:47Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"inicio","fase":"papel-avaliador"}
+{"ts":"2026-12-16T19:50:47Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-16T20:06:53Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"papel-avaliador"}
+{"ts":"2026-12-16T20:08:31Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"build"}
