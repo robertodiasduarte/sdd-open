@@ -1,0 +1,28 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at006
+# sabotagem: sdd/bin/lib/codigo-fonte.sh: «export GIT_GRAFT_FILE=/dev/null» → «:» (cópia de HEAD 0e928ce7)
+# sem a sabotagem: exit 0
+.F..
+======================================================================
+FAIL: test_at006_arquivo_de_enxertos_que_finge_o_historico (test_f74_codigo_fonte.SoParteDosSinais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EishQm/copia/tests/test_f74_codigo_fonte.py", line 202, in test_at006_arquivo_de_enxertos_que_finge_o_historico
+    self.avisa(p)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EishQm/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+    self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
+AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
+
+First differing element 0:
+'ℹ️ Código-fonte do SDD Open: a assinatura[56 chars]ote.'
+'⚠️ Assinatura RDD não conferida neste pro[91 chars]icar'
+
+- ['ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no '
+-  'projeto que instala o pacote.']
++ ['⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a '
++  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
+
+----------------------------------------------------------------------
+Ran 4 tests in 17.740s
+
+FAILED (failures=1)
+[exit=1]

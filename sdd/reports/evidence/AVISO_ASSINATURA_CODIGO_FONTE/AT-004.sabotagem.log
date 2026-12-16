@@ -1,14 +1,14 @@
 $ /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at004
-# sabotagem: sdd/bin/lib/codigo-fonte.sh: «git merge-base --is-ancestor "${SDD_COMMIT_ORIGEM}" HEAD >/dev/null 2>&1» → «true» (cópia de HEAD 45f0030c)
+# sabotagem: sdd/bin/lib/codigo-fonte.sh: «git merge-base --is-ancestor "${SDD_COMMIT_ORIGEM}" HEAD >/dev/null 2>&1» → «true» (cópia de HEAD 0e928ce7)
 # sem a sabotagem: exit 0
 FF...
 ======================================================================
 FAIL: test_at004_clone_raso (test_f74_codigo_fonte.SoParteDosSinais)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.NnPqJp/copia/tests/test_f74_codigo_fonte.py", line 160, in test_at004_clone_raso
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EYdZQU/copia/tests/test_f74_codigo_fonte.py", line 160, in test_at004_clone_raso
     self.avisa(raso)
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.NnPqJp/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EYdZQU/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
     self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
 AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
 
@@ -25,9 +25,9 @@ First differing element 0:
 FAIL: test_at004_copia_da_pasta_inteira (test_f74_codigo_fonte.SoParteDosSinais)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.NnPqJp/copia/tests/test_f74_codigo_fonte.py", line 135, in test_at004_copia_da_pasta_inteira
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EYdZQU/copia/tests/test_f74_codigo_fonte.py", line 135, in test_at004_copia_da_pasta_inteira
     self.avisa(p)
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.NnPqJp/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EYdZQU/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
     self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
 AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
 
@@ -41,7 +41,7 @@ First differing element 0:
 +  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
 
 ----------------------------------------------------------------------
-Ran 5 tests in 17.653s
+Ran 5 tests in 23.679s
 
 FAILED (failures=2)
 [exit=1]

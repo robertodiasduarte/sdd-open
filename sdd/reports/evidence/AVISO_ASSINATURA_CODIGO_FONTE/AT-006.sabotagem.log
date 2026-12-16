@@ -1,14 +1,14 @@
 $ /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at006
-# sabotagem: sdd/bin/lib/codigo-fonte.sh: «export GIT_NO_REPLACE_OBJECTS=1» → «:» (cópia de HEAD 45f0030c)
+# sabotagem: sdd/bin/lib/codigo-fonte.sh: «export GIT_NO_REPLACE_OBJECTS=1» → «:» (cópia de HEAD 0e928ce7)
 # sem a sabotagem: exit 0
-.F.
+..F.
 ======================================================================
 FAIL: test_at006_git_replace_que_finge_o_historico (test_f74_codigo_fonte.SoParteDosSinais)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.hlsX9P/copia/tests/test_f74_codigo_fonte.py", line 194, in test_at006_git_replace_que_finge_o_historico
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.NYYBeF/copia/tests/test_f74_codigo_fonte.py", line 194, in test_at006_git_replace_que_finge_o_historico
     self.avisa(p)
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.hlsX9P/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.NYYBeF/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
     self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
 AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
 
@@ -22,7 +22,7 @@ First differing element 0:
 +  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
 
 ----------------------------------------------------------------------
-Ran 3 tests in 12.344s
+Ran 4 tests in 16.650s
 
 FAILED (failures=1)
 [exit=1]

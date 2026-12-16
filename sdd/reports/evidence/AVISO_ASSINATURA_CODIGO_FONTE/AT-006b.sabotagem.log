@@ -1,14 +1,14 @@
 $ /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at006
-# sabotagem: sdd/bin/lib/codigo-fonte.sh: «unset GIT_DIR» → «unset NADA» (cópia de HEAD 45f0030c)
+# sabotagem: sdd/bin/lib/codigo-fonte.sh: «unset GIT_DIR» → «unset NADA» (cópia de HEAD 0e928ce7)
 # sem a sabotagem: exit 0
-F..
+F...
 ======================================================================
 FAIL: test_at006_ambiente_do_git_apontando_para_o_clone (test_f74_codigo_fonte.SoParteDosSinais)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Af2Cc8/copia/tests/test_f74_codigo_fonte.py", line 186, in test_at006_ambiente_do_git_apontando_para_o_clone
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.k877Hq/copia/tests/test_f74_codigo_fonte.py", line 186, in test_at006_ambiente_do_git_apontando_para_o_clone
     self.avisa(p, env=dict(self.env, GIT_DIR=str(self.fonte / ".git")))
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Af2Cc8/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.k877Hq/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
     self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
 AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
 
@@ -22,7 +22,7 @@ First differing element 0:
 +  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
 
 ----------------------------------------------------------------------
-Ran 3 tests in 10.644s
+Ran 4 tests in 16.999s
 
 FAILED (failures=1)
 [exit=1]

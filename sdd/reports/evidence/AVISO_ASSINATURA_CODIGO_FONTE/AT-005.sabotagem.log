@@ -1,14 +1,14 @@
 $ /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at005
-# sabotagem: sdd/bin/lib/codigo-fonte.sh: «for f in sdd/open-instalado.txt sdd/config.yaml; do» → «for f in nada; do» (cópia de HEAD 45f0030c)
+# sabotagem: sdd/bin/lib/codigo-fonte.sh: «for f in sdd/open-instalado.txt sdd/config.yaml; do» → «for f in nada; do» (cópia de HEAD 0e928ce7)
 # sem a sabotagem: exit 0
 
 ======================================================================
 FAIL: test_at005_atalho_quebrado_tambem_e_sinal (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/open-instalado.txt')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 181, in test_at005_atalho_quebrado_tambem_e_sinal
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.okXyqh/copia/tests/test_f74_codigo_fonte.py", line 181, in test_at005_atalho_quebrado_tambem_e_sinal
     self.avisa(self.fonte)
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.okXyqh/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
     self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
 AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
 
@@ -25,9 +25,9 @@ First differing element 0:
 FAIL: test_at005_atalho_quebrado_tambem_e_sinal (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/config.yaml')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 181, in test_at005_atalho_quebrado_tambem_e_sinal
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.okXyqh/copia/tests/test_f74_codigo_fonte.py", line 181, in test_at005_atalho_quebrado_tambem_e_sinal
     self.avisa(self.fonte)
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.okXyqh/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
     self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
 AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
 
@@ -44,9 +44,9 @@ First differing element 0:
 FAIL: test_at005_sinal_de_instalacao_vence (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/config.yaml', texto='vendors: claude\n')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 171, in test_at005_sinal_de_instalacao_vence
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.okXyqh/copia/tests/test_f74_codigo_fonte.py", line 171, in test_at005_sinal_de_instalacao_vence
     self.avisa(self.fonte, env=env)
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aqcKQq/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.okXyqh/copia/tests/test_f74_codigo_fonte.py", line 40, in avisa
     self.assertEqual(self.abre(pasta, *args, env=env), [AVISO])
 AssertionError: Lists differ: ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.'] != ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car']
 
@@ -60,7 +60,7 @@ First differing element 0:
 +  'pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar']
 
 ----------------------------------------------------------------------
-Ran 2 tests in 6.545s
+Ran 2 tests in 7.655s
 
 FAILED (failures=3)
 [exit=1]
