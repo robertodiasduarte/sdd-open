@@ -16,3 +16,4 @@
 {"ts":"2026-12-16T20:23:33Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"inicio","fase":"papel-avaliador"}
 {"ts":"2026-12-16T20:33:43Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"papel-avaliador"}
 {"ts":"2026-12-16T21:31:24Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-16T22:04:18Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"inicio","fase":"release"}
