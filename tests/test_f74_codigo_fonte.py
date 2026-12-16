@@ -14,6 +14,8 @@ from pathlib import Path
 from apoio import BASH, RAIZ, SEM_SYMLINK, Sandbox
 
 ORIGEM = "4669ca4290890ca1a21ccfde1659179b9ffedab2"
+# de onde vem o histórico: esta árvore, ou, numa cópia sem .git (a sabotagem roda numa), o clone que a variável aponta
+HISTORICO = os.environ.get("SDD_F74_HISTORICO") or str(RAIZ)
 LIB = "sdd/bin/lib/codigo-fonte.sh"
 NEUTRA = "ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote."
 AVISO = ("⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: "
@@ -45,14 +47,14 @@ class _Base(Sandbox):
 class _Fonte(_Base):
     def setUp(self):
         super().setUp()
-        rc, _, _ = self.roda(["git", "-C", str(RAIZ), "merge-base", "--is-ancestor", ORIGEM, "HEAD"], self.tmp)
+        rc, _, _ = self.roda(["git", "-C", HISTORICO, "merge-base", "--is-ancestor", ORIGEM, "HEAD"], self.tmp)
         if rc != 0:
             motivo = "sem o histórico do SDD Open aqui (cópia de git archive ou clone raso)"
             if os.environ.get("GITHUB_ACTIONS") == "true":
                 self.fail("no CI o checkout tem o histórico inteiro (fetch-depth: 0): " + motivo)
             self.skipTest(motivo)
         self.fonte = self.tmp / "fonte"
-        self.git(self.tmp, "clone", "-q", "--no-tags", "--no-checkout", str(RAIZ), str(self.fonte))
+        self.git(self.tmp, "clone", "-q", "--no-tags", "--no-checkout", HISTORICO, str(self.fonte))
         # só as pastas que os scripts leem: a árvore inteira (documentos das frentes) custaria segundos por teste
         self.git(self.fonte, "checkout", "-q", "HEAD", "--", "VERSION", "MANIFEST.txt", ".gitattributes", "bin",
                  "scripts", "sdd/bin", ".agents/skills/sdd-define")
