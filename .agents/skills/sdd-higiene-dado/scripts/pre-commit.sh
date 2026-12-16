@@ -14,6 +14,7 @@
 #   pre-commit.sh                          confere tudo o que está acima (é assim que o git o chama)
 #   pre-commit.sh --so-chaves              só a chave secreta (os hooks do sdd-open, com o alarme desligado)
 #   pre-commit.sh --dispensado ARQ LINHA   0 quando a linha do arquivo preparado, ou a de cima, traz a dispensa
+#   pre-commit.sh --mascarar               repete a entrada com toda chave mascarada (o hook do sdd-open usa nas mensagens)
 #   0 nada achado · 1 commit recusado (ou a conferência não rodou) · 64 erro de uso
 # USO-FIM
 # Chave falsa, de teste: na linha, ou na de cima, escreva  sdd-seguranca: aceito S11 — <motivo>
@@ -35,23 +36,10 @@ function dispensa(s) {
   if (!match(s, /sdd-seguranca:[ \t]*aceito[ \t]+S11[ \t]*(—|-)/)) return 0
   s = substr(s, RSTART + RLENGTH); sub(/(\*\/|-->).*$/, "", s)
   if (s ~ /^[ \t]*<motivo>/) return 0
-  gsub(/[ \t\r]/, "", s); return length(s) >= 3
+  gsub(/[ \t\r]/, "", s); gsub(/[\200-\277]/, "", s)   # conta letras, não bytes: "já" são 2
+  return length(s) >= 3
 }
 '
-
-SO_CHAVES=""
-case "${1:-}" in
-  "") ;;
-  --so-chaves) SO_CHAVES=1 ;;
-  --dispensado)
-    [ $# -eq 3 ] || { echo "Uso: pre-commit.sh --dispensado ARQ LINHA" >&2; exit 64; }
-    git show ":$2" 2>/dev/null | HD_LINHA="$3" LC_ALL=C awk "${AWK_DISPENSA}"'
-      BEGIN { n = ENVIRON["HD_LINHA"] + 0; r = 1 }
-      NR == n - 1 || NR == n { if (dispensa($0)) r = 0 }
-      END { exit r }'
-    exit $? ;;
-  *) echo "Uso: pre-commit.sh [--so-chaves | --dispensado ARQ LINHA]" >&2; exit 64 ;;
-esac
 
 # As chaves secretas: tradução da expressão da ficha S11 do CATALOGO_SEGURANCA.md (sdd-seguranca) para o awk, que não
 # tem \b nem (?=…): a fronteira e o dígito do sk- são conferidos no programa. tests/test_f60_chave_secreta.py refaz a
@@ -60,38 +48,8 @@ IFS= read -r CHAVES_RE <<'FIM_RE'
 -----BEGIN [A-Z ]*PRIVATE KEY-----|sk-(proj-|svcacct-|admin-)?[A-Za-z0-9_-]{32,}|[rs]k_live_[A-Za-z0-9]{16,}|gh[posu]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|A[KS]IA[0-9A-Z]{16}|sb_secret_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*(InNlcnZpY2Vfcm9sZS|ic2VydmljZV9yb2xlI|JzZXJ2aWNlX3JvbGUi)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}|SERVICE_ROLE[A-Z_]*['"]?[[:space:]]*[:=][[:space:]]*['"]?eyJ[A-Za-z0-9_-]{10,}
 FIM_RE
 
-# ── 1. pelo nome do arquivo ──────────────────────────────────────────────────
-# --no-renames: arquivo renomeado aparece como novo (A), então é conferido de novo.
-[ -n "${SO_CHAVES}" ] || while IFS= read -r -d '' status && IFS= read -r -d '' arq; do
-  # F16W2: nome sem basename/tr (2 processos por arquivo pesam no Git Bash); a caixa, pelo nocasematch do case
-  base="${arq##*/}"
-  while [ "${base%$'\n'}" != "${base}" ]; do base="${base%$'\n'}"; done   # o \n do fim sai, como no $(basename)
-  motivo=""
-  shopt -s nocasematch
-  case "${base}" in
-    .env.example|.env.sample) ;;
-    .env|.env.*) motivo="arquivo de senhas (.env)" ;;
-    *.pfx|*.p12) motivo="certificado digital com chave privada (ex.: certificado A1)" ;;
-    *.pem) git show ":${arq}" 2>/dev/null | grep -q "PRIVATE KEY" && motivo="chave privada (.pem com PRIVATE KEY)" ;;
-    *.xlsx|*.xls|*.ods|*.csv) [ "${status}" = "A" ] && motivo="planilha nova (pode conter dado de cliente)" ;;
-  esac
-  shopt -u nocasematch
-  if [ -n "${motivo}" ]; then
-    achado "${arq}: ${motivo}"
-    NOMES="${NOMES}${arq}"$'\n'
-  fi
-done < <(git diff --cached --name-status -z --no-renames --diff-filter=ACM)
-
-# ── 2. chave secreta e CPF/CNPJ nas linhas adicionadas ───────────────────────────────────────
-# Só arquivos de texto (o git marca binário como "Binary files differ" e não mostra linhas).
-# Pesos do dígito verificador calculados por fórmula, não escritos como sequência de dígitos.
-# LC_ALL=C: CSV exportado do Excel no Windows vem em Latin-1; num terminal UTF-8 o awk
-# pararia no primeiro acento e o CPF desse arquivo passaria sem alarme.
-# -U1: a linha de cima traz a dispensa e o cabeçalho da chave privada; linha de contexto nunca vira achado sozinha.
-CONTEUDO="$(set -o pipefail
-git -c core.quotePath=false diff --cached -U1 --no-color --no-renames --no-ext-diff --no-textconv \
-  --src-prefix=a/ --dst-prefix=b/ --diff-filter=ACM 2>/dev/null \
-| HD_NOMES="${NOMES}" HD_SO_CHAVES="${SO_CHAVES}" HD_CHAVES="${CHAVES_RE}" LC_ALL=C awk "${AWK_DISPENSA}"'
+# Achar e mascarar: o mesmo código para o conteúdo do commit e para o --mascarar.
+AWK_CHAVES='
 # [classe]{n,} e [classe]{n} viram repetição escrita: o mawk do Ubuntu e do Debian não lê o intervalo.
 function expande(r,   o, a, q, c, n, m, i, k) {
   o = ""
@@ -138,6 +96,58 @@ function limpa(s,   o, i) {   # o nome do arquivo também pode trazer uma chave
   while (proxima(s, i)) { o = o substr(s, i, CI - i) mascara(substr(s, CI, CT)); i = CI + CT }
   return o substr(s, i)
 }
+'
+
+SO_CHAVES=""
+case "${1:-}" in
+  "") ;;
+  --so-chaves) SO_CHAVES=1 ;;
+  --dispensado)
+    [ $# -eq 3 ] || { echo "Uso: pre-commit.sh --dispensado ARQ LINHA" >&2; exit 64; }
+    git show ":$2" 2>/dev/null | HD_LINHA="$3" LC_ALL=C awk "${AWK_DISPENSA}"'
+      BEGIN { n = ENVIRON["HD_LINHA"] + 0; r = 1 }
+      NR == n - 1 || NR == n { if (dispensa($0)) r = 0 }
+      END { exit r }'
+    exit $? ;;
+  --mascarar)
+    HD_CHAVES="${CHAVES_RE}" LC_ALL=C awk "${AWK_CHAVES}"'BEGIN { CHAVES = expande(ENVIRON["HD_CHAVES"]) } { print limpa($0) }'
+    exit $? ;;
+  *) echo "Uso: pre-commit.sh [--so-chaves | --mascarar | --dispensado ARQ LINHA]" >&2; exit 64 ;;
+esac
+
+
+# ── 1. pelo nome do arquivo ──────────────────────────────────────────────────
+# --no-renames: arquivo renomeado aparece como novo (A), então é conferido de novo.
+[ -n "${SO_CHAVES}" ] || while IFS= read -r -d '' status && IFS= read -r -d '' arq; do
+  # F16W2: nome sem basename/tr (2 processos por arquivo pesam no Git Bash); a caixa, pelo nocasematch do case
+  base="${arq##*/}"
+  while [ "${base%$'\n'}" != "${base}" ]; do base="${base%$'\n'}"; done   # o \n do fim sai, como no $(basename)
+  motivo=""
+  shopt -s nocasematch
+  case "${base}" in
+    .env.example|.env.sample) ;;
+    .env|.env.*) motivo="arquivo de senhas (.env)" ;;
+    *.pfx|*.p12) motivo="certificado digital com chave privada (ex.: certificado A1)" ;;
+    *.pem) git show ":${arq}" 2>/dev/null | grep -q "PRIVATE KEY" && motivo="chave privada (.pem com PRIVATE KEY)" ;;
+    *.xlsx|*.xls|*.ods|*.csv) [ "${status}" = "A" ] && motivo="planilha nova (pode conter dado de cliente)" ;;
+  esac
+  shopt -u nocasematch
+  if [ -n "${motivo}" ]; then
+    achado "${arq}: ${motivo}"
+    NOMES="${NOMES}${arq}"$'\n'
+  fi
+done < <(git diff --cached --name-status -z --no-renames --diff-filter=ACM)
+
+# ── 2. chave secreta e CPF/CNPJ nas linhas adicionadas ───────────────────────────────────────
+# Só arquivos de texto (o git marca binário como "Binary files differ" e não mostra linhas).
+# Pesos do dígito verificador calculados por fórmula, não escritos como sequência de dígitos.
+# LC_ALL=C: CSV exportado do Excel no Windows vem em Latin-1; num terminal UTF-8 o awk
+# pararia no primeiro acento e o CPF desse arquivo passaria sem alarme.
+# -U1: a linha de cima traz a dispensa e o cabeçalho da chave privada; linha de contexto nunca vira achado sozinha.
+CONTEUDO="$(set -o pipefail
+git -c core.quotePath=false diff --cached -U1 --no-color --no-renames --no-ext-diff --no-textconv \
+  --src-prefix=a/ --dst-prefix=b/ --diff-filter=ACM 2>/dev/null \
+| HD_NOMES="${NOMES}" HD_SO_CHAVES="${SO_CHAVES}" HD_CHAVES="${CHAVES_RE}" LC_ALL=C awk "${AWK_DISPENSA}${AWK_CHAVES}"'
 function acusa(n, v) {
   chaves[arq]++
   if (chaves[arq] <= 10) print limpa(arq) ":" n ": " tipo_de(v) " " mascara(v)
@@ -214,6 +224,7 @@ cab || /^[-\\]/ { next }
 ')"
 RC=$?
 [ "${RC}" -eq 0 ] || achado "não consegui conferir o conteúdo deste commit (o git ou o awk saiu ${RC}); sem a conferência, ele não passa"
+[ -f "${ROTEIRO}" ] || ROTEIRO="https://github.com/robertodiasduarte/sdd-open/blob/main/${ROTEIRO}"   # alarme sem o pacote ao lado
 TEM_CHAVE=""
 case "${CONTEUDO}" in *": chave "*) TEM_CHAVE=1 ;; esac
 [ -n "${CONTEUDO}" ] && while IFS= read -r l; do achado "${l}"; done <<< "${CONTEUDO}"

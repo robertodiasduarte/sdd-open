@@ -136,7 +136,7 @@ class Base(Sandbox):
 
 
 class AT001Commit(Base):
-    def test_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado(self):
+    def test_at001_cada_formato_e_recusado_com_o_alarme_ligado_e_desligado(self):
         for ligado in (False, True):
             self.alarme(ligado)
             for nome, v in secretas(self.rng).items():
@@ -151,13 +151,13 @@ class AT001Commit(Base):
                         self.assertSemValor(saida, v)
                         self.desfaz()
 
-    def test_service_role_em_variavel_antiga_sai_uma_vez(self):
+    def test_at001_service_role_em_variavel_antiga_sai_uma_vez(self):
         v = jwt(self.rng, "service_role")
         self.escreve(self.p, "a.env.ts", "SUPABASE_SERVICE_ROLE_KEY='%s'\n" % v)
         rc, saida = self.tenta_commit()
         self.assertEqual((rc, saida.count("a.env.ts:1: ")), (1, 1), saida)
 
-    def test_chave_privada_na_mesma_linha_e_na_seguinte(self):
+    def test_at001_chave_privada_na_mesma_linha_e_na_seguinte(self):
         cab, corpo = pem(aleatorio(self.rng, 64))
         for texto in ("%s\n%s\n" % (cab, corpo), '"k": "%s\\n%s"\n' % (cab, corpo)):
             with self.subTest(texto=texto[-8:]):
@@ -167,7 +167,7 @@ class AT001Commit(Base):
                 self.assertSemValor(saida, corpo)
                 self.desfaz()
 
-    def test_corpo_novo_sob_cabecalho_antigo(self):
+    def test_at001_corpo_novo_sob_cabecalho_antigo(self):
         cab, corpo = pem(aleatorio(self.rng, 64))
         self.escreve(self.p, "k.txt", cab + "\nresto\n")
         self.assertEqual(self.tenta_commit()[0], 0)
@@ -175,7 +175,7 @@ class AT001Commit(Base):
         rc, saida = self.tenta_commit()
         self.assertEqual(rc, 1, saida)
 
-    def test_duas_chaves_na_linha_e_no_meio_de_arquivo_grande(self):
+    def test_at001_duas_chaves_na_linha_e_no_meio_de_arquivo_grande(self):
         k = secretas(self.rng)
         linhas = ["linha %d" % i for i in range(400)]
         self.escreve(self.p, "g.txt", "\n".join(linhas) + "\n")
@@ -185,21 +185,21 @@ class AT001Commit(Base):
         rc, saida = self.tenta_commit()
         self.assertEqual((rc, saida.count("g.txt:201: chave")), (1, 2), saida)
 
-    def test_arquivo_com_espaco_e_fim_de_linha_do_windows(self):
+    def test_at001_arquivo_com_espaco_e_fim_de_linha_do_windows(self):
         v = secretas(self.rng)["sb_secret"]
         (self.p / "meu arquivo.ts").write_bytes(("// a\r\nx = '%s'\r\n" % v).encode())
         rc, saida = self.tenta_commit()
         self.assertEqual(rc, 1, saida)
         self.assertIn("meu arquivo.ts:2: chave", saida)
 
-    def test_uma_vez_por_achado_no_arquivo_de_configuracao(self):
+    def test_at001_uma_vez_por_achado_no_arquivo_de_configuracao(self):
         v = secretas(self.rng)["sk-"]
         self.escreve(self.p, "c.json", '{"api_key": "%s"}\n' % v)
         rc, saida = self.tenta_commit()
         self.assertEqual(rc, 1, saida)
         self.assertEqual(saida.count("c.json"), 1, saida)
 
-    def test_busca_que_nao_rodou_recusa(self):
+    def test_at001_busca_que_nao_rodou_recusa(self):
         d = self.tmp / "awk-quebrado"
         d.mkdir()
         (d / "awk").write_text("#!/bin/sh\nexit 2\n", encoding="utf-8")
@@ -210,15 +210,23 @@ class AT001Commit(Base):
         self.assertEqual(rc, 1, saida)
         self.assertIn("não consegui conferir", saida)
 
-    def test_script_ausente_avisa(self):
+    def test_at001_script_ausente_avisa(self):
         shutil.rmtree(str(self.p / HIGIENE))
         rc, saida = self.tenta_commit()
         self.assertEqual(rc, 0, saida)
         self.assertIn("a busca por chave secreta não rodou", saida)
 
 
+    def test_at001_script_de_versao_anterior_avisa_e_nao_confere_planilha(self):
+        alvo = self.p / HIGIENE / "scripts/pre-commit.sh"
+        alvo.write_text("#!/usr/bin/env bash\necho velho; exit 1\n", encoding="utf-8")
+        rc, saida = self.tenta_commit()
+        self.assertEqual(rc, 0, saida)
+        self.assertIn("é de versão anterior", saida)
+
+
 class AT002Publicacao(Base):
-    def test_diff_arquivo_novo_e_commit_desfeito(self):
+    def test_at002_diff_arquivo_novo_e_commit_desfeito(self):
         for nome, v in secretas(self.rng).items():
             for onde in ("diff", "novo", "commit"):
                 with self.subTest(formato=nome, onde=onde):
@@ -239,7 +247,7 @@ class AT002Publicacao(Base):
                     self.git(self.p, "reset", "-q", "--hard", "refs/remotes/origin/main")
                     self.git(self.p, "clean", "-fdq")
 
-    def test_a_release_manda_rodar_as_duas(self):
+    def test_at002_a_release_manda_rodar_as_duas(self):
         skill = (RAIZ / RELEASE / "SKILL.md").read_text(encoding="utf-8")
         item = skill[skill.index("10. **Segurança (varredura"):skill.index("11. **Desempenho (varredura")]
         comandos = [c for c in re.findall(r"`(bash sdd/bin/seguranca-varredura\.sh[^`]*)`", item)]
@@ -256,7 +264,7 @@ class AT002Publicacao(Base):
 
 
 class AT003Publicas(Base):
-    def test_publica_passa_no_commit_e_na_publicacao(self):
+    def test_at003_publica_passa_no_commit_e_na_publicacao(self):
         for nome, v in publicas(self.rng).items():
             with self.subTest(formato=nome):
                 self.escreve(self.p, "p.ts", 'const x = "%s";\nconst SUPABASE_ANON_KEY = "%s";\n'
@@ -271,7 +279,7 @@ class AT003Publicas(Base):
                     self.assertEqual((rc, saida.strip()), (0, ""), saida)
                     self.git(self.p, "reset", "-q", "--soft", "refs/remotes/origin/main")
 
-    def test_senha_que_contem_a_forma_publica_continua_barrada(self):
+    def test_at003_senha_que_contem_a_forma_publica_continua_barrada(self):
         v = "Zx9" + publicas(self.rng)["sb_publishable"]
         self.escreve(self.p, "p.json", '{"password": "%s"}\n' % v)
         self.assertEqual(self.tenta_commit()[0], 1)
@@ -302,7 +310,7 @@ printf '%b' "$GL_SAIDA"; exit 1
     def bloco(arq: str, linha: int) -> str:
         return "Finding:     REDACTED\\nRuleID:      regra-x\\nFile:        %s\\nLine:        %d\\n" % (arq, linha)
 
-    def test_usa_a_configuracao_do_motor_so_sem_a_do_projeto(self):
+    def test_at004_usa_a_configuracao_do_motor_so_sem_a_do_projeto(self):
         self.escreve(self.p, "n.md", "a\n")
         self.assertEqual(self.tenta_commit(self.falso())[0], 0)
         self.assertIn("-c sdd/bin/seguranca-motor/gitleaks.toml", self.args())
@@ -310,18 +318,18 @@ printf '%b' "$GL_SAIDA"; exit 1
         self.assertEqual(self.tenta_commit(self.falso())[0], 0)
         self.assertNotIn(" -c ", self.args())
 
-    def test_variavel_de_configuracao_do_gitleaks_vale(self):
+    def test_at004_variavel_de_configuracao_do_gitleaks_vale(self):
         self.escreve(self.p, "n.md", "a\n")
         self.assertEqual(self.tenta_commit(self.falso(GITLEAKS_CONFIG="/x"))[0], 0)
         self.assertNotIn(" -c ", self.args())
 
-    def test_gitleaks_que_nao_le_a_configuracao_roda_sem_ela(self):
+    def test_at004_gitleaks_que_nao_le_a_configuracao_roda_sem_ela(self):
         self.escreve(self.p, "n.md", "a\n")
         rc, saida = self.tenta_commit(self.falso(GL_VELHO="1"))
         self.assertEqual(rc, 0, saida)
         self.assertNotIn(" -c ", self.args())
 
-    def test_achado_dispensado_sai_e_o_outro_fica(self):
+    def test_at004_achado_dispensado_sai_e_o_outro_fica(self):
         self.escreve(self.p, "s.ts", "a // %s\nb\nc\n" % DISPENSA)
         rc, saida = self.tenta_commit(self.falso(GL_SAIDA=self.bloco("s.ts", 1) + "leaks found: 1\\n"))
         self.assertEqual(rc, 0, saida)
@@ -331,7 +339,7 @@ printf '%b' "$GL_SAIDA"; exit 1
         self.assertIn("gitleaks: RuleID: regra-x File: s.ts Line: 3", saida)
         self.assertNotIn("Line: 1", saida)
 
-    def test_achado_sem_linha_e_bloco_que_nao_se_le_valem(self):
+    def test_at004_achado_sem_linha_e_bloco_que_nao_se_le_valem(self):
         self.escreve(self.p, "s.ts", "a // %s\n" % DISPENSA)
         for saida_gl in ("Finding: x\\nFile: s.ts\\nleaks found: 1\\n", "leaks found: 2\\n",
                          self.bloco("s.ts", 1) + "leaks found: 2\\n"):
@@ -340,7 +348,7 @@ printf '%b' "$GL_SAIDA"; exit 1
                 self.assertEqual(rc, 1, saida)
                 self.assertIn("[H3] gitleaks:", saida)
 
-    def test_chave_publica_acusada_pela_regra_generica_passa_e_o_valor_secreto_nao_sai(self):
+    def test_at004_chave_publica_acusada_pela_regra_generica_passa_e_o_valor_secreto_nao_sai(self):
         self.escreve(self.p, "s.ts", "a\n")
         v = publicas(self.rng)["sb_publishable"]
         rc, saida = self.tenta_commit(self.falso(GL_SAIDA="Finding: x\\nSecret: \\033[1;3;m%s\\033[0m\\nFile: s.ts\\nLine: 1\\nleaks found: 1\\n" % v))
@@ -351,13 +359,29 @@ printf '%b' "$GL_SAIDA"; exit 1
         self.assertEqual(rc, 1, saida)
         self.assertSemValor(saida, outra)
 
-    def test_o_que_o_alarme_ja_mostrou_nao_se_repete(self):
+    def test_at004_o_que_o_alarme_ja_mostrou_nao_se_repete(self):
         self.escreve(self.p, "s.ts", "x = '%s'\n" % secretas(self.rng)["ghp"])
         rc, saida = self.tenta_commit(self.falso(GL_SAIDA=self.bloco("s.ts", 1) + "leaks found: 1\\n"))
         self.assertEqual((rc, saida.count("s.ts")), (1, 1), saida)
 
+    def test_at004_chave_no_nome_do_arquivo_nao_sai_inteira(self):
+        v = secretas(self.rng)["ghp"]
+        for nome in ("n-%s.ts" % v, "n-%s.json" % v):
+            with self.subTest(nome=nome[-5:]):
+                self.escreve(self.p, nome, '{"api_key": "%s"}\n' % v)
+                rc, saida = self.tenta_commit(self.falso(GL_SAIDA=self.bloco(nome, 1) + "leaks found: 1\\n"))
+                self.assertEqual((rc, saida.count(":1: chave"), saida.count("gitleaks:")), (1, 1, 0), saida)
+                self.assertSemValor(saida, v)
+                self.desfaz()
+        nome = "n-%s.ts" % v   # o achado é só do gitleaks: o nome sai mascarado
+        self.escreve(self.p, nome, "a\n")
+        rc, saida = self.tenta_commit(self.falso(GL_SAIDA=self.bloco(nome, 1) + "leaks found: 1\\n"))
+        self.assertEqual(rc, 1, saida)
+        self.assertIn("n-ghp_…", saida)
+        self.assertSemValor(saida, v)
+
     @unittest.skipUnless(shutil.which("gitleaks"), "gitleaks não está instalado")
-    def test_gitleaks_de_verdade(self):
+    def test_at004_gitleaks_de_verdade(self):
         import os
         d = self.tmp / "gl-real"
         d.mkdir()
@@ -389,12 +413,15 @@ class AT005Dispensa(Base):
         yield "sem motivo", 'x = "%s" // %s\n' % (v, ruim), False
         yield "motivo curto", 'x = "%s" // %s — x\n' % (v, ruim), False
         yield "motivo do exemplo", 'x = "%s" // %s — <motivo>\n' % (v, ruim), False
+        yield "motivo do exemplo com espaços", 'x = "%s" // %s —    <motivo>\n' % (v, ruim), False
+        yield "duas letras com acento", 'x = "%s" // %s — já\n' % (v, ruim), False
+        yield "três letras com acento", 'x = "%s" // %s — não\n' % (v, ruim), True
         yield "só o fecho do comentário", 'x = "%s" /* %s — */\n' % (v, ruim), False
         yield "duas linhas acima", '// %s\n\nx = "%s"\n' % (bom, v), False
         yield "na de baixo", 'x = "%s"\n// %s\n' % (v, bom), False
         yield "outro item", 'x = "%s" // sdd-seguranca: aceito S10 — chave falsa\n' % v, False
 
-    def test_commit_e_publicacao(self):
+    def test_at005_commit_e_publicacao(self):
         v = secretas(self.rng)["sb_secret"]
         for nome, texto, passa in self.casos(v):
             with self.subTest(caso=nome):
@@ -407,7 +434,7 @@ class AT005Dispensa(Base):
                 self.assertSemValor(saida, v)
                 self.git(self.p, "reset", "-q", "--hard", "refs/remotes/origin/main")
 
-    def test_dispensa_antiga_na_linha_de_cima(self):
+    def test_at005_dispensa_antiga_na_linha_de_cima(self):
         v = secretas(self.rng)["ghp"]
         self.escreve(self.p, "d.ts", "a\n// %s\nx = 1\nb\n" % DISPENSA)
         self.assertEqual(self.tenta_commit()[0], 0)
@@ -415,7 +442,7 @@ class AT005Dispensa(Base):
         rc, saida = self.tenta_commit()
         self.assertEqual(rc, 0, saida)
 
-    def test_h3_respeita_a_dispensa(self):
+    def test_at005_h3_respeita_a_dispensa(self):
         v = "Zx9" + aleatorio(self.rng, 14)
         self.escreve(self.p, "c.yml", "# %s\npassword: '%s'\n" % (DISPENSA, v))
         rc, saida = self.tenta_commit()
@@ -427,7 +454,7 @@ class AT005Dispensa(Base):
 
 
 class AT006Mascara(Base):
-    def test_mascara_tem_no_maximo_os_4_ultimos(self):
+    def test_at006_mascara_tem_no_maximo_os_4_ultimos(self):
         for nome, v in secretas(self.rng).items():
             with self.subTest(formato=nome):
                 self.escreve(self.p, "m.ts", 'x = "%s"\n' % v)
@@ -438,7 +465,7 @@ class AT006Mascara(Base):
                 self.assertNotIn(v[-5:], masc)
                 self.desfaz()
 
-    def test_chave_no_nome_do_arquivo(self):
+    def test_at006_chave_no_nome_do_arquivo(self):
         v = secretas(self.rng)["ghp"]
         self.escreve(self.p, "n-%s.ts" % v, 'x = "%s"\n' % v)
         rc, saida = self.tenta_commit()
@@ -447,7 +474,7 @@ class AT006Mascara(Base):
 
 
 class AT007SemFerramentas(Base):
-    def test_copiado_em_git_hooks_sem_o_resto_do_pacote(self):
+    def test_at007_copiado_em_git_hooks_sem_o_resto_do_pacote(self):
         outro = self.repo("outro")
         rc, out, err = self.roda([BASH, str(RAIZ / HIGIENE / "scripts/alarme.sh"), "instalar"], outro)
         self.assertEqual(rc, 0, out + err)
@@ -458,15 +485,18 @@ class AT007SemFerramentas(Base):
                 rc, out, err = self.roda(["git", "commit", "-q", "-m", "t"], outro, env=self.sem_extra)
                 self.assertEqual(rc, 1, out + err)
                 self.assertIn("x.ts:1: chave", out + err)
+                self.assertIn("https://github.com/robertodiasduarte/sdd-open/blob/main/" + ROTEIRO, out + err)
                 self.assertSemValor(out + err, v)
 
-    def test_verificar_avisa_da_copia_de_versao_anterior(self):
+    def test_at007_verificar_avisa_da_copia_de_versao_anterior(self):
         outro = self.repo("outro")
         alarme = str(RAIZ / HIGIENE / "scripts/alarme.sh")
         self.assertEqual(self.roda([BASH, alarme, "instalar"], outro)[0], 0)
         rc, out, _ = self.roda([BASH, alarme, "verificar"], outro)
         self.assertEqual(rc, 0)
         self.assertNotIn("versão anterior", out)
+        versao = re.search(r'(?m)^  version: "(.+)"$', (RAIZ / HIGIENE / "SKILL.md").read_text(encoding="utf-8")).group(1)
+        self.assertIn("# versão: %s\n" % versao, (outro / ".git/hooks/pre-commit").read_text(encoding="utf-8"))
         hook = outro / ".git/hooks/pre-commit"
         hook.write_text(re.sub(r"(?m)^# versão: .*$", "# versão: 1.0.0", hook.read_text(encoding="utf-8")), encoding="utf-8")
         rc, out, _ = self.roda([BASH, alarme, "verificar"], outro)
@@ -475,36 +505,36 @@ class AT007SemFerramentas(Base):
         self.assertIn("1.0.0", out)
         self.assertRegex(out, r"alarme\.sh\"? instalar")
 
-    def test_opcao_desconhecida_sai_64(self):
+    def test_at007_opcao_desconhecida_sai_64(self):
         rc, out, err = self.roda([BASH, str(PRE_COMMIT), "--xis"], self.p)
         self.assertEqual(rc, 64, out + err)
 
 
 class AT008UmaLista(Base):
-    def test_segredos_py_igual_e_alarme_traduzido(self):
+    def test_at008_segredos_py_igual_e_alarme_traduzido(self):
         spec = importlib.util.spec_from_file_location("segredos_f60", RAIZ / SEGREDOS)
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
         self.assertEqual(m.S11_EMBUTIDA, s11())
         self.assertEqual(expressao_do_alarme(PRE_COMMIT.read_text(encoding="utf-8")), traduz(s11()))
 
-    def test_a_traducao_nao_deixa_construcao_que_o_awk_nao_le(self):
+    def test_at008_a_traducao_nao_deixa_construcao_que_o_awk_nao_le(self):
         self.assertNotRegex(traduz(s11()), r"\(\?|\\[bwdsWDSB]")
 
-    def test_cada_formato_casa_e_nenhuma_publica(self):
+    def test_at008_cada_formato_casa_e_nenhuma_publica(self):
         rx = re.compile(s11())
         for nome, v in secretas(self.rng).items():
             self.assertTrue(rx.search('"%s"' % v), nome)
         for nome, v in publicas(self.rng).items():
             self.assertFalse(rx.search('"%s"' % v), nome)
 
-    def test_copia_alterada_e_acusada(self):
+    def test_at008_copia_alterada_e_acusada(self):
         texto = PRE_COMMIT.read_text(encoding="utf-8").replace("sb_secret_[", "sb_secreta_[", 1)
         self.assertNotEqual(expressao_do_alarme(texto), traduz(s11()))
 
 
 class AT009Roteiro(Base):
-    def test_as_mensagens_apontam_o_roteiro(self):
+    def test_at009_as_mensagens_apontam_o_roteiro(self):
         v = secretas(self.rng)["sb_secret"]
         self.escreve(self.p, "r.ts", 'x = "%s"\n' % v)
         for qual, (_rc, saida) in self.publicacao().items():
@@ -512,7 +542,7 @@ class AT009Roteiro(Base):
         self.assertIn(ROTEIRO, self.tenta_commit()[1])
         self.assertTrue((RAIZ / ROTEIRO).is_file())
 
-    def test_o_roteiro_tem_a_ordem_e_as_secoes(self):
+    def test_at009_o_roteiro_tem_a_ordem_e_as_secoes(self):
         texto = (RAIZ / ROTEIRO).read_text(encoding="utf-8")
         geral = texto[texto.index("## Para qualquer chave"):]
         passos = [geral.index(p) for p in ("1. **Revogue ou troque", "2. **Atualize a variável", "3. **Publique de novo",
@@ -527,7 +557,7 @@ class AT009Roteiro(Base):
 
 
 class AT010NaoRegressao(Base):
-    def test_cpf_env_e_planilha_so_com_o_alarme_ligado(self):
+    def test_at010_cpf_env_e_planilha_so_com_o_alarme_ligado(self):
         for nome, texto in (("c.md", "cpf %s\n" % cpf(self.rng)), (".env", "PORTA=3000\n"), ("p.csv", "a,b\n")):
             for ligado in (False, True):
                 with self.subTest(arquivo=nome, ligado=ligado):
@@ -537,7 +567,7 @@ class AT010NaoRegressao(Base):
                     self.assertEqual(rc, 1 if ligado else 0, saida)
                     self.git(self.p, "reset", "-q", "--hard", "refs/remotes/origin/main")
 
-    def test_o_que_parece_chave_e_nao_e(self):
+    def test_at010_o_que_parece_chave_e_nao_e(self):
         cab, _ = pem("")
         self.escreve(self.p, "e.css", ".sk-" + "fading-circle-" * 4 + "dot { color: red }\n")
         self.escreve(self.p, "e.md", "O arquivo começa com %s\ne segue.\n" % cab)
@@ -545,7 +575,7 @@ class AT010NaoRegressao(Base):
         rc, saida = self.tenta_commit()
         self.assertEqual((rc, saida.strip()), (0, ""), saida)
 
-    def test_so_remover_a_chave_passa(self):
+    def test_at010_so_remover_a_chave_passa(self):
         v = secretas(self.rng)["sk-proj"]
         self.escreve(self.p, "z.ts", 'a\nx = "%s"\nb\n' % v)
         self.assertEqual(self.tenta_commit(None, "--no-verify")[0], 0)
@@ -553,7 +583,7 @@ class AT010NaoRegressao(Base):
         rc, saida = self.tenta_commit()
         self.assertEqual((rc, saida.strip()), (0, ""), saida)
 
-    def test_linha_vizinha_da_chave_antiga_passa(self):
+    def test_at010_linha_vizinha_da_chave_antiga_passa(self):
         v = secretas(self.rng)["ghs"]
         self.escreve(self.p, "z.ts", 'x = "%s"\nb\n' % v)
         self.assertEqual(self.tenta_commit(None, "--no-verify")[0], 0)

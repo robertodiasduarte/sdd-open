@@ -61,7 +61,7 @@ HIGIENE=.agents/skills/sdd-higiene-dado/scripts/pre-commit.sh
 HIG_OUT=""; HIG_RC=0
 achado() # $1=classe $2=texto
 {
-  ACHADOS="$ACHADOS  🛑 [$1] $2"$'\n'
+  ACHADOS="$ACHADOS  🛑 [$1] $(mascarado "$2")"$'\n'
   case " $CLASSES " in *" $1 "*) ;; *) CLASSES="$CLASSES $1" ;; esac
 }
 aviso() # $1=texto (não bloqueia)
@@ -182,9 +182,20 @@ chave_publica() { # $1=valor
   case "$1" in *ImFub24i*|*Jhbm9uI*|*iYW5vbi*) return 0 ;; esac
   return 1
 }
+# O texto com toda chave mascarada: o nome do arquivo também pode trazer uma. Sem prefixo de chave, nem abre processo.
+mascarado() { # $1=texto
+  local limpo
+  case "$1" in
+    *sk-*|*_live_*|*gh[posu]_*|*github_pat_*|*AKIA*|*ASIA*|*sb_secret_*|*eyJ*)
+      if [ -f "$HIGIENE" ] && limpo="$(printf '%s\n' "$1" | bash "$HIGIENE" --mascarar 2>/dev/null)"; then printf '%s' "$limpo"
+      else printf '%s' "(texto omitido: pode conter uma chave)"; fi ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
 # O achado na linha $2 do arquivo $1 já saiu pela busca de chave, ou a linha traz a dispensa: não vira achado de novo.
 resolvido() {
-  case "$HIG_OUT" in *"  $1:$2: chave "*) return 0 ;; esac
+  local nome; nome="$(mascarado "$1")"   # a busca mostra o nome do arquivo já mascarado
+  case "$HIG_OUT" in *"  $nome:$2: chave "*) return 0 ;; esac
   [ -f "$HIGIENE" ] && bash "$HIGIENE" --dispensado "$1" "$2" 2>/dev/null
 }
 regra_h3() {
@@ -328,6 +339,10 @@ regra_higiene() {
   if [ ! -f "$HIGIENE" ]; then
     if [ -z "$modo" ]; then aviso "alarme da sdd-higiene-dado ligado (sdd.higieneDado=on), mas $HIGIENE não existe — rode init"
     else aviso "a busca por chave secreta não rodou: $HIGIENE não existe — rode init"; fi
+    return 0
+  fi
+  if [ -n "$modo" ] && ! grep -q -e '--so-chaves)' "$HIGIENE"; then   # versão anterior: conferiria CPF e planilha com o alarme desligado
+    aviso "a busca por chave secreta não rodou: $HIGIENE é de versão anterior — rode o upgrade do sdd-open"
     return 0
   fi
   HIG_OUT="$(bash "$HIGIENE" ${modo:+"$modo"} 2>&1)"; HIG_RC=$?
