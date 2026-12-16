@@ -84,8 +84,8 @@ completo roda só a primeira, que não vê os commits da frente nem a chave em v
 | AT-005 | Event-driven | **When** a linha da chave, ou a de cima, tem `sdd-seguranca: aceito S11 — <motivo>`, the alarme, o dispatcher (com gitleaks) e a publicação **shall** liberar só aquela linha; sem motivo, ou com a dispensa em outra linha, a recusa continua | test |
 | AT-006 | Unwanted | **If** uma chave é recusada ou liberada, **then** the saída do alarme, do dispatcher e da publicação **shall** não conter o valor dela, só o tipo e a máscara com no máximo os 4 últimos caracteres | test |
 | AT-007 | Unwanted | **If** o computador não tem Python nem gitleaks, ou o alarme roda copiado em `.git/hooks` sem achar o catálogo, **then** the alarme **shall** recusar os mesmos formatos da AT-001; se a cópia em `.git/hooks` é de versão anterior, o `alarme.sh verificar` diz isso e o comando que atualiza | test |
-| AT-008 | Ubiquitous | The expressão do alarme, a do `segredos.py` e a da ficha S11 **shall** ser iguais, e cada formato da tabela "A lista" **shall** ser recusado por ela; uma cópia alterada reprova o teste | test |
-| AT-009 | Event-driven | **When** uma chave é recusada, the mensagem do alarme e a da publicação **shall** apontar o roteiro de troca, e o roteiro **shall** trazer, nesta ordem, revogar ou trocar, atualizar a variável, publicar de novo e conferir que a antiga parou, com uma seção para a `sb_secret_` e outra para a `service_role` | test |
+| AT-008 | Ubiquitous | The expressão do `segredos.py` **shall** ser igual à da ficha S11, a do alarme **shall** ser a tradução mecânica dela para o `awk`, e cada formato da tabela "A lista" **shall** ser recusado por ela; uma cópia alterada reprova o teste | test |
+| AT-009 | Event-driven | **When** uma chave é recusada, the mensagem do alarme e a da publicação **shall** apontar o roteiro de troca, e o roteiro **shall** trazer, nesta ordem, revogar ou trocar, atualizar a variável, publicar de novo e conferir que a antiga parou, com uma seção para a `sb_secret_` e outra para a `service_role`, que avisa que desligá-la desliga também a `anon` | test |
 | AT-010 | Non-regression | The alarme e a publicação **shall continue to** recusar CPF, CNPJ, `.env`, certificado e planilha como hoje (só com `sdd.higieneDado` ligado), aceitar classe CSS que começa por `sk-` sem dígito e cabeçalho PEM sem corpo, e aceitar o commit que só remove uma chave | test |
 
 O roteiro do AT-009 não manda colar a chave na conversa, e a conferência "a antiga parou" é feita pela pessoa.
@@ -178,8 +178,8 @@ frente (`sb_secret_` e `service_role` barradas, `anon` e `sb_publishable_` não)
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
 | A-001 | a expressão sem lookahead funciona em `grep -E` e `awk` do Mac | o alarme precisaria de outro meio | [x] ensaio de 16/12 |
-| A-002 | ela funciona também no Git Bash e no mawk do Linux | ajuste no alarme | [ ] Build e CI |
-| A-003 | os passos de troca das chaves no painel do Supabase seguem a documentação oficial atual | o roteiro ensinaria um caminho errado | [ ] Design, na documentação oficial |
+| A-002 | ela funciona também no Git Bash e no mawk do Linux | ajuste no alarme | [x] mawk 1.3.4, busybox e gawk em 16/12; Git Bash real fica para o CI |
+| A-003 | os passos de troca das chaves no painel do Supabase seguem a documentação oficial atual | o roteiro ensinaria um caminho errado | [x] documentação oficial lida em 16/12 (DESIGN, Decision 7) |
 
 ---
 
@@ -209,6 +209,7 @@ Nenhuma.
 | 1.0 | 2026-12-16 | define-agent | Initial version |
 | 1.1 | 2026-12-16 | define-agent | avaliação do Brainstorm: AT-002 cobre o modo completo da release e os commits da frente; AT-007 cobre o alarme copiado de versão anterior; dois limites registrados |
 | 1.2 | 2026-12-16 | define-agent | a busca por chave roda no dispatcher, sem depender de `sdd.higieneDado` (decisão do Roberto) |
+| 1.3 | 2026-12-16 | design-agent | AT-008: a cópia do alarme é tradução mecânica, porque o `awk` não tem lookahead; AT-009: aviso da `anon` |
 
 ---
 
