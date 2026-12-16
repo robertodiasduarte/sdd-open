@@ -4,9 +4,9 @@ F
 FAIL: test_at001_clone_com_e_sem_remoto (test_f74_codigo_fonte.CodigoFonte)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "./tests/test_f74_codigo_fonte.py", line 88, in test_at001_clone_com_e_sem_remoto
+  File "./tests/test_f74_codigo_fonte.py", line 90, in test_at001_clone_com_e_sem_remoto
     self.confere(self.fonte)
-  File "./tests/test_f74_codigo_fonte.py", line 82, in confere
+  File "./tests/test_f74_codigo_fonte.py", line 84, in confere
     self.assertEqual(linhas, [NEUTRA])
 AssertionError: Lists differ: ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car'] != ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.']
 
@@ -20,7 +20,7 @@ First differing element 0:
 +  'projeto que instala o pacote.']
 
 ----------------------------------------------------------------------
-Ran 1 test in 3.017s
+Ran 1 test in 3.559s
 
 FAILED (failures=1)
 [exit=1]

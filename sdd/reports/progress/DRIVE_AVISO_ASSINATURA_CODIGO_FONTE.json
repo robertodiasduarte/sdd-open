@@ -13,14 +13,23 @@
   "threshold:  —",
   "manual_fallback: —"
  ],
- "gates": [],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "b36ed5c5b34e21b4de99a8b6bed32779945993de",
+   "exit": 0,
+   "log": "sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/DRIVE-gate-r1.log",
+   "impressao": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f"
+  }
+ ],
  "trocas_gate": [],
  "recibos": [
   "Construí as 9 tarefas nesta sessão, sem um agente novo por tarefa: são poucos arquivos, acoplados (modo default do sdd-build). Para desfazer: refazer a tarefa com references/executor.md."
  ],
  "repeticao": {
-  "chave": "VERIFICAR||45f0030c1bd8e01772fdbe53623afc5dc17e1275|8514eddf69fe9c8f585564a1d862a0ce18af1c1a92a10f65dfd4310d3ac6f177",
-  "n": 1
+  "chave": "",
+  "n": 0
  },
  "motivo": "",
  "detalhe": "",

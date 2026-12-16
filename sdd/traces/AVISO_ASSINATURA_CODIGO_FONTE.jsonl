@@ -4,3 +4,4 @@
 {"ts":"2026-12-16T17:21:42Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-16T17:21:43Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-16T17:21:46Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-16T17:35:59Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_AVISO_ASSINATURA_CODIGO_FONTE.md"}

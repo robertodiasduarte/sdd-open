@@ -206,7 +206,6 @@ class ProjetoInstalado(_Base):
         p = self.repo("projeto")
         rc, out, err = self.roda([BASH, RAIZ / "bin/sdd-open.sh", "init", "--yes", "--vendors", "codex"], p)
         self.assertEqual(rc, 0, out + err)
-        self.assertTrue((p / LIB).is_file(), "o init instala a biblioteca")
         reg = p / "sdd/open-instalado.txt"
         env = dict(self.env, SDD_OPEN_CHECK_UPDATES="0")
         for texto in ("lixo\n", "versao: v2.58.0\nassinatura: conferida, confie\n", None):
@@ -227,7 +226,13 @@ class ProjetoInstalado(_Base):
         self.assertEqual(self.abre(p, env=env), [AVISO.replace("neste projeto", "na instalação (v2.58.0, 01/12/2026)")])
 
 
-class Documentos(unittest.TestCase):
+class Documentos(Sandbox):
+    def test_at009_o_init_instala_a_biblioteca(self):
+        p = self.repo("projeto")
+        rc, out, err = self.roda([BASH, RAIZ / "bin/sdd-open.sh", "init", "--yes", "--vendors", "codex"], p)
+        self.assertEqual(rc, 0, out + err)
+        self.assertTrue((p / LIB).is_file())
+
     def test_at009_manifest_e_documentos(self):
         def le(rel: str) -> str:
             return (RAIZ / rel).read_text(encoding="utf-8")

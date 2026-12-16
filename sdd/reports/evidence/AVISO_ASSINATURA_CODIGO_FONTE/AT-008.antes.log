@@ -4,7 +4,7 @@ F
 FAIL: test_at008_copia_divergente_da_skill_ainda_avisa (test_f74_codigo_fonte.CodigoFonte)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "./tests/test_f74_codigo_fonte.py", line 110, in test_at008_copia_divergente_da_skill_ainda_avisa
+  File "./tests/test_f74_codigo_fonte.py", line 112, in test_at008_copia_divergente_da_skill_ainda_avisa
     self.assertEqual(linhas[0], NEUTRA)
 AssertionError: '⚠️ Assinatura RDD não conferida neste pro[91 chars]icar' != 'ℹ️ Código-fonte do SDD Open: a assinatura[56 chars]ote.'
 - ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
@@ -12,7 +12,7 @@ AssertionError: '⚠️ Assinatura RDD não conferida neste pro[91 chars]icar' !
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 2.987s
+Ran 1 test in 3.387s
 
 FAILED (failures=1)
 [exit=1]

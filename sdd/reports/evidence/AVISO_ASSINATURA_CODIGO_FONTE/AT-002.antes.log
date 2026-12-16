@@ -4,9 +4,9 @@ F
 FAIL: test_at002_worktree (test_f74_codigo_fonte.CodigoFonte)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "./tests/test_f74_codigo_fonte.py", line 97, in test_at002_worktree
+  File "./tests/test_f74_codigo_fonte.py", line 99, in test_at002_worktree
     self.confere(w)
-  File "./tests/test_f74_codigo_fonte.py", line 82, in confere
+  File "./tests/test_f74_codigo_fonte.py", line 84, in confere
     self.assertEqual(linhas, [NEUTRA])
 AssertionError: Lists differ: ['⚠️ Assinatura RDD não conferida neste pro[92 chars]car'] != ['ℹ️ Código-fonte do SDD Open: a assinatura[57 chars]te.']
 
@@ -20,7 +20,7 @@ First differing element 0:
 +  'projeto que instala o pacote.']
 
 ----------------------------------------------------------------------
-Ran 1 test in 4.066s
+Ran 1 test in 4.575s
 
 FAILED (failures=1)
 [exit=1]

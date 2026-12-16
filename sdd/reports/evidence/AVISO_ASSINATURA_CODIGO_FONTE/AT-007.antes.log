@@ -4,12 +4,12 @@ F
 FAIL: test_at007_verificar_no_codigo_fonte (test_f74_codigo_fonte.CodigoFonte)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "./tests/test_f74_codigo_fonte.py", line 103, in test_at007_verificar_no_codigo_fonte
+  File "./tests/test_f74_codigo_fonte.py", line 105, in test_at007_verificar_no_codigo_fonte
     self.assertIn("RESULTADO: NÃO SE APLICA\n→ ", out)
-AssertionError: 'RESULTADO: NÃO SE APLICA\n→ ' not found in '▶ sdd-open verificar — projeto: <tmp>/sdd-open-ri0ecrkk/fonte\n⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.\nRESULTADO: NÃO CONFERIDO\n→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo\n'
+AssertionError: 'RESULTADO: NÃO SE APLICA\n→ ' not found in '▶ sdd-open verificar — projeto: <tmp>/sdd-open-x28nolpv/fonte\n⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.\nRESULTADO: NÃO CONFERIDO\n→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo\n'
 
 ----------------------------------------------------------------------
-Ran 1 test in 3.197s
+Ran 1 test in 3.346s
 
 FAILED (failures=1)
 [exit=1]
