@@ -308,3 +308,11 @@ corte: v2.31.1
 - por que: o conteúdo já existe no guia do aluno, mas o aluno não chega a ele de dentro do agente, que responde sobre o pacote de memória; a dúvida espera o grupo ou a aula
 - prioridade: alta
 - esforco: girafa
+
+## F74 Aviso de assinatura no código-fonte do SDD Open
+- features: AVISO_ASSINATURA_CODIGO_FONTE
+- branch: aviso-assinatura-codigo-fonte
+- proxima: pipeline autônomo: investigar, definir e construir até pronto para publicar
+- por que: toda skill avisa que a assinatura não foi conferida no próprio código-fonte do SDD Open, onde ela não se aplica, e o conserto sugerido não serve ali
+- prioridade: média
+- esforco: formiga
