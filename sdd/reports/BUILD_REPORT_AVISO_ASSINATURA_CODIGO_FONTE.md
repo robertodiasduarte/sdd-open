@@ -215,7 +215,7 @@ cópia (nenhuma skill chama assim); **C3-A2**, anterior à F74, com `CDPATH=.` e
 ### Overall: ✅ COMPLETE
 
 Não conferido: Windows (Git Bash) e Linux; a abertura dentro de uma skill real em sessão nova; os 3 testes acima num
-ambiente sem a proteção do `rm`. A revisão por outro fornecedor não rodou.
+ambiente sem a proteção do `rm`. A revisão por outro fornecedor rodou na release: nenhum achado (`sdd/reviews/LEDGER_REVISAO_AVISO_ASSINATURA_CODIGO_FONTE.md`).
 
 ## Next Step
 

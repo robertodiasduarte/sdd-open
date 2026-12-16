@@ -8,7 +8,7 @@ RESULTADO: VERDE
 + P=/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.GNnIrbiPUe
 + PUBLISH_GATE_MODE=ci
 + bash scripts/publish-gate.sh /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.GNnIrbiPUe
-publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.GNnIrbiPUe — mode: ci
+publish-gate — tree: <tmp> — mode: ci
 ──────────────────────────────────────────────────────────────────
 G1 secrets (gitleaks)
   ✅ no secrets detected

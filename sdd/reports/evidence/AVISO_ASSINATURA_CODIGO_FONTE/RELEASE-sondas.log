@@ -1,0 +1,60 @@
+$ cd fonte && bash sdd/bin/abertura.sh --skill sdd-define --versao 2.13.2
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]
+
+$ cd pac && bash sdd/bin/abertura.sh
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd pac && bash bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: <tmp>/pac
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+[exit=20]
+
+$ cd cinit && SDD_OPEN_CHECK_UPDATES=0 bash bin/sdd-open.sh init --yes --vendors codex >/dev/null
+
+[exit=0]
+
+$ cd cinit && bash sdd/bin/abertura.sh
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd cinit && bash bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: <tmp>/cinit
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+[exit=20]
+
+$ cd rp && ls .git/objects/pack
+pack-9d9ec541a4205ec4d9b829d306c81cf8a1652ff0.idx
+pack-9d9ec541a4205ec4d9b829d306c81cf8a1652ff0.pack
+pack-9d9ec541a4205ec4d9b829d306c81cf8a1652ff0.promisor
+pack-9d9ec541a4205ec4d9b829d306c81cf8a1652ff0.rev
+pack-e09f2e32f633abc41224defb35916ce13aa6b147.idx
+pack-e09f2e32f633abc41224defb35916ce13aa6b147.pack
+pack-e09f2e32f633abc41224defb35916ce13aa6b147.promisor
+pack-e09f2e32f633abc41224defb35916ce13aa6b147.rev
+[exit=0]
+
+$ cd rp && GIT_TRACE=<tmp>/tr bash sdd/bin/abertura.sh
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd rp && ls .git/objects/pack
+pack-9d9ec541a4205ec4d9b829d306c81cf8a1652ff0.idx
+pack-9d9ec541a4205ec4d9b829d306c81cf8a1652ff0.pack
+pack-9d9ec541a4205ec4d9b829d306c81cf8a1652ff0.promisor
+pack-9d9ec541a4205ec4d9b829d306c81cf8a1652ff0.rev
+pack-e09f2e32f633abc41224defb35916ce13aa6b147.idx
+pack-e09f2e32f633abc41224defb35916ce13aa6b147.pack
+pack-e09f2e32f633abc41224defb35916ce13aa6b147.promisor
+pack-e09f2e32f633abc41224defb35916ce13aa6b147.rev
+[exit=0]
+
+$ cd . && grep -c 'built-in: git fetch' tr
+0
+[exit=1]
+

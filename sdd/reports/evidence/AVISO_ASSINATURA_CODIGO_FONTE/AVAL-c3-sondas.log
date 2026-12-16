@@ -13,7 +13,7 @@ d4d1352ba7501c89
 [abertura=0]
 ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/fonte
+▶ sdd-open verificar — projeto: <tmp>/p/fonte
 ℹ️  assinatura: não se aplica — esta pasta é o código-fonte do SDD Open, não um projeto que o instalou. Nada foi escrito.
 RESULTADO: NÃO SE APLICA
 → não precisa fazer nada aqui; para conferir uma instalação, rode o verificar na pasta do projeto
@@ -46,7 +46,7 @@ a02647d1109b46e3
 [abertura=0]
 ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/frente
+▶ sdd-open verificar — projeto: <tmp>/p/frente
 ℹ️  assinatura: não se aplica — esta pasta é o código-fonte do SDD Open, não um projeto que o instalou. Nada foi escrito.
 RESULTADO: NÃO SE APLICA
 → não precisa fazer nada aqui; para conferir uma instalação, rode o verificar na pasta do projeto
@@ -85,7 +85,7 @@ v2.58.0-17-g8784a999
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/pac
+▶ sdd-open verificar — projeto: <tmp>/p/pac
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -109,7 +109,7 @@ $ cp -R solta outro; cd outro; git init -q; git add -A; git commit -qm meu; cd .
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/outro
+▶ sdd-open verificar — projeto: <tmp>/p/outro
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -177,7 +177,7 @@ $ git clone -q --depth 1 file://$T/fonte raso; h raso; a raso; v raso; h raso
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/raso
+▶ sdd-open verificar — projeto: <tmp>/p/raso
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -198,7 +198,7 @@ $ echo lixo > fonte/sdd/open-instalado.txt; a fonte; v fonte; rm -f fonte/sdd/op
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/fonte
+▶ sdd-open verificar — projeto: <tmp>/p/fonte
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -210,7 +210,7 @@ $ : > fonte/sdd/open-instalado.txt; a fonte; v fonte; rm -f fonte/sdd/open-insta
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/fonte
+▶ sdd-open verificar — projeto: <tmp>/p/fonte
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -222,7 +222,7 @@ $ echo "versao: v2.58.0" > fonte/sdd/open-instalado.txt; a fonte; v fonte; rm -f
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/fonte
+▶ sdd-open verificar — projeto: <tmp>/p/fonte
 … assinatura: conferindo o pacote v2.58.0 (baixa 2 MB da Release)
 ✅ assinatura: o pacote v2.58.0 é o publicado em github.com/robertodiasduarte/sdd-open, sem alteração
 ⚠️  2 arquivo(s) do SDD Open neste projeto diferem da v2.58.0 publicada:
@@ -238,7 +238,7 @@ $ echo "vendors: claude" > fonte/sdd/config.yaml; a fonte; v fonte; rm -f fonte/
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/fonte
+▶ sdd-open verificar — projeto: <tmp>/p/fonte
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -250,7 +250,7 @@ $ ln -s /nada fonte/sdd/config.yaml; a fonte; v fonte; rm -f fonte/sdd/open-inst
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/fonte
+▶ sdd-open verificar — projeto: <tmp>/p/fonte
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -262,7 +262,7 @@ $ ln -s /nada fonte/sdd/open-instalado.txt; a fonte; v fonte; rm -f fonte/sdd/op
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/fonte
+▶ sdd-open verificar — projeto: <tmp>/p/fonte
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -276,12 +276,12 @@ RESULTADO: INSTALADO
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/cinit
+▶ sdd-open verificar — projeto: <tmp>/p/cinit
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
 [verificar=20]
-[exit=0]
+[sonda composta: o numero 0 gravado aqui nao prova cada comando; refeita com o exit de cada um em RELEASE-sondas.log]
 
 ===== AT-006
 
@@ -290,7 +290,7 @@ $ export GIT_DIR=$T/fonte/.git; a outro; v outro; export GIT_WORK_TREE=$T/outro;
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/outro
+▶ sdd-open verificar — projeto: <tmp>/p/outro
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -299,7 +299,7 @@ RESULTADO: NÃO CONFERIDO
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/outro
+▶ sdd-open verificar — projeto: <tmp>/p/outro
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -312,7 +312,7 @@ git-acredita
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/rep
+▶ sdd-open verificar — projeto: <tmp>/p/rep
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -325,7 +325,7 @@ git-acredita
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/graf
+▶ sdd-open verificar — projeto: <tmp>/p/graf
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -338,7 +338,7 @@ git-acredita
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/graf
+▶ sdd-open verificar — projeto: <tmp>/p/graf
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -358,7 +358,7 @@ RESULTADO: ERRO
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/p/semlib2
+▶ sdd-open verificar — projeto: <tmp>/p/semlib2
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo

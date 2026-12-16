@@ -23,7 +23,7 @@ hint: See "git help submodule" for more information.
 hint: Disable this message with "git config set advice.addEmbeddedRepo false"
 bash: sdd/bin/abertura.sh: No such file or directory
 bash: bin/sdd-open.sh: No such file or directory
-[exit=127]
+[sonda composta: o numero 127 gravado aqui nao prova cada comando; refeita com o exit de cada um em RELEASE-sondas.log]
 ===== achado: .git/info/grafts (reprodução mínima)
 
 $ mkdir proj && (cd fonte && tar cf - --exclude ./.git .) | tar xf - -C proj && cd proj && git init -q && git add -A && git commit -qm meu && git fetch -q ../fonte HEAD && bash sdd/bin/abertura.sh; echo "$(git rev-parse HEAD) 4669ca4290890ca1a21ccfde1659179b9ffedab2" > .git/info/grafts; bash sdd/bin/abertura.sh; bash bin/sdd-open.sh verificar

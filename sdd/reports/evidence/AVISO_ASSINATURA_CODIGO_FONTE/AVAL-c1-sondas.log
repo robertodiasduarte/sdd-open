@@ -17,7 +17,7 @@ $ cd fonte && bash sdd/bin/abertura.sh --inicio
 
 $ cd fonte && bash sdd/bin/abertura.sh --skill sdd-define --versao $(sed -n "s/^  version: \"\(.*\)\"/\1/p" .agents/skills/sdd-define/SKILL.md | head -1)
 ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
-[exit=0]
+[sonda composta: o numero 0 gravado aqui nao prova cada comando; refeita com o exit de cada um em RELEASE-sondas.log]
 
 $ cd / && bash $T/fonte/sdd/bin/abertura.sh --raiz $T/fonte
 ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.

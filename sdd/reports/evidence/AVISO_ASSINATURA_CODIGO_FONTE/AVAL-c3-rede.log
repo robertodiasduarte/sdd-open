@@ -13,7 +13,7 @@ a677bf82754293f9
 [abertura=0]
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/q/rp
+▶ sdd-open verificar — projeto: <tmp>/q/rp
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -42,7 +42,7 @@ cp -R rp rpv; cd rpv; sed -i.bak "s/GIT_NO_LAZY_FETCH=1 //" sdd/bin/lib/codigo-f
 37:  export GIT_ALLOW_PROTOCOL=nenhum
 2
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/q/rpv
+▶ sdd-open verificar — projeto: <tmp>/q/rpv
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -58,7 +58,7 @@ cp -R rp mudo; /usr/bin/python3 -I ../mudo.py 12 > srv.log & sleep 1; cd mudo; g
 abertura 0s
 ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
 inicio 0s
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/q/mudo
+▶ sdd-open verificar — projeto: <tmp>/q/mudo
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
@@ -93,7 +93,7 @@ git clone -q --filter=blob:none file://$T/srv.git parcial; h parcial; export GIT
 [abertura=0]
 ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
 [inicio=0]
-▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.5nt2RO4ZWz/q/parcial
+▶ sdd-open verificar — projeto: <tmp>/q/parcial
 ℹ️  assinatura: não se aplica — esta pasta é o código-fonte do SDD Open, não um projeto que o instalou. Nada foi escrito.
 RESULTADO: NÃO SE APLICA
 → não precisa fazer nada aqui; para conferir uma instalação, rode o verificar na pasta do projeto

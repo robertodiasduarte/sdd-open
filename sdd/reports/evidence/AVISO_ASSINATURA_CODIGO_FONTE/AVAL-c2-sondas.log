@@ -240,7 +240,7 @@ RESULTADO: INSTALADO
 ⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
 RESULTADO: NÃO CONFERIDO
 → rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
-[exit=20]
+[sonda composta: o numero 20 gravado aqui nao prova cada comando; refeita com o exit de cada um em RELEASE-sondas.log]
 ===== AT-006
 
 $ cd outro; export GIT_DIR=$T/fonte/.git; cd ..; a outro; v outro; export GIT_WORK_TREE=$T/outro; a outro; v outro
@@ -333,7 +333,7 @@ $ git init -q --bare srv.git; git -C srv.git config uploadpack.allowFilter true;
 16:59:24.746358 exec-cmd.c:145          trace: resolved executable path from Darwin stack: /Library/Developer/CommandLineTools/usr/libexec/git-core/git-upload-pack
 16:59:24.746873 git.c:476               trace: built-in: git upload-pack <tmp>/srv.git
        3
-[exit=0]
+[sonda composta: o numero 0 gravado aqui nao prova cada comando; refeita com o exit de cada um em RELEASE-sondas.log]
 
 $ git clone -q --filter=blob:none file://$T/srv.git parcial; : > $T/tr; h parcial; GIT_TRACE=$T/tr bash -c "cd parcial; bash sdd/bin/abertura.sh"; h parcial; grep -cE "fetch|upload-pack" $T/tr
 e5638b75e1c876a622e9e81dad62272ba8654046 6844
