@@ -198,7 +198,12 @@ Windows e Linux com a versão final: ainda não conferidos; ficam para o CI, dep
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_CHAVE_SECRETA_NO_COMMIT.md`
 **Proveniência:** o revisor padrão, Codex, estava sem crédito (exit 67) e foi trocado por `openrouter:deepseek/deepseek-v4-pro`; auditor `openrouter:qwen/qwen3.7-plus`; segundo revisor `claude` nas 4 rodadas do código. Custo: cerca de US$ 12,68.
 
-As 2 correções da rodada 4 entraram **depois** dela: a versão final do código ainda não tem revisão externa completa.
+As 2 correções da rodada 4 entraram **depois** dela: a versão final do código não tem revisão externa completa, e a
+nova rodada foi dispensada. Linha para o ledger da release:
+
+```yaml
+review_externo: "dispensado — decisão do Roberto em 2026-12-16: na rodada 4 os dois revisores aprovaram, o auditor passou do teto de tempo (exit 67) e, depois dela, só entraram as 2 correções leves que ela pediu, com testes vermelhos antes e verdes depois (de3186b9)"
+```
 
 | Rodada | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -258,7 +263,6 @@ Nenhuma chave real foi usada nem gravada.
 | Blocker | Required Action | Owner |
 |---------|-----------------|-------|
 | Verify Gate exit 2: `test_calco_velho_sai_e_o_novo_fica` trava nesta máquina sob o Claude Code, porque uma proteção local do comando `rm` entra no PATH e chama a si mesma dentro do teste. O teste e os arquivos do resolvedor do Python são iguais aos da `origin/main`. Roberto rodou a classe do teste num terminal comum em 2026-12-16: OK | rodar o gate inteiro, na versão final, num terminal comum, fora do Claude Code; exige exit 0 | Roberto |
-| a versão final não tem revisão externa completa | rodar mais uma revisão ou dispensar com motivo | Roberto |
 
 ---
 
@@ -319,4 +323,4 @@ As sabotagens rodaram antes das correções da revisão; os `AT-nnn.log` são do
 
 ## Next Step
 
-**If Blocked:** resolver os 2 bloqueios acima; com o gate em exit 0, seguir para a `sdd-release`.
+**If Blocked:** resolver o bloqueio acima; com o gate em exit 0, seguir para a `sdd-release`.
