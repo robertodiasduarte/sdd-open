@@ -1,0 +1,25 @@
+$ /usr/bin/python3 scripts/check-versions.py --base f7f087d4; v=$?; P=$(bash scripts/montar-pacote.sh); PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P; g=$?; echo "AT-010 (PASS $(( (v==0)+(g==0) )) · FAIL $(( (v!=0)+(g!=0) )))"; [ $v = 0 ] && [ $g = 0 ]
+FAIL: sdd-configurar-revisores: a skill mudou desde f7f087d4 e a versão não subiu (1.0.3 -> 1.0.3)
+RESULTADO: VERMELHO
+→ skill alterada sobe metadata.version; manifest.json e evals/cases.json acompanham.
+publish-gate — tree: <tmp>/tmp.QIQ3TYfCFk — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ⛔ undeclared file: tests/fixtures/terminal/lider.py
+  ⛔ undeclared file: tests/fixtures/relogio/virada.py
+  ⛔ undeclared file: tests/fixtures/relogio/sitecustomize.py
+  ⛔ undeclared file: tests/test_f75_chave_e_data.py
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+──────────────────────────────────────────────────────────────────
+⛔ publish-gate BLOCKED — fix the findings above. Never retry silently, never loosen a
+   pattern without adding an equivalent one.
+AT-010 (PASS 0 · FAIL 2)
+[exit=1]

@@ -5,3 +5,4 @@
 {"ts":"2026-12-17T11:58:37Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"inicio","fase":"build"}
 {"ts":"2026-12-17T13:33:48Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md"}
 {"ts":"2026-12-17T13:33:57Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-17T13:34:31Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"inicio","fase":"papel-avaliador"}
