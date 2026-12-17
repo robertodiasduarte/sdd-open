@@ -326,3 +326,11 @@ corte: v2.31.1
 - apetite: 8 h
 - prioridade: alta
 - esforco: formiga
+
+## F76 A prova do vermelho entende os testes em Node
+- features: GATE_BASELINE_NODE_TEST
+- proxima: /sdd-new-session; escrever o caso que sai inconclusivo hoje e consertar o gate-baseline.sh
+- por que: a conferência responde inconclusivo quando o teste em Node reprovou de verdade
+- apetite: 8 h
+- prioridade: média
+- esforco: formiga
