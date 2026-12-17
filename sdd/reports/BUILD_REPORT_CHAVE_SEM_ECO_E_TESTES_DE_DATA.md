@@ -22,7 +22,7 @@
 | **Tasks Completed** | 13/13 |
 | **Files Created** | 4 |
 | **Tests Passing** | suíte inteira: 4.310 testes, 11 pulados, 1 erro do ambiente da sessão (o `rm` substituto do Claude Code no PATH); com o PATH do sistema, o módulo desse teste passa, 27 de 27 (`evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/SUITE-python-resolver.log`); o mesmo erro ocorre no código da `main` |
-| **Agents Used** | 1 (revisor de governança) |
+| **Agents Used** | 2 (revisor de governança e avaliador) |
 
 ---
 
@@ -156,6 +156,8 @@ nenhum
 
 ## Falta
 
+- Ctrl-\ (SIGQUIT) no pedido ainda deixa a exibição desligada, como antes; `stty sane` recupera (avaliador, achado 1). O comentário dos scripts diz "qualquer saída" e não vale para esse sinal
+- Um Ctrl-C nos primeiros milissegundos pode ser ignorado (3 em 920 tentativas, 0 em 600 antes); o segundo funciona (avaliador, achado 2)
 - A varredura do AT-008 não reconhece o relógio importado pelo nome (`from time import strftime`)
 - `test_desempenho_diagnostico.py` calcula a data segundos antes de usá-la: ainda pode cair se a meia-noite passar bem nesse intervalo
 - Windows não foi testado aqui: os testes de terminal são pulados lá; os da F62 rodam no GitHub
@@ -164,9 +166,9 @@ nenhum
 
 ## Contrato de aceite (C2) e avaliador de contexto fresco (C1)
 
-**Camadas do manifest:** 1 (scripts e os testes deles)
+**Camadas do manifest:** contagem impossível (`layers:` não preenchido neste repositório); por isso o avaliador rodou
 **Contrato de aceite (passo 1.5 da `sdd-build`):** N.A. (1 camada)
-**Veredito do avaliador (C1):** avaliador: N.A. (1 camada)
+**Veredito do avaliador (C1):** PASS · ciclos: 1 · achados: 2, de severidade baixa · `AVALIACAO_CHAVE_SEM_ECO_E_TESTES_DE_DATA_20261217-1058.md`
 
 ---
 
@@ -183,7 +185,7 @@ nenhum
 | AT-007 | **While** o dia vira entre a carga do módulo e a execução, os testes de `test_f62_decisao.py` e `test_f62_fatia.py` que usam a data **shall** passar | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-007.antes.log` | true | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-007.log` · `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-007.sabotagem.log` · `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/VIRADA-82.log` |
 | AT-008 | Nenhum módulo de `tests/` **shall** calcular a data do dia na carga | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-008.antes.log` | true | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-008.log` |
 | AT-009 | As suítes da F28, da F42 e da F62 **shall continue to** passar no bash 3.2, com os `assertNotIn` do segredo presentes | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-009.antes.log` | true | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-009.log` · `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/GATE.log` |
-| AT-010 | O pacote **shall** ter os arquivos novos no `MANIFEST.txt` e a skill alterada com versão nova | N.A. (conferido pelo `publish-gate` e pelo `check-versions` do Verify Gate) | true | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/GATE.log` |
+| AT-010 | O pacote **shall** ter os arquivos novos no `MANIFEST.txt` e a skill alterada com versão nova | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-010.antes.log` | true | `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-010.log` · `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/GATE.log` |
 
 **Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/GATE.log`
 
