@@ -1,9 +1,35 @@
 $ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at008
-# sabotagem: sdd/bin/cartao.sh: «GIT_ALLOW_PROTOCOL=none » → «GIT_ALLOW_PROTOCOL=file » (cópia de HEAD 48a2d02f)
+# sabotagem: sdd/bin/cartao.sh: « GIT_ALLOW_PROTOCOL GIT_NO_LAZY_FETCH » → « » (cópia de HEAD cc61bf23)
 # sem a sabotagem: exit 0
-.
+F
+======================================================================
+FAIL: test_at008_nada_muda_e_o_remoto_nao_e_chamado (test_f78_cartao.AT008_SoLe)
 ----------------------------------------------------------------------
-Ran 1 test in 1.559s
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.bwUZWu/copia/tests/test_f78_cartao.py", line 273, in test_at008_nada_muda_e_o_remoto_nao_e_chamado
+    self.assertEqual(self.git(parcial, "count-objects", "-v"), objetos, "buscou objeto no remoto")
+AssertionError: 'coun[20 chars]ck: 24\npacks: 3\nsize-pack: 6\nprune-packable[30 chars] 0\n' != 'coun[20 chars]ck: 23\npacks: 2\nsize-pack: 4\nprune-packable[30 chars] 0\n'
+  count: 0
+  size: 0
+- in-pack: 24
+?           ^
++ in-pack: 23
+?           ^
+- packs: 3
+?        ^
++ packs: 2
+?        ^
+- size-pack: 6
+?            ^
++ size-pack: 4
+?            ^
+  prune-packable: 0
+  garbage: 0
+  size-garbage: 0
+ : buscou objeto no remoto
 
-OK
-[exit=0]
+----------------------------------------------------------------------
+Ran 1 test in 1.138s
+
+FAILED (failures=1)
+[exit=1]
