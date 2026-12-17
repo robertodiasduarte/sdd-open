@@ -223,6 +223,7 @@ corte: v2.31.1
 - por que: o teste test_at001_grava_sem_eco… da F42 digita o token ao ler o pedido, mas o script só desliga o eco depois: no runner lento do macOS o token aparece na saída e derruba o job do piso, que bloqueia a release (visto na v2.45.2, HOTFIX_SNYK_FALSO_POSITIVO)
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-17, feita dentro da F75, por decisão do Roberto: v2.60.1 publicada; o teste espera a exibição do terminal desligar antes de digitar, sem afrouxar o assertNotIn
 
 ## F49 Snyk sem Fail na sdd-build, sdd-desempenho-banco e sdd-define
 - features: F49_SNYK_OUTRAS_SKILLS
