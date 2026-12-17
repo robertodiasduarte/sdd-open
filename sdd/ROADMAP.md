@@ -316,3 +316,4 @@ corte: v2.31.1
 - por que: toda skill avisa que a assinatura não foi conferida no próprio código-fonte do SDD Open, onde ela não se aplica, e o conserto sugerido não serve ali
 - prioridade: média
 - esforco: formiga
+- decisao: encerrada 2026-12-17, v2.59.0 publicada: no código-fonte do SDD Open, a abertura diz que a assinatura não se aplica; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_AVISO_ASSINATURA_CODIGO_FONTE.md
