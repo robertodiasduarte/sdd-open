@@ -334,3 +334,10 @@ corte: v2.31.1
 - apetite: 8 h
 - prioridade: média
 - esforco: formiga
+
+## F77 Prova de que cada teste pega o erro
+- features: PROVA_DE_SABOTAGEM_POR_CRITERIO
+- proxima: /sdd-brainstorm: o que fica isento e se a primeira versão barra ou só avisa
+- por que: teste que só procura um texto passa mesmo com o código quebrado
+- prioridade: média
+- esforco: girafa
