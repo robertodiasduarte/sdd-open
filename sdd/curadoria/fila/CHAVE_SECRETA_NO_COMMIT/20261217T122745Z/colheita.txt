@@ -1,0 +1,24 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:268 · fp=f4ed46bfef,635e55fc6c
+DELTA LM-002 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:269 · fp=aaec92a7a0,1feb6f3cde
+DELTA LM-037 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:270 · fp=d47b3ab6f8,8efd68b8c3
+DELTA LM-069 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:271 · fp=3b85db7f16,fce41c5ec0
+DELTA LM-020 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:272 · fp=e7e9e8e3e0,a0121138c1
+DELTA LM-059 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:273 · fp=4538d51413,1ffd250422
+DELTA LM-014 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:274 · fp=881b2dd60b,17946b13e2
+DELTA LM-015 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:274 · fp=11387b3260,c534192f2a
+DELTA LM-012 ajudou+1 · conf=2026-12-17 · evidencia=DESIGN_CHAVE_SECRETA_NO_COMMIT.md:275 · fp=280dadaf0c,6b46c83823
+DELTA LM-020 mordeu+1 · conf=2026-12-17 · evidencia=BUILD_REPORT_CHAVE_SECRETA_NO_COMMIT.md:68 · fp=cab59e37fe,0660352447
+SUGESTAO mordeu? LM-065 — termo `revisão` em BUILD_REPORT_CHAVE_SECRETA_NO_COMMIT.md:165 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=e9b7805ba2
+SUGESTAO mordeu? LM-071 — termo `rodada` em BUILD_REPORT_CHAVE_SECRETA_NO_COMMIT.md:165 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=2335c67ecf
+SUGESTAO mordeu? LM-076 — termo `revisão` em BUILD_REPORT_CHAVE_SECRETA_NO_COMMIT.md:165 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=8708d38c44
+CANDIDATO #1 → LM-079 · secao=Reviews / harness · sup=`segredos.py` `tail` · evidencia=sdd/reviews/LEDGER_REVISAO_CHAVE_SECRETA_NO_COMMIT.md (linha `sem resultado`, rodada 3); BUILD_REPORT_CHAVE_SECRETA_NO_COMMIT.md, Issue 3 · fp=bb74aa81f0
+   delta: ADD Reviews / harness :: sup: `segredos.py` `tail` :: trava encadeada em `| tail` ou `| grep` perde o exit code, e o commit sai com a trava vermelha. **Do instead:** rodar a trava sozinha, guardar o `$?` e só então commitar. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-080 · secao=Reviews / harness · sup=`sabotagem.sh` `evidence` · evidencia=evidence/CHAVE_SECRETA_NO_COMMIT/AT-006.sabotagem.log (refeito sem o valor); BUILD_REPORT_CHAVE_SECRETA_NO_COMMIT.md, Issue 2 · fp=f0faa0123e
+   delta: ADD Reviews / harness :: sup: `sabotagem.sh` `evidence` :: a sabotagem que tira a máscara faz o teste imprimir o valor, e o log de evidência grava a chave por extenso. **Do instead:** a mensagem de falha do teste nunca imprime a saída bruta; rode `--segredos` antes de commitar a evidência. → ficha: — · promovido_para: —
+CANDIDATO #3 → LM-081 · secao=Reviews / harness · sup=`sdd/hooks/pre-commit` `pre-commit.sh` · evidencia=evidence/CHAVE_SECRETA_NO_COMMIT/REVISAO-R2.antes.log · fp=96d4dff37c
+   delta: ADD Reviews / harness :: sup: `sdd/hooks/pre-commit` `pre-commit.sh` :: script antigo ignora argumento que não conhece e sai 0, que quem chama lê como "sim". **Do instead:** antes de usar um modo novo, confirme que a cópia instalada o conhece; se não, mantenha a recusa e avise. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=10 (ajudou=9 mordeu=1) candidatos=3 rejeitados=0 promocoes=2 sugestoes=3
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
