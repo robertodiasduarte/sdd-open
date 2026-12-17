@@ -13,7 +13,7 @@ feature_codigo: F60.1
 review_externo: "dispensado — decisão do Roberto em 2026-12-16: na rodada 4 os dois revisores aprovaram, o auditor passou do teto de tempo (exit 67) e, depois dela, só entraram as 2 correções leves que ela pediu, com testes vermelhos antes e verdes depois"
 avisos:
   - "depois da junção com a v2.59.0, rodaram os 162 testes das duas frentes e dos hooks, não a suíte inteira; o CI roda a suíte no Linux, no macOS e no Windows antes de publicar"
-  - "a v2.59.0 ficou sem Release: 1ª tentativa, testes da F62 atravessaram a meia-noite UTC; 2ª, o job do Linux estourou 45 min; a v2.60.0 leva o conteúdo dela e sobe o teto para 90 (OK do Roberto em 2026-12-17)"
+  - "até o envio desta versão, a v2.59.0 estava sem Release (saiu depois, na 3ª tentativa): 1ª tentativa, testes da F62 atravessaram a meia-noite UTC; 2ª, o job do Linux estourou 45 min; a v2.60.0 leva o conteúdo dela e sobe o teto para 90 (OK do Roberto em 2026-12-17)"
   - "Windows não conferido aqui; no Linux, com o código final, só a máscara"
   - "dentro do Claude Code, test_python_resolver.Limpeza estoura o tempo por causa da proteção local do rm; fora dele, passa"
   - "o revisor externo configurado (codex) estava sem crédito; as revisões rodaram com outros modelos pela OpenRouter"

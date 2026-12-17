@@ -1,0 +1,21 @@
+feature_id: CHAVE_SECRETA_NO_COMMIT
+slice_id: s1
+versao: 2.60.0
+data: 2026-12-17
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes, 48 testes; com chave falsa, sb_secret_ e service_role são recusadas no commit e na publicação, e anon e sb_publishable_ passam; Verify Gate 0 no terminal do Roberto em 2026-12-16, antes da junção com a v2.59.0"
+descricao: "todo commit nos projetos com os hooks do SDD Open, e toda publicação, recusam chave secreta (Supabase, OpenAI e parecidas, Stripe, GitHub, AWS e chave privada) sem mostrar o valor, aceitam a chave pública do Supabase e apontam o roteiro novo de troca de chave; chave falsa passa com dispensa e motivo na linha; sdd-higiene-dado 1.3.0, sdd-seguranca 1.9.0, sdd-release 2.33.0"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.60.0 no mesmo commit)
+trilha: completa
+feature_codigo: F60.1
+review_externo: "dispensado — decisão do Roberto em 2026-12-16: na rodada 4 os dois revisores aprovaram, o auditor passou do teto de tempo (exit 67) e, depois dela, só entraram as 2 correções leves que ela pediu, com testes vermelhos antes e verdes depois"
+avisos:
+  - "depois da junção com a v2.59.0, rodaram os 162 testes das duas frentes e dos hooks, não a suíte inteira; o CI roda a suíte no Linux, no macOS e no Windows antes de publicar"
+  - "a v2.59.0 ficou sem Release: 1ª tentativa, testes da F62 atravessaram a meia-noite UTC; 2ª, o job do Linux estourou 45 min; a v2.60.0 leva o conteúdo dela e sobe o teto para 90 (OK do Roberto em 2026-12-17)"
+  - "Windows não conferido aqui; no Linux, com o código final, só a máscara"
+  - "dentro do Claude Code, test_python_resolver.Limpeza estoura o tempo por causa da proteção local do rm; fora dele, passa"
+  - "o revisor externo configurado (codex) estava sem crédito; as revisões rodaram com outros modelos pela OpenRouter"
+  - "modelo sem preço na conta da frente: claude-haiku-5-5"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"

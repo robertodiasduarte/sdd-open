@@ -29,6 +29,7 @@ corte: v2.31.1
 - esforco: girafa
 - proxima: /sdd-new-session e /sdd-define: commit, publicação e roteiro de troca de chave
 - branch: f60-chave-secreta-barrada
+- decisao: encerrada 2026-12-17, v2.60.0 publicada: commit e publicação recusam chave secreta, com roteiro de troca de chave; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_CHAVE_SECRETA_NO_COMMIT.md
 
 ## F68 Contas e chaves essenciais: MFA, recuperação e troca de chave
 - features: CONTAS_E_CHAVES
