@@ -1,0 +1,22 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k test_at005
+# sabotagem: .agents/skills/sdd-configurar-revisores/scripts/guardar-chave.sh: «! stty -echo 2>/dev/null» → «! true» (cópia de HEAD d6db1678)
+# sem a sabotagem: exit 0
+
+======================================================================
+FAIL: test_at005_sem_conseguir_esconder_nao_pede (test_f75_chave_e_data.Volta) (caso='guardar-chave não desliga')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.6J5mlv/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.6J5mlv/copia/tests/test_f75_chave_e_data.py", line 125, in <lambda>
+    self.placar("AT-005", [("%s %s" % (p.nome, nome), lambda p=p, c=c: self.sem_esconder(p, c))
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.6J5mlv/copia/tests/test_f75_chave_e_data.py", line 118, in sem_esconder
+    self.assertIsNone(t.ao_ver, "o script pediu o segredo sem conseguir escondê-lo")
+AssertionError: False is not None : o script pediu o segredo sem conseguir escondê-lo
+
+----------------------------------------------------------------------
+Ran 1 test in 0.496s
+
+FAILED (failures=1)
+AT-005 (PASS 3 · FAIL 1)
+[exit=1]

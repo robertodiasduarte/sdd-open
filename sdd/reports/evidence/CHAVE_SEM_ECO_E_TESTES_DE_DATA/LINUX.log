@@ -1,0 +1,28 @@
+$ docker run --network none node:22 bash linux.sh   (bash 5, sem rede, gitleaks 8.30.1, o mesmo do GitHub)
+8.30.1
+GNU bash, version 5.2.15(1)-release (aarch64-unknown-linux-gnu)
+Python 3.11.2
+== test_f75*.py
+Ran 10 tests in 16.516s
+OK
+AT-001 (PASS 1 · FAIL 0)
+AT-002 (PASS 1 · FAIL 0)
+AT-007 (PASS 14 · FAIL 0)
+AT-008 (PASS 1 · FAIL 0)
+AT-009 (PASS 3 · FAIL 0)
+AT-006 (PASS 3 · FAIL 0)
+AT-003 (PASS 6 · FAIL 0)
+AT-004 (PASS 8 · FAIL 0)
+AT-005 (PASS 4 · FAIL 0)
+== test_f28_revisores.py
+Ran 53 tests in 14.241s
+OK
+== test_f42_quadro_token_arquivo.py
+Ran 42 tests in 2.580s
+OK
+== test_f62*.py
+ERROR: test_as_duas_amostras_um_commit_cada_so_o_anexo (test_f62_anexo.AT001_Grava.test_as_duas_amostras_um_commit_cada_so_o_anexo)
+Ran 107 tests in 51.585s
+FAILED (errors=1)
+[exit=0]
+Nota: o único ERROR (test_f62_anexo, as duas amostras) é da cópia: git archive não leva sdd/features/*.md; no GitHub o checkout é completo.

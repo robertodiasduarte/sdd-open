@@ -1,0 +1,58 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k test_at004
+# sabotagem: sdd/bin/quadro-token.sh: «|| stty "${exibicao}" 2>/dev/null; exibicao=""» → «|| :; exibicao=""» (cópia de HEAD d6db1678)
+# sem a sabotagem: exit 0
+
+======================================================================
+FAIL: test_at004_respondido_a_exibicao_continua_voltando (test_f75_chave_e_data.Volta) (caso='quadro-token aceito')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 108, in <lambda>
+    self.placar("AT-004", [("%s %s" % (p.nome, nome), lambda p=p, e=e, rc=rc: self.responde(p, e, rc))
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 104, in responde
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at004_respondido_a_exibicao_continua_voltando (test_f75_chave_e_data.Volta) (caso='quadro-token vazio')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 108, in <lambda>
+    self.placar("AT-004", [("%s %s" % (p.nome, nome), lambda p=p, e=e, rc=rc: self.responde(p, e, rc))
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 104, in responde
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at004_respondido_a_exibicao_continua_voltando (test_f75_chave_e_data.Volta) (caso='quadro-token recusado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 108, in <lambda>
+    self.placar("AT-004", [("%s %s" % (p.nome, nome), lambda p=p, e=e, rc=rc: self.responde(p, e, rc))
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 104, in responde
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at004_respondido_a_exibicao_continua_voltando (test_f75_chave_e_data.Volta) (caso='quadro-token Ctrl-D')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 108, in <lambda>
+    self.placar("AT-004", [("%s %s" % (p.nome, nome), lambda p=p, e=e, rc=rc: self.responde(p, e, rc))
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.aFOmGp/copia/tests/test_f75_chave_e_data.py", line 104, in responde
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+----------------------------------------------------------------------
+Ran 1 test in 0.677s
+
+FAILED (failures=4)
+AT-004 (PASS 4 · FAIL 4)
+[exit=1]

@@ -7,6 +7,7 @@ conferir se a exibição voltou. Este processo fica vivo até o script terminar,
 e se a exibição está ligada. O PID do script vai para <resultado.json>.pid, para o teste mandar um sinal só a ele.
 """
 import json
+import os
 import signal
 import subprocess
 import sys
@@ -18,8 +19,9 @@ signal.signal(signal.SIGHUP, lambda *_: None)
 
 resultado = sys.argv[1]
 p = subprocess.Popen(sys.argv[2:])
-with open(resultado + ".pid", "w", encoding="ascii") as f:
+with open(resultado + ".pid.novo", "w", encoding="ascii") as f:
     f.write(str(p.pid))
+os.rename(resultado + ".pid.novo", resultado + ".pid")   # aparece já inteiro para quem espera por ele
 p.wait()
 with open(resultado, "w", encoding="ascii") as f:
     json.dump({"rc": p.returncode, "exibicao": bool(termios.tcgetattr(0)[3] & termios.ECHO)}, f)

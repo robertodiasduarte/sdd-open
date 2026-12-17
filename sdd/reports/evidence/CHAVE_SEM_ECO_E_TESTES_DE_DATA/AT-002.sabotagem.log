@@ -1,0 +1,24 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k test_at002
+# sabotagem: sdd/bin/quadro-token.sh: «! stty -echo 2>/dev/null» → «! true» (cópia de HEAD d6db1678)
+# sem a sabotagem: exit 0
+
+======================================================================
+FAIL: test_at002_token_digitado_ao_ver_a_frase_nao_aparece (test_f75_chave_e_data.Corrida) (caso='quadro-token')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.r4rxG3/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.r4rxG3/copia/tests/test_f75_chave_e_data.py", line 84, in <lambda>
+    self.placar("AT-002", [(TOKEN.nome, lambda: self.digita_ao_ver(TOKEN))])
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.r4rxG3/copia/tests/test_f75_chave_e_data.py", line 75, in digita_ao_ver
+    self.fora_da_tela(t.saida)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.r4rxG3/copia/tests/test_f75_chave_e_data.py", line 56, in fora_da_tela
+    self.assertFalse(SEGREDO in saida, "o segredo apareceu na tela")
+AssertionError: True is not false : o segredo apareceu na tela
+
+----------------------------------------------------------------------
+Ran 1 test in 1.130s
+
+FAILED (failures=1)
+AT-002 (PASS 0 · FAIL 1)
+[exit=1]

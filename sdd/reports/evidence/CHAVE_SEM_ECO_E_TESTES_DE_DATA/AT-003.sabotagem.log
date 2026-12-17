@@ -1,0 +1,46 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k test_at003
+# sabotagem: sdd/bin/quadro-token.sh: «trap exibicao_volta EXIT» → «:» (cópia de HEAD d6db1678)
+# sem a sabotagem: exit 0
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='quadro-token Ctrl-C')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='quadro-token SIGTERM')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='quadro-token SIGHUP')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.FovfG3/copia/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+----------------------------------------------------------------------
+Ran 1 test in 0.526s
+
+FAILED (failures=3)
+AT-003 (PASS 3 · FAIL 3)
+[exit=1]

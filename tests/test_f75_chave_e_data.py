@@ -153,6 +153,20 @@ class QuemDigita(Base):
         with self.assertRaisesRegex(AssertionError, "a exibição do terminal não desligou em 1 s: nada foi digitado"):
             apoio.roda_pty([BASH, script], self.tmp, self.env, b"Cole", b"x\n", prazo=1.0)
 
+    def test_o_sinal_espera_o_pid_do_script(self):
+        # revisão do código, rodada 1, R2: a frase pode aparecer antes de o lider.py gravar o PID
+        lento = self.tmp / "lider.py"
+        texto = apoio.TERMINAL_LIDER.read_text(encoding="utf-8")
+        self.assertEqual(texto.count("p = subprocess.Popen(sys.argv[2:])\n"), 1)
+        lento.write_text(texto.replace("p = subprocess.Popen(sys.argv[2:])\n",
+                                       "p = subprocess.Popen(sys.argv[2:])\n__import__('time').sleep(0.5)\n"), encoding="utf-8")
+        antigo, apoio.TERMINAL_LIDER = apoio.TERMINAL_LIDER, lento
+        try:
+            t = apoio.roda_pty([BASH, self.script("IFS= read -rs X\n")], self.tmp, self.env, b"Cole", sinal=signal.SIGTERM)
+        finally:
+            apoio.TERMINAL_LIDER = antigo
+        self.assertEqual(t.rc, -signal.SIGTERM)
+
     def test_at006_o_ajudante_espera_a_exibicao_desligar(self):
         linha = SEGREDO.encode() + b"\n"
         self.placar("AT-006", [

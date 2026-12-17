@@ -1,0 +1,24 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k test_at007
+# sabotagem: tests/test_f62_decisao.py: «self.env = relogio_fixo(self.env, HOJE)» → «pass» (cópia de HEAD d6db1678)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at007_os_testes_de_data_passam_com_o_dia_virando (test_f75_chave_e_data.Datas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.60dPjQ/copia/tests/test_f75_chave_e_data.py", line 177, in test_at007_os_testes_de_data_passam_com_o_dia_virando
+    self.assertEqual(fim["falhas"], [])
+AssertionError: Lists differ: ['test_f62_decisao.AT001_Grava.test_primei[726 chars]i_0'] != []
+
+First list contains 10 additional elements.
+First extra element 0:
+'test_f62_decisao.AT001_Grava.test_primeira_decisao_cria_o_arquivo_num_commit_so'
+
+Diff is 808 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 26.520s
+
+FAILED (failures=1)
+AT-007 (PASS 4 · FAIL 10)
+[exit=1]

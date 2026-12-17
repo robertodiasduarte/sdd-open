@@ -211,6 +211,7 @@ def roda_pty(args, cwd, env, frase: bytes, entrada: bytes = b"", sinal=None, esp
 
     pasta = Path(tempfile.mkdtemp(prefix="sdd-open-pty-"))
     resultado = pasta / "fim.json"
+    arquivo_pid = pasta / "fim.json.pid"
     pid, fd = pty.fork()
     if pid == 0:
         try:
@@ -241,7 +242,9 @@ def roda_pty(args, cwd, env, frase: bytes, entrada: bytes = b"", sinal=None, esp
             if espera and ligada():
                 continue
             if sinal is not None:
-                os.kill(int((pasta / "fim.json.pid").read_text(encoding="ascii")), sinal)
+                if not arquivo_pid.exists():   # a frase pode aparecer antes de o lider.py gravar o PID
+                    continue
+                os.kill(int(arquivo_pid.read_text(encoding="ascii")), sinal)
             else:
                 os.write(fd, entrada)
             enviado = True

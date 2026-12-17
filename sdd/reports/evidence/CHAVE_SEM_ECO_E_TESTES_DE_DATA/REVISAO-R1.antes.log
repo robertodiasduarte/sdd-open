@@ -1,0 +1,23 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k o_sinal_espera
+E
+======================================================================
+ERROR: test_o_sinal_espera_o_pid_do_script (test_f75_chave_e_data.QuemDigita)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 165, in test_o_sinal_espera_o_pid_do_script
+    t = apoio.roda_pty([BASH, self.script("IFS= read -rs X\n")], self.tmp, self.env, b"Cole", sinal=signal.SIGTERM)
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/apoio.py", line 244, in roda_pty
+    os.kill(int((pasta / "fim.json.pid").read_text(encoding="ascii")), sinal)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-pty-2_76flrq/fim.json.pid'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.097s
+
+FAILED (errors=1)
+[exit=1]
