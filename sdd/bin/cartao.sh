@@ -390,7 +390,7 @@ if FEATURE:
         linhas.append("Fase: Build em andamento, " + onde)
     else:
         agora = AGORA[fase][0 if andando else 1]
-        linhas.append("Fase: %s %s" % (NOME[fase], "em andamento" if andando else "com documento pronto"))
+        linhas.append("Fase: %s%s" % (NOME[fase], " em andamento" if andando else ", concluída"))
 else:
     linhas.append("Fase: ainda não começou")
     agora = AGORA["escopo"][1]

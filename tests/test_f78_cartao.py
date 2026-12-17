@@ -135,7 +135,7 @@ class AT002_Tarefa(Base):
 class AT003_Fase(Base):
     def test_at003_documento_e_marca(self):
         self.poe(define=DEFINE)
-        self.assertEqual(self.linha(self.cartao()[0], "Fase"), "Define com documento pronto")
+        self.assertEqual(self.linha(self.cartao()[0], "Fase"), "Define, concluída")
         self.marca(("inicio", "define"), ("fim", "define"), ("inicio", "design"))
         linhas, _ = self.cartao()
         self.assertEqual(self.linha(linhas, "Fase"), "Design em andamento")
@@ -144,12 +144,12 @@ class AT003_Fase(Base):
     def test_at003_marca_velha_nao_esconde_documento_novo(self):
         self.marca(("inicio", "brainstorm"))
         self.poe(define=DEFINE)
-        self.assertEqual(self.linha(self.cartao()[0], "Fase"), "Define com documento pronto")
+        self.assertEqual(self.linha(self.cartao()[0], "Fase"), "Define, concluída")
 
     def test_at003_relatorio_pronto_encerra_o_build(self):
         self.poe(design=DESIGN, progress=lista(5), relatorio="# r\n")
         linhas, _ = self.cartao()
-        self.assertEqual(self.linha(linhas, "Fase"), "Build com documento pronto")
+        self.assertEqual(self.linha(linhas, "Fase"), "Build, concluída")
         self.assertIn("publicar", self.linha(linhas, "Agora"))
 
     def test_at003_fatia_do_sufixo(self):

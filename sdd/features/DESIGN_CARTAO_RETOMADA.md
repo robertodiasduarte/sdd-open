@@ -74,7 +74,7 @@ sdd-build (todo modo) ──grava e marca──► sdd/reports/progress/PROGRESS
 | **Status** | Accepted | · | **Date** | 2026-12-17 |
 
 **Context:** o documento só existe no fim da fase; a marca de início existe desde o começo, mas pode faltar.
-**Choice:** vale a marca quando é da mesma fase do documento mais avançado ou de uma posterior; senão, o documento, dito "com documento pronto".
+**Choice:** vale a marca quando é da mesma fase do documento mais avançado ou de uma posterior; senão, o documento, dito "concluída", como pede o DEFINE.
 **Rationale:** marca velha nunca esconde um documento mais novo.
 **Alternatives Rejected:** 1. só a marca — rejeitada porque `SDD_TRACE=off` a desliga · 2. só o documento — rejeitada porque no meio do Define o cartão diria "Brainstorm".
 **Consequences:** sem marca, uma fase começada e sem documento aparece como a anterior pronta.
@@ -248,7 +248,7 @@ N.A. — sem banco. Tempo do comando: menos de 5 s neste repositório (0,8 s med
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-17 | design-agent | Decisions 1 a 6, 14 linhas no manifest |
-| 1.1 | 2026-12-17 | build-agent | sabotagem do AT-008: desliga as duas proteções de rede de uma vez, porque uma cobria a outra |
+| 1.1 | 2026-12-17 | build-agent | sabotagem do AT-008: desliga as duas proteções de rede de uma vez, porque uma cobria a outra; fase pronta dita "concluída" |
 
 ---
 
