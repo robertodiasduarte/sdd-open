@@ -7,3 +7,5 @@
 {"ts":"2026-12-17T13:33:57Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"fim","fase":"build"}
 {"ts":"2026-12-17T13:34:31Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"inicio","fase":"papel-avaliador"}
 {"ts":"2026-12-17T13:58:36Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"fim","fase":"papel-avaliador"}
+{"ts":"2026-12-17T15:14:29Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-12-17T15:18:38Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md"}
