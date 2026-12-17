@@ -1,0 +1,29 @@
+$ /usr/bin/python3 -B $S/at0405.py . $S
+OK   AT-004 chave: aceito | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False rc_antes_da_frente=0
+OK   AT-004 chave: vazio | rc=1 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 chave: recusado (espaco) | rc=1 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 chave: recusado (aspas) | rc=1 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 chave: Ctrl-D sem nada | rc=1 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 chave: terminal ja sem eco, aceito | rc=0 eco_na_frase=False eco_no_fim=False termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False rc_antes_da_frente=0
+OK   AT-004 chave: terminal ja sem eco, Ctrl-C | rc=-2 eco_na_frase=False eco_no_fim=False termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=-2
+OK   AT-004 chave: terminal ja sem eco, vazio | rc=1 eco_na_frase=False eco_no_fim=False termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 chave: Ctrl-D depois de digitar (observacao) | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False rc_antes_da_frente=0
+OK   AT-004 chave: perfil com linha antiga | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False arquivos=['home/.zshrc', 'home/.zshrc.sdd-antes']
+OK   AT-005 chave: stty falha sempre | rc=1 eco_na_frase=None eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False arquivos=[]
+OK   AT-005 chave: stty -g vazio | rc=1 eco_na_frase=None eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False arquivos=[]
+OK   AT-005 chave: -g ok, -echo falha | rc=1 eco_na_frase=None eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False arquivos=[]
+OK   AT-005 chave: stty inexistente (127) | rc=1 eco_na_frase=None eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False arquivos=[]
+OK   AT-004 token: aceito | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False rc_antes_da_frente=0
+OK   AT-004 token: vazio | rc=1 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 token: recusado (espaco) | rc=1 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 token: recusado (aspas) | rc=1 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 token: Ctrl-D sem nada | rc=1 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 token: terminal ja sem eco, aceito | rc=0 eco_na_frase=False eco_no_fim=False termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False rc_antes_da_frente=0
+OK   AT-004 token: terminal ja sem eco, Ctrl-C | rc=-2 eco_na_frase=False eco_no_fim=False termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=-2
+OK   AT-004 token: terminal ja sem eco, vazio | rc=1 eco_na_frase=False eco_no_fim=False termios_igual=True vazou=False gravou_certo=False modo=None timeout=False rc_antes_da_frente=1
+OK   AT-004 token: Ctrl-D depois de digitar (observacao) | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False rc_antes_da_frente=0
+OK   AT-005 token: stty falha sempre | rc=1 eco_na_frase=None eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False arquivos=[]
+OK   AT-005 token: stty -g vazio | rc=1 eco_na_frase=None eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False arquivos=[]
+OK   AT-005 token: -g ok, -echo falha | rc=1 eco_na_frase=None eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False arquivos=[]
+OK   AT-005 token: stty inexistente (127) | rc=1 eco_na_frase=None eco_no_fim=True termios_igual=True vazou=False gravou_certo=False modo=None timeout=False arquivos=[]
+[exit=0]

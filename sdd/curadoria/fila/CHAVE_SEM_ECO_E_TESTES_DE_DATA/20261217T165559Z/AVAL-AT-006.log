@@ -1,0 +1,5 @@
+$ /usr/bin/python3 -B $S/at06.py . $S
+OK demora 2 s a desligar: rc=7 vazou=False exibicao_na_frase=True durou=2.1s
+OK nunca desliga: AssertionError: a exibição do terminal não desligou em 2 s: nada foi digitado | algo chegou ao script: False
+OK controle: espera=False com exibicao ligada mostra a marca: vazou=True
+[exit=0]

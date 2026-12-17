@@ -9,3 +9,5 @@
 {"ts":"2026-12-17T13:58:36Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"fim","fase":"papel-avaliador"}
 {"ts":"2026-12-17T15:14:29Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"inicio","fase":"release"}
 {"ts":"2026-12-17T15:18:38Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md"}
+{"ts":"2026-12-17T16:55:59Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"curator","kind":"colher","exit":0,"deltas":6,"ajudou":6,"mordeu":0,"candidatos":2,"rejeitados":0,"promocoes":2,"sugestoes":1}
+{"ts":"2026-12-17T16:56:23Z","feature":"CHAVE_SEM_ECO_E_TESTES_DE_DATA","src":"fase","evento":"fim","fase":"release"}
