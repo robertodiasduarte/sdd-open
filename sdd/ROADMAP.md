@@ -317,3 +317,11 @@ corte: v2.31.1
 - prioridade: média
 - esforco: formiga
 - decisao: encerrada 2026-12-17, v2.59.0 publicada: no código-fonte do SDD Open, a abertura diz que a assinatura não se aplica; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_AVISO_ASSINATURA_CODIGO_FONTE.md
+
+## F75 Chave fora da tela e testes que não quebram na virada do dia
+- features: CHAVE_SEM_ECO_E_TESTES_DE_DATA
+- proxima: /sdd-new-session; reproduzir os dois defeitos com teste que falha antes do conserto
+- por que: a chave do OpenRouter pode aparecer na tela ao ser colada, e 12 testes reprovam quando a suíte atravessa a meia-noite, o que segurou a Release v2.59.0
+- apetite: 8 h
+- prioridade: alta
+- esforco: formiga
