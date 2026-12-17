@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import http.server
 import json
-import os
 import re
 import shutil
 import socket
@@ -23,7 +22,7 @@ import time
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, SEM_PTY, WINDOWS, Sandbox, path_restrito
+from apoio import BASH, RAIZ, SEM_PTY, WINDOWS, Sandbox, path_restrito, roda_pty
 
 SKILL = RAIZ / ".agents/skills/sdd-configurar-revisores"
 DIAG = SKILL / "scripts/diagnosticar.sh"
@@ -461,26 +460,9 @@ class GuardarChave(Sandbox):
     """AT-002: o comando do aluno grava sem eco, troca a linha antiga e recusa o que não deve gravar."""
 
     def roda_pty(self, entrada: bytes, sistema="linux", shell="/bin/bash"):
-        import pty
         env = dict(self.env, SDD_REVISORES_SISTEMA=sistema, SHELL=shell)
-        pid, fd = pty.fork()
-        if pid == 0:
-            os.chdir(str(self.tmp))
-            os.execve(BASH, [BASH, str(GUARDAR)], env)
-        saida, enviado = b"", False
-        while True:
-            try:
-                d = os.read(fd, 1024)
-            except OSError:
-                break
-            if not d:
-                break
-            saida += d
-            if not enviado and b"Cole a chave" in saida:
-                os.write(fd, entrada)
-                enviado = True
-        _, st = os.waitpid(pid, 0)
-        return os.WEXITSTATUS(st), saida.decode("utf-8", "replace")
+        t = roda_pty([BASH, str(GUARDAR)], self.tmp, env, b"Cole a chave", entrada)
+        return t.rc, t.saida
 
     def test_grava_sem_eco_no_bashrc_do_linux_e_troca_a_linha_antiga(self):
         self.escreve(self.home, ".bashrc", "alias a=b\nexport OPENROUTER_API_KEY='sk-or-antiga'\n")

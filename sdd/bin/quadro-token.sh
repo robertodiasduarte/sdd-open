@@ -11,15 +11,17 @@
 #       nome: o apelido do projeto na plataforma: a-z, 0-9 e hífen, começando por letra ou número, até 40 caracteres
 #       o roadmap-publicar.sh lê o arquivo do nome que está no slot roadmap.publicar_token (ou no git config
 #       sdd.quadro-token) e entrega o valor ao comando de envio na variável SDD_QUADRO_TOKEN
-#   Exit do guardar: 0 gravado · 1 nada gravado (token vazio ou com espaço, aspas ou outro caractere inesperado)
+#   Exit do guardar: 0 gravado · 1 nada gravado (token vazio ou com espaço, aspas ou outro caractere inesperado,
+#     ou terminal que não esconde o que se digita)
 #     · 64 uso, sem terminal, ou o arquivo ou a pasta é um atalho (link simbólico)
 #   Exit do conferir: 0 guardado · 1 não guardado, ou guardado com um valor que o publicador recusa · 2 o arquivo
 #     ou a pasta pode ser lido por outros usuários (chmod 600 ou 700) · 64 uso
 # USO-FIM
 #
 # Por que assim: um "export TOKEN=…" no perfil do terminal não chega a toda sessão do agente (sessão aberta antes, app
-# de janela, Windows), e quem o grava costuma ser a IA, que assim vê o valor. Aqui o token é lido por read -s e escrito
-# com o printf embutido do bash (sem processo novo, sem argumento visível), num arquivo que só o dono lê.
+# de janela, Windows), e quem o grava costuma ser a IA, que assim vê o valor. Aqui o token é lido com a exibição
+# do terminal desligada e escrito com o printf embutido do bash (sem processo novo, sem argumento visível), num arquivo
+# que só o dono lê.
 # ⚠️ bash 3.2 (o /bin/bash do macOS) · sem Python.
 
 set -u
@@ -127,8 +129,19 @@ if [ -d "${arquivo}" ]; then   # revisão R2: o mv poria o token dentro da pasta
   exit 1
 fi
 
+# A exibição é desligada ANTES da frase: o read -s só a desliga quando começa, e o que fosse colado nesse intervalo
+# aparecia na tela (F75). O trap a devolve em qualquer saída: no bash 3.2, um Ctrl-C no meio do read a deixava desligada.
+exibicao=""
+exibicao_volta() { [ -z "${exibicao}" ] || stty "${exibicao}" 2>/dev/null; exibicao=""; }
+trap exibicao_volta EXIT
+if ! exibicao="$(stty -g 2>/dev/null)" || [ -z "${exibicao}" ] || ! stty -echo 2>/dev/null; then
+  echo "Nada foi gravado: não consegui esconder o que você digita neste terminal, e o token apareceria na tela."
+  echo "→ abra outra janela de terminal e rode o mesmo comando."
+  exit 1
+fi
 printf 'Cole o token do quadro (%s) e tecle Enter (ele não aparece enquanto você cola): ' "${nome}"
 IFS= read -rs T
+exibicao_volta
 printf '\n'
 case "${T}" in
   "") echo "Nada foi gravado: o token veio vazio."; exit 1 ;;

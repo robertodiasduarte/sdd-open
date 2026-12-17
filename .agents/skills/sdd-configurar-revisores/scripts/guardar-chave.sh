@@ -5,13 +5,14 @@
 # USO-INICIO
 #   bash guardar-chave.sh     pede a chave (ela não aparece enquanto você cola) e grava no perfil do terminal:
 #                             macOS com zsh ~/.zshrc · macOS com bash ~/.bash_profile · Linux e WSL ~/.bashrc
-#   Exit: 0 gravada · 1 nada gravado (chave vazia ou com caractere inesperado) · 64 sem terminal, perfil que é um
-#   atalho (repositório de configurações), ou Git Bash no Windows (lá a chave vai na janela "Variáveis de ambiente")
+#   Exit: 0 gravada · 1 nada gravado (chave vazia ou com caractere inesperado, ou terminal que não esconde
+#   o que se digita) · 64 sem terminal, perfil que é um atalho (repositório de configurações), ou Git Bash no Windows
+#   (lá a chave vai na janela "Variáveis de ambiente")
 # USO-FIM
 #
 # Por que assim: um "export OPENROUTER_API_KEY=…" digitado fica no histórico do terminal; colado na conversa, fica
-# na conversa. Aqui a chave é lida por read -s e escrita com o printf embutido do bash (sem processo novo, sem
-# argumento visível). O perfil ganha uma cópia de segurança (<perfil>.sdd-antes) na 1ª vez, e as linhas antigas
+# na conversa. Aqui a chave é lida com a exibição do terminal desligada e escrita com o printf embutido do bash (sem
+# processo novo, sem argumento visível). O perfil ganha uma cópia de segurança (<perfil>.sdd-antes) na 1ª vez, e as linhas antigas
 # da chave saem antes da nova entrar. Só nos testes: SDD_REVISORES_SISTEMA (macos | linux | windows).
 # ⚠️ bash 3.2.
 
@@ -58,8 +59,19 @@ if [ -L "${perfil}" ]; then
   exit 64
 fi
 
+# A exibição é desligada ANTES da frase: o read -s só a desliga quando começa, e o que fosse colado nesse intervalo
+# aparecia na tela (F75). O trap a devolve em qualquer saída: no bash 3.2, um Ctrl-C no meio do read a deixava desligada.
+exibicao=""
+exibicao_volta() { [ -z "${exibicao}" ] || stty "${exibicao}" 2>/dev/null; exibicao=""; }
+trap exibicao_volta EXIT
+if ! exibicao="$(stty -g 2>/dev/null)" || [ -z "${exibicao}" ] || ! stty -echo 2>/dev/null; then
+  echo "Nada foi gravado: não consegui esconder o que você digita neste terminal, e a chave apareceria na tela."
+  echo "→ abra outra janela de terminal e rode o mesmo comando."
+  exit 1
+fi
 printf 'Cole a chave do OpenRouter e tecle Enter (ela não aparece enquanto você cola): '
 IFS= read -rs K
+exibicao_volta
 printf '\n'
 case "${K}" in
   "") echo "Nada foi gravado: a chave veio vazia."; exit 1 ;;

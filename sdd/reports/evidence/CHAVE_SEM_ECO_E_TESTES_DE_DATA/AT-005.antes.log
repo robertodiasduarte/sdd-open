@@ -1,0 +1,56 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k test_at005
+
+======================================================================
+FAIL: test_at005_sem_conseguir_esconder_nao_pede (test_f75_chave_e_data.Volta) (caso='guardar-chave não lê o estado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 125, in <lambda>
+    self.placar("AT-005", [("%s %s" % (p.nome, nome), lambda p=p, c=c: self.sem_esconder(p, c))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 118, in sem_esconder
+    self.assertIsNone(t.ao_ver, "o script pediu o segredo sem conseguir escondê-lo")
+AssertionError: False is not None : o script pediu o segredo sem conseguir escondê-lo
+
+======================================================================
+FAIL: test_at005_sem_conseguir_esconder_nao_pede (test_f75_chave_e_data.Volta) (caso='guardar-chave não desliga')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 125, in <lambda>
+    self.placar("AT-005", [("%s %s" % (p.nome, nome), lambda p=p, c=c: self.sem_esconder(p, c))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 118, in sem_esconder
+    self.assertIsNone(t.ao_ver, "o script pediu o segredo sem conseguir escondê-lo")
+AssertionError: False is not None : o script pediu o segredo sem conseguir escondê-lo
+
+======================================================================
+FAIL: test_at005_sem_conseguir_esconder_nao_pede (test_f75_chave_e_data.Volta) (caso='quadro-token não lê o estado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 125, in <lambda>
+    self.placar("AT-005", [("%s %s" % (p.nome, nome), lambda p=p, c=c: self.sem_esconder(p, c))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 118, in sem_esconder
+    self.assertIsNone(t.ao_ver, "o script pediu o segredo sem conseguir escondê-lo")
+AssertionError: False is not None : o script pediu o segredo sem conseguir escondê-lo
+
+======================================================================
+FAIL: test_at005_sem_conseguir_esconder_nao_pede (test_f75_chave_e_data.Volta) (caso='quadro-token não desliga')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 125, in <lambda>
+    self.placar("AT-005", [("%s %s" % (p.nome, nome), lambda p=p, c=c: self.sem_esconder(p, c))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 118, in sem_esconder
+    self.assertIsNone(t.ao_ver, "o script pediu o segredo sem conseguir escondê-lo")
+AssertionError: False is not None : o script pediu o segredo sem conseguir escondê-lo
+
+----------------------------------------------------------------------
+Ran 1 test in 0.371s
+
+FAILED (failures=4)
+AT-005 (PASS 0 · FAIL 4)
+[exit=1]

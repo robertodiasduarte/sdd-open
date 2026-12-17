@@ -24,10 +24,10 @@
       └▶ "Nada foi gravado", exit 1                  └▶ trap EXIT ─▶ stty <estado de antes>
 
  tests/apoio.py: roda_pty
-   pty ─▶ terminal_lider.py (segura o terminal) ─▶ bash <script>
+   pty ─▶ lider.py (segura o terminal) ─▶ bash <script>
    espera a frase E a exibição desligada ─▶ digita ─▶ devolve saída, exit e a exibição no fim
 
- tests/apoio.py: relogio_fixo ─▶ PYTHONPATH=tests/relogio + SDD_TESTE_HOJE ─▶ roadmap-gravar.sh ─▶ python3
+ tests/apoio.py: relogio_fixo ─▶ PYTHONPATH=tests/fixtures/relogio + SDD_TESTE_HOJE ─▶ roadmap-gravar.sh ─▶ python3
 ```
 
 ---
@@ -38,8 +38,8 @@
 |-----------|---------|------------|
 | `guardar-chave.sh`, `quadro-token.sh` | pedir o segredo sem mostrá-lo | bash 3.2 + `stty` |
 | `tests/apoio.py` › `roda_pty` | o terminal de mentira das suítes | Python, `pty`, `termios` |
-| `tests/terminal_lider.py` | segurar o terminal e dizer se a exibição voltou | Python |
-| `tests/relogio/sitecustomize.py` | fixar `datetime.date.today()` no Python filho | Python |
+| `tests/fixtures/terminal/lider.py` | segurar o terminal e dizer se a exibição voltou | Python |
+| `tests/fixtures/relogio/sitecustomize.py` | fixar `datetime.date.today()` no Python filho | Python |
 
 ---
 
@@ -138,7 +138,7 @@ atrasar, o teste só perde sensibilidade.
 
 **Context:** o teste e o `roadmap-gravar.sh` leem o relógio em momentos diferentes.
 
-**Choice:** `tests/relogio/sitecustomize.py`, carregado pelo `PYTHONPATH` do teste, faz `datetime.date.today()` devolver
+**Choice:** `tests/fixtures/relogio/sitecustomize.py`, carregado pelo `PYTHONPATH` do teste, faz `datetime.date.today()` devolver
 `SDD_TESTE_HOJE`. O `HOJE` dos testes vira uma data fixa.
 
 **Rationale:** o teste e o gravador passam a ver sempre o mesmo dia, sem uma variável de teste dentro do produto.
@@ -157,10 +157,10 @@ atrasar, o teste só perde sensibilidade.
 
 | # | File | Action | Purpose | Agent | Dependencies |
 |---|------|--------|---------|-------|--------------|
-| 1 | `tests/terminal_lider.py` | Create | segura o terminal e anota a exibição no fim | (general) | None |
-| 2 | `tests/relogio/sitecustomize.py` | Create | a data fixa do Python filho | (general) | None |
+| 1 | `tests/fixtures/terminal/lider.py` | Create | segura o terminal e anota a exibição no fim | (general) | None |
+| 2 | `tests/fixtures/relogio/sitecustomize.py` | Create | a data fixa do Python filho | (general) | None |
 | 3 | `tests/apoio.py` | Modify | `roda_pty` e `relogio_fixo` | (general) | 1, 2 |
-| 4 | `tests/virada_do_dia.py` | Create | roda os testes de data com o dia virando depois da carga | (general) | 2 |
+| 4 | `tests/fixtures/relogio/virada.py` | Create | roda os testes de data com o dia virando depois da carga | (general) | 2 |
 | 5 | `tests/test_f75_chave_e_data.py` | Create | AT-001 a AT-009, vermelho antes do conserto | (general) | 3, 4 |
 | 6 | `.agents/skills/sdd-configurar-revisores/scripts/guardar-chave.sh` | Modify | exibição desligada antes da frase | (general) | 5 |
 | 7 | `sdd/bin/quadro-token.sh` | Modify | o mesmo | (general) | 5 |
@@ -210,17 +210,18 @@ N.A. (1 camada)
 
 ```bash
 # A exibição é desligada ANTES da frase: o read -s só a desliga quando começa, e o que fosse colado nesse intervalo
-# aparecia (F75). O trap a religa em qualquer saída: no bash 3.2, um Ctrl-C no meio do read a deixava desligada.
-eco=""
-eco_volta() { [ -z "${eco}" ] || stty "${eco}" 2>/dev/null; eco=""; }
-trap eco_volta EXIT
-if ! eco="$(stty -g 2>/dev/null)" || [ -z "${eco}" ] || ! stty -echo 2>/dev/null; then
-  echo "Nada foi gravado: ..."
+# aparecia na tela (F75). O trap a devolve em qualquer saída: no bash 3.2, um Ctrl-C no meio do read a deixava desligada.
+exibicao=""
+exibicao_volta() { [ -z "${exibicao}" ] || stty "${exibicao}" 2>/dev/null; exibicao=""; }
+trap exibicao_volta EXIT
+if ! exibicao="$(stty -g 2>/dev/null)" || [ -z "${exibicao}" ] || ! stty -echo 2>/dev/null; then
+  echo "Nada foi gravado: não consegui esconder o que você digita neste terminal, e a chave apareceria na tela."
+  echo "→ abra outra janela de terminal e rode o mesmo comando."
   exit 1
 fi
-printf 'Cole ...: '
+printf 'Cole a chave do OpenRouter e tecle Enter (ela não aparece enquanto você cola): '
 IFS= read -rs K
-eco_volta
+exibicao_volta
 printf '\n'
 ```
 
@@ -266,7 +267,7 @@ N.A.: nada fora do computador.
 |-----------|-------|-------|-------|---------------|
 | Integração | AT-001 a AT-005, os mesmos casos contra os 2 scripts | `tests/test_f75_chave_e_data.py` | `unittest` + `pty` | macOS bash 3.2 e Linux bash 5 |
 | Unidade | AT-006, com scripts de mentira | `tests/test_f75_chave_e_data.py` | `unittest` + `pty` | espera e prazo |
-| Integração | AT-007, dia virando entre a carga e o teste | `tests/test_f75_chave_e_data.py`, `tests/virada_do_dia.py` | processo filho | todo teste da F62 que cita a data |
+| Integração | AT-007, dia virando entre a carga e o teste | `tests/test_f75_chave_e_data.py`, `tests/fixtures/relogio/virada.py` | processo filho | todo teste da F62 que cita a data |
 | Varredura | AT-008, com controle positivo | `tests/test_f75_chave_e_data.py` | `ast` | todos os módulos de `tests/` |
 | Regressão | AT-009 | F28, F42 e F62 | `unittest` | suítes inteiras |
 | Pacote | AT-010 | `check-versions.py`, `publish-gate.sh` | Verify Gate | — |
@@ -277,8 +278,8 @@ N.A.: nada fora do computador.
 |---|---|---|---|---|
 | `AT-001` | `.agents/skills/sdd-configurar-revisores/scripts/guardar-chave.sh` | `! stty -echo 2>/dev/null` | `! true` | a chave aparece na saída |
 | `AT-002` | `sdd/bin/quadro-token.sh` | `! stty -echo 2>/dev/null` | `! true` | o token aparece na saída |
-| `AT-003` | `sdd/bin/quadro-token.sh` | `trap eco_volta EXIT` | `:` | a exibição fica desligada depois do Ctrl-C |
-| `AT-004` | `sdd/bin/quadro-token.sh` | `\|\| stty "${eco}" 2>/dev/null; eco=""` | `\|\| :; eco=""` | a exibição fica desligada depois do Enter |
+| `AT-003` | `sdd/bin/quadro-token.sh` | `trap exibicao_volta EXIT` | `:` | a exibição fica desligada depois do Ctrl-C |
+| `AT-004` | `sdd/bin/quadro-token.sh` | `\|\| stty "${exibicao}" 2>/dev/null; exibicao=""` | `\|\| :; exibicao=""` | a exibição fica desligada depois do Enter |
 | `AT-005` | `.agents/skills/sdd-configurar-revisores/scripts/guardar-chave.sh` | `! stty -echo 2>/dev/null` | `! true` | o script pede a chave com a exibição ligada |
 | `AT-007` | `tests/test_f62_decisao.py` | `self.env = relogio_fixo(self.env, HOJE)` | `pass` | os testes de data caem com o dia virando |
 
@@ -330,6 +331,7 @@ N.A.: nada fora do computador.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| D1-R1 | O diff traz só o DEFINE e o DESIGN, sem os 13 arquivos do manifest | HIGH | REBATIDA_ESCOPO | a revisão foi pedida com `--paths` só dos dois documentos, antes do build; o auditor também rebateu (EXTERNAL_REVIEW_20261217-085406) |
 
 ---
 
@@ -337,6 +339,7 @@ N.A.: nada fora do computador.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-17 | design-agent | ajudantes de teste em `tests/fixtures/`; revisão D1 registrada |
 | 1.0 | 2026-12-17 | design-agent | Initial version |
 
 ---

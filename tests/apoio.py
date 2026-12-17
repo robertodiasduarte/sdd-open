@@ -13,9 +13,11 @@ reprovaria a própria pasta tests/. Amostras assim são montadas em tempo de exe
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -176,6 +178,90 @@ def caminho_nativo(s: str) -> str:
     if WINDOWS and len(s) > 2 and s[0] == "/" and s[2] == "/" and s[1].isalpha():
         return s[1].upper() + ":" + s[2:].replace("/", "\\")
     return s
+
+
+# F75: os dois scripts que pedem um segredo (guardar-chave.sh e quadro-token.sh) só se provam num terminal de verdade.
+TERMINAL_LIDER = RAIZ / "tests" / "fixtures" / "terminal" / "lider.py"
+RELOGIO = RAIZ / "tests" / "fixtures" / "relogio"
+
+
+class Terminal:
+    """O que sobrou de uma execução em roda_pty."""
+
+    def __init__(self, rc: int, saida: str, ao_ver: bool | None, no_fim: bool):
+        self.rc = rc            # negativo = morreu por sinal
+        self.saida = saida      # tudo o que apareceu na tela
+        self.ao_ver = ao_ver    # a exibição estava ligada quando a frase apareceu? None = a frase não apareceu
+        self.no_fim = no_fim    # a exibição ficou ligada depois que o script terminou?
+
+
+def roda_pty(args, cwd, env, frase: bytes, entrada: bytes = b"", sinal=None, espera: bool = True,
+             prazo: float = 30.0) -> Terminal:
+    """Roda `args` num terminal de mentira e, quando a `frase` aparece, digita a `entrada` (ou manda o `sinal` ao script).
+
+    Com espera=True só digita depois que a exibição do terminal está desligada, lida no próprio terminal: digitar ao ver a
+    frase era uma corrida com o script, e o segredo aparecia na saída numa máquina lenta (F48). Se ela não desliga no
+    `prazo`, é AssertionError com esse motivo. espera=False digita ao ver a frase: é o teste da corrida em si."""
+    import pty       # só aqui: no Windows, pty e termios não importam (SEM_PTY)
+    import select
+    import termios
+
+    def ligada() -> bool:
+        return bool(termios.tcgetattr(fd)[3] & termios.ECHO)
+
+    pasta = Path(tempfile.mkdtemp(prefix="sdd-open-pty-"))
+    resultado = pasta / "fim.json"
+    pid, fd = pty.fork()
+    if pid == 0:
+        try:
+            os.chdir(str(cwd))
+            os.execve(PYTHON, [PYTHON, "-B", str(TERMINAL_LIDER), str(resultado)] + [str(a) for a in args], env)
+        finally:
+            os._exit(127)
+    saida, ao_ver, enviado, vivo = b"", None, False, True
+    limite = time.monotonic() + prazo
+    try:
+        while True:
+            if time.monotonic() > limite:
+                raise AssertionError("a exibição do terminal não desligou em %.0f s: nada foi digitado" % prazo
+                                     if ao_ver is not None and not enviado else
+                                     "o script não terminou em %.0f s no terminal de teste" % prazo)
+            if select.select([fd], [], [], 0.02)[0]:
+                try:
+                    d = os.read(fd, 4096)
+                except OSError:   # Linux: o terminal acabou
+                    break
+                if not d:         # macOS: idem
+                    break
+                saida += d
+            if enviado or frase not in saida:
+                continue
+            if ao_ver is None:
+                ao_ver = ligada()
+            if espera and ligada():
+                continue
+            if sinal is not None:
+                os.kill(int((pasta / "fim.json.pid").read_text(encoding="ascii")), sinal)
+            else:
+                os.write(fd, entrada)
+            enviado = True
+        os.waitpid(pid, 0)
+        vivo = False
+        fim = json.loads(resultado.read_text(encoding="ascii"))
+        return Terminal(fim["rc"], saida.decode("utf-8", "replace"), ao_ver, fim["exibicao"])
+    finally:
+        if vivo:
+            os.kill(pid, signal.SIGKILL)   # o dono da sessão morre, e o terminal leva o script junto (SIGHUP)
+            os.waitpid(pid, 0)
+        os.close(fd)
+        shutil.rmtree(str(pasta), ignore_errors=True)
+
+
+def relogio_fixo(env: dict, dia: str) -> dict:
+    """O ambiente em que todo python3 filho vê `dia` (AAAA-MM-DD) como a data de hoje. O teste e o script que ele roda leem
+    o relógio em momentos diferentes: com a suíte atravessando a meia-noite, cada um via um dia (F75)."""
+    caminho = os.pathsep.join(p for p in (str(RELOGIO), env.get("PYTHONPATH", "")) if p)
+    return dict(env, PYTHONPATH=caminho, SDD_TESTE_HOJE=dia)
 
 
 SOU_ROOT = (hasattr(os, "geteuid") and os.geteuid() == 0, "root lê qualquer arquivo, com ou sem permissão")

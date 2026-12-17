@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import unittest
 
-from apoio import BASH, RAIZ
+from apoio import BASH, RAIZ, relogio_fixo
 import test_f38_ficha_da_frente as f38
 import test_f62_anexo as s1
 
@@ -23,13 +23,17 @@ SKILLS = RAIZ / ".agents" / "skills"
 GRAVAR = RAIZ / "sdd" / "bin" / "roadmap-gravar.sh"
 LER = RAIZ / "sdd" / "bin" / "roadmap.sh"
 ARQ = "sdd/fatias/F1.md"
-HOJE = datetime.date.today().isoformat()
+HOJE = "2026-12-16"   # fixa, e o gravador também a vê (relogio_fixo): a suíte pode atravessar a meia-noite (F75)
 CABECALHO = ("# Fatias da frente F1\n\n<!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem das linhas é a "
              "ordem planejada. -->\n\n")
 LEDGER = "estado: %s\nslice_id: s%d\nversao: 1.%d.0\ndata: 2026-12-0%d\n"
 
 
 class Base(s1.Base):
+    def setUp(self):
+        super().setUp()
+        self.env = relogio_fixo(self.env, HOJE)
+
     def fatia(self, *args: str, env: dict | None = None) -> tuple[int, str]:
         return self.grava("fatia", *args, env=env)
 
@@ -173,7 +177,7 @@ class AT003_Recusas(Base):
 
     def test_recusa_sem_commit(self):
         antes = self.commits_main()
-        futuro = (datetime.date.today() + datetime.timedelta(days=2)).isoformat()
+        futuro = (datetime.date.fromisoformat(HOJE) + datetime.timedelta(days=2)).isoformat()
         casos = [
             (("F9", "--nome", "x", "--entrega", "y"), 2),
             (("F1", "--nome", "   ", "--entrega", "y"), 2),

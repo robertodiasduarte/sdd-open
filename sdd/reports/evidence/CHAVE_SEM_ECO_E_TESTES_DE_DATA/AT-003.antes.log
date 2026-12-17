@@ -1,0 +1,80 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k test_at003
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='guardar-chave Ctrl-C')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='guardar-chave SIGTERM')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='guardar-chave SIGHUP')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='quadro-token Ctrl-C')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='quadro-token SIGTERM')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+======================================================================
+FAIL: test_at003_interrompido_a_exibicao_volta (test_f75_chave_e_data.Volta) (caso='quadro-token SIGHUP')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 98, in <lambda>
+    self.placar("AT-003", [("%s %s" % (p.nome, nome), lambda p=p, s=s, o=o: self.interrompe(p, int(s), **o))
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 92, in interrompe
+    self.assertTrue(t.no_fim, "a exibição ficou desligada")
+AssertionError: False is not true : a exibição ficou desligada
+
+----------------------------------------------------------------------
+Ran 1 test in 0.524s
+
+FAILED (failures=6)
+AT-003 (PASS 0 · FAIL 6)
+[exit=1]

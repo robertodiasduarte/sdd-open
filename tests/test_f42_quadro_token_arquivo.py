@@ -13,7 +13,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, SEM_CHMOD, SEM_PTY, SEM_SYMLINK, SOU_ROOT, WINDOWS
+from apoio import BASH, RAIZ, SEM_CHMOD, SEM_PTY, SEM_SYMLINK, SOU_ROOT, WINDOWS, roda_pty
 import test_f33_roadmap
 
 TOKEN_SH = str(RAIZ / "sdd" / "bin" / "quadro-token.sh")
@@ -80,26 +80,9 @@ class Base(test_f33_roadmap.Base):
 # ======================================================================================================================
 @unittest.skipIf(*SEM_PTY)
 class AT001_Guardar(Base):
-    def roda_pty(self, args: list[str], entrada: bytes | None) -> tuple[int, str]:
-        import pty
-        pid, fd = pty.fork()
-        if pid == 0:
-            os.chdir(str(self.tmp))
-            os.execve(BASH, [BASH, TOKEN_SH] + args, self.env)
-        saida, enviado = b"", False
-        while True:
-            try:
-                d = os.read(fd, 1024)
-            except OSError:
-                break
-            if not d:
-                break
-            saida += d
-            if entrada is not None and not enviado and b"cole o token" in saida.lower():   # só no pedido: o eco do tty não conta
-                os.write(fd, entrada)
-                enviado = True
-        _, st = os.waitpid(pid, 0)
-        return os.WEXITSTATUS(st), saida.decode("utf-8", "replace")
+    def roda_pty(self, args: list[str], entrada: bytes) -> tuple[int, str]:
+        t = roda_pty([BASH, TOKEN_SH] + args, self.tmp, self.env, b"Cole o token", entrada)
+        return t.rc, t.saida
 
     def test_at001_grava_sem_eco_com_permissao_600_e_confere(self):
         rc, out = self.roda_pty(["guardar", "meu-projeto"], TOKEN.encode() + b"\n")

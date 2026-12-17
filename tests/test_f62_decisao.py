@@ -12,19 +12,23 @@ from __future__ import annotations
 import datetime
 import unittest
 
-from apoio import BASH, RAIZ
+from apoio import BASH, RAIZ, relogio_fixo
 import test_f38_ficha_da_frente as f38
 import test_f62_anexo as s1
 
 SKILLS = RAIZ / ".agents" / "skills"
 GRAVAR = RAIZ / "sdd" / "bin" / "roadmap-gravar.sh"
 ARQ = "sdd/decisoes/F1.md"
-HOJE = datetime.date.today().isoformat()
+HOJE = "2026-12-16"   # fixa, e o gravador também a vê (relogio_fixo): a suíte pode atravessar a meia-noite (F75)
 CABECALHO = ("# Decisões da frente F1\n\n<!-- Gravado só pelo gravador (roadmap-gravar.sh decisao); só por acréscimo: "
              "nunca edite uma linha. -->\n\n")
 
 
 class Base(s1.Base):
+    def setUp(self):
+        super().setUp()
+        self.env = relogio_fixo(self.env, HOJE)
+
     def decisao(self, *args: str, env: dict | None = None) -> tuple[int, str]:
         return self.grava("decisao", *args, env=env)
 
@@ -106,7 +110,7 @@ class AT004_Recusas(Base):
         self.ok("F1", "--texto", "decidida dois", "--decidida", "--por", "Roberto")
         self.ok("F1", "--texto", "troca", "--decidida", "--por", "Roberto", "--substitui", "DEC-2")
         antes = self.commits_main()
-        futuro = (datetime.date.today() + datetime.timedelta(days=2)).isoformat()
+        futuro = (datetime.date.fromisoformat(HOJE) + datetime.timedelta(days=2)).isoformat()
         casos = [
             (("F9", "--texto", "x"), 2),
             (("F1", "--texto", "x", "--decidida"), 2),

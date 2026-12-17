@@ -1,0 +1,36 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' -k test_at006
+
+======================================================================
+FAIL: test_at006_o_ajudante_espera_a_exibicao_desligar (test_f75_chave_e_data.QuemDigita) (caso='F28')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 159, in <lambda>
+    ("F28", lambda: self.suite_espera(f28.GuardarChave, f28, "GUARDAR", (
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 149, in suite_espera
+    self.fora_da_tela(saida)
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 56, in fora_da_tela
+    self.assertFalse(SEGREDO in saida, "o segredo apareceu na tela")
+AssertionError: True is not false : o segredo apareceu na tela
+
+======================================================================
+FAIL: test_at006_o_ajudante_espera_a_exibicao_desligar (test_f75_chave_e_data.QuemDigita) (caso='F42')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 63, in placar
+    f()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 161, in <lambda>
+    ("F42", lambda: self.suite_espera(f42.AT001_Guardar, f42, "TOKEN_SH", (
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 149, in suite_espera
+    self.fora_da_tela(saida)
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_f75_chave_e_data.py", line 56, in fora_da_tela
+    self.assertFalse(SEGREDO in saida, "o segredo apareceu na tela")
+AssertionError: True is not false : o segredo apareceu na tela
+
+----------------------------------------------------------------------
+Ran 1 test in 2.134s
+
+FAILED (failures=2)
+AT-006 (PASS 1 · FAIL 2)
+[exit=1]

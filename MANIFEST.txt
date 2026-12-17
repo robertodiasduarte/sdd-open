@@ -747,7 +747,10 @@ sdd/templates/fragments/WORKER_BRIEF.md
 sdd/templates/workflows/seguranca-semanal.yml
 tests/apoio.py
 tests/fixtures/carteira/casos.json
+tests/fixtures/relogio/sitecustomize.py
+tests/fixtures/relogio/virada.py
 tests/fixtures/seguranca_lab.py
+tests/fixtures/terminal/lider.py
 tests/test_agnostico.py
 tests/test_alarme.py
 tests/test_apoio_ambiente.py
@@ -1005,3 +1008,4 @@ sdd/bin/abertura.sh
 tests/test_f66_abertura.py
 tests/test_f73_upgrade_atrasado.py
 tests/test_f74_codigo_fonte.py
+tests/test_f75_chave_e_data.py
