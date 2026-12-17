@@ -46,6 +46,23 @@ saem `11` sem aviso quando a fila não existe.
 | `bash sdd/bin/roadmap.sh lint` | erros de escrita na fila (reprova) e descolamento do disco (avisa) | `0` · `2` |
 | `bash sdd/bin/roadmap.sh codigo <FEATURE>` | o código de catálogo da feature, `CODIGO: F<n>.<k>` (veja abaixo); `<FEATURE>_s<m>` dá `CODIGO: F<n>.<k>/s<m>` | `0` · `10` sem código · `2` · `64` |
 
+**O cartão de retomada: `cartao.sh`.** O `estado` mostra a fila inteira; quem volta de uma interrupção quer só o
+trabalho da pasta em que está. `bash sdd/bin/cartao.sh` responde em até 8 linhas: a frente, para quê, a fatia, a fase,
+a tarefa em andamento e como ver a fila. Na conversa, peça "onde estou?" ou "voltei".
+
+| Comando | Responde | Exit codes |
+|---|---|---|
+| `bash sdd/bin/cartao.sh [--feature <FEATURE>] [--raiz <pasta>]` | o cartão da branch desta pasta | `0` · `10` fora de uma frente (branch padrão, HEAD solto, nada começado) · `20` mais de uma feature aberta: escolha com `--feature` · `64` |
+
+- **De onde vem.** A frente, da fila (a da branch desta pasta); o "Para quê", do Objetivo da ficha; a fatia, do
+  `roadmap.sh fatias`; a fase, dos documentos que a branch mudou e da última marca de fase; a tarefa, da primeira
+  `- [ ]` de `sdd/reports/progress/PROGRESS_<FEATURE>.md`, que a `sdd-build` grava em todo build.
+- **O que não está registrado é dito**, nunca deduzido: "tarefa não registrada", "sem descrição registrada". O que
+  espera por você só existe na conversa.
+- **Sem a fila**, ou numa branch sem frente, sai o cartão menor: feature, para quê, fase e tarefa.
+- Só lê e não vai à rede. O cartão sai no stdout; o `RESULTADO:`, no stderr. Cada texto do projeto vira uma linha, até
+  160 caracteres, sem caractere de controle.
+
 **Uma frente está encerrada** quando tem `decisao:`, ou o último ledger de cada uma das suas features é `shipado`, e
 nenhuma worktree nem branch dela está aberta. Na dúvida, vale o estado mais baixo: um ledger `pausa` ou uma worktree
 aberta a mantêm aberta.

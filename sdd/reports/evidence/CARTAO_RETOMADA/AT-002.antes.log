@@ -1,0 +1,40 @@
+$ python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at002
+FFF
+======================================================================
+FAIL: test_at002_anotacao_de_erro_e_nome_que_comeca_igual (test_f78_cartao.AT002_Tarefa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 126, in test_at002_anotacao_de_erro_e_nome_que_comeca_igual
+    self.assertEqual(self.linha(self.cartao()[0], "Agora"), "src/post.py.txt: o rascunho")
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 86, in cartao
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/sdd/bin/cartao.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_primeira_pendente_com_o_proposito (test_f78_cartao.AT002_Tarefa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 120, in test_at002_primeira_pendente_com_o_proposito
+    linhas, _ = self.cartao()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 86, in cartao
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/sdd/bin/cartao.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at002_todas_prontas (test_f78_cartao.AT002_Tarefa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 130, in test_at002_todas_prontas
+    linhas, _ = self.cartao()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 86, in cartao
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/sdd/bin/cartao.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.126s
+
+FAILED (failures=3)
+[exit=1]

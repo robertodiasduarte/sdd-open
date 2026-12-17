@@ -7,7 +7,7 @@
 | Coerência entre arquivos | ✅ alta — um autor lembra schemas, nomes, assinaturas | ⚠️ cada volta re-deriva do DESIGN; pode divergir em naming | ⚠️ depende da curadoria dos briefs |
 | Higiene de contexto em build longo | ⚠️ cresce; risco de perder o fio no fim | ✅ cada volta nasce limpa | ✅ workers sem estado |
 | Commits | ao final ou por marco | ✅ atômico por tarefa | por wave |
-| Retomável se cair no meio | ⚠️ perde o fio | ✅ arquivo de progresso retoma onde parou | ⚠️ por wave |
+| Retomável se cair no meio | ✅ pela lista de progresso; a conversa se perde | ✅ pela lista de progresso | ⚠️ por wave |
 | Custo | menor | maior (relê a spec por tarefa) | workers baratos; orquestrador paga a compilação |
 | Paralelismo | não | não | ✅ por wave de dependência |
 | Melhor quando | arquivos acoplados, lógica sutil | volume independente, builds longos ou interrompíveis | volume paralelizável fora de segurança e de prompts LLM |
@@ -17,9 +17,24 @@ migrations com lógica) e prompts LLM **nunca** vão para workers baratos. `brie
 recomendação quando, removidos esses itens, sobra volume paralelizável relevante — e é rotulado
 como experimento.
 
+## A lista de progresso (todo modo)
+
+`sdd/reports/progress/PROGRESS_{F}.md`, gravada antes da 1ª tarefa, uma linha por item do manifest:
+
+```text
+# PROGRESS: {F}
+
+- [x] src/post.py
+- [ ] src/agenda.py
+```
+
+`- [x]` só quando a tarefa passou na verificação. O texto depois da caixinha começa pelo caminho do manifest; uma
+anotação vem depois dele (`- [ ] src/agenda.py — falhou: <erro>`). O `sdd-drive.sh` lê e escreve este mesmo arquivo, e
+o `cartao.sh` mostra a primeira pendente a quem volta. Ao retomar um build, continue da primeira `- [ ]`.
+
 ## ralph — contexto fresco por tarefa
 
-1. Crie `sdd/reports/progress/PROGRESS_{F}.md` com uma linha por item do manifest (pendente).
+1. Use a lista de progresso acima: um item por volta.
 2. A cada volta, uma **sessão/agente novo** recebe: "faça a PRÓXIMA tarefa pendente do
    PROGRESS, commite atomicamente, atualize o PROGRESS, pare". Nada da conversa anterior.
 3. Entre voltas, o orquestrador roda o Verify Gate como condição de parada: `0` termina; `2`

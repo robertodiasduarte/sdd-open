@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 (report-lint.py). Roda 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.21.2"
+  version: "2.22.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "3"
@@ -14,9 +14,9 @@ metadata:
 # sdd-build — Fase 3
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-build v2.21.2 · dez/2026`
+`sdd-build v2.22.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-build --versao 2.21.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-build --versao 2.22.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -150,6 +150,11 @@ ficou vermelho não prova nada.
 Empate → default. Mesmo com recomendação óbvia, **pergunte**; com `--mode` explícito,
 registre "modo fixado por flag". Detalhes em `references/modos-e-retry.md`.
 
+**A lista de progresso, em todo modo.** Antes da 1ª tarefa, grave `sdd/reports/progress/PROGRESS_{F}.md`: a linha
+`# PROGRESS: {F}`, uma linha em branco e uma linha `- [ ] <arquivo>` por item do manifest, na ordem do manifest, com o
+caminho como está nele. Se o arquivo já existe (build retomado, ou o `sdd-drive.sh`), nunca a recrie: continue da
+primeira `- [ ]`. É dela que o cartão de retomada (`bash sdd/bin/cartao.sh`) tira a tarefa em andamento.
+
 ### 4. Executar cada tarefa
 
 Guidelines inegociáveis: suposição vira pergunta · simplicidade · mudança cirúrgica ·
@@ -219,7 +224,8 @@ a tarefa trouxe, e arquivo que ainda não existe faria o comando falhar por outr
 5. **Refatorar** só os arquivos da tarefa, com teste, lint e tipos verdes, e rode os três de novo; vermelho desfaz a
    refatoração (`web/references/disciplina-de-teste.md`). Com `build.refatorar: false` no `sdd/config.yaml`, pule o
    passo e escreva `refatorar: desligado` na Seleção de modo do relatório.
-6. **Marcar** concluído.
+6. **Marcar** concluído: troque a linha do item na lista de progresso por `- [x]`, assim que ele termina, nunca
+   várias no fim.
 
 **Escada de retry — correção é redispatch fresco, nunca reply:** 1ª falha → corrigir no
 contexto (erro trivial). 2ª falha → **reexecutar do zero** a partir de um brief que leva SÓ o
