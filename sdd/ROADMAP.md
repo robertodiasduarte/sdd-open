@@ -326,6 +326,7 @@ corte: v2.31.1
 - apetite: 8 h
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-17, v2.60.1 publicada: a chave do OpenRouter e o token do quadro não aparecem na tela, e os testes da F62 passam na virada do dia; F48 incluída; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md
 
 ## F76 A prova do vermelho entende os testes em Node
 - features: GATE_BASELINE_NODE_TEST
