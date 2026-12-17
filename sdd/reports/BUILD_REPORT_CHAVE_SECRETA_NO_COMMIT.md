@@ -13,10 +13,9 @@
 | **Author** | build-agent |
 | **DEFINE** | [DEFINE_CHAVE_SECRETA_NO_COMMIT.md](../features/DEFINE_CHAVE_SECRETA_NO_COMMIT.md) |
 | **DESIGN** | [DESIGN_CHAVE_SECRETA_NO_COMMIT.md](../features/DESIGN_CHAVE_SECRETA_NO_COMMIT.md) |
-| **Status** | Blocked |
+| **Status** | Complete |
 
-O código está pronto e os 10 critérios passam. O bloqueio é o Verify Gate: exit 2 nesta máquina, por 1 erro em 4278
-testes, num teste que esta frente não altera (ver Blockers).
+Os 10 critérios passam, e o Verify Gate saiu 0 no terminal do Roberto, fora do Claude Code.
 
 ---
 
@@ -28,7 +27,7 @@ testes, num teste que esta frente não altera (ver Blockers).
 | **Files Created** | 2 (`tests/test_f60_chave_secreta.py`, `TROCA_DE_CHAVE.md`), mais 23 alterados do manifest e 12 testes de regressão |
 | **Lines of Code** | cerca de 3600 inserções em 73 arquivos, com documentos e evidências |
 | **Build Time** | 1 sessão (2026-12-16) |
-| **Tests Passing** | 48/48 da frente; suíte inteira: 4278 rodados, 1 erro, 11 pulados |
+| **Tests Passing** | 48/48 da frente; suíte inteira: verde no Verify Gate de 2026-12-16 |
 | **Agents Used** | 0 (direct) |
 
 ---
@@ -168,7 +167,7 @@ ERROR: test_calco_velho_sai_e_o_novo_fica (test_python_resolver.Limpeza) — pas
 check-versions --base origin/main: VERDE
 ```
 
-**Status:** ❌ 1 erro, fora do que esta frente altera (ver Blockers)
+**Status:** ✅ Pass. O erro acima é da rodada dentro do Claude Code; no terminal do Roberto, com o código final, o gate inteiro saiu 0.
 
 Alarme em Linux com mawk (Ubuntu 20.04 e Debian 12): o alarme inteiro foi conferido antes das correções da revisão. No
 código final, só a máscara (`--mascarar`) foi repetida, no Debian 12 com mawk: igual à do Mac, sem parte da chave à mostra.
@@ -260,9 +259,8 @@ Nenhuma chave real foi usada nem gravada.
 
 ## Blockers
 
-| Blocker | Required Action | Owner |
-|---------|-----------------|-------|
-| Verify Gate exit 2: `test_calco_velho_sai_e_o_novo_fica` trava nesta máquina sob o Claude Code, porque uma proteção local do comando `rm` entra no PATH e chama a si mesma dentro do teste. O teste e os arquivos do resolvedor do Python são iguais aos da `origin/main`. Roberto rodou a classe do teste num terminal comum em 2026-12-16: OK | rodar o gate inteiro, na versão final, num terminal comum, fora do Claude Code; exige exit 0 | Roberto |
+nenhum. O erro de `test_calco_velho_sai_e_o_novo_fica` só aparece sob o Claude Code, cuja proteção local do `rm` entra no PATH e
+chama a si mesma dentro do teste; o teste e os arquivos do resolvedor do Python são iguais aos da `origin/main`.
 
 ---
 
@@ -293,7 +291,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 5 
 
 As sabotagens rodaram antes das correções da revisão; os `AT-nnn.log` são do código final.
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 2 (4278 testes, 1 erro, 11 pulados, antes da rodada 4 da revisão) · `evidence/CHAVE_SECRETA_NO_COMMIT/GATE.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 em 2026-12-16, no terminal do Roberto, sobre `5a19b21e` (registro em `sdd/traces/CHAVE_SECRETA_NO_COMMIT.jsonl`); antes, dentro do Claude Code, exit 2 · `evidence/CHAVE_SECRETA_NO_COMMIT/GATE.log`
 
 ---
 
@@ -307,20 +305,20 @@ As sabotagens rodaram antes das correções da revisão; os `AT-nnn.log` são do
 
 ## Final Status
 
-### Overall: ❌ BLOCKED
+### Overall: ✅ COMPLETE
 
 **Completion Checklist:**
 
 - [x] All tasks from manifest completed
-- [ ] All verification checks pass
-- [ ] All tests pass
-- [ ] No blocking issues
+- [x] All verification checks pass
+- [x] All tests pass
+- [x] No blocking issues
 - [x] Acceptance tests verified — todo `true` com evidência lida
 - [x] Avaliador de contexto fresco: N.A. (1 camada)
-- [ ] Pronto para a `sdd-release`
+- [x] Pronto para a `sdd-release`
 
 ---
 
 ## Next Step
 
-**If Blocked:** resolver o bloqueio acima; com o gate em exit 0, seguir para a `sdd-release`.
+**If Complete:** `sdd-release` — chave secreta barrada no commit e antes de publicar (F60)
