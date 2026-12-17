@@ -1,0 +1,54 @@
+$ bash rede.sh <tmp>   # achado A1: cada comando impresso com $
+
+$ git -C fonte rev-parse HEAD; git version
+a1139fd23535c04661b88b0edd11eecc81d784ab
+git version 2.50.1 (Apple Git-155)
+[exit=0]
+== scripts de: fonte (a1139fd2)
+
+$ rm -rf rp tr; git clone -q --depth 1 --filter=blob:none file://$T/srv.git rp; cd rp; cp ../fonte/sdd/bin/*.sh sdd/bin/; rm -rf sdd/bin/lib; cp -R ../fonte/sdd/bin/lib sdd/bin/; ls .git/objects/pack | grep -c "pack$"; GIT_TRACE=$T/tr bash sdd/bin/abertura.sh; ls .git/objects/pack | grep -c "pack$"; grep -c 'built-in: git fetch' ../tr
+2
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+3
+1
+[exit=0]
+== scripts de: velho (4835952c)
+
+$ rm -rf rp tr; git clone -q --depth 1 --filter=blob:none file://$T/srv.git rp; cd rp; cp ../velho/sdd/bin/*.sh sdd/bin/; rm -rf sdd/bin/lib; cp -R ../velho/sdd/bin/lib sdd/bin/; ls .git/objects/pack | grep -c "pack$"; GIT_TRACE=$T/tr bash sdd/bin/abertura.sh; ls .git/objects/pack | grep -c "pack$"; grep -c 'built-in: git fetch' ../tr
+2
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+2
+grep: ../tr: No such file or directory
+[exit=2]
+== verificar
+
+$ rm -rf rp tr; git clone -q --depth 1 --filter=blob:none file://$T/srv.git rp; cd rp; ls .git/objects/pack | grep -c "pack$"; GIT_TRACE=$T/tr bash bin/sdd-open.sh verificar; ls .git/objects/pack | grep -c "pack$"; grep -c 'built-in: git fetch' ../tr
+2
+▶ sdd-open verificar — projeto: <tmp>/rp
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+3
+1
+[exit=0]
+== remoto que aceita a conexão e não responde (servidor local mudo; corta em 20 s)
+
+$ rm -rf rp; git clone -q --depth 1 --filter=blob:none file://$T/srv.git rp; /usr/bin/python3 -I -c "
+import socket,time
+s=socket.socket();s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);s.bind((\"127.0.0.1\",18974));s.listen(9);time.sleep(45)" & SP=$!; sleep 1; cd rp; git remote set-url origin http://127.0.0.1:18974/x.git; SECONDS=0; bash sdd/bin/abertura.sh & A=$!; (sleep 20; pkill -f 127.0.0.1:18974) & wait $A; echo "abertura levou ${SECONDS}s"; kill $SP
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+abertura levou 44s
+<tmp>/rede.sh: line 4: kill: (85611) - No such process
+[exit=1]
+== com GIT_NO_LAZY_FETCH=1 no ambiente
+
+$ rm -rf rp tr; git clone -q --depth 1 --filter=blob:none file://$T/srv.git rp; cd rp; ls .git/objects/pack | grep -c "pack$"; GIT_NO_LAZY_FETCH=1 GIT_TRACE=$T/tr bash sdd/bin/abertura.sh; ls .git/objects/pack | grep -c "pack$"; grep -c 'built-in: git fetch' ../tr
+2
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+2
+0
+[exit=1]
+
+$ cd fonte; GIT_NO_LAZY_FETCH=1 bash sdd/bin/abertura.sh
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]

@@ -1,0 +1,14 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-16 · evidencia=DESIGN_AVISO_ASSINATURA_CODIGO_FONTE.md:132 · fp=3e90828762,4437ac3db7
+DELTA LM-002 ajudou+1 · conf=2026-12-16 · evidencia=DESIGN_AVISO_ASSINATURA_CODIGO_FONTE.md:133 · fp=76a0c7bdfb,71f10e5576
+DELTA LM-006 ajudou+1 · conf=2026-12-16 · evidencia=DESIGN_AVISO_ASSINATURA_CODIGO_FONTE.md:134 · fp=9fe02c70d0,5236fe03f4
+DELTA LM-012 ajudou+1 · conf=2026-12-16 · evidencia=DESIGN_AVISO_ASSINATURA_CODIGO_FONTE.md:135 · fp=1adc671194,4807ca44f8
+DELTA LM-037 ajudou+1 · conf=2026-12-16 · evidencia=DESIGN_AVISO_ASSINATURA_CODIGO_FONTE.md:136 · fp=7a8910d47e,c74d0964ce
+DELTA LM-050 ajudou+1 · conf=2026-12-16 · evidencia=DESIGN_AVISO_ASSINATURA_CODIGO_FONTE.md:137 · fp=356514db4c,810b4a0bc6
+DELTA LM-059 ajudou+1 · conf=2026-12-16 · evidencia=DESIGN_AVISO_ASSINATURA_CODIGO_FONTE.md:138 · fp=c851b49ca9,374f8d458f
+CANDIDATO #1 → LM-079 · secao=Reviews / harness · sup=`sabotagem.sh` `tests/` · evidencia=sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/AT-004.sabotagem.log · fp=df1ef51deb
+   delta: ADD Reviews / harness :: sup: `sabotagem.sh` `tests/` :: teste que depende do histórico do git se pula na cópia da sabotagem, que não tem `.git`, e a sabotagem parece apanhada sem ter sido testada. **Do instead:** dê ao teste uma variável que diz de onde clonar o histórico e confira que a cópia sem sabotagem rodou sem pular. → ficha: — · promovido_para: —
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=7 (ajudou=7 mordeu=0) candidatos=1 rejeitados=0 promocoes=2 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

@@ -1,0 +1,8 @@
+$ K=$(bash scripts/montar-pacote.sh | tail -1); cp -R "$K" $T/pac; cd $T/pac; head -1 VERSION; git init -q; git add -A; git -c user.name=a -c user.email=a@example.com commit -qm meu; HOME=$T bash sdd/bin/abertura.sh; HOME=$T bash bin/sdd-open.sh verificar; echo "rc=$?"; git status --short
+v2.58.0-12-g4c903de9
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.fJOkzLa3nx/pac
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+rc=20

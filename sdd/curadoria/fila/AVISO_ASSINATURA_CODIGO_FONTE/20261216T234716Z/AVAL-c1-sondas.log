@@ -1,0 +1,250 @@
+$ bash probe.sh <repositório>   # sondas próprias do avaliador, cada comando impresso com $
+===== AT-001 clone
+HEAD 4c903de9
+
+$ h fonte
+67fd4997c9b82dd922676b77d52f4116f78a4da6  -
+   13113
+[exit=0]
+
+$ cd fonte && bash sdd/bin/abertura.sh
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]
+
+$ cd fonte && bash sdd/bin/abertura.sh --inicio
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]
+
+$ cd fonte && bash sdd/bin/abertura.sh --skill sdd-define --versao $(sed -n "s/^  version: \"\(.*\)\"/\1/p" .agents/skills/sdd-define/SKILL.md | head -1)
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[sonda composta: o numero 0 gravado aqui nao prova cada comando; refeita com o exit de cada um em RELEASE-sondas.log]
+
+$ cd / && bash $T/fonte/sdd/bin/abertura.sh --raiz $T/fonte
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]
+===== AT-007 verificar no codigo-fonte
+
+$ cd fonte && bash bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.LErMC5PerR/fonte
+ℹ️  assinatura: não se aplica — esta pasta é o código-fonte do SDD Open, não um projeto que o instalou. Nada foi escrito.
+RESULTADO: NÃO SE APLICA
+→ não precisa fazer nada aqui; para conferir uma instalação, rode o verificar na pasta do projeto
+[exit=20]
+
+$ cd fonte/docs && bash ../bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.LErMC5PerR/fonte
+ℹ️  assinatura: não se aplica — esta pasta é o código-fonte do SDD Open, não um projeto que o instalou. Nada foi escrito.
+RESULTADO: NÃO SE APLICA
+→ não precisa fazer nada aqui; para conferir uma instalação, rode o verificar na pasta do projeto
+[exit=20]
+
+$ h fonte
+67fd4997c9b82dd922676b77d52f4116f78a4da6  -
+   13113
+[exit=0]
+
+$ cd fonte && git remote remove origin && bash sdd/bin/abertura.sh && bash sdd/bin/abertura.sh --inicio
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]
+
+$ cd fonte && git commit -q --allow-empty -m fork && git checkout -q --detach && bash sdd/bin/abertura.sh
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]
+===== AT-002 worktree
+
+$ cd fonte && git worktree add -q -b frente ../frente && cd ../frente && bash sdd/bin/abertura.sh && bash sdd/bin/abertura.sh --inicio && bash bin/sdd-open.sh verificar
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.LErMC5PerR/frente
+ℹ️  assinatura: não se aplica — esta pasta é o código-fonte do SDD Open, não um projeto que o instalou. Nada foi escrito.
+RESULTADO: NÃO SE APLICA
+→ não precisa fazer nada aqui; para conferir uma instalação, rode o verificar na pasta do projeto
+[exit=20]
+===== AT-008
+
+$ cd fonte && bash sdd/bin/abertura.sh --skill sdd-define --versao 0.0.1
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+⚠️ A sdd-define que o agente carregou é a v0.0.1, mas a deste projeto é a v2.13.2. Para usar a do projeto: peça /sdd-checar-ambiente: ela mostra onde está a outra cópia e como tirá-la
+[exit=0]
+===== AT-004 imitacoes
+
+$ mkdir pac && git -C fonte archive HEAD | tar -x -C pac && cd pac && head -1 VERSION && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; bash bin/sdd-open.sh verificar
+v2.58.0-13-gc260746e
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+🛑 este comando precisa de um repositório git
+RESULTADO: ERRO
+→ rode 'git init' aqui, ou entre na pasta do seu projeto
+[exit=64]
+
+$ mkdir solta && (cd fonte && tar cf - --exclude ./.git .) | tar xf - -C solta && cd solta && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cp -R solta outro && cd outro && git init -q && git add -A && git commit -qm meu && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd outro && git fetch -q ../fonte HEAD:refs/heads/x && git cat-file -t 4669ca4290890ca1a21ccfde1659179b9ffedab2 && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio
+commit
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cp -R solta outro/dentro && cd outro/dentro && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cp -R solta fonte/dentro && cd fonte/dentro && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; cd .. && rm -rf dentro
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd fonte && mv MANIFEST.txt /tmp/x.$$ && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; mv /tmp/x.$$ MANIFEST.txt
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd fonte && mv VERSION /tmp/x.$$ && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; mv /tmp/x.$$ VERSION
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd fonte && mv bin/sdd-open.sh /tmp/x.$$ && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; mv /tmp/x.$$ bin/sdd-open.sh
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd fonte && mv scripts/publish-gate.sh /tmp/x.$$ && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; mv /tmp/x.$$ scripts/publish-gate.sh
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd fonte && echo v2.58.0 > VERSION && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; git checkout -q VERSION
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ git clone -q --depth 1 file://$T/fonte raso && cd raso && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+===== AT-005
+
+$ cd fonte && echo lixo > sdd/open-instalado.txt && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; bash bin/sdd-open.sh verificar; rm sdd/open-instalado.txt
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.LErMC5PerR/fonte
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+[exit=0]
+
+$ cd fonte && echo 'versao: v2.58.0' > sdd/open-instalado.txt && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; rm sdd/open-instalado.txt
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd fonte && mkdir sdd/open-instalado.txt && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; rmdir sdd/open-instalado.txt
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd fonte && echo 'vendors: claude' > sdd/config.yaml && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; bash bin/sdd-open.sh verificar; rm sdd/config.yaml
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.LErMC5PerR/fonte
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+[exit=0]
+
+$ cd fonte && ln -s /nada sdd/config.yaml && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; rm sdd/config.yaml
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cd fonte && ln -s /nada sdd/open-instalado.txt && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; rm sdd/open-instalado.txt
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+===== AT-006
+
+$ cd outro && GIT_DIR=$T/fonte/.git bash sdd/bin/abertura.sh; GIT_DIR=$T/fonte/.git GIT_WORK_TREE=$T/outro bash sdd/bin/abertura.sh; GIT_DIR=$T/fonte/.git GIT_WORK_TREE=$T/outro bash bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.LErMC5PerR/outro
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+[exit=20]
+
+$ cp -R outro rep && cd rep && git replace --graft HEAD 4669ca4290890ca1a21ccfde1659179b9ffedab2 && git merge-base --is-ancestor 4669ca4290890ca1a21ccfde1659179b9ffedab2 HEAD && echo git-acredita && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio
+git-acredita
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+
+$ cp -R outro graf && cd graf && mkdir -p .git/info && echo $(git rev-parse HEAD) 4669ca4290890ca1a21ccfde1659179b9ffedab2 > .git/info/grafts && git merge-base --is-ancestor 4669ca4290890ca1a21ccfde1659179b9ffedab2 HEAD 2>/dev/null && echo git-acredita-no-grafts && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio
+git-acredita-no-grafts
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+[exit=0]
+
+$ cp -R fonte semlib && cd semlib && rm sdd/bin/lib/codigo-fonte.sh && bash sdd/bin/abertura.sh; bash sdd/bin/abertura.sh --inicio; bash bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.LErMC5PerR/semlib
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+[exit=20]
+
+$ cd fonte && mkdir $T/semgit && for c in bash dirname sed grep tr head cat cksum cut date; do ln -s $(command -v $c) $T/semgit/; done; PATH=$T/semgit /bin/bash sdd/bin/abertura.sh
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+[exit=0]
+===== AT-003 projeto do init: antes (origin/main) x depois
+RESULTADO: INSTALADO
+→ abra seu agente e peça a fase Define (ex.: /sdd-define ou /skill:sdd-define).
+RESULTADO: INSTALADO
+→ abra seu agente e peça a fase Define (ex.: /sdd-define ou /skill:sdd-define).
+
+$ bash st.sh velho > o.velho 2>&1; bash st.sh novo > o.novo 2>&1; cat o.novo; echo "--- diff antes x depois:"; diff o.velho o.novo && echo IDENTICO
+-- como-o-init-deixou
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+-- invalido
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+-- quase
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+-- nao-conferida
+⚠️ Assinatura RDD não conferida na instalação (v2.58.0, 01/12/2026). Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida na instalação (v2.58.0, 01/12/2026). Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+-- conferida
+🔏 SDD Open v2.58.0 · Assinatura RDD conferida na instalação em 01/12/2026 · aviso de versão desligado
+🔏 Assinatura RDD conferida na instalação (v2.58.0, 01/12/2026). Para verificar a integridade agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+-- sem-registro
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+▶ sdd-open verificar — projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.LErMC5PerR/p
+⚠️  assinatura: não conferida — este projeto não tem o registro de versão (sdd/open-instalado.txt); nada foi escrito no projeto.
+RESULTADO: NÃO CONFERIDO
+→ rode o doctor: ele diz como fazer o 1º upgrade, e rode o verificar de novo
+rc=20
+-- sem-registro-nem-config
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+--- diff antes x depois:
+IDENTICO
+[exit=0]
+
+$ ls p_novo/sdd/bin/lib
+codigo-fonte.sh
+python.sh
+[exit=0]

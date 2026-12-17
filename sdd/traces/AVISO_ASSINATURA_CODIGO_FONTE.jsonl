@@ -18,3 +18,6 @@
 {"ts":"2026-12-16T21:31:24Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"build"}
 {"ts":"2026-12-16T22:04:18Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"inicio","fase":"release"}
 {"ts":"2026-12-16T22:28:58Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_AVISO_ASSINATURA_CODIGO_FONTE.md"}
+{"ts":"2026-12-16T23:47:16Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"curator","kind":"colher","exit":0,"deltas":7,"ajudou":7,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":2,"sugestoes":0}
+{"ts":"2026-12-16T23:47:43Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"release"}
+{"ts":"2026-12-17T10:53:07Z","feature":"AVISO_ASSINATURA_CODIGO_FONTE","src":"fase","evento":"fim","fase":"release"}
