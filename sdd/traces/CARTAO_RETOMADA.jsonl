@@ -1,0 +1,5 @@
+{"ts":"2026-12-17T15:33:58Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"brainstorm"}
+{"ts":"2026-12-17T15:56:01Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"brainstorm"}
+{"ts":"2026-12-17T15:56:48Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-17T16:00:50Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-17T16:00:51Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"design"}
