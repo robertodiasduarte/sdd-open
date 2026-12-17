@@ -76,6 +76,21 @@ needs no GitHub login. `init` runs the same check before installing.
 The result goes into the record, on the line `assinatura: conferida` or `assinatura: não conferida (<reason>)`. To
 check a downloaded package by hand: [Checking the signature](../README.md#-checking-the-signature).
 
+## In the SDD Open source code
+
+Whoever works in the SDD Open repository itself (clone, worktree or fork) has no installed package to check. There, the
+opening line of the skills replaces the signature ⚠️ with:
+
+```text
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+```
+
+It means: "SDD Open source code: the RDD signature does not apply here, only in the project that installs the package."
+`verificar` answers `RESULTADO: NÃO SE APLICA` (does not apply), with exit code `20`. Do not run `init` or `upgrade` in
+that folder: they would install the package over the source code, and the ⚠️ would come back. The ⚠️ also stays in the
+package downloaded from the Release, in a folder copied into another project and in a shallow clone (`--depth`), because
+there is no way to prove there that it is the source code. The line does not say that the files are the published ones.
+
 ## Projects installed from `main`
 
 The install commands used to download `main`, which is usually ahead of the latest published version. The record of

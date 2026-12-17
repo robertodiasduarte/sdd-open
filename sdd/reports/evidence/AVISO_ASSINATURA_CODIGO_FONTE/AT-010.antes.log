@@ -1,0 +1,11 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p <test_f55*.py, test_f66*.py, test_f22_versao.py>
+# test_f55*.py
+Ran 71 tests in 319.965s
+OK
+# test_f66*.py
+Ran 41 tests in 29.190s
+OK
+# test_f22_versao.py
+Ran 40 tests in 69.021s
+OK
+[exit=0]

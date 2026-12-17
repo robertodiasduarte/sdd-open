@@ -1,0 +1,21 @@
+feature_id: AVISO_ASSINATURA_CODIGO_FONTE
+slice_id: s1
+versao: 2.59.0
+data: 2026-12-16
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes, PASS do avaliador de contexto fresco no ciclo 3 (o 3º autorizado pelo Roberto); Verify Gate --strict 0 sobre a branch já junta com a main; revisão externa sem achados; raio de impacto em 2 superfícies, sem quebra"
+descricao: "no código-fonte do SDD Open (clone, worktree ou fork), a abertura das skills troca o aviso ⚠️ da assinatura por uma linha ℹ️ que diz que ela não se aplica ali, e o verificar responde NÃO SE APLICA (exit 20); a regra exige os arquivos da origem e o 1º commit do SDD Open no histórico, nunca usa a rede e, na dúvida, mantém o ⚠️; no projeto que instalou o pacote, nada muda"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.59.0 no mesmo commit)
+trilha: completa
+feature_codigo: F74.1
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261216-190559 sha256=fb5076269343df28619dc0946204d4560cc970bbd244f6986b2cb47cb7037168 diversidade=modelo"
+avisos:
+  - "CDPATH exportado com --raiz relativo faz a regra examinar outra pasta e pode calar o ⚠️ numa cópia do código-fonte; nenhuma skill chama assim (achado C3-A1)"
+  - "anterior à F74: com CDPATH=. exportado, a abertura não imprime nada (achado C3-A2)"
+  - "suíte inteira local: 4251 testes, 3 estouros de tempo (test_f16w2_processos e test_python_resolver), iguais na base, causados pela proteção do rm da sessão do agente; o CI os roda sem ela antes de publicar"
+  - "no código-fonte, o doctor ainda sugere rodar init; a documentação avisa para não rodar"
+  - "Windows e Linux não conferidos aqui; o CI roda a suíte no Linux"
+  - "o revisor externo configurado (codex) estava sem créditos; a revisão rodou com outro modelo pela OpenRouter"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"

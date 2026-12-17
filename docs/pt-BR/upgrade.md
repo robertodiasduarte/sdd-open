@@ -73,6 +73,20 @@ mesma conferência antes de instalar.
 O resultado fica no registro, na linha `assinatura: conferida` ou `assinatura: não conferida (<motivo>)`. Conferir à
 mão um pacote baixado: [Conferir a assinatura](../../README.pt-BR.md#-conferir-a-assinatura).
 
+## No código-fonte do SDD Open
+
+Quem trabalha no próprio repositório do SDD Open (clone, worktree ou fork) não tem um pacote instalado para conferir. Ali
+a abertura das skills troca o ⚠️ da assinatura por:
+
+```text
+ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+```
+
+O `verificar` responde `RESULTADO: NÃO SE APLICA`, com código `20`. Não rode `init` nem `upgrade` nessa pasta: eles
+instalariam o pacote por cima do código-fonte, e o ⚠️ voltaria. O ⚠️ também continua no pacote baixado da Release, na
+pasta copiada para outro projeto e no clone raso (`--depth`), porque neles não dá para provar que é o código-fonte. A
+linha não diz que os arquivos são os publicados.
+
 ## Projeto instalado pela `main`
 
 Antes, os comandos de instalar baixavam a `main`, que costuma estar à frente da última versão publicada. O registro

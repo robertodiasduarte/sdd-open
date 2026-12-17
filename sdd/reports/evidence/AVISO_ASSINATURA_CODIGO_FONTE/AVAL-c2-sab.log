@@ -1,0 +1,31 @@
+$ sabota sdd/bin/lib/codigo-fonte.sh num clone (sed) && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f74*.py' | grep -E '^(FAIL|ERROR|Ran|OK|FAILED)'
+# tira o merge-base
+ sdd/bin/lib/codigo-fonte.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_at004_clone_raso (test_f74_codigo_fonte.SoParteDosSinais)
+FAIL: test_at004_copia_da_pasta_inteira (test_f74_codigo_fonte.SoParteDosSinais)
+FAIL: test_at006_ambiente_do_git_apontando_para_o_clone (test_f74_codigo_fonte.SoParteDosSinais)
+FAIL: test_at006_arquivo_de_enxertos_que_finge_o_historico (test_f74_codigo_fonte.SoParteDosSinais)
+FAIL: test_at006_git_replace_que_finge_o_historico (test_f74_codigo_fonte.SoParteDosSinais)
+Ran 18 tests in 68.558s
+FAILED (failures=5)
+# tira os sinais de instalação
+ sdd/bin/lib/codigo-fonte.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_at005_atalho_quebrado_tambem_e_sinal (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/open-instalado.txt')
+FAIL: test_at005_atalho_quebrado_tambem_e_sinal (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/config.yaml')
+FAIL: test_at005_sinal_de_instalacao_vence (test_f74_codigo_fonte.SoParteDosSinais) (sinal='sdd/config.yaml', texto='vendors: claude\n')
+Ran 18 tests in 69.255s
+FAILED (failures=3)
+# tira GIT_GRAFT_FILE
+ sdd/bin/lib/codigo-fonte.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_at006_arquivo_de_enxertos_que_finge_o_historico (test_f74_codigo_fonte.SoParteDosSinais)
+Ran 18 tests in 70.149s
+FAILED (failures=1)
+# tira GIT_NO_REPLACE_OBJECTS
+ sdd/bin/lib/codigo-fonte.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_at006_git_replace_que_finge_o_historico (test_f74_codigo_fonte.SoParteDosSinais)
+Ran 18 tests in 74.373s
+FAILED (failures=1)

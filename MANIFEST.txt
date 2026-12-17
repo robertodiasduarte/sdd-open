@@ -384,6 +384,7 @@ sdd/bin/handoff-lint.py
 sdd/bin/investigacao-lint.sh
 sdd/bin/kb-dominios.py
 sdd/bin/ledger-revisao-lint.sh
+sdd/bin/lib/codigo-fonte.sh
 sdd/bin/lib/python.sh
 sdd/bin/marca-fase.sh
 sdd/bin/metricas-diff.sh
@@ -1003,3 +1004,4 @@ tests/test_hotfix_snyk_falso_positivo.py
 sdd/bin/abertura.sh
 tests/test_f66_abertura.py
 tests/test_f73_upgrade_atrasado.py
+tests/test_f74_codigo_fonte.py

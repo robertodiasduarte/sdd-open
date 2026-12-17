@@ -1,0 +1,18 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f74*.py -k at008
+F
+======================================================================
+FAIL: test_at008_copia_divergente_da_skill_ainda_avisa (test_f74_codigo_fonte.CodigoFonte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f74_codigo_fonte.py", line 112, in test_at008_copia_divergente_da_skill_ainda_avisa
+    self.assertEqual(linhas[0], NEUTRA)
+AssertionError: '⚠️ Assinatura RDD não conferida neste pro[91 chars]icar' != 'ℹ️ Código-fonte do SDD Open: a assinatura[56 chars]ote.'
+- ⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
++ ℹ️ Código-fonte do SDD Open: a assinatura RDD não se aplica aqui, só no projeto que instala o pacote.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 3.387s
+
+FAILED (failures=1)
+[exit=1]

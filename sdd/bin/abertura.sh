@@ -5,7 +5,8 @@
 #
 # Imprime de 1 a 3 linhas, que a skill repete como estão, logo depois da linha da versão dela:
 #   1. a assinatura (sempre): a 🔏 curta com o estado da versão ("em dia", "não deu para conferir agora",
-#      "aviso de versão desligado"); com --inicio, a 🔏 da F55 com o comando verificar; sem conferência, a ⚠️ da F55.
+#      "aviso de versão desligado"); com --inicio, a 🔏 da F55 com o comando verificar; sem conferência, a ⚠️ da F55;
+#      no código-fonte do próprio SDD Open, a ℹ️ da F74 (não se aplica).
 #   2. ⚠️ projeto desatualizado (só quando a última versão publicada é maior que a do registro), com o comando.
 #   3. ⚠️ a skill carregada (--skill/--versao) não é a versão que está em .agents/skills/ do projeto, com o conserto.
 # A frase da assinatura vem do assinatura-frase.sh (F55) e a consulta do versao-nova.sh (F22), sem mudança: anônima,
@@ -28,7 +29,7 @@ while [ $# -gt 0 ]; do
       op="${1}"; val="${2:-}"; shift
       case "${val}" in --*|'') val="" ;; *) shift ;; esac
       case "${op}" in --skill) SKILL="${val}" ;; --versao) VSKILL="${val}" ;; --raiz) RAIZ="${val:-.}" ;; esac ;;
-    -h|--help) sed -n '2,17p' "${0}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,18p' "${0}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) shift ;;
   esac
 done

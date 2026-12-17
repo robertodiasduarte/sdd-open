@@ -1,0 +1,54 @@
+{
+ "versao": 2,
+ "feature": "AVISO_ASSINATURA_CODIGO_FONTE",
+ "define": "sdd/features/DEFINE_AVISO_ASSINATURA_CODIGO_FONTE.md",
+ "gate_sha": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f",
+ "gate_cmd": "test -f tests/test_f74_codigo_fonte.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f74*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f55*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f66*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f22_versao.py'",
+ "inicio": "d2edad4968537fba8dcee6339785fea92061dd5f",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        test -f tests/test_f74_codigo_fonte.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f74*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f55*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f66*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f22_versao.py'",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "b36ed5c5b34e21b4de99a8b6bed32779945993de",
+   "exit": 0,
+   "log": "sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/DRIVE-gate-r1.log",
+   "impressao": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f"
+  },
+  {
+   "n": 2,
+   "rodada": 1,
+   "commit": "a1139fd23535c04661b88b0edd11eecc81d784ab",
+   "exit": 0,
+   "log": "sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/DRIVE-gate-r2.log",
+   "impressao": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f"
+  },
+  {
+   "n": 3,
+   "rodada": 1,
+   "commit": "8784a9994e64c40dc16baafb7810bcdcb74a69dc",
+   "exit": 0,
+   "log": "sdd/reports/evidence/AVISO_ASSINATURA_CODIGO_FONTE/DRIVE-gate-r3.log",
+   "impressao": "77cab6926942e35a0f32e1a33fa3ef273ece04682b16c989459f9aae668f655f"
+  }
+ ],
+ "trocas_gate": [],
+ "recibos": [
+  "Construí as 9 tarefas nesta sessão, sem um agente novo por tarefa: são poucos arquivos, acoplados (modo default do sdd-build). Para desfazer: refazer a tarefa com references/executor.md."
+ ],
+ "repeticao": {
+  "chave": "",
+  "n": 0
+ },
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 0 de 3.",
+ "parada_gate": "",
+ "avisou_paradas": false
+}
