@@ -348,3 +348,4 @@ corte: v2.31.1
 - por que: o aluno é interrompido no meio da frente (cliente, e-mail) e, ao voltar, não lembra o que é a frente, em que fatia e tarefa estava nem o que seria feito
 - prioridade: alta
 - esforco: girafa
+- branch: f78-cartao-de-retomada
