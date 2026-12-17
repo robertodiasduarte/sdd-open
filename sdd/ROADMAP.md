@@ -349,3 +349,7 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 - branch: f78-cartao-de-retomada
+
+## F79 Revisor das Normas Brasileiras de Contabilidade (sdd-nbc)
+- features: SDD_NBC
+- branch: sdd-nbc
