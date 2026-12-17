@@ -341,3 +341,10 @@ corte: v2.31.1
 - por que: teste que só procura um texto passa mesmo com o código quebrado
 - prioridade: média
 - esforco: girafa
+
+## F78 Cartão de retomada: onde estou na frente, na fatia e na tarefa
+- features: CARTAO_RETOMADA
+- proxima: /sdd-brainstorm: de onde o script deriva a tarefa em andamento durante o build
+- por que: o aluno é interrompido no meio da frente (cliente, e-mail) e, ao voltar, não lembra o que é a frente, em que fatia e tarefa estava nem o que seria feito
+- prioridade: alta
+- esforco: girafa
