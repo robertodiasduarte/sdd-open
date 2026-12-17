@@ -1,12 +1,12 @@
 $ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at002
-# sabotagem: sdd/bin/cartao.sh: «"tarefa %d de %d" % (feitas + 1, total)» → «"tarefa %d de %d" % (feitas, total)» (cópia de HEAD 48a2d02f)
+# sabotagem: sdd/bin/cartao.sh: «"tarefa %d de %d" % (feitas + 1, total)» → «"tarefa %d de %d" % (feitas, total)» (cópia de HEAD ccf9b86e)
 # sem a sabotagem: exit 0
 .F.
 ======================================================================
 FAIL: test_at002_primeira_pendente_com_o_proposito (test_f78_cartao.AT002_Tarefa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.Yvz0N0/copia/tests/test_f78_cartao.py", line 121, in test_at002_primeira_pendente_com_o_proposito
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.wWsfPV/copia/tests/test_f78_cartao.py", line 133, in test_at002_primeira_pendente_com_o_proposito
     self.assertEqual(self.linha(linhas, "Fase"), "Build em andamento, tarefa 3 de 5")
 AssertionError: 'Build em andamento, tarefa 2 de 5' != 'Build em andamento, tarefa 3 de 5'
 - Build em andamento, tarefa 2 de 5
@@ -16,7 +16,7 @@ AssertionError: 'Build em andamento, tarefa 2 de 5' != 'Build em andamento, tare
 
 
 ----------------------------------------------------------------------
-Ran 3 tests in 2.302s
+Ran 3 tests in 2.363s
 
 FAILED (failures=1)
 [exit=1]

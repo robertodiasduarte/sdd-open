@@ -1,12 +1,12 @@
 $ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at005
-# sabotagem: sdd/bin/cartao.sh: «if not itens:» → «if itens is None:» (cópia de HEAD 48a2d02f)
+# sabotagem: sdd/bin/cartao.sh: «if not itens:» → «if itens is None:» (cópia de HEAD ccf9b86e)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_at005_sem_lista_e_lista_sem_caixinhas (test_f78_cartao.AT005_SemLista)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.h11ctK/copia/tests/test_f78_cartao.py", line 194, in test_at005_sem_lista_e_lista_sem_caixinhas
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.cP5E5s/copia/tests/test_f78_cartao.py", line 214, in test_at005_sem_lista_e_lista_sem_caixinhas
     self.assertEqual(self.linha(linhas, "Fase"), "Build em andamento, tarefa não registrada")
 AssertionError: 'Build em andamento, 0 de 0 tarefas prontas' != 'Build em andamento, tarefa não registrada'
 - Build em andamento, 0 de 0 tarefas prontas
@@ -14,7 +14,7 @@ AssertionError: 'Build em andamento, 0 de 0 tarefas prontas' != 'Build em andame
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.736s
+Ran 1 test in 0.803s
 
 FAILED (failures=1)
 [exit=1]
