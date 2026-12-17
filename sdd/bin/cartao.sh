@@ -201,10 +201,10 @@ def frentes_da_branch():
     rc, fila = git("show", m.group(1) + ":sdd/ROADMAP.md")
     achadas, atual = [], None
     for l in re.sub(r"<!--.*?-->", "", fila if rc == 0 else "", flags=re.S).splitlines():
-        t = re.match(r"^##\s+([A-Za-z0-9_]+)\s+(\S.*)$", l)
+        t = re.match(r"^##\s+(\S+)\s*(.*)$", l)
         c = re.match(r"^- (branch|features):\s*(.*?)\s*$", l)
         if t:
-            atual = {"id": t.group(1), "nome": t.group(2), "branch": "", "features": ""}
+            atual = {"id": t.group(1), "nome": t.group(2).strip() or t.group(1), "branch": "", "features": ""}
             achadas.append(atual)
         elif c and atual:
             atual[c.group(1)] = c.group(2)
@@ -294,7 +294,7 @@ def fase_de(feature):
     tem = set(ABERTAS.get(feature, ()))
     for doc, fase in (("features/ESCOPO", "escopo"), ("features/BRAINSTORM", "brainstorm"), ("features/DEFINE", "define"),
                       ("reviews/UX_REVIEW", "ux-review"), ("features/DESIGN", "design"),
-                      ("reports/BUILD_REPORT", "build"), ("reports/progress/PROGRESS", "progresso")):
+                      ("reports/BUILD_REPORT", "build")):   # a lista só conta se esta branch mexeu nela (ABERTAS)
         if os.path.isfile(os.path.join(RAIZ, "sdd", *("%s_%s.md" % (doc, feature)).split("/"))):
             tem.add(fase)
     construindo = "progresso" in tem and not tem & {"build", "release"}
@@ -356,7 +356,8 @@ def fatias(fid):
     for l in roadmap("fatias", fid)[1].splitlines():
         m = re.match(r"^\W*s([1-9][0-9]*) · (publicada|em construção|planejada|descartada)([^·]*)(?: · ([^·]+?) · (.+))?$", l)
         if m:
-            saida[int(m.group(1))] = (m.group(2), limpo(m.group(4), TETO_NOME) + ": " + limpo(m.group(5)) if m.group(4) else "")
+            saida[int(m.group(1))] = (m.group(2), limpo(m.group(4), TETO_NOME) + ": " + limpo(m.group(5))
+                                     if m.group(4) and m.group(2) != "descartada" else "")
     return saida
 
 
@@ -378,8 +379,9 @@ if FRENTE:
     m = FATIA.match(FEATURE or "")
     n = int(m.group(2)) if m else 1 if FEATURE else next((k for k, x in lidas.items() if x[0] == "planejada"), None)
     if n:
-        texto = lidas.get(n, ("", ""))[1]
-        linhas.append("Fatia: s%d%s" % (n, ", " + texto if texto else " (sem descrição registrada)"))
+        estado, texto = lidas.get(n, ("", ""))   # o motivo do descarte pode ter " · " e confundir os campos: só o estado
+        sem = " (fatia descartada)" if estado == "descartada" else " (sem descrição registrada)"
+        linhas.append("Fatia: s%d%s" % (n, ", " + texto if texto else sem))
 else:
     linhas.append("Feature: " + limpo(FEATURE))
     linhas.append("Para quê: " + (limpo(para_que(FEATURE)) or "não registrado"))

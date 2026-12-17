@@ -114,6 +114,18 @@ class AT001_ComAFila(Base):
         self.assertEqual(self.linha(linhas, "Fase"), "ainda não começou")
 
 
+    def test_at001_frente_sem_nome_nao_empresta_a_anterior(self):
+        self.com_fila(FILA.replace("## F2 Blog", "## F2"))
+        self.poe(define=DEFINE)
+        self.assertEqual(self.linha(self.cartao()[0], "Frente"), "F2 (F2)")
+
+    def test_at001_fatia_descartada_com_ponto_no_motivo(self):
+        self.escreve(self.semente, "sdd/fatias/F2.md", FATIAS + "- s3 · Velha · coisa velha · descartada 2026-12-01: caro · sem uso\n")
+        self.com_fila(FILA.replace("F2 Blog", "F2 Blog novo"))
+        self.poe(define=DEFINE, feat="F2_BLOG_s3")
+        self.assertEqual(self.linha(self.cartao()[0], "Fatia"), "s3 (fatia descartada)")
+
+
 class AT002_Tarefa(Base):
     def test_at002_primeira_pendente_com_o_proposito(self):
         self.poe(design=DESIGN, progress=lista(2))
@@ -151,6 +163,14 @@ class AT003_Fase(Base):
         linhas, _ = self.cartao()
         self.assertEqual(self.linha(linhas, "Fase"), "Build, concluída")
         self.assertIn("publicar", self.linha(linhas, "Agora"))
+
+    def test_at003_lista_antiga_da_branch_padrao_nao_reabre_o_build(self):
+        self.poe(progress=lista(5))
+        self.commit(self.a, "lista de uma entrega passada")
+        self.git(self.a, "push", "-q", "origin", "HEAD:main")
+        self.git(self.a, "fetch", "-q", "origin")
+        self.marca(("inicio", "define"))
+        self.assertEqual(self.linha(self.cartao()[0], "Fase"), "Define em andamento")
 
     def test_at003_fatia_do_sufixo(self):
         self.poe(define=DEFINE, feat="F2_BLOG_s2")
@@ -290,7 +310,7 @@ class AT009_Textos(unittest.TestCase):
 
     def test_at009_build(self):
         txt = self.ler(SKILLS / "sdd-build" / "SKILL.md")
-        for t in ("sdd/reports/progress/PROGRESS_{F}.md", "`- [ ] <arquivo>`", "`- [x]`", "em todo modo", "nunca a recrie"):
+        for t in ("sdd/reports/progress/PROGRESS_{F}.md", "`- [ ] <arquivo>`", "`- [x]`", "em todo modo", "nunca a recrie", "acrescente uma linha"):
             self.assertIn(t, txt)
         self.assertIn("- [ ]", self.ler(SKILLS / "sdd-build" / "references" / "modos-e-retry.md"))
 

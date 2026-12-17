@@ -1,6 +1,6 @@
 ---
 name: sdd-roadmap
-description: Conduz a fila de frentes do projeto (sdd/ROADMAP.md, a ordem das frentes, features e fatias acima de uma feature) - "onde estou?", o que vem agora, incluir uma frente ou uma feature, reordenar, encerrar, descartar (lembrando quem depende), adotar a fila num projeto que ainda não tem, revisão semanal e onde entra uma ideia nova. Lê pelo roadmap.sh e grava só pelo roadmap-gravar.sh, que muda a fila num commit sobre a branch padrão do remoto, com um OK antes de enviar. Use quando o usuário disser /sdd-roadmap, "onde estou", "voltei", "o que eu faço agora", "qual a próxima frente", "põe isso na fila", "muda a ordem", "encerra a frente", "descarta a frente", "quero começar a usar a fila", e quando a sdd-new-session abrir uma frente num projeto com a fila.
+description: Conduz a fila de frentes do projeto (sdd/ROADMAP.md, a ordem das frentes, features e fatias acima de uma feature) - "onde estou?", o que vem agora, incluir uma frente ou uma feature, reordenar, encerrar, descartar (lembrando quem depende), adotar a fila num projeto que ainda não tem, revisão semanal e onde entra uma ideia nova. Lê pelo roadmap.sh e grava só pelo roadmap-gravar.sh, que muda a fila num commit sobre a branch padrão do remoto, com um OK antes de enviar. Use quando o usuário disser /sdd-roadmap, "onde estou", "voltei", "mostra a fila", "o que eu faço agora", "qual a próxima frente", "põe isso na fila", "muda a ordem", "encerra a frente", "descarta a frente", "quero começar a usar a fila", e quando a sdd-new-session abrir uma frente num projeto com a fila.
 compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ do SDD Open no projeto.
 license: MIT
 metadata:
@@ -31,7 +31,7 @@ Quem usa esta skill, em geral, nunca usou git nem terminal.
 
 | Etapa | Nome para o aluno | O que acontece |
 |---|---|---|
-| 1 | Ler | `roadmap.sh estado`, `proximo` e `lint`: a fila como está |
+| 1 | Ler | em "onde estou", o `cartao.sh`; no resto, `roadmap.sh estado`, `proximo` e `lint`: a fila como está |
 | 2 | Decidir | a mudança, em palavras, com quem ela afeta |
 | 3 | Mostrar | o gravador sem `--push`: a mudança linha a linha, nada enviado |
 | 4 | Gravar | o OK e o gravador com `--push` |

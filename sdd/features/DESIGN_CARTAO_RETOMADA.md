@@ -229,6 +229,10 @@ N.A. — sem banco. Tempo do comando: menos de 5 s neste repositório (0,8 s med
 
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
+| AT-001 | `sdd/bin/cartao.sh` | `secao(ficha, "Objetivo")` | `secao(ficha, "Benefícios")` | o "para quê" errado |
+| AT-003 | `sdd/bin/cartao.sh` | `if ultima and ORDEM.index(ultima[1]) >= doc:` | `if ultima:` | marca velha esconde documento novo |
+| AT-004 | `sdd/bin/cartao.sh` | `for f in achadas if f["branch"] == BRANCH]` | `for f in achadas]` | frente de outra branch |
+| AT-006 | `sdd/bin/cartao.sh` | `if datas[-1][0] == datas[-2][0]:` | `if False:` | feature escolhida por palpite |
 | AT-002 | `sdd/bin/cartao.sh` | `"tarefa %d de %d" % (feitas + 1, total)` | `"tarefa %d de %d" % (feitas, total)` | a tarefa errada |
 | AT-005 | `sdd/bin/cartao.sh` | `if not itens:` | `if itens is None:` | lista sem caixinhas lida como pronta |
 | AT-007 | `sdd/bin/cartao.sh` | `if len(texto) <= teto:` | `if True:` | texto sem corte |
@@ -249,6 +253,7 @@ N.A. — sem banco. Tempo do comando: menos de 5 s neste repositório (0,8 s med
 |---------|------|--------|---------|
 | 1.0 | 2026-12-17 | design-agent | Decisions 1 a 6, 14 linhas no manifest |
 | 1.1 | 2026-12-17 | build-agent | sabotagem do AT-008: desliga as duas proteções de rede de uma vez, porque uma cobria a outra; fase pronta dita "concluída" |
+| 1.2 | 2026-12-17 | build-agent | raio de impacto: frente sem nome, fatia descartada e lista de progresso antiga; sabotagens de AT-001, AT-003, AT-004 e AT-006 |
 
 ---
 

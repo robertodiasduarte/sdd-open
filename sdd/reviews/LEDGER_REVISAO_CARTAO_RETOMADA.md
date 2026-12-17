@@ -6,7 +6,9 @@
 Engines: o revisor configurado, `codex`, parou por cota antes da rodada 1 (EXTERNAL_REVIEW_20261217-130744, exit 67); no lugar dele, revisor `openrouter:deepseek/deepseek-v4-pro`, auditor `openrouter:qwen/qwen3.7-plus`.
 
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 19 arquivos (limiar 8))
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 19 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
 | R1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | a linha "Frente: Blog novo (F2)" é conferida no clone completo (`self.cartao()` roda em `self.a`, que fez fetch da fila), não no clone parcial; o parcial só confere índice, objetos e foto; prova: `sdd/reports/evidence/CARTAO_RETOMADA/AT-008.log` verde e `AT-008.sabotagem.log` vermelho sem as proteções | nao | EXTERNAL_REVIEW_20261217-130804 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | o mesmo engano do R1 da rodada 1, agora do auditor: a frente é conferida no clone completo (`self.a`, com a fila já buscada), não no parcial; prova: `sdd/reports/evidence/CARTAO_RETOMADA/AT-008.log` verde | nao | EXTERNAL_REVIEW_20261217-132000 |

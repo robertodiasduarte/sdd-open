@@ -207,7 +207,7 @@ cartao:
   script: "`sdd/bin/cartao.sh`"
   doc: "`docs/fronts-queue.md`"
   argumentos: "[--feature <FEATURE>] [--raiz <pasta>]"
-  lista: "sdd/reports/progress/PROGRESS_<FEATURE>.md, gravada pela sdd-build em todo modo: - [ ] <arquivo> pendente, - [x] pronta"
+  lista: "sdd/reports/progress/PROGRESS_<FEATURE>.md, gravada pela sdd-build em todo modo (sem sdd/bin/, no modo web, só no ralph): - [ ] <arquivo> pendente, - [x] pronta"
   exits:
     ok: "0"
     nada_a_fazer: "10"

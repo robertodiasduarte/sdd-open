@@ -5,3 +5,5 @@
 {"ts":"2026-12-17T16:00:51Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-17T16:01:55Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"design"}
 {"ts":"2026-12-17T16:01:55Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-17T16:19:20Z","feature":"CARTAO_RETOMADA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CARTAO_RETOMADA.md"}
+{"ts":"2026-12-17T16:30:54Z","feature":"CARTAO_RETOMADA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CARTAO_RETOMADA.md"}

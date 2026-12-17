@@ -153,7 +153,8 @@ registre "modo fixado por flag". Detalhes em `references/modos-e-retry.md`.
 **A lista de progresso, em todo modo.** Antes da 1ª tarefa, grave `sdd/reports/progress/PROGRESS_{F}.md`: a linha
 `# PROGRESS: {F}`, uma linha em branco e uma linha `- [ ] <arquivo>` por item do manifest, na ordem do manifest, com o
 caminho como está nele. Se o arquivo já existe (build retomado, ou o `sdd-drive.sh`), nunca a recrie: continue da
-primeira `- [ ]`. É dela que o cartão de retomada (`bash sdd/bin/cartao.sh`) tira a tarefa em andamento.
+primeira `- [ ]` e, se o manifest cresceu, acrescente uma linha `- [ ]` por item novo. A lista entra nos commits do
+build. É dela que o cartão de retomada (`bash sdd/bin/cartao.sh`) tira a tarefa em andamento.
 
 ### 4. Executar cada tarefa
 

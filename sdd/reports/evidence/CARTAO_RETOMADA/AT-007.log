@@ -1,7 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at007
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.722s
+Ran 1 test in 0.650s
 
 OK
 [exit=0]
