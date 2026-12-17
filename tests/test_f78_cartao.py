@@ -264,6 +264,7 @@ class AT008_SoLe(Base):
         parcial = self.tmp / "parcial"
         self.git(self.bare, "config", "uploadpack.allowFilter", "true")
         self.git(self.a, "push", "-q", "origin", "blog")
+        self.com_fila(FILA.replace("F2 Blog", "F2 Blog novo"))   # texto que só o remoto tem: ler a fila pediria rede
         self.git(self.tmp, "clone", "-q", "--filter=blob:none", "--branch", "blog", self.bare.as_uri(), str(parcial))
         objetos = self.git(parcial, "count-objects", "-v")
         antes, indice = self.foto(parcial), (parcial / ".git" / "index").read_bytes()
@@ -272,7 +273,7 @@ class AT008_SoLe(Base):
         self.assertEqual(self.git(parcial, "count-objects", "-v"), objetos, "buscou objeto no remoto")
         self.assertEqual(self.foto(parcial), antes)
         shutil.move(str(self.bare), str(self.tmp / "sumiu.git"))
-        self.assertEqual(self.linha(self.cartao()[0], "Frente"), "Blog (F2)")
+        self.assertEqual(self.linha(self.cartao()[0], "Frente"), "Blog novo (F2)")
 
 
 class AT009_Textos(unittest.TestCase):

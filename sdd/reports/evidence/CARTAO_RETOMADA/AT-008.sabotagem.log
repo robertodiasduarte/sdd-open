@@ -1,0 +1,9 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at008
+# sabotagem: sdd/bin/cartao.sh: «GIT_ALLOW_PROTOCOL=none » → «GIT_ALLOW_PROTOCOL=file » (cópia de HEAD 48a2d02f)
+# sem a sabotagem: exit 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.559s
+
+OK
+[exit=0]

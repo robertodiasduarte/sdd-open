@@ -232,7 +232,7 @@ N.A. — sem banco. Tempo do comando: menos de 5 s neste repositório (0,8 s med
 | AT-002 | `sdd/bin/cartao.sh` | `"tarefa %d de %d" % (feitas + 1, total)` | `"tarefa %d de %d" % (feitas, total)` | a tarefa errada |
 | AT-005 | `sdd/bin/cartao.sh` | `if not itens:` | `if itens is None:` | lista sem caixinhas lida como pronta |
 | AT-007 | `sdd/bin/cartao.sh` | `if len(texto) <= teto:` | `if True:` | texto sem corte |
-| AT-008 | `sdd/bin/cartao.sh` | `GIT_ALLOW_PROTOCOL=none ` | `GIT_ALLOW_PROTOCOL=file ` | o remoto foi chamado |
+| AT-008 | `sdd/bin/cartao.sh` | ` GIT_ALLOW_PROTOCOL GIT_NO_LAZY_FETCH ` | ` ` | o remoto foi chamado |
 
 ---
 
@@ -248,6 +248,7 @@ N.A. — sem banco. Tempo do comando: menos de 5 s neste repositório (0,8 s med
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-17 | design-agent | Decisions 1 a 6, 14 linhas no manifest |
+| 1.1 | 2026-12-17 | build-agent | sabotagem do AT-008: desliga as duas proteções de rede de uma vez, porque uma cobria a outra |
 
 ---
 
