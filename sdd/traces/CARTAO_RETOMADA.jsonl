@@ -10,3 +10,4 @@
 {"ts":"2026-12-17T17:44:31Z","feature":"CARTAO_RETOMADA","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_CARTAO_RETOMADA.md"}
 {"ts":"2026-12-17T19:04:33Z","feature":"CARTAO_RETOMADA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CARTAO_RETOMADA.md"}
 {"ts":"2026-12-17T19:05:25Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-17T19:05:25Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"release"}
