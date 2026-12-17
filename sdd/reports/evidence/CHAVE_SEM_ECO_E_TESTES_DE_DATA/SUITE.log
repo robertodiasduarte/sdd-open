@@ -1,0 +1,27 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests
+(resumo: só o erro e o fecho; a saída inteira tem 263 linhas)
+======================================================================
+ERROR: test_calco_velho_sai_e_o_novo_fica (test_python_resolver.Limpeza)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_python_resolver.py", line 195, in test_calco_velho_sai_e_o_novo_fica
+    rc, out, err = self.roda_script('echo "$SDD_PYTHON_RESOLVIDO"\n')
+  File "~/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/test_python_resolver.py", line 54, in roda_script
+    return self.roda([BASH, script], self.tmp, e)
+  File "~/rdd-worktrees/sdd-open-f75-chave-sem-eco-e-testes-de-data/tests/apoio.py", line 309, in roda
+    r = subprocess.run(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/bin/bash', '<tmp>/sdd-open-f5ruhu29/script.sh']' timed out after 120 seconds
+
+----------------------------------------------------------------------
+Ran 4310 tests in 4053.402s
+
+FAILED (errors=1, skipped=11)
+[exit=1]

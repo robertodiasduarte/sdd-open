@@ -1,0 +1,7 @@
+$ PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin /usr/bin/python3 -B -m unittest discover -s tests -p test_python_resolver.py
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 16.590s
+
+OK
+[exit=0]
