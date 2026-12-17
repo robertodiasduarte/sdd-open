@@ -249,7 +249,8 @@ class PisoNoMacos(unittest.TestCase):
 
     def test_job_ubuntu_da_release_tem_folga_para_a_suite(self):
         # F19: a suíte levou 26 min no Ubuntu e o teto de 25 cancelou o job; a tag v2.10.0 ficou sem Release
-        self.assertRegex(job(RELEASE, "testes"), r"(?m)^    timeout-minutes: 45\b")
+        # F60: o teto de 45 cancelou a v2.59.0; o mesmo commit passou em 47 min no publish-gate
+        self.assertRegex(job(RELEASE, "testes"), r"(?m)^    timeout-minutes: 90\b")
 
     def test_piso_afirmado_e_python3_do_path_e_o_do_piso(self):
         # imprimir a versão não prova o piso: o passo sai ≠0 se a imagem trocar de Python ou de bash
