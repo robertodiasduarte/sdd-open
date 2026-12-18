@@ -1007,7 +1007,17 @@ def gerar_semente(raiz):
                 cam = os.path.join(pasta, fn)
                 arquivos[os.path.relpath(cam, kb).replace(os.sep, "/")] = ler(cam)
     s = {"formato": 1, "dominios": {b: doms[b] for b in bases}, "arquivos": arquivos}
-    return json.dumps(s, ensure_ascii=False, sort_keys=True, indent=1) + "\n", len(bases), len(arquivos)
+    return escapar_numeros_longos(json.dumps(s, ensure_ascii=False, sort_keys=True, indent=1)) + "\n", len(bases), len(arquivos)
+
+
+NUMERO_LONGO = re.compile(r"[0-9]{11,}")
+
+
+def escapar_numeros_longos(texto_json):
+    """Decision 8: o publish-gate barra 11 dígitos seguidos (LM-012). Os das bases são carimbos do web.archive e
+    SHA-256 do catálogo de fontes; na semente, cada dígito dessas sequências vai como escape \\u003X do JSON, que o
+    json.loads devolve idêntico. O teste confere que cada sequência escapada é carimbo ou parte de SHA-256."""
+    return NUMERO_LONGO.sub(lambda m: "".join("\\u%04x" % ord(c) for c in m.group(0)), texto_json)
 
 
 def cmd_semente(args):

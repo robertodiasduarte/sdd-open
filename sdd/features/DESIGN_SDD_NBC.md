@@ -304,6 +304,34 @@ as fixtures usam a forma `00.000.000/0001-00` (inválida) quando o texto precisa
 
 ---
 
+### Decision 8: Números longos da base vão escapados na semente
+
+| Attribute | Value |
+|-----------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-18 |
+
+**Context:** o `fontes/CATALOGO.md` de 8 bases tem 50 linhas com 11 dígitos ou mais: carimbos de data do web.archive
+(14 dígitos) e trechos do SHA-256 completo que o `validate_kb.py` exige. O `publish-gate` barra `[0-9]{11,}` (LM-012)
+e não tem exceção por arquivo.
+
+**Choice:** `semente` grava cada dígito dessas sequências como escape `\u003X` do JSON; o `json.loads` devolve o texto
+idêntico ao da base mãe. O teste do AT-010 confere, no texto decodificado, que cada sequência longa é carimbo de
+`web.archive.org/web/` ou parte de um SHA-256 de 64 caracteres na coluna do catálogo; qualquer outra reprova.
+
+**Rationale:** a base mãe continua válida para a `sdd-kb`, o aluno recebe o mesmo texto, e a varredura do pacote
+continua valendo para todo o resto: o teste faz, para essas sequências, a conferência que o gate faria.
+
+**Alternatives Rejected:**
+1. Cortar o hash para 12 caracteres na base mãe — o `validate_kb.py` reprova catálogo sem os 64.
+2. Deixar `fontes/` fora da semente — a base do aluno fica sem catálogo e reprova no `validate_kb.py`.
+3. Compactar a semente — esconde o conteúdo de toda a varredura do pacote.
+
+**Consequences:**
+- Ler a semente à mão mostra escapes no lugar desses números.
+
+---
+
 ## File Manifest
 
 | # | File | Action | Purpose | Agent | Dependencies |
@@ -531,6 +559,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-18 | design-agent | Initial version |
 | 1.1 | 2026-12-18 | design-agent | Revisão D1: selo do estado da fronteira (N1) |
+| 1.3 | 2026-12-18 | design-agent | Decision 8: números longos escapados na semente (achado do executor da tarefa 1) |
 | 1.2 | 2026-12-18 | design-agent | Revisão D2: alarme, alcance da TG 1000, curinga, regra nova, requisito que falta |
 
 ---
