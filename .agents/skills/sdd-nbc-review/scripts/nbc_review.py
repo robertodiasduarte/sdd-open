@@ -422,16 +422,15 @@ RE_ID_SOLTO = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
 VAZIO = ("", "—", "-", "…", "...", "{…}")
 
 
+RE_ID_NO_TEXTO = re.compile(r"(?<![A-Za-z0-9-])[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?![A-Za-z0-9-])")
+RE_ID_NO_ALVO = re.compile(r"rules/([A-Za-z][A-Za-z0-9-]*)\.md", re.I)
+
+
 def ids_de(texto):
-    # com link e soltos: um id solto ao lado de um link também é citação (avaliação, ciclo 1, achado 1)
-    ids = RE_ID.findall(texto)
-    for alvo in re.findall(r"\]\(([^)]*)\)", texto):   # o alvo rules/<ID>.md também cita (ciclo 2, achado 2)
-        m = re.search(r"rules/([^/]+?)\.md(?:#.*)?$", alvo.strip())
-        if m and RE_ID_SOLTO.match(m.group(1)) and m.group(1) not in ids:
-            ids.append(m.group(1))
-    sem_links = RE_ID.sub(" ", re.sub(r"\[[^\]]*\]\([^)]*\)", " ", texto))
-    for t in re.split(r"[\s,;·()/]+", sem_links.strip()):
-        t = t.strip("`*")
+    """Todo id citado: no rótulo, no alvo `rules/<ID>.md` de qualquer link e solto, com qualquer pontuação em volta
+    (avaliação do Build, ciclos 1, 2 e 3)."""
+    ids = []
+    for t in RE_ID_NO_ALVO.findall(texto) + RE_ID_NO_TEXTO.findall(texto):
         if RE_ID_SOLTO.match(t) and t not in ids:
             ids.append(t)
     return ids

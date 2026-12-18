@@ -345,6 +345,17 @@ class Conferir(Projeto):
         self.assertIn("TG25-VELHA está fora do funil", out)
         self.assertIn("NAO-EXISTE não existe em sdd/kb/", out)
 
+    def test_at005_id_com_pontuacao_em_volta_tambem_e_conferido(self):
+        # avaliação, ciclo 3, achado 1: ponto, dois-pontos, sublinhado, aspas, travessão e alvo com título
+        for sufixo in (" e TG25-VELHA.", " TG25-VELHA:", " _TG25-VELHA_", ' "TG25-VELHA"', " —TG25-VELHA",
+                       ' [ver](../kb/x/rules/TG25-VELHA.MD "t")'):
+            with self.subTest(sufixo):
+                rel = rel_ok().replace("- **Regras:** [TG25-PROVISAO](../kb/x/rules/TG25-PROVISAO.md)",
+                                       "- **Regras:** [TG25-PROVISAO](../kb/x/rules/TG25-PROVISAO.md)" + sufixo)
+                rc, out = self.conferir(rel)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("TG25-VELHA está fora do funil", out)
+
     def test_at006_at_sem_veredito_com_dois_ou_veredito_invalido(self):
         casos = {
             "AT-002 sem veredito": [("AT-001", "divergente", ["TG25-PROVISAO"], "A1")],
