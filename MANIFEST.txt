@@ -405,6 +405,7 @@ sdd/bin/adversarial-review-gate.sh
 sdd/bin/adversarial-review.sh
 sdd/bin/assinatura-frase.sh
 sdd/bin/avaliador-guard.sh
+sdd/bin/cartao.sh
 sdd/bin/carteira.sh
 sdd/bin/contexto-lint.sh
 sdd/bin/contraste.sh
@@ -1050,4 +1051,5 @@ tests/test_f66_abertura.py
 tests/test_f73_upgrade_atrasado.py
 tests/test_f74_codigo_fonte.py
 tests/test_f75_chave_e_data.py
+tests/test_f78_cartao.py
 tests/test_f79_nbc_review.py

@@ -1,0 +1,20 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at001
+# sabotagem: sdd/bin/cartao.sh: «secao(ficha, "Objetivo")» → «secao(ficha, "Benefícios")» (cópia de HEAD ccf9b86e)
+# sem a sabotagem: exit 0
+F...
+======================================================================
+FAIL: test_at001_cartao_inteiro (test_f78_cartao.AT001_ComAFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EmDlqT/copia/tests/test_f78_cartao.py", line 106, in test_at001_cartao_inteiro
+    self.assertEqual(self.linha(linhas, "Para quê"), "Publicar posts com OBJ_MARCA.")
+AssertionError: 'BEN_MARCA mais leitores.' != 'Publicar posts com OBJ_MARCA.'
+- BEN_MARCA mais leitores.
++ Publicar posts com OBJ_MARCA.
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.616s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at008
+F
+======================================================================
+FAIL: test_at008_nada_muda_e_o_remoto_nao_e_chamado (test_f78_cartao.AT008_SoLe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 270, in test_at008_nada_muda_e_o_remoto_nao_e_chamado
+    self.cartao(cwd=parcial)
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 86, in cartao
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/sdd/bin/cartao.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.663s
+
+FAILED (failures=1)
+[exit=1]

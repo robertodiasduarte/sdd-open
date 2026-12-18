@@ -1,0 +1,25 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at006
+# sabotagem: sdd/bin/cartao.sh: «if datas[-1][0] == datas[-2][0]:» → «if False:» (cópia de HEAD ccf9b86e)
+# sem a sabotagem: exit 0
+.F..
+======================================================================
+FAIL: test_at006_duas_features (test_f78_cartao.AT006_ForaDaFrente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9U1KSD/copia/tests/test_f78_cartao.py", line 233, in test_at006_duas_features
+    _, err = self.cartao(rc=20)
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9U1KSD/copia/tests/test_f78_cartao.py", line 86, in cartao
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 0 != 20 : Feature: UMA
+Para quê: Publicar posts sem programador. Com agenda.
+Fase: Define, concluída
+Agora: decidir como construir e quais arquivos mudam (peça o Design)
+Espera de você: não fica registrado no projeto; veja a última mensagem da conversa
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.455s
+
+FAILED (failures=1)
+[exit=1]

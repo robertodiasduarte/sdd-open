@@ -1,0 +1,20 @@
+$ /usr/bin/python3 -B $S/at0102.py . $S
+OK   ATUAL chave: inteira ao ver a frase, read atrasado 1 s | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+OK   ATUAL chave: 5 pedacos a cada 0,4 s atravessando o inicio do read | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+OK   ATUAL chave: Enter como CR | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+OK   ATUAL chave: sem atraso | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+OK   ATUAL token: inteira ao ver a frase, read atrasado 1 s | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+OK   ATUAL token: 5 pedacos a cada 0,4 s atravessando o inicio do read | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+OK   ATUAL token: Enter como CR | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+OK   ATUAL token: sem atraso | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+RUIM ANTES(f7f087d4) chave: inteira ao ver a frase, read atrasado 1 s | rc=0 eco_na_frase=True eco_no_fim=True termios_igual=True vazou=True gravou_certo=True modo=0o600 timeout=False 
+RUIM ANTES(f7f087d4) chave: 5 pedacos a cada 0,4 s atravessando o inicio do read | rc=0 eco_na_frase=True eco_no_fim=True termios_igual=True vazou=True gravou_certo=True modo=0o600 timeout=False 
+RUIM ANTES(f7f087d4) chave: Enter como CR | rc=0 eco_na_frase=True eco_no_fim=True termios_igual=True vazou=True gravou_certo=True modo=0o600 timeout=False 
+OK   ANTES(f7f087d4) chave: sem atraso | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+RUIM ANTES(f7f087d4) token: inteira ao ver a frase, read atrasado 1 s | rc=0 eco_na_frase=True eco_no_fim=True termios_igual=True vazou=True gravou_certo=True modo=0o600 timeout=False 
+RUIM ANTES(f7f087d4) token: 5 pedacos a cada 0,4 s atravessando o inicio do read | rc=0 eco_na_frase=True eco_no_fim=True termios_igual=True vazou=True gravou_certo=True modo=0o600 timeout=False 
+RUIM ANTES(f7f087d4) token: Enter como CR | rc=0 eco_na_frase=True eco_no_fim=True termios_igual=True vazou=True gravou_certo=True modo=0o600 timeout=False 
+OK   ANTES(f7f087d4) token: sem atraso | rc=0 eco_na_frase=False eco_no_fim=True termios_igual=True vazou=False gravou_certo=True modo=0o600 timeout=False 
+OK ATUAL chave: 40 repeticoes sem atraso, certas=40
+OK ATUAL token: 40 repeticoes sem atraso, certas=40
+[exit=0]

@@ -203,6 +203,18 @@ slot:
     uso: "64"
   argumentos: "os arquivos vão no fim do comando, um por argumento"
 
+cartao:
+  script: "`sdd/bin/cartao.sh`"
+  doc: "`docs/fronts-queue.md`"
+  argumentos: "[--feature <FEATURE>] [--raiz <pasta>]"
+  lista: "sdd/reports/progress/PROGRESS_<FEATURE>.md, gravada pela sdd-build em todo modo (sem sdd/bin/, no modo web, só no ralph): - [ ] <arquivo> pendente, - [x] pronta"
+  exits:
+    ok: "0"
+    nada_a_fazer: "10"
+    bloqueado: "20"
+    uso: "64"
+  garantias: "só leitura, sem rede; o cartão no stdout (até 8 linhas), o RESULTADO no stderr; o que não está registrado é dito, nunca deduzido"
+
 roadmap:
   script: "`sdd/bin/roadmap.sh`"
   fila: "sdd/ROADMAP.md do projeto (não vem no pacote), lida da branch padrão: origin/<project.default_branch>, ou a local"

@@ -1,0 +1,93 @@
+$ test -f tests/test_f75_chave_e_data.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f75*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f28_revisores.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f42*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f62*.py'
+PASS: check-versions — 27 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.p2ZLn5ZieU — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ✅ tree and manifest match in both directions
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+  ✅ docs present, cross-linked, attribution in place
+──────────────────────────────────────────────────────────────────
+✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 49.176s
+
+OK
+AT-001 (PASS 1 · FAIL 0)
+AT-002 (PASS 1 · FAIL 0)
+AT-007 (PASS 14 · FAIL 0)
+AT-008 (PASS 1 · FAIL 0)
+AT-009 (PASS 3 · FAIL 0)
+AT-006 (PASS 3 · FAIL 0)
+AT-003 (PASS 6 · FAIL 0)
+AT-004 (PASS 8 · FAIL 0)
+AT-005 (PASS 4 · FAIL 0)
+.....................................⏱ 10.3 s: /bin/bash ./.agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh --testa (test_f28_revisores.Testar.test_R19_teto_de_10_s_pela_chamada_inteira)
+................
+----------------------------------------------------------------------
+Ran 53 tests in 29.480s
+
+OK
+..........................................
+----------------------------------------------------------------------
+Ran 42 tests in 19.329s
+
+OK
+AT-001 guardar e conferir (PASS 9 · FAIL 0)
+AT-001 troca (PASS 2 · FAIL 0)
+AT-002 valor inválido (PASS 3 · FAIL 0)
+AT-002 ajuda (PASS 2 · FAIL 0)
+AT-002 link (PASS 2 · FAIL 0)
+AT-002 nome e uso (PASS 8 · FAIL 0)
+AT-002 sem tty (PASS 3 · FAIL 0)
+AT-003 crlf (PASS 2 · FAIL 0)
+AT-003 entrega (PASS 4 · FAIL 0)
+AT-003 HOME (PASS 2 · FAIL 0)
+AT-004 ausente (PASS 2 · FAIL 0)
+AT-005 permissão (PASS 3 · FAIL 0)
+AT-005 conferir (PASS 2 · FAIL 0)
+AT-005 link (PASS 3 · FAIL 0)
+AT-006 worktree (PASS 2 · FAIL 0)
+AT-006 o arquivo vence (PASS 3 · FAIL 0)
+AT-006 git config (PASS 2 · FAIL 0)
+AT-007 fila mais nova (PASS 6 · FAIL 0)
+AT-008 recusa (PASS 4 · FAIL 0)
+AT-008 outro exit (PASS 3 · FAIL 0)
+AT-009 pulado (PASS 2 · FAIL 0)
+AT-009 sem token (PASS 2 · FAIL 0)
+AT-009 variável de ambiente (PASS 3 · FAIL 0)
+AT-010 docs (PASS 5 · FAIL 0)
+AT-010 script (PASS 2 · FAIL 0)
+AT-010 skills (PASS 5 · FAIL 0)
+N1 pasta atalho (PASS 3 · FAIL 0)
+N3 pasta aberta (PASS 5 · FAIL 0)
+R1 pasta aberta (PASS 4 · FAIL 0)
+R2 pasta no lugar do arquivo (PASS 2 · FAIL 0)
+N3 guardar com pasta atalho (PASS 3 · FAIL 0)
+R2 conferir com pasta atalho (PASS 3 · FAIL 0)
+R1 pasta sdd aberta (PASS 5 · FAIL 0)
+R1 nome inválido sem eco (PASS 4 · FAIL 0)
+R2 FIFO (PASS 3 · FAIL 0)
+R3 token com caractere estranho (PASS 12 · FAIL 0)
+N2 nome sem eco (PASS 20 · FAIL 0)
+R1 token grande demais (PASS 3 · FAIL 0)
+R2 guardar fecha a pasta sdd (PASS 4 · FAIL 0)
+R3 conferir confere o valor (PASS 6 · FAIL 0)
+R1 conferir e a quebra de linha (PASS 6 · FAIL 0)
+R2 conferir com arquivo ilegível (PASS 3 · FAIL 0)
+...........................................................................................................
+----------------------------------------------------------------------
+Ran 107 tests in 173.869s
+
+OK
+[exit=0]

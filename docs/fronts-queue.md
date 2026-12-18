@@ -46,6 +46,24 @@ use the network, and exit `11` with no warning when the queue does not exist.
 | `bash sdd/bin/roadmap.sh lint` | writing errors in the queue (fail) and drift from the disk (warn) | `0` · `2` |
 | `bash sdd/bin/roadmap.sh codigo <FEATURE>` | the feature's catalog code, `CODIGO: F<n>.<k>` (see below); `<FEATURE>_s<m>` gives `CODIGO: F<n>.<k>/s<m>` | `0` · `10` no code · `2` · `64` |
 
+**The resume card: `cartao.sh`.** `estado` shows the whole queue; whoever comes back from an interruption wants only
+the work of the folder they are in. `bash sdd/bin/cartao.sh` answers in up to 8 lines: the front, what it is for, the
+slice, the phase, the task in progress and how to see the queue. In the conversation, ask "onde estou?" or "voltei".
+
+| Command | Answers | Exit codes |
+|---|---|---|
+| `bash sdd/bin/cartao.sh [--feature <FEATURE>] [--raiz <dir>]` | the card of this folder's branch | `0` · `10` outside a front (default branch, detached HEAD, nothing started) · `20` more than one open feature: pick one with `--feature` · `64` |
+
+- **Where it comes from.** The front, from the queue (the one with this folder's branch); "Para quê", from the
+  Objetivo of the front's card; the slice, from `roadmap.sh fatias`; the phase, from the documents the branch changed
+  and the last phase mark; the task, from the first `- [ ]` of `sdd/reports/progress/PROGRESS_<FEATURE>.md`, which
+  `sdd-build` writes in every build.
+- **What is not recorded is said so**, never guessed: "tarefa não registrada", "sem descrição registrada". What waits
+  for you exists only in the conversation.
+- **Without the queue**, or on a branch with no front, the smaller card comes out: feature, what for, phase and task.
+- Read-only and offline. The card goes to stdout; `RESULTADO:` goes to stderr. Each project text becomes one line, up
+  to 160 characters, with no control characters.
+
 **A front is closed** when it has `decisao:`, or the last ledger of each of its features is `shipado`, and no worktree
 or branch of it is still open. When in doubt, the lower state wins: a `pausa` ledger or an open worktree keeps it open.
 

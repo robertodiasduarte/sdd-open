@@ -1,0 +1,29 @@
+$ python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at001
+FF
+======================================================================
+FAIL: test_at001_cartao_inteiro (test_f78_cartao.AT001_ComAFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 102, in test_at001_cartao_inteiro
+    linhas, err = self.cartao()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 86, in cartao
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/sdd/bin/cartao.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_at001_frente_sem_nada_comecado_mostra_a_primeira_planejada (test_f78_cartao.AT001_ComAFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 112, in test_at001_frente_sem_nada_comecado_mostra_a_primeira_planejada
+    linhas, _ = self.cartao()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 86, in cartao
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/sdd/bin/cartao.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.801s
+
+FAILED (failures=2)
+[exit=1]

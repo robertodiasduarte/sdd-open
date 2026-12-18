@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at007
+F
+======================================================================
+FAIL: test_at007_uma_linha_ate_160_sem_controle (test_f78_cartao.AT007_Texto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 250, in test_at007_uma_linha_ate_160_sem_controle
+    linhas, _ = self.cartao()
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/tests/test_f78_cartao.py", line 86, in cartao
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 127 != 0 : /bin/bash: /Users/robertoduarte/rdd-worktrees/sdd-open-f78-cartao-de-retomada/sdd/bin/cartao.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.505s
+
+FAILED (failures=1)
+[exit=1]

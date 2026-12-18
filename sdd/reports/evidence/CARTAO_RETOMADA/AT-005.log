@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at005
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.022s
+
+OK
+[exit=0]

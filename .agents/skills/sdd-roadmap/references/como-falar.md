@@ -11,6 +11,7 @@ Quem chama a roadmap quer saber o que fazer agora, ou mudar a ordem das frentes.
 - fila (`sdd/ROADMAP.md`) — "a lista, em ordem, das frentes; a primeira é a próxima";
 - branch padrão — "a versão principal do projeto, de onde todas as frentes nascem (em geral, a main)";
 - aberta — "frente com trabalho começado e não terminado";
+- cartão de retomada — "até 8 linhas que lembram qual é o trabalho desta pasta e em que tarefa ele parou";
 - descartada — "frente que saiu da fila sem ser entregue: quem dependia dela fica bloqueado";
 - ficha — "uma página por frente com o objetivo, os benefícios, as funções e o que já se sabe dela";
 - prioridade — "uma etiqueta (alta, média, baixa) que não muda a ordem da fila";
@@ -29,6 +30,21 @@ Quem chama a roadmap quer saber o que fazer agora, ou mudar a ordem das frentes.
   conhecido), dadas uma vez só; ficam em sdd/TESE.md e não saem no quadro publicado";
 - contradiz a tese — "a frente vai contra uma frase da sua tese, citada palavra por palavra; ela fica no máximo em
   estacionar, e a decisão é sua".
+
+## Exemplo — o cartão de retomada (Onde estou)
+
+O aluno volta de uma reunião e escreve "voltei". O cartão vem do `bash sdd/bin/cartao.sh`, como está; só a linha
+"Espera de você" é trocada pela última pergunta sem resposta da conversa:
+
+> Frente: Relatório mensal (F4)
+> Para quê: O cliente recebe o relatório do mês sem ninguém montar planilha.
+> Fatia: s1, Tela do relatório: escolher o mês e ver os totais
+> Fase: Build em andamento, tarefa 3 de 5
+> Agora: src/totais.py: soma as entradas e as saídas do mês
+> Espera de você: escolher se o relatório abre no mês atual ou no anterior
+> Fila inteira: peça "mostra a fila"
+
+Para continuar, diga *continue*; para ver as outras frentes, peça *mostra a fila*.
 
 ## Exemplo — pergunta curta da ficha (Incluir)
 

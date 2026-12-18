@@ -355,7 +355,7 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **Para que serve** | Cuida da **fila de frentes** (`sdd/ROADMAP.md`): a ordem em que as frentes de trabalho vão ser feitas. Responde "onde estou?" e "o que faço agora?", e muda a fila quando você decide. |
 | **Quando usar** | Quando o projeto tem mais de uma frente ao mesmo tempo; para pôr uma ideia nova na fila, mudar a ordem, encerrar ou descartar uma frente; na revisão semanal. A `sdd-new-session` a chama sozinha ao abrir uma frente num projeto com a fila. |
 | **Quando não usar** | Num projeto com uma feature só (sem a fila, nada muda em nenhuma skill); para mudar o que uma feature faz — isso é o Define. |
-| **Como pedir** | *"use a skill sdd-roadmap — onde estou?"*; *"mostra o quadro"*; *"põe o relatório mensal no fim da fila, com apetite de 20 horas"*; *"quero começar a usar a fila"* |
+| **Como pedir** | *"use a skill sdd-roadmap — onde estou?"*; *"voltei"* (um cartão curto: em que trabalho e em que tarefa você parou); *"mostra a fila"*; *"mostra o quadro"*; *"põe o relatório mensal no fim da fila, com apetite de 20 horas"*; *"quero começar a usar a fila"* |
 | **O que produz** | Um commit de uma linha no `sdd/ROADMAP.md` da branch padrão, depois do seu OK; o estado de cada frente (fase, publicado, aberta) é calculado na hora, nunca escrito. |
 | **O que vai perguntar** | A decisão (onde a frente entra, o que muda, por quê) e, antes de gravar, um OK só, com a mudança resumida. Ao descartar, quem depende da frente descartada. |
 
@@ -731,6 +731,9 @@ fechada.
 **Para retomar:** abra o agente na pasta da frente e cole o prompt de retomada que o handoff gerou. Ele
 manda ler `sdd/handoffs/HANDOFF_NOME.md` e traz o que a sessão nova precisa.
 
+**Parou no meio para atender alguém?** Na volta, escreva *"voltei"* na mesma conversa: a `sdd-roadmap` mostra, em
+poucas linhas, qual é o trabalho desta pasta, para que ele serve e em que tarefa ele parou.
+
 **Uma frente por assunto.** Se no meio da feature A surgir a urgência B, abra outra frente para B.
 Elas não se misturam — é para isso que a `sdd-new-session` existe.
 
@@ -758,7 +761,7 @@ As skills já tratam os casos abaixo. O que você precisa saber é só como reag
 | **A skill respondeu sem Status nem opções** | A skill pode não ter carregado, ou a versão é antiga. Confira a linha de identificação e rode o `doctor`. |
 | **A fase diz que faltam os revisores, ou a revisão parou por credencial do OpenRouter** | Peça a `sdd-configurar-revisores`: ela diz o que falta (a chave, o crédito, reabrir o agente) e conduz. Nunca cole a chave na conversa. |
 | **"Não reconheço este erro"** | Peça a `sdd-checar-ambiente` e, se persistir, copie a resposta e peça ajuda a quem conhece git. |
-| **Perdi a conversa** | Abra o agente na pasta da frente e cole o último prompt de retomada. Se não tiver, peça: *"leia sdd/handoffs/HANDOFF_NOME.md e me diga onde paramos"*. |
+| **Perdi a conversa** | Abra o agente na pasta da frente e cole o último prompt de retomada. Se não tiver, escreva *"voltei"* para ver em que tarefa o trabalho parou, e peça: *"leia sdd/handoffs/HANDOFF_NOME.md e me diga onde paramos"*. |
 
 **O que nunca fazer:**
 - rodar um comando copiado da internet "para destravar" — pergunte à skill primeiro;

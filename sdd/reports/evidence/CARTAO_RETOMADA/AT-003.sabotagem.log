@@ -1,0 +1,20 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at003
+# sabotagem: sdd/bin/cartao.sh: «if ultima and ORDEM.index(ultima[1]) >= doc:» → «if ultima:» (cópia de HEAD ccf9b86e)
+# sem a sabotagem: exit 0
+....F.
+======================================================================
+FAIL: test_at003_marca_velha_nao_esconde_documento_novo (test_f78_cartao.AT003_Fase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.F9tB3j/copia/tests/test_f78_cartao.py", line 159, in test_at003_marca_velha_nao_esconde_documento_novo
+    self.assertEqual(self.linha(self.cartao()[0], "Fase"), "Define, concluída")
+AssertionError: 'Brainstorm em andamento' != 'Define, concluída'
+- Brainstorm em andamento
++ Define, concluída
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.762s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,15 @@
+{"ts":"2026-12-17T15:33:58Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"brainstorm"}
+{"ts":"2026-12-17T15:56:01Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"brainstorm"}
+{"ts":"2026-12-17T15:56:48Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-17T16:00:50Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-17T16:00:51Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-17T16:01:55Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-17T16:01:55Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-17T16:19:20Z","feature":"CARTAO_RETOMADA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CARTAO_RETOMADA.md"}
+{"ts":"2026-12-17T16:30:54Z","feature":"CARTAO_RETOMADA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CARTAO_RETOMADA.md"}
+{"ts":"2026-12-17T17:44:31Z","feature":"CARTAO_RETOMADA","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_CARTAO_RETOMADA.md"}
+{"ts":"2026-12-17T19:04:33Z","feature":"CARTAO_RETOMADA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CARTAO_RETOMADA.md"}
+{"ts":"2026-12-17T19:05:25Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-17T19:05:25Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-12-17T19:07:32Z","feature":"CARTAO_RETOMADA","src":"curator","kind":"colher","exit":0,"deltas":9,"ajudou":9,"mordeu":0,"candidatos":0,"rejeitados":0,"promocoes":2,"sugestoes":0}
+{"ts":"2026-12-17T21:48:13Z","feature":"CARTAO_RETOMADA","src":"fase","evento":"fim","fase":"release"}

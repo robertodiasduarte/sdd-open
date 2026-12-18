@@ -1,0 +1,21 @@
+feature_id: CHAVE_SEM_ECO_E_TESTES_DE_DATA
+slice_id: s1
+versao: 2.60.1
+data: 2026-12-17
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes; a chave do OpenRouter e o token do quadro não aparecem na tela nem quando colados assim que a frase surge, e o terminal volta ao normal depois de Enter, recusa, Ctrl-C, SIGTERM e SIGHUP; os 82 testes da F62 passam na virada do dia; Verify Gate 0 em 2026-12-17, depois da junção com a v2.60.0"
+descricao: "guardar-chave.sh e quadro-token.sh desligam a exibição do terminal antes de pedir o segredo, devolvem-na depois e não pedem nada se não conseguirem desligá-la; os testes de data da F62 usam relógio fixo; inclui a F48 (decisão do Roberto em 2026-12-17); sdd-configurar-revisores 1.0.4"
+deploy: release automática pelo workflow release.yml (push na main; a tag v2.60.1 nasce no job release)
+trilha: completa
+feature_codigo: F75.1
+review_externo: sdd/reports/reviews/EXTERNAL_REVIEW_20261217-091405 sha256=a0c22f65bdb4c42e2562723de7c33dcfad3f81dd2e6d8b984f14bd53cc113cbb diversidade=modelo
+avisos:
+  - "Ctrl-\\ (SIGQUIT) no pedido ainda deixa a exibição desligada, como antes; stty sane recupera. O comentário dos scripts diz 'em qualquer saída' e não vale para esse sinal"
+  - "um Ctrl-C nos primeiros milissegundos pode ser ignorado (3 em 920 tentativas; 0 em 600 na versão antiga)"
+  - "PASSO_A_PASSO.md da sdd-configurar-revisores e docs/cli-conventions.md não citam o motivo novo do exit 1 (terminal que não esconde o que se digita)"
+  - "a suíte inteira rodou antes da junção com a main (que só trouxe documentos): 4.310 testes, 1 erro, em test_python_resolver.Limpeza, por causa da proteção local do rm no Claude Code; fora dela, o módulo passa"
+  - "Windows não conferido aqui; o CI roda a suíte no Linux e no macOS antes de publicar, e no Windows em paralelo"
+  - "o revisor externo configurado (codex) estava sem cota; as revisões rodaram com outros modelos"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"

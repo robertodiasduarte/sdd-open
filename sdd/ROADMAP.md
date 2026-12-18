@@ -223,6 +223,7 @@ corte: v2.31.1
 - por que: o teste test_at001_grava_sem_eco… da F42 digita o token ao ler o pedido, mas o script só desliga o eco depois: no runner lento do macOS o token aparece na saída e derruba o job do piso, que bloqueia a release (visto na v2.45.2, HOTFIX_SNYK_FALSO_POSITIVO)
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-17, feita dentro da F75, por decisão do Roberto: v2.60.1 publicada; o teste espera a exibição do terminal desligar antes de digitar, sem afrouxar o assertNotIn
 
 ## F49 Snyk sem Fail na sdd-build, sdd-desempenho-banco e sdd-define
 - features: F49_SNYK_OUTRAS_SKILLS
@@ -326,6 +327,7 @@ corte: v2.31.1
 - apetite: 8 h
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-17, v2.60.1 publicada: a chave do OpenRouter e o token do quadro não aparecem na tela, e os testes da F62 passam na virada do dia; F48 incluída; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md
 
 ## F76 A prova do vermelho entende os testes em Node
 - features: GATE_BASELINE_NODE_TEST
@@ -344,7 +346,7 @@ corte: v2.31.1
 
 ## F78 Cartão de retomada: onde estou na frente, na fatia e na tarefa
 - features: CARTAO_RETOMADA
-- proxima: /sdd-brainstorm: de onde o script deriva a tarefa em andamento durante o build
+- proxima: s2 em espera: Roberto avalia o cartão da s1 (v2.61.0) com alunos antes de decidir; depois, /sdd-brainstorm da s2
 - por que: o aluno é interrompido no meio da frente (cliente, e-mail) e, ao voltar, não lembra o que é a frente, em que fatia e tarefa estava nem o que seria feito
 - prioridade: alta
 - esforco: girafa

@@ -1,0 +1,36 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p test_f78_cartao.py -k test_at004
+# sabotagem: sdd/bin/cartao.sh: «for f in achadas if f["branch"] == BRANCH]» → «for f in achadas]» (cópia de HEAD ccf9b86e)
+# sem a sabotagem: exit 0
+..F
+======================================================================
+FAIL: test_at004_branch_fora_da_fila (test_f78_cartao.AT004_SemFila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.5jDsbA/copia/tests/test_f78_cartao.py", line 194, in test_at004_branch_fora_da_fila
+    self.menor()
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.5jDsbA/copia/tests/test_f78_cartao.py", line 187, in menor
+    self.assertEqual([l.split(":")[0] for l in linhas], ["Feature", "Para quê", "Fase", "Agora", "Espera de você"])
+AssertionError: Lists differ: ['Frente', 'Para quê', 'Fatia', 'Fase', 'Ago[33 chars]ira'] != ['Feature', 'Para quê', 'Fase', 'Agora', 'Espera de você']
+
+First differing element 0:
+'Frente'
+'Feature'
+
+First list contains 2 additional elements.
+First extra element 5:
+'Espera de você'
+
++ ['Feature', 'Para quê', 'Fase', 'Agora', 'Espera de você']
+- ['Frente',
+-  'Para quê',
+-  'Fatia',
+-  'Fase',
+-  'Agora',
+-  'Espera de você',
+-  'Fila inteira']
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.650s
+
+FAILED (failures=1)
+[exit=1]
