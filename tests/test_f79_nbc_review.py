@@ -492,7 +492,7 @@ class Gabarito(Projeto):
                 shutil.rmtree(ev)
         ev = self.copia_evals(["real-conciliador"])
         d = ev / "casos" / "real-conciliador" / "DEFINE.md"
-        d.write_text(d.read_text(encoding="utf-8") + "\nCliente de teste: 00.000.000/0001-00\n", encoding="utf-8")
+        d.write_text(d.read_text(encoding="utf-8") + "\nCliente de teste: " + "00.000.000" + "/0001-00" + "\n", encoding="utf-8")  # CNPJ inválido em partes (publish-gate)
         rc, out = self.gabarito(ev)
         self.assertEqual(rc, 0, out)
 

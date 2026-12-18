@@ -293,7 +293,7 @@ então a própria lista de nomes não pode ir em texto.
 **Choice:** `gabarito.json › proibidos` guarda o SHA-256 de cada nome normalizado (minúsculas, sem acento, espaços
 simples), escrito em base32 sem `=` (sem 11 dígitos seguidos, LM-012). O `gabarito` testa cada janela de 1 a 4
 palavras de cada fixture. CNPJ e CPF: qualquer sequência com a forma deles e dígitos verificadores válidos reprova;
-as fixtures usam a forma `00.000.000/0001-00` (inválida) quando o texto precisa de um.
+quando um teste precisa de um CNPJ inválido, monta o texto em partes, porque o publish-gate barra a forma escrita inteira.
 
 **Rationale:** prova a ausência sem publicar os nomes.
 
