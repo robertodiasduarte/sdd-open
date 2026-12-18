@@ -381,6 +381,22 @@ class Conferir(Projeto):
         rc, out = self.conferir(rel_ok().replace("**Resultado:**", "**Motivo:** ficheiro SAF-T (PT)\n**Resultado:**", 1))
         self.assertNotIn("SAF-T", out)
 
+    def test_at005_nome_com_hifen_que_nao_e_regra_nao_reprova(self):
+        # avaliação, ciclo 5, achado A: SAF-T, UTF-8, AAAA-MM, SHA-256, EFD-REINF e nome de arquivo não são regra
+        fora = ("\n## Fora da base\n\n| AT-002 | guarda em `cliente/AAAA-MM/tipo/`, EFD-REINF, SHA-256 | sem regra |\n"
+                "\n## Regra delegada\n\nℹ️ regra delegada: `docs/PLANO-DE-CONTAS.md` e `sdd/REGRAS-CBS.md`\n")
+        rc, out = self.conferir(rel_ok() + fora)
+        self.assertEqual(rc, 0, out)
+        for motivo in ("o arquivo segue o SAF-T de Portugal", "o arquivo vem em UTF-8"):
+            with self.subTest(motivo):
+                dec = f"recusar · **Quem:** Contadora Exemplo · **Quando:** 2026-12-18T14:30Z · **Motivo:** {motivo}"
+                rc, out = self.conferir(rel_ok(dec), fase="final")
+                self.assertEqual(rc, 0, out)
+        # da família de uma regra da base (TG), o id solto inexistente continua reprovando
+        rc, out = self.conferir(rel_ok() + "\n## Fora da base\n\n| AT-002 | ver TG25-INEXISTENTE | — |\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("TG25-INEXISTENTE não existe", out)
+
     def test_at006_at_sem_veredito_com_dois_ou_veredito_invalido(self):
         casos = {
             "AT-002 sem veredito": [("AT-001", "divergente", ["TG25-PROVISAO"], "A1")],

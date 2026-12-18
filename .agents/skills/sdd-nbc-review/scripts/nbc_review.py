@@ -436,14 +436,28 @@ RE_ROTULO = re.compile(r"\[\s*([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)\s*\]")
 SECOES_COM_ID_SOLTO = ("Achados", "Vereditos por AT", "Fora da base", "Regra delegada")
 
 
+def familia(rid):
+    """As letras do começo do id: TG1001-10-12 → TG; REVNBC23-1 → REVNBC."""
+    m = re.match(r"[A-Z]+", rid)
+    return m.group(0) if m else ""
+
+
 def ids_no_relatorio(texto):
-    """Toda citação do relatório, fora das 2 âncoras (avaliação do Build, ciclo 4): links `rules/<ID>.md` e rótulos
-    `[ID]` no texto inteiro; ids soltos nas seções de achados, vereditos, fora da base e regra delegada. O `Motivo`
-    fica de fora: nele um nome como SAF-T não é regra. Ids de AT e de achado não contam."""
-    achados = RE_ID_NO_ALVO.findall(texto) + RE_ROTULO.findall(texto)
-    sec = secoes(texto)
+    """Toda citação do relatório, fora das 2 âncoras (avaliação do Build, ciclo 4). Devolve (links, soltos):
+    links `rules/<ID>.md` no texto inteiro, que sempre se conferem; rótulos `[ID]` no texto inteiro e ids soltos nas
+    seções de achados, vereditos, fora da base e regra delegada, que o `conferir` só trata como regra quando são de
+    uma família de ids da base (ciclo 5: SAF-T, UTF-8, AAAA-MM, SHA-256 não são regra). A linha `Decisão` e o `Motivo`
+    do cabeçalho ficam de fora: são texto livre do aluno. Ids de AT e de achado não contam."""
+    sem_decisao = re.sub(r"^\s*-\s*\*\*Decisão:\*\*.*$", "", texto, flags=re.M)
+    links = limpa_ids(RE_ID_NO_ALVO.findall(sem_decisao))
+    soltos = RE_ROTULO.findall(sem_decisao)
+    sec = secoes(sem_decisao)
     for nome in SECOES_COM_ID_SOLTO:
-        achados += RE_ID_NO_TEXTO.findall(sec.get(nome, ""))
+        soltos += RE_ID_NO_TEXTO.findall(sec.get(nome, ""))
+    return links, limpa_ids(soltos)
+
+
+def limpa_ids(achados):
     ids = []
     for t in achados:
         if re.fullmatch(r"(?:AT|A)-?\d+", t, re.I):
@@ -487,7 +501,7 @@ def ler_relatorio(texto):
     """Lê as âncoras da Decision 3. Devolve (dados, problemas de forma)."""
     prob = []
     d = {"resultado": None, "bases": None, "motivo": None, "achados": [], "vereditos": [],
-         "citadas": ids_no_relatorio(texto)}
+         "citadas": ids_no_relatorio(texto)}   # (links, soltos)
     r = cabecalho(texto, "Resultado")
     if r is None:
         prob.append("falta a linha **Resultado:**")
@@ -616,7 +630,10 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase):
         citadas += [(rid, a["id"]) for rid in a["regras"]]
     for v in d["vereditos"] or []:
         citadas += [(rid, v["at"]) for rid in v["regras"]]
-    citadas += [(rid, "citada no relatório") for rid in d["citadas"]]
+    links, soltos = d["citadas"]
+    familias = {familia(r) for r in regras}
+    citadas += [(rid, "citada no relatório") for rid in links]
+    citadas += [(rid, "citada no relatório") for rid in soltos if familia(rid) in familias]
     ruins = {}
     for rid, onde in citadas:
         if rid not in regras:
