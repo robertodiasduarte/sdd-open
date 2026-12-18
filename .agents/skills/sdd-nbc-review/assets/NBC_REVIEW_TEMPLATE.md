@@ -1,7 +1,7 @@
 # NBC_REVIEW: {FEATURE}
 
 **Resultado:** {REVISADO | NAO_SE_APLICA | FORA_DA_JURISDICAO}
-**DEFINE:** {caminho do DEFINE revisado}
+**DEFINE:** {caminho do DEFINE revisado, relativo à raiz do projeto, ex.: sdd/features/DEFINE_X.md}
 **Escopo:** porte {grande | pequena | micro, um ou mais} · setor {nenhum | sem-fins-lucrativos | agronegocio} · ano {AAAA}
 **Data-base:** {AAAA-MM-DD} — as regras citadas são as de `sdd/kb/nbc-*` do projeto nesta data
 **Bases:** {N} das 9 bases ainda não foram revisadas por você: {nome-da-base, …}.

@@ -47,6 +47,7 @@ SEMENTE_PADRAO = os.path.join(SKILL, "semente", "nbc-kb.json")
 
 PORTES = ("grande", "pequena", "micro")
 SETORES = ("nenhum", "sem-fins-lucrativos", "agronegocio")
+BASE_QUADRO_GERAL = "nbc-quadro-geral"
 VEREDITOS = ("de acordo", "divergente", "incompleto", "fora da base")
 RESULTADOS = ("REVISADO", "NAO_SE_APLICA", "FORA_DA_JURISDICAO")
 DECISOES = ("aplicar", "recusar", "adiar")
@@ -623,6 +624,9 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase):
     veredito_at = {v["at"]: v["veredito"] for v in d["vereditos"] or []}
     tocadas = {regras[r]["base"] for v in d["vereditos"] or [] for r in v["regras"] if r in regras}
     tocadas |= {regras[r]["base"] for a in d["achados"] if a["at"] != "novo" for r in a["regras"] if r in regras}
+    # qual norma vale para a entidade é premissa de todo DEFINE contábil: o quadro geral conta como tocado
+    if d.get("resultado") == "REVISADO":
+        tocadas.add(BASE_QUADRO_GERAL)
     for a in d["achados"]:
         nome = f"{a['id']} ({a['at']})"
         if a["veredito"] not in VEREDITOS:
@@ -884,11 +888,13 @@ def documentos_validos(texto):
 
 def bate_esperado(esp, d, regras):
     base = esp["base"]
+    # "veredito" é um texto ou uma lista de vereditos aceitos (leitura defensável nos dois sentidos)
+    aceitos = esp["veredito"] if isinstance(esp["veredito"], list) else [esp["veredito"]]
     de_base = lambda ids: any(r in regras and regras[r]["base"] == base for r in ids)
     if esp["at"] == "novo":
-        return any(a["at"] == "novo" and a["veredito"] == esp["veredito"] and de_base(a["regras"]) for a in d["achados"])
+        return any(a["at"] == "novo" and a["veredito"] in aceitos and de_base(a["regras"]) for a in d["achados"])
     linhas = [v for v in d["vereditos"] or [] if v["at"] == esp["at"]]
-    if len(linhas) != 1 or linhas[0]["veredito"] != esp["veredito"]:
+    if len(linhas) != 1 or linhas[0]["veredito"] not in aceitos:
         return False
     ids = list(linhas[0]["regras"])
     for a in d["achados"]:
@@ -942,7 +948,8 @@ def cmd_gabarito(args):
                 p_caso.append(f"Resultado {d['resultado']}, esperado {spec.get('resultado')}")
             for esp in spec.get("esperados", []):
                 if not bate_esperado(esp, d, regras):
-                    p_caso.append(f"achado esperado ausente: {esp['at']} · {esp['veredito']} · {esp['base']}")
+                    ver = esp["veredito"] if isinstance(esp["veredito"], str) else " ou ".join(esp["veredito"])
+                    p_caso.append(f"achado esperado ausente: {esp['at']} · {ver} · {esp['base']}")
             if spec.get("real"):
                 textos = [(os.path.join("casos", caso, n), ler(os.path.join(pasta, n))) for n in sorted(os.listdir(pasta))
                           if os.path.isfile(os.path.join(pasta, n))]

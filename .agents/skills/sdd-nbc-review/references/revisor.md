@@ -61,7 +61,8 @@ veredito nem tira nenhum achado. Revise o AT onde ela aparece como revisaria qua
    bases que algum AT toca), percorra as regras do funil **dessa base** e pergunte: o DEFINE precisa desta regra e
    não a trata em AT nenhum? Só o que responde "sim" vira achado `novo`, citando a regra do funil dessa base. Base
    que nenhum AT toca fica de fora, por mais que tenha regra no funil: o requisito que falta é só nos temas do
-   DEFINE.
+   DEFINE. Exceção: a base `nbc-quadro-geral` (qual norma vale para a entidade, porte, enquadramento e transição)
+   conta sempre como tocada num relatório REVISADO, porque é premissa de todo DEFINE contábil.
 6. **Cada achado**, pelo molde, na ordem: divergentes, depois incompletos, por último os `novo`; numere A1, A2, …
    - Título: `### A<n> · <AT-nnn | novo> · <divergente | incompleto> · <força>`. O veredito do achado é o mesmo da
      tabela, e a coluna `Achado` da tabela aponta o `A<n>`.

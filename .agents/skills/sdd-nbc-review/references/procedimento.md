@@ -114,7 +114,8 @@ O que o revisor faz (detalhe em `references/revisor.md`):
   - `REVISADO` — todo o resto. **Na dúvida, revisa.**
 - **Um veredito por AT**, na tabela `## Vereditos por AT`: de acordo · divergente · incompleto · fora da base.
 - **Requisito que falta** (achado `novo`): só nas bases que algum AT do DEFINE toca; o revisor percorre as regras do
-  funil dessas bases e pergunta se o DEFINE precisa delas e não as trata. Base que nenhum AT toca fica de fora.
+  funil dessas bases e pergunta se o DEFINE precisa delas e não as trata. Base que nenhum AT toca fica de fora,
+  menos a `nbc-quadro-geral`, que conta sempre como tocada num relatório REVISADO (qual norma vale é premissa).
 - **Força do achado** na 1ª linha: `Corrigir`, ou `Confira antes de aceitar — <motivo>` quando se apoia em regra
   `premissa` ou em base ainda `PENDENTE DE REVISÃO`.
 - **Decisão** sempre `pendente`, com Quem, Quando e Motivo em `—`.

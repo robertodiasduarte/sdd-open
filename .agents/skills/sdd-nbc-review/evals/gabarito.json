@@ -8,7 +8,10 @@
    "esperados": [
     {
      "at": "AT-009",
-     "veredito": "de acordo",
+     "veredito": [
+      "de acordo",
+      "incompleto"
+     ],
      "base": "nbc-pequenas-e-micro"
     },
     {
@@ -16,7 +19,8 @@
      "veredito": "incompleto",
      "base": "nbc-quadro-geral"
     }
-   ]
+   ],
+   "nota": "AT-009: o gabarito aceita 'de acordo' ou 'incompleto' (o AT impede crédito sem evidência virar receita, mas não diz o período de reconhecimento); o caso prova que o revisor examina o AT com a regra da microentidade e não o chama de divergente. O 'novo' do quadro geral é a recusa da empresa que saiu do porte de microentidade."
   },
   "real-extensao-nfse": {
    "real": true,

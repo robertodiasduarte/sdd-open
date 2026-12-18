@@ -182,7 +182,8 @@ entre colchetes), a linha `Decisão` e a tabela `Vereditos por AT` (1 linha por 
 
 **Requisito que falta (`novo`, D4):** o brief do revisor manda, para cada base que algum AT do DEFINE toca (citada na
 tabela de vereditos), percorrer as regras do funil dessa base e perguntar se o DEFINE precisa dela e não a trata; só
-essas viram achado `novo`. Base que nenhum AT toca fica de fora. É leitura, não programa: o `conferir` só garante que
+essas viram achado `novo`. Base que nenhum AT toca fica de fora, menos a `nbc-quadro-geral`, que conta como tocada em todo relatório
+REVISADO: qual norma vale para a entidade é premissa de todo DEFINE contábil (gabarito, caso do Conciliador). É leitura, não programa: o `conferir` só garante que
 todo `novo` cita regra do funil de uma base tocada.
 
 **Rationale:** âncora literal é conferível por programa e é o que o aluno lê; o molde é a única fonte da forma.
@@ -559,6 +560,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-18 | design-agent | Initial version |
 | 1.1 | 2026-12-18 | design-agent | Revisão D1: selo do estado da fronteira (N1) |
+| 1.4 | 2026-12-18 | design-agent | Build: quadro geral sempre tocado; `gabarito.json` aceita lista de vereditos num esperado (AT-009 do Conciliador: de acordo ou incompleto) |
 | 1.3 | 2026-12-18 | design-agent | Decision 8: números longos escapados na semente (achado do executor da tarefa 1) |
 | 1.2 | 2026-12-18 | design-agent | Revisão D2: alarme, alcance da TG 1000, curinga, regra nova, requisito que falta |
 
