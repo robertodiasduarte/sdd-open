@@ -356,6 +356,31 @@ class Conferir(Projeto):
                 self.assertEqual(rc, 1, out)
                 self.assertIn("TG25-VELHA está fora do funil", out)
 
+    def test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida(self):
+        # avaliação, ciclo 4, achado 1: fora da 1ª linha Regras e da 3ª coluna da tabela também se confere
+        regras = "- **Regras:** [TG25-PROVISAO](../kb/x/rules/TG25-PROVISAO.md)"
+        trocas = {
+            "continuação da linha Regras": (regras, regras + " ·\n  TG25-VELHA"),
+            "2ª linha Regras": (regras, regras + "\n- **Regras:** TG25-VELHA"),
+            "link em outra linha do achado": (regras, regras + "\n- **Nota:** ver [NBC TG 25](../kb/x/rules/TG25-VELHA.md)."),
+            "id entre parênteses no achado": (regras, regras + "\n- **Nota:** (TG25-VELHA)"),
+            "hífen no fim": (regras, regras + " TG25-VELHA-"),
+        }
+        for nome, (de, para) in trocas.items():
+            with self.subTest(nome):
+                rc, out = self.conferir(rel_ok().replace(de, para))
+                self.assertEqual(rc, 1, out)
+                self.assertIn("TG25-VELHA está fora do funil", out)
+        for nome, extra in (("id na seção Fora da base", "\n## Fora da base\n\n| AT-002 | TG25-VELHA |\n"),
+                            ("link de referência", "\n[r1]: ../kb/x/rules/TG25-VELHA.md\n")):
+            with self.subTest(nome):
+                rc, out = self.conferir(rel_ok() + extra)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("TG25-VELHA está fora do funil", out)
+        # o Motivo não é citação de regra: um nome como SAF-T não reprova
+        rc, out = self.conferir(rel_ok().replace("**Resultado:**", "**Motivo:** ficheiro SAF-T (PT)\n**Resultado:**", 1))
+        self.assertNotIn("SAF-T", out)
+
     def test_at006_at_sem_veredito_com_dois_ou_veredito_invalido(self):
         casos = {
             "AT-002 sem veredito": [("AT-001", "divergente", ["TG25-PROVISAO"], "A1")],
@@ -427,6 +452,21 @@ class Conferir(Projeto):
             with self.subTest(conta):   # avaliação, ciclo 1, achado 2: nome de conta com maiúscula não é o órgão
                 rc, out = self.conferir(rel, limpo.replace("gravar o valor", conta))
                 self.assertEqual(rc, 1, out)
+
+    def test_at008_termo_partido_por_quebra_de_linha_ou_espaco_duplo_dispara(self):
+        # avaliação, ciclo 4, achado 2
+        rel = relatorio(resultado="NAO_SE_APLICA", motivo="o DEFINE só emite documento fiscal")
+        limpo = (DEFINE_MINI.replace("# DEFINE: Provisões", "# DEFINE: Créditos")
+                 .replace("uma provisão", "um crédito").replace("o documento", "o recibo"))
+        rc, out = self.conferir(rel, limpo)
+        self.assertEqual(rc, 0, out)   # controle: sem o termo, o N.A. passa
+        for trecho, termo in (("lançar a débito e\ncrédito", "débito e crédito"), ("o patrimônio\nlíquido", "patrimônio líquido"),
+                              ("o ativo\nbiológico", "ativo biológico"), ("a valor\njusto", "valor justo"),
+                              ("o plano de\ncontas", "plano de contas"), ("débito  e  crédito", "débito e crédito")):
+            with self.subTest(trecho):
+                rc, out = self.conferir(rel, limpo.replace("gravar o valor", trecho))
+                self.assertEqual(rc, 1, out)
+                self.assertIn(termo, out)
 
     def test_at008_na_sem_motivo_reprova(self):
         rc, out = self.conferir(relatorio(resultado="NAO_SE_APLICA", motivo="—"),

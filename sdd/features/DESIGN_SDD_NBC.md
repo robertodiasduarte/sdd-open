@@ -184,7 +184,10 @@ entre colchetes), a linha `Decisão` e a tabela `Vereditos por AT` (1 linha por 
 tabela de vereditos), percorrer as regras do funil dessa base e perguntar se o DEFINE precisa dela e não a trata; só
 essas viram achado `novo`. Base que nenhum AT toca fica de fora, menos a `nbc-quadro-geral`, que conta como tocada em todo relatório
 REVISADO: qual norma vale para a entidade é premissa de todo DEFINE contábil (gabarito, caso do Conciliador). É leitura, não programa: o `conferir` só garante que
-todo `novo` cita regra do funil de uma base tocada.
+todo `novo` cita regra do funil de uma base tocada. A conferência de citação (AT-005) não se limita às âncoras: todo link
+`rules/<ID>.md` e todo rótulo `[ID]` do relatório inteiro, e todo id solto nas seções Achados, Vereditos por AT, Fora da base
+e Regra delegada, tem de existir e estar no funil (avaliação do Build, ciclo 4). O `Motivo` fica de fora: nele um nome
+como SAF-T não é regra.
 
 **Rationale:** âncora literal é conferível por programa e é o que o aluno lê; o molde é a única fonte da forma.
 
@@ -268,7 +271,7 @@ demonstração do resultado, balanço, balancete, receita, depreciação, amorti
 biológico, imobilizado, intangível, valor justo, arrendamento, competência contábil, reconhecimento de receita,
 custo dos produtos/serviços vendidos, patrimônio líquido, nota explicativa, ajuste a valor presente, impairment,
 redução ao valor recuperável, equivalência patrimonial, consolidação), procurada sem acento e sem caixa, por palavra
-inteira. A única exceção é o órgão escrito por extenso: "receita" seguida de Federal, Estadual ou Municipal não
+inteira, com qualquer espaço ou quebra de linha entre as palavras do termo (ciclo 4). A única exceção é o órgão escrito por extenso: "receita" seguida de Federal, Estadual ou Municipal não
 conta. Toda outra "receita", com ou sem maiúscula, no singular ou no plural, dispara (decisão do aluno no Build, depois
 de 3 ciclos de avaliação: pela escrita, "pede à Receita o extrato" e "total da Receita" não se separam).
 
@@ -563,6 +566,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-18 | design-agent | Initial version |
 | 1.1 | 2026-12-18 | design-agent | Revisão D1: selo do estado da fronteira (N1) |
+| 1.8 | 2026-12-18 | design-agent | Avaliação do Build, ciclo 4: citação conferida no relatório inteiro (D3); termo do alarme com qualquer espaço ou quebra de linha entre as palavras (D6) |
 | 1.7 | 2026-12-18 | design-agent | Decisão do aluno no Build (D6): só "Receita Federal/Estadual/Municipal" é o órgão; toda outra receita dispara; id com pontuação em volta e alvo de link com título conferidos (ciclo 3) |
 | 1.6 | 2026-12-18 | design-agent | Avaliação do Build, ciclo 2: plural, palavra seguinte com maiúscula e "como Receita" disparam (D6); regra citada pelo alvo `rules/<ID>.md` do link e id colado por barra conferidos |
 | 1.5 | 2026-12-18 | design-agent | Avaliação do Build, ciclo 1: id solto ao lado de link conferido; nome de conta "Receita de…" dispara o alarme (D6); fronteira vigia HEAD, índice, config, exclude e hooks de `.git` (D5) |

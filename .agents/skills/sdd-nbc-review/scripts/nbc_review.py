@@ -418,7 +418,7 @@ RE_ID_SOLTO = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
 VAZIO = ("", "—", "-", "…", "...", "{…}")
 
 
-RE_ID_NO_TEXTO = re.compile(r"(?<![A-Za-z0-9-])[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?![A-Za-z0-9-])")
+RE_ID_NO_TEXTO = re.compile(r"(?<![A-Za-z0-9-])[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?!-?[A-Za-z0-9])")
 RE_ID_NO_ALVO = re.compile(r"rules/([A-Za-z][A-Za-z0-9-]*)\.md", re.I)
 
 
@@ -427,6 +427,28 @@ def ids_de(texto):
     (avaliação do Build, ciclos 1, 2 e 3)."""
     ids = []
     for t in RE_ID_NO_ALVO.findall(texto) + RE_ID_NO_TEXTO.findall(texto):
+        if RE_ID_SOLTO.match(t) and t not in ids:
+            ids.append(t)
+    return ids
+
+
+RE_ROTULO = re.compile(r"\[\s*([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)\s*\]")
+SECOES_COM_ID_SOLTO = ("Achados", "Vereditos por AT", "Fora da base", "Regra delegada")
+
+
+def ids_no_relatorio(texto):
+    """Toda citação do relatório, fora das 2 âncoras (avaliação do Build, ciclo 4): links `rules/<ID>.md` e rótulos
+    `[ID]` no texto inteiro; ids soltos nas seções de achados, vereditos, fora da base e regra delegada. O `Motivo`
+    fica de fora: nele um nome como SAF-T não é regra. Ids de AT e de achado não contam."""
+    achados = RE_ID_NO_ALVO.findall(texto) + RE_ROTULO.findall(texto)
+    sec = secoes(texto)
+    for nome in SECOES_COM_ID_SOLTO:
+        achados += RE_ID_NO_TEXTO.findall(sec.get(nome, ""))
+    ids = []
+    for t in achados:
+        if re.fullmatch(r"(?:AT|A)-?\d+", t, re.I):
+            continue
+        t = t.upper() if RE_ID_SOLTO.match(t.upper()) else t
         if RE_ID_SOLTO.match(t) and t not in ids:
             ids.append(t)
     return ids
@@ -464,7 +486,8 @@ def cabecalho(texto, campo):
 def ler_relatorio(texto):
     """Lê as âncoras da Decision 3. Devolve (dados, problemas de forma)."""
     prob = []
-    d = {"resultado": None, "bases": None, "motivo": None, "achados": [], "vereditos": []}
+    d = {"resultado": None, "bases": None, "motivo": None, "achados": [], "vereditos": [],
+         "citadas": ids_no_relatorio(texto)}
     r = cabecalho(texto, "Resultado")
     if r is None:
         prob.append("falta a linha **Resultado:**")
@@ -542,7 +565,9 @@ def alarme(define_txt):
     norm = sem_acento(define_txt)
     achados = []
     for rotulo, padrao in ALARME:
-        for m in re.finditer(rf"(?<![\w]){padrao}(?![\w])", norm):
+        # avaliação do Build, ciclo 4: entre as palavras do termo vale qualquer espaço, inclusive a quebra de linha
+        flexivel = padrao.replace(" ", r"\s+")
+        for m in re.finditer(rf"(?<![\w]){flexivel}(?![\w])", norm):
             if rotulo == "receita" and receita_orgao(define_txt, norm, m.start(), m.end()):
                 continue
             achados.append(rotulo)
@@ -591,6 +616,7 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase):
         citadas += [(rid, a["id"]) for rid in a["regras"]]
     for v in d["vereditos"] or []:
         citadas += [(rid, v["at"]) for rid in v["regras"]]
+    citadas += [(rid, "citada no relatório") for rid in d["citadas"]]
     ruins = {}
     for rid, onde in citadas:
         if rid not in regras:

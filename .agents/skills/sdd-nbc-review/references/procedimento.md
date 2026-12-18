@@ -179,6 +179,7 @@ mercadorias vendidos · patrimônio líquido · nota explicativa · ajuste a val
 valor recuperável · equivalência patrimonial · consolidação
 
 - A busca ignora acento e maiúscula, aceita o plural e casa palavra inteira ("estoques" dispara; "estoquista" não).
+  Entre as palavras de um termo vale qualquer espaço, inclusive a quebra de linha ("débito e⏎crédito" dispara).
 - **Exceção do órgão.** Só "Receita Federal", "Receita Estadual" e "Receita Municipal", escritas por extenso, não
   contam. Toda outra "receita" dispara, até "pede à Receita o extrato": pela escrita, o órgão e a conta ("total da
   Receita") não se separam, e aí o revisor revisa.
