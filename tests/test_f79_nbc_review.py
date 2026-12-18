@@ -334,6 +334,17 @@ class Conferir(Projeto):
         self.assertIn("NAO-EXISTE não existe em sdd/kb/", out)
         self.assertIn("TG25-VELHA está fora do funil", out)
 
+    def test_at005_regra_citada_pelo_alvo_do_link_tambem_e_conferida(self):
+        # avaliação, ciclo 2, achado 2: rótulo que não é o id, ou id colado por barra
+        rel = rel_ok().replace("| AT-002 | de acordo | [REV-GERAL](x) |",
+                               "| AT-002 | de acordo | [NBC TG 25, item 3](../kb/x/rules/TG25-VELHA.md) |")
+        rel = rel.replace("- **Regras:** [TG25-PROVISAO](../kb/x/rules/TG25-PROVISAO.md)",
+                          "- **Regras:** [TG25-PROVISAO](../kb/x/rules/TG25-PROVISAO.md)/NAO-EXISTE")
+        rc, out = self.conferir(rel)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("TG25-VELHA está fora do funil", out)
+        self.assertIn("NAO-EXISTE não existe em sdd/kb/", out)
+
     def test_at006_at_sem_veredito_com_dois_ou_veredito_invalido(self):
         casos = {
             "AT-002 sem veredito": [("AT-001", "divergente", ["TG25-PROVISAO"], "A1")],
@@ -398,7 +409,9 @@ class Conferir(Projeto):
         rc, out = self.conferir(rel, limpo.replace("gravar o valor", "somar a receita do mês"))
         self.assertEqual(rc, 1, out)
         self.assertIn("receita", out)
-        for conta in ("classificar como Receita de Serviços", "somar a Receita Bruta", "abater da Receita Líquida"):
+        for conta in ("classificar como Receita de Serviços", "somar a Receita Bruta", "abater da Receita Líquida",
+                      "somar as Receitas Financeiras", "somar as Receitas", "somar a Receita Não Operacional",
+                      "somar a Receita Própria", "lançar o valor como Receita"):   # ciclo 2, achado 1
             with self.subTest(conta):   # avaliação, ciclo 1, achado 2: nome de conta com maiúscula não é o órgão
                 rc, out = self.conferir(rel, limpo.replace("gravar o valor", conta))
                 self.assertEqual(rc, 1, out)

@@ -181,7 +181,8 @@ valor recuperável · equivalência patrimonial · consolidação
 - A busca ignora acento e maiúscula, aceita o plural e casa palavra inteira ("estoques" dispara; "estoquista" não).
 - **Exceção do órgão.** "Receita" não conta quando é o órgão: seguida de Federal, Estadual ou Municipal, ou escrita
   com inicial maiúscula fora do começo de frase ("pede à Receita o extrato"). Nome de conta não é o órgão:
-  "Receita de Serviços", "Receita Bruta", "Receita Líquida" e afins disparam. No começo de frase, "Receita" ainda
+  "Receita de Serviços", "Receita Bruta", "Receita Própria", "Receitas Financeiras", "lançar como Receita" e afins
+  disparam. No começo de frase, "Receita" ainda
   dispara, mesmo como órgão: aí o revisor revisa.
 - Por que é assim: o falso alarme custa uma revisão a mais; o falso N.A. esconde o achado. Um DEFINE de créditos de
   CBS que cita "a Receita" dezenas de vezes como órgão continua podendo ser N.A.; um DEFINE que chama de "receitas"

@@ -98,6 +98,7 @@ ALARME = (
 )
 ORGAOS = ("federal", "estadual", "municipal")
 # "Receita" + uma destas palavras é nome de conta, não o órgão: o alarme vale (avaliação, ciclo 1, achado 2)
+ANTES_DE_CONTA = ("como",)   # "classificar como Receita"
 CONTA_RECEITA = ("de", "da", "do", "das", "dos", "bruta", "liquida", "operacional", "operacionais", "financeira",
                  "total", "diferida", "antecipada", "recebida", "a", "com", "sobre", "por")
 
@@ -424,8 +425,12 @@ VAZIO = ("", "—", "-", "…", "...", "{…}")
 def ids_de(texto):
     # com link e soltos: um id solto ao lado de um link também é citação (avaliação, ciclo 1, achado 1)
     ids = RE_ID.findall(texto)
+    for alvo in re.findall(r"\]\(([^)]*)\)", texto):   # o alvo rules/<ID>.md também cita (ciclo 2, achado 2)
+        m = re.search(r"rules/([^/]+?)\.md(?:#.*)?$", alvo.strip())
+        if m and RE_ID_SOLTO.match(m.group(1)) and m.group(1) not in ids:
+            ids.append(m.group(1))
     sem_links = RE_ID.sub(" ", re.sub(r"\[[^\]]*\]\([^)]*\)", " ", texto))
-    for t in re.split(r"[\s,;·()]+", sem_links.strip()):
+    for t in re.split(r"[\s,;·()/]+", sem_links.strip()):
         t = t.strip("`*")
         if RE_ID_SOLTO.match(t) and t not in ids:
             ids.append(t)
@@ -551,13 +556,18 @@ def alarme(define_txt):
 
 
 def receita_orgao(orig, norm, ini, fim):
+    """Só o órgão escapa do alarme; nome de conta dispara (avaliação do Build, ciclos 1 e 2)."""
     seguinte = re.match(r"\s+(\w+)", norm[fim:])
     if seguinte and seguinte.group(1) in ORGAOS:
         return True
-    if orig[ini] != "R":
+    if orig[ini] != "R" or norm[fim - 1] == "s":   # minúscula ou plural: nunca o órgão
         return False
-    if seguinte and seguinte.group(1) in CONTA_RECEITA:
-        return False
+    prox = re.match(r"\s+(\w+)", orig[fim:])
+    if prox and (prox.group(1)[0].isupper() or seguinte.group(1) in CONTA_RECEITA):
+        return False   # "Receita Própria", "Receita Não Operacional", "Receita de Serviços": conta
+    anterior = re.search(r"(\w+)[\s*_\"'“”(«]*$", orig[:ini])
+    if anterior and sem_acento(anterior.group(1)) in ANTES_DE_CONTA:
+        return False   # "lançar como Receita": conta
     k = ini - 1
     while k >= 0 and orig[k] in " \t*_\"'“”(«":
         k -= 1
