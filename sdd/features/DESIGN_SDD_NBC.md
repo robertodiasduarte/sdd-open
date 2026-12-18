@@ -356,7 +356,7 @@ continua valendo para todo o resto: o teste faz, para essas sequências, a confe
 | 18 | `docs/pt-BR/guia-do-aluno.md` | Modify | ficha da skill | (general) | 8 |
 | 19 | `scripts/starter/lista.txt`, `scripts/starter/openai.tsv` | Modify | skill no starter | (general) | 8 |
 | 20 | `scripts/starter/raiz/README.md`, `scripts/starter/raiz/docs/quickstart*.md` | Modify | contagem de skills do starter | (general) | 19 |
-| 21 | testes que fixam contagem (`test_docs`, `test_f21_textos`, `test_f27_textos`, `test_gerar_starter`, `test_f63_seguranca_plataforma`) | Modify | 27→28 e 20→21 | (general) | 16–20 |
+| 21 | testes que fixam contagem (`test_docs`, `test_f21_textos`, `test_f27_textos`, `test_gerar_starter`, `test_f63_seguranca_plataforma`, `test_decisoes_lint` e qualquer outro que a suíte acusar) | Modify | 27→28, 20→21 e a contagem de perguntas do `sdd-decisoes-lint` | (general) | 16–20 |
 | 22 | `sdd/features/DEFINE_SDD_NBC.md` | Modify | AT-013 cita `nbc_review.py fronteira` (Decision 5) | (general) | None |
 
 **Total Files:** 22 entradas (≈ 55 arquivos: os 10 casos têm 2 arquivos cada e os 10 relatórios 1 cada)
