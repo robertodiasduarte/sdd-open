@@ -5,3 +5,4 @@
 {"ts":"2026-12-18T13:02:02Z","feature":"SDD_NBC","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-18T13:03:23Z","feature":"SDD_NBC","src":"fase","evento":"inicio","fase":"ux-review"}
 {"ts":"2026-12-18T13:04:23Z","feature":"SDD_NBC","src":"fase","evento":"fim","fase":"ux-review"}
+{"ts":"2026-12-18T13:04:47Z","feature":"SDD_NBC","src":"fase","evento":"inicio","fase":"design"}
