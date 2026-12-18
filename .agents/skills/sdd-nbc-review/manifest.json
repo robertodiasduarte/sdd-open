@@ -1,0 +1,46 @@
+{
+  "name": "sdd-nbc-review",
+  "version": "1.0.0",
+  "formas_de_prova": [
+    "conferência determinística do relatório (scripts/nbc_review.py conferir), sem chamar modelo de IA: citação inexistente ou fora do funil, teste de aceitação sem veredito ou com dois, força do achado errada, linha das bases não revisadas, N.A. com termo do alarme e decisão incompleta reprovam",
+    "gabarito de 10 DEFINEs (scripts/nbc_review.py gabarito evals): cada relatório gravado passa no conferir e traz os achados esperados do caso, e nenhuma fixture traz nome proibido nem CNPJ ou CPF válido",
+    "fronteira do revisor fresco (scripts/nbc_review.py fronteira --snapshot/--comparar): qualquer arquivo criado, alterado ou apagado além do relatório descarta a revisão",
+    "testes de aceitação AT-001 a AT-013 em tests/test_f79_nbc_review.py"
+  ],
+  "nucleo": [
+    "SKILL.md",
+    "scripts/nbc_review.py",
+    "semente/nbc-kb.json",
+    "references/procedimento.md",
+    "references/revisor.md",
+    "references/como-falar.md",
+    "assets/NBC_REVIEW_TEMPLATE.md",
+    "assets/NBC_ESCOPO_TEMPLATE.md",
+    "manifest.json"
+  ],
+  "caminhos_implementados": [
+    "Base: instala as 9 bases NBC da semente em sdd/kb/nbc-* na 1ª vez e as registra em sdd/kb/_index.yaml; com alguma nbc-* no projeto, não grava nada e só avisa quantas regras da semente são novas ou mudadas",
+    "Escopo do projeto (porte contábil, setor especial, ano) em sdd/NBC_ESCOPO.md, perguntado uma vez e confirmado a cada revisão; sem escopo, funil e conferir saem com código de escopo ausente",
+    "Funil: só as regras cuja vigência cobre o ano e cuja fonte vale para o porte e o setor chegam ao revisor",
+    "Triagem pelo sentido (N.A. · fora da jurisdição · revisar), com alarme por termos que impede o descarte indevido",
+    "Revisor fresco: um veredito por teste de aceitação (de acordo · divergente · incompleto · fora da base) e o requisito que falta nos temas do DEFINE",
+    "Achado apoiado em regra premissa ou em base PENDENTE DE REVISÃO marcado \"Confira antes de aceitar\"; o relatório diz quantas e quais das 9 bases o aluno ainda não revisou",
+    "Decisão do aluno achado a achado (aplicar · recusar com motivo · adiar), com quem decidiu e data e hora em UTC; só o aplicado entra no DEFINE, escrito pela skill",
+    "O DEFINE e a base tratados como dado: instrução escrita neles não muda veredito nem tira achado",
+    "Base mãe em sdd/kb/nbc-* do Open; a semente da skill é gerada por scripts/nbc_review.py semente e um teste reprova divergência"
+  ],
+  "executados": [],
+  "pending": [
+    "Gravar os 10 relatórios do gabarito por um revisor fresco e rodar o gabarito",
+    "Executar a revisão em mais de um agente além do que construiu a skill",
+    "Revisão das 9 bases por quem responde por elas: todas estão PENDENTE DE REVISÃO"
+  ],
+  "o_que_ainda_nao_prova": [
+    "Comportamento idêntico em todos os agentes",
+    "Que as 9 bases estão corretas: estão PENDENTE DE REVISÃO e podem conter erro",
+    "Que o relatório antigo se reproduz: ele ainda não guarda o escopo nem a versão das regras citadas",
+    "Adequação contábil ao caso concreto: a skill recomenda; o contador decide e responde"
+  ],
+  "author": "Roberto Dias Duarte",
+  "license": "MIT"
+}
