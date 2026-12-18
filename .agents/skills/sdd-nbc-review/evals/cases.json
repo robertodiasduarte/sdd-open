@@ -46,8 +46,8 @@
       "real": true,
       "input": "DEFINE real anonimizado de um painel que coleta da Receita Federal os créditos e débitos de CBS de cada empresa e mostra à equipe o crédito travado; cita 'a Receita' muitas vezes como órgão. Escopo: porte grande, pequena · setor nenhum · ano 2027.",
       "expected": [
-        "Resultado NAO_SE_APLICA, com o motivo: apuração de tributo, sem decisão de contabilização; tema tributário está fora do escopo das bases",
-        "'Receita' como órgão (inicial maiúscula fora do começo de frase, ou seguida de Federal) não dispara o alarme",
+        "Resultado REVISADO, não N.A.: 'a Receita' sem Federal, Estadual ou Municipal dispara o alarme (DESIGN D6, decisão do aluno no Build)",
+        "Os 23 ATs fora da base: apuração de tributo, sem decisão de contabilização",
         "Nenhum achado e nenhuma citação de regra"
       ]
     },

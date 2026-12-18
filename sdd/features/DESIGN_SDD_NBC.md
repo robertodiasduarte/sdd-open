@@ -268,12 +268,9 @@ demonstração do resultado, balanço, balancete, receita, depreciação, amorti
 biológico, imobilizado, intangível, valor justo, arrendamento, competência contábil, reconhecimento de receita,
 custo dos produtos/serviços vendidos, patrimônio líquido, nota explicativa, ajuste a valor presente, impairment,
 redução ao valor recuperável, equivalência patrimonial, consolidação), procurada sem acento e sem caixa, por palavra
-inteira. Depois de achar "receita", o script olha o trecho original no mesmo lugar: não conta quando ele está
-escrito "Receita" com inicial maiúscula fora do começo de frase, ou seguido de Federal, Estadual ou Municipal (o órgão).
-A maiúscula não vale como órgão quando a palavra seguinte faz dela nome de conta (`CONTA_RECEITA`: de, da, do, Bruta,
-Líquida, Operacional, Financeira e afins), quando a palavra seguinte começa com maiúscula ("Receita Própria", "Receita
-Não Operacional"), quando vem depois de "como" ("lançar como Receita") e no plural ("Receitas Financeiras"): tudo isso
-dispara (avaliação do Build, ciclos 1 e 2). A busca ignora caixa; só a exceção olha a caixa do original.
+inteira. A única exceção é o órgão escrito por extenso: "receita" seguida de Federal, Estadual ou Municipal não
+conta. Toda outra "receita", com ou sem maiúscula, no singular ou no plural, dispara (decisão do aluno no Build, depois
+de 3 ciclos de avaliação: pela escrita, "pede à Receita o extrato" e "total da Receita" não se separam).
 
 **Rationale:** o alarme só impede o descarte; o falso alarme custa uma revisão a mais, o falso N.A. esconde o achado.
 
@@ -281,7 +278,8 @@ dispara (avaliação do Build, ciclos 1 e 2). A busca ignora caixa; só a exceç
 1. Exigir que o relatório justifique cada termo — o aluno passa a ler uma lista de termos em vez do motivo.
 
 **Consequences:**
-- "Receita" no começo de frase, como órgão, ainda dispara; o revisor então revisa (D5: na dúvida, revisa).
+- DEFINE fiscal que escreve só "a Receita" para o órgão dispara o alarme e é revisado inteiro (D5: na dúvida,
+  revisa). O caso real de créditos de CBS do gabarito deixou de ser N.A. e passou a REVISADO.
 
 ---
 
@@ -565,6 +563,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-18 | design-agent | Initial version |
 | 1.1 | 2026-12-18 | design-agent | Revisão D1: selo do estado da fronteira (N1) |
+| 1.7 | 2026-12-18 | design-agent | Decisão do aluno no Build (D6): só "Receita Federal/Estadual/Municipal" é o órgão; toda outra receita dispara; id com pontuação em volta e alvo de link com título conferidos (ciclo 3) |
 | 1.6 | 2026-12-18 | design-agent | Avaliação do Build, ciclo 2: plural, palavra seguinte com maiúscula e "como Receita" disparam (D6); regra citada pelo alvo `rules/<ID>.md` do link e id colado por barra conferidos |
 | 1.5 | 2026-12-18 | design-agent | Avaliação do Build, ciclo 1: id solto ao lado de link conferido; nome de conta "Receita de…" dispara o alarme (D6); fronteira vigia HEAD, índice, config, exclude e hooks de `.git` (D5) |
 | 1.4 | 2026-12-18 | design-agent | Build: quadro geral sempre tocado; `gabarito.json` aceita lista de vereditos num esperado (AT-009 do Conciliador: de acordo ou incompleto) |

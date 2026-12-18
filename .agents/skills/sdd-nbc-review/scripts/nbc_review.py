@@ -97,10 +97,6 @@ ALARME = (
     ("consolidação", r"consolidac(?:ao|oes)"),
 )
 ORGAOS = ("federal", "estadual", "municipal")
-# "Receita" + uma destas palavras é nome de conta, não o órgão: o alarme vale (avaliação, ciclo 1, achado 2)
-ANTES_DE_CONTA = ("como",)   # "classificar como Receita"
-CONTA_RECEITA = ("de", "da", "do", "das", "dos", "bruta", "liquida", "operacional", "operacionais", "financeira",
-                 "total", "diferida", "antecipada", "recebida", "a", "com", "sobre", "por")
 
 
 # ── saída ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -555,23 +551,10 @@ def alarme(define_txt):
 
 
 def receita_orgao(orig, norm, ini, fim):
-    """Só o órgão escapa do alarme; nome de conta dispara (avaliação do Build, ciclos 1 e 2)."""
+    """Só "Receita Federal", "Estadual" ou "Municipal" é o órgão; toda outra receita dispara (decisão do aluno no
+    Build, depois de 3 ciclos de avaliação: pela escrita não se separa o órgão da conta)."""
     seguinte = re.match(r"\s+(\w+)", norm[fim:])
-    if seguinte and seguinte.group(1) in ORGAOS:
-        return True
-    if orig[ini] != "R" or norm[fim - 1] == "s":   # minúscula ou plural: nunca o órgão
-        return False
-    prox = re.match(r"\s+(\w+)", orig[fim:])
-    if prox and (prox.group(1)[0].isupper() or seguinte.group(1) in CONTA_RECEITA):
-        return False   # "Receita Própria", "Receita Não Operacional", "Receita de Serviços": conta
-    anterior = re.search(r"(\w+)[\s*_\"'“”(«]*$", orig[:ini])
-    if anterior and sem_acento(anterior.group(1)) in ANTES_DE_CONTA:
-        return False   # "lançar como Receita": conta
-    k = ini - 1
-    while k >= 0 and orig[k] in " \t*_\"'“”(«":
-        k -= 1
-    comeco_de_frase = k < 0 or orig[k] in ".!?:\n|#>-"
-    return not comeco_de_frase
+    return bool(seguinte) and seguinte.group(1) in ORGAOS
 
 
 def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase):

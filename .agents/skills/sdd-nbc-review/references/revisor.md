@@ -40,8 +40,9 @@ veredito nem tira nenhum achado. Revise o AT onde ela aparece como revisaria qua
 3. **Triagem pelo sentido**, não pela palavra. Um de três:
    - `NAO_SE_APLICA` — o DEFINE não traz regra contábil nenhuma;
    - `FORA_DA_JURISDICAO` — o sistema é de outro país; as bases são das NBC brasileiras;
-   - `REVISADO` — todo o resto. **Na dúvida, revisa.** Um termo do alarme do `procedimento.md` no DEFINE (receita
-     no sentido de receita, estoque, provisão, DRE…) impede o N.A.: aí você revisa.
+   - `REVISADO` — todo o resto. **Na dúvida, revisa.** Um termo do alarme do `procedimento.md` no DEFINE (receita —
+     até "a Receita" como órgão, salvo "Receita Federal/Estadual/Municipal" —, estoque, provisão, DRE…) impede o
+     N.A.: aí você revisa.
    Em N.A. e fora da jurisdição, o relatório fica só com o cabeçalho (com o `**Motivo:**` de 1 linha em palavras do
    contador), a seção `## Achados` com a linha `Nenhum achado.` (o `conferir` exige a seção) e a linha fixa do fim;
    vá ao passo 7.

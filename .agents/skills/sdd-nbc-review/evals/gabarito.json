@@ -40,8 +40,9 @@
   },
   "real-creditos-cbs": {
    "real": true,
-   "resultado": "NAO_SE_APLICA",
-   "esperados": []
+   "resultado": "REVISADO",
+   "esperados": [],
+   "nota": "Era NAO_SE_APLICA; desde a decisão do aluno no Build (DESIGN D6), só \"Receita Federal/Estadual/Municipal\" é o órgão, e o DEFINE cita \"a Receita\": o alarme dispara e o caso é revisado inteiro, com os 23 ATs fora da base."
   },
   "real-saft-portugal": {
    "real": true,

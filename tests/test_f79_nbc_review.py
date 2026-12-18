@@ -413,7 +413,7 @@ class Conferir(Projeto):
         rel = relatorio(resultado="NAO_SE_APLICA", motivo="o DEFINE só consulta créditos")
         limpo = (DEFINE_MINI.replace("# DEFINE: Provisões", "# DEFINE: Créditos")
                  .replace("uma provisão", "um crédito").replace("o documento", "o recibo"))
-        for frase in ("consultar a Receita Federal", "enviar à Receita o pedido", "a receita estadual responde"):
+        for frase in ("consultar a Receita Federal", "a receita estadual responde", "pedir à Receita Municipal"):
             with self.subTest(frase):
                 rc, out = self.conferir(rel, limpo.replace("gravar o valor", frase))
                 self.assertEqual(rc, 0, out)
@@ -422,7 +422,8 @@ class Conferir(Projeto):
         self.assertIn("receita", out)
         for conta in ("classificar como Receita de Serviços", "somar a Receita Bruta", "abater da Receita Líquida",
                       "somar as Receitas Financeiras", "somar as Receitas", "somar a Receita Não Operacional",
-                      "somar a Receita Própria", "lançar o valor como Receita"):   # ciclo 2, achado 1
+                      "somar a Receita Própria", "lançar o valor como Receita",   # ciclo 2, achado 1
+                      "lançar a crédito de Receita", "total da Receita", "enviar à Receita o pedido"):   # decisão D6
             with self.subTest(conta):   # avaliação, ciclo 1, achado 2: nome de conta com maiúscula não é o órgão
                 rc, out = self.conferir(rel, limpo.replace("gravar o valor", conta))
                 self.assertEqual(rc, 1, out)
