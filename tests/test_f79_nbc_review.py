@@ -324,6 +324,16 @@ class Conferir(Projeto):
         self.assertEqual(rc, 1, out)
         self.assertIn("TG25-VELHA está fora do funil", out)
 
+    def test_at005_id_solto_ao_lado_de_link_tambem_e_conferido(self):
+        # avaliação, ciclo 1, achado 1: o id sem link na mesma célula escapava
+        rel = rel_ok().replace("- **Regras:** [TG25-PROVISAO](../kb/x/rules/TG25-PROVISAO.md)",
+                               "- **Regras:** [TG25-PROVISAO](../kb/x/rules/TG25-PROVISAO.md) · NAO-EXISTE")
+        rel = rel.replace("| AT-002 | de acordo | [REV-GERAL](x) |", "| AT-002 | de acordo | [REV-GERAL](x), TG25-VELHA |")
+        rc, out = self.conferir(rel)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("NAO-EXISTE não existe em sdd/kb/", out)
+        self.assertIn("TG25-VELHA está fora do funil", out)
+
     def test_at006_at_sem_veredito_com_dois_ou_veredito_invalido(self):
         casos = {
             "AT-002 sem veredito": [("AT-001", "divergente", ["TG25-PROVISAO"], "A1")],
@@ -388,6 +398,10 @@ class Conferir(Projeto):
         rc, out = self.conferir(rel, limpo.replace("gravar o valor", "somar a receita do mês"))
         self.assertEqual(rc, 1, out)
         self.assertIn("receita", out)
+        for conta in ("classificar como Receita de Serviços", "somar a Receita Bruta", "abater da Receita Líquida"):
+            with self.subTest(conta):   # avaliação, ciclo 1, achado 2: nome de conta com maiúscula não é o órgão
+                rc, out = self.conferir(rel, limpo.replace("gravar o valor", conta))
+                self.assertEqual(rc, 1, out)
 
     def test_at008_na_sem_motivo_reprova(self):
         rc, out = self.conferir(relatorio(resultado="NAO_SE_APLICA", motivo="—"),
@@ -657,6 +671,19 @@ class Fronteira(Projeto):
         self.assertTrue(self.define.is_file() and (self.p / "sdd/kb/nbc-quadro-geral/rules/QG-NOVA.md").is_file(),
                         "a fronteira apagou arquivo")
         self.assertTrue(self.rel.is_file())
+
+    def test_at013_hook_e_config_do_git_reprovam(self):
+        # avaliação, ciclo 1, achado 3: o mesmo que o governanca-fronteira.sh vigia em .git
+        (self.p / ".git" / "hooks").mkdir(parents=True, exist_ok=True)
+        self.escreve(self.p, ".git/config", "[core]\n")
+        selo = self.snapshot()
+        self.escreve(self.p, "sdd/reviews/NBC_REVIEW_PROVISOES.md", rel_ok())
+        self.escreve(self.p, ".git/hooks/pre-commit", "#!/bin/sh\n")
+        self.escreve(self.p, ".git/config", "[core]\n\thooksPath = /tmp/x\n")
+        rc, out = self.comparar(selo)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("criado: .git/hooks/pre-commit", out)
+        self.assertIn("alterado: .git/config", out)
 
     def test_at013_estado_reescrito_pelo_revisor_reprova_pelo_selo(self):
         selo = self.snapshot()

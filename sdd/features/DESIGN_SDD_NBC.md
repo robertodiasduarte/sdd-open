@@ -232,7 +232,9 @@ O `gabarito` chama a fase `revisor`.
 `sdd/bin/` (LM-035).
 
 **Choice:** `nbc_review.py fronteira --snapshot <raiz> <arquivo-estado>` grava sha256 de cada arquivo versionável do
-projeto (ignorando `.git/`, `node_modules/`, `__pycache__/` e o próprio arquivo de estado);
+projeto (ignorando `node_modules/`, `__pycache__/` e o próprio arquivo de estado) e, de `.git`, o mesmo que o
+`governanca-fronteira.sh` vigia: `HEAD`, `index`, `config`, `info/exclude` e os hooks (numa worktree, pela pasta
+comum; avaliação do Build, ciclo 1, achado 3);
 `fronteira --comparar <raiz> <arquivo-estado> <relatorio>` sai 0 quando só o relatório foi criado ou mudou e 1
 listando cada arquivo criado, alterado ou apagado fora dele, sem apagar nada. O estado fica fora do projeto (pasta
 temporária do sistema), e o `--snapshot` imprime o **selo** (sha256 do arquivo de estado) que quem conduz guarda na
@@ -268,7 +270,9 @@ custo dos produtos/serviços vendidos, patrimônio líquido, nota explicativa, a
 redução ao valor recuperável, equivalência patrimonial, consolidação), procurada sem acento e sem caixa, por palavra
 inteira. Depois de achar "receita", o script olha o trecho original no mesmo lugar: não conta quando ele está
 escrito "Receita" com inicial maiúscula fora do começo de frase, ou seguido de Federal, Estadual ou Municipal (o órgão).
-A busca ignora caixa; só a exceção olha a caixa do original.
+A maiúscula não vale como órgão quando a palavra seguinte faz dela nome de conta (`CONTA_RECEITA`: de, da, do, Bruta,
+Líquida, Operacional, Financeira e afins): "Receita de Serviços" e "Receita Bruta" disparam (avaliação do Build,
+ciclo 1, achado 2). A busca ignora caixa; só a exceção olha a caixa do original.
 
 **Rationale:** o alarme só impede o descarte; o falso alarme custa uma revisão a mais, o falso N.A. esconde o achado.
 
@@ -560,6 +564,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-18 | design-agent | Initial version |
 | 1.1 | 2026-12-18 | design-agent | Revisão D1: selo do estado da fronteira (N1) |
+| 1.5 | 2026-12-18 | design-agent | Avaliação do Build, ciclo 1: id solto ao lado de link conferido; nome de conta "Receita de…" dispara o alarme (D6); fronteira vigia HEAD, índice, config, exclude e hooks de `.git` (D5) |
 | 1.4 | 2026-12-18 | design-agent | Build: quadro geral sempre tocado; `gabarito.json` aceita lista de vereditos num esperado (AT-009 do Conciliador: de acordo ou incompleto) |
 | 1.3 | 2026-12-18 | design-agent | Decision 8: números longos escapados na semente (achado do executor da tarefa 1) |
 | 1.2 | 2026-12-18 | design-agent | Revisão D2: alarme, alcance da TG 1000, curinga, regra nova, requisito que falta |

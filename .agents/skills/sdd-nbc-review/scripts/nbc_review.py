@@ -97,6 +97,9 @@ ALARME = (
     ("consolidação", r"consolidac(?:ao|oes)"),
 )
 ORGAOS = ("federal", "estadual", "municipal")
+# "Receita" + uma destas palavras é nome de conta, não o órgão: o alarme vale (avaliação, ciclo 1, achado 2)
+CONTA_RECEITA = ("de", "da", "do", "das", "dos", "bruta", "liquida", "operacional", "operacionais", "financeira",
+                 "total", "diferida", "antecipada", "recebida", "a", "com", "sobre", "por")
 
 
 # ── saída ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -419,10 +422,14 @@ VAZIO = ("", "—", "-", "…", "...", "{…}")
 
 
 def ids_de(texto):
+    # com link e soltos: um id solto ao lado de um link também é citação (avaliação, ciclo 1, achado 1)
     ids = RE_ID.findall(texto)
-    if ids:
-        return ids
-    return [t for t in re.split(r"[\s,;]+", texto.strip().strip("`")) if RE_ID_SOLTO.match(t.strip("`"))]
+    sem_links = RE_ID.sub(" ", re.sub(r"\[[^\]]*\]\([^)]*\)", " ", texto))
+    for t in re.split(r"[\s,;·()]+", sem_links.strip()):
+        t = t.strip("`*")
+        if RE_ID_SOLTO.match(t) and t not in ids:
+            ids.append(t)
+    return ids
 
 
 def ats_do_define(texto):
@@ -548,6 +555,8 @@ def receita_orgao(orig, norm, ini, fim):
     if seguinte and seguinte.group(1) in ORGAOS:
         return True
     if orig[ini] != "R":
+        return False
+    if seguinte and seguinte.group(1) in CONTA_RECEITA:
         return False
     k = ini - 1
     while k >= 0 and orig[k] in " \t*_\"'“”(«":
@@ -728,6 +737,8 @@ def cmd_conferir(args):
 # ── fronteira ────────────────────────────────────────────────────────────────────────────────────────────────
 
 IGNORAR_PASTAS = {".git", "node_modules", "__pycache__"}
+# de .git, o que o governanca-fronteira.sh também vigia: branch, índice, configuração, exclude e hooks
+# (avaliação, ciclo 1, achado 3)
 
 
 def canon(p):
@@ -761,6 +772,52 @@ def inventario(raiz, ignorar):
             except OSError as e:
                 sair(EXIT_USO, "FRONTEIRA NÃO VERIFICADA", [f"não consegui ler {rel}: {e}"])
             inv[rel] = h.hexdigest()
+    inv.update(inventario_git(raiz))
+    return inv
+
+
+def pastas_git(raiz):
+    """(pasta do git desta árvore, pasta comum): numa worktree, `.git` é arquivo e hooks e config ficam na comum."""
+    g = os.path.join(raiz, ".git")
+    if os.path.isfile(g):
+        try:
+            with open(g, encoding="utf-8") as f:
+                linha = f.read().strip()
+        except OSError:
+            return None, None
+        if not linha.startswith("gitdir:"):
+            return None, None
+        g = os.path.join(raiz, linha[len("gitdir:"):].strip())
+    if not os.path.isdir(g):
+        return None, None
+    comum = g
+    try:
+        with open(os.path.join(g, "commondir"), encoding="utf-8") as f:
+            comum = os.path.join(g, f.read().strip())
+    except OSError:
+        pass
+    return g, comum
+
+
+def inventario_git(raiz):
+    """O que de .git o revisor poderia mudar para agir depois: branch, índice, configuração, exclude e hooks."""
+    g, comum = pastas_git(raiz)
+    if not g:
+        return {}
+    alvos = [(os.path.join(g, n), ".git/" + n) for n in ("HEAD", "index")]
+    alvos += [(os.path.join(comum, n), ".git/" + n) for n in ("config", "info/exclude")]
+    hooks = os.path.join(comum, "hooks")
+    if os.path.isdir(hooks):
+        alvos += [(os.path.join(hooks, n), ".git/hooks/" + n) for n in sorted(os.listdir(hooks))]
+    inv = {}
+    for cam, rel in alvos:
+        if os.path.islink(cam):
+            inv[rel] = "link:" + os.readlink(cam)
+        elif os.path.isfile(cam):
+            try:
+                inv[rel] = sha_arquivo(cam)
+            except OSError as e:
+                sair(EXIT_USO, "FRONTEIRA NÃO VERIFICADA", [f"não consegui ler {rel}: {e}"])
     return inv
 
 
