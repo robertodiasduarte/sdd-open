@@ -224,7 +224,10 @@ O `gabarito` chama a fase `revisor`.
 projeto (ignorando `.git/`, `node_modules/`, `__pycache__/` e o próprio arquivo de estado);
 `fronteira --comparar <raiz> <arquivo-estado> <relatorio>` sai 0 quando só o relatório foi criado ou mudou e 1
 listando cada arquivo criado, alterado ou apagado fora dele, sem apagar nada. O estado fica fora do projeto (pasta
-temporária do sistema). Mesmo contrato do `governanca-fronteira.sh`; o AT-013 é reescrito para citar o verbo.
+temporária do sistema), e o `--snapshot` imprime o **selo** (sha256 do arquivo de estado) que quem conduz guarda na
+conversa e devolve em `--comparar --selo <selo>`: estado com outro selo sai 1 ("estado da fronteira alterado"), e a
+revisão é descartada. O revisor não alcança a conversa de quem conduz, então não reescreve o selo junto com o estado
+(nota N1 da revisão D1). Mesmo contrato do `governanca-fronteira.sh`; o AT-013 é reescrito para citar o verbo.
 
 **Rationale:** um comando que funciona igual no Open e no starter.
 
@@ -437,6 +440,7 @@ def ler_regra(texto):
 | `AT-005` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if rid not in funil_ids:` | `if False:` | citação fora do funil passa |
 | `AT-011` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if dec == "recusar" and not motivo:` | `if False:` | recusa sem motivo passa |
 | `AT-013` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if fora:` | `if False:` | o DEFINE alterado pelo revisor passa |
+| `AT-013` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if selo_lido != selo:` | `if False:` | o estado da fronteira reescrito pelo revisor passa |
 
 ---
 
@@ -498,6 +502,9 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| R1 (D1) | AT-011 contradiz a fase `revisor` da Decision 4 | HIGH | REBATIDA_EVIDENCIA | Decision 4: a fase `final` (padrão) exige o que o AT-011 pede, depois do passo 8; o auditor e o desempate refutaram; o AT-011 passa a dizer "na fase final" para não deixar dúvida |
+| R2 (D1) | DEFINE listado como Modify, mas o diff o cria | LOW | REBATIDA_EVIDENCIA | o DEFINE já está na branch (commit 6b45afb); o diff da revisão é contra o main |
+| N1 (D1) | estado da fronteira em pasta temporária pode ser reescrito pelo revisor | HIGH | APLICADA | Decision 5: selo do estado guardado na conversa e conferido no `--comparar`; sabotagem nova do AT-013 |
 
 ---
 
@@ -506,6 +513,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-18 | design-agent | Initial version |
+| 1.1 | 2026-12-18 | design-agent | Revisão D1: selo do estado da fronteira (N1) |
 
 ---
 
