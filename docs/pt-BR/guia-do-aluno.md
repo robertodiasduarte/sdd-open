@@ -429,6 +429,17 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **O que produz** | `sdd/reviews/GOVERNANCA_REVIEW_NOME.md` e, para cada lacuna que você mandar aplicar, um requisito novo no Define com o roteiro que prova que a ação proibida falha. |
 | **O que vai perguntar** | Item a item: aplicar, recusar com motivo ou adiar. Ela recomenda; quem decide e responde é o profissional. |
 
+#### sdd-nbc-review
+
+| | |
+|---|---|
+| **Para que serve** | Confere o Define de um sistema contábil contra as **Normas Brasileiras de Contabilidade (NBC)**: um revisor que não viu a conversa dá um veredito por teste de aceitação (de acordo, divergente, incompleto, fora da base) e aponta o requisito que falta no tema, por exemplo chamar de "receitas" o que só entrou no extrato. Cada citação é conferida por um programa. É opcional. |
+| **Quando usar** | Avulsa, depois do Define, quando ele decide como algo vai para as demonstrações: reconhecer, mensurar, apresentar ou divulgar receita, lançamento, DRE, balanço, estoque, depreciação, provisão, ativo biológico. |
+| **Quando não usar** | Define sem regra contábil (ela responde "não se aplica" em uma linha); temas tributários (Funrural, CBS/IBS, ITR); sistema de outro país; atualizar as bases a partir do CFC (isso é a `sdd-kb`). Sem acesso aos arquivos do projeto (claude.ai, ChatGPT), ela não revisa de memória. |
+| **Como pedir** | *"use a skill sdd-nbc-review com sdd/features/DEFINE_HONORARIOS.md"* |
+| **O que produz** | Na 1ª vez, as 9 bases NBC em `sdd/kb/nbc-*`, que passam a ser suas e nunca são sobrescritas; o escopo do projeto em `sdd/NBC_ESCOPO.md`; e `sdd/reviews/NBC_REVIEW_NOME.md`, com cada achado, a regra citada e a sua decisão. Só os achados que você mandar aplicar entram no Define. |
+| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: porte contábil, setor especial e ano inicial; depois, só "mudou alguma coisa?". Achado a achado: aplicar, recusar com motivo ou adiar — nunca "aplicar todos". Não é selo de conformidade: a skill recomenda; o contador decide e responde. |
+
 #### sdd-seguranca
 
 | | |
