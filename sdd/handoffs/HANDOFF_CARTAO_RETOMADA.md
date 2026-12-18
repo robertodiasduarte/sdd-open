@@ -7,9 +7,9 @@
 | **Feature** | CARTAO_RETOMADA |
 | **Código** | F78.1 |
 | **Objetivo** | quem volta de uma interrupção saber, em segundos, a frente, para quê, a fatia, a fase e a tarefa em andamento |
-| **Status** | 🚢 fatia 1 publicada (v2.61.0); a ordem das que faltam está em `sdd/bin/roadmap.sh fatias F78` |
-| **Última sessão** | 2026-12-17 |
-| **Branch / pasta** | `f78-cartao-de-retomada` · `~/rdd-worktrees/sdd-open-f78-cartao-de-retomada` |
+| **Status** | 🚢 fatia 1 publicada (v2.61.0); fatia 2 em espera por decisão do Roberto (DEC-1, 2026-12-18) |
+| **Última sessão** | 2026-12-18 |
+| **Branch / pasta** | `f78-cartao-de-retomada` (pasta e branch local removidas em 2026-12-18; a sessão nova as recria) |
 | **Artefatos** | `sdd/features/BRAINSTORM_CARTAO_RETOMADA.md` · `sdd/features/DEFINE_CARTAO_RETOMADA.md` · `sdd/features/DESIGN_CARTAO_RETOMADA.md` · `sdd/reports/BUILD_REPORT_CARTAO_RETOMADA.md` · `sdd/reviews/LEDGER_REVISAO_CARTAO_RETOMADA.md` |
 | **Verify Gate** | `--strict` exit 0 sobre `d0aa0648` (4.338 testes, 11 pulados), no terminal do Roberto |
 | **Curadoria** | na fila: `sdd/curadoria/fila/CARTAO_RETOMADA/20261217T190732Z` (9 deltas, 0 candidatos) |
@@ -60,6 +60,7 @@
 
 ## Eventos
 
+- 2026-12-18 — Roberto: "a fatia 2 não será feita agora. vou avaliar primeiro." Decisão gravada na fila (DEC-1); a próxima ação da F78 diz que a s2 está em espera. Pasta e branch local removidas; as pastas da revisão externa (ignoradas pelo git) foram copiadas para `sdd/reports/reviews/` do clone principal.
 - 2026-12-17 — Roberto: "execute o pipeline autonomo. release previamente autorizado" e "release, incluindo push, previamente autorizado quando tudo ok".
 - 2026-12-17 — 1º Verify Gate vermelho pelo protetor do `rm`; o Roberto rodou o gate no próprio terminal e saiu verde.
 
@@ -70,5 +71,5 @@
 ## Prompt de retomada
 
 ```text
-Frente F78 (cartão de retomada do SDD Open), fatia 2: palavras simples no DEFINE e no manifest, e o cartão na abertura de fase e de tarefa. Leia `sdd/handoffs/HANDOFF_CARTAO_RETOMADA.md` (Falta e Landmines) e `bash sdd/bin/roadmap.sh fatias F78`. Antes de começar, pergunte ao Roberto o que 2 ou 3 alunos acharam do cartão da fatia 1. Comece pela `sdd-brainstorm`.
+Frente F78 (cartão de retomada do SDD Open), fatia 2: palavras simples no DEFINE e no manifest, e o cartão na abertura de fase e de tarefa. Leia `sdd/handoffs/HANDOFF_CARTAO_RETOMADA.md` (Falta e Landmines) e `bash sdd/bin/roadmap.sh fatias F78`. A s2 está em espera (DEC-1 em `bash sdd/bin/roadmap.sh decisoes F78`): antes de começar, pergunte ao Roberto o resultado da avaliação do cartão da fatia 1 e se a s2 segue como planejada. Comece pela `sdd-brainstorm`.
 ```
