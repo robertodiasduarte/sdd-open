@@ -26,7 +26,7 @@ Se você quer a versão avançada deste fluxo — com Verify Gate executável, c
 | [`sdd-build`](skills/sdd-build/) | Implementar — e, se o manifest tem migration, aplica a migration no banco depois de confirmar o projeto (nome e ref) | Os três artefatos + projeto gravável | Código funcionando + `BUILD_REPORT_{FEATURE}.md` (com as migrations aplicadas e a prova) |
 | [`sdd-handoff`](skills/sdd-handoff/) | Fechar o ciclo | O trabalho da sessão | `HANDOFF_{FEATURE}.md` + prompt de retomada |
 
-E oito skills **complementares**, que não entram na sequência — elas alimentam as fases:
+E nove skills **complementares**, que não entram na sequência — elas alimentam as fases:
 
 | Skill | Para quê | Entrada | Saída |
 |---|---|---|---|
@@ -38,6 +38,7 @@ E oito skills **complementares**, que não entram na sequência — elas aliment
 | [`sdd-desempenho-banco`](skills/sdd-desempenho-banco/) | Lembrar índice, política e paginação antes do banco ficar lento — e olhar o banco no ar sem mexer nele | O Define e o Design de uma feature com banco (ou o app lento) | Uma pergunta de volume, as decisões de índice e, a pedido, um diagnóstico só de leitura com o seu OK |
 | [`sdd-loop-builder`](skills/sdd-loop-builder/) | Desenhar o laço de um agente de IA que repete até terminar | O processo que se repete | Quando ele para, quanto pode gastar e como confere que terminou |
 | [`sdd-governanca`](skills/sdd-governanca/) | Saber o que o sistema vai ter de provar numa fiscalização — para app que trata dinheiro, tributo ou dado pessoal | O DEFINE, depois do Define e antes do Design | `GOVERNANCA_REVIEW_{FEATURE}.md` com as lacunas, a decisão de cada uma e os requisitos aplicados no DEFINE |
+| [`sdd-nbc-review`](skills/sdd-nbc-review/) | Conferir os requisitos contábeis do DEFINE contra as Normas Brasileiras de Contabilidade — você decide cada achado | O DEFINE, depois do Define, quando ele decide como algo vai para as demonstrações | `NBC_REVIEW_{FEATURE}.md` com um veredito por requisito e a sua decisão em cada achado |
 
 E cinco skills para **preparar o ambiente e trabalhar em frentes isoladas** no seu repositório (Claude Code ou Codex no terminal):
 
@@ -53,7 +54,7 @@ Cada pasta de skill é autocontida: um `SKILL.md` com o procedimento completo, `
 
 ## De onde vêm estas skills
 
-As 20 skills deste repositório são **geradas** a partir do [SDD Open](https://github.com/robertodiasduarte/sdd-open): `sdd-checar-ambiente`, `sdd-iniciar-repo`, `sdd-higiene-dado`, `sdd-new-session`, `sdd-kb`, `sdd-seguranca`, `sdd-auditoria-harness`, `sdd-prompt-builder`, `sdd-engenharia-reversa-saas` e `sdd-loop-builder` (desde a 1ª geração, nov/2026), e `sdd-brainstorm`, `sdd-handoff`, `sdd-governanca`, `sdd-release` e `ux-review-builder` (desde a 2ª), e `sdd-define`, `sdd-design` e `sdd-build` (desde a 3ª), e `sdd-desempenho-banco` (desde a 12ª), e `sdd-investigar` (desde a geração da `v2.34.0`). Cada uma traz um `GERADO.txt` e não se edita aqui: quem melhora, melhora no Open, e a próxima geração traz a mudança. `docs/`, `exemplos/` e `tests/` também vêm do Open.
+As 21 skills deste repositório são **geradas** a partir do [SDD Open](https://github.com/robertodiasduarte/sdd-open): `sdd-checar-ambiente`, `sdd-iniciar-repo`, `sdd-higiene-dado`, `sdd-new-session`, `sdd-kb`, `sdd-seguranca`, `sdd-auditoria-harness`, `sdd-prompt-builder`, `sdd-engenharia-reversa-saas` e `sdd-loop-builder` (desde a 1ª geração, nov/2026), e `sdd-brainstorm`, `sdd-handoff`, `sdd-governanca`, `sdd-release` e `ux-review-builder` (desde a 2ª), e `sdd-define`, `sdd-design` e `sdd-build` (desde a 3ª), e `sdd-desempenho-banco` (desde a 12ª), e `sdd-investigar` (desde a geração da `v2.34.0`), e `sdd-nbc-review` (desde a geração da `v2.62.0`). Cada uma traz um `GERADO.txt` e não se edita aqui: quem melhora, melhora no Open, e a próxima geração traz a mudança. `docs/`, `exemplos/` e `tests/` também vêm do Open.
 
 O que a 2ª geração muda para você: brainstorm, handoff e governança funcionam igual na web (o documento sai no chat, dizendo que nada foi gravado); a `sdd-release` confere o deploy da **Vercel** ligada ao GitHub (pelo status do commit, com o endereço no fim), sem pedir token; as skills geradas guardam os documentos em `sdd/features/`, `sdd/handoffs/` e `sdd/reviews/`.
 
@@ -157,7 +158,7 @@ If you want the advanced version of this workflow — with an executable Verify 
 | [`sdd-build`](skills/sdd-build/) | Implement — and, when the manifest has a migration, applies the migration to the database after confirming the project (name and ref) | All three artifacts + writable project | Working code + `BUILD_REPORT_{FEATURE}.md` (with the migrations applied and the proof) |
 | [`sdd-handoff`](skills/sdd-handoff/) | Close the cycle | The session's work | `HANDOFF_{FEATURE}.md` + resume prompt |
 
-Plus eight **complementary** skills that are not part of the sequence — they feed the phases:
+Plus nine **complementary** skills that are not part of the sequence — they feed the phases:
 
 | Skill | Purpose | Input | Output |
 |---|---|---|---|
@@ -169,6 +170,7 @@ Plus eight **complementary** skills that are not part of the sequence — they f
 | [`sdd-desempenho-banco`](skills/sdd-desempenho-banco/) | Remember indexes, policies and pagination before the database gets slow — and look at the live database without touching it | The Define and Design of a feature with a database (or the slow app) | One volume question, the index decisions and, on request, a read-only diagnosis with your OK |
 | [`sdd-loop-builder`](skills/sdd-loop-builder/) | Design the loop of an AI agent that repeats until done | The repeating process | When it stops, how much it may spend and how it checks it is really done |
 | [`sdd-governanca`](skills/sdd-governanca/) | Know what the system will have to prove in a tax audit — for apps that handle money, taxes or personal data | The DEFINE, after Define and before Design | `GOVERNANCA_REVIEW_{FEATURE}.md` with the gaps, the decision on each one and the requirements applied to the DEFINE |
+| [`sdd-nbc-review`](skills/sdd-nbc-review/) | Check the DEFINE's accounting requirements against the Brazilian Accounting Standards (NBC) — you decide each finding | The DEFINE, after Define, when it decides how something goes into the financial statements | `NBC_REVIEW_{FEATURE}.md` with one verdict per requirement and your decision on each finding |
 
 And five skills to **prepare the environment and work in isolated workstreams** in your repository (Claude Code or Codex in the terminal):
 
@@ -184,7 +186,7 @@ Each skill folder is self-contained: a `SKILL.md` with the full procedure, `refe
 
 ## Where these skills come from
 
-All 20 skills in this repository are **generated** from [SDD Open](https://github.com/robertodiasduarte/sdd-open): `sdd-checar-ambiente`, `sdd-iniciar-repo`, `sdd-higiene-dado`, `sdd-new-session`, `sdd-kb`, `sdd-seguranca`, `sdd-auditoria-harness`, `sdd-prompt-builder`, `sdd-engenharia-reversa-saas` and `sdd-loop-builder` (since the first generation, Nov 2026), and `sdd-brainstorm`, `sdd-handoff`, `sdd-governanca`, `sdd-release` and `ux-review-builder` (since the second), and `sdd-define`, `sdd-design` and `sdd-build` (since the third), and `sdd-desempenho-banco` (since the twelfth), and `sdd-investigar` (since the `v2.34.0` generation). Each one carries a `GERADO.txt` and is not edited here: improvements go to SDD Open, and the next generation brings them. `docs/`, `exemplos/` and `tests/` also come from SDD Open.
+All 21 skills in this repository are **generated** from [SDD Open](https://github.com/robertodiasduarte/sdd-open): `sdd-checar-ambiente`, `sdd-iniciar-repo`, `sdd-higiene-dado`, `sdd-new-session`, `sdd-kb`, `sdd-seguranca`, `sdd-auditoria-harness`, `sdd-prompt-builder`, `sdd-engenharia-reversa-saas` and `sdd-loop-builder` (since the first generation, Nov 2026), and `sdd-brainstorm`, `sdd-handoff`, `sdd-governanca`, `sdd-release` and `ux-review-builder` (since the second), and `sdd-define`, `sdd-design` and `sdd-build` (since the third), and `sdd-desempenho-banco` (since the twelfth), and `sdd-investigar` (since the `v2.34.0` generation), and `sdd-nbc-review` (since the `v2.62.0` generation). Each one carries a `GERADO.txt` and is not edited here: improvements go to SDD Open, and the next generation brings them. `docs/`, `exemplos/` and `tests/` also come from SDD Open.
 
 What the second generation changes for you: brainstorm, handoff and governance work the same on the web (the document comes out in the chat, saying nothing was saved); `sdd-release` checks the deploy of **Vercel** connected to GitHub (through the commit status, with the address at the end), without asking for a token; the generated skills keep documents in `sdd/features/`, `sdd/handoffs/` and `sdd/reviews/`.
 
