@@ -85,6 +85,10 @@ continua em `sdd/kb/nbc-*` (D9.3), onde a `sdd-kb` e a s2 trabalham.
 base) e `arquivos` (caminho relativo a `sdd/kb/` → texto do arquivo), chaves ordenadas, `indent=1`, `ensure_ascii=False`, gerado por `nbc_review.py
 semente <raiz-open>`. Sem hash nem data dentro (LM-012, LM-022): o mesmo conteúdo gera o mesmo arquivo.
 
+**Regra nova ou mudada (AT-002):** com `nbc-*` no projeto, `instalar` compara cada caminho de `arquivos/*/rules/*.md`
+da semente com o arquivo do aluno: ausente no aluno conta como nova, texto diferente conta como mudada; imprime o total
+por base e não grava nada.
+
 **Rationale:** 1 linha no `MANIFEST.txt` em vez de 481; o gerador do starter e a varredura do pacote leem 1 arquivo;
 a comparação semente × base mãe vira igualdade de dicionários.
 
@@ -114,13 +118,14 @@ a comparação semente × base mãe vira igualdade de dicionários.
 |---|---|---|
 | `NBCTG1002` | micro | — |
 | `NBCTG1001` | pequena | — |
-| `NBCTG1000*`, `ITG1000` | pequena, micro (a vigência separa as épocas) | — |
+| `NBCTG1000*`, `ITG1000` | pequena, micro (o alcance da NBC TG 1000 é a entidade sem obrigação de prestar contas ao público; no modelo de 3 portes, pequena e micro, que pode optar por ela; a vigência separa as épocas) | — |
 | `ITG2002*` | todos | sem-fins-lucrativos |
 | `NBCTG29*` | grande | agronegocio |
 | `REVNBC*`, `OTCFC*`, `CTG*`, e toda regra da base `nbc-quadro-geral` | todos | — |
 | demais (`NBCTG*`, `ITG*`, `CPC*`, `TG03-ERRATA`) | grande | — |
 
-Vigência: a regra entra quando `de ≤ 31/12/ano` e (`ate` nulo ou `ate ≥ 01/01/ano`). Setor: regra sem setor entra
+Correspondência: `*` é prefixo (`NBCTG29*` casa `NBCTG29R2`); sem `*`, igualdade exata; a primeira linha que casa
+vence, na ordem da tabela. Vigência: a regra entra quando `de ≤ 31/12/ano` e (`ate` nulo ou `ate ≥ 01/01/ano`). Setor: regra sem setor entra
 sempre; regra com setor entra só se o escopo marca o setor. Porte: interseção não vazia.
 
 **Rationale:** a fonte é o que a norma diz sobre o alcance; marcar regra a regra seria 379 edições sem revisão.
@@ -174,6 +179,11 @@ A skill recomenda; o contador decide e responde.
 
 `conferir` lê: `Resultado`, `Bases`, os títulos `### A<n> · <AT|novo> · <veredito> · <força>`, a linha `Regras` (ids
 entre colchetes), a linha `Decisão` e a tabela `Vereditos por AT` (1 linha por AT do DEFINE).
+
+**Requisito que falta (`novo`, D4):** o brief do revisor manda, para cada base que algum AT do DEFINE toca (citada na
+tabela de vereditos), percorrer as regras do funil dessa base e perguntar se o DEFINE precisa dela e não a trata; só
+essas viram achado `novo`. Base que nenhum AT toca fica de fora. É leitura, não programa: o `conferir` só garante que
+todo `novo` cita regra do funil de uma base tocada.
 
 **Rationale:** âncora literal é conferível por programa e é o que o aluno lê; o molde é a única fonte da forma.
 
@@ -254,9 +264,10 @@ cita "a Receita" 35 vezes como órgão.
 demonstração do resultado, balanço, balancete, receita, depreciação, amortização, provisão, estoque, ativo
 biológico, imobilizado, intangível, valor justo, arrendamento, competência contábil, reconhecimento de receita,
 custo dos produtos/serviços vendidos, patrimônio líquido, nota explicativa, ajuste a valor presente, impairment,
-redução ao valor recuperável, equivalência patrimonial, consolidação), comparada sem acento e sem caixa, por palavra
-inteira. "Receita" não conta quando escrita com inicial maiúscula no meio da frase ou seguida de Federal, Estadual ou
-Municipal (o órgão).
+redução ao valor recuperável, equivalência patrimonial, consolidação), procurada sem acento e sem caixa, por palavra
+inteira. Depois de achar "receita", o script olha o trecho original no mesmo lugar: não conta quando ele está
+escrito "Receita" com inicial maiúscula fora do começo de frase, ou seguido de Federal, Estadual ou Municipal (o órgão).
+A busca ignora caixa; só a exceção olha a caixa do original.
 
 **Rationale:** o alarme só impede o descarte; o falso alarme custa uma revisão a mais, o falso N.A. esconde o achado.
 
@@ -505,6 +516,12 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | R1 (D1) | AT-011 contradiz a fase `revisor` da Decision 4 | HIGH | REBATIDA_EVIDENCIA | Decision 4: a fase `final` (padrão) exige o que o AT-011 pede, depois do passo 8; o auditor e o desempate refutaram; o AT-011 passa a dizer "na fase final" para não deixar dúvida |
 | R2 (D1) | DEFINE listado como Modify, mas o diff o cria | LOW | REBATIDA_EVIDENCIA | o DEFINE já está na branch (commit 6b45afb); o diff da revisão é contra o main |
 | N1 (D1) | estado da fronteira em pasta temporária pode ser reescrito pelo revisor | HIGH | APLICADA | Decision 5: selo do estado guardado na conversa e conferido no `--comparar`; sabotagem nova do AT-013 |
+| R1 (D2) | alarme sem caixa contradiz exceção por caixa | MED | APLICADA | Decision 6: a busca ignora caixa; só a exceção olha o original |
+| R2 (D2) | porte da NBC TG 1000 simplificado | MED | APLICADA | Decision 2: alcance da NBC TG 1000 escrito no modelo de 3 portes |
+| R3 (D2) | como contar regra nova sem copiar | LOW | APLICADA | Decision 1: comparação por caminho e texto das regras |
+| N1 (D2) | AT-013 ainda cita governanca-fronteira.sh | HIGH | REBATIDA_EVIDENCIA | DEFINE:81 cita `nbc_review.py fronteira`; o governanca-fronteira.sh aparece só como o contrato copiado |
+| N2 (D2) | curinga da tabela de alcance sem regra | MED | APLICADA | Decision 2: `*` é prefixo, primeira linha vence |
+| N3 (D2) | como o revisor acha o requisito que falta | MED | APLICADA | Decision 3: só bases tocadas por algum AT; `conferir` exige regra do funil dessas bases |
 
 ---
 
@@ -514,6 +531,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-18 | design-agent | Initial version |
 | 1.1 | 2026-12-18 | design-agent | Revisão D1: selo do estado da fronteira (N1) |
+| 1.2 | 2026-12-18 | design-agent | Revisão D2: alarme, alcance da TG 1000, curinga, regra nova, requisito que falta |
 
 ---
 
