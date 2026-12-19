@@ -112,8 +112,8 @@ class AT001Estrutura(Sandbox):
         self.assertEqual([r for r in rels if r not in manifest], [])
 
     def test_at001_readmes_guia_e_agents(self):
-        self.assertIn("## The 27 skills", ler("README.md"))
-        self.assertIn("## As 27 skills", ler("README.pt-BR.md"))
+        self.assertIn("## The 28 skills", ler("README.md"))
+        self.assertIn("## As 28 skills", ler("README.pt-BR.md"))
         for rel in ("README.md", "README.pt-BR.md", "AGENTS.md.tmpl"):
             with self.subTest(rel=rel):
                 self.assertIn("`sdd-seguranca-plataforma`", ler(rel))

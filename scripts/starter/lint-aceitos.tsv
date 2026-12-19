@@ -16,3 +16,6 @@ skills/sdd-higiene-dado/scripts/alarme.sh	[ "${hp}" = "sdd/hooks" ] && return 0	
 skills/sdd-higiene-dado/scripts/alarme.sh	[ "${hp}" -ef "${ROOT}/sdd/hooks" ]	código que convive com o dispatcher do SDD Open quando o projeto migrar; sem ele, inofensivo
 skills/sdd-higiene-dado/scripts/alarme.sh	hooks do projeto (sdd/hooks)	texto condicional: só vale num projeto em que o SDD Open instalou os hooks dele; sem eles, a skill segue no .git/hooks
 skills/sdd-higiene-dado/scripts/alarme.sh	os hooks do sdd-open (sdd/hooks) e o alarme	texto condicional: só vale num projeto em que o SDD Open instalou os hooks dele; sem eles, a skill segue no .git/hooks
+skills/sdd-nbc-review/evals/casos/real-creditos-cbs/DEFINE.md	bash sdd/bin/verify-gate.sh sdd/features/DEFINE_FISCAL_RAD_CREDITOS_CBS.md	DEFINE real de aluno usado como caso do gabarito: cita a pasta do projeto dele, não é instrução da skill
+skills/sdd-nbc-review/evals/casos/real-creditos-cbs/DEFINE.md	o projeto não tem `sdd/patterns/dominio.md`	DEFINE real de aluno usado como caso do gabarito: cita a pasta do projeto dele, não é instrução da skill
+skills/sdd-nbc-review/evals/casos/real-extensao-nfse/DEFINE.md	sdd/bin/verify-gate.sh sdd/features/DEFINE_EXTENSAO_NFSE_MOVIMENTO.md	DEFINE real de aluno usado como caso do gabarito: cita a pasta do projeto dele, não é instrução da skill

@@ -1,0 +1,24 @@
+# Log — Demonstrações contábeis
+
+> **Só acréscimo:** cada operação que grava na base acrescenta uma entrada no fim, com a data do dia. As últimas 5:
+> `grep '^## \[' log.md | tail -5`.
+
+## [2026-12-17] criar | Demonstrações contábeis — primeira escrita
+
+- arquivos: index.md, quick-reference.md, 3 conceitos, 2 receitas, 30 regras, fontes/CATALOGO.md, RULE_MAP.md
+- fonte: CPC 26 (R1), 03 (R2), 09 (R1), 51, OCPC 07 (R1), Revisões CPC 28 e 29 e retificação da NBC TG 03
+- conflitos: obrigatoriedade da DVA (CPC 09 × CPC 26)
+- pendente: ler no CFC a NBC TG 51 e a Revisão NBC 31
+
+## [2026-12-17] ingerir | Normas recentes: textos do CFC, Revisões NBC e orientação sobre CBS e IBS
+
+- arquivos: rules/TG51-117-MPM.md, rules/TG51-47-CATEGORIAS.md, rules/TG51-69-SUBTOTAIS.md, rules/TG51-83-NOTA-NATUREZA.md, rules/TG51-C3-TRANSICAO.md, rules/TG03-18-METODO-2027.md, rules/TG03-34A-JUROS-2027.md, rules/TG03-44F-RISCO-SACADO.md, rules/CTG07-32-SEM-COPIA.md, rules/TG26-69-PASSIVO-CIRCULANTE.md, rules/TG26-72B-COVENANTS.md, rules/TG26-117-POLITICA-MATERIAL.md, rules/TG26-25-CONTINUIDADE.md, rules/TG09-14-TRIBUTOS.md, rules/TG09-3-OBRIGACAO.md, rules/TG23-6K-CONTINUIDADE-2027.md, rules/TG23-27A-POLITICA-2027.md, rules/OTCFC1-5-RECEITA-LIQUIDA.md, rules/OTCFC1-12-CREDITO.md, rules/OTCFC1-16-SPLIT-DFC.md, rules/OTCFC1-30-NOTA-2026.md, concepts/cbs-ibs-na-contabilidade.md, concepts/nova-dre-2027.md, concepts/circulante-e-covenants.md, patterns/preparar-2026-para-tg51.md, patterns/revisar-conjunto.md, quick-reference.md, fontes/CATALOGO.md, rules/TG03-34A-JUROS-ATE-2026.md, index.md, RULE_MAP.md
+- fonte: NBC TG 51, 26 (R5), 03 (R3), 09 (R1), CTG 07 (R1), Revisões NBC 13, 19, 22, 31 e 33 e Orientação Técnica CFC 1
+- conflitos: risco sacado (Revisão NBC 22 × cópia compilada da NBC TG 03)
+- mudança: as 7 regras de 2027 passam a confirmado; 6 regras novas; CTG07-32-SEM-COPIA corrigida de 2023-11-03 para 2023-11-01
+
+## [2026-12-17] ingerir | Cópia consolidada da NBC TG 26 (R5)
+
+- arquivos: fontes/CATALOGO.md
+- fonte: NBC TG 26 (R5) com as Revisões NBC 13, 16 e 19 incorporadas
+- mudança: só o catálogo; nenhuma regra mudou

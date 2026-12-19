@@ -1,0 +1,62 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at010
+FEFEF
+======================================================================
+ERROR: test_at010_numeros_longos_da_semente_sao_carimbo_ou_sha256 (test_f79_nbc_review.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 669, in test_at010_numeros_longos_da_semente_sao_carimbo_ou_sha256
+    cru = SEMENTE.read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/semente/nbc-kb.json'
+
+======================================================================
+ERROR: test_at010_skill_documenta_decisao_dado_e_responsabilidade (test_f79_nbc_review.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 689, in test_at010_skill_documenta_decisao_dado_e_responsabilidade
+    skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/SKILL.md'
+
+======================================================================
+FAIL: test_at010_base_mae_mudada_reprova (test_f79_nbc_review.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 659, in test_at010_base_mae_mudada_reprova
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at010_semente_igual_a_base_mae (test_f79_nbc_review.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 650, in test_at010_semente_igual_a_base_mae
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at010_skill_publicada_no_pacote_e_no_starter (test_f79_nbc_review.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 705, in test_at010_skill_publicada_no_pacote_e_no_starter
+    self.assertIn("sdd-nbc-review", lista)
+AssertionError: 'sdd-nbc-review' not found in ['#', 'Skills', 'do', 'sdd-open', 'que', 'o', 'scripts/gerar-starter.py', 'gera', 'no', 'sdd-starter,', 'uma', 'por', 'linha', '(a', 'ordem', 'fixa', 'a', 'saída).', '#', 'As', '20', 'skills', 'do', 'starter', 'saem', 'daqui;', 'nenhuma', 'fica', 'congelada', '(F17c:', 'define,', 'design', 'e', 'build', 'saem', 'do', 'modo', 'web', 'delas).', 'sdd-checar-ambiente', 'sdd-iniciar-repo', 'sdd-higiene-dado', 'sdd-new-session', 'sdd-kb', 'sdd-seguranca', 'sdd-desempenho-banco', 'sdd-auditoria-harness', 'sdd-prompt-builder', 'sdd-engenharia-reversa-saas', 'sdd-investigar', 'sdd-loop-builder', 'sdd-brainstorm', 'sdd-define', 'sdd-design', 'sdd-build', 'sdd-handoff', 'sdd-governanca', 'sdd-release', 'ux-review-builder']
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.080s
+
+FAILED (failures=3, errors=2)
+AT-010 PASS 0 · FAIL 5
+[exit=1]
