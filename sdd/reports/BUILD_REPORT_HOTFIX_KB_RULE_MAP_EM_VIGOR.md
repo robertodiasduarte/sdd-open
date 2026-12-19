@@ -20,10 +20,10 @@
 
 | Metric | Value |
 |--------|-------|
-| **Tasks Completed** | 10/10 |
+| **Tasks Completed** | 13/13 (10 do drive e 3 do raio de impacto da release) |
 | **Files Created** | 0 |
 | **Tests Passing** | Verify Gate exit 0 (rodada 2); suíte inteira: ver Verification Results |
-| **Agents Used** | 12 (revisor de governança, 10 executores do drive, avaliador) |
+| **Agents Used** | 14 (revisor de governança, 10 executores do drive, avaliador, 2 do raio de impacto) |
 
 ---
 
@@ -79,7 +79,7 @@ pelo trecho real do código (Revision History 1.1 a 1.3).
 Nenhum. Alterados: `kb_normativo.py`, `validate_kb.py`, `RULE_MAP.md` e `patterns/conferir-vigencia-antes-de-usar.md` do
 exemplo normativo, `references/normativo.md`, `SKILL.md` e `evals/cases.json` (2.3.4), `CHANGELOG.md`,
 `tests/test_sdd_kb_normativo.py`, `scripts/starter/raiz/tests/test_sdd_kb_normativo.py`, `tests/test_kb_dominios.py` e
-`tests/test_f32_kb_wiki.py`.
+`tests/test_f32_kb_wiki.py`. Na release: os 9 `sdd/kb/nbc-*/RULE_MAP.md`, a semente `nbc-kb.json` e a `sdd-nbc-review` 1.0.1 (`SKILL.md`, `manifest.json`, `evals/cases.json`).
 
 ---
 
@@ -132,6 +132,7 @@ nenhum
 | 1 | o executor do SKILL.md parou: `check-versions` exige a versão no `evals/cases.json`, fora do manifest | DESIGN 1.1, item 9 |
 | 2 | gate da rodada 1 vermelho: `test_f32_kb_wiki.py` fixava `2.3.3` | DESIGN 1.2, item 10 |
 | 3 | o regex do AT-005 não aceitava o caminho que o starter reescreve (`<pasta da skill sdd-kb>`) | regex trocado para `[^\`]*`, nos dois arquivos de teste, antes do gate |
+| 5 | raio de impacto da release (2 agentes frescos, de forma independente): as 9 bases `sdd/kb/nbc-*`, vindas com a v2.62.0 depois do DEFINE, reprovavam no validador novo, e a semente da `sdd-nbc-review` instalaria no aluno uma base já reprovada; nenhum teste rodava o validador sobre elas | AT-009 (vermelho antes, verde depois); as 9 regeradas, a semente regerada (`--conferir` igual), `sdd-nbc-review` 1.0.1 |
 | 4 | um `__pycache__` na pasta da skill (script rodado sem `-B`) derrubava `test_f66_abertura.py` | removido; está no `.gitignore` e não vai ao pacote |
 
 ---
@@ -164,6 +165,8 @@ nenhum
 | AT-006 | **If** a `data_fato` de um caso cai fora da vigência de uma regra sem `ate`, **then** a mensagem do validador **shall** mostrar "(<de> → sem termo final)", nunca "em vigor" | `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-006.antes.log` | true | `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-006.log` · `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-006.sabotagem.log` |
 | AT-007 | O exemplo normativo **shall** passar no validador e no `gate.sh` da skill, e a pasta `.agents/skills/sdd-kb/` **shall** ter 0 ocorrências de "em vigor" e "in force" | `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-007.antes.log` | true | `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-007.log` · `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/DRIVE-gate-r2.log` |
 | AT-008 | A skill sdd-kb **shall** sair com versão nova de correção e um item no CHANGELOG que manda regerar o RULE_MAP, aprovada pelo `check-versions` e pelo `publish-gate` | `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-008.antes.log` | true | `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-008.log` · `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/DRIVE-gate-r2.log` |
+
+| AT-009 | Toda base normativa do pacote (`sdd/kb/nbc-*`, 9 bases) **shall** passar no `rule-map --check` da sdd-kb nova, e a semente da `sdd-nbc-review` **shall** levar os mesmos RULE_MAP, sem o rótulo "→ em vigor" | `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-009.antes.log` | true | `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AT-009.log` |
 
 **Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/DRIVE-gate-r2.log`
 

@@ -1,0 +1,8 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at009
+test_at009_bases_normativas_do_pacote_e_semente_no_formato_novo (tests.test_sdd_kb_normativo.RuleMapVigencia) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.272s
+
+OK
+[exit=0]

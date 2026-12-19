@@ -105,7 +105,11 @@ Nenhuma leitura de relógio entra no gerador: o rótulo e a legenda são texto f
 | 9 | `.agents/skills/sdd-kb/evals/cases.json` | Modify | `version` 2.3.4, igual ao SKILL.md (o `check-versions` confere) | executor | — |
 | 10 | `tests/test_f32_kb_wiki.py` | Modify | a versão que o teste espera do `evals/cases.json` passa a 2.3.4 | executor | 9 |
 
-**Total Files:** 10
+| 11 | `sdd/kb/nbc-*/RULE_MAP.md` (9 bases) | Modify | regerados pelo item 1 | release | 1 |
+| 12 | `.agents/skills/sdd-nbc-review/semente/nbc-kb.json` | Modify | regerada por `nbc_review.py semente .` | release | 11 |
+| 13 | `.agents/skills/sdd-nbc-review/SKILL.md`, `manifest.json`, `evals/cases.json` | Modify | versão 1.0.1 | release | 12 |
+
+**Total Files:** 13
 
 Já commitados no Define (b7b3208): `tests/test_sdd_kb_normativo.py` e `scripts/starter/raiz/tests/test_sdd_kb_normativo.py`.
 Nenhum arquivo novo: o `MANIFEST.txt` não muda.
@@ -250,6 +254,7 @@ A mensagem do validador já diz o comando que regera o mapa; nada novo.
 | 1.0 | 2026-12-19 | design-agent | 4 decisões, 8 arquivos |
 | 1.1 | 2026-12-19 | design-agent | CORRIGIR na rodada 1: `evals/cases.json` entra no manifest (item 9); o executor do SKILL.md parou porque o `check-versions` exige a mesma versão nos dois |
 | 1.2 | 2026-12-19 | design-agent | CORRIGIR depois do gate da rodada 1: `tests/test_f32_kb_wiki.py` fixa a versão do `evals/cases.json` (item 10) |
+| 1.4 | 2026-12-19 | release | itens 11 a 13: o raio de impacto achou as bases NBC (vindas com a v2.62.0) e a semente da sdd-nbc-review no formato antigo; AT-009 |
 | 1.3 | 2026-12-19 | build | sabotagem do AT-003 descrita pelo trecho real (a legenda fica em linhas próprias da lista `lines`) |
 
 ---

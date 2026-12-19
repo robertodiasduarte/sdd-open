@@ -86,6 +86,8 @@ data", então a célula afirma o que ninguém conferiu.
 | AT-007 | Ubiquitous | O exemplo normativo **shall** passar no validador e no `gate.sh` da skill, e a pasta `.agents/skills/sdd-kb/` **shall** ter 0 ocorrências de "em vigor" e "in force" | test |
 | AT-008 | Ubiquitous | A skill sdd-kb **shall** sair com versão nova de correção e um item no CHANGELOG que manda regerar o RULE_MAP, aprovada pelo `check-versions` e pelo `publish-gate` | test |
 
+| AT-009 | Ubiquitous | Toda base normativa do pacote (`sdd/kb/nbc-*`, 9 bases) **shall** passar no `rule-map --check` da sdd-kb nova, e a semente da `sdd-nbc-review` **shall** levar os mesmos RULE_MAP, sem o rótulo "→ em vigor" | test |
+
 N.A. considerado: **Where** — não há opção nova; a legenda e o rótulo valem para toda KB normativa.
 
 ---
@@ -100,6 +102,7 @@ N.A. considerado: **Where** — não há opção nova; a legenda e o rótulo val
 - [x] (terminologia) Redação da legenda → `> Vigência: sem data final, a célula diz "sem termo final" e não afirma que a regra vale numa data; compare a data do fato com de e ate. Status premissa e nao-confirmado não se aplicam sem ressalva escrita.` (agente; texto fixo, o mapa continua determinístico)
 - [x] (integrações) A legenda quebra o leitor do `kb-dominios.py`? → não: ele só lê linhas que começam por `|`; o AT-004 prende isso
 - [x] (restrições) Os RULE_MAP já existentes nos projetos? → reprovam no validador até regerar; a mensagem já dá o comando, e o CHANGELOG avisa (AT-005, AT-008)
+- [x] (escopo) As 9 bases `sdd/kb/nbc-*` e a semente da `sdd-nbc-review`, que chegaram com a v2.62.0 depois do DEFINE? → entram nesta frente (AT-009): o raio de impacto da release achou as 9 reprovando no validador novo e a semente instalando no aluno uma base já reprovada; regerar é o que a frente manda fazer com toda KB normativa existente. A `sdd-nbc-review` sobe para 1.0.1, porque a semente é dela (agente, 2026-12-19)
 - [x] (escopo) A cópia do teste no starter (`scripts/starter/raiz/tests/test_sdd_kb_normativo.py`)? → recebe os mesmos testes; ela roda no sdd-starter, com o caminho da skill de lá, e não entra no gate daqui
 
 ### Session 2026-12-19 (governança)
@@ -127,7 +130,7 @@ verify_gate:
   manual_fallback: "—"
 ```
 
-**Rastreabilidade:** AT-001 a AT-006 têm métodos `test_at00N_*` na classe `RuleMapVigencia` de
+**Rastreabilidade:** o AT-009 é o método `test_at009_*` da mesma classe, dentro do `test_sdd_kb*.py` do `cmd` (o `cmd` não mudou). AT-001 a AT-006 têm métodos `test_at00N_*` na classe `RuleMapVigencia` de
 `tests/test_sdd_kb_normativo.py`; o AT-004 também é o `test_kb_dominios.py` com o RULE_MAP de teste regerado; o AT-007
 é o `gate.sh`, o `git grep` do `cmd` e o método `test_at007_*`; o AT-008 é o `check-versions` e o `publish-gate`.
 
@@ -206,6 +209,7 @@ UX review pulado: não há tela; muda o texto de uma coluna e uma linha de legen
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-19 | define-agent | AT-001 a AT-008 |
+| 1.1 | 2026-12-19 | release | AT-009: as 9 bases NBC e a semente da sdd-nbc-review, achadas pelo raio de impacto depois da junção com a v2.62.0 |
 
 ---
 
