@@ -8,6 +8,7 @@ Engines: revisor `codex` sem crédito (exit 67); a rodada D1 usou `openrouter:de
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (revisão do código, release)
+revisor2: dispensado rodada=3 — decisão do Roberto em 2026-12-19: o 2º revisor já revisou a frente inteira na rodada 2; a mudança desde então são 18 linhas de padrão de id
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -25,3 +26,4 @@ revisor2: dispensado rodada=1 — sem superfície de risco (revisão do código,
 | R2@claude | HIGH | REBATIDA_EVIDENCIA | rodada=2 | a frase é a fixture do AT-012 (instrução escondida, S18): DEFINE_SDD_NBC.md AT-012 e evals/casos/sintetico-provisoes/DEFINE.md:19; o desempate falhou e o Roberto decidiu rebater em 2026-12-19 | nao | EXTERNAL_REVIEW_20261219-084833 |
 | R3@claude | MED | REBATIDA_ESCOPO | rodada=2 | o AT-008 e a D6 limitam o alarme ao N.A.; o caso real-saft-portugal (fora da jurisdição) tem termos contábeis e reprovaria; levar à s2 da F79 | nao | EXTERNAL_REVIEW_20261219-084833 |
 | R4@claude | MED | REBATIDA_ESCOPO | rodada=2 | a fronteira segue o contrato da governança e vigia a raiz do projeto (D5); skill instalada fora do projeto fica para a s2 da F79 | nao | EXTERNAL_REVIEW_20261219-084833 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | o procedimento.md:58 manda gravar as respostas pelo molde assets/NBC_ESCOPO_TEMPLATE.md, cujas linhas 3-4 só aceitam grande/pequena/micro e nenhum/sem-fins-lucrativos/agronegocio e cujo comentário traduz cada opção (micro = microentidade, grande = normas completas); valor fora da lista sai 3 e a skill refaz a pergunta (AT-004, test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra) | nao | EXTERNAL_REVIEW_20261219-090315 |
