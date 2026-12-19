@@ -201,13 +201,19 @@ def pastas_da_feature(root, pasta, feature):
     return [os.path.join(root, pasta)] + [os.path.join(root, ARCHIVE_DIR, n) for n in dict.fromkeys((feature, base))]
 
 
-def caminho_do_design(root, feature, nome):
-    return next((c for d in pastas_da_feature(root, FEATURES_DIR, feature)
-                 for c in [os.path.join(d, f"DESIGN_{nome}.md")] if os.path.isfile(c)), None)
+def caminho_do_design(root, feature):
+    """(nome, caminho) do DESIGN, ou (None, None): pasta por pasta, o nome exato antes do base (Decision 1)."""
+    base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
+    for d in pastas_da_feature(root, FEATURES_DIR, feature):
+        for n in dict.fromkeys((feature, base)):
+            c = os.path.join(d, f"DESIGN_{n}.md")
+            if os.path.isfile(c):
+                return n, c
+    return None, None
 ```
 
-Os 4 pontos seguem o diff da issue #50: `cands = [c for d in pastas for c in glob.glob(os.path.join(d, …))]` no DEFINE;
-`caminho_do_design` em `design_da_feature` e `camadas_do_design`; `[os.path.join(root, p)] + [os.path.join(d, base) for d in
+Os 4 pontos seguem o diff da issue #50, com a ordem de procura da Decision 1: `defines_da_feature` no DEFINE (pasta por
+pasta, nome exato e base; o glob aberto por último); `caminho_do_design` em `design_da_feature` e `camadas_do_design`; `[os.path.join(root, p)] + [os.path.join(d, base) for d in
 pastas_da_feature(root, REVIEWS_DIR, feature)]` em `evidence_ok` e no veredito de `check`; e, em `prova_avaliacao`, a
 lista `(nome, caminho)` de todas as pastas antes do filtro.
 
@@ -306,6 +312,7 @@ N.A. — sem tabela, migration, consulta nem função de banco (linha Desempenho
 | 1.0 | 2026-12-19 | design-agent | Decisions 1–4, Raio dos 13 scripts, manifest de 3 arquivos |
 | 1.1 | 2026-12-19 | design-agent | Decision 1: a pasta manda antes do nome no DEFINE e no DESIGN (revisão externa, R1); sabotagens refeitas |
 | 1.2 | 2026-12-19 | design-agent | Decision 1: o glob aberto do DEFINE só sem nome exato nem base em pasta nenhuma (revisão externa, rodada 2, R1@claude) |
+| 1.3 | 2026-12-19 | design-agent | Pattern 1 com a forma de `caminho_do_design` que o código usa (raio de impacto da release) |
 
 ---
 
