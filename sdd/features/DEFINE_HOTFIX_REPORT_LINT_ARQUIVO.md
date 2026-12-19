@@ -82,7 +82,7 @@ posterior). Medido em 19/12/2026 no main v2.61.0: das 35 features arquivadas com
 |----|--------|-----------------|---------------|
 | AT-001 | Event-driven | **When** o report-lint confere um BUILD_REPORT da feature `F` cuja avaliação `AVALIACAO_F_<AAAAMMDD-HHMM>.md` está só em `sdd/archive/F/` (ou em `sdd/archive/<base>/`, para `F` = `<base>_S<n>`), the system **shall** aceitá-la como prova de existência e como evidência citada (na tabela e no veredito, inclusive citada pelo caminho `sdd/reviews/<nome>`) e sair 0 | test |
 | AT-002 | Event-driven | **When** o DEFINE ou o DESIGN da feature `F` está só em `sdd/archive/F/` (ou em `sdd/archive/<base>/`), the system **shall** ler dele o `kind` do Verify Gate (recibo humano aceito só com `manual-ux`), os ATs e a contagem de camadas, como leria em `sdd/features/` | test |
-| AT-003 | Unwanted | **If** a avaliação ou o DEFINE com o nome da feature `F` está só na pasta arquivada de outra feature (`sdd/archive/OUTRA/`), **then** the system **shall** ignorá-lo: sair 1 com `[avaliação ausente]` (ou recusar o recibo humano), com a mensagem mandando gravar em `sdd/reviews/` | test |
+| AT-003 | Unwanted | **If** a avaliação ou o DEFINE com o nome da feature `F` está só na pasta arquivada de outra feature (`sdd/archive/OUTRA/`), **then** the system **shall** ignorá-lo: sair 1 com `[avaliação ausente]`, com a mensagem mandando gravar em `sdd/reviews/` (e, para o DEFINE, tratar o recibo humano como sem DEFINE localizável, com o aviso de hoje, sem ler o `kind` do DEFINE alheio) | test |
 | AT-004 | Event-driven | **When** o report-lint roda sobre `sdd/archive/<F>/BUILD_REPORT_<F>.md` para `UPGRADE_PROJETO_ATRASADO`, `AVISO_ASSINATURA_CODIGO_FONTE` e `CHAVE_SEM_ECO_E_TESTES_DE_DATA`, the system **shall** sair 0 nas 3 | test |
 | AT-005 | Ubiquitous | The system **shall continue to** reprovar o BUILD_REPORT sem avaliação em nenhuma das pastas da feature (`[avaliação ausente]`, exit 1) e passar, sem mudar o que conferem, os testes existentes do report-lint (`test_report_lint*.py`, `test_f30_report_lint.py`) e a suíte inteira | test |
 | AT-006 | Ubiquitous | The system **shall** ter, no `## Raio` do DESIGN, cada um dos 13 scripts (`adversarial-review.sh`, `avaliador-guard.sh`, `cartao.sh`, `contexto-lint.sh`, `custo-feature.sh`, `docs-extract-decisions.sh`, `eval-revisores.sh`, `investigacao-lint.sh`, `ledger-revisao-lint.sh`, `sdd-drive.sh`, `sdd-fluxo.sh`, `docs-varredura.py`, `kb-dominios.py`) com o veredito e o motivo; um que quebre a 2ª release entra no build com teste | test |
@@ -211,6 +211,7 @@ UX review pulado: não há interface; o que muda é onde um script de linha de c
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-19 | define-agent | AT-003: o DEFINE alheio é ignorado (aviso de recibo sem DEFINE), não recusa o recibo — o que o lint de hoje faz sem DEFINE; apontado pelo executor da tarefa 1 |
 | 1.0 | 2026-12-19 | define-agent | AT-001 a AT-006 |
 
 ---
