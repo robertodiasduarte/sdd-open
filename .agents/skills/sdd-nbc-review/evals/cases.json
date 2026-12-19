@@ -1,6 +1,6 @@
 {
   "skill": "sdd-nbc-review",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "formato": "Cenários comportamentais escritos, um por caso de evals/casos/<id>/ (DEFINE.md e NBC_ESCOPO.md). O id de cada cenário é o mesmo do caso em gabarito.json, que guarda a parte conferida por programa (resultado e achados esperados); scripts/nbc_review.py gabarito evals confere os relatórios gravados em evals/relatorios/<id>.md. O manifest.json diz quais cenários foram executados.",
   "cases": [
     {

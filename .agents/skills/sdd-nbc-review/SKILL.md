@@ -5,7 +5,7 @@ compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem re
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.0"
+  version: "1.0.1"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "NBC"
@@ -14,9 +14,9 @@ metadata:
 # sdd-nbc-review — revisão das NBC no DEFINE
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-nbc-review v1.0.0 · dez/2026`
+`sdd-nbc-review v1.0.1 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-nbc-review --versao 1.0.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-nbc-review --versao 1.0.1` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um DEFINE de sistema contábil traz regras (reconhecer, mensurar, apresentar, divulgar) que podem divergir das
 Normas Brasileiras de Contabilidade, ficar incompletas para o porte e o ano do sistema, ou esquecer o que a norma

@@ -556,6 +556,24 @@ class RuleMapVigencia(unittest.TestCase):
         self.rule_map()
         self.assertEqual(kd.testes_do_rule_map(self.kb / "RULE_MAP.md"), [("UB12-10-CRT3", "tests/test_x.py::t")])
 
+    def test_at009_bases_normativas_do_pacote_e_semente_no_formato_novo(self):
+        # raio de impacto da release: as bases sdd/kb/nbc-* (F79) e a semente da sdd-nbc-review, que as copia para o
+        # projeto do aluno, têm de sair do gerador atual; senão o validador da sdd-kb reprova a base recém-instalada
+        bases = sorted(p.parent for p in (ROOT / "sdd" / "kb").glob("*/RULE_MAP.md"))
+        self.assertGreaterEqual(len(bases), 9, bases)
+        for base in bases:
+            r = subprocess.run([sys.executable, "-B", str(RULEMAP), "rule-map", str(base), "--check"],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
+            self.assertEqual(r.returncode, 0, f"{base.name}: {r.stdout}{r.stderr}")
+        semente = ROOT / ".agents" / "skills" / "sdd-nbc-review" / "semente" / "nbc-kb.json"
+        import json
+        mapas = {k: v for k, v in json.loads(semente.read_text(encoding="utf-8"))["arquivos"].items()
+                 if k.endswith("/RULE_MAP.md")}  # "em vigor" no texto das normas é da norma, não do rótulo
+        self.assertEqual(len(mapas), len(bases), sorted(mapas))
+        for nome, mapa in mapas.items():
+            self.assertEqual(mapa, (ROOT / "sdd" / "kb" / nome).read_text(encoding="utf-8"), nome)
+            self.assertNotIn("→ em vigor", mapa, nome)
+
     def test_at005_mapa_da_versao_anterior_reprova_com_o_comando(self):
         self.rule_map()
         self.edit("RULE_MAP.md", "→ sem termo final", "→ em vigor", count=-1)
