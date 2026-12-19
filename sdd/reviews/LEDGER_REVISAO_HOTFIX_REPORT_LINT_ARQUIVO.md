@@ -6,6 +6,7 @@
 Engines: revisor `codex` (gpt-6.1-sol) e auditor `openrouter:deepseek/deepseek-v4-flash`. Na rodada 2 o revisor saiu raso (27 s, 0 achados) e o 2º revisor `claude` entrou; essa rodada rodou sem `--feature` (sem DEFINE e DESIGN no contexto), e a rodada 3 repete com eles.
 
 revisor2: dispensado rodada=1 — sem superfície de risco (só muda onde o report-lint procura arquivos do repositório)
+revisor2: dispensado rodada=3 — sem superfície de risco (o 2º revisor já revisou a precedência na rodada 2; a rodada 3, com DEFINE e DESIGN, não teve achado)
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
