@@ -121,7 +121,8 @@ lint: slot vazio
   - rodada 1 vermelha por ambiente: `test_python_resolver.Limpeza` com a guarda de `rm` do Claude Code no PATH (`evidence/HOTFIX_REPORT_LINT_ARQUIVO/DRIVE-gate-r1.log`);
   - rodada 2 vermelha no `check-versions`: o origin/main tinha recebido a v2.62.1 da F81 durante a suíte (`DRIVE-gate-r2.log`);
   - rodada 3 exit 0, com a guarda fora do PATH por autorização do Roberto: 4411 testes, 11 pulados (`DRIVE-gate-r3.log`);
-  - rodada 3 refeita depois do merge do origin/main (04ff6b8e, só CHANGELOG da sdd-kb): exit 0, 4411 testes, 11 pulados (`DRIVE-gate-r4.log`).
+  - rodada 3 refeita depois do merge do origin/main (04ff6b8e, só CHANGELOG da sdd-kb): exit 0, 4411 testes, 11 pulados (`DRIVE-gate-r4.log`);
+  - e de novo depois do merge do fechamento da F81 (3a805e4d, só documentos): exit 0, 4411 testes, 11 pulados (`DRIVE-gate-r5.log`).
 - A falha do resolvedor aparece igual numa cópia limpa do origin/main, e o módulo passa sem a guarda no PATH; o CI do GitHub roda a mesma suíte verde.
 - Testes do report-lint: 99 OK (`AVAL-testes-report-lint.log`).
 - Depois do último merge do origin/main (só o CHANGELOG da sdd-kb): `check-versions` verde e a revisão externa ainda confere.
@@ -196,7 +197,7 @@ nenhum
 | AT-005 | **The system shall continue to** reprovar o BUILD_REPORT sem avaliação em nenhuma das pastas da feature (`[avaliação ausente]`, exit 1) e passar, sem mudar o que conferem, os testes existentes do report-lint (`test_report_lint*.py`, `test_f30_report_lint.py`) e a suíte inteira | `evidence/HOTFIX_REPORT_LINT_ARQUIVO/AT-005.antes.log` | true | `evidence/HOTFIX_REPORT_LINT_ARQUIVO/AT-005.log` · `evidence/HOTFIX_REPORT_LINT_ARQUIVO/DRIVE-gate-r3.log` |
 | AT-006 | The system **shall** ter, no `## Raio` do DESIGN, cada um dos 13 scripts (`adversarial-review.sh`, `avaliador-guard.sh`, `cartao.sh`, `contexto-lint.sh`, `custo-feature.sh`, `docs-extract-decisions.sh`, `eval-revisores.sh`, `investigacao-lint.sh`, `ledger-revisao-lint.sh`, `sdd-drive.sh`, `sdd-fluxo.sh`, `docs-varredura.py`, `kb-dominios.py`) com o veredito e o motivo; um que quebre a 2ª release entra no build com teste | `evidence/HOTFIX_REPORT_LINT_ARQUIVO/AT-006.antes.log` | true | `evidence/HOTFIX_REPORT_LINT_ARQUIVO/AT-006.log` · `evidence/HOTFIX_REPORT_LINT_ARQUIVO/AVAL-at006-raio.log` · `evidence/HOTFIX_REPORT_LINT_ARQUIVO/DRIVE-gate-r3.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/HOTFIX_REPORT_LINT_ARQUIVO/DRIVE-gate-r4.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/HOTFIX_REPORT_LINT_ARQUIVO/DRIVE-gate-r5.log`
 
 ---
 
