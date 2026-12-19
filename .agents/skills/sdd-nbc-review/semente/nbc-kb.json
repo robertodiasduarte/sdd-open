@@ -493,5 +493,1144 @@
   "nbc-quadro-geral": "  nbc-quadro-geral:\n    name: Normas Brasileiras de Contabilidade — quadro geral\n    description: Qual norma contábil cada entidade aplica, desde quando, e a correspondência entre NBC, CPC e IFRS.\n    path: nbc-quadro-geral/\n    perfil: normativo\n    updated: 2026-12-17\n",
   "nbc-receitas-e-passivos": "  nbc-receitas-e-passivos:\n    name: Receitas e passivos — receita, provisões, tributos sobre o lucro, empregados e subvenções\n    description: Quando reconhecer, por quanto medir e o que divulgar sobre receita de contratos, provisões e contingências, IRPJ e CSLL corrente e diferido, benefícios a empregados, subvenções e ajuste a valor presente, nas normas completas.\n    path: nbc-receitas-e-passivos/\n    perfil: normativo\n    updated: 2026-12-17\n"
  },
- "formato": 1
+ "formato": 1,
+ "historico": {
+  "nbc-agronegocio/rules/TG1000-34-DIVULGAR.md": [
+   "a3568afc724cf35a1db7adfd9158267af68e3bba88657dd3946e72a27b79481f"
+  ],
+  "nbc-agronegocio/rules/TG1000-34-VJ-OU-CUSTO.md": [
+   "e6516f3baa7862873052eb8ac5e90ec8cf56ca0d5653b8a50c89077a92a47475"
+  ],
+  "nbc-agronegocio/rules/TG1001-13-7-ESTOQUE-MERCADO.md": [
+   "960e273680c15271d8adfafb98eff63020174cc9f063bdbf7d11c0823efb0e12"
+  ],
+  "nbc-agronegocio/rules/TG1001-17-1-BIOLOGICO.md": [
+   "009df86a8761efe868b210dadbc79d36af2ee3bb55a27e17120179c69ed13829"
+  ],
+  "nbc-agronegocio/rules/TG1002-17-1-ANIMAIS-PLANTAS.md": [
+   "20cbaf265529fce0c0c0183c573065b0b8cfca6781de700d19365530bd562570"
+  ],
+  "nbc-agronegocio/rules/TG16-3-PRODUTOR-VRL.md": [
+   "c0cc6a677481bed72cea1f28a3d7490f765fb410479228c1486a8d62509dfb27"
+  ],
+  "nbc-agronegocio/rules/TG27-22A-PORTADORA-CUSTO.md": [
+   "af5306e2cf396358ae73a1c243a3a529d0d25d6b08eaeff8b47a54403219d6a7"
+  ],
+  "nbc-agronegocio/rules/TG29-1-ALCANCE.md": [
+   "73743ee4835e4b819ac465879f7711be49233afc2854bb4fcc9e4d38ae546614"
+  ],
+  "nbc-agronegocio/rules/TG29-10-RECONHECER.md": [
+   "ffb026e16246bc77ca031199ab12071c5112ef82f80bbf7d44d682f1f1b3e80c"
+  ],
+  "nbc-agronegocio/rules/TG29-12-VALOR-JUSTO.md": [
+   "32997c3886f0807879cbfac107a0db91e981eef746a896628799d2cd31e52966"
+  ],
+  "nbc-agronegocio/rules/TG29-13-PRODUTO-COLHIDO.md": [
+   "91cc5251734748c12ed556c6a18b681a442ca5f20935e34b1091e4564bd2ecd8"
+  ],
+  "nbc-agronegocio/rules/TG29-15-AGRUPAR.md": [
+   "9415d166e163367916f4a03d3a3920db5b29aaf050a35cfac1225a3bc5432532"
+  ],
+  "nbc-agronegocio/rules/TG29-16-CONTRATO-FUTURO.md": [
+   "2a9a7779271043c18c354cbdb14967fbf358c0df84f5df2fa2ddcbc43ffee311"
+  ],
+  "nbc-agronegocio/rules/TG29-22-FLUXO-ATE-2021.md": [
+   "eadaa6b331293a691312b94f8796bcafe4bb090116107a0c36fc3c0560c1c572"
+  ],
+  "nbc-agronegocio/rules/TG29-22-FLUXO-CAIXA.md": [
+   "83f321c08760e057c18d2383a602265d4a3dd585307e08c1433d345ae6dcb6c0"
+  ],
+  "nbc-agronegocio/rules/TG29-24-CUSTO-APROXIMA.md": [
+   "a42d6296264579c7a354783a9181685e4fdc85ec5a239a91d7b99c4d29a20855"
+  ],
+  "nbc-agronegocio/rules/TG29-25-TERRA-CONJUNTO.md": [
+   "\u0030\u0030\u0030\u0030\u0033\u0033\u0030\u0037\u0038\u0033\u0034\u0035b80ce32988b2c4abdc6234dc2a436a095d0fb3b71bfeef690429"
+  ],
+  "nbc-agronegocio/rules/TG29-26-GANHO-RESULTADO.md": [
+   "4b94b20286cfec079bfdf1a84a69b37df6b\u0030\u0039\u0037\u0039\u0031\u0036\u0039\u0030\u0038\u0032\u0036bc4057282b328c336f"
+  ],
+  "nbc-agronegocio/rules/TG29-30-CUSTO-EXCECAO.md": [
+   "ed0ee840c2da240a917c425cf726729b03cf1dce44d6dd243fa432f9c2dda700"
+  ],
+  "nbc-agronegocio/rules/TG29-32-PRODUTO-SEMPRE-VJ.md": [
+   "0abb300c53f27a1ddcac14378bc492b5d63a3536c318e635c7f8cf20f123ec86"
+  ],
+  "nbc-agronegocio/rules/TG29-34-SUBVENCAO.md": [
+   "325c325b4842a710b86550a565ec32df3fd66cfe258961bc797b10177cc3c06f"
+  ],
+  "nbc-agronegocio/rules/TG29-37-SUBVENCAO-CUSTO.md": [
+   "3eee9810ef4537487b4139771aeaf50748a62e22ed7cdb4951359a9482608e68"
+  ],
+  "nbc-agronegocio/rules/TG29-40-DIVULGAR-GRUPOS.md": [
+   "0ab65605f2d6fa25bc2e8aa5a906a022a40080bfa9d67500ea9d8a0fa0969b8c"
+  ],
+  "nbc-agronegocio/rules/TG29-49-RESTRICOES.md": [
+   "c8d1ea1f71a203649a8664c2ee8e2686f37cf7137b31c35c8e46051e79c8a4cd"
+  ],
+  "nbc-agronegocio/rules/TG29-5-PLANTA-PORTADORA.md": [
+   "0c4320b22b1de3db5e46adc62d8a9647d73dd4a2baeb1eed8e3d26c65dfeae82"
+  ],
+  "nbc-agronegocio/rules/TG29-50-CONCILIACAO.md": [
+   "92ecd83bfe5ecb20c72bfe813c4010128618cf37fec26b6be775d15879cc2dc2"
+  ],
+  "nbc-agronegocio/rules/TG29-53-EVENTOS-CLIMATICOS.md": [
+   "53dab3813eea98c378f09529cde70686f968dd8bc3b85b6baec055dabc2bbdc5"
+  ],
+  "nbc-agronegocio/rules/TG29-54-DIVULGAR-CUSTO.md": [
+   "960e1872884e8356a653147d866f64f73c8db423e2af5b6be09a0176284d3a15"
+  ],
+  "nbc-agronegocio/rules/TG29-57-DIVULGAR-SUBVENCAO.md": [
+   "447634f3df95e8328a73eb8f08d386ee81cb7d5d8844edc349946c878629c03b"
+  ],
+  "nbc-ativos/rules/TG01-10-TESTE-ANUAL.md": [
+   "c2db47d6538a0e4ba4c24a1224dc10be57f21841121eed8787b4023f1368b777"
+  ],
+  "nbc-ativos/rules/TG01-104-ORDEM.md": [
+   "f550c961b3d4fc06d9a2dd3c676029fcc753f1955cdda29a8d7b7f07bb30fa2d"
+  ],
+  "nbc-ativos/rules/TG01-117-REVERSAO.md": [
+   "db3493361c083ea5d98f8e8bfaf9ba9c4d9936250f\u0037\u0034\u0039\u0033\u0031\u0033\u0031\u0039\u0034\u0036\u0031a6dc467ac42"
+  ],
+  "nbc-ativos/rules/TG01-130-NOTA.md": [
+   "8c4845f69764ea94fb1f2646e6b0342b86a8cbe58642a66ab942fedbc6567e17"
+  ],
+  "nbc-ativos/rules/TG01-18-RECUPERAVEL.md": [
+   "e70a1598712e25ba2935fe8c613635b8ac35da8cfebc4452cc7875cbf7b7f9c2"
+  ],
+  "nbc-ativos/rules/TG01-33-VALOR-EM-USO.md": [
+   "0597db5425d6566271c0e8185bb9219c03d337e11a2a2afc2d696697be87dde3"
+  ],
+  "nbc-ativos/rules/TG01-66-UGC.md": [
+   "5aa4198195d807df1829eba2dbfff0e901e73d073d65d162638250f0e1b4515b"
+  ],
+  "nbc-ativos/rules/TG01-9-INDICIO.md": [
+   "cf4e36238ecc09e75b38da5f086f19627f0b7e43a9dacd052adebfbfc83bb7b7"
+  ],
+  "nbc-ativos/rules/TG04-118-NOTA.md": [
+   "703fdb9afecf5603ffc4a13084bb05b2810cb409a933ba9b590a4f988e063678"
+  ],
+  "nbc-ativos/rules/TG04-12-IDENTIFICAVEL.md": [
+   "f834e4ca64aa86389ab486316248d6d1373a7019d39582b4361c208ae622bdcd"
+  ],
+  "nbc-ativos/rules/TG04-54-PESQUISA.md": [
+   "e5296cc730c8c4ee4d3657b52ae783f67d3673f25d59a683530d14b450c4cb46"
+  ],
+  "nbc-ativos/rules/TG04-57-DESENVOLVIMENTO.md": [
+   "c38d649a1baf7e0ab06f22de8b2b6a1b2131a8519076d64b8ceb88c83232d180"
+  ],
+  "nbc-ativos/rules/TG04-63-MARCA-INTERNA.md": [
+   "8b73a3405f0c23f8a6f02b2f45bfdeb11ba17afeedd783b3c5337c85d7c2b24e"
+  ],
+  "nbc-ativos/rules/TG04-69-DESPESAS.md": [
+   "27a0f011146abc33e25ccd225ff0978dc118731912ded0cb3986078cd93c9142"
+  ],
+  "nbc-ativos/rules/TG04-88-VIDA-UTIL.md": [
+   "e3ae971959b55a7c87288128cbc069fae9f4b54062f546faf641b1c54ed5aa4c"
+  ],
+  "nbc-ativos/rules/TG06-18-PRAZO.md": [
+   "160dfc5d6a6d5382e9d4f2160e14061dcf0d257e9fe53e23de\u0037\u0031\u0032\u0030\u0039\u0030\u0031\u0032\u0039\u0032\u0035\u0033d0"
+  ],
+  "nbc-ativos/rules/TG06-22-BALANCO.md": [
+   "0d3d31ad64f15f8453cf24e63c9f3469bd59383c832e4e901cf6916c0842404d"
+  ],
+  "nbc-ativos/rules/TG06-32-DEPRECIACAO.md": [
+   "e1af1b6ced057b247694137b071186b25ad59f2f451470b38660c34d02534b48"
+  ],
+  "nbc-ativos/rules/TG06-42-REAJUSTE.md": [
+   "9a76c0123afff6c503bc98a8fc7fd1f88350dcc601f432eb33b5f4fa58527254"
+  ],
+  "nbc-ativos/rules/TG06-49-JUROS-2027.md": [
+   "2fbd62df1d1af18b\u0030\u0035\u0031\u0035\u0035\u0038\u0037\u0031\u0030\u0032\u0038\u0036fd8b7fc0b94b4206666c7870ab6df3118bf8"
+  ],
+  "nbc-ativos/rules/TG06-5-ISENCOES.md": [
+   "c30f8d5dd6839dd8bdc0ed29b177b465650ecbfcd8c3540bfab8910e343ca00f"
+  ],
+  "nbc-ativos/rules/TG06-50-APRESENTACAO.md": [
+   "e931af43e86c7ad3b159f344447ea7183c9af00ef9f89977f31deab816f387ea"
+  ],
+  "nbc-ativos/rules/TG06-62-ARRENDADOR.md": [
+   "305a1fdb727d55bce042365b3c6a3805ad6c2dd1de0be6d601903d3e2acff82f"
+  ],
+  "nbc-ativos/rules/TG06-9-IDENTIFICAR.md": [
+   "6ae854ddffd86ff10829b02e3e449ae54d50f3f80e96a92c9bf6e62a072099b9"
+  ],
+  "nbc-ativos/rules/TG06-99-RETROARRENDAMENTO.md": [
+   "d550c6f0089e08331894c712c9e672ed93c7a67b3c721af7d6771d22ea788a46"
+  ],
+  "nbc-ativos/rules/TG16-11-CUSTO-AQUISICAO.md": [
+   "2a0a322472c9e9c50c697249acc27492a4d909253ebef7d9729bddd8f7ceb22b"
+  ],
+  "nbc-ativos/rules/TG16-13-CAPACIDADE-NORMAL.md": [
+   "79a2b7f9dd28ad9abc2b1bd257daf0e430dc9ae3ac33ebf7d415611f296d1d24"
+  ],
+  "nbc-ativos/rules/TG16-16-FORA-DO-CUSTO.md": [
+   "0d352133774e4f34322ce14432f25ab0f570c7808833cfb89b5ff6a13634d3c9"
+  ],
+  "nbc-ativos/rules/TG16-18-COMPRA-A-PRAZO.md": [
+   "98eeb0dc3db459016d4caa0db4a801a6a35f35c69d1c68efba9f1b39bb12eb4a"
+  ],
+  "nbc-ativos/rules/TG16-25-PEPS-OU-MEDIO.md": [
+   "40fcc233c614acf99dc00a4b8382b6e3e78c7a615ebfff11c2db28f0515145fc"
+  ],
+  "nbc-ativos/rules/TG16-29-ITEM-A-ITEM.md": [
+   "05f5c5e59ae944f43b5b6ceb4f697d453415b4b75bf2c3da82bcd57d5a077c16"
+  ],
+  "nbc-ativos/rules/TG16-33-REVERSAO.md": [
+   "f471362b5e69396b4b2e7a76556603e1cdb6c2adc614b90d37f6865701f512b8"
+  ],
+  "nbc-ativos/rules/TG16-36-NOTA.md": [
+   "6b63b8d5d5b84158cfdef127b35c5265a812f8142d4adccfb9f7f7fcfe89237b"
+  ],
+  "nbc-ativos/rules/TG16-9-MENOR-VALOR.md": [
+   "4d49cf895ab47fc21c2a3aa597202c4853c2bbe5939f7d4109f17ac5b1940422"
+  ],
+  "nbc-ativos/rules/TG20-17-INICIO-E-FIM.md": [
+   "d6ed54aae1a60af83a7822c130b6f6ec99a160adcfbfe869431ff21c7ea2eaf3"
+  ],
+  "nbc-ativos/rules/TG20-8-JUROS.md": [
+   "7ab2cb1d55309abd58da15c3ccb273ff10a4beaf0d3e54e5b374f0e773510a6a"
+  ],
+  "nbc-ativos/rules/TG27-12-MANUTENCAO.md": [
+   "9b5b369ac822ba72d5d25b517e57f68f599d8b91d8de6161449a5220d0d4042a"
+  ],
+  "nbc-ativos/rules/TG27-16-CUSTO.md": [
+   "cc3cc51afa710655e86a591d91c3cb92abcbb78e11f8b3eb18b871ee501c84f2"
+  ],
+  "nbc-ativos/rules/TG27-20A-TESTE.md": [
+   "b65978da7bc3cc003b5710082181c91a2784bcd54bb96a965cce6ed7d7f44178"
+  ],
+  "nbc-ativos/rules/TG27-23-A-PRAZO.md": [
+   "3e042d122b4e414c8dcff906e0637b3fdafe159690f7c0e4125b144bde7566c1"
+  ],
+  "nbc-ativos/rules/TG27-29-SEM-REAVALIACAO.md": [
+   "bc2faf32a96a2b7c5a0cadaf43e28033b308456045e080201d31d47f47ff775f"
+  ],
+  "nbc-ativos/rules/TG27-43-COMPONENTES.md": [
+   "b378c6fc4f605045cfb5ceae66888a89f54668c9b162404627d6c027595c3fb2"
+  ],
+  "nbc-ativos/rules/TG27-51-VIDA-UTIL.md": [
+   "e439a831d26970d711b85d67b5a24c4a4d1ab4dfb75c9982e3b1f2cf8c4c0413"
+  ],
+  "nbc-ativos/rules/TG27-55-DEPRECIACAO.md": [
+   "87cb7f9774954b8150f53f6e4b22cc34b2c22b2c3fa0b34643ae1cbfe5564f67"
+  ],
+  "nbc-ativos/rules/TG27-67-BAIXA.md": [
+   "3f84add104939482c51982083bd62aba2df3d212682eaafc90f601eade4dcb9c"
+  ],
+  "nbc-ativos/rules/TG27-7-RECONHECER.md": [
+   "a15c9534fded2348d03d041e02fa227eeaf9f5e434bba8b1b3a95d3fde6934e6"
+  ],
+  "nbc-ativos/rules/TG27-73-NOTA.md": [
+   "e281db17dfbc693e92d95cbd22342dd38b416b1d0f3c4dde8b6126cb629aea1d"
+  ],
+  "nbc-ativos/rules/TG28-30-CUSTO-OU-JUSTO.md": [
+   "c536d9f71d9588b244afdd7b97eb\u0039\u0037\u0034\u0039\u0031\u0034\u0033\u0038\u0033\u0037\u0032d0a7749d5884f70315d4e3a53"
+  ],
+  "nbc-ativos/rules/TG28-57-TRANSFERENCIA.md": [
+   "b091dabd33345aebff3d5a671ca7ee0d12a9d5c2f38ddca6c1b27864da976e29"
+  ],
+  "nbc-ativos/rules/TG28-8-CLASSIFICAR.md": [
+   "8b9d30126a60f9f190b7bd0f8afa749041ccb98ae02ca8a6c8cabac9acedeaca"
+  ],
+  "nbc-ativos/rules/TG31-15-MENSURAR.md": [
+   "9fe7ece183475876ed942c30bce6eed9a1a12f3d5c18b6740c5e6b7540343c3b"
+  ],
+  "nbc-ativos/rules/TG31-32-DESCONTINUADA.md": [
+   "5585b9aa7c78c9883c408e5b4fa747cecef48bd4365d96db4f99b47d7b169dd1"
+  ],
+  "nbc-ativos/rules/TG31-7-CLASSIFICAR.md": [
+   "a87e9827c00a079b7fb4e2bb8e3fbd93a469ded8428adf164ac2ec71cab6134d"
+  ],
+  "nbc-demonstracoes-contabeis/rules/CTG07-32-SEM-COPIA.md": [
+   "4b87a78507d436d1d676e34e861723d1f6ab614fd8677e4c86fc691f6304d501"
+  ],
+  "nbc-demonstracoes-contabeis/rules/OTCFC1-12-CREDITO.md": [
+   "d5081373dc2c403aab022f3133d2c50aea90be6083d2b099cdac9a1d6ecfca72"
+  ],
+  "nbc-demonstracoes-contabeis/rules/OTCFC1-16-SPLIT-DFC.md": [
+   "57042baff54659fbad1c4616d36ca4396fabb5a92d22b3c8c9ddc4bd9a84565e"
+  ],
+  "nbc-demonstracoes-contabeis/rules/OTCFC1-30-NOTA-2026.md": [
+   "bcdbce255dd4b269eaa07c7296cead5e877e6b8d2c895c8181cb0fdd2c7f3c16"
+  ],
+  "nbc-demonstracoes-contabeis/rules/OTCFC1-5-RECEITA-LIQUIDA.md": [
+   "c48eee8399c092118ebd6a7b8a9a2ec8e1889a894dd8edd9b76756570c6ffd2c"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG03-18-METODO-2027.md": [
+   "682f188f6f6062c1864210cb337bef0c9a42fb5af83f9d79379e2b99f2bd5e81"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG03-18-METODO-ATE-2026.md": [
+   "4e5135999cfed1a089f64edae95592f2ebd65ea02d20fbbed6a7565468d0439c"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG03-34A-JUROS-2027.md": [
+   "34ff62952a767d585d7eb5049ca13e6311dc114be578c8f47b985f15bed9f0ec"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG03-34A-JUROS-ATE-2026.md": [
+   "9b08e7b00b6403513ddacf7a4f9a21db0c274563ae9070946c296df402097aea"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG03-43-NAO-CAIXA.md": [
+   "ff73c6f88f912360f4fe1d9927b475fa5f44821aeec90cb29c53bce2cbf882e0"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG03-44F-RISCO-SACADO.md": [
+   "c00863c477314230cfe3900f8023855190d79b10b77530b6b0c12fa849b116f6"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG03-7-EQUIVALENTES.md": [
+   "e9d7161fe20965e2fa917992f31d80728f4b69f72af38921fed5f6169b37f2a1"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG09-14-TRIBUTOS.md": [
+   "d2089ded63bb747fa446d0844b40fe334d372cd296a0a82fae820e325626f90f"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG09-15-FECHAMENTO.md": [
+   "07a475184cfb3a26fe6f57406e4ce859c76d64c922c75189b89423d3ec58e77f"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG09-3-OBRIGACAO.md": [
+   "80fb34d7537b940acecc82cd390aa6140206b6f0d353730d800173e1581c80f0"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG23-27A-POLITICA-2027.md": [
+   "c1ebdd312b1f592be61c230649ed68f3d53f3ba938ab6853aad2111c0b289341"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG23-6K-CONTINUIDADE-2027.md": [
+   "a934e7eb9fe34164b8d1390ff6fa9d4079d6721227000eef\u0034\u0031\u0031\u0036\u0033\u0038\u0037\u0037\u0032\u0032\u0039\u0038\u0031\u0035d2"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-10-CONJUNTO.md": [
+   "6a06499dc85bfc139c6d82102a0c00aad3c65190b8809f1f4366936c4ab4de77"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-104-NATUREZA.md": [
+   "53414b17fd3a7ce4fe6d34a1ad6f3844d65452b647be9f534e841463fb794986"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-106-DMPL.md": [
+   "d9d55b3a8d8413f0004bae01d1fbc6fed98e7bfa13b94a292affa3ff5a3df39b"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-117-POLITICA-MATERIAL.md": [
+   "0c70514134ada631f31ead55f9d52f43b05ac376bbf1fb4a1ed664b5977b8791"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-25-CONTINUIDADE.md": [
+   "82fd8d83992658f8c2d16d1707430edab1bfd97042ad677c6d1e876e713776b8"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-32-COMPENSACAO.md": [
+   "3c458e60201e1e6be841907d704e2c1ed1fd1e19f0533245b668d384c38128c4"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-38-COMPARATIVO.md": [
+   "338c7e7a6b250c5aa260c5a1e0512b43c4cd3747ebdb68d91f99250e561fedee"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-40A-TERCEIRO-BALANCO.md": [
+   "29447454c89a9e1ae028414c2a7467ac186ff2c1861f82b2d50d7efb974d11c3"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-66-ATIVO-CIRCULANTE.md": [
+   "9af6a1f18d6ebc9d079e090dcf467235a57ce336fb254e97d8065100a4c75a34"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-69-PASSIVO-CIRCULANTE.md": [
+   "7c61ea0b5673c713a65cfc4ddad3e4059831aa87896c832c48cddf983419d19f"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-72B-COVENANTS.md": [
+   "e10df0b4ca0dce72d5017deed13e2560fb74dd535a59a2675a9a5f7d0c8459d8"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-82-DRE.md": [
+   "b6ee949a09b132bf453374b3851361f3149b5a9133f4ee8435509a9111b23084"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-82A-DRA.md": [
+   "6d101b64f0ee45b2cde15ec2cd267a35f4e8cff6fa776681bbf30fe7765ca13f"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG26-87-EXTRAORDINARIO.md": [
+   "6c6afe66122b2d893350c5fccd74e3bd546b66651a\u0036\u0036\u0034\u0032\u0037\u0031\u0035\u0032\u0033\u0031\u0031\u0035\u0038c0fc07eff"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG51-117-MPM.md": [
+   "1bfcec9e116444443bcac2f69bfbe2d5722e02556e110c42097df44fd9a31ac3"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG51-47-CATEGORIAS.md": [
+   "73bb452b366e3bc5ebdadb096dabec7205d9953656eabefa9ead5bde26d9d8e2"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG51-69-SUBTOTAIS.md": [
+   "605ad4a470f0c8b37020e37ecdeefc1befc8ca0c2c4805bbf7ba0fe4b0dc211f"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG51-83-NOTA-NATUREZA.md": [
+   "d24e7c4ec6d5ee43429f7bb119eeb7df204279c6c61f3b55b438f138e1f4eabb"
+  ],
+  "nbc-demonstracoes-contabeis/rules/TG51-C3-TRANSICAO.md": [
+   "1656f36117e3db379b220d188c86fa3434d993286f60c63dd1b4349442cc7426"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-10-SEGREGAR-ATIVIDADE.md": [
+   "12250b2d4df3cb9111f1c5ff8c6de328abc6d\u0032\u0036\u0039\u0033\u0031\u0035\u0038\u0039\u0039\u0038\u0030\u0036\u0037\u0036\u0031ee7fc4ee036a"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-11-PASSIVO-ATE-CUMPRIR.md": [
+   "87a6c51627b735229bcbf6573ea8b091b67cea65b8263ebdece3478d6b60d99e"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-12-RECURSO-VINCULADO.md": [
+   "c513538b7f16ad73e6a3bd97b1dd40f81bd58da46c2433a688550ba32d2019ac"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-13-GRATUIDADE-SEGREGADA.md": [
+   "797e0015df2ec2bb4222eeb7248ab2dd955d34314ef6330f652834f9aa80ae3f"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-14-PERDA-CREDITO.md": [
+   "5aa96de6ebc7b07cf6979a0820d3260d01ca4d1c73be9d33d4db61a132418ef2"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-15-SUPERAVIT.md": [
+   "b3231f2da92362a0537bf1522a4a79232ddb64c621f80f16b557bf8dc22106c4"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-16-GRATUIDADE-VALOR.md": [
+   "fb\u0030\u0034\u0030\u0032\u0033\u0038\u0037\u0036\u0033\u0039\u0034e11b58cba0e293cc25d35d4676df7072f728497a54657e69b8c"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-18-DOTACAO-INICIAL.md": [
+   "627b1a76d2b8e3e6e89ed7df0fe7546f26a176fe6508247089cab970e40267e6"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-19-VOLUNTARIO.md": [
+   "51603fa02178e23adeddc0b62f2a7d6c94646ca43867cb321baaf7b5635b0271"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-2-FORMAS.md": [
+   "b\u0034\u0034\u0039\u0034\u0034\u0033\u0034\u0034\u0035\u0037\u0037ecd07f421db11e305e85be151f7e197aab6d1ba244c5baa0c296"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-20-PERDA-DE-VALOR.md": [
+   "248a9d2be43260d5483157c9a47c75717b6ef4f870756f8265719d6b120b9139"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-21-CUSTO-ATRIBUIDO.md": [
+   "6c1419478bcc9623e77033ece4d40718423ac4b75faf99db7af6b4b023211523"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-22-CONJUNTO.md": [
+   "73e609fff87329e557576e18ee147fd488d49cd381a5f01c6aa34860e2cca3fa"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-23-NOMES.md": [
+   "90f4e7bf5aa505ef1c3610f2fd83b95bc8d98bbd4b1c3b8a997e34f1a04815dd"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-24-DRE-DESTAQUES.md": [
+   "6a7a1953ac9f5f54e2fd98c451e3d668a3783c76d86791acc9715897894e54db"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-25-DFC-DOACOES.md": [
+   "6f8ed5ee68509705a82aebc491656faa3f2cf676c9a7a07cd285225f67bae00a"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-26-COMPENSACAO.md": [
+   "7019b204dfe1c4427a3190fc037ef5b0ca3aa3673d0424a593a292e1a9a4c1cc"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-27-NOTAS.md": [
+   "cc723f8c3751dcfafd0382b819d0d4034aa8f8298bf8e1cd09b73d897e2b4361"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-27C-RENUNCIA.md": [
+   "77e6d99d2d96f23273ffc05176533b69aa40fea948e0a46b42336d99dff19857"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-27J-ENSINO-SUPERIOR.md": [
+   "6201525acae95cabbd02ceaf8f06884ec4df7fcc679e03d0f25c646824b89104"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-27M-GRATUIDADES.md": [
+   "525e4df9bfaf8b1631ac40cad0aaab81e5e62aab92742cdd0c696a1f828ad9ea"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-4-NORMA-SUBSIDIARIA.md": [
+   "91f57d3623062d1f73c3f053c758084a5145eab3a626b8a\u0039\u0036\u0032\u0038\u0038\u0035\u0039\u0037\u0039\u0035\u0036d83fe6"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-5-CONSELHOS.md": [
+   "c68386cb72ff19efb831023b9f32150d23b8c7c704ff1e57e3d44d4109bacbe5"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-8-COMPETENCIA.md": [
+   "c33f79dddf3da096f3c8713fa6375e28348e1b6d04dc7797a1fbd63e9b972d61"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-9-SUBVENCAO.md": [
+   "75d21ba77e01c74434e82de2b07dee420422c079d34c362822d14da8a0176503"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-9A-CARATER-PARTICULAR.md": [
+   "6b98d1b18e987a354d80dd30e40e89ebe211568ccd779315eaf2433e37e0cdb3"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/ITG2002-9B-IMUNIDADE.md": [
+   "fe06a417b9a415e4ab4e402d506ce7b27c913be6711fae318af5e491b11bb135"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/TG1000-24-SUBVENCAO.md": [
+   "cedaf9ef4c6b4107754afe09c4e06a0b003812198a933da6e958be5dfd53ae41"
+  ],
+  "nbc-entidades-sem-fins-lucrativos/rules/TG1001-P2-SO-LUCRATIVAS.md": [
+   "e6df6008909e76804ac564774c09825d2bbfaafcf6a3482027ca74fbf0c327cb"
+  ],
+  "nbc-grupos-e-investimentos/rules/ITG09-23-TRES-PARTES.md": [
+   "260ce423502b984514cb06b8cde91f952014b7d2f908276f3c1d30341e85a9f4"
+  ],
+  "nbc-grupos-e-investimentos/rules/ITG09-38-COLIGADA.md": [
+   "34dcb13b5752e3dbf1b974cead05865fc1c35d163b6cd8286cf349864c453abe"
+  ],
+  "nbc-grupos-e-investimentos/rules/ITG09-4-INDIVIDUAL-E-CONSOLIDADO.md": [
+   "9b4e677b7b87a735ca57f9bee4a3417906b9b883e09d4f4b085c733d0baa9128"
+  ],
+  "nbc-grupos-e-investimentos/rules/ITG09-49-ELIMINAR-COLIGADA.md": [
+   "588615b7448fc67df803c2029fa0fae4d07a95b866563a33a85ce03712c5277b"
+  ],
+  "nbc-grupos-e-investimentos/rules/ITG09-55-ELIMINAR-CONTROLADA.md": [
+   "cd23cdb47bff16e94bdff5647627d3fa78c\u0033\u0030\u0034\u0035\u0034\u0039\u0033\u0038\u0031\u0031\u0031\u0033\u0032ba851c0ca018d01b"
+  ],
+  "nbc-grupos-e-investimentos/rules/ITG09-64-MUDANCA-DE-PARTICIPACAO.md": [
+   "99219629d441a0a7106762054d8a10f7bf00e14eb42ff33dd159af7f19eab50f"
+  ],
+  "nbc-grupos-e-investimentos/rules/ITG09-77-CONTROLE-COMUM.md": [
+   "5477e7687e0c87026fb1e19e549ec56a4cac48085d21e828b3e9220e9584b76d"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-19A-SEM-CONVERSAO.md": [
+   "47560ee54def26112f69cd4107e7236dfe\u0031\u0034\u0037\u0036\u0035\u0035\u0039\u0038\u0032\u0033\u0032b1f8726681385f96001"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-21-REGISTRO.md": [
+   "f726144086e14fd577d37581e7de7c459b3f947f1b408381b1c6fb1ff69c53b8"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-23-FECHAMENTO.md": [
+   "c893a32fbedfe281db45a28aa8295de3bfa6eee8e081e097c271cec4359bc9c9"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-28-VARIACAO-NO-RESULTADO.md": [
+   "ce57ef56abd7e5a025e253b83fa81fe3dcd850fa3254c8e1da7d40d46b46b44b"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-32-MUTUO-COM-EXTERIOR.md": [
+   "9a68ef5b7315b2b02cd3ed8cf887e24a2cc5882b71812ca316759515e4037b20"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-35-MUDANCA-DE-MOEDA.md": [
+   "295f97f5b490f6cc66d8e9323651167b20600db0b7085b2642bebb8cfca53b3a"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-39-CONVERTER.md": [
+   "807e2e2f58d53ab3dda8aee53a9dc7378f4d7fde9243c35493c754733227c902"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-48-BAIXA-DO-EXTERIOR.md": [
+   "479fcdf228ab608075076d1bf53085233bcfca8276803d1c4b9013313b8480a6"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-52-NOTA.md": [
+   "a3abdd7b44a69bdea91784a30af71fe5ebfa515399e3bf1fd4ebfb3589c21e31"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG02-9-MOEDA-FUNCIONAL.md": [
+   "7abb083c0b57adb52886462cbd28e17dea9a4568270b127e0e2b699e4ad13411"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-10-O-QUE-RECONHECER.md": [
+   "296669158ad402449ac4d64e0069dc355cc22b9f9a357fa3c5deed77458ac17b"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-18-VALOR-JUSTO.md": [
+   "a2b7e76b51e27b74fe25854880e94fe7a50178965e770de94353ffa8704036d4"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-19-NAO-CONTROLADORES.md": [
+   "8fd9b69fc59dfac136687390ddfd62b0041d9501f2c1ff82f4f733056bd78b98"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-23-CONTINGENTE.md": [
+   "4a7bbfe8ae095fea1132fa6f974928ab2d8ef9d4c8170f80f2c8c8b0eb512f5d"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-3-E-NEGOCIO.md": [
+   "303f7e2d47b2f68d88aef51e8866efde009be6fada34b501a2055a30ac6ea22b"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-32-AGIO.md": [
+   "40df04ce94100071a21f5491c3cd91452c751138fd61f7187861629a6f6f2f80"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-34-COMPRA-VANTAJOSA.md": [
+   "ce088bc4c90737ffdb574448485fef6022150b96ffa43f529637853d3e08817c"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-37-PRECO.md": [
+   "2bb75fa7792c9f85842b7b36f415ea88ce5fd3bfeab936d813e72f1dd31238b8"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-42-EM-ETAPAS.md": [
+   "2014a58dde47d7b5598f18fce1d39276d81633837eb6fb07c0ea0ad7d99ec236"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-45-UM-ANO.md": [
+   "f6d649d52aa61fa18aa993f0a53030d467daba80359f795f064e9e9347da7bb8"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-5-AQUISICAO.md": [
+   "aaee384556764b42b0134e71ac3340a69df3234871c03d18fba63804039a7ee5"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-53-CUSTOS-DA-COMPRA.md": [
+   "69150411fd2e09703a411cb67b49c12aead892b8f47c2da4c3833d2bffc35eed"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-58-PRECO-VARIAVEL.md": [
+   "a79eb90998d956ff42e890f2de2051b5d6c24d085bd7086d982eddca7852c82c"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-59-NOTA.md": [
+   "7aefe8105e60e5e0c863859927c595ea595d4c6682b7895da0e99e7dae542983"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG15-B7B-CONCENTRACAO.md": [
+   "b7dea6a863253b1cb40b03cf1640965b825195876a0ee06dfc328a0fa35cc7b8"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-10-METODO.md": [
+   "dd96bcfaafe2a3563b9a4d229ca83aa95beab1a8500594a634f3037eec082ec6"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-17-DISPENSAS.md": [
+   "6372c6e6d002b4425fa2f7b724678f9fe54ff3a8941314d19757d516d396caa1"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-20-VENDA-PLANEJADA.md": [
+   "4c9c2571e7713aa8e90e6dae0a6ae7681bd9a2a178bfcd4a7166361c55998401"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-22-FIM-DO-METODO.md": [
+   "057a4e4e4d31fa4669b307d35eed0de227d458053aaed780aab329909a859f0d"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-25-REDUCAO.md": [
+   "11ba98a1d8739a5c113107f7236b55641aadcc94cbb47c16fdf8fab023ecf676"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-28-LUCRO-NAO-REALIZADO.md": [
+   "87fdbea15bba02b874f59c43c28aa518ae96b7f53d50f40f7676d9545a11419c"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-2A-CONTROLADA-NO-INDIVIDUAL.md": [
+   "fe8a711eb37d8b14309edc9fa6605476237d11eaf5e20699e2dae6e3819970b6"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-32-AGIO.md": [
+   "95811c2216224c993b3dd6a4b63e3a28449de87d0fedaf079f36b2105a98be0f"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-34-DATA-DO-BALANCO.md": [
+   "2e4bd4046cad1b796752caf2a7ede408ee86d3dbd0905fab7864bf37cdc46e6e"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-35-POLITICAS.md": [
+   "49a4dcb7cabf242fd105a2a8da056b925b0314783a7eeb02589691da6bae66b7"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-38-PERDAS.md": [
+   "aaa3a550ab32092e183798e7e8c2f75ba2210f5d1f6aeee0f4554542a6432b1f"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-40-PERDA-DE-VALOR.md": [
+   "d\u0038\u0036\u0030\u0037\u0035\u0038\u0030\u0035\u0032\u0037\u0034c62e8e22b8a08cb06a9338a59e83ce5469209f1ec368b7ffed56"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG18-5-INFLUENCIA.md": [
+   "5be2e1d507e8a6a585921dda6bb9befa581588b76c5ff550d7d6649a49eddaae"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG19-14-TIPO.md": [
+   "67f1c3f65eeafe13dddfed85de3ad84bb76c3d99bc92c327a959bd37f23fce1d"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG19-20-CONTABILIZAR.md": [
+   "2f079fb80a1d989ca8ef96b10a0dadd8af7db291b3d4dd161c0823e841b3dd0e"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG19-7-CONTROLE-CONJUNTO.md": [
+   "763a755078d9d5dfd63b41e93601ff2cecaa2fbd55f055cf8afae22e27d6962c"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG35-10-SEPARADAS.md": [
+   "2126718a83d4e8ea09681293ea8c2a6b196d6019325af9cca9dc1985ff8a59b6"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-19-POLITICAS.md": [
+   "9e91a27e26397704fb03f1bd290ccd8a18fb0b19a3a89f3183c768b00fa50cf6"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-20-PERIODO.md": [
+   "c6ccfcf589ee2ccef7d83226e3eb90fa13444d2b4917bc3c3d58676e99ff48f7"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-22-NAO-CONTROLADORES.md": [
+   "64525e26cc0b5a14fa7edc4bc5419b472097309c5acacfacbb30cc9bff0456be"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-23-COMPRA-DE-MINORITARIO.md": [
+   "db199309ebe91caac9b9f4ffbf14b22bd97003a8520e636ff7e3c42ca9fb0d47"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-25-PERDA-DE-CONTROLE.md": [
+   "3021fa225885b77027375ed284bef0e3066071cc1883278ce49b70373c833318"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-31-ENTIDADE-DE-INVESTIMENTO.md": [
+   "ecfb3278501d764182e5624910dfc1d8448fbebc41bba8f1e33c6870f5212244"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md": [
+   "c959aeeff7f5a678f4981b8dd76abab839a4e30e0849d441d6bce092b2e9bdf3"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-7-CONTROLE.md": [
+   "\u0038\u0032\u0033\u0036\u0033\u0030\u0038\u0031\u0034\u0036\u0036f0deeb33178fc06c69af2afc3949a210f91c0f3020056b1ef9ef7"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-B35-MAIORIA.md": [
+   "e1faa2c44d3bdb377e1e5624e90b380c8595812dffc14f4fa787b891d25b6730"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-B74-AGENTE-DE-FATO.md": [
+   "a53f26cf0a595efdcce0370bebadd21e73e78a68c5ab43c25db27668ed72f214"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-B86-PROCEDIMENTOS.md": [
+   "52700af504144f62376e98846f37245e8294b39fa30a0d0f8012c092ef3e9b7d"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG36-B93-DATA.md": [
+   "f1e8c45f42f8688d973d40289e3dafbc0082cdbeee0a80d7c47f2fe963787442"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG45-10-CONTROLADAS.md": [
+   "f3b6953cb6871db5cad39c05e6209fd0760eddbf3b0bde38e4c473f5eafdad4a"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG45-21-COLIGADAS.md": [
+   "56f98c4cf176d9d9e30d111ba2b644a8be2167aec85bdae368037fffa91359c1"
+  ],
+  "nbc-grupos-e-investimentos/rules/TG45-7-JULGAMENTOS.md": [
+   "fa346cc37ead5122c83b973c2da4ad34d748bf499f2eeb320c68bd26328d1390"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG39-15-ESSENCIA.md": [
+   "f5d944563313dc7be6274db3d0d36f7373216b9cc4b54a23de475af94d5b7ce4"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG39-28-COMPOSTO.md": [
+   "804acdd6f4b45e7ef3e8755e6701cf9ce36137bfa4028d664b60bcf4ae3435b4"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG39-33-TESOURARIA.md": [
+   "f024c6f2c26634fdfd3b9035746e7c4f2a21ed874ee0043b2d51c590f290fa89"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG39-35-JUROS-E-DIVIDENDOS.md": [
+   "4dc73717592d0ba99f28ff63e1bbb8a288e94a0dccf9dfd7b283f8b3461f9860"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG39-42-COMPENSAR.md": [
+   "d008c03095e6cb5e4b0efdc17b3dc3515f3d2c148c5feeb5542d42a9fbd435a3"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG40-11A-ACOES-ORA.md": [
+   "e6867e5a5ce07bcb511bde42eea571048ac075fc5ee5cd6967fbe0d1a252d06e"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG40-14-GARANTIA-E-ATRASO.md": [
+   "2b865927aea0c730abf4aa643d075f6c821f63f231ad4822f5641b3c04fee6e2"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG40-20C-EVENTO-CONTINGENTE.md": [
+   "85e7bc\u0032\u0031\u0039\u0032\u0033\u0036\u0037\u0038\u0038\u0032\u0038\u0036aad7be50fb284877ed172a3a113d60f87e9501d0c55286"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG40-25-VALOR-JUSTO.md": [
+   "7924bf804e681791fc77a0e52f99fb6983c4546d8fc37131663cb0e053dac1e7"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG40-31-RISCOS.md": [
+   "fbe29d08cdecd8692d209baf8732059a9eddad4cbcce38c27498c9b1cd9b01dc"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG40-35F-PERDA-ESPERADA.md": [
+   "76ee779b18a485e86b29bc0d66f56617aaa81536e2226556b6fd0c81a9302806"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG40-42D-TRANSFERENCIA.md": [
+   "bcdbf53e617a5ba2219f333c67363a5a1d5efdd36f1b6cafeb0062f677ef9bd2"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG40-7-SIGNIFICANCIA.md": [
+   "b0290f7a00e07dd1b92b381cf8cb9d950bb8188decb007e770022bdccc198875"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG46-27-MELHOR-USO.md": [
+   "519b8357d6de5a651a8ceac68cc08f842890418be496ece3aa5fc42036533b42"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG46-42-RISCO-PROPRIO.md": [
+   "cbaeba3ef00485d85638e9a116c7a0e34d736f8e881a85aceef80f35517ba28b"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG46-5-ALCANCE.md": [
+   "4915809e722afd65d710e5047b6cbd5458faaea8d7719f27709d2d9cf3f1d18f"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG46-61-TECNICAS.md": [
+   "732554d40480161ee1081e35bc6e093cf6839325b3805d785a1b21e1613e8043"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG46-72-NIVEIS.md": [
+   "6c226bb73bac560abe\u0034\u0036\u0035\u0036\u0039\u0037\u0033\u0037\u0032\u0038\u0030b7b1204a961c9f1979bb315c63044c67d51"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG46-9-PRECO-DE-SAIDA.md": [
+   "81d2bdc41abf17b79885788f656669d7ebd322061f7a991b232648a84f90b758"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG46-93-NOTA.md": [
+   "e7e88ce83e1a39bce0d897de014d22f3e6f5f2526ee1f407775d3205846e8ab3"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-2-ALCANCE.md": [
+   "36a88079bc3efecf28b763f4417f9b0cc80c475befab775240701a599b207113"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-3.1.1-RECONHECER.md": [
+   "8558fbc2737febe4bca6a67fef05669b2b7be1b0e722be9e74221e2dd47b65a5"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-3.2.15-RISCO-RETIDO.md": [
+   "0cee78ce80011f20fdce6fb7d26f947925be3c4335991b550762732c7433a306"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-3.2.6-BAIXA-DE-ATIVO.md": [
+   "35118b607a9bdde844d31ebfb4a6c8d978545a95a9046d4f87f2a958e65b1ae3"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-3.3.1-BAIXA-DE-PASSIVO.md": [
+   "13fee49164e4f2e9d24d09996960ab2b408a96aa999ec617112b35d970d21c52"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-3.3.2-RENEGOCIACAO.md": [
+   "3f2be648e6997ef9bdce31d66b9d4580b239b2c4e0121095b1ea6c3e325de222"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-4.1.1-CLASSIFICAR.md": [
+   "66749592a3aefad6d5d1e3cee4bbbedf46805cbce2d10bc7b6ee28e98be68635"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-4.2.1-PASSIVOS.md": [
+   "0a2efffa42b04384cbf1628ddb84cd605a012d0e1ac4bff70dc543d7ee0b1554"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-4.3.3-DERIVATIVO-EMBUTIDO.md": [
+   "c61eb0cdef2783e9d4f12253803c6cc2e0d9fc8df4cf4f44353dc930e825979f"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-4.4.1-RECLASSIFICAR.md": [
+   "f2377d4012208a4ab231f4b887f1f37851111abd1f6d55e2ff9761b3d8ee5394"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.1.1-MEDICAO-INICIAL.md": [
+   "20676bd7dbc18ce9b11446fbfa4502f5833bbc037e1dcfb66beab15c877c3a42"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.1.3-CLIENTES.md": [
+   "9aa6b37b5218475d06a4aba8ae35ebca7f97660c414c8ea2904084bdcab78721"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.4.1-JUROS-EFETIVOS.md": [
+   "36cf800e498f7dfb810f2233565f4446eb485c088554f11639cbd0c9aca4d6e4"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.4.3-ATIVO-MODIFICADO.md": [
+   "86b379dbabf1a9b5c930cd475f91d4baecd3775a93bb688e6826aa4c08948824"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.4.4-BAIXA-POR-PERDA.md": [
+   "b4ea3fe89eec75bc26f2a73fc9852f9029c31ec96a203981c4b593ce5d6980a0"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.5.1-PERDA-ESPERADA.md": [
+   "d0a1171ad79e21cf44c02542b8d4a55b5c7a00bbc6a0bc57de4832d588564dd5"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.5.11-30-DIAS.md": [
+   "d9fb69339c3c27f34ad8525b73efc3d04391b7fe4e30eb5cfa8f7bece1c980ec"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.5.15-SIMPLIFICADO.md": [
+   "89bf14f767cef4d800e8593645179c3bdd0d92de44912e82dc1ad5d2374b33a4"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.5.17-MEDIR-PERDA.md": [
+   "1736ab625639d1d58ccadde7eb03ab3cc47cfb4d60f6c060ffce2c1955dfa3c2"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.5.3-ESTAGIOS.md": [
+   "056fb8c76a2173f5c14093af9c75065edfd83a0dfd2caf187f0ec5663c292c3e"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.7.1-GANHOS.md": [
+   "ff694cfefaf8b74979e0aa62c563821b14595cc73027fea0faee09f8f09df902"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-5.7.5-ACAO-EM-ORA.md": [
+   "9e2afa71401cc94cb603418b66102ef4b133458036b4e372888a2172a4ba0916"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-6-HEDGE.md": [
+   "d5cd9cc189d19583ee9d25f7a98d0a32061dd063e561ea16d4e7339411ee5a92"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-B3.3.8-PAGAMENTO-ELETRONICO.md": [
+   "787ea37087aff4be162b\u0036\u0035\u0031\u0036\u0035\u0030\u0037\u0038\u0030\u0035\u0033ccfaafbac74bee1451f1676064e49d0bf"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-B4.1.7A-PRINCIPAL-E-JUROS.md": [
+   "7e76fc5e4706b1594bb24a6fa86b24e85ee98efd3f79c82c7c2bb193b9c31d97"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-B5.5.35-MATRIZ.md": [
+   "e1751dfaff13227df3aa5abc524597fb6a106467d6e4f410605d7b24039f5005"
+  ],
+  "nbc-instrumentos-financeiros/rules/TG48-B5.5.37-90-DIAS.md": [
+   "468e2e036edb8b60c3d4c6c297c195dcdb5c2ec38f9f693b5f3ed769127fc077"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-10-12-ERRO.md": [
+   "b54940d75851ee8303c6cf859bc66ecc043d19635deb9f794cdec3c6eae76639"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-11-10-PERDA.md": [
+   "219b904f8e53f0411638ce4e701868f17048f6249cd44bd0de47065e4ebaa5f8"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-11-17-DUPLICATA.md": [
+   "d005a3755c2c664dafe1855967ca7f57d165d9267a1228eee0e1852c6c55bb3e"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-11-6-AVP.md": [
+   "44fa9d5b21f311bbe0277fd13c505524dd5d6274968450fbc6cd59f71558d708"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-13-8-ESTOQUE.md": [
+   "dbf99ef9657dd066d4795407eea7854fca48f3bcf81ade48a0af297367b2e370"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-14-5-MEP.md": [
+   "d17997bb073a74493013e34a5bd3898492a60b0a0b76d14d11958b6eedc50c5a"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-17-12-DEPRECIACAO.md": [
+   "280e661a8c80567e201e37b90836c5ceb252a76714017b26c36acfe446bb9fa4"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-17-14-PERDA.md": [
+   "90fd3d3a10d807a4c78ff9a4b71489c794ac6afa009f39e8ece9cead3e5b84ac"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-18-6-INTANGIVEL.md": [
+   "bcda0e87ac5be1a4dbfcb7f9ae42f85ec0d377b046bb267ad02db01166bbc990"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-19-10-AGIO.md": [
+   "79e0e08a94d070dc2e24f91d768dd2f61182cae5f25a71cdece716a025a8561d"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-20-3-ARRENDAMENTO.md": [
+   "dd47055a14e16c7344507c06b97b8b1cb27fc50127d333e1ffbb795799ed5098"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-21-2-PROVISAO.md": [
+   "aa51117022d1a9a490aceeabf9d1aef83a9b8fd138f4fb455c55c9dd178a5804"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-22-2-AFAC.md": [
+   "b3e5d450532404bc8b539b7b0fa89deb37ba23d9458b73eba2562a5126595b8d"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-22-7-BENS.md": [
+   "08daf7f745b28adb102d04491c1e59238165e609518cb157fe1afdd3019b366c"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-23-2-RECEITA.md": [
+   "4992314b4d5203ff6a0715d7b6d6b94cfbe68c5f5542051451f96f234c551334"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-23-6-OBRA.md": [
+   "4475917c955f41dc992e0798347142d65983e65fa24d25e7b4d4ba7b466d32e3"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-24-2-SUBVENCAO.md": [
+   "29c7ee13b4539ade276711d2e6a32cef8ee6d9811c16d2edec49f16006504bdf"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-28-3-FOLHA.md": [
+   "34d1a01b2ac1dc375a153d97edabbea988534fec113b8c90c101329263d10f30"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-29-10-DIFERIDO.md": [
+   "0ca5879c876a123e71e3eb32e5031af109776704ae0ba8db3009db37dc349393"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-3-2-DECLARACAO.md": [
+   "d6d463383f7e8a1dd256e012e2b4f5f51ab09970144d\u0036\u0033\u0031\u0031\u0034\u0035\u0037\u0035\u0031\u0036\u0030\u0032be1791a2"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-32-5-LUCROS.md": [
+   "dcde1ed6deb3dc52a633f5a7ceebc3f92b35396cc468f4df24ec657f2bd6366e"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-33-3-PARTES.md": [
+   "4c25da8cf7b0481d8345cd58e768fec1eb75e1a1a89f2d163ab18862e8bf85a7"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-35-9-COMPARATIVO.md": [
+   "3cc5ead2d955a2e421151a3a08fa42461644fa53aefb3bf09cf1755ac8acee82"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-4-6-CIRCULANTE.md": [
+   "9bb9cc964bddd\u0038\u0038\u0039\u0030\u0034\u0038\u0030\u0039\u0031\u0032\u0033b4b91aae00411757e53a26be31bb5fd818074471"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-5-4-FUNCAO.md": [
+   "7d1d71456b76ba00c1d7b4d51d94c888d617dd085f1e001be3eb61edd3ffff06"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-6-2-DLPA.md": [
+   "0d4fecb341f8b3f1a1bc9336d105f22d6cad9d5fefe805f40ef4640544aa6351"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-7-6-DFC.md": [
+   "c8e60a7bc4fc89b03f68a21d1ba3360561570a7121d6f4c6b0c96aebe956ac3f"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-7-9-JUROS.md": [
+   "e7414a260968d20ac\u0037\u0030\u0038\u0036\u0031\u0030\u0030\u0032\u0031\u0037\u0035\u0038\u0032\u0034b0a9feca3437e81fc59cfcd0adf1c507e"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1001-9-2-CONSOLIDACAO.md": [
+   "5386c450801149ba9311ece9187815f817761174d2b1940a805a7c1b18783d27"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-10-2-AJUSTE.md": [
+   "cd01bd43a02ac51abf656f5ebe3fe3f956faadb1c20fc7958c86dee9e507f35b"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-11-3-AVP.md": [
+   "5dd541830c3646b9c9e676b7e75e17ecfdc283c2c1fe2c0eb1f364161a6ef624"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-11-5-PERDA.md": [
+   "93d\u0035\u0034\u0030\u0031\u0033\u0031\u0035\u0035\u0037\u0038\u0033\u0039\u0038\u0039\u0039\u0034\u0036b39a39ffde39bd6d494ba94b84e96f1247bcc70ee5de"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-13-5-ESTOQUE.md": [
+   "f089e11ab6b5598812568fadf8024a797e7c8404d4e42c4d7e44a1077c414977"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-14-1-INVESTIMENTO.md": [
+   "f88da14f4c58180aa9c609757ff3ad21fcaee828a48e4f3426121cb78790eb2e"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-17-6-DEPRECIACAO.md": [
+   "0c9abf00a5fdebcc0fa7e92b87be4de290df243b50f3111a04225a38efa0f460"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-17-8-PECAS.md": [
+   "5b9d61a7cabe7759461605fe5bd446e9c055a7181f9faac361b304e7de91888a"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-18-5-INTANGIVEL.md": [
+   "3c916ac3963f3f5512e5095857d580e46976e32baa790a70dcb3b16611a86461"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-20-2-ALUGUEL.md": [
+   "426a1575c6e829bc45ce2462fc81033eb4fe8cc32d5d1c6add815dc8d9f342b0"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-21-3-PROVISAO.md": [
+   "b65e472d26a17f9a033f635c78d2057dcfd707ebc6294d9fd029016f2f4bae7d"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-23-7-NOTA-FISCAL.md": [
+   "93425c4922cb0079693aa99f1cc30b37666215aa38bab46b3a12894511ad558e"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-29-3-SIMPLES.md": [
+   "b88559b8d76b4b75ed24bd59d6582ecf796fbca3c2720828c4f5aeb8444c90df"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-3-2-DECLARACOES.md": [
+   "bf0872569a3bc99ce2d777bb4071586db830fcf4b5fa5cf857cb79557c7192d7"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-35-3-CUSTO-ATRIBUIDO.md": [
+   "87d19813dfad97a25a0900d922038c43b86f9c5086fb573a25ef056f95690bb8"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-35-7-SEM-ESCRITURACAO.md": [
+   "fc633da5b67430abadb4b243a623bfccf145c6ff9142dcd13935c30031de1438"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-4-3-CIRCULANTE.md": [
+   "11a3ed4a85363b6858617558e21f7d314b1ebd65d1aabbac9bd6cbda2caab163"
+  ],
+  "nbc-pequenas-e-micro/rules/TG1002-6-1-DLPA.md": [
+   "20cc52635ded33f98b8150842ba35523947c7ed501732077ee51dc34fff75cdc"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-10-LUCRO-REAL.md": [
+   "fd4e019b7d9a438dc9dd6b57123f5637907dd9cea65a90dd88aeaf3a2f28aecf"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-11-LIMITES.md": [
+   "0aa419aec4101917c2c1d8f5d48eff80325d321515b8719fad0e452db990f6cc"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-14-CARTA.md": [
+   "95ce66c542b29b90a1f9c3ceb3b1c92422be2b307b95498f16aa755f311508ff"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-16-CONJUNTO-PEQUENA.md": [
+   "5287c13eee360f7f40f2693a26793aaf48b311b91df1558d727f02f043620187"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-5A.md": [
+   "be91233c9b538c582afc70b11a0dd8e192e542a1f2336a129679769b455eefc5"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-5B.md": [
+   "fc872049775ec55b998c8e4c8b331a768f4f6f9785a6a7219901075e330d7d08"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-5C.md": [
+   "f8c2b5e9f2e0f5274d4952cf7542aebfce4ab9fa160b105679496f13d12bf33c"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-5D.md": [
+   "ba06e3c0f265a265e120c3c99fa03051fa4ab48bb14386e54274d60d58113ec0"
+  ],
+  "nbc-quadro-geral/rules/ITG1000-6-PRESTACAO-PUBLICA.md": [
+   "c54f2e9eaafa00fc063a24aff8c356712c29d21acdc1c4ebcc46c77ddf88a527"
+  ],
+  "nbc-quadro-geral/rules/REV29-VIGENCIA-2026.md": [
+   "3ecfb23f4c6cbe2a2a40fec05a5dc953b442815f1104ad357ad452e2f54edcf8"
+  ],
+  "nbc-quadro-geral/rules/REVNBC23-TG1000.md": [
+   "fd81f5f26e163f1f6c0ebfbf495ec1fe4fadefb7bf927a77f151919569bc9800"
+  ],
+  "nbc-quadro-geral/rules/TG03-RETIFICACAO.md": [
+   "89f9b652a24c90b25be2ae2f5c5c6805499b65c2c74b5103cbe0f52bc6ba59aa"
+  ],
+  "nbc-quadro-geral/rules/TG1001-P3.md": [
+   "c1d9dc3da30ca1dbaaa23f46226718e7aa787603434a9633604cd69d8fede846"
+  ],
+  "nbc-quadro-geral/rules/TG1001-P4A-RETORNO.md": [
+   "99110d21ab714892d00c5825245ffc\u0038\u0031\u0030\u0037\u0033\u0030\u0039\u0034\u0034\u0030\u0036de9c18343acb7bbe9c5f9a7"
+  ],
+  "nbc-quadro-geral/rules/TG1001-P5-INTEGRAL.md": [
+   "bd2bd4244d831066faf362e1b4445d4ace74ecb87ee09a96a0f4ee56f537acb1"
+  ],
+  "nbc-quadro-geral/rules/TG1002-3-6-CONJUNTO-MICRO.md": [
+   "d6655b1662c7a54a0320efd5e13603eeaee194caf10f1a67e7fd55c15193fca8"
+  ],
+  "nbc-quadro-geral/rules/TG1002-P3.md": [
+   "65cbacfd7dd64dc72ba4f3d7acc9bb509d70da0298aa17a1ab896d69b9810a55"
+  ],
+  "nbc-quadro-geral/rules/TG1002-P4-RETORNO.md": [
+   "c21749582a4940d2d663320801e686f4e068c67669fd6ebb32b0402226f0ceda"
+  ],
+  "nbc-quadro-geral/rules/TG1002-P8-INTEGRAL.md": [
+   "0a2f018b037182a701ac1b28935f994793d4c36d2c450b2035a0cda0cef81893"
+  ],
+  "nbc-quadro-geral/rules/TG51-VIGENCIA.md": [
+   "61ce7c2ec41ab6806d1ab44928eb4566de32df2384470b7bff4e75896a983e12"
+  ],
+  "nbc-receitas-e-passivos/rules/ITG22-13-REAVALIAR.md": [
+   "8bdb5df52761456d11c51a4325f1b9c7a65cb7646b9e9ee2cae6f2a686969ea8"
+  ],
+  "nbc-receitas-e-passivos/rules/ITG22-9-INCERTEZA.md": [
+   "ea4e923ff081dde463aaa52f449cbe39a312362ca3d886da1f679cf5fec070a2"
+  ],
+  "nbc-receitas-e-passivos/rules/TG07-10A-JUROS-SUBSIDIADOS.md": [
+   "18099405f1c63083d51347e236fc412cc99460630be5d8cba32917720fcdf262"
+  ],
+  "nbc-receitas-e-passivos/rules/TG07-12-RESULTADO.md": [
+   "adf241f52dcd8a9a611a225ff62c4a72b2b442c9b1c6db41989024c0c3844924"
+  ],
+  "nbc-receitas-e-passivos/rules/TG07-24-ATIVO.md": [
+   "6d37f28b2ea0f671e25cd055f3cdd8d333edac62613c1f9d107c49c857d24435"
+  ],
+  "nbc-receitas-e-passivos/rules/TG07-32-DEVOLUCAO.md": [
+   "ab79f559ce98bf742945cd7b7820eabeac4215b865a7c63fa4069d8ea1ab5f78"
+  ],
+  "nbc-receitas-e-passivos/rules/TG07-39-NOTA.md": [
+   "7ee7b6668c032386bb889b96183583f43150cff63b76d\u0033\u0032\u0038\u0031\u0036\u0033\u0031\u0036\u0036\u0031\u0038bbba667e"
+  ],
+  "nbc-receitas-e-passivos/rules/TG07-7-RECONHECER.md": [
+   "76015a483c4857358e6f003cff996bd8508f1612ef0e1f2e803e10878c08b7c4"
+  ],
+  "nbc-receitas-e-passivos/rules/TG12-11-FORA.md": [
+   "\u0037\u0031\u0035\u0032\u0033\u0037\u0031\u0033\u0039\u0030\u0035c3ebf52428914f8e9f2c206da9eca8b3dfd20b2e5667a289757ff"
+  ],
+  "nbc-receitas-e-passivos/rules/TG12-13-REVERSAO.md": [
+   "eccf\u0038\u0038\u0034\u0039\u0038\u0032\u0039\u0031\u0030\u0032\u0032\u0033\u0031\u0033\u0035a5b9013f4b25712f95eabef5e7d7ca78a4fa20d185d4e"
+  ],
+  "nbc-receitas-e-passivos/rules/TG12-26-QUANDO.md": [
+   "35e97ea14f8d2d1e728af518b5da80ee01d3fbb3a778a5fc22ac22538a83ee23"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-14-RECONHECER.md": [
+   "b07c7adc3033bb33d7a21bc4846dfb3812764f50a5606edd2b3b252bb8cea069"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-27-CONTINGENTE.md": [
+   "ed8a75105c7ee8d9b3a2e767be8508c7bba8389561a1a7477a4a13d084926c05"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-33-ATIVO-CONTINGENTE.md": [
+   "c\u0037\u0030\u0039\u0036\u0035\u0033\u0039\u0038\u0030\u0039\u0030ca5d6613716e560a4ec958e682cbc8418f285bbd988d9487577b"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-36-ESTIMATIVA.md": [
+   "502c9746cdee53ee\u0031\u0036\u0033\u0035\u0033\u0032\u0030\u0034\u0038\u0038\u0030\u0030\u0038c3a3f5f4ce6ec2c519ce77836bfe7dbeb49"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-45-VALOR-PRESENTE.md": [
+   "\u0038\u0030\u0033\u0030\u0035\u0035\u0039\u0038\u0035\u0037\u0037b8d7809c93bce576ca014ead6435971c6e25fa0d48f2b5d0411f6"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-53-REEMBOLSO.md": [
+   "95ec9b48bb7cb71c2c850bd0574861e78edaae75b9c3d65f1a1f3727495feaf5"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-59-REVISAR.md": [
+   "e2d4c214d38e19dc5b113b02c02d968c34e1862c937e597f7c22bc59507f3ae4"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-66-ONEROSO.md": [
+   "9775cfc64c7e9aa6aab3d204ea7dbc8c8b95c207e6ffe7bc480902ece9d52d43"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-68A-CUSTO-DE-CUMPRIR.md": [
+   "ad5140a18fe520cf5a2994ede73395ffb711171d348f\u0039\u0035\u0037\u0032\u0030\u0035\u0031\u0035\u0033\u0033\u0034\u0038a3bef681"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-72-REESTRUTURACAO.md": [
+   "547ebd771ab59d192f28efa8cb450bff2558f6a2b546efb69dfb79ad678c48f3"
+  ],
+  "nbc-receitas-e-passivos/rules/TG25-84-NOTA.md": [
+   "938604d209a020a412cac6f76c56c9972a46fc5b80ad02d132aed8d3c10b7632"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-12-CORRENTE.md": [
+   "db9727602df74a8bab85654c29b8ce22f\u0030\u0036\u0032\u0032\u0034\u0038\u0039\u0039\u0038\u0039\u0036\u0030c3466798079e9bf3fbf"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-15-PASSIVO-DIFERIDO.md": [
+   "a937ec5bdd5d0774b5d6e56fe110b5f5adf63b11208ebf7180d59377380a5954"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-22A-ARRENDAMENTO.md": [
+   "bbd2f7c155782e13f95bb0c01df1618922584b37d7aa953e1812638a39a008f1"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-24-ATIVO-DIFERIDO.md": [
+   "62dcad8f61d8f8bb7e6ee59cef20b468d843d58e613ec4dad75b4dc926066d94"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-47-ALIQUOTA.md": [
+   "982d550161d142930332de36a5616ea52350c103299fa40ac4e7f6b7515efdd7"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-74-COMPENSAR.md": [
+   "a3ecbeef7fb62af0a08f26062470b732287a6c9b7c101c94c8b4ce2d273be2e9"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-77-DRE-2027.md": [
+   "6d7031269bee229d786c970f39f7659e91e9dfe0062b2fe5fbee29c960695ee1"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-81-NOTA.md": [
+   "f036f71b6e6cc59fd2ea187b75381dfa346ed8ac60267f178ace2f148d9b29ae"
+  ],
+  "nbc-receitas-e-passivos/rules/TG32-88A-PILAR-DOIS.md": [
+   "06fc85d77d6d220db4d2249f78ecde98895a3fe18619f49c217892a32a96ff46"
+  ],
+  "nbc-receitas-e-passivos/rules/TG33-11-CURTO-PRAZO.md": [
+   "bb62612454f1ee878fbd2b5598772492b13541085cf685c9c03c1c9797538ea1"
+  ],
+  "nbc-receitas-e-passivos/rules/TG33-13-FERIAS.md": [
+   "736bb15c35d79e4a9a904ab6134587631c30bdf41a9f0ef0cd\u0035\u0033\u0039\u0038\u0033\u0032\u0031\u0034\u0034\u0033\u0032e24"
+  ],
+  "nbc-receitas-e-passivos/rules/TG33-165-RESCISAO.md": [
+   "bc279ef1272d9a1986ca57c8e06355dc93e02d79b42ec9fce871d643a915ce8a"
+  ],
+  "nbc-receitas-e-passivos/rules/TG33-19-PLR.md": [
+   "5dc002e7de6e82a3c86bddaca6f71ac32b25bc4fe9d191f6431dd35b682cb824"
+  ],
+  "nbc-receitas-e-passivos/rules/TG33-51-CONTRIBUICAO-DEFINIDA.md": [
+   "f414b712c99795819c86f99fb74578faeee0c9469bee803b9af233c4341f997b"
+  ],
+  "nbc-receitas-e-passivos/rules/TG33-57-BENEFICIO-DEFINIDO.md": [
+   "182378446fa2f373f1214ae9eefa7efe37cc67fcb20c8f2cf4a641903f6c2e98"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-105-SALDOS.md": [
+   "b3301f99542b6f7ea84a2f1d04b4f50ede7982cbe53dbadf3c9a356c07a8f5d8"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-112A-CONCILIACAO.md": [
+   "068bc8893ca01afa3bac35fca2b62c2b5600feb34684ad160b0900a325866648"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-114-NOTA.md": [
+   "ad6ac5a878142e4a726619d0d12b27ecec2b39a857b59e72a15e29014f6e5ebb"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-20-MODIFICACAO.md": [
+   "fef78c88dfd460a9e0cc5f789c3fb63856736e62ed2b32fb3fb0be174941d7a9"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-22-OBRIGACOES.md": [
+   "195d2a820b9bf9c901843205f8a0176de8568bd7db5d546aaefee38087d562cc"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-31-CONTROLE.md": [
+   "8708be314f409cbc98af596e08c2ad503d9c192931ed3ea31b4823def9b7ad1e"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-35-AO-LONGO-DO-TEMPO.md": [
+   "46b0c23862213afbd813844797c5e1e96593796e1563541d1fe2454480b60183"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-47-PRECO.md": [
+   "e6049cdfe03e5996f997b693d3fa22d3ae022094ab51a354834ea27acf21bfcb"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-56-VARIAVEL.md": [
+   "f9b02f4bb22baf8c7a0f989f3e36e0f6ed36f7edbd06cde6b3dccaa76cbb3cfd"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-60-FINANCIAMENTO.md": [
+   "ae342ce8e2349bd5d0813fa7225c06697fef2c2618c6b5fb8cff4d7a68665ea2"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-74-ALOCAR.md": [
+   "d61738a1c18981f1ef1a4648cc0ef06be776e3a7bbb7bde0a8de08b06b26c2e0"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-9-CONTRATO.md": [
+   "1f6e19b383c98747656ec1293ef848fe6593c83012ca3221aa897686a8dc7c9e"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-91-CUSTO-DE-OBTER.md": [
+   "b8d60e25b5880e64094d4958a6bc6623708fa01f1a7e52d0f40f13562a657ed9"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-95-CUSTO-DE-CUMPRIR.md": [
+   "c25ecaff503f80df33954d2c0a6a8080d70a6ce345fe9f67733cdff7914f20df"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-B21-DEVOLUCAO.md": [
+   "c19b2b521405cab7df6977f1bc89952ab17937b67591afe\u0035\u0034\u0033\u0033\u0037\u0038\u0031\u0037\u0034\u0036\u0030e9040b"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-B28-GARANTIA.md": [
+   "bae742e1f9b9aff1dc4dea768b06a6637a5fbcd93cf61af0d2028d314eeb51e0"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-B34-PRINCIPAL-AGENTE.md": [
+   "1665c41667aa4e62ff6c2038d92f778790656dd625622252cbff324ee5015749"
+  ],
+  "nbc-receitas-e-passivos/rules/TG47-B56-LICENCA.md": [
+   "069a302e12b88e39937265d3129d80edcc72a9d29f69b917d0cf9a25d10d8066"
+  ]
+ }
 }
