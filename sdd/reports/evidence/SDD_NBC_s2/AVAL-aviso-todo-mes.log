@@ -1,0 +1,7 @@
+$ python3 -I <temporario>/sonda_aviso.py
+fontes distintas: 77 · conferíveis pela Decision 1: 39 · sempre 'não conferida (origem sem arquivo estável)': 38
+=> com todas as conferíveis iguais, o bloco 'Não conferida' tem 38 itens e, pela Decision 3, o aviso abre todo mês (exit 10)
+$ grep -n "Só \"não conferida\" também abre aviso\|nada a avisar, nenhum aviso\|sem aviso, não abre" sdd/features/DESIGN_SDD_NBC_s2.md sdd/features/DEFINE_SDD_NBC_s2.md
+sdd/features/DESIGN_SDD_NBC_s2.md:146:pedido e `O robô só lê o CFC; nada foi gravado na base.` (U4). Só "não conferida" também abre aviso: o Roberto
+sdd/features/DEFINE_SDD_NBC_s2.md:44:| **MUST** | Robô mensal com permissão só de ler o código e abrir/atualizar um aviso por mês; nada a avisar, nenhum aviso |
+sdd/features/DEFINE_SDD_NBC_s2.md:72:| AT-004 | Ubiquitous | The system **shall** ter `.github/workflows/nbc-cfc.yml` disparado por `schedule` mensal e `workflow_dispatch`, com `permissions` exatamente `contents: read` e `issues: write`, sem segredo além do `GITHUB_TOKEN` e sem chamada de modelo de IA, que roda `conferir` com `python3 -I` e, havendo aviso, abre a issue do mês (título com `AAAA-MM`) ou atualiza a que já existe; sem aviso, não abre nenhuma | test |

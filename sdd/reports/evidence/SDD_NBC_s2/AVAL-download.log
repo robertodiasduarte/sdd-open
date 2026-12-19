@@ -1,0 +1,5 @@
+$ python3 -I <temporario>/sonda_download.py
+IncompleteRead é OSError? False | é URLError? False
+InvalidURL é OSError? False
+Request com origem de texto levanta: ValueError | é OSError/URLError? False
+Pattern 1 com timeout=1 s terminou sem 'passou de 1 s' depois de 2.8 s

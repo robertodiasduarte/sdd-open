@@ -77,10 +77,15 @@ Lê cada linha de tabela dos 9 `fontes/CATALOGO.md` (colunas ID, Documento, Orig
 - `https://web.archive.org/web/<carimbo>/<original>` → usa o `<original>` (a cópia arquivada nunca muda);
 - `http(s)://<host>/…` com `<host>` em `hosts_conferiveis` do JSON (padrão: `cfc.org.br`, `www.cfc.org.br`,
   `www1.cfc.org.br`, `www2.cfc.org.br`) → usa como está;
-- o resto (LegisWeb, CPC, pasta local, texto) → **não conferida**, motivo `origem sem arquivo estável`.
+- o resto (LegisWeb, CPC, pasta local, texto, outros sites) → **sem arquivo estável**: não é baixada e só entra na
+  contagem do rodapé do aviso (`<n> fontes sem arquivo estável ficam fora da conferência`); sozinha, nunca abre aviso
+  (R1 da revisão do DESIGN: são 38 das 77 fontes, e o aviso sairia todo mês).
 
-O download usa `urllib.request` com `timeout` (padrão 30 s), lê em blocos de 64 KiB somando no `hashlib.sha256` e
-para ao passar de `tamanho_max` (padrão 30 MiB): **nada é gravado em disco** (o AT-003 pede "só numa pasta temporária";
+O download usa `urllib.request` com `timeout` por leitura e um **prazo total** (padrão 30 s, medido com
+`time.monotonic()` do pedido ao último bloco, conferido a cada bloco), lê em blocos de 64 KiB somando no
+`hashlib.sha256` e para ao passar de `tamanho_max` (padrão 30 MiB). **Qualquer exceção** do pedido ou da leitura
+(inclusive `http.client.IncompleteRead`, `InvalidURL`, `ValueError`) vira "não conferida" daquela fonte, e o
+`conferir` segue para as demais (R3): **nada é gravado em disco** (o AT-003 pede "só numa pasta temporária";
 não gravar é o caso mais estrito). Não conferida também quando: HTTP ≠ 200; o endereço final contém
 `servico-temporariamente-indisponivel` ou `erro.html`; o PDF esperado (`.pdf` no endereço) chega com `Content-Type`
 `text/html`. A mesma fonte (mesmo endereço) é baixada uma vez por execução, mesmo citada por várias bases.
@@ -110,7 +115,7 @@ não conferida (motivo fixo, U3).
 (`2014/NBCTG05(R3)`, `2018/REVISAONBC01`, `2023/NBC18`, `2009/001154`, `2022/%20REVIS%C3%83O%20NBC15`).
 
 **Choice:** `codigos(html)` extrai `Codigo=([^"&<>]+)`, aplica `urllib.parse.unquote` e `html.unescape`, tira espaços
-das pontas e aceita só `^\d{4}/[A-Za-z0-9ÃÇÉÊÍÓÕÚãçéêíóõú()., -]{1,40}$` (o resto é ignorado: AT-013). Chave de
+das pontas e aceita só os que casam por `fullmatch` `\d{4}/[A-Za-z0-9ÃÇÉÊÍÓÕÚãçéêíóõú()., -]{1,40}` (o resto é ignorado: AT-013). Chave de
 comparação: sem acento, maiúsculas, só `[A-Z0-9]` (`2014/NBCTG05(R3)` → `2014NBCTG05R3`). **É nova** quando a chave
 não está em `linha_de_base` do JSON e a parte depois da `/` (mesma normalização) não é o id de nenhuma fonte dos
 catálogos. Marca **revisão de `<ID>`** quando a sigla sem o sufixo `R<n>` casa com a de uma fonte do catálogo
@@ -139,12 +144,17 @@ de "apareceu", sem decidir pelo Roberto quais normas as bases cobrem.
 
 **Context:** AT-004 e UX U1–U4; o robô não pode gravar no repositório.
 
-**Choice:** `conferir` sai **0** sem nada a avisar (nenhum arquivo), **10** com aviso (grava `--aviso` e `--titulo`),
-**64** uso, **2** falha interna. Título: `NBC: conferência de <AAAA-MM> — <n> mudaram · <n> nova(s) · <n> não
+**Choice:** `conferir` sai **0** sem nada a avisar (nenhum arquivo): toda fonte conferível igual, nenhuma norma nova,
+nenhum download ou lista com falha; **10** com aviso (grava `--aviso` e `--titulo`); **64** uso; **2** só para catálogo
+ilegível. Título: `NBC: conferência de <AAAA-MM> — <n> mudaram · <n> nova(s) · <n> não
 conferida(s)`, sem os blocos zerados. Corpo: blocos `## Mudou`, `## É nova`, `## Não conferida` (nesta ordem; só os
 que têm itens), cada item com id, documento, bases e regras (até 10, "e mais N") e endereço; fim com a frase de
 pedido e `O robô só lê o CFC; nada foi gravado na base.` (U4). Só "não conferida" também abre aviso: o Roberto
-precisa saber que o mês não foi conferido. O workflow:
+precisa saber que o mês não foi conferido. A issue é do verbo `publicar --aviso <arq> --titulo <arq>` (fora do workflow, para ser testada com um `gh`
+falso no PATH; observação da revisão do DESIGN sobre o aceite circular): lê o título, extrai `AAAA-MM`, roda
+`gh issue list --state open --search "\"NBC: conferência de <mês>\" in:title" --json number,title` (lista de
+argumentos, sem shell), escolhe a issue cujo título começa por `NBC: conferência de <mês>` e roda `gh issue edit
+<n> --title … --body-file …` ou `gh issue create --title … --body-file …`. O workflow:
 
 ```yaml
 - id: c
@@ -154,24 +164,24 @@ precisa saber que o mês não foi conferido. O workflow:
     echo "rc=$rc" >> "$GITHUB_OUTPUT"
     if [ "$rc" != 0 ] && [ "$rc" != 10 ]; then exit "$rc"; fi
 - if: steps.c.outputs.rc == '10'
-  env: { GH_TOKEN: "${{ github.token }}" }
-  run: |
-    t="$(cat "$RUNNER_TEMP/titulo.txt")"; mes="${t#NBC: conferência de }"; mes="${mes%% *}"
-    n="$(gh issue list --state open --search "\"NBC: conferência de $mes\" in:title" --json number --jq '.[0].number // empty')"
-    if [ -n "$n" ]; then gh issue edit "$n" --title "$t" --body-file "$RUNNER_TEMP/aviso.md"
-    else gh issue create --title "$t" --body-file "$RUNNER_TEMP/aviso.md"; fi
+  env:
+    GH_TOKEN: ${{ github.token }}
+  run: python3 -I scripts/nbc_cfc.py publicar --aviso "$RUNNER_TEMP/aviso.md" --titulo "$RUNNER_TEMP/titulo.txt"
 ```
 
 `actions/checkout` pinado no mesmo sha do `publish-gate.yml`; `timeout-minutes: 30`; sem `secrets.*` além do
 `github.token`.
 
-**Rationale:** a lógica testável fica no script; o YAML é conferido por leitura.
+**Rationale:** a lógica testável fica no script (inclusive a da issue); o YAML é conferido por leitura (gatilhos,
+permissões, pin e os 2 comandos).
 
 **Alternatives Rejected:**
 1. O script chamar a API do GitHub — exigiria token no script e rede nos testes.
 
 **Consequences:**
 - Um aviso fechado no mesmo mês faz o próximo disparo manual abrir outro; aceitável (U15 deixa o fechamento com o Roberto).
+- O GitHub desliga `schedule` de repositório público depois de 60 dias sem commit (A-003): o BUILD_REPORT avisa o
+  Roberto; o `workflow_dispatch` continua disponível.
 
 ---
 
@@ -186,7 +196,8 @@ precisa saber que o mês não foi conferido. O workflow:
 
 **Choice:** campo opcional `substitui: <id>` no frontmatter da regra nova (o `validate_kb.py` não recusa campo
 desconhecido; a `sdd-kb` não muda). `nbc_cfc.py vigencias <raiz>` lê as regras das 9 bases e reprova cada par em que a
-substituída não existe ou `ate` da substituída ≠ véspera do `de` da nova (data civil, `datetime.date`). Hoje nenhuma
+substituída não existe, é a própria regra, já é substituída por outra regra, ou `ate` da substituída ≠ véspera do
+`de` da nova (data civil, `datetime.date`). Hoje nenhuma
 regra tem `substitui`: o verbo passa na base mãe real e fica no Verify Gate.
 
 **Rationale:** o funil por ano da s1 já escolhe a regra certa; o campo só dá ao script o par para conferir.
@@ -238,18 +249,24 @@ skill, lida em tempo de execução (fora da semente). `carregar_semente` aceita 
 fonte falta no catálogo e `RULE_MAP.md` diferente das regras.
 
 **Choice:**
+- **Comparação de texto:** sempre com `\r\n` trocado por `\n` antes do sha e da igualdade (CRLF do Windows não é
+  edição; issue #51).
 - **Lista** (`novidades <raiz>`): para cada regra da semente, nova (o aluno não tem o arquivo) ou mudada (texto
   diferente); fica de fora a recusada cujo sha da semente é o mesmo da recusa em `sdd/NBC_SEMENTE.md`. Regra com
   `substitui: X` e X também diferente formam **um item** (o par), chaveado pela nova; X não aparece sozinho. Por
   item: `regra i de n · <base> · <id> — <título>`, `Norma: <documento> · <localizador>` (documento do catálogo da
   semente), `Vale: de DD/MM/AAAA[ até DD/MM/AAAA | , sem data final]`, `Tipo: nova|mudada`, `Editada por você: sim|não`
-  (sim quando o arquivo do aluno existe, difere da semente e o sha dele não está no histórico), e os blocos
+  (sim quando o arquivo do aluno, ou o da substituída num par, existe, difere da semente e o sha dele não está no
+  histórico; a ficha cita qual), e os blocos
   `Hoje a sua base diz:` / `A versão nova diz:` com a seção `## O que a regra diz` de cada texto (ou `não tem esta
   regra`). Exit 0; nada gravado.
 - **Decisão** (`decidir <raiz> <id> <trazer|recusar|adiar> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]`),
-  nesta ordem: (1) entrada válida (decisão, `--quem` não vazio, `--quando` UTC, motivo na recusa) senão exit 1, nada
+  nesta ordem: (1) entrada válida (decisão, `--quem` não vazio, `--quando` UTC, motivo na recusa; `--quem` e
+  `--motivo` sem `|`, quebra de linha nem caractere de controle e com até 200 caracteres: R4) senão exit 1, nada
   gravado; (2) já decidida: há linha em `NBC_SEMENTE.md` com o mesmo id, o mesmo sha da semente e decisão `trazer` ou
-  `recusar` → exit 0 `JÁ DECIDIDA`, nada gravado (U12); (3) o id não é item da lista atual → exit 1. Depois:
+  `recusar` → exit 0 `JÁ DECIDIDA`, nada gravado (U12); (3) o id não é item da lista atual → exit 1, salvo a **retomada**: o arquivo do aluno já é igual ao da semente e
+  não há linha no registro (o `decidir` anterior caiu antes de registrar) → só registra. Tudo é calculado em memória;
+  os arquivos da base são gravados primeiro e o registro por último. Depois:
   - `trazer`: grava a regra (e a substituída do par) com o texto da semente; se a `fonte.id` falta no
     `fontes/CATALOGO.md` do aluno, acrescenta a linha da semente ao fim da 1ª tabela; regera `RULE_MAP.md` com o
     `kb_normativo.py` da `sdd-kb` instalada ao lado da skill (`<skills>/sdd-kb/scripts/kb_normativo.py`, carregado por
@@ -257,10 +274,12 @@ fonte falta no catálogo e `RULE_MAP.md` diferente das regras.
     `## [AAAA-MM-DD] ingerir | Regra da semente sdd-nbc-review <versão>: <id>` com `- arquivos:` e
     `- decisão do aluno: trazer (<quem>, <quando>)`; acrescenta em `## Alterado desde a última revisão` do `index.md`
     `- rules/<id>.md — AAAA-MM-DD (ingerir)` (cria a seção se faltar);
-  - todas: acrescentam uma linha em `sdd/NBC_SEMENTE.md` (criado do template se faltar):
-    `| <quando> | <id> | <base> | <decisão> | <quem> | <sha semente> | <sha antes|—> | <sha depois|—> | <motivo|—> |`
-    e, em `trazer` sobre regra editada pelo aluno, o texto que saiu num bloco `### <id> — texto que saiu em <quando>`
-    com cerca maior que qualquer sequência de crases do texto.
+  - todas: acrescentam em `sdd/NBC_SEMENTE.md` (criado do template se faltar) uma linha por arquivo de regra
+    gravado (no `trazer` de um par, 2 linhas; em `recusar` e `adiar`, 1 linha da regra do item):
+    `| <quando> | <id do arquivo> | <base> | <decisão> | <quem> | <sha semente> | <sha antes|—> | <sha depois|—> | <motivo|—> |`
+    e, para cada arquivo editado pelo aluno que o `trazer` sobrescreve, o texto que saiu num bloco
+    `### <id> — texto que saiu em <quando>` com cerca maior que qualquer sequência de crases do texto (R5). A chave da
+    idempotência é a linha do id do item com o sha da semente dele.
   Os sha no registro são escritos inteiros (o arquivo é do aluno, fora do pacote).
 
 **Rationale:** a mesma mecânica da decisão por achado da s1; o registro é a trilha (G04) e a chave da idempotência
@@ -314,9 +333,10 @@ regravam-se os relatórios que a mudança toca; os outros 9 não têm FORA_DA_JU
 
 **Context:** AT-010 (R4 da revisão externa da s1): skill instalada em `~/.claude/skills/` ou `~/.codex/skills/`.
 
-**Choice:** `inventario` ganha as entradas `@skill/<rel>` da pasta `SKILL` (a do próprio script) quando
-`canon(SKILL)` não está dentro de `canon(raiz)`; o estado grava `"skill": <caminho>` e o `--comparar` refaz o
-inventário dessa pasta. `--snapshot` imprime também `skill: <sha256 do nbc_review.py>`, e o `procedimento.md` manda
+**Choice:** `inventario` ganha as entradas `@sdd-nbc-review/<rel>` da pasta `SKILL` (a do próprio script) e
+`@sdd-kb/<rel>` da pasta `sdd-kb` irmã (a que o `decidir` carrega: R2), cada uma quando existe e não está dentro de
+`canon(raiz)`; nessas pastas **nada é ignorado**, nem `__pycache__` (um `.pyc` plantado roda no `importlib`); o estado
+grava os caminhos e o `--comparar` refaz o inventário delas. `--snapshot` imprime também `skill: <sha256 do nbc_review.py>`, e o `procedimento.md` manda
 quem conduz conferir esse sha com uma ferramenta do sistema (`shasum -a 256` / `certutil -hashfile … SHA256`) antes
 do `--comparar`: um script alterado pelo revisor poderia mentir sobre si mesmo.
 
@@ -326,7 +346,8 @@ do `--comparar`: um script alterado pelo revisor poderia mentir sobre si mesmo.
 1. Copiar o script para a pasta temporária e comparar com a cópia — a cópia também está ao alcance do revisor.
 
 **Consequences:**
-- Skill dentro do projeto: nada muda (já coberta pela raiz).
+- Skill dentro do projeto: nada muda (já coberta pela raiz; o `__pycache__` da raiz continua ignorado, como na s1,
+  e o `decidir` carrega o `kb_normativo.py` com `sys.dont_write_bytecode` e sem usar `.pyc`: `importlib` lê a fonte).
 
 ---
 
@@ -501,9 +522,12 @@ class Servidor(http.server.ThreadingHTTPServer): ...
 | `AT-007` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if not editada:` | `if True:` | o texto do aluno some do registro no trazer sobre regra editada |
 | `AT-008` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if decisao == "recusar" and not motivo:` | `if False:` | a recusa sem motivo grava |
 | `AT-009` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if not juris_ok:` | `if False:` | fora da jurisdição sem trecho passa |
-| `AT-010` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if not dentro(skill, r):` | `if False:` | o script da skill alterado fora do projeto passa |
 | `AT-012` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if ja is not None:` | `if False:` | a 2ª decisão igual grava de novo |
-| `AT-013` | `scripts/nbc_cfc.py` | `if not RE_CODIGO.match(c):` | `if False:` | texto da página entra no aviso |
+| `AT-013` | `scripts/nbc_cfc.py` | `if not RE_CODIGO.fullmatch(c):` | `if False:` | texto da página entra no aviso |
+| `AT-001` | `scripts/nbc_cfc.py` | `if not conferivel:` | `if False:` | fonte do LegisWeb abre aviso sozinha (exit 10 com tudo igual) |
+| `AT-003` | `scripts/nbc_cfc.py` | `if time.monotonic() > prazo:` | `if False:` | o gotejamento passa do prazo sem "não conferida" |
+| `AT-008` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `if campo_ruim(v):` | `if False:` | motivo com quebra de linha forja linha no registro |
+| `AT-010` | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | `for nome, pasta in pastas_skill(r):` | `for nome, pasta in []:` | o `kb_normativo.py` da sdd-kb alterado fora do projeto passa |
 
 ---
 
@@ -568,6 +592,17 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|
+| R1 (revisão fresca) | 38 das 77 fontes nunca conferíveis abririam aviso todo mês | HIGH | APLICADA | Decisions 1 e 3: sem arquivo estável só no rodapé; exit 0 sem nada; AT-001 reescrito; sabotagem nova; `sdd/reports/evidence/SDD_NBC_s2/AVAL-aviso-todo-mes.log` |
+| R2 (revisão fresca) | `kb_normativo.py` da sdd-kb carregado fora da fronteira; `__pycache__` ignorado | HIGH | APLICADA | Decision 8: `@sdd-kb/` e nada ignorado nas pastas de skill; AT-010 reescrito; `AVAL-fronteira-sdd-kb.log` |
+| R3 (revisão fresca) | exceções fora do `except` e `timeout` por leitura | MED | APLICADA | Decision 1: qualquer exceção por fonte; prazo total por `time.monotonic()`; AT-003 reescrito; `AVAL-download.log` |
+| R4 (revisão fresca) | `--quem`/`--motivo` forjam linha no registro | MED | APLICADA | Decision 6: campos sem `|`, quebra, controle; ≤ 200; AT-008 reescrito; `AVAL-registro.log` |
+| R5 (revisão fresca) | regra substituída editada pelo aluno sobrescrita sem trilha | MED | APLICADA | Decision 6: uma linha por arquivo e texto que saiu de cada um; AT-006 e AT-007 reescritos |
+| O1 (revisão fresca) | AT-004 prova só a fiação do YAML | LOW | APLICADA | Decision 3: verbo `publicar` testado com `gh` falso |
+| O2 (revisão fresca) | CRLF do Windows lido como edição | LOW | APLICADA | Decision 6: `\r\n` → `\n` antes de comparar |
+| O3 (revisão fresca) | `semente --conferir` refaz o histórico do próprio arquivo | LOW | REBATIDA_ESCOPO | o histórico só serve ao aviso "você mudou"; apagar entrada à mão no Open é revisado no diff; conferir contra a última tag exigiria rede/tag no teste |
+| O4 (revisão fresca) | `substitui` duplicado ou para si mesma | LOW | APLICADA | Decision 4 |
+| O5 (revisão fresca) | `decidir` sem ordem segura de gravação | LOW | APLICADA | Decision 6: tudo em memória, registro por último, retomada que só registra |
+| O6 (revisão fresca) | `re.match` com `$` no código | LOW | APLICADA | Decision 2 usa `fullmatch` |
 
 ---
 
@@ -576,6 +611,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-19 | design-agent | Initial version |
+| 1.1 | 2026-12-19 | design-agent | Revisão fresca do DESIGN: R1–R5 e O1, O2, O4–O6 aplicadas; O3 rebatida (escopo) |
 
 ---
 
