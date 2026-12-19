@@ -1,0 +1,77 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at013
+FFFFEF
+======================================================================
+ERROR: test_at013_skill_descarta_e_so_ela_escreve_no_define (test_f79_nbc_review.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 786, in test_at013_skill_descarta_e_so_ela_escreve_no_define
+    skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/SKILL.md'
+
+======================================================================
+FAIL: test_at013_define_kb_ou_apagado_reprova_listando_sem_apagar (test_f79_nbc_review.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 741, in test_at013_define_kb_ou_apagado_reprova_listando_sem_apagar
+    selo = self.snapshot()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 725, in snapshot
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at013_estado_apagado_reprova (test_f79_nbc_review.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 779, in test_at013_estado_apagado_reprova
+    selo = self.snapshot()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 725, in snapshot
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at013_estado_reescrito_pelo_revisor_reprova_pelo_selo (test_f79_nbc_review.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 770, in test_at013_estado_reescrito_pelo_revisor_reprova_pelo_selo
+    selo = self.snapshot()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 725, in snapshot
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at013_hook_e_config_do_git_reprovam (test_f79_nbc_review.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 760, in test_at013_hook_e_config_do_git_reprovam
+    selo = self.snapshot()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 725, in snapshot
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at013_so_o_relatorio_passa (test_f79_nbc_review.Fronteira)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 734, in test_at013_so_o_relatorio_passa
+    selo = self.snapshot()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 725, in snapshot
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.204s
+
+FAILED (failures=5, errors=1)
+AT-013 PASS 0 · FAIL 6
+[exit=1]

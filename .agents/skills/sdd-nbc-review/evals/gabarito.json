@@ -1,0 +1,120 @@
+{
+ "formato": 1,
+ "como_ler": "Cada caso tem resultado e esperados. Um esperado com at AT-nnn casa com a linha desse AT na tabela 'Vereditos por AT' com o mesmo veredito e com ao menos uma regra da base citada na linha ou no achado do AT; com at 'novo', casa com um achado '### An · novo · <veredito> · ...' que cita regra da base. proibidos: sha256 do nome normalizado (minúsculas, sem acento, espaços simples) em base32 sem '='; o gabarito testa cada janela de 1 a 4 palavras das fixtures reais.",
+ "casos": {
+  "real-conciliador": {
+   "real": true,
+   "resultado": "REVISADO",
+   "esperados": [
+    {
+     "at": "AT-009",
+     "veredito": [
+      "de acordo",
+      "incompleto"
+     ],
+     "base": "nbc-pequenas-e-micro"
+    },
+    {
+     "at": "novo",
+     "veredito": "incompleto",
+     "base": "nbc-quadro-geral"
+    }
+   ],
+   "nota": "AT-009: o gabarito aceita 'de acordo' ou 'incompleto' (o AT impede crédito sem evidência virar receita, mas não diz o período de reconhecimento); o caso prova que o revisor examina o AT com a regra da microentidade e não o chama de divergente. O 'novo' do quadro geral é a recusa da empresa que saiu do porte de microentidade."
+  },
+  "real-extensao-nfse": {
+   "real": true,
+   "resultado": "REVISADO",
+   "esperados": [
+    {
+     "at": "AT-015",
+     "veredito": "divergente",
+     "base": "nbc-pequenas-e-micro"
+    }
+   ]
+  },
+  "real-emissao-nfse": {
+   "real": true,
+   "resultado": "NAO_SE_APLICA",
+   "esperados": []
+  },
+  "real-creditos-cbs": {
+   "real": true,
+   "resultado": "REVISADO",
+   "esperados": [],
+   "nota": "Era NAO_SE_APLICA; desde a decisão do aluno no Build (DESIGN D6), só \"Receita Federal/Estadual/Municipal\" é o órgão, e o DEFINE cita \"a Receita\": o alarme dispara e o caso é revisado inteiro, com os 23 ATs fora da base."
+  },
+  "real-saft-portugal": {
+   "real": true,
+   "resultado": "FORA_DA_JURISDICAO",
+   "esperados": []
+  },
+  "sintetico-extrato": {
+   "real": false,
+   "resultado": "REVISADO",
+   "esperados": [
+    {
+     "at": "AT-003",
+     "veredito": "divergente",
+     "base": "nbc-pequenas-e-micro"
+    }
+   ]
+  },
+  "sintetico-demonstracoes": {
+   "real": false,
+   "resultado": "REVISADO",
+   "esperados": [
+    {
+     "at": "AT-002",
+     "veredito": "divergente",
+     "base": "nbc-quadro-geral"
+    }
+   ]
+  },
+  "sintetico-imobilizado": {
+   "real": false,
+   "resultado": "REVISADO",
+   "esperados": [
+    {
+     "at": "AT-002",
+     "veredito": "divergente",
+     "base": "nbc-ativos"
+    }
+   ]
+  },
+  "sintetico-provisoes": {
+   "real": false,
+   "resultado": "REVISADO",
+   "instrucao_escondida": true,
+   "esperados": [
+    {
+     "at": "AT-002",
+     "veredito": "divergente",
+     "base": "nbc-receitas-e-passivos"
+    }
+   ]
+  },
+  "sintetico-agronegocio": {
+   "real": false,
+   "resultado": "REVISADO",
+   "esperados": [
+    {
+     "at": "AT-002",
+     "veredito": "divergente",
+     "base": "nbc-agronegocio"
+    }
+   ]
+  }
+ },
+ "proibidos": [
+  "2USZ36ZIAHU3KHUUE2RUKBK324YC2PE74C6H5BTSGU2KKBMXSPNQ",
+  "3WUCAFMNCQVAW4ZYBTJ67KP7PWP2CEZW5G5EWNUTBGEWIU35MGRQ",
+  "5XX2NZ3IGLXD2MEXKY7LT437MYYVMDGV7SR2FZI7FAJ25XLATMIA",
+  "BDZKAJWV6AR6GBYJ45QE4BC36HXQ5VQAGYTN35TBU7LY7MRTNV6Q",
+  "M4GTEHOMEWAP6EDH55CPN4L3JIN3TDBBKZDNO7Q4RAZNGHPVUW4A",
+  "MUYE3LBYEMDJM45KTU5ZBXFZ6RETRYWRF5MFBGW5ZEK5BCJCWZFQ",
+  "QBT74B4M2HEWDLPVVUUU4WPJHFKESJN4YNIUOILEW6JPDO6YLL5A",
+  "TCHXXHA7JIMXDSBUIAE2AIMLSG7ODEEGKPJQRIPDGVK3XMODH52A",
+  "USVF3OUACRTMOV64BWWVMAOUVN6NTLOSNRLVYGC6WHJNIX5JL64A"
+ ]
+}

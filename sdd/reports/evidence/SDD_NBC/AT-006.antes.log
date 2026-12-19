@@ -1,0 +1,35 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at006
+
+======================================================================
+FAIL: test_at006_at_sem_veredito_com_dois_ou_veredito_invalido (test_f79_nbc_review.Conferir) [AT-002 sem veredito]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 414, in test_at006_at_sem_veredito_com_dois_ou_veredito_invalido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_at_sem_veredito_com_dois_ou_veredito_invalido (test_f79_nbc_review.Conferir) [AT-002 com 2 vereditos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 414, in test_at006_at_sem_veredito_com_dois_ou_veredito_invalido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_at_sem_veredito_com_dois_ou_veredito_invalido (test_f79_nbc_review.Conferir) [AT-002 com veredito 'conforme']
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 414, in test_at006_at_sem_veredito_com_dois_ou_veredito_invalido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.263s
+
+FAILED (failures=3)
+AT-006 PASS 0 · FAIL 3
+[exit=1]

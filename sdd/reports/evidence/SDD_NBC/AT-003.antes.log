@@ -1,0 +1,71 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at003
+FFFFFF
+======================================================================
+FAIL: test_at003_grande_sem_setor (test_f79_nbc_review.Funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 229, in test_at003_grande_sem_setor
+    self.assertEqual(self.ids_do_funil(), {"QG-ESTRUTURA", "TG25-PROVISAO", "TG25-PREMISSA", "REV-GERAL"})
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 143, in ids_do_funil
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_linha_traz_id_titulo_status_e_base (test_f79_nbc_review.Funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 262, in test_at003_linha_traz_id_titulo_status_e_base
+    self.assertIn("  → TG25-PREMISSA · Regra TG25-PREMISSA · premissa · nbc-receitas-e-passivos", out)
+AssertionError: '  → TG25-PREMISSA · Regra TG25-PREMISSA · premissa · nbc-receitas-e-passivos' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_at003_micro_fica_sem_fonte_de_outro_porte (test_f79_nbc_review.Funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 233, in test_at003_micro_fica_sem_fonte_de_outro_porte
+    ids = self.ids_do_funil()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 143, in ids_do_funil
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_pequena (test_f79_nbc_review.Funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 239, in test_at003_pequena
+    self.assertEqual(self.ids_do_funil(), {"QG-ESTRUTURA", "TG1001-RECEITA", "TG1000-PME", "REV-GERAL"})
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 143, in ids_do_funil
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_setor_marcado_entra_e_nao_marcado_fica_fora (test_f79_nbc_review.Funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 243, in test_at003_setor_marcado_entra_e_nao_marcado_fica_fora
+    self.assertIn("TG29-AGRO", self.ids_do_funil())
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 143, in ids_do_funil
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_vigencia_do_ano (test_f79_nbc_review.Funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 251, in test_at003_vigencia_do_ano
+    ids = self.ids_do_funil()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 143, in ids_do_funil
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.241s
+
+FAILED (failures=6)
+AT-003 PASS 0 · FAIL 6
+[exit=1]

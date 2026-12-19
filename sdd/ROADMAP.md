@@ -370,3 +370,18 @@ corte: v2.31.1
 - por que: Issue 51: o RULE_MAP escreve "em vigor" para regra premissa, nao-confirmado ou que ainda não começou; quem lê só o mapa aplica regra não conferida
 - prioridade: alta
 - esforco: formiga
+
+## F82 Hotfix: report-lint acha os documentos de feature arquivada
+- features: HOTFIX_REPORT_LINT_ARQUIVO
+- branch: hotfix-report-lint-arquivo
+- proxima: /sdd-define na worktree hotfix-report-lint-arquivo; depois /sdd-drive e /sdd-release
+- por que: Issue 50: depois do arquivamento em sdd/archive, o report-lint não acha a avaliação citada e reprova a release seguinte da mesma feature, sem dispensa
+- prioridade: alta
+- esforco: formiga
+
+## F83 Issue de origem na frente e issues sem frente na revisão semanal
+- features: ISSUE_NA_FRENTE
+- proxima: /sdd-brainstorm só quando um aluno pedir ou houver a contagem de quem recebe issue; começar pelo campo de issue na linha da frente
+- por que: A issue 50 ficou 18 dias sem resposta e a fila não guarda a issue de origem de uma frente; benefício para alunos ainda não medido (quantos recebem issue?)
+- prioridade: baixa
+- esforco: formiga

@@ -1,0 +1,66 @@
+# Índice das bases de conhecimento deste projeto.
+# Um domínio que existe em pasta mas não está aqui é invisível — por isso o registro é obrigatório.
+
+version: "1.0"
+
+# Limites de tamanho, em linhas.
+limits:
+  quick_reference: 100
+  concept: 150
+  pattern: 200
+
+domains:
+  nbc-quadro-geral:
+    name: Normas Brasileiras de Contabilidade — quadro geral
+    description: Qual norma contábil cada entidade aplica, desde quando, e a correspondência entre NBC, CPC e IFRS.
+    path: nbc-quadro-geral/
+    perfil: normativo
+    updated: 2026-12-17
+  nbc-demonstracoes-contabeis:
+    name: Demonstrações contábeis — NBC TG 26, 51, 03 e 09
+    description: Apresentação de BP, DRE, DRA, DMPL, DFC, DVA e notas nas normas completas, com a virada da NBC TG 26 para a NBC TG 51 em 2027.
+    path: nbc-demonstracoes-contabeis/
+    perfil: normativo
+    updated: 2026-12-17
+  nbc-pequenas-e-micro:
+    name: Pequenas e microempresas — NBC TG 1001 e 1002
+    description: Como reconhecer, medir e apresentar cada tema na pequena empresa e na microentidade, com roteiros de fechamento e de primeira adoção.
+    path: nbc-pequenas-e-micro/
+    perfil: normativo
+    updated: 2026-12-17
+  nbc-ativos:
+    name: Ativos — estoques, imobilizado, intangível, arrendamentos e perda de valor
+    description: Quando reconhecer, por quanto medir e o que divulgar sobre estoques, imobilizado, intangível, arrendamentos, propriedade para investimento, mantidos para venda e perda de valor, nas normas completas.
+    path: nbc-ativos/
+    perfil: normativo
+    updated: 2026-12-17
+  nbc-receitas-e-passivos:
+    name: Receitas e passivos — receita, provisões, tributos sobre o lucro, empregados e subvenções
+    description: Quando reconhecer, por quanto medir e o que divulgar sobre receita de contratos, provisões e contingências, IRPJ e CSLL corrente e diferido, benefícios a empregados, subvenções e ajuste a valor presente, nas normas completas.
+    path: nbc-receitas-e-passivos/
+    perfil: normativo
+    updated: 2026-12-17
+  nbc-instrumentos-financeiros:
+    name: Instrumentos financeiros — clientes, empréstimos, perda esperada e valor justo
+    description: Como classificar, medir, baixar e divulgar contas a receber, empréstimos, aplicações e derivativos, com perda esperada de crédito, desconto de recebíveis e valor justo, nas normas completas.
+    path: nbc-instrumentos-financeiros/
+    perfil: normativo
+    updated: 2026-12-17
+  nbc-grupos-e-investimentos:
+    name: Grupos e investimentos — equivalência, consolidação, compra de empresas e câmbio
+    description: Como classificar, medir e divulgar controladas, coligadas e negócios em conjunto, apurar ágio na compra de empresas, consolidar o grupo e tratar moeda estrangeira, nas normas completas.
+    path: nbc-grupos-e-investimentos/
+    perfil: normativo
+    updated: 2026-12-17
+  nbc-entidades-sem-fins-lucrativos:
+    name: Entidades sem fins lucrativos — ITG 2002
+    description: Como reconhecer doações, convênios, subvenções, gratuidades e trabalho voluntário, e como apresentar as demonstrações de associações, fundações, organizações religiosas e sindicatos.
+    path: nbc-entidades-sem-fins-lucrativos/
+    perfil: normativo
+    updated: 2026-12-17
+  nbc-agronegocio:
+    name: Agronegócio — ativo biológico e produto agrícola
+    description: Como classificar e medir gado, lavouras, florestas e o produto colhido, e o que divulgar, pela NBC TG 29 e pelas regras de cada porte.
+    path: nbc-agronegocio/
+    perfil: normativo
+    updated: 2026-12-18

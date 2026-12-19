@@ -1,0 +1,86 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at009
+EEFFE
+======================================================================
+ERROR: test_at009_achado_esperado_ausente_reprova (test_f79_nbc_review.Gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 560, in test_at009_achado_esperado_ausente_reprova
+    ev = self.copia_evals()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 541, in copia_evals
+    shutil.copytree(EVALS, dst)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/evals'
+
+======================================================================
+ERROR: test_at009_cnpj_ou_cpf_valido_em_fixture_real_reprova (test_f79_nbc_review.Gabarito) [CNPJ válido]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 581, in test_at009_cnpj_ou_cpf_valido_em_fixture_real_reprova
+    ev = self.copia_evals(["real-conciliador"])
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 541, in copia_evals
+    shutil.copytree(EVALS, dst)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/evals'
+
+======================================================================
+ERROR: test_at009_cnpj_ou_cpf_valido_em_fixture_real_reprova (test_f79_nbc_review.Gabarito) [CPF válido]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 581, in test_at009_cnpj_ou_cpf_valido_em_fixture_real_reprova
+    ev = self.copia_evals(["real-conciliador"])
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 541, in copia_evals
+    shutil.copytree(EVALS, dst)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/evals'
+
+======================================================================
+ERROR: test_at009_cnpj_ou_cpf_valido_em_fixture_real_reprova (test_f79_nbc_review.Gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 588, in test_at009_cnpj_ou_cpf_valido_em_fixture_real_reprova
+    ev = self.copia_evals(["real-conciliador"])
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 541, in copia_evals
+    shutil.copytree(EVALS, dst)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/evals'
+
+======================================================================
+ERROR: test_at009_relatorio_que_nao_passa_no_conferir_reprova (test_f79_nbc_review.Gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 571, in test_at009_relatorio_que_nao_passa_no_conferir_reprova
+    ev = self.copia_evals()
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 541, in copia_evals
+    shutil.copytree(EVALS, dst)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/evals'
+
+======================================================================
+FAIL: test_at009_nome_da_lista_de_proibidos_reprova_e_a_lista_e_hash (test_f79_nbc_review.Gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 596, in test_at009_nome_da_lista_de_proibidos_reprova_e_a_lista_e_hash
+    self.assertEqual(rc, 0, hash_nome)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at009_os_10_relatorios_gravados_passam (test_f79_nbc_review.Gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 553, in test_at009_os_10_relatorios_gravados_passam
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.077s
+
+FAILED (failures=2, errors=5)
+AT-009 PASS 0 · FAIL 7
+[exit=1]

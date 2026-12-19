@@ -1,0 +1,24 @@
+# PROGRESS: SDD_NBC
+
+- [x] .agents/skills/sdd-nbc-review/scripts/nbc_review.py
+- [x] .agents/skills/sdd-nbc-review/semente/nbc-kb.json
+- [x] .agents/skills/sdd-nbc-review/assets/NBC_REVIEW_TEMPLATE.md
+- [x] .agents/skills/sdd-nbc-review/assets/NBC_ESCOPO_TEMPLATE.md
+- [x] .agents/skills/sdd-nbc-review/references/procedimento.md
+- [x] .agents/skills/sdd-nbc-review/references/revisor.md
+- [x] .agents/skills/sdd-nbc-review/references/como-falar.md
+- [x] .agents/skills/sdd-nbc-review/SKILL.md
+- [x] .agents/skills/sdd-nbc-review/manifest.json
+- [x] .agents/skills/sdd-nbc-review/evals/cases.json
+- [x] .agents/skills/sdd-nbc-review/evals/gabarito.json
+- [x] .agents/skills/sdd-nbc-review/evals/casos/<caso>/DEFINE.md
+- [x] .agents/skills/sdd-nbc-review/evals/relatorios/<caso>.md
+- [x] tests/test_f79_nbc_review.py — 42 de 43 verdes; test_at010_skill_publicada_no_pacote_e_no_starter fica vermelho até as tarefas MANIFEST.txt, README.md, AGENTS.md.tmpl, guia do aluno e lista.txt/openai.tsv
+- [x] MANIFEST.txt
+- [x] README.md — com README.pt-BR.md; "## The/As 27 skills" em test_f21_textos, test_f27_textos e test_f63_seguranca_plataforma fica vermelho até a tarefa test_docs (item 21 do DESIGN)
+- [x] AGENTS.md.tmpl
+- [x] docs/pt-BR/guia-do-aluno.md
+- [x] scripts/starter/lista.txt
+- [x] scripts/starter/raiz/README.md
+- [x] test_docs
+- [x] sdd/features/DEFINE_SDD_NBC.md
