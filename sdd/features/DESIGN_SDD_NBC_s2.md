@@ -383,7 +383,7 @@ SHA-256") e semente regerada; diferente ⇒ achado no BUILD_REPORT, nada muda.
 | 4 | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` e `semente/nbc-kb.json` | Modify | histórico, `novidades`, `decidir`, jurisdição, fronteira (Decisions 5–8); semente regerada | (general) | 1 |
 | 5 | `.agents/skills/sdd-nbc-review/SKILL.md`, `manifest.json`, `assets/NBC_REVIEW_TEMPLATE.md`, `assets/NBC_SEMENTE_TEMPLATE.md`, `references/procedimento.md`, `references/revisor.md`, `references/como-falar.md` | Modify | passos novos, mensagens U5–U12, linha `Jurisdição:`, molde do registro; versão 1.1.0 | (general) | 4 |
 | 6 | `.agents/skills/sdd-nbc-review/evals/relatorios/real-saft-portugal.md` | Modify | regravado por revisor fresco com o brief novo (Decision 7) | revisor fresco | 4, 5 |
-| 7 | `MANIFEST.txt` e testes que fixam a versão da skill | Modify | arquivos novos (LM-037); 1.0.1 → 1.1.0 (LM-061) | (general) | 1–6 |
+| 7 | `MANIFEST.txt` e testes que fixam a versão da skill | Modify | arquivos novos (LM-037); 1.0.1 → 1.1.0 (LM-061); contagem de `tests/test_decisoes_lint.py` 50 → 52 perguntas (os 2 exemplos novos do como-falar) | (general) | 1–6 |
 | 8 | `sdd/kb/nbc-pequenas-e-micro/fontes/CATALOGO.md` (e as outras bases que citam NBC TG 1000/1001/1002), `log.md` dessas bases, `scripts/nbc_cfc.json` (linha de base) e a semente | Modify | origem pelo CFC com sha igual; linha de base real; 1ª conferência real no BUILD_REPORT (Decision 9) | (general) | 2, 4 |
 
 **Total Files:** 8 entradas (≈ 20 arquivos)
