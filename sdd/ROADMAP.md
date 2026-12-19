@@ -354,7 +354,11 @@ corte: v2.31.1
 
 ## F79 Revisor das Normas Brasileiras de Contabilidade (sdd-nbc)
 - features: SDD_NBC
-- branch: sdd-nbc
+- branch: sdd-nbc-s2
+- proxima: s2 na worktree sdd-nbc-s2: atualização periódica da base mãe das NBC, em pipeline autônomo até pronto para publicar (prompt na ficha HANDOFF_SDD_NBC)
+- por que: o aluno contador não tinha como conferir o DEFINE contra as NBC; a s1 deu a revisão (v2.62.0) e a s2 mantém as bases em dia com o CFC
+- prioridade: alta
+- esforco: girafa
 
 ## F80 Compartilhar pelo agente: publicar KB, engenharia reversa, Brainstorm e Define na biblioteca do grupo
 - features: SDD_COMPARTILHAR
