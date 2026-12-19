@@ -390,3 +390,10 @@ corte: v2.31.1
 - por que: A issue 50 ficou 18 dias sem resposta e a fila não guarda a issue de origem de uma frente; benefício para alunos ainda não medido (quantos recebem issue?)
 - prioridade: baixa
 - esforco: formiga
+
+## F84 release.yml aceita disparo manual
+- features: RELEASE_DISPARO_MANUAL
+- proxima: /sdd-define: workflow_dispatch no release.yml, só na ponta da main, e o deploy-do-sha.sh redisparando por ele
+- por que: a release da v2.62.1 travou: o conserto só de teste não disparou o release.yml, que não aceita workflow_dispatch, e precisou de uma linha artificial no CHANGELOG; rerun de run antigo publica código velho
+- prioridade: média
+- esforco: formiga
