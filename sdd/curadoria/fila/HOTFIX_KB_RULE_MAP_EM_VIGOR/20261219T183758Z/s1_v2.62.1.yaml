@@ -1,0 +1,20 @@
+feature_id: HOTFIX_KB_RULE_MAP_EM_VIGOR
+slice_id: s1
+versao: 2.62.1
+data: 2026-12-19
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-009 verdes, cada um com o vermelho antes gravado (o AT-004, de não regressão, verde antes e depois) e 3 sabotagens acusadas; Verify Gate --strict 0 sobre o código final, depois da junção com a v2.62.0; avaliador de contexto fresco PASS; 2 rodadas de revisão externa sem achado pendente; as 9 bases sdd/kb/nbc-* e a semente da sdd-nbc-review regeradas e aprovadas pelo validador novo"
+descricao: "sdd-kb 2.3.4: sem vigencia.ate, o RULE_MAP diz '<de> → sem termo final' em vez de 'em vigor', para todo status e toda data de início, sem ler relógio; o cabeçalho ganha a legenda de que premissa e nao-confirmado não se aplicam sem ressalva; validador, referência e exemplo acertados; sdd-nbc-review 1.0.1 com a semente das 9 bases NBC regerada. Toda KB normativa existente precisa regerar o RULE_MAP depois de atualizar (issue #51)"
+deploy: release automática pelo workflow release.yml (push na main; a tag v2.62.1 nasce no job release)
+trilha: completa
+feature_codigo: F81.1
+review_externo: sdd/reports/reviews/EXTERNAL_REVIEW_20261219-121536 sha256=d7c9215239904fdb029e266d94b4ef400c1fb66c93d179a449fb57b868459f14 diversidade=vendor
+avisos:
+  - "toda KB normativa dos projetos reprova no validador da sdd-kb 2.3.4 até regerar o RULE_MAP (comando na mensagem e no CHANGELOG)"
+  - "o raio de impacto da release achou as 9 bases sdd/kb/nbc-* (vindas com a v2.62.0) e a semente da sdd-nbc-review no formato antigo; regeradas nesta frente, com o AT-009 prendendo isso"
+  - "a suíte inteira: 4.398 testes, 11 pulados, 1 falha do ambiente da sessão (test_python_resolver.Limpeza, pelo rm do Claude Code no PATH); com o PATH do sistema, o módulo passa"
+  - "o sdd-starter e o repositório Wordpress recebem a correção depois, a partir da v2.62.1"
+  - "o CI do primeiro push (45405df7) reprovou o AT-007 no Windows (fatia 11/16): o teste comparava byte a byte e o write_text grava \\r\\n lá; o conserto, só no teste, normaliza o fim de linha nas duas cópias, revisado em EXTERNAL_REVIEW_20261219-135728 (R1 MED rebatido, ledger rodada 3); a tag v2.62.1 só nasce com o CI verde"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
