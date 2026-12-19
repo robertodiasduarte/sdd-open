@@ -56,7 +56,10 @@ arquivada na pasta do nome base. Uma busca em todo `sdd/archive/` acharia arquiv
 
 **Choice:** `pastas_da_feature(root, pasta, F)` devolve `[root/pasta, root/sdd/archive/F, root/sdd/archive/<base>]`
 (sem repetição quando `F` não tem sufixo), com `<base>` pela mesma expressão que o lint já usa
-(`_S\d+[A-Za-z]?$`). Os 4 pontos iteram essa lista, a pasta de trabalho primeiro.
+(`_S\d+[A-Za-z]?$`). Os 4 pontos iteram essa lista, a pasta de trabalho primeiro. Para o DEFINE e o DESIGN a
+**pasta manda antes do nome**: pasta por pasta e, em cada uma, o nome exato e depois o base (`defines_da_feature` e
+`caminho_do_design(root, F)` → `(nome, caminho)`). Revisão externa, R1: o patch da issue procurava o nome exato em todas
+as pastas antes do base, e um `DEFINE_{base}_S2.md` arquivado passava na frente do `DEFINE_{base}.md` de `sdd/features/`.
 
 **Rationale:** É o patch da issue, já medido (aplica limpo, 91 testes verdes, as 3 features saem VERDE). A pasta de
 trabalho primeiro mantém o comportamento de hoje quando o arquivo está nos dois lugares.
@@ -247,7 +250,11 @@ N.A. — o lint lê arquivos do repositório e imprime; nada é gravado.
 |----|---------|--------|-----|---------------------------|
 | AT-001 | `sdd/bin/report-lint.py` | `return [os.path.join(root, pasta)] + [os.path.join(root, ARCHIVE_DIR, n) for n in dict.fromkeys((feature, base))]` | `return [os.path.join(root, pasta)]` | AT-001, AT-002 e AT-004 vermelhos (o arquivo deixa de ser lido) |
 | AT-003 | `sdd/bin/report-lint.py` | `for n in dict.fromkeys((feature, base))]` | `for n in (sorted(os.listdir(os.path.join(root, ARCHIVE_DIR))) if os.path.isdir(os.path.join(root, ARCHIVE_DIR)) else [])]` | AT-003 vermelho (a pasta de outra feature passa a contar) |
-| AT-002 | `sdd/bin/report-lint.py` | `if caminho_do_design(root, feature, n):` | `if os.path.isfile(os.path.join(root, FEATURES_DIR, f"DESIGN_{n}.md")):` | o caso das camadas do DESIGN arquivado vermelho (`N.A.` volta a ser aceito) |
+| AT-002 | `sdd/bin/report-lint.py` | `c = os.path.join(d, f"DESIGN_{n}.md")` | `c = os.path.join(root, FEATURES_DIR, f"DESIGN_{n}.md")` | o caso das camadas do DESIGN arquivado vermelho (`N.A.` volta a ser aceito) |
+| R1 (DEFINE) | `sdd/bin/report-lint.py` | `cands = glob.glob(os.path.join(d, f"DEFINE_{feature}.md")) or` | o nome exato em todas as pastas antes do base (o patch da issue) | `test_define_da_pasta_de_trabalho_vem_antes_do_arquivado` vermelho |
+| R1 (DESIGN) | `sdd/bin/report-lint.py` | `if os.path.isfile(c):` | só aceita o base se não houver nome exato em pasta nenhuma | `test_design_da_pasta_de_trabalho_vem_antes_do_arquivado` vermelho |
+
+Rodadas em 2026-12-19 sobre `a372e797`: as 5 acusadas (cada uma só pelos testes que deve derrubar).
 
 ---
 
@@ -291,6 +298,7 @@ N.A. — sem tabela, migration, consulta nem função de banco (linha Desempenho
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-19 | design-agent | Decisions 1–4, Raio dos 13 scripts, manifest de 3 arquivos |
+| 1.1 | 2026-12-19 | design-agent | Decision 1: a pasta manda antes do nome no DEFINE e no DESIGN (revisão externa, R1); sabotagens refeitas |
 
 ---
 
