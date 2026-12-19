@@ -103,7 +103,7 @@ N.A. considerado: **Where** — não há opção nova; a legenda e o rótulo val
 - [x] (integrações) A legenda quebra o leitor do `kb-dominios.py`? → não: ele só lê linhas que começam por `|`; o AT-004 prende isso
 - [x] (restrições) Os RULE_MAP já existentes nos projetos? → reprovam no validador até regerar; a mensagem já dá o comando, e o CHANGELOG avisa (AT-005, AT-008)
 - [x] (escopo) As 9 bases `sdd/kb/nbc-*` e a semente da `sdd-nbc-review`, que chegaram com a v2.62.0 depois do DEFINE? → entram nesta frente (AT-009): o raio de impacto da release achou as 9 reprovando no validador novo e a semente instalando no aluno uma base já reprovada; regerar é o que a frente manda fazer com toda KB normativa existente. A `sdd-nbc-review` sobe para 1.0.1, porque a semente é dela (agente, 2026-12-19)
-- [x] (escopo) A cópia do teste no starter (`scripts/starter/raiz/tests/test_sdd_kb_normativo.py`)? → recebe os mesmos testes; ela roda no sdd-starter, com o caminho da skill de lá, e não entra no gate daqui
+- [x] (escopo) A cópia do teste no starter (`scripts/starter/raiz/tests/test_sdd_kb_normativo.py`)? → recebe os testes AT-001 a AT-007 que só dependem da skill; ela roda no sdd-starter, com o caminho da skill de lá, e não entra no gate daqui. Ficam só em `tests/` o do `kb-dominios.py` (AT-004) e o AT-009, porque o starter não tem `sdd/bin/` nem `sdd/kb/` (revisão externa, rodada 2, N1)
 
 ### Session 2026-12-19 (governança)
 

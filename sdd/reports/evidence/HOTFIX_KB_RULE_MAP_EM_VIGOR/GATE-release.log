@@ -1,0 +1,41 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_HOTFIX_KB_RULE_MAP_EM_VIGOR.md
+▶ Verify Gate [test]: test -f tests/test_sdd_kb_normativo.py && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_sdd_kb*.py' && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_kb_dominios.py' && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f32_kb_wiki.py' && bash .agents/skills/sdd-kb/scripts/gate.sh && ! git grep -n -i -e 'em vigor' -e 'in force' -- .agents/skills/sdd-kb
+   │ PASS: check-versions — 28 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+   │ publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.WKzTfk9zy9 — mode: ci
+   │ ──────────────────────────────────────────────────────────────────
+   │ G1 secrets (gitleaks)
+   │   ✅ no secrets detected
+   │ G2 forbidden patterns
+   │   ✅ no forbidden pattern matched
+   │ G3 allowlist (MANIFEST.txt)
+   │   ✅ tree and manifest match in both directions
+   │ G4 verify-gate exit contract
+   │   ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+   │   ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+   │   ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+   │ G5 documentation
+   │   ✅ docs present, cross-linked, attribution in place
+   │ ──────────────────────────────────────────────────────────────────
+   │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+   │ ............................................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 92 tests in 28.504s
+   │ 
+   │ OK
+   │ ......................
+   │ ----------------------------------------------------------------------
+   │ Ran 22 tests in 1.660s
+   │ 
+   │ OK
+   │ ...............................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 63 tests in 2.656s
+   │ 
+   │ OK
+   │ RESULTADO: VERDE — 7 aceitas, 17 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]
