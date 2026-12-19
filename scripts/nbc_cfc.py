@@ -38,12 +38,6 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-for _s in (sys.stdout, sys.stderr):
-    try:
-        _s.reconfigure(encoding="utf-8", errors="replace", newline="\n")
-    except (AttributeError, ValueError):
-        pass
-
 EXIT_OK, EXIT_REPROVADO, EXIT_ILEGIVEL, EXIT_AVISO, EXIT_USO = 0, 1, 2, 10, 64
 
 CONFIG_PADRAO = Path(__file__).resolve().with_suffix(".json")
@@ -622,4 +616,10 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    # F16W2: no Windows, o stdout num pipe é cp1252 e o print troca \n por \r\n. Saída em UTF-8 e \n, sempre.
+    for _canal in (sys.stdout, sys.stderr):
+        try:
+            _canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main())
