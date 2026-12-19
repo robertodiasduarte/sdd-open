@@ -7,3 +7,5 @@
 {"ts":"2026-12-19T13:51:11Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"fase","evento":"inicio","fase":"papel-avaliador"}
 {"ts":"2026-12-19T13:55:22Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"fase","evento":"fim","fase":"papel-avaliador"}
 {"ts":"2026-12-19T15:08:01Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_KB_RULE_MAP_EM_VIGOR.md"}
+{"ts":"2026-12-19T15:16:24Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_KB_RULE_MAP_EM_VIGOR.md"}
+{"ts":"2026-12-19T16:31:45Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"fase","evento":"inicio","fase":"release"}
