@@ -29,10 +29,13 @@ MOLDE = """# DEFINE: X
 """
 RULE_MAP = """# RULE_MAP — gerado por `kb_normativo.py rule-map`. Não edite à mão.
 
+> Vigência: sem data final, a célula diz "sem termo final" e não afirma que a regra vale numa data; compare a data do \
+fato com `de` e `ate`. Status `premissa` e `nao-confirmado` não se aplicam sem ressalva escrita.
+
 | Regra | Vigência | Fonte (documento · localizador · degrau) | Status | Conflito com | Implementação | Teste | Sev. | Código |
 |---|---|---|---|---|---|---|---|---|
-| R-1 | 2026-01-01 → em vigor | Lei X · art. 5º \\| inciso II · lei-ordinaria | confirmado | — | src/r.py | tests/test_r.py::t | E | — |
-| R-2 | 2026-01-01 → em vigor | Lei X · art. 6º · lei-ordinaria | confirmado | — | — | — | E | — |
+| R-1 | 2026-01-01 → sem termo final | Lei X · art. 5º \\| inciso II · lei-ordinaria | confirmado | — | src/r.py | tests/test_r.py::t | E | — |
+| R-2 | 2026-01-01 → sem termo final | Lei X · art. 6º · lei-ordinaria | confirmado | — | — | — | E | — |
 """
 
 
