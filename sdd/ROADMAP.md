@@ -362,3 +362,11 @@ corte: v2.31.1
 - por que: o aluno termina a KB e a especificação e não tem como publicá-las sem sair do agente; só a equipe publica, à mão
 - prioridade: alta
 - esforco: girafa
+
+## F81 Hotfix: RULE_MAP da sdd-kb não afirma "em vigor" sem conferir
+- features: HOTFIX_KB_RULE_MAP_EM_VIGOR
+- branch: hotfix-kb-rule-map-em-vigor
+- proxima: /sdd-define na worktree hotfix-kb-rule-map-em-vigor; depois /sdd-drive e /sdd-release
+- por que: Issue 51: o RULE_MAP escreve "em vigor" para regra premissa, nao-confirmado ou que ainda não começou; quem lê só o mapa aplica regra não conferida
+- prioridade: alta
+- esforco: formiga
