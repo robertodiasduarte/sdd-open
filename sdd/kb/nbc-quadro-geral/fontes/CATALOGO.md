@@ -4,10 +4,10 @@
 
 | ID | Documento | Degrau | Versão | Origem | Capturado em | Arquivo | SHA-256 |
 |---|---|---|---|---|---|---|---|
-| ITG1000 | ITG 1000, de 15/12/2022 | ato-normativo | DOU 26/12/2022 (data pela lista do CFC) | ITG-1000.pdf, pasta local CPC- Completo | 2026-12-17 | — | d90a03fffd4d4fa4d3372e089029acb5823279e9db9b60b0e73e2cdde919440f |
-| NBCTG1001 | NBC TG 1001, de 18/11/2021 | ato-normativo | DOU 09/12/2021 (data pela lista do CFC) | NBCTG1001.pdf, pasta local CPC- Completo | 2026-12-17 | — | 6f1b3a9f510837877ef19e4021fb843e89f695839fd6556c80ed65271559f141 |
-| NBCTG1002 | NBC TG 1002, de 18/11/2021 | ato-normativo | DOU 09/12/2021 (data pela lista do CFC) | NBCTG1002.pdf, pasta local CPC- Completo | 2026-12-17 | — | 22e993c60f44fb4aedeea3a51af2a4a5a8fa3baf440d9e413e0fddcbda9bd335 |
-| NBCTG1000R1 | NBC TG 1000 (R1) | ato-normativo | DOU 01/11/2016 (data pela lista do CFC) | NBCTG1000(R1).pdf, pasta local CPC- Completo | 2026-12-17 | — | a3fd913c56ad86a0304fa91315a7322308090a4114ba10f4186298ff3b866cb2 |
+| ITG1000 | ITG 1000, de 15/12/2022 | ato-normativo | DOU 26/12/2022 (data pela lista do CFC) | https://cfc.org.br/wp-content/uploads/2023/01/ITG-1000.pdf | 2026-12-17 | — | d90a03fffd4d4fa4d3372e089029acb5823279e9db9b60b0e73e2cdde919440f |
+| NBCTG1001 | NBC TG 1001, de 18/11/2021 | ato-normativo | DOU 09/12/2021 (data pela lista do CFC) | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG1001.pdf | 2026-12-17 | — | 6f1b3a9f510837877ef19e4021fb843e89f695839fd6556c80ed65271559f141 |
+| NBCTG1002 | NBC TG 1002, de 18/11/2021 | ato-normativo | DOU 09/12/2021 (data pela lista do CFC) | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG1002.pdf | 2026-12-17 | — | 22e993c60f44fb4aedeea3a51af2a4a5a8fa3baf440d9e413e0fddcbda9bd335 |
+| NBCTG1000R1 | NBC TG 1000 (R1) | ato-normativo | DOU 01/11/2016 (data pela lista do CFC) | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG1000(R1).pdf | 2026-12-17 | — | a3fd913c56ad86a0304fa91315a7322308090a4114ba10f4186298ff3b866cb2 |
 | TG03-ERRATA | Retificação da NBC TG 03 (R3) | ato-normativo | DOU 26/05/2026 | https://cfc.org.br/wp-content/uploads/2026/06/NBCTG_R3_Errata.pdf | 2026-12-17 | — | 6584f76100995e53eb253237fcec706d1481bf659d00332758becc1253e11970 |
 | CFC-LISTA | Lista oficial das NBC (páginas normas completas, simplificadas e específicas) | ato-tecnico | página lida em 2026-12-17 | https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/ | 2026-12-17 | — | — |
 | CPC-LISTA | Documentos emitidos pelo CPC (pronunciamentos, interpretações, orientações, revisões) | ato-tecnico | página lida em 2026-12-17 | https://www.cpc.org.br/CPC/Documentos-Emitidos/Pronunciamentos | 2026-12-17 | — | — |

@@ -21,3 +21,9 @@
 
 - arquivos: index.md
 - mudança: só o link
+
+## [2026-12-19] ingerir | Origem pelo endereço do CFC
+
+- arquivos: fontes/CATALOGO.md
+- fonte: ITG 1000, NBC TG 1001 e NBC TG 1002 baixadas do CFC em 2026-12-19
+- mudança: origem trocada pelo endereço do CFC; mesmo SHA-256; nenhuma regra mudou
