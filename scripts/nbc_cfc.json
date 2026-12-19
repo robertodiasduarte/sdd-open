@@ -1,0 +1,16 @@
+{
+  "listas": [
+    "https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/normas-completas/",
+    "https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/normas-especificas/",
+    "https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/normas-simplificadas-para-pmes/"
+  ],
+  "hosts_conferiveis": [
+    "cfc.org.br",
+    "www.cfc.org.br",
+    "www1.cfc.org.br",
+    "www2.cfc.org.br"
+  ],
+  "tempo_max_s": 30,
+  "tamanho_max_mb": 30,
+  "linha_de_base": []
+}
