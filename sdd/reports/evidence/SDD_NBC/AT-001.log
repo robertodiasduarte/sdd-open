@@ -1,7 +1,7 @@
 $ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at001
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.358s
+Ran 2 tests in 0.340s
 
 OK
 AT-001 PASS 2 · FAIL 0
