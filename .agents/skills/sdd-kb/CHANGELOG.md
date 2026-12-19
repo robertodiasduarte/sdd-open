@@ -1,5 +1,20 @@
 # Changelog — sdd-kb
 
+## 2.3.4 — dez/2026
+
+- RULE_MAP: regra sem data final (`vigencia.ate: null`) sai com a célula Vigência "`<de>` → sem termo final", para
+  todo status e toda data de início. O mapa não olhava o `status` nem o `de` e dizia que a regra valia hoje até
+  para `premissa`, `nao-confirmado` e regra que só começa no futuro (issue #51). O gerador continua sem ler o relógio:
+  o mesmo mapa vale hoje e amanhã.
+- RULE_MAP: uma linha de legenda fixa, entre o título e a tabela, avisa que a célula não afirma que a regra vale numa
+  data e que `premissa` e `nao-confirmado` não se aplicam sem ressalva escrita. O `kb-dominios.py` continua lendo só
+  as linhas da tabela.
+- `validate_kb.py`: a mensagem de `data_fato` fora da vigência mostra o mesmo "sem termo final", e a de `ate` inválido
+  diz para usar null quando não há data final.
+- **Toda KB normativa existente precisa regerar o RULE_MAP depois de atualizar:** até lá o validador reprova com
+  `RULE_MAP.md: missing or differs` e mostra o comando,
+  `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/<slug>`. O esquema da regra não muda.
+
 ## 2.3.3 — dez/2026
 
 - Abertura: logo depois da versão, a skill repete a linha do `sdd/bin/abertura.sh`: a assinatura, se o SDD Open do projeto está em dia e se a cópia carregada é a do projeto (F66).
