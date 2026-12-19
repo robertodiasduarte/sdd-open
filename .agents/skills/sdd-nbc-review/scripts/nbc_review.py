@@ -413,13 +413,19 @@ def cmd_funil(args):
 
 # ── conferir ─────────────────────────────────────────────────────────────────────────────────────────────────
 
-RE_ID = re.compile(r"\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\]")
-RE_ID_SOLTO = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
+SEG = r"[A-Z0-9]+(?:\.[A-Z0-9]+)*"   # segmento do id; o ponto só entre dígitos/letras (NBC TG 48: TG48-3.1.1-RECONHECER)
+RE_ID = re.compile(rf"\[([A-Z][A-Z0-9]*(?:-{SEG})+)\]")
+RE_ID_SOLTO = re.compile(rf"^[A-Z][A-Z0-9]*(?:-{SEG})+$")
 VAZIO = ("", "—", "-", "…", "...", "{…}")
 
 
-RE_ID_NO_TEXTO = re.compile(r"(?<![A-Za-z0-9-])[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?!-?[A-Za-z0-9])")
-RE_ID_NO_ALVO = re.compile(r"rules/([A-Za-z][A-Za-z0-9-]*)\.md", re.I)
+RE_ID_NO_TEXTO = re.compile(rf"(?<![A-Za-z0-9.-])[A-Z][A-Z0-9]*(?:-{SEG})+(?![.-]?[A-Za-z0-9])")
+RE_ID_NO_ALVO = re.compile(r"rules/([A-Za-z][A-Za-z0-9.-]*?)\.md", re.I)
+
+
+def sem_extensao(t):
+    """O id solto de um alvo `rules/<ID>.MD` vem com a extensão (o ponto vale dentro do id, NBC TG 48): tira."""
+    return t[:-3] if t.upper().endswith(".MD") else t
 
 
 def ids_de(texto):
@@ -427,12 +433,13 @@ def ids_de(texto):
     (avaliação do Build, ciclos 1, 2 e 3)."""
     ids = []
     for t in RE_ID_NO_ALVO.findall(texto) + RE_ID_NO_TEXTO.findall(texto):
+        t = sem_extensao(t)
         if RE_ID_SOLTO.match(t) and t not in ids:
             ids.append(t)
     return ids
 
 
-RE_ROTULO = re.compile(r"\[\s*([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)\s*\]")
+RE_ROTULO = re.compile(r"\[\s*([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)+)\s*\]")
 SECOES_COM_ID_SOLTO = ("Achados", "Vereditos por AT", "Fora da base", "Regra delegada")
 
 
@@ -460,6 +467,7 @@ def ids_no_relatorio(texto):
 def limpa_ids(achados):
     ids = []
     for t in achados:
+        t = sem_extensao(t)
         if re.fullmatch(r"(?:AT|A)-?\d+", t, re.I):
             continue
         t = t.upper() if RE_ID_SOLTO.match(t.upper()) else t

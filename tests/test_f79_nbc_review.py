@@ -381,6 +381,19 @@ class Conferir(Projeto):
         rc, out = self.conferir(rel_ok().replace("**Resultado:**", "**Motivo:** ficheiro SAF-T (PT)\n**Resultado:**", 1))
         self.assertNotIn("SAF-T", out)
 
+    def test_at005_id_com_ponto_da_tg48_e_conferido_e_aceito(self):
+        # revisão externa da release (R1): as regras da NBC TG 48 têm ponto no id (TG48-3.1.1-RECONHECER)
+        self.escreve(self.p, "sdd/kb/nbc-receitas-e-passivos/rules/TG25-3.1.1-PONTO.md",
+                     regra_md("TG25-3.1.1-PONTO", "NBCTG25R2", "confirmado", "2019-01-01", None))
+        regras = "- **Regras:** [TG25-PROVISAO](../kb/x/rules/TG25-PROVISAO.md)"
+        valido = (regras + " · [TG25-3.1.1-PONTO](../kb/nbc-receitas-e-passivos/rules/TG25-3.1.1-PONTO.md)"
+                  " e TG25-3.1.1-PONTO. Ver [item](../kb/x/rules/TG25-3.1.1-PONTO.MD \"t\")")
+        rc, out = self.conferir(rel_ok().replace(regras, valido))
+        self.assertEqual(rc, 0, out)
+        rc, out = self.conferir(rel_ok().replace(regras, regras + " · TG25-9.9-INEXISTENTE."))
+        self.assertEqual(rc, 1, out)
+        self.assertIn("TG25-9.9-INEXISTENTE não existe", out)
+
     def test_at005_nome_com_hifen_que_nao_e_regra_nao_reprova(self):
         # avaliação, ciclo 5, achado A: SAF-T, UTF-8, AAAA-MM, SHA-256, EFD-REINF e nome de arquivo não são regra
         fora = ("\n## Fora da base\n\n| AT-002 | guarda em `cliente/AAAA-MM/tipo/`, EFD-REINF, SHA-256 | sem regra |\n"

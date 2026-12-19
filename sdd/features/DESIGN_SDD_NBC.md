@@ -568,6 +568,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-18 | design-agent | Initial version |
 | 1.1 | 2026-12-18 | design-agent | Revisão D1: selo do estado da fronteira (N1) |
+| 1.10 | 2026-12-19 | design-agent | Revisão externa da release (R1): o id de regra aceita ponto dentro do segmento (NBC TG 48: TG48-3.1.1-RECONHECER); a extensão `.MD` do alvo não entra no id (D3) |
 | 1.9 | 2026-12-18 | design-agent | Avaliação do Build, ciclo 5: id solto e rótulo só contam como regra quando são de uma família de ids da base; a linha Decisão fica fora da varredura (D3) |
 | 1.8 | 2026-12-18 | design-agent | Avaliação do Build, ciclo 4: citação conferida no relatório inteiro (D3); termo do alarme com qualquer espaço ou quebra de linha entre as palavras (D6) |
 | 1.7 | 2026-12-18 | design-agent | Decisão do aluno no Build (D6): só "Receita Federal/Estadual/Municipal" é o órgão; toda outra receita dispara; id com pontuação em volta e alvo de link com título conferidos (ciclo 3) |
