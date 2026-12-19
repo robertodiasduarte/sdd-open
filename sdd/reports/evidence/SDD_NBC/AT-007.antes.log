@@ -1,0 +1,53 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at007
+F
+======================================================================
+FAIL: test_at007_linha_das_bases_sem_contagem_ou_sem_nome_reprova (test_f79_nbc_review.Conferir) [As 3 bases foram revisadas por você.]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 439, in test_at007_linha_das_bases_sem_contagem_ou_sem_nome_reprova
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_linha_das_bases_sem_contagem_ou_sem_nome_reprova (test_f79_nbc_review.Conferir) [1 das 3 bases ainda não foram revisadas por você: (nomes).]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 439, in test_at007_linha_das_bases_sem_contagem_ou_sem_nome_reprova
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_linha_das_bases_sem_contagem_ou_sem_nome_reprova (test_f79_nbc_review.Conferir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 442, in test_at007_linha_das_bases_sem_contagem_ou_sem_nome_reprova
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_premissa_ou_base_pendente_sem_confira_reprova (test_f79_nbc_review.Conferir) [TG25-PREMISSA]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 425, in test_at007_premissa_ou_base_pendente_sem_confira_reprova
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_premissa_ou_base_pendente_sem_confira_reprova (test_f79_nbc_review.Conferir) [TG1000-PME]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 425, in test_at007_premissa_ou_base_pendente_sem_confira_reprova
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.223s
+
+FAILED (failures=5)
+AT-007 PASS 0 · FAIL 5
+[exit=1]

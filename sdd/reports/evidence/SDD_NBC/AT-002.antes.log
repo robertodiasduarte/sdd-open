@@ -1,0 +1,26 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at002
+FF
+======================================================================
+FAIL: test_at002_base_existente_nao_muda_e_conta_novas_e_mudadas (test_f79_nbc_review.Instalar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 197, in test_at002_base_existente_nao_muda_e_conta_novas_e_mudadas
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at002_uma_so_pasta_nbc_basta_para_nao_copiar (test_f79_nbc_review.Instalar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 215, in test_at002_uma_so_pasta_nbc_basta_para_nao_copiar
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.155s
+
+FAILED (failures=2)
+AT-002 PASS 0 · FAIL 2
+[exit=1]

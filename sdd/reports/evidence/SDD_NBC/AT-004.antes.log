@@ -1,0 +1,67 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at004
+EF
+======================================================================
+ERROR: test_at004_skill_faz_as_3_perguntas (test_f79_nbc_review.Funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 291, in test_at004_skill_faz_as_3_perguntas
+    texto = (SKILL / "SKILL.md").read_text(encoding="utf-8") + (SKILL / "references" / "procedimento.md").read_text(encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/SKILL.md'
+
+======================================================================
+FAIL: test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra (test_f79_nbc_review.Funil) (omitir=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 277, in test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra
+    self.assertEqual(rc, 3, out)
+AssertionError: 2 != 3 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra (test_f79_nbc_review.Funil) (omitir=('Porte',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 277, in test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra
+    self.assertEqual(rc, 3, out)
+AssertionError: 2 != 3 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra (test_f79_nbc_review.Funil) (omitir=('Setor',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 277, in test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra
+    self.assertEqual(rc, 3, out)
+AssertionError: 2 != 3 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra (test_f79_nbc_review.Funil) (omitir=('Ano',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 277, in test_at004_escopo_ausente_ou_incompleto_sai_3_sem_regra
+    self.assertEqual(rc, 3, out)
+AssertionError: 2 != 3 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_valor_fora_da_lista_e_escopo_ausente (test_f79_nbc_review.Funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 285, in test_at004_valor_fora_da_lista_e_escopo_ausente
+    self.assertEqual(rc, 3, out)
+AssertionError: 2 != 3 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.207s
+
+FAILED (failures=5, errors=1)
+AT-004 PASS 0 · FAIL 6
+[exit=1]

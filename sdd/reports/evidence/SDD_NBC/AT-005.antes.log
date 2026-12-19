@@ -1,0 +1,170 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' -k test_at005
+FFFFF
+======================================================================
+FAIL: test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida (test_f79_nbc_review.Conferir) [continuação da linha Regras]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 372, in test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida (test_f79_nbc_review.Conferir) [2ª linha Regras]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 372, in test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida (test_f79_nbc_review.Conferir) [link em outra linha do achado]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 372, in test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida (test_f79_nbc_review.Conferir) [id entre parênteses no achado]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 372, in test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida (test_f79_nbc_review.Conferir) [hífen no fim]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 372, in test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida (test_f79_nbc_review.Conferir) [id na seção Fora da base]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 378, in test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida (test_f79_nbc_review.Conferir) [link de referência]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 378, in test_at005_citacao_em_qualquer_lugar_do_relatorio_e_conferida
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_id_com_pontuacao_em_volta_tambem_e_conferido (test_f79_nbc_review.Conferir) [ e TG25-VELHA.]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 356, in test_at005_id_com_pontuacao_em_volta_tambem_e_conferido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_id_com_pontuacao_em_volta_tambem_e_conferido (test_f79_nbc_review.Conferir) [ TG25-VELHA:]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 356, in test_at005_id_com_pontuacao_em_volta_tambem_e_conferido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_id_com_pontuacao_em_volta_tambem_e_conferido (test_f79_nbc_review.Conferir) [ _TG25-VELHA_]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 356, in test_at005_id_com_pontuacao_em_volta_tambem_e_conferido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_id_com_pontuacao_em_volta_tambem_e_conferido (test_f79_nbc_review.Conferir) [ "TG25-VELHA"]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 356, in test_at005_id_com_pontuacao_em_volta_tambem_e_conferido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_id_com_pontuacao_em_volta_tambem_e_conferido (test_f79_nbc_review.Conferir) [ —TG25-VELHA]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 356, in test_at005_id_com_pontuacao_em_volta_tambem_e_conferido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_id_com_pontuacao_em_volta_tambem_e_conferido (test_f79_nbc_review.Conferir) [ [ver](../kb/x/rules/TG25-VELHA.MD "t")]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 356, in test_at005_id_com_pontuacao_em_volta_tambem_e_conferido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_id_solto_ao_lado_de_link_tambem_e_conferido (test_f79_nbc_review.Conferir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 333, in test_at005_id_solto_ao_lado_de_link_tambem_e_conferido
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_nome_com_hifen_que_nao_e_regra_nao_reprova (test_f79_nbc_review.Conferir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 389, in test_at005_nome_com_hifen_que_nao_e_regra_nao_reprova
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_regra_citada_pelo_alvo_do_link_tambem_e_conferida (test_f79_nbc_review.Conferir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 344, in test_at005_regra_citada_pelo_alvo_do_link_tambem_e_conferida
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_regra_inexistente_ou_fora_do_funil_reprova_listando_ids (test_f79_nbc_review.Conferir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 316, in test_at005_regra_inexistente_ou_fora_do_funil_reprova_listando_ids
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_so_fora_do_funil (test_f79_nbc_review.Conferir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/tests/test_f79_nbc_review.py", line 324, in test_at005_so_fora_do_funil
+    self.assertEqual(rc, 1, out)
+AssertionError: 2 != 1 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/private/tmp/claude-501/s/936178957761/scratchpad/antes-v2610/.agents/skills/sdd-nbc-review/scripts/nbc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.883s
+
+FAILED (failures=18)
+AT-005 PASS 0 · FAIL 18
+[exit=1]
