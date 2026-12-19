@@ -355,3 +355,10 @@ corte: v2.31.1
 ## F79 Revisor das Normas Brasileiras de Contabilidade (sdd-nbc)
 - features: SDD_NBC
 - branch: sdd-nbc
+
+## F80 Compartilhar pelo agente: publicar KB, engenharia reversa, Brainstorm e Define na biblioteca do grupo
+- features: SDD_COMPARTILHAR
+- proxima: /sdd-brainstorm: o contrato da biblioteca, o login por link de aprovação e a limpeza de dado privado numa cópia
+- por que: o aluno termina a KB e a especificação e não tem como publicá-las sem sair do agente; só a equipe publica, à mão
+- prioridade: alta
+- esforco: girafa
