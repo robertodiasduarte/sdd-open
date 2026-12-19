@@ -93,7 +93,7 @@ lint: slot vazio
 
 - Verify Gate do DEFINE, rodado pelo `sdd-drive.sh`: rodada 1 vermelha (a versão fixa no teste da F32), rodada 2 exit 0 (`evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/DRIVE-gate-r2.log`); o avaliador rodou o mesmo `cmd` de novo, exit 0 (`evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AVAL-gate.log`)
 - `test_gerar_starter.py`: 34 OK; a cópia do teste no layout do starter: 69 OK (`evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/AVAL-starter.log`)
-- Suíte inteira: SUITE_PENDENTE
+- Suíte inteira: 4398 testes, 11 pulados, 1 falha de ambiente (test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica: a guarda de rm do Claude Code no PATH; aviso conhecido de releases anteriores). Evidência: `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/SUITE.log`; o módulo passa com o PATH do sistema em `evidence/HOTFIX_KB_RULE_MAP_EM_VIGOR/SUITE-python-resolver.log` (exit 0).
 
 ---
 
