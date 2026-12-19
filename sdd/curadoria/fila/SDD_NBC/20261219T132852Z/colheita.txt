@@ -1,0 +1,21 @@
+DELTA LM-037 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:382 · fp=f638ace855,d96687bf7e
+DELTA LM-012 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:383 · fp=d9e21469e9,ae23eca015
+DELTA LM-035 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:384 · fp=f18a4a2c08,4d6a0e5347
+DELTA LM-061 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:386 · fp=9a0e9c1eae,63e0f4323d
+DELTA LM-038 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:387 · fp=b199024f58,aea583fa84
+DELTA LM-014 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:388 · fp=c7d814ebd7,6f3f073649
+DELTA LM-015 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:388 · fp=913d52c2ef,00ac82c889
+DELTA LM-077 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:389 · fp=c19d8363cb,669ac03459
+DELTA LM-054 ajudou+1 · conf=2026-12-19 · evidencia=DESIGN_SDD_NBC.md:390 · fp=08b0d4566b,bc2a6903ac
+SUGESTAO mordeu? LM-005 — termo `regressão` em BUILD_REPORT_SDD_NBC.md:182 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=3e2391a00d,0925c19f77
+SUGESTAO mordeu? LM-040 — termo `avaliador` em BUILD_REPORT_SDD_NBC.md:182 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=33e62d67b9
+SUGESTAO mordeu? LM-065 — termo `contexto fresco` em BUILD_REPORT_SDD_NBC.md:182 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=9c5394c4b4
+SUGESTAO mordeu? LM-074 — termo `contexto fresco` em BUILD_REPORT_SDD_NBC.md:182 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=8465e06851
+REJEITADO candidato em BUILD_REPORT_SDD_NBC.md:51 — secao: 'Testes e gates' não é uma das seções ativas · fp=10699f01a1
+REJEITADO candidato em BUILD_REPORT_SDD_NBC.md:62 — secao: 'Testes e gates' não é uma das seções ativas · fp=67f75c9a02
+SUGESTAO mordeu? LM-059 — termo `pre-commit` em AVALIACAO_SDD_NBC_20261218-ciclo1.md:22 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=3a979767cd
+PROMOVER? LM-020 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=9 (ajudou=9 mordeu=0) candidatos=0 rejeitados=2 promocoes=2 sugestoes=5
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
