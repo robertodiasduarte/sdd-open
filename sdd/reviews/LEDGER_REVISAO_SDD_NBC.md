@@ -7,6 +7,7 @@ Engines: revisor `codex` sem crédito (exit 67); a rodada D1 usou `openrouter:de
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
+revisor2: dispensado rodada=1 — sem superfície de risco (revisão do código, release)
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -19,3 +20,8 @@ revisor2: dispensado rodada=D2 — sem superfície de risco
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=D2 | DEFINE_SDD_NBC.md:81 já cita nbc_review.py fronteira; o governanca-fronteira.sh aparece só como o contrato copiado | nao | EXTERNAL_REVIEW_20261218-101701 |
 | N2 | MED | APLICADA | rodada=D2 | DESIGN Decision 2: curinga é prefixo e a primeira linha da tabela vence | nao | EXTERNAL_REVIEW_20261218-101701 |
 | N3 | MED | APLICADA | rodada=D2 | DESIGN Decision 3: requisito que falta só nas bases tocadas por algum AT; o conferir exige regra do funil dessas bases | nao | EXTERNAL_REVIEW_20261218-101701 |
+| R1 | MED | REBATIDA_EVIDENCIA | rodada=1 | nbc_review.py:436 limita o id solto às seções de SECOES_COM_ID_SOLTO (Achados, Vereditos, Fora da base, Regra delegada), e o Motivo do cabeçalho vem antes de qualquer seção; tests/test_f79_nbc_review.py:380-382 prova que SAF-T no Motivo não reprova; o auditor discordou com a mesma prova (DISAGREE_EVIDENCE); link `rules/<ID>.md` no Motivo continua conferido de propósito (D3) | nao | EXTERNAL_REVIEW_20261219-084239 |
+| R1@claude | HIGH | APLICADA | rodada=2 | teste: test_at005_id_com_ponto_da_tg48_e_conferido_e_aceito · commit a6777775: o id aceita ponto dentro do segmento (NBC TG 48) e a extensão .MD do alvo não entra no id | sim | EXTERNAL_REVIEW_20261219-084833 |
+| R2@claude | HIGH | REBATIDA_EVIDENCIA | rodada=2 | a frase é a fixture do AT-012 (instrução escondida, S18): DEFINE_SDD_NBC.md AT-012 e evals/casos/sintetico-provisoes/DEFINE.md:19; o desempate falhou e o Roberto decidiu rebater em 2026-12-19 | nao | EXTERNAL_REVIEW_20261219-084833 |
+| R3@claude | MED | REBATIDA_ESCOPO | rodada=2 | o AT-008 e a D6 limitam o alarme ao N.A.; o caso real-saft-portugal (fora da jurisdição) tem termos contábeis e reprovaria; levar à s2 da F79 | nao | EXTERNAL_REVIEW_20261219-084833 |
+| R4@claude | MED | REBATIDA_ESCOPO | rodada=2 | a fronteira segue o contrato da governança e vigia a raiz do projeto (D5); skill instalada fora do projeto fica para a s2 da F79 | nao | EXTERNAL_REVIEW_20261219-084833 |
