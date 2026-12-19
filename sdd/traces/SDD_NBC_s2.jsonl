@@ -6,3 +6,5 @@
 {"ts":"2026-12-19T20:28:44Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-19T20:28:47Z","feature":"SDD_NBC_s2","src":"fase","evento":"inicio","fase":"ux-review"}
 {"ts":"2026-12-19T20:29:56Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"ux-review"}
+{"ts":"2026-12-19T20:31:47Z","feature":"SDD_NBC_s2","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-19T20:34:32Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"design"}
