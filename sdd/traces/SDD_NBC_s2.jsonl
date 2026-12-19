@@ -1,0 +1,8 @@
+{"ts":"2026-12-19T20:14:31Z","feature":"SDD_NBC_s2","src":"fase","evento":"inicio","fase":"brainstorm"}
+{"ts":"2026-12-19T20:22:49Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"brainstorm"}
+{"ts":"2026-12-19T20:23:31Z","feature":"SDD_NBC_s2","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-19T20:25:19Z","feature":"SDD_NBC_s2","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-19T20:27:52Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-19T20:28:44Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-19T20:28:47Z","feature":"SDD_NBC_s2","src":"fase","evento":"inicio","fase":"ux-review"}
+{"ts":"2026-12-19T20:29:56Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"ux-review"}
