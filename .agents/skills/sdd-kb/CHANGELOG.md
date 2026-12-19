@@ -14,6 +14,8 @@
 - **Toda KB normativa existente precisa regerar o RULE_MAP depois de atualizar:** até lá o validador reprova com
   `RULE_MAP.md: missing or differs` e mostra o comando,
   `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/<slug>`. O esquema da regra não muda.
+- No Windows o `rule-map` grava o RULE_MAP com `\r\n`; o `--check` e o validador aceitam os dois finais de linha, e o
+  Git normaliza para `\n` no commit quando o projeto usa `eol=lf`.
 
 ## 2.3.3 — dez/2026
 
