@@ -142,12 +142,19 @@ def split_row(line):
 
 
 def defines_da_feature(root, feature):
-    """Os DEFINEs da feature na 1ª pasta (de pastas_da_feature, a de trabalho primeiro) que tiver algum: nela, o nome
-    exato e, sem ele, o do nome base. A pasta manda antes do nome: um DEFINE arquivado nunca passa na frente do que
-    está em sdd/features/ (revisão externa da F82, R1)."""
+    """Os DEFINEs candidatos da feature. Pasta por pasta (de pastas_da_feature, a de trabalho primeiro), o nome exato e
+    depois o do nome base: o arquivado não passa na frente do base vivo em sdd/features/ (revisão externa da F82, R1).
+    Só sem nenhum dos dois em pasta nenhuma entra o glob aberto DEFINE_{base}*.md, de novo a de trabalho primeiro: o
+    DEFINE de outra fatia não passa na frente do exato arquivado (rodada 2, R1@claude)."""
     base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
-    for d in pastas_da_feature(root, FEATURES_DIR, feature):
-        cands = glob.glob(os.path.join(d, f"DEFINE_{feature}.md")) or glob.glob(os.path.join(d, f"DEFINE_{base}*.md"))
+    pastas = pastas_da_feature(root, FEATURES_DIR, feature)
+    for d in pastas:
+        for n in dict.fromkeys((feature, base)):
+            c = os.path.join(d, f"DEFINE_{n}.md")
+            if os.path.isfile(c):
+                return [c]
+    for d in pastas:
+        cands = glob.glob(os.path.join(d, f"DEFINE_{base}*.md"))
         if cands:
             return cands
     return []

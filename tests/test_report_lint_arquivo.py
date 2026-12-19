@@ -116,6 +116,17 @@ class Arquivada(Sandbox):
         self.assertEqual(rc, 1, out)
         self.assertIn("recibo humano só vale em gate manual-ux (o DEFINE da feature tem kind=test)", out)
 
+    def test_define_exato_arquivado_vem_antes_da_fatia_irma(self):
+        """AT-002 (revisão externa, rodada 2, R1@claude): o glob aberto DEFINE_{base}*.md só entra sem nome exato nem
+        base em pasta nenhuma; o DEFINE de outra fatia em sdd/features/ não passa na frente do exato arquivado."""
+        self.escreve(self.r, "sdd/features/DEFINE_EXEMPLO_S3.md", DEFINE.replace("kind: test", "kind: manual-ux"))
+        self.escreve(self.r, "sdd/archive/EXEMPLO_S2/DEFINE_EXEMPLO_S2.md", DEFINE)
+        self.escreve(self.r, "sdd/reviews/AVALIACAO_EXEMPLO_S2_" + TS + ".md", AVAL)
+        texto = "# BUILD REPORT\n\n" + TAB + "| AT-001 | x | true | recibo: Ana 2026-10-30 |\n"
+        rc, out = self.lint(texto, nome="sdd/reports/BUILD_REPORT_EXEMPLO_S2.md")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("recibo humano só vale em gate manual-ux (o DEFINE da feature tem kind=test)", out)
+
     def test_design_da_pasta_de_trabalho_vem_antes_do_arquivado(self):
         """AT-002 (revisão externa, R1): o DESIGN base vivo em sdd/features/ (1 camada) vale mais que um DESIGN de nome
         exato da fatia no arquivo (2 camadas); `avaliador: N.A.` é conferido contra o de trabalho."""
