@@ -377,26 +377,16 @@ SHA-256") e semente regerada; diferente ⇒ achado no BUILD_REPORT, nada muda.
 
 | # | File | Action | Purpose | Agent | Dependencies |
 |---|------|--------|---------|-------|--------------|
-| 1 | `scripts/nbc_cfc.py` | Create | `conferir`, `vigencias`, `linha-de-base` (Decisions 1–4) | (general) | 2 |
-| 2 | `scripts/nbc_cfc.json` | Create | listas, hosts, limites, linha de base | (general) | None |
-| 3 | `.github/workflows/nbc-cfc.yml` | Create | agendamento mensal e issue (Decision 3) | (general) | 1 |
-| 4 | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | Modify | histórico, `novidades`, `decidir`, jurisdição, fronteira (Decisions 5–8) | (general) | None |
-| 5 | `.agents/skills/sdd-nbc-review/semente/nbc-kb.json` | Modify | regerada com `historico` | (general) | 4 |
-| 6 | `.agents/skills/sdd-nbc-review/assets/NBC_REVIEW_TEMPLATE.md` | Modify | linha `Jurisdição:` | (general) | None |
-| 7 | `.agents/skills/sdd-nbc-review/assets/NBC_SEMENTE_TEMPLATE.md` | Create | registro das decisões (U13) | (general) | None |
-| 8 | `.agents/skills/sdd-nbc-review/references/procedimento.md` | Modify | passo de semente nova, fichas, decisões, `substitui`, sha da skill | (general) | 4, 7 |
-| 9 | `.agents/skills/sdd-nbc-review/references/revisor.md` | Modify | linha `Jurisdição:` no brief | (general) | 6 |
-| 10 | `.agents/skills/sdd-nbc-review/references/como-falar.md` | Modify | mensagens U5–U12 | (general) | None |
-| 11 | `.agents/skills/sdd-nbc-review/SKILL.md` | Modify | passos novos; versão 1.1.0 | (general) | 4–10 |
-| 12 | `.agents/skills/sdd-nbc-review/manifest.json` | Modify | versão, núcleo e caminhos | (general) | 11 |
-| 13 | `.agents/skills/sdd-nbc-review/evals/relatorios/real-saft-portugal.md` | Modify | regravado por revisor fresco (Decision 7) | revisor fresco | 6, 9 |
-| 14 | `tests/test_f79_nbc_s2.py` | Create | AT-001 a AT-013 | (general) | 1–4 |
-| 15 | `MANIFEST.txt` | Modify | arquivos novos (LM-037) | (general) | 1–14 |
-| 16 | testes que fixam a versão ou a forma da semente (os que a suíte acusar) | Modify | 1.0.1 → 1.1.0 (LM-061) | (general) | 11 |
-| 17 | `sdd/kb/nbc-pequenas-e-micro/fontes/CATALOGO.md`, `log.md` (e outras bases que citam NBC TG 1000/1001/1002) | Modify | origem pelo CFC só com sha igual (Decision 9) | (general) | 1 |
-| 18 | `sdd/features/DEFINE_SDD_NBC_s2.md` | Modify | AT-007 com catálogo e RULE_MAP (Decision 6) | (general) | None |
+| 1 | `tests/test_f79_nbc_s2.py` | Create | AT-001 a AT-013 com servidor local e `gh` falso; vermelho gravado antes do código (`sdd/reports/evidence/SDD_NBC_s2/RED-*.log`) | (general) | None |
+| 2 | `scripts/nbc_cfc.py` e `scripts/nbc_cfc.json` | Create | `conferir`, `publicar`, `vigencias`, `linha-de-base`; configuração (Decisions 1–4) | (general) | 1 |
+| 3 | `.github/workflows/nbc-cfc.yml` | Create | agendamento mensal e issue (Decision 3) | (general) | 2 |
+| 4 | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` e `semente/nbc-kb.json` | Modify | histórico, `novidades`, `decidir`, jurisdição, fronteira (Decisions 5–8); semente regerada | (general) | 1 |
+| 5 | `.agents/skills/sdd-nbc-review/SKILL.md`, `manifest.json`, `assets/NBC_REVIEW_TEMPLATE.md`, `assets/NBC_SEMENTE_TEMPLATE.md`, `references/procedimento.md`, `references/revisor.md`, `references/como-falar.md` | Modify | passos novos, mensagens U5–U12, linha `Jurisdição:`, molde do registro; versão 1.1.0 | (general) | 4 |
+| 6 | `.agents/skills/sdd-nbc-review/evals/relatorios/real-saft-portugal.md` | Modify | regravado por revisor fresco com o brief novo (Decision 7) | revisor fresco | 4, 5 |
+| 7 | `MANIFEST.txt` e testes que fixam a versão da skill | Modify | arquivos novos (LM-037); 1.0.1 → 1.1.0 (LM-061) | (general) | 1–6 |
+| 8 | `sdd/kb/nbc-pequenas-e-micro/fontes/CATALOGO.md` (e as outras bases que citam NBC TG 1000/1001/1002), `log.md` dessas bases, `scripts/nbc_cfc.json` (linha de base) e a semente | Modify | origem pelo CFC com sha igual; linha de base real; 1ª conferência real no BUILD_REPORT (Decision 9) | (general) | 2, 4 |
 
-**Total Files:** 18 entradas
+**Total Files:** 8 entradas (≈ 20 arquivos)
 
 ---
 
@@ -429,8 +419,8 @@ N.A. (1 camada: scripts e skill, sem banco nem interface web).
 
 | Agent | Files Assigned | Why This Agent |
 |-------|----------------|----------------|
-| (general) | 1–12, 14–18 | sem especialista no harness do Open |
-| revisor fresco | 13 | quem escreveu a regra da jurisdição não grava o relatório que a prova |
+| (general) | 1–5, 7, 8 | sem especialista no harness do Open |
+| revisor fresco | 6 | quem escreveu a regra da jurisdição não grava o relatório que a prova |
 
 ---
 
@@ -611,6 +601,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-19 | design-agent | Initial version |
+| 1.2 | 2026-12-19 | design-agent | File Manifest em 8 tarefas, o teste primeiro (vermelho antes do código); a linha do DEFINE saiu (já aplicada no Design) |
 | 1.1 | 2026-12-19 | design-agent | Revisão fresca do DESIGN: R1–R5 e O1, O2, O4–O6 aplicadas; O3 rebatida (escopo) |
 
 ---
