@@ -40,7 +40,7 @@ Uma regra por arquivo, com id estável — nunca reaproveitar nem renumerar. Fro
 | Campo | Obrigatório | O que é |
 |---|---|---|
 | `regra` | sim | id estável (ex.: o id da NT, `UB12-10`, ou um id próprio) |
-| `vigencia.de` / `vigencia.ate` | `de` sim | datas reais do calendário; `ate: null` enquanto em vigor |
+| `vigencia.de` / `vigencia.ate` | `de` sim | datas reais do calendário; `ate: null` quando não há termo final |
 | `fonte.id` / `fonte.localizador` | sim | id do catálogo + página, artigo ou seção |
 | `status` | sim | `confirmado` · `premissa` (interpretação sem texto explícito) · `nao-confirmado` |
 | `conflito_com` | não | ids de regras ou de fontes em conflito; explicar no `index.md` |
@@ -70,6 +70,8 @@ Entrada e resultado esperado de uma regra (molde `CASO_TEMPLATE.json`), com `dat
 ## RULE_MAP
 
 `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/<slug>` gera o `RULE_MAP.md`: cada regra com vigência, fonte (documento · localizador · degrau), status, conflito, implementação, teste, severidade e código. Não edite à mão — o validador compara com o gerado.
+
+Sem `ate`, a célula Vigência diz "<de> → sem termo final": repete o arquivo da regra e não afirma que ela vale hoje (o mapa não lê relógio, para continuar igual byte a byte em qualquer data). Uma legenda fixa, entre o título e a tabela, lembra que `premissa` e `nao-confirmado` não se aplicam sem ressalva escrita. Para saber se uma regra vale numa data, compare a data do fato com `de` e `ate`.
 
 ## KB consumido por software
 

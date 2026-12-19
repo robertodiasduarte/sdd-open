@@ -1,0 +1,8 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at006
+test_at006_caso_fora_da_vigencia_sem_ate (tests.test_sdd_kb_normativo.RuleMapVigencia) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+OK
+[exit=0]

@@ -491,5 +491,79 @@ class GeralUntouched(unittest.TestCase):
         self.assertTrue(re.match(r"PASS: KB lint passed \(1 concept\(s\), 1 pattern\(s\)\)\n$", r.stdout), r.stdout)
 
 
+class RuleMapVigencia(unittest.TestCase):
+    """F81 (issue #51): sem `ate`, o RULE_MAP diz "sem termo final" e não afirma que a regra vale numa data; o
+    cabeçalho traz a legenda de premissa e nao-confirmado. O mapa não lê relógio: o validador o confere byte a byte."""
+
+    # os ajudantes do NormativeKB, sem herdar (e rodar de novo) os testes dele
+    setUp, tearDown, set_perfil, edit = NormativeKB.setUp, NormativeKB.tearDown, NormativeKB.set_perfil, NormativeKB.edit
+    run_validator, assert_fails = NormativeKB.run_validator, NormativeKB.assert_fails
+
+    def rule_map(self, env=None):
+        subprocess.run([sys.executable, "-B", str(RULEMAP), "rule-map", str(self.kb)], check=True, env=env,
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return (self.kb / "RULE_MAP.md").read_bytes().decode("utf-8")
+
+    def linha(self, texto, regra):
+        return next(l for l in texto.splitlines() if l.startswith(f"| {regra} "))
+
+    def test_at001_sem_ate_diz_sem_termo_final_em_todo_status(self):
+        self.edit("rules/UB12-10-EXC1.md", "status: premissa", "status: nao-confirmado")
+        texto = self.rule_map()
+        self.assertIn("| UB12-10-CRT3 | 2026-08-03 → sem termo final |", self.linha(texto, "UB12-10-CRT3"))  # confirmado
+        self.assertIn("| UB12-10-EXC1 | 2026-08-03 → sem termo final |", self.linha(texto, "UB12-10-EXC1"))  # nao-confirmado
+        self.assertNotIn("em vigor", texto)
+        self.edit("rules/UB12-10-EXC1.md", "status: nao-confirmado", "status: premissa")
+        texto = self.rule_map()
+        self.assertIn("| UB12-10-EXC1 | 2026-08-03 → sem termo final |", self.linha(texto, "UB12-10-EXC1"))  # premissa
+        self.assertNotIn("em vigor", texto)
+
+    def test_at002_inicio_no_futuro_e_mapa_sem_relogio(self):
+        self.edit("rules/UB12-10-EXC1.md", "  de: 2026-08-03", "  de: 2033-01-01")
+        hoje = self.rule_map(dict(os.environ, SDD_KB_HOJE="2026-12-19"))
+        depois = self.rule_map(dict(os.environ, SDD_KB_HOJE="2034-01-01"))
+        self.assertEqual(hoje, depois)
+        self.assertIn("| UB12-10-EXC1 | 2033-01-01 → sem termo final |", self.linha(hoje, "UB12-10-EXC1"))
+        self.assertNotIn("em vigor", hoje)
+        rc, out = self.run_validator()
+        self.assertEqual(rc, 0, out)
+
+    def test_at003_legenda_no_cabecalho_fora_da_tabela(self):
+        texto = self.rule_map()
+        antes_da_tabela = texto.split("\n| Regra |", 1)[0]
+        legenda = [l for l in antes_da_tabela.splitlines() if l.startswith("> ")]
+        self.assertEqual(len(legenda), 1, antes_da_tabela)
+        for termo in ("sem termo final", "`premissa`", "`nao-confirmado`", "sem ressalva"):
+            self.assertIn(termo, legenda[0])
+
+    def test_at004_regra_com_ate_e_colunas_continuam(self):
+        texto = self.rule_map()
+        self.assertIn("| ALIQ-REF-2026 | 2026-01-01 → 2026-12-31 |", self.linha(texto, "ALIQ-REF-2026"))
+        for l in texto.splitlines():
+            if l.startswith("|"):
+                self.assertEqual(len(re.findall(r"(?<!\\)\|", l)), 10, l)
+    def test_at005_mapa_da_versao_anterior_reprova_com_o_comando(self):
+        self.rule_map()
+        self.edit("RULE_MAP.md", "→ sem termo final", "→ em vigor", count=-1)
+        self.assert_fails(r"RULE_MAP\.md: missing or differs from rules/ — run `python3 [^`]*kb_normativo\.py rule-map <domain>`")
+
+    def test_at006_caso_fora_da_vigencia_sem_ate(self):
+        self.edit("casos/ub12-crt3-2026-09.json", '"data_fato": "2026-09-15"', '"data_fato": "2026-07-15"')
+        rc, out = self.run_validator()
+        self.assertEqual(rc, 2, out)
+        self.assertIn("is outside the vigência of UB12-10-CRT3 (2026-08-03 → sem termo final)", out)
+        self.assertNotIn("em vigor", out)
+
+    def test_at007_exemplo_regerado_e_skill_sem_em_vigor(self):
+        gravado = (EXAMPLE / "RULE_MAP.md").read_bytes().decode("utf-8")
+        # no Windows o write_text grava \r\n; o --check lê em modo texto e aceita os dois
+        self.assertEqual(gravado, self.rule_map().replace("\r\n", "\n"))
+        rc, out = self.run_validator()
+        self.assertEqual(rc, 0, out)
+        achados = [str(p.relative_to(SKILL)) for p in SKILL.rglob("*") if p.is_file() and "__pycache__" not in p.parts
+                   and re.search(r"em vigor|in force", p.read_bytes().decode("utf-8", "replace"), re.I)]
+        self.assertEqual(achados, [])
+
+
 if __name__ == "__main__":
     unittest.main()

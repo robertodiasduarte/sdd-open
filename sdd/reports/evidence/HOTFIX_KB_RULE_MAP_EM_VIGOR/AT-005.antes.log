@@ -1,0 +1,18 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at005
+test_at005_mapa_da_versao_anterior_reprova_com_o_comando (tests.test_sdd_kb_normativo.RuleMapVigencia) ... FAIL
+
+======================================================================
+FAIL: test_at005_mapa_da_versao_anterior_reprova_com_o_comando (tests.test_sdd_kb_normativo.RuleMapVigencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/273283308265/scratchpad/antes/tests/test_sdd_kb_normativo.py", line 561, in test_at005_mapa_da_versao_anterior_reprova_com_o_comando
+    self.edit("RULE_MAP.md", "→ sem termo final", "→ em vigor", count=-1)
+  File "/private/tmp/claude-501/s/273283308265/scratchpad/antes/tests/test_sdd_kb_normativo.py", line 60, in edit
+    self.assertIn(old, text, f"mutation anchor not found in {rel}: {old!r}")
+AssertionError: '→ sem termo final' not found in '# RULE_MAP — gerado por `kb_normativo.py rule-map`. Não edite à mão.\n\n| Regra | Vigência | Fonte (documento · localizador · degrau) | Status | Conflito com | Implementação | Teste | Sev. | Código |\n|---|---|---|---|---|---|---|---|---|\n| ALIQ-REF-2026 | 2026-01-01 → 2026-12-31 | NT 2025.002-RTC — NF-e/NFC-e com IBS, CBS e IS · p. 45, 47 e 49, regras UB18-10, UB37-10 e UB56-10 · ato-tecnico | confirmado | REPORT-2026 | — | — | E | 1026 / 1036 / 1037 |\n| UB12-10-CRT3 | 2026-08-03 → em vigor | NT 2025.002-RTC — NF-e/NFC-e com IBS, CBS e IS · p. 42, regra UB12-10, Observações 1 e 2 · ato-tecnico | confirmado | — | — | — | E | 1115 |\n| UB12-10-EXC1 | 2026-08-03 → em vigor | NT 2025.002-RTC — NF-e/NFC-e com IBS, CBS e IS · p. 42, regra UB12-10, Exceção 1 · ato-tecnico | premissa | NT2025002-151 | — | — | I | — |\n' : mutation anchor not found in RULE_MAP.md: '→ sem termo final'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.063s
+
+FAILED (failures=1)
+[exit=1]

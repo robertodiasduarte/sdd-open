@@ -1,0 +1,17 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at009
+test_at009_bases_normativas_do_pacote_e_semente_no_formato_novo (tests.test_sdd_kb_normativo.RuleMapVigencia) ... FAIL
+
+======================================================================
+FAIL: test_at009_bases_normativas_do_pacote_e_semente_no_formato_novo (tests.test_sdd_kb_normativo.RuleMapVigencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/273283308265/scratchpad/a9/tests/test_sdd_kb_normativo.py", line 567, in test_at009_bases_normativas_do_pacote_e_semente_no_formato_novo
+    self.assertEqual(r.returncode, 0, f"{base.name}: {r.stdout}{r.stderr}")
+AssertionError: 2 != 0 : nbc-agronegocio: FAIL: RULE_MAP.md differs from rules/ — run `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map <domain>`
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+FAILED (failures=1)
+[exit=1]

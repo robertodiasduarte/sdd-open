@@ -1,0 +1,16 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at001
+test_at001_sem_ate_diz_sem_termo_final_em_todo_status (tests.test_sdd_kb_normativo.RuleMapVigencia) ... FAIL
+
+======================================================================
+FAIL: test_at001_sem_ate_diz_sem_termo_final_em_todo_status (tests.test_sdd_kb_normativo.RuleMapVigencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/273283308265/scratchpad/antes/tests/test_sdd_kb_normativo.py", line 517, in test_at001_sem_ate_diz_sem_termo_final_em_todo_status
+    self.assertIn("| UB12-10-CRT3 | 2026-08-03 → sem termo final |", self.linha(texto, "UB12-10-CRT3"))  # confirmado
+AssertionError: '| UB12-10-CRT3 | 2026-08-03 → sem termo final |' not found in '| UB12-10-CRT3 | 2026-08-03 → em vigor | NT 2025.002-RTC — NF-e/NFC-e com IBS, CBS e IS · p. 42, regra UB12-10, Observações 1 e 2 · ato-tecnico | confirmado | — | — | — | E | 1115 |'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.037s
+
+FAILED (failures=1)
+[exit=1]

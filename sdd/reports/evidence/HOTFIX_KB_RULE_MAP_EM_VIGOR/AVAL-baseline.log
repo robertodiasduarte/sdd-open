@@ -1,0 +1,9 @@
+$ cd $BASE(origin/main + tests/test_sdd_kb_normativo.py do HEAD) && /usr/bin/python3 -B -m unittest tests.test_sdd_kb_normativo.RuleMapVigencia
+FAIL: test_at001_sem_ate_diz_sem_termo_final_em_todo_status (tests.test_sdd_kb_normativo.RuleMapVigencia)
+FAIL: test_at002_inicio_no_futuro_e_mapa_sem_relogio (tests.test_sdd_kb_normativo.RuleMapVigencia)
+FAIL: test_at003_legenda_no_cabecalho_fora_da_tabela (tests.test_sdd_kb_normativo.RuleMapVigencia)
+FAIL: test_at005_mapa_da_versao_anterior_reprova_com_o_comando (tests.test_sdd_kb_normativo.RuleMapVigencia)
+FAIL: test_at006_caso_fora_da_vigencia_sem_ate (tests.test_sdd_kb_normativo.RuleMapVigencia)
+FAIL: test_at007_exemplo_regerado_e_skill_sem_em_vigor (tests.test_sdd_kb_normativo.RuleMapVigencia)
+Ran 8 tests in 0.393s
+FAILED (failures=6)

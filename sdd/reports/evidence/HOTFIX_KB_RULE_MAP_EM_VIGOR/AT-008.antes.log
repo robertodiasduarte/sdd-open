@@ -1,0 +1,6 @@
+$ /usr/bin/python3 scripts/check-versions.py --base ecb8cd5e && sed -n '/^## 2.3.4/,/^## 2.3.3/p' .agents/skills/sdd-kb/CHANGELOG.md | grep -q 'rule-map'
+check-versions: base 'ecb8cd5e' indisponível; só as checagens estruturais.
+PASS: check-versions — 27 skills com versão coerente.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=1]

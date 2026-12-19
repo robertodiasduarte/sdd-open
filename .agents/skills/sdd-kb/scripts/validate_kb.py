@@ -282,7 +282,7 @@ def check_normativo(root, concepts, patterns, strict):
         if not isinstance(vig, dict) or not _date(vig.get("de")):
             ok = fail(f"{name}: vigencia.de missing or not AAAA-MM-DD — every rule says from when it holds") and ok
         elif vig.get("ate") is not None and (not _date(vig.get("ate")) or vig["ate"] < vig["de"]):
-            ok = fail(f"{name}: vigencia.ate {vig.get('ate')!r} is not a date on/after vigencia.de {vig['de']} — use null while in force") and ok
+            ok = fail(f"{name}: vigencia.ate {vig.get('ate')!r} is not a date on/after vigencia.de {vig['de']} — use null when there is no end date") and ok
             vig["ate"] = None  # already reported; never compared again (a list here would raise)
         fonte = fm.get("fonte")
         if not isinstance(fonte, dict) or _s(fonte.get("id")) not in catalogo:
@@ -388,7 +388,7 @@ def check_normativo(root, concepts, patterns, strict):
         if not _date(fato):
             ok = fail(f"casos/{f.name}: data_fato {fato!r} — use AAAA-MM-DD (the date of the taxable event / document)") and ok
         elif _date(vig.get("de")) and (fato < vig["de"] or (_date(vig.get("ate")) and fato > vig["ate"])):
-            ok = fail(f"casos/{f.name}: data_fato {fato} is outside the vigência of {rid} ({vig['de']} → {vig.get('ate') or 'em vigor'})") and ok
+            ok = fail(f"casos/{f.name}: data_fato {fato} is outside the vigência of {rid} ({vig['de']} → {vig.get('ate') or kn.SEM_TERMO_FINAL})") and ok
 
     try:
         expected = kn.render_rule_map(root)

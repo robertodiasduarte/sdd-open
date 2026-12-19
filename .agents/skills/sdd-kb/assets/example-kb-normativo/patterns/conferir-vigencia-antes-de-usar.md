@@ -17,7 +17,7 @@
 
 1. Pegue a data de emissão da nota (`ide/dhEmi`), não a data de hoje.
 2. No [RULE_MAP.md](../RULE_MAP.md), ache a regra pelo id e leia a coluna Vigência.
-3. Confirme que a data de emissão está entre `de` e `ate` (ou depois de `de`, se a regra está em vigor).
+3. Confirme que a data de emissão está entre `de` e `ate`; se a Vigência diz "sem termo final", basta ser igual ou posterior a `de`.
 4. Leia o Status: `confirmado` pode ser aplicado; `premissa` e `nao-confirmado` vão para o relatório com a ressalva escrita.
 5. Se a regra tem "Conflito com", leia a seção Conflitos do `index.md` antes de concluir.
 6. Se a data de emissão é posterior à data-base, confira a fonte do catálogo antes de usar.
