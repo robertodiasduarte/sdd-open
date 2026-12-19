@@ -141,12 +141,20 @@ def split_row(line):
     return [c.strip() for c in SPLIT_RE.split(line.strip().strip("|"))]
 
 
+def defines_da_feature(root, feature):
+    """Os DEFINEs da feature na 1ª pasta (de pastas_da_feature, a de trabalho primeiro) que tiver algum: nela, o nome
+    exato e, sem ele, o do nome base. A pasta manda antes do nome: um DEFINE arquivado nunca passa na frente do que
+    está em sdd/features/ (revisão externa da F82, R1)."""
+    base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
+    for d in pastas_da_feature(root, FEATURES_DIR, feature):
+        cands = glob.glob(os.path.join(d, f"DEFINE_{feature}.md")) or glob.glob(os.path.join(d, f"DEFINE_{base}*.md"))
+        if cands:
+            return cands
+    return []
+
+
 def define_gate_kind(root, feature):
-    pastas = pastas_da_feature(root, FEATURES_DIR, feature)
-    cands = [c for d in pastas for c in glob.glob(os.path.join(d, f"DEFINE_{feature}.md"))]
-    if not cands:
-        base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
-        cands = [c for d in pastas for c in glob.glob(os.path.join(d, f"DEFINE_{base}*.md"))]
+    cands = defines_da_feature(root, feature)
     for c in cands:
         try:
             m = re.search(r"^\s*kind:\s*([a-z-]+)", open(c, encoding="utf-8", errors="replace").read(), re.MULTILINE)
@@ -439,16 +447,19 @@ def prova_avaliacao(root, feature, warnings):
 
 
 def design_da_feature(root, feature):
+    return caminho_do_design(root, feature)[0]
+
+
+def caminho_do_design(root, feature):
+    """(nome, caminho) do DESIGN, ou (None, None). Pasta por pasta (a de trabalho primeiro) e, em cada uma, o nome
+    exato antes do base: a pasta manda antes do nome (revisão externa da F82, R1)."""
     base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
-    for n in dict.fromkeys((feature, base)):
-        if caminho_do_design(root, feature, n):
-            return n
-    return None
-
-
-def caminho_do_design(root, feature, nome):
-    return next((c for d in pastas_da_feature(root, FEATURES_DIR, feature)
-                 for c in [os.path.join(d, f"DESIGN_{nome}.md")] if os.path.isfile(c)), None)
+    for d in pastas_da_feature(root, FEATURES_DIR, feature):
+        for n in dict.fromkeys((feature, base)):
+            c = os.path.join(d, f"DESIGN_{n}.md")
+            if os.path.isfile(c):
+                return n, c
+    return None, None
 
 
 def camadas_do_design(root, feature):
@@ -456,11 +467,11 @@ def camadas_do_design(root, feature):
     globs = dict((k, v) for k, v in ler_mapa(root, "layers").items() if v)
     if not globs:
         return None, "", "`layers:` do sdd/config.yaml sem nenhum glob preenchido"
-    nome = design_da_feature(root, feature)
+    nome, caminho = caminho_do_design(root, feature)
     if nome is None:
         return None, "", f"DESIGN_{feature}.md não encontrado em {FEATURES_DIR}/"
     try:
-        texto = open(caminho_do_design(root, feature, nome), encoding="utf-8", errors="replace").read()
+        texto = open(caminho, encoding="utf-8", errors="replace").read()
     except OSError:
         return None, "", f"DESIGN_{nome}.md ilegível"
     m = MANIFEST_RE.search(texto)
@@ -628,11 +639,7 @@ def ats_do_define(root, feature):
     """{AT-nnn: classe} das tabelas do DEFINE da feature, ou None sem DEFINE. A classe vem do kind (coluna com `kind`
     ou `Gate` no cabeçalho; sem ela, o kind do verify_gate) e do padrão do AT: uma célula que COMEÇA por
     `The system shall continue to` ou `Non-regression` (revisão do DESIGN, N1: citar a expressão no meio não conta)."""
-    pastas = pastas_da_feature(root, FEATURES_DIR, feature)
-    cands = [c for d in pastas for c in glob.glob(os.path.join(d, f"DEFINE_{feature}.md"))]
-    if not cands:
-        base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
-        cands = [c for d in pastas for c in glob.glob(os.path.join(d, f"DEFINE_{base}*.md"))]
+    cands = defines_da_feature(root, feature)
     if not cands:
         return None
     try:

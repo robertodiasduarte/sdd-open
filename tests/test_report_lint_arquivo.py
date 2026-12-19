@@ -105,6 +105,29 @@ class Arquivada(Sandbox):
         self.assertIn("`N.A.` não vale", out)
         self.assertIn("toca 2 camadas (api, ui)", out)
 
+    def test_define_da_pasta_de_trabalho_vem_antes_do_arquivado(self):
+        """AT-002 (revisão externa, R1): o DEFINE base vivo em sdd/features/ vale mais que um DEFINE de nome exato da
+        fatia no arquivo; o kind é o do DEFINE de trabalho (test), e o recibo humano é recusado."""
+        self.escreve(self.r, "sdd/features/DEFINE_EXEMPLO.md", DEFINE)
+        self.escreve(self.r, "sdd/archive/EXEMPLO_S2/DEFINE_EXEMPLO_S2.md", DEFINE.replace("kind: test", "kind: manual-ux"))
+        self.escreve(self.r, "sdd/reviews/AVALIACAO_EXEMPLO_S2_" + TS + ".md", AVAL)
+        texto = "# BUILD REPORT\n\n" + TAB + "| AT-001 | x | true | recibo: Ana 2026-10-30 |\n"
+        rc, out = self.lint(texto, nome="sdd/reports/BUILD_REPORT_EXEMPLO_S2.md")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("recibo humano só vale em gate manual-ux (o DEFINE da feature tem kind=test)", out)
+
+    def test_design_da_pasta_de_trabalho_vem_antes_do_arquivado(self):
+        """AT-002 (revisão externa, R1): o DESIGN base vivo em sdd/features/ (1 camada) vale mais que um DESIGN de nome
+        exato da fatia no arquivo (2 camadas); `avaliador: N.A.` é conferido contra o de trabalho."""
+        self.escreve(self.r, "sdd/config.yaml", 'project:\n  name: x\nlayers:\n  api: "src/api/**"\n  ui: "src/ui/**"\n')
+        self.escreve(self.r, "sdd/features/DEFINE_EXEMPLO.md", DEFINE)
+        self.design("sdd/features/", "src/api/conta.py")
+        self.design("sdd/archive/EXEMPLO_S2/", "src/api/conta.py", "src/ui/tela.js")
+        (self.r / "sdd/archive/EXEMPLO_S2/DESIGN_EXEMPLO.md").rename(self.r / "sdd/archive/EXEMPLO_S2/DESIGN_EXEMPLO_S2.md")
+        rc, out = self.lint(self.relatorio("avaliador: N.A. (é pequeno)\n"), nome="sdd/reports/BUILD_REPORT_EXEMPLO_S2.md")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("não vale", out)
+
     # ── AT-003: a pasta de outra feature não conta ────────────────────────────────────────────────────
     def test_avaliacao_arquivada_de_outra_feature_nao_prova(self):
         """AT-003: e a mensagem continua mandando gravar em sdd/reviews/."""
