@@ -98,6 +98,7 @@ DATA_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 FEATURES_DIR = "sdd/features"
 REVIEWS_DIR = "sdd/reviews"
 REPORTS_DIR = "sdd/reports"
+ARCHIVE_DIR = "sdd/archive"  # feature publicada: a sdd-release move a família para sdd/archive/{F}/ (item 15)
 CAMADAS_DEFAULT = 2
 
 # Classes de violação: cada uma tem a sua linha `→` no fim da saída.
@@ -129,15 +130,23 @@ IGNORADO_MSG = ("existe, mas o git o IGNORA (`git check-ignore -v` mostra a regr
                 "remova a regra ou use `git add -f`")
 
 
+def pastas_da_feature(root, pasta, feature):
+    """A pasta de trabalho (sdd/features ou sdd/reviews) e, depois do arquivamento, sdd/archive/{F}/ (também a do
+    nome sem o sufixo de slice): sem isso, uma release depois do arquivamento não acha o DEFINE nem as avaliações."""
+    base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
+    return [os.path.join(root, pasta)] + [os.path.join(root, ARCHIVE_DIR, n) for n in dict.fromkeys((feature, base))]
+
+
 def split_row(line):
     return [c.strip() for c in SPLIT_RE.split(line.strip().strip("|"))]
 
 
 def define_gate_kind(root, feature):
-    cands = glob.glob(os.path.join(root, FEATURES_DIR, f"DEFINE_{feature}.md"))
+    pastas = pastas_da_feature(root, FEATURES_DIR, feature)
+    cands = [c for d in pastas for c in glob.glob(os.path.join(d, f"DEFINE_{feature}.md"))]
     if not cands:
         base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
-        cands = glob.glob(os.path.join(root, FEATURES_DIR, f"DEFINE_{base}*.md"))
+        cands = [c for d in pastas for c in glob.glob(os.path.join(d, f"DEFINE_{base}*.md"))]
     for c in cands:
         try:
             m = re.search(r"^\s*kind:\s*([a-z-]+)", open(c, encoding="utf-8", errors="replace").read(), re.MULTILINE)
@@ -183,7 +192,9 @@ def evidence_ok(cell, root, report_dir, feature, gate_kind, warnings):
             if not base.startswith(f"AVALIACAO_{feature}_"):
                 problems.append(f"`{p}` não é avaliação desta feature ({feature})")
                 continue
-            found = next((c for c in (os.path.join(root, p), os.path.join(root, REVIEWS_DIR, base)) if os.path.isfile(c)), None)
+            found = next((c for c in [os.path.join(root, p)] + [os.path.join(d, base) for d in
+                                                                pastas_da_feature(root, REVIEWS_DIR, feature)]
+                          if os.path.isfile(c)), None)
             if not found:
                 problems.append(f"`{p}` não existe em {REVIEWS_DIR}/")
             elif os.path.getsize(found) == 0:
@@ -410,13 +421,14 @@ def declaracoes(content):
 def prova_avaliacao(root, feature, warnings):
     """(nome do AVALIACAO que prova | None, [os que existem mas o git ignora])."""
     pat = re.compile(r"^AVALIACAO_" + re.escape(feature) + r"_\d{8}.*\.md$")
-    try:
-        nomes = sorted(os.listdir(os.path.join(root, REVIEWS_DIR)))
-    except OSError:
-        return None, []
+    achados = []
+    for d in pastas_da_feature(root, REVIEWS_DIR, feature):
+        try:
+            achados += [(n, os.path.join(d, n)) for n in sorted(os.listdir(d))]
+        except OSError:
+            continue
     ignorados = []
-    for n in nomes:
-        p = os.path.join(root, REVIEWS_DIR, n)
+    for n, p in achados:
         if not (pat.match(n) and os.path.isfile(p) and os.path.getsize(p) > 0):
             continue
         if git_ignorado(root, p, warnings):
@@ -429,9 +441,14 @@ def prova_avaliacao(root, feature, warnings):
 def design_da_feature(root, feature):
     base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
     for n in dict.fromkeys((feature, base)):
-        if os.path.isfile(os.path.join(root, FEATURES_DIR, f"DESIGN_{n}.md")):
+        if caminho_do_design(root, feature, n):
             return n
     return None
+
+
+def caminho_do_design(root, feature, nome):
+    return next((c for d in pastas_da_feature(root, FEATURES_DIR, feature)
+                 for c in [os.path.join(d, f"DESIGN_{nome}.md")] if os.path.isfile(c)), None)
 
 
 def camadas_do_design(root, feature):
@@ -443,7 +460,7 @@ def camadas_do_design(root, feature):
     if nome is None:
         return None, "", f"DESIGN_{feature}.md não encontrado em {FEATURES_DIR}/"
     try:
-        texto = open(os.path.join(root, FEATURES_DIR, f"DESIGN_{nome}.md"), encoding="utf-8", errors="replace").read()
+        texto = open(caminho_do_design(root, feature, nome), encoding="utf-8", errors="replace").read()
     except OSError:
         return None, "", f"DESIGN_{nome}.md ilegível"
     m = MANIFEST_RE.search(texto)
@@ -611,10 +628,11 @@ def ats_do_define(root, feature):
     """{AT-nnn: classe} das tabelas do DEFINE da feature, ou None sem DEFINE. A classe vem do kind (coluna com `kind`
     ou `Gate` no cabeçalho; sem ela, o kind do verify_gate) e do padrão do AT: uma célula que COMEÇA por
     `The system shall continue to` ou `Non-regression` (revisão do DESIGN, N1: citar a expressão no meio não conta)."""
-    cands = glob.glob(os.path.join(root, FEATURES_DIR, f"DEFINE_{feature}.md"))
+    pastas = pastas_da_feature(root, FEATURES_DIR, feature)
+    cands = [c for d in pastas for c in glob.glob(os.path.join(d, f"DEFINE_{feature}.md"))]
     if not cands:
         base = re.sub(r"_S\d+[A-Za-z]?$", "", feature)
-        cands = glob.glob(os.path.join(root, FEATURES_DIR, f"DEFINE_{base}*.md"))
+        cands = [c for d in pastas for c in glob.glob(os.path.join(d, f"DEFINE_{base}*.md"))]
     if not cands:
         return None
     try:
@@ -814,7 +832,8 @@ def check(content, root, report_dir, feature):
             continue  # declarações: quem confere é existencia_avaliacao()
         refs = [p for p in PATH_RE.findall(scope) if os.path.basename(p).startswith(f"AVALIACAO_{feature}_")]
         found = [c for p in refs
-                 for c in (os.path.join(root, p), os.path.join(root, REVIEWS_DIR, os.path.basename(p)))
+                 for c in [os.path.join(root, p)] + [os.path.join(d, os.path.basename(p))
+                                                     for d in pastas_da_feature(root, REVIEWS_DIR, feature)]
                  if os.path.isfile(c)]
         if not found:
             violations.append((EVIDENCIA, f"Veredito do avaliador `{verdict}` sem `AVALIACAO_{feature}_*.md` existente em "
