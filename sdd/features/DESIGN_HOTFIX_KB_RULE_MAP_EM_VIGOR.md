@@ -83,7 +83,7 @@ Nenhuma leitura de relógio entra no gerador: o rótulo e a legenda são texto f
 | **Status** | Accepted | · | **Date** | 2026-12-19 |
 
 **Context:** correção que muda a saída de um gerador conferido byte a byte.
-**Choice:** versão de correção 2.3.4 no `SKILL.md` (frontmatter e linha da primeira resposta) e item no CHANGELOG com o comando `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/<slug>`.
+**Choice:** versão de correção 2.3.4 no `SKILL.md` (frontmatter, linha da primeira resposta e `--versao` da Abertura) e no `evals/cases.json` e item no CHANGELOG com o comando `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/<slug>`.
 **Rationale:** o esquema não muda; só o texto gerado.
 **Alternatives Rejected:** 1. 2.4.0 — rejeitada porque não há função nova para quem usa.
 **Consequences:** a release do pacote é de correção.
@@ -99,11 +99,12 @@ Nenhuma leitura de relógio entra no gerador: o rótulo e a legenda são texto f
 | 3 | `.agents/skills/sdd-kb/assets/example-kb-normativo/RULE_MAP.md` | Modify | regerado pelo item 1 | executor | 1 |
 | 4 | `.agents/skills/sdd-kb/assets/example-kb-normativo/patterns/conferir-vigencia-antes-de-usar.md` | Modify | passo 3 sem "em vigor" | executor | — |
 | 5 | `.agents/skills/sdd-kb/references/normativo.md` | Modify | campo `ate` e a legenda | executor | — |
-| 6 | `.agents/skills/sdd-kb/SKILL.md` | Modify | versão 2.3.4 | executor | — |
+| 6 | `.agents/skills/sdd-kb/SKILL.md` | Modify | versão 2.3.4 | executor | 9 |
 | 7 | `.agents/skills/sdd-kb/CHANGELOG.md` | Modify | item 2.3.4, regerar o RULE_MAP | executor | — |
 | 8 | `tests/test_kb_dominios.py` | Modify | fixture com a legenda e "sem termo final" | executor | 1 |
+| 9 | `.agents/skills/sdd-kb/evals/cases.json` | Modify | `version` 2.3.4, igual ao SKILL.md (o `check-versions` confere) | executor | — |
 
-**Total Files:** 8
+**Total Files:** 9
 
 Já commitados no Define (b7b3208): `tests/test_sdd_kb_normativo.py` e `scripts/starter/raiz/tests/test_sdd_kb_normativo.py`.
 Nenhum arquivo novo: o `MANIFEST.txt` não muda.
@@ -246,6 +247,7 @@ A mensagem do validador já diz o comando que regera o mapa; nada novo.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-19 | design-agent | 4 decisões, 8 arquivos |
+| 1.1 | 2026-12-19 | design-agent | CORRIGIR na rodada 1: `evals/cases.json` entra no manifest (item 9); o executor do SKILL.md parou porque o `check-versions` exige a mesma versão nos dois |
 
 ---
 
