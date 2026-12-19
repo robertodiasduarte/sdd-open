@@ -545,7 +545,7 @@ class RuleMapVigencia(unittest.TestCase):
     def test_at005_mapa_da_versao_anterior_reprova_com_o_comando(self):
         self.rule_map()
         self.edit("RULE_MAP.md", "→ sem termo final", "→ em vigor", count=-1)
-        self.assert_fails(r"RULE_MAP\.md: missing or differs from rules/ — run `python3 \S*kb_normativo\.py rule-map <domain>`")
+        self.assert_fails(r"RULE_MAP\.md: missing or differs from rules/ — run `python3 [^`]*kb_normativo\.py rule-map <domain>`")
 
     def test_at006_caso_fora_da_vigencia_sem_ate(self):
         self.edit("casos/ub12-crt3-2026-09.json", '"data_fato": "2026-09-15"', '"data_fato": "2026-07-15"')
