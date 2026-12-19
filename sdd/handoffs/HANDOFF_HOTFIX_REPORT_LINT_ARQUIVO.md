@@ -35,7 +35,6 @@
 - 🐛 **A prova de existência da avaliação é só pelo nome do arquivo:** a avaliação arquivada da release anterior vale para a release nova da mesma feature (limitação registrada no DEFINE).
 - 🐛 **BUILD_REPORT de fatia em minúscula (`_s<n>`, F36 e F41)** continua reprovando no report-lint, como antes.
 - 🐛 **`test_python_resolver.Limpeza` reprova dentro do Claude Code** (guarda do `rm` no PATH); o teste final desta frente rodou com a guarda fora do PATH, por autorização do Roberto.
-- ✨ **sdd-starter e repositório Wordpress** recebem a correção a partir da v2.62.2.
 - ✨ **Responder a issue #50** com o texto do relatório final (o Roberto posta).
 - 🧹 A fila da curadoria tem 18 publicações esperando o lote da sdd-playbook.
 
