@@ -374,6 +374,7 @@ corte: v2.31.1
 - por que: Issue 51: o RULE_MAP escreve "em vigor" para regra premissa, nao-confirmado ou que ainda não começou; quem lê só o mapa aplica regra não conferida
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-19, publicada na v2.62.1 (sdd-kb 2.3.4); issue 51 respondida e fechada
 
 ## F82 Hotfix: report-lint acha os documentos de feature arquivada
 - features: HOTFIX_REPORT_LINT_ARQUIVO
