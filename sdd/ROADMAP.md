@@ -370,3 +370,11 @@ corte: v2.31.1
 - por que: Issue 51: o RULE_MAP escreve "em vigor" para regra premissa, nao-confirmado ou que ainda não começou; quem lê só o mapa aplica regra não conferida
 - prioridade: alta
 - esforco: formiga
+
+## F82 Hotfix: report-lint acha os documentos de feature arquivada
+- features: HOTFIX_REPORT_LINT_ARQUIVO
+- branch: hotfix-report-lint-arquivo
+- proxima: /sdd-define na worktree hotfix-report-lint-arquivo; depois /sdd-drive e /sdd-release
+- por que: Issue 50: depois do arquivamento em sdd/archive, o report-lint não acha a avaliação citada e reprova a release seguinte da mesma feature, sem dispensa
+- prioridade: alta
+- esforco: formiga
