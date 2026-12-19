@@ -1,0 +1,22 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at013
+F
+======================================================================
+FAIL: test_at013_texto_da_pagina_e_do_pdf_nao_entra_no_aviso_nem_muda_a_classificacao (test_f79_nbc_s2.ConteudoExterno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 550, in test_at013_texto_da_pagina_e_do_pdf_nao_entra_no_aviso_nem_muda_a_classificacao
+    rc, out, aviso, titulo = self.conferir()
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+----------------------------------------------------------------------
+Ran 1 test in 0.509s
+
+FAILED (failures=1)
+AT-013 ❌ (PASS 0 · FAIL 1)
+[exit=1]

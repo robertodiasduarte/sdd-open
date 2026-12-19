@@ -1,0 +1,66 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at010
+.F
+======================================================================
+FAIL: test_at010_skill_fora_do_projeto_mexida_reprova_listando (test_f79_nbc_s2.FronteiraDaSkill) [alterado: @sdd-nbc-review/SKILL.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1441, in test_at010_skill_fora_do_projeto_mexida_reprova_listando
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+
+
+======================================================================
+FAIL: test_at010_skill_fora_do_projeto_mexida_reprova_listando (test_f79_nbc_s2.FronteiraDaSkill) [criado: @sdd-nbc-review/scripts/__pycache__/nbc_review.cpython-39.pyc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1441, in test_at010_skill_fora_do_projeto_mexida_reprova_listando
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: NADA MUDOU
+
+
+======================================================================
+FAIL: test_at010_skill_fora_do_projeto_mexida_reprova_listando (test_f79_nbc_s2.FronteiraDaSkill) [apagado: @sdd-nbc-review/references/como-falar.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1441, in test_at010_skill_fora_do_projeto_mexida_reprova_listando
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: NADA MUDOU
+
+
+======================================================================
+FAIL: test_at010_skill_fora_do_projeto_mexida_reprova_listando (test_f79_nbc_s2.FronteiraDaSkill) [alterado: @sdd-kb/scripts/kb_normativo.py]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1441, in test_at010_skill_fora_do_projeto_mexida_reprova_listando
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: NADA MUDOU
+
+
+======================================================================
+FAIL: test_at010_skill_fora_do_projeto_mexida_reprova_listando (test_f79_nbc_s2.FronteiraDaSkill) [criado: @sdd-kb/scripts/__pycache__/kb_normativo.cpython-39.pyc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1441, in test_at010_skill_fora_do_projeto_mexida_reprova_listando
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: NADA MUDOU
+
+
+======================================================================
+FAIL: test_at010_skill_fora_sem_mexer_passa_e_snapshot_imprime_o_sha_do_script (test_f79_nbc_s2.FronteiraDaSkill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1447, in test_at010_skill_fora_sem_mexer_passa_e_snapshot_imprime_o_sha_do_script
+    self.assertIn(f"skill: {sha(script.read_bytes())}", out)
+AssertionError: 'skill: 81bdcbd1…' not found in '  → 2 arquivo(s) no estado\n  → selo: 230bf904…\n  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor\nRESULTADO: SNAPSHOT GRAVADO\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.791s
+
+FAILED (failures=6)
+AT-010 ❌ (PASS 1 · FAIL 2)
+[exit=1]

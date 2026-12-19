@@ -1,0 +1,44 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at005
+FFF
+======================================================================
+FAIL: test_at005_base_mae_real_passa (test_f79_nbc_s2.Vigencias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 905, in test_at005_base_mae_real_passa
+    rc, out = self.vigencias(RAIZ)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 854, in vigencias
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at005_cada_par_errado_reprova_listado (test_f79_nbc_s2.Vigencias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 894, in test_at005_cada_par_errado_reprova_listado
+    rc, out = self.vigencias(self.base(self.BOAS + ruins))
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 854, in vigencias
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at005_pares_certos_passam (test_f79_nbc_s2.Vigencias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 876, in test_at005_pares_certos_passam
+    rc, out = self.vigencias(self.base(self.BOAS))
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 854, in vigencias
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+FAILED (failures=3)
+AT-005 ❌ (PASS 0 · FAIL 3)
+[exit=1]

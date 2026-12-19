@@ -1,0 +1,35 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at012
+FFF
+======================================================================
+FAIL: test_at012_adiada_pode_ser_decidida_depois (test_f79_nbc_s2.DecidirDeNovo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1306, in test_at012_adiada_pode_ser_decidida_depois
+    self.assertEqual(self.decidir("TG27-16-CUSTO", "adiar")[0], 0)
+AssertionError: 64 != 0
+
+======================================================================
+FAIL: test_at012_mesma_versao_ja_trazida_ou_recusada_nao_grava_e_diz_a_data (test_f79_nbc_s2.DecidirDeNovo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1291, in test_at012_mesma_versao_ja_trazida_ou_recusada_nao_grava_e_diz_a_data
+    self.assertEqual(self.decidir("TG27-16-CUSTO", "trazer")[0], 0)
+AssertionError: 64 != 0
+
+======================================================================
+FAIL: test_at012_retomada_depois_de_queda_so_registra (test_f79_nbc_s2.DecidirDeNovo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1317, in test_at012_retomada_depois_de_queda_so_registra
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.106s
+
+FAILED (failures=3)
+AT-012 ❌ (PASS 0 · FAIL 3)
+[exit=1]

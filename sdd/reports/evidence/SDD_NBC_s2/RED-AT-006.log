@@ -1,0 +1,68 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at006
+FFFFFF
+======================================================================
+FAIL: test_at006_lista_nova_mudada_e_par_na_ordem_sem_gravar (test_f79_nbc_s2.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1043, in test_at006_lista_nova_mudada_e_par_na_ordem_sem_gravar
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: novidades (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at006_recusada_nao_volta_com_o_mesmo_texto_e_adiada_volta (test_f79_nbc_s2.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1096, in test_at006_recusada_nao_volta_com_o_mesmo_texto_e_adiada_volta
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at006_semente_anterior_sem_historico_entra_no_historico (test_f79_nbc_s2.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1133, in test_at006_semente_anterior_sem_historico_entra_no_historico
+    self.assertIn(sha(self.textos[("TG27-16-CUSTO", 1)]), hist.get("nbc-ativos/rules/TG27-16-CUSTO.md", []))
+AssertionError: '94261569…' not found in []
+
+======================================================================
+FAIL: test_at006_semente_guarda_cada_versao_publicada_e_gerar_de_novo_da_o_mesmo_arquivo (test_f79_nbc_s2.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1116, in test_at006_semente_guarda_cada_versao_publicada_e_gerar_de_novo_da_o_mesmo_arquivo
+    self.assertIsInstance(hist, dict, "a semente não tem a chave historico")
+AssertionError: None is not an instance of <class 'dict'> : a semente não tem a chave historico
+
+======================================================================
+FAIL: test_at006_versao_publicada_antiga_e_fim_de_linha_do_windows_nao_sao_edicao (test_f79_nbc_s2.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1090, in test_at006_versao_publicada_antiga_e_fim_de_linha_do_windows_nao_sao_edicao
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: novidades (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at006_voce_mudou_esta_regra_tambem_na_substituida (test_f79_nbc_s2.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1075, in test_at006_voce_mudou_esta_regra_tambem_na_substituida
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: novidades (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.602s
+
+FAILED (failures=6)
+AT-006 ❌ (PASS 0 · FAIL 6)
+[exit=1]
