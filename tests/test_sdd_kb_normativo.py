@@ -588,7 +588,8 @@ class RuleMapVigencia(unittest.TestCase):
 
     def test_at007_exemplo_regerado_e_skill_sem_em_vigor(self):
         gravado = (EXAMPLE / "RULE_MAP.md").read_bytes().decode("utf-8")
-        self.assertEqual(gravado, self.rule_map())
+        # no Windows o write_text grava \r\n; o --check lê em modo texto e aceita os dois
+        self.assertEqual(gravado, self.rule_map().replace("\r\n", "\n"))
         rc, out = self.run_validator()
         self.assertEqual(rc, 0, out)
         achados = [str(p.relative_to(SKILL)) for p in SKILL.rglob("*") if p.is_file() and "__pycache__" not in p.parts
