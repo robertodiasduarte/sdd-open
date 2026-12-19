@@ -1,0 +1,16 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at006
+test_at006_caso_fora_da_vigencia_sem_ate (tests.test_sdd_kb_normativo.RuleMapVigencia) ... FAIL
+
+======================================================================
+FAIL: test_at006_caso_fora_da_vigencia_sem_ate (tests.test_sdd_kb_normativo.RuleMapVigencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/273283308265/scratchpad/antes/tests/test_sdd_kb_normativo.py", line 568, in test_at006_caso_fora_da_vigencia_sem_ate
+    self.assertIn("is outside the vigência of UB12-10-CRT3 (2026-08-03 → sem termo final)", out)
+AssertionError: 'is outside the vigência of UB12-10-CRT3 (2026-08-03 → sem termo final)' not found in 'WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: casos/ub12-crt3-2026-09.json: data_fato 2026-07-15 is outside the vigência of UB12-10-CRT3 (2026-08-03 → em vigor)\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.063s
+
+FAILED (failures=1)
+[exit=1]

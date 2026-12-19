@@ -1,0 +1,8 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at007
+test_at007_exemplo_regerado_e_skill_sem_em_vigor (tests.test_sdd_kb_normativo.RuleMapVigencia) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.110s
+
+OK
+[exit=0]

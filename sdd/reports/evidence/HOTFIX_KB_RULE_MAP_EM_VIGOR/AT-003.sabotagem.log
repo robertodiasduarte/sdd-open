@@ -1,0 +1,17 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at003
+test_at003_legenda_no_cabecalho_fora_da_tabela (tests.test_sdd_kb_normativo.RuleMapVigencia) ... FAIL
+
+======================================================================
+FAIL: test_at003_legenda_no_cabecalho_fora_da_tabela (tests.test_sdd_kb_normativo.RuleMapVigencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/273283308265/scratchpad/sab/tests/test_sdd_kb_normativo.py", line 539, in test_at003_legenda_no_cabecalho_fora_da_tabela
+    self.assertEqual(len(legenda), 1, antes_da_tabela)
+AssertionError: 0 != 1 : # RULE_MAP — gerado por `kb_normativo.py rule-map`. Não edite à mão.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+FAILED (failures=1)
+[exit=1]

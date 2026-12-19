@@ -1,0 +1,27 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at007
+test_at007_exemplo_regerado_e_skill_sem_em_vigor (tests.test_sdd_kb_normativo.RuleMapVigencia) ... FAIL
+
+======================================================================
+FAIL: test_at007_exemplo_regerado_e_skill_sem_em_vigor (tests.test_sdd_kb_normativo.RuleMapVigencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/273283308265/scratchpad/antes/tests/test_sdd_kb_normativo.py", line 578, in test_at007_exemplo_regerado_e_skill_sem_em_vigor
+    self.assertEqual(achados, [])
+AssertionError: Lists differ: ['references/normativo.md', 'scripts/valid[151 chars].md'] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+'references/normativo.md'
+
++ []
+- ['references/normativo.md',
+-  'scripts/validate_kb.py',
+-  'scripts/kb_normativo.py',
+-  'assets/example-kb-normativo/RULE_MAP.md',
+-  'assets/example-kb-normativo/patterns/conferir-vigencia-antes-de-usar.md']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.084s
+
+FAILED (failures=1)
+[exit=1]

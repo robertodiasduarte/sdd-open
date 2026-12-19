@@ -1,0 +1,8 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at005
+test_at005_mapa_da_versao_anterior_reprova_com_o_comando (tests.test_sdd_kb_normativo.RuleMapVigencia) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.082s
+
+OK
+[exit=0]

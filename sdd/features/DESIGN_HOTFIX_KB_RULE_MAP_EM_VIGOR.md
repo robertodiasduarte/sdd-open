@@ -196,7 +196,7 @@ f"... is outside the vigência of {rid} ({vig['de']} → {vig.get('ate') or kn.S
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | AT-004 | `.agents/skills/sdd-kb/scripts/kb_normativo.py` | `{_cell(vig.get('ate')) if vig.get('ate') else SEM_TERMO_FINAL}` | `{SEM_TERMO_FINAL}` | `test_at004_regra_com_ate_e_colunas_continuam` vermelho (ALIQ-REF-2026 perde o `2026-12-31`) |
-| AT-003 | `.agents/skills/sdd-kb/scripts/kb_normativo.py` | `RULE_MAP_HEADER, "", RULE_MAP_LEGENDA, "",` | `RULE_MAP_HEADER, "",` | `test_at003_*` vermelho |
+| AT-003 | `.agents/skills/sdd-kb/scripts/kb_normativo.py` | as linhas `RULE_MAP_LEGENDA,` e `"",` da lista `lines` | nada | `test_at003_*` vermelho |
 | AT-006 | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `vig.get('ate') or kn.SEM_TERMO_FINAL` | `vig.get('ate') or 'em vigor'` | `test_at006_*` vermelho |
 
 ---
@@ -250,6 +250,7 @@ A mensagem do validador já diz o comando que regera o mapa; nada novo.
 | 1.0 | 2026-12-19 | design-agent | 4 decisões, 8 arquivos |
 | 1.1 | 2026-12-19 | design-agent | CORRIGIR na rodada 1: `evals/cases.json` entra no manifest (item 9); o executor do SKILL.md parou porque o `check-versions` exige a mesma versão nos dois |
 | 1.2 | 2026-12-19 | design-agent | CORRIGIR depois do gate da rodada 1: `tests/test_f32_kb_wiki.py` fixa a versão do `evals/cases.json` (item 10) |
+| 1.3 | 2026-12-19 | build | sabotagem do AT-003 descrita pelo trecho real (a legenda fica em linhas próprias da lista `lines`) |
 
 ---
 

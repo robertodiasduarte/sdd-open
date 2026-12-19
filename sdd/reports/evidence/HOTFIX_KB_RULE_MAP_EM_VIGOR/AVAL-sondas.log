@@ -1,0 +1,56 @@
+$ bash scratchpad/probe.sh  (sondas caixa-preta AT-001..AT-007 em cópia temporária do exemplo)
+# set -u
+# S=/Users/robertoduarte/rdd-worktrees/sdd-open-hotfix-kb-rule-map-em-vigor/.agents/skills/sdd-kb; T=/private/tmp/claude-501/s/273283308265/scratchpad/aval2
+# rm -rf $T; mkdir -p $T; cp -R $S/assets/example-kb-normativo $T/kb_norm
+# printf 'version: "1.0"\ndomains:\n  kb_norm:\n    name: teste\n    description: teste\n    path: kb_norm/\n    perfil: normativo\n    updated: 2026-10-04\n' > $T/_index.yaml
+# V() { /usr/bin/python3 -B $S/scripts/validate_kb.py $T/kb_norm $T/_index.yaml; echo "validator_rc=$?"; }
+# G() { /usr/bin/python3 -B $S/scripts/kb_normativo.py rule-map $T/kb_norm >/dev/null; }
+# echo '## P0 exemplo como entregue: byte a byte igual ao regerado + validador'
+# cp $T/kb_norm/RULE_MAP.md $T/orig.md; G; cmp $T/orig.md $T/kb_norm/RULE_MAP.md && echo EXEMPLO_IGUAL_AO_REGERADO; V
+# echo '## P3 de 2033 (premissa), validador'
+# sed -i '' 's/  de: 2026-08-03/  de: 2033-01-01/' $T/kb_norm/rules/UB12-10-EXC1.md; G; grep '^| UB12-10-EXC1' $T/kb_norm/RULE_MAP.md | cut -d'|' -f2-3; V
+# cp -R $S/assets/example-kb-normativo/rules/UB12-10-EXC1.md $T/kb_norm/rules/; G
+# echo '## P4 AT-004 regra com ate + contagem de colunas + leitor kb-dominios'
+# grep '^| ALIQ' $T/kb_norm/RULE_MAP.md | cut -d'|' -f2-3
+# grep '^|' $T/kb_norm/RULE_MAP.md | awk -F'|' '{print NF-2}' | sort | uniq -c
+# sed -i '' 's/teste: null/teste: tests\/test_x.py::t/' $T/kb_norm/rules/UB12-10-CRT3.md; G
+# cd /Users/robertoduarte/rdd-worktrees/sdd-open-hotfix-kb-rule-map-em-vigor && /usr/bin/python3 -B -c "import importlib.util,sys;s=importlib.util.spec_from_file_location('k','sdd/bin/kb-dominios.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m);print(m.testes_do_rule_map(__import__('pathlib').Path('$T/kb_norm/RULE_MAP.md')))"
+# echo '## P5 AT-005 mapa antigo (em vigor) reprova com comando'
+# sed -i '' 's/→ sem termo final/→ em vigor/g' $T/kb_norm/RULE_MAP.md; V
+# G
+# echo '## P6 AT-006 data_fato fora da vigência sem ate'
+# sed -i '' 's/"data_fato": "2026-09-15"/"data_fato": "2026-07-15"/' $T/kb_norm/casos/ub12-crt3-2026-09.json; V
+# echo '## P7 AT-007 git grep na skill'
+# cd /Users/robertoduarte/rdd-worktrees/sdd-open-hotfix-kb-rule-map-em-vigor && git grep -n -i -e 'em vigor' -e 'in force' -- .agents/skills/sdd-kb; echo grep_rc=$?
+# echo '## P8 legenda fora da tabela'
+# sed -n 1,5p $T/kb_norm/RULE_MAP.md
+## P0 exemplo como entregue: byte a byte igual ao regerado + validador
+EXEMPLO_IGUAL_AO_REGERADO
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))
+validator_rc=0
+## P3 de 2033 (premissa), validador
+ UB12-10-EXC1 | 2033-01-01 → sem termo final 
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))
+validator_rc=0
+## P4 AT-004 regra com ate + contagem de colunas + leitor kb-dominios
+ ALIQ-REF-2026 | 2026-01-01 → 2026-12-31 
+   5 9
+[('UB12-10-CRT3', 'tests/test_x.py::t')]
+## P5 AT-005 mapa antigo (em vigor) reprova com comando
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: RULE_MAP.md: missing or differs from rules/ — run `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map <domain>` (never edit it by hand)
+validator_rc=2
+## P6 AT-006 data_fato fora da vigência sem ate
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: casos/ub12-crt3-2026-09.json: data_fato 2026-07-15 is outside the vigência of UB12-10-CRT3 (2026-08-03 → sem termo final)
+validator_rc=2
+## P7 AT-007 git grep na skill
+grep_rc=1
+## P8 legenda fora da tabela
+# RULE_MAP — gerado por `kb_normativo.py rule-map`. Não edite à mão.
+
+> Vigência: sem data final, a célula diz "sem termo final" e não afirma que a regra vale numa data; compare a data do fato com `de` e `ate`. Status `premissa` e `nao-confirmado` não se aplicam sem ressalva escrita.
+
+| Regra | Vigência | Fonte (documento · localizador · degrau) | Status | Conflito com | Implementação | Teste | Sev. | Código |

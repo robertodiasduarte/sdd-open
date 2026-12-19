@@ -1,0 +1,16 @@
+$ /usr/bin/python3 -B -m unittest -v tests.test_sdd_kb_normativo -k test_at002
+test_at002_inicio_no_futuro_e_mapa_sem_relogio (tests.test_sdd_kb_normativo.RuleMapVigencia) ... FAIL
+
+======================================================================
+FAIL: test_at002_inicio_no_futuro_e_mapa_sem_relogio (tests.test_sdd_kb_normativo.RuleMapVigencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/273283308265/scratchpad/antes/tests/test_sdd_kb_normativo.py", line 530, in test_at002_inicio_no_futuro_e_mapa_sem_relogio
+    self.assertIn("| UB12-10-EXC1 | 2033-01-01 → sem termo final |", self.linha(hoje, "UB12-10-EXC1"))
+AssertionError: '| UB12-10-EXC1 | 2033-01-01 → sem termo final |' not found in '| UB12-10-EXC1 | 2033-01-01 → em vigor | NT 2025.002-RTC — NF-e/NFC-e com IBS, CBS e IS · p. 42, regra UB12-10, Exceção 1 · ato-tecnico | premissa | NT2025002-151 | — | — | I | — |'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.069s
+
+FAILED (failures=1)
+[exit=1]
