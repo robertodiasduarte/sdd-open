@@ -383,6 +383,7 @@ corte: v2.31.1
 - por que: Issue 50: depois do arquivamento em sdd/archive, o report-lint não acha a avaliação citada e reprova a release seguinte da mesma feature, sem dispensa
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-19, publicada na v2.62.2 (report-lint acha a família arquivada); issue 50 respondida, aberta
 
 ## F83 Issue de origem na frente e issues sem frente na revisão semanal
 - features: ISSUE_NA_FRENTE
