@@ -1,0 +1,150 @@
+$ bash sdd/bin/playbook-curator.sh --aplicar "${TMPDIR:-/tmp}/lote-delta.txt" sdd/playbook.md > "${TMPDIR:-/tmp}/novo.md"
+RESULTADO: DELTA APLICADO (145 linha(s))
+[exit=0]
+
+# lote-delta.txt
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-052 ajudou+1
+LM-053 ajudou+1
+LM-059 ajudou+1
+LM-061 ajudou+1
+LM-003 ajudou+1
+LM-014 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-038 ajudou+1
+LM-043 ajudou+1
+LM-059 ajudou+1
+LM-064 ajudou+1
+LM-061 mordeu+1
+ADD Reviews / harness :: sup: `sddtmp` `rm -f` `sem_temporario` `atalho` `mv` :: Temporário de escrita com nome fixo (`<arquivo>.sddtmp`) segue um atalho deixado com esse nome, e o `rm -f` que o apaga antes pode falhar calado (pasta sem escrita): a escrita atravessa o atalho e cai em outro arquivo (F55.3: 2 achados HIGH, em 2 rodadas seguidas da revisão). **Do instead:** antes de escrever no temporário, apague-o e confirme que sumiu (`sem_temporario` de `bin/lib/versao.sh`: `rm -f`, depois `[ ! -e ] && [ ! -L ]`); se não sumiu, não escreva; teste com atalho no lugar do temporário e com atalho que o `rm` não consegue tirar. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-006 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-050 ajudou+1
+LM-059 ajudou+1
+ADD Reviews / harness :: sup: `sabotagem.sh` `skipTest` `sem .git` `histórico do git` :: Teste que se pula quando não acha o histórico do git também se pula na cópia descartável da sabotagem, que não tem `.git`: com o defeito plantado a suíte sai verde sem rodar a asserção, e o "sem a sabotagem: exit 0" não acusa o pulo (na F74, a sabotagem do AT-004 ficava verde sem testar). **Do instead:** dê ao teste uma variável que diz de onde clonar o histórico (`SDD_F74_HISTORICO`), passe-a na sabotagem e confira na saída sem sabotagem que nenhum teste foi pulado. → ficha: — · promovido_para: —
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-029 ajudou+1
+LM-030 ajudou+1
+LM-017 ajudou+1
+LM-058 ajudou+1
+LM-054 ajudou+1
+LM-030 ajudou+1
+LM-015 ajudou+1
+LM-017 ajudou+1
+LM-064 ajudou+1
+ADD Reviews / harness :: sup: `rebase` `origin/main` `release` `roadmap-gravar.sh` `versão da skill` :: Outra frente que publica release durante o build mexendo no mesmo script ou na mesma skill derruba a base: na F53, a F59 saiu na v2.48.0 com o `incluir` sem ID e a `sdd-roadmap` 1.4.0, e gravador, skill, sabotagens e gate foram refeitos. **Do instead:** antes do Verify Gate final, `git fetch` e `git diff --stat <base>..origin/main -- <arquivos da frente>`; se a main mexeu neles, rebaseie e reaplique sobre a estrutura nova antes de sabotagens, revisão e gate, e tire as versões da skill e do Open da main nova. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `SIGINT` `&` `nohup` `test_sinal_na_serie_mata_o_agente` `verify-gate` :: Suíte lançada com `&` num shell não interativo nasce ignorando o SIGINT, e o teste que manda Ctrl-C ao processo (`test_sinal_na_serie_mata_o_agente`, da F23) falha só ali, parecendo instável: na F53 derrubou 2 Verify Gates finais de ~50 min e passou sozinho em primeiro plano. **Do instead:** rode gate e suíte em primeiro plano ou pelo segundo plano da ferramenta do agente, nunca com `&` nem `nohup … &`; vermelho de sinal visto só no gate se confere rodando o teste das duas formas antes de culpar a carga (LM-031). → ficha: — · promovido_para: —
+LM-064 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-068 ajudou+1
+ADD Reviews / harness :: sup: `ledger da revisão` `fatia` `sdd-fluxo.sh loop` `--teto` :: O ledger da revisão é um só por frente, e as rodadas de uma fatia nova continuam a numeração da anterior; o `sdd-fluxo.sh loop` compara o teto (padrão 3) com o número da rodada, então a 1ª rodada da fatia 2 (rodada 5) já sai BLOQUEADO por teto. **Do instead:** na fatia m > 1, rode o laço com `--teto <última rodada da fatia anterior + 3>` e escreva no BUILD_REPORT de onde vem o número; não reinicie a numeração no mesmo ledger. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-037 ajudou+1
+LM-069 ajudou+1
+LM-020 ajudou+1
+LM-059 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-012 ajudou+1
+LM-020 mordeu+1
+ADD Reviews / harness :: sup: `segredos.py` `tail` `exit code` :: Trava (varredura, alarme, gate) lida por `| tail` ou `| grep` devolve o exit do último comando do pipe: a recusa some e o commit sai com o que ela barrava (na F60, uma senha inventada por extenso, com a revisão externa já começada). **Do instead:** rode a trava sozinha, guarde o `$?` e só commite se for 0; para ver só o fim da saída, grave num arquivo e leia depois. → ficha: — · promovido_para: —
+REFINE LM-020 :: Sonda de segurança ou sabotagem que escreve a chave falsa por extenso (ou um cabeçalho PEM) no log de evidência leva ao repositório o que a varredura de segredos do próprio pacote bloqueia: na F18/F20, os logs do avaliador travaram a varredura; na F60, a sabotagem que tirava a máscara fez o teste imprimir a chave, e o log foi a um commit local e talvez ao revisor externo. **Do instead:** monte a chave em tempo de execução e mostre no log só o comando que a monta; a mensagem de falha do teste nunca imprime a saída bruta, só tipo e máscara; rode `--segredos` sobre as evidências antes de commitá-las.
+ADD Reviews / harness :: sup: `sdd/hooks/pre-commit` `pre-commit.sh` `versão anterior` :: Script de versão anterior ignora o argumento que não conhece e sai 0, e quem chama lê isso como "liberado" (na F60, o hook perguntava pela dispensa da chave ao script antigo e recebia um sim falso). **Do instead:** antes de usar um modo novo, confira que a cópia instalada o conhece (por exemplo, `grep` pelo nome do modo); se não conhece, mantenha a recusa e avise que é preciso atualizar. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-020 ajudou+1
+ADD Reviews / harness :: sup: `read -s` `stty` `pty` `bash 3.2` `BASH_ENV` :: O `read -s` só desliga a exibição quando começa a ler: o que a pessoa digita ao ver a frase, antes disso, aparece na tela (na F75 a chave e o token vazaram assim); e no bash 3.2 um sinal no meio do pedido deixa o terminal sem exibição (Ctrl-\ ainda escapa do `trap … EXIT`). **Do instead:** guarde o estado com `stty -g`, arme o `trap` que o restaura, rode `stty -echo` e só então mostre a frase; no teste, alargue o intervalo com uma função `read` atrasada por `BASH_ENV` num pty, em vez de contar com a sorte. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `date.today` `HOJE` `meia-noite` `PYTHONPATH` `relogio_fixo` :: Teste que guarda a data do dia na carga do módulo (ou a calcula antes de rodar o script) reprova quando a suíte atravessa a meia-noite: o teste e o script filho leem o relógio em momentos diferentes, e calcular na hora da conferência só encurta o intervalo (na F75, 12 testes da F62 reprovaram na virada simulada). **Do instead:** fixe o relógio dos dois lados com `apoio.relogio_fixo(env, dia)`, que o processo filho também vê por `PYTHONPATH`, e prove com a virada simulada. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-058 ajudou+1
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-044 ajudou+1
+LM-014 ajudou+1
+LM-042 ajudou+1
+LM-009 ajudou+1
+LM-068 ajudou+1
+ADD Reviews / harness :: sup: `trocas` `starter` `sdd-new-session` `casou 0 vez` :: A troca do starter (`scripts/starter/trocas/<skill>.md`) casa o texto literal da skill: mudar uma linha que ela cita (na F59, o item 5 da `sdd-new-session`) derruba o `gerar-starter.py` (exit 65, "o trecho casou 0 vez(es)") e os testes do starter das F33 S2/S3. **Do instead:** ao mudar texto de skill do starter, `grep -rlF '<trecho antigo>' scripts/starter/trocas/`, ajuste a troca no mesmo commit e rode `python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py'` antes do gate. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-058 ajudou+1
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-003 ajudou+1
+LM-018 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-042 ajudou+1
+LM-009 ajudou+1
+LM-068 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-012 ajudou+1
+REFINE LM-061 :: Subir a versão de uma skill só no `SKILL.md` derruba o gate de dois jeitos: o `check-versions` exige o mesmo número no `evals/cases.json` (e no `manifest.json`, quando há), e os testes que fixam o número exato (`version: "2.17.0"`) ficam vermelhos sem o `check-versions` ver; na F31, 3 módulos vermelhos e o AT-008 reprovado; na F81, o executor do `SKILL.md` parou no `evals/cases.json` e o `test_f32_kb_wiki.py` derrubou a rodada 1 do gate. **Do instead:** antes de fechar o manifest do DESIGN, rode `git grep -nF '<versão atual>' -- tests .agents/skills/<skill>` sem cortar a saída, ponha no manifest todo arquivo achado, troque cada número e rode os módulos que o grep achou.
+LM-020 ajudou+1
+LM-054 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-034 ajudou+1
+LM-042 ajudou+1
+LM-014 ajudou+1
+ADD Reviews / harness :: sup: `sabotagem.sh` `--cmd` `tests/apoio.py` `INCONCLUSIVO` :: O `--cmd` da sabotagem roda por `bash -c` na raiz de uma cópia sem `.git`; um teste chamado como `python3 -m unittest tests.test_x` que importa `apoio` (ou outro módulo de `tests/`) falha no import, e a sabotagem sai INCONCLUSIVO sem provar nada (na F62, as 3 sabotagens da 1ª chamada). **Do instead:** passe `--cmd 'cd tests && python3 -B -m unittest test_x.Classe'`, do mesmo jeito que o Verify Gate roda `discover -s tests`. → ficha: — · promovido_para: —
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-012 ajudou+1
+LM-035 ajudou+1
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-077 ajudou+1
+LM-054 ajudou+1
+LM-005 mordeu+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-054 ajudou+1
+LM-061 ajudou+1
+LM-014 ajudou+1
+LM-034 ajudou+1
+LM-042 ajudou+1
+LM-038 ajudou+1
+LM-061 mordeu+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-044 ajudou+1
+LM-063 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-029 ajudou+1
+LM-073 ajudou+1
+LM-031 ajudou+1
+LM-070 ajudou+1
+LM-018 ajudou+1

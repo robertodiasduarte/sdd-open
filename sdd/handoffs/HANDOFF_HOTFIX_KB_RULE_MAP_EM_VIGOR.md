@@ -31,12 +31,12 @@
 
 ## Falta
 
-- 🐛 **O `release.yml` não dispara com conserto só de teste ou documento** e não aceita disparo manual (`workflow_dispatch`); a v2.62.1 só saiu com uma linha nova no CHANGELOG da sdd-kb. Vale aceitar `workflow_dispatch`.
+- 🐛 **O `release.yml` não dispara com conserto só de teste ou documento** e não aceita disparo manual (`workflow_dispatch`); a v2.62.1 só saiu com uma linha nova no CHANGELOG da sdd-kb. Na fila como **F84** (`bash sdd/bin/roadmap.sh ficha F84`).
 - 🐛 **Teste novo que compara arquivo byte a byte precisa rodar no Windows antes do push:** o AT-007 reprovou no CI (fatias 3 e 11) porque o `write_text` grava `\r\n` lá.
-- 🐛 **`test_python_resolver.Limpeza` reprova dentro do Claude Code** (guarda do `rm` no PATH); passa com o PATH do sistema.
-- ✨ **sdd-starter e repositório Wordpress** recebem a correção a partir da v2.62.1.
+- 🐛 **`test_python_resolver.Limpeza` reprova dentro do Claude Code** (guarda do `rm` no PATH); passa com o PATH do sistema. Na fila como **F85**.
+- ✅ **sdd-starter e repositório Wordpress:** feitos em 2026-12-19. O sdd-starter v1.6.1 saiu gerado da v2.62.1; o Wordpress foi atualizado para a v2.62.1, com o RULE_MAP da KB normativa dele regerado.
 - ✨ **Toda KB normativa dos projetos** reprova no validador até regerar o RULE_MAP (comando no CHANGELOG da sdd-kb 2.3.4).
-- 🧹 A fila da curadoria tem 17 publicações esperando o lote da sdd-playbook.
+- 🧹 A fila da curadoria tem 17 publicações esperando o lote da sdd-playbook: numa sessão própria (`/sdd-new-session`), "rode o lote da curadoria".
 
 ## Definition of Done
 
@@ -53,6 +53,7 @@
 
 ## Eventos
 
+- 2026-12-19 — Roberto: issue #51 respondida e fechada; sdd-starter e Wordpress liberados e feitos; F84 e F85 na fila.
 - 2026-12-19 — Roberto: "Pode" (acrescentar a linha do Windows ao CHANGELOG da sdd-kb e fazer o push que dispara a release).
 - 2026-12-19 — Brief da frente com a release autorizada de antemão quando tudo estivesse ok.
 

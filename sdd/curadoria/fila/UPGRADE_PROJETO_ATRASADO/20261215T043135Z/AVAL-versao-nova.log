@@ -1,7 +1,0 @@
-$ SDD_OPEN_CHECK_UPDATES=1 bash sdd/bin/versao-nova.sh --raiz . --atual v2.55.1-35-g534a0230 --curto; SDD_OPEN_CHECK_UPDATES=1 bash sdd/bin/versao-nova.sh --raiz . --atual v2.47.2 --curto; SDD_OPEN_CHECK_UPDATES=1 SDD_OPEN_REMOTO=/nao/existe bash sdd/bin/versao-nova.sh --raiz . --atual v2.47.2 --curto
-v2.55.1
-rc=0
-v2.55.1
-rc=10
-o endereço recusou a consulta
-rc=20
