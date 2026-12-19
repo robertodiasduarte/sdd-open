@@ -1,0 +1,9 @@
+# baseline vermelho — testes novos contra o código da sdd-kb 2.3.3 (ecb8cd5e), 2026-12-19
+FAIL: test_at001_sem_ate_diz_sem_termo_final_em_todo_status (tests.test_sdd_kb_normativo.RuleMapVigencia.test_at001_sem_ate_diz_sem_termo_final_em_todo_status)
+FAIL: test_at002_inicio_no_futuro_e_mapa_sem_relogio (tests.test_sdd_kb_normativo.RuleMapVigencia.test_at002_inicio_no_futuro_e_mapa_sem_relogio)
+FAIL: test_at003_legenda_no_cabecalho_fora_da_tabela (tests.test_sdd_kb_normativo.RuleMapVigencia.test_at003_legenda_no_cabecalho_fora_da_tabela)
+FAIL: test_at005_mapa_da_versao_anterior_reprova_com_o_comando (tests.test_sdd_kb_normativo.RuleMapVigencia.test_at005_mapa_da_versao_anterior_reprova_com_o_comando)
+FAIL: test_at006_caso_fora_da_vigencia_sem_ate (tests.test_sdd_kb_normativo.RuleMapVigencia.test_at006_caso_fora_da_vigencia_sem_ate)
+FAIL: test_at007_exemplo_regerado_e_skill_sem_em_vigor (tests.test_sdd_kb_normativo.RuleMapVigencia.test_at007_exemplo_regerado_e_skill_sem_em_vigor)
+Ran 70 tests in 3.890s
+FAILED (failures=6)
