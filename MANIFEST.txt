@@ -921,6 +921,7 @@ tests/test_publish_gate_patterns.py
 tests/test_python_resolver.py
 tests/test_release_workflow.py
 tests/test_report_lint.py
+tests/test_report_lint_arquivo.py
 tests/test_report_lint_evidencia.py
 tests/test_revisao.py
 tests/test_revisao_adapters.py
