@@ -39,6 +39,10 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA = re.compile(r"^[0-9a-f]{64}$")
 CATALOGO_COLS = ["id", "documento", "degrau", "versão", "origem", "capturado em", "arquivo", "sha-256"]
 RULE_MAP_HEADER = "# RULE_MAP — gerado por `kb_normativo.py rule-map`. Não edite à mão."
+SEM_TERMO_FINAL = "sem termo final"
+RULE_MAP_LEGENDA = ("> Vigência: sem data final, a célula diz \"sem termo final\" e não afirma que a regra vale numa "
+                    "data; compare a data do fato com `de` e `ate`. Status `premissa` e `nao-confirmado` não se "
+                    "aplicam sem ressalva escrita.")
 
 
 def valid_date(v) -> bool:
@@ -180,6 +184,8 @@ def render_rule_map(root: Path) -> str:
     lines = [
         RULE_MAP_HEADER,
         "",
+        RULE_MAP_LEGENDA,
+        "",
         "| Regra | Vigência | Fonte (documento · localizador · degrau) | Status | Conflito com | Implementação | Teste | Sev. | Código |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
@@ -193,7 +199,7 @@ def render_rule_map(root: Path) -> str:
         ) or "—"
         lines.append("| " + " | ".join([
             _cell(fm.get("regra")),
-            f"{_cell(vig.get('de'))} → {_cell(vig.get('ate')) if vig.get('ate') else 'em vigor'}",
+            f"{_cell(vig.get('de'))} → {_cell(vig.get('ate')) if vig.get('ate') else SEM_TERMO_FINAL}",
             fonte_txt,  # cada parte já passou por _cell (escapar de novo vira "\\\\|" e quebra a tabela)
             _cell(fm.get("status")),
             _cell(fm.get("conflito_com")),
