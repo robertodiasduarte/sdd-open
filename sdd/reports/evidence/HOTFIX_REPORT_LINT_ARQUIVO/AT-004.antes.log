@@ -1,0 +1,24 @@
+$ python3 sdd/bin/report-lint.py sdd/archive/UPGRADE_PROJETO_ATRASADO/BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md
+🛑 [evidência] Veredito do avaliador `NEEDS_WORK` sem `AVALIACAO_UPGRADE_PROJETO_ATRASADO_*.md` existente em sdd/reviews/ (no mesmo parágrafo do veredito)
+🛑 [avaliação ausente] não há `AVALIACAO_UPGRADE_PROJETO_ATRASADO_<AAAAMMDD-HHMM>.md` em sdd/reviews/ (não vazio e não ignorado pelo git) nem linha sobre o avaliador. Saídas, nesta ordem: (1) rode o avaliador de contexto fresco (passo 5d da `sdd-build`); (2) `avaliador: N.A. (<motivo>)`, só com menos de 2 camadas — contagem impossível: `layers:` do sdd/config.yaml sem nenhum glob preenchido; (3) `avaliador: PENDENTE (<motivo>)`, se o build travou antes do avaliador
+RESULTADO: VERMELHO
+→ produza `evidence/UPGRADE_PROJETO_ATRASADO/AT-nnn.log` (1ª linha `$ cmd`, output verbatim), cite `AVALIACAO_UPGRADE_PROJETO_ATRASADO_<ts>.md`, ou `recibo: nome YYYY-MM-DD` (só gate manual-ux) — ou mantenha `false`.
+→ rode o avaliador e grave `sdd/reviews/AVALIACAO_UPGRADE_PROJETO_ATRASADO_<AAAAMMDD-HHMM>.md`, ou escreva a linha `avaliador: N.A. (<motivo>)` / `avaliador: PENDENTE (<motivo>)` no relatório.
+⚠️  sem `sdd/features/DEFINE_UPGRADE_PROJETO_ATRASADO.md`: o vermelho antes do verde não foi conferido
+[exit=1]
+$ python3 sdd/bin/report-lint.py sdd/archive/AVISO_ASSINATURA_CODIGO_FONTE/BUILD_REPORT_AVISO_ASSINATURA_CODIGO_FONTE.md
+🛑 [evidência] Veredito do avaliador `PASS` sem `AVALIACAO_AVISO_ASSINATURA_CODIGO_FONTE_*.md` existente em sdd/reviews/ (no mesmo parágrafo do veredito)
+🛑 [avaliação ausente] não há `AVALIACAO_AVISO_ASSINATURA_CODIGO_FONTE_<AAAAMMDD-HHMM>.md` em sdd/reviews/ (não vazio e não ignorado pelo git) nem linha sobre o avaliador. Saídas, nesta ordem: (1) rode o avaliador de contexto fresco (passo 5d da `sdd-build`); (2) `avaliador: N.A. (<motivo>)`, só com menos de 2 camadas — contagem impossível: `layers:` do sdd/config.yaml sem nenhum glob preenchido; (3) `avaliador: PENDENTE (<motivo>)`, se o build travou antes do avaliador
+RESULTADO: VERMELHO
+→ produza `evidence/AVISO_ASSINATURA_CODIGO_FONTE/AT-nnn.log` (1ª linha `$ cmd`, output verbatim), cite `AVALIACAO_AVISO_ASSINATURA_CODIGO_FONTE_<ts>.md`, ou `recibo: nome YYYY-MM-DD` (só gate manual-ux) — ou mantenha `false`.
+→ rode o avaliador e grave `sdd/reviews/AVALIACAO_AVISO_ASSINATURA_CODIGO_FONTE_<AAAAMMDD-HHMM>.md`, ou escreva a linha `avaliador: N.A. (<motivo>)` / `avaliador: PENDENTE (<motivo>)` no relatório.
+⚠️  sem `sdd/features/DEFINE_AVISO_ASSINATURA_CODIGO_FONTE.md`: o vermelho antes do verde não foi conferido
+[exit=1]
+$ python3 sdd/bin/report-lint.py sdd/archive/CHAVE_SEM_ECO_E_TESTES_DE_DATA/BUILD_REPORT_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md
+🛑 [evidência] Veredito do avaliador `PASS` sem `AVALIACAO_CHAVE_SEM_ECO_E_TESTES_DE_DATA_*.md` existente em sdd/reviews/ (no mesmo parágrafo do veredito)
+🛑 [avaliação ausente] não há `AVALIACAO_CHAVE_SEM_ECO_E_TESTES_DE_DATA_<AAAAMMDD-HHMM>.md` em sdd/reviews/ (não vazio e não ignorado pelo git) nem linha sobre o avaliador. Saídas, nesta ordem: (1) rode o avaliador de contexto fresco (passo 5d da `sdd-build`); (2) `avaliador: N.A. (<motivo>)`, só com menos de 2 camadas — contagem impossível: `layers:` do sdd/config.yaml sem nenhum glob preenchido; (3) `avaliador: PENDENTE (<motivo>)`, se o build travou antes do avaliador
+RESULTADO: VERMELHO
+→ produza `evidence/CHAVE_SEM_ECO_E_TESTES_DE_DATA/AT-nnn.log` (1ª linha `$ cmd`, output verbatim), cite `AVALIACAO_CHAVE_SEM_ECO_E_TESTES_DE_DATA_<ts>.md`, ou `recibo: nome YYYY-MM-DD` (só gate manual-ux) — ou mantenha `false`.
+→ rode o avaliador e grave `sdd/reviews/AVALIACAO_CHAVE_SEM_ECO_E_TESTES_DE_DATA_<AAAAMMDD-HHMM>.md`, ou escreva a linha `avaliador: N.A. (<motivo>)` / `avaliador: PENDENTE (<motivo>)` no relatório.
+⚠️  sem `sdd/features/DEFINE_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md`: o vermelho antes do verde não foi conferido
+[exit=1]

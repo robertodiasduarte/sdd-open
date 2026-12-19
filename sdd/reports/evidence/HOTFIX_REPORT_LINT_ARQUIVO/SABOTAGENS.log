@@ -1,0 +1,8 @@
+$ python3 sabotar.py <raiz>  # troca cada trecho da tabela de sabotagens do DESIGN, roda tests/test_report_lint_arquivo.py e restaura
+AT-001 rc=1 ['test_ats_do_define_arquivado_sao_conferidos', 'test_avaliacao_arquivada_citada_como_evidencia_e_no_veredito', 'test_avaliacao_arquivada_prova_a_existencia', 'test_camadas_do_design_arquivado_sao_contadas', 'test_define_arquivado_da_o_kind_do_gate', 'test_define_exato_arquivado_vem_antes_da_fatia_irma', 'test_fatia_arquivada_na_pasta_do_nome_base', 'test_tres_features_arquivadas_saem_verde', 'test_tres_features_arquivadas_saem_verde', 'test_tres_features_arquivadas_saem_verde']
+AT-003 rc=1 ['test_avaliacao_arquivada_de_outra_feature_nao_prova', 'test_define_arquivado_de_outra_feature_nao_conta']
+AT-002 rc=1 ['test_camadas_do_design_arquivado_sao_contadas']
+R1-DEFINE rc=1 ['test_define_da_pasta_de_trabalho_vem_antes_do_arquivado']
+R2-IRMA rc=1 ['test_define_exato_arquivado_vem_antes_da_fatia_irma']
+R1-DESIGN rc=1 ['test_design_da_pasta_de_trabalho_vem_antes_do_arquivado']
+[exit=0]

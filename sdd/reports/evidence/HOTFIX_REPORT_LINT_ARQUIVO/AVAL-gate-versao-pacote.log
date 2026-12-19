@@ -1,0 +1,5 @@
+$ /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P
+FAIL: sdd-kb: a skill mudou desde origin/main e a versão não subiu (2.3.4 -> 2.3.4)
+RESULTADO: VERMELHO
+→ skill alterada sobe metadata.version; manifest.json e evals/cases.json acompanham.
+[exit=1]

@@ -1,0 +1,4 @@
+$ git show origin/main:sdd/bin/report-lint.py > /private/tmp/claude-501/s/910939617439/scratchpad/report-lint-main.py; for F in UPGRADE_PROJETO_ATRASADO AVISO_ASSINATURA_CODIGO_FONTE CHAVE_SEM_ECO_E_TESTES_DE_DATA; do python3 /private/tmp/claude-501/s/910939617439/scratchpad/report-lint-main.py sdd/archive/$F/BUILD_REPORT_$F.md >/dev/null 2>&1; echo "$F exit=$?"; done
+UPGRADE_PROJETO_ATRASADO exit=1
+AVISO_ASSINATURA_CODIGO_FONTE exit=1
+CHAVE_SEM_ECO_E_TESTES_DE_DATA exit=1
