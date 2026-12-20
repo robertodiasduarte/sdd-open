@@ -68,6 +68,11 @@ def ids_das_regras(base_dir):
     return ids
 
 
+def registro_de_captura(f):
+    """A exceção do AT-002: só `fontes/registro-captura-*.txt`, que ficam idênticos ao original."""
+    return f.parent.name == "fontes" and f.name.startswith("registro-captura-") and f.suffix == ".txt"
+
+
 def titulos_das_regras(base_dir):
     """{id: título} das regras da base (o `titulo:` do frontmatter; vazio se faltar)."""
     titulos = {}
@@ -214,10 +219,15 @@ class AT002Links(unittest.TestCase):
         self.assertGreater(n_links, 100, "poucos links lidos: o leitor não está vendo as bases")
         self.assertEqual(quebrados, [])
 
+    def test_excecao_so_vale_para_fontes_registro_captura_txt(self):
+        self.assertTrue(registro_de_captura(KB / "rtc-legislacao" / "fontes" / "registro-captura-x.txt"))
+        self.assertFalse(registro_de_captura(KB / "rtc-legislacao" / "concepts" / "registro-captura-x.md"))
+        self.assertFalse(registro_de_captura(KB / "rtc-legislacao" / "fontes" / "registro-captura-x.md"))
+
     def test_nome_antigo_nao_aparece(self):
         # o registro de captura fica idêntico ao original: o CATALOGO.md confere o SHA-256 dele
         com_nome = [str(f.relative_to(KB)) for base in BASES for f in (KB / base).rglob("*")
-                    if f.is_file() and not f.name.startswith("registro-captura-")
+                    if f.is_file() and not registro_de_captura(f)
                     and NOME_ANTIGO in f.read_text(encoding="utf-8", errors="replace")]
         self.assertEqual(com_nome, [])
 

@@ -13,8 +13,12 @@ Revisão do DESIGN da s1 (bases RTC): revisor codex (gpt-6.1-sol), auditor openr
 | R2 | MED | APLICADA | rodada=2 | teste: `AT005Rastros.test_nome_privado_reprova_pelo_hash` (fixtures `segredox-main` e `segre_dox`) — o nome privado com sufixo iria no pacote | sim | EXTERNAL_REVIEW_20261220-095938 |
 | R3 | MED | APLICADA | rodada=2 | teste: `AT005Rastros.test_fixtures_reprovam` (fixtures `/home/_ci` e `D:\1dados`) — caminho que não começa por letra iria no pacote | sim | EXTERNAL_REVIEW_20261220-095938 |
 | R1 | HIGH | APLICADA | rodada=3 | `sdd/kb/rtc-documentos-fiscais/alcance.json`: NFE-SIMPLES com regime `todos` (a regra vale também para CRT 3 com opção pendente pelo Simples) — sem teste que falhe no código antigo | nao | EXTERNAL_REVIEW_20261220-100316 |
+| R1 | MED | APLICADA | rodada=4 | teste: `AT002Links.test_excecao_so_vale_para_fontes_registro_captura_txt` — a exceção do nome antigo passou a ser o caminho `fontes/registro-captura-*.txt`, não só o nome | nao | EXTERNAL_REVIEW_20261220-100710 |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=4 | `sdd/kb/rtc-legislacao/alcance.json` (campo `criterio`): incluir um valor a mais só alarga o funil, que é o lado conservador; o motivo da TRANS-SIMPLES diz que o MEI é optante do Simples | nao | EXTERNAL_REVIEW_20261220-100710 |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=4 | `tests/test_f87_rtc_bases.py:381-382`: o `finally` devolve o valor guardado da global, inclusive quando uma asserção falha | nao | EXTERNAL_REVIEW_20261220-100710 |
 sem achados: rodada=D1 EXTERNAL_REVIEW_20261220-070723
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
