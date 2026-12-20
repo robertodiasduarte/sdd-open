@@ -1,0 +1,34 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at002
+FF
+======================================================================
+FAIL: test_at002_codigo_fora_do_catalogo_e_da_linha_de_base_e_nova_e_revisao_casa_a_sigla (test_f79_nbc_s2.NormaNova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 394, in test_at002_codigo_fora_do_catalogo_e_da_linha_de_base_e_nova_e_revisao_casa_a_sigla
+    rc, out, aviso, titulo = self.conferir()
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at002_linha_de_base_grava_a_foto_das_listas_e_o_proximo_conferir_nao_avisa (test_f79_nbc_s2.NormaNova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 415, in test_at002_linha_de_base_grava_a_foto_das_listas_e_o_proximo_conferir_nao_avisa
+    rc, out = self.cfc_roda("linha-de-base", self.p, "--config", self.cfg)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.012s
+
+FAILED (failures=2)
+AT-002 ❌ (PASS 0 · FAIL 2)
+[exit=1]

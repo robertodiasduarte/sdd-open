@@ -9,3 +9,9 @@
 - fonte: cópia do CFC da ITG 2002 (R1) com a Revisão NBC 29; Resolução CFC 1.409/2012; NBC TG 1000 (R1), 1001 e 1002
 - conflitos: subvenção na NBC TG 07 × Seção 24 da NBC TG 1000
 - pendente: ler o arquivo da Revisão NBC 29 e a NBC TPE 01
+
+## [2026-12-19] ingerir | Origem pelo endereço do CFC
+
+- arquivos: fontes/CATALOGO.md
+- fonte: NBC TG 1000 (R1), 1001 e 1002 baixadas do CFC em 2026-12-19
+- mudança: origem trocada pelo endereço do CFC; mesmo SHA-256; nenhuma regra mudou

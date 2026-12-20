@@ -1,0 +1,74 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at007
+FFFF
+======================================================================
+FAIL: test_at007_recusar_e_adiar_so_registram (test_f79_nbc_s2.Decidir) [recusar]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1231, in test_at007_recusar_e_adiar_so_registram
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at007_recusar_e_adiar_so_registram (test_f79_nbc_s2.Decidir) [adiar]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1231, in test_at007_recusar_e_adiar_so_registram
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at007_sem_a_sdd_kb_ao_lado_grava_a_regra_e_manda_regerar_o_rule_map (test_f79_nbc_s2.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1246, in test_at007_sem_a_sdd_kb_ao_lado_grava_a_regra_e_manda_regerar_o_rule_map
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at007_trazer_mudada_grava_a_regra_o_log_o_indice_e_o_registro (test_f79_nbc_s2.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1155, in test_at007_trazer_mudada_grava_a_regra_o_log_o_indice_e_o_registro
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at007_trazer_nova_cria_a_secao_do_indice_e_nao_mexe_no_catalogo (test_f79_nbc_s2.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1219, in test_at007_trazer_nova_cria_a_secao_do_indice_e_nao_mexe_no_catalogo
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at007_trazer_o_par_traz_as_duas_a_fonte_e_guarda_o_texto_que_saiu (test_f79_nbc_s2.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1182, in test_at007_trazer_o_par_traz_as_duas_a_fonte_e_guarda_o_texto_que_saiu
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.688s
+
+FAILED (failures=6)
+AT-007 ❌ (PASS 0 · FAIL 5)
+[exit=1]

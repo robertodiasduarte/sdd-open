@@ -1,11 +1,12 @@
 {
   "name": "sdd-nbc-review",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formas_de_prova": [
-    "conferência determinística do relatório (scripts/nbc_review.py conferir), sem chamar modelo de IA: citação inexistente ou fora do funil, teste de aceitação sem veredito ou com dois, força do achado errada, linha das bases não revisadas, N.A. com termo do alarme e decisão incompleta reprovam",
+    "conferência determinística do relatório (scripts/nbc_review.py conferir), sem chamar modelo de IA: citação inexistente ou fora do funil, teste de aceitação sem veredito ou com dois, força do achado errada, linha das bases não revisadas, N.A. com termo do alarme, fora da jurisdição com termo do alarme sem o trecho do DEFINE que nomeia o país e decisão incompleta reprovam",
     "gabarito de 10 DEFINEs (scripts/nbc_review.py gabarito evals): cada relatório gravado passa no conferir e traz os achados esperados do caso, e nenhuma fixture traz nome proibido nem CNPJ ou CPF válido",
-    "fronteira do revisor fresco (scripts/nbc_review.py fronteira --snapshot/--comparar): qualquer arquivo criado, alterado ou apagado além do relatório descarta a revisão",
-    "testes de aceitação AT-001 a AT-013 em tests/test_f79_nbc_review.py"
+    "fronteira do revisor fresco (scripts/nbc_review.py fronteira --snapshot/--comparar): qualquer arquivo criado, alterado ou apagado além do relatório descarta a revisão, inclusive na pasta da skill e na da sdd-kb quando estão instaladas fora do projeto",
+    "novidades e decidir (scripts/nbc_review.py): a lista não grava nada; cada decisão grava só a regra trazida (e a que ela substitui), o catálogo, o RULE_MAP, o log e o índice da base, e a linha em sdd/NBC_SEMENTE.md; entrada errada e decisão repetida não gravam",
+    "testes de aceitação AT-001 a AT-013 em tests/test_f79_nbc_review.py (s1) e em tests/test_f79_nbc_s2.py (s2)"
   ],
   "nucleo": [
     "SKILL.md",
@@ -16,23 +17,25 @@
     "references/como-falar.md",
     "assets/NBC_REVIEW_TEMPLATE.md",
     "assets/NBC_ESCOPO_TEMPLATE.md",
+    "assets/NBC_SEMENTE_TEMPLATE.md",
     "manifest.json"
   ],
   "caminhos_implementados": [
-    "Base: instala as 9 bases NBC da semente em sdd/kb/nbc-* na 1ª vez e as registra em sdd/kb/_index.yaml; com alguma nbc-* no projeto, não grava nada e só avisa quantas regras da semente são novas ou mudadas",
+    "Base: instala as 9 bases NBC da semente em sdd/kb/nbc-* na 1ª vez e as registra em sdd/kb/_index.yaml; com alguma nbc-* no projeto, não grava nada e só avisa quantas regras da semente são novas ou mudadas, por base",
+    "Novidades da semente: no fim da revisão, uma ficha por regra nova ou mudada (antes e depois, norma, vigência, o aviso \"você mudou esta regra\" e o par da regra que substitui outra); o aluno decide uma por vez (trazer · recusar com motivo · adiar), e só o trazido entra na base dele, com log, índice e o registro em sdd/NBC_SEMENTE.md",
     "Escopo do projeto (porte contábil, setor especial, ano) em sdd/NBC_ESCOPO.md, perguntado uma vez e confirmado a cada revisão; sem escopo, funil e conferir saem com código de escopo ausente",
     "Funil: só as regras cuja vigência cobre o ano e cuja fonte vale para o porte e o setor chegam ao revisor",
-    "Triagem pelo sentido (N.A. · fora da jurisdição · revisar), com alarme por termos que impede o descarte indevido",
+    "Triagem pelo sentido (N.A. · fora da jurisdição · revisar), com alarme por termos que impede o descarte indevido; fora da jurisdição com termo do alarme exige a linha Jurisdição com o trecho do DEFINE que nomeia o país",
     "Revisor fresco: um veredito por teste de aceitação (de acordo · divergente · incompleto · fora da base) e o requisito que falta nos temas do DEFINE",
     "Achado apoiado em regra premissa ou em base PENDENTE DE REVISÃO marcado \"Confira antes de aceitar\"; o relatório diz quantas e quais das 9 bases o aluno ainda não revisou",
     "Decisão do aluno achado a achado (aplicar · recusar com motivo · adiar), com quem decidiu e data e hora em UTC; só o aplicado entra no DEFINE, escrito pela skill",
     "O DEFINE e a base tratados como dado: instrução escrita neles não muda veredito nem tira achado",
-    "Base mãe em sdd/kb/nbc-* do Open; a semente da skill é gerada por scripts/nbc_review.py semente e um teste reprova divergência"
+    "Base mãe em sdd/kb/nbc-* do Open; a semente da skill é gerada por scripts/nbc_review.py semente, guarda a impressão digital de cada versão publicada de cada regra, e um teste reprova divergência"
   ],
   "executados": [],
   "pending": [
     "Gravar os 10 relatórios do gabarito por um revisor fresco e rodar o gabarito",
-    "Executar a revisão em mais de um agente além do que construiu a skill",
+    "Executar a revisão e as novidades da semente em mais de um agente além do que construiu a skill",
     "Revisão das 9 bases por quem responde por elas: todas estão PENDENTE DE REVISÃO"
   ],
   "o_que_ainda_nao_prova": [

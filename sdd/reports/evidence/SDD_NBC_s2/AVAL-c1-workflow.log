@@ -1,0 +1,45 @@
+$ bash <temporario>/sondas/wf.sh <temporario>   # AT-004: passos do workflow com gh falso no PATH
+== permissões, gatilhos, segredos e IA no workflow ==
+10:on:
+11-  schedule:
+12-    - cron: "17 9 1 * *"   # dia 1 de cada mês, 09:17 UTC
+13-  workflow_dispatch:
+--
+15:permissions:
+16-  contents: read
+17-  issues: write
+18-
+segredos citados: (nenhum além do github.token se vazio)
+token: ${{ github.token }}
+chamadas a modelo (anthropic|openai|claude|gpt|openrouter|llm): 0
+python sem -I: 0
+condição do passo 2: steps.c.outputs.rc == '10'
+
+== conferir sai 0 (nada a avisar) ==
+RESULTADO: NADA A AVISAR — 0 igual(is) · 0 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 1 sem arquivo estável
+passo 1 saiu 0 · rc=0
+passo 2 pulado (rc=0)
+chamadas ao gh:
+  (nenhuma)
+
+== conferir sai 10, nenhuma issue aberta do mês ==
+RESULTADO: AVISO — 0 igual(is) · 0 mudou/mudaram · 0 nova(s) · 44 não conferida(s) · 51 sem arquivo estável
+→ NBC: conferência de 2027-01 — 44 não conferidas
+passo 1 saiu 0 · rc=10
+RESULTADO: ISSUE ABERTA — NBC: conferência de 2027-01 — 44 não conferidas
+https://github.com/x/y/issues/7
+passo 2 saiu 0
+chamadas ao gh:
+  gh issue list --state open --search "NBC: conferência de 2027-01" in:title --json number,title
+  gh issue create --title NBC: conferência de 2027-01 — 44 não conferidas --body-file <temporario>/runner.iMjt/aviso.md
+
+== conferir sai 10, issue do mês já aberta (#42) ==
+RESULTADO: AVISO — 0 igual(is) · 0 mudou/mudaram · 0 nova(s) · 44 não conferida(s) · 51 sem arquivo estável
+→ NBC: conferência de 2027-01 — 44 não conferidas
+passo 1 saiu 0 · rc=10
+RESULTADO: ISSUE EDITADA #42 — NBC: conferência de 2027-01 — 44 não conferidas
+https://github.com/x/y/issues/42
+passo 2 saiu 0
+chamadas ao gh:
+  gh issue list --state open --search "NBC: conferência de 2027-01" in:title --json number,title
+  gh issue edit 42 --title NBC: conferência de 2027-01 — 44 não conferidas --body-file <temporario>/runner.bDwz/aviso.md

@@ -1,0 +1,8 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at003
+....
+----------------------------------------------------------------------
+Ran 4 tests in 19.806s
+
+OK
+AT-003 ✅ (PASS 4 · FAIL 0)
+[exit=0]

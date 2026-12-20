@@ -1,0 +1,9 @@
+$ grep -n "IGNORAR_PASTAS\|importlib\|sdd-kb" .agents/skills/sdd-nbc-review/scripts/nbc_review.py; grep -n "kb_normativo\|importlib\|sdd-kb/scripts" sdd/features/DESIGN_SDD_NBC_s2.md; ls .agents/skills | grep -E "^sdd-(kb|nbc-review)$"
+782:IGNORAR_PASTAS = {".git", "node_modules", "__pycache__"}
+797:            if dn in IGNORAR_PASTAS:
+1112:            dirs[:] = sorted(x for x in dirs if x not in IGNORAR_PASTAS)
+255:    `kb_normativo.py` da `sdd-kb` instalada ao lado da skill (`<skills>/sdd-kb/scripts/kb_normativo.py`, carregado por
+256:    `importlib`; ausente ⇒ não regera e diz `→ regenere o RULE_MAP com a sdd-kb`); acrescenta ao `log.md`
+482:| `sdd-kb` instalada (aluno) | `importlib` do `kb_normativo.py` | — |
+sdd-kb
+sdd-nbc-review

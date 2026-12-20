@@ -1,0 +1,190 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at003
+FFF
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [FALHA500]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [FALHA404]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [INDISPONIVEL]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [PAGINAHTML]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [LENTO]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [GOTEJA]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [GRANDE]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [RECUSA]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [CORTADO]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_cada_falha_sai_nao_conferida_com_o_motivo (test_f79_nbc_s2.FalhaDeAcesso) [PORTARUIM]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 486, in test_at003_cada_falha_sai_nao_conferida_com_o_motivo
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_lista_sem_codigo_e_nao_conferida (test_f79_nbc_s2.FalhaDeAcesso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 524, in test_at003_lista_sem_codigo_e_nao_conferida
+    rc, out, aviso, _ = self.conferir()
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_site_fora_do_ar_so_nao_conferida (test_f79_nbc_s2.FalhaDeAcesso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 515, in test_at003_site_fora_do_ar_so_nao_conferida
+    rc, out, aviso, _ = self.conferir()
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at003_uma_falha_nao_para_as_demais_e_nunca_sai_2 (test_f79_nbc_s2.FalhaDeAcesso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 502, in test_at003_uma_falha_nao_para_as_demais_e_nunca_sai_2
+    rc, out, aviso, titulo = self.conferir(monta=False)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 317, in conferir
+    rc, out = self.cfc_roda("conferir", self.p, "--aviso", self.aviso, "--titulo", self.titulo,
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 306, in cfc_roda
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.091s
+
+FAILED (failures=13)
+AT-003 ❌ (PASS 0 · FAIL 4)
+[exit=1]

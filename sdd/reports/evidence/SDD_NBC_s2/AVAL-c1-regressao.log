@@ -1,0 +1,19 @@
+$ for R in <temporario>/proj <temporario>/aluno-…/aluno; do h=sha(sdd/); nbc_review.py instalar $R; h2=sha(sdd/); done; nbc_review.py gabarito …/evals; nbc_review.py semente . --conferir   # AT-011
+  → o projeto já tem 9 base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado
+  → a semente desta versão não traz regra nova nem mudada em relação à sua base
+RESULTADO: BASE JÁ INSTALADA
+exit=0
+sha(sdd/) antes=1b028ffd13e0f9b7b0f8f2c94df89a0419e04c8a6d88bed4cde1a7392f6b40ce depois=1b028ffd13e0f9b7b0f8f2c94df89a0419e04c8a6d88bed4cde1a7392f6b40ce iguais=sim
+  → o projeto já tem 9 base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado
+  → a semente desta versão traz 0 regra(s) nova(s) e 3 mudada(s) em relação à sua base:
+  → nbc-ativos: 0 nova(s) · 3 mudada(s)
+  → a sua base não foi alterada: veja cada uma com `nbc_review.py novidades <raiz>` e decida uma por vez com `decidir` (trazer · recusar · adiar)
+RESULTADO: BASE JÁ INSTALADA
+exit=0
+sha(sdd/) antes=467689f566e2e49ee1fb076291e085aad257d69213243584bd10c3ca4b8bf779 depois=467689f566e2e49ee1fb076291e085aad257d69213243584bd10c3ca4b8bf779 iguais=sim
+RESULTADO: GABARITO APROVADO — 10 de 10 casos
+exit=0
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 9 bases, 481 arquivos
+exit=0
+alarme(DEFINE do caso SAF-T): []
+jurisdicao_ok(relatorio SAF-T): (True, None)

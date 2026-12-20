@@ -1,0 +1,510 @@
+$ /usr/bin/python3 -I -B <temporario>/sondas/aluno.py <projeto> <temporario>
+semente S2: X1=TG27-16-CUSTO X2=TG27-12-MANUTENCAO (editada pelo aluno) R=TG27-20A-TESTE AD=TG27-29-SEM-REAVALIACAO par TG27-23-A-PRAZO-V2→TG27-23-A-PRAZO (P editada pelo aluno) N1=TG16-NOVA-TESTE (fonte nova NBCTG16R9)
+
+## instalar e editar (projeto A)
+$ /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py instalar <temporario>/al/A
+  → bases em sdd/kb/: nbc-agronegocio, nbc-ativos, nbc-demonstracoes-contabeis, nbc-entidades-sem-fins-lucrativos, nbc-grupos-e-investimentos, nbc-instrumentos-financeiros, nbc-pequenas-e-micro, nbc-quadro-geral, nbc-receitas-e-passivos
+  → 9 registrada(s) em sdd/kb/_index.yaml (nenhum domínio existente foi apagado)
+  → a base agora é sua: revise cada uma e troque 'PENDENTE DE REVISÃO' pelo seu nome no index.md
+RESULTADO: INSTALADO — 9 bases, 379 regras
+[exit=0]
+editados à mão: TG27-12-MANUTENCAO, TG27-23-A-PRAZO; CRLF sem edição: TG16-11-CUSTO-AQUISICAO (semente igual) e TG27-16-CUSTO (semente mudou)
+
+## AT-011: instalar de novo com base presente (semente S2)
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py instalar <temporario>/al/A
+  → o projeto já tem 9 base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado
+  → a semente desta versão traz 2 regra(s) nova(s) e 4 mudada(s) em relação à sua base:
+  → nbc-ativos: 2 nova(s) · 4 mudada(s)
+  → a sua base não foi alterada: veja cada uma com `nbc_review.py novidades <raiz>` e decida uma por vez com `decidir` (trazer · recusar · adiar)
+RESULTADO: BASE JÁ INSTALADA
+[exit=0]
+arquivos de sdd/ mudados: 0
+
+## AT-006: novidades (2 vezes)
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py novidades <temporario>/al/A
+ℹ️ a semente da sdd-nbc-review 1.1.0 traz 6 regra(s) para decidir (2 nova(s) · 4 mudada(s)); a sua base não foi alterada.
+
+regra 1 de 6 · nbc-ativos · TG16-NOVA-TESTE — Custo do imobilizado: preço, gastos para pôr em operação e estimativa de desmontagem
+  Norma: NBC TG 16 (R9) — Estoques · itens 16 a 20 e 22
+  Vale: de 01/01/2018, sem data final
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta regra
+  A versão nova diz:
+      Regra nova com fonte nova (NBCTG16R9).
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 2 de 6 · nbc-ativos · TG27-12-MANUTENCAO — Manutenção é despesa; troca de parte e grande inspeção entram no ativo, com baixa da anterior
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado, cópia com as Revisões NBC 12, 16 e 18 · itens 12 a 14 e 70
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: sim (TG27-12-MANUTENCAO)
+  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.
+  Hoje a sua base diz:
+      Manutenção periódica vai para o resultado. A parte substituída e a grande inspeção são capitalizadas se atendem ao reconhecimento, e o que restava da parte ou inspeção anterior é baixado.
+  A versão nova diz:
+      Texto novo da semente para X2 (manutenção).
+  Recomendada: adiar (você mudou a regra: compare com calma)
+  A skill recomenda; o contador decide e responde.
+
+regra 3 de 6 · nbc-ativos · TG27-16-CUSTO — Custo do imobilizado: preço, gastos para pôr em operação e estimativa de desmontagem
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado, cópia com as Revisões NBC 12, 16 e 18 · itens 16 a 20 e 22
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      Somam-se o preço com tributos não recuperáveis, os gastos diretos para deixar o bem em operação e a estimativa inicial de desmontagem e restauração. Não entram abertura de unidade, propaganda, treinamento, administração nem prejuízo inicial.
+  A versão nova diz:
+      Texto novo da semente para X1 (custo do imobilizado).
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 4 de 6 · nbc-ativos · TG27-20A-TESTE — Venda de itens produzidos em teste vai para o resultado, não reduz o custo do bem
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado, cópia com as Revisões NBC 12, 16 e 18 · itens 17(e), 20A e 74A
+  Vale: de 01/01/2022, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      A receita da venda do que foi produzido enquanto o bem era preparado, e o custo desses itens, são reconhecidos no resultado. Se não forem atividade ordinária, divulgam-se os valores e a linha da demonstração.
+  A versão nova diz:
+      Texto novo da semente para R (a recusar).
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 5 de 6 · nbc-ativos · TG27-23-A-PRAZO-V2 — Imobilizado comprado a prazo é registrado pelo preço à vista
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado, cópia com as Revisões NBC 12, 16 e 18 · item 23
+  Vale: de 01/01/2027, sem data final
+  Tipo: nova
+  Par: esta regra substitui TG27-23-A-PRAZO a partir de 01/01/2027; trazer traz as duas (a antiga ganha data final em 31/12/2026)
+  Editada por você: sim (TG27-23-A-PRAZO)
+  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.
+  Hoje a sua base diz:
+      não tem esta regra
+  Hoje a sua base diz (TG27-23-A-PRAZO):
+      Se o prazo excede o crédito normal, a diferença entre o preço à vista e o total pago é despesa de juros no período, salvo se capitalizável pela NBC TG 20.
+  A versão nova diz:
+      A versão de 2027 da regra do pagamento a prazo.
+  A versão nova diz (TG27-23-A-PRAZO, vale de 01/01/2018 até 31/12/2026):
+      Se o prazo excede o crédito normal, a diferença entre o preço à vista e o total pago é despesa de juros no período, salvo se capitalizável pela NBC TG 20.
+  Recomendada: adiar (você mudou a regra: compare com calma)
+  A skill recomenda; o contador decide e responde.
+
+regra 6 de 6 · nbc-ativos · TG27-29-SEM-REAVALIACAO — Reavaliação não é permitida: imobilizado fica pelo custo menos depreciação e perdas
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado, cópia com as Revisões NBC 12, 16 e 18 · itens 29 e 30
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      A norma só admite reavaliação se a lei permitir, e a própria nota do item 29 diz que a Lei 11.638/2007 não permite. O bem fica ao custo, menos depreciação e perdas acumuladas.
+  A versão nova diz:
+      Texto novo da semente para AD (a adiar).
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 6 regra(s) para decidir
+[exit=0]
+arquivos de sdd/ mudados: 0
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py novidades <temporario>/al/A
+
+  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 6 regra(s) para decidir
+[exit=0]
+arquivos de sdd/ mudados: 0
+saídas iguais nas 2 chamadas: True
+TG16-11-CUSTO-AQUISICAO (só CRLF) aparece? False
+fichas: ['TG16-NOVA-TESTE', 'TG27-12-MANUTENCAO', 'TG27-16-CUSTO', 'TG27-20A-TESTE', 'TG27-23-A-PRAZO-V2', 'TG27-29-SEM-REAVALIACAO']
+ficha de TG27-16-CUSTO (CRLF da publicada) diz 'Editada por você: não'? True
+
+## AT-008: entradas inválidas (cada uma: exit ≠ 0 e nada gravado em sdd/)
+
+# recusa sem motivo
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-20A-TESTE recusar --quem Ana --quando 2027-02-03T14:05Z
+  → recusar pede --motivo <texto>: o motivo fica em sdd/NBC_SEMENTE.md
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# regra inexistente
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A NAO-EXISTE trazer --quem Ana --quando 2027-02-03T14:05Z
+  → NAO-EXISTE não está na lista das novidades desta semente
+  → → rode nbc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# decisão fora das 3
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO aceitar --quem Ana --quando 2027-02-03T14:05Z
+  → decisão 'aceitar' fora de trazer · recusar · adiar
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# sem --quem
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quando 2027-02-03T14:05Z
+  → falta --quem <nome de quem decide>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --quem só espaços
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem '   ' --quando 2027-02-03T14:05Z
+  → falta --quem <nome de quem decide>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# sem --quando
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem Ana
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --quando sem Z
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem Ana --quando 2027-02-03T14:05
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --quando 30/02
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem Ana --quando 2027-02-30T14:05Z
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --quem com |
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem 'Ana | x' --quando 2027-02-03T14:05Z
+  → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --quem com \n
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem 'Ana\n| 2027 | X | y |' --quando 2027-02-03T14:05Z
+  → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --quem com ESC
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem 'Ana\x1b[2J' --quando 2027-02-03T14:05Z
+  → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --motivo com U+2028
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-20A-TESTE recusar --quem Ana --quando 2027-02-03T14:05Z --motivo 'não\u2028serve'
+  → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --motivo com |
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-20A-TESTE recusar --quem Ana --quando 2027-02-03T14:05Z --motivo 'a|b'
+  → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# --quem com 201 caracteres
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA --quando 2027-02-03T14:05Z
+  → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# substituída sozinha (par)
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-23-A-PRAZO trazer --quem Ana --quando 2027-02-03T14:05Z
+  → TG27-23-A-PRAZO não está na lista das novidades desta semente
+  → → TG27-23-A-PRAZO vem junto com TG27-23-A-PRAZO-V2, que a substitui: decida TG27-23-A-PRAZO-V2
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# ACHADO-3: regra igual à semente e nunca decidida, trazer
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG1000-34-DIVULGAR trazer --quem Ana --quando 2027-02-03T14:05Z
+  → TG1000-34-DIVULGAR não está na lista das novidades desta semente
+  → → rode nbc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# regra igual à semente, recusar
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG1000-34-DIVULGAR recusar --quem Ana --quando 2027-02-03T14:05Z --motivo x
+  → TG1000-34-DIVULGAR não está na lista das novidades desta semente
+  → → rode nbc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+# regra igual à semente, adiar
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG1000-34-DIVULGAR adiar --quem Ana --quando 2027-02-03T14:05Z
+  → TG1000-34-DIVULGAR não está na lista das novidades desta semente
+  → → rode nbc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+## ACHADO-3, reprodução exata do ciclo 1 (semente publicada, projeto novo A0)
+$ /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py instalar <temporario>/al/A0
+  → 9 registrada(s) em sdd/kb/_index.yaml (nenhum domínio existente foi apagado)
+  → a base agora é sua: revise cada uma e troque 'PENDENTE DE REVISÃO' pelo seu nome no index.md
+RESULTADO: INSTALADO — 9 bases, 379 regras
+[exit=0]
+$ /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A0 TG1000-34-DIVULGAR trazer --quem Ana --quando 2027-02-03T14:05Z
+  → TG1000-34-DIVULGAR não está na lista das novidades desta semente
+  → → rode nbc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+sdd/NBC_SEMENTE.md existe? False
+
+## AT-007: trazer X1 (mudada), N1 (nova, fonte nova), o par P2 (P editada) e X2 (editada)
+
+# trazer TG27-16-CUSTO
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem 'Ana Contadora' --quando 2027-02-03T14:05Z
+  → ✅ TG27-16-CUSTO trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-16-CUSTO
+[exit=0]
+arquivos de sdd/ mudados: 4
+   criado: NBC_SEMENTE.md
+   alterado: kb/nbc-ativos/index.md
+   alterado: kb/nbc-ativos/log.md
+   alterado: kb/nbc-ativos/rules/TG27-16-CUSTO.md
+
+# trazer TG16-NOVA-TESTE
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG16-NOVA-TESTE trazer --quem 'Ana Contadora' --quando 2027-02-03T14:05Z
+  → ✅ TG16-NOVA-TESTE trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG16-NOVA-TESTE
+[exit=0]
+arquivos de sdd/ mudados: 6
+   alterado: NBC_SEMENTE.md
+   alterado: kb/nbc-ativos/RULE_MAP.md
+   alterado: kb/nbc-ativos/fontes/CATALOGO.md
+   alterado: kb/nbc-ativos/index.md
+   alterado: kb/nbc-ativos/log.md
+   criado: kb/nbc-ativos/rules/TG16-NOVA-TESTE.md
+
+# trazer TG27-23-A-PRAZO-V2
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-23-A-PRAZO-V2 trazer --quem 'Ana Contadora' --quando 2027-02-03T14:05Z
+  → ✅ TG27-23-A-PRAZO-V2 (com TG27-23-A-PRAZO, que ela substitui) trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-23-A-PRAZO-V2
+[exit=0]
+arquivos de sdd/ mudados: 6
+   alterado: NBC_SEMENTE.md
+   alterado: kb/nbc-ativos/RULE_MAP.md
+   alterado: kb/nbc-ativos/index.md
+   alterado: kb/nbc-ativos/log.md
+   criado: kb/nbc-ativos/rules/TG27-23-A-PRAZO-V2.md
+   alterado: kb/nbc-ativos/rules/TG27-23-A-PRAZO.md
+
+# trazer TG27-12-MANUTENCAO
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-12-MANUTENCAO trazer --quem 'Ana Contadora' --quando 2027-02-03T14:05Z
+  → ✅ TG27-12-MANUTENCAO trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-12-MANUTENCAO
+[exit=0]
+arquivos de sdd/ mudados: 4
+   alterado: NBC_SEMENTE.md
+   alterado: kb/nbc-ativos/index.md
+   alterado: kb/nbc-ativos/log.md
+   alterado: kb/nbc-ativos/rules/TG27-12-MANUTENCAO.md
+
+--- sdd/NBC_SEMENTE.md (linhas da tabela e títulos do texto que saiu) ---
+| 2027-02-03T14:05Z | TG27-16-CUSTO | nbc-ativos | trazer | Ana Contadora | 7aa69301d0694fd3bc794d15ca054d49b8446b7a9e80a719dd11f736e94b8f86 | cc3cc51afa710655e86a591d91c3cb92abcbb78e11f8b3eb18b871ee501c84f2 | 7aa69301d0694fd3bc794d15ca054d49b8446b7a9e80a719dd11f736e94b8f86 | — |
+| 2027-02-03T14:05Z | TG16-NOVA-TESTE | nbc-ativos | trazer | Ana Contadora | 5b28a5727a5790d6a930f71a4a712362e3e0262ec00366e5ff014a964d6325d6 | — | 5b28a5727a5790d6a930f71a4a712362e3e0262ec00366e5ff014a964d6325d6 | — |
+| 2027-02-03T14:05Z | TG27-23-A-PRAZO-V2 | nbc-ativos | trazer | Ana Contadora | ffd4818da3a2b4638ecb2e1d211ce66b1b96294d3d9ac617ed0ce8af8b689232 | — | ffd4818da3a2b4638ecb2e1d211ce66b1b96294d3d9ac617ed0ce8af8b689232 | — |
+| 2027-02-03T14:05Z | TG27-23-A-PRAZO | nbc-ativos | trazer | Ana Contadora | a01258d0f635b9545a21a75c181b5e5cc640fb73f36c63425f826aa8f61d2d2f | 34dd89823e7f4b97dc7578ef2e79ef01106ced954185db573b4a3b8feb52d1f4 | a01258d0f635b9545a21a75c181b5e5cc640fb73f36c63425f826aa8f61d2d2f | — |
+| 2027-02-03T14:05Z | TG27-12-MANUTENCAO | nbc-ativos | trazer | Ana Contadora | 0d25731163ab3c88b083ac5664e8d3eb186468c2f177ba998c58761523ea3f88 | d0a6343c3aad449b1e7d16c374163c1887d04a476aeff6820d00e696f492d276 | 0d25731163ab3c88b083ac5664e8d3eb186468c2f177ba998c58761523ea3f88 | — |
+### TG27-23-A-PRAZO — texto que saiu em 2027-02-03T14:05Z
+### TG27-12-MANUTENCAO — texto que saiu em 2027-02-03T14:05Z
+bloco do texto que saiu de TG27-12-MANUTENCAO traz a nota do aluno? True
+bloco do texto que saiu de TG27-23-A-PRAZO traz a nota do aluno? True
+TG27-16-CUSTO: igual à semente S2? True
+TG16-NOVA-TESTE: igual à semente S2? True
+TG27-23-A-PRAZO-V2: igual à semente S2? True
+TG27-23-A-PRAZO: igual à semente S2? True
+TG27-12-MANUTENCAO: igual à semente S2? True
+linha NBCTG16R9 no catálogo do aluno: 1
+entradas novas no log.md:
+   - arquivos: index.md, rules/TG16-18-COMPRA-A-PRAZO.md
+   ## [2027-02-03] ingerir | Regra da semente sdd-nbc-review 1.1.0: TG27-16-CUSTO
+   - arquivos: rules/TG27-16-CUSTO.md, index.md
+   - decisão do aluno: trazer (Ana Contadora, 2027-02-03T14:05Z)
+   ## [2027-02-03] ingerir | Regra da semente sdd-nbc-review 1.1.0: TG16-NOVA-TESTE
+   - arquivos: rules/TG16-NOVA-TESTE.md, fontes/CATALOGO.md, RULE_MAP.md, index.md
+   - decisão do aluno: trazer (Ana Contadora, 2027-02-03T14:05Z)
+   ## [2027-02-03] ingerir | Regra da semente sdd-nbc-review 1.1.0: TG27-23-A-PRAZO-V2 (substitui TG27-23-A-PRAZO)
+   - arquivos: rules/TG27-23-A-PRAZO-V2.md, rules/TG27-23-A-PRAZO.md, RULE_MAP.md, index.md
+   - decisão do aluno: trazer (Ana Contadora, 2027-02-03T14:05Z)
+   ## [2027-02-03] ingerir | Regra da semente sdd-nbc-review 1.1.0: TG27-12-MANUTENCAO
+   - arquivos: rules/TG27-12-MANUTENCAO.md, index.md
+   - decisão do aluno: trazer (Ana Contadora, 2027-02-03T14:05Z)
+index.md, Alterado desde a última revisão:
+
+- index.md — 2026-12-17 (ingerir)
+- rules/TG16-18-COMPRA-A-PRAZO.md — 2026-12-17 (ingerir)
+- rules/TG27-16-CUSTO.md — 2027-02-03 (ingerir)
+- rules/TG16-NOVA-TESTE.md — 2027-02-03 (ingerir)
+- fontes/CATALOGO.md — 2027-02-03 (ingerir)
+- rules/TG27-23-A-PRAZO-V2.md — 2027-02-03 (ingerir)
+- rules/TG27-23-A-PRAZO.md — 2027-02-03 (ingerir)
+- rules/TG27-12-MANUTENCAO.md — 2027-02-03 (ingerir)
+
+# o RULE_MAP do aluno bate com as regras (sdd-kb, rule-map --check)
+$ python3 -I -B <projeto>/.agents/skills/sdd-kb/scripts/kb_normativo.py rule-map --check <A>/sdd/kb/nbc-ativos
+PASS: RULE_MAP.md matches rules/ 
+[exit=0]
+
+## AT-006 (de novo): recusar R, adiar AD; recusada some, adiada volta
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-20A-TESTE recusar --quem Ana --quando 2027-02-04T10:00Z --motivo 'não se aplica'
+  → TG27-20A-TESTE recusada: não volta enquanto o texto da semente for o mesmo; a sua base não foi alterada
+  → o motivo ficou em sdd/NBC_SEMENTE.md
+RESULTADO: RECUSA REGISTRADA — TG27-20A-TESTE
+[exit=0]
+arquivos de sdd/ mudados: 1
+   alterado: NBC_SEMENTE.md
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-29-SEM-REAVALIACAO adiar --quem Ana --quando 2027-02-04T10:01Z
+  → TG27-29-SEM-REAVALIACAO adiada: volta na próxima revisão; a sua base não foi alterada
+RESULTADO: ADIADA — TG27-29-SEM-REAVALIACAO
+[exit=0]
+arquivos de sdd/ mudados: 1
+   alterado: NBC_SEMENTE.md
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py novidades <temporario>/al/A
+ℹ️ a semente da sdd-nbc-review 1.1.0 traz 1 regra(s) para decidir (0 nova(s) · 1 mudada(s)); a sua base não foi alterada.
+
+regra 1 de 1 · nbc-ativos · TG27-29-SEM-REAVALIACAO — Reavaliação não é permitida: imobilizado fica pelo custo menos depreciação e perdas
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado, cópia com as Revisões NBC 12, 16 e 18 · itens 29 e 30
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Adiada por você em 04/02/2027.
+  Hoje a sua base diz:
+      A norma só admite reavaliação se a lei permitir, e a própria nota do item 29 diz que a Lei 11.638/2007 não permite. O bem fica ao custo, menos depreciação e perdas acumuladas.
+  A versão nova diz:
+      Texto novo da semente para AD (a adiar).
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 1 regra(s) para decidir
+[exit=0]
+arquivos de sdd/ mudados: 0
+fichas agora: ['TG27-29-SEM-REAVALIACAO']
+'Adiada por você em 04/02/2027' na ficha de TG27-29-SEM-REAVALIACAO? True
+$ NBC_SEMENTE=<temporario>/al/semente-s3.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py novidades <temporario>/al/A
+
+  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 2 regra(s) para decidir
+[exit=0]
+com a semente S3 (R com texto novo), R volta? True
+
+## AT-012: repetir a decisão da mesma versão
+
+# repetir ['TG27-16-CUSTO', 'trazer']
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-16-CUSTO trazer --quem Ana --quando 2027-03-01T09:00Z
+  → ℹ️ esta versão de TG27-16-CUSTO já foi decidida em 03/02/2027 (trazer); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+[exit=0]
+arquivos de sdd/ mudados: 0
+
+# repetir ['TG27-23-A-PRAZO-V2', 'trazer']
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-23-A-PRAZO-V2 trazer --quem Ana --quando 2027-03-01T09:00Z
+  → ℹ️ esta versão de TG27-23-A-PRAZO-V2 já foi decidida em 03/02/2027 (trazer); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+[exit=0]
+arquivos de sdd/ mudados: 0
+
+# repetir ['TG27-20A-TESTE', 'recusar', '--motivo', 'outra vez']
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-20A-TESTE recusar --motivo 'outra vez' --quem Ana --quando 2027-03-01T09:00Z
+  → ℹ️ esta versão de TG27-20A-TESTE já foi decidida em 04/02/2027 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+[exit=0]
+arquivos de sdd/ mudados: 0
+
+# repetir ['TG27-20A-TESTE', 'trazer']
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-20A-TESTE trazer --quem Ana --quando 2027-03-01T09:00Z
+  → ℹ️ esta versão de TG27-20A-TESTE já foi decidida em 04/02/2027 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+[exit=0]
+arquivos de sdd/ mudados: 0
+
+# repetir ['TG27-12-MANUTENCAO', 'trazer']
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/A TG27-12-MANUTENCAO trazer --quem Ana --quando 2027-03-01T09:00Z
+  → ℹ️ esta versão de TG27-12-MANUTENCAO já foi decidida em 03/02/2027 (trazer); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+[exit=0]
+arquivos de sdd/ mudados: 0
+
+## retomada (Decision 6) ainda funciona: trazer caiu entre a base e o registro
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/B TG27-16-CUSTO trazer --quem Ana --quando 2027-02-03T14:05Z
+  → ✅ TG27-16-CUSTO trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-16-CUSTO
+[exit=0]
+(apagado sdd/NBC_SEMENTE.md para simular a queda antes do registro)
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/B TG27-16-CUSTO trazer --quem Ana --quando 2027-02-03T14:06Z
+  → ↻ TG27-16-CUSTO já estava igual à semente na sua base (o decidir anterior parou antes de registrar): só registrei
+RESULTADO: DECISÃO REGISTRADA — TG27-16-CUSTO
+[exit=0]
+arquivos de sdd/ mudados: 1
+   criado: NBC_SEMENTE.md
+
+# cópia à mão (sem entrada no log): não é retomada
+$ NBC_SEMENTE=<temporario>/al/semente-s2.json /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir <temporario>/al/C TG27-16-CUSTO trazer --quem Ana --quando 2027-02-03T14:05Z
+  → TG27-16-CUSTO não está na lista das novidades desta semente
+  → → rode nbc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[exit=1]
+arquivos de sdd/ mudados: 0
+
+## AT-005: vigencias
+$ python3 -I -B <projeto>/scripts/nbc_cfc.py vigencias <projeto>
+RESULTADO: VIGENCIAS OK — 0 par(es) conferido(s)
+[exit=0]
+
+# certo: [('V2-CERTO', 'TG27-12-MANUTENCAO', '2027-01-01', '2026-12-31')]
+$ python3 -I -B <projeto>/scripts/nbc_cfc.py vigencias <temporario>/al/V-certo
+RESULTADO: VIGENCIAS OK — 1 par(es) conferido(s)
+[exit=0]
+
+# errados: [('V2-VESPERA', 'TG27-12-MANUTENCAO', '2027-01-01', '2026-12-30'), ('V2-FANTASMA', 'NAO-EXISTE', '2027-01-01', 'manter'), ('V2-SEM-ATE', 'TG27-20A-TESTE', '2027-01-01', 'null'), ('V2-DUPLA-A', 'TG27-29-SEM-REAVALIACAO', '2027-01-01', '2026-12-31'), ('V2-DUPLA-B', 'TG27-29-SEM-REAVALIACAO', '2027-01-01', 'manter'), ('V2-SOBREPOE', 'TG27-23-A-PRAZO', '2027-01-01', '2027-06-30')]
+$ python3 -I -B <projeto>/scripts/nbc_cfc.py vigencias <temporario>/al/V-errados
+✗ V2-FANTASMA (nbc-ativos) substitui NAO-EXISTE, que não existe nas bases NBC
+✗ TG27-20A-TESTE (nbc-ativos) fecha em null, e a véspera de V2-SEM-ATE é 2026-12-31
+✗ TG27-23-A-PRAZO (nbc-ativos) fecha em 2027-06-30, e a véspera de V2-SOBREPOE é 2026-12-31
+✗ TG27-12-MANUTENCAO (nbc-ativos) fecha em 2026-12-30, e a véspera de V2-VESPERA é 2026-12-31
+✗ TG27-29-SEM-REAVALIACAO é substituída por mais de uma regra: V2-DUPLA-A, V2-DUPLA-B
+RESULTADO: VIGENCIAS COM ERRO — 5 problema(s) em 6 par(es)
+→ a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+[exit=1]
+[exit=0]

@@ -28,7 +28,15 @@ responsabilidade é dita sem rodeio: **a skill recomenda; o contador decide e re
 - requisito que falta — "uma regra que a norma exige no tema que o DEFINE já trata e que nenhum teste cobre";
 - achado — "um ponto do DEFINE que o relatório sugere corrigir, completar ou acrescentar";
 - teste de aceitação — "uma frase do DEFINE do tipo 'quando X, o sistema faz Y', que vira prova depois";
-- requisito EARS — "a forma dessa frase: quando, se, enquanto; é o que a sugestão de cada achado usa".
+- requisito EARS — "a forma dessa frase: quando, se, enquanto; é o que a sugestão de cada achado usa";
+- novidades da skill — "as regras novas ou mudadas que uma versão nova da skill traz; a sua base não muda sozinha:
+  você vê cada uma e decide trazer, recusar ou adiar";
+- trazer — "copiar a regra da skill para a sua base, com o log e o índice da base anotados";
+- você mudou esta regra — "o texto da regra na sua base não é nenhuma versão que a skill publicou: foi editado por
+  você ou por alguém do projeto";
+- regra que substitui outra — "quando a norma é revisada, a regra antiga fica, com data final, e a nova começa no
+  dia seguinte; as duas vêm juntas, para não valerem duas regras na mesma data";
+- jurisdição — "o país cujas normas valem para o sistema; as bases são das NBC brasileiras".
 
 Vocabulário: reconhecer, mensurar, apresentar, divulgar, competência, porte. Não fale em parser, frontmatter, exit,
 hash, script ou commit sem traduzir: "a leitura do arquivo", "o cabeçalho da regra", "o código de saída", "a
@@ -37,11 +45,12 @@ nunca em código. Os símbolos ✅ ⚠️ 🛑 ℹ️ ⏸️ ⚖️ 📋 ↻ vê
 
 ## Status desta skill, preenchido
 
-`Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ▶️ 8 Suas decisões · ⬜ 9 Conferência final`
+`Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ▶️ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
 
 No Status: "Foto de antes" e "Foto de depois" são a impressão digital de cada arquivo do projeto, tirada antes e
 depois do revisor, que prova que ele só gravou o relatório; "Conferência" é o programa que confere as citações e os
-vereditos do relatório.
+vereditos do relatório; "Novidades" são as regras novas ou mudadas que esta versão da skill traz, e fica `➖`
+quando não há nenhuma ou quando você escolhe vê-las na próxima revisão.
 
 ## Mensagens fixas
 
@@ -50,16 +59,28 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est�
 | Momento | Mensagem |
 |---|---|
 | Base instalada (1ª vez) | `✅ base NBC instalada: 9 bases, <n> regras em sdd/kb/ — agora é sua; a skill nunca a sobrescreve.` |
-| Semente com regra nova | `ℹ️ a skill traz <n> regras novas ou mudadas em <bases>; a sua base não foi alterada. Para trazer: /sdd-kb` |
+| Semente com regra nova (etapa 1) | `ℹ️ a versão <versão> da skill traz <n> regras novas e <m> mudadas (<Base>: <k> · <Base>: <k>); a sua base não foi alterada.` |
 | Escopo já gravado | `Usando o escopo do projeto: porte <…> · setor <…> · ano <AAAA>. Mudou alguma coisa?` |
 | Despacho do revisor | `⚖️ revisão NBC: revisando em contexto fresco (alguns minutos) — não precisa responder.` |
 | N.A. | `Revisão NBC: N.A. — o DEFINE <motivo em palavras do contador>. Siga para a próxima fase.` |
-| Fora da jurisdição | `Revisão NBC: fora da jurisdição — o sistema é de <país>; as bases são das NBC brasileiras.` |
+| Fora da jurisdição | `Revisão NBC: fora da jurisdição — o sistema é de <país>; o DEFINE diz: "<trecho>". As bases são das NBC brasileiras.` |
+| Fora da jurisdição sem o trecho | `o descarte por outro país precisa do trecho do DEFINE que nomeia o país; achei termos contábeis: <termos>.` + `→ revise o DEFINE ou cite o trecho na linha Jurisdição` |
 | Revisado, 0 achados | `✅ revisão NBC: 0 achados — <linha Cobertura do relatório>` |
 | Revisado, com achados | `📋 revisão NBC: <n> achados — <n> perguntas` |
 | Retomada | `↻ <n> de <m> achados já decididos; faltam <k>.` |
 | Escrita fora do relatório | `🛑 a revisão gravou fora do relatório: <arquivos>. Nada foi apagado; a revisão foi descartada.` |
+| A revisão mexeu na skill | `🛑 a revisão mexeu na própria skill (<pasta>): <arquivos>. Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.` |
 | Fim | `<a> aplicados · <r> recusados · <d> adiados; o DEFINE mudou em <testes>.` |
+| Regra trazida | `✅ <código> trazida para <base>; log e índice anotados.` |
+| Regra recusada | `<código> recusada: não volta enquanto o texto da skill for o mesmo; a sua base não foi alterada.` |
+| Regra adiada | `<código> adiada: volta na próxima revisão; a sua base não foi alterada.` |
+| Já decidida | `ℹ️ esta versão de <código> já foi decidida em <DD/MM/AAAA> (<decisão>); nada foi gravado.` |
+| Retomada das novidades | `↻ <k> de <n> regras já decididas; faltam <m>.` |
+| Fim das novidades | `✅ <t> trazidas · <r> recusadas · <a> adiadas` |
+
+Na ficha de cada regra nova ou mudada, as datas vão em DD/MM/AAAA, a base pelo nome (Ativos, Receitas e
+passivos…), e a última linha é sempre `A skill recomenda; o contador decide e responde.` No registro
+`sdd/NBC_SEMENTE.md`, a data e a hora vão em UTC (`AAAA-MM-DDTHH:MMZ`).
 
 No relatório: logo abaixo do cabeçalho, `Esta revisão não é aconselhamento contábil; as bases são suas e podem conter
 erro.`; na última linha, `A skill recomenda; o contador decide e responde.` Nunca um selo, nota ou frase do tipo "o
@@ -69,7 +90,7 @@ sistema está de acordo com as NBC": a responsabilidade é do contador.
 
 Situação: 1ª revisão do projeto; o script avisou que o escopo não existe. As 3 perguntas vão numa mensagem só.
 
-**Status** — `Revisão NBC: ✅ 1 Base · ▶️ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final`
+**Status** — `Revisão NBC: ✅ 1 Base · ▶️ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
 
 **O que foi feito** — ✅ base NBC instalada: 9 bases, 379 regras em sdd/kb/ — agora é sua; a skill nunca a
 sobrescreve. As 9 chegam marcadas "PENDENTE DE REVISÃO": você as revisa quando quiser, pondo o seu nome no
@@ -105,7 +126,7 @@ justo. Responda pelos números ("1 microentidade, 2 nenhum, 3 2026").
 Situação: o DEFINE de um conciliador bancário de microentidade tem 23 testes de aceitação; o relatório tem 3
 achados, e este é o 1º. A base `nbc-pequenas-e-micro` ainda não foi revisada pelo aluno.
 
-**Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ▶️ 8 Suas decisões · ⬜ 9 Conferência final`
+**Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ▶️ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
 
 **O que foi feito** — 📋 revisão NBC: 3 achados — 3 perguntas. O revisor conferiu os 23 testes de aceitação contra
 as 41 regras que valem para microentidade em 2026: 20 de acordo, 1 divergente, 1 incompleto e 1 requisito que falta.
@@ -150,7 +171,7 @@ só os pendentes, na ordem do relatório.
 
 ## Exemplo 3 — a revisão gravou fora do relatório (parada ⏸️ na etapa 6)
 
-**Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ⏸️ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final`
+**Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ⏸️ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
 
 🛑 a revisão gravou fora do relatório: `sdd/features/DEFINE_CONCILIADOR.md`. Nada foi apagado; a revisão foi
 descartada.
@@ -170,7 +191,7 @@ Quando terminar, me peça de novo, eu continuo daqui.
 
 ## Exemplo 4 — o fim (etapa 9 — Conferência final)
 
-**Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ✅ 8 Suas decisões · ✅ 9 Conferência final`
+**Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ✅ 8 Suas decisões · ✅ 9 Conferência final · ➖ 10 Novidades`
 
 **O que foi feito** — Você escolheu **aplicar** no achado 3: o requisito que falta entrou como teste 24. A conferência
 final aprovou as 3 decisões, com nome, data e hora. 2 aplicados · 1 recusado · 0 adiados; o DEFINE mudou nos testes
@@ -179,3 +200,70 @@ final aprovou as 3 decisões, com nome, data e hora. 2 aplicados · 1 recusado �
 A skill recomenda; o contador decide e responde.
 
 **Próximo passo** — Siga para o Design: `/sdd-design sdd/features/DEFINE_CONCILIADOR.md`.
+
+## Exemplo 5 — a oferta das novidades (fim da etapa 9, começo da etapa 10)
+
+Situação: o aluno atualizou o pacote; no começo da revisão, a etapa 1 disse, em 1 linha e sem pergunta,
+`ℹ️ a versão 1.1.0 da skill traz 3 regras novas e 2 mudadas (Ativos: 2 · Receitas e passivos: 3); a sua base não foi alterada.`
+A revisão terminou com 2 achados aplicados. Agora vem a oferta, na mesma resposta do fim.
+
+**Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ✅ 8 Suas decisões · ✅ 9 Conferência final · ▶️ 10 Novidades`
+
+**O que foi feito** — A conferência final aprovou as 2 decisões, com nome, data e hora. 2 aplicados · 0 recusados ·
+0 adiados; o DEFINE mudou nos testes 4 e 9.
+
+A skill recomenda; o contador decide e responde.
+
+**Agora: etapa 10 — Novidades** — A versão nova da skill traz 5 regras novas ou mudadas para as suas bases de
+Ativos e de Receitas e passivos. A sua base não mudou: você vê cada regra, com o texto de hoje e o da versão nova,
+e decide uma por vez.
+
+**Sua decisão** — [auto · de rotina] **Quer ver agora as 5 regras novas ou mudadas da skill?**
+- **ver agora** (recomendado) — mostro uma regra por vez, com o antes e o depois; nada entra na sua base sem o seu
+  "trazer".
+- **na próxima revisão** — nada muda agora; a próxima revisão das NBC avisa de novo.
+- **não sei** — explico em 2 frases o que cada escolha faz na sua base e repito a pergunta.
+
+**Próximo passo** — Com "ver agora", mostro a regra 1 de 5; senão, sigo para o Design.
+
+## Exemplo 6 — uma ficha, com regra que substitui outra (etapa 10 — Novidades)
+
+Situação (ilustrativa: na base de hoje nenhuma regra substitui outra): é a regra 2 de 5. A regra nova
+`TG06-49-JUROS-2027` substitui a regra `TG06-49-JUROS`, que o aluno tinha editado na base dele.
+
+**Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ✅ 8 Suas decisões · ✅ 9 Conferência final · ▶️ 10 Novidades`
+
+**O que foi feito** — Você escolheu **trazer** na regra 1 de 5: ✅ TG27-16-CUSTO trazida para nbc-ativos; log e
+índice anotados.
+
+**Agora: etapa 10 — Novidades** — Regra 2 de 5 · Ativos · TG06-49-JUROS-2027 — Em 2027, juros do arrendamento vão
+para a categoria de financiamento da DRE.
+
+- **Norma:** Revisão NBC 31 (Revisão CPC 28) · alteração 13, itens 49 e C1E da NBC TG 06.
+- **Vale:** de 01/01/2027, sem data final. Esta regra substitui TG06-49-JUROS a partir de 01/01/2027; trazer traz
+  as duas (a antiga ganha data final em 31/12/2026).
+- **Tipo:** nova.
+- ⚠️ você mudou esta regra na sua base (a antiga, TG06-49-JUROS). Trazer troca o seu texto; ele fica guardado em
+  `sdd/NBC_SEMENTE.md`.
+- **Hoje a sua base diz:** não tem a regra nova; a antiga diz o texto que você escreveu nela.
+- **A versão nova diz:** "Com a NBC TG 51, a despesa de juros do passivo de arrendamento é classificada na
+  categoria de financiamento da demonstração do resultado." A antiga continua igual, valendo até 31/12/2026.
+
+A skill recomenda; o contador decide e responde.
+
+**Sua decisão** — [D2 · muda o produto] **Trago para a sua base a regra nova dos juros do arrendamento, junto com a data final da antiga?**
+- **adiar** (recomendado) — nada muda agora e a regra volta na próxima revisão: você mudou a antiga, e vale
+  comparar o seu texto com o da versão nova com calma antes de trocar.
+- **trazer para a minha base** — as duas entram na sua base de Ativos, com o log e o índice anotados; o seu texto da
+  antiga fica guardado em `sdd/NBC_SEMENTE.md`, com o seu nome, a data e a hora.
+- **recusar (com o motivo)** — nada muda na base; preciso do seu motivo, que fica em `sdd/NBC_SEMENTE.md`, e a regra
+  não volta enquanto o texto da skill for o mesmo.
+- **não sei** — mostro as duas regras inteiras, o seu texto e o da versão nova, e repito a pergunta.
+
+**Próximo passo** — Gravo a sua decisão em sdd/NBC_SEMENTE.md e mostro a regra 3 de 5.
+
+Recusar sem motivo segue o Exemplo 2: não grave nada e repita só a pergunta do motivo. A regra já decidida que
+aparecer de novo (a conversa caiu depois da gravação) não é perguntada: diga
+`ℹ️ esta versão de TG06-49-JUROS-2027 já foi decidida em 03/02/2027 (trazer); nada foi gravado.` e siga. Ao voltar
+no meio da lista: `↻ 2 de 5 regras já decididas; faltam 3.` No fim: `✅ 3 trazidas · 1 recusada · 1 adiada`, a
+linha **A skill recomenda; o contador decide e responde.** e o próximo passo do fluxo.

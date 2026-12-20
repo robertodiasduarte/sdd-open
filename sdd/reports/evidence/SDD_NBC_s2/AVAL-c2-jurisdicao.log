@@ -1,0 +1,67 @@
+$ /usr/bin/python3 -I -B <temporario>/sondas/juris.py <projeto> <temporario>
+instalar: exit 0
+
+### A5_PERU
+DEFINE: A granja faz criação de peru e frango em Santa Catarina; o balanço mensal mede o estoque de aves.
+linha: **Jurisdição:** "criação de peru"
+$ python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/juris/sdd/reviews/NBC_REVIEW_A5_PERU.md <temporario>/juris/sdd/features/DEFINE_A5_PERU.md --fase final
+  → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "criação de peru" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na linha Jurisdição
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+[exit=1]
+
+### SEM_LINHA
+DEFINE: A granja faz criação de peru e frango em Santa Catarina; o balanço mensal mede o estoque de aves.
+linha: **Jurisdição:** (ausente)
+$ python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/juris/sdd/reviews/NBC_REVIEW_SEM_LINHA.md <temporario>/juris/sdd/features/DEFINE_SEM_LINHA.md --fase final
+  → fora da jurisdição sem o trecho do DEFINE que nomeia o país (falta a linha **Jurisdição:**); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na linha Jurisdição
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+[exit=1]
+
+### FORA_DO_DEFINE
+DEFINE: A granja faz criação de peru e frango em Santa Catarina; o balanço mensal mede o estoque de aves.
+linha: **Jurisdição:** "escritório em Portugal"
+$ python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/juris/sdd/reviews/NBC_REVIEW_FORA_DO_DEFINE.md <temporario>/juris/sdd/features/DEFINE_FORA_DO_DEFINE.md --fase final
+  → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "escritório em Portugal" não está no DEFINE); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na linha Jurisdição
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+[exit=1]
+
+### SEM_PAIS
+DEFINE: A granja faz criação de peru e frango em Santa Catarina; o balanço mensal mede o estoque de aves.
+linha: **Jurisdição:** "granja faz criação de peru e frango em Santa Catarina"
+$ python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/juris/sdd/reviews/NBC_REVIEW_SEM_PAIS.md <temporario>/juris/sdd/features/DEFINE_SEM_PAIS.md --fase final
+  → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "granja faz criação de peru e frango em Santa Catarina" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na linha Jurisdição
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+[exit=1]
+
+### PORTUGAL_OK
+DEFINE: O escritório de contabilidade fica em Portugal; o balanço e a demonstração do resultado seguem o SNC.
+linha: **Jurisdição:** "O escritório de contabilidade fica em Portugal"
+$ python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/juris/sdd/reviews/NBC_REVIEW_PORTUGAL_OK.md <temporario>/juris/sdd/features/DEFINE_PORTUGAL_OK.md --fase final
+  → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase final
+[exit=0]
+
+### PERU_MAIUSCULO
+DEFINE: Peru e frango são criados em Santa Catarina; o balanço mensal mede o estoque de aves.
+linha: **Jurisdição:** "Peru e frango são criados em Santa Catarina"
+$ python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/juris/sdd/reviews/NBC_REVIEW_PERU_MAIUSCULO.md <temporario>/juris/sdd/features/DEFINE_PERU_MAIUSCULO.md --fase final
+  → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase final
+[exit=0]
+
+### GALINHA_ANGOLA
+DEFINE: A granja cria galinha d'Angola em Goiás; o balanço mensal mede o estoque de aves.
+linha: **Jurisdição:** "galinha d'Angola"
+$ python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/juris/sdd/reviews/NBC_REVIEW_GALINHA_ANGOLA.md <temporario>/juris/sdd/features/DEFINE_GALINHA_ANGOLA.md --fase final
+  → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase final
+[exit=0]
+
+### PORTUGAL_MINUSCULO
+DEFINE: a empresa fica em portugal; o balanço segue o SNC.
+linha: **Jurisdição:** "a empresa fica em portugal"
+$ python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/juris/sdd/reviews/NBC_REVIEW_PORTUGAL_MINUSCULO.md <temporario>/juris/sdd/features/DEFINE_PORTUGAL_MINUSCULO.md --fase final
+  → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "a empresa fica em portugal" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o trecho na linha Jurisdição
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+[exit=1]
+[exit=0]

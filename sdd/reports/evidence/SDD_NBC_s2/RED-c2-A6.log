@@ -1,0 +1,57 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k Jurisdicao
+# ciclo 2 do avaliador (ACHADO-C2-1): só o teste novo de homônimo deve falhar; o de forma de país já passa
+.......
+======================================================================
+FAIL: test_at009_homonimo_de_pais_so_vale_na_forma_de_pais (test_f79_nbc_s2.Jurisdicao) [Peru e frango são criados em Santa Catarina]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1542, in test_at009_homonimo_de_pais_so_vale_na_forma_de_pais
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at009_homonimo_de_pais_so_vale_na_forma_de_pais (test_f79_nbc_s2.Jurisdicao) [galinha d'Angola]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1542, in test_at009_homonimo_de_pais_so_vale_na_forma_de_pais
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at009_homonimo_de_pais_so_vale_na_forma_de_pais (test_f79_nbc_s2.Jurisdicao) [galinha d’Angola]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1542, in test_at009_homonimo_de_pais_so_vale_na_forma_de_pais
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at009_homonimo_de_pais_so_vale_na_forma_de_pais (test_f79_nbc_s2.Jurisdicao) [galinha de Angola]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1542, in test_at009_homonimo_de_pais_so_vale_na_forma_de_pais
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at009_homonimo_de_pais_so_vale_na_forma_de_pais (test_f79_nbc_s2.Jurisdicao) [carne de Peru]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1542, in test_at009_homonimo_de_pais_so_vale_na_forma_de_pais
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.669s
+
+FAILED (failures=5)

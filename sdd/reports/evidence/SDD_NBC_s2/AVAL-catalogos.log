@@ -1,0 +1,14 @@
+$ python3 -I <temporario>/sonda_catalogo.py  # (cwd = raiz do projeto)
+linhas de catálogo: 109
+linhas com nº de células != cabeçalho: 0
+  CFC direto: 4
+  archive→CFC: 41
+  outro (texto/pasta local): 31
+  outro (www.cpc.org.br): 11
+  outro (www.crcrs.org.br): 1
+  outro (www.legisweb.com.br): 20
+  outro (www.mprj.mp.br): 1
+URLs citadas em mais de um catálogo: 20
+mesma URL com SHA diferente: ['https://www.cpc.org.br/CPC/Documentos-Emitidos/Revisoes']
+mesmo ID com origem/SHA diferente: []
+IDs distintos: 77

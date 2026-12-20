@@ -1,0 +1,100 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k RevisaoExternaDaRelease -k test_at008_entrada_errada
+# revisão externa da release (R1–R4): os testes novos falham antes do conserto
+FFF
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quando com segundo 99]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1391, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertNotEqual(rc, 0, out)
+AssertionError: 0 == 0 :   → ✅ TG27-16-CUSTO trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-16-CUSTO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem com barra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1395, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertFalse((self.p / "sdd" / "NBC_SEMENTE.md").exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem com controle]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1395, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertFalse((self.p / "sdd" / "NBC_SEMENTE.md").exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem longo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1395, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertFalse((self.p / "sdd" / "NBC_SEMENTE.md").exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--motivo com barra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1395, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertFalse((self.p / "sdd" / "NBC_SEMENTE.md").exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--motivo longo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1395, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertFalse((self.p / "sdd" / "NBC_SEMENTE.md").exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem com quebra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1395, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertFalse((self.p / "sdd" / "NBC_SEMENTE.md").exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--motivo com quebra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1395, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertFalse((self.p / "sdd" / "NBC_SEMENTE.md").exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_at006_cadeia_de_substituicoes_vem_inteira_e_fecha_as_vigencias (test_f79_nbc_s2.RevisaoExternaDaRelease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1508, in test_at006_cadeia_de_substituicoes_vem_inteira_e_fecha_as_vigencias
+    self.assertIn("TG06-ANTIGA", ficha)
+AssertionError: 'TG06-ANTIGA' not found in 'regra 1 de 4 · nbc-ativos · TG06-NOVISSIMA — Arrendamento no balanço, revisão de 2028\n  Norma: NBC TG 06 (R4) — Arrendamentos · item 23\n  Vale: de 01/01/2028, sem data final\n  Tipo: nova\n  Par: esta regra substitui TG06-NOVA a partir de 01/01/2028; trazer traz as duas (a antiga ganha data final em 31/12/2027)\n  Editada por você: não\n  Hoje a sua base diz:\n      não tem esta regra\n  Hoje a sua base diz (TG06-NOVA):\n      não tem esta regra\n  A versão nova diz:\n      A taxa incremental passa a ser revista a cada ano.\n  A versão nova diz (TG06-NOVA, vale de 01/01/2027 até 31/12/2027):\n      O arrendatário reconhece o direito de uso, o passivo de arrendamento e os juros pela taxa nova.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\n'
+
+======================================================================
+FAIL: test_at007_registro_sem_escrita_nao_perde_o_texto_editado (test_f79_nbc_s2.RevisaoExternaDaRelease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1484, in test_at007_registro_sem_escrita_nao_perde_o_texto_editado
+    self.assertEqual(arvore(self.p), antes, "gravou a base sem conseguir registrar")
+AssertionError: {'sdd[412 chars]': '5cee113a2b5d06f16037fdd39a439e4c4ba8079f19[1038 chars]8f8'} != {'sdd[412 chars]': '5bac6bf7db91ec5486066cbc34b2da4a097d3e91da[1038 chars]8f8'}
+Diff is 1863 characters long. Set self.maxDiff to None to see it. : gravou a base sem conseguir registrar
+
+======================================================================
+FAIL: test_at012_linha_de_tabela_no_texto_que_saiu_nao_vale_como_decisao (test_f79_nbc_s2.RevisaoExternaDaRelease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1529, in test_at012_linha_de_tabela_no_texto_que_saiu_nao_vale_como_decisao
+    self.assertIn("TG27-C-NOVA", [f[3] for f in fichas], "a linha do texto arquivado escondeu a novidade")
+AssertionError: 'TG27-C-NOVA' not found in ['TG06-NOVA', 'TG25-14-PROVISAO'] : a linha do texto arquivado escondeu a novidade
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.176s
+
+FAILED (failures=11)
+[exit=1]

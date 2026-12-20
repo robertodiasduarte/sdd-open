@@ -1,0 +1,47 @@
+name: nbc-cfc
+
+# F79 s2: conferência mensal das fontes das 9 bases NBC (sdd/kb/nbc-*) com o site do CFC.
+#
+# O robô só lê: baixa cada fonte com endereço público, compara o SHA-256 com o catálogo e lê as listas de normas.
+# Nada é gravado no repositório. Com algo a avisar (exit 10 do conferir), abre a issue do mês ou edita a aberta.
+# Sem nada a avisar (exit 0), nenhuma issue. Sem modelo de IA; o único token é o do próprio GitHub.
+# A lógica fica em scripts/nbc_cfc.py, testada em tests/test_f79_nbc_s2.py (AT-004).
+
+on:
+  schedule:
+    - cron: "17 9 1 * *"   # dia 1 de cada mês, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# R3 da revisão externa da release (rodada 2): o agendado e um disparo manual nunca rodam juntos; o 2º espera o 1º
+# e acha a issue do mês já aberta, então edita em vez de abrir outra
+concurrency:
+  group: nbc-cfc
+  cancel-in-progress: false
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - id: c
+        name: Conferir as fontes no CFC
+        run: |
+          rc=0
+          python3 -I scripts/nbc_cfc.py conferir . --aviso "$RUNNER_TEMP/aviso.md" --titulo "$RUNNER_TEMP/titulo.txt" || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" != 0 ] && [ "$rc" != 10 ]; then exit "$rc"; fi
+
+      - if: steps.c.outputs.rc == '10'
+        name: Abrir ou atualizar a issue do mês
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 -I scripts/nbc_cfc.py publicar --aviso "$RUNNER_TEMP/aviso.md" --titulo "$RUNNER_TEMP/titulo.txt"

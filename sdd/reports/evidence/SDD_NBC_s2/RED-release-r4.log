@@ -1,0 +1,55 @@
+$ python3 -m unittest -k aviso_que_nao_grava -k sem_fcntl_a_trava tests/test_f79_nbc_s2.py
+F
+======================================================================
+FAIL: test_at001_aviso_que_nao_grava_sai_com_erro_claro_e_sem_exit_10 (test_f79_nbc_s2.Conferir) [aviso]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 355, in test_at001_aviso_que_nao_grava_sai_com_erro_claro_e_sem_exit_10
+    self.assertNotIn("Traceback", out)
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<projeto>/scripts/nbc_cfc.py", line 652, in <module>\n    sys.exit(main())\n  File "<projeto>/scripts/nbc_cfc.py", line 629, in main\n    return cmd_conferir(a)\n  File "<projeto>/scripts/nbc_cfc.py", line 465, in cmd_conferir\n    Path(a.aviso).write_text("\\n".join(corpo), encoding="utf-8")\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1275, in write_text\n    with self.open(mode=\'w\', encoding=encoding, errors=errors) as f:\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: \'<temporario>/sem-pasta/aviso.txt\'\n'
+
+======================================================================
+FAIL: test_at001_aviso_que_nao_grava_sai_com_erro_claro_e_sem_exit_10 (test_f79_nbc_s2.Conferir) [titulo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 355, in test_at001_aviso_que_nao_grava_sai_com_erro_claro_e_sem_exit_10
+    self.assertNotIn("Traceback", out)
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<projeto>/scripts/nbc_cfc.py", line 652, in <module>\n    sys.exit(main())\n  File "<projeto>/scripts/nbc_cfc.py", line 629, in main\n    return cmd_conferir(a)\n  File "<projeto>/scripts/nbc_cfc.py", line 469, in cmd_conferir\n    Path(a.titulo).write_text(titulo + "\\n", encoding="utf-8")\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1275, in write_text\n    with self.open(mode=\'w\', encoding=encoding, errors=errors) as f:\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: \'<temporario>/sem-pasta/titulo.txt\'\n'
+
+======================================================================
+FAIL: test_at012_sem_fcntl_a_trava_usa_a_do_windows (test_f79_nbc_s2.InterrupcaoNoTrazer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1634, in test_at012_sem_fcntl_a_trava_usa_a_do_windows
+    self.assertEqual(rc, 1, out + err)
+AssertionError: 0 != 1 :   → ✅ TG27-C-NOVA trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-C-NOVA
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.584s
+
+FAILED (failures=3)
+[exit=1]
+
+# O teste da trava foi corrigido: ler a árvore depois de travar soltava o lockf do próprio teste (no POSIX, fechar
+# qualquer arquivo da trava solta as travas do processo). Rodado de novo, contra o nbc_review.py do commit anterior:
+$ python3 -m unittest -k aviso_que_nao_grava -k sem_fcntl_a_trava tests/test_f79_nbc_s2.py
+F
+======================================================================
+FAIL: test_at012_sem_fcntl_a_trava_usa_a_do_windows (test_f79_nbc_s2.InterrupcaoNoTrazer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1634, in test_at012_sem_fcntl_a_trava_usa_a_do_windows
+    self.assertEqual(rc, 1, out + err)
+AssertionError: 0 != 1 :   → ✅ TG27-C-NOVA trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-C-NOVA
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.698s
+
+FAILED (failures=1)
+[exit=1]

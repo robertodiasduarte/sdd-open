@@ -1,0 +1,174 @@
+$ python3 -m unittest -k trazer_interrompido -k dois_decidir_ao_mesmo_tempo -k link_da_pasta_irma tests/test_f79_nbc_s2.py
+FF
+======================================================================
+FAIL: test_at010_link_da_pasta_irma_trocado_reprova (test_f79_nbc_s2.FronteiraDaSkill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1836, in test_at010_link_da_pasta_irma_trocado_reprova
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+
+
+======================================================================
+FAIL: test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando (test_f79_nbc_s2.InterrupcaoNoTrazer) (falha_em='rules/TG06-ANTIGA.md', adiada_antes=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1625, in test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando
+    self.assertEqual([c[6] for c in trazer["TG06-NOVA"]], ["—"], trazer)
+AssertionError: Lists differ: ['20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b'] != ['—']
+
+First differing element 0:
+'20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b'
+'—'
+
+- ['20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b']
++ ['—'] : {'TG06-ANTIGA': [['2027-02-03T14:05Z', 'TG06-ANTIGA', 'nbc-ativos', 'trazer', 'Contadora Exemplo', 'd379da96f27b461f83b6c7d36d0a0e584c0349248d329eda4b10681e8968bdf4', '0d67f7ee9c54ce1886b496b356167c6a23b175b4fc10b13897bc31e6ec291219', 'd379da96f27b461f83b6c7d36d0a0e584c0349248d329eda4b10681e8968bdf4', '—']], 'TG06-NOVA': [['2027-02-03T14:05Z', 'TG06-NOVA', 'nbc-ativos', 'trazer', 'Contadora Exemplo', '20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b', '20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b', '20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b', '—']]}
+
+======================================================================
+FAIL: test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando (test_f79_nbc_s2.InterrupcaoNoTrazer) (falha_em='rules/TG06-ANTIGA.md', adiada_antes=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1614, in test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando
+    self.assertIn("TG06-NOVA", ids, out)
+AssertionError: 'TG06-NOVA' not found in ['TG06-ANTIGA', 'TG27-16-CUSTO', 'TG27-C-NOVA', 'TG25-14-PROVISAO'] : ℹ️ a semente da sdd-nbc-review 1.1.0 traz 4 regra(s) para decidir (1 nova(s) · 3 mudada(s)); a sua base não foi alterada.
+
+regra 1 de 4 · nbc-ativos · TG06-ANTIGA — Arrendamento no balanço
+  Norma: NBC TG 06 (R3) — Arrendamentos · item 22
+  Vale: de 01/01/2019 até 31/12/2026
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      O arrendatário reconhece o direito de uso e o passivo de arrendamento.
+  A versão nova diz:
+      O arrendatário reconhece o direito de uso e o passivo de arrendamento.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 2 de 4 · nbc-ativos · TG27-16-CUSTO — Imobilizado: o que entra no custo
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado · item 16
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      O custo do imobilizado inclui o preço de compra e os gastos para pôr o bem em uso.
+  A versão nova diz:
+      O custo do imobilizado inclui o preço de compra, os tributos não recuperáveis e os gastos para pôr o bem em uso.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 3 de 4 · nbc-ativos · TG27-C-NOVA — Peças sobressalentes
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado · item 8
+  Vale: de 01/01/2018, sem data final
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta regra
+  A versão nova diz:
+      Peças sobressalentes relevantes entram no imobilizado.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 4 de 4 · nbc-receitas-e-passivos · TG25-14-PROVISAO — Regra TG25-14-PROVISAO
+  Norma: NBC TG 25 (R2) — Provisões · item 14
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      Reconhece-se provisão quando a saída de recursos é provável.
+  A versão nova diz:
+      Reconhece-se provisão quando a saída de recursos é provável e o valor é estimável com confiança.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 4 regra(s) para decidir
+
+
+======================================================================
+FAIL: test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando (test_f79_nbc_s2.InterrupcaoNoTrazer) (falha_em='rules/TG06-NOVA.md', adiada_antes=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1627, in test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando
+    self.assertEqual(self.entradas_do_log("TG06-NOVA"), 1, "o log ficou com a entrada duplicada")
+AssertionError: 2 != 1 : o log ficou com a entrada duplicada
+
+======================================================================
+FAIL: test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando (test_f79_nbc_s2.InterrupcaoNoTrazer) (falha_em='nbc-ativos/index.md', adiada_antes=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1625, in test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando
+    self.assertEqual([c[6] for c in trazer["TG06-NOVA"]], ["—"], trazer)
+AssertionError: Lists differ: ['20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b'] != ['—']
+
+First differing element 0:
+'20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b'
+'—'
+
+- ['20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b']
++ ['—'] : {'TG06-ANTIGA': [['2027-02-03T14:05Z', 'TG06-ANTIGA', 'nbc-ativos', 'trazer', 'Contadora Exemplo', 'd379da96f27b461f83b6c7d36d0a0e584c0349248d329eda4b10681e8968bdf4', 'd379da96f27b461f83b6c7d36d0a0e584c0349248d329eda4b10681e8968bdf4', 'd379da96f27b461f83b6c7d36d0a0e584c0349248d329eda4b10681e8968bdf4', '—']], 'TG06-NOVA': [['2027-02-03T14:05Z', 'TG06-NOVA', 'nbc-ativos', 'trazer', 'Contadora Exemplo', '20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b', '20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b', '20471e21ab2868615eac64bbb40d20bcc0152b8cb46af098d6bc07317cdea14b', '—']]}
+
+======================================================================
+FAIL: test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando (test_f79_nbc_s2.InterrupcaoNoTrazer) (falha_em='nbc-ativos/index.md', adiada_antes=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1614, in test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando
+    self.assertIn("TG06-NOVA", ids, out)
+AssertionError: 'TG06-NOVA' not found in ['TG27-16-CUSTO', 'TG27-C-NOVA', 'TG25-14-PROVISAO'] : ℹ️ a semente da sdd-nbc-review 1.1.0 traz 3 regra(s) para decidir (1 nova(s) · 2 mudada(s)); a sua base não foi alterada.
+
+regra 1 de 3 · nbc-ativos · TG27-16-CUSTO — Imobilizado: o que entra no custo
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado · item 16
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      O custo do imobilizado inclui o preço de compra e os gastos para pôr o bem em uso.
+  A versão nova diz:
+      O custo do imobilizado inclui o preço de compra, os tributos não recuperáveis e os gastos para pôr o bem em uso.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 2 de 3 · nbc-ativos · TG27-C-NOVA — Peças sobressalentes
+  Norma: NBC TG 27 (R4) — Ativo Imobilizado · item 8
+  Vale: de 01/01/2018, sem data final
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta regra
+  A versão nova diz:
+      Peças sobressalentes relevantes entram no imobilizado.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 3 de 3 · nbc-receitas-e-passivos · TG25-14-PROVISAO — Regra TG25-14-PROVISAO
+  Norma: NBC TG 25 (R2) — Provisões · item 14
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      Reconhece-se provisão quando a saída de recursos é provável.
+  A versão nova diz:
+      Reconhece-se provisão quando a saída de recursos é provável e o valor é estimável com confiança.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 3 regra(s) para decidir
+
+
+======================================================================
+FAIL: test_at012_dois_decidir_ao_mesmo_tempo_o_segundo_espera_a_vez (test_f79_nbc_s2.InterrupcaoNoTrazer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1580, in test_at012_dois_decidir_ao_mesmo_tempo_o_segundo_espera_a_vez
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → ✅ TG27-C-NOVA trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-C-NOVA
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.739s
+
+FAILED (failures=7)
+[exit=1]

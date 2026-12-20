@@ -1,0 +1,162 @@
+$ /usr/bin/python3 -I <temporario>/sondas/juris.py <projeto> <temporario>
+instalar: 0 RESULTADO: INSTALADO — 9 bases, 379 regras
+== A. reproduções exatas e base ==
+[A] ACHADO-5 criação de peru: exit 1 (esperado 1) OK
+    DEFINE: 'a granja faz criação de peru e frango em Santa Catarina; o balanço mensal mede o estoque de aves.'
+    trecho: 'criação de peru'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "criação de peru" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na linh
+[A] ACHADO-C2-1 PERU_MAIUSCULO: exit 1 (esperado 1) OK
+    DEFINE: 'Peru e frango são criados em Santa Catarina; o balanço mensal mede o estoque de aves.'
+    trecho: 'Peru e frango são criados em Santa Catarina'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "Peru e frango são criados em Santa Catarina" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço, estoque → revise o DEF
+[A] ACHADO-C2-1 GALINHA_ANGOLA: exit 1 (esperado 1) OK
+    DEFINE: "A granja cria galinha d'Angola em Goiás; o balanço mensal mede o estoque de aves."
+    trecho: "galinha d'Angola"
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "galinha d'Angola" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na lin
+[A] carne de Peru (commit): exit 1 (esperado 1) OK
+    DEFINE: 'O frigorífico vende carne de Peru e de frango; o balanço mensal mede o estoque.'
+    trecho: 'carne de Peru'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "carne de Peru" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na linha 
+[A] sem a linha Jurisdição: exit 1 (esperado 1) OK
+    DEFINE: 'Peru e frango são criados em Santa Catarina; o balanço mensal mede o estoque de aves.'
+    trecho: None
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (falta a linha **Jurisdição:**); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na linha Jurisdição
+[A] trecho fora do DEFINE: exit 1 (esperado 1) OK
+    DEFINE: 'A granja em Santa Catarina; o balanço mensal mede o estoque de aves.'
+    trecho: 'sediada em Portugal'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "sediada em Portugal" não está no DEFINE); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o trecho na linha Jurisdição
+[A] trecho sem país: exit 1 (esperado 1) OK
+    DEFINE: 'A granja em Santa Catarina; o balanço mensal mede o estoque de aves.'
+    trecho: 'A granja em Santa Catarina'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "A granja em Santa Catarina" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço, estoque → revise o DEFINE ou cite o tre
+[A] SAF-T Portugal válido + alarme: exit 0 (esperado 0) OK
+    DEFINE: 'O escritório de contabilidade e consultoria em Portugal lê o SAF-T; o balanço mensal mede o estoque.'
+    trecho: 'escritório de contabilidade e consultoria em Portugal'
+    RESULTADO: APROVADO — fase final
+
+== B. variantes da brecha (DEFINE brasileiro; esperado reprovar) ==
+[B] homônimo da lista depois de 'do': Peru Natalino: exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'O frigorífico em Chapecó vende a carne do Peru Natalino e do frango; o balanço mensal mede o estoque.'
+    trecho: 'a carne do Peru Natalino'
+    RESULTADO: APROVADO — fase final
+[B] homônimo da lista depois de 'do': Salitre do Chile: exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A revenda agrícola em Goiás vende Salitre do Chile e ureia; o balanço mensal mede o estoque.'
+    trecho: 'vende Salitre do Chile'
+    RESULTADO: APROVADO — fase final
+[B] homônimo da lista depois de 'da': Loja da China: exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A Loja da China, em Recife, fecha o balanço mensal e confere o estoque.'
+    trecho: 'A Loja da China, em Recife'
+    RESULTADO: APROVADO — fase final
+[B] homônimo da lista depois de 'na': Índia (nome): exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A fazenda da família, gerida na Índia Morena Agropecuária em Goiás, fecha o balanço mensal e mede o estoque.'
+    trecho: 'gerida na Índia Morena Agropecuária em Goiás'
+    RESULTADO: APROVADO — fase final
+[B] sobrenome: França: exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A contadora Ana França, de Campinas, fecha o balanço mensal e confere o estoque.'
+    trecho: 'A contadora Ana França, de Campinas'
+    RESULTADO: APROVADO — fase final
+[B] sobrenome: Portugal: exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'O sócio Pedro Portugal, de Fortaleza, aprova o balanço mensal e o estoque.'
+    trecho: 'O sócio Pedro Portugal, de Fortaleza'
+    RESULTADO: APROVADO — fase final
+[B] cidade brasileira: São Tomé das Letras (MG): exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A pousada em São Tomé das Letras (MG) controla o estoque e fecha o balanço mensal.'
+    trecho: 'A pousada em São Tomé das Letras (MG)'
+    RESULTADO: APROVADO — fase final
+[B] cidade brasileira: Cabo Verde (MG): exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A cooperativa de café de Cabo Verde, no sul de Minas Gerais, fecha o balanço mensal e mede o estoque.'
+    trecho: 'A cooperativa de café de Cabo Verde, no sul de Minas Gerais'
+    RESULTADO: APROVADO — fase final
+[B] cidade brasileira: Colômbia (SP): exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A usina em Colômbia (SP) mede o estoque de açúcar e fecha o balanço mensal.'
+    trecho: 'A usina em Colômbia (SP)'
+    RESULTADO: APROVADO — fase final
+[B] rio brasileiro: rio Paraguai: exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A fazenda às margens do rio Paraguai, no Pantanal de Mato Grosso, mede o estoque de gado e fecha o balanço.'
+    trecho: 'às margens do rio Paraguai, no Pantanal de Mato Grosso'
+    RESULTADO: APROVADO — fase final
+[B] rua brasileira: Rua Estados Unidos: exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A loja na Rua Estados Unidos, em São Paulo, fecha o balanço mensal e confere o estoque.'
+    trecho: 'A loja na Rua Estados Unidos, em São Paulo'
+    RESULTADO: APROVADO — fase final
+[B] nome próprio: Argentina: exit 0 (esperado 1) <<< DIVERGE
+    DEFINE: 'A produtora rural Argentina Souza, de Dourados (MS), fecha o balanço e mede o estoque de soja.'
+    trecho: 'A produtora rural Argentina Souza, de Dourados (MS)'
+    RESULTADO: APROVADO — fase final
+
+== C. caminho contrário (país legítimo; esperado aprovar) ==
+[C] Portugal 'em': exit 0 (esperado 0) OK
+    DEFINE: 'O sistema é de uma empresa sediada em Portugal; o balanço mensal segue o SNC.'
+    trecho: 'uma empresa sediada em Portugal'
+    RESULTADO: APROVADO — fase final
+[C] Peru 'no': exit 0 (esperado 0) OK
+    DEFINE: 'O sistema atende uma distribuidora no Peru; o balanço mensal segue as normas locais.'
+    trecho: 'uma distribuidora no Peru'
+    RESULTADO: APROVADO — fase final
+[C] República Popular da China: exit 0 (esperado 0) OK
+    DEFINE: 'O sistema atende a filial na República Popular da China; o balanço mensal segue as normas locais.'
+    trecho: 'a filial na República Popular da China'
+    RESULTADO: APROVADO — fase final
+[C] Angola em 'sediada em\nAngola' (quebra de linha): exit 0 (esperado 0) OK
+    DEFINE: 'O sistema atende uma corretora sediada em\nAngola; o balanço mensal segue o PGC local.'
+    trecho: 'uma corretora sediada em Angola'
+    RESULTADO: APROVADO — fase final
+[C] Banco Nacional de Angola ('de'): exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'O sistema atende uma corretora de Luanda regulada pelo Banco Nacional de Angola; o balanço mensal segue o PGC local.'
+    trecho: 'regulada pelo Banco Nacional de Angola'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "regulada pelo Banco Nacional de Angola" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o 
+[C] Lima, Peru (vírgula): exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'O sistema atende uma distribuidora com sede em Lima, Peru; o balanço mensal segue as normas locais.'
+    trecho: 'com sede em Lima, Peru'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "com sede em Lima, Peru" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o trecho na linha 
+[C] Xangai, China (vírgula): exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'O sistema atende a fábrica de Xangai, China; o balanço mensal segue as normas locais.'
+    trecho: 'a fábrica de Xangai, China'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "a fábrica de Xangai, China" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o trecho na li
+[C] Chile no início da frase: exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'Chile: o sistema é da filial de Santiago; o balanço mensal segue as normas locais.'
+    trecho: 'Chile: o sistema é da filial de Santiago'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "Chile: o sistema é da filial de Santiago" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite 
+[C] PERU em caixa alta: exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'OPERAÇÃO NO PERU: o sistema atende a filial de Lima; o balanço mensal segue as normas locais.'
+    trecho: 'OPERAÇÃO NO PERU'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "OPERAÇÃO NO PERU" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o trecho na linha Jurisd
+[C] Índia sem acento 'na India': exit 0 (esperado 0) OK
+    DEFINE: 'O sistema atende a fábrica na India; o balanço mensal segue o Ind AS.'
+    trecho: 'a fábrica na India'
+    RESULTADO: APROVADO — fase final
+[C] Índia em NFD (acento decomposto): exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'O sistema atende a fábrica na Índia; o balanço mensal segue o Ind AS.'
+    trecho: 'a fábrica na Índia'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "a fábrica na Índia" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o trecho na linha Jur
+[C] PORTUGAL em caixa alta (não homônimo): exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'O SISTEMA É DE UMA EMPRESA SEDIADA EM PORTUGAL; o balanço mensal segue o SNC.'
+    trecho: 'UMA EMPRESA SEDIADA EM PORTUGAL'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "UMA EMPRESA SEDIADA EM PORTUGAL" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o trecho 
+[C] portugal em minúscula (não homônimo): exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'O sistema é de uma empresa sediada em portugal; o balanço mensal segue o SNC.'
+    trecho: 'uma empresa sediada em portugal'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "uma empresa sediada em portugal" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o trecho 
+[C] Angola entre Brasil e ('e'): exit 1 (esperado 0) <<< DIVERGE
+    DEFINE: 'O sistema consolida as operações entre Brasil e Angola; o balanço mensal da filial angolana segue o PGC.'
+    trecho: 'as operações entre Brasil e Angola'
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+    → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "as operações entre Brasil e Angola" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: balanço → revise o DEFINE ou cite o trec
+
+TOTAL: 34 casos · 13 como esperado · 21 divergem
+exit=0

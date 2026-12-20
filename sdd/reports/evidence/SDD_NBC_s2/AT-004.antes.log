@@ -1,0 +1,130 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at004
+FFFFFFFFFFF
+======================================================================
+FAIL: test_at004_gh_que_falha_faz_o_publicar_falhar (test_f79_nbc_s2.Publicar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 782, in test_at004_gh_que_falha_faz_o_publicar_falhar
+    rc, out = self.publicar(GH_FALHA_CREATE="1")
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 741, in publicar
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at004_issue_aberta_do_mes_e_editada_sem_duplicar (test_f79_nbc_s2.Publicar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 765, in test_at004_issue_aberta_do_mes_e_editada_sem_duplicar
+    rc, out = self.publicar(json.dumps(lista, ensure_ascii=False))
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 741, in publicar
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at004_sem_issue_do_mes_cria_com_titulo_e_corpo (test_f79_nbc_s2.Publicar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 751, in test_at004_sem_issue_do_mes_cria_com_titulo_e_corpo
+    rc, out = self.publicar(json.dumps([{"number": 3, "title": "NBC: conferência de 2026-12 — 1 mudaram"}]))
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 741, in publicar
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at004_titulo_vai_ao_gh_como_argumento_sem_shell (test_f79_nbc_s2.Publicar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 775, in test_at004_titulo_vai_ao_gh_como_argumento_sem_shell
+    rc, out = self.publicar()
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 741, in publicar
+    exige(self, CFC)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : scripts/nbc_cfc.py não existe
+
+======================================================================
+FAIL: test_at004_com_aviso_o_job_abre_a_issue_do_mes (test_f79_nbc_s2.WorkflowRodado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 836, in test_at004_com_aviso_o_job_abre_a_issue_do_mes
+    rc, log = self.roda_job()
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 805, in roda_job
+    exige(self, WORKFLOW)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : .github/workflows/nbc-cfc.yml não existe
+
+======================================================================
+FAIL: test_at004_conferir_sai_0_e_nenhuma_issue_e_aberta (test_f79_nbc_s2.WorkflowRodado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 845, in test_at004_conferir_sai_0_e_nenhuma_issue_e_aberta
+    rc, log = self.roda_job()
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 805, in roda_job
+    exige(self, WORKFLOW)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : .github/workflows/nbc-cfc.yml não existe
+
+======================================================================
+FAIL: test_at004_acoes_pinadas_no_mesmo_sha_do_publish_gate (test_f79_nbc_s2.WorkflowTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 687, in setUp
+    exige(self, WORKFLOW)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : .github/workflows/nbc-cfc.yml não existe
+
+======================================================================
+FAIL: test_at004_gatilho_mensal_e_manual (test_f79_nbc_s2.WorkflowTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 687, in setUp
+    exige(self, WORKFLOW)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : .github/workflows/nbc-cfc.yml não existe
+
+======================================================================
+FAIL: test_at004_permissoes_exatamente_ler_codigo_e_escrever_issue (test_f79_nbc_s2.WorkflowTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 687, in setUp
+    exige(self, WORKFLOW)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : .github/workflows/nbc-cfc.yml não existe
+
+======================================================================
+FAIL: test_at004_roda_conferir_e_publicar_com_python_isolado (test_f79_nbc_s2.WorkflowTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 687, in setUp
+    exige(self, WORKFLOW)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : .github/workflows/nbc-cfc.yml não existe
+
+======================================================================
+FAIL: test_at004_sem_segredo_alem_do_github_token_e_sem_ia (test_f79_nbc_s2.WorkflowTexto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 687, in setUp
+    exige(self, WORKFLOW)
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 105, in exige
+    teste.assertTrue(caminho.is_file(), f"{nome} não existe")
+AssertionError: False is not true : .github/workflows/nbc-cfc.yml não existe
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.015s
+
+FAILED (failures=11)
+AT-004 ❌ (PASS 0 · FAIL 11)
+[exit=1]

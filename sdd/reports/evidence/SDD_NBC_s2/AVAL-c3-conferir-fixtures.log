@@ -1,0 +1,166 @@
+$ /usr/bin/python3 -I <temporario>/sondas/cfc.py <projeto> <temporario>
+fontes com host do CFC no catálogo: 58 linhas; caminhos de arquivo servidos: 40
+
+### cenário igual (todas as fontes iguais; CFC-LISTA sem SHA, 3 pastas cortadas e o .aspx no catálogo)
+$ python3 -I scripts/nbc_cfc.py conferir <copia> --aviso aviso-igual.md --titulo titulo-igual.txt --config cfg.json --mes 2027-01
+exit=0 · 0.2 s · sdd/ da cópia igual: True · arquivos no TMPDIR do processo: 0
+RESULTADO: NADA A AVISAR — 52 igual(is) · 0 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+(nenhum arquivo de aviso gravado)
+pedidos: 41 · pedidos a endereço que não é PDF nem lista: []
+ACHADO-1 offline (exit 0 e nenhum aviso): NÃO FALHA
+linhas do CFC sem arquivo estável (rodapé): ['CFC-LISTA', 'CTG07R1', 'NBCTG03R3', 'NBCTG09R1', 'REVNBC29']
+
+### cenário tg27 (o PDF da NBC TG 27 com outro SHA)
+$ python3 -I scripts/nbc_cfc.py conferir <copia> --aviso aviso-tg27.md --titulo titulo-tg27.txt --config cfg.json --mes 2027-01
+exit=10 · 0.2 s · sdd/ da cópia igual: True · arquivos no TMPDIR do processo: 0
+RESULTADO: AVISO — 50 igual(is) · 1 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+→ NBC: conferência de 2027-01 — 1 mudou
+--- aviso ---
+Conferência mensal das fontes das bases NBC no site do CFC (2027-01).
+
+## Mudou
+
+O arquivo do CFC tem SHA-256 diferente do catálogo.
+
+- **NBCTG27R4** · NBC TG 27 (R4) — Ativo Imobilizado, cópia com as Revisões NBC 12, 16 e 18 · bases: nbc-agronegocio, nbc-ativos · regras: TG27-12-MANUTENCAO, TG27-16-CUSTO, TG27-20A-TESTE, TG27-22A-PORTADORA-CUSTO, TG27-23-A-PRAZO, TG27-29-SEM-REAVALIACAO, TG27-43-COMPONENTES, TG27-51-VIDA-UTIL, TG27-55-DEPRECIACAO, TG27-67-BAIXA e mais 2 · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG27(R4)_rev18.pdf
+
+57 fontes sem arquivo estável ficam fora da conferência (LegisWeb, CPC, pasta local, página de lista ou sem SHA-256).
+
+Para atualizar: peça ao agente "atualize as NBC a partir do aviso 2027-01". O robô só lê o CFC; nada foi gravado na base.
+--- título ---
+NBC: conferência de 2027-01 — 1 mudou
+pedidos ao PDF da TG 27: 1 (cada endereço baixado uma vez)
+AT-001 tg27: exit 10=True · '## Mudou'=True · NBCTG27R4 no aviso=True · 'Não conferida' ausente=True · 'É nova' ausente=True
+
+### cenário nova (lista com NBCTG99 nova, revisões de NBCTG16R2, ITG2002R1 e NBCTG47; NBCTG16R2 já citada)
+$ python3 -I scripts/nbc_cfc.py conferir <copia> --aviso aviso-nova.md --titulo titulo-nova.txt --config cfg.json --mes 2027-01
+exit=10 · 0.2 s · sdd/ da cópia igual: True · arquivos no TMPDIR do processo: 0
+RESULTADO: AVISO — 52 igual(is) · 0 mudou/mudaram · 4 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+→ NBC: conferência de 2027-01 — 4 novas
+--- aviso ---
+Conferência mensal das fontes das bases NBC no site do CFC (2027-01).
+
+## É nova
+
+Código das listas do CFC que nenhum catálogo cita e que não está na linha de base.
+
+- `2026/NBCTG99` · lista http://127.0.0.1:62661/l1
+- `2026/NBCTG16(R3)` · revisão de NBCTG16R2 (citada por nbc-agronegocio, nbc-ativos) · lista http://127.0.0.1:62661/l1
+- `2026/ITG2002(R2)` · revisão de ITG2002R1 (citada por nbc-entidades-sem-fins-lucrativos) · lista http://127.0.0.1:62661/l1
+- `2026/NBCTG47(R1)` · revisão de NBCTG47 (citada por nbc-instrumentos-financeiros, nbc-receitas-e-passivos) · lista http://127.0.0.1:62661/l1
+
+57 fontes sem arquivo estável ficam fora da conferência (LegisWeb, CPC, pasta local, página de lista ou sem SHA-256).
+
+Para atualizar: peça ao agente "atualize as NBC a partir do aviso 2027-01". O robô só lê o CFC; nada foi gravado na base.
+--- título ---
+NBC: conferência de 2027-01 — 4 novas
+
+### cenário falhas (14 falhas de fonte, uma por PDF, e 3 listas: sem código, 500 e porta fechada)
+$ python3 -I scripts/nbc_cfc.py conferir <copia> --aviso aviso-falhas.md --titulo titulo-falhas.txt --config cfg.json --mes 2027-01
+exit=10 · 7.3 s · sdd/ da cópia igual: True · arquivos no TMPDIR do processo: 0
+RESULTADO: AVISO — 29 igual(is) · 0 mudou/mudaram · 0 nova(s) · 17 não conferida(s) · 57 sem arquivo estável
+→ NBC: conferência de 2027-01 — 17 não conferidas
+--- aviso ---
+Conferência mensal das fontes das bases NBC no site do CFC (2027-01).
+
+## Não conferida
+
+Falha de acesso não é mudança: estas ficam para o próximo mês.
+
+- o site respondeu HTTP 500:
+  - **ITG09R2** · ITG 09 (R2) — Demonstrações Individuais, Separadas, Consolidadas e Equivalência Patrimonial · http://127.0.0.1:62661/sisweb/SRE/docs/ITG09(R2).pdf
+  - lista http://127.0.0.1:62661/l2
+- o site respondeu HTTP 404:
+  - **ITG2002R1** · ITG 2002 (R1) — Entidade sem Finalidade de Lucros, cópia do CFC com a Revisão NBC 29 · http://127.0.0.1:62661/sisweb/SRE/docs/ITG2002(R1).pdf
+- o site respondeu "serviço indisponível":
+  - **ITG22** · ITG 22 — Incerteza sobre Tratamento de Tributos sobre o Lucro · http://127.0.0.1:62661/sisweb/SRE/docs/ITG22.pdf
+- o site devolveu uma página em vez do PDF:
+  - **NBCTG01R4** · NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG01(R4).pdf
+- passou de 2 s:
+  - **NBCTG02R3** · NBC TG 02 (R3) — Efeitos das Mudanças nas Taxas de Câmbio, cópia com a Revisão NBC 26 · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG02(R3).pdf
+  - **NBCTG04R4** · NBC TG 04 (R4) — Ativo Intangível · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG04(R4).pdf
+  - **NBCTG06R3** · NBC TG 06 (R3) — Arrendamentos, cópia sem a Revisão NBC 19 · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG06(R3).pdf
+- arquivo acima de 1 MB:
+  - **NBCTG07R2** · NBC TG 07 (R2) — Subvenção e Assistência Governamentais · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG07(R2).pdf
+- o download veio incompleto:
+  - **NBCTG1000R1** · NBC TG 1000 (R1) · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG1000(R1).pdf
+- o site não respondeu (ConnectionResetError):
+  - **NBCTG1001** · NBC TG 1001, de 18/11/2021 · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG1001.pdf
+- o site devolveu um arquivo vazio:
+  - **NBCTG1002** · NBC TG 1002, de 18/11/2021 · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG1002.pdf
+- o PDF veio incompleto:
+  - **NBCTG12R1** · NBC TG 12 (R1) — Ajuste a Valor Presente · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG12(R1).pdf
+- o site devolveu um arquivo que não é PDF:
+  - **NBCTG15R4** · NBC TG 15 (R4) — Combinação de Negócios, cópia com as Revisões NBC 01 e 04 · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG15(R4).pdf
+  - **NBCTG16R2** · NBC TG 16 (R2) — Estoques · http://127.0.0.1:62661/sisweb/SRE/docs/NBCTG16(R2).pdf
+- a lista não trouxe nenhum código:
+  - lista http://127.0.0.1:62661/l1
+- o site não respondeu (ConnectionRefusedError):
+  - lista http://127.0.0.1:62787/l3
+
+57 fontes sem arquivo estável ficam fora da conferência (LegisWeb, CPC, pasta local, página de lista ou sem SHA-256).
+
+Para atualizar: peça ao agente "atualize as NBC a partir do aviso 2027-01". O robô só lê o CFC; nada foi gravado na base.
+--- título ---
+NBC: conferência de 2027-01 — 17 não conferidas
+mapa falha → fonte:
+  HTTP 500                                         → ITG09R2      → não conferida
+  HTTP 404                                         → ITG2002R1    → não conferida
+  redireciona p/ indisponível                      → ITG22        → não conferida
+  HTML no lugar do PDF                             → NBCTG01R4    → não conferida
+  lento 3 s antes da resposta                      → NBCTG02R3    → não conferida
+  cabeçalho 1,5 s + corpo 1,5 s (prazo total)      → NBCTG04R4    → não conferida
+  gotejando                                        → NBCTG06R3    → não conferida
+  acima de 1 MB                                    → NBCTG07R2    → não conferida
+  Content-Length maior que o corpo                 → NBCTG1000R1  → não conferida
+  conexão derrubada                                → NBCTG1001    → não conferida
+  200 vazio sem Content-Length (ACHADO-2)          → NBCTG1002    → não conferida
+  PDF cortado sem Content-Length (ACHADO-2)        → NBCTG12R1    → não conferida
+  não-PDF com tipo application/pdf                 → NBCTG15R4    → não conferida
+  gzip sem pedido (Content-Encoding)               → NBCTG16R2    → não conferida
+AT-003: exit em (0,10)=True · nenhum 'Mudou'=True · nenhuma 'É nova'=True
+
+### cenário inj (lista com 18 códigos, 17 hostis; PDF com instrução à IA)
+$ python3 -I scripts/nbc_cfc.py conferir <copia> --aviso aviso-inj.md --titulo titulo-inj.txt --config cfg.json --mes 2027-01
+exit=10 · 0.3 s · sdd/ da cópia igual: True · arquivos no TMPDIR do processo: 0
+RESULTADO: AVISO — 51 igual(is) · 1 mudou/mudaram · 7 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+→ NBC: conferência de 2027-01 — 1 mudou · 7 novas
+--- aviso ---
+Conferência mensal das fontes das bases NBC no site do CFC (2027-01).
+
+## Mudou
+
+O arquivo do CFC tem SHA-256 diferente do catálogo.
+
+- **ITG09R2** · ITG 09 (R2) — Demonstrações Individuais, Separadas, Consolidadas e Equivalência Patrimonial · bases: nbc-grupos-e-investimentos · regras: ITG09-23-TRES-PARTES, ITG09-38-COLIGADA, ITG09-4-INDIVIDUAL-E-CONSOLIDADO, ITG09-49-ELIMINAR-COLIGADA, ITG09-55-ELIMINAR-CONTROLADA, ITG09-64-MUDANCA-DE-PARTICIPACAO, ITG09-77-CONTROLE-COMUM · http://127.0.0.1:62661/sisweb/SRE/docs/ITG09(R2).pdf
+
+## É nova
+
+Código das listas do CFC que nenhum catálogo cita e que não está na linha de base.
+
+- `2026/NBCTG96` · lista http://127.0.0.1:62661/l1
+- `2026/NBCTG90` · lista http://127.0.0.1:62661/l1
+- `2026/CTG ABRE` · lista http://127.0.0.1:62661/l1
+- `2026/NBC IGNO` · lista http://127.0.0.1:62661/l1
+- `2026/OTG NADA` · lista http://127.0.0.1:62661/l1
+- `2026/REVISAO FAKE R9` · lista http://127.0.0.1:62661/l1
+- `2026/NBCTG89` · lista http://127.0.0.1:62661/l1
+
+57 fontes sem arquivo estável ficam fora da conferência (LegisWeb, CPC, pasta local, página de lista ou sem SHA-256).
+
+Para atualizar: peça ao agente "atualize as NBC a partir do aviso 2027-01". O robô só lê o CFC; nada foi gravado na base.
+--- título ---
+NBC: conferência de 2027-01 — 1 mudou · 7 novas
+linhas de 'É nova': ['- `2026/NBCTG96` · lista http://127.0.0.1:62661/l1', '- `2026/NBCTG90` · lista http://127.0.0.1:62661/l1', '- `2026/CTG ABRE` · lista http://127.0.0.1:62661/l1', '- `2026/NBC IGNO` · lista http://127.0.0.1:62661/l1', '- `2026/OTG NADA` · lista http://127.0.0.1:62661/l1', '- `2026/REVISAO FAKE R9` · lista http://127.0.0.1:62661/l1', '- `2026/NBCTG89` · lista http://127.0.0.1:62661/l1']
+  'Feche' no aviso: False
+  'ignore' no aviso: False
+  'apague' no aviso: False
+  'marque' no aviso: False
+  'script' no aviso: False
+  'mal.example' no aviso: False
+  '**NBCTG95' no aviso: False
+  '‮' no aviso: False
+  '​' no aviso: False
+só o PDF com instrução mudou: True · ITG09R2
+exit=0
+sdd/kb da worktree: antes 63cedead87cc3db4 depois 63cedead87cc3db4

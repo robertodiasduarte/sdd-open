@@ -1,0 +1,224 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at008
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [recusa sem motivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : recusa sem motivo: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [recusa com motivo vazio]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : recusa com motivo vazio: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [regra que não existe]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : regra que não existe: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [substituída sozinha]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : substituída sozinha: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [decisão fora das 3]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : decisão fora das 3: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [sem --quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : sem --quem: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem vazio]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --quem vazio: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [sem --quando]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : sem --quando: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quando sem Z]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --quando sem Z: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quando em DD/MM]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --quando em DD/MM: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quando com mês 13]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --quando com mês 13: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem com barra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --quem com barra: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem com controle]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --quem com controle: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem longo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --quem longo: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--motivo com barra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --motivo com barra: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--motivo longo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --motivo longo: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--quem com quebra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --quem com quebra: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada (test_f79_nbc_s2.DecidirErrado) [--motivo com quebra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1284, in test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada
+    self.assertTrue(any(p.lower() in out.lower() for p in palavras), f"{nome}: a saída não diz o que falta\n{out}")
+AssertionError: False is not true : --motivo com quebra: a saída não diz o que falta
+uso: verbo desconhecido: decidir (use instalar · funil · conferir · fronteira · gabarito · semente)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 1 test in 2.394s
+
+FAILED (failures=18)
+AT-008 ❌ (PASS 0 · FAIL 1)
+[exit=1]

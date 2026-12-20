@@ -1,0 +1,10 @@
+$ python3 -I -B scripts/nbc_cfc.py vigencias <temporario>/proj ; python3 -I -B scripts/nbc_cfc.py vigencias <temporario>/vig   # AT-005 (vig: pares A certo; B véspera errada; C substituída inexistente; D antiga sem ate; E sobreposição)
+RESULTADO: VIGENCIAS OK — 0 par(es) conferido(s)
+exit=0
+✗ B-1 (nbc-x) fecha em 2026-12-30, e a véspera de B-2 é 2026-12-31
+✗ C-2 (nbc-x) substitui C-1-NAO-EXISTE, que não existe nas bases NBC
+✗ D-1 (nbc-x) fecha em null, e a véspera de D-2 é 2026-12-31
+✗ E-1 (nbc-x) fecha em 2027-01-01, e a véspera de E-2 é 2026-12-31
+RESULTADO: VIGENCIAS COM ERRO — 4 problema(s) em 5 par(es)
+→ a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+exit=1

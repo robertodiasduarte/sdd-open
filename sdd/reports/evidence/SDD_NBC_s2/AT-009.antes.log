@@ -1,0 +1,56 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79_nbc_s2.py' -k test_at009
+F..
+======================================================================
+FAIL: test_at009_com_termo_do_alarme_sem_trecho_ou_com_trecho_ruim_reprova_citando_os_termos (test_f79_nbc_s2.Jurisdicao) [sem a linha]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1366, in test_at009_com_termo_do_alarme_sem_trecho_ou_com_trecho_ruim_reprova_citando_os_termos
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at009_com_termo_do_alarme_sem_trecho_ou_com_trecho_ruim_reprova_citando_os_termos (test_f79_nbc_s2.Jurisdicao) [trecho que não está no DEFINE]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1366, in test_at009_com_termo_do_alarme_sem_trecho_ou_com_trecho_ruim_reprova_citando_os_termos
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at009_com_termo_do_alarme_sem_trecho_ou_com_trecho_ruim_reprova_citando_os_termos (test_f79_nbc_s2.Jurisdicao) [trecho sem país]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1366, in test_at009_com_termo_do_alarme_sem_trecho_ou_com_trecho_ruim_reprova_citando_os_termos
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at009_com_termo_do_alarme_sem_trecho_ou_com_trecho_ruim_reprova_citando_os_termos (test_f79_nbc_s2.Jurisdicao) [país só como pedaço de palavra]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1366, in test_at009_com_termo_do_alarme_sem_trecho_ou_com_trecho_ruim_reprova_citando_os_termos
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at009_o_caso_saft_cita_o_trecho_que_nomeia_portugal (test_f79_nbc_s2.Jurisdicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f79_nbc_s2.py", line 1385, in test_at009_o_caso_saft_cita_o_trecho_que_nomeia_portugal
+    self.assertIsNotNone(m, "o relatório do SAF-T não traz a linha **Jurisdição:**")
+AssertionError: unexpectedly None : o relatório do SAF-T não traz a linha **Jurisdição:**
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.746s
+
+FAILED (failures=5)
+AT-009 ❌ (PASS 2 · FAIL 2)
+[exit=1]

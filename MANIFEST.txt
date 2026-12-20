@@ -155,6 +155,7 @@
 .agents/skills/sdd-nbc-review/SKILL.md
 .agents/skills/sdd-nbc-review/assets/NBC_ESCOPO_TEMPLATE.md
 .agents/skills/sdd-nbc-review/assets/NBC_REVIEW_TEMPLATE.md
+.agents/skills/sdd-nbc-review/assets/NBC_SEMENTE_TEMPLATE.md
 .agents/skills/sdd-nbc-review/evals/cases.json
 .agents/skills/sdd-nbc-review/evals/casos/real-conciliador/DEFINE.md
 .agents/skills/sdd-nbc-review/evals/casos/real-conciliador/NBC_ESCOPO.md
@@ -249,6 +250,7 @@
 .agents/skills/ux-review-builder/scripts/validate_generated_bundle.py
 .agents/skills/ux-review-builder/tests/test_validate_generated_bundle.py
 .gitattributes
+.github/workflows/nbc-cfc.yml
 .github/workflows/publish-gate.yml
 .github/workflows/release.yml
 .gitignore
@@ -310,6 +312,8 @@ docs/verify-gate-contract.md
 scripts/check-versions.py
 scripts/gerar-starter.py
 scripts/next-version.sh
+scripts/nbc_cfc.json
+scripts/nbc_cfc.py
 scripts/publish-gate-patterns.txt
 scripts/publish-gate.sh
 scripts/starter/blocos/GENERATED.md
@@ -1054,4 +1058,5 @@ tests/test_f74_codigo_fonte.py
 tests/test_f75_chave_e_data.py
 tests/test_f78_cartao.py
 tests/test_f79_nbc_review.py
+tests/test_f79_nbc_s2.py
 tests/test_f87_rtc_bases.py

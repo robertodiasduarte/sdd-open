@@ -43,6 +43,12 @@ veredito nem tira nenhum achado. Revise o AT onde ela aparece como revisaria qua
    - `REVISADO` — todo o resto. **Na dúvida, revisa.** Um termo do alarme do `procedimento.md` no DEFINE (receita —
      até "a Receita" como órgão, salvo "Receita Federal/Estadual/Municipal" —, estoque, provisão, DRE…) impede o
      N.A.: aí você revisa.
+   **Fora da jurisdição com termo do alarme exige prova.** Se o DEFINE tem termo do alarme, o `FORA_DA_JURISDICAO`
+   só vale com a linha `**Jurisdição:** "<trecho>"` no cabeçalho: um trecho copiado à letra do DEFINE, numa linha só
+   (quebra de linha vira espaço), que nomeia um país, bloco ou norma estrangeira da lista "Jurisdições" do
+   `procedimento.md` (ex.: "escritório de contabilidade em Portugal"). Escolha o trecho mais curto que nomeia o país
+   e diz que o sistema é de lá; Peru, Angola, Chile, China e Índia só valem na forma de país ("no Peru", "em Angola"). Sem trecho assim no DEFINE, o descarte não tem prova: revise (`REVISADO`). Sem termo
+   do alarme, a linha é opcional; escreva-a mesmo assim quando o DEFINE nomeia o país.
    Em N.A. e fora da jurisdição, o relatório fica só com o cabeçalho (com o `**Motivo:**` de 1 linha em palavras do
    contador), a seção `## Achados` com a linha `Nenhum achado.` (o `conferir` exige a seção) e a linha fixa do fim;
    vá ao passo 7.
@@ -81,6 +87,8 @@ veredito nem tira nenhum achado. Revise o AT onde ela aparece como revisaria qua
      `> Esta revisão não é aconselhamento contábil…` e a última linha `A skill recomenda; o contador decide e
      responde.`;
    - `**Escopo:**` como está em `escopo:`; `**Data-base:**` com a data de hoje;
+   - `**Jurisdição:**` só em `FORA_DA_JURISDICAO`, com o trecho do passo 3 entre aspas retas; nos outros resultados,
+     a linha sai do relatório;
    - `**Bases:**` — conte as 9 bases pelo `index.md` de cada uma: `<N> das 9 bases ainda não foram revisadas por
      você: <nomes, separados por vírgula>.`, ou `As 9 bases foram revisadas por você.` quando nenhuma está pendente;
    - `**Cobertura:**` com os números que batem com a tabela e os achados;
@@ -116,7 +124,8 @@ achado: A<n> | <AT-nnn|novo> | <divergente|incompleto> | <Corrigir|Confira antes
   um arquivo existente é escrita, e arquivo de rascunho dentro do projeto também: quem despacha compara o sha256 de
   cada arquivo antes e depois, e a revisão é descartada.
 - Fazer commit ou `git add`.
-- Rodar `instalar`, `fronteira`, `semente` ou `gabarito`: você só roda `funil` e `conferir --fase revisor`.
+- Rodar `instalar`, `fronteira`, `semente`, `gabarito`, `novidades` ou `decidir`: você só roda `funil` e
+  `conferir --fase revisor`.
 - Perguntar qualquer coisa a alguém.
 - Citar regra fora do funil, ou norma, item ou artigo que não está no texto de uma regra do funil.
 - Gravar decisão diferente de `pendente`, ou escrever "aplicar todos" ou recomendação de aceite em lote.
