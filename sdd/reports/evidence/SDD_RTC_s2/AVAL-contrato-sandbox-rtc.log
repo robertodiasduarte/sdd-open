@@ -1,0 +1,10 @@
+$ (cd <tmp: só a pasta da skill copiada, sem sdd/bin; open/ = cópia de sdd/kb/rtc-*; open-proprio/ = a mesma + sdd/kb/rtc-proprio/rules/PROP-PLANTADA.md) && R=sdd-rtc-review/scripts/rtc_review.py; mkdir -p sdd-rtc-review/semente; python3 $R semente open --saida sdd-rtc-review/semente/rtc-kb.json | tail -1; python3 $R semente open-proprio --saida com-proprio.json | tail -1; cmp com-proprio.json sdd-rtc-review/semente/rtc-kb.json && echo "semente com rtc-proprio plantada: IGUAL"; grep -c "PROP-PLANTADA\|rtc-proprio" com-proprio.json; python3 $R instalar proj | tail -1; python3 $R funil proj >/dev/null; echo "funil sem escopo exit=$?"; printf "# E\n\n- **Período:** de 2027-01-01 até aberto\n- **Regimes:** simples\n- **Documentos:** nfse\n" > proj/sdd/RTC_ESCOPO.md; python3 $R funil proj | tail -1; printf "# E\n\n- **Período:** de 2027-01-01 até aberto\n- **Regimes:** regular, simples, simples-por-fora, mei\n- **Documentos:** nfe, nfce, nfse, cte, bpe, nenhum\n" > proj/sdd/RTC_ESCOPO.md; python3 $R funil proj | tail -1; find . -name __pycache__ | wc -l)
+RESULTADO: SEMENTE GERADA — 2 bases, 146 arquivos
+RESULTADO: SEMENTE GERADA — 2 bases, 146 arquivos
+semente com rtc-proprio plantada: IGUAL
+0
+RESULTADO: INSTALADO — 2 bases, 96 regras
+funil sem escopo exit=3
+RESULTADO: FUNIL — 65 de 96 regras (período de 2027-01-01 até aberto · regimes simples · documentos nfse)
+RESULTADO: FUNIL — 86 de 96 regras (período de 2027-01-01 até aberto · regimes regular, simples, simples-por-fora, mei · documentos nfe, nfce, nfse, cte, bpe, nenhum)
+       0

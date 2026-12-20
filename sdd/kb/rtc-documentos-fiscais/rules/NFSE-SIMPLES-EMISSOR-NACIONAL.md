@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-A partir de 01/11/2026, microempresas e empresas de pequeno porte optantes do Simples Nacional devem emitir a NFS-e exclusivamente pelo Emissor Nacional; o Ambiente Nacional rejeita nota municipal de optante com competência nova.
+A partir de 01/11/2026, microempresas e empresas de pequeno porte optantes do Simples Nacional devem emitir a NFS-e exclusivamente pelo Emissor Nacional (Web ou API), como diz a notícia; o Ambiente Nacional rejeita nota municipal de optante com competência nova.
 
 ## Como esta base aplica
 

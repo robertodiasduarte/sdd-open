@@ -1,0 +1,13 @@
+$ for s in "    return [s for s in SKILLS if ler_bytes(copia(s)) != fonte or sha_na_entrada(s) != sha]" "TIPO_DO_VEREDITO = {\"divergente\": \"correção\", \"incompleto\": \"aprimoramento\", \"de acordo\": \"recomendação\"}" "        return any(regras[r][\"conflito_com\"] for r in regras_citadas if r in regras)" "    if any(not interp[c] or interp[c] in VAZIO for c in CAMPOS_INTERPRETACAO):" "            or any(c in v for c in \"\\r\\n\") or any(ord(c) < 32 or 127 <= ord(c) < 160 for c in v))"; do printf "%s => " "${s:0:60}"; cat scripts/gerar-motor-revisao.py scripts/motor_revisao.py | grep -cF -- "$s"; done; grep -n -A2 "^def divergentes\|^def campo_ruim" scripts/gerar-motor-revisao.py scripts/motor_revisao.py
+    return [s for s in SKILLS if ler_bytes(copia(s)) != font => 0
+TIPO_DO_VEREDITO = {"divergente": "correção", "incompleto":  => 1
+        return any(regras[r]["conflito_com"] for r in regras => 1
+    if any(not interp[c] or interp[c] in VAZIO for c in CAMP => 1
+            or any(c in v for c in "\r\n") or any(ord(c) < 3 => 0
+scripts/gerar-motor-revisao.py:61:def divergentes(raiz, fonte, sha):
+scripts/gerar-motor-revisao.py-62-    return [s for s, e in SKILLS if ler_bytes(copia(raiz, s)) != fonte or sha_na_entrada(raiz, s, e) != sha]
+scripts/gerar-motor-revisao.py-63-
+--
+scripts/motor_revisao.py:2036:def campo_ruim(v):
+scripts/motor_revisao.py-2037-    """Barra vertical, quebra de linha ou caractere de controle forjam linha no registro."""
+scripts/motor_revisao.py-2038-    return len(v) > 200 or any(c == "|" or unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in v)

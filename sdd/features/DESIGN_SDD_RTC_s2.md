@@ -443,6 +443,12 @@ uma revisão antes do código. Antes do Verify Gate final, a LM-081: `git diff -
 
 **Consequences:** a frente pode ficar parada; quem decide a ordem, se a F79 s2 demorar, é o Roberto.
 
+**Base lida no Build (2026-12-20):** a F79 s2 entrou na main em e829d86f (`nbc_review.py` com 1.987 linhas). O diff
+desde 42c53614 fica na fronteira (inventário, trava do Windows) e em `novidades`/`decidir`, dentro de funções que
+migram inteiras para o motor: nenhuma decisão deste DESIGN mudou. Dois testes da F79 s2 carregam a entrada como módulo,
+trocam `gravar` (ou o `fcntl`) e chamam `main(argv)`; para eles passarem sem mudança (AT-002), a entrada expõe as
+funções do motor e, no `main`, passa ao motor a função que o teste trocou (Pattern 1 ganha essa ponte).
+
 ---
 
 ## File Manifest
@@ -509,8 +515,17 @@ README, contagem. Entradas abertas inteiras.
 
 ## Contrato de aceite
 
-Não negociado nesta fase: o manifest toca ≥ 2 camadas (motor e skill), então o passo 1.5 da `sdd-build` negocia o
-contrato com o avaliador fresco no começo do Build.
+Negociado no começo do Build (passo 1.5 da `sdd-build`, 2026-12-20): um avaliador de contexto fresco, modo
+`contrato`, leu o DEFINE e este DESIGN e propôs 5 ajustes; as evidências dele estão em
+`sdd/reports/evidence/SDD_RTC_s2/AVAL-contrato-*.log`. Decididos por Roberto Dias Duarte:
+
+| # | Alvo | Classe | Proposta | Decisão |
+|---|---|---|---|---|
+| P1 | Verify Gate e AT-002 | gate não cobre AT | o `cmd` reprova AT-001 a AT-016 sem teste nos 2 arquivos e `test_f79*` mudado desde a base da branch | **ACEITA** — aplicada no `cmd` do DEFINE (v1.2) |
+| P2 | AT-003 | aceite circular | teste com regra e `interpretacoes.md` plantadas em `rtc-proprio`: a semente sai igual, e o `instalar` não toca a `rtc-proprio` | **ACEITA** — AT-003 reescrito |
+| P3 | AT-012 | aceite circular | o teste compara o `gabarito.json` com o anexo aprovado, campo a campo, nos 7 casos, com quem e quando conferiu | **ACEITA** — AT-012 reescrito |
+| P4 | AT-013 e AT-015 | não-verificável | o teste prova o `registrar` sem motivo (nada gravado); a pergunta repetida e o teto de revisores ficam no texto da skill, conferido como texto | **ACEITA** — AT-013 e AT-015 reescritos |
+| P5 | Sabotagens e forma dos testes | aceite circular | sabotagens ancoradas nas linhas atuais, 6 de 6 vermelhas com log; testes de AT rodam a entrada como subprocesso, sem trocar função do motor (só falha de E/S injetada) | **ACEITA** — tabela de Sabotagens abaixo atualizada |
 
 ---
 
@@ -667,14 +682,15 @@ def campo_ruim(v):
 
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
-| AT-001 | `scripts/gerar-motor-revisao.py` | `    return [s for s in SKILLS if ler_bytes(copia(s)) != fonte or sha_na_entrada(s) != sha]` | `    return []` | a cópia alterada da fixture passa no `--conferir` |
+| AT-001 | `scripts/gerar-motor-revisao.py` | `    return [s for s, e in SKILLS if ler_bytes(copia(raiz, s)) != fonte or sha_na_entrada(raiz, s, e) != sha]` | `    return []` | a cópia alterada da fixture passa no `--conferir` |
 | AT-006 | `scripts/motor_revisao.py` | `TIPO_DO_VEREDITO = {"divergente": "correção", "incompleto": "aprimoramento", "de acordo": "recomendação"}` | `TIPO_DO_VEREDITO = {"divergente": "aprimoramento", "incompleto": "aprimoramento", "de acordo": "recomendação"}` | o achado divergente marcado "correção" passa a reprovar e o marcado "aprimoramento" a passar |
 | AT-007 | `scripts/motor_revisao.py` | `        return any(regras[r]["conflito_com"] for r in regras_citadas if r in regras)` | `        return True` | a recomendação "conflito entre fontes" sobre regra sem `conflito_com` deixa de reprovar |
 | AT-013 | `scripts/motor_revisao.py` | `    if any(not interp[c] or interp[c] in VAZIO for c in CAMPOS_INTERPRETACAO):` | `    if False:` | a interpretação sem motivo passa a dispensar o achado de conflito |
-| AT-015 | `scripts/motor_revisao.py` | a linha do `--comparar` que soma os arquivos alterados fora do relatório (o Build a copia aqui, exata, antes de sabotar) | a mesma soma sem os arquivos de `sdd/kb/` | o revisor que grava na `rtc-proprio` deixa de ser acusado |
-| AT-016 | `scripts/motor_revisao.py` | `            or any(c in v for c in "\r\n") or any(ord(c) < 32 or 127 <= ord(c) < 160 for c in v))` | `            or False)` | o motivo com quebra de linha é gravado |
+| AT-015 | `scripts/motor_revisao.py` | `            if a.get(rel) == d.get(rel):` | `            if a.get(rel) == d.get(rel) or rel.startswith("sdd/kb/"):` | o revisor que grava na `rtc-proprio` deixa de ser acusado |
+| AT-016 | `scripts/motor_revisao.py` | `    return len(v) > 200 or any(c == "\|" or unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in v)` | `    return len(v) > 200` | o motivo com quebra de linha é gravado |
 
 Cada sabotagem é feita na fonte e o gerador é rodado na cópia descartável, para a cópia da skill carregar a sabotagem.
+O log das 6 fica em `sdd/reports/evidence/SDD_RTC_s2/sabotagens.log` (contrato de aceite P5).
 
 ---
 
@@ -762,6 +778,7 @@ N.A. — sem banco de dados: só arquivos de texto e Python (linha `Desempenho` 
 | 1.2 | 2026-12-20 | design-agent | revisão externa D2: 0 graves abertos (R1 de novo rebatido); revisão fechada |
 | 1.3 | 2026-12-20 | design-agent | gabarito aprovado pelo Roberto com os ajustes da avaliação independente; Decision 10: `at`, `veredito` e `regra` aceitam lista |
 | 1.4 | 2026-12-20 | design-agent | decisões do Roberto: com fim aberto, a regra que acaba no período também "muda no período" (`muda_no_periodo`); manifest 27 corrige o texto da regra do Emissor Nacional (Web ou API) |
+| 1.5 | 2026-12-20 | build-agent | contrato de aceite P1 a P5 aceitos por Roberto; sabotagens nas linhas atuais; base lida no Build (e829d86f) e a ponte da entrada para os testes da F79 s2 que trocam função |
 
 ---
 

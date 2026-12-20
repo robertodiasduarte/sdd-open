@@ -1,0 +1,6 @@
+$ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir; echo "exit=$?"; ls tests/test_f87*.py; git diff --stat e829d86f -- tests/test_f79_nbc_review.py tests/test_f79_nbc_s2.py | wc -l; grep -ci "nbc\|rtc" scripts/motor_revisao.py
+RESULTADO: MOTOR IGUAL — 2 skills
+exit=0
+tests/test_f87_rtc_bases.py
+       0
+0

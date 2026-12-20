@@ -17,3 +17,9 @@
 - fonte: a mesma base da plataforma RDD no commit b98450404, data-base 2026-12-19, sem mudança de conteúdo tributário
 - arquivos: todos; alcance.json novo (família de regra por prefixo do id → regimes e documentos, com o motivo de cada restrição)
 - decisões: o domínio da lei passou a se chamar rtc-legislacao; o nome antigo foi trocado em todo o texto, inclusive nas entradas anteriores deste log, menos em fontes/registro-captura-2026-12-19.txt, que fica idêntico ao original porque o catálogo confere o SHA-256 dele; base continua pendente de revisão do profissional
+
+## [2026-12-20] revisar | NFSE-SIMPLES-EMISSOR-NACIONAL: "Emissor Nacional (Web ou API)" (F87 s2)
+
+- fonte: NFSE-NOT-20261029-SN, relida em 2026-12-20: "devem emitir a NFS-e exclusivamente pelo Emissor Nacional (Web ou API)."
+- arquivos: rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md (só o texto de "O que a regra diz")
+- decisões: sem "(Web ou API)", a regra lia como se a emissão pela API do Ambiente Nacional ficasse de fora e a revisão acusaria divergência em todo DEFINE que emite por API; decisão de Roberto Dias Duarte, 2026-12-20; vigência, título e status não mudam
