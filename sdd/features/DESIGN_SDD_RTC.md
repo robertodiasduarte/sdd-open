@@ -319,7 +319,7 @@ N.A. — sem banco de dados (linha Desempenho do DEFINE).
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|------------|----------|-----------|
-| — | — | — | — | — |
+| D1 | revisor codex e auditor deepseek: 0 achados (aprovado com a ressalva de que a prova vem no Build) | — | sem achados | `sdd/reports/reviews/EXTERNAL_REVIEW_20261220-070723/` |
 
 ---
 
