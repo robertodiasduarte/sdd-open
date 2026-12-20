@@ -343,6 +343,8 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir . <código> 
 - `DECISÃO INTERROMPIDA` (exit 1) ⇒ a gravação falhou no meio (disco cheio, permissão); diga a causa e, resolvida,
   rode **o mesmo comando**: o trazer continua de onde parou. Até lá, a ficha dessa regra traz
   `↻ o trazer anterior desta regra parou no meio: trazer de novo completa o que falta.` e só aceita trazer.
+  Dois `decidir` ao mesmo tempo não gravam juntos: o segundo sai com `outro decidir está gravando nesta base agora`;
+  espere o primeiro e rode de novo.
 
 **Retomada.** Cada decisão fica em `sdd/NBC_SEMENTE.md` na hora; rode `novidades` de novo e pergunte só as que
 faltam (a trazida e a recusada saem da lista; a adiada nesta revisão volta com `Adiada por você em …`: pule-a até a

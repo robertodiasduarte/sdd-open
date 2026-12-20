@@ -1056,6 +1056,13 @@ def cmd_fronteira(args):
         a, d = antes.get("arquivos", {}), inventario(r, {canon(estado)})
         d.update(inventario_skills(skills, {canon(estado)}))
         fora = []
+        # R1 da revisão externa da release (rodada 3): o link da pasta irmã trocado, ou a sdd-kb criada durante a
+        # revisão, muda o que o decidir carrega; o estado guarda o destino de cada pasta, e ele não pode mudar
+        atuais = dict(pastas_skill(r))
+        for nome in sorted(set(skills) | set(atuais)):
+            if skills.get(nome) != atuais.get(nome):
+                tipo = "criado" if nome not in skills else "apagado" if nome not in atuais else "alterado"
+                fora.append(f"{tipo}: @{nome}/ (a pasta da skill fora do projeto mudou de lugar)")
         for rel in sorted(set(a) | set(d)):
             if a.get(rel) == d.get(rel):
                 continue
@@ -1669,9 +1676,57 @@ def log_tem_trazer(log, rid):
                for e in re.split(r"(?m)^(?=## )", sem_cr(log)))
 
 
+def entradas_de_trazer(log, rid):
+    """As entradas do log.md em que `rid` foi trazida (dona, substituída ou par de outra base), na ordem do log."""
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| Regra da semente sdd-nbc-review \S+: .*(?<![\w-]){re.escape(rid)}(?![\w-])")
+    return [e for e in re.split(r"(?m)^(?=## )", sem_cr(log))
+            if titulo.match(e) and re.search(r"(?m)^- decisão do aluno: trazer\b", e)]
+
+
+def log_da_base(raiz, base):
+    cam = os.path.join(raiz, "sdd", "kb", base, "log.md")
+    return ler(cam) if os.path.isfile(cam) else ""
+
+
 def trazer_pendente(raiz, registro, r):
-    """O trazer desta regra começou (o log da base tem a entrada) e não terminou (o registro não tem a linha)."""
-    return trazer_no_log(raiz, r["base"], r["id"]) and not any(l["id"] == r["id"] for l in registro)
+    """O trazer desta regra começou (o log da base tem a entrada) e não terminou (o registro não tem a linha).
+
+    R2 da revisão externa da release (rodada 3): conta, em vez de procurar qualquer linha do registro; um adiar, ou o
+    trazer de uma versão anterior, não esconde o trazer que caiu agora."""
+    if not trazer_no_log(raiz, r["base"], r["id"]):
+        return False
+    trazidas = sum(1 for l in registro if l["id"] == r["id"] and l["decisao"] == "trazer")
+    return len(entradas_de_trazer(log_da_base(raiz, r["base"]), r["id"])) > trazidas
+
+
+def antes_no_log(raiz, x):
+    """R3 da revisão externa da release (rodada 3): o SHA-256 que a regra tinha antes do trazer que caiu, anotado na
+    linha `- antes:` da entrada do log (gravada antes da base)."""
+    for e in reversed(entradas_de_trazer(log_da_base(raiz, x["base"]), x["id"])):
+        m = re.search(rf"(?m)^- antes:.*?(?<![\w-]){re.escape(x['id'])} ([0-9a-f]{{64}}|—)", e)
+        if m:
+            return m.group(1)
+    return "?"
+
+
+def travar_sdd(raiz):
+    """N1 da revisão externa da release (rodada 3): um decidir por vez; a trava é da pasta sdd/ e some com o
+    processo (sem arquivo de trava que sobre depois de uma queda). Sem fcntl (Windows), segue sem trava."""
+    try:
+        import fcntl
+    except ImportError:
+        return
+    global _TRAVA
+    _TRAVA = os.open(os.path.join(raiz, "sdd"), os.O_RDONLY)
+    try:
+        fcntl.flock(_TRAVA, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
+            "outro decidir está gravando nesta base agora",
+            "→ espere ele terminar e rode de novo; nada foi gravado"])
+
+
+_TRAVA = None
 
 
 def cmd_decidir(args):
@@ -1706,6 +1761,7 @@ def cmd_decidir(args):
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])
 
     exigir_bases(raiz)
+    travar_sdd(raiz)
     semente = carregar_semente(os.environ.get("NBC_SEMENTE", SEMENTE_PADRAO))
     reg_txt, registro = ler_registro(raiz)
     itens, regras = calcular_novidades(raiz, semente, registro)
@@ -1747,14 +1803,18 @@ def cmd_decidir(args):
     else:
         gravadas = [x for x in [item["regra"]] + item["cadeia"] if x["estado"] != "igual"]
         ja = item.get("ja_gravadas") or []   # trazer pendente: gravadas antes da queda; só registro e índice
+
+        def antes_de(x):
+            return antes_no_log(raiz, x) if x in ja else sha_texto(x["aluno"]) if x["aluno"] is not None else "—"
+
         por_base = {}
         for x in sorted(ja + gravadas, key=lambda y: ([item["regra"]] + item["cadeia"] + ja).index(y)):
             por_base.setdefault(x["base"], []).append(x)
             if x in ja:
-                linhas_reg.append(linha(x, x["sha"], x["sha"]))
+                linhas_reg.append(linha(x, antes_no_log(raiz, x), x["sha"]))
                 continue
             escritas[x["destino"]] = x["texto"]
-            linhas_reg.append(linha(x, sha_texto(x["aluno"]) if x["aluno"] is not None else "—", x["sha"]))
+            linhas_reg.append(linha(x, antes_de(x), x["sha"]))
             editada = x["editada"]
             if not editada:
                 continue
@@ -1817,6 +1877,7 @@ def cmd_decidir(args):
             if not (item.get("retomada") and log_tem_trazer(log, item["id"])):
                 escritas[log_cam] = (log + f"\n## [{dia}] ingerir | Regra da semente sdd-nbc-review {versao_skill()}: "
                                      f"{titulo}\n\n- arquivos: {', '.join(arquivos)}\n"
+                                     f"- antes: {', '.join(x['id'] + ' ' + antes_de(x) for x in xs)}\n"
                                      f"- decisão do aluno: trazer ({quem}, {quando})\n")
             idx_cam = os.path.join(pasta, "index.md")
             if os.path.isfile(idx_cam):
