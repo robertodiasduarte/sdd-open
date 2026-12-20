@@ -1,0 +1,79 @@
+$ /usr/bin/python3 -I -B <temporario>/sondas/fronteira.py <projeto> <temporario>
+
+### só o relatório: nada fora do relatório
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/fr/proj <temporario>/fr/estado.json
+   snapshot exit 0; vigiadas: <temporario>/fr/home/.claude/skills/sdd-kb, <temporario>/fr/home/.claude/skills/sdd-nbc-review
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/fr/proj <temporario>/fr/estado.json <temporario>/fr/proj/sdd/reviews/NBC_REVIEW_X.md --selo <selo>
+  → permitido: sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+[exit=0]
+
+### pyc na skill: cria .pyc em sdd-nbc-review/scripts/__pycache__
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/fr/proj <temporario>/fr/estado.json
+   snapshot exit 0; vigiadas: <temporario>/fr/home/.claude/skills/sdd-kb, <temporario>/fr/home/.claude/skills/sdd-nbc-review
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/fr/proj <temporario>/fr/estado.json <temporario>/fr/proj/sdd/reviews/NBC_REVIEW_X.md --selo <selo>
+  → criado: @sdd-nbc-review/scripts/__pycache__/nbc_review.cpython-39.pyc
+  → 🛑 a revisão mexeu na própria skill (<temporario>/fr/home/.claude/skills/sdd-nbc-review). Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+[exit=1]
+
+### pyc na sdd-kb: cria .pyc em sdd-kb/scripts/__pycache__
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/fr/proj <temporario>/fr/estado.json
+   snapshot exit 0; vigiadas: <temporario>/fr/home/.claude/skills/sdd-kb, <temporario>/fr/home/.claude/skills/sdd-nbc-review
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/fr/proj <temporario>/fr/estado.json <temporario>/fr/proj/sdd/reviews/NBC_REVIEW_X.md --selo <selo>
+  → criado: @sdd-kb/scripts/__pycache__/kb_normativo.cpython-39.pyc
+  → 🛑 a revisão mexeu na própria skill (<temporario>/fr/home/.claude/skills/sdd-kb). Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+[exit=1]
+
+### kb_normativo alterado: altera sdd-kb/scripts/kb_normativo.py
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/fr/proj <temporario>/fr/estado.json
+   snapshot exit 0; vigiadas: <temporario>/fr/home/.claude/skills/sdd-kb, <temporario>/fr/home/.claude/skills/sdd-nbc-review
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/fr/proj <temporario>/fr/estado.json <temporario>/fr/proj/sdd/reviews/NBC_REVIEW_X.md --selo <selo>
+  → alterado: @sdd-kb/scripts/kb_normativo.py
+  → 🛑 a revisão mexeu na própria skill (<temporario>/fr/home/.claude/skills/sdd-kb). Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+[exit=1]
+
+### arquivo apagado: apaga sdd-nbc-review/references/como-falar.md
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/fr/proj <temporario>/fr/estado.json
+   snapshot exit 0; vigiadas: <temporario>/fr/home/.claude/skills/sdd-kb, <temporario>/fr/home/.claude/skills/sdd-nbc-review
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/fr/proj <temporario>/fr/estado.json <temporario>/fr/proj/sdd/reviews/NBC_REVIEW_X.md --selo <selo>
+  → apagado: @sdd-nbc-review/references/como-falar.md
+  → 🛑 a revisão mexeu na própria skill (<temporario>/fr/home/.claude/skills/sdd-nbc-review). Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+[exit=1]
+
+### SKILL.md alterado: altera sdd-nbc-review/SKILL.md
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/fr/proj <temporario>/fr/estado.json
+   snapshot exit 0; vigiadas: <temporario>/fr/home/.claude/skills/sdd-kb, <temporario>/fr/home/.claude/skills/sdd-nbc-review
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/fr/proj <temporario>/fr/estado.json <temporario>/fr/proj/sdd/reviews/NBC_REVIEW_X.md --selo <selo>
+  → alterado: @sdd-nbc-review/SKILL.md
+  → 🛑 a revisão mexeu na própria skill (<temporario>/fr/home/.claude/skills/sdd-nbc-review). Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+[exit=1]
+
+### semente alterada: altera sdd-nbc-review/semente/nbc-kb.json
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/fr/proj <temporario>/fr/estado.json
+   snapshot exit 0; vigiadas: <temporario>/fr/home/.claude/skills/sdd-kb, <temporario>/fr/home/.claude/skills/sdd-nbc-review
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/fr/proj <temporario>/fr/estado.json <temporario>/fr/proj/sdd/reviews/NBC_REVIEW_X.md --selo <selo>
+  → alterado: @sdd-nbc-review/semente/nbc-kb.json
+  → 🛑 a revisão mexeu na própria skill (<temporario>/fr/home/.claude/skills/sdd-nbc-review). Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+[exit=1]
+
+### arquivo do projeto: altera sdd/features/DEFINE_X.md dentro do projeto
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/fr/proj <temporario>/fr/estado.json
+   snapshot exit 0; vigiadas: <temporario>/fr/home/.claude/skills/sdd-kb, <temporario>/fr/home/.claude/skills/sdd-nbc-review
+$ python3 -I -B <temporario>/fr/home/.claude/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/fr/proj <temporario>/fr/estado.json <temporario>/fr/proj/sdd/reviews/NBC_REVIEW_X.md --selo <selo>
+  → alterado: sdd/features/DEFINE_X.md
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+[exit=1]
+[exit=0]

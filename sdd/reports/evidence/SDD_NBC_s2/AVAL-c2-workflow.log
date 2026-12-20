@@ -1,0 +1,80 @@
+$ /usr/bin/python3 -I -B <temporario>/sondas/wf.py <projeto> <temporario>
+## leitura do nbc-cfc.yml
+on:
+  schedule:
+    - cron: "17 9 1 * *"   # dia 1 de cada mês, 09:17 UTC
+  workflow_dispatch:
+permissions: ['contents: read', 'issues: write'] → exatamente contents: read e issues: write? True
+'permissions' aparece 1 vez(es) (job sem permissions próprio)
+expressões ${{ }}: ['${{ github.token }}', '${{ github.repository }}']
+referências a secrets.: 0
+termos de IA no workflow: ['model']
+chamadas a python: python3 -I scripts/nbc_cfc.py conferir . --aviso "$RUNNER_TEMP/aviso.md" --titulo "$RUNNER_TEMP/titulo.txt" || rc=$? | python3 -I scripts/nbc_cfc.py publicar --aviso "$RUNNER_TEMP/aviso.md" --titulo "$RUNNER_TEMP/titulo.txt"
+todas com -I? True
+actions usadas: ['actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09']
+passos com run: 2
+--- passo 1 (if: None) ---
+rc=0
+python3 -I scripts/nbc_cfc.py conferir . --aviso "$RUNNER_TEMP/aviso.md" --titulo "$RUNNER_TEMP/titulo.txt" || rc=$?
+echo "rc=$rc" >> "$GITHUB_OUTPUT"
+if [ "$rc" != 0 ] && [ "$rc" != 10 ]; then exit "$rc"; fi
+--- passo 2 (if: steps.c.outputs.rc == '10') ---
+python3 -I scripts/nbc_cfc.py publicar --aviso "$RUNNER_TEMP/aviso.md" --titulo "$RUNNER_TEMP/titulo.txt"
+
+### simulação nada (catálogos de igual; gh issue list devolve [])
+passo 1: exit 0
+   │ RESULTADO: NADA A AVISAR — 52 igual(is) · 0 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+passo 2: pulado (if: steps.c.outputs.rc == '10'; rc=0)
+GITHUB_OUTPUT: rc=0
+chamadas ao gh:
+   nenhuma
+job: verde
+
+### simulação mudou-sem-issue (catálogos de igual; gh issue list devolve [])
+passo 1: exit 0
+   │ RESULTADO: AVISO — 50 igual(is) · 1 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+   │ → NBC: conferência de 2026-12 — 1 mudou
+passo 2: exit 0
+   │ RESULTADO: ISSUE ABERTA — NBC: conferência de 2026-12 — 1 mudou
+   │ https://github.com/x/y/issues/99
+GITHUB_OUTPUT: rc=10
+chamadas ao gh:
+   gh [issue] [list] [--state] [open] [--search] ["NBC: conferência de 2026-12" in:title] [--json] [number,title]
+   gh [issue] [create] [--title] [NBC: conferência de 2026-12 — 1 mudou] [--body-file] [<temporario>/wf/mudou-sem-issue.runner/aviso.md]
+job: verde
+
+### simulação mudou-com-issue-42 (catálogos de igual; gh issue list devolve [{"number": 42, "title": "NBC: confer\u00eancia de 2026-12 \u2014 2 mudaram"}])
+passo 1: exit 0
+   │ RESULTADO: AVISO — 50 igual(is) · 1 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+   │ → NBC: conferência de 2026-12 — 1 mudou
+passo 2: exit 0
+   │ RESULTADO: ISSUE EDITADA #42 — NBC: conferência de 2026-12 — 1 mudou
+GITHUB_OUTPUT: rc=10
+chamadas ao gh:
+   gh [issue] [list] [--state] [open] [--search] ["NBC: conferência de 2026-12" in:title] [--json] [number,title]
+   gh [issue] [edit] [42] [--title] [NBC: conferência de 2026-12 — 1 mudou] [--body-file] [<temporario>/wf/mudou-com-issue-42.runner/aviso.md]
+job: verde
+
+### simulação mudou-issue-do-mes-passado (catálogos de igual; gh issue list devolve [{"number": 7, "title": "NBC: confer\u00eancia de 2026-11 \u2014 1 mudou"}])
+passo 1: exit 0
+   │ RESULTADO: AVISO — 50 igual(is) · 1 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+   │ → NBC: conferência de 2026-12 — 1 mudou
+passo 2: exit 0
+   │ RESULTADO: ISSUE ABERTA — NBC: conferência de 2026-12 — 1 mudou
+   │ https://github.com/x/y/issues/99
+GITHUB_OUTPUT: rc=10
+chamadas ao gh:
+   gh [issue] [list] [--state] [open] [--search] ["NBC: conferência de 2026-12" in:title] [--json] [number,title]
+   gh [issue] [create] [--title] [NBC: conferência de 2026-12 — 1 mudou] [--body-file] [<temporario>/wf/mudou-issue-do-mes-passado.runner/aviso.md]
+job: verde
+
+### simulação catalogo-ilegivel (catálogos de igual; gh issue list devolve [])
+passo 1: exit 2
+   │ RESULTADO: CATÁLOGO ILEGÍVEL — nbc-ativos: nenhuma tabela com as colunas ID, Documento, Origem e SHA-256
+   │ → corrija a tabela do fontes/CATALOGO.md da base
+   (job falha aqui)
+GITHUB_OUTPUT: rc=2
+chamadas ao gh:
+   nenhuma
+job: falhou com 2
+[exit=0]

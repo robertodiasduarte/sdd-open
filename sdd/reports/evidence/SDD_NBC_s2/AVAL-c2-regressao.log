@@ -1,0 +1,26 @@
+$ /usr/bin/python3 -I -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py gabarito .agents/skills/sdd-nbc-review/evals
+RESULTADO: GABARITO APROVADO — 10 de 10 casos
+[exit=0]
+
+$ /usr/bin/python3 -I -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py semente . --conferir
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 9 bases, 481 arquivos
+[exit=0]
+
+# instalar numa cópia de sdd/ do Open (base mãe já presente)
+$ /usr/bin/python3 -I -B <projeto>/.agents/skills/sdd-nbc-review/scripts/nbc_review.py instalar <temporario>/reg/open
+  → o projeto já tem 9 base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado
+  → a semente desta versão não traz regra nova nem mudada em relação à sua base
+RESULTADO: BASE JÁ INSTALADA
+[exit=0]
+sha de sdd/ antes e9057675014cc3ed · depois e9057675014cc3ed
+
+$ /usr/bin/python3 -I -B scripts/check-versions.py --base origin/main
+PASS: check-versions — 28 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]
+
+# observação do ciclo 1: o DEFINE do caso SAF-T tem termo do alarme? (chamada direta a alarme() e jurisdicao_ok())
+alarme(DEFINE SAF-T) = []
+jurisdicao_ok = (True, None)
+[exit=0]
