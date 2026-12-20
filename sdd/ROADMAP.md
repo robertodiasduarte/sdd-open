@@ -420,3 +420,9 @@ corte: v2.31.1
 - por que: o aluno contador não tem como conferir o DEFINE contra CBS, IBS, IS e os documentos fiscais da reforma; a sdd-nbc-review deixa os temas tributários de fora
 - prioridade: alta
 - esforco: elefante
+
+## F88 Design conferido pela máquina: lint, revisão registrada e contratos coerentes
+- features: SDD_DESIGN_CONFERIDO
+- por que: o DESIGN chega ao Build com faltas que a máquina poderia achar, e a revisão do DESIGN se perde em 'não registrada'
+- prioridade: alta
+- esforco: elefante
