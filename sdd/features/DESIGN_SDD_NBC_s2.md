@@ -613,6 +613,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | A4 (avaliador, ciclo 1) | texto livre de até 40 caracteres entra no aviso como "é nova" | MED | APLICADA | Decision 2: sem `.`/`,` e gramática de sigla na chave |
 | A5 (avaliador, ciclo 1) | "peru" (a ave) casa com Peru | MED | APLICADA | Decision 7: comparação com a caixa do texto |
 | A6 (avaliador, ciclo 2) | "Peru" em início de frase e "galinha d'Angola" casam com o país | MED | APLICADA | Decision 7: homônimo só na forma de país; `sdd/reviews/AVALIACAO_SDD_NBC_s2_20261220-1315.md`; 3º ciclo com o OK do humano (2026-12-20) |
+| A7 (avaliador, ciclo 3) | homônimos com preposição ("carne do Peru Natalino") e outros nomes da lista como sobrenome, cidade, rio ou rua ("Ana França", "rio Paraguai") ainda passam; 9 países legítimos fora da forma exata reprovam (lado seguro) | MED | RISCO ACEITO | Decisão do Roberto (2026-12-20): limite do método; DEFINE 1.4 (AT-009); endurecimento e a sdd-kb criada durante a revisão (Observação 1) ficam para a próxima fatia; `sdd/reviews/AVALIACAO_SDD_NBC_s2_20261220-1632.md` |
 
 ---
 
@@ -625,6 +626,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | 1.1 | 2026-12-19 | design-agent | Revisão fresca do DESIGN: R1–R5 e O1, O2, O4–O6 aplicadas; O3 rebatida (escopo) |
 | 1.3 | 2026-12-20 | design-agent | Avaliador de contexto fresco, ciclo 1 (NEEDS_WORK): A1–A5 aplicadas nas Decisions 1, 2, 6 e 7; tarefas 1, 2 e 4 reabertas |
 | 1.4 | 2026-12-20 | design-agent | Avaliador de contexto fresco, ciclo 2 (NEEDS_WORK, 1 achado): A6 aplicada na Decision 7; tarefa 4 reaberta; 3º ciclo com o OK do humano |
+| 1.5 | 2026-12-20 | design-agent | Avaliador, ciclo 3 (NEEDS_WORK, 1 achado): A7 registrada como risco aceito por decisão do Roberto; sem mudança de código |
 
 ---
 
