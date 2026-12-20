@@ -107,7 +107,9 @@ If/Then — AT-001, AT-003, AT-006 a AT-011, AT-013 a AT-016. Non-regression —
 - [x] (dados) Como o programa confere "premissa ou data não confirmada"? → Pelo `status: premissa` da regra citada
   (8 das 96; a data prevista e não confirmada está marcada assim na base, ex.: `EVT-110001-CANCELAVEIS`). Integrado no AT-006.
 - [x] (dados) O que é "regra que muda dentro do período"? → A regra citada tem `vigencia.de` depois do início do
-  período, ou `vigencia.ate` antes do fim (com fim aberto, só o início conta). As 14 regras `TRANS-*` de um mesmo AT viram
+  período (e até o fim), ou `vigencia.ate` a partir do início e antes do fim (com fim aberto, toda regra do funil com
+  `vigencia.ate` preenchido conta: a dispensa de 2026 que acaba em 31/12/2026 pede aviso a quem começa em dezembro;
+  decisão do Roberto em 2026-12-20, depois da avaliação do gabarito). As 14 regras `TRANS-*` de um mesmo AT viram
   uma recomendação só (decisão 13). Integrado no AT-006.
 - [x] (dados) As duas leituras de um conflito: com que id? → O `conflito_com` das bases lista ids de fonte
   (`NT-2026.006-V1.02`); o da `rtc-proprio` pode listar id de regra da base (decisão 16). O achado traz cada id do

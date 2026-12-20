@@ -291,8 +291,8 @@ O achado:
 
 O `conferir` (com `recursos.tipos` e `recursos.conflito` ligados) reprova também:
 - motivo que a regra não sustenta: `conflito entre fontes` sem regra citada com `conflito_com`; `premissa ou data não
-  confirmada` sem regra `status: premissa`; `regra que muda no período` sem regra com `de` depois do início ou `ate`
-  antes do fim do período (com fim aberto, só o `de` conta);
+  confirmada` sem regra `status: premissa`; `regra que muda no período` sem regra que comece ou acabe dentro do período
+  (`muda_no_periodo`, Pattern 2; com fim aberto, o `ate` preenchido também conta — decisão do Roberto, 2026-12-20);
 - mais de uma recomendação `regra que muda no período` no mesmo AT (a transição agrupada: uma recomendação lista todas
   as regras `TRANS-*` do período);
 - citação de regra de base RTC sem `data-base <a do index.md da base>` na linha `Regras`, ou de regra da `rtc-proprio`
@@ -473,10 +473,11 @@ uma revisão antes do código. Antes do Verify Gate final, a LM-081: `git diff -
 | 22 | `MANIFEST.txt` | Modify | todas as linhas novas (LM-037) | (general) | 1–21 |
 | 23 | `README.md`, `README.pt-BR.md`, `AGENTS.md.tmpl`, `docs/pt-BR/guia-do-aluno.md` | Modify | a skill nova e a contagem do pacote | (general) | 15 |
 | 24 | testes que fixam a contagem de skills do pacote ou a versão da NBC (o que o `git grep` e a suíte acusarem) | Modify | N → N+1; versão da NBC | (general) | 6, 23 |
-| 25 | `sdd/anexos/F87/gabarito-positivos-s2.md` | Create | proposta do gabarito para o Roberto conferir (já neste Design) | design-agent | None |
+| 25 | `sdd/anexos/F87/gabarito-positivos-s2.md` | Create | gabarito conferido e aprovado pelo Roberto (já neste Design) | design-agent | None |
 | 26 | `sdd/reports/evidence/SDD_RTC_s2/caracterizacao-nbc.txt` | Create | NBC antiga × nova, saída e exit iguais (Decision 4) | (general) | 4, 5 |
+| 27 | `sdd/kb/rtc-documentos-fiscais/rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md`, `log.md` | Modify | "Emissor Nacional (Web ou API)", como a fonte `NFSE-NOT-20261029-SN`, conferida antes de editar; linha no log (decisão do Roberto, 2026-12-20) | (general) | None (antes do 10) |
 
-**Total Files:** 26 entradas (≈ 75 arquivos: os 14 casos têm 2 ou 3 arquivos cada e os 14 relatórios 1 cada)
+**Total Files:** 27 entradas (≈ 75 arquivos: os 14 casos têm 2 ou 3 arquivos cada e os 14 relatórios 1 cada)
 
 ---
 
@@ -576,6 +577,15 @@ def motivo_sustentado(motivo, regras_citadas, regras, escopo):
     if motivo == "regra que muda no período":
         return any(muda_no_periodo(regras[r], escopo) for r in regras_citadas if r in regras)
     return False
+
+
+def muda_no_periodo(regra, escopo):
+    """A vigência começa ou acaba dentro do período; fim do período None = aberto."""
+    de, ate = regra["vigencia"]["de"], regra["vigencia"]["ate"]
+    ini, fim = escopo["de"], escopo["ate"]
+    comeca = bool(de) and de > ini and (fim is None or de <= fim)
+    acaba = bool(ate) and ate >= ini and (fim is None or ate < fim)
+    return comeca or acaba
 ```
 
 O achado `novo` (requisito que falta) é sempre `aprimoramento`; `fora da base` nunca tem achado.
@@ -751,6 +761,7 @@ N.A. — sem banco de dados: só arquivos de texto e Python (linha `Desempenho` 
 | 1.1 | 2026-12-20 | design-agent | revisão externa D1 (codex + deepseek, desempate claude): R2, R3 e N1 aplicadas (premissa da leitura escolhida; forma de versão, data-base e quando); R1 rebatida com evidência |
 | 1.2 | 2026-12-20 | design-agent | revisão externa D2: 0 graves abertos (R1 de novo rebatido); revisão fechada |
 | 1.3 | 2026-12-20 | design-agent | gabarito aprovado pelo Roberto com os ajustes da avaliação independente; Decision 10: `at`, `veredito` e `regra` aceitam lista |
+| 1.4 | 2026-12-20 | design-agent | decisões do Roberto: com fim aberto, a regra que acaba no período também "muda no período" (`muda_no_periodo`); manifest 27 corrige o texto da regra do Emissor Nacional (Web ou API) |
 
 ---
 

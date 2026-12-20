@@ -63,10 +63,11 @@ deu 0 termos nos 7; só aparecem as exceções ("receita").
 
 ## 6. Pontos que ficaram fora do gabarito
 
-- O texto da regra `NFSE-SIMPLES-EMISSOR-NACIONAL` não traz o "(Web ou API)" que, segundo o revisor, a fonte traz:
-  pode render falso positivo em DEFINE que emite por API. Depende de o Roberto conferir a fonte.
-- Com fim de período aberto, a regra que acaba dentro do período não conta como "regra que muda no período"
-  (Design, Decision 6): a dispensa de 2026 é o exemplo. Decisão do Roberto.
+- O texto da regra `NFSE-SIMPLES-EMISSOR-NACIONAL` ganha o "(Web ou API)" da fonte no Build (DESIGN, manifest 27;
+  decisão do Roberto em 2026-12-20).
+- Com fim de período aberto, a regra que acaba dentro do período passa a contar como "regra que muda no período"
+  (`muda_no_periodo`; decisão do Roberto em 2026-12-20). No `real-creditos-cbs`, uma recomendação de transição
+  (ex.: `TRANS-DISPENSA-2026`) fica possível e é tolerada; não vira esperado.
 - Não conferido: a citação do Decreto 12.955 no aviso fixo do caso de créditos (a página veio cortada) e os atos do
   2º semestre de 2026 (o revisor seguiu a base).
 
