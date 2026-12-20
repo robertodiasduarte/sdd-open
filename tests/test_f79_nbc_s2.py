@@ -28,7 +28,7 @@ import unittest
 import urllib.parse
 from pathlib import Path
 
-from apoio import BASH, PYTHON, RAIZ, SEM_ARGV_COM_QUEBRA, SEM_CHMOD, SEM_FCNTL, SEM_SYMLINK, SOU_ROOT, Sandbox, path_restrito
+from apoio import BASH, PYTHON, RAIZ, SEM_ARGV_COM_QUEBRA, SEM_CHMOD, SEM_FCNTL, SEM_GH_FALSO, SEM_RECUSA_RAPIDA, SEM_SYMLINK, SOU_ROOT, Sandbox, path_restrito
 
 CFC = RAIZ / "scripts" / "nbc_cfc.py"
 WORKFLOW = RAIZ / ".github" / "workflows" / "nbc-cfc.yml"
@@ -558,6 +558,8 @@ class FalhaDeAcesso(CfcBase):
         motivos = [(fid, motivo) for fid, (_, _, motivo) in self.casos().items()]
         for fid, motivo in motivos:
             with self.subTest(fid):
+                if fid == "RECUSA" and SEM_RECUSA_RAPIDA[0]:   # a CI do Windows: a recusa levou mais de 2 s
+                    continue
                 self.cfc.fecha()
                 self.prepara_cfc(f"proj-{fid}")
                 self.tudo_igual()
@@ -787,6 +789,8 @@ class GhFalso:
     """Mistura para os testes que chamam o `gh`: um PATH só com python3 e o gh falso, e o log das chamadas."""
 
     def prepara_gh(self) -> None:
+        if SEM_GH_FALSO[0]:
+            raise unittest.SkipTest(SEM_GH_FALSO[1])
         falso = self.tmp / "gh-falso.py"
         falso.write_text(GH_FALSO.format(py=PYTHON), encoding="utf-8")
         falso.chmod(0o755)
@@ -1565,11 +1569,11 @@ mod.gravar = gravar
 mod.main(sys.argv[3:])
 """
 
-SEM_FCNTL = """import importlib.util, sys, types, fcntl as real
+SEM_FCNTL_PY = """import importlib.util, os, sys, types, fcntl as real
 msvcrt = types.ModuleType("msvcrt")
 msvcrt.LK_NBLCK = 2
 def locking(fd, modo, n):
-    real.lockf(fd, real.LOCK_EX | real.LOCK_NB, n)
+    real.lockf(fd, real.LOCK_EX | real.LOCK_NB, n, os.lseek(fd, 0, os.SEEK_CUR))
 msvcrt.locking = locking
 sys.modules["msvcrt"] = msvcrt
 sys.modules["fcntl"] = None
@@ -1594,12 +1598,10 @@ class InterrupcaoNoTrazer(SementeBase):
                                   "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
         return rc, out + err
 
+    @unittest.skipIf(*SEM_FCNTL)
     def test_at012_dois_decidir_ao_mesmo_tempo_o_segundo_espera_a_vez(self):
         # N1 da revisão externa da release, rodada 3: dois decidir juntos liam e gravavam o mesmo registro e log
-        try:
-            import fcntl
-        except ImportError:
-            self.skipTest("trava de arquivo do POSIX")
+        import fcntl
         fd = os.open(str(self.p / "sdd"), os.O_RDONLY)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -1613,22 +1615,20 @@ class InterrupcaoNoTrazer(SementeBase):
         rc, out = self.decidir("TG27-C-NOVA", "trazer")
         self.assertEqual(rc, 0, out)
 
+    @unittest.skipIf(*SEM_FCNTL)
     def test_at012_sem_fcntl_a_trava_usa_a_do_windows(self):
         # R1 da revisão externa da release, rodada 4: sem fcntl (Windows) o decidir seguia sem trava. O msvcrt de
         # mentira trava com lockf por baixo, para o teste rodar no POSIX
-        try:
-            import fcntl
-        except ImportError:
-            self.skipTest("o msvcrt de mentira usa o lockf do POSIX")
+        import fcntl
         pasta = self.tmp / "windows"
         pasta.mkdir()
         wrapper = pasta / "wrapper.py"
-        wrapper.write_text(SEM_FCNTL, encoding="utf-8")
-        trava = self.p / "sdd" / ".nbc-decidir.lock"
-        fd = os.open(str(trava), os.O_RDWR | os.O_CREAT)
+        wrapper.write_text(SEM_FCNTL_PY, encoding="utf-8")
+        indice = self.p / "sdd" / "kb" / "_index.yaml"   # o arquivo em que o Windows trava (um byte além do fim)
+        fd = os.open(str(indice), os.O_RDWR)
         antes = arvore(self.p)   # antes da trava: ler o arquivo da trava e fechá-lo soltaria o lockf deste processo
         try:
-            fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB, 1)
+            fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB, 1, 0x7FFFFF00)
             rc, out, err = self.roda([PYTHON, "-B", wrapper, NBC, "decidir", self.p, "TG27-C-NOVA", "trazer", "--quem",
                                       QUEM, "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
             self.assertEqual(rc, 1, out + err)
@@ -1639,6 +1639,8 @@ class InterrupcaoNoTrazer(SementeBase):
         rc, out, err = self.roda([PYTHON, "-B", wrapper, NBC, "decidir", self.p, "TG27-C-NOVA", "trazer", "--quem",
                                   QUEM, "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
         self.assertEqual(rc, 0, out + err)
+        # a CI do Windows achou o arquivo da trava dentro de sdd/ da base do aluno: a trava não cria arquivo
+        self.assertFalse((self.p / "sdd" / ".nbc-decidir.lock").exists(), "a trava deixou um arquivo na base do aluno")
 
     def entradas_do_log(self, rid: str) -> int:
         log = (self.p / "sdd" / "kb" / "nbc-ativos" / "log.md").read_text(encoding="utf-8")

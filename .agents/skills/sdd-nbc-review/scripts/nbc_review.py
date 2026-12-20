@@ -1731,14 +1731,23 @@ def travar_sdd(raiz):
     except ImportError:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ["este sistema não tem trava de arquivo (fcntl nem msvcrt)",
                                                      "nada foi gravado"])
-    _TRAVA = os.open(os.path.join(raiz, "sdd", ".nbc-decidir.lock"), os.O_RDWR | os.O_CREAT)
+    # O Windows trava um byte além do fim de sdd/kb/_index.yaml, que já existe (exigir_bases): nenhum arquivo novo na base
+    # do aluno, e a leitura do índice não é bloqueada, porque o byte travado está fora do texto.
+    try:
+        _TRAVA = os.open(os.path.join(raiz, "sdd", "kb", "_index.yaml"), os.O_RDWR)
+        os.lseek(_TRAVA, TRAVA_POSICAO, os.SEEK_SET)
+    except OSError as e:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não consegui travar a base: {e.strerror or e}",
+                                                     "→ feche o que estiver usando sdd/kb/_index.yaml e rode de novo; "
+                                                     "nada foi gravado"])
     try:
         msvcrt.locking(_TRAVA, msvcrt.LK_NBLCK, 1)
-    except OSError:
+    except OSError:   # o byte está com outro decidir
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ocupado)
 
 
 _TRAVA = None
+TRAVA_POSICAO = 0x7FFFFF00   # byte da trava do Windows: bem além do fim do arquivo
 
 
 def cmd_decidir(args):

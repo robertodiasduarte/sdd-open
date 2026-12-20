@@ -1,0 +1,27 @@
+# CI do GitHub no commit e829d86f (tag v2.63.0), job testes-windows, fatias 4, 5, 7 e 8: vermelho antes do conserto
+# Falhas, lidas dos artefatos testes-windows-fatia-N do run da tag:
+#  - fatia 8: DecidirDeNovo.test_at012_arquivo_igual_a_semente_sem_o_log_do_trazer_nao_e_retomada
+#  - fatia 5: DecidirErrado.test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada e test_at008_regra_igual_a_semente_e_nunca_decidida_nao_grava
+#  - fatia 7: Decidir (3 testes) e WorkflowRodado.test_at004_com_aviso_o_job_abre_a_issue_do_mes
+#  - fatia 4: Publicar (3 testes)
+# Causa 1 (nas fatias 5, 7 e 8): no Windows a trava do decidir criava o arquivo sdd/.nbc-decidir.lock na base do aluno ("AssertionError: {sdd/.nbc-decidir.lock: ...} != {sdd/kb/_index.yaml: ...}").
+# Causa 2 (nas fatias 4 e 7): o gh de mentira do teste é um script sem extensão, que o subprocess do Windows não roda ("o gh não rodou (FileNotFoundError)").
+
+$ python3 -m unittest -k sem_fcntl_a_trava  (contra o nbc_review.py da v2.63.0, que cria sdd/.nbc-decidir.lock)
+F
+======================================================================
+FAIL: test_at012_sem_fcntl_a_trava_usa_a_do_windows (test_f79_nbc_s2.InterrupcaoNoTrazer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/rdd-worktrees/sdd-open-sdd-nbc-s2/tests/test_f79_nbc_s2.py", line 1632, in test_at012_sem_fcntl_a_trava_usa_a_do_windows
+    self.assertEqual(rc, 1, out + err)
+AssertionError: 0 != 1 :   → ✅ TG27-C-NOVA trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-C-NOVA
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.749s
+
+FAILED (failures=1)
+[exit=1]
