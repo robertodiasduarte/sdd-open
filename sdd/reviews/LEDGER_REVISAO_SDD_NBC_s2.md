@@ -23,6 +23,13 @@ antes da revisão pede escrita na máquina do aluno, fora do perfil de risco con
 
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 25 arquivos (limiar 8))
 
+Release, rodada 4 (além do teto, com o OK do Roberto em 20/12/2026): mesmo revisor e auditor (US$ 0,0187). O auditor
+concordou com o achado e trouxe 1 novo. Os 2 aplicados com teste vermelho antes
+(`sdd/reports/evidence/SDD_NBC_s2/RED-release-r4.log`; o teste da trava foi corrigido e refeito contra o código antigo,
+anotado no próprio log).
+
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 25 arquivos (limiar 8))
+
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=1 | teste: `test_at007_registro_sem_escrita_nao_perde_o_texto_editado` · com o registro sem escrita, a base era gravada e o texto editado pelo aluno se perdia; commit 2cacd18a | sim | EXTERNAL_REVIEW_20261220-141629 |
@@ -38,3 +45,5 @@ revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 25 arq
 | R3 | MED | APLICADA | rodada=3 | teste: `test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando` · na retomada, a coluna Antes do registro levava o SHA da semente; agora vem da linha `- antes:` do log, gravado antes da base | sim | EXTERNAL_REVIEW_20261220-144114 |
 | N1 | MED | APLICADA | rodada=3 | teste: `test_at012_dois_decidir_ao_mesmo_tempo_o_segundo_espera_a_vez` · dois decidir juntos gravavam o mesmo registro; agora há trava na pasta sdd/ | sim | EXTERNAL_REVIEW_20261220-144114 |
 | N2 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | carregar a kb_normativo.py da sdd-kb irmã é o desenho; a fronteira vigia o conteúdo (`test_at010_skill_fora_do_projeto_mexida_reprova_listando`, caso `@sdd-kb/scripts/kb_normativo.py`) e o lugar da pasta (`test_at010_link_da_pasta_irma_trocado_reprova`); plantar antes pede escrita na máquina do aluno, fora do perfil de risco | nao | EXTERNAL_REVIEW_20261220-144114 |
+| R1 | HIGH | APLICADA | rodada=4 | teste: `test_at012_sem_fcntl_a_trava_usa_a_do_windows` · sem fcntl (Windows) o decidir seguia sem trava; agora usa a do msvcrt e, sem nenhuma, não grava | sim | EXTERNAL_REVIEW_20261220-153736 |
+| N1 | MED | APLICADA | rodada=4 | teste: `test_at001_aviso_que_nao_grava_sai_com_erro_claro_e_sem_exit_10` · a falha ao gravar o aviso saía como erro do Python; agora sai com `AVISO NÃO GRAVADO` e exit 2 | sim | EXTERNAL_REVIEW_20261220-153736 |
