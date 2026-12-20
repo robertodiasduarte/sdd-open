@@ -1,0 +1,18 @@
+$ python3 -I -B <temporario>/sondas/juris.py <temporario> <temporario>/aluno-…/aluno   # AT-009
+alarme(DEFINE SAF-T + frase): ['lançamento', 'balancete'] | alarme(DEFINE granja): ['lançamento', 'balanço', 'balancete', 'estoque']
+termos do alarme no DEFINE SAF-T: há 'balanço'/'receita'?  False
+- SAF-T como gravado (trecho válido): exit 0
+      → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+    RESULTADO: APROVADO — fase final
+- SAF-T sem a linha Jurisdição: exit 1
+      → fora da jurisdição sem o trecho do DEFINE que nomeia o país (falta a linha **Jurisdição:**); achei termos contábeis: lançamento, balancete → revise o DEFINE ou cite o trecho na linha Jurisdição
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+- SAF-T trecho que não está no DEFINE: exit 1
+      → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "empresa sediada em Portugal e na Espanha" não está no DEFINE); achei termos contábeis: lançamento, balancete → revise o DEFINE ou cite o trecho na linha Jurisdição
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+- SAF-T trecho literal sem país: exit 1
+      → fora da jurisdição sem o trecho do DEFINE que nomeia o país (o trecho "escritório de contabilidade" não nomeia país ou órgão estrangeiro da lista da skill); achei termos contábeis: lançamento, balancete → revise o DEFINE ou cite o trecho na linha Jurisdição
+    RESULTADO: REPROVADO — 1 problema(s) (fase final)
+- DEFINE brasileiro (granja de peru em SC) — trecho 'criação de peru': exit 0
+      → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+    RESULTADO: APROVADO — fase final

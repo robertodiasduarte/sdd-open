@@ -1,0 +1,5 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py'
+----------------------------------------------------------------------
+Ran 102 tests in 66.562s
+
+OK

@@ -1,0 +1,30 @@
+$ cd <temporario>/proj && python3 -I -B scripts/nbc_cfc.py conferir . --aviso ../real-aviso.md --titulo ../real-titulo.txt --mes 2026-12; cat ../real-titulo.txt ../real-aviso.md   # leitura pública do site do CFC, 2026-12-20
+RESULTADO: AVISO — 49 igual(is) · 3 mudou/mudaram · 0 nova(s) · 5 não conferida(s) · 51 sem arquivo estável
+→ NBC: conferência de 2026-12 — 3 mudaram · 5 não conferidas
+exit=10
+NBC: conferência de 2026-12 — 3 mudaram · 5 não conferidas
+Conferência mensal das fontes das bases NBC no site do CFC (2026-12).
+
+## Mudou
+
+O arquivo do CFC tem SHA-256 diferente do catálogo.
+
+- **NBCTG12R1** · NBC TG 12 (R1) — Ajuste a Valor Presente · bases: nbc-receitas-e-passivos · regras: TG12-11-FORA, TG12-13-REVERSAO, TG12-26-QUANDO · https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf
+- **NBCTG36R3** · NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · bases: nbc-grupos-e-investimentos · regras: TG36-19-POLITICAS, TG36-20-PERIODO, TG36-22-NAO-CONTROLADORES, TG36-23-COMPRA-DE-MINORITARIO, TG36-25-PERDA-DE-CONTROLE, TG36-31-ENTIDADE-DE-INVESTIMENTO, TG36-4-DISPENSA, TG36-7-CONTROLE, TG36-B35-MAIORIA, TG36-B86-PROCEDIMENTOS e mais 1 · https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf
+- **NBCTG40R3** · NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia sem as Revisões NBC 13, 22 e 33 · bases: nbc-instrumentos-financeiros · regras: TG40-14-GARANTIA-E-ATRASO, TG40-25-VALOR-JUSTO, TG40-31-RISCOS, TG40-35F-PERDA-ESPERADA, TG40-42D-TRANSFERENCIA, TG40-7-SIGNIFICANCIA · https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf
+
+## Não conferida
+
+Falha de acesso não é mudança: estas ficam para o próximo mês.
+
+- o catálogo não guarda o SHA-256:
+  - **CFC-LISTA** · Lista oficial das NBC (páginas normas completas, simplificadas e específicas) · https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/
+- o site respondeu "serviço indisponível":
+  - **CTG07R1** · CTG 07 (R1) — Evidenciação nos relatórios de propósito geral · https://www1.cfc.org.br/sisweb/SRE/docs/
+  - **NBCTG03R3** · NBC TG 03 (R3) — cópia compilada do CFC · https://www1.cfc.org.br/sisweb/SRE/docs/
+  - **NBCTG09R1** · NBC TG 09 (R1) — Demonstração do Valor Adicionado · https://www1.cfc.org.br/sisweb/SRE/docs/
+  - **REVNBC29** · Revisão NBC 29 — altera a ITG 2002 (R1); página de detalhe do CFC · https://www1.cfc.org.br/sisweb/sre/detalhes_sre.aspx?codigo=2024/NBC29
+
+51 fontes sem arquivo estável ficam fora da conferência (LegisWeb, CPC, pasta local).
+
+Para atualizar: peça ao agente "atualize as NBC a partir do aviso 2026-12". O robô só lê o CFC; nada foi gravado na base.

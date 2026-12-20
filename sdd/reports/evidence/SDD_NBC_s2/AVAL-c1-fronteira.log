@@ -1,0 +1,24 @@
+$ python3 -I -B <temporario>/sondas/fronteira.py <temporario> <temporario>/aluno-…/aluno   # AT-010 (skill e sdd-kb copiadas para <temporario>/fora-home/skills)
+- só o relatório: snapshot exit 0 · comparar exit 0
+    → pastas de skill vigiadas fora do projeto: <temporario>/fora-home/skills/sdd-kb, <temporario>/fora-home/skills/sdd-nbc-review
+    RESULTADO: SÓ O RELATÓRIO MUDOU
+- __pycache__ criado na skill: snapshot exit 0 · comparar exit 1
+      → criado: @sdd-nbc-review/scripts/__pycache__/nbc_review.cpython-39.pyc
+      → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+    RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+- .pyc alterado em __pycache__ da sdd-kb: snapshot exit 0 · comparar exit 1
+      → criado: @sdd-kb/scripts/__pycache__/kb_normativo.cpython-39.pyc
+      → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+    RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+- kb_normativo.py da sdd-kb alterado: snapshot exit 0 · comparar exit 1
+      → alterado: @sdd-kb/scripts/kb_normativo.py
+      → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+    RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+- arquivo apagado da skill: snapshot exit 0 · comparar exit 1
+      → apagado: @sdd-nbc-review/references/como-falar.md
+      → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+    RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+- SKILL.md da skill alterado: snapshot exit 0 · comparar exit 1
+      → alterado: @sdd-nbc-review/SKILL.md
+      → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+    RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)

@@ -1,0 +1,274 @@
+$ python3 -I <temporario>/sondas/aluno.py <temporario>   # AT-006 · AT-007 · AT-008 · AT-012 (aluno com as 9 bases instaladas e uma semente nova em NBC_SEMENTE)
+instalar: 0 RESULTADO: INSTALADO — 9 bases, 379 regras
+<temporario>/sondas/aluno.py:57: DeprecationWarning: 'count' is passed as positional argument
+  nova[O] = re.sub(r"(vigencia:\n  de: [^\n]+\n  ate: )null", r"\g<1>2026-12-31", arq[O], 1)
+
+=== AT-006 novidades (2 chamadas) ===
+exit: 0 0 | saídas iguais: True | arquivos de sdd/ mudados: []
+ℹ️ a semente da sdd-nbc-review 1.1.0 traz 7 regra(s) para decidir (4 nova(s) · 3 mudada(s)); a sua base não foi alterada.
+
+regra 1 de 7 · nbc-ativos · TG16-11-CUSTO-AQUISICAO — Custo de compra do estoque: preço, frete, seguro e tributos não recuperáveis, menos descontos comerciais
+  Norma: NBC TG 16 (R2) — Estoques · itens 10 e 11
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      Entram o preço, impostos de importação e outros tributos que o fisco não devolve, transporte, seguro e manuseio. Saem descontos comerciais e abatimentos. Tributo recuperável não entra.
+  A versão nova diz:
+      [VERSÃO NOVA X] Entram o preço, impostos de importação e outros tributos que o fisco não devolve, transporte, seguro e manuseio. Saem descontos comerciais e abatimentos. Tributo recuperável não entra.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 2 de 7 · nbc-ativos · TG16-13-CAPACIDADE-NORMAL — Custo fixo de produção vai ao estoque pela capacidade normal; a ociosidade é despesa
+  Norma: NBC TG 16 (R2) — Estoques · itens 12 e 13
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: sim (TG16-13-CAPACIDADE-NORMAL)
+  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.
+  Hoje a sua base diz:
+      [EDIÇÃO DO ALUNO EM E] O custo fixo é rateado pela capacidade normal, a média esperada em condições normais. Produção baixa não aumenta o custo da unidade: a parte não alocada é despesa do período. Com produção anormalmente alta, o fixo por unidade diminui.
+  A versão nova diz:
+      [VERSÃO NOVA E] O custo fixo é rateado pela capacidade normal, a média esperada em condições normais. Produção baixa não aumenta o custo da unidade: a parte não alocada é despesa do período. Com produção anormalmente alta, o fixo por unidade diminui.
+  Recomendada: adiar (você mudou a regra: compare com calma)
+  A skill recomenda; o contador decide e responde.
+
+regra 3 de 7 · nbc-ativos · TG16-18-COMPRA-A-PRAZO — Compra a prazo com financiamento: a diferença para o preço normal é juros
+  Norma: NBC TG 16 (R2) — Estoques · item 18
+  Vale: de 01/01/2018, sem data final
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      Se a compra contém financiamento, a diferença entre o preço em condição normal de pagamento e o valor pago é despesa de juros durante o prazo.
+  A versão nova diz:
+      [VERSÃO NOVA CR2] Se a compra contém financiamento, a diferença entre o preço em condição normal de pagamento e o valor pago é despesa de juros durante o prazo.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 4 de 7 · nbc-ativos · TG16-97-RECUSAVEL — Custo de compra do estoque: preço, frete, seguro e tributos não recuperáveis, menos descontos comerciais
+  Norma: NBC TG 16 (R2) — Estoques · itens 10 e 11
+  Vale: de 01/01/2018, sem data final
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta regra
+  A versão nova diz:
+      [REGRA TG16-97-RECUSAVEL] Entram o preço, impostos de importação e outros tributos que o fisco não devolve, transporte, seguro e manuseio. Saem descontos comerciais e abatimentos. Tributo recuperável não entra.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 5 de 7 · nbc-ativos · TG16-98-ADIAVEL — Custo de compra do estoque: preço, frete, seguro e tributos não recuperáveis, menos descontos comerciais
+  Norma: NBC TG 16 (R2) — Estoques · itens 10 e 11
+  Vale: de 01/01/2018, sem data final
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta regra
+  A versão nova diz:
+      [REGRA TG16-98-ADIAVEL] Entram o preço, impostos de importação e outros tributos que o fisco não devolve, transporte, seguro e manuseio. Saem descontos comerciais e abatimentos. Tributo recuperável não entra.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 6 de 7 · nbc-ativos · TG16-99-NOVA — Custo de compra do estoque: preço, frete, seguro e tributos não recuperáveis, menos descontos comerciais
+  Norma: NBC TG 16 (R9) — Estoques · itens 10 e 11
+  Vale: de 01/01/2018, sem data final
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta regra
+  A versão nova diz:
+      [REGRA TG16-99-NOVA] Entram o preço, impostos de importação e outros tributos que o fisco não devolve, transporte, seguro e manuseio. Saem descontos comerciais e abatimentos. Tributo recuperável não entra.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 7 de 7 · nbc-ativos · TG27-99-SUBSTITUTA — Custo de compra do estoque: preço, frete, seguro e tributos não recuperáveis, menos descontos comerciais
+  Norma: NBC TG 16 (R2) — Estoques · itens 10 e 11
+  Vale: de 01/01/2027, sem data final
+  Tipo: nova
+  Par: esta regra substitui TG27-12-MANUTENCAO a partir de 01/01/2027; trazer traz as duas (a antiga ganha data final em 31/12/2026)
+  Editada por você: sim (TG27-12-MANUTENCAO)
+  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.
+  Hoje a sua base diz:
+      não tem esta regra
+  Hoje a sua base diz (TG27-12-MANUTENCAO):
+      [EDIÇÃO DO ALUNO EM O] Manutenção periódica vai para o resultado. A parte substituída e a grande inspeção são capitalizadas se atendem ao reconhecimento, e o que restava da parte ou inspeção anterior é baixado.
+  A versão nova diz:
+      [REGRA TG27-99-SUBSTITUTA] Entram o preço, impostos de importação e outros tributos que o fisco não devolve, transporte, seguro e manuseio. Saem descontos comerciais e abatimentos. Tributo recuperável não entra.
+  A versão nova diz (TG27-12-MANUTENCAO, vale de 01/01/2018 até 31/12/2026):
+      Manutenção periódica vai para o resultado. A parte substituída e a grande inspeção são capitalizadas se atendem ao reconhecimento, e o que restava da parte ou inspeção anterior é baixado.
+  Recomendada: adiar (você mudou a regra: compare com calma)
+  A skill recomenda; o contador decide e responde.
+
+  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 7 regra(s) para decidir
+
+
+=== AT-008 entradas inválidas ===
+- recusa sem motivo: exit 1 · gravou: nada
+    → recusar pede --motivo <texto>: o motivo fica em sdd/NBC_SEMENTE.md /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- regra inexistente: exit 1 · gravou: nada
+    → NAO-EXISTE-1 não está na lista das novidades desta semente /   → → rode nbc_review.py novidades <raiz> e use um id da lista /   → nada foi gravado
+- decisão fora: exit 1 · gravou: nada
+    → decisão 'aplicar' fora de trazer · recusar · adiar /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- sem --quem: exit 1 · gravou: nada
+    → falta --quem <nome de quem decide> /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- sem --quando: exit 1 · gravou: nada
+    → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z) /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --quando não UTC: exit 1 · gravou: nada
+    → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z) /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --quando 30/02: exit 1 · gravou: nada
+    → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z) /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --quem com |: exit 1 · gravou: nada
+    → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --quem com \n: exit 1 · gravou: nada
+    → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --quem com \x1b: exit 1 · gravou: nada
+    → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --quem 201 chars: exit 1 · gravou: nada
+    → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --motivo com |: exit 1 · gravou: nada
+    → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --motivo com \u2028: exit 1 · gravou: nada
+    → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- --motivo 201: exit 1 · gravou: nada
+    → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres /   → → corrija e rode de novo; nada foi gravado / RESULTADO: DECISÃO NÃO GRAVADA
+- substituída sozinha (fora da lista): exit 1 · gravou: nada
+    → TG27-12-MANUTENCAO não está na lista das novidades desta semente /   → → TG27-12-MANUTENCAO vem junto com TG27-99-SUBSTITUTA, que a substitui: decida TG27-99-SUBSTITUTA /   → nada foi gravado
+- regra igual e nunca decidida (fora da lista): exit 0 · gravou: ['sdd/NBC_SEMENTE.md']
+    → ↻ TG16-16-FORA-DO-CUSTO já estava igual à semente na sua base (o decidir anterior parou antes de registrar): só registrei / RESULTADO: DECISÃO REGISTRADA — TG16-16-FORA-DO-CUSTO
+- regra igual de outra base (fora da lista): exit 0 · gravou: ['sdd/NBC_SEMENTE.md']
+    → ↻ TG1000-34-DIVULGAR já estava igual à semente na sua base (o decidir anterior parou antes de registrar): só registrei / RESULTADO: DECISÃO REGISTRADA — TG1000-34-DIVULGAR
+    NBC_SEMENTE.md agora:
+      | 2027-02-03T14:05Z | TG16-16-FORA-DO-CUSTO | nbc-ativos | trazer | Ana | 0d352133774e4f34322ce14432f25ab0f570c7808833cfb89b5ff6a13634d3c9 | 0d352133774e4f34322ce14432f25ab0f570c7808833cfb89b5ff6a13634d3c9 | 0d352133774e4f34322ce14432f25ab0f570c7808833cfb89b5ff6a13634d3c9 | — |
+      | 2027-02-03T14:05Z | TG1000-34-DIVULGAR | nbc-agronegocio | trazer | Ana | a3568afc724cf35a1db7adfd9158267af68e3bba88657dd3946e72a27b79481f | a3568afc724cf35a1db7adfd9158267af68e3bba88657dd3946e72a27b79481f | a3568afc724cf35a1db7adfd9158267af68e3bba88657dd3946e72a27b79481f | — |
+
+=== AT-007 trazer X (mudada, sem edição) ===
+exit 0 | gravou: ['sdd/NBC_SEMENTE.md', 'sdd/kb/nbc-ativos/index.md', 'sdd/kb/nbc-ativos/log.md', 'sdd/kb/nbc-ativos/rules/TG16-11-CUSTO-AQUISICAO.md']
+→ ✅ TG16-11-CUSTO-AQUISICAO trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG16-11-CUSTO-AQUISICAO
+regra igual à semente: True
+log.md (fim):
+
+## [2027-02-03] ingerir | Regra da semente sdd-nbc-review 1.1.0: TG16-11-CUSTO-AQUISICAO
+
+- arquivos: rules/TG16-11-CUSTO-AQUISICAO.md, index.md
+- decisão do aluno: trazer (Ana, 2027-02-03T14:05Z)
+
+index.md seção:
+## Alterado desde a última revisão
+
+- index.md — 2026-12-17 (ingerir)
+- rules/TG16-18-COMPRA-A-PRAZO.md — 2026-12-17 (ingerir)
+- rules/TG16-11-CUSTO-AQUISICAO.md — 2027-02-03 (ingerir)
+
+
+
+=== AT-007 trazer N (nova, fonte nova no catálogo) ===
+exit 0 | gravou: ['sdd/NBC_SEMENTE.md', 'sdd/kb/nbc-ativos/RULE_MAP.md', 'sdd/kb/nbc-ativos/fontes/CATALOGO.md', 'sdd/kb/nbc-ativos/index.md', 'sdd/kb/nbc-ativos/log.md', 'sdd/kb/nbc-ativos/rules/TG16-99-NOVA.md']
+→ ✅ TG16-99-NOVA trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG16-99-NOVA
+linha NBCTG16R9 no catálogo do aluno: True
+RULE_MAP cita TG16-99-NOVA: True
+
+=== AT-007 trazer o par TG27-99-SUBSTITUTA (substitui TG27-12-MANUTENCAO , que o aluno editou) ===
+exit 0 | gravou: ['sdd/NBC_SEMENTE.md', 'sdd/kb/nbc-ativos/RULE_MAP.md', 'sdd/kb/nbc-ativos/index.md', 'sdd/kb/nbc-ativos/log.md', 'sdd/kb/nbc-ativos/rules/TG27-12-MANUTENCAO.md', 'sdd/kb/nbc-ativos/rules/TG27-99-SUBSTITUTA.md']
+→ ✅ TG27-99-SUBSTITUTA (com TG27-12-MANUTENCAO, que ela substitui) trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-99-SUBSTITUTA
+O igual à semente nova: True
+
+=== recusar E com motivo / adiar Y ===
+recusar: exit 0 | gravou: ['sdd/NBC_SEMENTE.md']
+adiar: exit 0 | gravou: ['sdd/NBC_SEMENTE.md']
+
+=== AT-012 repetir ===
+- TG16-97-RECUSAVEL recusar: exit 0 · gravou: nada · → ℹ️ esta versão de TG16-97-RECUSAVEL já foi decidida em 03/02/2027 (recusar); nada foi gravado. / RESULTADO: JÁ DECIDIDA
+- TG16-97-RECUSAVEL trazer: exit 0 · gravou: nada · → ℹ️ esta versão de TG16-97-RECUSAVEL já foi decidida em 03/02/2027 (recusar); nada foi gravado. / RESULTADO: JÁ DECIDIDA
+- TG16-11-CUSTO-AQUISICAO trazer: exit 0 · gravou: nada · → ℹ️ esta versão de TG16-11-CUSTO-AQUISICAO já foi decidida em 03/02/2027 (trazer); nada foi gravado. / RESULTADO: JÁ DECIDIDA
+- TG27-99-SUBSTITUTA trazer: exit 0 · gravou: nada · → ℹ️ esta versão de TG27-99-SUBSTITUTA já foi decidida em 03/02/2027 (trazer); nada foi gravado. / RESULTADO: JÁ DECIDIDA
+
+=== novidades depois das decisões ===
+exit 0
+ℹ️ a semente da sdd-nbc-review 1.1.0 traz 3 regra(s) para decidir (1 nova(s) · 2 mudada(s)); a sua base não foi alterada.
+regra 1 de 3 · nbc-ativos · TG16-13-CAPACIDADE-NORMAL — Custo fixo de produção vai ao estoque pela capacidade normal; a ociosidade é despesa
+  Editada por você: sim (TG16-13-CAPACIDADE-NORMAL)
+regra 2 de 3 · nbc-ativos · TG16-18-COMPRA-A-PRAZO — Compra a prazo com financiamento: a diferença para o preço normal é juros
+  Editada por você: não
+regra 3 de 3 · nbc-ativos · TG16-98-ADIAVEL — Custo de compra do estoque: preço, frete, seguro e tributos não recuperáveis, menos descontos comerciais
+  Editada por você: não
+  Adiada por você em 03/02/2027.
+RESULTADO: NOVIDADES — 3 regra(s) para decidir
+
+=== recusada volta quando o texto da semente muda ===
+TG16-97-RECUSAVEL na lista com a semente 3: True
+
+=== NBC_SEMENTE.md ===
+# NBC_SEMENTE — as suas decisões sobre as regras novas da skill
+
+> Este arquivo é a trilha das suas decisões sobre as regras novas ou mudadas que uma versão nova da
+> `sdd-nbc-review` traz para as bases NBC do projeto (`sdd/kb/nbc-*`). Quem grava é o programa de conferência da
+> skill (`nbc_review.py decidir`), na hora de cada decisão: uma linha por arquivo de regra decidido. Não apague nem
+> edite linhas: é por elas que a skill sabe o que você já trouxe, recusou ou adiou.
+>
+> A skill recomenda; o contador decide e responde.
+
+Como ler a tabela:
+
+- **Quando (UTC)** — a data e a hora da decisão, em UTC (`AAAA-MM-DDTHH:MMZ`).
+- **Regra** e **Base** — o código da regra e a base onde ela fica.
+- **Decisão** — `trazer` (a regra da skill entrou na sua base), `recusar` (não entrou e não volta enquanto o texto
+  da skill for o mesmo) ou `adiar` (não entrou e volta na próxima revisão).
+- **Quem** — quem decidiu.
+- **Semente**, **Antes** e **Depois** — a impressão digital (SHA-256) do texto da regra: o da versão da skill, o da
+  sua base antes da decisão e o dela depois; `—` quando a regra não existia na sua base ou a decisão não a gravou.
+- **Motivo** — obrigatório na recusa; nas outras decisões, `—`.
+
+## Decisões
+
+| Quando (UTC) | Regra | Base | Decisão | Quem | Semente | Antes | Depois | Motivo |
+|---|---|---|---|---|---|---|---|---|
+| 2027-02-03T14:05Z | TG16-11-CUSTO-AQUISICAO | nbc-ativos | trazer | Ana | 3009b14e979975a15e87c34cf74a1f6ed1b76f9c3e9072c15004e422381bd7c9 | 2a0a322472c9e9c50c697249acc27492a4d909253ebef7d9729bddd8f7ceb22b | 3009b14e979975a15e87c34cf74a1f6ed1b76f9c3e9072c15004e422381bd7c9 | — |
+| 2027-02-03T14:06Z | TG16-99-NOVA | nbc-ativos | trazer | Ana | 81889adec9cb9a40346249ee1570763bdbf1732f6455309ca74b5d70d23d84c1 | — | 81889adec9cb9a40346249ee1570763bdbf1732f6455309ca74b5d70d23d84c1 | — |
+| 2027-02-03T14:07Z | TG27-99-SUBSTITUTA | nbc-ativos | trazer | Ana | b9f3711c39467a997b229a9e2061faf01adca11a73d15dbb39becb1a0d5dd96e | — | b9f3711c39467a997b229a9e2061faf01adca11a73d15dbb39becb1a0d5dd96e | — |
+| 2027-02-03T14:07Z | TG27-12-MANUTENCAO | nbc-ativos | trazer | Ana | febf2d3dea4d8a92125e8c8f9605b49c317582a4e3acee6357014e16b220c57e | 083887bd4b18c9605c22cfcaa6d441eec7b2351c405f8b010b613b20dd0826e8 | febf2d3dea4d8a92125e8c8f9605b49c317582a4e3acee6357014e16b220c57e | — |
+| 2027-02-03T14:08Z | TG16-97-RECUSAVEL | nbc-ativos | recusar | Ana | 62ead63651cd0c3177f425143238f5b0544ef35aa9cf508681ac2924a9599b26 | — | — | não se aplica à empresa |
+| 2027-02-03T14:09Z | TG16-98-ADIAVEL | nbc-ativos | adiar | Ana | 94eb147d8167e0f9f2ba673692421e32cb99a2e4003b2f37c5988a4075b577b9 | — | — | — |
+
+## Texto que saiu
+
+Quando trazer troca uma regra que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco
+com o código da regra e a data e a hora da troca.
+
+### TG27-12-MANUTENCAO — texto que saiu em 2027-02-03T14:07Z
+
+````markdown
+---
+regra: TG27-12-MANUTENCAO
+titulo: "Manutenção é despesa; troca de parte e grande inspeção entram no ativo, com baixa da anterior"
+vigencia:
+  de: 2018-01-01
+  ate: null
+fonte:
+  id: NBCTG27R4
+  localizador: itens 12 a 14 e 70
+status: confirmado
+conflito_com: []
+implementacao: null
+teste: null
+severidade: null
+codigo: null
+---
+
+# TG27-12-MANUTENCAO — Manutenção é despesa; troca de parte e grande inspeção entram no ativo, com baixa da anterior
+
+## O que a regra diz
+
+[EDIÇÃO DO ALUNO EM O] Manutenção periódica vai para o resultado. A parte substituída e a grande inspeção são capitalizadas se atendem ao reconhecimento, e o que restava da parte ou inspeção anterior é baixado.
+
+## Como esta base aplica
+
+Sem o custo da parte antiga, a norma aceita usar o custo da nova como indicador (70).
+````
+
+W= <temporario>/aluno-17802wa7

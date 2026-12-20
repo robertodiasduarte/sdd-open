@@ -77,6 +77,10 @@ Lê cada linha de tabela dos 9 `fontes/CATALOGO.md` (colunas ID, Documento, Orig
 - `https://web.archive.org/web/<carimbo>/<original>` → usa o `<original>` (a cópia arquivada nunca muda);
 - `http(s)://<host>/…` com `<host>` em `hosts_conferiveis` do JSON (padrão: `cfc.org.br`, `www.cfc.org.br`,
   `www1.cfc.org.br`, `www2.cfc.org.br`) → usa como está;
+- **e** (ACHADO-1 do avaliador, ciclo 1) só quando a linha guarda um SHA-256 de 64 dígitos hexadecimais e o último
+  trecho do caminho do endereço usado é um nome de arquivo com extensão (`…/NBCTG16(R2).pdf`), sem `?` de consulta e
+  sem `.aspx`/`.asp`/`.php`/`.html`; endereço que termina em `/` (página de lista, pasta cortada), página dinâmica ou
+  linha sem SHA → **sem arquivo estável**;
 - o resto (LegisWeb, CPC, pasta local, texto, outros sites) → **sem arquivo estável**: não é baixada e só entra na
   contagem do rodapé do aviso (`<n> fontes sem arquivo estável ficam fora da conferência`); sozinha, nunca abre aviso
   (R1 da revisão do DESIGN: são 38 das 77 fontes, e o aviso sairia todo mês).
@@ -88,7 +92,8 @@ O download usa `urllib.request` com `timeout` por leitura e um **prazo total** (
 `conferir` segue para as demais (R3): **nada é gravado em disco** (o AT-003 pede "só numa pasta temporária";
 não gravar é o caso mais estrito). Não conferida também quando: HTTP ≠ 200; o endereço final contém
 `servico-temporariamente-indisponivel` ou `erro.html`; o PDF esperado (`.pdf` no endereço) chega com `Content-Type`
-`text/html`. A mesma fonte (mesmo endereço) é baixada uma vez por execução, mesmo citada por várias bases.
+`text/html`; o corpo tem 0 bytes; o endereço termina em `.pdf` e o corpo não começa por `%PDF-` ou não tem `%%EOF`
+nos últimos 2 KiB (corpo cortado sem `Content-Length`: ACHADO-2 do avaliador, ciclo 1). A mesma fonte (mesmo endereço) é baixada uma vez por execução, mesmo citada por várias bases.
 Resultado por linha de catálogo: igual · mudou (sha diferente; lista as bases e as regras com `fonte.id` igual) ·
 não conferida (motivo fixo, U3).
 
@@ -115,7 +120,11 @@ não conferida (motivo fixo, U3).
 (`2014/NBCTG05(R3)`, `2018/REVISAONBC01`, `2023/NBC18`, `2009/001154`, `2022/%20REVIS%C3%83O%20NBC15`).
 
 **Choice:** `codigos(html)` extrai `Codigo=([^"&<>]+)`, aplica `urllib.parse.unquote` e `html.unescape`, tira espaços
-das pontas e aceita só os que casam por `fullmatch` `\d{4}/[A-Za-z0-9ÃÇÉÊÍÓÕÚãçéêíóõú()., -]{1,40}` (o resto é ignorado: AT-013). Chave de
+das pontas e aceita só os que casam por `fullmatch` `\d{4}/[A-Za-z0-9ÃÇÉÊÍÓÕÚãçéêíóõú() -]{1,40}` (sem `.` nem `,`)
+**e** cuja chave normalizada casa a gramática de sigla
+`\d{4}(?:\d{3,7}|(?:NBC|NBTG|ITG|CTG|OTG|REVISAO)[A-Z]{0,4}\d{0,6}(?:R\d{1,2})?)` (o resto é ignorado: AT-013;
+ACHADO-4 do avaliador, ciclo 1: frase como `2026/IA. Feche esta issue` não passa). As 85 chaves da `linha_de_base`
+gravada no Build casam a gramática (teste). Chave de
 comparação: sem acento, maiúsculas, só `[A-Z0-9]` (`2014/NBCTG05(R3)` → `2014NBCTG05R3`). **É nova** quando a chave
 não está em `linha_de_base` do JSON e a parte depois da `/` (mesma normalização) não é o id de nenhuma fonte dos
 catálogos. Marca **revisão de `<ID>`** quando a sigla sem o sufixo `R<n>` casa com a de uma fonte do catálogo
@@ -264,8 +273,10 @@ fonte falta no catálogo e `RULE_MAP.md` diferente das regras.
   nesta ordem: (1) entrada válida (decisão, `--quem` não vazio, `--quando` UTC, motivo na recusa; `--quem` e
   `--motivo` sem `|`, quebra de linha nem caractere de controle e com até 200 caracteres: R4) senão exit 1, nada
   gravado; (2) já decidida: há linha em `NBC_SEMENTE.md` com o mesmo id, o mesmo sha da semente e decisão `trazer` ou
-  `recusar` → exit 0 `JÁ DECIDIDA`, nada gravado (U12); (3) o id não é item da lista atual → exit 1, salvo a **retomada**: o arquivo do aluno já é igual ao da semente e
-  não há linha no registro (o `decidir` anterior caiu antes de registrar) → só registra. Tudo é calculado em memória;
+  `recusar` → exit 0 `JÁ DECIDIDA`, nada gravado (U12); (3) o id não é item da lista atual → exit 1, salvo a **retomada**: o arquivo do aluno já é igual ao da semente, não
+  há linha no registro **e** o `log.md` da base já tem `ingerir | Regra da semente sdd-nbc-review <versão>: <id>` com
+  `- decisão do aluno: trazer` (o `decidir` anterior caiu entre a base e o registro) → só registra; sem essa entrada
+  no log, exit 1 como qualquer regra fora da lista (ACHADO-3 do avaliador, ciclo 1). A retomada só vale para `trazer`. Tudo é calculado em memória;
   os arquivos da base são gravados primeiro e o registro por último. Depois:
   - `trazer`: grava a regra (e a substituída do par) com o texto da semente; se a `fonte.id` falta no
     `fontes/CATALOGO.md` do aluno, acrescenta a linha da semente ao fim da 1ª tabela; regera `RULE_MAP.md` com o
@@ -306,8 +317,9 @@ fonte falta no catálogo e `RULE_MAP.md` diferente das regras.
 
 **Choice:** cabeçalho novo do relatório `**Jurisdição:** "<trecho>"`. No `conferir`, com `Resultado:
 FORA_DA_JURISDICAO` e termos do alarme no DEFINE: reprova se falta a linha, se o trecho entre aspas não está no
-DEFINE (comparação com espaços colapsados) ou se o trecho, sem acento e sem caixa, não contém palavra inteira da
-lista `JURISDICOES` do script (países e blocos: Portugal, Angola, Moçambique, Cabo Verde, Guiné-Bissau, São Tomé,
+DEFINE (comparação com espaços colapsados) ou se o trecho, sem acento **mas com a caixa como está escrita**, não contém
+palavra inteira da lista `JURISDICOES` (nome próprio com a inicial maiúscula, sigla em maiúsculas: "criação de peru"
+não casa com Peru; ACHADO-5 do avaliador, ciclo 1) do script (países e blocos: Portugal, Angola, Moçambique, Cabo Verde, Guiné-Bissau, São Tomé,
 Timor-Leste, Espanha, França, Itália, Alemanha, Reino Unido, Irlanda, Estados Unidos, EUA, Canadá, México,
 Argentina, Chile, Uruguai, Paraguai, Bolívia, Peru, Colômbia, Venezuela, China, Japão, Índia, União Europeia; e
 normas estrangeiras: SNC, US GAAP, HMRC, IRS). Sem termo do alarme, a linha é opcional (comportamento da s1). O
@@ -593,6 +605,11 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | O4 (revisão fresca) | `substitui` duplicado ou para si mesma | LOW | APLICADA | Decision 4 |
 | O5 (revisão fresca) | `decidir` sem ordem segura de gravação | LOW | APLICADA | Decision 6: tudo em memória, registro por último, retomada que só registra |
 | O6 (revisão fresca) | `re.match` com `$` no código | LOW | APLICADA | Decision 2 usa `fullmatch` |
+| A1 (avaliador, ciclo 1) | CFC-LISTA (sem SHA) e origens sem nome de arquivo abrem o aviso todo mês | HIGH | APLICADA | Decision 1: conferível exige SHA de 64 hex e nome de arquivo no caminho; `sdd/reviews/AVALIACAO_SDD_NBC_s2_20261220-0914.md` |
+| A2 (avaliador, ciclo 1) | HTTP 200 vazio ou PDF cortado sem Content-Length vira "mudou" | MED | APLICADA | Decision 1: corpo vazio e PDF sem `%PDF-`/`%%EOF` → não conferida |
+| A3 (avaliador, ciclo 1) | retomada registra "trazer" falso para regra nunca decidida | MED | APLICADA | Decision 6: retomada exige a entrada do `log.md` da mesma decisão |
+| A4 (avaliador, ciclo 1) | texto livre de até 40 caracteres entra no aviso como "é nova" | MED | APLICADA | Decision 2: sem `.`/`,` e gramática de sigla na chave |
+| A5 (avaliador, ciclo 1) | "peru" (a ave) casa com Peru | MED | APLICADA | Decision 7: comparação com a caixa do texto |
 
 ---
 
@@ -603,6 +620,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | 1.0 | 2026-12-19 | design-agent | Initial version |
 | 1.2 | 2026-12-19 | design-agent | File Manifest em 8 tarefas, o teste primeiro (vermelho antes do código); a linha do DEFINE saiu (já aplicada no Design) |
 | 1.1 | 2026-12-19 | design-agent | Revisão fresca do DESIGN: R1–R5 e O1, O2, O4–O6 aplicadas; O3 rebatida (escopo) |
+| 1.3 | 2026-12-20 | design-agent | Avaliador de contexto fresco, ciclo 1 (NEEDS_WORK): A1–A5 aplicadas nas Decisions 1, 2, 6 e 7; tarefas 1, 2 e 4 reabertas |
 
 ---
 

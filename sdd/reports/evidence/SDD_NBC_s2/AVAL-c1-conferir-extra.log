@@ -1,0 +1,20 @@
+$ python3 -I -B <temporario>/sondas/cfc2.py <temporario>   # AT-001 (CFC-LISTA) e AT-003 (200 vazio / cortado sem Content-Length)
+
+### (1) todas as fontes iguais; só a CFC-LISTA (SHA '—' no catálogo, como no real)
+exit 10
+RESULTADO: AVISO — 56 igual(is) · 0 mudou/mudaram · 0 nova(s) · 1 não conferida(s) · 51 sem arquivo estável
+→ NBC: conferência de 2027-01 — 1 não conferida
+## Não conferida
+- o catálogo não guarda o SHA-256:
+  - **CFC-LISTA** · Lista oficial das NBC (páginas normas completas, simplificadas e específicas) · http://127.0.0.1:<porta>/sisweb/SRE/docs/CFC-LISTA.pdf
+
+### (2) NBC TG 01: 200 sem corpo e sem Content-Length · NBC TG 04: corpo cortado, sem Content-Length
+exit 10
+RESULTADO: AVISO — 54 igual(is) · 2 mudou/mudaram · 0 nova(s) · 1 não conferida(s) · 51 sem arquivo estável
+→ NBC: conferência de 2027-01 — 2 mudaram · 1 não conferida
+## Mudou
+- **NBCTG01R4** · NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · bases: nbc-ativos · regras: TG01-10-TESTE-ANUAL, TG01-104-ORDEM, TG01-117-REVERSAO, TG01-130-NOTA, TG01-18-RECUPERAVEL, TG01-33-VALOR-EM-USO, TG01-66-UGC, TG01-9-INDICIO · http://127.0.0.1:<porta>/sisweb/SRE/docs/NBCTG01(R4).pdf
+- **NBCTG04R4** · NBC TG 04 (R4) — Ativo Intangível · bases: nbc-ativos · regras: TG04-118-NOTA, TG04-12-IDENTIFICAVEL, TG04-54-PESQUISA, TG04-57-DESENVOLVIMENTO, TG04-63-MARCA-INTERNA, TG04-69-DESPESAS, TG04-88-VIDA-UTIL · http://127.0.0.1:<porta>/sisweb/SRE/docs/NBCTG04(R4).pdf
+## Não conferida
+- o catálogo não guarda o SHA-256:
+  - **CFC-LISTA** · Lista oficial das NBC (páginas normas completas, simplificadas e específicas) · http://127.0.0.1:<porta>/sisweb/SRE/docs/CFC-LISTA.pdf
