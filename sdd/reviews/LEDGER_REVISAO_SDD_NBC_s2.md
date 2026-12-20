@@ -30,6 +30,11 @@ anotado no próprio log).
 
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 25 arquivos (limiar 8))
 
+Fim da revisão (D4, segunda vez): o `sdd-fluxo.sh loop --rodada 4 --teto 4` saiu BLOQUEADO só porque o conserto do
+R1 desta rodada mudou o código. Roberto escolheu "aceitar" (20/12/2026): sem 5ª rodada; os consertos da rodada 4
+(cerca de 30 linhas: a trava do Windows e o aviso que não grava) vão à publicação cobertos por teste e sem a 2ª
+opinião de outro modelo. Nenhum achado ficou aberto.
+
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=1 | teste: `test_at007_registro_sem_escrita_nao_perde_o_texto_editado` · com o registro sem escrita, a base era gravada e o texto editado pelo aluno se perdia; commit 2cacd18a | sim | EXTERNAL_REVIEW_20261220-141629 |

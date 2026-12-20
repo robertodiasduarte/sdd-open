@@ -238,6 +238,7 @@ o robô abre uma issue por mês.
 | 5 | Os agentes registraram "CONTAMINAÇÃO: sim", porque o harness passa falas do Roberto como contexto de fundo | trabalharam pelos arquivos; o brief do avaliador não leva BUILD_REPORT, diff nem resumo | nenhum |
 | 6 | Na release, a varredura de segredos barrou a variável `GH_TOKEN` com o valor falso `token-de-teste` (teste do `publicar`) nos commits antigos | dispensa `sdd-seguranca: aceito S11` na linha e histórico local reescrito por decisão do Roberto (a branch nunca tinha ido ao GitHub; conteúdo final igual); códigos velhos e novos em `evidence/SDD_NBC_s2/SHAS-REESCRITOS.md` | pequeno |
 | 7 | O registro `AVAL-c3-regressao.log` do avaliador tinha 2 exits vazios (zsh) | anotados como não gravados e os 2 comandos refeitos no fim do log, com o exit de verdade | pequeno |
+| 8 | A revisão externa da release não convergiu em 3 rodadas (cada conserto abria um canto novo, quase todos no trazer interrompido) | 4 rodadas com o OK do Roberto para a 4ª; 15 achados aplicados com teste vermelho antes e 1 rebatido; a 4ª rodada aceita sem 5ª (D4, Roberto) | grande |
 
 ---
 
@@ -308,6 +309,31 @@ foi provado por execução pelo avaliador de contexto fresco, no ciclo 3.
 **Sem prova:** os testes mostram que a conferência e o `decidir` fazem o que o DEFINE pede, mas não que o aluno
 contador entende a ficha das novidades. Isso pede rodar a skill com 2 ou 3 alunos. O robô mensal também não rodou
 no GitHub de verdade (A-003 do DEFINE): a 1ª execução agendada é no dia 1 do mês seguinte à publicação.
+
+---
+
+## Revisão externa da release
+
+Ledger: `sdd/reviews/LEDGER_REVISAO_SDD_NBC_s2.md` (ledger-revisao-lint verde). Revisor `codex` (gpt-6.1-sol, pela
+assinatura), auditor `openrouter:deepseek/deepseek-v4-flash`, diversidade de vendor; 2º revisor dispensado em todas as
+rodadas pela regra do pacote. Custo das 4 rodadas: cerca de US$ 0,07.
+
+| Rodada | Pasta | Achados | Aplicados | Rebatidos | Vermelho antes |
+|---|---|---|---|---|---|
+| 1 | EXTERNAL_REVIEW_20261220-141629 | 4 (2 graves) | 4 | 0 | `evidence/SDD_NBC_s2/RED-release-R1-R4.log` |
+| 2 | EXTERNAL_REVIEW_20261220-142338 | 4 (3 graves, 1 do auditor) | 4 | 0 | `evidence/SDD_NBC_s2/RED-release-r2.log` |
+| 3 | EXTERNAL_REVIEW_20261220-144114 | 5 (3 graves, 2 do auditor) | 4 | 1 (N2) | `evidence/SDD_NBC_s2/RED-release-r3.log` |
+| 4 | EXTERNAL_REVIEW_20261220-153736 | 2 (1 grave, 1 do auditor) | 2 | 0 | `evidence/SDD_NBC_s2/RED-release-r4.log` |
+
+O que mudou por causa dela: o texto editado pelo aluno vai ao registro antes da base; a cadeia de substituições vem
+inteira; o texto arquivado não vale como decisão; o `--quando` confere os segundos; a fronteira vigia o conteúdo dos
+links e o lugar da pasta irmã (fecha também a observação do avaliador sobre a `sdd-kb` criada no meio da revisão); o
+trazer interrompido é retomado pelo mesmo comando, com o log gravado antes e o "antes" do registro guardado nele;
+cada arquivo grava inteiro ou nada; um `decidir` por vez (fcntl no POSIX, msvcrt no Windows); o robô do mês roda em
+fila; o aviso que não grava sai com erro claro.
+
+**Teto (D4):** a 4ª rodada foi com o OK do Roberto; depois dela, Roberto aceitou sem 5ª. Os consertos da 4ª rodada
+(cerca de 30 linhas) vão à publicação cobertos por teste, sem a 2ª opinião de outro modelo.
 
 ---
 
