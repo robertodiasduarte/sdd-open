@@ -224,7 +224,7 @@ valor recuperável · equivalência patrimonial · consolidação
 
 O alarme vale também para o "fora da jurisdição": com termo do alarme no DEFINE, o descarte só passa com a linha
 `**Jurisdição:** "<trecho>"`, um trecho copiado à letra do DEFINE que nomeia, por palavra inteira, um destes países,
-blocos ou normas estrangeiras (a busca ignora acento e maiúscula):
+blocos ou normas estrangeiras (a busca ignora acento, mas não a maiúscula: o país vem escrito como nome próprio):
 
 Portugal · Angola · Moçambique · Cabo Verde · Guiné-Bissau · São Tomé · Timor-Leste · Espanha · França · Itália ·
 Alemanha · Reino Unido · Irlanda · Estados Unidos · EUA · Canadá · México · Argentina · Chile · Uruguai · Paraguai ·
@@ -232,6 +232,10 @@ Bolívia · Peru · Colômbia · Venezuela · China · Japão · Índia · Uniã
 
 - Por que é assim: um sistema português de SAF-T fala em lançamento e balanço; o trecho com o país é a prova de que
   o descarte é pelo país, e não por preguiça. "na cidade de Perugia" não nomeia o Peru.
+- Peru, Angola, Chile, China e Índia também são palavra comum ("Peru e frango…", "galinha d'Angola", "carne de
+  Peru"). Esses cinco só valem na forma de país: logo depois de em, no, na, do, da, ao, à, pelo, pela, para ou
+  República ("uma distribuidora no Peru", "sediada em Angola", "República do Peru"). "de" não basta ("galinha de
+  Angola"): cite outro trecho do DEFINE.
 - País fora da lista reprova; a lista cresce por mudança da skill. Até lá, o DEFINE é revisado.
 
 ## Passo 8 — Suas decisões

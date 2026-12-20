@@ -115,6 +115,11 @@ JURISDICOES = (
     "Uruguai", "Paraguai", "Bolívia", "Peru", "Colômbia", "Venezuela", "China", "Japão", "Índia", "União Europeia",
     "SNC", "US GAAP", "HMRC", "IRS",
 )
+# ACHADO-C2-1 do avaliador, ciclo 2: estes nomes também são palavra comum ("Peru e frango…", "galinha d'Angola",
+# "carne de Peru"). Só valem na forma de país: logo depois de uma destas palavras (sem acento, em minúsculas); "de"
+# fica de fora de propósito ("galinha de Angola"). Quem tem o país do outro jeito cita outro trecho do DEFINE.
+HOMONIMOS = ("Peru", "Angola", "Chile", "China", "Índia")
+FORMA_DE_PAIS = ("em", "no", "na", "do", "da", "ao", "a", "pelo", "pela", "para", "republica")
 
 
 # ── saída ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -649,8 +654,12 @@ def jurisdicao_ok(relatorio_txt, define_txt):
     norm = sem_acento(trecho, caixa=True)
     for nome in JURISDICOES:
         padrao = r"\s+".join(re.escape(p) for p in sem_acento(nome, caixa=True).split())
-        if re.search(rf"(?<!\w){padrao}(?!\w)", norm):
-            return True, None
+        for achado in re.finditer(rf"(?<!\w){padrao}(?!\w)", norm):
+            if nome not in HOMONIMOS:
+                return True, None
+            antes = re.search(r"(?:^|\s)(\w+)\s+$", norm[:achado.start()])
+            if antes and antes.group(1).lower() in FORMA_DE_PAIS:
+                return True, None
     return False, f'o trecho "{trecho}" não nomeia país ou órgão estrangeiro da lista da skill'
 
 

@@ -319,7 +319,9 @@ fonte falta no catálogo e `RULE_MAP.md` diferente das regras.
 FORA_DA_JURISDICAO` e termos do alarme no DEFINE: reprova se falta a linha, se o trecho entre aspas não está no
 DEFINE (comparação com espaços colapsados) ou se o trecho, sem acento **mas com a caixa como está escrita**, não contém
 palavra inteira da lista `JURISDICOES` (nome próprio com a inicial maiúscula, sigla em maiúsculas: "criação de peru"
-não casa com Peru; ACHADO-5 do avaliador, ciclo 1) do script (países e blocos: Portugal, Angola, Moçambique, Cabo Verde, Guiné-Bissau, São Tomé,
+não casa com Peru; ACHADO-5 do avaliador, ciclo 1; e os homônimos `HOMONIMOS` = Peru, Angola, Chile, China e Índia
+só valem logo depois de em/no/na/do/da/ao/à/pelo/pela/para/República, nunca de "de" nem de "d'": "Peru e frango…",
+"galinha d'Angola" e "carne de Peru" não casam; ACHADO-C2-1 do avaliador, ciclo 2) do script (países e blocos: Portugal, Angola, Moçambique, Cabo Verde, Guiné-Bissau, São Tomé,
 Timor-Leste, Espanha, França, Itália, Alemanha, Reino Unido, Irlanda, Estados Unidos, EUA, Canadá, México,
 Argentina, Chile, Uruguai, Paraguai, Bolívia, Peru, Colômbia, Venezuela, China, Japão, Índia, União Europeia; e
 normas estrangeiras: SNC, US GAAP, HMRC, IRS). Sem termo do alarme, a linha é opcional (comportamento da s1). O
@@ -610,6 +612,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | A3 (avaliador, ciclo 1) | retomada registra "trazer" falso para regra nunca decidida | MED | APLICADA | Decision 6: retomada exige a entrada do `log.md` da mesma decisão |
 | A4 (avaliador, ciclo 1) | texto livre de até 40 caracteres entra no aviso como "é nova" | MED | APLICADA | Decision 2: sem `.`/`,` e gramática de sigla na chave |
 | A5 (avaliador, ciclo 1) | "peru" (a ave) casa com Peru | MED | APLICADA | Decision 7: comparação com a caixa do texto |
+| A6 (avaliador, ciclo 2) | "Peru" em início de frase e "galinha d'Angola" casam com o país | MED | APLICADA | Decision 7: homônimo só na forma de país; `sdd/reviews/AVALIACAO_SDD_NBC_s2_20261220-1315.md`; 3º ciclo com o OK do humano (2026-12-20) |
 
 ---
 
@@ -621,6 +624,7 @@ N.A. — sem tabela, migration, consulta nem função de banco.
 | 1.2 | 2026-12-19 | design-agent | File Manifest em 8 tarefas, o teste primeiro (vermelho antes do código); a linha do DEFINE saiu (já aplicada no Design) |
 | 1.1 | 2026-12-19 | design-agent | Revisão fresca do DESIGN: R1–R5 e O1, O2, O4–O6 aplicadas; O3 rebatida (escopo) |
 | 1.3 | 2026-12-20 | design-agent | Avaliador de contexto fresco, ciclo 1 (NEEDS_WORK): A1–A5 aplicadas nas Decisions 1, 2, 6 e 7; tarefas 1, 2 e 4 reabertas |
+| 1.4 | 2026-12-20 | design-agent | Avaliador de contexto fresco, ciclo 2 (NEEDS_WORK, 1 achado): A6 aplicada na Decision 7; tarefa 4 reaberta; 3º ciclo com o OK do humano |
 
 ---
 

@@ -47,7 +47,7 @@ veredito nem tira nenhum achado. Revise o AT onde ela aparece como revisaria qua
    só vale com a linha `**Jurisdição:** "<trecho>"` no cabeçalho: um trecho copiado à letra do DEFINE, numa linha só
    (quebra de linha vira espaço), que nomeia um país, bloco ou norma estrangeira da lista "Jurisdições" do
    `procedimento.md` (ex.: "escritório de contabilidade em Portugal"). Escolha o trecho mais curto que nomeia o país
-   e diz que o sistema é de lá. Sem trecho assim no DEFINE, o descarte não tem prova: revise (`REVISADO`). Sem termo
+   e diz que o sistema é de lá; Peru, Angola, Chile, China e Índia só valem na forma de país ("no Peru", "em Angola"). Sem trecho assim no DEFINE, o descarte não tem prova: revise (`REVISADO`). Sem termo
    do alarme, a linha é opcional; escreva-a mesmo assim quando o DEFINE nomeia o país.
    Em N.A. e fora da jurisdição, o relatório fica só com o cabeçalho (com o `**Motivo:**` de 1 linha em palavras do
    contador), a seção `## Achados` com a linha `Nenhum achado.` (o `conferir` exige a seção) e a linha fixa do fim;
