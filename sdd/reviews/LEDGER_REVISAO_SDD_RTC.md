@@ -1,6 +1,6 @@
 # Ledger da revisão — SDD_RTC
 
-Revisão do DESIGN da s1 (bases RTC): revisor codex (gpt-6.1-sol), auditor openrouter:deepseek/deepseek-v4-flash; diversidade de fornecedor. Rodada D1 sobre o DESIGN, sem achados; rodadas 1 a 3 sobre o código da release; no teto de 3 (D4), sem achado aberto, a 4ª rodada só confere o código final, pela opção recomendada (autorização do Roberto em 2026-12-20: seguir as recomendações).
+Revisão do DESIGN da s1 (bases RTC): revisor codex (gpt-6.1-sol), auditor openrouter:deepseek/deepseek-v4-flash; diversidade de fornecedor. Rodada D1 sobre o DESIGN, sem achados; rodadas 1 a 3 sobre o código da release; no teto de 3 (D4), sem achado aberto, a 4ª rodada conferiu o código final (3 achados médios, 1 aplicado) e a 5ª fechou sem achados, pela opção recomendada (autorização do Roberto em 2026-12-20: seguir as recomendações).
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -22,3 +22,5 @@ revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 150 ar
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
+sem achados: rodada=5 EXTERNAL_REVIEW_20261220-101326
+revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
