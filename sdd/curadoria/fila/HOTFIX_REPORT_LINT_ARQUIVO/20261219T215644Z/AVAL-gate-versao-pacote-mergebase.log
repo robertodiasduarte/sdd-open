@@ -1,0 +1,35 @@
+$ git log --oneline HEAD..origin/main; git diff origin/main HEAD -- .agents/skills/sdd-kb/; /usr/bin/python3 scripts/check-versions.py --base 12e017ed && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P
+04ff6b8e docs(sdd-kb): CHANGELOG 2.3.4 diz como o rule-map se comporta no Windows (issue #51)
+diff --git a/.agents/skills/sdd-kb/CHANGELOG.md b/.agents/skills/sdd-kb/CHANGELOG.md
+index 9e5baf33..4f5d2871 100644
+--- a/.agents/skills/sdd-kb/CHANGELOG.md
++++ b/.agents/skills/sdd-kb/CHANGELOG.md
+@@ -14,8 +14,6 @@
+ - **Toda KB normativa existente precisa regerar o RULE_MAP depois de atualizar:** até lá o validador reprova com
+   `RULE_MAP.md: missing or differs` e mostra o comando,
+   `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/<slug>`. O esquema da regra não muda.
+-- No Windows o `rule-map` grava o RULE_MAP com `\r\n`; o `--check` e o validador aceitam os dois finais de linha, e o
+-  Git normaliza para `\n` no commit quando o projeto usa `eol=lf`.
+ 
+ ## 2.3.3 — dez/2026
+ 
+PASS: check-versions — 28 skills com versão coerente, comparadas a 12e017ed.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.HMqalkm8sO — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ✅ tree and manifest match in both directions
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+  ✅ docs present, cross-linked, attribution in place
+──────────────────────────────────────────────────────────────────
+✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+[exit=0]

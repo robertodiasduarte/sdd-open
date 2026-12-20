@@ -1,0 +1,5 @@
+$ for s in adversarial-review.sh avaliador-guard.sh cartao.sh contexto-lint.sh custo-feature.sh docs-extract-decisions.sh eval-revisores.sh investigacao-lint.sh ledger-revisao-lint.sh sdd-drive.sh sdd-fluxo.sh docs-varredura.py kb-dominios.py; do grep -q "^| .$s. |" sdd/features/DESIGN_HOTFIX_REPORT_LINT_ARQUIVO.md || { echo "falta: $s"; exit 1; }; done; echo "13 de 13"
+# antes do AT-006: o mesmo laço do Verify Gate no origin/main, sem o DESIGN desta frente
+grep: sdd/features/DESIGN_HOTFIX_REPORT_LINT_ARQUIVO.md: No such file or directory
+falta: adversarial-review.sh
+[exit=1]

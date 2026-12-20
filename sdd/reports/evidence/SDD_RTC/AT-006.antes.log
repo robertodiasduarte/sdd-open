@@ -1,0 +1,10 @@
+$ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT006DataBase
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/sdd/kb/rtc-documentos-fiscais/index.md'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=2)
+[exit=1]

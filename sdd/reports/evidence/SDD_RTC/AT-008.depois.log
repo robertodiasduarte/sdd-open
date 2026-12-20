@@ -1,0 +1,7 @@
+$ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT008MotivoDaRestricao
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.054s
+
+OK
+[exit=0]

@@ -1,0 +1,7 @@
+$ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT007FunilNbc
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.267s
+
+OK
+[exit=0]

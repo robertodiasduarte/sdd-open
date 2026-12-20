@@ -1,3 +1,0 @@
-$ grep -nF "    10)" bin/sdd-open.sh; grep -n "trecho não aparece exatamente 1 vez" sdd/bin/sabotagem.sh
-924:    10)
-19:#   3  = INCONCLUSIVO: o comando já falha sem a sabotagem, não roda (126/127), o trecho não aparece exatamente 1 vez,

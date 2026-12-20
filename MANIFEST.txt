@@ -925,6 +925,7 @@ tests/test_publish_gate_patterns.py
 tests/test_python_resolver.py
 tests/test_release_workflow.py
 tests/test_report_lint.py
+tests/test_report_lint_arquivo.py
 tests/test_report_lint_evidencia.py
 tests/test_revisao.py
 tests/test_revisao_adapters.py
@@ -1058,3 +1059,4 @@ tests/test_f75_chave_e_data.py
 tests/test_f78_cartao.py
 tests/test_f79_nbc_review.py
 tests/test_f79_nbc_s2.py
+tests/test_f87_rtc_bases.py

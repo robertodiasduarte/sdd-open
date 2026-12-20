@@ -9,3 +9,5 @@
 {"ts":"2026-12-19T15:08:01Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_KB_RULE_MAP_EM_VIGOR.md"}
 {"ts":"2026-12-19T15:16:24Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_KB_RULE_MAP_EM_VIGOR.md"}
 {"ts":"2026-12-19T16:31:45Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-12-19T18:37:58Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"curator","kind":"colher","exit":0,"deltas":3,"ajudou":3,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":2,"sugestoes":3}
+{"ts":"2026-12-19T20:14:17Z","feature":"HOTFIX_KB_RULE_MAP_EM_VIGOR","src":"fase","evento":"fim","fase":"release"}

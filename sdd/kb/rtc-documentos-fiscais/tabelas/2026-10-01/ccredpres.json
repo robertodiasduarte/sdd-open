@@ -1,0 +1,78 @@
+{
+  "vigencia": {
+    "de": "2026-10-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "TAB-CCREDPRES-V1.70",
+    "localizador": "aba cCredPres, colunas Apropria via NF? e Apropria via evento?"
+  },
+  "descricao": "Códigos de crédito presumido do IBS e da CBS (13) e se o crédito vai na própria nota ou por evento: 1 = sim, 0 = não",
+  "dados": {
+    "01": {
+      "descricao": "Crédito presumido da aquisição de bens e serviços de produtor rural e produtor rural integrado não contribuinte, observado o art. 168 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 0,
+      "apropria_via_evento": 1
+    },
+    "02": {
+      "descricao": "Crédito presumido da aquisição de serviço de transportador autônomo de carga pessoa física não contribuinte, observado o art. 169 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 0,
+      "apropria_via_evento": 1
+    },
+    "03": {
+      "descricao": "Crédito presumido da aquisição de resíduos e demais materiais destinados à reciclagem, reutilização ou logística reversa adquiridos de pessoa física, cooperativa ou outra forma de organização popular, observado o art. 170 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 0,
+      "apropria_via_evento": 1
+    },
+    "04": {
+      "descricao": "Crédito presumido da aquisição de bens móveis usados de pessoa física não contribuinte para revenda, observado o art. 171 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 1,
+      "apropria_via_evento": 0
+    },
+    "05": {
+      "descricao": "Crédito presumido no regime automotivo, observado o art. 311 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 1,
+      "apropria_via_evento": 0
+    },
+    "06": {
+      "descricao": "Crédito presumido no regime automotivo, observado o art. 312 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 1,
+      "apropria_via_evento": 0
+    },
+    "07": {
+      "descricao": "Crédito presumido na aquisição por contribuinte na Zona Franca de Manaus, observado o art. 444 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 1,
+      "apropria_via_evento": 0
+    },
+    "08": {
+      "descricao": "Crédito presumido na aquisição por contribuinte na Zona Franca de Manaus, observado o art. 447 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 0,
+      "apropria_via_evento": 1
+    },
+    "09": {
+      "descricao": "Crédito presumido na aquisição por contribuinte na Zona Franca de Manaus, observado o art. 449 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 0,
+      "apropria_via_evento": 1
+    },
+    "10": {
+      "descricao": "Crédito presumido na aquisição por contribuinte na Zona Franca de Manaus, observado o art. 450 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 1,
+      "apropria_via_evento": 0
+    },
+    "11": {
+      "descricao": "Crédito presumido na aquisição por contribuinte na Área de Livre Comércio, observado o art. 462 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 1,
+      "apropria_via_evento": 0
+    },
+    "12": {
+      "descricao": "Crédito presumido na aquisição por contribuinte na Área de Livre Comércio, observado o art. 465 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 0,
+      "apropria_via_evento": 1
+    },
+    "13": {
+      "descricao": "Crédito presumido na aquisição pela indústria na Área de Livre Comércio, observado o art. 467 da Lei Complementar nº 214, de 2025.",
+      "apropria_via_nf": 1,
+      "apropria_via_evento": 0
+    }
+  }
+}

@@ -1,6 +1,0 @@
-$ /usr/bin/python3 -B $S/at08.py . $S
-ATUAL modulos importados=156 erros_de_importacao=[] leituras_da_data_na_carga=0
-ANTES modulos importados=155 erros_de_importacao=[] leituras_da_data_na_carga=2
-   test_f62_decisao: LEU today test_f62_decisao.py:22
-   test_f62_fatia: LEU today test_f62_fatia.py:26
-[exit=0]

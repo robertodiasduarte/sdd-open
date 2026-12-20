@@ -1,0 +1,10 @@
+$ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT008MotivoDaRestricao
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/sdd/kb/rtc-documentos-fiscais'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.013s
+
+FAILED (errors=2)
+[exit=1]

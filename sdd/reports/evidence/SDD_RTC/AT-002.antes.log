@@ -1,0 +1,10 @@
+$ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT002Links
+  File "<projeto>/tests/test_f87_rtc_bases.py", line 170, in test_links_relativos_existem
+    self.assertTrue((KB / base / "index.md").is_file(), f"{base} ausente: nada a conferir")
+AssertionError: False is not true : rtc-legislacao ausente: nada a conferir
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)
+[exit=1]

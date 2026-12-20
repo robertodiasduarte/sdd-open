@@ -1,0 +1,38 @@
+{
+  "vigencia": {
+    "de": "2027-02-02",
+    "ate": null
+  },
+  "fonte": {
+    "id": "TAB-CCLASSTRIBIS-V1.00",
+    "localizador": "aba CSTIS (dIniVig 02/02/2027)"
+  },
+  "descricao": "Tabela de CST do Imposto Seletivo (5 códigos) com os indicadores ind_gIS e ind_gRed: 1 = exige, 0 = não permite",
+  "dados": {
+    "000": {
+      "descricao": "Tributação integral",
+      "ind_gIS": 1,
+      "ind_gRed": 0
+    },
+    "200": {
+      "descricao": "Alíquota reduzida",
+      "ind_gIS": 1,
+      "ind_gRed": 1
+    },
+    "400": {
+      "descricao": "Isenção",
+      "ind_gIS": 0,
+      "ind_gRed": 0
+    },
+    "410": {
+      "descricao": "Imunidade e não incidência",
+      "ind_gIS": 0,
+      "ind_gRed": 0
+    },
+    "550": {
+      "descricao": "Suspensão",
+      "ind_gIS": 1,
+      "ind_gRed": 0
+    }
+  }
+}

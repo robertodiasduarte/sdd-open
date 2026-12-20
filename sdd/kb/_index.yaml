@@ -64,3 +64,15 @@ domains:
     path: nbc-agronegocio/
     perfil: normativo
     updated: 2026-12-18
+  rtc-legislacao:
+    name: Reforma tributária do consumo — CBS, IBS e Imposto Seletivo (legislação)
+    description: EC 132/2023 e EC 143/2026, LC 214/2025 e LC 227/2026, Lei 15.588/2026 (Imposto Seletivo), Regulamentos da CBS e do IBS; transição 2026 a 2033 com regras datadas; não cumulatividade, regimes diferenciados, específicos e especiais (aduaneiros, ZFM e ALC); split payment, apuração assistida e RAD; compliance (documento fiscal, cadastro, DeRE, penalidades). Leiautes e notas técnicas ficam no domínio rtc-documentos-fiscais.
+    path: rtc-legislacao/
+    perfil: normativo
+    updated: 2026-12-19
+  rtc-documentos-fiscais:
+    name: Documentos fiscais eletrônicos na reforma tributária do consumo (IBS, CBS e IS)
+    description: Leiaute da NF-e e NFC-e (NT 2025.002 v1.61), CST, cClassTrib e crédito presumido (IT 2025.002 v1.71), regras de validação e rejeições com as etapas de 2026 e 2027, eventos (NT 2026.011), Imposto Seletivo no documento (NT 2026.013), vinculação ao pagamento (NT 2026.006), Simples Nacional (NT 2026.005), cronograma por modelo (Atos Conjuntos 4 e 7), regras de emissão do Ato Conjunto 12, CT-e, BP-e e NFS-e nacional. A lei fica no domínio rtc-legislacao.
+    path: rtc-documentos-fiscais/
+    perfil: normativo
+    updated: 2026-12-19

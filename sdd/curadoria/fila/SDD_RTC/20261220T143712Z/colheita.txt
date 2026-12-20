@@ -1,0 +1,23 @@
+DELTA LM-062 ajudou+1 · conf=2026-12-20 · evidencia=DESIGN_SDD_RTC.md:179 · fp=bade66b1b8,b513e9d69b
+DELTA LM-012 ajudou+1 · conf=2026-12-20 · evidencia=DESIGN_SDD_RTC.md:180 · fp=933fbcf300,a24ace0fe3
+DELTA LM-031 ajudou+1 · conf=2026-12-20 · evidencia=DESIGN_SDD_RTC.md:182 · fp=805a5f3caa
+DELTA LM-001 ajudou+1 · conf=2026-12-20 · evidencia=DESIGN_SDD_RTC.md:183 · fp=95862d589e
+DELTA LM-002 ajudou+1 · conf=2026-12-20 · evidencia=DESIGN_SDD_RTC.md:184 · fp=b13ba71ca3
+DELTA LM-014 ajudou+1 · conf=2026-12-20 · evidencia=BUILD_REPORT_SDD_RTC.md:41 · fp=0cfdfd0c03
+DELTA LM-077 ajudou+1 · conf=2026-12-20 · evidencia=BUILD_REPORT_SDD_RTC.md:42 · fp=4b3a11f056
+DELTA LM-054 ajudou+1 · conf=2026-12-20 · evidencia=BUILD_REPORT_SDD_RTC.md:43 · fp=19e819c189
+DELTA LM-037 ajudou+1 · conf=2026-12-20 · evidencia=BUILD_REPORT_SDD_RTC.md:44 · fp=dc5f79369f
+SUGESTAO mordeu? LM-005 — termo `regressão` em s1_2026-12-20.yaml:7 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=748d0fac17
+SUGESTAO mordeu? LM-050 — termo `Verify Gate` em s1_2026-12-20.yaml:6 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=dca5468d88,8f76a361d9
+SUGESTAO mordeu? LM-065 — termo `revisão` em s1_2026-12-20.yaml:7 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=ef73cc71f9
+SUGESTAO mordeu? LM-066 — termo `sem achados` em s1_2026-12-20.yaml:7 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=b9199f2fbc
+SUGESTAO mordeu? LM-071 — termo `rodada` em s1_2026-12-20.yaml:7 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=180c9acf99
+SUGESTAO mordeu? LM-076 — termo `revisão` em s1_2026-12-20.yaml:7 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=bfda561bdc
+SUGESTAO mordeu? LM-081 — termo `release` em s1_2026-12-20.yaml:6 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=1c0ca5f48f
+PROMOVER? LM-005 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=9 (ajudou=9 mordeu=0) candidatos=0 rejeitados=0 promocoes=4 sugestoes=7
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

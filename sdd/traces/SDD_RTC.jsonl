@@ -1,0 +1,17 @@
+{"ts":"2026-12-20T09:22:24Z","feature":"SDD_RTC","src":"fase","evento":"inicio","fase":"brainstorm"}
+{"ts":"2026-12-20T09:57:06Z","feature":"SDD_RTC","src":"fase","evento":"fim","fase":"brainstorm"}
+{"ts":"2026-12-20T09:58:48Z","feature":"SDD_RTC","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-20T10:00:13Z","feature":"SDD_RTC","src":"verify-gate","kind":"","exit":5,"define":"sdd/features/DEFINE_SDD_RTC.md"}
+{"ts":"2026-12-20T10:05:36Z","feature":"SDD_RTC","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-20T10:05:40Z","feature":"SDD_RTC","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-20T10:08:47Z","feature":"SDD_RTC","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-20T10:08:56Z","feature":"SDD_RTC","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-20T11:36:56Z","feature":"SDD_RTC","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_SDD_RTC.md"}
+{"ts":"2026-12-20T12:57:26Z","feature":"SDD_RTC","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-12-20T12:59:02Z","feature":"SDD_RTC","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_RTC.md"}
+{"ts":"2026-12-20T13:03:01Z","feature":"SDD_RTC","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_RTC.md"}
+{"ts":"2026-12-20T13:07:04Z","feature":"SDD_RTC","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_RTC.md"}
+{"ts":"2026-12-20T14:35:06Z","feature":"SDD_RTC","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_SDD_RTC.md"}
+{"ts":"2026-12-20T14:35:40Z","feature":"SDD_RTC","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-20T14:37:12Z","feature":"SDD_RTC","src":"curator","kind":"colher","exit":0,"deltas":9,"ajudou":9,"mordeu":0,"candidatos":0,"rejeitados":0,"promocoes":4,"sugestoes":7}
+{"ts":"2026-12-20T14:37:59Z","feature":"SDD_RTC","src":"fase","evento":"fim","fase":"release"}

@@ -374,6 +374,7 @@ corte: v2.31.1
 - por que: Issue 51: o RULE_MAP escreve "em vigor" para regra premissa, nao-confirmado ou que ainda não começou; quem lê só o mapa aplica regra não conferida
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-19, publicada na v2.62.1 (sdd-kb 2.3.4); issue 51 respondida e fechada
 
 ## F82 Hotfix: report-lint acha os documentos de feature arquivada
 - features: HOTFIX_REPORT_LINT_ARQUIVO
@@ -382,6 +383,7 @@ corte: v2.31.1
 - por que: Issue 50: depois do arquivamento em sdd/archive, o report-lint não acha a avaliação citada e reprova a release seguinte da mesma feature, sem dispensa
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-19, publicada na v2.62.2 (report-lint acha a família arquivada); issue 50 respondida e fechada
 
 ## F83 Issue de origem na frente e issues sem frente na revisão semanal
 - features: ISSUE_NA_FRENTE
@@ -389,3 +391,32 @@ corte: v2.31.1
 - por que: A issue 50 ficou 18 dias sem resposta e a fila não guarda a issue de origem de uma frente; benefício para alunos ainda não medido (quantos recebem issue?)
 - prioridade: baixa
 - esforco: formiga
+
+## F84 release.yml aceita disparo manual
+- features: RELEASE_DISPARO_MANUAL
+- proxima: /sdd-define: workflow_dispatch no release.yml, só na ponta da main, e o deploy-do-sha.sh redisparando por ele
+- por que: a release da v2.62.1 travou: o conserto só de teste não disparou o release.yml, que não aceita workflow_dispatch, e precisou de uma linha artificial no CHANGELOG; rerun de run antigo publica código velho
+- prioridade: média
+- esforco: formiga
+
+## F85 test_python_resolver passa dentro do Claude Code
+- features: HOTFIX_PYTHON_RESOLVER_RM_GUARD
+- proxima: /sdd-define: o teste isola o PATH do rm, ou pula com motivo quando detecta a guarda
+- por que: test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica reprova só na sessão do Claude Code (a guarda de rm no PATH) e vira aviso conhecido em toda release; no CI e com o PATH do sistema passa
+- prioridade: baixa
+- esforco: formiga
+
+## F86 Aviso de versão nova no SDD Starter
+- features: STARTER_AVISO_VERSAO
+- proxima: /sdd-brainstorm: como a skill do starter, sem o sdd/bin do Open, confere a última Release (anônima, com teto de tempo, desligável) e avisa na 1ª resposta
+- por que: o gerador do starter tira a linha de abertura (F66) e o aluno do .zip não sabe que há versão nova, a não ser que vá olhar a Release; na F79 s2, a sdd-nbc-review 1.1.0 traz regras NBC novas que só chegam a quem baixar de novo
+- prioridade: média
+- esforco: girafa
+
+## F87 Revisor da reforma tributária do consumo (sdd-rtc-review)
+- features: SDD_RTC
+- branch: sdd-rtc-review
+- proxima: /sdd-brainstorm na worktree sdd-open-f87-sdd-rtc-review, com o estudo da sdd-nbc-review (anexo) e as 4 decisões de 20/12
+- por que: o aluno contador não tem como conferir o DEFINE contra CBS, IBS, IS e os documentos fiscais da reforma; a sdd-nbc-review deixa os temas tributários de fora
+- prioridade: alta
+- esforco: elefante

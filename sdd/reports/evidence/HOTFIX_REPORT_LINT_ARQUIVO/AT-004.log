@@ -1,0 +1,15 @@
+$ python3 sdd/bin/report-lint.py sdd/archive/UPGRADE_PROJETO_ATRASADO/BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md
+✅ sdd/archive/UPGRADE_PROJETO_ATRASADO/BUILD_REPORT_UPGRADE_PROJETO_ATRASADO.md: todo `true` tem evidência abrível e a avaliação está provada ou declarada
+RESULTADO: VERDE
+→ o relatório pode ser commitado.
+[exit=0]
+$ python3 sdd/bin/report-lint.py sdd/archive/AVISO_ASSINATURA_CODIGO_FONTE/BUILD_REPORT_AVISO_ASSINATURA_CODIGO_FONTE.md
+✅ sdd/archive/AVISO_ASSINATURA_CODIGO_FONTE/BUILD_REPORT_AVISO_ASSINATURA_CODIGO_FONTE.md: todo `true` tem evidência abrível e a avaliação está provada ou declarada
+RESULTADO: VERDE
+→ o relatório pode ser commitado.
+[exit=0]
+$ python3 sdd/bin/report-lint.py sdd/archive/CHAVE_SEM_ECO_E_TESTES_DE_DATA/BUILD_REPORT_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md
+✅ sdd/archive/CHAVE_SEM_ECO_E_TESTES_DE_DATA/BUILD_REPORT_CHAVE_SEM_ECO_E_TESTES_DE_DATA.md: todo `true` tem evidência abrível e a avaliação está provada ou declarada
+RESULTADO: VERDE
+→ o relatório pode ser commitado.
+[exit=0]

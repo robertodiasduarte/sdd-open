@@ -1,0 +1,9 @@
+$ sabotagem AT-008: em tests/test_f87_rtc_bases.py trocar `if not str(f.get("motivo") or "").strip():` por `if False:`
+$ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT008MotivoDaRestricao
+AssertionError: 'rtc-teste: família NFE-SIMPLES: sem motivo' not found in []
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.059s
+
+FAILED (failures=3)
+[exit=1]
