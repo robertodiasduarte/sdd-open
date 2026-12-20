@@ -412,3 +412,11 @@ corte: v2.31.1
 - por que: o gerador do starter tira a linha de abertura (F66) e o aluno do .zip não sabe que há versão nova, a não ser que vá olhar a Release; na F79 s2, a sdd-nbc-review 1.1.0 traz regras NBC novas que só chegam a quem baixar de novo
 - prioridade: média
 - esforco: girafa
+
+## F87 Revisor da reforma tributária do consumo (sdd-rtc-review)
+- features: SDD_RTC
+- branch: sdd-rtc-review
+- proxima: /sdd-brainstorm na worktree sdd-open-f87-sdd-rtc-review, com o estudo da sdd-nbc-review (anexo) e as 4 decisões de 20/12
+- por que: o aluno contador não tem como conferir o DEFINE contra CBS, IBS, IS e os documentos fiscais da reforma; a sdd-nbc-review deixa os temas tributários de fora
+- prioridade: alta
+- esforco: elefante
