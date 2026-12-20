@@ -28,7 +28,7 @@ import unittest
 import urllib.parse
 from pathlib import Path
 
-from apoio import BASH, PYTHON, RAIZ, SEM_ARGV_COM_QUEBRA, Sandbox, path_restrito
+from apoio import BASH, PYTHON, RAIZ, SEM_ARGV_COM_QUEBRA, SEM_CHMOD, SEM_FCNTL, SEM_SYMLINK, SOU_ROOT, Sandbox, path_restrito
 
 CFC = RAIZ / "scripts" / "nbc_cfc.py"
 WORKFLOW = RAIZ / ".github" / "workflows" / "nbc-cfc.yml"
@@ -1487,10 +1487,10 @@ class DecidirDeNovo(SementeBase):
 class RevisaoExternaDaRelease(SementeBase):
     """Achados R1–R3 da revisão externa da release (sdd/reports/reviews/EXTERNAL_REVIEW_20261220-141629)."""
 
+    @unittest.skipIf(*SEM_CHMOD)
+    @unittest.skipIf(*SOU_ROOT)
     def test_at007_registro_sem_escrita_nao_perde_o_texto_editado(self):
         # R1: a base era gravada antes do registro; com o registro sem escrita, o texto do aluno se perdia
-        if os.name == "nt" or (hasattr(os, "geteuid") and os.geteuid() == 0):
-            self.skipTest("permissão de arquivo do POSIX, sem root")
         self.assertEqual(self.decidir("TG27-C-NOVA", "adiar")[0], 0)
         meu = self.do_aluno("TG27-16-CUSTO").read_text(encoding="utf-8") + "\nNota minha: confirmar com o auditor.\n"
         self.do_aluno("TG27-16-CUSTO").write_text(meu, encoding="utf-8")
@@ -1843,10 +1843,9 @@ class FronteiraDaSkill(Sandbox):
                 self.assertEqual(rc, 1, out)
                 self.assertIn(esperado, out)
 
+    @unittest.skipIf(*SEM_SYMLINK)
     def test_at010_link_simbolico_na_skill_fora_vigia_o_conteudo_apontado(self):
         # R1 da revisão externa da release, rodada 2: o inventário guardava só o destino do link
-        if os.name == "nt":
-            self.skipTest("link simbólico do POSIX")
         fora = self.tmp / "home" / ".claude" / "skills"
         for tipo in ("arquivo", "pasta"):
             with self.subTest(link=tipo):
@@ -1871,10 +1870,9 @@ class FronteiraDaSkill(Sandbox):
                 self.assertEqual(rc, 1, out)
                 self.assertIn("alterado: @sdd-kb/scripts/kb_normativo.py", out)
 
+    @unittest.skipIf(*SEM_SYMLINK)
     def test_at010_link_da_pasta_irma_trocado_reprova(self):
         # R1 da revisão externa da release, rodada 3: a sdd-kb irmã é um link; trocar o destino escapava da fronteira
-        if os.name == "nt":
-            self.skipTest("link simbólico do POSIX")
         fora = self.tmp / "home" / ".claude" / "skills"
         script = self.instala_skills(fora)
         versoes = self.tmp / "versoes"
