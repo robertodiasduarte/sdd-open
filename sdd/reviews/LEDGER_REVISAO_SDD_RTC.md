@@ -1,6 +1,6 @@
 # Ledger da revisão — SDD_RTC
 
-Revisão do DESIGN da s1 (bases RTC): revisor codex (gpt-6.1-sol), auditor openrouter:deepseek/deepseek-v4-flash; diversidade de fornecedor. Rodada D1 sobre o DESIGN, sem achados; rodada 1 sobre o código da release.
+Revisão do DESIGN da s1 (bases RTC): revisor codex (gpt-6.1-sol), auditor openrouter:deepseek/deepseek-v4-flash; diversidade de fornecedor. Rodada D1 sobre o DESIGN, sem achados; rodadas 1 e 2 sobre o código da release.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -9,6 +9,10 @@ Revisão do DESIGN da s1 (bases RTC): revisor codex (gpt-6.1-sol), auditor openr
 | R3 | MED | APLICADA | rodada=1 | teste: `AT008MotivoDaRestricao.test_motivo_sem_trecho_do_titulo`; 3 motivos reescritos com o trecho do título — a tabela só vale no funil da fatia 2 | nao | EXTERNAL_REVIEW_20261220-095534 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `git show origin/main:.agents/skills/sdd-nbc-review/scripts/nbc_review.py` tem o verbo `funil`; `AT007FunilNbc` verde na main | nao | EXTERNAL_REVIEW_20261220-095534 |
 
+| R1 | MED | APLICADA | rodada=2 | teste: `AT008MotivoDaRestricao.test_regime_restrito_com_trecho_que_so_nomeia_o_documento` — cada dimensão restrita precisa de trecho citado que nomeie um valor dela; motivo da NFE-SIMPLES passou a citar 'NF-e' | nao | EXTERNAL_REVIEW_20261220-095938 |
+| R2 | MED | APLICADA | rodada=2 | teste: `AT005Rastros.test_nome_privado_reprova_pelo_hash` (fixtures `segredox-main` e `segre_dox`) — o nome privado com sufixo iria no pacote | sim | EXTERNAL_REVIEW_20261220-095938 |
+| R3 | MED | APLICADA | rodada=2 | teste: `AT005Rastros.test_fixtures_reprovam` (fixtures `/home/_ci` e `D:\1dados`) — caminho que não começa por letra iria no pacote | sim | EXTERNAL_REVIEW_20261220-095938 |
 sem achados: rodada=D1 EXTERNAL_REVIEW_20261220-070723
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 150 arquivos (limiar 8))

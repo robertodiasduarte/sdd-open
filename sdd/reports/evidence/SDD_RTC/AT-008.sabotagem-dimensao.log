@@ -1,0 +1,6 @@
+$ sabotagem AT-008 (rodada 2 da release): em tests/test_f87_rtc_bases.py trocar `if not any(re.search(r"(?<![a-z0-9])" + re.escape(n)` por `if False and not any(…)`
+$ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT008MotivoDaRestricao
+Ran 14 tests in 0.143s
+
+FAILED (failures=2)
+[exit=1]

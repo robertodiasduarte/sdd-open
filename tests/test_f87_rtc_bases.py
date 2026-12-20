@@ -39,7 +39,13 @@ VALORES = {
 # O nome do repositório privado da plataforma não entra no Open nem neste teste: só os 16 primeiros hex do sha256 dele,
 # em minúsculas (hash inteiro arrisca 11 dígitos seguidos, que o publish-gate barra: LM-012).
 NOMES_PRIVADOS_SHA = {"92b9f6cbf6d4bd4b"}
-CAMINHO_ABSOLUTO = re.compile(r"(/" + "Users/|/" + "home/[A-Za-z]|\\b[A-Za-z]:\\\\[A-Za-z])")
+CAMINHO_ABSOLUTO = re.compile(r"(/" + "Users/|/" + "home/[^/\\s]|\\b[A-Za-z]:\\\\[^\\\\\\s])")
+# Como cada valor do alcance aparece no título: o motivo de uma dimensão restrita cita um trecho que nomeia um deles.
+NOMES_DOS_VALORES = {
+    "regular": ("regime regular", "regime normal"), "simples": ("simples",), "simples-por-fora": ("simples",),
+    "mei": ("mei",), "nfe": ("nf-e",), "nfce": ("nfc-e",), "nfse": ("nfs-e",), "cte": ("ct-e",), "bpe": ("bp-e",),
+    "nenhum": (),
+}
 
 
 def _carregar(nome, caminho):
@@ -110,6 +116,15 @@ def conferir_alcance(base_dir):
             trechos = re.findall(r"'([^']+)'", motivo)
             if not trechos or any(not any(tr.lower() in ti for ti in titulos) for tr in trechos):
                 prob.append(f"{base_dir.name}: família {f.get('prefixo')}: motivo sem trecho do título entre aspas")
+                continue
+            for campo, dimensao in (("regimes", "o regime"), ("documentos", "o documento")):
+                valores = f.get(campo)
+                if valores == "todos" or not isinstance(valores, list):
+                    continue
+                nomes = [n for v in valores for n in NOMES_DOS_VALORES.get(v, ())]
+                if not any(re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", tr.lower())
+                           for tr in trechos for n in nomes):
+                    prob.append(f"{base_dir.name}: família {f.get('prefixo')}: nenhum trecho citado nomeia {dimensao}")
     usados = set()
     for rid in ids_das_regras(base_dir):
         fam = familia_de(rid, [p for p in prefixos if p])
@@ -150,7 +165,10 @@ def conferir_rastros(base_dir):
         texto = f.read_text(encoding="utf-8", errors="replace")
         if CAMINHO_ABSOLUTO.search(texto):
             prob.append(f"{rel}: caminho absoluto de máquina")
-        palavras = set(re.findall(r"[a-z0-9_-]{4,}", texto.lower()))
+        palavras = set()
+        for w in re.findall(r"[a-z0-9_-]{4,}", texto.lower()):
+            # o nome inteiro, o nome sem hífen ou sublinhado e cada parte: "nome-main" e "no-me" também casam
+            palavras.update([w, re.sub(r"[-_]", "", w)] + re.findall(r"[a-z0-9]{4,}", w))
         if any(hashlib.sha256(w.encode()).hexdigest()[:16] in NOMES_PRIVADOS_SHA for w in palavras):
             prob.append(f"{rel}: nome do repositório privado")
         if any(True for _ in _digitos_validos(texto)):
@@ -292,6 +310,14 @@ class AT008MotivoDaRestricao(AT004AlcanceReprova):
         self.alc["familias"][2]["motivo"] = "o título diz 'NF-e'"   # é título de outra família
         self.assertIn("rtc-teste: família CTE: motivo sem trecho do título entre aspas", self._conferir())
 
+    def test_regime_restrito_com_trecho_que_so_nomeia_o_documento(self):
+        self.alc["familias"][1]["motivo"] = "o título diz 'NF-e'"
+        self.assertIn("rtc-teste: família NFE-SIMPLES: nenhum trecho citado nomeia o regime", self._conferir())
+
+    def test_documento_restrito_com_trecho_que_so_nomeia_o_regime(self):
+        self.alc["familias"][1]["motivo"] = "o título diz 'Simples Nacional'"
+        self.assertIn("rtc-teste: família NFE-SIMPLES: nenhum trecho citado nomeia o documento", self._conferir())
+
     def test_base_real_restrita_com_motivo_sem_trecho_reprova(self):
         copia = self.tmp / "rtc-documentos-fiscais"
         shutil.copytree(KB / "rtc-documentos-fiscais", copia)
@@ -319,6 +345,8 @@ class AT005Rastros(unittest.TestCase):
             (base / "a.md").write_text("visto em /" + "Users/fulano/projeto\n", encoding="utf-8")
             (base / "e.md").write_text("visto em /" + "home/Fulano/projeto\n", encoding="utf-8")
             (base / "f.md").write_text("visto em C:" + "\\Users\\fulano\\projeto\n", encoding="utf-8")
+            (base / "g.md").write_text("visto em /" + "home/_ci/projeto\n", encoding="utf-8")
+            (base / "h.md").write_text("visto em D:" + "\\1dados\\projeto\n", encoding="utf-8")
             valido = _cnpj_com_dv("11222333" + "0001")
             (base / "b.md").write_text(f"CNPJ {_formata_cnpj(valido)}\n", encoding="utf-8")
             errado = valido[:-1] + str((int(valido[-1]) + 1) % 10)
@@ -327,6 +355,8 @@ class AT005Rastros(unittest.TestCase):
             self.assertIn("rtc-teste/a.md: caminho absoluto de máquina", probs)
             self.assertIn("rtc-teste/e.md: caminho absoluto de máquina", probs)
             self.assertIn("rtc-teste/f.md: caminho absoluto de máquina", probs)
+            self.assertIn("rtc-teste/g.md: caminho absoluto de máquina", probs)
+            self.assertIn("rtc-teste/h.md: caminho absoluto de máquina", probs)
             self.assertIn("rtc-teste/b.md: CPF ou CNPJ válido", probs)
             self.assertFalse(any(p.startswith("rtc-teste/c.md") for p in probs))
         finally:
@@ -341,7 +371,13 @@ class AT005Rastros(unittest.TestCase):
             guardado = NOMES_PRIVADOS_SHA
             NOMES_PRIVADOS_SHA = guardado | {hashlib.sha256(b"repo-secreto-x").hexdigest()[:16]}
             (base / "d.md").write_text("veio do Repo-Secreto-X\n", encoding="utf-8")
-            self.assertIn("rtc-teste/d.md: nome do repositório privado", conferir_rastros(base))
+            NOMES_PRIVADOS_SHA = NOMES_PRIVADOS_SHA | {hashlib.sha256(b"segredox").hexdigest()[:16]}
+            (base / "e.md").write_text("clonado de segredox-main\n", encoding="utf-8")
+            (base / "f.md").write_text("pasta segre_dox\n", encoding="utf-8")
+            probs = conferir_rastros(base)
+            self.assertIn("rtc-teste/d.md: nome do repositório privado", probs)
+            self.assertIn("rtc-teste/e.md: nome do repositório privado", probs)
+            self.assertIn("rtc-teste/f.md: nome do repositório privado", probs)
         finally:
             NOMES_PRIVADOS_SHA = guardado
             shutil.rmtree(tmp)
