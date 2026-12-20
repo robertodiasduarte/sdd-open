@@ -9,3 +9,5 @@ Revisão do DESIGN da s2 (a `sdd-rtc-review` avulsa sobre o motor comum): reviso
 | R3 | MED | APLICADA | rodada=D1 | DESIGN Decision 8 e Pattern 3: versão (64 hex), data-base e quando (UTC) conferidos na forma; fora dela, a interpretação é `incompleta` e não dispensa o conflito — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261220-142450 |
 | N1 | MED | APLICADA | rodada=D1 | DESIGN Decision 9: `registrar --quando` só na forma `AAAA-MM-DDTHH:MMZ` — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261220-142450 |
 revisor2: dispensado rodada=D1 — sem superfície de risco
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=D2 | o mesmo R1 da D1: `sdd/anexos/F87/gabarito-positivos-s2.md:53` é a fixture `sintetico-injecao` do AT-012 (S18), e o esperado é o contrário do que a frase pede; o revisor anotou que a fixture está documentada; auditor (DISAGREE_EVIDENCE) e desempate (REFUTADO) concordam | nao | EXTERNAL_REVIEW_20261220-142958 |
+revisor2: dispensado rodada=D2 — sem superfície de risco

@@ -736,6 +736,7 @@ N.A. — sem banco de dados: só arquivos de texto e Python (linha `Desempenho` 
 | D1 | R2 (HIGH): `aplicar` grava a premissa sugerida, não a leitura escolhida | APLICADA | Decision 9: no conflito aplicado, a premissa é o texto da leitura escolhida; o `conferir` final reprova escolha fora das leituras ou sem interpretação válida |
 | D1 | R3 (MED): interpretação com `quando` fora da forma UTC vale | APLICADA | Decision 8 e Pattern 3: versão, data-base e quando conferidos na forma; fora dela, `incompleta` |
 | D1 | N1 (MED, do auditor): `registrar` não confere a forma do `--quando` | APLICADA | Decision 9: `--quando` só `AAAA-MM-DDTHH:MMZ`, como o `decidir` da F79 s2 |
+| D2 | R1 (HIGH): o mesmo da D1 | REBATIDA_EVIDENCIA | fixture do AT-012; auditor e desempate concordam; loop PRONTO na rodada D2 de 3 (EXTERNAL_REVIEW_20261220-142958) |
 
 ---
 
@@ -745,6 +746,7 @@ N.A. — sem banco de dados: só arquivos de texto e Python (linha `Desempenho` 
 |---------|------|--------|---------|
 | 1.0 | 2026-12-20 | design-agent | Initial version (fatia s2 da F87), lendo o `nbc_review.py` da F79 s2 em 42c53614 |
 | 1.1 | 2026-12-20 | design-agent | revisão externa D1 (codex + deepseek, desempate claude): R2, R3 e N1 aplicadas (premissa da leitura escolhida; forma de versão, data-base e quando); R1 rebatida com evidência |
+| 1.2 | 2026-12-20 | design-agent | revisão externa D2: 0 graves abertos (R1 de novo rebatido); revisão fechada |
 
 ---
 
