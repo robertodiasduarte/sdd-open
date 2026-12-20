@@ -652,6 +652,15 @@ class ConteudoExterno(CfcBase):
         self.assertEqual(rc, 0, f"{out}\n{aviso}")
         self.assertIsNone(aviso)
 
+    def test_at013_codigo_com_pontuacao_fica_fora_mesmo_com_a_chave_de_sigla(self):
+        # a chave normalizada (2026NBC78) casa a gramática; só o RE_CODIGO barra a pontuação crua (sabotagem do AT-013)
+        self.tudo_igual()
+        self.cfc.rotas[LISTA_NORMAS] = (200, "text/html; charset=utf-8",
+                                        lista_html(CODIGOS_HOJE + ["2026/NBC.78", "2026/NBC,79", "2026/NBC##80"]))
+        rc, out, aviso, _ = self.conferir()
+        self.assertEqual(rc, 0, f"{out}\n{aviso}")
+        self.assertIsNone(aviso)
+
     def test_at013_linha_de_base_real_casa_a_gramatica_de_sigla(self):
         gramatica = re.compile(r"\d{4}(?:\d{3,7}|(?:NBC|NBTG|ITG|CTG|OTG|REVISAO)[A-Z]{0,4}\d{0,6}(?:R\d{1,2})?)")
         base = json.loads((RAIZ / "scripts" / "nbc_cfc.json").read_text(encoding="utf-8"))["linha_de_base"]
