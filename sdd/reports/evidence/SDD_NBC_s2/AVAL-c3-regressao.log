@@ -8,7 +8,7 @@ $ /usr/bin/python3 scripts/check-versions.py --base origin/main
 PASS: check-versions — 28 skills com versão coerente, comparadas a origin/main.
 RESULTADO: VERDE
 → siga para o próximo passo.
-exit=
+(exit não gravado pelo avaliador: no zsh, ${PIPESTATUS[0]} sai vazio; o build-agent refez o comando no fim deste log)
 
 $ P=$(TMPDIR=<temporario> bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P
 montar-pacote exit=0
@@ -26,7 +26,7 @@ exit=0
 
 $ /usr/bin/python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py gabarito .agents/skills/sdd-nbc-review/evals
 RESULTADO: GABARITO APROVADO — 10 de 10 casos
-exit=
+(exit não gravado pelo avaliador: no zsh, ${PIPESTATUS[0]} sai vazio; o build-agent refez o comando no fim deste log)
 
 $ /usr/bin/python3 -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py semente . --conferir
 RESULTADO: SEMENTE IGUAL À BASE MÃE — 9 bases, 481 arquivos
@@ -55,3 +55,13 @@ $ (exit dos dois passos acima, sem pipe)
 check-versions exit=0
 gabarito exit=0
 1
+
+# Refeitos pelo build-agent na release (2026-12-20, HEAD 48a87d89, conteúdo igual ao avaliado), porque o avaliador gravou o exit vazio:
+$ /usr/bin/python3 scripts/check-versions.py --base origin/main
+PASS: check-versions — 28 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]
+$ /usr/bin/python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py gabarito .agents/skills/sdd-nbc-review/evals
+RESULTADO: GABARITO APROVADO — 10 de 10 casos
+[exit=0]

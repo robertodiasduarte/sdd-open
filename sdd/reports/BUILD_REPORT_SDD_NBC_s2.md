@@ -41,13 +41,13 @@
 
 | Superfície | LM-nnn | Veredito | Como / onde |
 |------------|--------|----------|-------------|
-| `MANIFEST.txt` | LM-037 | ✔ tratado | 5 linhas novas (b69047b7) |
+| `MANIFEST.txt` | LM-037 | ✔ tratado | 5 linhas novas (13a5f333) |
 | `.agents/skills/sdd-nbc-review/SKILL.md`, `evals/cases.json` | LM-038, LM-061 | ✔ tratado | 1.0.1 → 1.1.0 nos dois; `check-versions --base origin/main` verde |
 | `tests/test_decisoes_lint.py` | LM-061 | ✔ tratado | contagem 50 → 52 perguntas (não estava no DESIGN: achada pelo executor da tarefa 7) |
 | semente e `nbc_cfc.json` | LM-012 | ✔ tratado | `historico` escapado; publish-gate GREEN no teste final |
 | gerador da semente | LM-022 | ✔ tratado | versão fora da semente; gerar 2× dá o mesmo arquivo |
 | 1ª conferência real | LM-011 | ✔ tratado | rodada no Build (2026-12-19) e pelo avaliador em cada ciclo |
-| `nbc_cfc.py` | LM-014, LM-030 | ✔ tratado | `reconfigure` UTF-8 e `\n` dentro do `__main__` (b20a503a) |
+| `nbc_cfc.py` | LM-014, LM-030 | ✔ tratado | `reconfigure` UTF-8 e `\n` dentro do `__main__` (7316d3ba) |
 | `nbc_review.py`, jurisdição | LM-005 | ✔ tratado (mordeu) | cada conserto da lista de países abriu um caso novo (ciclos 1 a 3); o limite virou risco aceito |
 | testes por plataforma | LM-042 | N.A. | nenhum teste depende de plataforma |
 
@@ -71,7 +71,7 @@ mordeu_antes: LM-005
 secao: Reviews / harness
 sup: `test_f16w2_saida` `reconfigure` `MANIFEST`
 regra: Script novo listado no MANIFEST passa a ser vigiado pelo `test_f16w2_saida`, que exige a troca do stdout e do stderr para UTF-8 e `\n` como 1º comando do `if __name__ == "__main__":`, com a variável `_canal`. **Do instead:** pôr o bloco no `__main__` desde o 1º commit do script, copiado de um script do pacote.
-evidencia: tests/test_f16w2_saida.py (vermelho na tarefa 7 desta fatia; reparo b20a503a)
+evidencia: tests/test_f16w2_saida.py (vermelho na tarefa 7 desta fatia; reparo 7316d3ba)
 ficha: —
 mordeu_antes: LM-014
 >>>
@@ -82,7 +82,7 @@ mordeu_antes: LM-014
 secao: Reviews / harness
 sup: `description` `1024` `SDD Starter` `test_gerar_starter`
 regra: A description de uma skill do Open precisa caber em 1.024 caracteres já com o prefixo "SDD Starter — " que o gerador do starter acrescenta; no Open ela passa, e só o `test_gerar_starter` reprova. **Do instead:** medir a description com o prefixo ao mudar o texto dela.
-evidencia: tests/test_gerar_starter.py (24 falhas com 1029 caracteres; 34888e2c)
+evidencia: tests/test_gerar_starter.py (24 falhas com 1029 caracteres; 128fe31d)
 ficha: —
 mordeu_antes: —
 >>>
@@ -94,16 +94,16 @@ mordeu_antes: —
 
 | # | Task | Agent | Status | Duration | Notes |
 |---|------|-------|--------|----------|-------|
-| 1 | `tests/test_f79_nbc_s2.py`, vermelho antes do código | executor fresco | ✅ Complete | - | 314337c5; `AT-nnn.antes.log` (gravados como `RED-AT-nnn.log`) |
-| 2 | `scripts/nbc_cfc.py` e `nbc_cfc.json` | executor fresco | ✅ Complete | - | d2355ae5 |
-| 3 | `.github/workflows/nbc-cfc.yml` | executor fresco | ✅ Complete | - | 545817bc |
-| 4 | `nbc_review.py` (novidades, decidir, jurisdição, fronteira) e semente com histórico | executor fresco | ✅ Complete | - | 81d50426 |
-| 5 | SKILL.md 1.1.0, moldes e references | executor fresco | ✅ Complete | - | 65be24bf |
-| 6 | relatório SAF-T regravado com a linha Jurisdição | revisor fresco | ✅ Complete | - | 932ac620 |
-| 7 | MANIFEST e contagens | executor fresco e (direct) | ✅ Complete | - | b3e7864a, b20a503a, b69047b7 |
-| 8 | origem pelo CFC de 4 normas, linha de base real, semente, 1ª conferência | executor fresco e (direct) | ✅ Complete | - | 76c1bbd0, 34888e2c |
-| C1 | correção do ciclo 1 (A1–A5) | executor fresco e (direct) | ✅ Complete | - | a0ad9bae, 58ec7819, a424ef7f, 7a1c38e3 |
-| C2 | correção do ciclo 2 (A6), 3º ciclo com o OK do Roberto | (direct) | ✅ Complete | - | fa50d7e2, beace3d9 |
+| 1 | `tests/test_f79_nbc_s2.py`, vermelho antes do código | executor fresco | ✅ Complete | - | 3339553b; `AT-nnn.antes.log` (gravados como `RED-AT-nnn.log`) |
+| 2 | `scripts/nbc_cfc.py` e `nbc_cfc.json` | executor fresco | ✅ Complete | - | 5553ae08 |
+| 3 | `.github/workflows/nbc-cfc.yml` | executor fresco | ✅ Complete | - | 6676ac1e |
+| 4 | `nbc_review.py` (novidades, decidir, jurisdição, fronteira) e semente com histórico | executor fresco | ✅ Complete | - | cfcb586e |
+| 5 | SKILL.md 1.1.0, moldes e references | executor fresco | ✅ Complete | - | 7cc49119 |
+| 6 | relatório SAF-T regravado com a linha Jurisdição | revisor fresco | ✅ Complete | - | 4cfa1f91 |
+| 7 | MANIFEST e contagens | executor fresco e (direct) | ✅ Complete | - | 2a3fbe37, 7316d3ba, 13a5f333 |
+| 8 | origem pelo CFC de 4 normas, linha de base real, semente, 1ª conferência | executor fresco e (direct) | ✅ Complete | - | c4d49963, 128fe31d |
+| C1 | correção do ciclo 1 (A1–A5) | executor fresco e (direct) | ✅ Complete | - | e67834cb, 9608c512, 4fefec0e, 00c70152 |
+| C2 | correção do ciclo 2 (A6), 3º ciclo com o OK do Roberto | (direct) | ✅ Complete | - | 25b99373, 124d7ad2 |
 
 ---
 
@@ -165,9 +165,9 @@ O Verify Gate foi rodado por Roberto no Terminal do Mac, porque o protetor do `r
 
 | Rodada | Commit | Testes | Log |
 |---|---|---|---|
-| r1 | 34888e2c | 4449 | `evidence/SDD_NBC_s2/DRIVE-gate-r1.log` |
-| r2 | 7a1c38e3 | 4460 | `evidence/SDD_NBC_s2/DRIVE-gate-r2.log` |
-| r3 | beace3d9 | 4462 (115 da F79) | `evidence/SDD_NBC_s2/DRIVE-gate-r3.log` |
+| r1 | 128fe31d | 4449 | `evidence/SDD_NBC_s2/DRIVE-gate-r1.log` |
+| r2 | 00c70152 | 4460 | `evidence/SDD_NBC_s2/DRIVE-gate-r2.log` |
+| r3 | 124d7ad2 | 4462 (115 da F79) | `evidence/SDD_NBC_s2/DRIVE-gate-r3.log` |
 
 Todas terminaram com 0 falhas e 11 pulados. Depois da r3, só mudaram documentos (DEFINE 1.4, DESIGN 1.5) e
 avaliações, e o bloco do Verify Gate não mudou.
@@ -200,9 +200,9 @@ nenhum (nada recusado nem adiado no Define: S18 virou o AT-013; S20 já coberto;
 
 | Decisão | Como desfazer |
 |---|---|
-| A tarefa 7 também atualizou a contagem do `test_decisoes_lint` (50 → 52 perguntas) | reverter b3e7864a e a linha do teste |
-| `nbc_cfc.py`: a troca da saída para UTF-8 foi para dentro do bloco principal (`test_f16w2_saida`) | reverter b20a503a |
-| Description da `sdd-nbc-review` encurtada para caber em 1.024 caracteres com a marca do starter | reverter 34888e2c |
+| A tarefa 7 também atualizou a contagem do `test_decisoes_lint` (50 → 52 perguntas) | reverter 2a3fbe37 e a linha do teste |
+| `nbc_cfc.py`: a troca da saída para UTF-8 foi para dentro do bloco principal (`test_f16w2_saida`) | reverter 7316d3ba |
+| Description da `sdd-nbc-review` encurtada para caber em 1.024 caracteres com a marca do starter | reverter 128fe31d |
 | A ITG 1000 também passou a apontar para o CFC, além das NBC TG 1000/1001/1002 (mesmo SHA-256 da cópia local) | voltar as linhas ITG1000 dos 4 catálogos |
 | Correções A1–A6 dos ciclos 1 e 2 do avaliador (técnicas, com resposta clara) | reverter os commits listados nas tarefas C1 e C2 |
 
@@ -231,11 +231,13 @@ o robô abre uma issue por mês.
 
 | # | Issue | Resolution | Time Impact |
 |---|-------|------------|-------------|
-| 1 | O executor da tarefa 7 travou no `test_f16w2_saida` (troca da saída fora do `__main__`) | reparo à parte (b20a503a); o executor foi parado | pequeno |
-| 2 | `test_gerar_starter` vermelho: a description tinha 1029 caracteres com a marca | encurtada (34888e2c) | pequeno |
+| 1 | O executor da tarefa 7 travou no `test_f16w2_saida` (troca da saída fora do `__main__`) | reparo à parte (7316d3ba); o executor foi parado | pequeno |
+| 2 | `test_gerar_starter` vermelho: a description tinha 1029 caracteres com a marca | encurtada (128fe31d) | pequeno |
 | 3 | O avaliador deu NEEDS_WORK em 3 ciclos: 5 achados no 1º, 1 no 2º e 1 no 3º | A1–A6 aplicadas com teste vermelho antes; a A7 virou risco aceito (Roberto) | grande |
 | 4 | Os logs do gate traziam caminhos da máquina | trocados por `<projeto>`, `<home>` e `<temporario>` antes do commit | pequeno |
 | 5 | Os agentes registraram "CONTAMINAÇÃO: sim", porque o harness passa falas do Roberto como contexto de fundo | trabalharam pelos arquivos; o brief do avaliador não leva BUILD_REPORT, diff nem resumo | nenhum |
+| 6 | Na release, a varredura de segredos barrou a variável `GH_TOKEN` com o valor falso `token-de-teste` (teste do `publicar`) nos commits antigos | dispensa `sdd-seguranca: aceito S11` na linha e histórico local reescrito por decisão do Roberto (a branch nunca tinha ido ao GitHub; conteúdo final igual); códigos velhos e novos em `evidence/SDD_NBC_s2/SHAS-REESCRITOS.md` | pequeno |
+| 7 | O registro `AVAL-c3-regressao.log` do avaliador tinha 2 exits vazios (zsh) | anotados como não gravados e os 2 comandos refeitos no fim do log, com o exit de verdade | pequeno |
 
 ---
 
