@@ -1710,20 +1710,32 @@ def antes_no_log(raiz, x):
 
 
 def travar_sdd(raiz):
-    """N1 da revisão externa da release (rodada 3): um decidir por vez; a trava é da pasta sdd/ e some com o
-    processo (sem arquivo de trava que sobre depois de uma queda). Sem fcntl (Windows), segue sem trava."""
+    """N1 da revisão externa da release (rodada 3): um decidir por vez; a trava some com o processo, mesmo depois de
+    uma queda. No POSIX, é a da pasta sdd/ (fcntl); no Windows (R1 da rodada 4), a do arquivo sdd/.nbc-decidir.lock
+    (msvcrt). Sem nenhuma das duas, não grava: sem trava, duas decisões juntas perdem uma à outra."""
+    global _TRAVA
+    ocupado = ["outro decidir está gravando nesta base agora", "→ espere ele terminar e rode de novo; nada foi gravado"]
     try:
         import fcntl
     except ImportError:
+        fcntl = None
+    if fcntl is not None:
+        _TRAVA = os.open(os.path.join(raiz, "sdd"), os.O_RDONLY)
+        try:
+            fcntl.flock(_TRAVA, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ocupado)
         return
-    global _TRAVA
-    _TRAVA = os.open(os.path.join(raiz, "sdd"), os.O_RDONLY)
     try:
-        fcntl.flock(_TRAVA, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        import msvcrt
+    except ImportError:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ["este sistema não tem trava de arquivo (fcntl nem msvcrt)",
+                                                     "nada foi gravado"])
+    _TRAVA = os.open(os.path.join(raiz, "sdd", ".nbc-decidir.lock"), os.O_RDWR | os.O_CREAT)
+    try:
+        msvcrt.locking(_TRAVA, msvcrt.LK_NBLCK, 1)
     except OSError:
-        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
-            "outro decidir está gravando nesta base agora",
-            "→ espere ele terminar e rode de novo; nada foi gravado"])
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ocupado)
 
 
 _TRAVA = None

@@ -461,14 +461,20 @@ def cmd_conferir(a) -> int:
               f"Para atualizar: peça ao agente \"atualize as NBC a partir do aviso {mes}\". "
               f"O robô só lê o CFC; nada foi gravado na base.", ""]
 
-    if a.aviso:
-        Path(a.aviso).write_text("\n".join(corpo), encoding="utf-8")
-    else:
-        print("\n".join(corpo))
-    if a.titulo:
-        Path(a.titulo).write_text(titulo + "\n", encoding="utf-8")
-    else:
-        print(titulo)
+    # N1 da revisão externa da release (rodada 4): sem gravar o aviso, sai com erro claro e sem exit 10 (o job falha
+    # e o GitHub avisa o dono), nunca com erro do Python
+    try:
+        if a.aviso:
+            Path(a.aviso).write_text("\n".join(corpo), encoding="utf-8")
+        else:
+            print("\n".join(corpo))
+        if a.titulo:
+            Path(a.titulo).write_text(titulo + "\n", encoding="utf-8")
+        else:
+            print(titulo)
+    except OSError as e:
+        print(f"RESULTADO: AVISO NÃO GRAVADO — {e.filename or 'arquivo'}: {e.strerror or e}")
+        return EXIT_ILEGIVEL
     print(f"RESULTADO: AVISO — {resumo}")
     print(f"→ {titulo}")
     return EXIT_AVISO
