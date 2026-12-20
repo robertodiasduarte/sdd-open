@@ -1,0 +1,190 @@
+{
+  "data_base": "2026-12-19",
+  "revisado_por": "PENDENTE DE REVISÃO",
+  "como_casa": "cada regra casa com a família de prefixo mais longo que seja igual ao id ou seguido de '-' no id; prefixo repetido é erro",
+  "criterio": "regra conservadora: 'todos' por padrão; só se restringe quando o título da regra nomeia o regime ou o documento. Erro de inclusão custa uma regra a mais no funil; erro de exclusão esconde a regra.",
+  "valores": {
+    "regimes": [
+      "regular",
+      "simples",
+      "simples-por-fora",
+      "mei"
+    ],
+    "documentos": [
+      "nfe",
+      "nfce",
+      "nfse",
+      "cte",
+      "bpe",
+      "nenhum"
+    ]
+  },
+  "familias": [
+    {
+      "prefixo": "AEREO",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "APUR",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "CASHBACK",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "CRED",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "DERE",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "DFE",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "DISPENSA",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "EXP",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "EXT",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "IMP",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "IS",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "PENALIDADE",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "RAD",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "RECOLHIMENTO",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "RED",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "REPETRO",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "REPORTO",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "RESIDUOS",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "RESP",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "SIMPLES",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "TRANS",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "ZERO",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "ZFM",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "RAD-ADQUIRENTE",
+      "regimes": [
+        "regular",
+        "simples-por-fora"
+      ],
+      "documentos": "todos",
+      "motivo": "o título diz 'adquirente do regime regular'"
+    },
+    {
+      "prefixo": "SIMPLES-OPCAO-REGULAR",
+      "regimes": [
+        "simples",
+        "simples-por-fora"
+      ],
+      "documentos": "todos",
+      "motivo": "o título trata do optante do Simples que escolhe apurar IBS e CBS no regime regular"
+    },
+    {
+      "prefixo": "TRANS-SIMPLES",
+      "regimes": [
+        "simples",
+        "simples-por-fora",
+        "mei"
+      ],
+      "documentos": "todos",
+      "motivo": "o título trata dos optantes do Simples Nacional"
+    }
+  ]
+}

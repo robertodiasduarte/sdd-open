@@ -1,0 +1,211 @@
+{
+  "vigencia": {
+    "de": "2026-10-30",
+    "ate": null
+  },
+  "fonte": {
+    "id": "TAB-CCLASSTRIB-V1.71",
+    "localizador": "aba 'CST 2026-09-01'"
+  },
+  "descricao": "Tabela de CST do IBS e da CBS (18 códigos) com os indicadores de grupo do XML: 1 = exige, 0 = não permite",
+  "dados": {
+    "000": {
+      "descricao": "Tributação integral",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "010": {
+      "descricao": "Tributação com alíquotas uniformes",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "011": {
+      "descricao": "Tributação com alíquotas uniformes reduzidas",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 1,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "200": {
+      "descricao": "Alíquota reduzida",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 1,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "220": {
+      "descricao": "Alíquota fixa",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "222": {
+      "descricao": "Redução de base de cálculo",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 1
+    },
+    "221": {
+      "descricao": "Alíquota fixa proporcional",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "400": {
+      "descricao": "Isenção",
+      "ind_gIBSCBS": 0,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "410": {
+      "descricao": "Imunidade e não incidência",
+      "ind_gIBSCBS": 0,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "510": {
+      "descricao": "Diferimento",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 1,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "515": {
+      "descricao": "Diferimento com redução de alíquota",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 1,
+      "ind_gDif": 1,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "550": {
+      "descricao": "Suspensão",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "620": {
+      "descricao": "Tributação monofásica",
+      "ind_gIBSCBS": 0,
+      "ind_gIBSCBSMono": 1,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "800": {
+      "descricao": "Transferência de crédito",
+      "ind_gIBSCBS": 0,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 1,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "810": {
+      "descricao": "Ajuste de IBS na ZFM",
+      "ind_gIBSCBS": 0,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 1,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "811": {
+      "descricao": "Ajustes",
+      "ind_gIBSCBS": 0,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 1,
+      "ind_RedutorBC": 0
+    },
+    "820": {
+      "descricao": "Tributação em documento específico",
+      "ind_gIBSCBS": 0,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    },
+    "830": {
+      "descricao": "Exclusão de base de cálculo",
+      "ind_gIBSCBS": 1,
+      "ind_gIBSCBSMono": 0,
+      "ind_gRed": 0,
+      "ind_gDif": 0,
+      "ind_gTransfCred": 0,
+      "ind_gCredPresIBSZFM": 0,
+      "ind_gAjusteCompet": 0,
+      "ind_RedutorBC": 0
+    }
+  }
+}

@@ -1,0 +1,94 @@
+# Documentos fiscais eletrônicos na reforma tributária do consumo
+
+> **Do que trata:** como IBS, CBS e Imposto Seletivo entram nos documentos fiscais eletrônicos. Cobre o leiaute da NF-e e da NFC-e (NT 2025.002 v1.61), as tabelas de CST, cClassTrib e crédito presumido (IT 2025.002 v1.71), as regras de validação e os códigos de rejeição com as datas de cada etapa, os eventos (NT 2026.011), o Imposto Seletivo no documento (NT 2026.013), a vinculação ao pagamento (NT 2026.006), o Simples Nacional (NT 2026.005), o cronograma por modelo (Atos Conjuntos 4 e 7), as regras de emissão do Ato Conjunto 12, o CT-e, o BP-e e a NFS-e nacional (só o confirmado).
+> **Para quem:** contador, consultor fiscal ou responsável pelo ERP que precisa validar, emitir ou corrigir um documento fiscal da reforma e saber qual regra vale em uma data.
+> **Data-base:** 2026-12-19
+> **Última revisão:** 2026-12-19
+> **Revisado por:** PENDENTE DE REVISÃO
+
+## Comece por aqui
+
+Para validar uma nota antes de mandar, siga [patterns/validar-nfe-antes-de-transmitir.md](patterns/validar-nfe-antes-de-transmitir.md). Para uma rejeição que já voltou, [patterns/diagnosticar-rejeicao.md](patterns/diagnosticar-rejeicao.md). Para saber o que vale numa data, o [RULE_MAP.md](RULE_MAP.md). Para um número rápido, a [quick-reference.md](quick-reference.md). A lei que está por trás de cada campo fica no domínio `rtc-legislacao`.
+
+## Conceitos — para entender
+
+| Arquivo | Do que trata |
+|---|---|
+| [concepts/cronograma-de-obrigatoriedade-por-documento.md](concepts/cronograma-de-obrigatoriedade-por-documento.md) | Desde quando cada modelo de documento exige IBS e CBS (Atos 4, 7 e 8) |
+| [concepts/grupo-ibscbs-e-totais-da-nfe.md](concepts/grupo-ibscbs-e-totais-da-nfe.md) | O grupo IBSCBS do item, os totais, vItem e vNFTot |
+| [concepts/cst-e-cclasstrib.md](concepts/cst-e-cclasstrib.md) | Os dois códigos de classificação e os indicadores que mandam no XML |
+| [concepts/validacao-e-rejeicao-na-rtc.md](concepts/validacao-e-rejeicao-na-rtc.md) | **Destaque:** como as regras de validação entram por etapa; tolerâncias; a 1115 |
+| [concepts/eventos-da-rtc-na-nfe.md](concepts/eventos-da-rtc-na-nfe.md) | Os eventos de IBS e CBS na NF-e, em 2 lotes (2027) e os de 2028 e 2029 |
+| [concepts/notas-de-debito-credito-e-ajuste.md](concepts/notas-de-debito-credito-e-ajuste.md) | finNFe 5 e 6, os tipos de débito e de crédito, devolução |
+| [concepts/imposto-seletivo-no-documento.md](concepts/imposto-seletivo-no-documento.md) | O grupo IS na NF-e a partir de 02/02/2027 |
+| [concepts/vinculacao-ao-pagamento-split-no-documento.md](concepts/vinculacao-ao-pagamento-split-no-documento.md) | **Destaque:** grupo YC e evento 110300, preparatórios para o split |
+| [concepts/simples-nacional-no-documento.md](concepts/simples-nacional-no-documento.md) | tpRegimeIBSCBS, cAtivSN e gTribSN; datas do Simples |
+| [concepts/outros-documentos-cte-nfse-bpe.md](concepts/outros-documentos-cte-nfse-bpe.md) | CT-e, BP-e, NFS-e, prazos de cancelamento do Ato 12 |
+
+## Receitas — para fazer
+
+| Arquivo | Resolve |
+|---|---|
+| [patterns/validar-nfe-antes-de-transmitir.md](patterns/validar-nfe-antes-de-transmitir.md) | **Destaque:** conferir a nota contra as regras de validação da data |
+| [patterns/diagnosticar-rejeicao.md](patterns/diagnosticar-rejeicao.md) | **Destaque:** do código de rejeição à causa e à correção (25 códigos) |
+| [patterns/classificar-item-cst-e-cclasstrib.md](patterns/classificar-item-cst-e-cclasstrib.md) | Escolher CST e cClassTrib de um item |
+| [patterns/localizar-nota-tecnica-vigente.md](patterns/localizar-nota-tecnica-vigente.md) | Saber a versão vigente de cada NT e conferir uma versão nova |
+| [patterns/emitir-nota-de-debito-credito-ou-ajuste.md](patterns/emitir-nota-de-debito-credito-ou-ajuste.md) | Montar nota de débito, de crédito ou de ajuste sem rejeição |
+
+## Regras, fontes, tabelas e casos
+
+- [RULE_MAP.md](RULE_MAP.md) — cada regra com vigência, fonte, status, implementação e teste (gerado; não editar à mão)
+- [fontes/CATALOGO.md](fontes/CATALOGO.md) — cada documento citado, com degrau, versão, data de captura e SHA-256
+- `tabelas/2026-10-30/cst-ibs-cbs.json` (18 CSTs com indicadores), `tabelas/2026-10-01/ccredpres.json` (13 códigos de crédito presumido), `tabelas/2027-02-02/cst-is.json` (CSTs do IS)
+- `casos/` ainda não tem conteúdo
+- `log.md` — o histórico da base, só de acréscimo
+
+## Conflitos entre fontes
+
+Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base adota até a próxima revisão.
+
+**Com regra afetada**
+- **Falta do grupo IBSCBS em produção (1115).** A base de setembro dizia que a NF-e sem o grupo seria rejeitada em produção desde 03/08/2026, e o cronograma da NT ainda tem essa linha da v1.51. O texto vigente da UB12-10 e o detalhamento do cronograma dizem "implementação futura para produção" e que o preenchimento "não será exigido por regra de validação". Regra [NFE-UB12-10-PRODUCAO-SEM-REJEICAO](rules/NFE-UB12-10-PRODUCAO-SEM-REJEICAO.md). Esta base adota o texto vigente da RV.
+- **Eventos canceláveis pelo 110001.** A NT 2026.011 lista os eventos que o 110001 cancela e não inclui o 110300 (vinculação ao pagamento) nem o 412140 (Simples). A NT 2026.006 manda cancelar o 110300 pelo 110001, e a NT 2026.005 trata o 412140 como evento do fisco. Regra [EVT-110001-CANCELAVEIS](rules/EVT-110001-CANCELAVEIS.md), status premissa. Esta base registra as duas leituras e não fecha a lista.
+- **Homologação do Imposto Seletivo.** A NT 2026.013 dá homologação em 25/01/2027; o IT 2026.004 diz 21/01/2027. Produção é 02/02/2027 nos dois. Regra [IS-NFE-CAMPOS-2027-02-02](rules/IS-NFE-CAMPOS-2027-02-02.md). Esta base adota a NT para a homologação e registra a do IT.
+- **NFS-e sem IBS/CBS.** O comunicado do CGNFS-e de 29/10/2026 diz que o Ambiente Nacional não rejeita a NFS-e sem o grupo; a planilha de regras do Anexo VI v1.04.02 traz a E0855, que o exige a partir da competência 10/2026. Regra [NFSE-SEM-REJEICAO-IBSCBS-ADN](rules/NFSE-SEM-REJEICAO-IBSCBS-ADN.md), status premissa. Esta base adota o comunicado e recomenda testar em homologação.
+
+**Sem regra própria**
+- **UB12-05 (1307, grupo IBSCBS em nota de ajuste).** O texto da RV diz "implementação futura para produção"; o cronograma põe a regra na etapa de 26/04/2027. Esta base trata como data prevista, não confirmada.
+- **Regras de validação do IS.** A leitura das cores do PDF da NT 2026.013 indica que as RVs de cálculo estão riscadas (removidas); a outra leitura as dá como ativas em 15/03/2027. Regra [IS-NFE-RV-2027-03-15](rules/IS-NFE-RV-2027-03-15.md), status premissa.
+- **BP-e: Confirmação do Embarque.** A NT BP-e 2026.006 cria os eventos 110130 e 110131, que não estão no rol de eventos do BP-e do Ato Conjunto 12 (art. 76).
+- **O número 2026.006** é vinculação ao pagamento na NF-e e Confirmação do Embarque no BP-e. Esta base sempre cita a família junto do número.
+- **"Ato Conjunto 7" e "Ato Técnico Conjunto 7":** são documentos diferentes. Aqui, Ato Conjunto 7 é o ato RFB/CGIBS de 13/11/2026 que mudou as datas do Simples.
+- **vItem (VB01-10).** A NT diz que vProd "contém vIBS, vCBS e vIS" e, em outro ponto, trata IBS e CBS como "por fora" em 2026. Esta base registra a fórmula como está na NT, sem interpretar.
+- **NFS-e "até 31/12/2026".** A data em que a omissão do grupo seria permitida circula em sites, mas não está em fonte oficial lida. Fica não confirmada.
+- **Leitura de cor.** Onde uma regra depende de texto riscado ou destacado no PDF, o registro de captura explica o método. Erro de leitura é possível.
+
+## Alterado desde a última revisão
+
+Nenhum arquivo alterado desde a última revisão.
+
+## O que este domínio NÃO cobre
+
+- **A lei:** fato gerador, base, alíquota de lei, regimes, crédito, apuração assistida, RAD e split no mérito. Vão para o domínio `rtc-legislacao`.
+- O schema XSD linha a linha (confere-se no portal e no validador do ERP).
+- Configuração de um ERP específico.
+- Valor da CBS de 2027 na nota: a NT diz "vigente conforme legislação" e o IT, "aguardar legislação".
+- Documentos não lidos nesta data-base: NT 2026.008 e 2026.009 da NF-e, IT 2026.001 (meios de pagamento), NT CT-e 2025.001 v1.14b, 2026.001, 2026.002 e 2026.005, NT BP-e 2025.001 v1.14a, NT do DANFE, NT 008 v1.03 e Anexo VII v1.03.00 da NFS-e.
+- Vigência da NFS-e Digi (NT 011), ainda a definir.
+- MDF-e, NF3e, NFCom, NFGas, NFAg, GTV-e e DC-e em detalhe: entram só datas e prazos de cancelamento.
+
+## Base anterior
+
+A base de setembro de 2026 (`nfe-leiautes-codigos-cbs-ibs`, fonte BASE-SET-2026-DFE, prática própria) foi usada como roteiro. Das 23 afirmações conferidas, 17 estavam erradas ou desatualizadas. As principais:
+- A rejeição 1115 não vale em produção (só em homologação, CRT 3).
+- A UB16-10 (1104), a W35-10, a UB62a-10 e a UB63-10 foram removidas.
+- 620001 é combustível monofásico; 550023 é suspensão; 010002 é serviço financeiro.
+- A vinculação ao pagamento entrou em produção em 14/12/2026, preparatória (não em 03/11/2026).
+- O Simples passou a 01/03/2027 (Ato 7), salvo NFS-e d a h em 01/01/2027.
+- Os cClassTrib 220001 a 220003 foram encerrados pelo IT v1.60.
+
+---
+
+> **Responsabilidade:** esta base não é aconselhamento tributário, contábil ou jurídico. A IA organiza e redige; quem responde pelo conteúdo — leiaute, regra de validação, prazo, código — é o profissional que revisou. Antes de um software consumir esta base, ela é revisada e validada com `validate_kb.py --strict`.
+>
+> **A data do arquivo e o nome não provam vigência.** Vale o que o catálogo registra: versão, data de captura e SHA-256 conferidos na fonte oficial.

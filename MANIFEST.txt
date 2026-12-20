@@ -1054,3 +1054,4 @@ tests/test_f74_codigo_fonte.py
 tests/test_f75_chave_e_data.py
 tests/test_f78_cartao.py
 tests/test_f79_nbc_review.py
+tests/test_f87_rtc_bases.py

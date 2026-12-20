@@ -1,0 +1,31 @@
+# Log — Reforma tributária do consumo: CBS, IBS e Imposto Seletivo
+
+> **Só acréscimo:** cada operação que grava na base acrescenta uma entrada no fim, com a data do dia. Nada se apaga ou
+> reescreve aqui; uma correção é uma entrada nova. As últimas 5: `grep '^## \[' log.md | tail -5`.
+
+## [2026-12-19] criar | Reforma tributária do consumo — primeira escrita, reconferida contra as fontes oficiais
+
+- arquivos: index.md, quick-reference.md, 14 conceitos, 4 receitas, 47 regras em rules/, fontes/CATALOGO.md, fontes/registro-captura-2026-12-19.txt, RULE_MAP.md
+- fonte: EC 132, EC 143, CF compilada, LC 214 compilada, LC 227, MP 1.399, Dec. 12.955 e 13.194, Res. CGIBS 6, 13 e 23, páginas e manual da Receita sobre Plataforma CBS e RAD; base de setembro de 2026 usada só como roteiro
+- conflitos abertos: 7 com regra afetada e 13 sem regra própria, listados no index
+- decisões: dois domínios (este, da lei, e rtc-documentos-fiscais, a seguir); destaque pedido para apuração assistida, RAD, split payment, compliance e regimes especiais; base pendente de revisão do profissional
+
+## [2026-12-19] ingerir | Atualizações publicadas até 19/12/2026, achadas na internet e conferidas no texto oficial
+
+- fonte: Lei 15.588/2026 (IS, reproduz a MP 1.399), LC 239 e 242/2026, Dec. 13.075 e 13.133/2026, Res. do Senado 61/2026 (cópia do DOU), Atos Conjuntos RFB/CGIBS 4, 6, 7, 8, 10, 12, 15, 17 e 18, página de resoluções do CGIBS, NT 2026.006
+- regras novas: IS-ALIQ-2027-LEI15588, TRANS-CBS-REF-2027, RECOLHIMENTO-TRANSITORIO-2027, DISPENSA-CNPJ-NANO-PRODUTOR-TAC-2028, AEREO-ALIQ-EMISSAO-BILHETE, RESIDUOS-CRED-PRES-CBS-2027; IS-ALIQ-2027-MP1399 encerrada em 2026-12-15
+- arquivos: imposto-seletivo, cronograma-de-transicao, mapa-das-normas, apuracao-assistida-e-rad, compliance, regimes (específicos, diferenciados, especiais), ZFM, split-payment, receita do Simples, index, quick-reference, catálogo e registro de captura
+- decisões: datas de publicação das Res. CGIBS 6, 13 e 23 confirmadas na página oficial; notas técnicas novas ficam para o domínio rtc-documentos-fiscais
+
+---
+
+> **Formato de cada entrada:** `## [AAAA-MM-DD] <operação> | <título>`, com `<operação>` ∈ `criar`, `adotar`,
+> `ingerir`, `arquivar`, `revisar`, `lint`; abaixo, de 1 a 5 linhas: arquivos tocados, fonte, conflitos abertos,
+> decisões. O título fica numa linha só, sem quebra de linha e sem `## [` dentro dele, mesmo quando vem do título de uma
+> fonte. O `validate_kb.py` confere o formato e que as datas nunca descem.
+
+## [2026-12-20] adotar | Base trazida para o SDD Open, que passa a ser a base mãe (F87 s1)
+
+- fonte: a mesma base da plataforma RDD no commit b98450404, data-base 2026-12-19, sem mudança de conteúdo tributário
+- arquivos: todos; alcance.json novo (família de regra por prefixo do id → regimes e documentos, com o motivo de cada restrição)
+- decisões: o domínio da lei passou a se chamar rtc-legislacao; o nome antigo foi trocado em todo o texto, inclusive nas entradas anteriores deste log, menos em fontes/registro-captura-2026-12-19.txt, que fica idêntico ao original porque o catálogo confere o SHA-256 dele; base continua pendente de revisão do profissional

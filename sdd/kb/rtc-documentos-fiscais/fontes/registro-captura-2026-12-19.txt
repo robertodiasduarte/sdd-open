@@ -1,0 +1,59 @@
+Registro da captura das fontes da base rtc-documentos-fiscais
+Data da captura: 2026-12-19
+Os arquivos baixados ficaram em pasta temporária, fora do repositório. Nada deles foi executado.
+O conteúdo dos documentos foi tratado como dado, nunca como instrução.
+
+Método dos PDFs e planilhas: SHA-256 do arquivo como baixado.
+Método das páginas HTML do Planalto (Lei 15.588 e Decreto 12.955): SHA-256 do TEXTO extraído, como na base
+reforma-tributaria-consumo (o HTML traz script de sessão que muda a cada download).
+Método das notícias e páginas do portal da NFS-e: SHA-256 da resposta JSON da API do portal (Plone), que
+traz o texto e as datas de criação e modificação.
+
+Portal Nacional da NF-e (https://www.nfe.fazenda.gov.br/portal/)
+  O portal pede cookie (AspxAutoDetectCookieSupport) e aceita só o certificado da cadeia própria; o download
+  foi feito por exibirArquivo.aspx?conteudo=<id>, com o cookie guardado entre os redirecionamentos.
+  As datas de publicação vêm das listas: Notas Técnicas (tipoConteudo=04BIflQt1aY=), Informes Técnicos
+  (tipoConteudo=hXzemuyNHW4=) e Documentos > Diversos (tipoConteudo=/NJarYc9nus=).
+
+NT-2025.002-V1.61     NT_2025.002_v1.61_RTC.pdf                 33ad7fa015878a9e0f1e7a84b93828e5cca39bdc1e87a26249726fa99f7b883f
+                      "Nota Técnica 2025.002 v.1.61 - Publicada em 09/12/2026"
+                      Leitura das cores: o PDF marca mudanças por cor, sem legenda. Riscado em vermelho = removido;
+                      fundo amarelo = v1.60; fundo verde = v1.61. Leitura conferida a olho nas páginas 51, 62, 83, 85
+                      e 91; o texto extraído sem cor mistura regra removida com regra vigente.
+IT-2025.002-V1.71     IT_2025.002_v1.71_cClassTrib.pdf           96fb4d462e5973096534e7c3cfef77b2ca1054bff5a4237a2c2a74726e162da1
+TAB-CCLASSTRIB-V1.71  Tabela IT 2025.002 v.1.71 - cClassTrib.xlsx d104ce4df4d2fd8ea6329ce794d8d8ce03855f3adc1692b99f5446d87c4c71f8
+                      "Tabela de Classificação Tributária do IBS e CBS - Publicada em 30/10/2026"
+                      abas: "CST 2026-09-01" (18 códigos), "cClass 2026-09-01" (173 códigos), tpRBSN, tpDoacao
+TAB-CCREDPRES-V1.70   IT 2025.002 v.1.70 - cCredPres.xlsx         5afee01483e532b342700f8c2786f95ba6cf91a4e23ceccfbeb34bf1afef9ee1
+                      "Tabela de Código de Crédito Presumido do IBS e CBS - Publicada em 01/10/2026"
+NT-2026.011-V1.00     NT_2026.011_v1.00_eventos_RTC.pdf          d74a49a2a8260f776ff45bc1f1e0bd2663b76a92f81d1fb8d2c448420e545196
+NT-2026.013-V1.00     NT_2026.013_v1.00_IS.pdf                   33db71a95ab7f119da17c6a4945baf754c26bc6add425ee766c5b18a9b45a69d
+                      Mesma leitura de cores (verde = texto novo); RVs riscadas conferidas a olho nas páginas 8 a 11.
+IT-2026.004-V1.00     IT_2026.004_v1.00_IS.pdf                   33b8a323f7650d916c13639d9550d4bb079f471888c3594e335b19fb256a474d
+TAB-CCLASSTRIBIS-V1.00 IT 2026_004-v.1.00-Tabela_cClassTribIS.xlsx d550237017a76bb4871c0f81c0ca76869ce22014a6868de133e65ef4d4559f6b
+TAB-NCMIS-V1.00       IT 2026_004-v.1.00-Tabela_NCMIS.xlsx        ea82bb528df66cf94971e013c08ebd432490ef1130ea8bb4abd42728410f5440
+NT-2026.006-V1.02     NT_2026.006_v1.02_split.pdf                4d039fe427cb386f8c8eb55d1d580a2e83d01c02a7fe3eaedf6b4a358dc8eb1d
+NT-2026.005-V1.01     NT_2026.005_v1.01_simples.pdf              1fc8ba27a0aff4037aaad2a1a2af0f884f8b16d8f8ffc4d0be3b0468325ad897
+
+Portal DF-e da SVRS (CT-e e BP-e): listas lidas sem guardar cópia; os PDFs foram baixados.
+NT-CTE-2026.004-V1.02 NT_CTe_2026.004_v1.02.pdf                  34a6033a96358b9e567b4675100c8b2c9033a8e96dc63318146b5ddf003046df
+NT-BPE-2026.004-V1.02 NT_BPe_2026.004_v1.02.pdf                  006f7c4c49d60d5d84bf7017258cba08fccda270c22a04c47a9b624a2b114e93
+NT-BPE-2026.006-V1.00 NT_BPe_2026.006_v1.00.pdf                  097082b33fcbc5db50cbb108ba3b53fd18b93d2f5d31950ca27f582721475a18
+
+Portal da NFS-e nacional (https://www.gov.br/nfse/)
+NFSE-NT009-V1.02      nt-009-se-cgnfse-v1-02.pdf                 1f68683881d15ec09af01a786ed52861dad0af18d5878665d23d082a5f75a3b0
+                      data de envio ao portal 2026-12-02 (API @search, campo created)
+NFSE-ANEXOVI-V1.04.02 anexovi-leiautesrn_rtc_ibscbs-v1-04-02-nt009.xlsx 5c585d80f6c789bd0180131ae526829ced4a4833d89c7d0c323be8965c319697
+                      regras E0850, E0854 e E0855 na aba "RN DPS_NFS-e", linhas 699 a 701
+NFSE-NT011-V1.00      nt-011-se-cgnfse-v1-0.pdf                  0e196059983c4f9c882005a55021618153b802ca0a71086c76ea5bd5d8894310
+NFSE-NOT-20261029-LEIAUTE  JSON da notícia                       7c82c46c6a0736e9aa0d03438dddc1ff0224e2b20b3ee38f69561f0c16911e9c
+NFSE-NOT-20261029-SN  JSON da notícia                            16a17eb968d976930e4cbe2fee3ca480209c5ac84aef7c6da95b0bb3dfc0db16
+NFSE-NOT-20261208-REL JSON da notícia                            28bbf4264f36fd50856b488b3a8dc8d33f2fb7e7f1b0d038d11c05cb99e0af13
+NFSE-PAG-DOCATUAL     JSON da página                             b45d0ea438f85bb014a9b1f8b8a26133cec0d8f72d80e4af1e9ac8ffe4a72fb2
+
+Pista vista só em fonte secundária, não usada como regra:
+  "Omissão do grupo IBS/CBS na NFS-e aceita até 31/12/2026" (sites de notícia; atribuída ao Ato Conjunto 4,
+  cujo texto não diz isso). Nenhuma fonte oficial lida traz essa data.
+
+Leis, regulamento e Atos Conjuntos: mesmos arquivos e hashes do registro da base reforma-tributaria-consumo
+(LEI15588-2026, DEC12955-2026, ATO-CONJ-4-2026, ATO-CONJ-7-2026, ATO-CONJ-8-2026, ATO-CONJ-12-2026).

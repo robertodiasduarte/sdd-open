@@ -1,0 +1,120 @@
+Registro da captura das fontes da base reforma-tributaria-consumo
+Data da captura: 2026-12-19
+Os arquivos baixados ficaram em pasta temporária, fora do repositório. Nada deles foi executado.
+
+Método das páginas HTML (Planalto): a página traz um script de sessão que muda a cada download, então o
+hash do HTML bruto não se repete. O SHA-256 registrado é o do TEXTO extraído: marcações e scripts
+removidos, trechos tachados (redação revogada) marcados como [[REVOGADO: ...]], espaços repetidos
+reduzidos a um e linhas em branco suprimidas. Conferido: dois downloads da EC 132 em horários
+diferentes deram o mesmo hash de texto.
+Método dos PDFs (CGIBS): SHA-256 do arquivo PDF como baixado.
+
+EC132-2023            Emenda Constitucional nº 132, de 20 de dezembro de 2023 (texto original)
+                      origem: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm
+                      rodapé: "Este texto não substitui o publicado no DOU 21.12.2023"
+                      sha256 do TEXTO extraído: 075876b44860c65b2a6f51be2a67e59d95fc41ed228984bccc4eab5f13dc1173
+EC143-2026            Emenda Constitucional nº 143, de 11 de dezembro de 2026 (entre outros temas, reescreve o ADCT art. 126 e cria o art. 126-A: IPI e início do Imposto Seletivo)
+                      origem: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc143.htm
+                      rodapé: "Este texto não substitui o publicado no DOU 13.12.2026 - Edição extra"
+                      sha256 do TEXTO extraído: 3b75e669b7697b71417bf367fc3d4a22c892c04265788bf6e0b66c2ecc1d65f0
+CF-1988-COMPILADA     Constituição Federal de 1988, texto compilado (arts. 149-B, 153, 156-A, 156-B, 195; ADCT 124 a 138)
+                      origem: https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
+                      sha256 do TEXTO extraído: 7165741cb01a211a2b9152d18f6feb0902d7ecc109f6ac09fdfca2845f21d464
+LC214-2025-COMPILADA  Lei Complementar nº 214, de 16 de janeiro de 2025, texto compilado (com as alterações da LC 227/2026)
+                      origem: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm
+                      rodapé: "publicado no DOU de 16.1.2025 - Edição extra e republicado no DOU de 23.1.2025"
+                      sha256 do TEXTO extraído: ac184d9a96bb1a7daddb9110ecaaadd100a7f70d5974748add4ec3ff65d56e01
+LC227-2026            Lei Complementar nº 227, de 13 de janeiro de 2026
+                      origem: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm
+                      rodapé: "publicado no DOU de 14.1.2026, republicado no DOU de 15.1.2026 e retificado em 23.1.2026"
+                      sha256 do TEXTO extraído: 8ceef3efb527d5f083c3deca0ad04e8ddff2a4ba0da60029c44ed9ae9c0a5746
+DEC12955-2026         Decreto nº 12.955, de 29 de abril de 2026 (Regulamento da CBS), texto compilado com o Decreto nº 13.194/2026
+                      origem: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm
+                      rodapé: "publicado no DOU de 30.4.2026 e retificado no DOU de 2.12.2026"
+                      sha256 do TEXTO extraído: 6f687eb0a10571fc72d8031f88a50ce38627a4ef8ced9d759f82c376022aecc5
+DEC13194-2026         Decreto nº 13.194, de 2 de dezembro de 2026 (altera o Regulamento da CBS)
+                      origem: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm
+                      rodapé: "publicado no DOU de 2.12.2026 - Edição extra"
+                      sha256 do TEXTO extraído: 6daf4142a85511d0f2fa9dd4b8641ca3a2c3659d7637073bb7d624df4cca5694
+MP1399-2026           Medida Provisória nº 1.399, de 4 de novembro de 2026 (alíquotas do Imposto Seletivo)
+                      origem: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm
+                      rodapé: "publicado no DOU de 4.11.2026 - Edição extra"
+                      sha256 do TEXTO extraído: 5d8a19cc5df9638c004b5061a0e6bf33b0a5470dc6ab1bfab6380549e1b1e8b8
+RES-CGIBS-6-2026      Resolução CGIBS nº 6, de 30 de abril de 2026 (Regulamento do IBS), PDF de 252 páginas
+                      origem: https://www.cgibs.gov.br/upload/arquivos/202604/30084927-res-cgibs-n-6-30-abr-2026-regulamenta-o-ibs.pdf
+                      sha256 do arquivo: 9ed7032ef9c25bbee51bdb5e90f60e1ad01a2bf56cb41a28221c3db7f61d419a
+                      atenção: é o texto ORIGINAL; as alterações das Resoluções 13 e 23 não estão incorporadas nele
+RES-CGIBS-13-2026     Resolução CGIBS nº 13, de 22 de julho de 2026 (nova redação do art. 617 do Regulamento do IBS), PDF de 1 página
+                      origem: https://www.cgibs.gov.br/upload/arquivos/202607/22121010-resolucao-cgibs-n-13-de-22-de-julho-de-2026.pdf
+                      sha256 do arquivo: 527f5b01b2c8effd984c0334ab1c3068d3926f4f77f90d023211758ee67f7222
+RES-CGIBS-23-2026     Resolução CGIBS nº 23, de 2 de dezembro de 2026 (altera o Regulamento do IBS), PDF de 32 páginas, assinado digitalmente em 2026-12-02
+                      origem: https://www.cgibs.gov.br/upload/arquivos/202612/02165956-resolucao-cgibs-n-23-2026.pdf
+                      sha256 do arquivo: abf4727cd372eb3bc665b61ea7edb39256320ae6917323433e0e18fd72803894
+CGIBS-REGULAMENTOS    Página "Regulamentos" do Comitê Gestor, onde estão os links das Resoluções 6, 13 e 23
+                      origem: https://www.cgibs.gov.br/regulamentos
+                      consultada em 2026-12-19 (só para achar os links; não sustenta regra)
+
+Páginas e manual da Receita Federal e do Ministério da Fazenda (degrau ato-técnico; RAD e apuração da CBS)
+Método das páginas gov.br: SHA-256 do TEXTO extraído (mesmo método das páginas do Planalto). Essas páginas
+têm blocos laterais que podem mudar sem que a notícia mude; hash diferente numa recaptura pede leitura, não
+prova por si só que o conteúdo da notícia mudou.
+
+RFB-MANUAL-PLATAFORMA-CBS-2026-05  Manual da Plataforma CBS (Receita Federal), PDF de 51 páginas, criado em 20/05/2026
+                      origem: https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo/manual-plataforma-cbs-21-maio-2026-07h40.pdf/@@download/file
+                      sha256 do arquivo: 745d11d63a50a631f32f694cd748db59cd5823ee2a485ff1a6fdacb74b6f41d5
+RFB-NOTICIA-RAD-2026-11  Receita Federal — "Virando a Chave na Reforma Tributária: API do RAD - documentação técnica já está disponível"
+                      origem: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/virando-a-chave-para-a-reforma-tributaria-api-para-emissao-do-rad-ja-esta-disponivel
+                      publicado em 17/11/2026 11h16, atualizado em 17/11/2026 17h18
+                      sha256 do TEXTO extraído: 0fff6da2b91b44ebd3a33075808ce90a69de2700ee6d8f59c4ee5b984c589f61
+MF-NOTICIA-RAD-2026-11  Ministério da Fazenda — "Receita Federal disponibiliza API para emissão do Recolhimento como Adquirente (RAD)"
+                      origem: https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/receita-federal-disponibiliza-api-para-emissao-do-recolhimento-como-adquirente-rad
+                      publicado em 17/11/2026 14h52, atualizado em 03/12/2026 15h12
+                      sha256 do TEXTO extraído: 3910971516baaa00cf9a401adfa82c02cd33e4e71b8753e77d2b726a55dfdab9
+RFB-NOTICIA-APIS-2026-11  Receita Federal — "Receita Federal libera acesso às novas APIs de apuração da CBS"
+                      origem: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/receita-federal-libera-acesso-as-novas-apis-de-apuracao-da-cbs
+                      publicado em 09/11/2026 16h57, atualizado em 10/11/2026 11h20
+                      sha256 do TEXTO extraído: 4c9cca8c491533e109f58419977a7a3c433ee8425bb814f3d9973b0601d97a4c
+RFB-NOTICIA-APIS-2026-12  Receita Federal — "Liberadas novas APIs para Apuração de CBS"
+                      origem: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/liberadas-novas-apis-para-apuracao-de-cbs
+                      publicado em 11/12/2026 16h27, atualizado em 14/12/2026 14h31
+                      sha256 do TEXTO extraído: fc70756f36f2c67f088f13019ff2e0fe1e95c2926c8ae234bea9b70ba62d07f0
+RFB-DOC-GERAR-DARF-AD  Documentação técnica da Apuração CBS — "Gerar DARF para Recolhimento de CBS como Adquirente" (versão de 13/11/2026 no histórico da página)
+                      origem: https://docs.receitafederal.gov.br/apuracao-cbs/gerar-darf-ad.html
+                      sha256 do TEXTO extraído: 6f25c3748d679366294d0d581871e7e0970e61255ee8934d11f57420ef33680e
+
+Atualização pela internet em 2026-12-19 (busca de normas posteriores ao acervo inicial)
+Método: igual ao acima. Páginas do Planalto e do CGIBS: SHA-256 do TEXTO extraído; PDFs: SHA-256 do arquivo.
+Conferidos no Planalto (lista oficial de decretos de 2026 até o Dec. 13.210, de 18/12/2026): nenhum decreto
+posterior ao 13.194 altera o Regulamento da CBS. Lista do CGIBS: resoluções até a nº 24 (administrativa).
+
+LEI15588-2026   https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm
+                sha256 do TEXTO extraído: dcf37c24fe8257a0dc94478ae7a99afe45ff4ca6127f0b3bba74b42dd9571446
+                comparação com a MP 1.399 (Cap. IV × MP): só mudanças de redação e numeração; números dos anexos iguais
+LC242-2026      https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp242.htm
+                sha256 do TEXTO extraído: 8330b7ac2b953c14525661582d210aec345136595e99a14d7558b404b250d12b
+LC239-2026      https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm
+                sha256 do TEXTO extraído: 53c2e0ff1329499ed1188e7b7da95415c09156c02e8126470d73c5e6f90de5d7
+DEC13075-2026   https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13075.htm
+                sha256 do TEXTO extraído: 92f6b41acb7e50bbb5b8e4270eb6dbf6b6ab1c1b80f78126c53d13ffbcc11a70
+DEC13133-2026   https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13133.htm
+                sha256 do TEXTO extraído: edc583c88501f3ba038a75c073043c8e9082e265d6e5b7c3ff049cac47761143
+CGIBS-LISTA-RESOLUCOES  https://www.cgibs.gov.br/resolucoes
+                sha256 do TEXTO extraído: 6ea7fa187a6d25ef53bef7e190ae072100061c82c8b75f11f66705ccf9b27f64
+                publicação no sítio: Res. 6 em 30/04/2026; Res. 13 em 22/07/2026; Res. 23 em 02/12/2026
+RES-SF-61-2026  fac-símile da página do DOU de 11/12/2026, Seção 1, obtido em sítio secundário (a busca no
+                in.gov.br não devolveu resultado); sha256 do arquivo:
+                2efb248b2e4ce04d5e0fdc77040f28aa29f28273c56984e35748f449c6d970de
+Atos Conjuntos RFB/CGIBS (PDFs do sítio do CGIBS, https://www.cgibs.gov.br/atos-conjuntos), sha256 do arquivo:
+ATO-CONJ-4-2026   4a76f0afbf30655716d7488314f736dd17188c0ac7955720eb9ebf17cd771c0e
+ATO-CONJ-6-2026   ecb129d646f2b6170e5174d17dec0902f8901fc7afecd10b70bcb2e289ac652b
+ATO-CONJ-7-2026   6a8c6a2605435333685af3112744eb78b6cd50e3afc10a8005db2699b72484b6
+ATO-CONJ-8-2026   71f3a95ecc774e23eb571239cd1a7b0e854b1ac24f8a98c24f0ab97d7fbb6f9c
+ATO-CONJ-10-2026  fd92d8a52d64bcc0e20cd397f60bb14744de8bb0d42772a64ea7b7be8bc34e79
+ATO-CONJ-12-2026  8592ea31275d4a19d4a4f16a07b7fa21374081c7a800a58c370106f75e433d59
+ATO-CONJ-15-2026  895e7d53e4ee9b3ef7c87b517f088a587deda0cbc97404441487211637259217
+ATO-CONJ-17-2026  441f2d83765e8ecd401989935eecf2169605c2d768ff8b1ddc6b86942b9a53c9
+ATO-CONJ-18-2026  71f95367053ca0cc77af21411980faee682fd692c1078773696caa79e97b9518
+NT-2026.006-V1.02 Portal Nacional da NF-e, lista de Notas Técnicas; sha256 do arquivo:
+                  4d039fe427cb386f8c8eb55d1d580a2e83d01c02a7fe3eaedf6b4a358dc8eb1d
+Só em fonte secundária (não catalogado, não sustenta regra): IN RFB 2.355/2026 (PUC, créditos de PIS/Cofins
+contra a CBS); Resolução CGSN 194/2026 (prazos de opção para 2027).

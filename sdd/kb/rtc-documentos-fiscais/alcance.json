@@ -1,0 +1,171 @@
+{
+  "data_base": "2026-12-19",
+  "revisado_por": "PENDENTE DE REVISÃO",
+  "como_casa": "cada regra casa com a família de prefixo mais longo que seja igual ao id ou seguido de '-' no id; prefixo repetido é erro",
+  "criterio": "regra conservadora: 'todos' por padrão; só se restringe quando o título da regra nomeia o regime ou o documento. Erro de inclusão custa uma regra a mais no funil; erro de exclusão esconde a regra.",
+  "valores": {
+    "regimes": [
+      "regular",
+      "simples",
+      "simples-por-fora",
+      "mei"
+    ],
+    "documentos": [
+      "nfe",
+      "nfce",
+      "nfse",
+      "cte",
+      "bpe",
+      "nenhum"
+    ]
+  },
+  "familias": [
+    {
+      "prefixo": "ATO12",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita regime nem documento"
+    },
+    {
+      "prefixo": "ATO12-CREDITO-REDUCAO-ACEITE",
+      "regimes": "todos",
+      "documentos": [
+        "nfe"
+      ],
+      "motivo": "o título diz 'NF-e de crédito'"
+    },
+    {
+      "prefixo": "ATO12-MANIFESTACAO-DESTINATARIO",
+      "regimes": "todos",
+      "documentos": [
+        "nfe"
+      ],
+      "motivo": "o título diz 'manifestação do destinatário da NF-e'"
+    },
+    {
+      "prefixo": "ATO12-NFCE",
+      "regimes": "todos",
+      "documentos": [
+        "nfce"
+      ],
+      "motivo": "o título diz 'NFC-e'"
+    },
+    {
+      "prefixo": "CCLASSTRIB",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o código de classificação vale em todo documento"
+    },
+    {
+      "prefixo": "CTE",
+      "regimes": "todos",
+      "documentos": [
+        "cte"
+      ],
+      "motivo": "o título diz 'CT-e'"
+    },
+    {
+      "prefixo": "DERE",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "a DeRE é declaração, não depende do documento emitido"
+    },
+    {
+      "prefixo": "DFE",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título lista documentos fora da lista fechada ou vários documentos"
+    },
+    {
+      "prefixo": "DFE-OBRIG-NFE",
+      "regimes": "todos",
+      "documentos": [
+        "nfe"
+      ],
+      "motivo": "o título diz 'NF-e'"
+    },
+    {
+      "prefixo": "DFE-OBRIG-SIMPLES",
+      "regimes": [
+        "simples",
+        "simples-por-fora",
+        "mei"
+      ],
+      "documentos": "todos",
+      "motivo": "o título diz 'Simples Nacional'"
+    },
+    {
+      "prefixo": "EVT",
+      "regimes": "todos",
+      "documentos": [
+        "nfe"
+      ],
+      "motivo": "eventos da NF-e (NT 2026.011)"
+    },
+    {
+      "prefixo": "IS",
+      "regimes": "todos",
+      "documentos": "todos",
+      "motivo": "o título não limita o documento"
+    },
+    {
+      "prefixo": "IS-NFE",
+      "regimes": "todos",
+      "documentos": [
+        "nfe",
+        "nfce"
+      ],
+      "motivo": "o título diz 'NF-e' e a NT 2026.013 cobre NF-e e NFC-e"
+    },
+    {
+      "prefixo": "NFE",
+      "regimes": "todos",
+      "documentos": [
+        "nfe",
+        "nfce"
+      ],
+      "motivo": "a NT 2025.002 cobre NF-e e NFC-e"
+    },
+    {
+      "prefixo": "NFE-SIMPLES",
+      "regimes": [
+        "simples",
+        "simples-por-fora",
+        "mei"
+      ],
+      "documentos": [
+        "nfe",
+        "nfce"
+      ],
+      "motivo": "o título diz 'Simples Nacional' e cita o MEI"
+    },
+    {
+      "prefixo": "NFSE",
+      "regimes": "todos",
+      "documentos": [
+        "nfse"
+      ],
+      "motivo": "o título diz 'NFS-e'"
+    },
+    {
+      "prefixo": "NFSE-SIMPLES",
+      "regimes": [
+        "simples",
+        "simples-por-fora"
+      ],
+      "documentos": [
+        "nfse"
+      ],
+      "motivo": "o título diz 'ME e EPP do Simples Nacional' e 'NFS-e'"
+    },
+    {
+      "prefixo": "SPLIT",
+      "regimes": "todos",
+      "documentos": [
+        "nfe",
+        "nfce"
+      ],
+      "motivo": "o grupo YC e o evento 110300 são da NF-e e da NFC-e"
+    }
+  ]
+}

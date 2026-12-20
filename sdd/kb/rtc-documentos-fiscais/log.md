@@ -1,0 +1,19 @@
+# Log — Documentos fiscais eletrônicos na reforma tributária do consumo
+
+> **Só acréscimo:** cada operação que grava na base acrescenta uma entrada no fim, com a data do dia. Nada se apaga ou
+> reescreve aqui; uma correção é uma entrada nova. As últimas 5: `grep '^## \[' log.md | tail -5`.
+
+## [2026-12-19] criar | Documentos fiscais da reforma — primeira escrita, a partir das NTs e tabelas oficiais vigentes
+
+- arquivos: index.md, quick-reference.md, 10 conceitos, 5 receitas, 43 regras em rules/, 3 tabelas em tabelas/, fontes/CATALOGO.md, fontes/registro-captura-2026-12-19.txt, RULE_MAP.md
+- fonte: NT 2025.002 v1.61, IT 2025.002 v1.71 e planilhas cClassTrib e cCredPres, NT 2026.011, 2026.013, 2026.006 e 2026.005, IT 2026.004 e tabelas do IS, NT CT-e 2026.004, NT BP-e 2026.004 e 2026.006, NT 009, Anexo VI e NT 011 da NFS-e com os comunicados do CGNFS-e, Atos Conjuntos 4, 7, 8 e 12, Lei 15.588 e Dec. 12.955
+- conflitos abertos: 4 com regra afetada e 8 sem regra própria, listados no index
+- decisões: domínio separado da lei (rtc-legislacao); lista inteira; NFS-e só com o confirmado na fonte oficial; base de setembro usada só como roteiro; destaque para validação e rejeição; base pendente de revisão do profissional
+
+---
+
+## [2026-12-20] adotar | Base trazida para o SDD Open, que passa a ser a base mãe (F87 s1)
+
+- fonte: a mesma base da plataforma RDD no commit b98450404, data-base 2026-12-19, sem mudança de conteúdo tributário
+- arquivos: todos; alcance.json novo (família de regra por prefixo do id → regimes e documentos, com o motivo de cada restrição)
+- decisões: o domínio da lei passou a se chamar rtc-legislacao; o nome antigo foi trocado em todo o texto, inclusive nas entradas anteriores deste log, menos em fontes/registro-captura-2026-12-19.txt, que fica idêntico ao original porque o catálogo confere o SHA-256 dele; base continua pendente de revisão do profissional

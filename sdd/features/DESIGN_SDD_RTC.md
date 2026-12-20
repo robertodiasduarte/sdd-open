@@ -269,7 +269,7 @@ candidato a pattern: testes (carregar script de `sdd/bin/` por caminho)
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | AT-003 | `sdd/kb/rtc-documentos-fiscais/alcance.json` | `"prefixo": "CTE"` | `"prefixo": "CTX"` | regra CTE-FIM-FSDA-EPEC-GLOBALIZADO sem família e família CTX sem regra |
-| AT-008 | `tests/test_f87_rtc_bases.py` | `        if not f.get("motivo"):` | `        if False:` | a fixture da família restrita sem motivo passa a ser aceita (teste vermelho) |
+| AT-008 | `tests/test_f87_rtc_bases.py` | `        if not str(f.get("motivo") or "").strip():` | `        if False:` | a fixture da família restrita sem motivo passa a ser aceita (teste vermelho) |
 | AT-005 | `tests/test_f87_rtc_bases.py` | `        if CAMINHO_ABSOLUTO.search(texto):` | `        if False:` | a fixture com caminho absoluto deixa de reprovar |
 
 ---
@@ -328,6 +328,7 @@ N.A. — sem banco de dados (linha Desempenho do DEFINE).
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-20 | design-agent | Initial version |
+| 1.1 | 2026-12-20 | build | sabotagem do AT-008 com o trecho real (motivo em branco também reprova) |
 
 ---
 
