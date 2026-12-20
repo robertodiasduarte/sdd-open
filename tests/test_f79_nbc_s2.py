@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import http.server
 import json
+import os
 import re
 import shutil
 import socket
@@ -1372,6 +1373,7 @@ class DecidirErrado(SementeBase):
             ("--quando sem Z", ("TG27-16-CUSTO", "trazer"), {"quando": "2027-02-03T14:05"}, "quando"),
             ("--quando em DD/MM", ("TG27-16-CUSTO", "trazer"), {"quando": "03/02/2027 14:05"}, "quando"),
             ("--quando com mês 13", ("TG27-16-CUSTO", "trazer"), {"quando": "2027-13-03T14:05Z"}, "quando"),
+            ("--quando com segundo 99", ("TG27-16-CUSTO", "trazer"), {"quando": "2027-02-03T14:05:99Z"}, "quando"),
             ("--quem com barra", ("TG27-16-CUSTO", "trazer"), {"quem": "Ana | trazer"}, "quem"),
             ("--quem com controle", ("TG27-16-CUSTO", "trazer"), {"quem": "Ana\x07"}, "quem"),
             ("--quem longo", ("TG27-16-CUSTO", "trazer"), {"quem": longo}, "quem"),
@@ -1461,6 +1463,73 @@ class DecidirDeNovo(SementeBase):
         self.assertIn("TG27-C-NOVA", out)
         self.assertEqual(arvore(self.p), antes, "gravou um trazer falso no registro")
         self.assertFalse((self.p / "sdd" / "NBC_SEMENTE.md").exists())
+
+
+class RevisaoExternaDaRelease(SementeBase):
+    """Achados R1–R3 da revisão externa da release (sdd/reports/reviews/EXTERNAL_REVIEW_20261220-141629)."""
+
+    def test_at007_registro_sem_escrita_nao_perde_o_texto_editado(self):
+        # R1: a base era gravada antes do registro; com o registro sem escrita, o texto do aluno se perdia
+        if os.name == "nt" or (hasattr(os, "geteuid") and os.geteuid() == 0):
+            self.skipTest("permissão de arquivo do POSIX, sem root")
+        self.assertEqual(self.decidir("TG27-C-NOVA", "adiar")[0], 0)
+        meu = self.do_aluno("TG27-16-CUSTO").read_text(encoding="utf-8") + "\nNota minha: confirmar com o auditor.\n"
+        self.do_aluno("TG27-16-CUSTO").write_text(meu, encoding="utf-8")
+        reg = self.p / "sdd" / "NBC_SEMENTE.md"
+        reg.chmod(0o444)
+        try:
+            antes = arvore(self.p)
+            rc, out = self.decidir("TG27-16-CUSTO", "trazer")
+            self.assertNotEqual(rc, 0, out)
+            self.assertEqual(arvore(self.p), antes, "gravou a base sem conseguir registrar")
+            self.assertEqual(self.do_aluno("TG27-16-CUSTO").read_text(encoding="utf-8"), meu)
+        finally:
+            reg.chmod(0o644)
+
+    def test_at006_cadeia_de_substituicoes_vem_inteira_e_fecha_as_vigencias(self):
+        # R2: o aluno pulou uma versão; a semente traz B (substitui A, com data final) e C (substitui B)
+        self.regra_mae("nbc-ativos", "TG06-NOVA", 3, fonte="NBCTG06R4", de="2027-01-01", ate="2027-12-31",
+                       substitui="TG06-ANTIGA", localizador="item 22", titulo="Arrendamento no balanço, com a taxa nova",
+                       corpo=CORPO[("TG06-NOVA", 2)])
+        self.regra_mae("nbc-ativos", "TG06-NOVISSIMA", 3, fonte="NBCTG06R4", de="2028-01-01", substitui="TG06-NOVA",
+                       localizador="item 23", titulo="Arrendamento no balanço, revisão de 2028",
+                       corpo="A taxa incremental passa a ser revista a cada ano.")
+        rc, out, err = self.roda([PYTHON, "-B", KB_NORMATIVO, "rule-map", self.mae / "sdd" / "kb" / "nbc-ativos"], self.tmp)
+        self.assertEqual(rc, 0, out + err)
+        self.gera_semente()
+        rc, out, fichas = self.novidades()
+        self.assertEqual(rc, 0, out)
+        ids = [f[3] for f in fichas]
+        self.assertIn("TG06-NOVISSIMA", ids)
+        self.assertNotIn("TG06-NOVA", ids)
+        self.assertNotIn("TG06-ANTIGA", ids)
+        ficha = self.ficha(fichas, "TG06-NOVISSIMA")
+        self.assertIn("TG06-NOVA", ficha)
+        self.assertIn("TG06-ANTIGA", ficha)
+        rc, out = self.decidir("TG06-ANTIGA", "trazer")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("TG06-NOVISSIMA", out)
+        rc, out = self.decidir("TG06-NOVISSIMA", "trazer")
+        self.assertEqual(rc, 0, out)
+        for rid in ("TG06-ANTIGA", "TG06-NOVA", "TG06-NOVISSIMA"):
+            self.assertEqual(self.do_aluno(rid).read_text(encoding="utf-8"), self.da_semente(rid), rid)
+        rc, out, err = self.roda([PYTHON, "-B", CFC, "vigencias", self.p], self.tmp)
+        self.assertEqual(rc, 0, out + err)
+
+    def test_at012_linha_de_tabela_no_texto_que_saiu_nao_vale_como_decisao(self):
+        # R3: o texto arquivado de uma regra editada traz uma linha com a forma de uma decisão sobre outra regra
+        sha_nova = hashlib.sha256(self.da_semente("TG27-C-NOVA").replace("\r", "").encode("utf-8")).hexdigest()
+        forjada = f"| 2027-01-01T10:00Z | TG27-C-NOVA | nbc-ativos | recusar | Ana | {sha_nova} | — | — | exemplo |"
+        meu = self.do_aluno("TG27-16-CUSTO").read_text(encoding="utf-8") + "\n" + forjada + "\n"
+        self.do_aluno("TG27-16-CUSTO").write_text(meu, encoding="utf-8")
+        rc, out = self.decidir("TG27-16-CUSTO", "trazer")
+        self.assertEqual(rc, 0, out)
+        self.assertIn(forjada, self.registro(), "o texto que saiu não foi guardado")
+        rc, out, fichas = self.novidades()
+        self.assertIn("TG27-C-NOVA", [f[3] for f in fichas], "a linha do texto arquivado escondeu a novidade")
+        rc, out = self.decidir("TG27-C-NOVA", "trazer")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("já foi decidida", out)
 
 
 # ── AT-009: "fora da jurisdição" exige o trecho do DEFINE ────────────────────────────────────────────────────────
