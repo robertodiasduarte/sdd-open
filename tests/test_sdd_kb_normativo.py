@@ -569,7 +569,8 @@ class RuleMapVigencia(unittest.TestCase):
         import json
         mapas = {k: v for k, v in json.loads(semente.read_text(encoding="utf-8"))["arquivos"].items()
                  if k.endswith("/RULE_MAP.md")}  # "em vigor" no texto das normas é da norma, não do rótulo
-        self.assertEqual(len(mapas), len(bases), sorted(mapas))
+        # a semente é só da sdd-nbc-review: as bases rtc-* (F87) passam pelo --check acima, mas não entram nela
+        self.assertEqual(len(mapas), len([b for b in bases if b.name.startswith("nbc-")]), sorted(mapas))
         for nome, mapa in mapas.items():
             self.assertEqual(mapa, (ROOT / "sdd" / "kb" / nome).read_text(encoding="utf-8"), nome)
             self.assertNotIn("→ em vigor", mapa, nome)

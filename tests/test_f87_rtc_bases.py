@@ -158,7 +158,8 @@ class AT001BasesNoOpen(unittest.TestCase):
     def test_validate_kb(self):
         for base in BASES:
             with self.subTest(base=base):
-                r = subprocess.run([sys.executable, str(VALIDATE), str(KB / base)], capture_output=True, text=True)
+                r = subprocess.run([sys.executable, str(VALIDATE), str(KB / base)], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
                 self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
 
 
@@ -322,7 +323,8 @@ class AT007FunilNbc(unittest.TestCase):
                 "# Escopo NBC do projeto\n\n- **Porte:** grande, pequena, micro\n"
                 "- **Setor:** sem-fins-lucrativos, agronegocio\n- **Ano:** 2027\n", encoding="utf-8")
             nbc = RAIZ / ".agents" / "skills" / "sdd-nbc-review" / "scripts" / "nbc_review.py"
-            r = subprocess.run([sys.executable, str(nbc), "funil", str(tmp)], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, str(nbc), "funil", str(tmp)], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
             self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
             linhas = [l for l in r.stdout.splitlines() if " · " in l]
             self.assertGreater(len(linhas), 0)
