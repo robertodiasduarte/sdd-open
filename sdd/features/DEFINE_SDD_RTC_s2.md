@@ -34,7 +34,7 @@ copiaria ~1.000 linhas.
 
 | User | Role | Pain Point |
 |------|------|------------|
-| Aluno contador do SDD Open | escreve o DEFINE e responde pela interpretação | a regra muda quase todo mês, as fontes divergem (12 regras com `conflito_com`) e o erro descoberto no código custa caro; regra de outro regime ou documento citada é erro que ele assina |
+| Aluno contador do SDD Open | escreve o DEFINE e responde pela interpretação | a regra muda quase todo mês, as fontes divergem (11 regras com `conflito_com`) e o erro descoberto no código custa caro; regra de outro regime ou documento citada é erro que ele assina |
 | Mantenedor do SDD Open (Roberto) | dono das skills e da base mãe | duas revisões com o mesmo motor duplicado são dois lugares para corrigir; precisa provar a skill com casos conferidos por ele como contador |
 
 ---

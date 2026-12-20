@@ -397,10 +397,13 @@ do Build.
 
 **Choice:** `evals/casos/<id>/` com `DEFINE.md` e `RTC_ESCOPO.md` (e `rtc-proprio/` no caso de conflito); os 10 DEFINEs
 da NBC são copiados para dentro da RTC (cada skill sozinha). `evals/gabarito.json` no formato da NBC, com 3 campos
-novos no esperado (`tipo`, `motivo`, `regra`, opcionais) e `resultado` aceitando lista. Cada caso positivo real traz
+novos no esperado (`tipo`, `motivo`, `regra`, opcionais) e `resultado` aceitando lista; `at`, `veredito` e `regra`
+também aceitam lista (basta um achado que case com qualquer valor dela), porque o motor aceita um veredito só por AT
+e o revisor pode ancorar o mesmo achado em dois ATs vizinhos (avaliação do gabarito, 2026-12-20). Achado a mais não
+reprova; o gabarito não tem campo para proibir achado. Cada caso positivo real traz
 `conferido_por` e `conferido_em`; `gabarito` reprova caso real com esperados e `conferido_por` vazio ou
-`PENDENTE DE REVISÃO`. A proposta dos 3 positivos e dos 4 sintéticos está em
-`sdd/anexos/F87/gabarito-positivos-s2.md`. Os 14 relatórios são gravados por revisor fresco, um por caso, com o
+`PENDENTE DE REVISÃO`. Os esperados dos 3 positivos e dos 4 sintéticos, conferidos e aprovados pelo Roberto em 2026-12-20T19:52Z com os
+ajustes da avaliação independente, estão em `sdd/anexos/F87/gabarito-positivos-s2.md`. Os 14 relatórios são gravados por revisor fresco, um por caso, com o
 procedimento da skill (passos 4 a 7), no Build.
 
 **Rationale:** o gabarito prova o que o contador conferiu, não o que o agente achou.
@@ -747,6 +750,7 @@ N.A. — sem banco de dados: só arquivos de texto e Python (linha `Desempenho` 
 | 1.0 | 2026-12-20 | design-agent | Initial version (fatia s2 da F87), lendo o `nbc_review.py` da F79 s2 em 42c53614 |
 | 1.1 | 2026-12-20 | design-agent | revisão externa D1 (codex + deepseek, desempate claude): R2, R3 e N1 aplicadas (premissa da leitura escolhida; forma de versão, data-base e quando); R1 rebatida com evidência |
 | 1.2 | 2026-12-20 | design-agent | revisão externa D2: 0 graves abertos (R1 de novo rebatido); revisão fechada |
+| 1.3 | 2026-12-20 | design-agent | gabarito aprovado pelo Roberto com os ajustes da avaliação independente; Decision 10: `at`, `veredito` e `regra` aceitam lista |
 
 ---
 
