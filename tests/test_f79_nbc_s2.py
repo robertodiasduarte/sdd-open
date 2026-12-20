@@ -343,6 +343,19 @@ class CfcBase(Sandbox):
 # ── AT-001: conferir as fontes ───────────────────────────────────────────────────────────────────────────────────
 
 class Conferir(CfcBase):
+    def test_at001_aviso_que_nao_grava_sai_com_erro_claro_e_sem_exit_10(self):
+        # N1 da revisão externa da release, rodada 4: a falha ao gravar o aviso saía como erro do Python
+        self.monta()
+        for alvo in ("aviso", "titulo"):
+            with self.subTest(alvo):
+                original = getattr(self, alvo)
+                setattr(self, alvo, self.tmp / "sem-pasta" / f"{alvo}.txt")
+                rc, out, _, _ = self.conferir(monta=False)
+                setattr(self, alvo, original)
+                self.assertNotIn("Traceback", out)
+                self.assertNotIn(rc, (0, 10), out)
+                self.assertIn("RESULTADO: AVISO NÃO GRAVADO", out)
+
     def test_at001_mudou_traz_bases_e_regras_e_so_os_blocos_com_itens(self):
         self.monta()
         antes = arvore(self.p)
@@ -1552,6 +1565,21 @@ mod.gravar = gravar
 mod.main(sys.argv[3:])
 """
 
+SEM_FCNTL = """import importlib.util, sys, types, fcntl as real
+msvcrt = types.ModuleType("msvcrt")
+msvcrt.LK_NBLCK = 2
+def locking(fd, modo, n):
+    real.lockf(fd, real.LOCK_EX | real.LOCK_NB, n)
+msvcrt.locking = locking
+sys.modules["msvcrt"] = msvcrt
+sys.modules["fcntl"] = None
+cam = sys.argv[1]
+spec = importlib.util.spec_from_file_location("nbc_review_sem_fcntl", cam)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+mod.main(sys.argv[2:])
+"""
+
 
 class InterrupcaoNoTrazer(SementeBase):
     """R2 e N1 da revisão externa da release, rodada 2: o trazer do par cai no meio (disco cheio) e o mesmo comando,
@@ -1584,6 +1612,33 @@ class InterrupcaoNoTrazer(SementeBase):
             os.close(fd)
         rc, out = self.decidir("TG27-C-NOVA", "trazer")
         self.assertEqual(rc, 0, out)
+
+    def test_at012_sem_fcntl_a_trava_usa_a_do_windows(self):
+        # R1 da revisão externa da release, rodada 4: sem fcntl (Windows) o decidir seguia sem trava. O msvcrt de
+        # mentira trava com lockf por baixo, para o teste rodar no POSIX
+        try:
+            import fcntl
+        except ImportError:
+            self.skipTest("o msvcrt de mentira usa o lockf do POSIX")
+        pasta = self.tmp / "windows"
+        pasta.mkdir()
+        wrapper = pasta / "wrapper.py"
+        wrapper.write_text(SEM_FCNTL, encoding="utf-8")
+        trava = self.p / "sdd" / ".nbc-decidir.lock"
+        fd = os.open(str(trava), os.O_RDWR | os.O_CREAT)
+        try:
+            fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB, 1)
+            antes = arvore(self.p)
+            rc, out, err = self.roda([PYTHON, "-B", wrapper, NBC, "decidir", self.p, "TG27-C-NOVA", "trazer", "--quem",
+                                      QUEM, "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
+            self.assertEqual(rc, 1, out + err)
+            self.assertIn("outro decidir", out + err)
+            self.assertEqual(arvore(self.p), antes)
+        finally:
+            os.close(fd)
+        rc, out, err = self.roda([PYTHON, "-B", wrapper, NBC, "decidir", self.p, "TG27-C-NOVA", "trazer", "--quem",
+                                  QUEM, "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
+        self.assertEqual(rc, 0, out + err)
 
     def entradas_do_log(self, rid: str) -> int:
         log = (self.p / "sdd" / "kb" / "nbc-ativos" / "log.md").read_text(encoding="utf-8")
