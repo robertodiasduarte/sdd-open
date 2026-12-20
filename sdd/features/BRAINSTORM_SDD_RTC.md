@@ -210,6 +210,11 @@ NBC chamado pela RTC (RTC depende da NBC instalada; ajuste do motor obriga vers�
 
 ## Fatias confirmadas
 
+> **Numeração na fila (2026-12-20, depois do Brainstorm):** s1a → **s1**, s1b → **s2**, s2 → **s3**, s3 → **s4**
+> (`bash sdd/bin/roadmap.sh fatias F87`). Decidido pelo agente na execução autorizada pelo Roberto: o molde do
+> escopo, os 4 casos sintéticos e o gabarito passam da s1 para a s2, onde nasce a pasta da skill (criar a pasta
+> antes do `SKILL.md` quebraria o lint das skills, e o gabarito depende do formato de achado da s2).
+
 | Fatia | Entrega | Depende de |
 |---|---|---|
 | **s1a — bases e casos** | `sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais` (cópia de b98450404, links consertados para os nomes novos); tabela de alcance dentro da base; molde `RTC_ESCOPO.md`; 4 casos sintéticos; gabarito dos 3 positivos conferido pelo Roberto | nada (não toca na NBC) |
