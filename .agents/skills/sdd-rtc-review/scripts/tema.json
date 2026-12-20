@@ -1,0 +1,275 @@
+{
+  "formato": 1,
+  "nomes": {
+    "skill": "sdd-rtc-review",
+    "script": "rtc_review.py",
+    "escopo": "sdd/RTC_ESCOPO.md",
+    "relatorio": "RTC_REVIEW",
+    "semente": "semente/rtc-kb.json",
+    "variavel_semente": "RTC_SEMENTE",
+    "tmp": "rtc-",
+    "tema": "RTC",
+    "bases_glob": "sdd/kb/rtc-legislacao ou sdd/kb/rtc-documentos-fiscais",
+    "n_bases": 2
+  },
+  "bases": {
+    "lista": [
+      "rtc-legislacao",
+      "rtc-documentos-fiscais"
+    ],
+    "propria": "rtc-proprio"
+  },
+  "escopo": {
+    "campos": [
+      {
+        "nome": "Período",
+        "chave": "periodo",
+        "rotulo": "período",
+        "tipo": "periodo"
+      },
+      {
+        "nome": "Regimes",
+        "chave": "regimes",
+        "rotulo": "regimes",
+        "tipo": "lista",
+        "valores": [
+          "regular",
+          "simples",
+          "simples-por-fora",
+          "mei"
+        ]
+      },
+      {
+        "nome": "Documentos",
+        "chave": "documentos",
+        "rotulo": "documentos",
+        "tipo": "lista",
+        "valores": [
+          "nfe",
+          "nfce",
+          "nfse",
+          "cte",
+          "bpe",
+          "nenhum"
+        ]
+      }
+    ],
+    "pergunta": "faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo"
+  },
+  "funil": {
+    "modo": "periodo-e-familia"
+  },
+  "alarme": {
+    "termos": [
+      [
+        "CBS",
+        "cbs"
+      ],
+      [
+        "IBS",
+        "ibs"
+      ],
+      [
+        "Imposto Seletivo",
+        "impostos? seletivos?"
+      ],
+      [
+        "reforma tributária",
+        "reformas? tributarias?"
+      ],
+      [
+        "IVA dual",
+        "iva dual"
+      ],
+      [
+        "split payment",
+        "split payment"
+      ],
+      [
+        "RAD",
+        "rad"
+      ],
+      [
+        "recolhimento pelo adquirente",
+        "recolhimentos? pelo adquirente"
+      ],
+      [
+        "apuração assistida",
+        "apurac(?:ao|oes) assistidas?"
+      ],
+      [
+        "crédito presumido",
+        "creditos? presumidos?"
+      ],
+      [
+        "não cumulatividade",
+        "nao(?:-|\\s)cumulatividade"
+      ],
+      [
+        "cashback",
+        "cashback"
+      ],
+      [
+        "Comitê Gestor",
+        "comite gestor"
+      ],
+      [
+        "CGIBS",
+        "cgibs"
+      ],
+      [
+        "DeRE",
+        "dere"
+      ],
+      [
+        "Zona Franca",
+        "zona franca"
+      ],
+      [
+        "ZFM",
+        "zfm"
+      ],
+      [
+        "cClassTrib",
+        "cclasstrib"
+      ],
+      [
+        "CST",
+        "csts?"
+      ],
+      [
+        "nota fiscal",
+        "notas? fisca(?:l|is)"
+      ],
+      [
+        "documento fiscal",
+        "documentos? fisca(?:l|is)"
+      ],
+      [
+        "NF-e",
+        "nf-?es?"
+      ],
+      [
+        "NFC-e",
+        "nfc-?es?"
+      ],
+      [
+        "NFS-e",
+        "nfs-?es?"
+      ],
+      [
+        "CT-e",
+        "ct-?es?"
+      ],
+      [
+        "BP-e",
+        "bp-?es?"
+      ],
+      [
+        "PIS",
+        "pis"
+      ],
+      [
+        "Cofins",
+        "cofins"
+      ],
+      [
+        "ICMS",
+        "icms"
+      ],
+      [
+        "ISS",
+        "iss"
+      ],
+      [
+        "IPI",
+        "ipi"
+      ]
+    ]
+  },
+  "jurisdicoes": [
+    "Portugal",
+    "Angola",
+    "Moçambique",
+    "Cabo Verde",
+    "Guiné-Bissau",
+    "São Tomé",
+    "Timor-Leste",
+    "Espanha",
+    "França",
+    "Itália",
+    "Alemanha",
+    "Reino Unido",
+    "Irlanda",
+    "Estados Unidos",
+    "EUA",
+    "Canadá",
+    "México",
+    "Argentina",
+    "Chile",
+    "Uruguai",
+    "Paraguai",
+    "Bolívia",
+    "Peru",
+    "Colômbia",
+    "Venezuela",
+    "China",
+    "Japão",
+    "Índia",
+    "União Europeia",
+    "SNC",
+    "US GAAP",
+    "HMRC",
+    "IRS"
+  ],
+  "homonimos": [
+    "Peru",
+    "Angola",
+    "Chile",
+    "China",
+    "Índia"
+  ],
+  "forma_de_pais": [
+    "em",
+    "no",
+    "na",
+    "do",
+    "da",
+    "ao",
+    "a",
+    "pelo",
+    "pela",
+    "para",
+    "republica"
+  ],
+  "base_sempre_tocada": null,
+  "recursos": {
+    "tipos": true,
+    "conflito": true,
+    "data_base": true,
+    "aviso_base_velha_dias": 60,
+    "frase_final": true,
+    "conferido": true
+  },
+  "verbos": [
+    "instalar",
+    "funil",
+    "conferir",
+    "fronteira",
+    "gabarito",
+    "semente",
+    "registrar",
+    "aplicar"
+  ],
+  "textos": {
+    "falta_bases": "falta a linha **Bases:** (quantas das 2 bases RTC você ainda não revisou)",
+    "ja_instalada": "o projeto já tem {n} base(s) RTC: a skill nunca sobrescreve a sua base; nada foi copiado",
+    "sem_novidades": "a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada",
+    "termos_juris": "tributários",
+    "marcador_define": "revisao-rtc",
+    "secao_define": "## Revisão RTC — premissas e pendências",
+    "propria_template": "assets/RTC_PROPRIO_TEMPLATE.md",
+    "interpretacoes_titulo": "# Interpretações adotadas — RTC\n\n> Gravado por `rtc_review.py registrar`, uma linha por leitura escolhida num conflito entre fontes. Não apague linhas: a leitura trocada fica marcada como substituída.",
+    "propria_dominio": "  rtc-proprio:\n    name: Regras e interpretações próprias do escritório (reforma tributária do consumo)\n    description: Regras que o escritório acrescentou e as leituras adotadas quando as fontes da reforma divergem; criada pela sdd-rtc-review na 1ª leitura escolhida.\n    path: rtc-proprio/\n    perfil: normativo\n    updated: {quando}\n"
+  }
+}
