@@ -126,16 +126,12 @@
     },
     {
       "prefixo": "NFE-SIMPLES",
-      "regimes": [
-        "simples",
-        "simples-por-fora",
-        "mei"
-      ],
+      "regimes": "todos",
       "documentos": [
         "nfe",
         "nfce"
       ],
-      "motivo": "o título diz 'Simples Nacional' e 'NF-e' e cita o MEI"
+      "motivo": "o título diz 'NF-e'; o regime fica todos porque a regra vale para CRT 1 e 2, para CRT 3 com opção pendente pelo Simples (regime regular) e diz o que o MEI não informa"
     },
     {
       "prefixo": "NFSE",
