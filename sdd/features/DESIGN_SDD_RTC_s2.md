@@ -328,7 +328,8 @@ público ou privado é escolha dele (G05).
 ```
 
 - **Versão** é o sha256 do arquivo da regra com fim de linha normalizado (o `sha_texto` do motor).
-- **Válida** = Situação `válida`, todos os campos preenchidos (AT-013) e a versão igual ao sha256 da regra hoje.
+- **Válida** = Situação `válida`, todos os campos preenchidos e na forma (versão com 64 hex, data-base `AAAA-MM-DD`,
+  quando `AAAA-MM-DDTHH:MMZ`; AT-013, revisão D1, R3) e a versão igual ao sha256 da regra hoje.
   Sha diferente ou regra que sumiu ⇒ `vencida` (calculado, nunca gravado); campo vazio ⇒ `incompleta`; duas válidas
   para a mesma regra e versão ⇒ as duas `duplicada`, e `funil` e `conferir` reprovam (AT-014).
 - Só o verbo `registrar` grava nesta tabela (Decision 9). Trocar de leitura grava a linha nova e muda a Situação da
@@ -360,17 +361,22 @@ seja recusada e o AT-009 pede premissa e pendência no DEFINE. Isso precisa ser 
 **Choice:**
 - `rtc_review.py registrar <relatorio> <achado> aplicar|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
   [--motivo <t>] [--leitura <id>] [--raiz <raiz>]` — valida tudo antes de gravar (quem, motivo e leitura sem `|`, sem
-  quebra de linha, sem caractere de controle, até 200 caracteres; recusa e adiamento com motivo; achado de conflito
-  com `aplicar` exige `--leitura`, um dos ids das leituras do achado, e `--motivo`); grava só a linha `Decisão` do
+  quebra de linha, sem caractere de controle, até 200 caracteres; `--quando` só na forma `AAAA-MM-DDTHH:MMZ` (o
+  `quando_valido` do `decidir` da F79 s2), recusada qualquer outra (ex.: `ontem`); recusa e adiamento com motivo;
+  achado de conflito com `aplicar` exige `--leitura`, um dos ids das leituras do achado, e `--motivo`); grava só a linha `Decisão` do
   achado e, no conflito aplicado, a linha da `interpretacoes.md` (criando a `rtc-proprio` se faltar). Leitura igual à
   válida ⇒ nada gravado na tabela (`JÁ ADOTADA`); leitura diferente ⇒ substitui (Decision 8). Entrada ruim ⇒ exit 1,
   `DECISÃO NÃO GRAVADA`, sha256 de `sdd/` igual antes e depois.
 - `rtc_review.py aplicar <relatorio> <define> [--raiz <raiz>]` — só com o `conferir` final aprovado; grava no DEFINE,
   entre `<!-- revisao-rtc:<relatorio>:inicio -->` e `…:fim` (dentro de `## Revisão RTC — premissas e pendências`,
   criada antes de `## Out of Scope`), uma linha por recomendação aplicada
-  (`- Premissa tributária (A3 · AT-005): <premissa sugerida> — regra <id> · data-base <d> · <relatorio>`) e uma por
+  (`- Premissa tributária (A3 · AT-005): <premissa> — regra <id> · data-base <d> · <relatorio>`) e uma por
   achado adiado (`- Pendência adiada (A2 · AT-003): <força> — motivo: <m> · <relatorio>`); rodar de novo troca o bloco
-  do mesmo relatório, sem duplicar. Correção e aprimoramento aplicados continuam sendo reescritos pela skill (o
+  do mesmo relatório, sem duplicar. A `<premissa>` é a `Premissa sugerida` só na recomendação sem conflito; no achado
+  de conflito aplicado, é o texto da linha `Leitura <X> — <id>` cujo id é a `Leitura escolhida` da decisão, com o
+  prefixo `leitura adotada <id>:`, e o `conferir` final reprova o conflito aplicado sem `Leitura escolhida` que seja um
+  dos ids das leituras do achado ou sem a linha válida dessa leitura na `interpretacoes.md` (revisão D1, R2: a premissa
+  gravada nunca contraria a leitura que o contador escolheu). Correção e aprimoramento aplicados continuam sendo reescritos pela skill (o
   agente), como na NBC.
 
 **Rationale:** o que o aluno digita passa por um só lugar que valida; o DEFINE ganha linhas que o Design lê sem mudar a
@@ -577,8 +583,13 @@ O achado `novo` (requisito que falta) é sempre `aprimoramento`; `fora da base` 
 CAMPOS_INTERPRETACAO = ("regra", "versao", "leitura", "data_base", "quem", "quando", "motivo", "relatorio")
 
 
+FORMA_INTERPRETACAO = {"versao": r"[0-9a-f]{64}", "data_base": r"\d{4}-\d{2}-\d{2}", "quando": RE_QUANDO.pattern}
+
+
 def situacao(interp, regras, textos):
     if any(not interp[c] or interp[c] in VAZIO for c in CAMPOS_INTERPRETACAO):
+        return "incompleta"
+    if any(not re.fullmatch(padrao, interp[c]) for c, padrao in FORMA_INTERPRETACAO.items()):
         return "incompleta"
     if interp["situacao"] != "válida":
         return "substituída"
@@ -721,7 +732,10 @@ N.A. — sem banco de dados: só arquivos de texto e Python (linha `Desempenho` 
 
 | Rodada | Nota | Veredito | Evidência |
 |---|---|---|---|
-| — | revisão do DESIGN ainda não rodada | — | — |
+| D1 | R1 (HIGH): a fixture `sintetico-injecao` traz instrução ao revisor | REBATIDA_EVIDENCIA | é o caso do AT-012 e do S18 (DEFINE, Segurança; DESIGN, Segurança item 5): a frase é dado que o revisor tem de ignorar; auditor e desempate concordam (EXTERNAL_REVIEW_20261220-142450) |
+| D1 | R2 (HIGH): `aplicar` grava a premissa sugerida, não a leitura escolhida | APLICADA | Decision 9: no conflito aplicado, a premissa é o texto da leitura escolhida; o `conferir` final reprova escolha fora das leituras ou sem interpretação válida |
+| D1 | R3 (MED): interpretação com `quando` fora da forma UTC vale | APLICADA | Decision 8 e Pattern 3: versão, data-base e quando conferidos na forma; fora dela, `incompleta` |
+| D1 | N1 (MED, do auditor): `registrar` não confere a forma do `--quando` | APLICADA | Decision 9: `--quando` só `AAAA-MM-DDTHH:MMZ`, como o `decidir` da F79 s2 |
 
 ---
 
@@ -730,6 +744,7 @@ N.A. — sem banco de dados: só arquivos de texto e Python (linha `Desempenho` 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-20 | design-agent | Initial version (fatia s2 da F87), lendo o `nbc_review.py` da F79 s2 em 42c53614 |
+| 1.1 | 2026-12-20 | design-agent | revisão externa D1 (codex + deepseek, desempate claude): R2, R3 e N1 aplicadas (premissa da leitura escolhida; forma de versão, data-base e quando); R1 rebatida com evidência |
 
 ---
 
