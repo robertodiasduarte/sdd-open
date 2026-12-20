@@ -15,6 +15,14 @@ Release, rodada 2 (depois dos consertos de R1–R4): mesmo revisor e auditor (US
 
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 25 arquivos (limiar 8))
 
+Release, rodada 3 (a do teto): mesmo revisor e auditor (US$ 0,0189). O auditor concordou com os 3 achados e trouxe 2
+novos. R1–R3 e N1 aplicados com teste vermelho antes (`sdd/reports/evidence/SDD_NBC_s2/RED-release-r3.log`); N2
+rebatido com evidência: carregar a `kb_normativo.py` da `sdd-kb` irmã é o desenho (o RULE_MAP refeito pela sdd-kb
+instalada), a fronteira vigia o conteúdo dessa pasta e, desde o R1 desta rodada, também o lugar dela; plantar código
+antes da revisão pede escrita na máquina do aluno, fora do perfil de risco confirmado no Brainstorm.
+
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 25 arquivos (limiar 8))
+
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=1 | teste: `test_at007_registro_sem_escrita_nao_perde_o_texto_editado` · com o registro sem escrita, a base era gravada e o texto editado pelo aluno se perdia; commit 2cacd18a | sim | EXTERNAL_REVIEW_20261220-141629 |
@@ -25,3 +33,8 @@ revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 25 arq
 | R2 | HIGH | APLICADA | rodada=2 | teste: `test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando` · a queda no meio do par deixava a antiga sozinha na lista e recusava o mesmo trazer | sim | EXTERNAL_REVIEW_20261220-142338 |
 | R3 | MED | APLICADA | rodada=2 | teste: `test_at004_execucoes_do_mes_em_fila_sem_cancelar` · o workflow não tinha `concurrency`, e o agendado e o manual juntos abriam 2 issues | sim | EXTERNAL_REVIEW_20261220-142338 |
 | N1 | HIGH | APLICADA | rodada=2 | teste: `test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando` · disco cheio no meio do trazer saía como erro do Python, sem caminho de volta; agora cada arquivo grava inteiro ou nada e o mesmo comando retoma | sim | EXTERNAL_REVIEW_20261220-142338 |
+| R1 | HIGH | APLICADA | rodada=3 | teste: `test_at010_link_da_pasta_irma_trocado_reprova` · a sdd-kb irmã como link: trocar o destino no meio da revisão passava, porque o estado guardava só o caminho já resolvido | sim | EXTERNAL_REVIEW_20261220-144114 |
+| R2 | HIGH | APLICADA | rodada=3 | teste: `test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando` (caso `adiada_antes=True`) · um adiar anterior escondia o trazer que caiu no meio, e a antiga ficava aberta | sim | EXTERNAL_REVIEW_20261220-144114 |
+| R3 | MED | APLICADA | rodada=3 | teste: `test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando` · na retomada, a coluna Antes do registro levava o SHA da semente; agora vem da linha `- antes:` do log, gravado antes da base | sim | EXTERNAL_REVIEW_20261220-144114 |
+| N1 | MED | APLICADA | rodada=3 | teste: `test_at012_dois_decidir_ao_mesmo_tempo_o_segundo_espera_a_vez` · dois decidir juntos gravavam o mesmo registro; agora há trava na pasta sdd/ | sim | EXTERNAL_REVIEW_20261220-144114 |
+| N2 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | carregar a kb_normativo.py da sdd-kb irmã é o desenho; a fronteira vigia o conteúdo (`test_at010_skill_fora_do_projeto_mexida_reprova_listando`, caso `@sdd-kb/scripts/kb_normativo.py`) e o lugar da pasta (`test_at010_link_da_pasta_irma_trocado_reprova`); plantar antes pede escrita na máquina do aluno, fora do perfil de risco | nao | EXTERNAL_REVIEW_20261220-144114 |
