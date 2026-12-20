@@ -42,3 +42,4 @@
 {"ts":"2026-12-20T16:19:44Z","feature":"SDD_NBC_s2","src":"fase","evento":"inicio","fase":"papel-avaliador"}
 {"ts":"2026-12-20T16:32:23Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"papel-avaliador"}
 {"ts":"2026-12-20T16:57:04Z","feature":"SDD_NBC_s2","src":"fase","evento":"fim","fase":"drive"}
+{"ts":"2026-12-20T17:09:20Z","feature":"SDD_NBC_s2","src":"fase","evento":"inicio","fase":"release"}
