@@ -192,7 +192,9 @@
 .agents/skills/sdd-nbc-review/references/como-falar.md
 .agents/skills/sdd-nbc-review/references/procedimento.md
 .agents/skills/sdd-nbc-review/references/revisor.md
+.agents/skills/sdd-nbc-review/scripts/motor_revisao.py
 .agents/skills/sdd-nbc-review/scripts/nbc_review.py
+.agents/skills/sdd-nbc-review/scripts/tema.json
 .agents/skills/sdd-nbc-review/semente/nbc-kb.json
 .agents/skills/sdd-new-session/SKILL.md
 .agents/skills/sdd-new-session/references/como-falar.md
@@ -310,7 +312,9 @@ docs/upgrade.md
 docs/update-your-sdd-open.md
 docs/verify-gate-contract.md
 scripts/check-versions.py
+scripts/gerar-motor-revisao.py
 scripts/gerar-starter.py
+scripts/motor_revisao.py
 scripts/next-version.sh
 scripts/nbc_cfc.json
 scripts/nbc_cfc.py

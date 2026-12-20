@@ -1,0 +1,321 @@
+{
+  "formato": 1,
+  "nomes": {
+    "skill": "sdd-nbc-review",
+    "script": "nbc_review.py",
+    "escopo": "sdd/NBC_ESCOPO.md",
+    "relatorio": "NBC_REVIEW",
+    "semente": "semente/nbc-kb.json",
+    "variavel_semente": "NBC_SEMENTE",
+    "tmp": "nbc-",
+    "tema": "NBC",
+    "bases_glob": "sdd/kb/nbc-*",
+    "n_bases": 9,
+    "registro": "sdd/NBC_SEMENTE.md",
+    "registro_template": "assets/NBC_SEMENTE_TEMPLATE.md"
+  },
+  "bases": {
+    "prefixo": "nbc-"
+  },
+  "escopo": {
+    "campos": [
+      {
+        "nome": "Porte",
+        "chave": "porte",
+        "tipo": "lista",
+        "valores": [
+          "grande",
+          "pequena",
+          "micro"
+        ]
+      },
+      {
+        "nome": "Setor",
+        "chave": "setor",
+        "tipo": "lista",
+        "valores": [
+          "nenhum",
+          "sem-fins-lucrativos",
+          "agronegocio"
+        ]
+      },
+      {
+        "nome": "Ano",
+        "chave": "ano",
+        "tipo": "ano"
+      }
+    ],
+    "pergunta": "faça as 3 perguntas (porte, setor, ano), grave sdd/NBC_ESCOPO.md e rode de novo"
+  },
+  "funil": {
+    "modo": "ano-e-fonte",
+    "alcance": [
+      [
+        [
+          "NBCTG1002"
+        ],
+        [
+          "micro"
+        ],
+        null
+      ],
+      [
+        [
+          "NBCTG1001"
+        ],
+        [
+          "pequena"
+        ],
+        null
+      ],
+      [
+        [
+          "NBCTG1000*",
+          "ITG1000"
+        ],
+        [
+          "pequena",
+          "micro"
+        ],
+        null
+      ],
+      [
+        [
+          "ITG2002*"
+        ],
+        [
+          "grande",
+          "pequena",
+          "micro"
+        ],
+        "sem-fins-lucrativos"
+      ],
+      [
+        [
+          "NBCTG29*"
+        ],
+        [
+          "grande"
+        ],
+        "agronegocio"
+      ],
+      [
+        [
+          "REVNBC*",
+          "OTCFC*",
+          "CTG*",
+          "@nbc-quadro-geral"
+        ],
+        [
+          "grande",
+          "pequena",
+          "micro"
+        ],
+        null
+      ]
+    ],
+    "demais": [
+      [
+        "grande"
+      ],
+      null
+    ]
+  },
+  "alarme": {
+    "termos": [
+      [
+        "lançamento",
+        "lancamentos?"
+      ],
+      [
+        "débito e crédito",
+        "debitos? e creditos?"
+      ],
+      [
+        "partida dobrada",
+        "partidas? dobradas?"
+      ],
+      [
+        "plano de contas",
+        "planos? de contas"
+      ],
+      [
+        "DRE",
+        "dres?"
+      ],
+      [
+        "demonstração do resultado",
+        "demonstrac(?:ao|oes) dos? resultados?"
+      ],
+      [
+        "balanço",
+        "balancos?"
+      ],
+      [
+        "balancete",
+        "balancetes?"
+      ],
+      [
+        "receita",
+        "receitas?"
+      ],
+      [
+        "depreciação",
+        "depreciac(?:ao|oes)"
+      ],
+      [
+        "amortização",
+        "amortizac(?:ao|oes)"
+      ],
+      [
+        "provisão",
+        "provis(?:ao|oes)"
+      ],
+      [
+        "estoque",
+        "estoques?"
+      ],
+      [
+        "ativo biológico",
+        "ativos? biologicos?"
+      ],
+      [
+        "imobilizado",
+        "imobilizados?"
+      ],
+      [
+        "intangível",
+        "intangive(?:l|is)"
+      ],
+      [
+        "valor justo",
+        "valor(?:es)? justos?"
+      ],
+      [
+        "arrendamento",
+        "arrendamentos?"
+      ],
+      [
+        "competência contábil",
+        "competencia contabil"
+      ],
+      [
+        "reconhecimento de receita",
+        "reconhecimento d[ae]s? receitas?"
+      ],
+      [
+        "custo dos produtos/serviços vendidos",
+        "custos? d[oa]s? (?:produtos|servicos|mercadorias)(?: e servicos)? vendid[oa]s"
+      ],
+      [
+        "patrimônio líquido",
+        "patrimonios? liquidos?"
+      ],
+      [
+        "nota explicativa",
+        "notas? explicativas?"
+      ],
+      [
+        "ajuste a valor presente",
+        "ajustes? a valor presente"
+      ],
+      [
+        "impairment",
+        "impairment"
+      ],
+      [
+        "redução ao valor recuperável",
+        "reduc(?:ao|oes) ao valor recuperavel"
+      ],
+      [
+        "equivalência patrimonial",
+        "equivalencia patrimonial"
+      ],
+      [
+        "consolidação",
+        "consolidac(?:ao|oes)"
+      ]
+    ],
+    "excecao_orgao": {
+      "termo": "receita",
+      "seguintes": [
+        "federal",
+        "estadual",
+        "municipal"
+      ]
+    }
+  },
+  "jurisdicoes": [
+    "Portugal",
+    "Angola",
+    "Moçambique",
+    "Cabo Verde",
+    "Guiné-Bissau",
+    "São Tomé",
+    "Timor-Leste",
+    "Espanha",
+    "França",
+    "Itália",
+    "Alemanha",
+    "Reino Unido",
+    "Irlanda",
+    "Estados Unidos",
+    "EUA",
+    "Canadá",
+    "México",
+    "Argentina",
+    "Chile",
+    "Uruguai",
+    "Paraguai",
+    "Bolívia",
+    "Peru",
+    "Colômbia",
+    "Venezuela",
+    "China",
+    "Japão",
+    "Índia",
+    "União Europeia",
+    "SNC",
+    "US GAAP",
+    "HMRC",
+    "IRS"
+  ],
+  "homonimos": [
+    "Peru",
+    "Angola",
+    "Chile",
+    "China",
+    "Índia"
+  ],
+  "forma_de_pais": [
+    "em",
+    "no",
+    "na",
+    "do",
+    "da",
+    "ao",
+    "a",
+    "pelo",
+    "pela",
+    "para",
+    "republica"
+  ],
+  "base_sempre_tocada": "nbc-quadro-geral",
+  "recursos": {},
+  "verbos": [
+    "instalar",
+    "funil",
+    "conferir",
+    "fronteira",
+    "gabarito",
+    "semente",
+    "novidades",
+    "decidir"
+  ],
+  "textos": {
+    "falta_bases": "falta a linha **Bases:** (quantas das 9 bases você ainda não revisou)",
+    "ja_instalada": "o projeto já tem {n} base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado",
+    "termos_juris": "contábeis",
+    "registro_titulo": "# NBC_SEMENTE — as suas decisões sobre as novidades da semente das NBC"
+  }
+}

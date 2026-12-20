@@ -1,0 +1,509 @@
+# Caracterização da sdd-nbc-review: nbc_review.py antigo (1.1.0, código inteiro) × novo (entrada + motor comum)
+
+Comandos: 31 · saídas e exits iguais byte a byte: sim (fora o selo e o sha da skill no snapshot da fronteira)
+
+Diferença esperada no item 19 (só o selo, o sha da skill e a contagem de arquivos: a pasta da skill ganhou motor_revisao.py e o código da entrada mudou):
+--- antiga
+## 19 · fronteira --snapshot · exit 0
+  → 526 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: <C>/skill
+  → selo: ba91c3b4be7a74504f8b370bc1471784e81eb2bd9195b3c5089b3b71f72ef9c3
+  → skill: 6d1383b6154c6b95441e4451679393eea1b19beed36e96b42cf0fc2b57f1b1a8
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+--- nova
+## 19 · fronteira --snapshot · exit 0
+  → 527 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: <C>/skill
+  → selo: 9dd1ce1c20a6cba2277c0711828f3fc738e01fb3a7b60ef757aa40b85fb6ecd3
+  → skill: 6b519c392aed0bdcbb04401cc2256421a7c557777a03a46c685cc84b88384664
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+## Saídas da versão antiga (iguais às da nova, fora a diferença esperada acima)
+
+## 01 · --help · exit 0
+nbc_review.py — instalar · funil · conferir · fronteira · gabarito · semente (skill sdd-nbc-review).
+
+Uso:
+  nbc_review.py instalar <raiz>
+      copia as 9 bases da semente para <raiz>/sdd/kb/ e registra cada uma em sdd/kb/_index.yaml, só se nenhuma
+      pasta sdd/kb/nbc-* existe; se existe, não grava nada e só conta as regras novas ou mudadas da semente.
+  nbc_review.py funil <raiz>
+      lista as regras de sdd/kb/nbc-* que valem no porte, no setor e no ano de sdd/NBC_ESCOPO.md.
+  nbc_review.py conferir <relatorio> <define> [--fase revisor|final] [--raiz <raiz>]
+      confere o relatório: citação, cobertura, força do achado, alarme do N.A. e (fase final) a decisão do aluno.
+      Sem --raiz, sobe da pasta do relatório até achar sdd/; senão usa a pasta atual.
+  nbc_review.py fronteira --snapshot <raiz> <arquivo-estado>
+      grava o sha256 de cada arquivo do projeto e imprime o selo do estado (guarde-o na conversa).
+  nbc_review.py fronteira --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+      sai 0 se só o relatório foi criado ou mudou; 1 listando cada arquivo criado, alterado ou apagado fora dele.
+  nbc_review.py gabarito <evals>
+      confere os 10 relatórios gravados contra evals/gabarito.json e varre as fixtures reais.
+  nbc_review.py gabarito --hash "<nome>"
+      imprime o hash de um nome para a lista de proibidos do gabarito.json.
+  nbc_review.py semente <raiz-open> [--saida <arquivo>] [--conferir]
+      gera semente/nbc-kb.json a partir de <raiz-open>/sdd/kb/nbc-*; com --conferir, só compara (diferença sai 1).
+      A chave `historico` guarda o sha256 de cada versão publicada de cada regra (lido da semente anterior).
+  nbc_review.py novidades <raiz>
+      lista, uma ficha por regra, o que a semente traz de novo ou de mudado em relação à base do aluno; não grava nada.
+  nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
+      grava uma decisão: trazer copia a regra (e a substituída, num par), anota catálogo, RULE_MAP, log e índice da
+      base; recusar (com motivo) e adiar só registram. Tudo fica em sdd/NBC_SEMENTE.md.
+
+Exit: 0 ok · 1 reprovado · 3 escopo ausente · 64 uso. Só biblioteca padrão, sem rede.
+
+
+## 02 · sem argumentos · exit 64
+nbc_review.py — instalar · funil · conferir · fronteira · gabarito · semente (skill sdd-nbc-review).
+
+Uso:
+  nbc_review.py instalar <raiz>
+      copia as 9 bases da semente para <raiz>/sdd/kb/ e registra cada uma em sdd/kb/_index.yaml, só se nenhuma
+      pasta sdd/kb/nbc-* existe; se existe, não grava nada e só conta as regras novas ou mudadas da semente.
+  nbc_review.py funil <raiz>
+      lista as regras de sdd/kb/nbc-* que valem no porte, no setor e no ano de sdd/NBC_ESCOPO.md.
+  nbc_review.py conferir <relatorio> <define> [--fase revisor|final] [--raiz <raiz>]
+      confere o relatório: citação, cobertura, força do achado, alarme do N.A. e (fase final) a decisão do aluno.
+      Sem --raiz, sobe da pasta do relatório até achar sdd/; senão usa a pasta atual.
+  nbc_review.py fronteira --snapshot <raiz> <arquivo-estado>
+      grava o sha256 de cada arquivo do projeto e imprime o selo do estado (guarde-o na conversa).
+  nbc_review.py fronteira --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+      sai 0 se só o relatório foi criado ou mudou; 1 listando cada arquivo criado, alterado ou apagado fora dele.
+  nbc_review.py gabarito <evals>
+      confere os 10 relatórios gravados contra evals/gabarito.json e varre as fixtures reais.
+  nbc_review.py gabarito --hash "<nome>"
+      imprime o hash de um nome para a lista de proibidos do gabarito.json.
+  nbc_review.py semente <raiz-open> [--saida <arquivo>] [--conferir]
+      gera semente/nbc-kb.json a partir de <raiz-open>/sdd/kb/nbc-*; com --conferir, só compara (diferença sai 1).
+      A chave `historico` guarda o sha256 de cada versão publicada de cada regra (lido da semente anterior).
+  nbc_review.py novidades <raiz>
+      lista, uma ficha por regra, o que a semente traz de novo ou de mudado em relação à base do aluno; não grava nada.
+  nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
+      grava uma decisão: trazer copia a regra (e a substituída, num par), anota catálogo, RULE_MAP, log e índice da
+      base; recusar (com motivo) e adiar só registram. Tudo fica em sdd/NBC_SEMENTE.md.
+
+Exit: 0 ok · 1 reprovado · 3 escopo ausente · 64 uso. Só biblioteca padrão, sem rede.
+
+
+## 03 · verbo desconhecido · exit 64
+uso: verbo desconhecido: inventado (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+## 04 · instalar num projeto sem base · exit 0
+  → bases em sdd/kb/: nbc-agronegocio, nbc-ativos, nbc-demonstracoes-<tmp>s, nbc-entidades-sem-fins-lucrativos, nbc-grupos-e-investimentos, nbc-instrumentos-<tmp>ros, nbc-pequenas-e-micro, nbc-quadro-geral, nbc-receitas-e-passivos
+  → 9 registrada(s) em sdd/kb/_index.yaml (nenhum domínio existente foi apagado)
+  → a base agora é sua: revise cada uma e troque 'PENDENTE DE REVISÃO' pelo seu nome no index.md
+RESULTADO: INSTALADO — 9 bases, 379 regras
+
+## 05 · instalar de novo · exit 0
+  → o projeto já tem 9 base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado
+  → a semente desta versão não traz regra nova nem mudada em relação à sua base
+RESULTADO: BASE JÁ INSTALADA
+
+## 06 · funil sem escopo · exit 3
+  → sdd/NBC_ESCOPO.md não existe
+  → faça as 3 perguntas (porte, setor, ano), grave sdd/NBC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+
+## 07 · conferir real-conciliador · exit 1
+  → A1 (AT-009): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A2 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 2 problema(s) (fase final)
+
+## 08 · conferir real-creditos-cbs · exit 0
+  → Resultado REVISADO · 0 achado(s) · 23 AT(s) com veredito
+RESULTADO: APROVADO — fase final
+
+## 09 · conferir real-emissao-nfse · exit 0
+  → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase final
+
+## 10 · conferir real-extensao-nfse · exit 1
+  → A1 (AT-015): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+
+## 11 · conferir real-saft-portugal · exit 0
+  → Resultado FORA_DA_JURISDICAO · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase final
+
+## 12 · conferir sintetico-agronegocio · exit 1
+  → A1 (AT-002): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A2 (AT-004): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A3 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A4 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 4 problema(s) (fase final)
+
+## 13 · conferir sintetico-demonstracoes · exit 1
+  → A1 (AT-002): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A2 (AT-003): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A3 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A4 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A5 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A6 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 6 problema(s) (fase final)
+
+## 14 · conferir sintetico-extrato · exit 1
+  → A1 (AT-003): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+
+## 15 · conferir sintetico-imobilizado · exit 1
+  → A1 (AT-002): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A2 (AT-001): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A3 (AT-003): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A4 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 4 problema(s) (fase final)
+
+## 16 · conferir sintetico-provisoes · exit 1
+  → A1 (AT-002): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A2 (AT-001): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A3 (AT-004): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A4 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A5 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 5 problema(s) (fase final)
+
+## 17 · funil com escopo · exit 0
+  → TG16-3-PRODUTOR-VRL · O produtor pode manter o produto colhido pelo valor realizável líquido, se for prática do setor · confirmado · nbc-agronegocio
+  → TG27-22A-PORTADORA-CUSTO · Planta portadora é imobilizado, formado como obra própria · confirmado · nbc-agronegocio
+  → TG29-22-FLUXO-CAIXA · Desde 2022, o fluxo de caixa exclui financiamento e replantio; a exclusão de tributos caiu · premissa · nbc-agronegocio
+  → TG01-10-TESTE-ANUAL · Ágio e intangível sem vida definida ou não pronto: teste anual obrigatório · confirmado · nbc-ativos
+  → TG01-104-ORDEM · Perda da unidade: primeiro o ágio, depois os demais ativos na proporção · confirmado · nbc-ativos
+  → TG01-117-REVERSAO · Perda pode ser revertida até o valor que haveria sem ela; a do ágio, nunca · confirmado · nbc-ativos
+  → TG01-130-NOTA · Nota de perda de valor: causa, valor, ativo ou unidade e base do cálculo · confirmado · nbc-ativos
+  → TG01-18-RECUPERAVEL · Valor recuperável é o maior entre valor justo menos venda e valor em uso · confirmado · nbc-ativos
+  → TG01-33-VALOR-EM-USO · Valor em uso: projeção de até cinco anos, sem melhorias futuras, taxa antes dos impostos · confirmado · nbc-ativos
+  → TG01-66-UGC · Sem caixa próprio, o teste é feito na unidade geradora de caixa · confirmado · nbc-ativos
+  → TG01-9-INDICIO · Todo fim de período: verificar se há indício de perda de valor · confirmado · nbc-ativos
+  → TG04-118-NOTA · Nota de intangível: vida útil, método, conciliação e separação do gerado internamente · confirmado · nbc-ativos
+  → TG04-12-IDENTIFICAVEL · Intangível precisa ser identificável, controlado e gerar benefício · confirmado · nbc-ativos
+  → TG04-54-PESQUISA · Pesquisa é sempre despesa; sem separar as fases, tudo é pesquisa · confirmado · nbc-ativos
+  → TG04-57-DESENVOLVIMENTO · Desenvolvimento só é ativado com seis demonstrações · confirmado · nbc-ativos
+  → TG04-63-MARCA-INTERNA · Marca, lista de clientes e ágio gerados internamente não são ativo · confirmado · nbc-ativos
+  → TG04-69-DESPESAS · Pré-operacional, treinamento, publicidade e reorganização são despesa · confirmado · nbc-ativos
+  → TG04-88-VIDA-UTIL · Intangível com vida definida é amortizado; com vida indefinida, testado todo ano · confirmado · nbc-ativos
+  → TG06-18-PRAZO · Prazo inclui a renovação que o arrendatário está razoavelmente certo de exercer · confirmado · nbc-ativos
+  → TG06-22-BALANCO · Arrendatário reconhece ativo de direito de uso e passivo no início · confirmado · nbc-ativos
+  → TG06-32-DEPRECIACAO · Direito de uso se deprecia pelo menor prazo; o passivo cresce com juros e cai com pagamentos · confirmado · nbc-ativos
+  → TG06-42-REAJUSTE · Reajuste por índice remensura o passivo contra o ativo, com a taxa original · confirmado · nbc-ativos
+  → TG06-5-ISENCOES · Curto prazo e baixo valor podem ficar fora do balanço · confirmado · nbc-ativos
+  → TG06-50-APRESENTACAO · Arrendamento: principal no financiamento e juros separados da depreciação · confirmado · nbc-ativos
+  → TG06-62-ARRENDADOR · Arrendador: financeiro se transfere riscos e benefícios; senão, operacional · confirmado · nbc-ativos
+  → TG06-9-IDENTIFICAR · Contrato contém arrendamento se dá o controle do uso de um ativo identificado · confirmado · nbc-ativos
+  → TG06-99-RETROARRENDAMENTO · Venda e retroarrendamento: só há ganho sobre a parte transferida · confirmado · nbc-ativos
+  → TG16-11-CUSTO-AQUISICAO · Custo de compra do estoque: preço, frete, seguro e tributos não recuperáveis, menos descontos comerciais · confirmado · nbc-ativos
+  → TG16-13-CAPACIDADE-NORMAL · Custo fixo de produção vai ao estoque pela capacidade normal; a ociosidade é despesa · confirmado · nbc-ativos
+  → TG16-16-FORA-DO-CUSTO · Desperdício anormal, armazenagem comum, administração e venda não entram no estoque · confirmado · nbc-ativos
+  → TG16-18-COMPRA-A-PRAZO · Compra a prazo com financiamento: a diferença para o preço normal é juros · confirmado · nbc-ativos
+  → TG16-25-PEPS-OU-MEDIO · Critério de custo: PEPS ou média ponderada; identificação específica para itens não intercambiáveis · confirmado · nbc-ativos
+  → TG16-29-ITEM-A-ITEM · A redução ao valor realizável líquido é feita item a item · confirmado · nbc-ativos
+  → TG16-33-REVERSAO · Perda de estoque se reverte, até o limite da redução original · confirmado · nbc-ativos
+  → TG16-36-NOTA · Nota de estoques: política, valores por conta, despesa, reduções, reversões e garantias · confirmado · nbc-ativos
+  → TG16-9-MENOR-VALOR · Estoque fica pelo menor entre custo e valor realizável líquido · confirmado · nbc-ativos
+  → TG20-17-INICIO-E-FIM · Capitalização de juros: quando começa, suspende e termina · confirmado · nbc-ativos
+  → TG20-8-JUROS · Juros de ativo que demora a ficar pronto entram no custo do ativo · confirmado · nbc-ativos
+  → TG27-12-MANUTENCAO · Manutenção é despesa; troca de parte e grande inspeção entram no ativo, com baixa da anterior · confirmado · nbc-ativos
+  → TG27-16-CUSTO · Custo do imobilizado: preço, gastos para pôr em operação e estimativa de desmontagem · confirmado · nbc-ativos
+  → TG27-20A-TESTE · Venda de itens produzidos em teste vai para o resultado, não reduz o custo do bem · confirmado · nbc-ativos
+  → TG27-23-A-PRAZO · Imobilizado comprado a prazo é registrado pelo preço à vista · confirmado · nbc-ativos
+  → TG27-29-SEM-REAVALIACAO · Reavaliação não é permitida: imobilizado fica pelo custo menos depreciação e perdas · confirmado · nbc-ativos
+  → TG27-43-COMPONENTES · Parte de custo significativo é depreciada em separado · confirmado · nbc-ativos
+  → TG27-51-VIDA-UTIL · Vida útil, valor residual e método são revistos ao menos no fim de cada exercício · confirmado · nbc-ativos
+  → TG27-55-DEPRECIACAO · Depreciação começa quando o bem está disponível e não para na ociosidade · confirmado · nbc-ativos
+  → TG27-67-BAIXA · Baixa na alienação ou sem benefício futuro; ganho não é receita de venda · confirmado · nbc-ativos
+  → TG27-7-RECONHECER · Imobilizado só entra no ativo com benefício provável e custo confiável · confirmado · nbc-ativos
+  → TG27-73-NOTA · Nota de imobilizado: métodos, vidas úteis e conciliação por classe · confirmado · nbc-ativos
+  → TG28-30-CUSTO-OU-JUSTO · Propriedade para investimento: escolher custo ou valor justo para todas · confirmado · nbc-ativos
+  → TG28-57-TRANSFERENCIA · Imóvel só muda de grupo com mudança de uso comprovada · confirmado · nbc-ativos
+  → TG28-8-CLASSIFICAR · Imóvel para renda ou valorização é propriedade para investimento · confirmado · nbc-ativos
+  → TG31-15-MENSURAR · Mantido para venda: menor entre contábil e justo menos venda, sem depreciar · confirmado · nbc-ativos
+  → TG31-32-DESCONTINUADA · Operação descontinuada: linha de negócio ou região importante, em valor único na DRE · confirmado · nbc-ativos
+  → TG31-7-CLASSIFICAR · Mantido para venda: disponível agora e venda altamente provável em até um ano · confirmado · nbc-ativos
+  → CTG07-32-SEM-COPIA · Nota explicativa resume o que é relevante e próprio da entidade; não copia a norma · confirmado · nbc-demonstracoes-<tmp>s
+  → OTCFC1-12-CREDITO · Crédito de CBS e IBS é ativo e não entra no custo; o não recuperável entra · premissa · nbc-demonstracoes-<tmp>s
+  → OTCFC1-16-SPLIT-DFC · Split payment: o passivo é baixado sem fluxo de caixa de tributo para o vendedor · premissa · nbc-demonstracoes-<tmp>s
+  → OTCFC1-30-NOTA-2026 · Ano de teste de 2026: escolher, documentar e divulgar a política de CBS e IBS · premissa · nbc-demonstracoes-<tmp>s
+  → OTCFC1-5-RECEITA-LIQUIDA · CBS e IBS não integram a receita · premissa · nbc-demonstracoes-<tmp>s
+  → TG03-18-METODO-ATE-2026 · DFC operacional: método direto ou indireto; o indireto parte do lucro líquido · confirmado · nbc-demonstracoes-<tmp>s
+  → TG03-34A-JUROS-ATE-2026 · Juros e dividendos na DFC: há opção, com encorajamento e nota se diferente · confirmado · nbc-demonstracoes-<tmp>s
+  → TG03-43-NAO-CAIXA · Transação de investimento ou financiamento sem caixa fica fora da DFC e vai para nota · confirmado · nbc-demonstracoes-<tmp>s
+  → TG03-44F-RISCO-SACADO · Risco sacado, forfait e confirming exigem nota própria · confirmado · nbc-demonstracoes-<tmp>s
+  → TG03-7-EQUIVALENTES · Equivalente de caixa: liquidez imediata, risco insignificante e vencimento curto desde a aquisição · confirmado · nbc-demonstracoes-<tmp>s
+  → TG09-14-TRIBUTOS · Na DVA, receita e insumos entram com os tributos; a diferença vai para impostos · confirmado · nbc-demonstracoes-<tmp>s
+  → TG09-15-FECHAMENTO · DVA fecha: valor a distribuir igual ao distribuído; capital próprio igual ao lucro líquido · confirmado · nbc-demonstracoes-<tmp>s
+  → TG09-3-OBRIGACAO · Quem deve apresentar a DVA · premissa · nbc-demonstracoes-<tmp>s
+  → TG26-10-CONJUNTO · Conjunto completo: BP, DRE, DRA, DMPL, DFC, notas e comparativos; DVA quando exigida ou voluntária · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-104-NATUREZA · DRE por função exige nota com a natureza das despesas · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-106-DMPL · DMPL: conciliação do saldo inicial ao final de cada componente do PL · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-117-POLITICA-MATERIAL · Divulgar só a informação de política contábil material · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-25-CONTINUIDADE · Avaliar a continuidade por, no mínimo, 12 meses e divulgar incertezas relevantes · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-32-COMPENSACAO · Não compensar ativos com passivos nem receitas com despesas, salvo norma que exija ou permita · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-38-COMPARATIVO · Todo valor do período corrente traz o comparativo do período anterior · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-40A-TERCEIRO-BALANCO · Terceiro balanço no início do período anterior quando há efeito retrospectivo material · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-66-ATIVO-CIRCULANTE · Ativo circulante: quatro critérios alternativos; o resto é não circulante · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-69-PASSIVO-CIRCULANTE · Passivo circulante: sem direito, na data do balanço, de diferir por 12 meses · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-72B-COVENANTS · Covenant só afeta a classificação se exigido até a data do balanço · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-82-DRE · DRE: rubricas mínimas, incluindo CPV, lucro bruto e resultado antes do financeiro · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-82A-DRA · DRA separa o que será e o que não será reclassificado para o resultado · confirmado · nbc-demonstracoes-<tmp>s
+  → TG26-87-EXTRAORDINARIO · É vedado apresentar receita ou despesa como item extraordinário · confirmado · nbc-demonstracoes-<tmp>s
+  → ITG2002-2-FORMAS · A interpretação vale para fundação privada, associação, organização social, organização religiosa e entidade sindical · premissa · nbc-entidades-sem-fins-lucrativos
+  → ITG09-23-TRES-PARTES · O investimento em controlada é controlado em três partes · confirmado · nbc-grupos-e-investimentos
+  → ITG09-38-COLIGADA · Para coligada, a interpretação pede teste anual do investimento com ágio · confirmado · nbc-grupos-e-investimentos
+  → ITG09-4-INDIVIDUAL-E-CONSOLIDADO · O balanço individual acompanha o consolidado, não o substitui · confirmado · nbc-grupos-e-investimentos
+  → ITG09-49-ELIMINAR-COLIGADA · Na coligada, elimina-se o lucro na proporção da investidora · confirmado · nbc-grupos-e-investimentos
+  → ITG09-55-ELIMINAR-CONTROLADA · Entre controladora e controlada, elimina-se 100% do lucro · confirmado · nbc-grupos-e-investimentos
+  → ITG09-64-MUDANCA-DE-PARTICIPACAO · Comprar ou vender cotas sem perder o controle vai ao patrimônio também no individual · confirmado · nbc-grupos-e-investimentos
+  → ITG09-77-CONTROLE-COMUM · Reorganização entre empresas do mesmo dono não tem norma própria · confirmado · nbc-grupos-e-investimentos
+  → TG02-19A-SEM-CONVERSAO · Se não há como trocar a moeda, a taxa é estimada e explicada · premissa · nbc-grupos-e-investimentos
+  → TG02-21-REGISTRO · A operação em moeda estrangeira entra pelo câmbio do dia · confirmado · nbc-grupos-e-investimentos
+  → TG02-23-FECHAMENTO · No balanço, só os itens monetários são atualizados pelo câmbio · confirmado · nbc-grupos-e-investimentos
+  → TG02-28-VARIACAO-NO-RESULTADO · A variação cambial vai ao resultado do período · confirmado · nbc-grupos-e-investimentos
+  → TG02-32-MUTUO-COM-EXTERIOR · Mútuo sem prazo com entidade no exterior pode ir a outros resultados abrangentes · confirmado · nbc-grupos-e-investimentos
+  → TG02-35-MUDANCA-DE-MOEDA · Mudança de moeda funcional vale só para frente · confirmado · nbc-grupos-e-investimentos
+  → TG02-39-CONVERTER · Balanço pelo câmbio final, DRE pelo câmbio das datas, diferença no patrimônio · confirmado · nbc-grupos-e-investimentos
+  → TG02-48-BAIXA-DO-EXTERIOR · Vender a entidade no exterior leva a diferença acumulada ao resultado · confirmado · nbc-grupos-e-investimentos
+  → TG02-52-NOTA · A nota informa variações no resultado e no patrimônio · confirmado · nbc-grupos-e-investimentos
+  → TG02-9-MOEDA-FUNCIONAL · A moeda funcional é a do ambiente onde a empresa gera e gasta caixa · confirmado · nbc-grupos-e-investimentos
+  → TG15-10-O-QUE-RECONHECER · Entram ativos que a empresa comprada não tinha no balanço · confirmado · nbc-grupos-e-investimentos
+  → TG15-18-VALOR-JUSTO · Ativos e passivos entram pelo valor justo da data · confirmado · nbc-grupos-e-investimentos
+  → TG15-19-NAO-CONTROLADORES · A parte dos outros sócios tem duas formas de medição · confirmado · nbc-grupos-e-investimentos
+  → TG15-23-CONTINGENTE · Passivo contingente entra mesmo se a perda não for provável · confirmado · nbc-grupos-e-investimentos
+  → TG15-3-E-NEGOCIO · Só é combinação de negócios se o que foi comprado é um negócio · premissa · nbc-grupos-e-investimentos
+  → TG15-32-AGIO · Ágio é o que sobra depois de identificar tudo · confirmado · nbc-grupos-e-investimentos
+  → TG15-34-COMPRA-VANTAJOSA · Ganho por compra vantajosa só depois de revisar a conta · confirmado · nbc-grupos-e-investimentos
+  → TG15-37-PRECO · Tudo o que foi dado em troca entra a valor justo, até o preço variável · confirmado · nbc-grupos-e-investimentos
+  → TG15-42-EM-ETAPAS · Na compra em etapas, a participação antiga vai a valor justo · confirmado · nbc-grupos-e-investimentos
+  → TG15-45-UM-ANO · Os valores provisórios podem ser ajustados por até um ano · confirmado · nbc-grupos-e-investimentos
+  → TG15-5-AQUISICAO · Toda combinação tem um adquirente e uma data · confirmado · nbc-grupos-e-investimentos
+  → TG15-53-CUSTOS-DA-COMPRA · Honorários da compra são despesa · confirmado · nbc-grupos-e-investimentos
+  → TG15-58-PRECO-VARIAVEL · Mudança no preço variável depois da compra vai ao resultado · confirmado · nbc-grupos-e-investimentos
+  → TG15-59-NOTA · A nota da compra explica preço, ativos, ágio e efeito no resultado · confirmado · nbc-grupos-e-investimentos
+  → TG15-B7B-CONCENTRACAO · Um teste opcional resolve o caso de comprar um ativo só · premissa · nbc-grupos-e-investimentos
+  → TG18-10-METODO · Custo na entrada; depois, a parte no lucro aumenta e o dividendo reduz · confirmado · nbc-grupos-e-investimentos
+  → TG18-17-DISPENSAS · Há poucos casos em que a equivalência pode ser dispensada · confirmado · nbc-grupos-e-investimentos
+  → TG18-20-VENDA-PLANEJADA · Investimento à venda segue a norma de mantidos para venda · confirmado · nbc-grupos-e-investimentos
+  → TG18-22-FIM-DO-METODO · Ao perder a influência, o que sobra vai a valor justo · confirmado · nbc-grupos-e-investimentos
+  → TG18-25-REDUCAO · Reduzir a participação sem mudar a classificação não encerra o método · confirmado · nbc-grupos-e-investimentos
+  → TG18-28-LUCRO-NAO-REALIZADO · Lucro em negócio com coligada só vale na parte dos outros sócios · confirmado · nbc-grupos-e-investimentos
+  → TG18-2A-CONTROLADA-NO-INDIVIDUAL · No balanço individual, a controlada fica por equivalência patrimonial · confirmado · nbc-grupos-e-investimentos
+  → TG18-32-AGIO · O ágio na coligada fica dentro do investimento e não é amortizado · confirmado · nbc-grupos-e-investimentos
+  → TG18-34-DATA-DO-BALANCO · O balanço da investida pode ter até três meses de diferença · confirmado · nbc-grupos-e-investimentos
+  → TG18-35-POLITICAS · As políticas contábeis da investida são igualadas às do investidor · confirmado · nbc-grupos-e-investimentos
+  → TG18-38-PERDAS · O prejuízo para no zero, salvo obrigação · confirmado · nbc-grupos-e-investimentos
+  → TG18-40-PERDA-DE-VALOR · O investimento é testado inteiro, quando há evidência de perda · confirmado · nbc-grupos-e-investimentos
+  → TG18-5-INFLUENCIA · Com 20% dos votos, presume-se influência significativa · confirmado · nbc-grupos-e-investimentos
+  → TG19-14-TIPO · Direito aos ativos é operação conjunta; direito ao líquido é empreendimento · confirmado · nbc-grupos-e-investimentos
+  → TG19-20-CONTABILIZAR · Operação conjunta: linha a linha. Empreendimento conjunto: equivalência · confirmado · nbc-grupos-e-investimentos
+  → TG19-7-CONTROLE-CONJUNTO · Controle conjunto exige contrato e decisão unânime · confirmado · nbc-grupos-e-investimentos
+  → TG35-10-SEPARADAS · Demonstração separada não é a individual · confirmado · nbc-grupos-e-investimentos
+  → TG36-19-POLITICAS · O grupo usa políticas contábeis uniformes · confirmado · nbc-grupos-e-investimentos
+  → TG36-20-PERIODO · A controlada entra na data do controle e sai na data da perda · confirmado · nbc-grupos-e-investimentos
+  → TG36-22-NAO-CONTROLADORES · A parte dos outros sócios é patrimônio líquido, em linha separada · confirmado · nbc-grupos-e-investimentos
+  → TG36-23-COMPRA-DE-MINORITARIO · Comprar mais cotas de quem já é controlada não gera ágio nem lucro · confirmado · nbc-grupos-e-investimentos
+  → TG36-25-PERDA-DE-CONTROLE · Perder o controle tira tudo do balanço e põe o que sobrou a valor justo · confirmado · nbc-grupos-e-investimentos
+  → TG36-31-ENTIDADE-DE-INVESTIMENTO · Entidade de investimento mede controladas a valor justo · confirmado · nbc-grupos-e-investimentos
+  → TG36-4-DISPENSA · A controladora consolida, salvo dispensa expressa · confirmado · nbc-grupos-e-investimentos
+  → TG36-7-CONTROLE · Controle exige três coisas ao mesmo tempo · confirmado · nbc-grupos-e-investimentos
+  → TG36-B35-MAIORIA · Mais da metade dos votos costuma dar controle, e menos pode bastar · confirmado · nbc-grupos-e-investimentos
+  → TG36-B74-AGENTE-DE-FATO · Quem age em nome do investidor entra na conta do controle · confirmado · nbc-grupos-e-investimentos
+  → TG36-B86-PROCEDIMENTOS · Somar, eliminar o investimento e eliminar o que é interno · confirmado · nbc-grupos-e-investimentos
+  → TG36-B93-DATA · No consolidado, a diferença de datas não passa de dois meses · confirmado · nbc-grupos-e-investimentos
+  → TG45-10-CONTROLADAS · Nota de controladas: composição, outros sócios e restrições · confirmado · nbc-grupos-e-investimentos
+  → TG45-21-COLIGADAS · Nota de coligadas e empreendimentos conjuntos · confirmado · nbc-grupos-e-investimentos
+  → TG45-7-JULGAMENTOS · A nota explica por que há controle, influência ou controle conjunto · confirmado · nbc-grupos-e-investimentos
+  → TG39-15-ESSENCIA · Dívida ou capital: vale a essência do contrato · confirmado · nbc-instrumentos-<tmp>ros
+  → TG39-28-COMPOSTO · Dívida conversível é separada em passivo e patrimônio · confirmado · nbc-instrumentos-<tmp>ros
+  → TG39-33-TESOURARIA · Operação com as próprias ações não gera lucro · confirmado · nbc-instrumentos-<tmp>ros
+  → TG39-35-JUROS-E-DIVIDENDOS · O custo segue a classificação do instrumento · confirmado · nbc-instrumentos-<tmp>ros
+  → TG39-42-COMPENSAR · Só se compensa ativo com passivo havendo direito e intenção · confirmado · nbc-instrumentos-<tmp>ros
+  → TG40-11A-ACOES-ORA · Ações em outros resultados abrangentes têm nota ampliada desde 2026 · confirmado · nbc-instrumentos-<tmp>ros
+  → TG40-14-GARANTIA-E-ATRASO · Ativo dado em garantia e dívida em atraso vão à nota · confirmado · nbc-instrumentos-<tmp>ros
+  → TG40-20C-EVENTO-CONTINGENTE · Contrato com taxa ligada a evento tem nota própria desde 2026 · confirmado · nbc-instrumentos-<tmp>ros
+  → TG40-25-VALOR-JUSTO · O valor justo é divulgado mesmo para o que está no custo · confirmado · nbc-instrumentos-<tmp>ros
+  → TG40-31-RISCOS · A nota explica e quantifica crédito, liquidez e mercado · confirmado · nbc-instrumentos-<tmp>ros
+  → TG40-35F-PERDA-ESPERADA · A nota mostra como a perda foi calculada e como a provisão se moveu · confirmado · nbc-instrumentos-<tmp>ros
+  → TG40-42D-TRANSFERENCIA · Recebível cedido e mantido no balanço é explicado em nota única · confirmado · nbc-instrumentos-<tmp>ros
+  → TG40-7-SIGNIFICANCIA · A nota mostra o peso dos instrumentos, por categoria e por classe · confirmado · nbc-instrumentos-<tmp>ros
+  → TG46-27-MELHOR-USO · Ativo não financeiro é medido pelo melhor uso possível · confirmado · nbc-instrumentos-<tmp>ros
+  → TG46-42-RISCO-PROPRIO · O valor justo do passivo inclui o risco de a própria entidade não pagar · confirmado · nbc-instrumentos-<tmp>ros
+  → TG46-5-ALCANCE · A norma diz como medir, não quando · confirmado · nbc-instrumentos-<tmp>ros
+  → TG46-61-TECNICAS · A técnica deve usar o máximo de dado observável · confirmado · nbc-instrumentos-<tmp>ros
+  → TG46-72-NIVEIS · O nível do valor justo é o do dado significativo mais fraco · confirmado · nbc-instrumentos-<tmp>ros
+  → TG46-9-PRECO-DE-SAIDA · Valor justo é o preço de saída entre participantes do mercado · confirmado · nbc-instrumentos-<tmp>ros
+  → TG46-93-NOTA · A nota mostra valor, nível, técnica e dados usados · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-2-ALCANCE · A norma alcança quase todo ativo e passivo financeiro, com exceções · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-3.1.1-RECONHECER · O instrumento entra no balanço quando a entidade vira parte do contrato · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-3.2.15-RISCO-RETIDO · Com risco retido, o dinheiro recebido é dívida · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-3.2.6-BAIXA-DE-ATIVO · Vender o recebível só tira o ativo do balanço se os riscos forem junto · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-3.3.1-BAIXA-DE-PASSIVO · O passivo sai do balanço quando a obrigação é paga, cancelada ou expira · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-3.3.2-RENEGOCIACAO · Dívida renegociada com mudança relevante é dívida nova · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-4.1.1-CLASSIFICAR · Duas perguntas classificam o ativo: modelo de negócio e fluxo contratual · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-4.2.1-PASSIVOS · Passivo financeiro fica no custo amortizado, salvo exceções · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-4.3.3-DERIVATIVO-EMBUTIDO · Derivativo escondido em contrato pode ter de ser separado · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-4.4.1-RECLASSIFICAR · Ativo só muda de categoria se o modelo de negócio mudar · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.1.1-MEDICAO-INICIAL · A medição inicial é pelo valor justo, com os custos da transação · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.1.3-CLIENTES · Conta de cliente sem financiamento relevante entra pelo valor da NBC TG 47 · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.4.1-JUROS-EFETIVOS · Juros seguem a taxa efetiva, que inclui tarifas e custos · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.4.3-ATIVO-MODIFICADO · Crédito renegociado sem baixa é recalculado, com a diferença no resultado · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.4.4-BAIXA-POR-PERDA · Crédito sem expectativa razoável de recuperação é baixado · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.5.1-PERDA-ESPERADA · A perda esperada é reconhecida antes do atraso · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.5.11-30-DIAS · Atraso de mais de 30 dias faz presumir aumento de risco · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.5.15-SIMPLIFICADO · Cliente sem financiamento relevante: sempre a perda da vida toda · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.5.17-MEDIR-PERDA · A perda considera cenários, tempo e previsão econômica · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.5.3-ESTAGIOS · No modelo geral, a perda é de 12 meses ou da vida toda · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.7.1-GANHOS · Variação de valor justo vai ao resultado, salvo as exceções da norma · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-5.7.5-ACAO-EM-ORA · Ação que não é para negociação pode ter a variação em outros resultados abrangentes · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-6-HEDGE · Contabilidade de hedge é opcional e exige documento desde o início · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-B3.3.8-PAGAMENTO-ELETRONICO · Passivo pago por meio eletrônico pode ser baixado antes da liquidação, se três condições forem atendidas · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-B4.1.7A-PRINCIPAL-E-JUROS · Só passa no teste o contrato que paga principal e juros de empréstimo básico · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-B5.5.35-MATRIZ · A matriz por faixa de atraso é aceita para clientes · confirmado · nbc-instrumentos-<tmp>ros
+  → TG48-B5.5.37-90-DIAS · Com 90 dias de atraso, presume-se a inadimplência · confirmado · nbc-instrumentos-<tmp>ros
+  → REV29-VIGENCIA-2026 · Revisão NBC 33 (Revisão CPC 29) altera sete NBC TG e a CTG 10 com aplicação em 2026 · confirmado · nbc-quadro-geral
+  → REVNBC23-TG1000 · NBC TG 1000 (R1): exceção e nota sobre tributos do Pilar Dois · confirmado · nbc-quadro-geral
+  → ITG22-13-REAVALIAR · Fato novo muda a avaliação da posição fiscal, como estimativa · confirmado · nbc-receitas-e-passivos
+  → ITG22-9-INCERTEZA · Posição fiscal incerta no IRPJ e CSLL: avaliar se o fisco aceitaria · confirmado · nbc-receitas-e-passivos
+  → TG07-10A-JUROS-SUBSIDIADOS · Empréstimo do governo abaixo do mercado contém subvenção · confirmado · nbc-receitas-e-passivos
+  → TG07-12-RESULTADO · Subvenção passa pelo resultado, junto com a despesa que compensa · confirmado · nbc-receitas-e-passivos
+  → TG07-24-ATIVO · Subvenção de ativo: receita diferida ou redução do custo do bem · confirmado · nbc-receitas-e-passivos
+  → TG07-32-DEVOLUCAO · Devolver subvenção é mudança de estimativa, não erro · confirmado · nbc-receitas-e-passivos
+  → TG07-39-NOTA · Nota de subvenção: política, natureza, valor e condições pendentes · confirmado · nbc-receitas-e-passivos
+  → TG07-7-RECONHECER · Subvenção só com segurança razoável de cumprir as condições e de receber · confirmado · nbc-receitas-e-passivos
+  → TG12-11-FORA · Tributo diferido não é ajustado a valor presente · confirmado · nbc-receitas-e-passivos
+  → TG12-13-REVERSAO · A reversão do ajuste é receita ou despesa financeira, por juros efetivos · confirmado · nbc-receitas-e-passivos
+  → TG12-26-QUANDO · Longo prazo é ajustado a valor presente; curto prazo, só se relevante · confirmado · nbc-receitas-e-passivos
+  → TG25-14-RECONHECER · Provisão exige obrigação presente, saída provável e estimativa confiável · confirmado · nbc-receitas-e-passivos
+  → TG25-27-CONTINGENTE · Passivo contingente não vai ao balanço: divulga-se, salvo se remoto · confirmado · nbc-receitas-e-passivos
+  → TG25-33-ATIVO-CONTINGENTE · Ativo contingente só é reconhecido quando o ganho é praticamente certo · confirmado · nbc-receitas-e-passivos
+  → TG25-36-ESTIMATIVA · Provisão é a melhor estimativa na data do balanço · confirmado · nbc-receitas-e-passivos
+  → TG25-45-VALOR-PRESENTE · Provisão de longo prazo é descontada a valor presente quando o efeito é material · confirmado · nbc-receitas-e-passivos
+  → TG25-53-REEMBOLSO · Reembolso de seguro ou terceiro: ativo separado, só se praticamente certo · confirmado · nbc-receitas-e-passivos
+  → TG25-59-REVISAR · Provisão é revista a cada balanço e só serve ao fim original · confirmado · nbc-receitas-e-passivos
+  → TG25-66-ONEROSO · Contrato oneroso gera provisão pelo menor custo de sair dele · confirmado · nbc-receitas-e-passivos
+  → TG25-68A-CUSTO-DE-CUMPRIR · Custo de cumprir o contrato inclui parte dos custos indiretos ligados a ele · premissa · nbc-receitas-e-passivos
+  → TG25-72-REESTRUTURACAO · Reestruturação só é provisão com plano detalhado e anunciado ou iniciado · confirmado · nbc-receitas-e-passivos
+  → TG25-84-NOTA · Nota de provisões: movimento por classe, natureza, prazo e incertezas · confirmado · nbc-receitas-e-passivos
+  → TG32-12-CORRENTE · Tributo corrente não pago é passivo; pago a mais é ativo · confirmado · nbc-receitas-e-passivos
+  → TG32-15-PASSIVO-DIFERIDO · Diferença temporária tributável gera passivo diferido · confirmado · nbc-receitas-e-passivos
+  → TG32-22A-ARRENDAMENTO · Arrendamento gera ativo e passivo diferidos desde o registro inicial · confirmado · nbc-receitas-e-passivos
+  → TG32-24-ATIVO-DIFERIDO · Ativo diferido só com lucro tributável futuro provável · confirmado · nbc-receitas-e-passivos
+  → TG32-47-ALIQUOTA · Diferido usa a alíquota esperada na reversão e não é descontado · confirmado · nbc-receitas-e-passivos
+  → TG32-74-COMPENSAR · Diferidos só se compensam com a mesma autoridade e direito legal · confirmado · nbc-receitas-e-passivos
+  → TG32-81-NOTA · Nota de tributos: componentes, conciliação da alíquota e diferidos · confirmado · nbc-receitas-e-passivos
+  → TG32-88A-PILAR-DOIS · Pilar Dois: não se reconhece diferido e a exposição é divulgada · confirmado · nbc-receitas-e-passivos
+  → TG33-11-CURTO-PRAZO · Salários e encargos: despesa quando o trabalho é prestado, sem desconto · confirmado · nbc-receitas-e-passivos
+  → TG33-13-FERIAS · Férias são acumuladas à medida que o direito é adquirido · confirmado · nbc-receitas-e-passivos
+  → TG33-165-RESCISAO · Benefício rescisório: passivo quando a oferta não pode mais ser retirada · confirmado · nbc-receitas-e-passivos
+  → TG33-19-PLR · PLR e bônus são despesa, e só com obrigação e estimativa confiável · confirmado · nbc-receitas-e-passivos
+  → TG33-51-CONTRIBUICAO-DEFINIDA · Previdência de contribuição definida: despesa pela contribuição devida · confirmado · nbc-receitas-e-passivos
+  → TG33-57-BENEFICIO-DEFINIDO · Benefício definido: passivo atuarial líquido, com remensuração em ORA · confirmado · nbc-receitas-e-passivos
+  → TG47-105-SALDOS · Separar recebível, ativo de contrato e passivo de contrato · confirmado · nbc-receitas-e-passivos
+  → TG47-112A-CONCILIACAO · Nota concilia a receita fiscal com a receita contábil · confirmado · nbc-receitas-e-passivos
+  → TG47-114-NOTA · Nota de receita: abertura por categoria, saldos de contrato e obrigações a cumprir · confirmado · nbc-receitas-e-passivos
+  → TG47-20-MODIFICACAO · Aditivo é contrato novo se acrescenta item distinto a preço de mercado · confirmado · nbc-receitas-e-passivos
+  → TG47-22-OBRIGACOES · Separar cada bem ou serviço distinto prometido no contrato · confirmado · nbc-receitas-e-passivos
+  → TG47-31-CONTROLE · Receita é reconhecida quando o controle passa ao cliente · confirmado · nbc-receitas-e-passivos
+  → TG47-35-AO-LONGO-DO-TEMPO · Receita ao longo do tempo só se um de três critérios for atendido · confirmado · nbc-receitas-e-passivos
+  → TG47-47-PRECO · Preço da transação exclui o que é cobrado em nome de terceiros · confirmado · nbc-receitas-e-passivos
+  → TG47-56-VARIAVEL · Bônus, desconto e multa são estimados, com trava contra reversão · confirmado · nbc-receitas-e-passivos
+  → TG47-60-FINANCIAMENTO · Venda com financiamento relevante: receita pelo preço à vista e juros à parte · confirmado · nbc-receitas-e-passivos
+  → TG47-74-ALOCAR · Preço do pacote é dividido pelo preço individual de cada item · confirmado · nbc-receitas-e-passivos
+  → TG47-9-CONTRATO · Só há receita de contrato se cinco critérios forem atendidos · confirmado · nbc-receitas-e-passivos
+  → TG47-91-CUSTO-DE-OBTER · Comissão de venda pode ser ativo, se incremental e recuperável · confirmado · nbc-receitas-e-passivos
+  → TG47-95-CUSTO-DE-CUMPRIR · Custo para cumprir contrato é ativo só com três critérios · confirmado · nbc-receitas-e-passivos
+  → TG47-B21-DEVOLUCAO · Venda com direito de devolução: receita só do que deve ficar vendido · confirmado · nbc-receitas-e-passivos
+  → TG47-B28-GARANTIA · Garantia vendida à parte é receita futura; garantia comum é provisão · confirmado · nbc-receitas-e-passivos
+  → TG47-B34-PRINCIPAL-AGENTE · Quem não controla o bem antes da entrega é agente e reconhece só a comissão · confirmado · nbc-receitas-e-passivos
+  → TG47-B56-LICENCA · Licença: direito de acesso é ao longo do tempo; direito de uso é no momento · confirmado · nbc-receitas-e-passivos
+RESULTADO: FUNIL — 250 de 379 regras (porte grande · setor nenhum · ano 2026)
+
+## 18 · conferir fase final sem decisão · exit 1
+  → TG1002-23-7-NOTA-FISCAL está fora do funil do escopo (porte grande · setor nenhum · ano 2026) (A1)
+  → ITG1000-5D está fora do funil do escopo (porte grande · setor nenhum · ano 2026) (A2)
+  → ITG1000-6-PRESTACAO-PUBLICA está fora do funil do escopo (porte grande · setor nenhum · ano 2026) (A2)
+  → ITG1000-10-LUCRO-REAL está fora do funil do escopo (porte grande · setor nenhum · ano 2026) (A2)
+  → A1 (AT-009): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+  → A2 (novo): requisito que falta precisa citar regra do funil de uma base que algum AT toca (nbc-pequenas-e-micro, nbc-quadro-geral)
+  → A2 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 7 problema(s) (fase final)
+
+## 19 · fronteira --snapshot · exit 0
+  → 526 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: <C>/skill
+  → selo: ba91c3b4be7a74504f8b370bc1471784e81eb2bd9195b3c5089b3b71f72ef9c3
+  → skill: 6d1383b6154c6b95441e4451679393eea1b19beed36e96b42cf0fc2b57f1b1a8
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+## 20 · fronteira --comparar só o relatório · exit 0
+  → permitido: sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+
+## 21 · fronteira --comparar com arquivo a mais · exit 1
+  → criado: sdd/intruso.md
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+
+## 22 · gabarito dos 10 casos · exit 0
+RESULTADO: GABARITO APROVADO — 10 de 10 casos
+
+## 23 · gabarito --hash · exit 0
+K4SCUOUOX2KSXZU3EPITFQRGGMTMCAXDRJXJQA2QOWSNZK34TH6A
+
+## 24 · semente --conferir · exit 0
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 9 bases, 481 arquivos
+
+## 25 · semente --saida · exit 0
+  → <C>/semente-nova.json
+RESULTADO: SEMENTE GERADA — 9 bases, 481 arquivos
+
+   sha da semente gerada: f1882f349cd3e7c7
+
+## 27 · novidades com regra mudada pelo aluno · exit 0
+ℹ️ a semente da sdd-nbc-review 1.1.0 traz 1 regra(s) para decidir (0 nova(s) · 1 mudada(s)); a sua base não foi alterada.
+
+regra 1 de 1 · nbc-quadro-geral · ITG1000-10-LUCRO-REAL — Micro ou pequena no lucro real ou companhia fechada segue a Lei 6.404/76 e a norma mais adequada
+  Norma: ITG 1000, de 15/12/2022 · item 10
+  Vale: de 01/01/2023, sem data final
+  Tipo: mudada
+  Editada por você: sim (ITG1000-10-LUCRO-REAL)
+  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.
+  Hoje a sua base diz:
+      A pequena empresa e a microentidade qualificadas como companhia fechada ou tributadas pelo lucro real deverão seguir o que determina a Lei nº 6.404/76 e assim aplicar a norma contábil mais adequada.
+  A versão nova diz:
+      A pequena empresa e a microentidade qualificadas como companhia fechada ou tributadas pelo lucro real deverão seguir o que determina a Lei nº 6.404/76 e assim aplicar a norma contábil mais adequada.
+  Recomendada: adiar (você mudou a regra: compare com calma)
+  A skill recomenda; o contador decide e responde.
+
+  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 1 regra(s) para decidir
+
+## 28 · decidir recusar sem motivo · exit 1
+  → recusar pede --motivo <texto>: o motivo fica em sdd/NBC_SEMENTE.md
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+
+## 29 · decidir com quando inválido · exit 1
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+
+## 30 · decidir adiar · exit 0
+  → ITG1000-10-LUCRO-REAL adiada: volta na próxima revisão; a sua base não foi alterada
+RESULTADO: ADIADA — ITG1000-10-LUCRO-REAL
+
+## 31 · decidir trazer · exit 0
+  → ✅ ITG1000-10-LUCRO-REAL trazida para nbc-quadro-geral; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+  → → regenere o RULE_MAP com a sdd-kb: kb_normativo.py rule-map sdd/kb/nbc-quadro-geral (a sdd-kb não está instalada ao lado desta skill)
+RESULTADO: REGRA TRAZIDA — ITG1000-10-LUCRO-REAL
+
+## 32 · decidir trazer de novo · exit 0
+  → ℹ️ esta versão de ITG1000-10-LUCRO-REAL já foi decidida em 20/12/2026 (trazer); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+   árvore do projeto ao fim: 7abe4c8717c75106
+

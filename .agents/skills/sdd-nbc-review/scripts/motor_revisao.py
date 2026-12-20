@@ -1,0 +1,2686 @@
+"""motor_revisao.py — o motor comum das revisões do DEFINE contra uma base de regras (só biblioteca padrão, sem rede).
+
+Não edite a cópia que está dentro de uma skill: edite scripts/motor_revisao.py, no repositório do SDD Open, e rode
+scripts/gerar-motor-revisao.py, que copia este arquivo byte a byte para cada skill e grava o sha256 dele na entrada.
+
+Quem roda é a entrada da skill: ela confere o sha256 deste arquivo, lê o tema.json da própria pasta e chama
+main(tema, argv, doc=<docstring da entrada>, skill=<pasta da skill>, entrada=<caminho da entrada>). Tudo o que é de
+um tema (nomes, bases, perguntas do escopo, modo do funil, termos do alarme, textos) vem do tema.json.
+
+Exit: 0 ok · 1 reprovado · 3 escopo ausente · 64 uso.
+"""
+import base64
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import types
+import unicodedata
+from datetime import date, datetime, timezone
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+    except (AttributeError, ValueError):
+        pass
+
+EXIT_OK, EXIT_REPROVADO, EXIT_ESCOPO, EXIT_USO = 0, 1, 3, 64
+
+VEREDITOS = ("de acordo", "divergente", "incompleto", "fora da base")
+RESULTADOS = ("REVISADO", "NAO_SE_APLICA", "FORA_DA_JURISDICAO")
+DECISOES = ("aplicar", "recusar", "adiar")
+FORCA_CONFIRA = "Confira antes de aceitar"
+FORCA_CORRIGIR = "Corrigir"
+FORCA_CONFLITO = FORCA_CONFIRA + " — fontes em conflito"
+FRASE_FINAL = "A skill recomenda; o contador decide e responde."
+
+# recursos.tipos: o tipo do achado sai do veredito; a recomendação só por um dos 3 motivos fechados
+TIPO_DO_VEREDITO = {"divergente": "correção", "incompleto": "aprimoramento", "de acordo": "recomendação"}
+MOTIVOS = ("conflito entre fontes", "premissa ou data não confirmada", "regra que muda no período")
+MOTIVO_TRANSICAO = "regra que muda no período"
+
+# o tema da chamada, preenchido por configurar()
+T = types.SimpleNamespace()
+
+
+def configurar(tema, skill, entrada):
+    """Lê o tema.json e preenche T; fora da forma, exit 64."""
+    def falta(chave):
+        sair(EXIT_USO, "TEMA FORA DA FORMA", [f"tema.json sem a chave {chave}"])
+
+    if not isinstance(tema, dict):
+        falta("(raiz)")
+    for chave in ("nomes", "bases", "escopo", "funil", "alarme", "verbos", "textos"):
+        if chave not in tema:
+            falta(chave)
+    n = tema["nomes"]
+    for chave in ("skill", "script", "escopo", "relatorio", "semente", "variavel_semente", "tmp", "tema", "bases_glob",
+                  "n_bases"):
+        if chave not in n:
+            falta(f"nomes.{chave}")
+    T.tema = tema
+    T.skill = skill
+    T.entrada = entrada
+    T.skill_nome = n["skill"]
+    T.script = n["script"]
+    T.escopo_rel = n["escopo"]
+    T.escopo_arquivo = os.path.basename(n["escopo"])
+    T.relatorio = n["relatorio"]
+    T.semente_rel = n["semente"]
+    T.semente_padrao = os.path.join(skill, *n["semente"].split("/"))
+    T.var_semente = n["variavel_semente"]
+    T.tmp = n["tmp"]
+    T.nome_tema = n["tema"]
+    T.bases_glob = n["bases_glob"]
+    T.n_bases = n["n_bases"]
+    T.registro = n.get("registro")
+    T.registro_template = n.get("registro_template")
+    b = tema["bases"]
+    T.prefixo = b.get("prefixo")
+    T.lista = list(b.get("lista") or [])
+    T.propria = b.get("propria")
+    if not T.prefixo and not T.lista:
+        falta("bases.prefixo ou bases.lista")
+    e = tema["escopo"]
+    T.campos = e.get("campos") or falta("escopo.campos")
+    T.pergunta = e.get("pergunta") or falta("escopo.pergunta")
+    f = tema["funil"]
+    T.modo = f.get("modo")
+    if T.modo not in ("ano-e-fonte", "periodo-e-familia"):
+        falta("funil.modo (ano-e-fonte | periodo-e-familia)")
+    T.alcance = [(tuple(p), tuple(portes), setor) for p, portes, setor in f.get("alcance", [])]
+    demais = f.get("demais") or [[], None]
+    T.alcance_demais = (tuple(demais[0]), demais[1])
+    a = tema["alarme"]
+    T.alarme = [tuple(x) for x in a.get("termos", [])]
+    exc = a.get("excecao_orgao") or {}
+    T.alarme_excecao = exc.get("termo")
+    T.orgaos = tuple(exc.get("seguintes") or ())
+    T.jurisdicoes = tuple(tema.get("jurisdicoes") or ())
+    T.homonimos = tuple(tema.get("homonimos") or ())
+    T.forma_de_pais = tuple(tema.get("forma_de_pais") or ())
+    T.base_sempre_tocada = tema.get("base_sempre_tocada")
+    r = tema.get("recursos") or {}
+    T.tipos = bool(r.get("tipos"))
+    T.conflito = bool(r.get("conflito"))
+    T.data_base = bool(r.get("data_base"))
+    T.aviso_dias = r.get("aviso_base_velha_dias")
+    T.frase_final = bool(r.get("frase_final"))
+    T.conferido = bool(r.get("conferido"))
+    T.verbos = list(tema["verbos"])
+    T.textos = tema["textos"]
+    for chave in ("falta_bases", "ja_instalada", "termos_juris"):
+        if chave not in T.textos:
+            falta(f"textos.{chave}")
+    if T.prefixo:
+        T.re_base = re.escape(T.prefixo) + r"[^/]+"
+    else:
+        T.re_base = "(?:" + "|".join(re.escape(x) for x in T.lista) + ")"
+    T.re_regra_semente = re.compile(rf"({T.re_base})/rules/([^/]+)\.md")
+
+
+def base_do_tema(nome):
+    """A pasta é uma das bases do tema (nunca a base própria do aluno)."""
+    if T.prefixo:
+        return nome.startswith(T.prefixo)
+    return nome in T.lista
+
+
+# ── saída ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def sair(codigo, resultado, linhas=()):
+    for l in linhas:
+        print(f"  → {l}")
+    print(f"RESULTADO: {resultado}")
+    sys.exit(codigo)
+
+
+def uso(msg):
+    print(f"uso: {msg}", file=sys.stderr)
+    print(f"  → rode {T.script} --help para ver os verbos.", file=sys.stderr)
+    print("RESULTADO: ERRO DE USO", file=sys.stderr)
+    sys.exit(EXIT_USO)
+
+
+def ler(caminho):
+    with open(caminho, "r", encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def pode_gravar(caminho):
+    """O arquivo aceita escrita (ou, se ainda não existe, a pasta mais próxima que existe aceita)."""
+    if os.path.exists(caminho):
+        return os.access(caminho, os.W_OK)
+    pasta = os.path.dirname(os.path.abspath(caminho))
+    while not os.path.isdir(pasta):
+        pasta = os.path.dirname(pasta)
+    return os.access(pasta, os.W_OK | os.X_OK)
+
+
+def gravar(caminho, texto):
+    """Grava num arquivo ao lado e troca de uma vez: um disco cheio no meio deixa o arquivo como estava, nunca
+    cortado."""
+    os.makedirs(os.path.dirname(caminho) or ".", exist_ok=True)
+    tmp = f"{caminho}.{os.getpid()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="") as f:
+            f.write(texto)
+        if os.path.exists(caminho):
+            shutil.copymode(caminho, tmp)
+        os.replace(tmp, caminho)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+
+
+def sem_acento(texto, caixa=False):
+    """Minúsculas (ou, com caixa=True, a caixa como está) e sem acento, caractere a caractere: o índice de cada letra
+    é o mesmo do original."""
+    saida = []
+    for c in texto:
+        b = unicodedata.normalize("NFD", c)[0]
+        b = b if caixa else b.lower()
+        saida.append(b if len(b) == 1 else c)
+    return "".join(saida)
+
+
+# ── bases ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def bases_instaladas(raiz):
+    """As bases do tema que existem em sdd/kb/ (a base própria do aluno fica de fora)."""
+    kb = os.path.join(raiz, "sdd", "kb")
+    if not os.path.isdir(kb):
+        return []
+    return sorted(n for n in os.listdir(kb) if base_do_tema(n) and os.path.isdir(os.path.join(kb, n)))
+
+
+def ler_lista_yaml(valor):
+    """`[A, B]` → ['A', 'B']; vazio ou `[]` → []."""
+    v = (valor or "").strip()
+    if v.startswith("[") and v.endswith("]"):
+        v = v[1:-1]
+    return [x.strip().strip("\"'") for x in v.split(",") if x.strip().strip("\"'")]
+
+
+def ler_regra(texto):
+    """Frontmatter simples (sem PyYAML): regra, titulo, vigencia.de/ate, fonte.id, status, conflito_com."""
+    m = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", texto, re.S)
+    if not m:
+        return None
+    campos, pai = {}, None
+    for linha in m.group(1).splitlines():
+        if not linha.strip() or linha.lstrip().startswith("#"):
+            continue
+        mm = re.match(r"^( *)([A-Za-z_][\w-]*):\s*(.*)$", linha)
+        if not mm:
+            continue
+        ind, chave, valor = len(mm.group(1)), mm.group(2), mm.group(3).strip()
+        if len(valor) >= 2 and valor[0] == valor[-1] and valor[0] in "\"'":
+            valor = valor[1:-1]
+        if ind == 0:
+            pai = chave if valor == "" else None
+            campos[chave] = valor
+        elif pai:
+            campos[f"{pai}.{chave}"] = valor
+    nulo = lambda v: None if v in (None, "", "null", "~") else v
+    return {
+        "id": campos.get("regra", ""),
+        "titulo": campos.get("titulo", ""),
+        "de": nulo(campos.get("vigencia.de")),
+        "ate": nulo(campos.get("vigencia.ate")),
+        "fonte": campos.get("fonte.id", ""),
+        "localizador": campos.get("fonte.localizador", ""),
+        "status": campos.get("status", ""),
+        "substitui": nulo(campos.get("substitui")),
+        "conflito_com": ler_lista_yaml(campos.get("conflito_com")),
+    }
+
+
+def sem_cr(texto):
+    """O fim de linha do Windows não é edição; compara-se sempre com \n."""
+    return texto.replace("\r\n", "\n")
+
+
+def sha_texto(texto):
+    return hashlib.sha256(sem_cr(texto).encode("utf-8")).hexdigest()
+
+
+def base_pendente(raiz, base):
+    idx = os.path.join(raiz, "sdd", "kb", base, "index.md")
+    if not os.path.isfile(idx):
+        return True
+    return re.search(r"Revisado por:\**\s*PENDENTE DE REVIS", ler(idx)) is not None
+
+
+def data_base_de(raiz, base):
+    """A linha `Data-base:` do index.md da base (AAAA-MM-DD) ou None."""
+    idx = os.path.join(raiz, "sdd", "kb", base, "index.md")
+    if not os.path.isfile(idx):
+        return None
+    m = re.search(r"Data-base:\**\s*(\d{4}-\d{2}-\d{2})", ler(idx))
+    return m.group(1) if m else None
+
+
+def familias_de(raiz, base):
+    """[(prefixo, regimes, documentos)] do alcance.json da base; sem o arquivo, []."""
+    cam = os.path.join(raiz, "sdd", "kb", base, "alcance.json")
+    if not os.path.isfile(cam):
+        return []
+    try:
+        dado = json.loads(ler(cam))
+    except ValueError:
+        return []
+    out = []
+    for f in dado.get("familias", []) if isinstance(dado, dict) else []:
+        if isinstance(f, dict) and isinstance(f.get("prefixo"), str):
+            out.append((f["prefixo"], f.get("regimes", "todos"), f.get("documentos", "todos")))
+    return out
+
+
+def familia_da_regra(rid, familias):
+    """A família de prefixo mais longo que é igual ao id ou vem seguida de '-' no id; None se nenhuma casa."""
+    melhor = None
+    for prefixo, regimes, documentos in familias:
+        if rid == prefixo or rid.startswith(prefixo + "-"):
+            if melhor is None or len(prefixo) > len(melhor[0]):
+                melhor = (prefixo, regimes, documentos)
+    return melhor
+
+
+def carregar_regras_da_pasta(raiz, base, regras):
+    pasta = os.path.join(raiz, "sdd", "kb", base, "rules")
+    if not os.path.isdir(pasta):
+        return
+    familias = familias_de(raiz, base) if T.modo == "periodo-e-familia" and base != T.propria else []
+    for nome in sorted(os.listdir(pasta)):
+        if not nome.endswith(".md"):
+            continue
+        texto = ler(os.path.join(pasta, nome))
+        r = ler_regra(texto)
+        if not r:
+            continue
+        r["id"] = r["id"] or nome[:-3]
+        r["base"] = base
+        r["sha"] = sha_texto(texto)
+        if T.modo == "periodo-e-familia" and base != T.propria:
+            r["familia"] = familia_da_regra(r["id"], familias)
+        regras[r["id"]] = r
+
+
+def carregar_kb(raiz):
+    """(bases do tema, {id: regra}, bases pendentes de revisão). A base própria do aluno, quando o tema tem uma e ela
+    existe, entra nas regras (base = o nome dela), não na lista de bases."""
+    regras = {}
+    bases = bases_instaladas(raiz)
+    for base in bases:
+        carregar_regras_da_pasta(raiz, base, regras)
+    if T.propria and os.path.isdir(os.path.join(raiz, "sdd", "kb", T.propria)):
+        carregar_regras_da_pasta(raiz, T.propria, regras)
+    pendentes = [b for b in bases if base_pendente(raiz, b)]
+    return bases, regras, pendentes
+
+
+def alcance(fonte_id, base):
+    """(portes, setor) de uma regra pela fonte; a primeira linha da tabela que casa vence."""
+    for padroes, portes, setor in T.alcance:
+        for p in padroes:
+            if p.startswith("@"):
+                casa = base == p[1:]
+            elif p.endswith("*"):
+                casa = fonte_id.startswith(p[:-1])
+            else:
+                casa = fonte_id == p
+            if casa:
+                return portes, setor
+    return T.alcance_demais
+
+
+def na_vigencia(regra, ano):
+    de, ate = regra["de"], regra["ate"]
+    if de and de > f"{ano}-12-31":
+        return False
+    if ate and ate < f"{ano}-01-01":
+        return False
+    return True
+
+
+def no_periodo(regra, escopo):
+    de, ate = regra["de"], regra["ate"]
+    if de and escopo["ate"] and de > escopo["ate"]:
+        return False
+    if ate and ate < escopo["de"]:
+        return False
+    return True
+
+
+def cruza(valor, escolhidos):
+    if valor == "todos":
+        return True
+    lista = valor if isinstance(valor, list) else [valor]
+    return bool(set(lista) & set(escolhidos))
+
+
+def no_funil(regra, escopo):
+    if T.modo == "periodo-e-familia":
+        if not no_periodo(regra, escopo):
+            return False
+        if regra["base"] == T.propria:
+            return True
+        fam = regra.get("familia")
+        if fam is None:
+            return True   # sem família no alcance.json: entra, marcada (nada some em silêncio)
+        return cruza(fam[1], escopo["regimes"]) and cruza(fam[2], escopo["documentos"])
+    if not na_vigencia(regra, escopo["ano"]):
+        return False
+    portes, setor = alcance(regra["fonte"], regra["base"])
+    if not set(portes) & set(escopo["porte"]):
+        return False
+    return setor is None or setor in escopo["setor"]
+
+
+def funil(regras, escopo):
+    return {i: r for i, r in regras.items() if no_funil(r, escopo)}
+
+
+def muda_no_periodo(regra, escopo):
+    """A vigência começa ou acaba dentro do período; fim do período None = aberto."""
+    de, ate = regra["de"], regra["ate"]
+    ini, fim = escopo["de"], escopo["ate"]
+    comeca = bool(de) and de > ini and (fim is None or de <= fim)
+    acaba = bool(ate) and ate >= ini and (fim is None or ate < fim)
+    return comeca or acaba
+
+
+# ── escopo ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+def data_valida(v):
+    try:
+        date.fromisoformat(v)
+    except (TypeError, ValueError):
+        return False
+    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", v))
+
+
+def ler_escopo(raiz):
+    """(escopo, faltas), com os campos de tema.escopo.campos."""
+    caminho = os.path.join(raiz, *T.escopo_rel.split("/"))
+    if not os.path.isfile(caminho):
+        return None, [f"{T.escopo_rel} não existe"]
+    texto = ler(caminho)
+
+    def campo(nome):
+        m = re.search(rf"^\s*[-*]?\s*\**{nome}:\**\s*(.*)$", texto, re.M | re.I)
+        if not m:
+            return None
+        v = re.sub(r"\(.*?\)", "", m.group(1)).strip()
+        return v or None
+
+    faltas, escopo = [], {}
+    for c in T.campos:
+        nome, chave, tipo = c["nome"], c["chave"], c["tipo"]
+        v = campo(nome)
+        if tipo == "lista":
+            validos = tuple(c["valores"])
+            itens = [sem_acento(x).strip() for x in re.split(r"[,;]", v)] if v else []
+            itens = [x for x in itens if x]
+            if not itens or any(x not in validos for x in itens):
+                faltas.append(f"{nome} ausente ou fora de {' · '.join(validos)}")
+            escopo[chave] = itens
+        elif tipo == "ano":
+            if v and re.fullmatch(r"\d{4}", v):
+                escopo[chave] = int(v)
+            else:
+                faltas.append(f"{nome} ausente ou fora da forma AAAA")
+        elif tipo == "periodo":
+            m = re.fullmatch(r"de\s+(\S+)\s+ate\s+(\S+)", sem_acento(v or "").strip())
+            if not m or not data_valida(m.group(1)) or not (m.group(2) == "aberto" or data_valida(m.group(2))):
+                faltas.append(f"{nome} ausente ou fora da forma 'de AAAA-MM-DD até AAAA-MM-DD' (ou 'até aberto')")
+                continue
+            ini, fim = m.group(1), (None if m.group(2) == "aberto" else m.group(2))
+            if fim is not None and fim < ini:
+                faltas.append(f"{nome} com o fim ({fim}) antes do início ({ini})")
+                continue
+            escopo["de"], escopo["ate"] = ini, fim
+    return (None, faltas) if faltas else (escopo, [])
+
+
+def exigir_escopo(raiz):
+    escopo, faltas = ler_escopo(raiz)
+    if escopo is None:
+        sair(EXIT_ESCOPO, "ESCOPO AUSENTE", faltas + [T.pergunta])
+    return escopo
+
+
+def exigir_bases(raiz):
+    bases, regras, pendentes = carregar_kb(raiz)
+    if not bases:
+        sair(EXIT_REPROVADO, "BASE NÃO INSTALADA",
+             [f"nenhuma pasta {T.bases_glob} no projeto → rode {T.script} instalar <raiz>"])
+    return bases, regras, pendentes
+
+
+def descreve_escopo(e):
+    partes = []
+    for c in T.campos:
+        rotulo = c.get("rotulo", c["chave"])
+        if c["tipo"] == "lista":
+            partes.append(f"{rotulo} {', '.join(e[c['chave']])}")
+        elif c["tipo"] == "ano":
+            partes.append(f"{rotulo} {e[c['chave']]}")
+        else:
+            partes.append(f"{rotulo} de {e['de']} até {e['ate'] or 'aberto'}")
+    return " · ".join(partes)
+
+
+# ── instalar ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+INDEX_NOVO = """# Índice das bases de conhecimento deste projeto.
+# Um domínio que existe em pasta mas não está aqui é invisível — por isso o registro é obrigatório.
+
+version: "1.0"
+
+# Limites de tamanho, em linhas.
+limits:
+  quick_reference: 100
+  concept: 150
+  pattern: 200
+
+domains:
+"""
+
+
+def carregar_semente(caminho):
+    try:
+        s = json.loads(ler(caminho))
+    except (OSError, ValueError) as e:
+        sair(EXIT_USO, "SEMENTE ILEGÍVEL", [f"{caminho}: {e}"])
+    if s.get("formato") != 1 or not isinstance(s.get("arquivos"), dict) or not isinstance(s.get("dominios"), dict):
+        sair(EXIT_USO, "SEMENTE FORA DA FORMA", [f"{caminho}: esperado formato 1 com 'dominios' e 'arquivos'"])
+    if not isinstance(s.get("historico"), dict):   # semente sem histórico
+        s["historico"] = {}
+    return s
+
+
+def registrar_dominios(index_txt, dominios):
+    """Acrescenta as entradas que faltam sob `domains:`, sem apagar nenhuma."""
+    faltam = [n for n in sorted(dominios) if not re.search(rf"^  {re.escape(n)}:\s*$", index_txt, re.M)]
+    if not faltam:
+        return index_txt, []
+    bloco = "".join(dominios[n].rstrip("\n") + "\n" for n in faltam)
+    linhas = index_txt.splitlines(keepends=True)
+    pos = None
+    for i, l in enumerate(linhas):
+        if re.match(r"^domains:\s*(\{\s*\}|\[\s*\])?\s*(#.*)?$", l):
+            if re.search(r"[\[{]", l):
+                linhas[i] = "domains:\n"
+            pos = i + 1
+            while pos < len(linhas) and (linhas[pos].startswith((" ", "\t")) or not linhas[pos].strip()):
+                pos += 1
+            while pos > i + 1 and not linhas[pos - 1].strip():   # linhas em branco do fim ficam depois do bloco
+                pos -= 1
+            break
+    if pos is None:
+        texto = index_txt
+        if texto and not texto.endswith("\n"):
+            texto += "\n"
+        return texto + "\ndomains:\n" + bloco, faltam
+    if pos > 0 and not linhas[pos - 1].endswith("\n"):
+        linhas[pos - 1] += "\n"
+    linhas.insert(pos, bloco)
+    return "".join(linhas), faltam
+
+
+def cmd_instalar(args):
+    if len(args) != 1:
+        uso(f"{T.script} instalar <raiz>")
+    raiz = args[0]
+    if not os.path.isdir(raiz):
+        uso(f"raiz inexistente: {raiz}")
+    semente = carregar_semente(os.environ.get(T.var_semente, T.semente_padrao))
+    existentes = bases_instaladas(raiz)
+    kb = os.path.join(raiz, "sdd", "kb")
+    if existentes:
+        linhas = [T.textos["ja_instalada"].format(n=len(existentes))]
+        if "novidades" not in T.verbos:
+            if T.textos.get("sem_novidades"):
+                linhas.append(T.textos["sem_novidades"])
+            sair(EXIT_OK, "BASE JÁ INSTALADA", linhas)
+        # a mesma conta do `novidades`: fim de linha do Windows não conta, recusada com o mesmo texto não volta
+        novas, mudadas = {}, {}
+        for item in calcular_novidades(raiz, semente, ler_registro(raiz)[1])[0]:
+            alvo = novas if item["tipo"] == "nova" else mudadas
+            alvo[item["base"]] = alvo.get(item["base"], 0) + 1
+        total_n, total_m = sum(novas.values()), sum(mudadas.values())
+        if total_n or total_m:
+            linhas.append(f"a semente desta versão traz {total_n} regra(s) nova(s) e {total_m} mudada(s) em relação à sua base:")
+            for b in sorted(set(novas) | set(mudadas)):
+                linhas.append(f"{b}: {novas.get(b, 0)} nova(s) · {mudadas.get(b, 0)} mudada(s)")
+            linhas.append(f"a sua base não foi alterada: veja cada uma com `{T.script} novidades <raiz>` e decida uma "
+                          "por vez com `decidir` (trazer · recusar · adiar)")
+        else:
+            linhas.append("a semente desta versão não traz regra nova nem mudada em relação à sua base")
+        sair(EXIT_OK, "BASE JÁ INSTALADA", linhas)
+
+    for rel, texto in sorted(semente["arquivos"].items()):
+        partes = rel.split("/")
+        if rel.startswith("/") or ".." in partes or not base_do_tema(partes[0]):
+            sair(EXIT_USO, "SEMENTE FORA DA FORMA", [f"caminho recusado na semente: {rel}"])
+        gravar(os.path.join(kb, *partes), texto)
+    index = os.path.join(kb, "_index.yaml")
+    atual = ler(index) if os.path.isfile(index) else INDEX_NOVO
+    novo, registradas = registrar_dominios(atual, semente["dominios"])
+    if novo != atual or not os.path.isfile(index):
+        gravar(index, novo)
+    bases = sorted({r.split("/")[0] for r in semente["arquivos"]})
+    n_regras = sum(1 for r in semente["arquivos"] if T.re_regra_semente.fullmatch(r))
+    sair(EXIT_OK, f"INSTALADO — {len(bases)} bases, {n_regras} regras", [
+        f"bases em sdd/kb/: {', '.join(bases)}",
+        f"{len(registradas)} registrada(s) em sdd/kb/_index.yaml (nenhum domínio existente foi apagado)",
+        "a base agora é sua: revise cada uma e troque 'PENDENTE DE REVISÃO' pelo seu nome no index.md",
+    ])
+
+
+# ── interpretações adotadas (recursos.conflito) ──────────────────────────────────────────────────────────────
+
+RE_QUANDO = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z")
+CAMPOS_INTERPRETACAO = ("regra", "versao", "leitura", "data_base", "quem", "quando", "motivo", "relatorio")
+FORMA_INTERPRETACAO = {"versao": r"[0-9a-f]{64}", "data_base": r"\d{4}-\d{2}-\d{2}", "quando": RE_QUANDO.pattern}
+CAB_INTERPRETACOES = ("| Regra | Versão (sha256) | Leitura adotada | Data-base | Quem | Quando (UTC) | Motivo | Relatório "
+                      "| Situação |\n|---|---|---|---|---|---|---|---|---|\n")
+
+
+def caminho_interpretacoes(raiz):
+    return os.path.join(raiz, "sdd", "kb", T.propria, "interpretacoes.md") if T.propria else None
+
+
+def ler_interpretacoes(raiz):
+    """[{regra, versao, leitura, data_base, quem, quando, motivo, relatorio, situacao, linha}] da tabela."""
+    cam = caminho_interpretacoes(raiz)
+    if not cam or not os.path.isfile(cam):
+        return []
+    out = []
+    nomes = CAMPOS_INTERPRETACAO + ("situacao",)
+    for i, c in linhas_tabela(ler(cam)):
+        if len(c) < 9 or c[0] in ("Regra", "") or re.fullmatch(r":?-+:?", c[0]):
+            continue
+        item = dict(zip(nomes, [x.strip() for x in c[:9]]))
+        item["linha"] = i
+        out.append(item)
+    return out
+
+
+def situacao(interp, regras):
+    if any(not interp[c] or interp[c] in VAZIO for c in CAMPOS_INTERPRETACAO):
+        return "incompleta"
+    if any(not re.fullmatch(padrao, interp[c]) for c, padrao in FORMA_INTERPRETACAO.items()):
+        return "incompleta"
+    if interp["situacao"] != "válida":
+        return "substituída"
+    if interp["regra"] not in regras or regras[interp["regra"]]["sha"] != interp["versao"]:
+        return "vencida"
+    return "válida"
+
+
+def situacoes(interps, regras):
+    """A situação calculada de cada interpretação; duas válidas para a mesma regra e versão viram `duplicada`."""
+    sits = [situacao(x, regras) for x in interps]
+    chaves = {}
+    for i, (x, s) in enumerate(zip(interps, sits)):
+        if s == "válida":
+            chaves.setdefault((x["regra"], x["versao"]), []).append(i)
+    for idxs in chaves.values():
+        if len(idxs) > 1:
+            for i in idxs:
+                sits[i] = "duplicada"
+    return sits
+
+
+def interpretacao_valida(interps, sits, rid):
+    """A interpretação válida da regra (com a versão de hoje), ou None."""
+    for x, s in zip(interps, sits):
+        if s == "válida" and x["regra"] == rid:
+            return x
+    return None
+
+
+def duplicadas(interps, sits):
+    out = {}
+    for x, s in zip(interps, sits):
+        if s == "duplicada":
+            out.setdefault(x["regra"], []).append(x)
+    return out
+
+
+# ── funil ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def linha_do_funil(r, datas):
+    if T.modo != "periodo-e-familia":
+        return f"{r['id']} · {r['titulo']} · {r['status']} · {r['base']}"
+    if r["base"] == T.propria:
+        return f"{r['id']} · {r['titulo']} · {r['status']} · {r['base']} · regra sua"
+    linha = f"{r['id']} · {r['titulo']} · {r['status']} · {r['base']} · data-base {datas.get(r['base']) or '—'}"
+    return linha + (" · sem alcance" if r.get("familia") is None else "")
+
+
+def cmd_funil(args):
+    if len(args) != 1:
+        uso(f"{T.script} funil <raiz>")
+    raiz = args[0]
+    escopo = exigir_escopo(raiz)
+    bases, regras, _ = exigir_bases(raiz)
+    f = funil(regras, escopo)
+    datas = {b: data_base_de(raiz, b) for b in bases}
+    linhas = [linha_do_funil(r, datas) for r in sorted(f.values(), key=lambda r: (r["base"], r["id"]))]
+    if T.conflito:
+        interps = ler_interpretacoes(raiz)
+        sits = situacoes(interps, regras)
+        for x, s in zip(interps, sits):
+            if s != "substituída":
+                linhas.append(f"INTERPRETAÇÃO · {x['regra']} · leitura {x['leitura'] or '—'} · {s}")
+        dup = duplicadas(interps, sits)
+        if dup:
+            sair(EXIT_REPROVADO, f"INTERPRETAÇÃO DUPLICADA — {len(dup)} regra(s)", linhas + [
+                f"{rid}: {len(xs)} interpretações válidas ({' · '.join('leitura ' + x['leitura'] for x in xs)}); "
+                "nenhuma vale até ficar uma só" for rid, xs in sorted(dup.items())])
+    sair(EXIT_OK, f"FUNIL — {len(f)} de {len(regras)} regras ({descreve_escopo(escopo)})", linhas)
+
+
+# ── conferir ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+SEG = r"[A-Z0-9]+(?:\.[A-Z0-9]+)*"   # segmento do id; o ponto só entre dígitos/letras (TG48-3.1.1-RECONHECER)
+RE_ID = re.compile(rf"\[([A-Z][A-Z0-9]*(?:-{SEG})+)\]")
+RE_ID_SOLTO = re.compile(rf"^[A-Z][A-Z0-9]*(?:-{SEG})+$")
+VAZIO = ("", "—", "-", "…", "...", "{…}")
+
+
+RE_ID_NO_TEXTO = re.compile(rf"(?<![A-Za-z0-9.-])[A-Z][A-Z0-9]*(?:-{SEG})+(?![.-]?[A-Za-z0-9])")
+RE_ID_NO_ALVO = re.compile(r"rules/([A-Za-z][A-Za-z0-9.-]*?)\.md", re.I)
+RE_LEITURA = re.compile(r"^\s*-\s*\*\*Leitura ([A-Z]) — ([^:*]+?):\*\*\s*(.*)$", re.M)
+
+
+def sem_extensao(t):
+    """O id solto de um alvo `rules/<ID>.MD` vem com a extensão (o ponto vale dentro do id): tira."""
+    return t[:-3] if t.upper().endswith(".MD") else t
+
+
+def ids_de(texto):
+    """Todo id citado: no rótulo, no alvo `rules/<ID>.md` de qualquer link e solto, com qualquer pontuação em volta."""
+    ids = []
+    for t in RE_ID_NO_ALVO.findall(texto) + RE_ID_NO_TEXTO.findall(texto):
+        t = sem_extensao(t)
+        if RE_ID_SOLTO.match(t) and t not in ids:
+            ids.append(t)
+    return ids
+
+
+RE_ROTULO = re.compile(r"\[\s*([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)+)\s*\]")
+SECOES_COM_ID_SOLTO = ("Achados", "Vereditos por AT", "Fora da base", "Regra delegada")
+
+
+def familia(rid):
+    """As letras do começo do id: TG1001-10-12 → TG."""
+    m = re.match(r"[A-Z]+", rid)
+    return m.group(0) if m else ""
+
+
+def ids_no_relatorio(texto):
+    """Toda citação do relatório. Devolve (links, soltos): links `rules/<ID>.md` no texto inteiro, que sempre se
+    conferem; rótulos `[ID]` no texto inteiro e ids soltos nas seções de achados, vereditos, fora da base e regra
+    delegada, que o `conferir` só trata como regra quando são de uma família de ids da base. A linha `Decisão` e o
+    `Motivo` do cabeçalho ficam de fora: são texto livre do aluno. Ids de AT e de achado não contam."""
+    sem_decisao = re.sub(r"^\s*-\s*\*\*Decisão:\*\*.*$", "", texto, flags=re.M)
+    links = limpa_ids(RE_ID_NO_ALVO.findall(sem_decisao))
+    soltos = RE_ROTULO.findall(sem_decisao)
+    sec = secoes(sem_decisao)
+    for nome in SECOES_COM_ID_SOLTO:
+        soltos += RE_ID_NO_TEXTO.findall(sec.get(nome, ""))
+    return links, limpa_ids(soltos)
+
+
+def limpa_ids(achados):
+    ids = []
+    for t in achados:
+        t = sem_extensao(t)
+        if re.fullmatch(r"(?:AT|A)-?\d+", t, re.I):
+            continue
+        t = t.upper() if RE_ID_SOLTO.match(t.upper()) else t
+        if RE_ID_SOLTO.match(t) and t not in ids:
+            ids.append(t)
+    return ids
+
+
+def ats_do_define(texto):
+    vistos = []
+    for m in re.finditer(r"^\|\s*\**\s*(AT-\d+)\s*\**\s*\|", texto, re.M):
+        if m.group(1) not in vistos:
+            vistos.append(m.group(1))
+    return vistos
+
+
+def secoes(texto):
+    """{título de ## : corpo}."""
+    out, atual, buf = {}, None, []
+    for l in texto.splitlines():
+        m = re.match(r"^##\s+(?!#)(.*?)\s*$", l)
+        if m:
+            if atual is not None:
+                out[atual] = "\n".join(buf)
+            atual, buf = m.group(1), []
+        elif atual is not None:
+            buf.append(l)
+    if atual is not None:
+        out[atual] = "\n".join(buf)
+    return out
+
+
+def cabecalho(texto, campo):
+    m = re.search(rf"^\*\*{campo}:\*\*\s*(.*?)\s*$", texto, re.M)
+    return m.group(1) if m else None
+
+
+def item_do_achado(b, nome):
+    m = re.search(rf"^\s*-\s*\*\*{nome}:\*\*\s*(.*?)\s*$", b, re.M)
+    return m.group(1) if m else None
+
+
+def ler_decisao(texto_linha):
+    campos = "Quem|Quando|Motivo|Leitura escolhida" if T.conflito else "Quem|Quando|Motivo"
+    partes = {}
+    pedacos = re.split(rf"\s+·\s+\*\*({campos}):\*\*", texto_linha)
+    partes["Decisão"] = pedacos[0]
+    for k in range(1, len(pedacos) - 1, 2):
+        partes[pedacos[k]] = pedacos[k + 1]
+    limpo = lambda v: (v or "").strip().strip("*").strip()
+    dec = {
+        "decisao": limpo(partes.get("Decisão")).lower(),
+        "quem": limpo(partes.get("Quem")),
+        "quando": limpo(partes.get("Quando")),
+        "motivo": limpo(partes.get("Motivo")),
+    }
+    if T.conflito:
+        dec["leitura"] = limpo(partes.get("Leitura escolhida"))
+    return dec
+
+
+def ler_relatorio(texto):
+    """Lê as âncoras do relatório. Devolve (dados, problemas de forma)."""
+    prob = []
+    d = {"resultado": None, "bases": None, "motivo": None, "achados": [], "vereditos": [],
+         "citadas": ids_no_relatorio(texto)}   # (links, soltos)
+    r = cabecalho(texto, "Resultado")
+    if r is None:
+        prob.append("falta a linha **Resultado:**")
+    else:
+        r = r.split()[0] if r.split() else ""
+        if r not in RESULTADOS:
+            prob.append(f"Resultado '{r}' fora de {' | '.join(RESULTADOS)}")
+        d["resultado"] = r
+    d["bases"] = cabecalho(texto, "Bases")
+    if d["bases"] is None:
+        prob.append(T.textos["falta_bases"])
+    d["motivo"] = cabecalho(texto, "Motivo")
+
+    sec = secoes(texto)
+    corpo_achados = sec.get("Achados")
+    if corpo_achados is None:
+        prob.append("falta a seção ## Achados")
+        corpo_achados = ""
+    blocos = re.split(r"^(?=###\s)", corpo_achados, flags=re.M)
+    for b in blocos:
+        if not b.startswith("###"):
+            continue
+        titulo = b.splitlines()[0]
+        if T.tipos:
+            m = re.match(r"^###\s+(A\d+)\s+·\s+(AT-\d+|novo)\s+·\s+([^·]+?)\s+·\s+([^·]+?)\s+·\s+(.+?)\s*$", titulo)
+            forma = "'### A<n> · <AT|novo> · <veredito> · <tipo> · <força>'"
+        else:
+            m = re.match(r"^###\s+(A\d+)\s+·\s+(AT-\d+|novo)\s+·\s+([^·]+?)\s+·\s+(.+?)\s*$", titulo)
+            forma = "'### A<n> · <AT|novo> · <veredito> · <força>'"
+        if not m:
+            prob.append(f"achado fora da forma {forma}: {titulo.strip()}")
+            continue
+        forca_txt = m.group(m.lastindex).strip()
+        if forca_txt.startswith(FORCA_CONFIRA):
+            forca = FORCA_CONFIRA
+        elif forca_txt == FORCA_CORRIGIR:
+            forca = FORCA_CORRIGIR
+        else:
+            forca = None
+        ach = {"id": m.group(1), "at": m.group(2), "veredito": m.group(3).strip(), "forca": forca,
+               "forca_txt": forca_txt, "regras": [], "decisao": None}
+        if T.tipos:
+            ach["tipo"] = m.group(4).strip()
+            ach["motivo_rec"] = item_do_achado(b, "Motivo da recomendação")
+            ach["premissa"] = item_do_achado(b, "Premissa sugerida")
+        mr = re.search(r"^\s*-\s*\*\*Regras:\*\*(.*)$", b, re.M)
+        if mr:
+            ach["regras"] = ids_de(mr.group(1))
+            ach["regras_linha"] = mr.group(1)
+        if T.conflito:
+            ach["leituras"] = [(x.group(1), x.group(2).strip(), x.group(3).strip()) for x in RE_LEITURA.finditer(b)]
+        md = re.search(r"^\s*-\s*\*\*Decisão:\*\*(.*)$", b, re.M)
+        if md:
+            ach["decisao"] = ler_decisao(md.group(1))
+        d["achados"].append(ach)
+
+    corpo_v = sec.get("Vereditos por AT")
+    if corpo_v is None:
+        d["vereditos"] = None
+    else:
+        for l in corpo_v.splitlines():
+            celulas = [c.strip() for c in l.strip().strip("|").split("|")] if l.strip().startswith("|") else []
+            if len(celulas) < 2 or not re.fullmatch(r"\**AT-\d+\**", celulas[0]):
+                continue
+            d["vereditos"].append({
+                "at": celulas[0].strip("*"),
+                "veredito": celulas[1].strip("*").strip(),
+                "regras": ids_de(celulas[2]) if len(celulas) > 2 else [],
+                "achado": celulas[3] if len(celulas) > 3 else "",
+            })
+    if T.data_base:
+        d["data_revisao"] = cabecalho(texto, "Data da revisão")
+        d["data_base"] = cabecalho(texto, "Data-base")
+        depois_titulo = [l for l in texto.splitlines()[1:] if l.strip()]
+        d["primeira_linha"] = depois_titulo[0] if depois_titulo else ""
+    if T.frase_final:
+        ultimas = [l.strip().strip("*").strip() for l in texto.splitlines() if l.strip()]
+        d["frase_final"] = bool(ultimas) and ultimas[-1] == FRASE_FINAL
+    return d, prob
+
+
+def alarme(define_txt):
+    """Termos do alarme achados no DEFINE, sem a exceção do órgão (quando o tema tem uma)."""
+    norm = sem_acento(define_txt)
+    achados = []
+    for rotulo, padrao in T.alarme:
+        # entre as palavras do termo vale qualquer espaço, inclusive a quebra de linha
+        flexivel = padrao.replace(" ", r"\s+")
+        for m in re.finditer(rf"(?<![\w]){flexivel}(?![\w])", norm):
+            if T.alarme_excecao and rotulo == T.alarme_excecao and receita_orgao(define_txt, norm, m.start(), m.end()):
+                continue
+            achados.append(rotulo)
+            break
+    return achados
+
+
+def receita_orgao(orig, norm, ini, fim):
+    """Só o termo seguido de um dos órgãos do tema (Federal, Estadual, Municipal) é o órgão; todo outro dispara."""
+    seguinte = re.match(r"\s+(\w+)", norm[fim:])
+    return bool(seguinte) and seguinte.group(1) in T.orgaos
+
+
+def jurisdicao_ok(relatorio_txt, define_txt):
+    """(ok, motivo): a linha `**Jurisdição:** "<trecho>"` cita um trecho literal do DEFINE que nomeia país ou órgão
+    estrangeiro da lista do tema."""
+    valor = cabecalho(relatorio_txt, "Jurisdição")
+    if valor is None:
+        return False, "falta a linha **Jurisdição:**"
+    m = re.fullmatch(r'["“](.+)["”]', valor.strip())
+    if not m or not m.group(1).strip():
+        return False, 'a linha **Jurisdição:** não traz o trecho entre aspas'
+    junta = lambda t: re.sub(r"\s+", " ", t).strip()
+    trecho = junta(m.group(1))
+    if trecho not in junta(define_txt):
+        return False, f'o trecho "{trecho}" não está no DEFINE'
+    norm = sem_acento(trecho, caixa=True)
+    for nome in T.jurisdicoes:
+        padrao = r"\s+".join(re.escape(p) for p in sem_acento(nome, caixa=True).split())
+        for achado in re.finditer(rf"(?<!\w){padrao}(?!\w)", norm):
+            if nome not in T.homonimos:
+                return True, None
+            antes = re.search(r"(?:^|\s)(\w+)\s+$", norm[:achado.start()])
+            if antes and antes.group(1).lower() in T.forma_de_pais:
+                return True, None
+    return False, f'o trecho "{trecho}" não nomeia país ou órgão estrangeiro da lista da skill'
+
+
+def motivo_sustentado(motivo, regras_citadas, regras, escopo):
+    if motivo == "conflito entre fontes":
+        return any(regras[r]["conflito_com"] for r in regras_citadas if r in regras)
+    if motivo == "premissa ou data não confirmada":
+        return any(regras[r]["status"] == "premissa" for r in regras_citadas if r in regras)
+    if motivo == "regra que muda no período":
+        return any(muda_no_periodo(regras[r], escopo) for r in regras_citadas if r in regras)
+    return False
+
+
+def dias_entre(a, b):
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+def conferir_datas(d, datas, hoje, fase):
+    """AT-010: a data-base mais antiga das bases do tema, a idade em dias e o aviso de base velha."""
+    prob = []
+    validas = sorted(x for x in datas.values() if x)
+    if not validas:
+        return ["as bases instaladas não têm a linha Data-base: no index.md"]
+    mais_antiga = validas[0]
+    dr = d.get("data_revisao")
+    if not dr or not data_valida(dr.strip()):
+        prob.append("falta a linha **Data da revisão:** AAAA-MM-DD")
+        return prob
+    dr = dr.strip()
+    if fase == "revisor" and dr != hoje:
+        prob.append(f"Data da revisão {dr}: na fase revisor é o dia de hoje ({hoje}, UTC)")
+    idade = dias_entre(mais_antiga, dr)
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\s*·\s*(\d+)\s+dias?", (d.get("data_base") or "").strip())
+    if not m or m.group(1) != mais_antiga or int(m.group(2)) != idade:
+        prob.append(f"linha Data-base: esperado '{mais_antiga} · {idade} {'dia' if idade == 1 else 'dias'}' "
+                    "(a data-base mais antiga das bases e a idade na data da revisão)")
+    if T.aviso_dias is not None and idade > T.aviso_dias and not d.get("primeira_linha", "").startswith("> ⚠️ Base com"):
+        prob.append(f"base com {idade} dias (mais de {T.aviso_dias}): a 1ª linha depois do título tem de ser o aviso "
+                    f"'> ⚠️ Base com {idade} dias: pode haver nota técnica nova depois de {mais_antiga}. …'")
+    return prob
+
+
+def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, contexto=None):
+    """Devolve (problemas, dados do relatório). `contexto` (recursos novos): {datas, hoje, interps, relatorio}."""
+    contexto = contexto or {}
+    d, prob = ler_relatorio(relatorio_txt)
+    funil_ids = set(funil(regras, escopo))
+    res = d["resultado"]
+
+    # a linha das bases não revisadas
+    if d["bases"] is not None:
+        n, total = len(pendentes), len(bases)
+        linha = d["bases"]
+        if n:
+            if f"{n} das {total} bases ainda não foram revisadas por você" not in linha:
+                prob.append(f"linha Bases: esperado '{n} das {total} bases ainda não foram revisadas por você: <nomes>'")
+            faltam = [b for b in pendentes if b not in linha]
+            if faltam:
+                prob.append(f"linha Bases sem o nome de: {', '.join(faltam)}")
+        elif "ainda não" in linha or "foram revisadas por você" not in linha:
+            prob.append(f"linha Bases: esperado 'As {total} bases foram revisadas por você.'")
+
+    if T.data_base:
+        prob += conferir_datas(d, contexto.get("datas", {}), contexto.get("hoje"), fase)
+    if T.frase_final and not d.get("frase_final"):
+        prob.append(f"falta a última linha '{FRASE_FINAL}'")
+
+    if res in ("NAO_SE_APLICA", "FORA_DA_JURISDICAO") and (d["motivo"] or "").strip() in VAZIO:
+        prob.append(f"Resultado {res} sem **Motivo:** de 1 linha")
+
+    # N.A. com termo do alarme
+    if res == "NAO_SE_APLICA":
+        termos = alarme(define_txt)
+        if termos:
+            prob.append(f"N.A. recusado: o DEFINE contém termo(s) do alarme: {', '.join(termos)} → revise")
+
+    # fora da jurisdição com termo do alarme exige o trecho do DEFINE que nomeia a outra jurisdição
+    if res == "FORA_DA_JURISDICAO":
+        termos = alarme(define_txt)
+        if termos:
+            juris_ok, falta = jurisdicao_ok(relatorio_txt, define_txt)
+            if not juris_ok:
+                prob.append(f"fora da jurisdição sem o trecho do DEFINE que nomeia o país ({falta}); achei termos "
+                            f"{T.textos['termos_juris']}: {', '.join(termos)} → revise o DEFINE ou cite o trecho na "
+                            "linha Jurisdição")
+
+    # citação inexistente ou fora do funil
+    citadas = []
+    for a in d["achados"]:
+        citadas += [(rid, a["id"]) for rid in a["regras"]]
+    for v in d["vereditos"] or []:
+        citadas += [(rid, v["at"]) for rid in v["regras"]]
+    links, soltos = d["citadas"]
+    familias = {familia(r) for r in regras}
+    # os ids de fonte das leituras de um conflito (conflito_com) não são regra: não se conferem como citação
+    fontes = {f for r in regras.values() for f in r.get("conflito_com", []) if f not in regras} if T.conflito else set()
+    citadas += [(rid, "citada no relatório") for rid in links]
+    citadas += [(rid, "citada no relatório") for rid in soltos if familia(rid) in familias and rid not in fontes]
+    ruins = {}
+    for rid, onde in citadas:
+        if rid not in regras:
+            ruins.setdefault(rid, f"{rid} não existe em sdd/kb/ do projeto ({onde})")
+            continue
+        if rid not in funil_ids:
+            ruins.setdefault(rid, f"{rid} está fora do funil do escopo ({descreve_escopo(escopo)}) ({onde})")
+    prob += list(ruins.values())
+
+    # um veredito por AT
+    ats = ats_do_define(define_txt)
+    if res == "REVISADO":
+        if d["vereditos"] is None:
+            prob.append("falta a seção ## Vereditos por AT")
+        else:
+            por_at = {}
+            for v in d["vereditos"]:
+                por_at.setdefault(v["at"], []).append(v)
+            for at in ats:
+                linhas = por_at.get(at, [])
+                if not linhas:
+                    prob.append(f"{at} sem veredito na tabela Vereditos por AT")
+                elif len(linhas) > 1:
+                    prob.append(f"{at} com {len(linhas)} vereditos (um só por AT)")
+                elif linhas[0]["veredito"] not in VEREDITOS:
+                    prob.append(f"{at} com veredito '{linhas[0]['veredito']}' fora de {' · '.join(VEREDITOS)}")
+            for at in por_at:
+                if at not in ats:
+                    prob.append(f"{at} na tabela Vereditos por AT, mas o DEFINE não tem esse AT")
+
+    # achados: forma, força, requisito que falta, decisão
+    veredito_at = {v["at"]: v["veredito"] for v in d["vereditos"] or []}
+    tocadas = {regras[r]["base"] for v in d["vereditos"] or [] for r in v["regras"] if r in regras}
+    tocadas |= {regras[r]["base"] for a in d["achados"] if a["at"] != "novo" for r in a["regras"] if r in regras}
+    # a base que vale para todo DEFINE do tema (quando o tema tem uma) conta como tocada
+    if d.get("resultado") == "REVISADO" and T.base_sempre_tocada:
+        tocadas.add(T.base_sempre_tocada)
+    interps = contexto.get("interps") or []
+    sits = situacoes(interps, regras) if T.conflito else []
+    transicoes = {}
+    for a in d["achados"]:
+        nome = f"{a['id']} ({a['at']})"
+        if a["veredito"] not in VEREDITOS:
+            prob.append(f"{nome}: veredito '{a['veredito']}' fora de {' · '.join(VEREDITOS)}")
+        if a["forca"] is None:
+            prob.append(f"{nome}: força '{a['forca_txt']}' fora de '{FORCA_CORRIGIR}' | '{FORCA_CONFIRA} — <motivo>'")
+        if a["at"] != "novo":
+            if res == "REVISADO" and a["at"] not in ats:
+                prob.append(f"{nome}: o DEFINE não tem esse AT")
+            if a["at"] in veredito_at and veredito_at[a["at"]] != a["veredito"]:
+                prob.append(f"{nome}: veredito '{a['veredito']}' diferente do da tabela ('{veredito_at[a['at']]}')")
+        if a["veredito"] in ("divergente", "incompleto"):
+            if not a["regras"]:
+                prob.append(f"{nome}: achado {a['veredito']} sem regra citada na linha **Regras:**")
+            fracas = [r for r in a["regras"] if r in regras and
+                      (regras[r]["status"] == "premissa" or regras[r]["base"] in pendentes)]
+            if fracas and a["forca"] != FORCA_CONFIRA:
+                motivo = []
+                if any(regras[r]["status"] == "premissa" for r in fracas):
+                    motivo.append("regra premissa")
+                if any(regras[r]["base"] in pendentes for r in fracas):
+                    motivo.append("base PENDENTE DE REVISÃO")
+                prob.append(f"{nome}: apoia-se em {' e '.join(motivo)} ({', '.join(fracas)}) e não está marcado "
+                            f"'{FORCA_CONFIRA}'")
+        if a["at"] == "novo":
+            boas = [r for r in a["regras"] if r in funil_ids and regras[r]["base"] in tocadas]
+            if not boas:
+                prob.append(f"{nome}: requisito que falta precisa citar regra do funil de uma base que algum AT toca "
+                            f"({', '.join(sorted(tocadas)) or 'nenhuma base tocada'})")
+        if T.tipos:
+            prob += conferir_tipo(a, nome, regras, escopo, transicoes)
+        if T.data_base:
+            prob += conferir_data_base_citada(a, nome, regras, contexto.get("datas", {}))
+        dec = a["decisao"]
+        if dec is None:
+            prob.append(f"{nome}: falta a linha **Decisão:**")
+            continue
+        if fase == "revisor":
+            if dec["decisao"] != "pendente":
+                prob.append(f"{nome}: na fase revisor a decisão é 'pendente' (quem decide é o aluno), veio '{dec['decisao']}'")
+            continue
+        incompleto = []
+        dec, motivo = dec["decisao"], ("" if dec["motivo"] in VAZIO else dec["motivo"])
+        if dec not in DECISOES:
+            incompleto.append(f"decisão '{dec}' fora de {' · '.join(DECISOES)}")
+        if a["decisao"]["quem"] in VAZIO:
+            incompleto.append("sem quem decidiu")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z", a["decisao"]["quando"]):
+            incompleto.append("sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)")
+        if dec == "recusar" and not motivo:
+            incompleto.append("recusa sem motivo")
+        if T.conflito and dec == "adiar" and not motivo:
+            incompleto.append("adiamento sem motivo")
+        if T.conflito and dec == "aplicar" and a.get("leituras"):
+            escolhida = a["decisao"].get("leitura", "")
+            ids_leitura = [x[1] for x in a["leituras"]]
+            if escolhida not in ids_leitura:
+                incompleto.append(f"conflito aplicado sem **Leitura escolhida:** entre {', '.join(ids_leitura)}")
+            else:
+                regra_a = a["leituras"][0][1]
+                valida = interpretacao_valida(interps, sits, regra_a)
+                if valida is None or valida["leitura"] != escolhida:
+                    incompleto.append(f"a leitura {escolhida} de {regra_a} não está válida em "
+                                      f"sdd/kb/{T.propria}/interpretacoes.md (registre a decisão com `registrar`)")
+        if incompleto:
+            prob.append(f"{nome}: {'; '.join(incompleto)}")
+
+    if T.conflito:
+        prob += conferir_conflitos(d, regras, funil_ids, interps, sits)
+        if fase == "final":
+            prob += conferir_premissas_do_define(define_txt)
+    return prob, d
+
+
+def conferir_tipo(a, nome, regras, escopo, transicoes):
+    """recursos.tipos: o tipo sai do veredito; recomendação só em AT de acordo e por um motivo que a regra sustenta."""
+    prob = []
+    if a["veredito"] == "fora da base":
+        return [f"{nome}: veredito 'fora da base' não tem achado"]
+    esperado = TIPO_DO_VEREDITO.get(a["veredito"])
+    if esperado and a.get("tipo") != esperado:
+        prob.append(f"{nome}: tipo '{a.get('tipo')}' não sai do veredito '{a['veredito']}' (esperado '{esperado}')")
+    if a.get("tipo") == "recomendação":
+        motivo = (a.get("motivo_rec") or "").strip()
+        if motivo not in MOTIVOS:
+            prob.append(f"{nome}: recomendação sem **Motivo da recomendação:** entre {' · '.join(MOTIVOS)}")
+        elif not motivo_sustentado(motivo, a["regras"], regras, escopo):
+            prob.append(f"{nome}: motivo '{motivo}' não é sustentado pelas regras citadas "
+                        f"({', '.join(a['regras']) or 'nenhuma'})")
+        if a["forca"] != FORCA_CONFIRA:
+            prob.append(f"{nome}: recomendação sem a força '{FORCA_CONFIRA} — <motivo>'")
+        if motivo == MOTIVO_TRANSICAO:
+            transicoes[a["at"]] = transicoes.get(a["at"], 0) + 1
+            if transicoes[a["at"]] == 2:
+                prob.append(f"{a['at']}: mais de uma recomendação '{MOTIVO_TRANSICAO}' (a transição vai numa só, "
+                            "com todas as regras do período)")
+    return prob
+
+
+def conferir_data_base_citada(a, nome, regras, datas):
+    """Toda regra de base do tema citada na linha Regras leva a data-base da base; a da base própria, `regra sua`."""
+    prob = []
+    linha = a.get("regras_linha") or ""
+    for rid in a["regras"]:
+        if rid not in regras:
+            continue
+        base = regras[rid]["base"]
+        if base == T.propria:
+            if "regra sua" not in linha:
+                prob.append(f"{nome}: {rid} é regra sua e a linha Regras não diz 'regra sua'")
+        elif datas.get(base) and f"data-base {datas[base]}" not in linha:
+            prob.append(f"{nome}: {rid} citada sem 'data-base {datas[base]}' na linha Regras")
+    return prob
+
+
+def conferir_conflitos(d, regras, funil_ids, interps, sits):
+    """AT-007: AT que cita regra do funil com conflito_com, sem interpretação válida, tem achado com as duas leituras."""
+    prob = []
+    por_at = {}
+    for v in d["vereditos"] or []:
+        por_at.setdefault(v["at"], set()).update(v["regras"])
+    for a in d["achados"]:
+        chave = a["at"] if a["at"] != "novo" else f"novo ({a['id']})"
+        por_at.setdefault(chave, set()).update(a["regras"])
+    for at, citadas in sorted(por_at.items()):
+        for rid in sorted(citadas):
+            r = regras.get(rid)
+            if not r or rid not in funil_ids or not r["conflito_com"]:
+                continue
+            if interpretacao_valida(interps, sits, rid) is not None:
+                continue
+            achados = [a for a in d["achados"] if (a["at"] if a["at"] != "novo" else f"novo ({a['id']})") == at]
+            ok = False
+            for a in achados:
+                ids = {x[1]: x[0] for x in a.get("leituras", [])}
+                if ids.get(rid) == "A" and all(f in ids for f in r["conflito_com"]) and a["forca_txt"] == FORCA_CONFLITO:
+                    ok = True
+                    break
+            if not ok:
+                prob.append(f"{at}: cita {rid}, que tem conflito entre fontes ({', '.join(r['conflito_com'])}), e não "
+                            f"traz achado com 'Leitura A — {rid}', uma leitura para cada fonte e a força "
+                            f"'{FORCA_CONFLITO}'")
+    dup = duplicadas(interps, sits)
+    for rid, xs in sorted(dup.items()):
+        prob.append(f"interpretação duplicada de {rid}: {' · '.join('leitura ' + x['leitura'] for x in xs)}")
+    return prob
+
+
+def re_bloco_define():
+    marca = re.escape(T.textos.get("marcador_define", "revisao"))
+    return re.compile(rf"<!-- {marca}:(.+?):inicio -->\n(.*?)<!-- {marca}:\1:fim -->", re.S)
+
+
+def conferir_premissas_do_define(define_txt):
+    """AT-013: toda premissa ou pendência gravada no DEFINE traz o caminho do relatório em que foi decidida."""
+    prob = []
+    for m in re_bloco_define().finditer(define_txt):
+        rel = m.group(1)
+        for l in m.group(2).splitlines():
+            if l.startswith("- ") and rel not in l:
+                prob.append(f"premissa ou pendência sem o caminho do relatório ({rel}): {l[:80]}")
+    return prob
+
+
+def achar_raiz(relatorio):
+    p = os.path.dirname(os.path.abspath(relatorio))
+    while True:
+        if os.path.isdir(os.path.join(p, "sdd", "kb")) or os.path.isfile(os.path.join(p, *T.escopo_rel.split("/"))):
+            return p
+        pai = os.path.dirname(p)
+        if pai == p:
+            return os.getcwd()
+        p = pai
+
+
+def tirar_opcao(args, nome, padrao=None, flag=False):
+    if nome not in args:
+        return padrao
+    i = args.index(nome)
+    if flag:
+        del args[i]
+        return True
+    if i + 1 >= len(args):
+        uso(f"{nome} sem valor")
+    v = args[i + 1]
+    del args[i:i + 2]
+    return v
+
+
+def hoje_utc():
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def contexto_de(raiz, bases, hoje, relatorio=None):
+    ctx = {"hoje": hoje}
+    if T.data_base:
+        ctx["datas"] = {b: data_base_de(raiz, b) for b in bases}
+    if T.conflito:
+        ctx["interps"] = ler_interpretacoes(raiz)
+    if relatorio:
+        ctx["relatorio"] = relatorio
+    return ctx
+
+
+def cmd_conferir(args):
+    args = list(args)
+    fase = tirar_opcao(args, "--fase", "final")
+    raiz = tirar_opcao(args, "--raiz")
+    hoje = tirar_opcao(args, "--hoje") if T.data_base else None
+    extra = " [--hoje AAAA-MM-DD]" if T.data_base else ""
+    if fase not in ("revisor", "final") or len(args) != 2 or (hoje is not None and not data_valida(hoje)):
+        uso(f"{T.script} conferir <relatorio> <define> [--fase revisor|final] [--raiz <raiz>]{extra}")
+    relatorio, define = args
+    for c in (relatorio, define):
+        if not os.path.isfile(c):
+            uso(f"arquivo inexistente: {c}")
+    raiz = raiz or achar_raiz(relatorio)
+    escopo = exigir_escopo(raiz)
+    bases, regras, pendentes = exigir_bases(raiz)
+    ctx = contexto_de(raiz, bases, hoje or hoje_utc(), relatorio)
+    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)
+    if prob:
+        sair(EXIT_REPROVADO, f"REPROVADO — {len(prob)} problema(s) (fase {fase})", prob)
+    sair(EXIT_OK, f"APROVADO — fase {fase}", [
+        f"Resultado {d['resultado']} · {len(d['achados'])} achado(s) · {len(d['vereditos'] or [])} AT(s) com veredito",
+    ])
+
+
+# ── fronteira ────────────────────────────────────────────────────────────────────────────────────────────────
+
+IGNORAR_PASTAS = {".git", "node_modules", "__pycache__"}
+# de .git, o que o governanca-fronteira.sh também vigia: branch, índice, configuração, exclude e hooks
+
+
+def canon(p):
+    return os.path.realpath(os.path.abspath(p))
+
+
+def sha_do_inventario(cam, rel):
+    h = hashlib.sha256()
+    try:
+        with open(cam, "rb") as f:
+            for bloco in iter(lambda: f.read(1 << 20), b""):
+                h.update(bloco)
+    except OSError as e:
+        sair(EXIT_USO, "FRONTEIRA NÃO VERIFICADA", [f"não consegui ler {rel}: {e}"])
+    return h.hexdigest()
+
+
+def inventario(raiz, ignorar, ignorar_pastas=IGNORAR_PASTAS, prefixo="", com_git=True, seguir_links=False,
+               _vistas=None):
+    """{caminho relativo com '/': sha256 | 'link:<destino>[:sha256]'}; `prefixo` vai na frente de cada caminho.
+
+    O link para arquivo guarda também o SHA-256 do que ele aponta, e, com `seguir_links` (as pastas de skill), o link
+    para pasta entra no inventário com tudo o que há dentro dela."""
+    inv = {}
+    vistas = _vistas if _vistas is not None else {canon(raiz)}
+    for pasta, dirs, arqs in os.walk(raiz, followlinks=False):
+        for dn in list(dirs):
+            cam = os.path.join(pasta, dn)
+            if dn in ignorar_pastas:
+                dirs.remove(dn)
+            elif os.path.islink(cam):
+                dirs.remove(dn)
+                rel = prefixo + os.path.relpath(cam, raiz).replace(os.sep, "/")
+                inv[rel] = "link:" + os.readlink(cam)
+                alvo = canon(cam)
+                if seguir_links and os.path.isdir(alvo) and alvo not in vistas:
+                    vistas.add(alvo)
+                    inv.update(inventario(alvo, ignorar, ignorar_pastas, rel + "/", False, True, vistas))
+        for fn in arqs:
+            cam = os.path.join(pasta, fn)
+            if canon(cam) in ignorar:
+                continue
+            rel = prefixo + os.path.relpath(cam, raiz).replace(os.sep, "/")
+            if os.path.islink(cam):
+                alvo = canon(cam)
+                inv[rel] = "link:" + os.readlink(cam) + (":" + sha_do_inventario(alvo, rel) if os.path.isfile(alvo) else "")
+                continue
+            inv[rel] = sha_do_inventario(cam, rel)
+    if com_git:
+        inv.update(inventario_git(raiz))
+    return inv
+
+
+def dentro(caminho, raiz):
+    c, r = canon(caminho), canon(raiz)
+    return c == r or c.startswith(r.rstrip(os.sep) + os.sep)
+
+
+def pastas_skill(raiz):
+    """A pasta desta skill e a da sdd-kb irmã, quando existem fora da raiz do projeto: o revisor também as alcança em
+    ~/.claude/skills ou ~/.codex/skills."""
+    out = []
+    for nome, pasta in ((T.skill_nome, T.skill), ("sdd-kb", os.path.join(os.path.dirname(T.skill), "sdd-kb"))):
+        if os.path.isdir(pasta) and not dentro(pasta, raiz):
+            out.append((nome, canon(pasta)))
+    return out
+
+
+def inventario_skills(skills, ignorar):
+    """Nas pastas de skill nada é ignorado, nem __pycache__: um .pyc plantado roda no import."""
+    inv = {}
+    for nome, pasta in sorted(skills.items()):
+        if os.path.isdir(pasta):
+            inv.update(inventario(pasta, ignorar, ignorar_pastas=(), prefixo=f"@{nome}/", com_git=False,
+                                  seguir_links=True))
+    return inv
+
+
+def pastas_git(raiz):
+    """(pasta do git desta árvore, pasta comum): numa worktree, `.git` é arquivo e hooks e config ficam na comum."""
+    g = os.path.join(raiz, ".git")
+    if os.path.isfile(g):
+        try:
+            with open(g, encoding="utf-8") as f:
+                linha = f.read().strip()
+        except OSError:
+            return None, None
+        if not linha.startswith("gitdir:"):
+            return None, None
+        g = os.path.join(raiz, linha[len("gitdir:"):].strip())
+    if not os.path.isdir(g):
+        return None, None
+    comum = g
+    try:
+        with open(os.path.join(g, "commondir"), encoding="utf-8") as f:
+            comum = os.path.join(g, f.read().strip())
+    except OSError:
+        pass
+    return g, comum
+
+
+def inventario_git(raiz):
+    """O que de .git o revisor poderia mudar para agir depois: branch, índice, configuração, exclude e hooks."""
+    g, comum = pastas_git(raiz)
+    if not g:
+        return {}
+    alvos = [(os.path.join(g, n), ".git/" + n) for n in ("HEAD", "index")]
+    alvos += [(os.path.join(comum, n), ".git/" + n) for n in ("config", "info/exclude")]
+    hooks = os.path.join(comum, "hooks")
+    if os.path.isdir(hooks):
+        alvos += [(os.path.join(hooks, n), ".git/hooks/" + n) for n in sorted(os.listdir(hooks))]
+    inv = {}
+    for cam, rel in alvos:
+        if os.path.islink(cam):
+            alvo = canon(cam)
+            inv[rel] = "link:" + os.readlink(cam) + (":" + sha_do_inventario(alvo, rel) if os.path.isfile(alvo) else "")
+        elif os.path.isfile(cam):
+            try:
+                inv[rel] = sha_arquivo(cam)
+            except OSError as e:
+                sair(EXIT_USO, "FRONTEIRA NÃO VERIFICADA", [f"não consegui ler {rel}: {e}"])
+    return inv
+
+
+def sha_arquivo(caminho):
+    with open(caminho, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def cmd_fronteira(args):
+    args = list(args)
+    selo = tirar_opcao(args, "--selo")
+    if args[:1] == ["--snapshot"] and len(args) == 3:
+        raiz, estado = args[1], args[2]
+        if not os.path.isdir(raiz):
+            uso(f"raiz inexistente: {raiz}")
+        if not os.path.isdir(os.path.dirname(os.path.abspath(estado))):
+            uso(f"pasta do arquivo de estado inexistente: {estado}")
+        r = canon(raiz)
+        skills = {}
+        for nome, pasta in pastas_skill(r):
+            skills[nome] = pasta
+        inv = inventario(r, {canon(estado)})
+        inv.update(inventario_skills(skills, {canon(estado)}))
+        texto = json.dumps({"formato": 1, "raiz": r, "skills": skills, "arquivos": inv}, ensure_ascii=False,
+                           sort_keys=True, indent=0)
+        with open(estado, "w", encoding="utf-8", newline="\n") as f:
+            f.write(texto + "\n")
+        s = sha_arquivo(estado)
+        linhas = [f"{len(inv)} arquivo(s) no estado"]
+        if skills:
+            linhas.append(f"pastas de skill vigiadas fora do projeto: {', '.join(skills[n] for n in sorted(skills))}")
+        sair(EXIT_OK, "SNAPSHOT GRAVADO", linhas + [
+            f"selo: {s}",
+            f"skill: {sha_arquivo(os.path.abspath(T.entrada))}",
+            "confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar",
+            "guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor",
+        ])
+    if args[:1] == ["--comparar"] and len(args) == 4:
+        raiz, estado, relatorio = args[1], args[2], args[3]
+        if not selo:
+            uso("fronteira --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>")
+        if not os.path.isfile(estado):
+            sair(EXIT_REPROVADO, "ESTADO DA FRONTEIRA ALTERADO", [f"o arquivo de estado sumiu: {estado}",
+                                                                 "descarte a revisão e despache um revisor novo"])
+        selo_lido = sha_arquivo(estado)
+        if selo_lido != selo:
+            sair(EXIT_REPROVADO, "ESTADO DA FRONTEIRA ALTERADO", [
+                "o selo do arquivo de estado não é o que o --snapshot imprimiu: alguém reescreveu o estado",
+                "descarte a revisão e despache um revisor novo"])
+        try:
+            antes = json.loads(ler(estado))
+        except ValueError:
+            sair(EXIT_REPROVADO, "ESTADO DA FRONTEIRA ALTERADO", ["arquivo de estado ilegível"])
+        r = canon(raiz)
+        if antes.get("raiz") != r:
+            uso(f"o estado foi gravado para outra raiz ({antes.get('raiz')})")
+        perm_abs = canon(relatorio)
+        if not perm_abs.startswith(r + os.sep):
+            uso(f"o relatório fica fora da raiz: {relatorio}")
+        permitido = os.path.relpath(perm_abs, r).replace(os.sep, "/")
+        skills = antes.get("skills") if isinstance(antes.get("skills"), dict) else {}
+        a, d = antes.get("arquivos", {}), inventario(r, {canon(estado)})
+        d.update(inventario_skills(skills, {canon(estado)}))
+        fora = []
+        # o link da pasta irmã trocado, ou a sdd-kb criada durante a revisão, muda o que se carrega; o estado guarda o
+        # destino de cada pasta, e ele não pode mudar
+        atuais = dict(pastas_skill(r))
+        for nome in sorted(set(skills) | set(atuais)):
+            if skills.get(nome) != atuais.get(nome):
+                tipo = "criado" if nome not in skills else "apagado" if nome not in atuais else "alterado"
+                fora.append(f"{tipo}: @{nome}/ (a pasta da skill fora do projeto mudou de lugar)")
+        for rel in sorted(set(a) | set(d)):
+            if a.get(rel) == d.get(rel):
+                continue
+            if rel == permitido and not str(d.get(rel, "")).startswith("link:") and not str(a.get(rel, "")).startswith("link:"):
+                continue
+            tipo = "criado" if rel not in a else "apagado" if rel not in d else "alterado"
+            fora.append(f"{tipo}: {rel}")
+        if fora:
+            fim = ["nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno"]
+            mexidas = sorted({l.split(": ", 1)[1].split("/", 1)[0][1:] for l in fora if ": @" in l})
+            if mexidas:
+                fim.insert(0, f"🛑 a revisão mexeu na própria skill ({', '.join(skills.get(n, n) for n in mexidas)}). "
+                              "Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.")
+            sair(EXIT_REPROVADO, f"ESCRITA FORA DO PERMITIDO — {len(fora)} arquivo(s)", fora + fim)
+        mudou = a.get(permitido) != d.get(permitido)
+        sair(EXIT_OK, "SÓ O RELATÓRIO MUDOU" if mudou else "NADA MUDOU", [f"permitido: {permitido}"])
+    uso(f"{T.script} fronteira --snapshot <raiz> <arquivo-estado> | "
+        "--comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>")
+
+
+# ── gabarito ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+def normalizar_nome(nome):
+    return re.sub(r"\s+", " ", sem_acento(nome)).strip()
+
+
+def hash_nome(nome):
+    dig = hashlib.sha256(normalizar_nome(nome).encode("utf-8")).digest()
+    return base64.b32encode(dig).decode("ascii").rstrip("=")
+
+
+def janelas(texto):
+    norm = sem_acento(texto)
+    tok_a = [t.strip(".,;:!?()[]{}\"'`*_|<>/\\“”‘’«»") for t in norm.split()]
+    tok_a = [t for t in tok_a if t]
+    tok_b = re.findall(r"\w+", norm)
+    for toks in (tok_a, tok_b):
+        for i in range(len(toks)):
+            for n in range(1, 5):
+                if i + n <= len(toks):
+                    yield " ".join(toks[i:i + n])
+
+
+def _dv(digitos, pesos):
+    s = sum(int(d) * p for d, p in zip(digitos, pesos)) % 11
+    return 0 if s < 2 else 11 - s
+
+
+def cpf_valido(n):
+    if len(n) != 11 or len(set(n)) == 1:
+        return False
+    d1 = _dv(n[:9], range(10, 1, -1))
+    d2 = _dv(n[:9] + str(d1), range(11, 1, -1))
+    return n[9:] == f"{d1}{d2}"
+
+
+def cnpj_valido(n):
+    if len(n) != 14 or len(set(n)) == 1:
+        return False
+    p1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    d1 = _dv(n[:12], p1)
+    d2 = _dv(n[:12] + str(d1), [6] + p1)
+    return n[12:] == f"{d1}{d2}"
+
+
+def documentos_validos(texto):
+    achados = []
+    for m in re.finditer(r"(?<![\d./-])\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}(?![\d/-])", texto):
+        if cnpj_valido(re.sub(r"\D", "", m.group())):
+            achados.append(f"CNPJ válido: {m.group()}")
+    for m in re.finditer(r"(?<![\d./-])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d/-])", texto):
+        if cpf_valido(re.sub(r"\D", "", m.group())):
+            achados.append(f"CPF válido: {m.group()}")
+    return achados
+
+
+def como_lista(v):
+    return v if isinstance(v, list) else [v]
+
+
+def bate_esperado(esp, d, regras):
+    base = esp["base"]
+    # "veredito" (e, com tipos, "at", "tipo", "motivo" e "regra") é um texto ou uma lista de valores aceitos
+    aceitos = como_lista(esp["veredito"])
+    de_base = lambda ids: any(r in regras and regras[r]["base"] == base for r in ids)
+    extras = any(k in esp for k in ("tipo", "motivo", "regra"))
+
+    def achado_bate(a):
+        if "tipo" in esp and a.get("tipo") not in como_lista(esp["tipo"]):
+            return False
+        if "motivo" in esp and (a.get("motivo_rec") or "").strip() not in como_lista(esp["motivo"]):
+            return False
+        return True
+
+    for at in como_lista(esp["at"]):
+        if at == "novo":
+            if any(a["at"] == "novo" and a["veredito"] in aceitos and de_base(a["regras"]) and achado_bate(a)
+                   and ("regra" not in esp or set(a["regras"]) & set(como_lista(esp["regra"])))
+                   for a in d["achados"]):
+                return True
+            continue
+        linhas = [v for v in d["vereditos"] or [] if v["at"] == at]
+        if len(linhas) != 1 or linhas[0]["veredito"] not in aceitos:
+            continue
+        ids = list(linhas[0]["regras"])
+        for a in d["achados"]:
+            if a["at"] == at:
+                ids += a["regras"]
+        if not de_base(ids):
+            continue
+        if not extras:
+            return True
+        if "regra" in esp and not set(ids) & set(como_lista(esp["regra"])):
+            continue
+        if ("tipo" in esp or "motivo" in esp) and not any(a["at"] == at and achado_bate(a) for a in d["achados"]):
+            continue
+        return True
+    return False
+
+
+def cmd_gabarito(args):
+    args = list(args)
+    nome = tirar_opcao(args, "--hash")
+    if nome is not None:
+        if args:
+            uso(f'{T.script} gabarito --hash "<nome>"')
+        print(hash_nome(nome))
+        sys.exit(EXIT_OK)
+    if len(args) != 1:
+        uso(f"{T.script} gabarito <evals>")
+    evals = os.path.abspath(args[0])
+    try:
+        gab = json.loads(ler(os.path.join(evals, "gabarito.json")))
+    except (OSError, ValueError) as e:
+        sair(EXIT_REPROVADO, "GABARITO ILEGÍVEL", [str(e)])
+    semente_cam = os.environ.get(T.var_semente) or os.path.join(os.path.dirname(evals), *T.semente_rel.split("/"))
+    semente = carregar_semente(semente_cam)
+    proibidos = set(gab.get("proibidos", []))
+    prob, ok = [], 0
+    tmp = tempfile.mkdtemp(prefix=f"{T.tmp}gabarito-")
+    try:
+        kb = os.path.join(tmp, "sdd", "kb")
+        for rel, texto in semente["arquivos"].items():
+            gravar(os.path.join(kb, *rel.split("/")), texto)
+        for caso, spec in sorted(gab.get("casos", {}).items()):
+            pasta = os.path.join(evals, "casos", caso)
+            rel_cam = os.path.join(evals, "relatorios", f"{caso}.md")
+            faltas = [c for c in (os.path.join(pasta, "DEFINE.md"), os.path.join(pasta, T.escopo_arquivo), rel_cam)
+                      if not os.path.isfile(c)]
+            if faltas:
+                prob.append(f"{caso}: falta {', '.join(os.path.relpath(c, evals) for c in faltas)}")
+                continue
+            destino_escopo = os.path.join(tmp, *T.escopo_rel.split("/"))
+            os.makedirs(os.path.dirname(destino_escopo), exist_ok=True)
+            shutil.copyfile(os.path.join(pasta, T.escopo_arquivo), destino_escopo)
+            if T.propria:   # a base própria do caso (só a dele: a de um caso não vaza para o outro)
+                shutil.rmtree(os.path.join(kb, T.propria), ignore_errors=True)
+                if os.path.isdir(os.path.join(pasta, T.propria)):
+                    shutil.copytree(os.path.join(pasta, T.propria), os.path.join(kb, T.propria))
+            bases, regras, pendentes = carregar_kb(tmp)
+            escopo, f_esc = ler_escopo(tmp)
+            if escopo is None:
+                prob.append(f"{caso}: escopo do caso incompleto: {'; '.join(f_esc)}")
+                continue
+            define_txt, rel_txt = ler(os.path.join(pasta, "DEFINE.md")), ler(rel_cam)
+            ctx = {}
+            if T.data_base or T.conflito:
+                data_rel = (cabecalho(rel_txt, "Data da revisão") or "").strip()
+                ctx = contexto_de(tmp, bases, data_rel if data_valida(data_rel) else hoje_utc())
+            p_caso, d = conferir(rel_txt, define_txt, bases, regras, pendentes, escopo, "revisor", ctx)
+            p_caso = [f"conferir: {p}" for p in p_caso]
+            if d["resultado"] not in como_lista(spec.get("resultado")):
+                esperado = spec.get("resultado")
+                esperado = " ou ".join(esperado) if isinstance(esperado, list) else esperado
+                p_caso.append(f"Resultado {d['resultado']}, esperado {esperado}")
+            if T.conferido and spec.get("real") and spec.get("esperados") and \
+                    (spec.get("conferido_por") or "").strip() in VAZIO + ("PENDENTE DE REVISÃO",):
+                p_caso.append("caso real com achados esperados sem conferido_por (quem conferiu como contador)")
+            for esp in spec.get("esperados", []):
+                if not bate_esperado(esp, d, regras):
+                    ver = esp["veredito"] if isinstance(esp["veredito"], str) else " ou ".join(esp["veredito"])
+                    at = esp["at"] if isinstance(esp["at"], str) else " ou ".join(esp["at"])
+                    p_caso.append(f"achado esperado ausente: {at} · {ver} · {esp['base']}")
+            if spec.get("real"):
+                textos = [(os.path.join("casos", caso, n), ler(os.path.join(pasta, n))) for n in sorted(os.listdir(pasta))
+                          if os.path.isfile(os.path.join(pasta, n))]
+                textos.append((os.path.join("relatorios", f"{caso}.md"), rel_txt))
+                for onde, t in textos:
+                    if any(hash_nome(j) in proibidos for j in janelas(t)):
+                        p_caso.append(f"{onde}: traz nome da lista de proibidos")
+                    for doc in documentos_validos(t):
+                        p_caso.append(f"{onde}: {doc}")
+            if p_caso:
+                prob += [f"{caso}: {p}" for p in p_caso]
+            else:
+                ok += 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    total = len(gab.get("casos", {}))
+    if prob:
+        sair(EXIT_REPROVADO, f"GABARITO REPROVADO — {ok} de {total} casos", prob)
+    sair(EXIT_OK, f"GABARITO APROVADO — {ok} de {total} casos", [])
+
+
+# ── semente ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+def dominios_do_index(texto):
+    """{nome: bloco de texto da entrada} para cada base do tema sob domains:."""
+    out, atual, buf, dentro = {}, None, [], False
+    for l in texto.splitlines():
+        if re.match(r"^domains:\s*$", l):
+            dentro = True
+            continue
+        if not dentro:
+            continue
+        if l and not l.startswith((" ", "\t")) and not l.startswith("#"):
+            break
+        m = re.match(r"^  ([\w.-]+):\s*$", l)
+        if m:
+            if atual:
+                out[atual] = "\n".join(buf).rstrip() + "\n"
+            atual, buf = (m.group(1) if base_do_tema(m.group(1)) else None), [l]
+        elif atual:
+            buf.append(l)
+    if atual:
+        out[atual] = "\n".join(buf).rstrip() + "\n"
+    return out
+
+
+def historico_de(arquivos, anterior):
+    """{regra: [sha256 de cada versão publicada]}, ordenado. Une o histórico da semente anterior (ou, sem ele, o sha do
+    texto anterior) e o sha do texto novo; gerar 2× da mesma base dá o mesmo histórico."""
+    hist_ant = anterior.get("historico") if isinstance(anterior.get("historico"), dict) else {}
+    arq_ant = anterior.get("arquivos") if isinstance(anterior.get("arquivos"), dict) else {}
+    hist = {}
+    for rel in sorted(arquivos):
+        if not T.re_regra_semente.fullmatch(rel):
+            continue
+        shas = {x for x in hist_ant.get(rel, []) if isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x)}
+        if isinstance(arq_ant.get(rel), str):
+            shas.add(sha_texto(arq_ant[rel]))
+        shas.add(sha_texto(arquivos[rel]))
+        hist[rel] = sorted(shas)
+    return hist
+
+
+def gerar_semente(raiz, anterior=None):
+    bases = bases_instaladas(raiz)
+    if not bases:
+        sair(EXIT_REPROVADO, "BASE MÃE AUSENTE", [f"nenhuma pasta {T.bases_glob} em {raiz}"])
+    kb = os.path.join(raiz, "sdd", "kb")
+    index = os.path.join(kb, "_index.yaml")
+    doms = dominios_do_index(ler(index)) if os.path.isfile(index) else {}
+    sem_registro = [b for b in bases if b not in doms]
+    if sem_registro:
+        sair(EXIT_REPROVADO, "BASE MÃE SEM REGISTRO", [f"{b} não está em sdd/kb/_index.yaml" for b in sem_registro])
+    arquivos = {}
+    for b in bases:
+        for pasta, dirs, arqs in os.walk(os.path.join(kb, b)):
+            dirs[:] = sorted(x for x in dirs if x not in IGNORAR_PASTAS)
+            for fn in sorted(arqs):
+                cam = os.path.join(pasta, fn)
+                arquivos[os.path.relpath(cam, kb).replace(os.sep, "/")] = ler(cam)
+    s = {"formato": 1, "dominios": {b: doms[b] for b in bases}, "arquivos": arquivos,
+         "historico": historico_de(arquivos, anterior or {})}
+    return escapar_numeros_longos(json.dumps(s, ensure_ascii=False, sort_keys=True, indent=1)) + "\n", len(bases), len(arquivos)
+
+
+NUMERO_LONGO = re.compile(r"[0-9]{11,}")
+
+
+def escapar_numeros_longos(texto_json):
+    """O publish-gate barra 11 dígitos seguidos (LM-012). Os das bases são carimbos do web.archive e SHA-256 do
+    catálogo de fontes; na semente, cada dígito dessas sequências vai como escape \\u003X do JSON, que o json.loads
+    devolve idêntico."""
+    return NUMERO_LONGO.sub(lambda m: "".join("\\u%04x" % ord(c) for c in m.group(0)), texto_json)
+
+
+def cmd_semente(args):
+    args = list(args)
+    saida = tirar_opcao(args, "--saida", T.semente_padrao)
+    so_conferir = tirar_opcao(args, "--conferir", flag=True)
+    if len(args) != 1:
+        uso(f"{T.script} semente <raiz-open> [--saida <arquivo>] [--conferir]")
+    anterior = {}
+    if os.path.isfile(saida):
+        try:
+            anterior = json.loads(ler(saida))
+        except (OSError, ValueError):
+            anterior = {}
+        if not isinstance(anterior, dict):
+            anterior = {}
+    texto, n_bases, n_arq = gerar_semente(args[0], anterior)
+    if so_conferir:
+        atual = ler(saida) if os.path.isfile(saida) else None
+        if atual != texto:
+            sair(EXIT_REPROVADO, "SEMENTE DIFERENTE DA BASE MÃE", [
+                f"{saida} não é a cópia de {T.bases_glob} → rode {T.script} semente <raiz-open>"])
+        sair(EXIT_OK, f"SEMENTE IGUAL À BASE MÃE — {n_bases} bases, {n_arq} arquivos", [])
+    gravar(saida, texto)
+    sair(EXIT_OK, f"SEMENTE GERADA — {n_bases} bases, {n_arq} arquivos", [saida])
+
+
+# ── novidades e decidir ──────────────────────────────────────────────────────────────────────────────────────
+
+DECISOES_SEMENTE = ("trazer", "recusar", "adiar")
+CAB_REGISTRO = ("| Quando (UTC) | Regra | Base | Decisão | Quem | Semente | Antes | Depois | Motivo |\n"
+                "|---|---|---|---|---|---|---|---|---|\n")
+FRASE_FICHA = FRASE_FINAL
+
+
+def registro_padrao():
+    """Usado só quando o molde da skill falta (skill copiada pela metade)."""
+    return (f"{T.textos.get('registro_titulo', '# Registro')}\n\n"
+            f"> Gravado por `{T.script} decidir`, uma linha por regra decidida. Não apague linhas.\n\n"
+            "## Decisões\n\n" + CAB_REGISTRO + "\n## Texto que saiu\n")
+
+
+def versao_skill():
+    try:
+        v = json.loads(ler(os.path.join(T.skill, "manifest.json"))).get("version")
+    except (OSError, ValueError, AttributeError):
+        v = None
+    return v if isinstance(v, str) and re.fullmatch(r"\d+\.\d+\.\d+", v) else "0.0.0"
+
+
+def data_br(iso):
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", iso or "")
+    return f"{m.group(3)}/{m.group(2)}/{m.group(1)}" if m else (iso or "—")
+
+
+def vale(regra):
+    inicio = f"de {data_br(regra.get('de'))}" if regra.get("de") else "sem data inicial"
+    return f"{inicio} até {data_br(regra['ate'])}" if regra.get("ate") else f"{inicio}, sem data final"
+
+
+def linhas_tabela(texto):
+    """[(índice da linha, células)] de cada linha de tabela."""
+    out = []
+    for i, l in enumerate(texto.splitlines()):
+        if l.strip().startswith("|"):
+            out.append((i, [c.strip() for c in l.strip().strip("|").split("|")]))
+    return out
+
+
+def catalogo_por_id(texto):
+    """{id: (linha crua, células)} das linhas de dados do catálogo de fontes."""
+    out = {}
+    linhas = texto.splitlines()
+    for i, c in linhas_tabela(texto):
+        fid = c[0].strip("`") if c else ""
+        if not fid or fid.lower() == "id" or re.fullmatch(r":?-+:?", fid):
+            continue
+        out.setdefault(fid, (linhas[i], c))
+    return out
+
+
+def o_que_diz(texto):
+    """A seção `## O que a regra diz`; sem ela, o corpo depois do frontmatter."""
+    t = sem_cr(texto)
+    m = re.search(r"(?ms)^## O que a regra diz[ \t]*\n(.*?)(?=^## |\Z)", t)
+    corpo = m.group(1) if m else re.sub(r"\A---\n.*?\n---\n", "", t, flags=re.S)
+    return corpo.strip("\n") or "(vazia)"
+
+
+def ler_registro(raiz):
+    """(texto | None, [linha]) do registro do tema; cada linha é um dicionário com as 9 colunas."""
+    if not T.registro:
+        return None, []
+    cam = os.path.join(raiz, *T.registro.split("/"))
+    if not os.path.isfile(cam):
+        return None, []
+    texto = ler(cam)
+    nomes = ("quando", "id", "base", "decisao", "quem", "semente", "antes", "depois", "motivo")
+    out = []
+    for _, c in linhas_tabela(fora_das_cercas(texto)):
+        if len(c) >= 9 and RE_QUANDO.fullmatch(c[0]):
+            out.append(dict(zip(nomes, c[:9])))
+    return texto, out
+
+
+def fora_das_cercas(texto):
+    """O texto sem as linhas de dentro das cercas de código: o texto que saiu de uma regra editada é guardado numa
+    cerca, e uma linha de tabela dele nunca vale como decisão."""
+    out, cerca = [], None
+    for l in texto.splitlines():
+        m = re.match(r"\s{0,3}(`{3,}|~{3,})", l)
+        if cerca is None:
+            if m:
+                cerca = m.group(1)
+                continue
+            out.append(l)
+        elif m and m.group(1)[0] == cerca[0] and len(m.group(1)) >= len(cerca) and not l.strip()[len(m.group(1)):].strip():
+            cerca = None
+    return "\n".join(out)
+
+
+def ultima_decisao(registro, rid, sha_semente, decisoes):
+    achadas = [l for l in registro if l["id"] == rid and l["semente"] == sha_semente and l["decisao"] in decisoes]
+    return achadas[-1] if achadas else None
+
+
+def calcular_novidades(raiz, semente, registro):
+    """([item], {id: regra da semente}). Item: regra nova ou mudada em relação à base do aluno, com a substituída
+    no mesmo item quando ela também mudou (o par); a recusada ou trazida com o mesmo texto fica de fora."""
+    kb = os.path.join(raiz, "sdd", "kb")
+    hist = semente.get("historico") or {}
+    instaladas = set(bases_instaladas(raiz))
+    regras = {}
+    for rel, texto in sorted(semente["arquivos"].items()):
+        m = T.re_regra_semente.fullmatch(rel)
+        if not m or m.group(1) not in instaladas or m.group(2) in regras:
+            continue
+        base, rid = m.groups()
+        destino = os.path.join(kb, base, "rules", f"{rid}.md")
+        aluno = ler(destino) if os.path.isfile(destino) else None
+        if aluno is None:
+            estado = "nova"
+        else:
+            estado = "igual" if sem_cr(aluno) == sem_cr(texto) else "mudada"
+        regras[rid] = {
+            "id": rid, "base": base, "rel": rel, "texto": texto, "aluno": aluno, "destino": destino, "estado": estado,
+            "editada": estado == "mudada" and sha_texto(aluno) not in hist.get(rel, []),
+            "sha": sha_texto(texto), "regra": ler_regra(texto) or {},
+        }
+    # o trazer que parou no meio (o log da base já tem a entrada, o registro ainda não tem a linha) segue dono do par
+    # inteiro, mesmo com a regra nova já igual à semente
+    pendentes = {rid for rid, r in regras.items() if trazer_pendente(raiz, registro, r)}
+
+    def cadeia_de(rid):
+        """As regras que `rid` substitui, da mais nova para a mais antiga (C substitui B, que substitui A), só as que
+        ainda diferem da semente; a do trazer pendente atravessa as que já foram gravadas (devolvidas à parte)."""
+        out, iguais, atual, vistas = [], [], rid, {rid}
+        while True:
+            x = regras[atual]["regra"].get("substitui")
+            if x not in regras or x in vistas:
+                break
+            if regras[x]["estado"] == "igual" and rid not in pendentes:
+                break
+            vistas.add(x)
+            atual = x
+            (out if regras[x]["estado"] != "igual" else iguais).append(regras[x])
+        return out, iguais
+
+    def ativa(rid):
+        return regras[rid]["estado"] != "igual" or rid in pendentes
+
+    dono = {}
+    for rid in regras:
+        if ativa(rid):
+            for c in sum(cadeia_de(rid), []):
+                dono.setdefault(c["id"], rid)
+    itens = []
+    for rid, r in sorted(regras.items(), key=lambda kv: kv[1]["rel"]):
+        if not ativa(rid) or rid in dono:
+            continue
+        cadeia, iguais = cadeia_de(rid)
+        if ultima_decisao(registro, rid, r["sha"], ("trazer", "recusar")):
+            continue
+        itens.append({"id": rid, "base": r["base"], "tipo": r["estado"] if r["estado"] != "igual" else "mudada",
+                      "regra": r, "par": cadeia[0] if cadeia else None, "cadeia": cadeia,
+                      "retomada": rid in pendentes,
+                      "ja_gravadas": ([r] if r["estado"] == "igual" else []) + iguais,
+                      "adiada": ultima_decisao(registro, rid, r["sha"], ("adiar",))})
+    return itens, regras
+
+
+def documento_da_fonte(semente, base, fonte_id):
+    cat = semente["arquivos"].get(f"{base}/fontes/CATALOGO.md", "")
+    achado = catalogo_por_id(cat).get(fonte_id)
+    return achado[1][1] if achado and len(achado[1]) > 1 and achado[1][1] else fonte_id or "—"
+
+
+def recuar(texto, n=6):
+    return "\n".join((" " * n + l) if l.strip() else "" for l in texto.splitlines())
+
+
+def ficha(i, n, item, semente):
+    r, par, cadeia = item["regra"], item["par"], item["cadeia"]
+    fm = r["regra"]
+    editadas = [x["id"] for x in [r] + cadeia if x["editada"]]
+    linhas = [f"regra {i} de {n} · {item['base']} · {item['id']} — {fm.get('titulo') or item['id']}",
+              f"  Norma: {documento_da_fonte(semente, item['base'], fm.get('fonte'))} · {fm.get('localizador') or '—'}",
+              f"  Vale: {vale(fm)}",
+              f"  Tipo: {item['tipo']}"]
+    if par:
+        linhas.append(f"  Par: esta regra substitui {par['id']} a partir de {data_br(fm.get('de'))}; trazer traz as duas "
+                      f"(a antiga ganha data final em {data_br(par['regra'].get('ate'))})")
+        for ant, dep in zip(cadeia[1:], cadeia):
+            linhas.append(f"  Cadeia: {dep['id']} substitui {ant['id']}; trazer traz também {ant['id']} "
+                          f"(data final em {data_br(ant['regra'].get('ate'))})")
+    linhas.append(f"  Editada por você: {'sim (' + ', '.join(editadas) + ')' if editadas else 'não'}")
+    if editadas:
+        linhas.append("  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em "
+                      f"{T.registro}.")
+    if item.get("retomada"):
+        linhas.append("  ↻ o trazer anterior desta regra parou no meio: trazer de novo completa o que falta.")
+    if item["adiada"]:
+        linhas.append(f"  Adiada por você em {data_br(item['adiada']['quando'][:10])}.")
+    for x in [r] + cadeia:
+        rotulo = "" if x is r else f" ({x['id']})"
+        linhas.append(f"  Hoje a sua base diz{rotulo}:")
+        linhas.append(recuar(o_que_diz(x["aluno"])) if x["aluno"] is not None else "      não tem esta regra")
+    for x in [r] + cadeia:
+        rotulo = "" if x is r else f" ({x['id']}, vale {vale(x['regra'])})"
+        linhas.append(f"  A versão nova diz{rotulo}:")
+        linhas.append(recuar(o_que_diz(x["texto"])))
+    linhas.append(f"  Recomendada: {'adiar (você mudou a regra: compare com calma)' if editadas else 'trazer'}")
+    linhas.append(f"  {FRASE_FICHA}")
+    return linhas
+
+
+def cmd_novidades(args):
+    if len(args) != 1:
+        uso(f"{T.script} novidades <raiz>")
+    raiz = args[0]
+    if not os.path.isdir(raiz):
+        uso(f"raiz inexistente: {raiz}")
+    exigir_bases(raiz)
+    semente = carregar_semente(os.environ.get(T.var_semente, T.semente_padrao))
+    itens, _ = calcular_novidades(raiz, semente, ler_registro(raiz)[1])
+    if not itens:
+        sair(EXIT_OK, "SEM NOVIDADES", ["a semente desta versão não traz regra nova nem mudada para decidir; "
+                                        "a sua base não foi alterada"])
+    n_novas = sum(1 for x in itens if x["tipo"] == "nova")
+    print(f"ℹ️ a semente da {T.skill_nome} {versao_skill()} traz {len(itens)} regra(s) para decidir "
+          f"({n_novas} nova(s) · {len(itens) - n_novas} mudada(s)); a sua base não foi alterada.")
+    for i, item in enumerate(itens, 1):
+        print()
+        print("\n".join(ficha(i, len(itens), item, semente)))
+    print()
+    sair(EXIT_OK, f"NOVIDADES — {len(itens)} regra(s) para decidir", [
+        f"decida uma por vez: {T.script} decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> "
+        "--quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]"])
+
+
+def campo_ruim(v):
+    """Barra vertical, quebra de linha ou caractere de controle forjam linha no registro."""
+    return len(v) > 200 or any(c == "|" or unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in v)
+
+
+def quando_valido(v):
+    if not v or not RE_QUANDO.fullmatch(v):
+        return False
+    try:   # com segundos, eles também são conferidos
+        datetime.strptime(v[:-1], "%Y-%m-%dT%H:%M:%S" if len(v) == 20 else "%Y-%m-%dT%H:%M")
+    except ValueError:
+        return False
+    return True
+
+
+def carregar_kb_normativo():
+    """O kb_normativo.py da sdd-kb instalada ao lado da skill, lido da fonte (nunca de um .pyc) e sem gravar cache."""
+    cam = os.path.join(os.path.dirname(T.skill), "sdd-kb", "scripts", "kb_normativo.py")
+    if not os.path.isfile(cam):
+        return None
+    sys.dont_write_bytecode = True
+    mod = types.ModuleType("kb_normativo_sdd_kb")
+    mod.__file__ = cam
+    sys.modules[mod.__name__] = mod
+    try:
+        exec(compile(ler(cam), cam, "exec", dont_inherit=True), mod.__dict__)
+    except Exception:   # noqa: BLE001 — sdd-kb quebrada: a regra é gravada e o aluno regera o RULE_MAP depois
+        sys.modules.pop(mod.__name__, None)
+        return None
+    return mod
+
+
+def rule_map_novo(km, pasta_base, novos):
+    """O RULE_MAP da base com os textos novos, calculado numa cópia de rules/ e do catálogo fora do projeto."""
+    from pathlib import Path
+    tmp = tempfile.mkdtemp(prefix=f"{T.tmp}decidir-")
+    try:
+        os.makedirs(os.path.join(tmp, "rules"))
+        os.makedirs(os.path.join(tmp, "fontes"))
+        regras = os.path.join(pasta_base, "rules")
+        for nome in (os.listdir(regras) if os.path.isdir(regras) else []):
+            if nome.endswith(".md") and os.path.isfile(os.path.join(regras, nome)):
+                shutil.copyfile(os.path.join(regras, nome), os.path.join(tmp, "rules", nome))
+        cat = os.path.join(pasta_base, "fontes", "CATALOGO.md")
+        if os.path.isfile(cat):
+            shutil.copyfile(cat, os.path.join(tmp, "fontes", "CATALOGO.md"))
+        for rel, texto in novos.items():
+            gravar(os.path.join(tmp, *rel.split("/")), texto)
+        return km.render_rule_map(Path(tmp))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def inserir_na_tabela(texto, linhas_novas, cabecalho_tabela=None):
+    """Acrescenta linhas ao fim da 1ª tabela (ou da que começa por `cabecalho_tabela`)."""
+    linhas = texto.splitlines(keepends=True)
+    inicio = None
+    for i, l in enumerate(linhas):
+        if l.strip().startswith("|") and (cabecalho_tabela is None or l.strip().startswith(cabecalho_tabela)):
+            inicio = i
+            break
+    if inicio is None:
+        return None
+    fim = inicio
+    while fim + 1 < len(linhas) and linhas[fim + 1].strip().startswith("|"):
+        fim += 1
+    if not linhas[fim].endswith("\n"):
+        linhas[fim] += "\n"
+    linhas[fim + 1:fim + 1] = [l + "\n" for l in linhas_novas]
+    return "".join(linhas)
+
+
+def anotar_indice(texto, entradas):
+    """Acrescenta as entradas em `## Alterado desde a última revisão` (cria a seção se faltar)."""
+    t = texto if texto.endswith("\n") else texto + "\n"
+    faltam = [e for e in entradas if not re.search(rf"(?m)^{re.escape(e)}\s*$", t)]
+    if not faltam:
+        return t
+    bloco = "".join(e + "\n" for e in faltam)
+    m = re.search(r"(?m)^## Alterado desde a última revisão[ \t]*\r?\n", t)
+    if m:
+        fim = re.search(r"(?m)^(## |---[ \t]*$)", t[m.end():])
+        corte = m.end() + (fim.start() if fim else len(t) - m.end())
+        antes = t[:corte].rstrip("\n") + "\n"
+        depois = t[corte:]
+        return antes + bloco + ("\n" + depois if depois else "")
+    secao = "## Alterado desde a última revisão\n\n" + bloco + "\n"
+    m = re.search(r"(?m)^## O que (este domínio|esta base) NÃO cobre", t)
+    if m:
+        return t[:m.start()] + secao + t[m.start():]
+    return t + "\n" + secao
+
+
+def cerca_para(texto):
+    maior = max((len(x) for x in re.findall(r"`+", texto)), default=0)
+    return "`" * max(4, maior + 1)
+
+
+def trazer_no_log(raiz, base, rid):
+    """O log.md da base tem a entrada do `trazer` desta regra (`ingerir | Regra da semente <skill> <versão>: <id>` com
+    `- decisão do aluno: trazer`): só assim a regra igual à semente e sem registro é retomada de um decidir que caiu
+    antes de registrar, e não cópia feita à mão."""
+    cam = os.path.join(raiz, "sdd", "kb", base, "log.md")
+    if not os.path.isfile(cam):
+        return False
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| Regra da semente {re.escape(T.skill_nome)} \S+: {re.escape(rid)}(?![\w-])")
+    for entrada in re.split(r"(?m)^(?=## )", sem_cr(ler(cam))):
+        if titulo.match(entrada) and re.search(r"(?m)^- decisão do aluno: trazer\b", entrada):
+            return True
+    return False
+
+
+def log_tem_trazer(log, rid):
+    """O log.md já tem a entrada do trazer em que `rid` é a dona (ou o par de outra base)."""
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| Regra da semente {re.escape(T.skill_nome)} \S+: .*(?<![\w-]){re.escape(rid)}(?![\w-])")
+    return any(titulo.match(e) and re.search(r"(?m)^- decisão do aluno: trazer\b", e)
+               for e in re.split(r"(?m)^(?=## )", sem_cr(log)))
+
+
+def entradas_de_trazer(log, rid):
+    """As entradas do log.md em que `rid` foi trazida (dona, substituída ou par de outra base), na ordem do log."""
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| Regra da semente {re.escape(T.skill_nome)} \S+: .*(?<![\w-]){re.escape(rid)}(?![\w-])")
+    return [e for e in re.split(r"(?m)^(?=## )", sem_cr(log))
+            if titulo.match(e) and re.search(r"(?m)^- decisão do aluno: trazer\b", e)]
+
+
+def log_da_base(raiz, base):
+    cam = os.path.join(raiz, "sdd", "kb", base, "log.md")
+    return ler(cam) if os.path.isfile(cam) else ""
+
+
+def trazer_pendente(raiz, registro, r):
+    """O trazer desta regra começou (o log da base tem a entrada) e não terminou (o registro não tem a linha). Conta,
+    em vez de procurar qualquer linha do registro: um adiar, ou o trazer de uma versão anterior, não esconde o trazer
+    que caiu agora."""
+    if not trazer_no_log(raiz, r["base"], r["id"]):
+        return False
+    trazidas = sum(1 for l in registro if l["id"] == r["id"] and l["decisao"] == "trazer")
+    return len(entradas_de_trazer(log_da_base(raiz, r["base"]), r["id"])) > trazidas
+
+
+def antes_no_log(raiz, x):
+    """O SHA-256 que a regra tinha antes do trazer que caiu, anotado na linha `- antes:` da entrada do log (gravada
+    antes da base)."""
+    for e in reversed(entradas_de_trazer(log_da_base(raiz, x["base"]), x["id"])):
+        m = re.search(rf"(?m)^- antes:.*?(?<![\w-]){re.escape(x['id'])} ([0-9a-f]{{64}}|—)", e)
+        if m:
+            return m.group(1)
+    return "?"
+
+
+def travar_sdd(raiz):
+    """Um decidir (ou registrar) por vez; a trava some com o processo, mesmo depois de uma queda. No POSIX, é a da
+    pasta sdd/ (fcntl); no Windows, a do arquivo sdd/.<tmp>decidir.lock (msvcrt). Sem nenhuma das duas, não grava:
+    sem trava, duas decisões juntas perdem uma à outra."""
+    global _TRAVA
+    ocupado = ["outro decidir está gravando nesta base agora", "→ espere ele terminar e rode de novo; nada foi gravado"]
+    try:
+        import fcntl
+    except ImportError:
+        fcntl = None
+    if fcntl is not None:
+        _TRAVA = os.open(os.path.join(raiz, "sdd"), os.O_RDONLY)
+        try:
+            fcntl.flock(_TRAVA, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ocupado)
+        return
+    try:
+        import msvcrt
+    except ImportError:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ["este sistema não tem trava de arquivo (fcntl nem msvcrt)",
+                                                     "nada foi gravado"])
+    _TRAVA = os.open(os.path.join(raiz, "sdd", f".{T.tmp}decidir.lock"), os.O_RDWR | os.O_CREAT)
+    try:
+        msvcrt.locking(_TRAVA, msvcrt.LK_NBLCK, 1)
+    except OSError:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ocupado)
+
+
+_TRAVA = None
+
+
+def cmd_decidir(args):
+    args = list(args)
+    quem = tirar_opcao(args, "--quem")
+    quando = tirar_opcao(args, "--quando")
+    motivo = tirar_opcao(args, "--motivo")
+    if len(args) != 3:
+        uso(f"{T.script} decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> "
+            "[--motivo <texto>]")
+    raiz, rid, decisao = args
+    if not os.path.isdir(raiz):
+        uso(f"raiz inexistente: {raiz}")
+
+    # (1) entrada válida; nada é gravado antes disto
+    erros = []
+    if decisao not in DECISOES_SEMENTE:
+        erros.append(f"decisão '{decisao}' fora de {' · '.join(DECISOES_SEMENTE)}")
+    for nome, v in (("--quem", quem), ("--motivo", motivo)):
+        if v is None:
+            continue
+        if campo_ruim(v):
+            erros.append(f"{nome} com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres")
+    quem, motivo = (quem or "").strip(), (motivo or "").strip()
+    if not quem:
+        erros.append("falta --quem <nome de quem decide>")
+    if not quando_valido(quando):
+        erros.append("falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)")
+    if decisao == "recusar" and not motivo:
+        erros.append(f"recusar pede --motivo <texto>: o motivo fica em {T.registro}")
+    if erros:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])
+
+    exigir_bases(raiz)
+    travar_sdd(raiz)
+    semente = carregar_semente(os.environ.get(T.var_semente, T.semente_padrao))
+    reg_txt, registro = ler_registro(raiz)
+    itens, regras = calcular_novidades(raiz, semente, registro)
+
+    # (2) a mesma versão já decidida (trazer ou recusar) não repete efeito
+    r = regras.get(rid)
+    ja = ultima_decisao(registro, rid, r["sha"], ("trazer", "recusar")) if r else None
+    if ja is not None:
+        sair(EXIT_OK, "JÁ DECIDIDA", [f"ℹ️ esta versão de {rid} já foi decidida em {data_br(ja['quando'][:10])} "
+                                      f"({ja['decisao']}); nada foi gravado."])
+
+    # (3) só item da lista atual, salvo a retomada de um trazer que caiu antes de registrar
+    item = next((x for x in itens if x["id"] == rid), None)
+    retomada = (item is None and decisao == "trazer" and r is not None and r["estado"] == "igual"
+                and not any(l["id"] == rid for l in registro) and trazer_no_log(raiz, r["base"], rid))
+    if item is None and not retomada:
+        linhas = [f"{rid} não está na lista das novidades desta semente"]
+        dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)
+        if dono:
+            linhas.append(f"→ {rid} vem junto com {dono}, que a substitui: decida {dono}")
+        else:
+            linhas.append(f"→ rode {T.script} novidades <raiz> e use um id da lista")
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", linhas + ["nada foi gravado"])
+    if item is not None and item.get("retomada") and decisao != "trazer":
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
+            f"o trazer anterior de {rid} parou no meio: parte do par já está na sua base",
+            f"→ complete com: {T.script} decidir <raiz> {rid} trazer --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>",
+            "nada foi gravado"])
+
+    def linha(x, antes, depois):
+        return (f"| {quando} | {x['id']} | {x['base']} | {decisao} | {quem} | {x['sha']} | {antes} | {depois} | "
+                f"{motivo or '—'} |")
+
+    escritas, linhas_reg, blocos, avisos = {}, [], [], []
+    if retomada:
+        linhas_reg.append(linha(r, r["sha"], r["sha"]))
+    elif decisao != "trazer":
+        linhas_reg.append(linha(item["regra"], "—", "—"))
+    else:
+        gravadas = [x for x in [item["regra"]] + item["cadeia"] if x["estado"] != "igual"]
+        ja = item.get("ja_gravadas") or []   # trazer pendente: gravadas antes da queda; só registro e índice
+
+        def antes_de(x):
+            return antes_no_log(raiz, x) if x in ja else sha_texto(x["aluno"]) if x["aluno"] is not None else "—"
+
+        por_base = {}
+        for x in sorted(ja + gravadas, key=lambda y: ([item["regra"]] + item["cadeia"] + ja).index(y)):
+            por_base.setdefault(x["base"], []).append(x)
+            if x in ja:
+                linhas_reg.append(linha(x, antes_no_log(raiz, x), x["sha"]))
+                continue
+            escritas[x["destino"]] = x["texto"]
+            linhas_reg.append(linha(x, antes_de(x), x["sha"]))
+            editada = x["editada"]
+            if not editada:
+                continue
+            saiu = sem_cr(x["aluno"]).rstrip("\n")
+            cerca = cerca_para(saiu)
+            blocos.append(f"### {x['id']} — texto que saiu em {quando}\n\n{cerca}markdown\n{saiu}\n{cerca}\n")
+        km = carregar_kb_normativo()
+        dia = quando[:10]
+        for base, xs in sorted(por_base.items()):
+            pasta = os.path.join(raiz, "sdd", "kb", base)
+            arquivos = [f"rules/{x['id']}.md" for x in xs]
+            novos = {f"rules/{x['id']}.md": x["texto"] for x in xs}
+            # a fonte que falta no catálogo do aluno vem da linha do catálogo da semente
+            cat_cam = os.path.join(pasta, "fontes", "CATALOGO.md")
+            cat_aluno = ler(cat_cam) if os.path.isfile(cat_cam) else None
+            cat_sem = catalogo_por_id(semente["arquivos"].get(f"{base}/fontes/CATALOGO.md", ""))
+            faltam = []
+            for x in xs:
+                fid = x["regra"].get("fonte")
+                if not fid or (cat_aluno is not None and fid in catalogo_por_id(cat_aluno)) or fid in faltam:
+                    continue
+                faltam.append(fid)
+            if faltam:
+                novas_linhas = [cat_sem[f][0] for f in faltam if f in cat_sem]
+                sem_linha = [f for f in faltam if f not in cat_sem]
+                if sem_linha:
+                    avisos.append(f"a fonte {', '.join(sem_linha)} falta no catálogo de {base} e na semente → "
+                                  "acrescente-a com a sdd-kb")
+                novo_cat = inserir_na_tabela(cat_aluno, novas_linhas) if cat_aluno is not None and novas_linhas else None
+                if novo_cat is None and novas_linhas:
+                    avisos.append(f"não achei a tabela de fontes/CATALOGO.md de {base} → acrescente {', '.join(faltam)} "
+                                  "com a sdd-kb")
+                elif novo_cat is not None:
+                    escritas[cat_cam] = novo_cat
+                    novos["fontes/CATALOGO.md"] = novo_cat
+                    arquivos.append("fontes/CATALOGO.md")
+            # RULE_MAP regerado pela sdd-kb instalada ao lado
+            rm_cam = os.path.join(pasta, "RULE_MAP.md")
+            if km is None:
+                avisos.append(f"→ regenere o RULE_MAP com a sdd-kb: kb_normativo.py rule-map sdd/kb/{base} "
+                              "(a sdd-kb não está instalada ao lado desta skill)")
+            else:
+                try:
+                    rm = rule_map_novo(km, pasta, novos)
+                except Exception as e:   # noqa: BLE001 — catálogo ou regra que a sdd-kb recusa
+                    avisos.append(f"→ regenere o RULE_MAP com a sdd-kb: kb_normativo.py rule-map sdd/kb/{base} ({e})")
+                else:
+                    if not os.path.isfile(rm_cam) or ler(rm_cam) != rm:
+                        escritas[rm_cam] = rm
+                        arquivos.append("RULE_MAP.md")
+            # log.md e índice
+            arquivos.append("index.md")
+            subst = [c["id"] for c in item["cadeia"] + ja if c in xs and c is not item["regra"]]
+            titulo = item["id"] + (f" (substitui {', '.join(subst)})" if subst else "")
+            if base != item["base"]:
+                titulo = f"{', '.join(x['id'] for x in xs)} (par de {item['id']})"
+            log_cam = os.path.join(pasta, "log.md")
+            log = ler(log_cam) if os.path.isfile(log_cam) else f"# Log — {base}\n"
+            log = log if log.endswith("\n") else log + "\n"
+            if not (item.get("retomada") and log_tem_trazer(log, item["id"])):
+                escritas[log_cam] = (log + f"\n## [{dia}] ingerir | Regra da semente {T.skill_nome} {versao_skill()}: "
+                                     f"{titulo}\n\n- arquivos: {', '.join(arquivos)}\n"
+                                     f"- antes: {', '.join(x['id'] + ' ' + antes_de(x) for x in xs)}\n"
+                                     f"- decisão do aluno: trazer ({quem}, {quando})\n")
+            idx_cam = os.path.join(pasta, "index.md")
+            if os.path.isfile(idx_cam):
+                entradas = [f"- {a} — {dia} (ingerir)" for a in arquivos if a.startswith(("rules/", "fontes/"))]
+                escritas[idx_cam] = anotar_indice(ler(idx_cam), entradas)
+            else:
+                avisos.append(f"{base} não tem index.md: anote a mudança à mão")
+
+    # o registro: criado do template se faltar; linhas na tabela, texto que saiu no fim
+    reg = reg_txt
+    template = os.path.join(T.skill, *T.registro_template.split("/")) if T.registro_template else None
+    if reg is None:
+        reg = ler(template) if template and os.path.isfile(template) else registro_padrao()
+    novo_reg = inserir_na_tabela(reg, linhas_reg, "| Quando")
+    if novo_reg is None:
+        novo_reg = (reg if reg.endswith("\n") else reg + "\n") + "\n## Decisões\n\n" + CAB_REGISTRO + \
+            "".join(l + "\n" for l in linhas_reg)
+    if blocos:
+        if not re.search(r"(?m)^## Texto que saiu\s*$", novo_reg):
+            novo_reg += "\n## Texto que saiu\n"
+        novo_reg = novo_reg.rstrip("\n") + "\n\n" + "\n".join(blocos)
+
+    # nada é gravado se algum destino não aceita escrita; e o texto que saiu de uma regra editada vai ao registro antes
+    # da base, para nunca ficar só na memória
+    reg_cam = os.path.join(raiz, *T.registro.split("/"))
+    sem_escrita = [os.path.relpath(c, raiz) for c in list(escritas) + [reg_cam] if not pode_gravar(c)]
+    if sem_escrita:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"sem permissão de escrita: {', '.join(sem_escrita)}",
+                                                     "→ libere a escrita e rode de novo; nada foi gravado"])
+    # o log de cada base vai antes das regras, e é ele que marca o trazer começado; se o disco falhar no meio, o mesmo
+    # comando, rodado de novo, completa o par
+    ordem = sorted(escritas, key=lambda c: 0 if os.path.basename(c) == "log.md" else 1)
+    try:
+        if blocos:
+            guardado = reg if reg.endswith("\n") else reg + "\n"
+            if not re.search(r"(?m)^## Texto que saiu\s*$", guardado):
+                guardado += "\n## Texto que saiu\n"
+            gravar(reg_cam, guardado.rstrip("\n") + "\n\n" + "\n".join(blocos))
+        # a base, e o registro com as linhas por último (a retomada só registra)
+        for cam in ordem:
+            gravar(cam, escritas[cam])
+        gravar(reg_cam, novo_reg)
+    except OSError as e:
+        sair(EXIT_REPROVADO, "DECISÃO INTERROMPIDA", [
+            f"falhou ao gravar {os.path.relpath(e.filename, raiz) if e.filename else 'um arquivo'}: {e.strerror or e}",
+            f"→ resolva (espaço em disco, permissão) e rode de novo o mesmo comando: o trazer de {rid} continua de "
+            "onde parou"])
+
+    if retomada:
+        sair(EXIT_OK, f"DECISÃO REGISTRADA — {rid}", [
+            f"↻ {rid} já estava igual à semente na sua base (o decidir anterior parou antes de registrar): só registrei"]
+            + avisos)
+    if decisao == "trazer":
+        par = f" (com {', '.join(c['id'] for c in item['cadeia'])}, que ela substitui)" if item["cadeia"] else ""
+        sair(EXIT_OK, f"REGRA TRAZIDA — {rid}", [
+            f"✅ {rid}{par} trazida para {item['base']}; log e índice anotados.",
+            f"a decisão ficou em {T.registro}"] + avisos)
+    if decisao == "recusar":
+        sair(EXIT_OK, f"RECUSA REGISTRADA — {rid}", [
+            f"{rid} recusada: não volta enquanto o texto da semente for o mesmo; a sua base não foi alterada",
+            f"o motivo ficou em {T.registro}"])
+    sair(EXIT_OK, f"ADIADA — {rid}", [f"{rid} adiada: volta na próxima revisão; a sua base não foi alterada"])
+
+
+# ── registrar e aplicar (recursos.conflito) ──────────────────────────────────────────────────────────────────
+
+def raiz_do_relatorio(relatorio, raiz):
+    return raiz or achar_raiz(relatorio)
+
+
+def criar_propria(raiz, quem, quando):
+    """{caminho: texto} da base própria do aluno (index.md, log.md, interpretacoes.md) e o _index.yaml com a entrada,
+    para gravar junto com a 1ª interpretação adotada. `rules/` nasce vazia."""
+    pasta = os.path.join(raiz, "sdd", "kb", T.propria)
+    molde = os.path.join(T.skill, *T.textos.get("propria_template", "assets/PROPRIA.md").split("/"))
+    idx = ler(molde) if os.path.isfile(molde) else f"# {T.propria}\n\n> **Revisado por:** {{quem}}\n"
+    escritas = {
+        os.path.join(pasta, "index.md"): idx.replace("{quem}", quem).replace("{quando}", quando[:10]),
+        os.path.join(pasta, "log.md"): f"# Log — {T.propria}\n\n## [{quando[:10]}] criar | base própria do escritório\n\n"
+                                       f"- criada pelo {T.script} registrar ({quem}, {quando})\n",
+        os.path.join(pasta, "interpretacoes.md"): T.textos.get("interpretacoes_titulo", "# Interpretações adotadas")
+        + "\n\n" + CAB_INTERPRETACOES,
+    }
+    index = os.path.join(raiz, "sdd", "kb", "_index.yaml")
+    atual = ler(index) if os.path.isfile(index) else INDEX_NOVO
+    entrada = T.textos.get("propria_dominio", f"  {T.propria}:\n    path: {T.propria}/\n").replace(
+        "{quando}", quando[:10])
+    novo, _ = registrar_dominios(atual, {T.propria: entrada})
+    if novo != atual or not os.path.isfile(index):
+        escritas[index] = novo
+    return escritas
+
+
+def trocar_decisao(rel_txt, achado_id, linha_nova):
+    """O relatório com a linha Decisão do achado trocada; None se o achado ou a linha não existem."""
+    linhas = rel_txt.splitlines(keepends=True)
+    dentro_do_achado = False
+    for i, l in enumerate(linhas):
+        m = re.match(r"^###\s+(A\d+)\s", l)
+        if m:
+            dentro_do_achado = m.group(1) == achado_id
+            continue
+        if l.startswith("## "):
+            dentro_do_achado = False
+        if dentro_do_achado and re.match(r"^\s*-\s*\*\*Decisão:\*\*", l):
+            fim = "\n" if l.endswith("\n") else ""
+            linhas[i] = linha_nova + fim
+            return "".join(linhas)
+    return None
+
+
+def cmd_registrar(args):
+    args = list(args)
+    quem = tirar_opcao(args, "--quem")
+    quando = tirar_opcao(args, "--quando")
+    motivo = tirar_opcao(args, "--motivo")
+    leitura = tirar_opcao(args, "--leitura")
+    raiz = tirar_opcao(args, "--raiz")
+    if len(args) != 3:
+        uso(f"{T.script} registrar <relatorio> <achado> aplicar|recusar|adiar --quem <nome> "
+            "--quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>] [--leitura <id>] [--raiz <raiz>]")
+    relatorio, achado_id, decisao = args
+    if not os.path.isfile(relatorio):
+        uso(f"arquivo inexistente: {relatorio}")
+
+    # (1) a entrada, antes de abrir qualquer arquivo para escrita
+    erros = []
+    if decisao not in DECISOES:
+        erros.append(f"decisão '{decisao}' fora de {' · '.join(DECISOES)}")
+    for nome, v in (("--quem", quem), ("--motivo", motivo), ("--leitura", leitura)):
+        if v is not None and campo_ruim(v):
+            erros.append(f"{nome} com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres")
+    quem, motivo, leitura = (quem or "").strip(), (motivo or "").strip(), (leitura or "").strip()
+    if not quem:
+        erros.append("falta --quem <nome de quem decide>")
+    if not quando_valido(quando):
+        erros.append("falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)")
+    if decisao in ("recusar", "adiar") and not motivo:
+        erros.append(f"{decisao} pede --motivo <texto>")
+    if erros:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])
+
+    raiz = raiz_do_relatorio(relatorio, raiz)
+    escopo = exigir_escopo(raiz)
+    bases, regras, _ = exigir_bases(raiz)
+    rel_txt = ler(relatorio)
+    d, _ = ler_relatorio(rel_txt)
+    achado = next((a for a in d["achados"] if a["id"] == achado_id), None)
+    if achado is None:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"o relatório não tem o achado {achado_id}", "nada foi gravado"])
+    conflito = bool(achado.get("leituras"))
+    ids_leitura = [x[1] for x in achado.get("leituras", [])]
+    if conflito and decisao == "aplicar":
+        falta = []
+        if leitura not in ids_leitura:
+            falta.append(f"escolha a leitura: --leitura {' | '.join(ids_leitura)}")
+        if not motivo:
+            falta.append("diga o motivo da escolha: --motivo <texto> (fica na trilha da interpretação)")
+        if falta:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", falta + ["nada foi gravado"])
+    elif leitura:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ["--leitura só vale para aplicar um achado de fontes em conflito",
+                                                     "nada foi gravado"])
+
+    rel_rel = os.path.relpath(canon(relatorio), canon(raiz)).replace(os.sep, "/")
+    linha_dec = (f"- **Decisão:** {decisao} · **Quem:** {quem} · **Quando:** {quando} · **Motivo:** {motivo or '—'} · "
+                 f"**Leitura escolhida:** {leitura or '—'}")
+    novo_rel = trocar_decisao(rel_txt, achado_id, linha_dec)
+    if novo_rel is None:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"o achado {achado_id} não tem a linha **Decisão:**",
+                                                     "nada foi gravado"])
+    escritas = {canon(relatorio): novo_rel}
+    avisos = []
+    if conflito and decisao == "aplicar":
+        rid = achado["leituras"][0][1]
+        r = regras.get(rid)
+        if r is None:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{rid} (a Leitura A) não existe em sdd/kb/",
+                                                         "nada foi gravado"])
+        interps = ler_interpretacoes(raiz)
+        sits = situacoes(interps, regras)
+        dup = duplicadas(interps, sits).get(rid)
+        if dup:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
+                f"{rid} já tem {len(dup)} interpretações válidas na tabela ({' · '.join('leitura ' + x['leitura'] for x in dup)}): "
+                "deixe uma só antes de escolher de novo", "nada foi gravado"])
+        valida = interpretacao_valida(interps, sits, rid)
+        cam = caminho_interpretacoes(raiz)
+        if valida is not None and valida["leitura"] == leitura:
+            avisos.append(f"JÁ ADOTADA: a leitura {leitura} de {rid} já é a interpretação válida; a tabela não mudou")
+        else:
+            if not os.path.isfile(cam):
+                escritas.update(criar_propria(raiz, quem, quando))
+            datas = sorted(x for x in (data_base_de(raiz, b) for b in bases) if x)
+            data_base = datas[0] if datas else "—"
+            if r["base"] != T.propria and data_base_de(raiz, r["base"]):
+                data_base = data_base_de(raiz, r["base"])
+            linha_int = (f"| {rid} | {r['sha']} | {leitura} | {data_base} | {quem} | {quando} | {motivo} | {rel_rel} "
+                         "| válida |")
+            texto = escritas.get(cam) or ler(cam)
+            if valida is not None:
+                linhas = texto.splitlines(keepends=True)
+                i = valida["linha"]
+                linhas[i] = re.sub(r"\|\s*válida\s*\|\s*$", f"| substituída em {quando} |", linhas[i].rstrip("\n")) + \
+                    ("\n" if linhas[i].endswith("\n") else "")
+                texto = "".join(linhas)
+                avisos.append(f"a leitura anterior de {rid} ({valida['leitura']}) ficou marcada 'substituída em {quando}'")
+            novo = inserir_na_tabela(texto, [linha_int], "| Regra")
+            if novo is None:
+                novo = texto.rstrip("\n") + "\n\n" + CAB_INTERPRETACOES + linha_int + "\n"
+            escritas[cam] = novo
+            avisos.append(f"interpretação adotada gravada em sdd/kb/{T.propria}/interpretacoes.md: {rid} → leitura "
+                          f"{leitura}")
+    sem_escrita = [os.path.relpath(c, raiz) for c in escritas if not pode_gravar(c)]
+    if sem_escrita:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"sem permissão de escrita: {', '.join(sem_escrita)}",
+                                                     "nada foi gravado"])
+    travar_sdd(raiz)
+    try:
+        # a interpretação antes do relatório: a decisão só aparece gravada com a trilha já no lugar
+        for cam in sorted(escritas, key=lambda c: 1 if c == canon(relatorio) else 0):
+            gravar(cam, escritas[cam])
+    except OSError as e:
+        sair(EXIT_REPROVADO, "DECISÃO INTERROMPIDA", [f"falhou ao gravar: {e.strerror or e}",
+                                                      "→ resolva e rode de novo o mesmo comando"])
+    sair(EXIT_OK, f"DECISÃO GRAVADA — {achado_id} · {decisao}", avisos + [f"a decisão ficou em {rel_rel}"])
+
+
+def uma_linha(texto):
+    """O texto do relatório vira uma linha do DEFINE: barra vertical e quebras viram espaço."""
+    return re.sub(r"\s+", " ", (texto or "").replace("|", " ")).strip()
+
+
+def cmd_aplicar(args):
+    args = list(args)
+    raiz = tirar_opcao(args, "--raiz")
+    if len(args) != 2:
+        uso(f"{T.script} aplicar <relatorio> <define> [--raiz <raiz>]")
+    relatorio, define = args
+    for c in (relatorio, define):
+        if not os.path.isfile(c):
+            uso(f"arquivo inexistente: {c}")
+    raiz = raiz_do_relatorio(relatorio, raiz)
+    escopo = exigir_escopo(raiz)
+    bases, regras, pendentes = exigir_bases(raiz)
+    ctx = contexto_de(raiz, bases, hoje_utc(), relatorio)
+    define_txt = ler(define)
+    prob, d = conferir(ler(relatorio), define_txt, bases, regras, pendentes, escopo, "final", ctx)
+    if prob:
+        sair(EXIT_REPROVADO, "DEFINE NÃO ALTERADO", ["o conferir final reprovou o relatório:"] + prob)
+    rel_rel = os.path.relpath(canon(relatorio), canon(raiz)).replace(os.sep, "/")
+    data_base = (d.get("data_base") or "").split("·")[0].strip() or "—"
+    linhas = []
+    for a in d["achados"]:
+        dec = a["decisao"] or {}
+        rotulo = f"{a['id']} · {a['at']}"
+        if dec.get("decisao") == "aplicar" and a.get("leituras"):
+            escolhida = dec.get("leitura")
+            texto = next((x[2] for x in a["leituras"] if x[1] == escolhida), "")
+            linhas.append(f"- Premissa tributária ({rotulo}): leitura adotada {escolhida}: {uma_linha(texto)} — regra "
+                          f"{a['leituras'][0][1]} · data-base {data_base} · {rel_rel}")
+        elif dec.get("decisao") == "aplicar" and a.get("tipo") == "recomendação":
+            regra = a["regras"][0] if a["regras"] else "—"
+            linhas.append(f"- Premissa tributária ({rotulo}): {uma_linha(a.get('premissa'))} — regra {regra} · "
+                          f"data-base {data_base} · {rel_rel}")
+        elif dec.get("decisao") == "adiar":
+            linhas.append(f"- Pendência adiada ({rotulo}): {uma_linha(a['forca_txt'])} — motivo: "
+                          f"{uma_linha(dec.get('motivo'))} · {rel_rel}")
+    secao = T.textos.get("secao_define", "## Revisão — premissas e pendências")
+    marca = T.textos.get("marcador_define", "revisao")
+    inicio, fim = f"<!-- {marca}:{rel_rel}:inicio -->", f"<!-- {marca}:{rel_rel}:fim -->"
+    bloco = inicio + "\n" + "".join(l + "\n" for l in linhas) + fim + "\n"
+    texto = define_txt
+    existente = re.search(re.escape(inicio) + r"\n.*?" + re.escape(fim) + r"\n?", texto, re.S)
+    if existente:
+        texto = texto[:existente.start()] + (bloco if linhas else "") + texto[existente.end():]
+    elif linhas:
+        if not re.search(rf"(?m)^{re.escape(secao)}\s*$", texto):
+            m = re.search(r"(?m)^## Out of Scope", texto)
+            novo = secao + "\n\n"
+            texto = texto[:m.start()] + novo + texto[m.start():] if m else texto.rstrip("\n") + "\n\n" + novo
+        m = re.search(rf"(?m)^{re.escape(secao)}\s*\n\n?", texto)
+        texto = texto[:m.end()] + bloco + "\n" + texto[m.end():]
+    if texto == define_txt:
+        sair(EXIT_OK, "NADA A APLICAR", ["nenhuma recomendação aplicada nem achado adiado neste relatório; "
+                                         "o DEFINE não mudou"])
+    gravar(define, texto)
+    sair(EXIT_OK, f"DEFINE ATUALIZADO — {len(linhas)} linha(s)", [
+        f"{sum(1 for l in linhas if l.startswith('- Premissa'))} premissa(s) e "
+        f"{sum(1 for l in linhas if l.startswith('- Pendência'))} pendência(s) em '{secao[3:]}'",
+        "a correção e o aprimoramento aplicados a skill reescreve nos ATs"])
+
+
+# ── entrada ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+TODOS_OS_VERBOS = {
+    "instalar": cmd_instalar,
+    "funil": cmd_funil,
+    "conferir": cmd_conferir,
+    "fronteira": cmd_fronteira,
+    "gabarito": cmd_gabarito,
+    "semente": cmd_semente,
+    "novidades": cmd_novidades,
+    "decidir": cmd_decidir,
+    "registrar": cmd_registrar,
+    "aplicar": cmd_aplicar,
+}
+
+
+def main(tema, argv, doc="", skill=None, entrada=None):
+    configurar(tema, skill, entrada)
+    verbos = {v: TODOS_OS_VERBOS[v] for v in T.verbos if v in TODOS_OS_VERBOS}
+    if not argv or argv[0] in ("-h", "--help"):
+        print(doc)
+        sys.exit(EXIT_OK if argv else EXIT_USO)
+    verbo = verbos.get(argv[0])
+    if verbo is None:
+        uso(f"verbo desconhecido: {argv[0]} (use {' · '.join(verbos)})")
+    verbo(argv[1:])
