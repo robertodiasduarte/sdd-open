@@ -320,7 +320,9 @@ caso, antes da pergunta, a ficha traz
 `⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.`
 Regra que substitui outra (linha `Par:`) é **uma ficha só**: diga
 `esta regra substitui <código> a partir de <data>; trazer traz as duas (a antiga ganha data final em <véspera>).`
-O código da regra antiga não se decide sozinho.
+O código da regra antiga não se decide sozinho. Quem pulou uma versão pode receber uma cadeia (linhas `Cadeia:`: a
+nova substitui uma intermediária, que substitui a antiga); continua uma ficha só, e trazer grava todas, cada uma com
+a sua vigência.
 
 **A decisão**, gravada na hora, uma por vez:
 

@@ -143,6 +143,16 @@ def ler(caminho):
         return f.read()
 
 
+def pode_gravar(caminho):
+    """O arquivo aceita escrita (ou, se ainda não existe, a pasta mais próxima que existe aceita)."""
+    if os.path.exists(caminho):
+        return os.access(caminho, os.W_OK)
+    pasta = os.path.dirname(os.path.abspath(caminho))
+    while not os.path.isdir(pasta):
+        pasta = os.path.dirname(pasta)
+    return os.access(pasta, os.W_OK | os.X_OK)
+
+
 def gravar(caminho, texto):
     os.makedirs(os.path.dirname(caminho) or ".", exist_ok=True)
     with open(caminho, "w", encoding="utf-8", newline="") as f:
@@ -1351,10 +1361,26 @@ def ler_registro(raiz):
     texto = ler(cam)
     nomes = ("quando", "id", "base", "decisao", "quem", "semente", "antes", "depois", "motivo")
     out = []
-    for _, c in linhas_tabela(texto):
+    for _, c in linhas_tabela(fora_das_cercas(texto)):
         if len(c) >= 9 and RE_QUANDO.fullmatch(c[0]):
             out.append(dict(zip(nomes, c[:9])))
     return texto, out
+
+
+def fora_das_cercas(texto):
+    """O texto sem as linhas de dentro das cercas de código: o texto que saiu de uma regra editada é guardado numa
+    cerca, e uma linha de tabela dele nunca vale como decisão (R3 da revisão externa da release)."""
+    out, cerca = [], None
+    for l in texto.splitlines():
+        m = re.match(r"\s{0,3}(`{3,}|~{3,})", l)
+        if cerca is None:
+            if m:
+                cerca = m.group(1)
+                continue
+            out.append(l)
+        elif m and m.group(1)[0] == cerca[0] and len(m.group(1)) >= len(cerca) and not l.strip()[len(m.group(1)):].strip():
+            cerca = None
+    return "\n".join(out)
 
 
 def ultima_decisao(registro, rid, sha_semente, decisoes):
@@ -1396,8 +1422,17 @@ def calcular_novidades(raiz, semente, registro):
             continue
         if ultima_decisao(registro, rid, r["sha"], ("trazer", "recusar")):
             continue
-        par = [regras[x] for x, nova in par_de.items() if nova == rid]
-        itens.append({"id": rid, "base": r["base"], "tipo": r["estado"], "regra": r, "par": par[0] if par else None,
+        # R2 da revisão externa da release: quem pulou uma versão recebe a cadeia inteira (C substitui B, que
+        # substitui A), da mais nova para a mais antiga; trazer grava todas, e nenhuma fica aberta
+        cadeia, atual = [], rid
+        while True:
+            antes = next((x for x, nova in par_de.items() if nova == atual), None)
+            if antes is None or antes == rid or any(c["id"] == antes for c in cadeia):
+                break
+            cadeia.append(regras[antes])
+            atual = antes
+        itens.append({"id": rid, "base": r["base"], "tipo": r["estado"], "regra": r,
+                      "par": cadeia[0] if cadeia else None, "cadeia": cadeia,
                       "adiada": ultima_decisao(registro, rid, r["sha"], ("adiar",))})
     return itens, regras
 
@@ -1413,9 +1448,9 @@ def recuar(texto, n=6):
 
 
 def ficha(i, n, item, semente):
-    r, par = item["regra"], item["par"]
+    r, par, cadeia = item["regra"], item["par"], item["cadeia"]
     fm = r["regra"]
-    editadas = [x["id"] for x in ([r] + ([par] if par else [])) if x["editada"]]
+    editadas = [x["id"] for x in [r] + cadeia if x["editada"]]
     linhas = [f"regra {i} de {n} · {item['base']} · {item['id']} — {fm.get('titulo') or item['id']}",
               f"  Norma: {documento_da_fonte(semente, item['base'], fm.get('fonte'))} · {fm.get('localizador') or '—'}",
               f"  Vale: {vale(fm)}",
@@ -1423,17 +1458,20 @@ def ficha(i, n, item, semente):
     if par:
         linhas.append(f"  Par: esta regra substitui {par['id']} a partir de {data_br(fm.get('de'))}; trazer traz as duas "
                       f"(a antiga ganha data final em {data_br(par['regra'].get('ate'))})")
+        for ant, dep in zip(cadeia[1:], cadeia):
+            linhas.append(f"  Cadeia: {dep['id']} substitui {ant['id']}; trazer traz também {ant['id']} "
+                          f"(data final em {data_br(ant['regra'].get('ate'))})")
     linhas.append(f"  Editada por você: {'sim (' + ', '.join(editadas) + ')' if editadas else 'não'}")
     if editadas:
         linhas.append("  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em "
                       "sdd/NBC_SEMENTE.md.")
     if item["adiada"]:
         linhas.append(f"  Adiada por você em {data_br(item['adiada']['quando'][:10])}.")
-    for x in [r] + ([par] if par else []):
+    for x in [r] + cadeia:
         rotulo = "" if x is r else f" ({x['id']})"
         linhas.append(f"  Hoje a sua base diz{rotulo}:")
         linhas.append(recuar(o_que_diz(x["aluno"])) if x["aluno"] is not None else "      não tem esta regra")
-    for x in [r] + ([par] if par else []):
+    for x in [r] + cadeia:
         rotulo = "" if x is r else f" ({x['id']}, vale {vale(x['regra'])})"
         linhas.append(f"  A versão nova diz{rotulo}:")
         linhas.append(recuar(o_que_diz(x["texto"])))
@@ -1474,8 +1512,8 @@ def campo_ruim(v):
 def quando_valido(v):
     if not v or not RE_QUANDO.fullmatch(v):
         return False
-    try:
-        datetime.strptime(v[:16], "%Y-%m-%dT%H:%M")
+    try:   # R4 da revisão externa da release: com segundos, eles também são conferidos
+        datetime.strptime(v[:-1], "%Y-%m-%dT%H:%M:%S" if len(v) == 20 else "%Y-%m-%dT%H:%M")
     except ValueError:
         return False
     return True
@@ -1627,7 +1665,7 @@ def cmd_decidir(args):
                 and not any(l["id"] == rid for l in registro) and trazer_no_log(raiz, r["base"], rid))
     if item is None and not retomada:
         linhas = [f"{rid} não está na lista das novidades desta semente"]
-        dono = next((x["id"] for x in itens if x["par"] and x["par"]["id"] == rid), None)
+        dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)
         if dono:
             linhas.append(f"→ {rid} vem junto com {dono}, que a substitui: decida {dono}")
         else:
@@ -1644,7 +1682,7 @@ def cmd_decidir(args):
     elif decisao != "trazer":
         linhas_reg.append(linha(item["regra"], "—", "—"))
     else:
-        gravadas = [x for x in ([item["regra"]] + ([item["par"]] if item["par"] else [])) if x["estado"] != "igual"]
+        gravadas = [x for x in [item["regra"]] + item["cadeia"] if x["estado"] != "igual"]
         por_base = {}
         for x in gravadas:
             escritas[x["destino"]] = x["texto"]
@@ -1702,7 +1740,8 @@ def cmd_decidir(args):
                         arquivos.append("RULE_MAP.md")
             # log.md e índice
             arquivos.append("index.md")
-            titulo = item["id"] + (f" (substitui {item['par']['id']})" if item["par"] and item["par"] in xs else "")
+            subst = [c["id"] for c in item["cadeia"] if c in xs]
+            titulo = item["id"] + (f" (substitui {', '.join(subst)})" if subst else "")
             if base != item["base"]:
                 titulo = f"{', '.join(x['id'] for x in xs)} (par de {item['id']})"
             log_cam = os.path.join(pasta, "log.md")
@@ -1731,17 +1770,29 @@ def cmd_decidir(args):
             novo_reg += "\n## Texto que saiu\n"
         novo_reg = novo_reg.rstrip("\n") + "\n\n" + "\n".join(blocos)
 
-    # a base primeiro, o registro por último (Decision 6: a retomada só registra)
+    # R1 da revisão externa da release: nada é gravado se algum destino não aceita escrita; e o texto que saiu de uma
+    # regra editada vai ao registro antes da base, para nunca ficar só na memória
+    reg_cam = os.path.join(raiz, REGISTRO)
+    sem_escrita = [os.path.relpath(c, raiz) for c in list(escritas) + [reg_cam] if not pode_gravar(c)]
+    if sem_escrita:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"sem permissão de escrita: {', '.join(sem_escrita)}",
+                                                     "→ libere a escrita e rode de novo; nada foi gravado"])
+    if blocos:
+        guardado = reg if reg.endswith("\n") else reg + "\n"
+        if not re.search(r"(?m)^## Texto que saiu\s*$", guardado):
+            guardado += "\n## Texto que saiu\n"
+        gravar(reg_cam, guardado.rstrip("\n") + "\n\n" + "\n".join(blocos))
+    # a base, e o registro com as linhas por último (Decision 6: a retomada só registra)
     for cam, texto in escritas.items():
         gravar(cam, texto)
-    gravar(os.path.join(raiz, REGISTRO), novo_reg)
+    gravar(reg_cam, novo_reg)
 
     if retomada:
         sair(EXIT_OK, f"DECISÃO REGISTRADA — {rid}", [
             f"↻ {rid} já estava igual à semente na sua base (o decidir anterior parou antes de registrar): só registrei"]
             + avisos)
     if decisao == "trazer":
-        par = f" (com {item['par']['id']}, que ela substitui)" if item["par"] else ""
+        par = f" (com {', '.join(c['id'] for c in item['cadeia'])}, que ela substitui)" if item["cadeia"] else ""
         sair(EXIT_OK, f"REGRA TRAZIDA — {rid}", [
             f"✅ {rid}{par} trazida para {item['base']}; log e índice anotados.",
             "a decisão ficou em sdd/NBC_SEMENTE.md"] + avisos)
