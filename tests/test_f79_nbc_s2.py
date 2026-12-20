@@ -1566,13 +1566,34 @@ class InterrupcaoNoTrazer(SementeBase):
                                   "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
         return rc, out + err
 
+    def test_at012_dois_decidir_ao_mesmo_tempo_o_segundo_espera_a_vez(self):
+        # N1 da revisão externa da release, rodada 3: dois decidir juntos liam e gravavam o mesmo registro e log
+        try:
+            import fcntl
+        except ImportError:
+            self.skipTest("trava de arquivo do POSIX")
+        fd = os.open(str(self.p / "sdd"), os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            antes = arvore(self.p)
+            rc, out = self.decidir("TG27-C-NOVA", "trazer")
+            self.assertEqual(rc, 1, out)
+            self.assertIn("outro decidir", out)
+            self.assertEqual(arvore(self.p), antes, "gravou com outro decidir em andamento")
+        finally:
+            os.close(fd)
+        rc, out = self.decidir("TG27-C-NOVA", "trazer")
+        self.assertEqual(rc, 0, out)
+
     def entradas_do_log(self, rid: str) -> int:
         log = (self.p / "sdd" / "kb" / "nbc-ativos" / "log.md").read_text(encoding="utf-8")
         return len(re.findall(rf"(?m)^## \[[^\]]*\] ingerir \| Regra da semente sdd-nbc-review \S+: {re.escape(rid)}\b", log))
 
     def test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando(self):
-        for alvo in ("rules/TG06-ANTIGA.md", "rules/TG06-NOVA.md", "nbc-ativos/index.md"):
-            with self.subTest(falha_em=alvo):
+        casos = [(alvo, adiada) for alvo in ("rules/TG06-ANTIGA.md", "rules/TG06-NOVA.md", "nbc-ativos/index.md")
+                 for adiada in (False, True)]
+        for alvo, adiada in casos:
+            with self.subTest(falha_em=alvo, adiada_antes=adiada):
                 for pasta in (self.p, self.mae):
                     shutil.rmtree(str(pasta))
                 self.p.mkdir()
@@ -1581,6 +1602,9 @@ class InterrupcaoNoTrazer(SementeBase):
                 self.assertEqual(self.nbc("instalar", self.p)[0], 0)
                 self.mae_versao(2)
                 self.gera_semente()
+                antiga_antes = sha(self.do_aluno("TG06-ANTIGA").read_bytes().replace(b"\r", b""))
+                if adiada:   # R2 da rodada 3: uma decisão anterior (adiar) não pode travar a retomada
+                    self.assertEqual(self.decidir("TG06-NOVA", "adiar", quando="2027-02-01T10:00Z")[0], 0)
                 rc, out = self.decidir_com_falha(alvo, "TG06-NOVA")
                 self.assertNotEqual(rc, 0, out)
                 self.assertNotIn("Traceback", out, "a falha de gravação saiu como erro do Python")
@@ -1596,6 +1620,10 @@ class InterrupcaoNoTrazer(SementeBase):
                 for rid in ("TG06-ANTIGA", "TG06-NOVA"):
                     self.assertEqual(self.do_aluno(rid).read_text(encoding="utf-8"), self.da_semente(rid), rid)
                     self.assertTrue(self.linhas_do_registro(rid), f"{rid} sem linha no registro")
+                # R3 da rodada 3: o "antes" do registro é o da base antes do 1º trazer, não o da semente
+                trazer = {rid: [c for c in self.linhas_do_registro(rid) if c[3] == "trazer"] for rid in ("TG06-ANTIGA", "TG06-NOVA")}
+                self.assertEqual([c[6] for c in trazer["TG06-NOVA"]], ["—"], trazer)
+                self.assertEqual([c[6] for c in trazer["TG06-ANTIGA"]], [antiga_antes], trazer)
                 self.assertEqual(self.entradas_do_log("TG06-NOVA"), 1, "o log ficou com a entrada duplicada")
                 rc, out, err = self.roda([PYTHON, "-B", CFC, "vigencias", self.p], self.tmp)
                 self.assertEqual(rc, 0, out + err)
@@ -1787,6 +1815,26 @@ class FronteiraDaSkill(Sandbox):
                 rc, out = self.comparar(script, selo)
                 self.assertEqual(rc, 1, out)
                 self.assertIn("alterado: @sdd-kb/scripts/kb_normativo.py", out)
+
+    def test_at010_link_da_pasta_irma_trocado_reprova(self):
+        # R1 da revisão externa da release, rodada 3: a sdd-kb irmã é um link; trocar o destino escapava da fronteira
+        if os.name == "nt":
+            self.skipTest("link simbólico do POSIX")
+        fora = self.tmp / "home" / ".claude" / "skills"
+        script = self.instala_skills(fora)
+        versoes = self.tmp / "versoes"
+        versoes.mkdir()
+        shutil.move(str(fora / "sdd-kb"), str(versoes / "a"))
+        shutil.copytree(str(versoes / "a"), str(versoes / "b"))
+        kb_b = versoes / "b" / "scripts" / "kb_normativo.py"
+        kb_b.write_text(kb_b.read_text(encoding="utf-8") + "\nimport os  # plantado\n", encoding="utf-8")
+        os.symlink(str(versoes / "a"), str(fora / "sdd-kb"))
+        selo, _ = self.snapshot(script)
+        (fora / "sdd-kb").unlink()
+        os.symlink(str(versoes / "b"), str(fora / "sdd-kb"))
+        rc, out = self.comparar(script, selo)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("@sdd-kb", out)
 
     def test_at010_skill_fora_sem_mexer_passa_e_snapshot_imprime_o_sha_do_script(self):
         script = self.instala_skills(self.tmp / "fora" / "skills")
