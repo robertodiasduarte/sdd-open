@@ -340,6 +340,9 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir . <código> 
   e siga para a próxima ficha.
 - `DECISÃO NÃO GRAVADA` (exit 1) ⇒ nada foi gravado; diga a causa em palavras, corrija (o motivo que faltou, o nome,
   o código da lista) e rode de novo.
+- `DECISÃO INTERROMPIDA` (exit 1) ⇒ a gravação falhou no meio (disco cheio, permissão); diga a causa e, resolvida,
+  rode **o mesmo comando**: o trazer continua de onde parou. Até lá, a ficha dessa regra traz
+  `↻ o trazer anterior desta regra parou no meio: trazer de novo completa o que falta.` e só aceita trazer.
 
 **Retomada.** Cada decisão fica em `sdd/NBC_SEMENTE.md` na hora; rode `novidades` de novo e pergunte só as que
 faltam (a trazida e a recusada saem da lista; a adiada nesta revisão volta com `Adiada por você em …`: pule-a até a

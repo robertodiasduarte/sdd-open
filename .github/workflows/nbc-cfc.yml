@@ -16,6 +16,12 @@ permissions:
   contents: read
   issues: write
 
+# R3 da revisão externa da release (rodada 2): o agendado e um disparo manual nunca rodam juntos; o 2º espera o 1º
+# e acha a issue do mês já aberta, então edita em vez de abrir outra
+concurrency:
+  group: nbc-cfc
+  cancel-in-progress: false
+
 jobs:
   conferir:
     runs-on: ubuntu-latest

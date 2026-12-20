@@ -154,9 +154,20 @@ def pode_gravar(caminho):
 
 
 def gravar(caminho, texto):
+    """Grava num arquivo ao lado e troca de uma vez (N1 da revisão externa da release, rodada 2): um disco cheio no
+    meio deixa o arquivo como estava, nunca cortado."""
     os.makedirs(os.path.dirname(caminho) or ".", exist_ok=True)
-    with open(caminho, "w", encoding="utf-8", newline="") as f:
-        f.write(texto)
+    tmp = f"{caminho}.{os.getpid()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="") as f:
+            f.write(texto)
+        if os.path.exists(caminho):
+            shutil.copymode(caminho, tmp)
+        os.replace(tmp, caminho)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
 
 
 def sem_acento(texto, caixa=False):
@@ -866,9 +877,25 @@ def canon(p):
     return os.path.realpath(os.path.abspath(p))
 
 
-def inventario(raiz, ignorar, ignorar_pastas=IGNORAR_PASTAS, prefixo="", com_git=True):
-    """{caminho relativo com '/': sha256 | 'link:<destino>'}; `prefixo` vai na frente de cada caminho."""
+def sha_do_inventario(cam, rel):
+    h = hashlib.sha256()
+    try:
+        with open(cam, "rb") as f:
+            for bloco in iter(lambda: f.read(1 << 20), b""):
+                h.update(bloco)
+    except OSError as e:
+        sair(EXIT_USO, "FRONTEIRA NÃO VERIFICADA", [f"não consegui ler {rel}: {e}"])
+    return h.hexdigest()
+
+
+def inventario(raiz, ignorar, ignorar_pastas=IGNORAR_PASTAS, prefixo="", com_git=True, seguir_links=False,
+               _vistas=None):
+    """{caminho relativo com '/': sha256 | 'link:<destino>[:sha256]'}; `prefixo` vai na frente de cada caminho.
+
+    R1 da revisão externa da release (rodada 2): o link para arquivo guarda também o SHA-256 do que ele aponta, e,
+    com `seguir_links` (as pastas de skill), o link para pasta entra no inventário com tudo o que há dentro dela."""
     inv = {}
+    vistas = _vistas if _vistas is not None else {canon(raiz)}
     for pasta, dirs, arqs in os.walk(raiz, followlinks=False):
         for dn in list(dirs):
             cam = os.path.join(pasta, dn)
@@ -876,23 +903,22 @@ def inventario(raiz, ignorar, ignorar_pastas=IGNORAR_PASTAS, prefixo="", com_git
                 dirs.remove(dn)
             elif os.path.islink(cam):
                 dirs.remove(dn)
-                inv[prefixo + os.path.relpath(cam, raiz).replace(os.sep, "/")] = "link:" + os.readlink(cam)
+                rel = prefixo + os.path.relpath(cam, raiz).replace(os.sep, "/")
+                inv[rel] = "link:" + os.readlink(cam)
+                alvo = canon(cam)
+                if seguir_links and os.path.isdir(alvo) and alvo not in vistas:
+                    vistas.add(alvo)
+                    inv.update(inventario(alvo, ignorar, ignorar_pastas, rel + "/", False, True, vistas))
         for fn in arqs:
             cam = os.path.join(pasta, fn)
             if canon(cam) in ignorar:
                 continue
             rel = prefixo + os.path.relpath(cam, raiz).replace(os.sep, "/")
             if os.path.islink(cam):
-                inv[rel] = "link:" + os.readlink(cam)
+                alvo = canon(cam)
+                inv[rel] = "link:" + os.readlink(cam) + (":" + sha_do_inventario(alvo, rel) if os.path.isfile(alvo) else "")
                 continue
-            h = hashlib.sha256()
-            try:
-                with open(cam, "rb") as f:
-                    for bloco in iter(lambda: f.read(1 << 20), b""):
-                        h.update(bloco)
-            except OSError as e:
-                sair(EXIT_USO, "FRONTEIRA NÃO VERIFICADA", [f"não consegui ler {rel}: {e}"])
-            inv[rel] = h.hexdigest()
+            inv[rel] = sha_do_inventario(cam, rel)
     if com_git:
         inv.update(inventario_git(raiz))
     return inv
@@ -918,7 +944,8 @@ def inventario_skills(skills, ignorar):
     inv = {}
     for nome, pasta in sorted(skills.items()):
         if os.path.isdir(pasta):
-            inv.update(inventario(pasta, ignorar, ignorar_pastas=(), prefixo=f"@{nome}/", com_git=False))
+            inv.update(inventario(pasta, ignorar, ignorar_pastas=(), prefixo=f"@{nome}/", com_git=False,
+                                  seguir_links=True))
     return inv
 
 
@@ -958,7 +985,8 @@ def inventario_git(raiz):
     inv = {}
     for cam, rel in alvos:
         if os.path.islink(cam):
-            inv[rel] = "link:" + os.readlink(cam)
+            alvo = canon(cam)
+            inv[rel] = "link:" + os.readlink(cam) + (":" + sha_do_inventario(alvo, rel) if os.path.isfile(alvo) else "")
         elif os.path.isfile(cam):
             try:
                 inv[rel] = sha_arquivo(cam)
@@ -1411,28 +1439,44 @@ def calcular_novidades(raiz, semente, registro):
             "editada": estado == "mudada" and sha_texto(aluno) not in hist.get(rel, []),
             "sha": sha_texto(texto), "regra": ler_regra(texto) or {},
         }
-    par_de = {}
-    for rid, r in regras.items():
-        x = r["regra"].get("substitui")
-        if r["estado"] != "igual" and x in regras and x != rid and regras[x]["estado"] != "igual":
-            par_de[x] = rid
+    # R2 da revisão externa da release (rodada 2): o trazer que parou no meio (o log da base já tem a entrada, o
+    # registro ainda não tem a linha) segue dono do par inteiro, mesmo com a regra nova já igual à semente
+    pendentes = {rid for rid, r in regras.items() if trazer_pendente(raiz, registro, r)}
+
+    def cadeia_de(rid):
+        """As regras que `rid` substitui, da mais nova para a mais antiga (C substitui B, que substitui A), só as que
+        ainda diferem da semente; a do trazer pendente atravessa as que já foram gravadas (devolvidas à parte)."""
+        out, iguais, atual, vistas = [], [], rid, {rid}
+        while True:
+            x = regras[atual]["regra"].get("substitui")
+            if x not in regras or x in vistas:
+                break
+            if regras[x]["estado"] == "igual" and rid not in pendentes:
+                break
+            vistas.add(x)
+            atual = x
+            (out if regras[x]["estado"] != "igual" else iguais).append(regras[x])
+        return out, iguais
+
+    def ativa(rid):
+        return regras[rid]["estado"] != "igual" or rid in pendentes
+
+    dono = {}
+    for rid in regras:
+        if ativa(rid):
+            for c in sum(cadeia_de(rid), []):
+                dono.setdefault(c["id"], rid)
     itens = []
     for rid, r in sorted(regras.items(), key=lambda kv: kv[1]["rel"]):
-        if r["estado"] == "igual" or rid in par_de:
+        if not ativa(rid) or rid in dono:
             continue
+        cadeia, iguais = cadeia_de(rid)
         if ultima_decisao(registro, rid, r["sha"], ("trazer", "recusar")):
             continue
-        # R2 da revisão externa da release: quem pulou uma versão recebe a cadeia inteira (C substitui B, que
-        # substitui A), da mais nova para a mais antiga; trazer grava todas, e nenhuma fica aberta
-        cadeia, atual = [], rid
-        while True:
-            antes = next((x for x, nova in par_de.items() if nova == atual), None)
-            if antes is None or antes == rid or any(c["id"] == antes for c in cadeia):
-                break
-            cadeia.append(regras[antes])
-            atual = antes
-        itens.append({"id": rid, "base": r["base"], "tipo": r["estado"], "regra": r,
-                      "par": cadeia[0] if cadeia else None, "cadeia": cadeia,
+        itens.append({"id": rid, "base": r["base"], "tipo": r["estado"] if r["estado"] != "igual" else "mudada",
+                      "regra": r, "par": cadeia[0] if cadeia else None, "cadeia": cadeia,
+                      "retomada": rid in pendentes,
+                      "ja_gravadas": ([r] if r["estado"] == "igual" else []) + iguais,
                       "adiada": ultima_decisao(registro, rid, r["sha"], ("adiar",))})
     return itens, regras
 
@@ -1465,6 +1509,8 @@ def ficha(i, n, item, semente):
     if editadas:
         linhas.append("  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em "
                       "sdd/NBC_SEMENTE.md.")
+    if item.get("retomada"):
+        linhas.append("  ↻ o trazer anterior desta regra parou no meio: trazer de novo completa o que falta.")
     if item["adiada"]:
         linhas.append(f"  Adiada por você em {data_br(item['adiada']['quando'][:10])}.")
     for x in [r] + cadeia:
@@ -1616,6 +1662,18 @@ def trazer_no_log(raiz, base, rid):
     return False
 
 
+def log_tem_trazer(log, rid):
+    """O log.md já tem a entrada do trazer em que `rid` é a dona (ou o par de outra base)."""
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| Regra da semente sdd-nbc-review \S+: .*(?<![\w-]){re.escape(rid)}(?![\w-])")
+    return any(titulo.match(e) and re.search(r"(?m)^- decisão do aluno: trazer\b", e)
+               for e in re.split(r"(?m)^(?=## )", sem_cr(log)))
+
+
+def trazer_pendente(raiz, registro, r):
+    """O trazer desta regra começou (o log da base tem a entrada) e não terminou (o registro não tem a linha)."""
+    return trazer_no_log(raiz, r["base"], r["id"]) and not any(l["id"] == r["id"] for l in registro)
+
+
 def cmd_decidir(args):
     args = list(args)
     quem = tirar_opcao(args, "--quem")
@@ -1671,6 +1729,11 @@ def cmd_decidir(args):
         else:
             linhas.append("→ rode nbc_review.py novidades <raiz> e use um id da lista")
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", linhas + ["nada foi gravado"])
+    if item is not None and item.get("retomada") and decisao != "trazer":
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
+            f"o trazer anterior de {rid} parou no meio: parte do par já está na sua base",
+            f"→ complete com: nbc_review.py decidir <raiz> {rid} trazer --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>",
+            "nada foi gravado"])
 
     def linha(x, antes, depois):
         return (f"| {quando} | {x['id']} | {x['base']} | {decisao} | {quem} | {x['sha']} | {antes} | {depois} | "
@@ -1683,10 +1746,14 @@ def cmd_decidir(args):
         linhas_reg.append(linha(item["regra"], "—", "—"))
     else:
         gravadas = [x for x in [item["regra"]] + item["cadeia"] if x["estado"] != "igual"]
+        ja = item.get("ja_gravadas") or []   # trazer pendente: gravadas antes da queda; só registro e índice
         por_base = {}
-        for x in gravadas:
-            escritas[x["destino"]] = x["texto"]
+        for x in sorted(ja + gravadas, key=lambda y: ([item["regra"]] + item["cadeia"] + ja).index(y)):
             por_base.setdefault(x["base"], []).append(x)
+            if x in ja:
+                linhas_reg.append(linha(x, x["sha"], x["sha"]))
+                continue
+            escritas[x["destino"]] = x["texto"]
             linhas_reg.append(linha(x, sha_texto(x["aluno"]) if x["aluno"] is not None else "—", x["sha"]))
             editada = x["editada"]
             if not editada:
@@ -1740,16 +1807,17 @@ def cmd_decidir(args):
                         arquivos.append("RULE_MAP.md")
             # log.md e índice
             arquivos.append("index.md")
-            subst = [c["id"] for c in item["cadeia"] if c in xs]
+            subst = [c["id"] for c in item["cadeia"] + ja if c in xs and c is not item["regra"]]
             titulo = item["id"] + (f" (substitui {', '.join(subst)})" if subst else "")
             if base != item["base"]:
                 titulo = f"{', '.join(x['id'] for x in xs)} (par de {item['id']})"
             log_cam = os.path.join(pasta, "log.md")
             log = ler(log_cam) if os.path.isfile(log_cam) else f"# Log — {base}\n"
             log = log if log.endswith("\n") else log + "\n"
-            escritas[log_cam] = (log + f"\n## [{dia}] ingerir | Regra da semente sdd-nbc-review {versao_skill()}: "
-                                 f"{titulo}\n\n- arquivos: {', '.join(arquivos)}\n"
-                                 f"- decisão do aluno: trazer ({quem}, {quando})\n")
+            if not (item.get("retomada") and log_tem_trazer(log, item["id"])):
+                escritas[log_cam] = (log + f"\n## [{dia}] ingerir | Regra da semente sdd-nbc-review {versao_skill()}: "
+                                     f"{titulo}\n\n- arquivos: {', '.join(arquivos)}\n"
+                                     f"- decisão do aluno: trazer ({quem}, {quando})\n")
             idx_cam = os.path.join(pasta, "index.md")
             if os.path.isfile(idx_cam):
                 entradas = [f"- {a} — {dia} (ingerir)" for a in arquivos if a.startswith(("rules/", "fontes/"))]
@@ -1777,15 +1845,24 @@ def cmd_decidir(args):
     if sem_escrita:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"sem permissão de escrita: {', '.join(sem_escrita)}",
                                                      "→ libere a escrita e rode de novo; nada foi gravado"])
-    if blocos:
-        guardado = reg if reg.endswith("\n") else reg + "\n"
-        if not re.search(r"(?m)^## Texto que saiu\s*$", guardado):
-            guardado += "\n## Texto que saiu\n"
-        gravar(reg_cam, guardado.rstrip("\n") + "\n\n" + "\n".join(blocos))
-    # a base, e o registro com as linhas por último (Decision 6: a retomada só registra)
-    for cam, texto in escritas.items():
-        gravar(cam, texto)
-    gravar(reg_cam, novo_reg)
+    # R2 e N1 da revisão externa da release (rodada 2): o log de cada base vai antes das regras, e é ele que marca o
+    # trazer começado; se o disco falhar no meio, o mesmo comando, rodado de novo, completa o par
+    ordem = sorted(escritas, key=lambda c: 0 if os.path.basename(c) == "log.md" else 1)
+    try:
+        if blocos:
+            guardado = reg if reg.endswith("\n") else reg + "\n"
+            if not re.search(r"(?m)^## Texto que saiu\s*$", guardado):
+                guardado += "\n## Texto que saiu\n"
+            gravar(reg_cam, guardado.rstrip("\n") + "\n\n" + "\n".join(blocos))
+        # a base, e o registro com as linhas por último (Decision 6: a retomada só registra)
+        for cam in ordem:
+            gravar(cam, escritas[cam])
+        gravar(reg_cam, novo_reg)
+    except OSError as e:
+        sair(EXIT_REPROVADO, "DECISÃO INTERROMPIDA", [
+            f"falhou ao gravar {os.path.relpath(e.filename, raiz) if e.filename else 'um arquivo'}: {e.strerror or e}",
+            f"→ resolva (espaço em disco, permissão) e rode de novo o mesmo comando: o trazer de {rid} continua de "
+            "onde parou"])
 
     if retomada:
         sair(EXIT_OK, f"DECISÃO REGISTRADA — {rid}", [
