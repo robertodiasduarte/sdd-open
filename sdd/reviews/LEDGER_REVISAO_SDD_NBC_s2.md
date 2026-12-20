@@ -9,9 +9,19 @@ antes (`sdd/reports/evidence/SDD_NBC_s2/RED-release-R1-R4.log`).
 
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 25 arquivos (limiar 8))
 
+Release, rodada 2 (depois dos consertos de R1–R4): mesmo revisor e auditor (US$ 0,0178). O auditor concordou com os
+3 achados e trouxe 1 novo (N1). Os 4 foram aplicados com teste vermelho antes
+(`sdd/reports/evidence/SDD_NBC_s2/RED-release-r2.log`).
+
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 25 arquivos (limiar 8))
+
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=1 | teste: `test_at007_registro_sem_escrita_nao_perde_o_texto_editado` · com o registro sem escrita, a base era gravada e o texto editado pelo aluno se perdia; commit 2cacd18a | sim | EXTERNAL_REVIEW_20261220-141629 |
 | R2 | HIGH | APLICADA | rodada=1 | teste: `test_at006_cadeia_de_substituicoes_vem_inteira_e_fecha_as_vigencias` · na cadeia A ← B ← C, trazer C deixava A aberta junto com C; commit 2cacd18a | sim | EXTERNAL_REVIEW_20261220-141629 |
 | R3 | MED | APLICADA | rodada=1 | teste: `test_at012_linha_de_tabela_no_texto_que_saiu_nao_vale_como_decisao` · uma linha de tabela no texto arquivado escondia a novidade de outra regra; commit 2cacd18a | sim | EXTERNAL_REVIEW_20261220-141629 |
 | R4 | MED | APLICADA | rodada=1 | teste: `test_at008_entrada_errada_sai_com_erro_e_nao_grava_nada` (caso `--quando com segundo 99`) · `14:05:99Z` gravava a decisão; commit 2cacd18a | sim | EXTERNAL_REVIEW_20261220-141629 |
+| R1 | HIGH | APLICADA | rodada=2 | teste: `test_at010_link_simbolico_na_skill_fora_vigia_o_conteudo_apontado` · o inventário guardava só o destino do link, e o código apontado mudava sem a fronteira ver | sim | EXTERNAL_REVIEW_20261220-142338 |
+| R2 | HIGH | APLICADA | rodada=2 | teste: `test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando` · a queda no meio do par deixava a antiga sozinha na lista e recusava o mesmo trazer | sim | EXTERNAL_REVIEW_20261220-142338 |
+| R3 | MED | APLICADA | rodada=2 | teste: `test_at004_execucoes_do_mes_em_fila_sem_cancelar` · o workflow não tinha `concurrency`, e o agendado e o manual juntos abriam 2 issues | sim | EXTERNAL_REVIEW_20261220-142338 |
+| N1 | HIGH | APLICADA | rodada=2 | teste: `test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando` · disco cheio no meio do trazer saía como erro do Python, sem caminho de volta; agora cada arquivo grava inteiro ou nada e o mesmo comando retoma | sim | EXTERNAL_REVIEW_20261220-142338 |
