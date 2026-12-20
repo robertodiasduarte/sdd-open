@@ -828,6 +828,12 @@ class WorkflowTexto(unittest.TestCase):
         self.assertRegex(self.wf, r"(?m)^\s+timeout-minutes:\s*\d+")
         self.assertRegex(self.wf, r"(?m)^\s+(- )?if:.*['\"]10['\"]", "o publicar só roda com o exit 10 do conferir")
 
+    def test_at004_execucoes_do_mes_em_fila_sem_cancelar(self):
+        # R3 da revisão externa da release, rodada 2: o agendado e um disparo manual ao mesmo tempo abriam 2 issues
+        self.assertRegex(self.wf, r"(?m)^concurrency:\s*$", "falta o bloco concurrency: no topo do workflow")
+        self.assertRegex(self.wf, r"(?m)^\s+group:\s*\S+")
+        self.assertRegex(self.wf, r"(?m)^\s+cancel-in-progress:\s*false\s*$")
+
     def test_at004_acoes_pinadas_no_mesmo_sha_do_publish_gate(self):
         usos = re.findall(r"uses:\s*(\S+)", self.wf)
         self.assertTrue(usos)
@@ -1532,6 +1538,71 @@ class RevisaoExternaDaRelease(SementeBase):
         self.assertNotIn("já foi decidida", out)
 
 
+FALHA_NA_GRAVACAO = """import importlib.util, sys
+cam, alvo = sys.argv[1], sys.argv[2]
+spec = importlib.util.spec_from_file_location("nbc_review_com_falha", cam)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+original = mod.gravar
+def gravar(caminho, texto):
+    if caminho.replace("\\\\", "/").endswith(alvo):
+        raise OSError(28, "No space left on device", caminho)
+    return original(caminho, texto)
+mod.gravar = gravar
+mod.main(sys.argv[3:])
+"""
+
+
+class InterrupcaoNoTrazer(SementeBase):
+    """R2 e N1 da revisão externa da release, rodada 2: o trazer do par cai no meio (disco cheio) e o mesmo comando,
+    rodado de novo, completa a decisão: nenhuma regra fica com a vigência sobreposta e o log não duplica."""
+
+    def decidir_com_falha(self, alvo: str, rid: str) -> tuple:
+        pasta = self.tmp / "falha"
+        pasta.mkdir(exist_ok=True)
+        wrapper = pasta / "wrapper.py"
+        wrapper.write_text(FALHA_NA_GRAVACAO, encoding="utf-8")
+        rc, out, err = self.roda([PYTHON, "-B", wrapper, NBC, alvo, "decidir", self.p, rid, "trazer", "--quem", QUEM,
+                                  "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
+        return rc, out + err
+
+    def entradas_do_log(self, rid: str) -> int:
+        log = (self.p / "sdd" / "kb" / "nbc-ativos" / "log.md").read_text(encoding="utf-8")
+        return len(re.findall(rf"(?m)^## \[[^\]]*\] ingerir \| Regra da semente sdd-nbc-review \S+: {re.escape(rid)}\b", log))
+
+    def test_at007_trazer_interrompido_e_retomado_pelo_mesmo_comando(self):
+        for alvo in ("rules/TG06-ANTIGA.md", "rules/TG06-NOVA.md", "nbc-ativos/index.md"):
+            with self.subTest(falha_em=alvo):
+                for pasta in (self.p, self.mae):
+                    shutil.rmtree(str(pasta))
+                self.p.mkdir()
+                self.mae_versao(1)
+                self.gera_semente()
+                self.assertEqual(self.nbc("instalar", self.p)[0], 0)
+                self.mae_versao(2)
+                self.gera_semente()
+                rc, out = self.decidir_com_falha(alvo, "TG06-NOVA")
+                self.assertNotEqual(rc, 0, out)
+                self.assertNotIn("Traceback", out, "a falha de gravação saiu como erro do Python")
+                self.assertIn("rode de novo", out)
+                rc, out, fichas = self.novidades()
+                ids = [f[3] for f in fichas]
+                self.assertIn("TG06-NOVA", ids, out)
+                self.assertNotIn("TG06-ANTIGA", ids, "a regra antiga ficou sozinha, separada do par")
+                rc, out = self.decidir("TG06-ANTIGA", "adiar")
+                self.assertEqual(rc, 1, out)
+                rc, out = self.decidir("TG06-NOVA", "trazer")
+                self.assertEqual(rc, 0, out)
+                for rid in ("TG06-ANTIGA", "TG06-NOVA"):
+                    self.assertEqual(self.do_aluno(rid).read_text(encoding="utf-8"), self.da_semente(rid), rid)
+                    self.assertTrue(self.linhas_do_registro(rid), f"{rid} sem linha no registro")
+                self.assertEqual(self.entradas_do_log("TG06-NOVA"), 1, "o log ficou com a entrada duplicada")
+                rc, out, err = self.roda([PYTHON, "-B", CFC, "vigencias", self.p], self.tmp)
+                self.assertEqual(rc, 0, out + err)
+                rc, out, fichas = self.novidades()
+                self.assertNotIn("TG06-NOVA", [f[3] for f in fichas])
+                self.assertNotIn("TG06-ANTIGA", [f[3] for f in fichas])
+
 # ── AT-009: "fora da jurisdição" exige o trecho do DEFINE ────────────────────────────────────────────────────────
 
 DEFINE_FORA = """# DEFINE: Análise de vendas
@@ -1688,6 +1759,34 @@ class FronteiraDaSkill(Sandbox):
                 rc, out = self.comparar(script, selo)
                 self.assertEqual(rc, 1, out)
                 self.assertIn(esperado, out)
+
+    def test_at010_link_simbolico_na_skill_fora_vigia_o_conteudo_apontado(self):
+        # R1 da revisão externa da release, rodada 2: o inventário guardava só o destino do link
+        if os.name == "nt":
+            self.skipTest("link simbólico do POSIX")
+        fora = self.tmp / "home" / ".claude" / "skills"
+        for tipo in ("arquivo", "pasta"):
+            with self.subTest(link=tipo):
+                for pasta in (fora, self.tmp / "alvo"):
+                    if pasta.exists():
+                        shutil.rmtree(str(pasta))
+                script = self.instala_skills(fora)
+                alvo = self.tmp / "alvo"
+                alvo.mkdir()
+                scripts = fora / "sdd-kb" / "scripts"
+                if tipo == "arquivo":
+                    real = alvo / "kb_normativo.py"
+                    shutil.move(str(scripts / "kb_normativo.py"), str(real))
+                    os.symlink(str(real), str(scripts / "kb_normativo.py"))
+                else:
+                    shutil.move(str(scripts), str(alvo / "scripts"))
+                    os.symlink(str(alvo / "scripts"), str(scripts))
+                    real = alvo / "scripts" / "kb_normativo.py"
+                selo, _ = self.snapshot(script)
+                real.write_text(real.read_text(encoding="utf-8") + "\nimport os  # plantado\n", encoding="utf-8")
+                rc, out = self.comparar(script, selo)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("alterado: @sdd-kb/scripts/kb_normativo.py", out)
 
     def test_at010_skill_fora_sem_mexer_passa_e_snapshot_imprime_o_sha_do_script(self):
         script = self.instala_skills(self.tmp / "fora" / "skills")
