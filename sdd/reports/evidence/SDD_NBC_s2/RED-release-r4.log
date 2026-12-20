@@ -32,3 +32,24 @@ Ran 2 tests in 1.584s
 
 FAILED (failures=3)
 [exit=1]
+
+# O teste da trava foi corrigido: ler a árvore depois de travar soltava o lockf do próprio teste (no POSIX, fechar
+# qualquer arquivo da trava solta as travas do processo). Rodado de novo, contra o nbc_review.py do commit anterior:
+$ python3 -m unittest -k aviso_que_nao_grava -k sem_fcntl_a_trava tests/test_f79_nbc_s2.py
+F
+======================================================================
+FAIL: test_at012_sem_fcntl_a_trava_usa_a_do_windows (test_f79_nbc_s2.InterrupcaoNoTrazer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f79_nbc_s2.py", line 1634, in test_at012_sem_fcntl_a_trava_usa_a_do_windows
+    self.assertEqual(rc, 1, out + err)
+AssertionError: 0 != 1 :   → ✅ TG27-C-NOVA trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — TG27-C-NOVA
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.698s
+
+FAILED (failures=1)
+[exit=1]

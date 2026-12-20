@@ -1626,16 +1626,16 @@ class InterrupcaoNoTrazer(SementeBase):
         wrapper.write_text(SEM_FCNTL, encoding="utf-8")
         trava = self.p / "sdd" / ".nbc-decidir.lock"
         fd = os.open(str(trava), os.O_RDWR | os.O_CREAT)
+        antes = arvore(self.p)   # antes da trava: ler o arquivo da trava e fechá-lo soltaria o lockf deste processo
         try:
             fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB, 1)
-            antes = arvore(self.p)
             rc, out, err = self.roda([PYTHON, "-B", wrapper, NBC, "decidir", self.p, "TG27-C-NOVA", "trazer", "--quem",
                                       QUEM, "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
             self.assertEqual(rc, 1, out + err)
             self.assertIn("outro decidir", out + err)
-            self.assertEqual(arvore(self.p), antes)
         finally:
             os.close(fd)
+        self.assertEqual(arvore(self.p), antes)
         rc, out, err = self.roda([PYTHON, "-B", wrapper, NBC, "decidir", self.p, "TG27-C-NOVA", "trazer", "--quem",
                                   QUEM, "--quando", QUANDO], self.tmp, env=dict(self.env, NBC_SEMENTE=str(self.sem)))
         self.assertEqual(rc, 0, out + err)
