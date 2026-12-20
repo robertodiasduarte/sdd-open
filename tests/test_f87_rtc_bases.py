@@ -39,7 +39,7 @@ VALORES = {
 # O nome do repositório privado da plataforma não entra no Open nem neste teste: só os 16 primeiros hex do sha256 dele,
 # em minúsculas (hash inteiro arrisca 11 dígitos seguidos, que o publish-gate barra: LM-012).
 NOMES_PRIVADOS_SHA = {"92b9f6cbf6d4bd4b"}
-CAMINHO_ABSOLUTO = re.compile(r"(/" + "Users/|/" + "home/[a-z]|\\b[A-Za-z]:\\\\[A-Za-z])")
+CAMINHO_ABSOLUTO = re.compile(r"(/" + "Users/|/" + "home/[A-Za-z]|\\b[A-Za-z]:\\\\[A-Za-z])")
 
 
 def _carregar(nome, caminho):
@@ -60,6 +60,17 @@ def ids_das_regras(base_dir):
         m = re.search(r"^regra:\s*(\S+)\s*$", f.read_text(encoding="utf-8"), re.M)
         ids.append(m.group(1) if m else f.stem)
     return ids
+
+
+def titulos_das_regras(base_dir):
+    """{id: título} das regras da base (o `titulo:` do frontmatter; vazio se faltar)."""
+    titulos = {}
+    for f in sorted((base_dir / "rules").glob("*.md")):
+        t = f.read_text(encoding="utf-8")
+        m = re.search(r"^regra:\s*(\S+)\s*$", t, re.M)
+        ti = re.search(r"^titulo:\s*(.+?)\s*$", t, re.M)
+        titulos[m.group(1) if m else f.stem] = ti.group(1) if ti else ""
+    return titulos
 
 
 def familia_de(rid, prefixos):
@@ -89,8 +100,16 @@ def conferir_alcance(base_dir):
                 continue
             if not isinstance(v, list) or not v or set(v) - lista:
                 prob.append(f"{base_dir.name}: família {f.get('prefixo')}: {campo} {v!r} fora da lista")
-        if not str(f.get("motivo") or "").strip():
+        motivo = str(f.get("motivo") or "").strip()
+        if not motivo:
             prob.append(f"{base_dir.name}: família {f.get('prefixo')}: sem motivo")
+        elif f.get("regimes") != "todos" or f.get("documentos") != "todos":
+            # G04: a restrição se apoia no título; o motivo cita entre aspas simples o trecho de um título da família
+            titulos = [ti.lower() for rid, ti in titulos_das_regras(base_dir).items()
+                       if familia_de(rid, [p for p in prefixos if p]) == f.get("prefixo")]
+            trechos = re.findall(r"'([^']+)'", motivo)
+            if not trechos or any(not any(tr.lower() in ti for ti in titulos) for tr in trechos):
+                prob.append(f"{base_dir.name}: família {f.get('prefixo')}: motivo sem trecho do título entre aspas")
     usados = set()
     for rid in ids_das_regras(base_dir):
         fam = familia_de(rid, [p for p in prefixos if p])
@@ -197,12 +216,15 @@ class AT004AlcanceReprova(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.base = self.tmp / "rtc-teste"
         (self.base / "rules").mkdir(parents=True)
-        for rid in ("NFE-A", "NFE-SIMPLES-B", "CTE-C"):
-            (self.base / "rules" / f"{rid}.md").write_text(f"---\nregra: {rid}\n---\n", encoding="utf-8")
+        for rid, titulo in (("NFE-A", "Na NF-e, o grupo X"), ("NFE-SIMPLES-B", "Optante do Simples Nacional na NF-e"),
+                            ("CTE-C", "No CT-e, o campo Y")):
+            (self.base / "rules" / f"{rid}.md").write_text(f"---\nregra: {rid}\ntitulo: {titulo}\n---\n",
+                                                           encoding="utf-8")
         self.alc = {"familias": [
-            {"prefixo": "NFE", "regimes": "todos", "documentos": ["nfe", "nfce"], "motivo": "m"},
-            {"prefixo": "NFE-SIMPLES", "regimes": ["simples", "mei"], "documentos": ["nfe"], "motivo": "m"},
-            {"prefixo": "CTE", "regimes": "todos", "documentos": ["cte"], "motivo": "m"},
+            {"prefixo": "NFE", "regimes": "todos", "documentos": ["nfe", "nfce"], "motivo": "o título diz 'NF-e'"},
+            {"prefixo": "NFE-SIMPLES", "regimes": ["simples", "mei"], "documentos": ["nfe"],
+             "motivo": "o título diz 'Simples Nacional' e 'NF-e'"},
+            {"prefixo": "CTE", "regimes": "todos", "documentos": ["cte"], "motivo": "o título diz 'CT-e'"},
         ]}
 
     def tearDown(self):
@@ -262,6 +284,25 @@ class AT008MotivoDaRestricao(AT004AlcanceReprova):
         self.alc["familias"][2]["motivo"] = "   "
         self.assertIn("rtc-teste: família CTE: sem motivo", self._conferir())
 
+    def test_motivo_sem_trecho_do_titulo(self):
+        self.alc["familias"][2]["motivo"] = "m"
+        self.assertIn("rtc-teste: família CTE: motivo sem trecho do título entre aspas", self._conferir())
+
+    def test_trecho_que_nao_esta_no_titulo_da_familia(self):
+        self.alc["familias"][2]["motivo"] = "o título diz 'NF-e'"   # é título de outra família
+        self.assertIn("rtc-teste: família CTE: motivo sem trecho do título entre aspas", self._conferir())
+
+    def test_base_real_restrita_com_motivo_sem_trecho_reprova(self):
+        copia = self.tmp / "rtc-documentos-fiscais"
+        shutil.copytree(KB / "rtc-documentos-fiscais", copia)
+        alc = json.loads((copia / "alcance.json").read_text(encoding="utf-8"))
+        for f in alc["familias"]:
+            if f["prefixo"] == "NFSE":
+                f["motivo"] = "restrito à nota de serviço"
+        (copia / "alcance.json").write_text(json.dumps(alc), encoding="utf-8")
+        self.assertIn("rtc-documentos-fiscais: família NFSE: motivo sem trecho do título entre aspas",
+                      conferir_alcance(copia))
+
 
 class AT005Rastros(unittest.TestCase):
     def test_bases_sem_rastro(self):
@@ -276,12 +317,16 @@ class AT005Rastros(unittest.TestCase):
             base = tmp / "rtc-teste"
             base.mkdir()
             (base / "a.md").write_text("visto em /" + "Users/fulano/projeto\n", encoding="utf-8")
+            (base / "e.md").write_text("visto em /" + "home/Fulano/projeto\n", encoding="utf-8")
+            (base / "f.md").write_text("visto em C:" + "\\Users\\fulano\\projeto\n", encoding="utf-8")
             valido = _cnpj_com_dv("11222333" + "0001")
             (base / "b.md").write_text(f"CNPJ {_formata_cnpj(valido)}\n", encoding="utf-8")
             errado = valido[:-1] + str((int(valido[-1]) + 1) % 10)
             (base / "c.md").write_text(f"CNPJ {_formata_cnpj(errado)} (dígito errado)\n", encoding="utf-8")
             probs = conferir_rastros(base)
             self.assertIn("rtc-teste/a.md: caminho absoluto de máquina", probs)
+            self.assertIn("rtc-teste/e.md: caminho absoluto de máquina", probs)
+            self.assertIn("rtc-teste/f.md: caminho absoluto de máquina", probs)
             self.assertIn("rtc-teste/b.md: CPF ou CNPJ válido", probs)
             self.assertFalse(any(p.startswith("rtc-teste/c.md") for p in probs))
         finally:

@@ -174,7 +174,7 @@
         "simples-por-fora"
       ],
       "documentos": "todos",
-      "motivo": "o título trata do optante do Simples que escolhe apurar IBS e CBS no regime regular"
+      "motivo": "o título diz 'Optante do Simples'"
     },
     {
       "prefixo": "TRANS-SIMPLES",
@@ -184,7 +184,7 @@
         "mei"
       ],
       "documentos": "todos",
-      "motivo": "o título trata dos optantes do Simples Nacional"
+      "motivo": "o título diz 'optantes do Simples Nacional' (o MEI é optante do Simples)"
     }
   ]
 }

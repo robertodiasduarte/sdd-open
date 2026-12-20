@@ -1,0 +1,7 @@
+$ sabotagem AT-008 (rodada 1 da release): em tests/test_f87_rtc_bases.py trocar `elif f.get("regimes") != "todos" or f.get("documentos") != "todos":` por `elif False:`
+$ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT008MotivoDaRestricao
+----------------------------------------------------------------------
+Ran 12 tests in 0.085s
+
+FAILED (failures=3)
+[exit=1]

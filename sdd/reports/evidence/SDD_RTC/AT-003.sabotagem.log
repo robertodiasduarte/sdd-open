@@ -1,4 +1,4 @@
-$ sabotagem AT-003: em sdd/kb/rtc-documentos-fiscais/alcance.json trocar «� por «�
+$ sabotagem AT-003: em sdd/kb/rtc-documentos-fiscais/alcance.json trocar "prefixo": "CTE" por "prefixo": "CTX"
 $ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT003Alcance
 -  'rtc-documentos-fiscais: família CTX não casa com nenhuma regra']
 

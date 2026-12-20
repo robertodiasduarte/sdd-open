@@ -1,0 +1,1 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_SDD_RTC.md

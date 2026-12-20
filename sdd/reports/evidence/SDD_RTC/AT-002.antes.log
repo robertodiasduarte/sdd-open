@@ -1,5 +1,5 @@
 $ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT002Links
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f87-sdd-rtc-review/tests/test_f87_rtc_bases.py", line 170, in test_links_relativos_existem
+  File "<projeto>/tests/test_f87_rtc_bases.py", line 170, in test_links_relativos_existem
     self.assertTrue((KB / base / "index.md").is_file(), f"{base} ausente: nada a conferir")
 AssertionError: False is not true : rtc-legislacao ausente: nada a conferir
 

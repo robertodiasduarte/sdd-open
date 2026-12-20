@@ -97,10 +97,8 @@
     {
       "prefixo": "EVT",
       "regimes": "todos",
-      "documentos": [
-        "nfe"
-      ],
-      "motivo": "eventos da NF-e (NT 2026.011)"
+      "documentos": "todos",
+      "motivo": "nenhum título limita o documento; o conceito cobre NF-e e NFC-e, e no critério conservador fica todos"
     },
     {
       "prefixo": "IS",
@@ -124,7 +122,7 @@
         "nfe",
         "nfce"
       ],
-      "motivo": "a NT 2025.002 cobre NF-e e NFC-e"
+      "motivo": "o título diz 'NF-e', e a NT 2025.002 cobre NF-e e NFC-e"
     },
     {
       "prefixo": "NFE-SIMPLES",
@@ -161,11 +159,8 @@
     {
       "prefixo": "SPLIT",
       "regimes": "todos",
-      "documentos": [
-        "nfe",
-        "nfce"
-      ],
-      "motivo": "o grupo YC e o evento 110300 são da NF-e e da NFC-e"
+      "documentos": "todos",
+      "motivo": "o título não limita o documento, e o split payment vale para todos; no critério conservador fica todos"
     }
   ]
 }

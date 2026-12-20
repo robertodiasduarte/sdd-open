@@ -1,5 +1,5 @@
 $ /usr/bin/python3 -B -m unittest tests.test_f87_rtc_bases.AT005Rastros
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f87-sdd-rtc-review/tests/test_f87_rtc_bases.py", line 269, in test_bases_sem_rastro
+  File "<projeto>/tests/test_f87_rtc_bases.py", line 269, in test_bases_sem_rastro
     self.assertTrue((KB / base / "rules").is_dir(), f"{base} ausente: nada a conferir")
 AssertionError: False is not true : rtc-documentos-fiscais ausente: nada a conferir
 
