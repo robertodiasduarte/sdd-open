@@ -107,7 +107,8 @@ ALARME = (
 ORGAOS = ("federal", "estadual", "municipal")
 
 # Decision 7 (s2): "fora da jurisdição" com termo do alarme só passa com o trecho do DEFINE que nomeia um destes
-# (países, blocos e normas estrangeiras), por palavra inteira, sem acento e sem caixa. A lista cresce por mudança da skill.
+# (países, blocos e normas estrangeiras), por palavra inteira, sem acento e com a caixa como está escrita ("criação de
+# peru" não é o Peru: ACHADO-5 do avaliador, ciclo 1). A lista cresce por mudança da skill.
 JURISDICOES = (
     "Portugal", "Angola", "Moçambique", "Cabo Verde", "Guiné-Bissau", "São Tomé", "Timor-Leste", "Espanha", "França",
     "Itália", "Alemanha", "Reino Unido", "Irlanda", "Estados Unidos", "EUA", "Canadá", "México", "Argentina", "Chile",
@@ -143,11 +144,13 @@ def gravar(caminho, texto):
         f.write(texto)
 
 
-def sem_acento(texto):
-    """Minúsculas e sem acento, caractere a caractere: o índice de cada letra é o mesmo do original."""
+def sem_acento(texto, caixa=False):
+    """Minúsculas (ou, com caixa=True, a caixa como está) e sem acento, caractere a caractere: o índice de cada letra
+    é o mesmo do original."""
     saida = []
     for c in texto:
-        b = unicodedata.normalize("NFD", c)[0].lower()
+        b = unicodedata.normalize("NFD", c)[0]
+        b = b if caixa else b.lower()
         saida.append(b if len(b) == 1 else c)
     return "".join(saida)
 
@@ -643,9 +646,9 @@ def jurisdicao_ok(relatorio_txt, define_txt):
     trecho = junta(m.group(1))
     if trecho not in junta(define_txt):
         return False, f'o trecho "{trecho}" não está no DEFINE'
-    norm = sem_acento(trecho)
+    norm = sem_acento(trecho, caixa=True)
     for nome in JURISDICOES:
-        padrao = r"\s+".join(re.escape(p) for p in sem_acento(nome).split())
+        padrao = r"\s+".join(re.escape(p) for p in sem_acento(nome, caixa=True).split())
         if re.search(rf"(?<!\w){padrao}(?!\w)", norm):
             return True, None
     return False, f'o trecho "{trecho}" não nomeia país ou órgão estrangeiro da lista da skill'
@@ -1552,6 +1555,20 @@ def cerca_para(texto):
     return "`" * max(4, maior + 1)
 
 
+def trazer_no_log(raiz, base, rid):
+    """O log.md da base tem a entrada do `trazer` desta regra (`ingerir | Regra da semente sdd-nbc-review <versão>:
+    <id>` com `- decisão do aluno: trazer`): só assim a regra igual à semente e sem registro é retomada de um decidir
+    que caiu antes de registrar, e não cópia feita à mão (ACHADO-3 do avaliador, ciclo 1; Decision 6)."""
+    cam = os.path.join(raiz, "sdd", "kb", base, "log.md")
+    if not os.path.isfile(cam):
+        return False
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| Regra da semente sdd-nbc-review \S+: {re.escape(rid)}(?![\w-])")
+    for entrada in re.split(r"(?m)^(?=## )", sem_cr(ler(cam))):
+        if titulo.match(entrada) and re.search(r"(?m)^- decisão do aluno: trazer\b", entrada):
+            return True
+    return False
+
+
 def cmd_decidir(args):
     args = list(args)
     quem = tirar_opcao(args, "--quem")
@@ -1598,7 +1615,7 @@ def cmd_decidir(args):
     # (3) só item da lista atual, salvo a retomada de um trazer que caiu antes de registrar
     item = next((x for x in itens if x["id"] == rid), None)
     retomada = (item is None and decisao == "trazer" and r is not None and r["estado"] == "igual"
-                and not any(l["id"] == rid for l in registro))
+                and not any(l["id"] == rid for l in registro) and trazer_no_log(raiz, r["base"], rid))
     if item is None and not retomada:
         linhas = [f"{rid} não está na lista das novidades desta semente"]
         dono = next((x["id"] for x in itens if x["par"] and x["par"]["id"] == rid), None)
