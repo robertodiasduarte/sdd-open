@@ -1,0 +1,57 @@
+$ (passos do Verify Gate, um a um, e AT-011 na worktree; sem a suíte inteira)
+HEAD: beace3d9
+
+$ test -f tests/test_f79_nbc_s2.py
+exit=0
+
+$ /usr/bin/python3 scripts/check-versions.py --base origin/main
+PASS: check-versions — 28 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+exit=
+
+$ P=$(TMPDIR=<temporario> bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P
+montar-pacote exit=0
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+  ✅ docs present, cross-linked, attribution in place
+──────────────────────────────────────────────────────────────────
+✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+exit=0
+
+$ /usr/bin/python3 scripts/nbc_cfc.py vigencias .
+RESULTADO: VIGENCIAS OK — 0 par(es) conferido(s)
+exit=0
+
+$ /usr/bin/python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py gabarito .agents/skills/sdd-nbc-review/evals
+RESULTADO: GABARITO APROVADO — 10 de 10 casos
+exit=
+
+$ /usr/bin/python3 -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py semente . --conferir
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 9 bases, 481 arquivos
+exit=0
+
+$ (observação do ciclo 1: o gabarito exercita o AT-009?) alarme(DEFINE do caso SAF-T) e jurisdicao_ok(relatório SAF-T)
+DEFINE do caso: ['casos/real-saft-portugal/DEFINE.md']
+alarme: []
+jurisdicao_ok: (True, None)
+
+$ git status --short
+ M sdd/traces/SDD_NBC_s2.jsonl
+?? sdd/reports/DRIVE_REPORT_SDD_NBC_s2.md
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-aluno.log
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-conferir-fixtures.log
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-conferir-real.log
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-fronteira.log
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-jurisdicao.log
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-testes-f79.log
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-workflow.log
+?? sdd/reports/evidence/SDD_NBC_s2/DRIVE-gate-r3.log
+?? sdd/reports/progress/DRIVE_SDD_NBC_s2.json
+?? sdd/reports/progress/PROGRESS_SDD_NBC_s2.md
+
+$ (exit dos dois passos acima, sem pipe)
+check-versions exit=0
+gabarito exit=0
+1

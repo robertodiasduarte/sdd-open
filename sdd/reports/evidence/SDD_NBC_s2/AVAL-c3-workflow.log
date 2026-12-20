@@ -1,0 +1,87 @@
+$ /usr/bin/python3 -I <temporario>/sondas/wf.py <projeto> <temporario>
+== texto ==
+on: ['  schedule:\n    - cron: "17 9 1 * *"   # dia 1 de cada mês, 09:17 UTC\n  workflow_dispatch:\n']
+cron: ['17 9 1 * *'] · workflow_dispatch: True
+permissions (topo): ['contents: read', 'issues: write'] · outras chaves permissions: 1
+expressões ${{ }}: ['github.repository', 'github.token']
+'secrets.' no arquivo: 0
+palavras de IA fora de comentário: []
+chamadas python: 2 · todas com -I: True
+uses: ['actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09']
+timeout-minutes: ['30']
+passos com run: [('Conferir as fontes no CFC', None), ('Abrir ou atualizar a issue do mês', "steps.c.outputs.rc == '10'")]
+
+== job rc0 ==
+  passo 'Conferir as fontes no CFC': exit 0
+    | RESULTADO: NADA A AVISAR — 0 igual(is) · 0 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 109 sem arquivo estável
+  passo 'Abrir ou atualizar a issue do mês': if steps.c.outputs.rc == '10' → False
+  GITHUB_OUTPUT: 'rc=0'
+  chamadas ao gh: 0
+AT-004 rc0: job ok=True · nenhuma chamada ao gh=True
+
+== job rc10 ==
+  passo 'Conferir as fontes no CFC': exit 0
+    | RESULTADO: AVISO — 0 igual(is) · 0 mudou/mudaram · 0 nova(s) · 1 não conferida(s) · 109 sem arquivo estável
+    | → NBC: conferência de 2026-12 — 1 não conferida
+  passo 'Abrir ou atualizar a issue do mês': if steps.c.outputs.rc == '10' → True
+  passo 'Abrir ou atualizar a issue do mês': exit 0
+    | RESULTADO: ISSUE ABERTA — NBC: conferência de 2026-12 — 1 não conferida
+    | https://github.com/exemplo/repo/issues/99
+  GITHUB_OUTPUT: 'rc=10'
+  chamadas ao gh: 2
+    gh issue list --state open --search "NBC: conferência de 2026-12" in:title --json number,title
+    gh issue create --title NBC: conferência de 2026-12 — 1 não conferida --body-file <temporario>/wf/rc10-runner/aviso.md
+AT-004 rc10 sem issue: create=True · título com AAAA-MM=True
+
+== job rc10:aberta ==
+  passo 'Conferir as fontes no CFC': exit 0
+    | RESULTADO: AVISO — 0 igual(is) · 0 mudou/mudaram · 0 nova(s) · 1 não conferida(s) · 109 sem arquivo estável
+    | → NBC: conferência de 2026-12 — 1 não conferida
+  passo 'Abrir ou atualizar a issue do mês': if steps.c.outputs.rc == '10' → True
+  passo 'Abrir ou atualizar a issue do mês': exit 0
+    | RESULTADO: ISSUE EDITADA #42 — NBC: conferência de 2026-12 — 1 não conferida
+    | https://github.com/exemplo/repo/issues/99
+  GITHUB_OUTPUT: 'rc=10'
+  chamadas ao gh: 2
+    gh issue list --state open --search "NBC: conferência de 2026-12" in:title --json number,title
+    gh issue edit 42 --title NBC: conferência de 2026-12 — 1 não conferida --body-file <temporario>/wf/rc10_aberta-runner/aviso.md
+AT-004 rc10 com a #42 do mês: edit 42=True · create=False
+
+== job rc10:passada ==
+  passo 'Conferir as fontes no CFC': exit 0
+    | RESULTADO: AVISO — 0 igual(is) · 0 mudou/mudaram · 0 nova(s) · 1 não conferida(s) · 109 sem arquivo estável
+    | → NBC: conferência de 2026-12 — 1 não conferida
+  passo 'Abrir ou atualizar a issue do mês': if steps.c.outputs.rc == '10' → True
+  passo 'Abrir ou atualizar a issue do mês': exit 0
+    | RESULTADO: ISSUE ABERTA — NBC: conferência de 2026-12 — 1 não conferida
+    | https://github.com/exemplo/repo/issues/99
+  GITHUB_OUTPUT: 'rc=10'
+  chamadas ao gh: 2
+    gh issue list --state open --search "NBC: conferência de 2026-12" in:title --json number,title
+    gh issue create --title NBC: conferência de 2026-12 — 1 não conferida --body-file <temporario>/wf/rc10_passada-runner/aviso.md
+AT-004 rc10 com issue de outro mês: create=True · edit=False
+
+== job rc10:ghfalha ==
+  passo 'Conferir as fontes no CFC': exit 0
+    | RESULTADO: AVISO — 0 igual(is) · 0 mudou/mudaram · 0 nova(s) · 1 não conferida(s) · 109 sem arquivo estável
+    | → NBC: conferência de 2026-12 — 1 não conferida
+  passo 'Abrir ou atualizar a issue do mês': if steps.c.outputs.rc == '10' → True
+  passo 'Abrir ou atualizar a issue do mês': exit 1
+    | RESULTADO: FALHOU — gh issue create saiu 1
+    | gh: falhou
+  → job falha neste passo
+  GITHUB_OUTPUT: 'rc=10'
+  chamadas ao gh: 2
+    gh issue list --state open --search "NBC: conferência de 2026-12" in:title --json number,title
+    gh issue create --title NBC: conferência de 2026-12 — 1 não conferida --body-file <temporario>/wf/rc10_ghfalha-runner/aviso.md
+AT-004 gh que falha: job falha=True
+
+== job ilegivel ==
+  passo 'Conferir as fontes no CFC': exit 2
+    | RESULTADO: CATÁLOGO ILEGÍVEL — nbc-ativos: nenhuma tabela com as colunas ID, Documento, Origem e SHA-256
+    | → corrija a tabela do fontes/CATALOGO.md da base
+  → job falha neste passo
+  GITHUB_OUTPUT: 'rc=2'
+  chamadas ao gh: 0
+AT-004 catálogo ilegível: job falha=True · nenhuma chamada ao gh=True
+exit=0

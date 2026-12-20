@@ -1,0 +1,30 @@
+$ python3 -I scripts/nbc_cfc.py conferir . --aviso <temporario>/cfcbaixado/aviso-real.md --titulo <temporario>/cfcbaixado/titulo-real.txt --mes 2026-12
+data UTC: 2026-12-20T16:26Z
+RESULTADO: AVISO — 49 igual(is) · 3 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 57 sem arquivo estável
+→ NBC: conferência de 2026-12 — 3 mudaram
+exit=10
+--- aviso ---
+Conferência mensal das fontes das bases NBC no site do CFC (2026-12).
+
+## Mudou
+
+O arquivo do CFC tem SHA-256 diferente do catálogo.
+
+- **NBCTG12R1** · NBC TG 12 (R1) — Ajuste a Valor Presente · bases: nbc-receitas-e-passivos · regras: TG12-11-FORA, TG12-13-REVERSAO, TG12-26-QUANDO · https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf
+- **NBCTG36R3** · NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · bases: nbc-grupos-e-investimentos · regras: TG36-19-POLITICAS, TG36-20-PERIODO, TG36-22-NAO-CONTROLADORES, TG36-23-COMPRA-DE-MINORITARIO, TG36-25-PERDA-DE-CONTROLE, TG36-31-ENTIDADE-DE-INVESTIMENTO, TG36-4-DISPENSA, TG36-7-CONTROLE, TG36-B35-MAIORIA, TG36-B86-PROCEDIMENTOS e mais 1 · https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf
+- **NBCTG40R3** · NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia sem as Revisões NBC 13, 22 e 33 · bases: nbc-instrumentos-financeiros · regras: TG40-14-GARANTIA-E-ATRASO, TG40-25-VALOR-JUSTO, TG40-31-RISCOS, TG40-35F-PERDA-ESPERADA, TG40-42D-TRANSFERENCIA, TG40-7-SIGNIFICANCIA · https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf
+
+57 fontes sem arquivo estável ficam fora da conferência (LegisWeb, CPC, pasta local, página de lista ou sem SHA-256).
+
+Para atualizar: peça ao agente "atualize as NBC a partir do aviso 2026-12". O robô só lê o CFC; nada foi gravado na base.
+--- título ---
+NBC: conferência de 2026-12 — 3 mudaram
+--- git status --short (worktree) ---
+ M sdd/traces/SDD_NBC_s2.jsonl
+?? sdd/reports/DRIVE_REPORT_SDD_NBC_s2.md
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-conferir-fixtures.log
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-jurisdicao.log
+?? sdd/reports/evidence/SDD_NBC_s2/AVAL-c3-testes-f79.log
+?? sdd/reports/evidence/SDD_NBC_s2/DRIVE-gate-r3.log
+?? sdd/reports/progress/DRIVE_SDD_NBC_s2.json
+?? sdd/reports/progress/PROGRESS_SDD_NBC_s2.md

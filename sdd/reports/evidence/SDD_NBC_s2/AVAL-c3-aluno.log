@@ -1,0 +1,341 @@
+$ /usr/bin/python3 -I <temporario>/sondas/aluno.py <projeto> <temporario>
+============================== AT-005 vigencias ==============================
+$ python3 -I scripts/nbc_cfc.py vigencias <projeto>  (base mãe real)
+exit=0
+  RESULTADO: VIGENCIAS OK — 0 par(es) conferido(s)
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture certo>
+exit=0
+  RESULTADO: VIGENCIAS OK — 1 par(es) conferido(s)
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture vespera-errada>
+exit=1
+  ✗ A (nbc-x) fecha em 2026-12-30, e a véspera de B é 2026-12-31
+  RESULTADO: VIGENCIAS COM ERRO — 1 problema(s) em 1 par(es)
+  → a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture sobreposicao>
+exit=1
+  ✗ A (nbc-x) fecha em 2027-03-01, e a véspera de B é 2026-12-31
+  RESULTADO: VIGENCIAS COM ERRO — 1 problema(s) em 1 par(es)
+  → a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture antiga-sem-ate>
+exit=1
+  ✗ A (nbc-x) fecha em null, e a véspera de B é 2026-12-31
+  RESULTADO: VIGENCIAS COM ERRO — 1 problema(s) em 1 par(es)
+  → a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture substituida-inexistente>
+exit=1
+  ✗ B (nbc-x) substitui Z, que não existe nas bases NBC
+  RESULTADO: VIGENCIAS COM ERRO — 1 problema(s) em 1 par(es)
+  → a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture a-si-mesma>
+exit=1
+  ✗ B (nbc-x) substitui a si mesma
+  RESULTADO: VIGENCIAS COM ERRO — 1 problema(s) em 1 par(es)
+  → a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture duas-substitutas>
+exit=1
+  ✗ A é substituída por mais de uma regra: B, C
+  RESULTADO: VIGENCIAS COM ERRO — 1 problema(s) em 2 par(es)
+  → a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture nova-sem-de>
+exit=1
+  ✗ B (nbc-x) substitui A, mas não tem vigencia.de válida
+  RESULTADO: VIGENCIAS COM ERRO — 1 problema(s) em 1 par(es)
+  → a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+$ python3 -I scripts/nbc_cfc.py vigencias <fixture dois-erros-juntos>
+exit=1
+  ✗ A (nbc-x) fecha em 2026-12-30, e a véspera de B é 2026-12-31
+  ✗ D (nbc-x) substitui Q, que não existe nas bases NBC
+  RESULTADO: VIGENCIAS COM ERRO — 2 problema(s) em 2 par(es)
+  → a regra antiga fecha (vigencia.ate) na véspera do vigencia.de da nova, e só uma nova a substitui
+
+============================== semente S2 (a partir de uma cópia da base mãe) ==============================
+$ python3 -I scripts/nbc_cfc.py vigencias <O2>  (base mãe com os 2 pares novos)
+exit=0
+  RESULTADO: VIGENCIAS OK — 2 par(es) conferido(s)
+$ nbc_review.py semente <O2> --saida <S2.json>  (anterior = semente real)
+exit=0
+    → <temporario>/aluno/S2.json
+  RESULTADO: SEMENTE GERADA — 9 bases, 484 arquivos
+histórico de TG01-10-TESTE-ANUAL: 2 versões (a de S1 e a de S2)
+
+============================== projeto do aluno A (instalado com a semente real) ==============================
+$ nbc_review.py instalar <A>
+exit=0
+    → bases em sdd/kb/: nbc-agronegocio, nbc-ativos, nbc-demonstracoes-contabeis, nbc-entidades-sem-fins-lucrativos, nbc-grupos-e-investimentos, nbc-instrumentos-financeiros, nbc-pequenas-e-micro, nbc-quadro-geral, nbc-receitas-e-passivos
+    → 9 registrada(s) em sdd/kb/_index.yaml (nenhum domínio existente foi apagado)
+    → a base agora é sua: revise cada uma e troque 'PENDENTE DE REVISÃO' pelo seu nome no index.md
+  RESULTADO: INSTALADO — 9 bases, 379 regras
+aluno editou TG01-104-ORDEM, ITG22-13-REAVALIAR (substituída do par) e TG01-18-RECUPERAVEL (semente igual); TG01-130-NOTA só em CRLF (semente igual); TG01-117-REVERSAO = versão publicada S1 em CRLF (semente muda)
+
+============================== AT-006 novidades (2 chamadas) ==============================
+$ NBC_SEMENTE=<S2.json> nbc_review.py novidades <A>
+exit=0
+  ℹ️ a semente da sdd-nbc-review 1.1.0 traz 7 regra(s) para decidir (3 nova(s) · 4 mudada(s)); a sua base não foi alterada.
+  
+  regra 1 de 7 · nbc-ativos · TG01-10-TESTE-ANUAL — Ágio e intangível sem vida definida ou não pronto: teste anual obrigatório
+    Norma: NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · itens 10, 90 e 96
+    Vale: de 01/01/2018, sem data final
+    Tipo: mudada
+    Editada por você: não
+    Hoje a sua base diz:
+        Testam-se todo ano, com ou sem indício, o ágio de combinação de negócios, o intangível de vida indefinida e o ainda não disponível para uso. O teste pode ser em qualquer data, sempre no mesmo período do ano.
+    A versão nova diz:
+        [S2] Testam-se todo ano, com ou sem indício, o ágio de combinação de negócios, o intangível de vida indefinida e o ainda não disponível para uso. O teste pode ser em qualquer data, sempre no mesmo período do ano.
+    Recomendada: trazer
+    A skill recomenda; o contador decide e responde.
+  
+  regra 2 de 7 · nbc-ativos · TG01-104-ORDEM — Perda da unidade: primeiro o ágio, depois os demais ativos na proporção
+    Norma: NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · itens 104 e 105
+    Vale: de 01/01/2018, sem data final
+    Tipo: mudada
+    Editada por você: sim (TG01-104-ORDEM)
+    ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.
+    Hoje a sua base diz:
+        [ALUNO editou] A perda reduz primeiro o ágio e depois os outros ativos, proporcionalmente ao valor contábil. Nenhum ativo fica abaixo do maior entre seu valor justo menos alienação, seu valor em uso e zero.
+    A versão nova diz:
+        [S2] A perda reduz primeiro o ágio e depois os outros ativos, proporcionalmente ao valor contábil. Nenhum ativo fica abaixo do maior entre seu valor justo menos alienação, seu valor em uso e zero.
+    Recomendada: adiar (você mudou a regra: compare com calma)
+    A skill recomenda; o contador decide e responde.
+  
+  regra 3 de 7 · nbc-ativos · TG01-117-REVERSAO — Perda pode ser revertida até o valor que haveria sem ela; a do ágio, nunca
+    Norma: NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · itens 110, 114, 116, 117, 119 e 124
+    Vale: de 01/01/2018, sem data final
+    Tipo: mudada
+    Editada por você: não
+    Hoje a sua base diz:
+        Reverte-se se mudaram as estimativas do valor recuperável. O limite é o valor contábil que existiria, já depreciado, sem a perda. A perda do ágio não é revertida.
+    A versão nova diz:
+        [S2] Reverte-se se mudaram as estimativas do valor recuperável. O limite é o valor contábil que existiria, já depreciado, sem a perda. A perda do ágio não é revertida.
+    Recomendada: trazer
+    A skill recomenda; o contador decide e responde.
+  
+  regra 4 de 7 · nbc-ativos · TG01-18-RECUPERAVEL — Valor recuperável é o maior entre valor justo menos venda e valor em uso
+    Norma: NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · itens 18, 19, 59 e 60
+    Vale: de 01/01/2018, sem data final
+    Tipo: mudada
+    Editada por você: sim (TG01-18-RECUPERAVEL)
+    ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.
+    Hoje a sua base diz:
+        [ALUNO editou, semente igual] Se um dos dois já supera o valor contábil, não é preciso calcular o outro. Se o recuperável for menor que o contábil, reduz-se o ativo e a perda vai para o resultado.
+    A versão nova diz:
+        Se um dos dois já supera o valor contábil, não é preciso calcular o outro. Se o recuperável for menor que o contábil, reduz-se o ativo e a perda vai para o resultado.
+    Recomendada: adiar (você mudou a regra: compare com calma)
+    A skill recomenda; o contador decide e responde.
+  
+  regra 5 de 7 · nbc-ativos · TG01-33B-NOVA — Valor em uso: projeção de até cinco anos, sem melhorias futuras, taxa antes dos impostos
+    Norma: NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · itens 31, 33 a 35, 44, 50 e 55
+    Vale: de 01/01/2027, sem data final
+    Tipo: nova
+    Par: esta regra substitui TG01-33-VALOR-EM-USO a partir de 01/01/2027; trazer traz as duas (a antiga ganha data final em 31/12/2026)
+    Editada por você: não
+    Hoje a sua base diz:
+        não tem esta regra
+    Hoje a sua base diz (TG01-33-VALOR-EM-USO):
+        A projeção usa premissas fundamentadas e orçamento aprovado, em regra de no máximo cinco anos, com crescimento estável ou decrescente depois. Ficam fora reestruturação não comprometida, melhoria do ativo, financiamento e tributo sobre a renda. A taxa é antes dos impostos.
+    A versão nova diz:
+        [S2 substituta] A projeção usa premissas fundamentadas e orçamento aprovado, em regra de no máximo cinco anos, com crescimento estável ou decrescente depois. Ficam fora reestruturação não comprometida, melhoria do ativo, financiamento e tributo sobre a renda. A taxa é antes dos impostos.
+    A versão nova diz (TG01-33-VALOR-EM-USO, vale de 01/01/2018 até 31/12/2026):
+        A projeção usa premissas fundamentadas e orçamento aprovado, em regra de no máximo cinco anos, com crescimento estável ou decrescente depois. Ficam fora reestruturação não comprometida, melhoria do ativo, financiamento e tributo sobre a renda. A taxa é antes dos impostos.
+    Recomendada: trazer
+    A skill recomenda; o contador decide e responde.
+  
+  regra 6 de 7 · nbc-ativos · TG16-99-NOVA — Ágio e intangível sem vida definida ou não pronto: teste anual obrigatório
+    Norma: NBC TG 16 (R9) — Estoques · itens 10, 90 e 96
+    Vale: de 01/01/2018, sem data final
+    Tipo: nova
+    Editada por você: não
+    Hoje a sua base diz:
+        não tem esta regra
+    A versão nova diz:
+        [S2 nova] [S2] Testam-se todo ano, com ou sem indício, o ágio de combinação de negócios, o intangível de vida indefinida e o ainda não disponível para uso. O teste pode ser em qualquer data, sempre no mesmo período do ano.
+    Recomendada: trazer
+    A skill recomenda; o contador decide e responde.
+  
+  regra 7 de 7 · nbc-receitas-e-passivos · ITG22-13B-NOVA — Fato novo muda a avaliação da posição fiscal, como estimativa
+    Norma: ITG 22 — Incerteza sobre Tratamento de Tributos sobre o Lucro · itens 12 a 14
+    Vale: de 01/01/2027, sem data final
+    Tipo: nova
+    Par: esta regra substitui ITG22-13-REAVALIAR a partir de 01/01/2027; trazer traz as duas (a antiga ganha data final em 31/12/2026)
+    Editada por você: sim (ITG22-13-REAVALIAR)
+    ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.
+    Hoje a sua base diz:
+        não tem esta regra
+    Hoje a sua base diz (ITG22-13-REAVALIAR):
+        [ALUNO editou a substituída] A avaliação é refeita quando mudam os fatos ou surge informação nova. O efeito é mudança de estimativa. Corrente e diferido usam o mesmo julgamento.
+    A versão nova diz:
+        [S2 substituta] A avaliação é refeita quando mudam os fatos ou surge informação nova. O efeito é mudança de estimativa. Corrente e diferido usam o mesmo julgamento.
+    A versão nova diz (ITG22-13-REAVALIAR, vale de 01/01/2019 até 31/12/2026):
+        A avaliação é refeita quando mudam os fatos ou surge informação nova. O efeito é mudança de estimativa. Corrente e diferido usam o mesmo julgamento.
+    Recomendada: adiar (você mudou a regra: compare com calma)
+    A skill recomenda; o contador decide e responde.
+  
+    → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+  RESULTADO: NOVIDADES — 7 regra(s) para decidir
+2ª chamada com saída idêntica: True · arquivos mudados em A: 0
+fichas: [('nbc-ativos', 'TG01-10-TESTE-ANUAL'), ('nbc-ativos', 'TG01-104-ORDEM'), ('nbc-ativos', 'TG01-117-REVERSAO'), ('nbc-ativos', 'TG01-18-RECUPERAVEL'), ('nbc-ativos', 'TG01-33B-NOVA'), ('nbc-ativos', 'TG16-99-NOVA'), ('nbc-receitas-e-passivos', 'ITG22-13B-NOVA')]
+  TG01-10-TESTE-ANUAL    (mudada, não editada): na lista=True · Tipo=mudada · Editada=não · ⚠️=False · Norma=NBC TG 01 (R4) — Redução ao Valor Recuperável de A · Vale=de 01/01/2018, sem data final · antes/depois=True
+  TG01-104-ORDEM         (editada): na lista=True · Tipo=mudada · Editada=sim (TG01-104-ORDEM) · ⚠️=True · Norma=NBC TG 01 (R4) — Redução ao Valor Recuperável de A · Vale=de 01/01/2018, sem data final · antes/depois=True
+  TG01-117-REVERSAO      (CRLF da publicada: não editada): na lista=True · Tipo=mudada · Editada=não · ⚠️=False · Norma=NBC TG 01 (R4) — Redução ao Valor Recuperável de A · Vale=de 01/01/2018, sem data final · antes/depois=True
+  TG01-18-RECUPERAVEL    (editada, semente igual): na lista=True · Tipo=mudada · Editada=sim (TG01-18-RECUPERAVEL) · ⚠️=True · Norma=NBC TG 01 (R4) — Redução ao Valor Recuperável de A · Vale=de 01/01/2018, sem data final · antes/depois=True
+  TG16-99-NOVA           (nova): na lista=True · Tipo=nova · Editada=não · ⚠️=False · Norma=NBC TG 16 (R9) — Estoques · itens 10, 90 e 96 · Vale=de 01/01/2018, sem data final · antes/depois=True
+  ITG22-13B-NOVA         (par com substituída editada): na lista=True · Tipo=nova · Editada=sim (ITG22-13-REAVALIAR) · ⚠️=True · Norma=ITG 22 — Incerteza sobre Tratamento de Tributos so · Vale=de 01/01/2027, sem data final · antes/depois=True
+  TG01-33B-NOVA          (par sem edição): na lista=True · Tipo=nova · Editada=não · ⚠️=False · Norma=NBC TG 01 (R4) — Redução ao Valor Recuperável de A · Vale=de 01/01/2027, sem data final · antes/depois=True
+  TG01-130-NOTA (só CRLF) na lista: False · ITG22-13-REAVALIAR como ficha própria: False · TG01-33-VALOR-EM-USO como ficha própria: False
+
+============================== AT-008 entrada errada (cada caso: sha de sdd/ antes e depois) ==============================
+  recusar sem motivo                               exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → recusar pede --motivo <texto>: o motivo fica em sdd/NBC_SEMENTE.md OK
+  recusar com motivo só espaços                    exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → recusar pede --motivo <texto>: o motivo fica em sdd/NBC_SEMENTE.md OK
+  regra inexistente                                exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → NAO-EXISTE-1 não está na lista das novidades desta semente OK
+  decisão fora das 3                               exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → decisão 'aplicar' fora de trazer · recusar · adiar OK
+  sem --quem                                       exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → falta --quem <nome de quem decide> OK
+  --quem só espaços                                exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → falta --quem <nome de quem decide> OK
+  sem --quando                                     exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z) OK
+  --quando sem Z                                   exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z) OK
+  --quando com fuso -03:00                         exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z) OK
+  --quando 30/02                                   exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z) OK
+  --quando 24:00                                   exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z) OK
+  --quem com |                                     exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --quem com \n                                    exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --quem com \r                                    exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --quem com TAB                                   exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --quem com ESC                                   exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --quem com U+2028                                exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --quem com U+0085 (NEL)                          exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --quem com 201 caracteres                        exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --motivo com |                                   exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --motivo com \n                                  exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  --motivo com 201 caracteres                      exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres OK
+  substituída do par sozinha                       exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → ITG22-13-REAVALIAR não está na lista das novidades desta semente OK
+  regra igual à semente, nunca decidida (trazer)   exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → TG01-66-UGC não está na lista das novidades desta semente OK
+  regra igual à semente, nunca decidida (recusar)  exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → TG01-66-UGC não está na lista das novidades desta semente OK
+  regra igual à semente, nunca decidida (adiar)    exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → TG01-66-UGC não está na lista das novidades desta semente OK
+  só CRLF (igual), nunca decidida                  exit=1 · mudados=0 · RESULTADO: DECISÃO NÃO GRAVADA · → TG01-130-NOTA não está na lista das novidades desta semente OK
+AT-008: 27 de 27 casos com erro e 0 arquivo gravado
+
+  reprodução exata do ACHADO-3 (projeto recém-instalado A0, semente real):
+$ nbc_review.py decidir <A0> TG1000-34-DIVULGAR trazer --quem Ana --quando 2027-02-03T14:05Z
+exit=1
+    → TG1000-34-DIVULGAR não está na lista das novidades desta semente
+    → → rode nbc_review.py novidades <raiz> e use um id da lista
+    → nada foi gravado
+  RESULTADO: DECISÃO NÃO GRAVADA
+  NBC_SEMENTE.md criado: False · arquivos mudados: 0
+
+============================== AT-007 trazer · recusar · adiar ==============================
+$ NBC_SEMENTE=<S2> nbc_review.py decidir <A> TG01-10-TESTE-ANUAL trazer --quem 'Contadora Exemplo' --quando 2027-02-03T14:05Z 
+exit=0
+    → ✅ TG01-10-TESTE-ANUAL trazida para nbc-ativos; log e índice anotados.
+    → a decisão ficou em sdd/NBC_SEMENTE.md
+  RESULTADO: REGRA TRAZIDA — TG01-10-TESTE-ANUAL
+  arquivos mudados (4): ['sdd/NBC_SEMENTE.md', 'sdd/kb/nbc-ativos/index.md', 'sdd/kb/nbc-ativos/log.md', 'sdd/kb/nbc-ativos/rules/TG01-10-TESTE-ANUAL.md']
+  TG01-10-TESTE-ANUAL: texto = semente: True · registro: ['| 2027-02-03T14:05Z | TG01-10-TESTE-ANUAL | nbc-ativos | trazer | Contadora Exemplo | 9da9986a5e0837e704c4ec34a0e98d3b38024d88cb743d21eb32e98ec2db5f22 | c2db47d6538a0e4ba4c24a1224dc10be57f21841121eed8787b4023f1368b777 | 9da9986a5e0837e704c4ec34a0e98d3b38024d88cb743d21eb32e98ec2db5f22 | — |']
+  sha antes = S1: True · sha depois = S2: True
+  log.md, última entrada: [2027-02-03] ingerir | Regra da semente sdd-nbc-review 1.1.0: TG01-10-TESTE-ANUAL ⏎  ⏎ - arquivos: rules/TG01-10-TESTE-ANUAL.md, index.md ⏎ - decisão do aluno: trazer (Contadora Exemplo, 2027-02-03T14:05Z)
+  index.md: ## Alterado desde a última revisão ⏎  ⏎ - index.md — 2026-12-17 (ingerir) ⏎ - rules/TG16-18-COMPRA-A-PRAZO.md — 2026-12-17 (ingerir) ⏎ - rules/TG01-10-TESTE-ANUAL.md — 2027-02-03 (ingerir) ⏎  ⏎ 
+$ NBC_SEMENTE=<S2> nbc_review.py decidir <A> TG16-99-NOVA trazer --quem 'Contadora Exemplo' --quando 2027-02-03T14:05Z 
+exit=0
+    → ✅ TG16-99-NOVA trazida para nbc-ativos; log e índice anotados.
+    → a decisão ficou em sdd/NBC_SEMENTE.md
+  RESULTADO: REGRA TRAZIDA — TG16-99-NOVA
+  arquivos mudados (6): ['sdd/NBC_SEMENTE.md', 'sdd/kb/nbc-ativos/RULE_MAP.md', 'sdd/kb/nbc-ativos/fontes/CATALOGO.md', 'sdd/kb/nbc-ativos/index.md', 'sdd/kb/nbc-ativos/log.md', 'sdd/kb/nbc-ativos/rules/TG16-99-NOVA.md']
+  catálogo do aluno com NBCTG16R9: True
+$ NBC_SEMENTE=<S2> nbc_review.py decidir <A> ITG22-13B-NOVA trazer --quem 'Contadora Exemplo' --quando 2027-02-03T14:05Z 
+exit=0
+    → ✅ ITG22-13B-NOVA (com ITG22-13-REAVALIAR, que ela substitui) trazida para nbc-receitas-e-passivos; log e índice anotados.
+    → a decisão ficou em sdd/NBC_SEMENTE.md
+  RESULTADO: REGRA TRAZIDA — ITG22-13B-NOVA
+  arquivos mudados (6): ['sdd/NBC_SEMENTE.md', 'sdd/kb/nbc-receitas-e-passivos/RULE_MAP.md', 'sdd/kb/nbc-receitas-e-passivos/index.md', 'sdd/kb/nbc-receitas-e-passivos/log.md', 'sdd/kb/nbc-receitas-e-passivos/rules/ITG22-13-REAVALIAR.md', 'sdd/kb/nbc-receitas-e-passivos/rules/ITG22-13B-NOVA.md']
+  par: ITG22-13B-NOVA = semente: True · ITG22-13-REAVALIAR = semente: True · linhas no registro: 1 + 1
+  bloco 'texto que saiu' de ITG22-13-REAVALIAR: True · com a nota do aluno: True
+$ NBC_SEMENTE=<S2> nbc_review.py decidir <A> TG01-104-ORDEM trazer --quem 'Contadora Exemplo' --quando 2027-02-03T14:05Z 
+exit=0
+    → ✅ TG01-104-ORDEM trazida para nbc-ativos; log e índice anotados.
+    → a decisão ficou em sdd/NBC_SEMENTE.md
+  RESULTADO: REGRA TRAZIDA — TG01-104-ORDEM
+  arquivos mudados (4): ['sdd/NBC_SEMENTE.md', 'sdd/kb/nbc-ativos/index.md', 'sdd/kb/nbc-ativos/log.md', 'sdd/kb/nbc-ativos/rules/TG01-104-ORDEM.md']
+  TG01-104-ORDEM (editada): bloco com a nota do aluno: True
+$ NBC_SEMENTE=<S2> nbc_review.py decidir <A> TG01-18-RECUPERAVEL recusar --quem 'Contadora Exemplo' --quando 2027-02-03T14:05Z --motivo mantenho a minha redação
+exit=0
+    → TG01-18-RECUPERAVEL recusada: não volta enquanto o texto da semente for o mesmo; a sua base não foi alterada
+    → o motivo ficou em sdd/NBC_SEMENTE.md
+  RESULTADO: RECUSA REGISTRADA — TG01-18-RECUPERAVEL
+  arquivos mudados (1): ['sdd/NBC_SEMENTE.md']
+$ NBC_SEMENTE=<S2> nbc_review.py decidir <A> TG01-33B-NOVA adiar --quem 'Contadora Exemplo' --quando 2027-02-03T14:05Z 
+exit=0
+    → TG01-33B-NOVA adiada: volta na próxima revisão; a sua base não foi alterada
+  RESULTADO: ADIADA — TG01-33B-NOVA
+  arquivos mudados (1): ['sdd/NBC_SEMENTE.md']
+  kb_normativo.py rule-map --check sdd/kb/nbc-ativos: exit 0 PASS: RULE_MAP.md matches rules/
+  kb_normativo.py rule-map --check sdd/kb/nbc-receitas-e-passivos: exit 0 PASS: RULE_MAP.md matches rules/
+$ python3 -I scripts/nbc_cfc.py vigencias <A>  (base do aluno depois do par)
+exit=0
+  RESULTADO: VIGENCIAS OK — 1 par(es) conferido(s)
+
+============================== AT-006 depois das decisões ==============================
+$ NBC_SEMENTE=<S2> nbc_review.py novidades <A>
+exit=0
+  ℹ️ a semente da sdd-nbc-review 1.1.0 traz 2 regra(s) para decidir (1 nova(s) · 1 mudada(s)); a sua base não foi alterada.
+  
+  regra 1 de 2 · nbc-ativos · TG01-117-REVERSAO — Perda pode ser revertida até o valor que haveria sem ela; a do ágio, nunca
+    Norma: NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · itens 110, 114, 116, 117, 119 e 124
+    Vale: de 01/01/2018, sem data final
+    Tipo: mudada
+    Editada por você: não
+    Hoje a sua base diz:
+        Reverte-se se mudaram as estimativas do valor recuperável. O limite é o valor contábil que existiria, já depreciado, sem a perda. A perda do ágio não é revertida.
+    A versão nova diz:
+        [S2] Reverte-se se mudaram as estimativas do valor recuperável. O limite é o valor contábil que existiria, já depreciado, sem a perda. A perda do ágio não é revertida.
+    Recomendada: trazer
+    A skill recomenda; o contador decide e responde.
+  
+  regra 2 de 2 · nbc-ativos · TG01-33B-NOVA — Valor em uso: projeção de até cinco anos, sem melhorias futuras, taxa antes dos impostos
+    Norma: NBC TG 01 (R4) — Redução ao Valor Recuperável de Ativos · itens 31, 33 a 35, 44, 50 e 55
+    Vale: de 01/01/2027, sem data final
+    Tipo: nova
+    Par: esta regra substitui TG01-33-VALOR-EM-USO a partir de 01/01/2027; trazer traz as duas (a antiga ganha data final em 31/12/2026)
+    Editada por você: não
+    Adiada por você em 03/02/2027.
+    Hoje a sua base diz:
+        não tem esta regra
+    Hoje a sua base diz (TG01-33-VALOR-EM-USO):
+        A projeção usa premissas fundamentadas e orçamento aprovado, em regra de no máximo cinco anos, com crescimento estável ou decrescente depois. Ficam fora reestruturação não comprometida, melhoria do ativo, financiamento e tributo sobre a renda. A taxa é antes dos impostos.
+    A versão nova diz:
+        [S2 substituta] A projeção usa premissas fundamentadas e orçamento aprovado, em regra de no máximo cinco anos, com crescimento estável ou decrescente depois. Ficam fora reestruturação não comprometida, melhoria do ativo, financiamento e tributo sobre a renda. A taxa é antes dos impostos.
+    A versão nova diz (TG01-33-VALOR-EM-USO, vale de 01/01/2018 até 31/12/2026):
+        A projeção usa premissas fundamentadas e orçamento aprovado, em regra de no máximo cinco anos, com crescimento estável ou decrescente depois. Ficam fora reestruturação não comprometida, melhoria do ativo, financiamento e tributo sobre a renda. A taxa é antes dos impostos.
+    Recomendada: trazer
+    A skill recomenda; o contador decide e responde.
+  
+    → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+  RESULTADO: NOVIDADES — 2 regra(s) para decidir
+  TG01-18-RECUPERAVEL (recusada) volta: False · TG01-33B-NOVA (adiada) volta: True · 'Adiada por você em 03/02/2027': True
+
+============================== AT-012 repetir a mesma versão ==============================
+  TG01-10-TESTE-ANUAL trazer: exit=0 · mudados=0 · → ℹ️ esta versão de TG01-10-TESTE-ANUAL já foi decidida em 03/02/2027 (trazer); nada foi gravado. | RESULTADO: JÁ DECIDIDA
+  TG01-10-TESTE-ANUAL adiar: exit=0 · mudados=0 · → ℹ️ esta versão de TG01-10-TESTE-ANUAL já foi decidida em 03/02/2027 (trazer); nada foi gravado. | RESULTADO: JÁ DECIDIDA
+  TG01-18-RECUPERAVEL recusar: exit=0 · mudados=0 · → ℹ️ esta versão de TG01-18-RECUPERAVEL já foi decidida em 03/02/2027 (recusar); nada foi gravado. | RESULTADO: JÁ DECIDIDA
+  TG01-18-RECUPERAVEL trazer: exit=0 · mudados=0 · → ℹ️ esta versão de TG01-18-RECUPERAVEL já foi decidida em 03/02/2027 (recusar); nada foi gravado. | RESULTADO: JÁ DECIDIDA
+  ITG22-13B-NOVA trazer: exit=0 · mudados=0 · → ℹ️ esta versão de ITG22-13B-NOVA já foi decidida em 03/02/2027 (trazer); nada foi gravado. | RESULTADO: JÁ DECIDIDA
+  ITG22-13-REAVALIAR trazer: exit=0 · mudados=0 · → ℹ️ esta versão de ITG22-13-REAVALIAR já foi decidida em 03/02/2027 (trazer); nada foi gravado. | RESULTADO: JÁ DECIDIDA
+  TG01-104-ORDEM trazer: exit=0 · mudados=0 · → ℹ️ esta versão de TG01-104-ORDEM já foi decidida em 03/02/2027 (trazer); nada foi gravado. | RESULTADO: JÁ DECIDIDA
+
+============================== semente S3: o texto recusado muda ==============================
+  com S3, TG01-18-RECUPERAVEL volta: True
+
+============================== AT-011 regressão ==============================
+$ nbc_review.py instalar <A>  (base já instalada)
+exit=0
+    → o projeto já tem 9 base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado
+    → a semente desta versão traz 0 regra(s) nova(s) e 3 mudada(s) em relação à sua base:
+    → nbc-ativos: 0 nova(s) · 2 mudada(s)
+    → nbc-receitas-e-passivos: 0 nova(s) · 1 mudada(s)
+    → a sua base não foi alterada: veja cada uma com `nbc_review.py novidades <raiz>` e decida uma por vez com `decidir` (trazer · recusar · adiar)
+  RESULTADO: BASE JÁ INSTALADA
+  arquivos mudados em sdd/ do aluno: 0
+$ nbc_review.py instalar <cópia do sdd/ do Open>
+exit=0
+    → o projeto já tem 9 base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado
+    → a semente desta versão não traz regra nova nem mudada em relação à sua base
+  RESULTADO: BASE JÁ INSTALADA
+  arquivos mudados em sdd/ da cópia do Open: 0
+exit=0
