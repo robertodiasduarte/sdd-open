@@ -1530,6 +1530,27 @@ class Jurisdicao(Sandbox):
         self.assertEqual(rc, 1, out)
         self.assertIn("balanço", out)
 
+    def test_at009_homonimo_de_pais_so_vale_na_forma_de_pais(self):
+        # ACHADO-C2-1 do avaliador, ciclo 2: "Peru" no começo da frase e "galinha d'Angola" não são o país; o projeto é
+        # brasileiro e passa pela revisão
+        granja = ("# DEFINE: Granja\n\nPeru e frango são criados em Santa Catarina; a granja também cria galinha "
+                  "d'Angola, galinha d’Angola e galinha de Angola em Goiás, e vende carne de Peru. O sistema faz o "
+                  "lançamento no balanço mensal e mede o estoque de aves.\n")
+        for trecho in ("Peru e frango são criados em Santa Catarina", "galinha d'Angola", "galinha d’Angola",
+                       "galinha de Angola", "carne de Peru"):
+            with self.subTest(trecho):
+                rc, out = self.conferir(relatorio_fora(trecho), granja)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("balanço", out)
+
+    def test_at009_homonimo_na_forma_de_pais_passa(self):
+        fora = ("# DEFINE: Vendas\n\nA filial fica na República do Peru; a matriz, sediada em Angola, vende para a "
+                "China. O sistema faz o lançamento no balanço de gestão.\n")
+        for trecho in ("A filial fica na República do Peru", "sediada em Angola", "vende para a China"):
+            with self.subTest(trecho):
+                rc, out = self.conferir(relatorio_fora(trecho), fora)
+                self.assertEqual(rc, 0, out)
+
     def test_at009_nome_do_pais_com_a_inicial_maiuscula_passa(self):
         lima = ("# DEFINE: Vendas\n\nO sistema atende uma distribuidora no Peru, com sede em Lima, e faz o lançamento "
                 "no balanço de gestão.\n")
