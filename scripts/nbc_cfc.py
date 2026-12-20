@@ -48,10 +48,15 @@ MAX_REGRAS = 10
 
 RE_ARCHIVE = re.compile(r"^https?://web\.archive\.org/web/[^/]+/(https?://.+)$", re.I)
 RE_CODIGO_BRUTO = re.compile(r'Codigo=([^"&<>]+)')
-RE_CODIGO = re.compile(r"\d{4}/[A-Za-z0-9ÃÇÉÊÍÓÕÚãçéêíóõú()., -]{1,40}")
+RE_CODIGO = re.compile(r"\d{4}/[A-Za-z0-9ÃÇÉÊÍÓÕÚãçéêíóõú() -]{1,40}")
+# gramática de sigla da chave normalizada (Decision 2, ACHADO-4): frase da página com cara de código não é norma
+RE_SIGLA = re.compile(r"\d{4}(?:\d{3,7}|(?:NBC|NBTG|ITG|CTG|OTG|REVISAO)[A-Z]{0,4}\d{0,6}(?:R\d{1,2})?)")
 RE_SHA = re.compile(r"[0-9a-f]{64}")
 RE_MES = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 MARCAS_INDISPONIVEL = ("servico-temporariamente-indisponivel", "erro.html")
+RE_ARQUIVO = re.compile(r"[^/]+\.[A-Za-z0-9]{1,5}")
+EXT_DINAMICA = (".aspx", ".asp", ".php", ".html", ".htm")
+CAUDA_PDF = 2048
 
 
 class CatalogoIlegivel(Exception):
@@ -184,8 +189,15 @@ def fonte_da_regra(r: dict):
 
 # ── download ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-def endereco_conferivel(origem: str, hosts: set):
-    """O endereço a baixar, ou None quando a origem não tem arquivo estável no CFC."""
+def endereco_conferivel(origem: str, hosts: set, sha: str):
+    """O endereço a baixar, ou None quando a origem não tem arquivo estável no CFC.
+
+    Arquivo estável (Decision 1, ACHADO-1): host do CFC, o catálogo guarda um SHA-256 de 64 hex e o último trecho do
+    caminho é um nome de arquivo com extensão, sem `?` de consulta e sem ser página dinâmica. Página de lista, pasta
+    cortada (termina em `/`), `detalhes_sre.aspx?…` e linha sem SHA ficam só no rodapé.
+    """
+    if not RE_SHA.fullmatch(sha or ""):
+        return None
     o = origem.strip()
     m = RE_ARCHIVE.match(o)
     if m:
@@ -196,6 +208,11 @@ def endereco_conferivel(origem: str, hosts: set):
     except ValueError:
         return None
     if partes.scheme not in ("http", "https") or host not in hosts:
+        return None
+    if partes.query or "?" in o:
+        return None
+    ultimo = partes.path.rsplit("/", 1)[-1]
+    if not RE_ARQUIVO.fullmatch(ultimo) or ultimo.lower().endswith(EXT_DINAMICA):
         return None
     return o
 
@@ -218,7 +235,8 @@ def baixar(url: str, tempo: float, teto: int, guardar: bool) -> tuple:
             if urllib.parse.urlsplit(url).path.lower().endswith(".pdf") and "html" in tipo:
                 return None, "o site devolveu uma página em vez do PDF"
             anunciado = r.headers.get("Content-Length")
-            h, n, partes = hashlib.sha256(), 0, []
+            eh_pdf = urllib.parse.urlsplit(url).path.lower().endswith(".pdf")
+            h, n, partes, cabeca, cauda = hashlib.sha256(), 0, [], b"", b""
             ler = getattr(r, "read1", None) or r.read
             while True:
                 bloco = ler(BLOCO)
@@ -230,10 +248,19 @@ def baixar(url: str, tempo: float, teto: int, guardar: bool) -> tuple:
                 if n > teto:
                     return None, f"arquivo acima de {num(teto / (1 << 20))} MB"
                 h.update(bloco)
+                if len(cabeca) < 5:
+                    cabeca = (cabeca + bloco)[:5]
+                cauda = (cauda + bloco)[-CAUDA_PDF:]
                 if guardar:
                     partes.append(bloco)
             if anunciado is not None and anunciado.strip().isdigit() and int(anunciado) != n:
                 return None, "o download veio incompleto"
+            if n == 0:   # HTTP 200 sem corpo não é "mudou" (ACHADO-2)
+                return None, "o site devolveu um arquivo vazio"
+            if eh_pdf and cabeca != b"%PDF-":
+                return None, "o site devolveu um arquivo que não é PDF"
+            if eh_pdf and b"%%EOF" not in cauda:   # corpo cortado sem Content-Length (ACHADO-2)
+                return None, "o PDF veio incompleto"
             return (b"".join(partes) if guardar else h.hexdigest()), None
     except urllib.error.HTTPError as e:
         return None, f"o site respondeu HTTP {e.code}"
@@ -267,6 +294,8 @@ def codigos(pagina: str) -> list:
     for bruto in RE_CODIGO_BRUTO.findall(pagina):
         c = html.unescape(urllib.parse.unquote(bruto)).strip()
         if not RE_CODIGO.fullmatch(c):
+            continue
+        if not RE_SIGLA.fullmatch(chave(c)):
             continue
         if c not in vistos:
             vistos.add(c)
@@ -343,8 +372,8 @@ def cmd_conferir(a) -> int:
     # 2. fontes: cada endereço baixado uma vez
     cache, grupos, sem_estavel, iguais = {}, {}, 0, 0
     for f in fontes:
-        conferivel = endereco_conferivel(f["origem"], cfg["hosts"])
-        if not conferivel:   # LegisWeb, CPC, pasta local: só na contagem do rodapé, nunca abre aviso sozinha
+        conferivel = endereco_conferivel(f["origem"], cfg["hosts"], f["sha"])
+        if not conferivel:   # LegisWeb, CPC, pasta local, lista, página dinâmica, sem SHA: só no rodapé
             sem_estavel += 1
             continue
         url = conferivel
@@ -352,8 +381,6 @@ def cmd_conferir(a) -> int:
             cache[url] = baixar(url, cfg["tempo"], cfg["teto"], guardar=False)
         sha, motivo = cache[url]
         esperado = f["sha"]
-        if motivo is None and not RE_SHA.fullmatch(esperado):
-            motivo = "o catálogo não guarda o SHA-256"
         if motivo is not None:
             estado = "nao"
         else:
@@ -430,7 +457,7 @@ def cmd_conferir(a) -> int:
             corpo += itens
         corpo.append("")
     corpo += [f"{plural(sem_estavel, 'fonte sem arquivo estável fica', 'fontes sem arquivo estável ficam')} fora da "
-              f"conferência (LegisWeb, CPC, pasta local).", "",
+              f"conferência (LegisWeb, CPC, pasta local, página de lista ou sem SHA-256).", "",
               f"Para atualizar: peça ao agente \"atualize as NBC a partir do aviso {mes}\". "
               f"O robô só lê o CFC; nada foi gravado na base.", ""]
 
