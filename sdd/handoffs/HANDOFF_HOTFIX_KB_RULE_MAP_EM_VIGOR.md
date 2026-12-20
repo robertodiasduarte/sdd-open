@@ -22,7 +22,7 @@
 
 ## Feito
 
-- **s1 (v2.62.1):** sdd-kb 2.3.4. Sem `vigencia.ate`, a célula Vigência diz "`<de>` → sem termo final", para todo status e toda data de início, sem ler relógio; o cabeçalho ganha a legenda de que `premissa` e `nao-confirmado` não se aplicam sem ressalva escrita. Validador, referência, exemplo e o padrão "conferir vigência" acertados. As 9 bases `sdd/kb/nbc-*` e a semente da sdd-nbc-review (1.0.1) regeradas. Release v2.62.1 publicada em 2026-12-19 às 17h13 (run 50524691010 do `release.yml`, verde, commit `04ff6b8e`).
+- **s1 (v2.62.1):** sdd-kb 2.3.4. Sem `vigencia.ate`, a célula Vigência diz "`<de>` → sem termo final", para todo status e toda data de início, sem ler relógio; o cabeçalho ganha a legenda de que `premissa` e `nao-confirmado` não se aplicam sem ressalva escrita. Validador, referência, exemplo e o padrão "conferir vigência" acertados. As 9 bases `sdd/kb/nbc-*` e a semente da sdd-nbc-review (1.0.1) regeradas. Release v2.62.1 publicada em 2026-12-19 às 17h13 (run da release das 17h13 de 19/12 do `release.yml`, verde, commit `04ff6b8e`).
 
 ## Decidido pelo agente (sem perguntar; dizer se algum não vale)
 
