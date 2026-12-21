@@ -221,7 +221,9 @@ Aprovou ⇒ diga ao aluno o resultado em 1 linha:
 - `REVISADO` com achados: `📋 revisão NBC: <n> achados (<c> correções · <a> aprimoramentos · <r> recomendações) — <n> perguntas`
   e siga para o passo 8.
 
-Nos dois primeiros e no de 0 achados, não há pergunta: a revisão termina aqui.
+Nos dois primeiros e no de 0 achados, não há pergunta: atualize a linha `Revisão NBC` do DEFINE (`N.A. — <motivo>`, ou
+`NBC_REVIEW_<F>.md · 0 aplicados · 0 recusados · 0 adiados | <data>`) e a revisão termina aqui. Sem isso a linha fica
+`pendente` e o Design para.
 
 ### O alarme por termos
 

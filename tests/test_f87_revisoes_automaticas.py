@@ -871,5 +871,110 @@ class Descarte(Base):
         self.assertEqual(self.gate("--checar")[0], 0)
 
 
+# ── revisão externa, rodada 1 (R1 a R6 e N1) ────────────────────────────────────────────────────────────────
+
+def motor_em_processo(tema: str):
+    """O motor carregado aqui dentro, já com o tema da skill: para simular falha no meio de uma gravação."""
+    import json
+    spec = importlib.util.spec_from_file_location(f"motor_{tema}", RAIZ / "scripts" / "motor_revisao.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    pasta = SKILLS / f"sdd-{tema}-review"
+    m.configurar(json.loads((pasta / "scripts" / "tema.json").read_text(encoding="utf-8")), str(pasta), str(entrada(tema)))
+    return m
+
+
+def cercado(texto: str, trecho: str) -> str:
+    """O trecho do relatório posto dentro de um bloco de código (exemplo, não relatório)."""
+    return texto.replace(trecho, "```text\n" + trecho + "\n```")
+
+
+class RevisaoExterna1(Base):
+    def test_r2_resultado_so_dentro_de_cerca_nao_vale(self):
+        self.trava()
+        for tema, T in TEMAS.items():
+            with self.subTest(tema=tema):
+                self.escreve_define(linha(tema, f"{T}_REVIEW_X.md · 1 aplicado"))
+                m = decidido(self.modelo(tema))
+                self.relatorio(tema, cercado(m, "**Resultado:** REVISADO"))
+                self.para(f"revisão {T}")
+                self.relatorio(tema, m + "\n```text\n**Resultado:** TALVEZ\n```\n")   # exemplo depois não atrapalha
+                self.passa()
+                (self.p / "sdd" / "reviews" / f"{T}_REVIEW_X.md").unlink()
+
+    def test_n1_conferir_nao_le_relatorio_de_dentro_de_cerca(self):
+        for tema in TEMAS:
+            with self.subTest(tema=tema):
+                self.projeto(tema, nome="n1-" + tema)
+                m = decidido(self.original)
+                self.rel.write_text(m, encoding="utf-8")
+                self.assertEqual(self.motor(tema, "conferir", self.rel, self.define)[0], 0)
+                corpo = m[m.index("**Resultado:**"):]
+                self.rel.write_text(m.replace(corpo, "```markdown\n" + corpo + "\n```\n"), encoding="utf-8")
+                rc, out = self.motor(tema, "conferir", self.rel, self.define)
+                self.assertNotEqual(rc, 0, out)
+                apaga(self.p)
+
+    def test_r4_alarme_so_ignora_as_linhas_conhecidas(self):
+        for tema, termo in Alarme.TERMO.items():
+            for nome, fim in (("Revisão API", "ALARME — 1 termo(s)"), ("Revisão NBC", "SEM ALARME"), ("Revisão RTC", "SEM ALARME")):
+                with self.subTest(tema=tema, linha=nome):
+                    f = self.tmp / "DEFINE_R4.md"
+                    f.write_text(f"# D\n\n## Technical Context\n\n| A | V | N |\n|---|---|---|\n| **{nome}** | {termo} | x |\n",
+                                 encoding="utf-8")
+                    rc, out = self.motor(tema, "alarme", f)
+                    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+
+    def test_r5_cita_a_copia_da_decisao_mesmo_com_outra_mais_nova(self):
+        for tema, T in TEMAS.items():
+            with self.subTest(tema=tema):
+                self.projeto(tema, nome="r5-" + tema)
+                # uma cópia antiga do mesmo relatório cujo nome ordena depois (como no empate de horário, com sha maior)
+                intrusa = self.p / "sdd/reviews/historico" / f"{T}_REVIEW_X--99991231T235959Z-ffffffff.md"
+                intrusa.parent.mkdir(parents=True)
+                intrusa.write_text(decidido(self.original, "recusar", motivo="motivo de outra"), encoding="utf-8")
+                self.rel.write_text(decidido(self.original, "recusar", motivo="motivo da Ana"), encoding="utf-8")
+                rc, out, selo = self.foto(tema, self.rel)
+                self.assertEqual(rc, 0, out)
+                self.rel.write_text(self.original, encoding="utf-8")
+                rc, out = self.comparar(tema, selo)
+                self.assertEqual(rc, 0, out)
+                citado = re.search(r"(?m)^\*\*Revisão anterior:\*\* (\S+)$", self.rel.read_text(encoding="utf-8")).group(1)
+                self.assertIn("motivo da Ana", (self.p / citado).read_text(encoding="utf-8"))
+                apaga(self.p)
+
+    def test_r6_falha_na_segunda_copia_apaga_a_primeira(self):
+        m = motor_em_processo("nbc")
+        self.trava()
+        for nome in ("NBC_REVIEW_A.md", "NBC_REVIEW_B.md"):
+            (self.p / "sdd" / "reviews" / nome).write_text(decidido(self.modelo("nbc")).replace("X", nome[11]), encoding="utf-8")
+        real, chamadas = m.gravar, []
+
+        def gravar(caminho, texto):
+            chamadas.append(caminho)
+            if len(chamadas) == 2:
+                raise OSError("disco cheio")
+            real(caminho, texto)
+
+        with mock.patch.object(m, "gravar", gravar):
+            with self.assertRaises(OSError):
+                m.guardar_decididos(str(self.p))
+        self.assertEqual(len(chamadas), 2)
+        self.assertEqual(self.historico(), [])
+        self.assertEqual(len(m.guardar_decididos(str(self.p))), 2)   # sem a falha, guarda as duas
+
+    def test_r1_e_r3_os_textos(self):
+        for f in (SKILLS / "sdd-design" / "SKILL.md", SKILLS / "sdd-ux-review" / "SKILL.md", SKILLS / "sdd-design" / "web" / "MODO_WEB.md"):
+            with self.subTest(arquivo=f.parent.name + "/" + f.name):
+                t = re.sub(r"\s+", " ", f.read_text(encoding="utf-8"))
+                self.assertIn("fora de bloco de código", t)
+                self.assertRegex(t, r"relatório (que falta|que você não recebeu)")
+        for tema, T in TEMAS.items():
+            with self.subTest(tema=tema):
+                t = re.sub(r"\s+", " ", (SKILLS / f"sdd-{tema}-review" / "references" / "procedimento.md").read_text(encoding="utf-8"))
+                self.assertIn(f"atualize a linha `Revisão {T}` do DEFINE", t)
+                self.assertIn(f"{T}_REVIEW_<F>.md · 0 aplicados · 0 recusados · 0 adiados", t)
+
+
 if __name__ == "__main__":
     unittest.main()

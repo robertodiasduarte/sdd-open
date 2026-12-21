@@ -145,7 +145,7 @@ Antes de desenhar, confirmar:
 - Out of Scope está explícito;
 - as revisões das normas estão fechadas: leia, no Technical Context do DEFINE, as linhas `Revisão NBC` e `Revisão RTC`, e os relatórios `NBC_REVIEW_{FEATURE_NAME}.md` e `RTC_REVIEW_{FEATURE_NAME}.md`, se existirem.
 
-**Revisão aberta para o Design.** Pare antes de escrever, e diga qual revisão e qual achado, quando: uma das linhas diz `pendente` ou `falhou`, ou é uma dispensa sem motivo, nome ou data; ou um achado do relatório está sem decisão (aplicar, recusar ou adiar), sem quem decidiu, sem data e hora, ou sem o motivo da recusa ou do adiamento. Quem decide é o usuário, um achado por vez. DEFINE sem as linhas (versão anterior): avise em 1 linha que as revisões `sdd-nbc-review` e `sdd-rtc-review` podem ser pedidas antes do Design, e siga. Não diga que leu um relatório que não recebeu.
+**Revisão aberta para o Design.** Pare antes de escrever, e diga qual revisão e qual achado, quando: uma das linhas diz `pendente` ou `falhou`, ou é uma dispensa sem motivo, nome ou data; ou um achado do relatório está sem decisão (aplicar, recusar ou adiar), sem quem decidiu, sem data e hora, ou sem o motivo da recusa ou do adiamento; ou uma linha cita um relatório que você não recebeu, que não se lê, ou que não tem `**Resultado:**` fora de bloco de código (peça o relatório). Quem decide é o usuário, um achado por vez. DEFINE sem as linhas (versão anterior): avise em 1 linha que as revisões `sdd-nbc-review` e `sdd-rtc-review` podem ser pedidas antes do Design, e siga. Não diga que leu um relatório que não recebeu.
 
 Se algum desses pontos bloquear arquitetura, perguntar ao usuário. Não “corrigir” silenciosamente o DEFINE.
 

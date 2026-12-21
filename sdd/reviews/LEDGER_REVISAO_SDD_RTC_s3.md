@@ -11,3 +11,16 @@ Revisão do DESIGN da s3 (as revisões NBC e RTC disparadas no fim da `sdd-defin
 | R5@claude | LOW | APLICADA | rodada=D1 | DESIGN Decision 2: busca só por bytes ASCII e, na dúvida, para — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261221-163832 |
 | R6@claude | LOW | APLICADA | rodada=D1 | DESIGN Decision 2: âncora exata, com teste nos dois leitores — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261221-163832 |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=D1 | `.agents/skills/sdd-define/SKILL.md` tem 463 linhas e o passo 14 até 25 (488); `tests/test_conversa.py:86` reprova acima de 500 | nao | EXTERNAL_REVIEW_20261221-163832 |
+
+Revisão do código do Build (passo 5c): revisor codex (gpt-6.1-sol), auditor openrouter:deepseek/deepseek-v4-flash. O auditor concordou com os 6 achados e trouxe o N1. Os 7 foram consertados, cada um com um teste da classe `RevisaoExterna1` que falha no código antigo (`sdd/reports/evidence/SDD_RTC_s3/REVISAO-1.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=1 | teste: `test_r1_e_r3_os_textos` · a leitura sem `sdd/bin/` da `sdd-design`, da `sdd-ux-review` e da web da design também para quando a linha cita relatório que falta, não se lê ou não tem `**Resultado:**` fora de bloco de código | sim | EXTERNAL_REVIEW_20261221-172841 |
+| R2 | HIGH | APLICADA | rodada=1 | teste: `test_r2_resultado_so_dentro_de_cerca_nao_vale` · `revisoes-define.py` procura o `**Resultado:**` só fora de cerca | sim | EXTERNAL_REVIEW_20261221-172841 |
+| N1 | HIGH | APLICADA | rodada=1 | teste: `test_n1_conferir_nao_le_relatorio_de_dentro_de_cerca` · `ler_relatorio` do motor lê o relatório com as linhas cercadas em branco (`sem_cercas`); gabaritos NBC 10/10 e RTC 14/14 | sim | EXTERNAL_REVIEW_20261221-172841 |
+| R3 | MED | APLICADA | rodada=1 | teste: `test_r1_e_r3_os_textos` · o passo 7 da NBC e da RTC manda gravar a linha no N.A., no fora da jurisdição e no REVISADO com 0 achados, antes de terminar | sim | EXTERNAL_REVIEW_20261221-172841 |
+| R4 | MED | APLICADA | rodada=1 | teste: `test_r4_alarme_so_ignora_as_linhas_conhecidas` · o alarme ignora só as 3 linhas fixas e as de `linhas_de_revisao` do `tema.json`; "Revisão API" conta | sim | EXTERNAL_REVIEW_20261221-172841 |
+| R5 | MED | APLICADA | rodada=1 | teste: `test_r5_cita_a_copia_da_decisao_mesmo_com_outra_mais_nova` · o `--comparar` cita a cópia com o sha do relatório na foto; a mais nova só sem ela | sim | EXTERNAL_REVIEW_20261221-172841 |
+| R6 | LOW | APLICADA | rodada=1 | teste: `test_r6_falha_na_segunda_copia_apaga_a_primeira` · `guardar_decididos` apaga as cópias desta chamada quando uma falha | nao | EXTERNAL_REVIEW_20261221-172841 |
+revisor2: dispensado rodada=1 — sem superfície de risco

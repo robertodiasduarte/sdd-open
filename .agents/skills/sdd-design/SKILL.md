@@ -89,7 +89,8 @@ qualquer documento:
   lendo: na tabela do `## Technical Context`, as linhas `Revisão NBC` e `Revisão RTC`, e em `sdd/reviews/` os
   relatórios `NBC_REVIEW_<F>.md` e `RTC_REVIEW_<F>.md`. Pare se uma linha diz `pendente` ou `falhou`, ou é dispensa sem
   motivo, nome ou data; ou se um achado do relatório está sem decisão (aplicar, recusar ou adiar), sem quem, sem data e
-  hora, ou sem o motivo da recusa ou do adiamento. DEFINE sem as linhas ⇒ só avise.
+  hora, ou sem o motivo da recusa ou do adiamento; ou se a linha cita um relatório que falta, não se lê ou não tem
+  `**Resultado:**` fora de bloco de código. DEFINE sem as linhas ⇒ só avise.
 
 Leia o DEFINE, o `UX_REVIEW_{FEATURE}.md` se existir, `sdd/templates/DESIGN_TEMPLATE.md`,
 `AGENTS.md`, `sdd/config.yaml` (camadas em `layers:`) e `## Sempre` do playbook. Explore o

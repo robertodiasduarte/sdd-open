@@ -243,6 +243,10 @@
     "republica"
   ],
   "base_sempre_tocada": null,
+  "linhas_de_revisao": [
+    "Revisão NBC",
+    "Revisão RTC"
+  ],
   "recursos": {
     "tipos": true,
     "conflito": true,

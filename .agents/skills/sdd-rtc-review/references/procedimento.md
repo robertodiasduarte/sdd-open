@@ -208,6 +208,10 @@ Aprovou ⇒ diga ao aluno o resultado em 1 linha:
 - `REVISADO` com achados: `📋 revisão RTC: <n> achados (<c> correções · <a> aprimoramentos · <r> recomendações) — <n> perguntas`
   e siga para o passo 8.
 
+Nos três primeiros, não há pergunta: atualize a linha `Revisão RTC` do DEFINE (`N.A. — <motivo>`, ou
+`RTC_REVIEW_<F>.md · 0 aplicados · 0 recusados · 0 adiados | data-base <AAAA-MM-DD>, <data>`) e a revisão termina aqui.
+Sem isso a linha fica `pendente` e o Design para.
+
 ### O alarme por termos
 
 A triagem é pelo sentido; os termos só **impedem o descarte**. Se o relatório diz N.A. (ou fora da jurisdição sem a

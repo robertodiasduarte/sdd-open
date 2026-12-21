@@ -301,6 +301,10 @@
     "republica"
   ],
   "base_sempre_tocada": "nbc-quadro-geral",
+  "linhas_de_revisao": [
+    "Revisão NBC",
+    "Revisão RTC"
+  ],
   "recursos": {
     "tipos": true,
     "motivos": [

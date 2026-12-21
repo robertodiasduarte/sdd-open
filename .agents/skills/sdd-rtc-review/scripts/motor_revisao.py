@@ -43,9 +43,8 @@ MOTIVOS = ("conflito entre fontes", "premissa ou data não confirmada", "regra q
 MOTIVO_TRANSICAO = "regra que muda no período"
 
 # as linhas do Technical Context que os passos 11 a 14 da sdd-define escrevem: falam da revisão, não do sistema
-# as linhas que os passos 11 a 14 do sdd-define escrevem; "Revisão <SIGLA>" vale para toda revisão com relatório próprio
+# as linhas que os passos 11 a 14 do sdd-define escrevem; as das revisões com relatório próprio vêm do tema.json
 LINHAS_DE_REVISAO = ("Governança", "Segurança", "Desempenho")
-RE_LINHA_DE_REVISAO = re.compile(r"Revisão [A-Z]{2,5}")
 PASTA_HISTORICO = ("sdd", "reviews", "historico")
 RE_DECIDIDO = re.compile(r"^\s*-\s*\*\*Decisão:\*\*\s*(?:" + "|".join(DECISOES) + r")\b", re.M)
 RE_REVISAO_ANTERIOR = re.compile(r"^\*\*Revisão anterior:\*\*[ \t]*(.*?)[ \t]*\r?$", re.M)
@@ -111,6 +110,7 @@ def configurar(tema, skill, entrada):
     T.homonimos = tuple(tema.get("homonimos") or ())
     T.forma_de_pais = tuple(tema.get("forma_de_pais") or ())
     T.base_sempre_tocada = tema.get("base_sempre_tocada")
+    T.linhas_de_revisao = LINHAS_DE_REVISAO + tuple(tema.get("linhas_de_revisao") or ())
     r = tema.get("recursos") or {}
     T.tipos = bool(r.get("tipos"))
     T.vigia_tudo = bool(r.get("vigia_tudo"))
@@ -791,6 +791,18 @@ def secoes(texto):
     return out
 
 
+def sem_cercas(texto):
+    """O texto com as linhas de dentro de cerca (``` ou ~~~) em branco: exemplo cercado não vale como relatório."""
+    out, cerca = [], False
+    for l in texto.splitlines():
+        if re.match(r"\s*(```|~~~)", l):
+            cerca = not cerca
+            out.append("")
+        else:
+            out.append("" if cerca else l)
+    return "\n".join(out)
+
+
 def cabecalho(texto, campo):
     m = re.search(rf"^\*\*{campo}:\*\*\s*(.*?)\s*$", texto, re.M)
     return m.group(1) if m else None
@@ -821,8 +833,9 @@ def ler_decisao(texto_linha):
 
 
 def ler_relatorio(texto):
-    """Lê as âncoras do relatório. Devolve (dados, problemas de forma)."""
+    """Lê as âncoras do relatório. Devolve (dados, problemas de forma). O que está dentro de cerca não conta."""
     prob = []
+    texto = sem_cercas(texto)
     d = {"resultado": None, "bases": None, "motivo": None, "achados": [], "vereditos": [],
          "citadas": ids_no_relatorio(texto)}   # (links, soltos)
     r = cabecalho(texto, "Resultado")
@@ -921,7 +934,7 @@ def sem_linhas_de_revisao(texto):
             secao = bool(re.match(r"##\s+Technical Context\b", l))
         elif not cerca and secao and l.lstrip().startswith("|"):
             nome = l.strip().strip("|").split("|")[0].strip().strip("*").strip()
-            if nome in LINHAS_DE_REVISAO or RE_LINHA_DE_REVISAO.fullmatch(nome):
+            if nome in T.linhas_de_revisao:
                 continue
         out.append(l)
     return "".join(out)
@@ -1552,7 +1565,20 @@ def guardar_decididos(raiz, relatorio=None):
     else:
         nomes = sorted(os.listdir(pasta_reviews)) if os.path.isdir(pasta_reviews) else []
         alvos = [os.path.join(pasta_reviews, f) for f in nomes if f.startswith(T.relatorio + "_") and f.endswith(".md")]
-    novas = []
+    novas, criadas = [], []
+    try:
+        _guardar(raiz, alvos, novas, criadas)
+    except (OSError, UnicodeDecodeError):
+        for c in criadas:   # recusa sem mudar nada: as cópias desta chamada saem
+            try:
+                os.remove(c)
+            except OSError:
+                pass
+        raise
+    return novas
+
+
+def _guardar(raiz, alvos, novas, criadas):
     for alvo in alvos:
         with open(alvo, "rb") as f:
             dados = f.read()
@@ -1568,10 +1594,10 @@ def guardar_decididos(raiz, relatorio=None):
         agora = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         copia = os.path.join(pasta, f"{os.path.splitext(os.path.basename(alvo))[0]}--{agora}-{sha[:8]}.md")
         gravar(copia, dados.decode("utf-8"))
+        criadas.append(copia)
         if sha_arquivo(copia) != sha:
             raise OSError(f"a cópia {copia} não ficou igual ao relatório")
         novas.append(os.path.relpath(copia, raiz).replace(os.sep, "/"))
-    return novas
 
 
 def decisoes_legiveis(texto):
@@ -1704,7 +1730,9 @@ def cmd_fronteira(args):
         mudou = a.get(permitido) != d.get(permitido)
         copias = copias_guardadas(r, perm_abs)
         if mudou and copias and os.path.isfile(perm_abs):
-            copia_rel = os.path.relpath(copias[-1], r).replace(os.sep, "/")
+            # a cópia do relatório que estava lá na foto de antes; sem ela, a mais nova (o nome começa pela hora)
+            exata = [c for c in copias if sha_arquivo(c) == a.get(permitido)]
+            copia_rel = os.path.relpath((exata or copias)[-1], r).replace(os.sep, "/")
             try:
                 gravar(perm_abs, citar_anterior(ler(perm_abs), copia_rel))
             except (OSError, UnicodeDecodeError) as e:

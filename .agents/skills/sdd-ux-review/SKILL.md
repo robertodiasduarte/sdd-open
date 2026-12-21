@@ -89,7 +89,7 @@ bug?" ou "como faço X?" — essa pergunta **é** o bug; resolve-se na interface
 antes do resumo de etapa, `bash sdd/bin/marca-fase.sh fim ux-review <FEATURE>`. Sem terminal, ou sem o script no
 projeto, siga sem a marca (o porquê está em `sdd/templates/fragments/MARCA_FASE.md`).
 
-1. **Antes de tudo, o DEFINE pode seguir?** Rode `bash sdd/bin/verify-gate.sh --checar <DEFINE>`, antes de escrever
+1. **Contexto.** **Antes de tudo, o DEFINE pode seguir?** Rode `bash sdd/bin/verify-gate.sh --checar <DEFINE>`, antes de escrever
    qualquer documento:
    - **0** ⇒ siga; repasse em 1 frase o aviso de revisão sem linha, se vier.
    - **5** ⇒ pare e diga o motivo em palavras (dúvida aberta, revisão NBC ou RTC sem terminar, achado sem decisão) e o
@@ -100,9 +100,10 @@ projeto, siga sem a marca (o porquê está em `sdd/templates/fragments/MARCA_FAS
      lendo: na tabela do `## Technical Context`, as linhas `Revisão NBC` e `Revisão RTC`, e em `sdd/reviews/` os
      relatórios `NBC_REVIEW_<F>.md` e `RTC_REVIEW_<F>.md`. Pare se uma linha diz `pendente` ou `falhou`, ou é dispensa sem
      motivo, nome ou data; ou se um achado do relatório está sem decisão (aplicar, recusar ou adiar), sem quem, sem data e
-     hora, ou sem o motivo da recusa ou do adiamento. DEFINE sem as linhas ⇒ só avise.
+     hora, ou sem o motivo da recusa ou do adiamento; ou se a linha cita um relatório que falta, não se lê ou não tem
+     `**Resultado:**` fora de bloco de código. DEFINE sem as linhas ⇒ só avise.
 
-   **Contexto.** Leia o DEFINE, `sdd/templates/UX_REVIEW_TEMPLATE.md`, `AGENTS.md` e, se
+   Depois, leia o DEFINE, `sdd/templates/UX_REVIEW_TEMPLATE.md`, `AGENTS.md` e, se
    existir, o design system do projeto. Extraia usuário, objetivo, dor, critérios, restrições e
    fora de escopo.
    Leia também os `sdd/reviews/UX_REVIEW_*.md` anteriores: o que já foi decidido de copy, estados e

@@ -84,10 +84,23 @@ def ler_decisao(texto: str) -> dict:
             "motivo": limpo("Motivo"), "leitura": limpo("Leitura escolhida")}
 
 
+def marcar_cercas(texto: str) -> list:
+    """[(linha, está dentro de cerca)]; a própria linha da cerca conta como dentro."""
+    out, cerca = [], False
+    for l in texto.splitlines():
+        if RE_CERCA.match(l):
+            cerca = not cerca
+            out.append((l, True))
+        else:
+            out.append((l, cerca))
+    return out
+
+
 def ler_relatorio(texto: str, tema: str) -> tuple:
     """(achados, problemas de forma). Relatório vazio, cortado ou com título torto nunca vale como zero achados."""
     achados, prob, secao, atual, cerca = [], [], None, None, False
-    m = re.search(r"(?m)^\*\*Resultado:\*\*[ \t]*(\S*)", texto)
+    fora = "\n".join(l for l, dentro in marcar_cercas(texto) if not dentro)   # exemplo cercado não vale
+    m = re.search(r"(?m)^\*\*Resultado:\*\*[ \t]*(\S*)", fora)
     if not m or m.group(1) not in RESULTADOS:
         prob.append("sem a linha **Resultado:** com um valor aceito")
     tem_secao = False
