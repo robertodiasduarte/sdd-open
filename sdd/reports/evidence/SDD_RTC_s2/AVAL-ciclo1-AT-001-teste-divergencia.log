@@ -1,0 +1,16 @@
+$ (cd <sandbox: cópia dos arquivos rastreados>) && printf "#" >> .agents/skills/sdd-rtc-review/scripts/motor_revisao.py; /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_motor_comum.py -k test_at001_o_motor_do_repositorio 2>&1 | tail -12; /usr/bin/python3 scripts/gerar-motor-revisao.py >/dev/null; /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_motor_comum.py -k test_at001_o_motor_do_repositorio 2>&1 | tail -3
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/aval/repo/tests/test_f87_motor_comum.py", line 70, in test_at001_o_motor_do_repositorio_esta_igual_nas_duas_skills
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 1 != 0 :   → sdd-rtc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 1 skill(s)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.060s
+
+FAILED (failures=1)
+Ran 1 test in 0.081s
+
+OK

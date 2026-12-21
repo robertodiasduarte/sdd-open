@@ -16,12 +16,6 @@ import os
 import re
 import sys
 
-for _s in (sys.stdout, sys.stderr):
-    try:
-        _s.reconfigure(encoding="utf-8", errors="replace", newline="\n")
-    except (AttributeError, ValueError):
-        pass
-
 SKILLS = (("sdd-nbc-review", "nbc_review.py"), ("sdd-rtc-review", "rtc_review.py"))
 RE_LINHA_SHA = re.compile(r'^MOTOR_SHA256 = "[^"\n]*"$', re.M)
 
@@ -113,4 +107,10 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    # F16W2: no Windows, o stdout num pipe é cp1252 e o print troca \n por \r\n. Saída em UTF-8 e \n, sempre.
+    for _canal in (sys.stdout, sys.stderr):
+        try:
+            _canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main(sys.argv[1:]))

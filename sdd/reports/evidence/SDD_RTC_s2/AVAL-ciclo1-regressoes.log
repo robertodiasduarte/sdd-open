@@ -1,0 +1,19 @@
+$ git rev-parse --short HEAD; /usr/bin/python3 -B -m unittest discover -s tests -p 'test_skill_lint.py' 2>&1 | tail -4; /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f16w2_saida.py' 2>&1 | grep -E 'AssertionError|script=|^Ran|^FAILED|^OK'; head -22 scripts/gerar-motor-revisao.py | sed -n '14,20p'; git diff --stat $(git merge-base HEAD origin/main) -- tests/test_skill_lint.py tests/test_f16w2_saida.py; git log --oneline -1 sdd-rtc-review-fix 2>/dev/null; git merge-base --is-ancestor ec5bcc75 HEAD && echo 'ec5bcc75 está no HEAD' || echo 'ec5bcc75 NÃO está no HEAD avaliado'
+7dcd772f
+----------------------------------------------------------------------
+Ran 29 tests in 2.213s
+
+FAILED (failures=2)
+FAIL: test_todo_script_com_main_troca_a_saida_antes_de_tudo (test_f16w2_saida.Guarda) (script='scripts/gerar-motor-revisao.py')
+AssertionError: 'sys.exit(main(sys.argv[1:]))' != 'for _canal in (sys.stdout, sys.stderr):'
+Ran 5 tests in 0.928s
+FAILED (failures=1)
+import hashlib
+import os
+import re
+import sys
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+ec5bcc75 F87 s2: os 6 achados da revisão externa do Build (EXTERNAL_REVIEW_20261220-212452)
+ec5bcc75 NÃO está no HEAD avaliado

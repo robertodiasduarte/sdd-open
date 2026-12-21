@@ -1,0 +1,37 @@
+$ bash <temporario>/aval/probes/at005.sh <temporario>/aval/repo <temporario>/aval/w005 <temporario>/aval/oracle/at005_oracle.py   # oráculo próprio do avaliador, script ecoado por set -x
++ REPO=<temporario>/aval/repo
++ W=<temporario>/aval/w005
++ O=<temporario>/aval/oracle/at005_oracle.py
++ rm -rf <temporario>/aval/w005
++ mkdir -p <temporario>/aval/w005/p/sdd
++ R=<temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar <temporario>/aval/w005/p
++ tail -1
+RESULTADO: INSTALADO — 2 bases, 96 regras
++ printf -- '---\nregra: ZZAVAL-SEM-FAMILIA\ntitulo: regra plantada sem familia\nvigencia:\n  de: 2026-01-01\n  ate: null\nfonte:\n  id: X\n  localizador: y\nstatus: confirmado\nconflito_com: []\n---\n\n# ZZAVAL\n'
++ printf -- '---\nregra: ZZAVAL-VELHA\ntitulo: plantada fora\nvigencia:\n  de: 2020-01-01\n  ate: 2020-12-31\nfonte:\n  id: X\n  localizador: y\nstatus: confirmado\nconflito_com: []\n---\n\n# ZZ\n'
++ mkdir -p <temporario>/aval/w005/p/sdd/kb/rtc-proprio/rules
++ printf -- '---\nregra: PROP-AVAL-DENTRO\ntitulo: propria dentro\nvigencia:\n  de: 2026-01-01\n  ate: null\nfonte:\n  id: ESC\n  localizador: z\nstatus: premissa\nconflito_com: []\n---\n\n# P\n'
++ printf -- '---\nregra: PROP-AVAL-FORA\ntitulo: propria fora\nvigencia:\n  de: 2019-01-01\n  ate: 2019-12-31\nfonte:\n  id: ESC\n  localizador: z\nstatus: premissa\nconflito_com: []\n---\n\n# P\n'
++ /usr/bin/python3 -I <temporario>/aval/oracle/at005_oracle.py <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py <temporario>/aval/w005/p
+2026-12-01..aberto ['regular'] ['nfe', 'nfce']: esperado 90 · funil 90 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 90 de 100 regras (período de 2026-12-01 até aberto · regimes regular · documentos nfe, nfce)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+2029-01-01..2029-12-31 ['simples'] ['nfse']: esperado 54 · funil 54 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 54 de 100 regras (período de 2029-01-01 até 2029-12-31 · regimes simples · documentos nfse)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+2027-01-01..aberto ['mei'] ['nenhum']: esperado 63 · funil 63 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 63 de 100 regras (período de 2027-01-01 até aberto · regimes mei · documentos nenhum)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+2033-01-01..aberto ['simples-por-fora'] ['cte', 'bpe']: esperado 53 · funil 53 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 53 de 100 regras (período de 2033-01-01 até aberto · regimes simples-por-fora · documentos cte, bpe)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+2026-01-01..2026-03-31 ['regular', 'simples'] ['nfe']: esperado 26 · funil 26 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 26 de 100 regras (período de 2026-01-01 até 2026-03-31 · regimes regular, simples · documentos nfe)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+ORÁCULO: OK

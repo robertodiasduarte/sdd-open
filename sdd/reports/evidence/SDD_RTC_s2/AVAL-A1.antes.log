@@ -1,0 +1,13 @@
+# A1 do avaliador (ciclo 1) — vermelho no código antes do conserto (commit ec5bcc75)
+# comando: python3 -B -m unittest discover -s tests -p 'test_skill_lint.py' ; idem 'test_f16w2_saida.py'
+
+FAIL: test_as_18_skills_reais_passam (test_skill_lint.SkillLint.test_as_18_skills_reais_passam)
+AssertionError: 29 != 28 : ['sdd-auditoria-harness', 'sdd-brainstorm', 'sdd-build', 'sdd-checar-ambiente', 'sdd-configurar-revisores', 'sdd-define', 'sdd-desempenho-banco', 'sdd-design', 'sdd-drive', 'sdd-engenharia-reversa-saas', 'sdd-governanca', 'sdd-handoff', 'sdd-higiene-dado', 'sdd-iniciar-repo', 'sdd-investigar', 'sdd-iterate', 'sdd-kb', 'sdd-loop-builder', 'sdd-nbc-review', 'sdd-new-session', 'sdd-playbook', 'sdd-prompt-builder', 'sdd-release', 'sdd-roadmap', 'sdd-rtc-review', 'sdd-seguranca', 'sdd-seguranca-plataforma', 'sdd-ux-review', 'ux-review-builder']
+FAIL: test_as_18_skills_reais_passam_com_conversa (test_skill_lint.SkillLint.test_as_18_skills_reais_passam_com_conversa)
+AssertionError: 29 != 28
+Ran 29 tests in 0.903s
+FAILED (failures=2)
+FAIL: test_todo_script_com_main_troca_a_saida_antes_de_tudo (test_f16w2_saida.Guarda.test_todo_script_com_main_troca_a_saida_antes_de_tudo) (script='scripts/gerar-motor-revisao.py')
+AssertionError: 'sys.exit(main(sys.argv[1:]))' != 'for _canal in (sys.stdout, sys.stderr):'
+Ran 5 tests in 0.422s
+FAILED (failures=1)

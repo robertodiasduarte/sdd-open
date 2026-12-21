@@ -2526,6 +2526,12 @@ def cmd_registrar(args):
         if v is not None and campo_ruim(v):
             erros.append(f"{nome} com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres")
     quem, motivo, leitura = (quem or "").strip(), (motivo or "").strip(), (leitura or "").strip()
+    # o marcador de vazio ("-", "—", "…") vale como ausente: é o mesmo critério do funil e do conferir
+    for nome, v in (("--quem", quem), ("--motivo", motivo), ("--leitura", leitura)):
+        if v and v in VAZIO:
+            erros.append(f"{nome} '{v}' é marcador de vazio: escreva o valor de verdade")
+    quem, motivo, leitura = ("" if quem in VAZIO else quem), ("" if motivo in VAZIO else motivo), \
+        ("" if leitura in VAZIO else leitura)
     if not quem:
         erros.append("falta --quem <nome de quem decide>")
     if not quando_valido(quando):

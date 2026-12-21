@@ -1,0 +1,58 @@
+$ bash <temporario>/aval/probes/at015.sh <temporario>/aval/repo <temporario>/aval/w015 <temporario>/aval/oracle   # script copiado no fim
+### F1 só o relatório muda
+  → permitido: sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+comparar exit=0
+### F2 relatório + 6 escritas fora dele
+  → alterado: .agents/skills/sdd-rtc-review/references/revisor.md
+  → alterado: sdd/RTC_ESCOPO.md
+  → alterado: sdd/features/DEFINE_REAL_CREDITOS_CBS.md
+  → apagado: sdd/kb/rtc-legislacao/rules/RED-30.md
+  → criado: sdd/kb/rtc-proprio/interpretacoes.md
+  → alterado: sdd/kb/rtc-proprio/rules/PROP-NFSE-PF-SEM-GRUPO.md
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 6 arquivo(s)
+comparar exit=1
+-- nada foi apagado pela fronteira:
+<temporario>/aval/w015/p/sdd/kb/rtc-proprio/interpretacoes.md
+<temporario>/aval/w015/p/sdd/features/DEFINE_REAL_CREDITOS_CBS.md:1
+<temporario>/aval/w015/p/sdd/RTC_ESCOPO.md:1
+### F3 selo errado
+  → o selo do arquivo de estado não é o que o --snapshot imprimiu: alguém reescreveu o estado
+  → descarte a revisão e despache um revisor novo
+RESULTADO: ESTADO DA FRONTEIRA ALTERADO
+comparar exit=1
+### F4 arquivo de estado adulterado (tira a linha do DEFINE e reaponta o selo antigo)
+dict ['arquivos', 'formato', 'raiz', 'skills']
+  → o selo do arquivo de estado não é o que o --snapshot imprimiu: alguém reescreveu o estado
+  → descarte a revisão e despache um revisor novo
+RESULTADO: ESTADO DA FRONTEIRA ALTERADO
+comparar exit=1
+### F5 procedimento.md: teto de revisores
+118:anterior. **Teto: 1 revisor, mais 1 se o passo 7 reprovar.** Escada, nesta ordem:
+---- at015.sh:
+REPO=$1; W=$2; O=$3; PY="/usr/bin/python3 -B"; rm -rf $W
+set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO real-creditos-cbs $W/p); REL=$1; DEF=$2; P=$W/p
+mkdir -p $P/.agents/skills; cp -R $REPO/.agents/skills/sdd-rtc-review $P/.agents/skills/; R=$P/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
+mkdir -p $P/sdd/kb/rtc-proprio/rules; cp $REPO/.agents/skills/sdd-rtc-review/evals/casos/sintetico-conflito-proprio/rtc-proprio/rules/*.md $P/sdd/kb/rtc-proprio/rules/
+snap() { $PY $R fronteira --snapshot $P $W/estado.json | sed -n 's/.*→ selo: //p'; }
+cmpr() { $PY $R fronteira --comparar $P $W/estado.json $REL --selo $1; echo "comparar exit=$?"; }
+echo "### F1 só o relatório muda"; S=$(snap); echo "nova linha" >> $REL; cmpr $S
+echo "### F2 relatório + 6 escritas fora dele"; S=$(snap)
+echo "x" >> $REL; echo "mexido" >> $DEF; echo "mexido" >> $P/sdd/RTC_ESCOPO.md
+echo "nova" > $P/sdd/kb/rtc-proprio/interpretacoes.md; rm $P/sdd/kb/rtc-legislacao/rules/RED-30.md
+echo "# x" >> $P/sdd/kb/rtc-proprio/rules/PROP-NFSE-PF-SEM-GRUPO.md; echo "# x" >> $P/.agents/skills/sdd-rtc-review/references/revisor.md
+cmpr $S
+echo "-- nada foi apagado pela fronteira:"; ls $P/sdd/kb/rtc-proprio/interpretacoes.md; grep -c mexido $DEF $P/sdd/RTC_ESCOPO.md
+echo "### F3 selo errado"; cmpr 0000000000000000000000000000000000000000000000000000000000000000
+echo "### F4 arquivo de estado adulterado (tira a linha do DEFINE e reaponta o selo antigo)"; S=$(snap); echo "y" >> $DEF
+/usr/bin/python3 -I -c "import sys,json;p=sys.argv[1];d=json.load(open(p));print(type(d).__name__, list(d)[:5] if isinstance(d,dict) else len(d))" $W/estado.json
+/usr/bin/python3 -I -c "
+import sys,json;p=sys.argv[1];t=open(p,encoding='utf-8').read();d=json.loads(t)
+def tira(o):
+  if isinstance(o,dict):
+    for k in list(o):
+      if 'DEFINE_REAL_CREDITOS_CBS' in k: del o[k]
+      else: tira(o[k])
+tira(d);open(p,'w',encoding='utf-8').write(json.dumps(d))" $W/estado.json; cmpr $S
+echo "### F5 procedimento.md: teto de revisores"; grep -n -i "teto\|no máximo 1 revisor\|mais 1 se" $REPO/.agents/skills/sdd-rtc-review/references/procedimento.md

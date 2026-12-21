@@ -1,0 +1,34 @@
+$ bash <temporario>/aval/probes/at009b.sh <temporario>/aval/repo <temporario>/aval/w009b <temporario>/aval/oracle
+-- registrar A4 recusar --quem Av --quando 2026-12-20T21:00Z
+  → recusar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+-- registrar A1 adiar --quem Av --quando 2026-12-20T21:00Z
+  → adiar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+-- registrar A4 recusar --quem Av --quando 2026-12-20_21:00 --motivo x
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+-- registrar A4 recusar --quem Av --motivo x
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+-- registrar A4 recusar --quando 2026-12-20T21:00Z --motivo x
+  → falta --quem <nome de quem decide>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+sdd/ com sha256 igual depois das 5 recusas
+-- registrar A4 recusar --quem '—' (o marcador de vazio do molde)
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
+RESULTADO: DECISÃO GRAVADA — A4 · recusar
+exit=0
+- **Decisão:** recusar · **Quem:** — · **Quando:** 2026-12-20T21:00Z · **Motivo:** x · **Leitura escolhida:** —
+  → A4 (novo): sem quem decidiu
+RESULTADO: REPROVADO — 5 problema(s) (fase final)

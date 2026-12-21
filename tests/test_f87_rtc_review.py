@@ -794,6 +794,21 @@ class Trilha(Rtc):
                 self.assertIn("PROP-NFSE-PF-SEM-GRUPO", out)
         self.interp().write_text(original, encoding="utf-8")
 
+    def test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava(self):
+        # A2 do avaliador (ciclo 1): "-" e "—" passavam no registrar e viravam interpretação "incompleta"
+        for campo in ("--quem", "--motivo"):
+            for valor in ("-", "—", "…"):
+                with self.subTest(campo=campo, valor=valor):
+                    antes = sha_arvore(self.p / "sdd")
+                    args = {"--quem": QUEM, "--motivo": "a NT 009 está em produção", campo: valor}
+                    rc, out = self.rtc("registrar", self.rel, "A1", "aplicar", "--quando", QUANDO,
+                                       "--leitura", "NFSE-LEIAUTE-NT009-PRODUCAO",
+                                       *[x for k, v in args.items() for x in (k, v)])
+                    self.assertEqual(rc, 1, out)
+                    self.assertIn("DECISÃO NÃO GRAVADA", out)
+                    self.assertIn(campo, out)
+                    self.assertEqual(sha_arvore(self.p / "sdd"), antes)
+
     def test_at013_interpretacao_incompleta_reprova_o_conferir_mesmo_com_as_duas_leituras(self):
         # R4 da revisão externa do Build: o relatório com as duas leituras passava com a trilha incompleta na tabela
         self.assertEqual(self.escolhe("--motivo", "a NT 009 está em produção")[0], 0)

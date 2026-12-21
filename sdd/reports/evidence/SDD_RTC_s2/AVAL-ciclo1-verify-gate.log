@@ -1,0 +1,33 @@
+$ test -f tests/test_f87_motor_comum.py && test -f tests/test_f87_rtc_review.py && git diff --quiet $(git merge-base HEAD origin/main) -- tests/test_f79_nbc_review.py tests/test_f79_nbc_s2.py && for n in $(seq -w 1 16); do grep -q AT-0$n tests/test_f87_motor_comum.py tests/test_f87_rtc_review.py || { echo sem teste: AT-0$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f87*.py' && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' && /usr/bin/python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py gabarito .agents/skills/sdd-rtc-review/evals && /usr/bin/python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py gabarito .agents/skills/sdd-nbc-review/evals && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'
+PASS: check-versions — 29 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+publish-gate — tree: <temporario>/tmp.aLJCyJbkVm — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ✅ tree and manifest match in both directions
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+  ✅ docs present, cross-linked, attribution in place
+──────────────────────────────────────────────────────────────────
+✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+..................................................................................................
+----------------------------------------------------------------------
+Ran 98 tests in 29.783s
+
+OK
+.............................................................................................................................
+----------------------------------------------------------------------
+Ran 125 tests in 94.094s
+
+OK
+RESULTADO: GABARITO APROVADO — 14 de 14 casos
+RESULTADO: GABARITO APROVADO — 10 de 10 casos
+......................................s....................................................................................................exit=143

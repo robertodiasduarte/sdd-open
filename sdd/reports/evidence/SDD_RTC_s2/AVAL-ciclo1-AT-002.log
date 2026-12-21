@@ -1,0 +1,116 @@
+$ bash <temporario>/aval/probes/at002.sh <projeto> <temporario>/aval/iso   # script ecoado por set -x abaixo
++ SRC=<projeto>
++ ISO=<temporario>/aval/iso
++ rm -rf <temporario>/aval/iso
++ mkdir -p <temporario>/aval/iso/skills
++ WT=<home>/rdd-worktrees
++ cd <projeto>
+++ git merge-base HEAD origin/main
++ MB=43531b8d5b3873772be7d3ce0d7bb1cfb5d01b8e
++ git diff 43531b8d5b3873772be7d3ce0d7bb1cfb5d01b8e -- tests/test_f79_nbc_review.py tests/test_f79_nbc_s2.py
++ wc -l
+       0
++ git diff 43531b8d5b3873772be7d3ce0d7bb1cfb5d01b8e -- tests/apoio.py
++ wc -l
+       0
++ PROF='(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))'
++ cd <temporario>/aval/iso
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /bin/cat <projeto>/VERSION
+cat: <projeto>/VERSION: Operation not permitted
++ echo 'controle: cat-do-open sob o sandbox exit=1'
+controle: cat-do-open sob o sandbox exit=1
++ for T in rtc nbc
++ SK=sdd-rtc-review
+++ echo rtc
+++ tr a-z A-Z
++ T_UP=RTC
++ P=<temporario>/aval/iso/rtc-proj
++ cp -R <projeto>/.agents/skills/sdd-rtc-review <temporario>/aval/iso/skills/
++ mkdir -p <temporario>/aval/iso/rtc-proj/sdd/features <temporario>/aval/iso/rtc-proj/sdd/reports
++ C=<projeto>/.agents/skills/sdd-rtc-review/evals/casos/real-creditos-cbs
++ cp <projeto>/.agents/skills/sdd-rtc-review/evals/casos/real-creditos-cbs/DEFINE.md <temporario>/aval/iso/rtc-proj/sdd/features/DEFINE_REAL_CREDITOS_CBS.md
++ cp <projeto>/.agents/skills/sdd-rtc-review/evals/casos/real-creditos-cbs/RTC_ESCOPO.md <temporario>/aval/iso/rtc-proj/sdd/RTC_ESCOPO.md
++ cp <projeto>/.agents/skills/sdd-rtc-review/evals/relatorios/real-creditos-cbs.md <temporario>/aval/iso/rtc-proj/sdd/reports/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ test -d <temporario>/aval/iso/rtc-proj/sdd/bin
++ echo 'sdd/bin existe? exit=1 (1 = não)'
+sdd/bin existe? exit=1 (1 = não)
++ E='sandbox-exec -p (version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))'
++ R=<temporario>/aval/iso/skills/sdd-rtc-review/scripts/rtc_review.py
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-rtc-review/scripts/rtc_review.py instalar <temporario>/aval/iso/rtc-proj
++ tail -1
+RESULTADO: INSTALADO — 2 bases, 96 regras
++ echo 'instalar exit=0'
+instalar exit=0
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-rtc-review/scripts/rtc_review.py funil <temporario>/aval/iso/rtc-proj
++ tail -1
+RESULTADO: FUNIL — 88 de 96 regras (período de 2026-12-01 até aberto · regimes regular · documentos nfe, nfce)
++ echo 'funil exit=0'
+funil exit=0
+++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-rtc-review/scripts/rtc_review.py fronteira --snapshot <temporario>/aval/iso/rtc-proj <temporario>/aval/iso/rtc-estado.json
+++ sed -n 's/.*→ selo: //p'
++ SELO=6bd8efe1601ad6e32166695b7ecb1281879a0367bf0986cc0cc0c65eacaef333
++ echo selo=6bd8efe1601ad6e32166695b7ecb1281879a0367bf0986cc0cc0c65eacaef333
+selo=6bd8efe1601ad6e32166695b7ecb1281879a0367bf0986cc0cc0c65eacaef333
+++ '[' rtc = rtc ']'
++ tail -1
+++ echo --hoje 2026-12-21
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/iso/rtc-proj/sdd/reports/RTC_REVIEW_REAL_CREDITOS_CBS.md <temporario>/aval/iso/rtc-proj/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase revisor --hoje 2026-12-21
+RESULTADO: APROVADO — fase revisor
++ echo 'conferir exit=0'
+conferir exit=0
++ echo x
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-rtc-review/scripts/rtc_review.py fronteira --comparar <temporario>/aval/iso/rtc-proj <temporario>/aval/iso/rtc-estado.json <temporario>/aval/iso/rtc-proj/sdd/reports/RTC_REVIEW_REAL_CREDITOS_CBS.md --selo 6bd8efe1601ad6e32166695b7ecb1281879a0367bf0986cc0cc0c65eacaef333
++ tail -1
+RESULTADO: SÓ O RELATÓRIO MUDOU
++ echo 'fronteira --comparar exit=0'
+fronteira --comparar exit=0
++ find <temporario>/aval/iso/skills/sdd-rtc-review -name __pycache__
++ wc -l
+       0
++ for T in rtc nbc
++ SK=sdd-nbc-review
+++ echo nbc
+++ tr a-z A-Z
++ T_UP=NBC
++ P=<temporario>/aval/iso/nbc-proj
++ cp -R <projeto>/.agents/skills/sdd-nbc-review <temporario>/aval/iso/skills/
++ mkdir -p <temporario>/aval/iso/nbc-proj/sdd/features <temporario>/aval/iso/nbc-proj/sdd/reports
++ C=<projeto>/.agents/skills/sdd-nbc-review/evals/casos/real-creditos-cbs
++ cp <projeto>/.agents/skills/sdd-nbc-review/evals/casos/real-creditos-cbs/DEFINE.md <temporario>/aval/iso/nbc-proj/sdd/features/DEFINE_REAL_CREDITOS_CBS.md
++ cp <projeto>/.agents/skills/sdd-nbc-review/evals/casos/real-creditos-cbs/NBC_ESCOPO.md <temporario>/aval/iso/nbc-proj/sdd/NBC_ESCOPO.md
++ cp <projeto>/.agents/skills/sdd-nbc-review/evals/relatorios/real-creditos-cbs.md <temporario>/aval/iso/nbc-proj/sdd/reports/NBC_REVIEW_REAL_CREDITOS_CBS.md
++ test -d <temporario>/aval/iso/nbc-proj/sdd/bin
++ echo 'sdd/bin existe? exit=1 (1 = não)'
+sdd/bin existe? exit=1 (1 = não)
++ E='sandbox-exec -p (version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))'
++ R=<temporario>/aval/iso/skills/sdd-nbc-review/scripts/nbc_review.py
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-nbc-review/scripts/nbc_review.py instalar <temporario>/aval/iso/nbc-proj
++ tail -1
+RESULTADO: INSTALADO — 9 bases, 379 regras
++ echo 'instalar exit=0'
+instalar exit=0
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-nbc-review/scripts/nbc_review.py funil <temporario>/aval/iso/nbc-proj
++ tail -1
+RESULTADO: FUNIL — 293 de 379 regras (porte grande, pequena · setor nenhum · ano 2027)
++ echo 'funil exit=0'
+funil exit=0
+++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot <temporario>/aval/iso/nbc-proj <temporario>/aval/iso/nbc-estado.json
+++ sed -n 's/.*→ selo: //p'
++ SELO=0ceae4ba0a77af26d69991ed838c7de679b75f8e5df649f97082649d4f82937c
++ echo selo=0ceae4ba0a77af26d69991ed838c7de679b75f8e5df649f97082649d4f82937c
+selo=0ceae4ba0a77af26d69991ed838c7de679b75f8e5df649f97082649d4f82937c
++ tail -1
+++ '[' nbc = rtc ']'
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-nbc-review/scripts/nbc_review.py conferir <temporario>/aval/iso/nbc-proj/sdd/reports/NBC_REVIEW_REAL_CREDITOS_CBS.md <temporario>/aval/iso/nbc-proj/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase revisor
+RESULTADO: APROVADO — fase revisor
++ echo 'conferir exit=0'
+conferir exit=0
++ echo x
++ sandbox-exec -p '(version 1)(allow default)(deny file-read* (subpath "<home>/rdd-worktrees"))(deny file-read* (subpath "<projeto>"))' /usr/bin/python3 -B <temporario>/aval/iso/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar <temporario>/aval/iso/nbc-proj <temporario>/aval/iso/nbc-estado.json <temporario>/aval/iso/nbc-proj/sdd/reports/NBC_REVIEW_REAL_CREDITOS_CBS.md --selo 0ceae4ba0a77af26d69991ed838c7de679b75f8e5df649f97082649d4f82937c
++ tail -1
+RESULTADO: SÓ O RELATÓRIO MUDOU
++ echo 'fronteira --comparar exit=0'
+fronteira --comparar exit=0
++ find <temporario>/aval/iso/skills/sdd-nbc-review -name __pycache__
++ wc -l
+       0

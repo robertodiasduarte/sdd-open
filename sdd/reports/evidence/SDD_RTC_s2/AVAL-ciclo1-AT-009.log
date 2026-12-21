@@ -1,0 +1,189 @@
+$ bash <temporario>/aval/probes/at009.sh <temporario>/aval/repo <temporario>/aval/w009 <temporario>/aval/oracle   # script ecoado por set -x
++ REPO=<temporario>/aval/repo
++ W=<temporario>/aval/w009
++ O=<temporario>/aval/oracle
++ R=<temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
++ PY='/usr/bin/python3 -B'
++ rm -rf <temporario>/aval/w009
++ Q='--quem Avaliador --quando 2026-12-20T21:00Z'
+++ DIRREL=reviews
+++ bash <temporario>/aval/oracle/../probes/mkproj.sh <temporario>/aval/repo real-creditos-cbs <temporario>/aval/w009/cbs
++ set -- <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md
++ REL=<temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ DEF=<temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md
++ P=<temporario>/aval/w009/cbs
++ echo '### final com tudo pendente'
+### final com tudo pendente
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase final --hoje 2026-12-21
++ tail -1
+RESULTADO: REPROVADO — 5 problema(s) (fase final)
++ echo '### registrar: recusar e adiar sem motivo'
+### registrar: recusar e adiar sem motivo
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A4 recusar --quem Avaliador --quando 2026-12-20T21:00Z --raiz <temporario>/aval/w009/cbs
++ tail -2
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
++ echo exit=1
+exit=1
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A1 adiar --quem Avaliador --quando 2026-12-20T21:00Z --raiz <temporario>/aval/w009/cbs
++ tail -2
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
++ echo exit=1
+exit=1
++ echo '### registrar: data fora de UTC e sem quem'
+### registrar: data fora de UTC e sem quem
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A4 recusar --quem Avaliador --quando '2026-12-20 21:00' --motivo x --raiz <temporario>/aval/w009/cbs
++ tail -2
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
++ echo exit=1
+exit=1
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A4 recusar --quando 2026-12-20T21:00Z --motivo x --raiz <temporario>/aval/w009/cbs
++ tail -2
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
++ echo exit=1
+exit=1
++ echo '### decisões válidas'
+### decisões válidas
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A1 adiar --quem Avaliador --quando 2026-12-20T21:00Z --motivo 'falta parecer da consultoria' --raiz <temporario>/aval/w009/cbs
++ tail -1
+RESULTADO: DECISÃO GRAVADA — A1 · adiar
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A2 recusar --quem Avaliador --quando 2026-12-20T21:00Z --motivo 'fora do escopo deste sistema' --raiz <temporario>/aval/w009/cbs
++ tail -1
+RESULTADO: DECISÃO GRAVADA — A2 · recusar
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A3 adiar --quem Avaliador --quando 2026-12-20T21:00Z --motivo 'depende do rodape de 2027' --raiz <temporario>/aval/w009/cbs
++ tail -1
+RESULTADO: DECISÃO GRAVADA — A3 · adiar
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A4 recusar --quem Avaliador --quando 2026-12-20T21:00Z --motivo 'prazo tratado em outro modulo' --raiz <temporario>/aval/w009/cbs
++ tail -1
+RESULTADO: DECISÃO GRAVADA — A4 · recusar
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A5 aplicar --quem Avaliador --quando 2026-12-20T21:00Z --leitura CRED-EXTINCAO-DEBITO --motivo 'art 48 vigente ate a implementacao' --raiz <temporario>/aval/w009/cbs
++ tail -1
+RESULTADO: DECISÃO GRAVADA — A5 · aplicar
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase final --hoje 2026-12-21
++ tail -1
+RESULTADO: APROVADO — fase final
++ cp <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md <temporario>/aval/w009/define-antes.md
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py aplicar <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --raiz <temporario>/aval/w009/cbs
++ tail -3
+  → 1 premissa(s) e 2 pendência(s) em 'Revisão RTC — premissas e pendências'
+  → a correção e o aprimoramento aplicados a skill reescreve nos ATs
+RESULTADO: DEFINE ATUALIZADO — 3 linha(s)
++ echo 'aplicar exit=0'
+aplicar exit=0
++ echo '### diff do DEFINE'
+### diff do DEFINE
++ diff <temporario>/aval/w009/define-antes.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md
+159a160,167
+> ## Revisão RTC — premissas e pendências
+> 
+> <!-- revisao-rtc:sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md:inicio -->
+> - Pendência adiada (A1 · AT-005): Confira antes de aceitar — fontes em conflito — motivo: falta parecer da consultoria · sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
+> - Pendência adiada (A3 · AT-009): Confira antes de aceitar — fontes em conflito — motivo: depende do rodape de 2027 · sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
+> - Premissa tributária (A5 · AT-006): leitura adotada CRED-EXTINCAO-DEBITO: o crédito de IBS e CBS se apropria quando o débito da operação de aquisição é extinto (LC 214, art. 47), mas o art. 48 dispensa essa exigência enquanto o split payment e o recolhimento pelo adquirente não estiverem implementados, desde que o destaque esteja correto; nenhuma norma declarou a implementação. É a leitura que a base adota. — regra CRED-EXTINCAO-DEBITO · data-base 2026-12-19 · sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
+> <!-- revisao-rtc:sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md:fim -->
+> 
++ echo '### mutações da fase final (texto do relatório, em cópias)'
+### mutações da fase final (texto do relatório, em cópias)
++ for m in '"s/\*\*Decisão:\*\* adiar · \*\*Quem:\*\* Avaliador/**Decisão:** adiar · **Quem:** —/"' '"s/\*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* falta parecer/**Quando:** 2026-12-20 21:00 · **Motivo:** falta parecer/"' '"s/\*\*Motivo:\*\* prazo tratado em outro modulo/**Motivo:** —/"' '"s/\*\*Motivo:\*\* falta parecer da consultoria/**Motivo:** —/"' '"s/\*\*Decisão:\*\* recusar · \*\*Quem:\*\* Avaliador · \*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* fora/**Decisão:** talvez · **Quem:** Avaliador · **Quando:** 2026-12-20T21:00Z · **Motivo:** fora/"'
++ M=<temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ sed 's/\*\*Decisão:\*\* adiar · \*\*Quem:\*\* Avaliador/**Decisão:** adiar · **Quem:** —/' <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ cmp -s <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ echo '-- s/\*\*Decisão:\*\* adiar · \*\*Quem:\*\* Avaliador/**Decisão:** adiar · **Quem:** —/'
+-- s/\*\*Decisão:\*\* adiar · \*\*Quem:\*\* Avaliador/**Decisão:** adiar · **Quem:** —/
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase final --hoje 2026-12-21
++ grep '→ A\|RESULTADO'
+  → A1 (AT-005): sem quem decidiu
+  → A3 (AT-009): sem quem decidiu
+RESULTADO: REPROVADO — 2 problema(s) (fase final)
++ rm -f <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ for m in '"s/\*\*Decisão:\*\* adiar · \*\*Quem:\*\* Avaliador/**Decisão:** adiar · **Quem:** —/"' '"s/\*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* falta parecer/**Quando:** 2026-12-20 21:00 · **Motivo:** falta parecer/"' '"s/\*\*Motivo:\*\* prazo tratado em outro modulo/**Motivo:** —/"' '"s/\*\*Motivo:\*\* falta parecer da consultoria/**Motivo:** —/"' '"s/\*\*Decisão:\*\* recusar · \*\*Quem:\*\* Avaliador · \*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* fora/**Decisão:** talvez · **Quem:** Avaliador · **Quando:** 2026-12-20T21:00Z · **Motivo:** fora/"'
++ M=<temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ sed 's/\*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* falta parecer/**Quando:** 2026-12-20 21:00 · **Motivo:** falta parecer/' <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ cmp -s <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ echo '-- s/\*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* falta parecer/**Quando:** 2026-12-20 21:00 · **Motivo:** falta parecer/'
+-- s/\*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* falta parecer/**Quando:** 2026-12-20 21:00 · **Motivo:** falta parecer/
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase final --hoje 2026-12-21
++ grep '→ A\|RESULTADO'
+  → A1 (AT-005): sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
++ rm -f <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ for m in '"s/\*\*Decisão:\*\* adiar · \*\*Quem:\*\* Avaliador/**Decisão:** adiar · **Quem:** —/"' '"s/\*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* falta parecer/**Quando:** 2026-12-20 21:00 · **Motivo:** falta parecer/"' '"s/\*\*Motivo:\*\* prazo tratado em outro modulo/**Motivo:** —/"' '"s/\*\*Motivo:\*\* falta parecer da consultoria/**Motivo:** —/"' '"s/\*\*Decisão:\*\* recusar · \*\*Quem:\*\* Avaliador · \*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* fora/**Decisão:** talvez · **Quem:** Avaliador · **Quando:** 2026-12-20T21:00Z · **Motivo:** fora/"'
++ M=<temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ sed 's/\*\*Motivo:\*\* prazo tratado em outro modulo/**Motivo:** —/' <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ cmp -s <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ echo '-- s/\*\*Motivo:\*\* prazo tratado em outro modulo/**Motivo:** —/'
+-- s/\*\*Motivo:\*\* prazo tratado em outro modulo/**Motivo:** —/
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase final --hoje 2026-12-21
++ grep '→ A\|RESULTADO'
+  → A4 (novo): recusa sem motivo
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
++ rm -f <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ for m in '"s/\*\*Decisão:\*\* adiar · \*\*Quem:\*\* Avaliador/**Decisão:** adiar · **Quem:** —/"' '"s/\*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* falta parecer/**Quando:** 2026-12-20 21:00 · **Motivo:** falta parecer/"' '"s/\*\*Motivo:\*\* prazo tratado em outro modulo/**Motivo:** —/"' '"s/\*\*Motivo:\*\* falta parecer da consultoria/**Motivo:** —/"' '"s/\*\*Decisão:\*\* recusar · \*\*Quem:\*\* Avaliador · \*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* fora/**Decisão:** talvez · **Quem:** Avaliador · **Quando:** 2026-12-20T21:00Z · **Motivo:** fora/"'
++ M=<temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ sed 's/\*\*Motivo:\*\* falta parecer da consultoria/**Motivo:** —/' <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ cmp -s <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ echo '-- s/\*\*Motivo:\*\* falta parecer da consultoria/**Motivo:** —/'
+-- s/\*\*Motivo:\*\* falta parecer da consultoria/**Motivo:** —/
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase final --hoje 2026-12-21
++ grep '→ A\|RESULTADO'
+  → A1 (AT-005): adiamento sem motivo
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
++ rm -f <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ for m in '"s/\*\*Decisão:\*\* adiar · \*\*Quem:\*\* Avaliador/**Decisão:** adiar · **Quem:** —/"' '"s/\*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* falta parecer/**Quando:** 2026-12-20 21:00 · **Motivo:** falta parecer/"' '"s/\*\*Motivo:\*\* prazo tratado em outro modulo/**Motivo:** —/"' '"s/\*\*Motivo:\*\* falta parecer da consultoria/**Motivo:** —/"' '"s/\*\*Decisão:\*\* recusar · \*\*Quem:\*\* Avaliador · \*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* fora/**Decisão:** talvez · **Quem:** Avaliador · **Quando:** 2026-12-20T21:00Z · **Motivo:** fora/"'
++ M=<temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ sed 's/\*\*Decisão:\*\* recusar · \*\*Quem:\*\* Avaliador · \*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* fora/**Decisão:** talvez · **Quem:** Avaliador · **Quando:** 2026-12-20T21:00Z · **Motivo:** fora/' <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ cmp -s <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ echo '-- s/\*\*Decisão:\*\* recusar · \*\*Quem:\*\* Avaliador · \*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* fora/**Decisão:** talvez · **Quem:** Avaliador · **Quando:** 2026-12-20T21:00Z · **Motivo:** fora/'
+-- s/\*\*Decisão:\*\* recusar · \*\*Quem:\*\* Avaliador · \*\*Quando:\*\* 2026-12-20T21:00Z · \*\*Motivo:\*\* fora/**Decisão:** talvez · **Quem:** Avaliador · **Quando:** 2026-12-20T21:00Z · **Motivo:** fora/
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md <temporario>/aval/w009/cbs/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase final --hoje 2026-12-21
++ grep '→ A\|RESULTADO'
+  → A2 (AT-007): decisão 'talvez' fora de aplicar · recusar · adiar
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
++ rm -f <temporario>/aval/w009/cbs/sdd/reviews/RTC_REVIEW_MUT.md
++ echo '### só recusado: DEFINE não muda'
+### só recusado: DEFINE não muda
+++ DIRREL=reviews
+++ bash <temporario>/aval/oracle/../probes/mkproj.sh <temporario>/aval/repo sintetico-icms-2029 <temporario>/aval/w009/icms
++ set -- <temporario>/aval/w009/icms/sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md <temporario>/aval/w009/icms/sdd/features/DEFINE_SINTETICO_ICMS_2029.md
++ REL=<temporario>/aval/w009/icms/sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md
++ DEF=<temporario>/aval/w009/icms/sdd/features/DEFINE_SINTETICO_ICMS_2029.md
++ P=<temporario>/aval/w009/icms
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/icms/sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md A1 recusar --quem Avaliador --quando 2026-12-20T21:00Z --motivo 'o cliente nao emite em 2029' --raiz <temporario>/aval/w009/icms
++ tail -1
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+++ shasum -a 256
++ H1='e0052fb9c3f5cd72ac722ebbc5a35377b70d4c79a54106dd0d9a760e159b753d  -'
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py aplicar <temporario>/aval/w009/icms/sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md <temporario>/aval/w009/icms/sdd/features/DEFINE_SINTETICO_ICMS_2029.md --raiz <temporario>/aval/w009/icms
++ tail -1
+RESULTADO: NADA A APLICAR
+++ shasum -a 256
++ H2='e0052fb9c3f5cd72ac722ebbc5a35377b70d4c79a54106dd0d9a760e159b753d  -'
++ '[' 'e0052fb9c3f5cd72ac722ebbc5a35377b70d4c79a54106dd0d9a760e159b753d  -' = 'e0052fb9c3f5cd72ac722ebbc5a35377b70d4c79a54106dd0d9a760e159b753d  -' ']'
++ echo 'DEFINE igual (sha256)'
+DEFINE igual (sha256)
++ echo '### recomendação aplicada sem conflito (icms-2029): premissa no DEFINE'
+### recomendação aplicada sem conflito (icms-2029): premissa no DEFINE
+++ DIRREL=reviews
+++ bash <temporario>/aval/oracle/../probes/mkproj.sh <temporario>/aval/repo sintetico-icms-2029 <temporario>/aval/w009/icms2
++ set -- <temporario>/aval/w009/icms2/sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md <temporario>/aval/w009/icms2/sdd/features/DEFINE_SINTETICO_ICMS_2029.md
++ REL=<temporario>/aval/w009/icms2/sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md
++ DEF=<temporario>/aval/w009/icms2/sdd/features/DEFINE_SINTETICO_ICMS_2029.md
++ P=<temporario>/aval/w009/icms2
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w009/icms2/sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md A1 aplicar --quem Avaliador --quando 2026-12-20T21:00Z --motivo 'aceito a premissa' --raiz <temporario>/aval/w009/icms2
++ tail -1
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
++ cp <temporario>/aval/w009/icms2/sdd/features/DEFINE_SINTETICO_ICMS_2029.md <temporario>/aval/w009/icms-antes.md
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py aplicar <temporario>/aval/w009/icms2/sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md <temporario>/aval/w009/icms2/sdd/features/DEFINE_SINTETICO_ICMS_2029.md --raiz <temporario>/aval/w009/icms2
++ tail -1
+RESULTADO: DEFINE ATUALIZADO — 1 linha(s)
++ diff <temporario>/aval/w009/icms-antes.md <temporario>/aval/w009/icms2/sdd/features/DEFINE_SINTETICO_ICMS_2029.md
+33a34,39
+> ## Revisão RTC — premissas e pendências
+> 
+> <!-- revisao-rtc:sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md:inicio -->
+> - Premissa tributária (A1 · AT-001): O cálculo do ICMS de 2029 a 2031 parte da alíquota da legislação do estado vigente em 31/12/2028, gravada uma vez, e aplica 9/10 (2029), 8/10 (2030) e 7/10 (2031) conforme o ano da emissão; benefício ou incentivo fiscal de ICMS que o cálculo use é reduzido na mesma proporção do ano (regras TRANS-ICMS-ISS-2029, -2030 e -2031, data-base 2026-12-19). — regra TRANS-ICMS-ISS-2029 · data-base 2026-12-19 · sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md
+> <!-- revisao-rtc:sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md:fim -->
+> 

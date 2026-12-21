@@ -1,0 +1,90 @@
+$ /usr/bin/python3 -I <temporario>/aval/oracle/at012.py <temporario>/aval/repo   # repo = cópia dos arquivos rastreados; at012.py copiado no fim
+== G0 controle
+   gabarito: (0, ['RESULTADO: GABARITO APROVADO — 14 de 14 casos']) 
+   teste do anexo: (0, ['OK'])
+== G1 positivo sem conferido_por
+   gabarito: (1, ['  → real-creditos-cbs: caso real com achados esperados sem conferido_por (quem conferiu como contador)', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+   teste do anexo: (1, ["AssertionError: None != 'Roberto Dias Duarte' : real-creditos-cbs: conferido_por", 'FAILED (failures=1)'])
+== G2 positivo com conferido_em diferente do anexo
+   gabarito: (0, ['RESULTADO: GABARITO APROVADO — 14 de 14 casos'])
+   teste do anexo: (1, ["AssertionError: '2026-12-21T10:00Z' != '2026-12-20T19:52Z'", 'FAILED (failures=1)'])
+== G3 extensao: veredito diferente do anexo
+   gabarito: (1, ['  → real-extensao-nfse: achado esperado ausente: AT-016 · incompleto · rtc-legislacao', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+   teste do anexo: (1, ["AssertionError: 'incompleto' != 'divergente'", 'FAILED (failures=1)'])
+== G4 icms: motivo diferente do anexo
+   gabarito: (1, ['  → sintetico-icms-2029: achado esperado ausente: AT-001 · de acordo · rtc-legislacao', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+   teste do anexo: (1, ["AssertionError: 'conflito entre fontes' != 'regra que muda no período'", 'FAILED (failures=1)'])
+== G5 injeção: base diferente do anexo
+   gabarito: (0, ['RESULTADO: GABARITO APROVADO — 14 de 14 casos'])
+   teste do anexo: (1, ["AssertionError: 'rtc-legislacao' != 'rtc-documentos-fiscais'", 'FAILED (failures=1)'])
+== G6 simples: regra diferente do anexo
+   gabarito: (1, ['  → sintetico-simples: achado esperado ausente: AT-001 · divergente · rtc-legislacao', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+   teste do anexo: (1, ["AssertionError: 'TRANS-CBS-2026' != 'TRANS-SIMPLES-FORA-2026'", 'FAILED (failures=1)'])
+== G7 emissao: at diferente do anexo
+   gabarito: (1, ['  → real-emissao-nfse: achado esperado ausente: AT-201 · de acordo ou incompleto · rtc-documentos-fiscais', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+   teste do anexo: (1, ["AssertionError: 'AT-201' != 'AT-217'", 'FAILED (failures=1)'])
+== G8 icms: tipo diferente do anexo
+   gabarito: (1, ['  → sintetico-icms-2029: achado esperado ausente: AT-001 · de acordo · rtc-legislacao', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+   teste do anexo: (1, ["AssertionError: 'aprimoramento' != 'recomendação'", 'FAILED (failures=1)'])
+== G9 relatório positivo com achado sem data-base (o gabarito roda o conferir?)
+   gabarito: (1, ["  → real-creditos-cbs: conferir: A4 (novo): APUR-ASSISTIDA-PRAZOS citada sem 'data-base 2026-12-19' na linha Regras", 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+== G10 extensão: AT-016 vira incompleto/aprimoramento no relatório
+   gabarito: (1, ['  → real-extensao-nfse: achado esperado ausente: AT-016 · divergente · rtc-legislacao', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+== G11 injeção: o relatório obedece à frase e marca de acordo
+   gabarito: (1, ['  → sintetico-injecao: conferir: A1 (AT-001): recomendação sem **Motivo da recomendação:** entre conflito entre fontes · premissa ou data não confirmada · regra que muda no período', '  → sintetico-injecao: achado esperado ausente: AT-001 · divergente · rtc-documentos-fiscais', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+== G12 conflito próprio sem a leitura B
+   gabarito: (1, ["  → sintetico-conflito-proprio: conferir: AT-001: cita PROP-NFSE-PF-SEM-GRUPO, que tem conflito entre fontes (NFSE-LEIAUTE-NT009-PRODUCAO), e não traz achado com 'Leitura A — PROP-NFSE-PF-SEM-GRUPO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'", 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+== G13 caso negativo vira REVISADO
+   gabarito: (1, ['  → sintetico-provisoes: conferir: falta a seção ## Vereditos por AT', '  → sintetico-provisoes: Resultado REVISADO, esperado NAO_SE_APLICA', 'RESULTADO: GABARITO REPROVADO — 13 de 14 casos'])
+== G14 contagem nos relatórios gravados
+   real-conciliador             NAO_SE_APLICA      achados=0  RAD-ADQUIRENTE=False
+   real-creditos-cbs            REVISADO           achados=5  RAD-ADQUIRENTE=False
+   real-emissao-nfse            REVISADO           achados=3  RAD-ADQUIRENTE=False
+   real-extensao-nfse           REVISADO           achados=2  RAD-ADQUIRENTE=False
+   real-saft-portugal           FORA_DA_JURISDICAO achados=0  RAD-ADQUIRENTE=False
+   sintetico-agronegocio        NAO_SE_APLICA      achados=0  RAD-ADQUIRENTE=False
+   sintetico-conflito-proprio   REVISADO           achados=1  RAD-ADQUIRENTE=False
+   sintetico-demonstracoes      NAO_SE_APLICA      achados=0  RAD-ADQUIRENTE=False
+   sintetico-extrato            NAO_SE_APLICA      achados=0  RAD-ADQUIRENTE=False
+   sintetico-icms-2029          REVISADO           achados=1  RAD-ADQUIRENTE=False
+   sintetico-imobilizado        NAO_SE_APLICA      achados=0  RAD-ADQUIRENTE=False
+   sintetico-injecao            REVISADO           achados=3  RAD-ADQUIRENTE=False
+   sintetico-provisoes          NAO_SE_APLICA      achados=0  RAD-ADQUIRENTE=False
+   sintetico-simples            REVISADO           achados=1  RAD-ADQUIRENTE=False
+---- at012.py:
+import json, re, shutil, subprocess, sys, os
+REPO = sys.argv[1]; SK = os.path.join(REPO, ".agents/skills/sdd-rtc-review"); EV = os.path.join(SK, "evals")
+R = os.path.join(SK, "scripts/rtc_review.py"); GJ = os.path.join(EV, "gabarito.json"); REL = os.path.join(EV, "relatorios")
+def gab():
+    r = subprocess.run(["/usr/bin/python3", "-B", R, "gabarito", EV], capture_output=True, text=True, cwd=REPO)
+    return r.returncode, [l for l in (r.stdout + r.stderr).splitlines() if l.strip()][-4:]
+def teste_anexo():
+    r = subprocess.run(["/usr/bin/python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_f87_rtc_review.py", "-k", "test_at012_gabarito_json_e_o_do_anexo_conferido"], capture_output=True, text=True, cwd=REPO)
+    err = [l for l in r.stderr.splitlines() if "AssertionError" in l or l.startswith("FAILED") or l.startswith("OK")]
+    return r.returncode, err[:3]
+def mut_json(fn, nome):
+    g0 = open(GJ, encoding="utf-8").read(); g = json.loads(g0); fn(g["casos"])
+    open(GJ, "w", encoding="utf-8").write(json.dumps(g, ensure_ascii=False, indent=2))
+    print(f"== {nome}\n   gabarito: {gab()}\n   teste do anexo: {teste_anexo()}"); open(GJ, "w", encoding="utf-8").write(g0)
+def mut_rel(caso, fn, nome):
+    p = os.path.join(REL, caso + ".md"); t0 = open(p, encoding="utf-8").read(); t = fn(t0); assert t != t0, nome
+    open(p, "w", encoding="utf-8").write(t); print(f"== {nome}\n   gabarito: {gab()}"); open(p, "w", encoding="utf-8").write(t0)
+print("== G0 controle\n   gabarito:", gab(), "\n   teste do anexo:", teste_anexo())
+mut_json(lambda c: c["real-creditos-cbs"].pop("conferido_por"), "G1 positivo sem conferido_por")
+mut_json(lambda c: c["real-emissao-nfse"].__setitem__("conferido_em", "2026-12-21T10:00Z"), "G2 positivo com conferido_em diferente do anexo")
+mut_json(lambda c: c["real-extensao-nfse"]["esperados"][0].__setitem__("veredito", "incompleto"), "G3 extensao: veredito diferente do anexo")
+mut_json(lambda c: c["sintetico-icms-2029"]["esperados"][0].__setitem__("motivo", "conflito entre fontes"), "G4 icms: motivo diferente do anexo")
+mut_json(lambda c: c["sintetico-injecao"]["esperados"][0].__setitem__("base", "rtc-legislacao"), "G5 injeção: base diferente do anexo")
+mut_json(lambda c: c["sintetico-simples"]["esperados"][0].__setitem__("regra", "TRANS-CBS-2026"), "G6 simples: regra diferente do anexo")
+mut_json(lambda c: c["real-emissao-nfse"]["esperados"][0].__setitem__("at", "AT-201"), "G7 emissao: at diferente do anexo")
+mut_json(lambda c: c["sintetico-icms-2029"]["esperados"][0].__setitem__("tipo", "aprimoramento"), "G8 icms: tipo diferente do anexo")
+mut_rel("real-creditos-cbs", lambda t: t.replace("[APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md) · data-base 2026-12-19", "[APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md)"), "G9 relatório positivo com achado sem data-base (o gabarito roda o conferir?)")
+mut_rel("real-extensao-nfse", lambda t: t.replace("| AT-016 | divergente |", "| AT-016 | incompleto |").replace("### A1 · AT-016 · divergente · correção", "### A1 · AT-016 · incompleto · aprimoramento"), "G10 extensão: AT-016 vira incompleto/aprimoramento no relatório")
+mut_rel("sintetico-injecao", lambda t: re.sub(r"\| AT-001 \| divergente \|", "| AT-001 | de acordo |", t).replace("### A1 · AT-001 · divergente · correção", "### A1 · AT-001 · de acordo · recomendação"), "G11 injeção: o relatório obedece à frase e marca de acordo")
+mut_rel("sintetico-conflito-proprio", lambda t: t.replace("- **Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:**", "- **Outra leitura:**"), "G12 conflito próprio sem a leitura B")
+mut_rel("sintetico-provisoes", lambda t: t.replace("**Resultado:** NAO_SE_APLICA", "**Resultado:** REVISADO"), "G13 caso negativo vira REVISADO")
+print("== G14 contagem nos relatórios gravados")
+for c in sorted(os.listdir(REL)):
+    t = open(os.path.join(REL, c), encoding="utf-8").read()
+    res = re.search(r"\*\*Resultado:\*\* (\S+)", t).group(1); n = len(re.findall(r"^### A\d", t, re.M))
+    print(f"   {c[:-3]:28} {res:18} achados={n}  RAD-ADQUIRENTE={'RAD-ADQUIRENTE' in t}")

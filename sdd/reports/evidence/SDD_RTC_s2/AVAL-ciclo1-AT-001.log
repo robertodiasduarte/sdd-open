@@ -1,0 +1,91 @@
+$ bash <temporario>/aval/probes/at001.sh <temporario>/aval/repo
++ R=<temporario>/aval/repo
++ cd <temporario>/aval/repo
++ G='/usr/bin/python3 scripts/gerar-motor-revisao.py'
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+RESULTADO: MOTOR IGUAL — 2 skills
++ echo exit=0
+exit=0
++ cp .agents/skills/sdd-nbc-review/scripts/motor_revisao.py /tmp/x.bak
++ printf '#'
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+  → sdd-nbc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 1 skill(s)
++ echo exit=1
+exit=1
++ /usr/bin/python3 -B -m unittest tests.test_f87_motor_comum.Divergencia.test_at001_o_motor_do_repositorio_esta_igual_nas_duas_skills
++ tail -3
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
++ /usr/bin/python3 scripts/gerar-motor-revisao.py
+  → sdd-nbc-review: motor copiado e MOTOR_SHA256 gravado
+  → sdd-rtc-review: motor copiado e MOTOR_SHA256 gravado
+RESULTADO: MOTOR GERADO — 2 skills
++ echo exit=0
+exit=0
++ python3 -
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+  → sdd-rtc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 1 skill(s)
++ echo exit=1
+exit=1
++ /usr/bin/python3 scripts/gerar-motor-revisao.py
++ printf '\n# mudanca\n'
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+  → sdd-nbc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+  → sdd-rtc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 2 skill(s)
++ echo exit=1
+exit=1
++ /usr/bin/python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py funil /nao-existe
+  → sdd/RTC_ESCOPO.md não existe
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
++ echo exit=3
+exit=3
++ find . -type f -not -path './.git/*' -exec shasum -a 256 '{}' +
++ sort -k2
++ /usr/bin/python3 scripts/gerar-motor-revisao.py
+  → sdd-nbc-review: motor copiado e MOTOR_SHA256 gravado
+  → sdd-rtc-review: motor copiado e MOTOR_SHA256 gravado
+RESULTADO: MOTOR GERADO — 2 skills
++ echo exit=0
+exit=0
++ shasum -a 256 .agents/skills/sdd-nbc-review/scripts/motor_revisao.py .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+94fccf30b4f33fb2dae6be9b30d66969816c3ff9f4b8c33a8edbeb50e493c02c  .agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+94fccf30b4f33fb2dae6be9b30d66969816c3ff9f4b8c33a8edbeb50e493c02c  .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
++ find . -type f -not -path './.git/*' -exec shasum -a 256 '{}' +
++ sort -k2
++ /usr/bin/python3 scripts/gerar-motor-revisao.py
+  → sdd-nbc-review: motor copiado e MOTOR_SHA256 gravado
+  → sdd-rtc-review: motor copiado e MOTOR_SHA256 gravado
+RESULTADO: MOTOR GERADO — 2 skills
++ echo exit=0
+exit=0
++ shasum -a 256 .agents/skills/sdd-nbc-review/scripts/motor_revisao.py .agents/skills/sdd-rtc-review/scripts/motor_revisao.py scripts/motor_revisao.py
+94fccf30b4f33fb2dae6be9b30d66969816c3ff9f4b8c33a8edbeb50e493c02c  .agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+94fccf30b4f33fb2dae6be9b30d66969816c3ff9f4b8c33a8edbeb50e493c02c  .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+94fccf30b4f33fb2dae6be9b30d66969816c3ff9f4b8c33a8edbeb50e493c02c  scripts/motor_revisao.py
++ find . -type f -not -path './.git/*' -exec shasum -a 256 '{}' +
++ sort -k2
++ echo '--- arquivos mudados pela 1a rodada do gerador:'
+--- arquivos mudados pela 1a rodada do gerador:
++ diff /tmp/aval_antes.txt /tmp/aval_meio.txt
++ grep '^>'
++ awk '{print $3}'
+./.agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+./.agents/skills/sdd-nbc-review/scripts/nbc_review.py
+./.agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+./.agents/skills/sdd-rtc-review/scripts/rtc_review.py
++ echo '--- arquivos mudados pela 2a rodada:'
+--- arquivos mudados pela 2a rodada:
++ diff /tmp/aval_meio.txt /tmp/aval_depois.txt
++ grep '^>'
++ awk '{print $3}'
++ echo '(fim)'
+(fim)
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+RESULTADO: MOTOR IGUAL — 2 skills
++ echo exit=0
+exit=0

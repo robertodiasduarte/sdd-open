@@ -1,0 +1,80 @@
+$ bash <temporario>/aval/probes/at008.sh <temporario>/aval/repo <temporario>/aval/w008 <temporario>/aval/oracle   # script ecoado por set -x
++ REPO=<temporario>/aval/repo
++ W=<temporario>/aval/w008
++ O=<temporario>/aval/oracle
++ R=<temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
++ PY='/usr/bin/python3 -B'
++ rm -rf <temporario>/aval/w008
+++ DIRREL=reviews
+++ bash <temporario>/aval/oracle/../probes/mkproj.sh <temporario>/aval/repo real-creditos-cbs <temporario>/aval/w008/p
++ set -- <temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md <temporario>/aval/w008/p/sdd/features/DEFINE_REAL_CREDITOS_CBS.md
++ REL=<temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ DEF=<temporario>/aval/w008/p/sdd/features/DEFINE_REAL_CREDITOS_CBS.md
++ P=<temporario>/aval/w008/p
++ /usr/bin/python3 -I - <temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md <temporario>/aval/w008/rel2.md
++ REL2=<temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS_2.md
++ cp <temporario>/aval/w008/rel2.md <temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS_2.md
++ echo '### ANTES da escolha: 2a revisão sem achado de conflito'
+### ANTES da escolha: 2a revisão sem achado de conflito
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS_2.md <temporario>/aval/w008/p/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase revisor --hoje 2026-12-21
++ tail -2
+  → AT-006: cita CRED-EXTINCAO-DEBITO, que tem conflito entre fontes (DEC12955-2026), e não traz achado com 'Leitura A — CRED-EXTINCAO-DEBITO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
++ test -e <temporario>/aval/w008/p/sdd/kb/rtc-proprio
++ echo 'rtc-proprio existe antes? exit=1 (1=não)'
+rtc-proprio existe antes? exit=1 (1=não)
++ echo '### escolha da leitura no A5 do 1o relatório'
+### escolha da leitura no A5 do 1o relatório
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar <temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md A5 aplicar --leitura DEC12955-2026 --motivo 'o Regulamento da CBS rege a apuracao do cliente' --quem 'Avaliador Teste' --quando 2026-12-20T20:00Z --raiz <temporario>/aval/w008/p
+  → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: CRED-EXTINCAO-DEBITO → leitura DEC12955-2026
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
+RESULTADO: DECISÃO GRAVADA — A5 · aplicar
++ echo 'registrar exit=0'
+registrar exit=0
++ ls <temporario>/aval/w008/p/sdd/kb/rtc-proprio
+index.md
+interpretacoes.md
+log.md
++ cat <temporario>/aval/w008/p/sdd/kb/rtc-proprio/interpretacoes.md
+# Interpretações adotadas — RTC
+
+> Gravado por `rtc_review.py registrar`, uma linha por leitura escolhida num conflito entre fontes. Não apague linhas: a leitura trocada fica marcada como substituída.
+
+| Regra | Versão (sha256) | Leitura adotada | Data-base | Quem | Quando (UTC) | Motivo | Relatório | Situação |
+|---|---|---|---|---|---|---|---|---|
+| CRED-EXTINCAO-DEBITO | 77585de960d77d08716d236b8068877fa8d6b1e0f8f5f4decbb925650aa5286a | DEC12955-2026 | 2026-12-19 | Avaliador Teste | 2026-12-20T20:00Z | o Regulamento da CBS rege a apuracao do cliente | sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md | válida |
++ grep -n -A3 rtc-proprio <temporario>/aval/w008/p/sdd/kb/_index.yaml
+25:  rtc-proprio:
+26-    name: Regras e interpretações próprias do escritório (reforma tributária do consumo)
+27-    description: Regras que o escritório acrescentou e as leituras adotadas quando as fontes da reforma divergem; criada pela sdd-rtc-review na 1ª leitura escolhida.
+28:    path: rtc-proprio/
+29-    perfil: normativo
+30-    updated: 2026-12-20
++ shasum -a 256 <temporario>/aval/w008/p/sdd/kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md
+77585de960d77d08716d236b8068877fa8d6b1e0f8f5f4decbb925650aa5286a  <temporario>/aval/w008/p/sdd/kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md
++ grep -n '^### A5' -A12 <temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS.md
++ grep Decisão
+68-- **Decisão:** aplicar · **Quem:** Avaliador Teste · **Quando:** 2026-12-20T20:00Z · **Motivo:** o Regulamento da CBS rege a apuracao do cliente · **Leitura escolhida:** DEC12955-2026
++ echo '### funil depois da escolha'
+### funil depois da escolha
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py funil <temporario>/aval/w008/p
++ grep -i 'interpreta\|CRED-EXTINCAO'
+  → CRED-EXTINCAO-DEBITO · Crédito de IBS e CBS só depois de extinto o débito da operação de aquisição · confirmado · rtc-legislacao · data-base 2026-12-19
+  → INTERPRETAÇÃO · CRED-EXTINCAO-DEBITO · leitura DEC12955-2026 · válida
++ echo '### 2a revisão (mesmo sha): conflito dispensado?'
+### 2a revisão (mesmo sha): conflito dispensado?
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS_2.md <temporario>/aval/w008/p/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase revisor --hoje 2026-12-21
++ tail -2
+  → Resultado REVISADO · 4 achado(s) · 23 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
++ echo '### a regra muda (sha256 novo)'
+### a regra muda (sha256 novo)
++ printf '\nAlteração de teste.\n'
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py funil <temporario>/aval/w008/p
++ grep -i 'interpreta\|vencid'
+  → RAD-CREDITO-INTEGRAL · Crédito do adquirente igual ao valor integral recolhido por split ou RAD quando o débito vencido é extinto em parte · confirmado · rtc-legislacao · data-base 2026-12-19
+  → INTERPRETAÇÃO · CRED-EXTINCAO-DEBITO · leitura DEC12955-2026 · vencida
++ /usr/bin/python3 -B <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir <temporario>/aval/w008/p/sdd/reviews/RTC_REVIEW_REAL_CREDITOS_CBS_2.md <temporario>/aval/w008/p/sdd/features/DEFINE_REAL_CREDITOS_CBS.md --fase revisor --hoje 2026-12-21
++ tail -2
+  → AT-006: cita CRED-EXTINCAO-DEBITO, que tem conflito entre fontes (DEC12955-2026), e não traz achado com 'Leitura A — CRED-EXTINCAO-DEBITO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)

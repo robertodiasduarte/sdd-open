@@ -1,0 +1,80 @@
+# A2 do avaliador (ciclo 1) — vermelho no código antes do conserto (commit ec5bcc75)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_rtc_review.py' -k marcador_de_vazio
+
+FFFFFF
+======================================================================
+FAIL: test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava (test_f87_rtc_review.Trilha.test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava) (campo='--quem', valor='-')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 807, in test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NFSE-LEIAUTE-NT009-PRODUCAO
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava (test_f87_rtc_review.Trilha.test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava) (campo='--quem', valor='—')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 807, in test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NFSE-LEIAUTE-NT009-PRODUCAO
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava (test_f87_rtc_review.Trilha.test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava) (campo='--quem', valor='…')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 807, in test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NFSE-LEIAUTE-NT009-PRODUCAO
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava (test_f87_rtc_review.Trilha.test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava) (campo='--motivo', valor='-')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 807, in test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NFSE-LEIAUTE-NT009-PRODUCAO
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava (test_f87_rtc_review.Trilha.test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava) (campo='--motivo', valor='—')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 807, in test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NFSE-LEIAUTE-NT009-PRODUCAO
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava (test_f87_rtc_review.Trilha.test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava) (campo='--motivo', valor='…')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 807, in test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NFSE-LEIAUTE-NT009-PRODUCAO
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.488s
+
+FAILED (failures=6)

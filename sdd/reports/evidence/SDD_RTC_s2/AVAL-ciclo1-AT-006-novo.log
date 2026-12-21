@@ -1,0 +1,12 @@
+$ set -- $(bash <temporario>/aval/probes/mkproj.sh <temporario>/aval/repo real-creditos-cbs <temporario>/aval/w006n) && /usr/bin/python3 -I <temporario>/aval/oracle/mutar.py <temporario>/aval/repo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py <temporario>/aval/w006n $1 $2 2026-12-21 revisor <temporario>/aval/oracle/at006_novo.json
+== controle (relatório gravado, sem mutação): exit=0
+     → Resultado REVISADO · 5 achado(s) · 23 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== M16 requisito que falta (novo) rotulado correção (A4): exit=1 (esperado 1) → OK
+     → A4 (novo): tipo 'correção' não sai do veredito 'incompleto' (esperado 'aprimoramento')
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M17 requisito que falta (novo) rotulado recomendação (A4): exit=1 (esperado 1) → OK
+     → A4 (novo): tipo 'recomendação' não sai do veredito 'incompleto' (esperado 'aprimoramento')
+     → A4 (novo): motivo 'regra que muda no período' não é sustentado pelas regras citadas (APUR-ASSISTIDA-PRAZOS)
+   RESULTADO: REPROVADO — 2 problema(s) (fase revisor)
+[{"nome": "M16 requisito que falta (novo) rotulado correção (A4)", "trocas": [["### A4 · novo · incompleto · aprimoramento", "### A4 · novo · incompleto · correção"]]}, {"nome": "M17 requisito que falta (novo) rotulado recomendação (A4)", "trocas": [["### A4 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você\n\n", "### A4 · novo · incompleto · recomendação · Confira antes de aceitar — base ainda não revisada por você\n\n- **Motivo da recomendação:** regra que muda no período\n"]]}]

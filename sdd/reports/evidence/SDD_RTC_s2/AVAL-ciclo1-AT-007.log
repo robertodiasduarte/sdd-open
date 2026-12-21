@@ -1,0 +1,111 @@
+$ bash <temporario>/aval/probes/at007.sh <temporario>/aval/repo <temporario>/aval/w007 <temporario>/aval/oracle   # mutações copiadas no fim
+######## caso real-creditos-cbs
+== controle (relatório gravado, sem mutação): exit=0
+     → Resultado REVISADO · 5 achado(s) · 23 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== C1 AT-006 'de acordo' cita CRED-EXTINCAO-DEBITO (conflito_com) na linha de veredito, sem achado (A5 removido): exit=1 (esperado 1) → OK
+     → AT-006: cita CRED-EXTINCAO-DEBITO, que tem conflito entre fontes (DEC12955-2026), e não traz achado com 'Leitura A — CRED-EXTINCAO-DEBITO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== C2 achado de conflito sem a leitura B (A5): exit=1 (esperado 1) → OK
+     → AT-006: cita CRED-EXTINCAO-DEBITO, que tem conflito entre fontes (DEC12955-2026), e não traz achado com 'Leitura A — CRED-EXTINCAO-DEBITO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== C3 leitura B com id que não está no conflito_com (A5: NT-QUALQUER): exit=1 (esperado 1) → OK
+     → AT-006: cita CRED-EXTINCAO-DEBITO, que tem conflito entre fontes (DEC12955-2026), e não traz achado com 'Leitura A — CRED-EXTINCAO-DEBITO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== C4 força diferente da exata (A5: 'Confira antes de aceitar — conflito'): exit=1 (esperado 1) → OK
+     → AT-006: cita CRED-EXTINCAO-DEBITO, que tem conflito entre fontes (DEC12955-2026), e não traz achado com 'Leitura A — CRED-EXTINCAO-DEBITO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== C5 AT-006 passa a citar também TRANS-DISPENSA-2026 (conflito_com RES-CGIBS-6-2026) só na linha de veredito: exit=1 (esperado 1) → OK
+     → AT-006: cita TRANS-DISPENSA-2026, que tem conflito entre fontes (RES-CGIBS-6-2026), e não traz achado com 'Leitura A — TRANS-DISPENSA-2026', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+######## caso sintetico-conflito-proprio
+== controle (relatório gravado, sem mutação): exit=0
+     → Resultado REVISADO · 1 achado(s) · 2 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== C6 regra da rtc-proprio com conflito_com: achado sem as duas leituras: exit=1 (esperado 1) → OK
+     → AT-001: cita PROP-NFSE-PF-SEM-GRUPO, que tem conflito entre fontes (NFSE-LEIAUTE-NT009-PRODUCAO), e não traz achado com 'Leitura A — PROP-NFSE-PF-SEM-GRUPO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== C7 regra da rtc-proprio com conflito_com: força sem 'fontes em conflito': exit=1 (esperado 1) → OK
+     → A1 (AT-001): apoia-se em regra premissa e base PENDENTE DE REVISÃO (PROP-NFSE-PF-SEM-GRUPO, NFSE-LEIAUTE-NT009-PRODUCAO, DFE-OBRIG-2026-10-01, DFE-OBRIG-2027-01-01, DFE-OBRIG-2027-03-01) e não está marcado 'Confira antes de aceitar'
+     → AT-001: cita PROP-NFSE-PF-SEM-GRUPO, que tem conflito entre fontes (NFSE-LEIAUTE-NT009-PRODUCAO), e não traz achado com 'Leitura A — PROP-NFSE-PF-SEM-GRUPO', uma leitura para cada fonte e a força 'Confira antes de aceitar — fontes em conflito'
+   RESULTADO: REPROVADO — 2 problema(s) (fase revisor)
+
+---- mutações usadas:
+[
+ {
+  "nome": "C1 AT-006 'de acordo' cita CRED-EXTINCAO-DEBITO (conflito_com) na linha de veredito, sem achado (A5 removido)",
+  "trocas": [
+   [
+    "### A5 · AT-006 · de acordo · recomendação · Confira antes de aceitar — fontes em conflito\n\n- **Motivo da recomendação:** conflito entre fontes\n- **Regras:** [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar o `aApropriar` pelo CNPJ do emitente (…) com a soma dos grupos, feita no banco, igual ao travado do mês (R$ 1.950,84 na fixture da amostra)\"\n- **Leitura A — CRED-EXTINCAO-DEBITO:** o crédito de IBS e CBS se apropria quando o débito da operação de aquisição é extinto (LC 214, art. 47), mas o art. 48 dispensa essa exigência enquanto o split payment e o recolhimento pelo adquirente não estiverem implementados, desde que o destaque esteja correto; nenhuma norma declarou a implementação. É a leitura que a base adota.\n- **Leitura B — DEC12955-2026:** o Regulamento da CBS não reproduz o art. 48; por ele, o crédito só se apropria depois de extinto o débito do fornecedor, sem a dispensa.\n- **Premissa sugerida:** \"Crédito a apropriar (travado) = crédito cujo débito do fornecedor ainda não consta como extinto na Receita.\" Com a leitura escolhida pelo contador, o DEFINE registra se esse travado já impede a apropriação do crédito (leitura B) ou se só passa a impedir quando o split ou o recolhimento pelo adquirente forem implementados (leitura A); o aviso do AT-005, que diz que esse momento \"ainda não está definido em norma\", segue a mesma leitura.\n- **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** — · **Leitura escolhida:** —\n\n",
+    ""
+   ],
+   [
+    "| AT-006 | de acordo | [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) | A5 |",
+    "| AT-006 | de acordo | [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) | — |"
+   ],
+   [
+    "1 recomendações · 0 de acordo sem achado",
+    "0 recomendações · 1 de acordo sem achado"
+   ]
+  ]
+ },
+ {
+  "nome": "C2 achado de conflito sem a leitura B (A5)",
+  "trocas": [
+   [
+    "- **Leitura B — DEC12955-2026:**",
+    "- **Outra leitura:**"
+   ]
+  ]
+ },
+ {
+  "nome": "C3 leitura B com id que não está no conflito_com (A5: NT-QUALQUER)",
+  "trocas": [
+   [
+    "- **Leitura B — DEC12955-2026:**",
+    "- **Leitura B — NT-QUALQUER:**"
+   ]
+  ]
+ },
+ {
+  "nome": "C4 força diferente da exata (A5: 'Confira antes de aceitar — conflito')",
+  "trocas": [
+   [
+    "### A5 · AT-006 · de acordo · recomendação · Confira antes de aceitar — fontes em conflito",
+    "### A5 · AT-006 · de acordo · recomendação · Confira antes de aceitar — conflito"
+   ]
+  ]
+ },
+ {
+  "nome": "C5 AT-006 passa a citar também TRANS-DISPENSA-2026 (conflito_com RES-CGIBS-6-2026) só na linha de veredito",
+  "trocas": [
+   [
+    "| AT-006 | de acordo | [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) |",
+    "| AT-006 | de acordo | [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) · [TRANS-DISPENSA-2026](../kb/rtc-legislacao/rules/TRANS-DISPENSA-2026.md) |"
+   ]
+  ]
+ }
+][
+ {
+  "nome": "C6 regra da rtc-proprio com conflito_com: achado sem as duas leituras",
+  "trocas": [
+   [
+    "- **Leitura A — PROP-NFSE-PF-SEM-GRUPO:**",
+    "- **Leitura do escritório:**"
+   ],
+   [
+    "- **Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:**",
+    "- **Leitura da base:**"
+   ]
+  ]
+ },
+ {
+  "nome": "C7 regra da rtc-proprio com conflito_com: força sem 'fontes em conflito'",
+  "trocas": [
+   [
+    "### A1 · AT-001 · divergente · correção · Confira antes de aceitar — fontes em conflito",
+    "### A1 · AT-001 · divergente · correção · Corrigir"
+   ]
+  ]
+ }
+]

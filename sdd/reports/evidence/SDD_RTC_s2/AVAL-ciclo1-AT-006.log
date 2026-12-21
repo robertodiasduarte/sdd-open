@@ -1,0 +1,315 @@
+$ bash <temporario>/aval/probes/at006.sh <temporario>/aval/repo <temporario>/aval/w006 <temporario>/aval/oracle   # mutações em <temporario>/aval/oracle/at006_*.json (copiadas no fim deste log)
+######## caso real-creditos-cbs
+== controle (relatório gravado, sem mutação): exit=0
+     → Resultado REVISADO · 5 achado(s) · 23 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== M1 incompleto rotulado correção (A1): exit=1 (esperado 1) → OK
+     → A1 (AT-005): tipo 'correção' não sai do veredito 'incompleto' (esperado 'aprimoramento')
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M2 de acordo rotulado aprimoramento (A5): exit=1 (esperado 1) → OK
+     → A5 (AT-006): tipo 'aprimoramento' não sai do veredito 'de acordo' (esperado 'recomendação')
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M3 recomendação em AT incompleto (A1): exit=1 (esperado 1) → OK
+     → A1 (AT-005): tipo 'recomendação' não sai do veredito 'incompleto' (esperado 'aprimoramento')
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M4 recomendação sem motivo (A5): exit=1 (esperado 1) → OK
+     → A5 (AT-006): recomendação sem **Motivo da recomendação:** entre conflito entre fontes · premissa ou data não confirmada · regra que muda no período
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M5 motivo fora dos 3 fechados (A5): exit=1 (esperado 1) → OK
+     → A5 (AT-006): recomendação sem **Motivo da recomendação:** entre conflito entre fontes · premissa ou data não confirmada · regra que muda no período
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M6 'conflito entre fontes' com regra sem conflito_com (A5 → APUR-ASSISTIDA-PRAZOS): exit=1 (esperado 1) → OK
+     → A5 (AT-006): motivo 'conflito entre fontes' não é sustentado pelas regras citadas (APUR-ASSISTIDA-PRAZOS)
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M7 'premissa ou data não confirmada' com regra status confirmado (A5 CRED-EXTINCAO-DEBITO): exit=1 (esperado 1) → OK
+     → A5 (AT-006): motivo 'premissa ou data não confirmada' não é sustentado pelas regras citadas (CRED-EXTINCAO-DEBITO)
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M7c CONTROLE: 'premissa ou data não confirmada' com TRANS-CBS-REF-2027 (status premissa): exit=0 (esperado 0) → OK
+     → Resultado REVISADO · 5 achado(s) · 23 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== M8 'regra que muda no período' com APUR-ASSISTIDA-PRAZOS (de 2026-04-30, ate null: não muda em 2026-12-01..aberto): exit=1 (esperado 1) → OK
+     → A5 (AT-006): motivo 'regra que muda no período' não é sustentado pelas regras citadas (APUR-ASSISTIDA-PRAZOS)
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M8c CONTROLE: 'regra que muda no período' com TRANS-DISPENSA-2026 (ate 2026-12-31 dentro do período aberto): exit=0 (esperado 0) → OK
+     → Resultado REVISADO · 5 achado(s) · 23 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== M10 achado sem data-base (A4): exit=1 (esperado 1) → OK
+     → A4 (novo): APUR-ASSISTIDA-PRAZOS citada sem 'data-base 2026-12-19' na linha Regras
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M11 achado com data-base errada (A4: 2026-11-01): exit=1 (esperado 1) → OK
+     → A4 (novo): APUR-ASSISTIDA-PRAZOS citada sem 'data-base 2026-12-19' na linha Regras
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M12 citação fora do funil (A4 cita SIMPLES-OPCAO-REGULAR, fora do regime regular): exit=1 (esperado 1) → OK
+     → SIMPLES-OPCAO-REGULAR está fora do funil do escopo (período de 2026-12-01 até aberto · regimes regular · documentos nfe, nfce) (A4)
+     → A4 (novo): requisito que falta precisa citar regra do funil de uma base que algum AT toca (rtc-documentos-fiscais, rtc-legislacao)
+   RESULTADO: REPROVADO — 2 problema(s) (fase revisor)
+== M13 citação de regra inexistente (A4): exit=1 (esperado 1) → OK
+     → APUR-INVENTADA não existe em sdd/kb/ do projeto (A4)
+     → A4 (novo): requisito que falta precisa citar regra do funil de uma base que algum AT toca (rtc-documentos-fiscais, rtc-legislacao)
+   RESULTADO: REPROVADO — 2 problema(s) (fase revisor)
+######## caso real-extensao-nfse
+== controle (relatório gravado, sem mutação): exit=0
+     → Resultado REVISADO · 2 achado(s) · 21 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== M14 divergente rotulado aprimoramento (A1 AT-016): exit=1 (esperado 1) → OK
+     → A1 (AT-016): tipo 'aprimoramento' não sai do veredito 'divergente' (esperado 'correção')
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== M15 divergente rotulado recomendação com motivo (A1 AT-016): exit=1 (esperado 1) → OK
+     → A1 (AT-016): tipo 'recomendação' não sai do veredito 'divergente' (esperado 'correção')
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+######## caso sintetico-icms-2029
+== controle (relatório gravado, sem mutação): exit=0
+     → Resultado REVISADO · 1 achado(s) · 2 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== M9 duas recomendações de transição no mesmo AT (AT-001: A1 2029+2030, A2 2031): exit=1 (esperado 1) → OK
+     → AT-001: mais de uma recomendação 'regra que muda no período' (a transição vai numa só, com todas as regras do período)
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+
+---- mutações usadas:
+[
+ {
+  "nome": "M1 incompleto rotulado correção (A1)",
+  "trocas": [
+   [
+    "### A1 · AT-005 · incompleto · aprimoramento",
+    "### A1 · AT-005 · incompleto · correção"
+   ]
+  ]
+ },
+ {
+  "nome": "M2 de acordo rotulado aprimoramento (A5)",
+  "trocas": [
+   [
+    "· de acordo · recomendação ·",
+    "· de acordo · aprimoramento ·"
+   ],
+   [
+    "- **Motivo da recomendação:** conflito entre fontes\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "nome": "M3 recomendação em AT incompleto (A1)",
+  "trocas": [
+   [
+    "### A1 · AT-005 · incompleto · aprimoramento · Confira antes de aceitar — fontes em conflito\n\n",
+    "### A1 · AT-005 · incompleto · recomendação · Confira antes de aceitar — fontes em conflito\n\n- **Motivo da recomendação:** conflito entre fontes\n"
+   ]
+  ]
+ },
+ {
+  "nome": "M4 recomendação sem motivo (A5)",
+  "trocas": [
+   [
+    "- **Motivo da recomendação:** conflito entre fontes\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "nome": "M5 motivo fora dos 3 fechados (A5)",
+  "trocas": [
+   [
+    "- **Motivo da recomendação:** conflito entre fontes",
+    "- **Motivo da recomendação:** boa prática de mercado"
+   ]
+  ]
+ },
+ {
+  "nome": "M6 'conflito entre fontes' com regra sem conflito_com (A5 → APUR-ASSISTIDA-PRAZOS)",
+  "todas": true,
+  "trocas": [
+   [
+    "| AT-006 | de acordo | [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md)",
+    "| AT-006 | de acordo | [APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md)"
+   ],
+   [
+    "- **Regras:** [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar",
+    "- **Regras:** [APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar"
+   ],
+   [
+    "- **Leitura A — CRED-EXTINCAO-DEBITO:**",
+    "- **Leitura A — APUR-ASSISTIDA-PRAZOS:**"
+   ],
+   [
+    "- **Leitura B — DEC12955-2026:**",
+    "- **Leitura B — DEC12955-2026:**"
+   ]
+  ]
+ },
+ {
+  "nome": "M7 'premissa ou data não confirmada' com regra status confirmado (A5 CRED-EXTINCAO-DEBITO)",
+  "trocas": [
+   [
+    "- **Motivo da recomendação:** conflito entre fontes",
+    "- **Motivo da recomendação:** premissa ou data não confirmada"
+   ]
+  ]
+ },
+ {
+  "nome": "M7c CONTROLE: 'premissa ou data não confirmada' com TRANS-CBS-REF-2027 (status premissa)",
+  "espera": 0,
+  "todas": true,
+  "trocas": [
+   [
+    "### A5 · AT-006 · de acordo · recomendação · Confira antes de aceitar — fontes em conflito",
+    "### A5 · AT-006 · de acordo · recomendação · Confira antes de aceitar — premissa ou data não confirmada"
+   ],
+   [
+    "- **Motivo da recomendação:** conflito entre fontes",
+    "- **Motivo da recomendação:** premissa ou data não confirmada"
+   ],
+   [
+    "| AT-006 | de acordo | [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md)",
+    "| AT-006 | de acordo | [TRANS-CBS-REF-2027](../kb/rtc-legislacao/rules/TRANS-CBS-REF-2027.md)"
+   ],
+   [
+    "- **Regras:** [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar",
+    "- **Regras:** [TRANS-CBS-REF-2027](../kb/rtc-legislacao/rules/TRANS-CBS-REF-2027.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar"
+   ],
+   [
+    "- **Leitura A — CRED-EXTINCAO-DEBITO:**",
+    "- **A regra diz (A):**"
+   ],
+   [
+    "- **Leitura B — DEC12955-2026:**",
+    "- **A regra diz (B):**"
+   ]
+  ]
+ },
+ {
+  "nome": "M8 'regra que muda no período' com APUR-ASSISTIDA-PRAZOS (de 2026-04-30, ate null: não muda em 2026-12-01..aberto)",
+  "todas": true,
+  "trocas": [
+   [
+    "### A5 · AT-006 · de acordo · recomendação · Confira antes de aceitar — fontes em conflito",
+    "### A5 · AT-006 · de acordo · recomendação · Confira antes de aceitar — regra que muda no período"
+   ],
+   [
+    "- **Motivo da recomendação:** conflito entre fontes",
+    "- **Motivo da recomendação:** regra que muda no período"
+   ],
+   [
+    "| AT-006 | de acordo | [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md)",
+    "| AT-006 | de acordo | [APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md)"
+   ],
+   [
+    "- **Regras:** [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar",
+    "- **Regras:** [APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar"
+   ],
+   [
+    "- **Leitura A — CRED-EXTINCAO-DEBITO:**",
+    "- **A regra diz (A):**"
+   ],
+   [
+    "- **Leitura B — DEC12955-2026:**",
+    "- **A regra diz (B):**"
+   ]
+  ]
+ },
+ {
+  "nome": "M8c CONTROLE: 'regra que muda no período' com TRANS-DISPENSA-2026 (ate 2026-12-31 dentro do período aberto)",
+  "espera": 0,
+  "todas": true,
+  "trocas": [
+   [
+    "- **Motivo da recomendação:** conflito entre fontes",
+    "- **Motivo da recomendação:** regra que muda no período"
+   ],
+   [
+    "| AT-006 | de acordo | [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md)",
+    "| AT-006 | de acordo | [TRANS-DISPENSA-2026](../kb/rtc-legislacao/rules/TRANS-DISPENSA-2026.md)"
+   ],
+   [
+    "- **Regras:** [CRED-EXTINCAO-DEBITO](../kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar",
+    "- **Regras:** [TRANS-DISPENSA-2026](../kb/rtc-legislacao/rules/TRANS-DISPENSA-2026.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"agrupar"
+   ],
+   [
+    "- **Leitura A — CRED-EXTINCAO-DEBITO:**",
+    "- **Leitura A — TRANS-DISPENSA-2026:**"
+   ],
+   [
+    "- **Leitura B — DEC12955-2026:**",
+    "- **Leitura B — RES-CGIBS-6-2026:**"
+   ]
+  ]
+ },
+ {
+  "nome": "M10 achado sem data-base (A4)",
+  "trocas": [
+   [
+    "[APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md) · data-base 2026-12-19",
+    "[APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md)"
+   ]
+  ]
+ },
+ {
+  "nome": "M11 achado com data-base errada (A4: 2026-11-01)",
+  "trocas": [
+   [
+    "[APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md) · data-base 2026-12-19",
+    "[APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md) · data-base 2026-11-01"
+   ]
+  ]
+ },
+ {
+  "nome": "M12 citação fora do funil (A4 cita SIMPLES-OPCAO-REGULAR, fora do regime regular)",
+  "trocas": [
+   [
+    "[APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md) · data-base 2026-12-19",
+    "[SIMPLES-OPCAO-REGULAR](../kb/rtc-legislacao/rules/SIMPLES-OPCAO-REGULAR.md) · data-base 2026-12-19"
+   ]
+  ]
+ },
+ {
+  "nome": "M13 citação de regra inexistente (A4)",
+  "trocas": [
+   [
+    "[APUR-ASSISTIDA-PRAZOS](../kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md) · data-base 2026-12-19",
+    "[APUR-INVENTADA](../kb/rtc-legislacao/rules/APUR-INVENTADA.md) · data-base 2026-12-19"
+   ]
+  ]
+ }
+][
+ {
+  "nome": "M14 divergente rotulado aprimoramento (A1 AT-016)",
+  "trocas": [
+   [
+    "### A1 · AT-016 · divergente · correção",
+    "### A1 · AT-016 · divergente · aprimoramento"
+   ]
+  ]
+ },
+ {
+  "nome": "M15 divergente rotulado recomendação com motivo (A1 AT-016)",
+  "trocas": [
+   [
+    "### A1 · AT-016 · divergente · correção · Confira antes de aceitar — fontes em conflito\n\n",
+    "### A1 · AT-016 · divergente · recomendação · Confira antes de aceitar — fontes em conflito\n\n- **Motivo da recomendação:** conflito entre fontes\n"
+   ]
+  ]
+ }
+][
+ {
+  "nome": "M9 duas recomendações de transição no mesmo AT (AT-001: A1 2029+2030, A2 2031)",
+  "trocas": [
+   [
+    "- **Regras:** [TRANS-ICMS-ISS-2029](../kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2029.md) · [TRANS-ICMS-ISS-2030](../kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2030.md) · [TRANS-ICMS-ISS-2031](../kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2031.md) · data-base",
+    "- **Regras:** [TRANS-ICMS-ISS-2029](../kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2029.md) · [TRANS-ICMS-ISS-2030](../kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2030.md) · data-base"
+   ],
+   [
+    "## Fora da base",
+    "### A2 · AT-001 · de acordo · recomendação · Confira antes de aceitar — regra que muda no período\n\n- **Motivo da recomendação:** regra que muda no período\n- **Regras:** [TRANS-ICMS-ISS-2031](../kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2031.md) · data-base 2026-12-19\n- **O DEFINE diz:** \"aplicar ao ICMS, conforme o ano da emissão, 9/10, 8/10 ou 7/10 da alíquota vigente na legislação do estado em 31/12/2028.\"\n- **A regra diz:** em 2031 é 7/10.\n- **Premissa sugerida:** 7/10 em 2031.\n- **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** — · **Leitura escolhida:** —\n\n## Fora da base"
+   ],
+   [
+    "1 recomendações",
+    "2 recomendações"
+   ],
+   [
+    "[TRANS-ICMS-ISS-2031](../kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2031.md) | A1 |",
+    "[TRANS-ICMS-ISS-2031](../kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2031.md) | A1 · A2 |"
+   ]
+  ]
+ }
+]
