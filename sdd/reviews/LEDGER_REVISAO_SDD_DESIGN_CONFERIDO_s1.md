@@ -41,3 +41,6 @@ revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 42 arq
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | sdd/bin/sdd-fluxo.sh loop com --rodada D1 e achado aberto roda, sai 10 e manda para --rodada D2 (tests/test_f88_design_conferido.py:396) | nao | EXTERNAL_REVIEW_20261221-140022 |
 
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 47 arquivos (limiar 8))
+
+Teto (D4), 2026-12-21: Roberto decidiu não fazer a 4ª rodada. O conserto do R2 da rodada 3 (1 linha no sdd-fluxo.sh) vai à
+publicação coberto por teste, sem a 2ª opinião de outro modelo.
