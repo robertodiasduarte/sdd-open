@@ -330,7 +330,7 @@ def data_investigacao(apo, caminho):
     data = apo.data_conferida(texto) if rc == 0 else None
     if data:
         return "conferida em " + data
-    rc, quando, _ = git("log", "-1", "--format=%cs", REF, "--", caminho)
+    rc, quando, _ = git("log", "-1", "--format=%cd", "--date=short", REF, "--", caminho)
     return "gravada em " + quando.strip() if rc == 0 and quando.strip() else "sem data"
 
 

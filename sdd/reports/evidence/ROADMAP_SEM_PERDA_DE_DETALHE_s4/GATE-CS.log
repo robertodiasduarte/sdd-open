@@ -1,0 +1,11 @@
+$ python3 -m unittest test_f33s3_roadmap_quadro.AT002_Json test_f62_apontamento.AT005_Leitor   # depois do conserto
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 22.958s
+
+OK
+AT-002 datas no git 2.20 (PASS 1 · FAIL 0)
+AT-002 documento (PASS 22 · FAIL 0)
+AT-002 chaves fixas (PASS 6 · FAIL 0)
+AT-002 referência quebrada (PASS 1 · FAIL 0)
+[exit=0]
