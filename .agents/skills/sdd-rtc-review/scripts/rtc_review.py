@@ -36,30 +36,33 @@ Uso:
 Exit: 0 ok · 1 reprovado · 3 escopo ausente · 64 uso. Só biblioteca padrão, sem rede.
 """
 import hashlib
-import importlib.util
 import json
 import os
 import sys
+import types
 
 sys.dont_write_bytecode = True
-MOTOR_SHA256 = "2e04acd7-05bbb6df-392b04ec-80cb94a6-8e31a358-acbd3998-2306d0c6-17747b3f"
+MOTOR_SHA256 = "7b319840-921314dd-e991ef30-65a90911-4599a022-eb3b9830-3e65b41f-00b408c0"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
 def _motor():
+    """Lê o motor uma vez, confere o sha256 desses bytes e executa os mesmos bytes: nunca um .pyc de __pycache__,
+    que o Python leria mesmo com a gravação de bytecode desligada, nem um arquivo trocado entre a conferência e a
+    carga."""
     caminho = os.path.join(AQUI, "motor_revisao.py")
     try:
         with open(caminho, "rb") as f:
-            atual = hashlib.sha256(f.read()).hexdigest()
+            dados = f.read()
     except OSError:
-        atual = None
-    if atual != MOTOR_SHA256.replace("-", ""):
+        dados = None
+    if dados is None or hashlib.sha256(dados).hexdigest() != MOTOR_SHA256.replace("-", ""):
         print("  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill")
         print("RESULTADO: MOTOR ALTERADO")
         sys.exit(1)
-    spec = importlib.util.spec_from_file_location("motor_revisao", caminho)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    mod = types.ModuleType("motor_revisao")
+    mod.__file__ = caminho
+    exec(compile(dados, caminho, "exec"), mod.__dict__)
     return mod
 
 

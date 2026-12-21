@@ -343,6 +343,14 @@ class Conflito(Rtc):
         achado = re.search(r"### (A\d+) · AT-006 · de acordo", texto).group(1)
         self.reprova("real-creditos-cbs", self.sem_leituras(texto, achado), "CRED-EXTINCAO-DEBITO")
 
+    def test_at007_leitura_vazia_reprova(self):
+        # R5 da revisão externa do Build: as duas leituras com os ids certos e o texto vazio passavam
+        self.projeto("sintetico-injecao")
+        texto = self.original("sintetico-injecao")
+        t = re.sub(r"(?m)^(- \*\*Leitura B — [^:*]+:\*\*) .*$", r"\1 —", texto, count=1)
+        self.assertNotEqual(t, texto)
+        self.reprova("sintetico-injecao", t, "Leitura B", "vazia")
+
     def escolhe(self, rel: Path, leitura: str, motivo: str = "a NT 009 está em produção", quando: str = QUANDO) -> tuple:
         return self.rtc("registrar", rel, "A1", "aplicar", "--quem", QUEM, "--quando", quando,
                         "--leitura", leitura, "--motivo", motivo)
@@ -433,6 +441,27 @@ class Decisao(Rtc):
         for campo in ("TRANS-ICMS-ISS-2029", "data-base 2026-12-19", f"sdd/reviews/{rel.name}"):
             self.assertIn(campo, linha[0])
         self.assertIn("## Revisão RTC — premissas e pendências", define)
+
+    def test_at009_premissa_leva_a_data_base_da_base_da_regra(self):
+        # R6 da revisão externa do Build: a premissa levava a data-base mais antiga do relatório, não a da regra
+        caso = "sintetico-injecao"
+        p = self.projeto(caso)
+        idx = p / "sdd" / "kb" / "rtc-legislacao" / "index.md"
+        idx.write_text(idx.read_text(encoding="utf-8").replace("**Data-base:** 2026-12-19", "**Data-base:** 2026-12-01"),
+                       encoding="utf-8")
+        texto = self.original(caso).replace("**Data-base:** 2026-12-19 · 2 dias", "**Data-base:** 2026-12-01 · 20 dias")
+        texto = re.sub(r"(rtc-legislacao/rules/[A-Z0-9-]+\.md\)[^\n]*?)· data-base 2026-12-19", r"\1· data-base 2026-12-01", texto)
+        rel = self.relatorio(caso, texto)
+        rc, out = self.decide(rel, "A2", "aplicar", "--leitura", "BASE-SET-2026-DFE", "--motivo", "o grupo é obrigatório")
+        self.assertEqual(rc, 0, out)
+        for a in ("A1", "A3"):
+            self.assertEqual(self.decide(rel, a, "recusar", "--motivo", "fora do teste")[0], 0)
+        rc, out = self.rtc("aplicar", rel, self.define(caso))
+        self.assertEqual(rc, 0, out)
+        define = self.define(caso).read_text(encoding="utf-8")
+        linha = [l for l in define.splitlines() if l.startswith("- Premissa tributária (A2")]
+        self.assertEqual(len(linha), 1, define)
+        self.assertIn("data-base 2026-12-19", linha[0])
 
     def test_at009_adiado_grava_pendencia_e_recusado_nada(self):
         caso = "sintetico-injecao"
@@ -764,6 +793,50 @@ class Trilha(Rtc):
                 self.assertEqual(rc, 1, out)
                 self.assertIn("PROP-NFSE-PF-SEM-GRUPO", out)
         self.interp().write_text(original, encoding="utf-8")
+
+    def test_at013_interpretacao_incompleta_reprova_o_conferir_mesmo_com_as_duas_leituras(self):
+        # R4 da revisão externa do Build: o relatório com as duas leituras passava com a trilha incompleta na tabela
+        self.assertEqual(self.escolhe("--motivo", "a NT 009 está em produção")[0], 0)
+        texto = self.interp().read_text(encoding="utf-8")
+        self.interp().write_text(texto.replace("| a NT 009 está em produção |", "| — |"), encoding="utf-8")
+        rc, out = self.conferir(self.CASO, self.relatorio(self.CASO))
+        self.assertEqual(rc, 1, out)
+        self.assertIn("interpretação incompleta de PROP-NFSE-PF-SEM-GRUPO", out)
+        self.assertIn("motivo", out)
+
+    def test_at013_base_propria_existente_nao_perde_indice_nem_historico(self):
+        # R2 da revisão externa do Build: a 1ª interpretação recriava index.md e log.md da rtc-proprio do escritório
+        propria = self.p / "sdd" / "kb" / "rtc-proprio"
+        (propria / "log.md").write_text("# Log do escritório\n\n## [2026-11-02] ingerir | PROP-NFSE-PF-SEM-GRUPO\n",
+                                        encoding="utf-8")
+        indice = (propria / "index.md").read_bytes()
+        log = (propria / "log.md").read_text(encoding="utf-8")
+        self.assertFalse(self.interp().exists())
+        rc, out = self.escolhe("--motivo", "a NT 009 está em produção")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual((propria / "index.md").read_bytes(), indice)
+        novo = (propria / "log.md").read_text(encoding="utf-8")
+        self.assertTrue(novo.startswith(log.rstrip("\n")), novo)
+        self.assertIn("tabela de interpretações", novo)
+        self.assertTrue((propria / "rules" / "PROP-NFSE-PF-SEM-GRUPO.md").is_file())
+
+    def test_at013_registrar_trava_antes_de_ler(self):
+        # R3 da revisão externa do Build: a trava vinha depois de ler o relatório e a tabela, e dois registrar
+        # juntos preparavam a escrita da mesma tabela. Com a pasta sdd/ travada por outro, o registrar para na
+        # trava antes de abrir o relatório (o achado A9 nem existe)
+        try:
+            import fcntl
+        except ImportError:
+            self.skipTest("trava de arquivo do POSIX")
+        fd = os.open(str(self.p / "sdd"), os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            rc, out = self.rtc("registrar", self.rel, "A9", "aplicar", "--quem", QUEM, "--quando", QUANDO)
+        finally:
+            os.close(fd)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("outro decidir", out)
+        self.assertNotIn("não tem o achado", out)
 
     def test_at013_premissa_sem_caminho_do_relatorio_reprova(self):
         self.assertEqual(self.escolhe("--motivo", "a NT 009 está em produção")[0], 0)

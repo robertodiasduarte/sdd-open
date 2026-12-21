@@ -1,0 +1,22 @@
+# R5 da revisão externa do Build (EXTERNAL_REVIEW_20261220-212452) — vermelho no código antes do conserto (commit 7dcd772f)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at007_leitura_vazia
+
+F
+======================================================================
+FAIL: test_at007_leitura_vazia_reprova (test_f87_rtc_review.Conflito.test_at007_leitura_vazia_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-antes>/tests/test_f87_rtc_review.py", line 352, in test_at007_leitura_vazia_reprova
+    self.reprova("sintetico-injecao", t, "Leitura B", "vazia")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-antes>/tests/test_f87_rtc_review.py", line 87, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 3 achado(s) · 2 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.141s
+
+FAILED (failures=1)

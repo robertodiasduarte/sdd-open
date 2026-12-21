@@ -1,0 +1,19 @@
+# R4 da revisão externa do Build (EXTERNAL_REVIEW_20261220-212452) — vermelho no código antes do conserto (commit 7dcd772f)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at013_interpretacao_incompleta_reprova_o_conferir
+
+F
+======================================================================
+FAIL: test_at013_interpretacao_incompleta_reprova_o_conferir_mesmo_com_as_duas_leituras (test_f87_rtc_review.Trilha.test_at013_interpretacao_incompleta_reprova_o_conferir_mesmo_com_as_duas_leituras)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-antes>/tests/test_f87_rtc_review.py", line 803, in test_at013_interpretacao_incompleta_reprova_o_conferir_mesmo_com_as_duas_leituras
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 2 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.198s
+
+FAILED (failures=1)

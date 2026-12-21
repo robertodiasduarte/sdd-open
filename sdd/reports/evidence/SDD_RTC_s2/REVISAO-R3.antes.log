@@ -1,0 +1,17 @@
+# R3 da revisão externa do Build (EXTERNAL_REVIEW_20261220-212452) — vermelho no código antes do conserto (commit 7dcd772f)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at013_registrar_trava_antes
+
+F
+======================================================================
+FAIL: test_at013_registrar_trava_antes_de_ler (test_f87_rtc_review.Trilha.test_at013_registrar_trava_antes_de_ler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-antes>/tests/test_f87_rtc_review.py", line 838, in test_at013_registrar_trava_antes_de_ler
+    self.assertIn("outro decidir", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'outro decidir' not found in '  → o relatório não tem o achado A9\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.140s
+
+FAILED (failures=1)

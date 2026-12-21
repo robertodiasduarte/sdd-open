@@ -1,0 +1,17 @@
+# R2 da revisão externa do Build (EXTERNAL_REVIEW_20261220-212452) — vermelho no código antes do conserto (commit 7dcd772f)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at013_base_propria_existente
+
+F
+======================================================================
+FAIL: test_at013_base_propria_existente_nao_perde_indice_nem_historico (test_f87_rtc_review.Trilha.test_at013_base_propria_existente_nao_perde_indice_nem_historico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-antes>/tests/test_f87_rtc_review.py", line 817, in test_at013_base_propria_existente_nao_perde_indice_nem_historico
+    self.assertEqual((propria / "index.md").read_bytes(), indice)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'# R[88 chars]r:** Contadora Exemplo\n> **Criada em:** 2026-[1038 chars]e.\n' != b'# R[88 chars]r:** Escrit\xc3\xb3rio fict\xc3\xadcio\n> **Cr[179 chars]e.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.143s
+
+FAILED (failures=1)

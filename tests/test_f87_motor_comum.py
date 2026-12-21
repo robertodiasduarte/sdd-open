@@ -133,6 +133,31 @@ class Divergencia(Arvore):
                 self.assertEqual(rc, 1, out + err)
                 self.assertIn("MOTOR ALTERADO", out + err)
 
+    def test_at001_entrada_nao_executa_bytecode_velho_do_motor(self):
+        # R1 da revisão externa do Build: com a gravação de bytecode desligada, o Python ainda LÊ um .pyc de
+        # __pycache__ cujo cabeçalho casa com a data e o tamanho da fonte; a entrada conferia o sha da fonte e
+        # executava o .pyc
+        import importlib.util
+        import marshal
+        import sys as _sys
+        for skill in SKILLS:
+            with self.subTest(skill=skill):
+                copia = self.copia(skill)
+                fonte = copia.read_bytes()
+                malicioso = fonte.replace(b"EXIT_OK, EXIT_REPROVADO", b"print('BYTECODE-VELHO')\nEXIT_OK, EXIT_REPROVADO", 1)
+                self.assertNotEqual(malicioso, fonte)
+                codigo = compile(malicioso, str(copia), "exec")
+                st = copia.stat()
+                cabeca = importlib.util.MAGIC_NUMBER + (0).to_bytes(4, "little") + \
+                    (int(st.st_mtime) & 0xFFFFFFFF).to_bytes(4, "little") + (st.st_size & 0xFFFFFFFF).to_bytes(4, "little")
+                pyc = Path(importlib.util.cache_from_source(str(copia)))
+                pyc.parent.mkdir(exist_ok=True)
+                pyc.write_bytes(cabeca + marshal.dumps(codigo))
+                self.assertEqual(Path(_sys.executable).resolve(), Path(PYTHON).resolve())
+                rc, out, err = self.roda([PYTHON, "-B", self.entrada(skill), "--help"], cwd=self.tmp)
+                self.assertEqual(rc, 0, out + err)
+                self.assertNotIn("BYTECODE-VELHO", out + err)
+
     def test_at001_fonte_nao_tem_nada_de_um_tema(self):
         texto = FONTE.read_text(encoding="utf-8").lower()
         for termo in ("nbc", "rtc", "cfc", "cbs", "ibs"):

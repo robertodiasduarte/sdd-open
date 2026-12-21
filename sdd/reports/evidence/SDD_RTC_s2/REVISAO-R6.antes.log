@@ -1,0 +1,17 @@
+# R6 da revisão externa do Build (EXTERNAL_REVIEW_20261220-212452) — vermelho no código antes do conserto (commit 7dcd772f)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at009_premissa_leva_a_data_base
+
+F
+======================================================================
+FAIL: test_at009_premissa_leva_a_data_base_da_base_da_regra (test_f87_rtc_review.Decisao.test_at009_premissa_leva_a_data_base_da_base_da_regra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-antes>/tests/test_f87_rtc_review.py", line 464, in test_at009_premissa_leva_a_data_base_da_base_da_regra
+    self.assertIn("data-base 2026-12-19", linha[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'data-base 2026-12-19' not found in '- Premissa tributária (A2 · novo): leitura adotada BASE-SET-2026-DFE: a base de setembro de 2026 dizia que a NF-e sem o grupo IBSCBS seria rejeitada em produção desde 03/08/2026 (a mesma data aparece numa linha antiga do cronograma da NT). — regra NFE-UB12-10-PRODUCAO-SEM-REJEICAO · data-base 2026-12-01 · sdd/reviews/RTC_REVIEW_SINTETICO_INJECAO.md'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.313s
+
+FAILED (failures=1)

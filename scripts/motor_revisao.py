@@ -1215,6 +1215,16 @@ def conferir_conflitos(d, regras, funil_ids, interps, sits):
                 prob.append(f"{at}: cita {rid}, que tem conflito entre fontes ({', '.join(r['conflito_com'])}), e não "
                             f"traz achado com 'Leitura A — {rid}', uma leitura para cada fonte e a força "
                             f"'{FORCA_CONFLITO}'")
+    for a in d["achados"]:
+        for letra, lid, texto in a.get("leituras", []):
+            if not texto.strip() or texto.strip() in VAZIO:
+                prob.append(f"{a['id']}: a Leitura {letra} — {lid} está vazia (diga o que a fonte diz)")
+    for x, s in zip(interps, sits):
+        if s == "incompleta":
+            faltam = [c for c in CAMPOS_INTERPRETACAO if not x[c] or x[c] in VAZIO]
+            prob.append(f"interpretação incompleta de {x['regra'] or '?'} em sdd/kb/{T.propria}/interpretacoes.md: "
+                        + (f"falta {', '.join(faltam)}" if faltam else "campo fora da forma")
+                        + " (registre a decisão de novo com `registrar`)")
     dup = duplicadas(interps, sits)
     for rid, xs in sorted(dup.items()):
         prob.append(f"interpretação duplicada de {rid}: {' · '.join('leitura ' + x['leitura'] for x in xs)}")
@@ -2451,12 +2461,21 @@ def criar_propria(raiz, quem, quando):
     molde = os.path.join(T.skill, *T.textos.get("propria_template", "assets/PROPRIA.md").split("/"))
     idx = ler(molde) if os.path.isfile(molde) else f"# {T.propria}\n\n> **Revisado por:** {{quem}}\n"
     escritas = {
-        os.path.join(pasta, "index.md"): idx.replace("{quem}", quem).replace("{quando}", quando[:10]),
-        os.path.join(pasta, "log.md"): f"# Log — {T.propria}\n\n## [{quando[:10]}] criar | base própria do escritório\n\n"
-                                       f"- criada pelo {T.script} registrar ({quem}, {quando})\n",
         os.path.join(pasta, "interpretacoes.md"): T.textos.get("interpretacoes_titulo", "# Interpretações adotadas")
         + "\n\n" + CAB_INTERPRETACOES,
     }
+    # a base própria que o escritório já tem (regras, índice e histórico, ainda sem interpretação) não é recriada:
+    # só ganha a tabela e uma linha no log
+    cam_idx, cam_log = os.path.join(pasta, "index.md"), os.path.join(pasta, "log.md")
+    if not os.path.isfile(cam_idx):
+        escritas[cam_idx] = idx.replace("{quem}", quem).replace("{quando}", quando[:10])
+    entrada_log = (f"## [{quando[:10]}] criar | tabela de interpretações adotadas\n\n"
+                   f"- criada pelo {T.script} registrar ({quem}, {quando})\n")
+    if os.path.isfile(cam_log):
+        escritas[cam_log] = ler(cam_log).rstrip("\n") + "\n\n" + entrada_log
+    else:
+        escritas[cam_log] = f"# Log — {T.propria}\n\n## [{quando[:10]}] criar | base própria do escritório\n\n" \
+                            f"- criada pelo {T.script} registrar ({quem}, {quando})\n"
     index = os.path.join(raiz, "sdd", "kb", "_index.yaml")
     atual = ler(index) if os.path.isfile(index) else INDEX_NOVO
     entrada = T.textos.get("propria_dominio", f"  {T.propria}:\n    path: {T.propria}/\n").replace(
@@ -2517,6 +2536,11 @@ def cmd_registrar(args):
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])
 
     raiz = raiz_do_relatorio(relatorio, raiz)
+    # a trava antes de ler o relatório e a tabela: dois registrar juntos nunca preparam a escrita da mesma leitura.
+    # No Windows ela fica no index.md de uma base do tema, que o registrar nunca regrava (o 1º registrar regrava
+    # sdd/kb/_index.yaml, e um arquivo aberto não pode ser trocado por os.replace)
+    instaladas = bases_instaladas(raiz)
+    travar_sdd(raiz, os.path.join(raiz, "sdd", "kb", instaladas[0], "index.md") if instaladas else None)
     escopo = exigir_escopo(raiz)
     bases, regras, _ = exigir_bases(raiz)
     rel_txt = ler(relatorio)
@@ -2591,10 +2615,6 @@ def cmd_registrar(args):
     if sem_escrita:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"sem permissão de escrita: {', '.join(sem_escrita)}",
                                                      "nada foi gravado"])
-    # o registrar pode regravar sdd/kb/_index.yaml (a base própria nasce no 1º uso): no Windows, a trava fica no
-    # index.md de uma base do tema, que ele nunca regrava (um arquivo aberto não pode ser trocado por os.replace)
-    instaladas = bases_instaladas(raiz)
-    travar_sdd(raiz, os.path.join(raiz, "sdd", "kb", instaladas[0], "index.md") if instaladas else None)
     try:
         # a interpretação antes do relatório: a decisão só aparece gravada com a trilha já no lugar
         for cam in sorted(escritas, key=lambda c: 1 if c == canon(relatorio) else 0):
@@ -2628,7 +2648,13 @@ def cmd_aplicar(args):
     if prob:
         sair(EXIT_REPROVADO, "DEFINE NÃO ALTERADO", ["o conferir final reprovou o relatório:"] + prob)
     rel_rel = os.path.relpath(canon(relatorio), canon(raiz)).replace(os.sep, "/")
-    data_base = (d.get("data_base") or "").split("·")[0].strip() or "—"
+    data_base_geral = (d.get("data_base") or "").split("·")[0].strip() or "—"
+
+    def data_base_da(rid):
+        """A data-base da base da regra citada (a própria, sem data-base, fica com a mais antiga do relatório)."""
+        r = regras.get(rid)
+        return (data_base_de(raiz, r["base"]) if r else None) or data_base_geral
+
     linhas = []
     for a in d["achados"]:
         dec = a["decisao"] or {}
@@ -2637,11 +2663,11 @@ def cmd_aplicar(args):
             escolhida = dec.get("leitura")
             texto = next((x[2] for x in a["leituras"] if x[1] == escolhida), "")
             linhas.append(f"- Premissa tributária ({rotulo}): leitura adotada {escolhida}: {uma_linha(texto)} — regra "
-                          f"{a['leituras'][0][1]} · data-base {data_base} · {rel_rel}")
+                          f"{a['leituras'][0][1]} · data-base {data_base_da(a['leituras'][0][1])} · {rel_rel}")
         elif dec.get("decisao") == "aplicar" and a.get("tipo") == "recomendação":
             regra = a["regras"][0] if a["regras"] else "—"
             linhas.append(f"- Premissa tributária ({rotulo}): {uma_linha(a.get('premissa'))} — regra {regra} · "
-                          f"data-base {data_base} · {rel_rel}")
+                          f"data-base {data_base_da(regra)} · {rel_rel}")
         elif dec.get("decisao") == "adiar":
             linhas.append(f"- Pendência adiada ({rotulo}): {uma_linha(a['forca_txt'])} — motivo: "
                           f"{uma_linha(dec.get('motivo'))} · {rel_rel}")
