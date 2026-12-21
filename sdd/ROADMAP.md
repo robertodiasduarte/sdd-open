@@ -67,6 +67,14 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
+## F91 Sessão no navegador e script de terceiro na revisão de segurança
+- features: SESSAO_NAVEGADOR_REVISAO_SEGURANCA
+- proxima: /sdd-brainstorm com o anexo PROPOSTA; antes da Ronda (F67)
+- por que: obrigatória por segurança: a revisão aprova o app que guarda a sessão no armazenamento do navegador e não confere script de outro site
+- apetite: 24 h
+- prioridade: alta
+- esforco: girafa
+
 ## F67 Ronda de segurança: a nota da plataforma ao abrir a frente
 - features: RONDA_SEGURANCA
 - depois de: F63
