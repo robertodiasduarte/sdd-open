@@ -426,3 +426,4 @@ corte: v2.31.1
 - por que: o DESIGN chega ao Build com faltas que a máquina poderia achar, e a revisão do DESIGN se perde em 'não registrada'
 - prioridade: alta
 - esforco: elefante
+- branch: f88-sdd-design-conferido
