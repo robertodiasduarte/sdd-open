@@ -84,6 +84,9 @@ SEM_PATH_SEM_FERRAMENTA = (WINDOWS, "PATH sem uma ferramenta: no Windows o PATH 
                                     "executável chamado por link não acha as DLLs ao lado), e a pasta traz a ferramenta junto")
 SEM_ARGV_COM_QUEBRA = (WINDOWS, "argumento com quebra de linha: no Windows a linha de comando o parte em dois")
 SEM_PTY = (WINDOWS, "pty: o Windows não tem terminal POSIX (termios)")
+SEM_GH_FALSO = (WINDOWS, "gh de mentira: no Windows um script sem extensão não vira executável para o subprocess; o robô do "
+                         "CFC roda no Linux do GitHub")
+SEM_RECUSA_RAPIDA = (WINDOWS, "conexão recusada: o Windows tenta de novo por cerca de 2 s antes de recusar, e a falha vira lentidão")
 SEM_FIFO = (not hasattr(os, "mkfifo"), "fifo (os.mkfifo): o Windows não tem pipe com nome no sistema de arquivos")
 SO_NO_WINDOWS = (WINDOWS, "caminho C:\\…: só o Windows tem letra de unidade")   # para skipUnless
 SEM_PACOTE_ANTIGO = (WINDOWS, "pacote real anterior à v2.16.1: o init dele não roda no Git Bash do Windows (o porte é "

@@ -19,5 +19,5 @@ avisos:
   - "o avaliador do ciclo 3 ficou em NEEDS_WORK pelo risco aceito acima; os outros pontos que ele deixou ficam para a próxima fatia: endurecer a lista de países, a lista de palavras do AT-013 e 3 caminhos cortados nos catálogos"
   - "o Verify Gate rodou no Terminal do Roberto: no Claude Code a proteção do rm faz test_python_resolver estourar o tempo"
   - "o robô mensal do CFC só roda no GitHub depois da publicação; o 1º disparo à mão (workflow_dispatch) valida a rede do runner"
-  - "Windows não conferido aqui; o CI roda no Windows em paralelo à release"
+  - "a 1ª publicação da v2.63.0 (commit e829d86f) foi barrada pela CI do Windows e não virou Release: a trava do decidir criava um arquivo na base do aluno, e dois testes (gh de mentira e conexão recusada) não valiam no Windows; consertado no commit 8241396a, com a tag v2.63.0 apagada e recriada no commit corrigido, a pedido do Roberto"
   - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml); a suíte inteira do Verify Gate cobre os testes"
