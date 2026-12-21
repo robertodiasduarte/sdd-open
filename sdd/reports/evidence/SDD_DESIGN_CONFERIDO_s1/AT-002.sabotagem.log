@@ -6,9 +6,9 @@ $ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_d
 FAIL: test_at002_repetido_sem_file_e_linha_sem_numero_reprovam (test_f88_design_conferido.AT002Manifest) (caso='# repetido')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.YhtMQm/copia/tests/test_f88_design_conferido.py", line 163, in test_at002_repetido_sem_file_e_linha_sem_numero_reprovam
+  File "<temporario>/sdd-sabotagem.YhtMQm/copia/tests/test_f88_design_conferido.py", line 163, in test_at002_repetido_sem_file_e_linha_sem_numero_reprovam
     self.assertIn(frase, err)
-AssertionError: 'repetida' not found in '🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-iqk4l8ml/features/DESIGN_X.md: **Total Files:** 2, mas o manifest tem 1 linhas\nRESULTADO: VERMELHO\n→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo\n'
+AssertionError: 'repetida' not found in '🛑 <temporario>/sdd-open-iqk4l8ml/features/DESIGN_X.md: **Total Files:** 2, mas o manifest tem 1 linhas\nRESULTADO: VERMELHO\n→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo\n'
 
 ----------------------------------------------------------------------
 Ran 3 tests in 2.376s

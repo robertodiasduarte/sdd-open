@@ -4,9 +4,9 @@ EEE
 ERROR: test_at009_os_3_caminhos_dao_o_guia (test_f88_design_conferido.Revisor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 589, in test_at009_os_3_caminhos_dao_o_guia
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 589, in test_at009_os_3_caminhos_dao_o_guia
     guia = ler(GUIA)
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 50, in ler
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 50, in ler
     return Path(p).read_text(encoding="utf-8")
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
     with self.open(mode='r', encoding=encoding, errors=errors) as f:
@@ -14,13 +14,13 @@ Traceback (most recent call last):
     return io.open(self, mode, buffering, encoding, errors, newline,
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
     return self._accessor.open(self, flags, mode)
-FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/sdd/review/prompts/v2/reviewer-design.md'
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto-antes>/sdd/review/prompts/v2/reviewer-design.md'
 
 ======================================================================
 ERROR: test_at009_paths_com_codigo_e_revisao_do_codigo (test_f88_design_conferido.Revisor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 626, in test_at009_paths_com_codigo_e_revisao_do_codigo
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 626, in test_at009_paths_com_codigo_e_revisao_do_codigo
     self.assertEqual(meta(self.pasta(r))["guia_revisor"], "-")
 KeyError: 'guia_revisor'
 
@@ -28,7 +28,7 @@ KeyError: 'guia_revisor'
 ERROR: test_at009_revisao_do_codigo_continua_igual (test_f88_design_conferido.Revisor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 617, in test_at009_revisao_do_codigo_continua_igual
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 617, in test_at009_revisao_do_codigo_continua_igual
     self.assertEqual(meta(self.pasta(r))["guia_revisor"], "-")
 KeyError: 'guia_revisor'
 

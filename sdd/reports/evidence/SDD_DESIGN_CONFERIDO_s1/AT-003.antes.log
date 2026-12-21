@@ -4,17 +4,17 @@ FF
 FAIL: test_at003_avisos_nao_mudam_o_exit (test_f88_design_conferido.AT003Avisos)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 227, in test_at003_avisos_nao_mudam_o_exit
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 227, in test_at003_avisos_nao_mudam_o_exit
     self.assertIn("⚠️", out)
-AssertionError: '⚠️' not found in '✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-0866bbnr/features/DESIGN_X.md: DESIGN válido\n'
+AssertionError: '⚠️' not found in '✅ <temporario>/sdd-open-0866bbnr/features/DESIGN_X.md: DESIGN válido\n'
 
 ======================================================================
 FAIL: test_at003_campo_de_adr_e_tamanho (test_f88_design_conferido.AT003Avisos)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 245, in test_at003_campo_de_adr_e_tamanho
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 245, in test_at003_campo_de_adr_e_tamanho
     self.assertIn("Decision 1 sem **Rationale:**", out)
-AssertionError: 'Decision 1 sem **Rationale:**' not found in '✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-m4ovcohh/features/DESIGN_X.md: DESIGN válido\n'
+AssertionError: 'Decision 1 sem **Rationale:**' not found in '✅ <temporario>/sdd-open-m4ovcohh/features/DESIGN_X.md: DESIGN válido\n'
 
 ----------------------------------------------------------------------
 Ran 2 tests in 0.147s

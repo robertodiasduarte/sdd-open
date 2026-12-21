@@ -4,7 +4,7 @@ FFF
 FAIL: test_at008_a_release_roda_o_comando_e_pergunta_d3 (test_f88_design_conferido.AT008Release)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 554, in test_at008_a_release_roda_o_comando_e_pergunta_d3
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 554, in test_at008_a_release_roda_o_comando_e_pergunta_d3
     self.assertIn("bash sdd/bin/sdd-fluxo.sh revisao-design sdd/features/DEFINE_{F}.md", item8)
 AssertionError: 'bash sdd/bin/sdd-fluxo.sh revisao-design sdd/features/DEFINE_{F}.md' not found in '8. **Review externo (obrigatório, com dispensa registrada):** `bash sdd/bin/adversarial-review.sh --conferir`\n   — confere se a revisão mais nova de `review.output_dir` é **desta** versão do código (mesmo\n   `diff_sha256`) e completou. Exit 0 ⇒ guarde a linha `review_externo: …` que ele imprimiu para o\n   ledger. Exit 2 ⇒ antes do bloco do OK; se os revisores não estão\n   configurados (`adversarial-review.sh --dry-run` sai 64 "nenhum revisor") ou a credencial de uma engine falta,\n   ofereça **antes** a skill `sdd-configurar-revisores` (a pergunta `[D2 · muda o produto]` de\n   `references/como-falar.md`); configurada, rode a revisão. Depois disso, ou se o aluno não quer configurar, faça a\n   pergunta própria `[D3 · muda a regra do método]` de `references/como-falar.md`: **rodar agora** (o script sem `--conferir`, com `--feature {F}`, e o\n   `--conferir` de novo) ou **publicar sem revisão** (o motivo da pessoa vira\n   `review_externo: dispensado — <motivo>`). 2º revisor acionado e sem resultado ⇒ rode de novo com\n   outra engine ou registre a dispensa dele com `--aceitar-sem-revisor2 "<motivo>"`. O OK continua\n   sendo uma pergunta só: a dispensa é decidida antes dele. Com revisão feita (não dispensada), confira\n   também o ledger da revisão: `bash sdd/bin/ledger-revisao-lint.sh sdd/reviews/LEDGER_REVISAO_{F}.md` —\n   exit 2 ⇒ **abortar**, citando cada `arquivo:linha` (achado sem a marca `dano`, `sim` sem o teste citado);\n   exit 64 ⇒ o arquivo não existe ou está vazio: grave as linhas das rodadas pelo molde\n   `sdd/templates/LEDGER_REVISAO_TEMPLATE.md` (rodada sem achados: `sem achados: rodada=N <pasta>`) e\n   rode de novo. Sem esse registro, o custo por falha real de cada engine não se mede (`eval-revisores.sh`). Conserto de\n   defeito de frente já publicada ⇒ a linha `escapou:` do molde no ledger da frente de origem (diz se a regra do 2º revisor volta atrás).\n\n'
 
@@ -12,7 +12,7 @@ AssertionError: 'bash sdd/bin/sdd-fluxo.sh revisao-design sdd/features/DEFINE_{F
 FAIL: test_at008_ledger_da_release (test_f88_design_conferido.AT008Release) (caso='sem a linha')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
     self.assertEqual(rc, exitc, out)
 AssertionError: 64 != 2 :   sdd-fluxo.sh review-design <DESIGN.md>
       0 EXIGIDO (≥ 3 arquivos novos no File Manifest, ou superfície de segurança: termo fixo,
@@ -45,7 +45,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at008_ledger_da_release (test_f88_design_conferido.AT008Release) (caso='dispensa com motivo')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
     self.assertEqual(rc, exitc, out)
 AssertionError: 64 != 0 :   sdd-fluxo.sh review-design <DESIGN.md>
       0 EXIGIDO (≥ 3 arquivos novos no File Manifest, ou superfície de segurança: termo fixo,
@@ -78,7 +78,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at008_ledger_da_release (test_f88_design_conferido.AT008Release) (caso='dispensa sem motivo')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
     self.assertEqual(rc, exitc, out)
 AssertionError: 64 != 2 :   sdd-fluxo.sh review-design <DESIGN.md>
       0 EXIGIDO (≥ 3 arquivos novos no File Manifest, ou superfície de segurança: termo fixo,
@@ -111,7 +111,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at008_ledger_da_release (test_f88_design_conferido.AT008Release) (caso='dispensa vazia')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
     self.assertEqual(rc, exitc, out)
 AssertionError: 64 != 2 :   sdd-fluxo.sh review-design <DESIGN.md>
       0 EXIGIDO (≥ 3 arquivos novos no File Manifest, ou superfície de segurança: termo fixo,
@@ -144,7 +144,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at008_ledger_da_release (test_f88_design_conferido.AT008Release) (caso='valor que não confere')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
     self.assertEqual(rc, exitc, out)
 AssertionError: 64 != 2 :   sdd-fluxo.sh review-design <DESIGN.md>
       0 EXIGIDO (≥ 3 arquivos novos no File Manifest, ou superfície de segurança: termo fixo,
@@ -177,7 +177,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at008_ledger_da_release (test_f88_design_conferido.AT008Release)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 545, in test_at008_ledger_da_release
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 545, in test_at008_ledger_da_release
     self.assertEqual(self.rd(r, "--ledger", self.rel(r, valor))[0], 0)
 AssertionError: 64 != 0
 
@@ -185,7 +185,7 @@ AssertionError: 64 != 0
 FAIL: test_at008_valores_sem_ledger (test_f88_design_conferido.AT008Release)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 499, in test_at008_valores_sem_ledger
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 499, in test_at008_valores_sem_ledger
     self.assertEqual(rc, 2, out)
 AssertionError: 64 != 2 :   sdd-fluxo.sh review-design <DESIGN.md>
       0 EXIGIDO (≥ 3 arquivos novos no File Manifest, ou superfície de segurança: termo fixo,

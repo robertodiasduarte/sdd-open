@@ -6,7 +6,7 @@ $ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_d
 FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='CONTINUAR')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
+  File "<temporario>/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
     self.assertEqual(ler(led), antes)
 AssertionError: '# Le[220 chars]0 |\nconcluída: rodada=D1 design_sha256=07caf3[88 chars]00\n' != '# Le[220 chars]0 |\n'
   # Ledger da revisão — X
@@ -21,7 +21,7 @@ AssertionError: '# Le[220 chars]0 |\nconcluída: rodada=D1 design_sha256=07caf3[
 FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='BLOQUEADO')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
+  File "<temporario>/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
     self.assertEqual(ler(led), antes)
 AssertionError: '# Le[116 chars]--|\nconcluída: rodada=D3 design_sha256=07caf3[88 chars]00\n' != '# Le[116 chars]--|\n'
   # Ledger da revisão — X
@@ -35,7 +35,7 @@ AssertionError: '# Le[116 chars]--|\nconcluída: rodada=D3 design_sha256=07caf3[
 FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='AGUARDANDO_RECIBO')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
+  File "<temporario>/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
     self.assertEqual(ler(led), antes)
 AssertionError: '# Le[230 chars]0 |\nconcluída: rodada=D1 design_sha256=07caf3[88 chars]00\n' != '# Le[230 chars]0 |\n'
   # Ledger da revisão — X

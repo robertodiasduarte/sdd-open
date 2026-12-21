@@ -6,7 +6,7 @@ $ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_d
 FAIL: test_at008_ledger_da_release (test_f88_design_conferido.AT008Release) (caso='dispensa sem motivo')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.4r2RJ0/copia/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
+  File "<temporario>/sdd-sabotagem.4r2RJ0/copia/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
     self.assertEqual(rc, exitc, out)
 AssertionError: 0 != 2 : ✅ revisao_design: dispensada — ok
 
@@ -15,7 +15,7 @@ AssertionError: 0 != 2 : ✅ revisao_design: dispensada — ok
 FAIL: test_at008_ledger_da_release (test_f88_design_conferido.AT008Release) (caso='dispensa vazia')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.4r2RJ0/copia/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
+  File "<temporario>/sdd-sabotagem.4r2RJ0/copia/tests/test_f88_design_conferido.py", line 541, in test_at008_ledger_da_release
     self.assertEqual(rc, exitc, out)
 AssertionError: 0 != 2 : ✅ revisao_design: dispensada — 
 

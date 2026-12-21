@@ -4,10 +4,10 @@ F
 FAIL: test_at002_dependencies_pelo_cabecalho_e_o_ciclo_continua_reprovado (test_f88_design_conferido.AT002Manifest)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 170, in test_at002_dependencies_pelo_cabecalho_e_o_ciclo_continua_reprovado
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 170, in test_at002_dependencies_pelo_cabecalho_e_o_ciclo_continua_reprovado
     self.assertEqual(rc, 0, out + err)   # a coluna Notas (números) não é lida como dependência
-AssertionError: 1 != 0 : 🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-l_opqrra/features/DESIGN_X.md: linha 1 do manifest depende da linha 9, que não existe
-🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-l_opqrra/features/DESIGN_X.md: linha 2 do manifest depende da linha 7, que não existe
+AssertionError: 1 != 0 : 🛑 <temporario>/sdd-open-l_opqrra/features/DESIGN_X.md: linha 1 do manifest depende da linha 9, que não existe
+🛑 <temporario>/sdd-open-l_opqrra/features/DESIGN_X.md: linha 2 do manifest depende da linha 7, que não existe
 RESULTADO: VERMELHO
 → corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
 
@@ -16,26 +16,26 @@ RESULTADO: VERMELHO
 FAIL: test_at002_repetido_sem_file_e_linha_sem_numero_reprovam (test_f88_design_conferido.AT002Manifest) (caso='# repetido')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 163, in test_at002_repetido_sem_file_e_linha_sem_numero_reprovam
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 163, in test_at002_repetido_sem_file_e_linha_sem_numero_reprovam
     self.assertIn(frase, err)
-AssertionError: 'repetida' not found in '🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-255q29qe/features/DESIGN_X.md: **Total Files:** 2, mas o manifest tem 1 linhas\nRESULTADO: VERMELHO\n→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo\n'
+AssertionError: 'repetida' not found in '🛑 <temporario>/sdd-open-255q29qe/features/DESIGN_X.md: **Total Files:** 2, mas o manifest tem 1 linhas\nRESULTADO: VERMELHO\n→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo\n'
 
 ======================================================================
 FAIL: test_at002_repetido_sem_file_e_linha_sem_numero_reprovam (test_f88_design_conferido.AT002Manifest) (caso='sem File')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 162, in test_at002_repetido_sem_file_e_linha_sem_numero_reprovam
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 162, in test_at002_repetido_sem_file_e_linha_sem_numero_reprovam
     self.assertEqual(rc, 1, out + err)
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-255q29qe/features/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ <temporario>/sdd-open-255q29qe/features/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
 FAIL: test_at002_repetido_sem_file_e_linha_sem_numero_reprovam (test_f88_design_conferido.AT002Manifest) (caso='linha sem #')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 162, in test_at002_repetido_sem_file_e_linha_sem_numero_reprovam
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 162, in test_at002_repetido_sem_file_e_linha_sem_numero_reprovam
     self.assertEqual(rc, 1, out + err)
-AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-255q29qe/features/DESIGN_X.md: DESIGN válido
+AssertionError: 0 != 1 : ✅ <temporario>/sdd-open-255q29qe/features/DESIGN_X.md: DESIGN válido
 
 
 ======================================================================
@@ -43,7 +43,7 @@ FAIL: test_at002_tarefas_do_drive_iguais_ao_total (test_f88_design_conferido.AT0
 Para cada DESIGN de fixture que o lint aprova, o sdd-drive.sh semeia tantas tarefas quanto o Total Files.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 201, in test_at002_tarefas_do_drive_iguais_ao_total
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 201, in test_at002_tarefas_do_drive_iguais_ao_total
     self.assertEqual(self.lint(texto)[0], 0, nome)
 AssertionError: 1 != 0 : 2ª tabela na seção
 

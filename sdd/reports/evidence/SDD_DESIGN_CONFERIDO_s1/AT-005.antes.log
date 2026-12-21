@@ -4,7 +4,7 @@ FFFF
 FAIL: test_at005_entradas_erradas_saem_64_sem_gravar (test_f88_design_conferido.AT005Conclusao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 388, in test_at005_entradas_erradas_saem_64_sem_gravar
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 388, in test_at005_entradas_erradas_saem_64_sem_gravar
     self.assertIn("DESIGN ilegível", self.fluxo("loop", *casos["DESIGN ausente"])[1])
 AssertionError: 'DESIGN ilegível' not found in '🛑 sdd-fluxo: argumento inesperado: --design\nRESULTADO: ERRO DE USO\n→ rode `sdd-fluxo.sh` sem argumentos para ver o uso.\n'
 
@@ -12,7 +12,7 @@ AssertionError: 'DESIGN ilegível' not found in '🛑 sdd-fluxo: argumento inesp
 FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='CONTINUAR')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 366, in test_at005_outros_estados_nao_gravam
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 366, in test_at005_outros_estados_nao_gravam
     self.assertEqual(rc, exitc, out)
 AssertionError: 64 != 10 : 🛑 sdd-fluxo: argumento inesperado: --design
 RESULTADO: ERRO DE USO
@@ -23,7 +23,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='BLOQUEADO')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 366, in test_at005_outros_estados_nao_gravam
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 366, in test_at005_outros_estados_nao_gravam
     self.assertEqual(rc, exitc, out)
 AssertionError: 64 != 20 : 🛑 sdd-fluxo: argumento inesperado: --design
 RESULTADO: ERRO DE USO
@@ -34,7 +34,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='AGUARDANDO_RECIBO')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 366, in test_at005_outros_estados_nao_gravam
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 366, in test_at005_outros_estados_nao_gravam
     self.assertEqual(rc, exitc, out)
 AssertionError: 64 != 30 : 🛑 sdd-fluxo: argumento inesperado: --design
 RESULTADO: ERRO DE USO
@@ -45,7 +45,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 369, in test_at005_outros_estados_nao_gravam
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 369, in test_at005_outros_estados_nao_gravam
     self.assertIn("--rodada D2.", self.fluxo("loop", "--review", rev, "--ledger", self.ledger(
 AssertionError: '--rodada D2.' not found in '🛑 sdd-fluxo: argumento inesperado: --design\nRESULTADO: ERRO DE USO\n→ rode `sdd-fluxo.sh` sem argumentos para ver o uso.\n'
 
@@ -53,7 +53,7 @@ AssertionError: '--rodada D2.' not found in '🛑 sdd-fluxo: argumento inesperad
 FAIL: test_at005_pronto_grava_a_conclusao_e_o_lint_aceita (test_f88_design_conferido.AT005Conclusao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 332, in test_at005_pronto_grava_a_conclusao_e_o_lint_aceita
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 332, in test_at005_pronto_grava_a_conclusao_e_o_lint_aceita
     self.assertEqual(rc, 0, out)
 AssertionError: 64 != 0 : 🛑 sdd-fluxo: argumento inesperado: --design
 RESULTADO: ERRO DE USO
@@ -64,7 +64,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at005_zero_achados_cria_o_ledger (test_f88_design_conferido.AT005Conclusao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 347, in test_at005_zero_achados_cria_o_ledger
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 347, in test_at005_zero_achados_cria_o_ledger
     self.assertEqual(rc, 0, out)
 AssertionError: 64 != 0 : 🛑 sdd-fluxo: argumento inesperado: --design
 RESULTADO: ERRO DE USO

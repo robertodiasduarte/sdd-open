@@ -4,7 +4,7 @@ FFE
 ERROR: test_at010_um_registro_so_no_drive_na_skill_e_nos_moldes (test_f88_design_conferido.AT010Produtores)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 690, in test_at010_um_registro_so_no_drive_na_skill_e_nos_moldes
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 690, in test_at010_um_registro_so_no_drive_na_skill_e_nos_moldes
     acao = re.search(r'"REVISAO_DESIGN": \((.*?)\),\n', drive, re.S).group(1)
 AttributeError: 'NoneType' object has no attribute 'group'
 
@@ -12,9 +12,9 @@ AttributeError: 'NoneType' object has no attribute 'group'
 FAIL: test_at010_exemplo_do_advisor_ledger_passa_no_seguir (test_f88_design_conferido.AT010Produtores) (produtor='ADVISOR_CONSULT.md')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 658, in test_at010_exemplo_do_advisor_ledger_passa_no_seguir
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 658, in test_at010_exemplo_do_advisor_ledger_passa_no_seguir
     exemplo = self.bloco(ler(p), "## Advisor Ledger")
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 652, in bloco
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 652, in bloco
     assert m, comeco
 AssertionError: ## Advisor Ledger
 
@@ -22,9 +22,9 @@ AssertionError: ## Advisor Ledger
 FAIL: test_at010_exemplo_do_advisor_ledger_passa_no_seguir (test_f88_design_conferido.AT010Produtores) (produtor='advisor-review.md')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 658, in test_at010_exemplo_do_advisor_ledger_passa_no_seguir
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 658, in test_at010_exemplo_do_advisor_ledger_passa_no_seguir
     exemplo = self.bloco(ler(p), "## Advisor Ledger")
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 652, in bloco
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 652, in bloco
     assert m, comeco
 AssertionError: ## Advisor Ledger
 
@@ -32,7 +32,7 @@ AssertionError: ## Advisor Ledger
 FAIL: test_at010_exemplo_do_advisor_ledger_passa_no_seguir (test_f88_design_conferido.AT010Produtores)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 671, in test_at010_exemplo_do_advisor_ledger_passa_no_seguir
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 671, in test_at010_exemplo_do_advisor_ledger_passa_no_seguir
     self.assertNotIn("### Advisor Ledger", ler(CONSULT))
 AssertionError: '### Advisor Ledger' unexpectedly found in '# Fragment: ADVISOR CONSULT — contrato do review adversarial de 2º vendor\n\n> **Uso:** sempre que uma consulta formal ao advisor (review de 2º vendor) for disparada\n> nos pontos do SDD — DESIGN pré-build (`design.md`), rescue de gate teimoso (`build.md`),\n> review pré-release (`release.md`). O **QUANDO** consultar é política própria\n> (memória `feedback_codex_review_quando_vale`); este fragment define o **FORMATO** da\n> consulta, da resposta e da disposição das notas.\n> Consulta informal/exploratória continua livre — o contrato vale para os pontos formais.\n\n---\n\n## 1. O que vai NA consulta (compilado pelo orquestrador)\n\n```markdown\nTIPO: plan-review (DESIGN pré-build) | delivery-review (pós-build/pré-release)\n      | conflito (resultados se contradizem) | judgment call\nTAREFA + CRITÉRIOS DE SUCESSO: {colados do DEFINE — Verify Gate + acceptance criteria}\nPERGUNTA: {UMA pergunta focada — nunca "revise tudo"}\nMATERIAL: {o diff/DESIGN/output, inline}\n```\n\nUma consulta = uma pergunta. Se há duas perguntas, são duas consultas (ou a segunda não\nmerecia o advisor).\n\n## 2. Formato de resposta EXIGIDO (anexar verbatim ao prompt do advisor)\n\n```text\nResponda EXATAMENTE neste formato, máximo 300 palavras no total:\n\n1. VERDICT — 1 linha (ex.: "shippable com 1 fix" / "não shipe: risco X" /\n   "abordagem errada: reconsiderar Y").\n2. TOP RISKS — 1 a 3 pontos de falha, RANQUEADOS por severidade. Nunca mais de 3.\n3. SPECIFIC FIXES — mudanças concretas, citando arquivo/linha/trecho. Nada vago.\n4. WHAT TO IGNORE — o que está sendo superestimado e NÃO deve virar trabalho.\n\nNão reescreva o material. Não elogie (se está bom, 1 linha no VERDICT basta).\nGaste palavras apenas onde elas mudam uma decisão.\n```\n\n**Por quê este formato:** o teto de 3 risks força ranqueamento (o HIGH não se perde no meio\nde 15 nits); o `WHAT TO IGNORE` auto-calibra o reviewer — é difícil inflar achados quando a\nprópria resposta precisa declarar quais não importam.\n\n## 3. Disposição das notas (obrigatória — Advisor Ledger)\n\n**Toda nota do advisor recebe UM dos três vereditos, por escrito. Nunca descartada em silêncio.**\n\nTabela no report da fase (BUILD_REPORT / relatório do release / DESIGN changelog):\n\n```markdown\n### Advisor Ledger\n\n| # | Nota | Severidade | Veredito | Evidência |\n|---|------|-----------|----------|-----------|\n| 1 | {resumo 1 linha} | HIGH | APLICADA | commit `abc123` |\n| 2 | {resumo 1 linha} | MED  | REBATIDA_EVIDENCIA | `scripts/x.sh:42` — a linha já trata o caso |\n| 3 | {resumo 1 linha} | LOW  | REBATIDA_ESCOPO | fora do slice; backlog: {onde ficou registrado} |\n```\n\n### Os três vereditos (ônus de prova SIMÉTRICO)\n\n| Veredito | Quando | Evidência EXIGIDA |\n|---|---|---|\n| **APLICADA** | a nota procede e virou mudança | commit/arquivo do fix, ou item de checklist/automação criado (MED/LOW vira fix, automação ou checklist — nunca "aceito e esquecido") |\n| **REBATIDA_EVIDENCIA** | a nota é falsa ou mal caracterizada, e **existe código que a contradiz** | **`arquivo:linha` obrigatório** apontando o trecho que refuta. Sem citação, este veredito é proibido |\n| **REBATIDA_ESCOPO** | a nota procede mas está **fora do slice** | **item de backlog criado**, com onde foi registrado. Nunca é descarte |\n\n**Por que três, e por que evidência dos dois lados:** o formato anterior (`APLICADA｜REBATIDA`)\nera assimétrico — acusar exigia `arquivo:linha`, mas rebater bastava "motivo de 1 linha". É o\n**Caso B** medido no paper Adversarial Review (arXiv:2608.18167): o crítico cede a uma rebatida\nfraca e o bug real some do processo (F1 despenca para 0.286). Restringir o veredito a três\nopções com ônus simétrico é a correção medida no paper — F1 0.457 → 0.533 com a **mesma** dupla\nrevisor+auditor. Custa uma linha a mais de disciplina e impede que "não é bem assim" enterre\num achado válido.\n\n**Regra de rebaixamento:** se você escreveu `REBATIDA_EVIDENCIA` mas não consegue citar\n`arquivo:linha` que contradiga, o veredito correto é `REBATIDA_ESCOPO` (se for escopo) ou\n`APLICADA` (se, no fundo, a nota procede). Discordância sem evidência não é neutra — é a\nfalha que este ledger existe para prevenir.\n\n- Itens do bloco `WHAT TO IGNORE` do advisor não entram no ledger (já são a disposição deles).\n- Uma nota rebatida hoje, com evidência registrada, é ouro quando o mesmo tema reaparece.\n\n## 4. Proveniência do engine (obrigatória quando houve fallback)\n\nO `sdd/bin/adversarial-review.sh` declara em `META.txt` (`<papel>_engine_default` × `_engine_efetivo`) e no resumo qual engine rodou\ncada papel. **Se o engine default não rodou, o ledger diz isso** — uma linha antes da tabela:\n\n```markdown\n> ⚠️ Fallback de engine: o auditor default (`engine-a`) não rodou (cota esgotada).\n> Esta auditoria foi produzida por `engine-b`.\n```\n\nSilenciar a troca transforma o ledger em falso-verde: um artefato auditado por um engine de\nreserva parece idêntico a um auditado pelo default medido. Mesmo princípio do precedente\nprovedor de mensageria — aceitação registrada não é entrega.\n'
 
@@ -40,9 +40,9 @@ AssertionError: '### Advisor Ledger' unexpectedly found in '# Fragment: ADVISOR 
 FAIL: test_at010_inventario_da_web_passa_no_lint (test_f88_design_conferido.AT010Produtores)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 675, in test_at010_inventario_da_web_passa_no_lint
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 675, in test_at010_inventario_da_web_passa_no_lint
     exemplo = self.bloco(texto, "## LLM Prompts")
-  File "/private/tmp/claude-501/s/477045417740/scratchpad/antes-f88/tests/test_f88_design_conferido.py", line 652, in bloco
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 652, in bloco
     assert m, comeco
 AssertionError: ## LLM Prompts
 
