@@ -25,3 +25,10 @@ claude no R1 (refutado), diversidade vendor.
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=1 | sdd/bin/sdd-fluxo.sh highs_abertos: `len(c) < 4` é conferido antes de ler c[0] a c[3] | nao | EXTERNAL_REVIEW_20261221-072820 |
 
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 42 arquivos (limiar 8))
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | MED | REBATIDA_EVIDENCIA | rodada=2 | o mesmo R3 da rodada 1: `git ls-files sdd/config.yaml` vazio, arquivo local fora de commit | nao | EXTERNAL_REVIEW_20261221-073355 |
+| R2 | MED | APLICADA | rodada=2 | teste: `test_at005_ledger_terminando_em_cerca_aberta_nao_recebe_conclusao` (REVISAO-r2-R2.antes.log vermelho, REVISAO-r2-R2.log verde); o loop sai 64 sem gravar; a falha antiga era segura (o seguir parava) | nao | EXTERNAL_REVIEW_20261221-073355 |
+
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 42 arquivos (limiar 8))

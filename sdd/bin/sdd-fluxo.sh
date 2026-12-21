@@ -744,7 +744,11 @@ def _loop():
         try:
             existe = os.path.exists(ledger)
             atual = open(ledger, "rb").read() if existe else b""
-            if linha not in sem_cerca(atual.decode("utf-8", "replace")).replace("\r\n", "\n").split("\n"):
+            visivel = sem_cerca(atual.decode("utf-8", "replace").replace("\r\n", "\n") + "\nfim")
+            if not visivel.endswith("\nfim"):   # a linha gravada no fim cairia dentro da cerca: o seguir não a veria
+                sai64("o ledger %s termina num bloco cercado sem fechamento: feche a cerca e rode o loop de novo"
+                      % ledger)
+            if linha not in visivel.split("\n"):
                 feat_l = re.sub(r"^LEDGER_REVISAO_|\.md$", "", os.path.basename(ledger))
                 novo = b"" if existe else ("# Ledger da revisão — %s\n\n" % feat_l).encode("utf-8")
                 if atual and not atual.endswith(b"\n"):

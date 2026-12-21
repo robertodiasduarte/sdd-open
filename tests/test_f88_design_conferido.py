@@ -354,6 +354,19 @@ class AT005Conclusao(Fluxo):
         rc, saida, err = self.roda([BASH, RAIZ / "sdd/bin/ledger-revisao-lint.sh", led], self.tmp)
         self.assertEqual(rc, 0, saida + err)
 
+    def test_at005_ledger_terminando_em_cerca_aberta_nao_recebe_conclusao(self):
+        """Revisão do código, rodada 2, R2: a conclusão gravada dentro de uma cerca aberta seria invisível ao seguir."""
+        rev, d = self.review_vazia(), self.design()
+        led = self.ledger()
+        with open(led, "a", encoding="utf-8") as f:
+            f.write("\n```text\nexemplo sem fechamento\n")
+        antes = ler(led)
+        rc, out = self.fluxo("loop", "--review", rev, "--ledger", led, "--rodada", "D1", "--design", d)
+        self.assertEqual(rc, 64, out)
+        self.assertIn("bloco cercado sem fechamento", out)
+        self.assertNotIn("RESULTADO: PRONTO", out)
+        self.assertEqual(ler(led), antes)
+
     def test_at005_zero_achados_cria_o_ledger(self):
         rev, d = self.review_vazia(), self.design()
         led = self.tmp / "reviews" / "LEDGER_REVISAO_X.md"

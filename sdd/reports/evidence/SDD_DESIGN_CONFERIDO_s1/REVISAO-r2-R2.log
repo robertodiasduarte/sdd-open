@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT005Conclusao.test_at005_ledger_terminando_em_cerca_aberta_nao_recebe_conclusao)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.130s
+
+OK
+[exit=0]
