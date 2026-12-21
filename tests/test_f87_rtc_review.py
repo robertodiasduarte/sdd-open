@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import unittest
@@ -458,6 +459,51 @@ class Decisao(Rtc):
         antes = self.define(caso).read_bytes()
         rc, out = self.rtc("aplicar", rel, self.define(caso))
         self.assertEqual(self.define(caso).read_bytes(), antes, out)
+
+
+class TravaDoWindows(Rtc):
+    """Sem fcntl (Windows), o registrar trava um byte além do fim do index.md de uma base do tema: nenhum arquivo novo
+    na base do aluno, e o _index.yaml, que o 1º registrar regrava, fica livre. O msvcrt de mentira trava com lockf
+    por baixo, para o teste rodar no POSIX."""
+    WRAPPER = """import os, runpy, sys, types, fcntl as real
+msvcrt = types.ModuleType("msvcrt")
+msvcrt.LK_NBLCK = 2
+def locking(fd, modo, n):
+    real.lockf(fd, real.LOCK_EX | real.LOCK_NB, n, os.lseek(fd, 0, os.SEEK_CUR))
+msvcrt.locking = locking
+sys.modules["msvcrt"] = msvcrt
+sys.modules["fcntl"] = None
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+    def test_at009_registrar_sem_fcntl_trava_sem_criar_arquivo(self):
+        try:
+            import fcntl
+        except ImportError:
+            self.skipTest("trava de arquivo do POSIX")
+        caso = "sintetico-injecao"
+        p = self.projeto(caso)
+        rel = self.relatorio(caso)
+        wrapper = self.tmp / "sem_fcntl.py"
+        wrapper.write_text(self.WRAPPER, encoding="utf-8")
+        args = [PYTHON, "-B", wrapper, RTC, "registrar", rel, "A2", "aplicar", "--quem", QUEM, "--quando", QUANDO,
+                "--leitura", "BASE-SET-2026-DFE", "--motivo", "o grupo é obrigatório"]
+        indice = p / "sdd" / "kb" / sorted(BASES)[0] / "index.md"
+        antes = sha_arvore(p)
+        fd = os.open(str(indice), os.O_RDWR)
+        try:
+            fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB, 1, 0x7FFFFF00)
+            rc, out, err = self.roda(args, cwd=self.tmp)
+            self.assertEqual(rc, 1, out + err)
+            self.assertIn("outro decidir", out + err)
+        finally:
+            os.close(fd)
+        self.assertEqual(sha_arvore(p), antes)
+        rc, out, err = self.roda(args, cwd=self.tmp)
+        self.assertEqual(rc, 0, out + err)
+        self.assertTrue((p / "sdd" / "kb" / "rtc-proprio" / "interpretacoes.md").is_file())
+        self.assertFalse([f for f in (p / "sdd").rglob("*.lock")], "a trava deixou um arquivo na base do aluno")
 
 
 # ── AT-010 · base velha ───────────────────────────────────────────────────────────────────────────────────────
