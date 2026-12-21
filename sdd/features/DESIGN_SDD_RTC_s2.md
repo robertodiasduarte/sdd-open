@@ -684,13 +684,16 @@ def campo_ruim(v):
 |---|---|---|---|---|
 | AT-001 | `scripts/gerar-motor-revisao.py` | `    return [s for s, e in SKILLS if ler_bytes(copia(raiz, s)) != fonte or sha_na_entrada(raiz, s, e) != sha]` | `    return []` | a cópia alterada da fixture passa no `--conferir` |
 | AT-006 | `scripts/motor_revisao.py` | `TIPO_DO_VEREDITO = {"divergente": "correção", "incompleto": "aprimoramento", "de acordo": "recomendação"}` | `TIPO_DO_VEREDITO = {"divergente": "aprimoramento", "incompleto": "aprimoramento", "de acordo": "recomendação"}` | o achado divergente marcado "correção" passa a reprovar e o marcado "aprimoramento" a passar |
-| AT-007 | `scripts/motor_revisao.py` | `        return any(regras[r]["conflito_com"] for r in regras_citadas if r in regras)` | `        return True` | a recomendação "conflito entre fontes" sobre regra sem `conflito_com` deixa de reprovar |
+| AT-006 (b) | `scripts/motor_revisao.py` | `        return any(regras[r]["conflito_com"] for r in regras_citadas if r in regras)` | `        return True` | a recomendação "conflito entre fontes" sobre regra sem `conflito_com` deixa de reprovar |
+| AT-007 | `scripts/motor_revisao.py` | `                if ids.get(rid) == "A" and all(f in ids for f in r["conflito_com"]) and a["forca_txt"] == FORCA_CONFLITO:` | `                if True:` | o AT que cita regra com `conflito_com` sem as duas leituras deixa de reprovar |
 | AT-013 | `scripts/motor_revisao.py` | `    if any(not interp[c] or interp[c] in VAZIO for c in CAMPOS_INTERPRETACAO):` | `    if False:` | a interpretação sem motivo passa a dispensar o achado de conflito |
 | AT-015 | `scripts/motor_revisao.py` | `            if a.get(rel) == d.get(rel):` | `            if a.get(rel) == d.get(rel) or rel.startswith("sdd/kb/"):` | o revisor que grava na `rtc-proprio` deixa de ser acusado |
 | AT-016 | `scripts/motor_revisao.py` | `    return len(v) > 200 or any(c == "\|" or unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in v)` | `    return len(v) > 200` | o motivo com quebra de linha é gravado |
 
 Cada sabotagem é feita na fonte e o gerador é rodado na cópia descartável, para a cópia da skill carregar a sabotagem.
-O log das 6 fica em `sdd/reports/evidence/SDD_RTC_s2/sabotagens.log` (contrato de aceite P5).
+O log das 7 fica em `sdd/reports/evidence/SDD_RTC_s2/sabotagens.log` (contrato de aceite P5). Build: a linha que o
+Design pôs no AT-007 é a do motivo sustentado (AT-006); ela virou a sabotagem AT-006 (b) e o AT-007 ganhou a sua,
+na conferência das duas leituras.
 
 ---
 

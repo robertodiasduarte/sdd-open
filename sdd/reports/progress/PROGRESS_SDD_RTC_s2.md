@@ -6,24 +6,24 @@
 - [x] .agents/skills/sdd-nbc-review/scripts/nbc_review.py
 - [x] .agents/skills/sdd-nbc-review/scripts/motor_revisao.py
 - [x] .agents/skills/sdd-nbc-review/SKILL.md, manifest.json, evals/cases.json
-- [ ] .agents/skills/sdd-rtc-review/scripts/tema.json
-- [ ] .agents/skills/sdd-rtc-review/scripts/rtc_review.py
-- [ ] .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
-- [ ] .agents/skills/sdd-rtc-review/semente/rtc-kb.json
-- [ ] .agents/skills/sdd-rtc-review/assets/RTC_ESCOPO_TEMPLATE.md, RTC_REVIEW_TEMPLATE.md, RTC_PROPRIO_TEMPLATE.md
-- [ ] .agents/skills/sdd-rtc-review/references/procedimento.md
-- [ ] .agents/skills/sdd-rtc-review/references/revisor.md
-- [ ] .agents/skills/sdd-rtc-review/references/como-falar.md
-- [ ] .agents/skills/sdd-rtc-review/SKILL.md
-- [ ] .agents/skills/sdd-rtc-review/manifest.json, evals/cases.json
-- [ ] .agents/skills/sdd-rtc-review/evals/casos/<14 casos>/
-- [ ] .agents/skills/sdd-rtc-review/evals/gabarito.json
-- [ ] .agents/skills/sdd-rtc-review/evals/relatorios/<14>.md
-- [ ] tests/test_f87_motor_comum.py
-- [ ] tests/test_f87_rtc_review.py
-- [ ] MANIFEST.txt
-- [ ] README.md, README.pt-BR.md, AGENTS.md.tmpl, docs/pt-BR/guia-do-aluno.md
-- [ ] testes que fixam a contagem de skills do pacote ou a versão da NBC
+- [x] .agents/skills/sdd-rtc-review/scripts/tema.json
+- [x] .agents/skills/sdd-rtc-review/scripts/rtc_review.py
+- [x] .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+- [x] .agents/skills/sdd-rtc-review/semente/rtc-kb.json
+- [x] .agents/skills/sdd-rtc-review/assets/RTC_ESCOPO_TEMPLATE.md, RTC_REVIEW_TEMPLATE.md, RTC_PROPRIO_TEMPLATE.md
+- [x] .agents/skills/sdd-rtc-review/references/procedimento.md
+- [x] .agents/skills/sdd-rtc-review/references/revisor.md
+- [x] .agents/skills/sdd-rtc-review/references/como-falar.md
+- [x] .agents/skills/sdd-rtc-review/SKILL.md
+- [x] .agents/skills/sdd-rtc-review/manifest.json, evals/cases.json
+- [x] .agents/skills/sdd-rtc-review/evals/casos/<14 casos>/
+- [x] .agents/skills/sdd-rtc-review/evals/gabarito.json
+- [x] .agents/skills/sdd-rtc-review/evals/relatorios/<14>.md
+- [x] tests/test_f87_motor_comum.py
+- [x] tests/test_f87_rtc_review.py
+- [x] MANIFEST.txt
+- [x] README.md, README.pt-BR.md, AGENTS.md.tmpl, docs/pt-BR/guia-do-aluno.md
+- [x] testes que fixam a contagem de skills do pacote ou a versão da NBC
 - [x] sdd/anexos/F87/gabarito-positivos-s2.md
 - [x] sdd/reports/evidence/SDD_RTC_s2/caracterizacao-nbc.txt
-- [ ] sdd/kb/rtc-documentos-fiscais/rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md, log.md
+- [x] sdd/kb/rtc-documentos-fiscais/rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md, log.md

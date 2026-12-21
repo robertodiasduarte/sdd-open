@@ -440,6 +440,17 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **O que produz** | Na 1ª vez, as 9 bases NBC em `sdd/kb/nbc-*`, que passam a ser suas e nunca são sobrescritas; o escopo do projeto em `sdd/NBC_ESCOPO.md`; e `sdd/reviews/NBC_REVIEW_NOME.md`, com cada achado, a regra citada e a sua decisão. Só os achados que você mandar aplicar entram no Define. |
 | **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: porte contábil, setor especial e ano inicial; depois, só "mudou alguma coisa?". Achado a achado: aplicar, recusar com motivo ou adiar — nunca "aplicar todos". Não é selo de conformidade: a skill recomenda; o contador decide e responde. |
 
+#### sdd-rtc-review
+
+| | |
+|---|---|
+| **Para que serve** | Confere o Define contra a **reforma tributária do consumo**: CBS, IBS, Imposto Seletivo, a transição de PIS, Cofins, ICMS, ISS e IPI, e os documentos fiscais (NF-e, NFC-e, NFS-e, CT-e, BP-e). Um revisor que não viu a conversa dá um veredito por teste de aceitação e cada achado sai como **correção** (o requisito contraria a regra), **aprimoramento** (falta algo) ou **recomendação** (só quando há conflito entre fontes, premissa ou data não confirmada, ou regra que muda dentro do período). Cada citação leva a data-base e é conferida por um programa. É opcional. |
+| **Quando usar** | Avulsa, depois do Define, quando ele calcula, destaca, credita ou apura tributo sobre o consumo, ou emite, valida ou lê documento fiscal. |
+| **Quando não usar** | Define sem tributo sobre o consumo nem documento fiscal (ela responde "não se aplica" em uma linha); regra contábil (isso é a `sdd-nbc-review`); sistema de outro país; atualizar as bases (isso é a `sdd-kb`). Sem acesso aos arquivos do projeto (claude.ai, ChatGPT), ela não revisa de memória. |
+| **Como pedir** | *"use a skill sdd-rtc-review com sdd/features/DEFINE_EMISSOR.md"* |
+| **O que produz** | Na 1ª vez, as 2 bases RTC em `sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais`, que passam a ser suas e nunca são sobrescritas; o escopo em `sdd/RTC_ESCOPO.md`; e `sdd/reviews/RTC_REVIEW_NOME.md`. Quando duas fontes discordam, o achado traz as duas leituras e a que você escolher fica em `sdd/kb/rtc-proprio`, com o seu motivo, até a regra mudar. A recomendação aplicada vira premissa no Define e o achado adiado vira pendência. A base envelhece rápido: com mais de 60 dias, o relatório avisa. |
+| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: período (de, até ou aberto), regimes (regular, Simples, Simples por fora, MEI) e documentos; depois, só "mudou alguma coisa?". Achado a achado: aplicar, recusar com motivo ou adiar; no conflito, qual leitura e por quê. Não é parecer: a skill recomenda; o contador decide e responde. |
+
 #### sdd-seguranca
 
 | | |

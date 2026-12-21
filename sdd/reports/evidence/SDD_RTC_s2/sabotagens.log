@@ -1,0 +1,49 @@
+# Sabotagens do DESIGN_SDD_RTC_s2 (cada uma: estragar, regenerar as cópias, ver o vermelho, restaurar)
+
+## AT-001 · scripts/gerar-motor-revisao.py
+sabotagem: return [s for s, e in SKILLS if ler_bytes(copia(raiz, s)) != fonte or sha_na_entrada(raiz, s, e) != sha]  →  return []
+resultado: VERMELHO (esperado)
+Ran 7 tests in 0.265s
+FAILED (failures=5)
+
+## AT-006 · scripts/motor_revisao.py
+sabotagem: TIPO_DO_VEREDITO: "divergente": "correção" → "aprimoramento"
+resultado: VERMELHO (esperado)
+Ran 9 tests in 1.476s
+FAILED (failures=1)
+
+## AT-006 · scripts/motor_revisao.py
+sabotagem: return any(regras[r]["conflito_com"] for r in regras_citadas if r in regras)  →  return True
+resultado: VERMELHO (esperado)
+Ran 9 tests in 1.570s
+FAILED (failures=1)
+
+## AT-007 · scripts/motor_revisao.py
+sabotagem: if ids.get(rid) == "A" and all(f in ids for f in r["conflito_com"]) and a["forca_txt"] == FORCA_CONFLITO:  →  if True:
+resultado: VERMELHO (esperado)
+Ran 3 tests in 0.530s
+FAILED (failures=3)
+
+## AT-013 · scripts/motor_revisao.py
+sabotagem: if any(not interp[c] or interp[c] in VAZIO for c in CAMPOS_INTERPRETACAO):  →  if False:
+resultado: VERMELHO (esperado)
+Ran 5 tests in 1.144s
+FAILED (failures=3)
+
+## AT-015 · scripts/motor_revisao.py
+sabotagem: if a.get(rel) == d.get(rel):  →  if a.get(rel) == d.get(rel) or rel.startswith("sdd/kb/"):
+resultado: VERMELHO (esperado)
+Ran 3 tests in 0.418s
+FAILED (failures=1, errors=3)
+
+## AT-016 · scripts/motor_revisao.py
+sabotagem: return len(v) > 200 or any(c == "|" or unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in v)  →  return len(v) > 200
+resultado: VERMELHO (esperado)
+Ran 2 tests in 0.976s
+FAILED (failures=6)
+
+## Depois de restaurar
+Ran 97 tests in 14.281s
+OK
+
+RESULTADO: 7 de 7 sabotagens ficaram vermelhas e o verde voltou

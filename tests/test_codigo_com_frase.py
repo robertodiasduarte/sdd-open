@@ -21,7 +21,7 @@ def com_termo():
 
 class CodigoComFrase(unittest.TestCase):
     def test_sao_26_skills_com_a_regra_do_termo(self):
-        self.assertEqual(len(com_termo()), 26)  # F79: sdd-nbc-review
+        self.assertEqual(len(com_termo()), 27)  # F87: sdd-rtc-review · F79: sdd-nbc-review
 
     def test_regra_logo_depois_do_termo_em_cada_skill(self):
         for p in com_termo():

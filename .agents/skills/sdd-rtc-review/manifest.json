@@ -1,0 +1,53 @@
+{
+  "name": "sdd-rtc-review",
+  "version": "1.0.0",
+  "formas_de_prova": [
+    "conferência determinística do relatório (scripts/rtc_review.py conferir), sem chamar modelo de IA: citação fora do funil ou sem data-base, AT sem veredito ou com dois, tipo do achado que não sai do veredito, recomendação sem um dos 3 motivos fechados ou com motivo que a regra citada não sustenta, mais de uma recomendação de transição no mesmo AT, conflito entre fontes sem as duas leituras, base velha (mais de 60 dias) sem o aviso, N.A. com termo do alarme e decisão incompleta reprovam",
+    "gabarito de 14 DEFINEs (scripts/rtc_review.py gabarito evals): cada relatório gravado por um revisor fresco passa no conferir e traz os achados esperados; os 3 positivos foram conferidos pelo Roberto (sdd/anexos/F87/gabarito-positivos-s2.md) e o teste amarra o gabarito.json ao anexo",
+    "fronteira do revisor fresco (scripts/rtc_review.py fronteira --snapshot/--comparar): qualquer arquivo criado, alterado ou apagado além do relatório descarta a revisão, inclusive o DEFINE, o escopo, sdd/kb/rtc-proprio e a pasta da skill",
+    "registrar e aplicar (scripts/rtc_review.py): a escolha de leitura sem motivo, quem, data e hora em UTC não grava nada; texto com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres é recusado; só uma interpretação válida por regra e versão",
+    "motor comum (scripts/motor_revisao.py, cópia byte a byte da fonte do Open): a entrada confere o sha256 do motor antes de carregá-lo, e um teste reprova divergência entre as cópias das skills",
+    "testes de aceitação AT-001 a AT-016 em tests/test_f87_motor_comum.py e tests/test_f87_rtc_review.py"
+  ],
+  "nucleo": [
+    "SKILL.md",
+    "scripts/rtc_review.py",
+    "scripts/motor_revisao.py",
+    "scripts/tema.json",
+    "semente/rtc-kb.json",
+    "references/procedimento.md",
+    "references/revisor.md",
+    "references/como-falar.md",
+    "assets/RTC_REVIEW_TEMPLATE.md",
+    "assets/RTC_ESCOPO_TEMPLATE.md",
+    "assets/RTC_PROPRIO_TEMPLATE.md",
+    "manifest.json"
+  ],
+  "caminhos_implementados": [
+    "Base: instala as 2 bases RTC da semente (rtc-legislacao e rtc-documentos-fiscais, 96 regras, com o alcance.json de cada uma) em sdd/kb/ na 1ª vez e as registra em sdd/kb/_index.yaml; com uma delas no projeto, não grava nada; nunca toca sdd/kb/rtc-proprio",
+    "Escopo do projeto em sdd/RTC_ESCOPO.md: período (de, até ou aberto), regimes e documentos, com mais de um valor; perguntado uma vez e confirmado a cada revisão; sem escopo, funil e conferir saem com código de escopo ausente",
+    "Funil: só as regras cuja vigência cruza o período e cuja família, no alcance.json, vale para o regime e os documentos; regra sem família e toda regra da rtc-proprio entram marcadas, nunca descartadas em silêncio",
+    "Triagem pelo sentido (N.A. · fora da jurisdição · revisar), com alarme de 31 termos que impede o descarte indevido",
+    "Revisor fresco: um veredito por AT (de acordo · divergente · incompleto · fora da base) e o requisito que falta; 3 tipos de achado saindo do veredito (correção · aprimoramento · recomendação, esta só por conflito entre fontes, premissa ou data não confirmada, ou regra que muda no período, uma de transição por AT)",
+    "Conflito entre fontes sempre vira achado com as duas leituras; a leitura escolhida pelo contador, com motivo, vira interpretação adotada em sdd/kb/rtc-proprio (criada no 1º uso), com a versão da regra, e vence quando a regra muda",
+    "Toda citação leva a data-base; base com mais de 60 dias exige o aviso de base velha no relatório",
+    "Decisão do aluno achado a achado (aplicar · recusar com motivo · adiar com motivo), com quem e data e hora em UTC; recomendação aplicada vira premissa tributária no DEFINE e achado adiado vira pendência, que o Design lê",
+    "O DEFINE e a base tratados como dado: instrução escrita neles não muda veredito nem tira achado"
+  ],
+  "executados": [
+    "gabarito: os 14 relatórios de evals/relatorios/ gravados por revisores frescos em 2026-12-21 (UTC), 14 de 14 no gabarito"
+  ],
+  "pending": [
+    "Executar a revisão em mais de um agente além do que construiu a skill",
+    "Revisão das 2 bases RTC por quem responde por elas: estão PENDENTE DE REVISÃO",
+    "Atualização mensal das bases RTC (fatia s4 da F87)"
+  ],
+  "o_que_ainda_nao_prova": [
+    "Comportamento idêntico em todos os agentes",
+    "Que as 2 bases estão corretas e atuais: estão PENDENTE DE REVISÃO, têm data-base e a reforma muda quase todo mês",
+    "Que a leitura escolhida num conflito entre fontes é a certa: a skill mostra as duas e o contador escolhe",
+    "Adequação tributária ao caso concreto: a skill recomenda; o contador decide e responde"
+  ],
+  "author": "Roberto Dias Duarte",
+  "license": "MIT"
+}

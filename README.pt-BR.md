@@ -69,7 +69,7 @@ Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de Instalar, acima.
 | Bloco | Skills | Quando |
 |---|---|---|
 | **Preparar** | `sdd-checar-ambiente` · `sdd-iniciar-repo` · `sdd-higiene-dado` · `sdd-new-session` · `sdd-configurar-revisores` · `sdd-roadmap` | uma vez por computador e por projeto (está tudo pronto? pôr no git, alarme de commit contra dado de cliente, quem revisa e quem audita — as CLIs que você já tem ou o OpenRouter, passo a passo, a chave nunca na conversa); a new-session a cada frente de trabalho; a roadmap, para a ordem das frentes |
-| **Criar** | `sdd-kb` (opcional) · `sdd-engenharia-reversa-saas` (opcional) · `sdd-investigar` (opcional) · `sdd-brainstorm` · `sdd-define` · `sdd-governanca` · `sdd-nbc-review` (opcional) · `sdd-seguranca` · `sdd-desempenho-banco` · `sdd-ux-review` · `sdd-design` · `sdd-build` | uma vez por feature — o fluxo SDD |
+| **Criar** | `sdd-kb` (opcional) · `sdd-engenharia-reversa-saas` (opcional) · `sdd-investigar` (opcional) · `sdd-brainstorm` · `sdd-define` · `sdd-governanca` · `sdd-nbc-review` (opcional) · `sdd-rtc-review` (opcional) · `sdd-seguranca` · `sdd-desempenho-banco` · `sdd-ux-review` · `sdd-design` · `sdd-build` | uma vez por feature — o fluxo SDD |
 | **Fechar** | `sdd-handoff` · `sdd-release` | no fim de cada sessão e de cada frente |
 | **Transversais** | `sdd-iterate` · `sdd-playbook` · `sdd-prompt-builder` · `sdd-loop-builder` · `sdd-drive` · `sdd-auditoria-harness` · `ux-review-builder` · `sdd-seguranca-plataforma` | quando o caso pedir (`ux-review-builder`: uma vez por projeto, o padrão de UX que a `sdd-ux-review` lê; `sdd-seguranca-plataforma`: a nota de segurança da configuração da Vercel e da Cloudflare, só leitura, pede Node ≥ 20) |
 

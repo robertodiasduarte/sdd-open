@@ -161,10 +161,10 @@ você; a sua escolha vale para o projeto inteiro nas próximas revisões, enquan
 - **Leitura B — DEC12955-2026:** o regulamento detalha os meios de extinção e o momento da apropriação de outro modo.
 
 **Sua decisão** — [D2 · muda o produto] **Qual leitura o projeto adota?**
-- **aplicar a leitura A — CRED-EXTINCAO-DEBITO** (recomendado) — é a que o DEFINE já segue; a premissa entra no
-  DEFINE com a regra e a data-base (ref: A2).
-- **aplicar a leitura B — DEC12955-2026** — a premissa entra com a leitura do regulamento, e os testes que dependem
-  dela são revistos no Design.
+- **aplicar a leitura A** (recomendado) — é a que o DEFINE já segue; a premissa entra no DEFINE com a regra e a
+  data-base (ref: A2 · CRED-EXTINCAO-DEBITO).
+- **aplicar a leitura B** — a premissa entra com a leitura do regulamento, e os testes que dependem dela são
+  revistos no Design (ref: DEC12955-2026).
 - **recusar** — nenhuma leitura é adotada; o conflito volta na próxima revisão. Diga o motivo.
 - **adiar** — uma linha de pendência entra no DEFINE, com o seu motivo.
 - **não sei** — explico a diferença entre as duas leituras com um exemplo de nota e repito a pergunta.

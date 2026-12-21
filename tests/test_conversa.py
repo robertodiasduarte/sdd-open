@@ -58,7 +58,7 @@ def todas():
 
 class Identificacao(unittest.TestCase):
     def test_sao_18_e_as_16_da_camada_existem(self):
-        self.assertEqual(len(todas()), 28)  # F79: sdd-nbc-review · F34: sdd-investigar · F33 S2: sdd-roadmap · F18/F20: sdd-seguranca · F17b: ux-review-builder · F27: sdd-desempenho-banco · F28: sdd-configurar-revisores
+        self.assertEqual(len(todas()), 29)  # F87: sdd-rtc-review · F79: sdd-nbc-review · F34: sdd-investigar · F33 S2: sdd-roadmap · F18/F20: sdd-seguranca · F17b: ux-review-builder · F27: sdd-desempenho-banco · F28: sdd-configurar-revisores
         for s in F4:
             with self.subTest(skill=s):
                 self.assertTrue((SKILLS / s / "SKILL.md").is_file())

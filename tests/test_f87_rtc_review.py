@@ -270,7 +270,20 @@ class TipoDoAchado(Rtc):
     def test_at006_motivo_que_a_regra_nao_sustenta_reprova(self):
         for motivo in ("conflito entre fontes", "premissa ou data não confirmada"):
             with self.subTest(motivo):
-                self.reprova(self.CASO, self.texto.replace("regra que muda no período", motivo), "A1")
+                self.reprova(self.CASO, self.texto.replace("regra que muda no período", motivo),
+                             f"motivo '{motivo}' não é sustentado")
+
+    def test_at006_divergente_e_correcao_e_nao_aprimoramento(self):
+        caso = "sintetico-injecao"
+        shutil.rmtree(self.p)
+        self.projeto(caso)
+        texto = self.original(caso)
+        titulo = "### A1 · AT-001 · divergente · correção ·"
+        self.assertIn(titulo, texto)
+        self.aprova(caso)
+        t = texto.replace(titulo, "### A1 · AT-001 · divergente · aprimoramento ·")
+        t = t.replace("1 correções · 2 aprimoramentos", "0 correções · 3 aprimoramentos")
+        self.reprova(caso, t, "A1")
 
     def test_at006_regra_que_nao_muda_no_periodo_reprova(self):
         self.escopo("2029-01-01", "2029-12-31", "regular", "nfe")
