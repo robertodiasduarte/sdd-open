@@ -22,7 +22,7 @@
 | **Author** | build-agent (sessão do Roberto, no pipeline autônomo) |
 | **DEFINE** | [DEFINE_SDD_RTC_s2.md](../features/DEFINE_SDD_RTC_s2.md) (16 ATs) |
 | **DESIGN** | [DESIGN_SDD_RTC_s2.md](../features/DESIGN_SDD_RTC_s2.md) (1.5) |
-| **Status** | Complete, com 1 pendência: o recibo do Verify Gate fora da guarda de `rm` desta sessão (ver "Verification Results") |
+| **Status** | Complete; o recibo do Verify Gate (exit 0, sem a guarda de `rm`) chegou na release, sobre o código final (ver "Verification Results") |
 
 ---
 
@@ -174,15 +174,18 @@ O `test-baseline.sh` foi pulado (`project.test_cmd` vazio: o Open não tem `sdd/
 | gate 2 | b5f90915 | 4601 | vermelho: o teste do `.pyc` velho (prefixo de cache do `python3` da Apple) e a falha do ambiente |
 | gate 5 | c2d0307f | 4601 | só a falha do ambiente |
 | gate 6 | 6d2c05ed | 4604 | só a falha do ambiente (`test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica`) |
+| gate 7 (release) | 763e1e11 | 4607 | **verde, exit 0**, rodado na release sem a guarda de `rm` no `PATH`, com a autorização do Roberto |
+| gate 8 (release) | 28e72a61 | 4609 | **verde, exit 0**, sobre o código final, depois do conserto do raio de impacto (11 pulados; `test_f87*` 124, `test_f79*` 125, gabaritos 14 de 14 e 10 de 10) |
 
 **A falha do ambiente.** A guarda de `rm` do Claude Code fica no começo do `PATH` desta sessão e faz esse teste falhar. Ela falha igual numa
 cópia limpa da `origin/main`, e o GitHub roda a mesma suíte verde. Todo o resto do gate fica verde: `check-versions`, `publish-gate`,
 `test_f87*` (122), `test_f79*` (125, sem mudança nos 2 arquivos de teste), o gabarito RTC (14 de 14) e o gabarito NBC (10 de 10).
 Depois do gate 6 entraram 3 testes (as observações LOW do avaliador, ) e a suíte da F87 passou de 119 para 122.
 
-**Pendente:** o recibo do gate com `exit 0`, rodado fora da sessão do Claude (`sdd-drive.sh verificar` no terminal do Roberto) ou no CI.
+**Recibo:** o gate 8 deu `exit 0` na release (83 minutos, com `caffeinate`), sem a guarda de `rm` no `PATH` só para esse comando, como o Roberto
+autorizou; o teste que falhava passou. A linha `exit 0` está em `sdd/traces/SDD_RTC_s2.jsonl`.
 
-**Status:** ⚠️ Pass com 1 pendência de recibo
+**Status:** ✅ Pass
 
 ---
 
@@ -247,7 +250,7 @@ nenhum além do drift acima
 **Veredito do avaliador (C1):** PASS_PENDENTE_RECIBO · ciclos: 2 · achados: 5 (ciclo 1: 2, A1 e A2, consertados · ciclo 2: 3 observações LOW, O1 a O3, consertadas) · `AVALIACAO_SDD_RTC_s2_20261221-0830.md`
 
 No ciclo 2, o avaliador passou os 16 ATs por execução e os 2 achados do ciclo 1 não se reproduzem mais. O único ponto aberto é o recibo do
-Verify Gate com `exit 0` fora da sessão do Claude, por causa da guarda de `rm`. O avaliador sondou também os consertos das rodadas 3 e 4 da
+Verify Gate com `exit 0` fora da guarda de `rm`; ele chegou na release (gates 7 e 8). O avaliador sondou também os consertos das rodadas 3 e 4 da
 revisão externa, que nenhum outro modelo tinha revisto. As 3 observações LOW foram consertadas depois do veredito, com teste vermelho antes
 (`evidence/SDD_RTC_s2/AVAL-ciclo2-LOW.antes.log`) e as 7 sabotagens de novo vermelhas; essa parte não passou por um 3º ciclo do avaliador.
 
@@ -349,21 +352,20 @@ avaliador: foram cobertos por teste, e o Verify Gate rodou de novo sobre eles.
 
 ## Final Status
 
-### Overall: ✅ COMPLETE (com 1 pendência: o recibo do Verify Gate fora da guarda de `rm`)
+### Overall: ✅ COMPLETE
 
 **Completion Checklist:**
 
 - [x] All tasks from manifest completed
-- [x] All verification checks pass, menos a falha de ambiente do `test_python_resolver` (passa no CI)
-- [x] All tests pass, menos essa falha
+- [x] All verification checks pass (Verify Gate 8, exit 0)
+- [x] All tests pass (4609, 11 pulados)
 - [x] No blocking issues
 - [x] Acceptance tests verified — todo `true` com evidência lida (nenhum "por raciocínio")
-- [ ] Avaliador de contexto fresco: PASS — o veredito é PASS_PENDENTE_RECIBO; falta o gate com `exit 0` fora da sessão do Claude
-- [x] Pronto para a `sdd-release`, quando o recibo chegar
+- [x] Avaliador de contexto fresco: PASS — o veredito gravado é PASS_PENDENTE_RECIBO e o recibo (gate com `exit 0`) chegou na release
+- [x] Pronto para a `sdd-release` (em curso)
 
 ---
 
 ## Next Step
 
-**If Complete:** o Roberto roda o Verify Gate fora da sessão do Claude (`bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_RTC_s2.md`
-num terminal dele) e devolve o resultado; com `exit 0`, `sdd-release` da `sdd-rtc-review` 1.0.0, do motor comum e da `sdd-nbc-review` 1.1.1.
+**If Complete:** `sdd-release` da `sdd-rtc-review` 1.0.0, do motor comum e da `sdd-nbc-review` 1.1.1 (em curso).
