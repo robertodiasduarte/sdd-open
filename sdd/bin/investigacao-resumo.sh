@@ -240,31 +240,46 @@ TOPO_TEXTO = "\n".join(TOPO)
 m_data = CONFERIDO.search(TOPO_TEXTO)
 m_commit = COMMIT.search(TOPO_TEXTO)
 m_frente = FRENTE.search(os.path.abspath(ARQ).replace(os.sep, "/"))
-corpo = []
+# revisão do código, rodada 2, R1: as seções escolhidas viram intervalos unidos (seção e subseção saem uma vez); o item
+# que já está num intervalo não se repete; os pedaços saem na ordem do documento
+INTERVALOS = []
+for n in sorted(SECOES):
+    i, nivel, _ = TITULOS[n - 1]
+    fim_sec = next((j for (j, nv, _) in TITULOS if j > i and nv <= nivel), len(LINHAS))
+    INTERVALOS.append([i, fim_sec])
+INTERVALOS.sort()
+UNIDOS = []
+for a, b in INTERVALOS:
+    if UNIDOS and a <= UNIDOS[-1][1]:
+        UNIDOS[-1][1] = max(UNIDOS[-1][1], b)
+    else:
+        UNIDOS.append([a, b])
 LEVADAS = set()   # índices das linhas que o resumo leva (itens e seções)
-if ITENS:
-    escolhidos = sorted(POS_ITEM[c][0] for c in ITENS)
-    ultimo_cab = None
-    for i in escolhidos:
-        cab = cabecalho_da_tabela(i)
-        if cab is not None and cab != ultimo_cab:
-            if corpo:
-                corpo.append("")
-            corpo += list(cab)
-            ultimo_cab = cab
-        corpo.append(LINHAS[i])
-        LEVADAS.add(i)
-if SECOES:
-    for n in sorted(SECOES):
-        i, nivel, _ = TITULOS[n - 1]
-        fim_sec = next((j for (j, nv, _) in TITULOS if j > i and nv <= nivel), len(LINHAS))
-        trecho = LINHAS[i:fim_sec]
-        LEVADAS.update(range(i, fim_sec))
+for a, b in UNIDOS:
+    LEVADAS.update(range(a, b))
+PEDACOS = [(a, "secao", b) for a, b in UNIDOS]
+PEDACOS += [(POS_ITEM[c][0], "item", None) for c in ITENS if POS_ITEM[c][0] not in LEVADAS]
+PEDACOS.sort()
+corpo = []
+ultimo_cab = None
+for inicio, tipo, fim_sec in PEDACOS:
+    if tipo == "secao":
+        trecho = LINHAS[inicio:fim_sec]
         while trecho and not trecho[-1].strip():
             trecho.pop()
         if corpo:
             corpo.append("")
         corpo += trecho
+        ultimo_cab = None
+        continue
+    cab = cabecalho_da_tabela(inicio)
+    if cab is not None and cab != ultimo_cab:
+        if corpo:
+            corpo.append("")
+        corpo += list(cab)
+        ultimo_cab = cab
+    corpo.append(LINHAS[inicio])
+    LEVADAS.add(inicio)
 ESCOLHIDO = "\n".join(corpo)
 if "docs-varredura:" in ESCOLHIDO.lower():
     recusa("o texto escolhido traz a dispensa \"docs-varredura:\", que não vale no resumo; nada foi gravado",

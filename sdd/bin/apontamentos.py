@@ -23,6 +23,7 @@ EXTRA = re.compile(r"^sdd/investigacoes/([A-Za-z0-9_]+)/(" + NOME + r")\.md$")
 LINHA = re.compile(r"^- (\S+) · (\S.*)$")
 CONFERIDO = re.compile(r"^\**\s*Conferido em\s*:?\s*\**\s*:?\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\b")
 TETO_TEXTO = 300
+MARCA = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 
 class Apontamento:
@@ -48,13 +49,16 @@ def montar(alvo: str, texto: str) -> str:
 
 def data_conferida(texto: str) -> str | None:
     """A data do "Conferido em: AAAA-MM-DD" do cabeçalho (antes do 1º título "## "), ou None. Fora de cerca de código."""
-    cerca = False
+    aberta = None   # revisão do código, rodada 2, R3: a cerca fecha só com o mesmo caractere, igual ou maior, sem texto
     for l in texto.splitlines():
         s = l.strip()
-        if s.startswith("```") or s.startswith("~~~"):
-            cerca = not cerca
+        m = MARCA.match(l)
+        if aberta is None and m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+            aberta = m.group(1)
             continue
-        if cerca:
+        if aberta is not None:
+            if m and m.group(1)[0] == aberta[0] and len(m.group(1)) >= len(aberta) and not m.group(2).strip():
+                aberta = None
             continue
         if s.startswith("## "):
             return None
@@ -91,6 +95,9 @@ def ler(texto: str) -> tuple[list[Apontamento], list[tuple[int, str]]]:
             erros.append((i, "fora do molde (- <caminho do alvo> · <frase>)"))
             continue
         alvo = m.group(1)
+        if recusa_texto(m.group(2).strip()):   # revisão do código, rodada 2, R2: o teto vale também na leitura
+            erros.append((i, "a frase passa do teto de %d caracteres" % TETO_TEXTO))
+            continue
         if alvo in vistos:
             erros.append((i, "o alvo %s repete o da linha %d" % (alvo, vistos[alvo])))
             continue

@@ -324,6 +324,22 @@ class AT005_Leitor(Base):
         self.assertEqual(rc, 0, out)
         self.assertIn("1 linha(s) fora do molde", out)
 
+    def test_frase_acima_do_teto_no_arquivo_e_fora_do_molde(self):
+        # revisão do código, rodada 2, R2
+        self.no_semente(APO, CABECALHO + "- sdd/investigacoes/F1.md · " + "x" * 301 + "\n")
+        rc, out = self.le("investigacoes", "F2")
+        self.assertEqual(rc, 2, out)
+        rc, out = self.apontamento("F2", "--para", "sdd/anexos/F1/tabela.md", "--texto", "b", "--push")
+        self.assertEqual(rc, 2, out)
+
+    def test_data_de_exemplo_dentro_de_cerca_nao_conta(self):
+        # revisão do código, rodada 2, R3: a cerca de tils não fecha com crases
+        self.no_semente("sdd/investigacoes/F2.md", "# I\n\n~~~~\n```\nConferido em: 2026-12-20\n```\n~~~~\n\n## A\n")
+        rc, out = self.le("investigacoes", "F2")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("conferida em 2026-12-20", out)
+        self.assertIn("- sdd/investigacoes/F2.md · gravada em", out)
+
     def test_lint_aceita_a_extra_de_frente_da_fila(self):
         rc, out = self.le("lint")
         self.assertNotIn("sdd/investigacoes/F2/web.md", out)
@@ -479,6 +495,20 @@ class AT007_Resumo(BaseResumo):
         rc, out, r = self.grava_resumo("--secoes", "2", nome="s.md")
         self.assertEqual(rc, 0, out)
         self.assertNotIn("ficou de fora", out)
+
+    def test_item_e_secao_que_se_cruzam_saem_uma_vez_na_ordem_do_documento(self):
+        # revisão do código, rodada 2, R1: o item que está numa seção escolhida não se repete; seção e subseção juntas
+        # saem uma vez; tudo na ordem do documento
+        rc, out, r = self.grava_resumo("--itens", "I-03", "--secoes", "2")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(r.count("| I-03 |"), 1, r)
+        self.assertLess(r.index("### 1. Como funciona hoje"), r.index("| I-03 |"))
+        rc, out, r = self.grava_resumo("--secoes", "1,2", nome="s.md")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(r.count("### 1. Como funciona hoje"), 1, r)
+        rc, out, r = self.grava_resumo("--secoes", "4", "--itens", "I-01", nome="o.md")
+        self.assertEqual(rc, 0, out)
+        self.assertLess(r.index("| I-01 |"), r.index("### 3. Depois"))
 
     def test_nome_do_repositorio_no_texto_avisa_sem_mostrar_o_nome(self):
         repo = self.repo("projeto-sigiloso")

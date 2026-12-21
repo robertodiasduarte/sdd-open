@@ -7,6 +7,7 @@ Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
+revisor2: dispensado rodada=2 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -15,3 +16,7 @@ revisor2: dispensado rodada=1 — sem superfície de risco (o mesmo perfil da s1
 | R2 | MED | APLICADA | rodada=1 | a cerca fecha só com o mesmo caractere, de comprimento igual ou maior e sem texto; teste: tests/test_f62_apontamento.py::AT007_Resumo::test_cerca_aninhada_nao_fecha_com_outro_marcador (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-173025 |
 | R3 | LOW | APLICADA | rodada=1 | o aviso de item de fora olha o que o resumo leva, pelos itens e pelas seções; teste: tests/test_f62_apontamento.py::AT007_Resumo::test_item_que_entrou_pela_secao_nao_e_dado_como_de_fora (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-173025 |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=1 | sdd/bin/roadmap-gravar.sh:622 recusa (2) o nome reservado do Windows, sem prefixar; o teste tests/test_f62_apontamento.py::AT001_Extra::test_nome_reservado_e_nome_vazio_recusados está verde (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-001.log) | nao | EXTERNAL_REVIEW_20261221-173025 |
+| R1 | MED | APLICADA | rodada=2 | seções escolhidas viram intervalos unidos, o item já dentro de uma seção não se repete, e os pedaços saem na ordem do documento; teste: tests/test_f62_apontamento.py::AT007_Resumo::test_item_e_secao_que_se_cruzam_saem_uma_vez_na_ordem_do_documento (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R2-R1-R2-R3.antes.log) | nao | EXTERNAL_REVIEW_20261221-173628 |
+| R2 | MED | APLICADA | rodada=2 | a frase acima de 300 caracteres no arquivo é linha fora do molde (leitor 2, gravador recusa); teste: tests/test_f62_apontamento.py::AT005_Leitor::test_frase_acima_do_teto_no_arquivo_e_fora_do_molde (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-173628 |
+| R3 | MED | APLICADA | rodada=2 | a data do cabeçalho ignora a cerca aberta com outro marcador, como o resumo; teste: tests/test_f62_apontamento.py::AT005_Leitor::test_data_de_exemplo_dentro_de_cerca_nao_conta (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-173628 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | sdd/bin/investigacao-resumo.sh:290: na expressão condicional do Python a condição é avaliada antes do ramo, e m_frente.group(1) só roda com m_frente; teste: tests/test_f62_apontamento.py::AT007_Resumo::test_sem_cabecalho_e_fora_de_sdd_investigacoes verde (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-007.log) | nao | EXTERNAL_REVIEW_20261221-173628 |
