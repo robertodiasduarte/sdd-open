@@ -10,10 +10,10 @@
 |-----------|-------|
 | **Feature** | SDD_DESIGN_CONFERIDO (frente F88; fatia em curso: s1, contratos e prompt do revisor) |
 | **Objetivo** | O DESIGN chega ao Build sem falta que a máquina possa achar: o lint confere o obrigatório, a revisão de outro modelo tem um registro só e é exigida na release, e os documentos que a skill gera ficam no formato que os scripts leem. |
-| **Status** | 🔨 em andamento (s1: DEFINE pronto, Ready for Design) |
-| **Última sessão** | 2026-12-20 |
+| **Status** | 🔨 em andamento (s1: DESIGN pronto, em Build) |
+| **Última sessão** | 2026-12-21 |
 | **Branch / pasta** | `f88-sdd-design-conferido` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido` |
-| **Artefatos** | insumos: `sdd/anexos/F88/aprimoramento-sdd-design.md` (plano v1.1) · `sdd/anexos/F88/revisao-codex-plano-v1.md` (revisão externa do plano v1.0) · `sdd/frentes/F88.md` · `sdd/contas/F88.md` · `sdd/decisoes/F88.md` · `sdd/fatias/F88.md`. Documentos de fase da s1: `sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` (o `s` minúsculo é o padrão da fila: código F88.1/s1) |
+| **Artefatos** | insumos: `sdd/anexos/F88/aprimoramento-sdd-design.md` (plano v1.1) · `sdd/anexos/F88/revisao-codex-plano-v1.md` (revisão externa do plano v1.0) · `sdd/frentes/F88.md` · `sdd/contas/F88.md` · `sdd/decisoes/F88.md` · `sdd/fatias/F88.md`. Documentos de fase da s1: `sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` (o `s` minúsculo é o padrão da fila: código F88.1/s1) · `sdd/features/DESIGN_SDD_DESIGN_CONFERIDO_s1.md` (v1.1) · `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s1.md` |
 | **Verify Gate** | `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` — sai 2 (vermelho antes do código), 2026-12-20 |
 
 ## Publicado
@@ -27,13 +27,14 @@
 - Pesquisa externa (Anthropic, OpenAI, 4 papers de 2026) e mapeamento para a skill: plano, seção 3.
 - Revisão adversarial do plano v1.0 pelo Codex `gpt-6-astra` (raciocínio alto, sandbox só leitura): 12 achados, todos aplicados no plano v1.1; os HIGH conferidos no código. Resposta na íntegra: `sdd/anexos/F88/revisao-codex-plano-v1.md`; vereditos: plano, seção 9.
 - DEFINE da s1 (2026-12-20): 11 ATs em EARS, Verify Gate composto (`tests/test_f88_design_conferido.py`), governança N.A. (revisor fresco), segurança S18 aplicada (AT-011) e S20 recusada, desempenho N.A.
+- DESIGN da s1 (2026-12-21): 8 decisões, 40 arquivos no manifest; revisão adversarial D1 (R1 e N1, HIGH, aplicados na v1.1) e D2 sem achados; `loop --rodada D2` = PRONTO.
 - Fila: F88 incluída (76e8950), 3 fatias planejadas (s1 355c4b1 e 4d6c23c, s2 406ba93, s3 e364bca), plano anexado (c0f1676), decisão DEC-1 decidida por Roberto (1e4611a).
 
 ## Falta
 
-1. Cronometrar a conferência manual do DESIGN da s1 (antes do lint novo) e anotar aqui os minutos.
-2. `/sdd-design sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md`, com a revisão adversarial do próprio DESIGN (é a frente que a torna obrigatória: comece fazendo).
-3. `/sdd-build` e `/sdd-release` nesta pasta.
+1. Cronometrar a conferência manual do DESIGN da s1 (antes do lint novo) e anotar aqui os minutos: é do mantenedor, ainda não feito.
+2. `/sdd-build sdd/features/DESIGN_SDD_DESIGN_CONFERIDO_s1.md` (em curso); no Build, rodar `loop --design` sobre a pasta da D2 para gravar a primeira conclusão no formato novo.
+3. `/sdd-release` nesta pasta (para no OK do Roberto).
 
 ## Definition of Done
 
@@ -66,6 +67,8 @@
 - 2026-12-20 — Roberto decidiu: uma frente com 3 fatias (uma por onda), no fim da fila, conta com as 4 respostas recomendadas (veredito fatiar), ficha como proposta.
 - 2026-12-20 — Roberto decidiu (DEC-1): a release passa a exigir a revisão do DESIGN quando exigida, ou dispensa com motivo; entra na s1.
 - 2026-12-20 — Define da s1: Roberto decidiu as 4 perguntas pelas recomendações (o `loop` grava a conclusão, com o hash do DESIGN no momento da conclusão; aviso acima de 800 linhas; cronometrar os minutos; acervo = os 83 DESIGNs daqui) e, na segurança, aplicar a S18 e recusar a S20.
+- 2026-12-21 — Roberto ligou o encadeamento automático nesta worktree (`sdd/config.yaml` local, não versionado).
+- 2026-12-21 — Design: Roberto decidiu que a release aceita a conclusão da revisão de qualquer versão do DESIGN e avisa quando ele mudou depois.
 - 2026-12-20 — Frente aberta nesta worktree; a sessão que a abriu nasceu no espelho do RDD e não conduz Build nem Release.
 
 ## Recomendações

@@ -9,3 +9,5 @@ revisão do DESIGN é dispensável pela regra (2 arquivos novos) e foi feita com
 | N1 | HIGH | APLICADA | rodada=D1 | DEFINE 1.1, AT-008 e a regra da trava; DESIGN 1.1, Decision 6: advisor-ledger é o registro da transição | nao | EXTERNAL_REVIEW_20261221-065153 |
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
+sem achados: rodada=D2 EXTERNAL_REVIEW_20261221-065443
+revisor2: dispensado rodada=D2 — sem superfície de risco
