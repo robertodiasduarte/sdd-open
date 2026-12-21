@@ -61,11 +61,14 @@ def _folhas(suite):
 
 GRUPO = 8   # testes por unidade, no máximo: uma classe maior se divide em partes (avaliador, ciclos 1 e 2: com 12,
 #             test_claude_adapter.Projeto levou 154 s no Mac, ~600 s no Windows: o teto da unidade)
+# Classe cujos testes são lentos demais para partes de GRUPO: no Windows, uma parte com 7 testes desta passou de 600 s
+# (F87 s3). Só ela muda, para não dobrar os processos do resto da suíte.
+GRUPO_DA_CLASSE = {"test_sdd_open.Projeto": 4}
 
 
 def unidades(pasta: Path) -> list:
     """(unidade, alvos do unittest, nº de testes), em ordem de nome. Unidade = `modulo.Classe` pelo id dos testes; a classe herdada
-    de outro módulo conta uma vez só, no módulo dela. Classe com mais de GRUPO testes vira `modulo.Classe[ideN]`, cada
+    de outro módulo conta uma vez só, no módulo dela. Classe com mais de GRUPO testes (ou do limite dela em GRUPO_DA_CLASSE) vira `modulo.Classe[ideN]`, cada
     parte com os ids dela, em ordem. Módulo que não importa = o próprio módulo, com ele mesmo de alvo."""
     sys.path.insert(0, str(pasta))
     cont, vistos = {}, set()
@@ -89,11 +92,11 @@ def unidades(pasta: Path) -> list:
     for k, ids in cont.items():
         if ids is None:
             saida.append((k, [k], 1))
-        elif len(ids) <= GRUPO:
+        elif len(ids) <= GRUPO_DA_CLASSE.get(k, GRUPO):
             saida.append((k, [k], len(ids)))
         else:
             ids = sorted(ids)
-            n = -(-len(ids) // GRUPO)
+            n = -(-len(ids) // GRUPO_DA_CLASSE.get(k, GRUPO))
             # partes de tamanho parecido (não 12 + resto), para o peso não ficar torto
             tam = -(-len(ids) // n)
             for j in range(n):

@@ -1,0 +1,10 @@
+test_at014_foto_repetida_nao_duplica_e_pendente_nao_guarda (test_f87_revisoes_automaticas.Historico) ... ok
+test_at014_revisar_de_novo_guarda_e_cita_a_anterior (test_f87_revisoes_automaticas.Historico) ... ok
+test_at014_revisor_que_nao_gravou_deixa_a_decisao_valendo (test_f87_revisoes_automaticas.Historico) ... ok
+test_at014_sem_poder_guardar_recusa_sem_mudar_nada (test_f87_revisoes_automaticas.Historico) ... ok
+test_at014_troca_no_registrar_deixa_as_anteriores (test_f87_revisoes_automaticas.Historico) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 9.103s
+
+OK

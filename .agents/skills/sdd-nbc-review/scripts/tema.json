@@ -301,21 +301,35 @@
     "republica"
   ],
   "base_sempre_tocada": "nbc-quadro-geral",
-  "recursos": {},
+  "recursos": {
+    "tipos": true,
+    "motivos": [
+      "conflito entre fontes",
+      "premissa ou data não confirmada"
+    ],
+    "adiar_com_motivo": true,
+    "aceita_sem_tipo": true
+  },
   "verbos": [
     "instalar",
     "funil",
+    "alarme",
     "conferir",
     "fronteira",
     "gabarito",
     "semente",
     "novidades",
-    "decidir"
+    "decidir",
+    "registrar",
+    "aplicar"
   ],
   "textos": {
     "falta_bases": "falta a linha **Bases:** (quantas das 9 bases você ainda não revisou)",
     "ja_instalada": "o projeto já tem {n} base(s) NBC: a skill nunca sobrescreve a sua base; nada foi copiado",
     "termos_juris": "contábeis",
+    "marcador_define": "revisao-nbc",
+    "secao_define": "## Revisão NBC — premissas e pendências",
+    "rotulo_premissa": "Premissa contábil",
     "registro_titulo": "# NBC_SEMENTE — as suas decisões sobre as novidades da semente das NBC"
   }
 }

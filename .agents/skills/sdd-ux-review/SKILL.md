@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Independe de stack visual; usa 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.8.2"
+  version: "2.9.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "UX"
@@ -14,9 +14,9 @@ metadata:
 # sdd-ux-review — gate de UX/CX
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-ux-review v2.8.2 · dez/2026`
+`sdd-ux-review v2.9.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-ux-review --versao 2.8.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-ux-review --versao 2.9.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Traduzir requisitos em experiência **antes** que arquitetura e código endureçam. "Interface"
 inclui tela, linha de comando, arquivo gerado, e-mail: qualquer coisa que uma pessoa lê e
@@ -89,7 +89,20 @@ bug?" ou "como faço X?" — essa pergunta **é** o bug; resolve-se na interface
 antes do resumo de etapa, `bash sdd/bin/marca-fase.sh fim ux-review <FEATURE>`. Sem terminal, ou sem o script no
 projeto, siga sem a marca (o porquê está em `sdd/templates/fragments/MARCA_FASE.md`).
 
-1. **Contexto.** Leia o DEFINE, `sdd/templates/UX_REVIEW_TEMPLATE.md`, `AGENTS.md` e, se
+1. **Antes de tudo, o DEFINE pode seguir?** Rode `bash sdd/bin/verify-gate.sh --checar <DEFINE>`, antes de escrever
+   qualquer documento:
+   - **0** ⇒ siga; repasse em 1 frase o aviso de revisão sem linha, se vier.
+   - **5** ⇒ pare e diga o motivo em palavras (dúvida aberta, revisão NBC ou RTC sem terminar, achado sem decisão) e o
+     comando que o script indicou. Exceção: se o motivo é só `GOVERNANÇA NÃO REVISADA` e o DEFINE **não tem** a linha
+     `Governança` (é de versão anterior), avise que o build vai parar nela e siga.
+   - **64** ⇒ o DEFINE não tem Verify Gate válido: volte ao Define.
+   - **Sem `sdd/bin/`**, ou com um `verify-gate.sh` antigo (`grep -c revisoes-define sdd/bin/verify-gate.sh` dá 0) ⇒ confira
+     lendo: na tabela do `## Technical Context`, as linhas `Revisão NBC` e `Revisão RTC`, e em `sdd/reviews/` os
+     relatórios `NBC_REVIEW_<F>.md` e `RTC_REVIEW_<F>.md`. Pare se uma linha diz `pendente` ou `falhou`, ou é dispensa sem
+     motivo, nome ou data; ou se um achado do relatório está sem decisão (aplicar, recusar ou adiar), sem quem, sem data e
+     hora, ou sem o motivo da recusa ou do adiamento. DEFINE sem as linhas ⇒ só avise.
+
+   **Contexto.** Leia o DEFINE, `sdd/templates/UX_REVIEW_TEMPLATE.md`, `AGENTS.md` e, se
    existir, o design system do projeto. Extraia usuário, objetivo, dor, critérios, restrições e
    fora de escopo.
    Leia também os `sdd/reviews/UX_REVIEW_*.md` anteriores: o que já foi decidido de copy, estados e

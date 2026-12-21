@@ -12,7 +12,7 @@
 
 ## Achados
 
-### A1 · AT-002 · divergente · Confira antes de aceitar — base ainda não revisada por você
+### A1 · AT-002 · divergente · correção · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [ITG1000-5C](../kb/nbc-quadro-geral/rules/ITG1000-5C.md) · ITG 1000, itens 5(c) e 8; [TG1002-P3](../kb/nbc-quadro-geral/rules/TG1002-P3.md) · NBC TG 1002, Introdução, P3
 - **O DEFINE diz:** "**When** a receita bruta de um ano passar de R$ 4.800.000,00, the system **shall** classificar o cliente como pequena empresa e aplicar a NBC TG 1001 já às demonstrações desse mesmo ano."
@@ -21,7 +21,7 @@
 - **Teste com números:** cliente na NBC TG 1002 com receita bruta de R$ 3.900.000,00 em 2024 e R$ 5.200.000,00 em 2025 → demonstrações de 2025 e de 2026 seguem na NBC TG 1002; se 2026 também passar de R$ 4.800.000,00 (ex.: R$ 5.500.000,00) → NBC TG 1001 a partir de 2027. Primeiro enquadramento com receita de 2025 de R$ 90.000.000,00 → não é pequena empresa.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A2 · AT-003 · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A2 · AT-003 · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [ITG1000-5D](../kb/nbc-quadro-geral/rules/ITG1000-5D.md) · ITG 1000, itens 5(d) e 9; [TG1002-P4-RETORNO](../kb/nbc-quadro-geral/rules/TG1002-P4-RETORNO.md) · NBC TG 1002, Introdução, P4 e P5
 - **O DEFINE diz:** "**When** a receita bruta do ano for de até R$ 4.800.000,00, the system **shall** aplicar a NBC TG 1002."
@@ -30,7 +30,7 @@
 - **Teste com números:** cliente na NBC TG 1001 com receita bruta de R$ 4.500.000,00 em 2025 (2024: R$ 5.100.000,00) → segue na NBC TG 1001 em 2026, sem troca automática; com R$ 4.500.000,00 em 2025 e R$ 4.200.000,00 em 2026 → o sistema oferece a NBC TG 1002 a partir de 2027 e só a aplica se o usuário optar.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A3 · novo · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A3 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [ITG1000-6-PRESTACAO-PUBLICA](../kb/nbc-quadro-geral/rules/ITG1000-6-PRESTACAO-PUBLICA.md) · ITG 1000, item 6, com remissão ao item 1.3 da NBC TG 1000
 - **O DEFINE diz:** nada sobre o tema — o requisito que falta
@@ -39,7 +39,7 @@
 - **Teste com números:** cliente com receita bruta de R$ 2.000.000,00 no exercício anterior e debêntures negociadas em mercado → norma indicada: NBC completas (não NBC TG 1002).
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A4 · novo · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A4 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [ITG1000-10-LUCRO-REAL](../kb/nbc-quadro-geral/rules/ITG1000-10-LUCRO-REAL.md) · ITG 1000, item 10
 - **O DEFINE diz:** nada sobre o tema — o requisito que falta
@@ -48,7 +48,7 @@
 - **Teste com números:** cliente no lucro real com receita bruta de R$ 3.000.000,00 no exercício anterior → o sistema não aplica a NBC TG 1002 sozinho; pede a norma e a justificativa, e sem elas a verificação não começa.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A5 · novo · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A5 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [ITG1000-11-LIMITES](../kb/nbc-quadro-geral/rules/ITG1000-11-LIMITES.md) · ITG 1000, item 11
 - **O DEFINE diz:** nada sobre o tema — o requisito que falta
@@ -57,7 +57,7 @@
 - **Teste com números:** tabela com limite de micro de R$ 4.800.000,00 para 2025 e, hipoteticamente, R$ 5.000.000,00 para 2026 → receita bruta de R$ 4.900.000,00 no exercício 2026 é comparada com R$ 5.000.000,00 (fica abaixo do limite), e a de 2025 com R$ 4.800.000,00 (fica acima).
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A6 · novo · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A6 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG1001-P3](../kb/nbc-quadro-geral/rules/TG1001-P3.md) · NBC TG 1001, Introdução, P3; [ITG1000-5B](../kb/nbc-quadro-geral/rules/ITG1000-5B.md) · ITG 1000, itens 5(b) e 7
 - **O DEFINE diz:** nada sobre o tema — o requisito que falta

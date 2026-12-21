@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/verify-gate.sh --p
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.13.2"
+  version: "2.14.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "1"
@@ -14,9 +14,9 @@ metadata:
 # sdd-define — Fase 1
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-define v2.13.2 · dez/2026`
+`sdd-define v2.14.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-define --versao 2.13.2` (com `--inicio` quando a frente não tem `sdd/features/BRAINSTORM_{FEATURE}.md`) e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-define --versao 2.14.0` (com `--inicio` quando a frente não tem `sdd/features/BRAINSTORM_{FEATURE}.md`) e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -42,10 +42,11 @@ Quem usa esta skill, em geral, nunca usou git nem terminal.
 | 7 | Governança | 11 |
 | 8 | Segurança | 12 |
 | 9 | Desempenho | 13 |
+| 10 | Revisões NBC e RTC | 14 |
 
 Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
-1. **Status** — uma linha que começa pelo nome da fase: `Define: ✅ 1 Ler o brainstorm · ✅ 2 Requisitos · ▶️ 3 Testes de aceitação · ⬜ 4 Perguntas · ⬜ 5 Verify Gate · ⬜ 6 Gravar · ⬜ 7 Governança · ⬜ 8 Segurança · ⬜ 9 Desempenho`
+1. **Status** — uma linha que começa pelo nome da fase: `Define: ✅ 1 Ler o brainstorm · ✅ 2 Requisitos · ▶️ 3 Testes de aceitação · ⬜ 4 Perguntas · ⬜ 5 Verify Gate · ⬜ 6 Gravar · ⬜ 7 Governança · ⬜ 8 Segurança · ⬜ 9 Desempenho · ⬜ 10 Revisões NBC e RTC`
    (✅ concluída, não só visitada · ▶️ a de agora · ⬜ por fazer · ⏸️ parada · ➖ pulada). Ao voltar a uma
    etapa, o motivo vai em Agora. Com `bash sdd/bin/roadmap.sh codigo <FEATURE>` saindo 0 (rode uma vez, ao começar a
    fase; `<FEATURE>` é o dos documentos, com `_s<m>` na fatia), a linha termina com o código da linha `CODIGO:`
@@ -387,6 +388,24 @@ do bloco `verify_gate` existente (rode `verify-gate.sh --print` de novo); recusa
 `### Desempenho` de `## Clarifications`. Escreva a linha `| **Desempenho** | … | <data> |` do `## Technical
 Context`, que o Design lê para a seção `## Desempenho`.
 
+### 14. Revisões NBC e RTC (sempre, nesta ordem)
+
+Um alarme por termos decide se o DEFINE traz regra contábil (NBC) ou da reforma tributária (RTC); só então um revisor
+fresco roda. Mensagens, marcador, falha e retomada: `references/revisoes-automaticas.md`, que você lê antes de começar.
+Faça a NBC inteira, com as decisões e o `aplicar`; só depois a RTC, sobre o DEFINE já atualizado. Em cada uma:
+
+1. **Alarme:** `python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py alarme <DEFINE>` (na RTC, `rtc_review.py`
+   da `sdd-rtc-review`). `RESULTADO: SEM ALARME` ⇒ grave a linha `| **Revisão NBC** | N.A. — sem termo do alarme |
+   <data> |` (ou `Revisão RTC`) e diga em 1 linha que a revisão pode ser pedida à mão. Sem revisor, sem pergunta.
+2. **`RESULTADO: ALARME`** ⇒ grave antes do despacho a linha `pendente — tentativa 1 de 2` e o marcador; avise que uma
+   IA vai ler o DEFINE inteiro; siga `/sdd-nbc-review` (ou `/sdd-rtc-review`) do passo 1 ao `aplicar`, uma pergunta por
+   achado. No fim, a linha `<relatório> · <a> aplicados · <r> recusados · <d> adiados`, e o marcador sai.
+3. **Falha** (sem relatório, relatório reprovado, escrita fora dele, alarme sem nenhuma das 2 respostas) ⇒ no máximo 2 por revisão;
+   depois, a linha `falhou — <motivo>`, o marcador fica e a pessoa escolhe: sessão nova só com o passo 14, ou dispensa
+   com motivo, nome e data.
+
+Nenhum DEFINE vai ao Design com achado sem decisão: o `verify-gate.sh`, com `--checar`, sai 5 enquanto houver um.
+
 ## Quality Gate
 
 ```text
@@ -402,6 +421,7 @@ Context`, que o Design lê para a seção `## Desempenho`.
 [ ] Passo 11 rodou: linha Governança final (N.A. — …, GOVERNANCA_REVIEW_…, dispensada — …) e sem marcador de governança
 [ ] Passo 12 rodou: linha Segurança (N.A. — … ou aplicados · recusados · adiados); aplicados viraram AT no gate
 [ ] Passo 13 rodou: linha Desempenho (N.A. — … ou volume · aplicadas · recusadas · adiadas · fichas para o Design)
+[ ] Passo 14 rodou: linhas Revisão NBC e Revisão RTC com valor final (N.A. — …, relatório com as contas, ou dispensada) e sem marcador delas
 [ ] Resposta fechada com o resumo de etapa (fragments/RESUMO_ETAPA.md)
 ```
 
@@ -412,6 +432,9 @@ Context`, que o Design lê para a seção `## Desempenho`.
   trava a mais no gate custariam mais do que acham.
 - **O desempenho pergunta só o volume e não trava** — o tamanho da tabela decide quase tudo, e desempenho degrada,
   não vaza: uma pergunta e um aviso custam menos que um gate parado por chave sem índice numa tabela de 50 linhas.
+- **As revisões NBC e RTC disparam pelo alarme e travam o Design** — regra contábil ou tributária errada na spec vira
+  código certo para a regra errada; o alarme evita gastar um revisor onde não há termo do assunto, e o teto de 2 evita
+  gastar sem fim.
 - **O aceite é um comando com exit** — prosa ("o desconto deve funcionar") cada um lê do seu jeito; um
   comando dá a mesma resposta para quem construiu, para quem revisa e para a release.
 - **EARS, com o padrão indesejado (If–Then)** — a gramática fixa obriga a nomear o gatilho, e o If–Then
@@ -456,7 +479,8 @@ vira a opção recomendada e uma linha do recibo; as marcadas D1 a D5 continuam 
 desliga nesta chamada (`--parar`).
 
 Nesta skill: `seguir define sdd/features/DEFINE_{FEATURE}.md <próxima>`, com a próxima do Próximo
-passo acima (ux-review ou design). A governança já rodou no passo 11, a segurança no 12 e o desempenho no 13.
+passo acima (ux-review ou design). A governança já rodou no passo 11, a segurança no 12, o desempenho no 13 e as
+revisões NBC e RTC no 14.
 
 ---
 

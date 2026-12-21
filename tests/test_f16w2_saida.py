@@ -84,6 +84,7 @@ class SaidaCp1252(Sandbox):
             ("sdd/bin/skill-lint.py", ("vazia",), 1, "🛑 vazia: não consegui ler"),
             ("sdd/bin/kb-dominios.py", ("DESIGN_X.md",), 1, "🛑 DESIGN_X.md: falta a linha **KB Domains**"),
             ("sdd/bin/governanca-bloco.py", (), 64, "→ chame com <resposta.txt>"),
+            ("sdd/bin/revisoes-define.py", (), 64, "→ "),
             (".agents/skills/sdd-release/scripts/deploy-espera-testes.py", (), 3, "→ O deploy espera os testes? não se aplica"),
             ("scripts/check-versions.py", ("--base", "nada"), 0, "só as checagens estruturais"),
             (".agents/skills/sdd-kb/scripts/validate_kb.py", ("vazia",), 2, "FAIL: no concept found — a KB"),

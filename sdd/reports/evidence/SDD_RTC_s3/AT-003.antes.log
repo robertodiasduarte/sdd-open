@@ -1,0 +1,631 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at003
+.F..F.
+======================================================================
+FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='NBC_REVIEW_X.md · 1 aplicado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 306, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+    self.para(f"revisão {T}", "A1", "sem decisão")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='N.A. — não trata')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 306, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+    self.para(f"revisão {T}", "A1", "sem decisão")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — sem tempo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 306, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+    self.para(f"revisão {T}", "A1", "sem decisão")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='RTC_REVIEW_X.md · 1 aplicado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 306, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+    self.para(f"revisão {T}", "A1", "sem decisão")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='N.A. — não trata')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 306, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+    self.para(f"revisão {T}", "A1", "sem decisão")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 306, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+    self.para(f"revisão {T}", "A1", "sem decisão")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_cp1252_e_crlf (test_f87_revisoes_automaticas.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 438, in test_at003_cp1252_e_crlf
+    self.assertEqual(rc, esperado, out + err)
+AssertionError: 2 != 5 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<projeto>/sdd/bin/revisoes-define.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='nbc', falta='sem quem decidiu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 321, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='nbc', falta='sem data e hora em UTC')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 321, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='nbc', falta='sem motivo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 321, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='nbc', falta='sem decisão')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 321, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='nbc', falta='adiar sem motivo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 324, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", "sem motivo")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='rtc', falta='sem quem decidiu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 321, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='rtc', falta='sem data e hora em UTC')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 321, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='rtc', falta='sem motivo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 321, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='rtc', falta='sem decisão')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 321, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='rtc', falta='adiar sem motivo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 324, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", "sem motivo")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='pendente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='falhou — sem relatório')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='ok')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='NBC_REVIEW_X.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='NBC_REVIEW_OUTRA.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='pendente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='falhou — sem relatório')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='ok')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='RTC_REVIEW_X.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='RTC_REVIEW_OUTRA.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 331, in test_at003_linha_que_nao_fechou
+    self.para(f"revisão {T}")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) [pendente]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 386, in test_at003_os_dois_leitores_dao_a_mesma_resposta
+    self.assertEqual(rc_motor == 0, rc_trava == 0, out + out2)
+AssertionError: False != True :   → A1 (AT-003): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) [recusar sem motivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 386, in test_at003_os_dois_leitores_dao_a_mesma_resposta
+    self.assertEqual(rc_motor == 0, rc_trava == 0, out + out2)
+AssertionError: False != True :   → A1 (AT-003): recusa sem motivo
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) [sem quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 386, in test_at003_os_dois_leitores_dao_a_mesma_resposta
+    self.assertEqual(rc_motor == 0, rc_trava == 0, out + out2)
+AssertionError: False != True :   → A1 (AT-003): sem quem decidiu
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) [sem hora]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 386, in test_at003_os_dois_leitores_dao_a_mesma_resposta
+    self.assertEqual(rc_motor == 0, rc_trava == 0, out + out2)
+AssertionError: False != True :   → A1 (AT-003): sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) [antigo sem quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 386, in test_at003_os_dois_leitores_dao_a_mesma_resposta
+    self.assertEqual(rc_motor == 0, rc_trava == 0, out + out2)
+AssertionError: False != True :   → A1 (AT-003): sem quem decidiu
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) [título com hífen]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 386, in test_at003_os_dois_leitores_dao_a_mesma_resposta
+    self.assertEqual(rc_motor == 0, rc_trava == 0, out + out2)
+AssertionError: False != True :   → achado fora da forma '### A<n> · <AT|novo> · <veredito> · <força>': ### A1 - AT-003 - divergente · Confira antes de aceitar — base ainda não revisada por você
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados (test_f87_revisoes_automaticas.Trava) [vazio]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 344, in test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados
+    self.para("revisão NBC", "fora da forma")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados (test_f87_revisoes_automaticas.Trava) [cortado]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 344, in test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados
+    self.para("revisão NBC", "fora da forma")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados (test_f87_revisoes_automaticas.Trava) [título com hífen]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 344, in test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados
+    self.para("revisão NBC", "fora da forma")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados (test_f87_revisoes_automaticas.Trava) [seção com outro nome]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 344, in test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados
+    self.para("revisão NBC", "fora da forma")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados (test_f87_revisoes_automaticas.Trava) [achado em ####]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 344, in test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados
+    self.para("revisão NBC", "fora da forma")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados (test_f87_revisoes_automaticas.Trava) [Resultado inválido]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 344, in test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados
+    self.para("revisão NBC", "fora da forma")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados (test_f87_revisoes_automaticas.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 346, in test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados
+    self.para("revisão NBC", "não se lê")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.638s
+
+FAILED (failures=42)
+[exit=1]

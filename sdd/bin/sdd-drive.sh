@@ -93,7 +93,7 @@ MOTIVOS = {
                           "decida: corrigir o DESIGN e seguir, dar mais rodadas (--resume --max N) ou parar; publicar é só pela sdd-release."),
     "manual-ux": ("O teste final precisa da conferência de uma pessoa. Nada foi publicado.", 20, "PARADA",
                   "percorra o checklist do manual_fallback, assine no BUILD_REPORT e, para publicar, chame a sdd-release."),
-    "clarificacao-pendente": ("O DEFINE ainda tem dúvida aberta ou a revisão de governança pendente.", 20, "PARADA",
+    "clarificacao-pendente": ("O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC ou RTC) pendente.", 20, "PARADA",
                               "volte ao Define, resolva e use --resume (ou iniciar, se a execução ainda não começou); nada foi construído por cima da dúvida."),
     "define-invalido": ("O DEFINE não tem um teste final válido.", 20, "PARADA",
                         "corrija o bloco do Verify Gate pelo Define e use --resume (ou iniciar, se a execução ainda não começou)."),
@@ -255,7 +255,7 @@ def script_gate(p):
 
 def confere_vizinhos():
     """O init não troca script que já existe: numa atualização, este pode chegar ao lado de vizinhos velhos."""
-    for arq, marca in (("verify-gate.sh", "--checar"), ("sdd-fluxo.sh", "--drive")):
+    for arq, marca in (("verify-gate.sh", "--checar"), ("verify-gate.sh", "revisoes-define"), ("sdd-fluxo.sh", "--drive")):
         caminho = os.path.join(BIN, arq)
         if not os.path.isfile(caminho) or marca not in ler(caminho):
             falha("sdd/bin/%s é de uma versão anterior: não conhece %s." % (arq, marca),
@@ -278,7 +278,9 @@ def bloco_do_gate(p):
 
 
 def checar(p):
-    return roda([BASH, script_gate(p), "--checar", p.define], p.raiz).returncode
+    """(rc, as linhas 🛑 do motivo) do verify-gate.sh --checar."""
+    r = roda([BASH, script_gate(p), "--checar", p.define], p.raiz)
+    return r.returncode, "\n".join(ln for ln in (r.stderr or "").splitlines() if ln.startswith("🛑"))
 
 
 def limite(p, valor_flag):
@@ -581,9 +583,9 @@ def confere_gate(p, st):
             antes = st.get("gate_linhas") or []
             extra += "\nO comando é igual; mudou outro campo do bloco:\n" + "\n".join("   " + ln for ln in linhas if ln not in antes)
         parada(p, st, "gate-alterado", extra)
-    rc = checar(p)
+    rc, motivo = checar(p)
     if rc == 5:
-        parada(p, st, "clarificacao-pendente")
+        parada(p, st, "clarificacao-pendente", motivo)
     if rc == 64:
         parada(p, st, "define-invalido", "verify-gate.sh --checar saiu 64.")
     if rc != 0:
@@ -819,9 +821,9 @@ def precondicoes(p):
         parada(p, None, "define-invalido", "Arquivo não encontrado: %s." % p.define)
     if not define_em_utf8(p):
         parada(p, None, "define-invalido", "%s não está em UTF-8." % p.define)
-    rc = checar(p)
+    rc, motivo = checar(p)
     if rc == 5:
-        parada(p, None, "clarificacao-pendente")
+        parada(p, None, "clarificacao-pendente", motivo)
     if rc == 64:
         parada(p, None, "define-invalido", "verify-gate.sh --checar saiu 64 para %s." % p.define)
     if rc != 0:

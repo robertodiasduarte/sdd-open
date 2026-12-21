@@ -1,0 +1,15 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at013
+F
+======================================================================
+FAIL: test_at013_classe_lenta_em_partes_de_ate_4_e_cada_teste_uma_vez (test_f87_revisoes_automaticas.Divisao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 722, in test_at013_classe_lenta_em_partes_de_ate_4_e_cada_teste_uma_vez
+    self.assertTrue(lentas)
+AssertionError: [] is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 1.034s
+
+FAILED (failures=1)
+[exit=1]

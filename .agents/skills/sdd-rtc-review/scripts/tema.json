@@ -255,6 +255,7 @@
   "verbos": [
     "instalar",
     "funil",
+    "alarme",
     "conferir",
     "fronteira",
     "gabarito",
@@ -267,6 +268,7 @@
     "ja_instalada": "o projeto já tem {n} base(s) RTC: a skill nunca sobrescreve a sua base; nada foi copiado",
     "sem_novidades": "a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada",
     "termos_juris": "tributários",
+    "rotulo_premissa": "Premissa tributária",
     "marcador_define": "revisao-rtc",
     "secao_define": "## Revisão RTC — premissas e pendências",
     "propria_template": "assets/RTC_PROPRIO_TEMPLATE.md",

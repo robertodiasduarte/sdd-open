@@ -12,7 +12,7 @@
 
 ## Achados
 
-### A1 · AT-009 · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A1 · AT-009 · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG1002-23-7-NOTA-FISCAL](../kb/nbc-pequenas-e-micro/rules/TG1002-23-7-NOTA-FISCAL.md) · NBC TG 1002, itens 5.1, 23.2 e 23.4 a 23.7
 - **O DEFINE diz:** "**If** a evidência não sustentar classificação definitiva, **then** o sistema **shall** atribuir `pendente`, `transitório` ou `revisar`, explicar a limitação e não classificar automaticamente entrada como receita ou saída como despesa."
@@ -21,7 +21,7 @@
 - **Teste com números:** NF de serviço de R$ 1.500,00 emitida em 15/12/2025, serviço prestado em dezembro/2025; crédito de R$ 1.500,00 no extrato em 10/01/2026 → sugestão "recebimento de cliente" (baixa de contas a receber de R$ 1.500,00), receita sugerida em janeiro/2026 = R$ 0,00. Crédito de R$ 2.000,00 em 12/01/2026 sem NF nem contrato → status `pendente`, sem receita.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A2 · novo · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A2 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [ITG1000-5D](../kb/nbc-quadro-geral/rules/ITG1000-5D.md) · ITG 1000, itens 5(d) e 9; [ITG1000-6-PRESTACAO-PUBLICA](../kb/nbc-quadro-geral/rules/ITG1000-6-PRESTACAO-PUBLICA.md) · ITG 1000, item 6; [ITG1000-10-LUCRO-REAL](../kb/nbc-quadro-geral/rules/ITG1000-10-LUCRO-REAL.md) · ITG 1000, item 10
 - **O DEFINE diz:** nada sobre o tema — o requisito que falta (o DEFINE aplica a NBC TG 1002 a todo extrato, sem confirmar que a entidade é microentidade).

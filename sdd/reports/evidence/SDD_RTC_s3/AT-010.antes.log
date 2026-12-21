@@ -1,0 +1,17 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at010
+F
+======================================================================
+FAIL: test_at010_link_so_do_arquivo_acha_o_motor_de_verdade (test_f87_revisoes_automaticas.LinkERaiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 634, in test_at010_link_so_do_arquivo_acha_o_motor_de_verdade
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.267s
+
+FAILED (failures=1)
+[exit=1]

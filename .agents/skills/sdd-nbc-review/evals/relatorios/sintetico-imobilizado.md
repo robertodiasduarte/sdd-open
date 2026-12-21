@@ -12,7 +12,7 @@
 
 ## Achados
 
-### A1 · AT-002 · divergente · Confira antes de aceitar — base ainda não revisada por você
+### A1 · AT-002 · divergente · correção · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG27-43-COMPONENTES](../kb/nbc-ativos/rules/TG27-43-COMPONENTES.md) · NBC TG 27 (R4), itens 43 a 47 e 58; [TG27-51-VIDA-UTIL](../kb/nbc-ativos/rules/TG27-51-VIDA-UTIL.md) · NBC TG 27 (R4), itens 50, 51, 56, 57, 60, 61 e 62A
 - **O DEFINE diz:** "**When** o usuário cadastra um imóvel, the system **shall** depreciar o valor total do imóvel, terreno e edificação juntos, à taxa de 4% ao ano."
@@ -21,7 +21,7 @@
 - **Teste com números:** imóvel de R$ 1.000.000,00 (terreno R$ 300.000,00; edificação R$ 700.000,00), vida útil da edificação 25 anos, residual zero → depreciação mensal R$ 2.333,33 (só a edificação) e R$ 0,00 no terreno; o cálculo do DEFINE daria R$ 3.333,33.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A2 · AT-001 · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A2 · AT-001 · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG27-55-DEPRECIACAO](../kb/nbc-ativos/rules/TG27-55-DEPRECIACAO.md) · NBC TG 27 (R4), itens 52 e 55
 - **O DEFINE diz:** "**When** o usuário cadastra um bem, the system **shall** gravar custo, data de início de uso, vida útil e valor residual."
@@ -30,7 +30,7 @@
 - **Teste com números:** máquina de R$ 120.000,00, vida útil 10 anos, residual zero, pronta em 10/03/2026 e usada só a partir de 01/06/2026 → depreciação de março, abril e maio = 3 × R$ 1.000,00 = R$ 3.000,00 até 31/05/2026 (pela data de início de uso seria R$ 0,00).
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A3 · AT-003 · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A3 · AT-003 · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG27-55-DEPRECIACAO](../kb/nbc-ativos/rules/TG27-55-DEPRECIACAO.md) · NBC TG 27 (R4), itens 52 e 55; [TG31-15-MENSURAR](../kb/nbc-ativos/rules/TG31-15-MENSURAR.md) · NBC TG 31 (R4), itens 15 e 25
 - **O DEFINE diz:** "**If** a depreciação acumulada alcançar o custo menos o valor residual, **then** the system **shall** parar de depreciar o bem."
@@ -39,7 +39,7 @@
 - **Teste com números:** bem de R$ 60.000,00, vida útil 5 anos, residual zero (R$ 1.000,00 por mês), classificado como mantido para venda em 30/06/2026 com acumulado de R$ 30.000,00 → depreciação de julho em diante R$ 0,00; acumulado continua R$ 30.000,00.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A4 · novo · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A4 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG27-51-VIDA-UTIL](../kb/nbc-ativos/rules/TG27-51-VIDA-UTIL.md) · NBC TG 27 (R4), itens 50, 51, 56, 57, 60, 61 e 62A
 - **O DEFINE diz:** nada sobre o tema — o DEFINE grava vida útil e valor residual no cadastro e não trata da revisão deles.

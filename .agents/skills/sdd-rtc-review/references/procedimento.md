@@ -94,14 +94,23 @@ O funil é a única lista de regras que o revisor pode citar. Ao aluno, basta a 
 
 ## Passo 4 — Foto de antes (fronteira)
 
+**A linha no DEFINE, antes do despacho.** Quando a revisão foi pedida à mão (fora do passo 14 da `sdd-define`, que já
+gravou a dele), grave na tabela do `## Technical Context` do DEFINE a linha
+`| **Revisão RTC** | pendente — revisão pedida à mão | <data> |`, trocando a que existir. Com ela, o Design e o build
+param se a sessão cair no meio. Ela é gravada **antes** da foto, senão apareceria como escrita do revisor.
+
 Antes da foto, diga ao aluno, em 1 frase, que o revisor de IA vai ler o DEFINE inteiro: se o DEFINE traz dado de
 cliente, ele decide se a revisão segue (público ou privado é escolha dele). Grave o brief do revisor (só no degrau de
 sessão nova, passo 5) **antes** da foto. Depois:
 
 ```bash
-python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py fronteira --snapshot . <pasta temporária do sistema>/rtc-fronteira-<F>.json
+python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py fronteira --snapshot . <pasta temporária do sistema>/rtc-fronteira-<F>.json sdd/reviews/RTC_REVIEW_<F>.md
 ```
 
+- **O relatório anterior não se perde.** Com o relatório como 3º argumento, se ele já tem achado decidido, o script
+  guarda antes da foto uma cópia fiel em `sdd/reviews/historico/`. Diga em 1 frase: `↻ a revisão anterior, com as suas
+  decisões, ficou guardada em <caminho>.` `RESULTADO: DECISÃO ANTERIOR NÃO GUARDADA` (exit 1) ⇒ nada foi gravado: pare,
+  diga a causa (disco cheio, pasta sem permissão) e não despache o revisor.
 - O arquivo de estado fica **fora do projeto**, numa pasta temporária do sistema.
 - O script imprime `selo: <sha256>` e `skill: <sha256>` (a impressão digital do `rtc_review.py`). **Guarde os dois
   na conversa**; eles não vão para nenhum arquivo nem para o brief do revisor.
@@ -156,6 +165,8 @@ python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py fronteira --comparar
 ```
 
 - `SÓ O RELATÓRIO MUDOU` (exit 0) ⇒ siga.
+- Aprovada a comparação, o próprio script escreve no relatório novo a linha `**Revisão anterior:** <cópia>`, quando há
+  cópia guardada. Não a escreva nem a apague à mão: a conferência final a exige.
 - `ESCRITA FORA DO PERMITIDO` (exit 1) ⇒ o revisor criou, alterou ou apagou arquivo além do relatório (o DEFINE,
   `sdd/kb/`, inclusive a `rtc-proprio`, o `sdd/RTC_ESCOPO.md` ou a pasta da skill). **Descarte a revisão**, não apague
   nada e pare:
@@ -211,6 +222,11 @@ ISS · IPI
   comum em inglês e sigla de outras coisas), nem "Receita".
 - Por que é assim: o falso alarme custa uma revisão a mais; o falso N.A. esconde o achado.
 
+**O mesmo alarme roda sozinho.** `python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py alarme <DEFINE>` termina em
+`RESULTADO: ALARME — <n> termo(s)` ou `RESULTADO: SEM ALARME`, sem ler a base nem gravar. É ele que o passo 14 da
+`sdd-define` usa para decidir se chama esta revisão. As linhas Governança, Segurança, Desempenho, Revisão NBC e Revisão
+RTC do Technical Context não contam: são registro de outras revisões, não regra do sistema.
+
 ### Jurisdições
 
 Com termo do alarme no DEFINE, o "fora da jurisdição" só passa com a linha `**Jurisdição:** "<trecho>"`, um trecho
@@ -249,6 +265,10 @@ python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py registrar sdd/review
   `log.md`, `interpretacoes.md`) e a registra no índice. `JÁ ADOTADA` ⇒ a mesma leitura já vale; nada mudou na
   tabela. Leitura diferente da válida ⇒ a nova entra e a anterior fica marcada `substituída em <quando>`, sem ser
   apagada.
+- **Trocar uma decisão já gravada** (outra decisão, outro nome, outro motivo) exige `--motivo`, também no aplicar: a
+  linha antiga fica logo abaixo, como `**Decisão anterior:**`, e nada se apaga. Pergunte o motivo da troca. Repetir a
+  mesma decisão não muda nada (`DECISÃO JÁ GRAVADA`).
+- Relatório ou DEFINE fora da pasta do projeto ⇒ o script recusa e não grava nada.
 - A retomada pergunta só os pendentes: `↻ <n> de <m> achados já decididos; faltam <k>.`
 
 Nunca ofereça "aplicar todos". Nunca decida pelo aluno, nem com o encadeamento ligado.
@@ -260,8 +280,8 @@ python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py conferir sdd/reviews
 ```
 
 A fase `final` repete o passo 7 e exige, em cada achado, decisão aplicar · recusar · adiar, quem, data e hora em UTC
-e, na recusa e no adiamento, o motivo; no conflito aplicado, a leitura escolhida, válida na `interpretacoes.md`; no
-DEFINE, toda premissa e pendência com o caminho do relatório. Reprovou ⇒ volte ao passo 8 só nos achados listados.
+e, na recusa e no adiamento, o motivo; no conflito aplicado, a leitura escolhida, válida na `interpretacoes.md`; com
+cópia guardada no passo 4, a linha `Revisão anterior`; no DEFINE, toda premissa e pendência com o caminho do relatório. Reprovou ⇒ volte ao passo 8 só nos achados listados.
 
 ## Aplicar no DEFINE
 
@@ -284,6 +304,11 @@ Só depois do passo 9 aprovado:
    (`sdd/reviews/RTC_REVIEW_<F>.md`, data-base <AAAA-MM-DD>)".
 
 Não mexa no relatório além do que o `registrar` grava, nem em `sdd/kb/` fora do `registrar`.
+
+Atualize a linha da revisão no `## Technical Context` do DEFINE (a que foi gravada antes do despacho):
+`| **Revisão RTC** | RTC_REVIEW_<F>.md · <a> aplicados · <r> recusados · <d> adiados | data-base <AAAA-MM-DD>, <data> |`. Em N.A. e fora da
+jurisdição, `N.A. — <motivo>`, já no passo 7. Revisão descartada ou reprovada 2 vezes ⇒ `falhou — <motivo>`, mesmo que
+o revisor tenha apagado a linha. O `verify-gate.sh` lê esta linha e as decisões do relatório.
 
 Feche com o resumo: `<a> aplicados · <r> recusados · <d> adiados; o DEFINE mudou em <ATs>.`, a linha
 **A skill recomenda; o contador decide e responde.** e o próximo passo do fluxo.

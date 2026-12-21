@@ -1,0 +1,7 @@
+test_at011_fora_da_raiz_nao_grava (test_f87_revisoes_automaticas.LinkERaiz) ... ok
+test_at011_link_para_outro_projeto_sem_raiz_nao_grava (test_f87_revisoes_automaticas.LinkERaiz) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.748s
+
+OK

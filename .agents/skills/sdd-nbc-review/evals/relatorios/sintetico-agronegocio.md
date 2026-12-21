@@ -12,7 +12,7 @@
 
 ## Achados
 
-### A1 · AT-002 · divergente · Confira antes de aceitar — base ainda não revisada por você
+### A1 · AT-002 · divergente · correção · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG29-12-VALOR-JUSTO](../kb/nbc-agronegocio/rules/TG29-12-VALOR-JUSTO.md) · NBC TG 29 (R2), itens 5 e 12 · [TG29-30-CUSTO-EXCECAO](../kb/nbc-agronegocio/rules/TG29-30-CUSTO-EXCECAO.md) · NBC TG 29 (R2), itens 30, 31 e 33
 - **O DEFINE diz:** "**When** o mês fecha, the system **shall** mensurar o rebanho pelo custo de aquisição somado aos gastos de engorda, sem considerar o preço de mercado."
@@ -21,7 +21,7 @@
 - **Teste com números:** lote de 100 bois; custo de aquisição R$ 250.000 + engorda R$ 50.000 = R$ 300.000; preço de mercado R$ 3.600 por cabeça = R$ 360.000; frete e comissão R$ 10.000 → valor do lote no fechamento R$ 350.000 (não R$ 300.000).
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A2 · AT-004 · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A2 · AT-004 · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG29-50-CONCILIACAO](../kb/nbc-agronegocio/rules/TG29-50-CONCILIACAO.md) · NBC TG 29 (R2), itens 50 a 52
 - **O DEFINE diz:** "**When** um lote é vendido, the system **shall** dar baixa nas cabeças do lote."
@@ -30,7 +30,7 @@
 - **Teste com números:** saldo inicial R$ 1.000.000; compras R$ 200.000; ganho do valor justo R$ 80.000; venda de lote com valor contábil R$ 350.000 → saldo final R$ 930.000, com a linha "vendas" de R$ 350.000 na conciliação.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A3 · novo · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A3 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG29-26-GANHO-RESULTADO](../kb/nbc-agronegocio/rules/TG29-26-GANHO-RESULTADO.md) · NBC TG 29 (R2), itens 26 a 29
 - **O DEFINE diz:** nada sobre o tema — o requisito que falta
@@ -39,7 +39,7 @@
 - **Teste com números:** lote valia R$ 300.000 no mês anterior; nascem 10 bezerros a R$ 1.200 menos R$ 50 de despesa de venda cada = R$ 11.500; no fechamento o lote vale R$ 350.000 → ganho no resultado de R$ 50.000 na variação + R$ 11.500 no nascimento; nada no patrimônio líquido.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —
 
-### A4 · novo · incompleto · Confira antes de aceitar — base ainda não revisada por você
+### A4 · novo · incompleto · aprimoramento · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG29-40-DIVULGAR-GRUPOS](../kb/nbc-agronegocio/rules/TG29-40-DIVULGAR-GRUPOS.md) · NBC TG 29 (R2), itens 40 a 46
 - **O DEFINE diz:** nada sobre o tema — o requisito que falta

@@ -1,0 +1,23 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at005
+FF
+======================================================================
+FAIL: test_at005_revisao_pedida_a_mao_grava_a_linha_antes_do_despacho (test_f87_revisoes_automaticas.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 405, in test_at005_revisao_pedida_a_mao_grava_a_linha_antes_do_despacho
+    self.assertIn(f"| **Revisão {T}** | pendente", passo4)
+AssertionError: '| **Revisão NBC** | pendente' not found in '## Passo 4 — Foto de antes (fronteira)\n\nGrave o brief do revisor (só no degrau de sessão nova, passo 5) **antes** da foto. Depois:\n\n```bash\npython3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --snapshot . <pasta temporária do sistema>/nbc-fronteira-<F>.json\n```\n\n- O arquivo de estado fica **fora do projeto**, numa pasta temporária do sistema.\n- O script imprime `selo: <sha256>`. **Guarde o selo na conversa**; ele não vai para nenhum arquivo nem para o\n  brief do revisor. É o que prova, no passo 6, que o estado não foi reescrito.\n- Imprime também `skill: <sha256>`, a impressão digital do próprio `nbc_review.py`. **Guarde-a junto do selo.**\n- Quando a skill (ou a `sdd-kb` ao lado dela) está instalada fora do projeto, em `~/.claude/skills/` ou\n  `~/.codex/skills/`, o script diz `pastas de skill vigiadas fora do projeto: <pastas>`: a foto inclui cada arquivo\n  dessas pastas, até os de `__pycache__`, porque o revisor também as alcança.\n\n'
+
+======================================================================
+FAIL: test_at005_sem_as_linhas_so_avisa_e_cita_o_pendente (test_f87_revisoes_automaticas.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 396, in test_at005_sem_as_linhas_so_avisa_e_cita_o_pendente
+    self.assertIn(t, out)
+AssertionError: 'revisão NBC' not found in "⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.\n   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).\n▶ Verify Gate [test]: true\n   │ \n✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).\nRESULTADO: VERDE\n→ siga para o próximo passo.\n"
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.263s
+
+FAILED (failures=2)
+[exit=1]

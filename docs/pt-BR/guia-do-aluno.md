@@ -233,14 +233,14 @@ o Build e a Release rodam. Ele devolve um número, e a skill traduz:
 | `2` | o teste falhou | a skill corrige o que construiu e roda de novo; não termina com teste falhando |
 | `3` | não deu para conferir | falta uma ferramenta no computador; a skill diz qual |
 | `4` | precisa da sua assinatura | o aceite é visual: você confere a lista e responde com nome e data |
-| `5` | a spec tem uma dúvida marcada, ou a revisão de governança ainda não rodou | volte ao Define e responda a dúvida; ou peça para rodar só os passos 11 (Governança) e 12 (Segurança) do `sdd-define` |
+| `5` | a spec tem uma dúvida marcada, a revisão de governança ainda não rodou, ou a revisão NBC ou RTC não terminou ou tem achado sem a sua decisão | volte ao Define e responda a dúvida; ou peça para rodar só os passos 11 (Governança) e 12 (Segurança), ou só o passo 14 (revisões NBC e RTC), do `sdd-define`; achado pendente se decide com `/sdd-nbc-review` ou `/sdd-rtc-review` |
 | `64` | o Define não tem um Verify Gate válido | volte ao Define |
 
 ---
 
 ## 4. O mapa do caminho
 
-As 21 skills se dividem em quatro blocos, na ordem em que você vai usá-las.
+As 29 skills se dividem em quatro blocos, na ordem em que você vai usá-las.
 
 ```text
 PREPARAR (uma vez por computador e por projeto; a new-session, a cada frente)
@@ -253,6 +253,8 @@ CRIAR (uma vez por feature — o fluxo SDD)
  (opcional)  "lapidar a ideia"  "o que precisa      (se tem tela,     "como será      "a IA
  "ensinar                        fazer"; já roda a  arquivo ou        feito"          constrói"
   o contexto"                    governança dentro) mensagem)
+   No fim do sdd-define, se o texto fala do assunto, ele chama sozinho: sdd-nbc-review (normas contábeis) e depois
+   sdd-rtc-review (reforma tributária). Você decide cada achado antes do Design.
    Antes do brainstorm, também opcional: sdd-engenharia-reversa-saas ("estudar um sistema que já existe")
 
 FECHAR (no fim de cada sessão e de cada frente)
@@ -433,23 +435,23 @@ está começando não sabe o nome da skill, sabe em que momento está.
 
 | | |
 |---|---|
-| **Para que serve** | Confere o Define de um sistema contábil contra as **Normas Brasileiras de Contabilidade (NBC)**: um revisor que não viu a conversa dá um veredito por teste de aceitação (de acordo, divergente, incompleto, fora da base) e aponta o requisito que falta no tema, por exemplo chamar de "receitas" o que só entrou no extrato. Cada citação é conferida por um programa. É opcional. |
-| **Quando usar** | Avulsa, depois do Define, quando ele decide como algo vai para as demonstrações: reconhecer, mensurar, apresentar ou divulgar receita, lançamento, DRE, balanço, estoque, depreciação, provisão, ativo biológico. |
+| **Para que serve** | Confere o Define de um sistema contábil contra as **Normas Brasileiras de Contabilidade (NBC)**: um revisor que não viu a conversa dá um veredito por teste de aceitação (de acordo, divergente, incompleto, fora da base) e aponta o requisito que falta no tema, por exemplo chamar de "receitas" o que só entrou no extrato. Cada citação é conferida por um programa. Cada achado sai como **correção**, **aprimoramento** ou **recomendação**. |
+| **Quando usar** | O `sdd-define` a chama sozinho no fim, quando o Define fala de assunto contábil. Peça à mão quando mudar o Define depois, ou num Define antigo que decide como algo vai para as demonstrações: reconhecer, mensurar, apresentar ou divulgar receita, lançamento, DRE, balanço, estoque, depreciação, provisão, ativo biológico. |
 | **Quando não usar** | Define sem regra contábil (ela responde "não se aplica" em uma linha); temas tributários (Funrural, CBS/IBS, ITR); sistema de outro país; atualizar as bases a partir do CFC (isso é a `sdd-kb`). Sem acesso aos arquivos do projeto (claude.ai, ChatGPT), ela não revisa de memória. |
 | **Como pedir** | *"use a skill sdd-nbc-review com sdd/features/DEFINE_HONORARIOS.md"* |
-| **O que produz** | Na 1ª vez, as 9 bases NBC em `sdd/kb/nbc-*`, que passam a ser suas e nunca são sobrescritas; o escopo do projeto em `sdd/NBC_ESCOPO.md`; e `sdd/reviews/NBC_REVIEW_NOME.md`, com cada achado, a regra citada e a sua decisão. Só os achados que você mandar aplicar entram no Define. |
-| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: porte contábil, setor especial e ano inicial; depois, só "mudou alguma coisa?". Achado a achado: aplicar, recusar com motivo ou adiar — nunca "aplicar todos". Não é selo de conformidade: a skill recomenda; o contador decide e responde. |
+| **O que produz** | Na 1ª vez, as 9 bases NBC em `sdd/kb/nbc-*`, que passam a ser suas e nunca são sobrescritas; o escopo do projeto em `sdd/NBC_ESCOPO.md`; e `sdd/reviews/NBC_REVIEW_NOME.md`, com cada achado, a regra citada e a sua decisão. Os achados que você mandar aplicar entram no Define, e os adiados viram pendência nele. Uma revisão refeita guarda a anterior em `sdd/reviews/historico/`. |
+| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: porte contábil, setor especial e ano inicial; depois, só "mudou alguma coisa?". Achado a achado: aplicar, recusar ou adiar (os dois últimos com motivo) — nunca "aplicar todos". Não é selo de conformidade: a skill recomenda; o contador decide e responde. |
 
 #### sdd-rtc-review
 
 | | |
 |---|---|
-| **Para que serve** | Confere o Define contra a **reforma tributária do consumo**: CBS, IBS, Imposto Seletivo, a transição de PIS, Cofins, ICMS, ISS e IPI, e os documentos fiscais (NF-e, NFC-e, NFS-e, CT-e, BP-e). Um revisor que não viu a conversa dá um veredito por teste de aceitação e cada achado sai como **correção** (o requisito contraria a regra), **aprimoramento** (falta algo) ou **recomendação** (só quando há conflito entre fontes, premissa ou data não confirmada, ou regra que muda dentro do período). Cada citação leva a data-base e é conferida por um programa. É opcional. |
-| **Quando usar** | Avulsa, depois do Define, quando ele calcula, destaca, credita ou apura tributo sobre o consumo, ou emite, valida ou lê documento fiscal. |
+| **Para que serve** | Confere o Define contra a **reforma tributária do consumo**: CBS, IBS, Imposto Seletivo, a transição de PIS, Cofins, ICMS, ISS e IPI, e os documentos fiscais (NF-e, NFC-e, NFS-e, CT-e, BP-e). Um revisor que não viu a conversa dá um veredito por teste de aceitação e cada achado sai como **correção** (o requisito contraria a regra), **aprimoramento** (falta algo) ou **recomendação** (só quando há conflito entre fontes, premissa ou data não confirmada, ou regra que muda dentro do período). Cada citação leva a data-base e é conferida por um programa. |
+| **Quando usar** | O `sdd-define` a chama sozinho no fim, depois da NBC, quando o Define fala de tributo sobre o consumo ou nota fiscal. Peça à mão quando mudar o Define depois, ou num Define antigo que calcula, destaca, credita ou apura tributo sobre o consumo, ou emite, valida ou lê documento fiscal. |
 | **Quando não usar** | Define sem tributo sobre o consumo nem documento fiscal (ela responde "não se aplica" em uma linha); regra contábil (isso é a `sdd-nbc-review`); sistema de outro país; atualizar as bases (isso é a `sdd-kb`). Sem acesso aos arquivos do projeto (claude.ai, ChatGPT), ela não revisa de memória. |
 | **Como pedir** | *"use a skill sdd-rtc-review com sdd/features/DEFINE_EMISSOR.md"* |
 | **O que produz** | Na 1ª vez, as 2 bases RTC em `sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais`, que passam a ser suas e nunca são sobrescritas; o escopo em `sdd/RTC_ESCOPO.md`; e `sdd/reviews/RTC_REVIEW_NOME.md`. Quando duas fontes discordam, o achado traz as duas leituras e a que você escolher fica em `sdd/kb/rtc-proprio`, com o seu motivo, até a regra mudar. A recomendação aplicada vira premissa no Define e o achado adiado vira pendência. A base envelhece rápido: com mais de 60 dias, o relatório avisa. |
-| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: período (de, até ou aberto), regimes (regular, Simples, Simples por fora, MEI) e documentos; depois, só "mudou alguma coisa?". Achado a achado: aplicar, recusar com motivo ou adiar; no conflito, qual leitura e por quê. Não é parecer: a skill recomenda; o contador decide e responde. |
+| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: período (de, até ou aberto), regimes (regular, Simples, Simples por fora, MEI) e documentos; depois, só "mudou alguma coisa?". Achado a achado: aplicar, recusar ou adiar (os dois últimos com motivo); no conflito, qual leitura e por quê. Não é parecer: a skill recomenda; o contador decide e responde. |
 
 #### sdd-seguranca
 

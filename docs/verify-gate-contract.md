@@ -59,8 +59,12 @@ Exit `5` is a separate state precisely so loops stop instead of iterating.
 
 Since v2.4.0 exit `5` has a second reason: the `## Technical Context` table has no `Governança` row with a
 final value (`N.A. — …`, `GOVERNANCA_REVIEW_…` or `dispensada — …`), meaning step 11 of `sdd-define` (the
-governance review) did not close. The checks run in this order: ambiguity marker → `Governança` row →
-gate block. See [context-and-governance.md](context-and-governance.md).
+governance review) did not close. The checks run in this order: ambiguity marker → NBC and RTC reviews →
+`Governança` row → gate block. See [context-and-governance.md](context-and-governance.md).
+
+A third reason is an open accounting (NBC) or tax-reform (RTC) review: the `Revisão NBC` or `Revisão RTC` row did not
+finish, or the report still has a finding with no decision. A DEFINE without those rows (written before they existed)
+only gets a warning.
 
 | exit | State | Caller obligation |
 |---|---|---|
@@ -68,7 +72,7 @@ gate block. See [context-and-governance.md](context-and-governance.md).
 | `2` | red | **abort**; fix code, or iterate the spec if the defect is in the spec |
 | `3` | inconclusive | resolve explicitly; never record as green, never count as red |
 | `4` | human signature required | show `manual_fallback`, stop until the receipt is recorded |
-| `5` | clarification pending (marker, or no final `Governança` row) | **stop**, return to `/sdd-define` (or run only its steps 11 and 12); never iterate the design |
+| `5` | clarification pending (marker, open NBC or RTC review, or no final `Governança` row) | **stop**, return to `/sdd-define` (or run only its steps 11 and 12, or only step 14 for the reviews); never iterate the design |
 | `64` | invalid or missing block | the spec is not valid |
 
 ## Checking without running

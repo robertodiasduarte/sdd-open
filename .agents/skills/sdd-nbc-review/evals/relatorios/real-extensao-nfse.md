@@ -12,7 +12,7 @@
 
 ## Achados
 
-### A1 · AT-015 · divergente · Confira antes de aceitar — base ainda não revisada por você
+### A1 · AT-015 · divergente · correção · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG1002-23-7-NOTA-FISCAL](../kb/nbc-pequenas-e-micro/rules/TG1002-23-7-NOTA-FISCAL.md) · NBC TG 1002, itens 5.1, 23.2 e 23.4 a 23.7 · [TG1001-23-2-RECEITA](../kb/nbc-pequenas-e-micro/rules/TG1001-23-2-RECEITA.md) · NBC TG 1001, itens 23.2, 23.3, 23.4 e 23.11(c)
 - **O DEFINE diz:** "**When** a equipe abre o mês, the system **shall** mostrar os totais de receitas, compras, despesas e impostos pagos, por cliente e de todos" — totais tirados dos lançamentos do extrato OFX (AT-012 e AT-013).

@@ -62,7 +62,11 @@ driver vai reescrever o design, sem parar, em cima de uma premissa que ninguém 
 Desde a v2.4.0 o exit `5` tem um 2º motivo: a tabela do `## Technical Context` não tem a linha
 `Governança` com valor final (`N.A. — …`, `GOVERNANCA_REVIEW_…` ou `dispensada — …`), isto é, o passo 11 do
 `sdd-define` (a revisão de governança) não fechou. A ordem das checagens é: marcador de ambiguidade →
-linha `Governança` → bloco do gate. Veja [context-and-governance.md](context-and-governance.md).
+revisões NBC e RTC → linha `Governança` → bloco do gate. Veja [context-and-governance.md](context-and-governance.md).
+
+O 3º motivo é uma revisão das normas contábeis (NBC) ou da reforma tributária (RTC) aberta: a linha `Revisão NBC` ou
+`Revisão RTC` não terminou, ou o relatório ainda tem achado sem decisão. O DEFINE sem essas linhas (escrito antes de
+elas existirem) só recebe um aviso.
 
 | exit | Estado | Obrigação do chamador |
 |---|---|---|
@@ -70,7 +74,7 @@ linha `Governança` → bloco do gate. Veja [context-and-governance.md](context-
 | `2` | vermelho | **aborte**; conserte o código, ou itere a spec se o defeito estiver na spec |
 | `3` | inconclusivo | resolva explicitamente; nunca registre como verde, nunca conte como vermelho |
 | `4` | exige assinatura humana | mostre o `manual_fallback`, pare até o recibo ser registrado |
-| `5` | esclarecimento pendente (marcador, ou linha `Governança` sem valor final) | **pare**, volte pro `/sdd-define` (ou rode só os passos 11 e 12 dele); nunca itere o design |
+| `5` | esclarecimento pendente (marcador, revisão NBC ou RTC aberta, ou linha `Governança` sem valor final) | **pare**, volte pro `/sdd-define` (ou rode só os passos 11 e 12 dele, ou só o 14 para as revisões); nunca itere o design |
 | `64` | bloco inválido ou ausente | a spec não é válida |
 
 ## Conferir sem rodar

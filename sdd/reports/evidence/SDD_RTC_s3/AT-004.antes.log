@@ -1,0 +1,79 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at004
+EFFFFEF
+======================================================================
+ERROR: test_at004_as_duas_skills_conferem_no_1o_passo (test_f87_revisoes_automaticas.Caminhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 496, in test_at004_as_duas_skills_conferem_no_1o_passo
+    i = t.index("verify-gate.sh --checar")
+ValueError: substring not found
+
+======================================================================
+ERROR: test_at004_sem_o_script_ou_sem_python_para_so_com_a_linha (test_f87_revisoes_automaticas.Caminhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 475, in test_at004_sem_o_script_ou_sem_python_para_so_com_a_linha
+    (self.p / "sdd/bin/revisoes-define.py").unlink()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1344, in unlink
+    self._accessor.unlink(self)
+FileNotFoundError: [Errno 2] No such file or directory: '<temporario>
+
+======================================================================
+FAIL: test_at004_drive_para_com_o_motivo (test_f87_revisoes_automaticas.Caminhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 465, in test_at004_drive_para_com_o_motivo
+    self.assertRegex(out + err, r"revisão RTC.*A1")
+AssertionError: Regex didn't match: 'revisão RTC.*A1' not found in 'motivo: branch-padrao\nO piloto não roda na branch principal: ele precisa de uma frente de trabalho própria.\nBranch atual: master.\nRESULTADO: PARADA\n→ abra uma frente com a sdd-new-session e rode de novo lá.\n'
+
+======================================================================
+FAIL: test_at004_drive_recusa_o_verify_gate_anterior (test_f87_revisoes_automaticas.Caminhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 471, in test_at004_drive_recusa_o_verify_gate_anterior
+    self.assertEqual(rc, 2, out + err)
+AssertionError: 20 != 2 : motivo: branch-padrao
+O piloto não roda na branch principal: ele precisa de uma frente de trabalho própria.
+Branch atual: master.
+RESULTADO: PARADA
+→ abra uma frente com a sdd-new-session e rode de novo lá.
+
+
+======================================================================
+FAIL: test_at004_python_que_nao_roda_para_so_com_a_linha (test_f87_revisoes_automaticas.Caminhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 487, in test_at004_python_que_nao_roda_para_so_com_a_linha
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at004_seguir_para_e_depois_de_decidido_segue (test_f87_revisoes_automaticas.Caminhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 454, in test_at004_seguir_para_e_depois_de_decidido_segue
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : ✅ DEFINE pronto → seguindo para o DESIGN (encadeamento ligado em sdd/config.yaml)
+→ /sdd-design sdd/features/DEFINE_X.md
+
+
+======================================================================
+FAIL: test_at004_so_a_falta_da_governanca_da_a_mensagem_que_o_design_reconhece (test_f87_revisoes_automaticas.Caminhos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 507, in test_at004_so_a_falta_da_governanca_da_a_mensagem_que_o_design_reconhece
+    self.para("revisão RTC")   # com a revisão aberta, a parada é a da revisão, não a da governança
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 120, in para
+    self.assertIn(t, out)
+AssertionError: 'revisão RTC' not found in 'RESULTADO: CLARIFICAR\n→ rode a revisão de governança (passo 11 do sdd-define) ou dispense com motivo; o build e a release ficam parados até lá.\n🛑 GOVERNANÇA NÃO REVISADA (exit 5) — \'sdd/features/DEFINE_X.md\' não tem a linha Governança com um valor final\n   (encontrado: ausente).\n   Desde a v2.4.0, todo DEFINE passa pela revisão de governança antes do build; DEFINEs escritos\n   antes disso param aqui uma vez.\n   1. Numa sessão nova do agente, peça: "rode só os passos 11 (Governança) e 12 (Segurança) do sdd-define sobre sdd/features/DEFINE_X.md".\n      Não rode o Define inteiro de novo: ele regravaria a spec.\n   2. Ou dispense: na tabela do ## Technical Context (sem essa seção, crie-a com o cabeçalho\n      | Aspect | Value | Notes |), ponha no lugar da linha Governança\n      | **Governança** | dispensada — <motivo> | <seu nome, data> |\n      e apague do DEFINE o marcador "governança não rodou", se houver.\n'
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.103s
+
+FAILED (failures=5, errors=2)
+[exit=1]

@@ -1,0 +1,632 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at001
+.FFFFF
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Governança', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Governança', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Governança', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Governança', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Segurança', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Segurança', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Segurança', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Segurança', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Desempenho', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Desempenho', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Desempenho', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Desempenho', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Revisão NBC', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Revisão NBC', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Revisão NBC', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Revisão NBC', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Revisão RTC', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Revisão RTC', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Revisão RTC', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='nbc', linha='Revisão RTC', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Governança', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Governança', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Governança', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Governança', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Segurança', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Segurança', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Segurança', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Segurança', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Desempenho', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Desempenho', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Desempenho', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Desempenho', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Revisão NBC', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Revisão NBC', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Revisão NBC', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Revisão NBC', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Revisão RTC', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ERRO DE USO
++ RESULTADO: SEM ALARME
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Revisão RTC', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Revisão RTC', caso='outra linha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) (tema='rtc', linha='Revisão RTC', caso='em cerca')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 194, in test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: " + fim, out)
+AssertionError: 'RESULTADO: ERRO DE USO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ERRO DE USO
++ RESULTADO: ALARME — 1 termo(s)
+ : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_com_termo_lista_e_termina_em_alarme (test_f87_revisoes_automaticas.Alarme)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 176, in test_at001_com_termo_lista_e_termina_em_alarme
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_medida_nos_85_defines_da_investigacao (test_f87_revisoes_automaticas.Alarme)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 223, in test_at001_medida_nos_85_defines_da_investigacao
+    self.assertEqual(len(set(nomes)), 85)
+AssertionError: 86 != 85
+
+======================================================================
+FAIL: test_at001_na_do_conferir_usa_a_mesma_regra (test_f87_revisoes_automaticas.Alarme)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 212, in test_at001_na_do_conferir_usa_a_mesma_regra
+    self.assertEqual("N.A. recusado" in out, bool(esperado), out)
+AssertionError: True != False :   → N.A. recusado: o DEFINE contém termo(s) do alarme: balancete → revise
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+
+
+======================================================================
+FAIL: test_at001_saida_em_cp1252_e_crlf (test_f87_revisoes_automaticas.Alarme)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 219, in test_at001_saida_em_cp1252_e_crlf
+    self.assertEqual((rc, out.strip().splitlines()[-1]), (0, "RESULTADO: SEM ALARME"), out)
+AssertionError: Tuples differ: (64, 'RESULTADO: ERRO DE USO') != (0, 'RESULTADO: SEM ALARME')
+
+First differing element 0:
+64
+0
+
+- (64, 'RESULTADO: ERRO DE USO')
++ (0, 'RESULTADO: SEM ALARME') : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at001_sem_termo_sem_alarme_e_nao_grava (test_f87_revisoes_automaticas.Alarme)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 170, in test_at001_sem_termo_sem_alarme_e_nao_grava
+    self.assertEqual((rc, out.strip().splitlines()[-1]), (0, "RESULTADO: SEM ALARME"), out)
+AssertionError: Tuples differ: (64, 'RESULTADO: ERRO DE USO') != (0, 'RESULTADO: SEM ALARME')
+
+First differing element 0:
+64
+0
+
+- (64, 'RESULTADO: ERRO DE USO')
++ (0, 'RESULTADO: SEM ALARME') : uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 8.698s
+
+FAILED (failures=45)
+[exit=1]

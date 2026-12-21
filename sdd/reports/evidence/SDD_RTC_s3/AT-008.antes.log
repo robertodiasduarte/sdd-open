@@ -1,0 +1,37 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at008
+FFF
+======================================================================
+FAIL: test_at008_adiado_vira_pendencia_e_rodar_de_novo_nao_duplica (test_f87_revisoes_automaticas.TiposNbc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 573, in test_at008_adiado_vira_pendencia_e_rodar_de_novo_nao_duplica
+    self.assertEqual(self.registrar("nbc", "adiar", "--motivo", "falta o contrato")[0], 0)
+AssertionError: 64 != 0
+
+======================================================================
+FAIL: test_at008_registrar_e_aplicar_na_nbc (test_f87_revisoes_automaticas.TiposNbc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 558, in test_at008_registrar_e_aplicar_na_nbc
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: registrar (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at008_sem_motivo_nao_muda_nenhum_arquivo (test_f87_revisoes_automaticas.TiposNbc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 587, in test_at008_sem_motivo_nao_muda_nenhum_arquivo
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: registrar (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.693s
+
+FAILED (failures=3)
+[exit=1]

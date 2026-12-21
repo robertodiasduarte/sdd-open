@@ -30,6 +30,7 @@
 #   3  = INCONCLUSIVO (tool ausente ou ruído de infra) → o humano decide; NÃO é vermelho
 #   4  = manual-ux: exige ASSINATURA HUMANA (não auto-passa)
 #   5  = CLARIFICAR: DEFINE tem marcador ativo de ambiguidade → voltar ao Define;
+#        ou uma revisão NBC/RTC não fechou (linha pendente, ou achado sem decisão: sdd/bin/revisoes-define.py);
 #        ou não tem a linha `Governança` final no Technical Context (passo 11 do sdd-define não rodou)
 #   (a linha `Investigação` do Technical Context só AVISA quando falta: nunca muda o exit — F34)
 #   64 = erro de uso / bloco ausente ou malformado → DEFINE sem gate válido
@@ -42,9 +43,15 @@
 # `dispensada — <motivo>`. Ausente, vazia, `pendente` ou `falhou` ⇒ exit 5 (o passo 11 do sdd-define não
 # fechou). --print é isento, como no marcador.
 #
+# Linhas Revisão NBC e Revisão RTC (passo 14 do sdd-define): quem as lê é o revisoes-define.py, ao lado deste script.
+# DEFINE sem as duas linhas só recebe aviso. Conferidas antes da linha Governança: quem para por ela já fechou estas.
+#
 # ⚠️ bash 3.2 · ${VAR} com chaves antes de não-ASCII.
 
 set -uo pipefail
+_sdd_0="${0//\\//}"
+if [ "${_sdd_0%/*}" = "${_sdd_0}" ]; then _sdd_bin=.; else _sdd_bin="${_sdd_0%/*}"; fi
+BIN_ABS="$(cd "${_sdd_bin}" 2>/dev/null && pwd)"   # antes do cd para a raiz do repositório
 
 PRINT_ONLY=0
 CHECAR=0
@@ -98,6 +105,8 @@ finalizar() { # $1=exit original
     4)  printf 'RESULTADO: ASSINATURA HUMANA\n→ percorra o checklist do manual_fallback e assine no BUILD_REPORT.\n' ;;
     5)  if [ "${CLARIFICAR_MOTIVO}" = "governanca" ]; then
           printf 'RESULTADO: CLARIFICAR\n→ rode a revisão de governança (passo 11 do sdd-define) ou dispense com motivo; o build e a release ficam parados até lá.\n'
+        elif [ "${CLARIFICAR_MOTIVO}" = "revisoes" ]; then
+          printf 'RESULTADO: CLARIFICAR\n→ feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.\n'
         else
           printf 'RESULTADO: CLARIFICAR\n→ resolva os marcadores de ambiguidade no DEFINE e volte ao Define.\n'
         fi ;;
@@ -164,7 +173,24 @@ msg_governanca() { # $1 = o que foi encontrado
   } >&2
 }
 
-# Ordem das checagens (todas só sem --print): marcador ativo → linha Governança → bloco do gate.
+# ---- revisões NBC e RTC: as decisões dos achados (F87 s3) ----------------------------------
+# Num subshell: o Python que o lib/python.sh acha não pode mudar o PATH nem o ambiente do `cmd` do gate.
+confere_revisoes() { # imprime o que achou; 0 fechadas · 5 aberta · 90 sem o script · 91 sem Python
+  [ -f "${BIN_ABS}/revisoes-define.py" ] || return 90
+  (
+    if [ -f "${BIN_ABS}/lib/python.sh" ]; then . "${BIN_ABS}/lib/python.sh"
+    else sdd_python_pronto() { command -v python3 >/dev/null 2>&1; }; fi
+    sdd_python_pronto || exit 91
+    cd "${BIN_ABS}" || exit 90   # caminho relativo: o Python nativo do Windows não lê /c/…
+    exec python3 -B revisoes-define.py "$(revisoes_caminho "${DEFINE_ABS}")" --raiz "$(revisoes_caminho "${RAIZ_ABS}")"
+  )
+}
+revisoes_caminho() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "${1}"; else printf '%s' "${1}"; fi; }
+# Sem poder conferir, basta saber se há linha de revisão: só bytes ASCII ("Revis…NBC|RTC" numa linha de tabela), porque
+# o acento não casa em todo grep do Windows; na dúvida, para.
+tem_linha_de_revisao() { LC_ALL=C grep -Eq '^[[:space:]]*\|[[:space:]*]*Revis[^|]*(NBC|RTC)' "${DEFINE_ABS}"; }
+
+# Ordem das checagens (todas só sem --print): marcador ativo → revisões NBC e RTC → linha Governança → bloco do gate.
 # ---- clarificação pendente: DEFINE com dúvida ABERTA não roda gate (exit 5) ---------
 # Forma ativa canônica: colchete + "NEEDS CLARIFICATION" + dois-pontos (fragments/CLARIFY.md).
 # Menções documentais vivem em code fence ou sem colchetes — o scan remove blocos ``` antes.
@@ -187,9 +213,37 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
   if [ -n "${PENDENTES}" ]; then
     echo "🛑 CLARIFICAÇÃO PENDENTE (exit 5) — '${DEFINE}' tem marcador(es) ativo(s) de ambiguidade:" >&2
     printf '%s\n' "${PENDENTES}" | sed 's/^/   │ /' >&2
+    if printf '%s' "${PENDENTES}" | grep -Eq 'revisão (NBC|RTC) não rodou'; then
+      echo "   Revisão NBC ou RTC que não rodou: numa sessão nova, peça \"rode só o passo 14 do sdd-define sobre ${DEFINE}\";" >&2
+      echo "   ou dispense: na linha dela do ## Technical Context, dispensada — <motivo> | <nome>, <data>, e apague o marcador." >&2
+      CLARIFICAR_MOTIVO=revisoes
+    fi
     echo "   Resolva pelo protocolo (sdd/templates/fragments/CLARIFY.md): ≤5 perguntas," >&2
     echo "   resposta integrada NO CORPO da spec, registro em '## Clarifications'." >&2
     finalizar 5
+  fi
+  # ---- revisões NBC e RTC: achado sem decisão ou revisão que não terminou (exit 5) ----------
+  REV_SAIDA="$(confere_revisoes 2>&1)"; REV_RC=$?
+  if [ "${REV_RC}" = "0" ] || [ "${REV_RC}" = "5" ]; then
+    REV_SAIDA="$(printf '%s\n' "${REV_SAIDA}" | grep -v '^RESULTADO: ')"
+    if [ "${REV_RC}" = "5" ]; then
+      { echo "🛑 REVISÃO SEM DECISÃO (exit 5) — '${DEFINE}':"; printf '%s\n' "${REV_SAIDA}"; } >&2
+      CLARIFICAR_MOTIVO=revisoes
+      finalizar 5
+    fi
+    [ -z "${REV_SAIDA}" ] || printf '%s\n' "${REV_SAIDA}"
+  else
+    case "${REV_RC}" in
+      90) REV_CAUSA="falta sdd/bin/revisoes-define.py: atualize sdd/bin/ (rode o upgrade do pacote; o doctor diz o comando)" ;;
+      91) REV_CAUSA="não achei um Python 3.9 ou mais novo que rode: instale-o e rode de novo" ;;
+      *)  REV_CAUSA="sdd/bin/revisoes-define.py saiu ${REV_RC}: atualize sdd/bin/ (rode o upgrade do pacote)" ;;
+    esac
+    if tem_linha_de_revisao; then
+      echo "🛑 REVISÃO NÃO CONFERIDA (exit 5) — '${DEFINE}' tem linha de revisão NBC ou RTC, e ${REV_CAUSA}." >&2
+      CLARIFICAR_MOTIVO=revisoes
+      finalizar 5
+    fi
+    echo "⚠️  revisões NBC e RTC não conferidas: ${REV_CAUSA}. O DEFINE não tem as linhas; o gate segue."
   fi
   # ---- linha Governança: o passo 11 do sdd-define precisa ter fechado (exit 5) ----------
   GOV="$(awk '

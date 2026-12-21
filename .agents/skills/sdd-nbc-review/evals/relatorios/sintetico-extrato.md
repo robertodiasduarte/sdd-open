@@ -12,7 +12,7 @@
 
 ## Achados
 
-### A1 · AT-003 · divergente · Confira antes de aceitar — base ainda não revisada por você
+### A1 · AT-003 · divergente · correção · Confira antes de aceitar — base ainda não revisada por você
 
 - **Regras:** [TG1002-23-7-NOTA-FISCAL](../kb/nbc-pequenas-e-micro/rules/TG1002-23-7-NOTA-FISCAL.md) · NBC TG 1002, itens 5.1, 23.2 e 23.4 a 23.7
 - **O DEFINE diz:** "**When** entra um PIX recebido de cliente, the system **shall** lançar a débito de Banco e a crédito de Receita de Serviços, na data do PIX."

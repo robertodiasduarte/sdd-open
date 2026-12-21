@@ -1,0 +1,41 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at002
+FFFF
+======================================================================
+FAIL: test_at002_a_saida_sem_a_palavra_final_e_falha_nao_sem_alarme (test_f87_revisoes_automaticas.Passo14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 267, in test_at002_a_saida_sem_a_palavra_final_e_falha_nao_sem_alarme
+    self.assertRegex(self.ref, r"(?s)sem uma dessas duas\s+linhas.{0,80}falha")
+AssertionError: Regex didn't match: '(?s)sem uma dessas duas\\s+linhas.{0,80}falha' not found in ''
+
+======================================================================
+FAIL: test_at002_a_sequencia_do_script_o_alarme_da_rtc_le_o_define_atualizado (test_f87_revisoes_automaticas.Passo14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 271, in test_at002_a_sequencia_do_script_o_alarme_da_rtc_le_o_define_atualizado
+    self.assertIn("RESULTADO: SEM ALARME", self.motor("rtc", "alarme", self.define)[1])
+AssertionError: 'RESULTADO: SEM ALARME' not found in 'uso: verbo desconhecido: alarme (use instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar)\n  → rode rtc_review.py --help para ver os verbos.\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_at002_passo_14_vem_depois_do_13_e_cabe_em_25_linhas (test_f87_revisoes_automaticas.Passo14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 253, in test_at002_passo_14_vem_depois_do_13_e_cabe_em_25_linhas
+    self.assertTrue(self.passo)
+AssertionError: '' is not true
+
+======================================================================
+FAIL: test_at002_textos_contratados (test_f87_revisoes_automaticas.Passo14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 259, in test_at002_textos_contratados
+    self.nos_dois("RESULTADO: SEM ALARME", "N.A. — sem termo do alarme", "RESULTADO: ALARME", "/sdd-nbc-review",
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 249, in nos_dois
+    self.assertIn(t, self.passo, "SKILL.md")
+AssertionError: 'RESULTADO: SEM ALARME' not found in '' : SKILL.md
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.227s
+
+FAILED (failures=4)
+[exit=1]

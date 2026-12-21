@@ -1,0 +1,9 @@
+test_at002_a_saida_sem_a_palavra_final_e_falha_nao_sem_alarme (test_f87_revisoes_automaticas.Passo14) ... ok
+test_at002_a_sequencia_do_script_o_alarme_da_rtc_le_o_define_atualizado (test_f87_revisoes_automaticas.Passo14) ... ok
+test_at002_passo_14_vem_depois_do_13_e_cabe_em_25_linhas (test_f87_revisoes_automaticas.Passo14) ... ok
+test_at002_textos_contratados (test_f87_revisoes_automaticas.Passo14) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.905s
+
+OK

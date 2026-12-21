@@ -1,0 +1,8 @@
+test_at012_contagem_e_mapa (test_f87_revisoes_automaticas.Starter) ... ok
+test_at012_gera_22_skills_e_a_rtc_roda_sem_sdd_bin (test_f87_revisoes_automaticas.Starter) ... ok
+test_at012_modo_web_recomenda_e_nao_diz_que_rodou (test_f87_revisoes_automaticas.Starter) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.214s
+
+OK

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nbc_review.py — instalar · funil · conferir · fronteira · gabarito · semente (skill sdd-nbc-review).
+"""nbc_review.py — instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar (skill sdd-nbc-review).
 
 Uso:
   nbc_review.py instalar <raiz>
@@ -7,13 +7,18 @@ Uso:
       pasta sdd/kb/nbc-* existe; se existe, não grava nada e só conta as regras novas ou mudadas da semente.
   nbc_review.py funil <raiz>
       lista as regras de sdd/kb/nbc-* que valem no porte, no setor e no ano de sdd/NBC_ESCOPO.md.
+  nbc_review.py alarme <define>
+      lista os termos do alarme achados no DEFINE e termina em ALARME ou SEM ALARME (exit 0 nos dois); as linhas
+      Governança, Segurança, Desempenho, Revisão NBC e Revisão RTC do Technical Context não contam. Não grava nada.
   nbc_review.py conferir <relatorio> <define> [--fase revisor|final] [--raiz <raiz>]
-      confere o relatório: citação, cobertura, força do achado, alarme do N.A. e (fase final) a decisão do aluno.
+      confere o relatório: citação, cobertura, tipo e força do achado, motivo da recomendação, alarme do N.A. e (fase
+      final) a decisão do aluno.
       Sem --raiz, sobe da pasta do relatório até achar sdd/; senão usa a pasta atual.
-  nbc_review.py fronteira --snapshot <raiz> <arquivo-estado>
-      grava o sha256 de cada arquivo do projeto e imprime o selo do estado (guarde-o na conversa).
+  nbc_review.py fronteira --snapshot <raiz> <arquivo-estado> [<relatorio>]
+      guarda em sdd/reviews/historico/ a versão do relatório que já tem achado decidido, grava o sha256 de cada
+      arquivo do projeto e imprime o selo do estado (guarde-o na conversa).
   nbc_review.py fronteira --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
-      sai 0 se só o relatório foi criado ou mudou; 1 listando cada arquivo criado, alterado ou apagado fora dele.
+      sai 0 se só o relatório foi criado ou mudou (e cita nele a versão guardada); 1 listando cada arquivo criado, alterado ou apagado fora dele.
   nbc_review.py gabarito <evals>
       confere os 10 relatórios gravados contra evals/gabarito.json e varre as fixtures reais.
   nbc_review.py gabarito --hash "<nome>"
@@ -26,6 +31,13 @@ Uso:
   nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
       grava uma decisão: trazer copia a regra (e a substituída, num par), anota catálogo, RULE_MAP, log e índice da
       base; recusar (com motivo) e adiar só registram. Tudo fica em sdd/NBC_SEMENTE.md.
+  nbc_review.py registrar <relatorio> <achado> aplicar|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+                [--motivo <t>] [--raiz <raiz>]
+      grava a decisão do aluno num achado; recusar, adiar e trocar uma decisão já gravada pedem o motivo, e a decisão
+      trocada continua no relatório, logo abaixo da nova.
+  nbc_review.py aplicar <relatorio> <define> [--raiz <raiz>]
+      com o conferir final aprovado, grava no DEFINE as premissas contábeis das recomendações aplicadas e as pendências
+      dos achados adiados.
 
 Exit: 0 ok · 1 reprovado · 3 escopo ausente · 64 uso. Só biblioteca padrão, sem rede.
 """
@@ -36,8 +48,10 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-MOTOR_SHA256 = "995a80ec-42071590-b9d94e27-16d97104-d8d02474-93bad644-4c7aa62c-33d3ccda"
+MOTOR_SHA256 = "91fb3241-4a1c704a-ec4275b4-da7f1732-ed7c5c43-cb4cc902-d814ce04-942b502b"
 AQUI = os.path.dirname(os.path.abspath(__file__))
+if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
+    AQUI = os.path.dirname(os.path.realpath(__file__))
 
 
 def _utf8():
@@ -80,6 +94,7 @@ def _motor():
         sys.exit(1)
     mod = types.ModuleType("motor_revisao")
     mod.__file__ = caminho
+    # sdd-seguranca: aceito S16 — só roda o texto cujo sha256 acabou de ser conferido com o publicado na entrada
     exec(compile(dados, caminho, "exec"), mod.__dict__)
     return mod
 

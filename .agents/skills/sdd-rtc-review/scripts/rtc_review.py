@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rtc_review.py — instalar · funil · conferir · fronteira · gabarito · semente · registrar · aplicar (skill sdd-rtc-review).
+"""rtc_review.py — instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar (skill sdd-rtc-review).
 
 Uso:
   rtc_review.py instalar <raiz>
@@ -10,14 +10,18 @@ Uso:
       lista as regras das bases RTC cuja vigência cruza o período e cuja família vale para o regime e os documentos de
       sdd/RTC_ESCOPO.md; a regra sem família no alcance.json e toda regra de sdd/kb/rtc-proprio entram marcadas.
       Lista também as interpretações adotadas, com a situação (válida, vencida, incompleta ou duplicada).
+  rtc_review.py alarme <define>
+      lista os termos do alarme achados no DEFINE e termina em ALARME ou SEM ALARME (exit 0 nos dois); as linhas
+      Governança, Segurança, Desempenho, Revisão NBC e Revisão RTC do Technical Context não contam. Não grava nada.
   rtc_review.py conferir <relatorio> <define> [--fase revisor|final] [--raiz <raiz>] [--hoje AAAA-MM-DD]
       confere o relatório: citação, cobertura, tipo do achado, motivo da recomendação, conflito entre fontes com as
       duas leituras, data-base, aviso de base velha, alarme do N.A. e (fase final) a decisão do aluno.
       Sem --raiz, sobe da pasta do relatório até achar sdd/; sem --hoje, o dia de hoje em UTC.
-  rtc_review.py fronteira --snapshot <raiz> <arquivo-estado>
-      grava o sha256 de cada arquivo do projeto e imprime o selo do estado (guarde-o na conversa).
+  rtc_review.py fronteira --snapshot <raiz> <arquivo-estado> [<relatorio>]
+      guarda em sdd/reviews/historico/ a versão do relatório que já tem achado decidido, grava o sha256 de cada
+      arquivo do projeto e imprime o selo do estado (guarde-o na conversa).
   rtc_review.py fronteira --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
-      sai 0 se só o relatório foi criado ou mudou; 1 listando cada arquivo criado, alterado ou apagado fora dele.
+      sai 0 se só o relatório foi criado ou mudou (e cita nele a versão guardada); 1 listando cada arquivo criado, alterado ou apagado fora dele.
   rtc_review.py gabarito <evals>
       confere os 14 relatórios gravados contra evals/gabarito.json e varre as fixtures reais.
   rtc_review.py gabarito --hash "<nome>"
@@ -28,7 +32,8 @@ Uso:
   rtc_review.py registrar <relatorio> <achado> aplicar|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
                 [--motivo <t>] [--leitura <id>] [--raiz <raiz>]
       grava a decisão do aluno num achado; no achado de fontes em conflito, aplicar pede a leitura e o motivo e grava
-      a interpretação adotada em sdd/kb/rtc-proprio/interpretacoes.md (criando a base própria na 1ª vez).
+      a interpretação adotada em sdd/kb/rtc-proprio/interpretacoes.md (criando a base própria na 1ª vez). Trocar uma
+      decisão já gravada pede o motivo; a anterior continua no relatório, logo abaixo da nova.
   rtc_review.py aplicar <relatorio> <define> [--raiz <raiz>]
       com o conferir final aprovado, grava no DEFINE as premissas tributárias das recomendações aplicadas e as
       pendências dos achados adiados.
@@ -42,8 +47,10 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-MOTOR_SHA256 = "995a80ec-42071590-b9d94e27-16d97104-d8d02474-93bad644-4c7aa62c-33d3ccda"
+MOTOR_SHA256 = "91fb3241-4a1c704a-ec4275b4-da7f1732-ed7c5c43-cb4cc902-d814ce04-942b502b"
 AQUI = os.path.dirname(os.path.abspath(__file__))
+if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
+    AQUI = os.path.dirname(os.path.realpath(__file__))
 
 
 def _utf8():
@@ -86,6 +93,7 @@ def _motor():
         sys.exit(1)
     mod = types.ModuleType("motor_revisao")
     mod.__file__ = caminho
+    # sdd-seguranca: aceito S16 — só roda o texto cujo sha256 acabou de ser conferido com o publicado na entrada
     exec(compile(dados, caminho, "exec"), mod.__dict__)
     return mod
 

@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Define
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-define v2.13.2 · dez/2026`
+`sdd-define v2.14.0 · dez/2026`
 
 ## Quick start
 
@@ -38,6 +38,8 @@ Usar quando:
 O app trata dinheiro, tributo ou dado pessoal? Depois deste DEFINE e antes do Design, rode a skill complementar `sdd-governanca`: ela recomenda os requisitos de governança que faltam, e a decisão de cada um é sua.
 
 O app tem login, rota pública, dado de terceiros, envio de arquivo ou banco? Rode também a skill `sdd-seguranca` (modo Define) sobre este DEFINE e grave, na sessão `### Segurança` de `## Clarifications`, a linha `- [x] (segurança) gatilhos: <lista>` com os gatilhos achados, separados por vírgula e escritos como no catálogo: `login`, `rota-publica`, `dado-de-terceiros`, `upload`, `ia` ou `banco` (minúsculas, sem acento, com hífen). A publicação a lê para saber se os achados do app publicado são desta frente.
+
+O app tem regra contábil (receita, lançamento, DRE, balanço, estoque) ou tributária (CBS, IBS, PIS, ICMS, nota fiscal)? Recomende, depois deste DEFINE e antes do Design, as skills `sdd-nbc-review` (Normas Brasileiras de Contabilidade) e `sdd-rtc-review` (reforma tributária do consumo), nesta ordem. Elas precisam dos arquivos do projeto e de Python. Diga em 1 linha: "não rodei as revisões NBC e RTC; peça-as antes do Design". Nunca dê a entender que rodaram, nem escreva no DEFINE uma linha de revisão que não aconteceu.
 
 Não usar quando:
 - o usuário ainda estiver explorando o problema, público ou direção da solução; nesse caso, executar primeiro o SDD Brainstorm by RDD;

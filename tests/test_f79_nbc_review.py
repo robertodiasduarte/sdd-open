@@ -66,7 +66,8 @@ def index_md(base: str) -> str:
 
 def achado(n: int, at: str, veredito: str, forca: str, regras: list[str], decisao: str = PENDENTE_DEC) -> str:
     links = ", ".join(f"[{r}](../kb/x/rules/{r}.md)" for r in regras)
-    return (f"### A{n} · {at} · {veredito} · {forca}\n\n- **Regras:** {links}\n- **O DEFINE diz:** x\n"
+    tipo = {"divergente": "correção", "incompleto": "aprimoramento", "de acordo": "recomendação"}.get(veredito, "?")
+    return (f"### A{n} · {at} · {veredito} · {tipo} · {forca}\n\n- **Regras:** {links}\n- **O DEFINE diz:** x\n"
             f"- **A norma diz:** y\n- **Sugestão (EARS):** z\n- **Teste com números:** 1 → 1\n"
             f"- **Decisão:** {decisao}\n")
 

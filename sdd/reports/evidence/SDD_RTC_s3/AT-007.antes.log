@@ -1,0 +1,29 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at007
+FF
+======================================================================
+FAIL: test_at007_recomendacao_so_pelos_2_motivos_e_sustentada (test_f87_revisoes_automaticas.TiposNbc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 548, in test_at007_recomendacao_so_pelos_2_motivos_e_sustentada
+    self.assertEqual(rc, 0, out)
+AssertionError: 1 != 0 :   → A1 (AT-003): veredito 'divergente' diferente do da tabela ('de acordo')
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+
+
+======================================================================
+FAIL: test_at007_tipo_sai_do_veredito (test_f87_revisoes_automaticas.TiposNbc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 530, in test_at007_tipo_sai_do_veredito
+    self.reprova(sem_tipo(self.original), "A1", "tipo")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 523, in reprova
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 5 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.345s
+
+FAILED (failures=2)
+[exit=1]

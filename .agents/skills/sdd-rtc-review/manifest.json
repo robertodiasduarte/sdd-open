@@ -1,13 +1,13 @@
 {
   "name": "sdd-rtc-review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formas_de_prova": [
     "conferência determinística do relatório (scripts/rtc_review.py conferir), sem chamar modelo de IA: citação fora do funil ou sem data-base, AT sem veredito ou com dois, tipo do achado que não sai do veredito, recomendação sem um dos 3 motivos fechados ou com motivo que a regra citada não sustenta, mais de uma recomendação de transição no mesmo AT, conflito entre fontes sem as duas leituras, base velha (mais de 60 dias) sem o aviso, N.A. com termo do alarme e decisão incompleta reprovam",
     "gabarito de 14 DEFINEs (scripts/rtc_review.py gabarito evals): cada relatório gravado por um revisor fresco passa no conferir e traz os achados esperados; os 3 positivos foram conferidos pelo Roberto (sdd/anexos/F87/gabarito-positivos-s2.md) e o teste amarra o gabarito.json ao anexo",
     "fronteira do revisor fresco (scripts/rtc_review.py fronteira --snapshot/--comparar): qualquer arquivo criado, alterado ou apagado além do relatório descarta a revisão, inclusive o DEFINE, o escopo, sdd/kb/rtc-proprio e a pasta da skill",
-    "registrar e aplicar (scripts/rtc_review.py): a escolha de leitura sem motivo, quem, data e hora em UTC não grava nada; texto com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres é recusado; só uma interpretação válida por regra e versão",
+    "registrar e aplicar (scripts/rtc_review.py): a escolha de leitura sem motivo, quem, data e hora em UTC não grava nada; texto com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres é recusado; só uma interpretação válida por regra e versão; trocar uma decisão pede motivo e mantém a anterior; o relatório já decidido é guardado em sdd/reviews/historico/ antes de um novo",
     "motor comum (scripts/motor_revisao.py, cópia byte a byte da fonte do Open): a entrada confere o sha256 do motor antes de carregá-lo, e um teste reprova divergência entre as cópias das skills",
-    "testes de aceitação AT-001 a AT-016 em tests/test_f87_motor_comum.py e tests/test_f87_rtc_review.py"
+    "testes de aceitação AT-001 a AT-016 em tests/test_f87_motor_comum.py e tests/test_f87_rtc_review.py, e os da revisão automática em tests/test_f87_revisoes_automaticas.py"
   ],
   "nucleo": [
     "SKILL.md",

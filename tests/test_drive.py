@@ -26,7 +26,7 @@ FRASES = {
     "simulacao": "Simulação: nada foi executado nem gravado.",
     "orcamento-rodadas": "O teste final continuou vermelho nas rodadas permitidas. Nada foi publicado.",
     "manual-ux": "O teste final precisa da conferência de uma pessoa. Nada foi publicado.",
-    "clarificacao-pendente": "O DEFINE ainda tem dúvida aberta ou a revisão de governança pendente.",
+    "clarificacao-pendente": "O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC ou RTC) pendente.",
     "define-invalido": "O DEFINE não tem um teste final válido.",
     "gate-inconclusivo": "O teste final não chegou ao fim: isso não é vermelho e não gastou rodada.",
     "gate-alterado": "O comando do teste final mudou desde o início desta execução.",
@@ -175,7 +175,7 @@ class Recusas(Base):
                 self.assertSemEstado()
 
     def test_vizinho_antigo_sai_2_e_nao_acusa_o_define(self):
-        for arq, marca in (("sdd/bin/verify-gate.sh", "--checar"), ("sdd/bin/sdd-fluxo.sh", "--drive")):
+        for arq, marca in (("sdd/bin/verify-gate.sh", "--checar"), ("sdd/bin/verify-gate.sh", "revisoes-define"), ("sdd/bin/sdd-fluxo.sh", "--drive")):
             with self.subTest(arq=arq):
                 original = (self.r / arq).read_text(encoding="utf-8")
                 (self.r / arq).write_text(original.replace(marca, "--outra"), encoding="utf-8")
@@ -635,7 +635,7 @@ class Verificar(Base):
     def stub_gate(self):
         p = self.r / "sdd/bin/verify-gate.sh"
         (self.r / "sdd/bin/verify-gate-real.sh").write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
-        p.write_text('#!/bin/bash\n# --checar\ncase "$1" in --print|--checar) exec bash "$(dirname "$0")/verify-gate-real.sh" "$@" ;; esac\n'
+        p.write_text('#!/bin/bash\n# --checar · revisoes-define\ncase "$1" in --print|--checar) exec bash "$(dirname "$0")/verify-gate-real.sh" "$@" ;; esac\n'
                      'echo x >> gate.calls\nexit "$(cat .rc)"\n', encoding="utf-8")
         self.commit(self.r)
 

@@ -38,6 +38,7 @@
 .agents/skills/sdd-define/SKILL.md
 .agents/skills/sdd-define/references/cartografo.md
 .agents/skills/sdd-define/references/como-falar.md
+.agents/skills/sdd-define/references/revisoes-automaticas.md
 .agents/skills/sdd-define/web/MODO_WEB.md
 .agents/skills/sdd-define/web/assets/DEFINE_EXEMPLO.md
 .agents/skills/sdd-define/web/assets/DEFINE_TEMPLATE.md
@@ -505,6 +506,7 @@ sdd/bin/prompt-drift-scan.sh
 sdd/bin/qualidade-regras.sh
 sdd/bin/quadro-token.sh
 sdd/bin/report-lint.py
+sdd/bin/revisoes-define.py
 sdd/bin/roadmap-gravar.sh
 sdd/bin/roadmap-publicar.sh
 sdd/bin/roadmap.sh
@@ -855,6 +857,7 @@ sdd/templates/fragments/WORKER_BRIEF.md
 sdd/templates/workflows/seguranca-semanal.yml
 tests/apoio.py
 tests/fixtures/carteira/casos.json
+tests/fixtures/f87-defines-medidos.txt
 tests/fixtures/relogio/sitecustomize.py
 tests/fixtures/relogio/virada.py
 tests/fixtures/seguranca_lab.py
@@ -1122,5 +1125,6 @@ tests/test_f78_cartao.py
 tests/test_f79_nbc_review.py
 tests/test_f79_nbc_s2.py
 tests/test_f87_motor_comum.py
+tests/test_f87_revisoes_automaticas.py
 tests/test_f87_rtc_bases.py
 tests/test_f87_rtc_review.py

@@ -734,6 +734,15 @@ def cmd_seguir():
             continue
         if not dentro and "[NEEDS CLARIFICATION:" in ln:
             para("o DEFINE tem marcador de clarificação aberto")
+    revisoes = os.path.join(BIN, "revisoes-define.py")   # F87 s3: achado NBC ou RTC sem decisão não passa de fase
+    if os.path.isfile(revisoes):
+        r = subprocess.run([sys.executable, "-B", revisoes, os.path.abspath(define), "--raiz", raiz],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            abertas = [ln[1:].strip() for ln in r.stdout.splitlines() if ln.startswith("🛑")]
+            para("; ".join(abertas) or "sdd/bin/revisoes-define.py saiu %d: atualize sdd/bin/" % r.returncode)
+    elif re.search(r"(?m)^\s*\|[\s*]*Revisão (NBC|RTC)", ler(define)):
+        para("o DEFINE tem linha de revisão NBC ou RTC e falta sdd/bin/revisoes-define.py: atualize sdd/bin/")
     if fase == "design":
         r = subprocess.run([sys.executable, "-B", os.path.join(BIN, "design-lint.py"), design],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")

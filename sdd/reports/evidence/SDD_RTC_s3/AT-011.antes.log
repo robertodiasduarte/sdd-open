@@ -1,0 +1,33 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at011
+FF
+======================================================================
+FAIL: test_at011_fora_da_raiz_nao_grava (test_f87_revisoes_automaticas.LinkERaiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 659, in test_at011_fora_da_raiz_nao_grava
+    self.recusa(tema, "registrar", rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO, "--raiz", self.p)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 647, in recusa
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: registrar (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at011_link_para_outro_projeto_sem_raiz_nao_grava (test_f87_revisoes_automaticas.LinkERaiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 671, in test_at011_link_para_outro_projeto_sem_raiz_nao_grava
+    self.recusa("nbc", "registrar", self.rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 647, in recusa
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: registrar (use instalar · funil · conferir · fronteira · gabarito · semente · novidades · decidir)
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.588s
+
+FAILED (failures=2)
+[exit=1]

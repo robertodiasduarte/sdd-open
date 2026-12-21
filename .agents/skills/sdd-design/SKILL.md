@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.15.2"
+  version: "2.16.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "2"
@@ -14,9 +14,9 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.15.2 · dez/2026`
+`sdd-design v2.16.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.15.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.16.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -77,6 +77,19 @@ antes do resumo de etapa, `bash sdd/bin/marca-fase.sh fim design <FEATURE>`. Sem
 projeto, siga sem a marca (o porquê está em `sdd/templates/fragments/MARCA_FASE.md`).
 
 ### 1. Contexto
+
+**Antes de tudo, o DEFINE pode seguir?** Rode `bash sdd/bin/verify-gate.sh --checar <DEFINE>`, antes de escrever
+qualquer documento:
+- **0** ⇒ siga; repasse em 1 frase o aviso de revisão sem linha, se vier.
+- **5** ⇒ pare e diga o motivo em palavras (dúvida aberta, revisão NBC ou RTC sem terminar, achado sem decisão) e o
+  comando que o script indicou. Exceção: se o motivo é só `GOVERNANÇA NÃO REVISADA` e o DEFINE **não tem** a linha
+  `Governança` (é de versão anterior), avise que o build vai parar nela e siga.
+- **64** ⇒ o DEFINE não tem Verify Gate válido: volte ao Define.
+- **Sem `sdd/bin/`**, ou com um `verify-gate.sh` antigo (`grep -c revisoes-define sdd/bin/verify-gate.sh` dá 0) ⇒ confira
+  lendo: na tabela do `## Technical Context`, as linhas `Revisão NBC` e `Revisão RTC`, e em `sdd/reviews/` os
+  relatórios `NBC_REVIEW_<F>.md` e `RTC_REVIEW_<F>.md`. Pare se uma linha diz `pendente` ou `falhou`, ou é dispensa sem
+  motivo, nome ou data; ou se um achado do relatório está sem decisão (aplicar, recusar ou adiar), sem quem, sem data e
+  hora, ou sem o motivo da recusa ou do adiamento. DEFINE sem as linhas ⇒ só avise.
 
 Leia o DEFINE, o `UX_REVIEW_{FEATURE}.md` se existir, `sdd/templates/DESIGN_TEMPLATE.md`,
 `AGENTS.md`, `sdd/config.yaml` (camadas em `layers:`) e `## Sempre` do playbook. Explore o

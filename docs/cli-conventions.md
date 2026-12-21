@@ -65,7 +65,7 @@ RESULTADO: ERRO
 
 | Script | Códigos |
 |---|---|
-| `verify-gate.sh` (`--checar`: só `0`, `5` e `64`, sem rodar o `cmd`) | `0` verde · `2` vermelho · `3` inconclusivo · `4` assinatura humana · `5` clarificar (marcador ativo, ou linha `Governança` sem valor final — GOVERNANÇA NÃO REVISADA) · `64` spec inválida — `--strict` remapeia 3/4/5 → `1` |
+| `verify-gate.sh` (`--checar`: só `0`, `5` e `64`, sem rodar o `cmd`) | `0` verde · `2` vermelho · `3` inconclusivo · `4` assinatura humana · `5` clarificar (marcador ativo, revisão NBC ou RTC aberta — REVISÃO SEM DECISÃO —, ou linha `Governança` sem valor final — GOVERNANÇA NÃO REVISADA) · `64` spec inválida — `--strict` remapeia 3/4/5 → `1` |
 | `sdd-open.sh` | `0` ok/ajuda/cancelado/dry-run · `1` divergente ou sem permissão · `2` (`init` e `upgrade`) o pacote não confere com o publicado, nada foi escrito · `64` uso/pré-condição · `65` marcadores do AGENTS.md · `66` JSON inválido · `upgrade`: `0` atualizado, em dia, dry-run ou cancelado · `1` falha de escrita (rode de novo, ele retoma) · `64` sem registro e sem `--de`, `--de` que não é pacote, pacote mais velho que o projeto ou de versão desconhecida · `verificar`: `0` conferido (tudo igual ao publicado; regrava só as linhas `assinatura:` e `gravado:` do registro) · `1` diferente (lista o que difere; nada foi escrito) ou falha ao regravar o registro · `2` a assinatura reprovou ou o pacote publicado não abre · `20` não conferido (sem registro, sem `gh`, sem rede, versão sem Release) ou não se aplica (no código-fonte do SDD Open) |
 | `versao-nova.sh` | `0` em dia · `10` saiu versão nova · `20` não conferida (sem rede, recusa, teto de 5 s, nenhuma versão, projeto sem registro) · `30` checagem desligada · `64` uso — nunca bloqueia quem chama |
 | `playbook-lint.sh` | `0` ok · `1` zero hits / colapso · `2` formato inválido · `64` uso |
@@ -93,6 +93,7 @@ RESULTADO: ERRO
 | `patterns-lint.sh` | `0` VERDE · `2` VERMELHO · `64` uso |
 | `governanca-fronteira.sh` | `0` SÓ O PERMITIDO MUDOU · `1` ESCRITA FORA DO PERMITIDO (`FORA:`) · `64` fronteira não verificada |
 | `governanca-bloco.py` | `0` bloco válido (NA · REVISADO · PADRAO_AUSENTE) · `1` `resultado: FALHA` · `2` BLOCO INVÁLIDO · `64` uso |
+| `revisoes-define.py` | `0` REVISÕES FECHADAS ou DEFINE SEM AS LINHAS DE REVISÃO (só avisa) · `5` REVISÃO ABERTA (linha que não terminou, dispensa sem motivo, nome ou data, relatório fora da forma ou achado sem decisão) · `64` uso — só lê |
 | `docs-extract-decisions.sh` | `0` índice gravado · `2` conservação violada · `64` uso |
 | `sdd-drive.sh` | `0` CONCLUIDO (`gate-verde`, `simulacao`) · `10` CONTINUAR (`ACAO:`) · `20` PARADA (`motivo:` tabelado) · `40` AGUARDANDO_HUMANO · `2` FALHA do próprio script · `64` uso |
 | `deploy-do-sha.sh` | `0` NO AR · `2` fora do ar · `3` INCONCLUSIVO (sem `gh` ou `git`, ou sem login) · `4` AINDA NAO SEI · `64` uso |

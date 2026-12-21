@@ -1,11 +1,11 @@
 ---
 name: sdd-rtc-review
-description: "Revisão do DEFINE de um sistema fiscal contra a reforma tributária do consumo (CBS, IBS, IS, transição 2026–2033 e documentos fiscais eletrônicos), do SDD Open, avulsa, depois do Define. Instala na 1ª vez as 2 bases RTC (sdd/kb/rtc-legislacao e sdd/kb/rtc-documentos-fiscais, com data-base), que ficam do aluno e não são sobrescritas; guarda período, regimes e documentos em sdd/RTC_ESCOPO.md; separa as regras que valem no período, no regime e no documento; um revisor fresco dá veredito por teste de aceitação e vira correção, aprimoramento ou recomendação; conflito entre fontes vira achado com as duas leituras; um script confere citação e data-base; o aluno decide achado a achado, e a leitura escolhida fica em sdd/kb/rtc-proprio. Grava sdd/reviews/RTC_REVIEW_{FEATURE}.md. Use quando o DEFINE tratar de CBS, IBS, IS, split payment, crédito, NF-e, NFC-e, NFS-e, CT-e, PIS, Cofins, ICMS, ISS ou IPI, ou com /sdd-rtc-review. Sem tributo sobre o consumo nem documento fiscal, responde N.A. em uma linha."
+description: "Revisão do DEFINE de um sistema fiscal contra a reforma tributária do consumo (CBS, IBS, IS, transição 2026–2033 e documentos fiscais eletrônicos), do SDD Open, chamada pela sdd-define ou avulsa. Instala na 1ª vez as 2 bases RTC (sdd/kb/rtc-*, com data-base), que ficam do aluno e não são sobrescritas; guarda período, regimes e documentos em sdd/RTC_ESCOPO.md; separa as regras que valem no período, no regime e no documento; um revisor fresco dá veredito por teste de aceitação e vira correção, aprimoramento ou recomendação; conflito entre fontes vira achado com as duas leituras; um script confere citação e data-base; o aluno decide achado a achado, e a leitura escolhida fica em sdd/kb/rtc-proprio. Grava sdd/reviews/RTC_REVIEW_{FEATURE}.md. Use quando o DEFINE tratar de CBS, IBS, IS, split payment, crédito, NF-e, NFC-e, NFS-e, CT-e, PIS, Cofins, ICMS, ISS ou IPI, ou com /sdd-rtc-review. Sem tributo sobre o consumo nem documento fiscal, responde N.A. em uma linha."
 compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem rede) e acesso aos arquivos do projeto. Não chama modelo de IA pelo script; não usa banco, senha nem chave."
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "RTC"
@@ -14,9 +14,9 @@ metadata:
 # sdd-rtc-review — revisão da reforma tributária do consumo no DEFINE
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-rtc-review v1.0.0 · dez/2026`
+`sdd-rtc-review v1.1.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-rtc-review --versao 1.0.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-rtc-review --versao 1.1.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um DEFINE de sistema fiscal traz regras (alíquota, crédito, destaque no documento, data de início) que podem divergir
 da reforma tributária do consumo, ficar incompletas para o regime e o período do sistema, ou depender de um ponto em
@@ -87,9 +87,9 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
 3. **Funil** — `funil .`: só as regras cuja vigência cruza o período e cuja família vale para os regimes e os
    documentos; a regra sem família e a regra da `rtc-proprio` entram marcadas, nunca somem. Lista também as
    interpretações adotadas, com a situação de cada uma.
-4. **Foto de antes** — diga ao aluno, em 1 frase, que o revisor de IA vai ler o DEFINE inteiro (público ou privado é
-   escolha dele); `fronteira --snapshot`, com o arquivo de estado fora do projeto; guarde o selo e a impressão
-   digital do script na conversa.
+4. **Foto de antes** — pedida à mão, a revisão grava antes no DEFINE a linha `Revisão RTC` = `pendente`; diga ao aluno, em 1 frase, que o revisor de IA vai ler o DEFINE inteiro (público ou privado é
+   escolha dele); `fronteira --snapshot … <relatório>`, com o arquivo de estado fora do projeto; guarde o selo e a
+   impressão digital do script na conversa. Relatório já decidido é guardado antes em `sdd/reviews/historico/`.
 5. **Revisor** — despache `references/revisor.md` a um revisor fresco, com só os campos que o brief pede: no máximo
    1 revisor, mais 1 se a conferência reprovar. Ele grava só `sdd/reviews/RTC_REVIEW_{FEATURE}.md` (molde
    `assets/RTC_REVIEW_TEMPLATE.md`), com toda decisão `pendente`.
@@ -105,9 +105,10 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
    escolhida, sempre com o motivo. Grave na hora com `registrar`: ele recusa nome, motivo ou leitura com quebra de
    linha, barra vertical ou mais de 200 caracteres sem gravar nada, e no conflito aplicado grava a interpretação
    adotada em `sdd/kb/rtc-proprio/interpretacoes.md`. Sem motivo, repita **só** a pergunta do motivo.
+   Trocar uma decisão gravada também pede motivo, e a anterior fica no relatório.
 9. **Conferência final** — `conferir <relatório> <DEFINE>` (fase final). Aprovou ⇒ `aplicar` grava no DEFINE as
    premissas tributárias e as pendências adiadas, e **a skill** reescreve os ATs das correções e dos aprimoramentos
-   aplicados.
+   aplicados e atualiza a linha `Revisão RTC` do DEFINE com as contas.
 
 ## Quando não usar
 
@@ -151,6 +152,7 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
 [ ] Uma decisão por achado, gravada pelo registrar, com quem, data e hora em UTC; recusa e adiamento com motivo
 [ ] Conflito: leitura escolhida pelo contador, com motivo, na interpretacoes.md
 [ ] conferir (fase final) aprovado antes de mexer no DEFINE; aplicar grava premissas e pendências
+[ ] Linha Revisão RTC do DEFINE com valor final; relatório refeito cita a revisão anterior
 [ ] Linha fixa de responsabilidade no fim do relatório e no fecho
 ```
 

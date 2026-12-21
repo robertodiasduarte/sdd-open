@@ -42,6 +42,14 @@ TIPO_DO_VEREDITO = {"divergente": "correção", "incompleto": "aprimoramento", "
 MOTIVOS = ("conflito entre fontes", "premissa ou data não confirmada", "regra que muda no período")
 MOTIVO_TRANSICAO = "regra que muda no período"
 
+# as linhas do Technical Context que os passos 11 a 14 da sdd-define escrevem: falam da revisão, não do sistema
+# as linhas que os passos 11 a 14 do sdd-define escrevem; "Revisão <SIGLA>" vale para toda revisão com relatório próprio
+LINHAS_DE_REVISAO = ("Governança", "Segurança", "Desempenho")
+RE_LINHA_DE_REVISAO = re.compile(r"Revisão [A-Z]{2,5}")
+PASTA_HISTORICO = ("sdd", "reviews", "historico")
+RE_DECIDIDO = re.compile(r"^\s*-\s*\*\*Decisão:\*\*\s*(?:" + "|".join(DECISOES) + r")\b", re.M)
+RE_REVISAO_ANTERIOR = re.compile(r"^\*\*Revisão anterior:\*\*[ \t]*(.*?)[ \t]*\r?$", re.M)
+
 # o tema da chamada, preenchido por configurar()
 T = types.SimpleNamespace()
 
@@ -111,6 +119,9 @@ def configurar(tema, skill, entrada):
     T.aviso_dias = r.get("aviso_base_velha_dias")
     T.frase_final = bool(r.get("frase_final"))
     T.conferido = bool(r.get("conferido"))
+    T.motivos = tuple(r.get("motivos") or MOTIVOS)
+    T.adiar_com_motivo = bool(r.get("adiar_com_motivo", T.conflito))
+    T.aceita_sem_tipo = bool(r.get("aceita_sem_tipo"))
     T.verbos = list(tema["verbos"])
     T.textos = tema["textos"]
     for chave in ("falta_bases", "ja_instalada", "termos_juris"):
@@ -843,6 +854,11 @@ def ler_relatorio(texto):
         else:
             m = re.match(r"^###\s+(A\d+)\s+·\s+(AT-\d+|novo)\s+·\s+([^·]+?)\s+·\s+(.+?)\s*$", titulo)
             forma = "'### A<n> · <AT|novo> · <veredito> · <força>'"
+        sem_tipo = False
+        if T.aceita_sem_tipo:   # a forma anterior aos 3 tipos: a força (que pode ter "·") logo depois do veredito
+            velho = re.match(r"^###\s+(A\d+)\s+·\s+(AT-\d+|novo)\s+·\s+([^·]+?)\s+·\s+(.+?)\s*$", titulo)
+            if velho and velho.group(4).startswith((FORCA_CONFIRA, FORCA_CORRIGIR)):
+                m, sem_tipo = velho, True
         if not m:
             prob.append(f"achado fora da forma {forma}: {titulo.strip()}")
             continue
@@ -856,7 +872,7 @@ def ler_relatorio(texto):
         ach = {"id": m.group(1), "at": m.group(2), "veredito": m.group(3).strip(), "forca": forca,
                "forca_txt": forca_txt, "regras": [], "decisao": None}
         if T.tipos:
-            ach["tipo"] = m.group(4).strip()
+            ach["tipo"] = None if sem_tipo else m.group(4).strip()
             ach["motivo_rec"] = item_do_achado(b, "Motivo da recomendação")
             ach["premissa"] = item_do_achado(b, "Premissa sugerida")
         mr = re.search(r"^\s*-\s*\*\*Regras:\*\*(.*)$", b, re.M)
@@ -895,8 +911,26 @@ def ler_relatorio(texto):
     return d, prob
 
 
+def sem_linhas_de_revisao(texto):
+    """O DEFINE sem as linhas que os passos 11 a 14 escrevem na tabela do Technical Context (fora de cerca)."""
+    out, cerca, secao = [], False, False
+    for l in texto.splitlines(keepends=True):
+        if re.match(r"\s*(```|~~~)", l):
+            cerca = not cerca
+        elif not cerca and re.match(r"##\s", l):
+            secao = bool(re.match(r"##\s+Technical Context\b", l))
+        elif not cerca and secao and l.lstrip().startswith("|"):
+            nome = l.strip().strip("|").split("|")[0].strip().strip("*").strip()
+            if nome in LINHAS_DE_REVISAO or RE_LINHA_DE_REVISAO.fullmatch(nome):
+                continue
+        out.append(l)
+    return "".join(out)
+
+
 def alarme(define_txt):
-    """Termos do alarme achados no DEFINE, sem a exceção do órgão (quando o tema tem uma)."""
+    """Termos do alarme achados no DEFINE, sem as linhas das próprias revisões e sem a exceção do órgão (quando o tema
+    tem uma). É a mesma regra do verbo `alarme`, do N.A. e do "fora da jurisdição"."""
+    define_txt = sem_linhas_de_revisao(define_txt)
     norm = sem_acento(define_txt)
     achados = []
     for rotulo, padrao in T.alarme:
@@ -908,6 +942,18 @@ def alarme(define_txt):
             achados.append(rotulo)
             break
     return achados
+
+
+def cmd_alarme(args):
+    """Sem base nem escopo, sem gravar. A palavra final decide; o exit só diz se o DEFINE foi lido."""
+    if len(args) != 1:
+        uso(f"{T.script} alarme <define>")
+    try:
+        texto = ler(args[0])
+    except (OSError, UnicodeDecodeError) as e:
+        uso(f"não consegui ler o DEFINE {args[0]}: {e}")
+    termos = alarme(texto)
+    sair(EXIT_OK, f"ALARME — {len(termos)} termo(s)" if termos else "SEM ALARME", [f"termo: {x}" for x in termos])
 
 
 def receita_orgao(orig, norm, ini, fim):
@@ -1080,7 +1126,10 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
     interps = contexto.get("interps") or []
     sits = situacoes(interps, regras) if T.conflito else []
     transicoes = {}
-    if T.tipos:
+    com_tipo = [a for a in d["achados"] if a.get("tipo")]
+    # o relatório anterior aos 3 tipos: só vale já decidido, e só quando nenhum achado tem tipo
+    antigo = T.aceita_sem_tipo and fase == "final" and not com_tipo
+    if T.tipos and not antigo:
         com_achado = {a["at"] for a in d["achados"]}
         for at, ver in veredito_at.items():
             if ver in ("divergente", "incompleto") and at not in com_achado:
@@ -1115,7 +1164,10 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
             if not boas:
                 prob.append(f"{nome}: requisito que falta precisa citar regra do funil de uma base que algum AT toca "
                             f"({', '.join(sorted(tocadas)) or 'nenhuma base tocada'})")
-        if T.tipos:
+        if T.tipos and a["tipo"] is None:
+            if not antigo:
+                prob.append(f"{nome}: achado sem tipo no título (correção · aprimoramento · recomendação)")
+        elif T.tipos:
             prob += conferir_tipo(a, nome, regras, escopo, transicoes)
         if T.data_base:
             prob += conferir_data_base_citada(a, nome, regras, contexto.get("datas", {}))
@@ -1137,7 +1189,7 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
             incompleto.append("sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)")
         if dec == "recusar" and not motivo:
             incompleto.append("recusa sem motivo")
-        if T.conflito and dec == "adiar" and not motivo:
+        if T.adiar_com_motivo and dec == "adiar" and not motivo and not antigo:
             incompleto.append("adiamento sem motivo")
         if T.conflito and dec == "aplicar" and a.get("leituras"):
             escolhida = a["decisao"].get("leitura", "")
@@ -1155,8 +1207,10 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
 
     if T.conflito:
         prob += conferir_conflitos(d, regras, funil_ids, interps, sits)
-        if fase == "final":
+    if fase == "final":
+        if T.tipos:
             prob += conferir_premissas_do_define(define_txt)
+        prob += conferir_revisao_anterior(relatorio_txt, contexto.get("raiz"), contexto.get("anteriores") or [])
     return prob, d
 
 
@@ -1178,8 +1232,8 @@ def conferir_tipo(a, nome, regras, escopo, transicoes):
         prob.append(f"{nome}: tipo '{a.get('tipo')}' não sai do veredito '{a['veredito']}' (esperado '{esperado}')")
     if a.get("tipo") == "recomendação":
         motivo = (a.get("motivo_rec") or "").strip()
-        if motivo not in MOTIVOS:
-            prob.append(f"{nome}: recomendação sem **Motivo da recomendação:** entre {' · '.join(MOTIVOS)}")
+        if motivo not in T.motivos:
+            prob.append(f"{nome}: recomendação sem **Motivo da recomendação:** entre {' · '.join(T.motivos)}")
         elif not motivo_sustentado(motivo, a["regras"], regras, escopo):
             prob.append(f"{nome}: motivo '{motivo}' não é sustentado pelas regras citadas "
                         f"({', '.join(a['regras']) or 'nenhuma'})")
@@ -1308,6 +1362,8 @@ def contexto_de(raiz, bases, hoje, relatorio=None):
         ctx["interps"] = ler_interpretacoes(raiz)
     if relatorio:
         ctx["relatorio"] = relatorio
+        ctx["raiz"] = raiz
+        ctx["anteriores"] = copias_guardadas(raiz, relatorio)
     return ctx
 
 
@@ -1477,16 +1533,107 @@ def sha_arquivo(caminho):
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def copias_guardadas(raiz, relatorio):
+    """As cópias do relatório em sdd/reviews/historico/, da mais antiga à mais nova (a data está no nome)."""
+    pasta = os.path.join(raiz, *PASTA_HISTORICO)
+    nome = re.escape(os.path.splitext(os.path.basename(relatorio))[0])
+    if not os.path.isdir(pasta):
+        return []
+    return [os.path.join(pasta, f) for f in sorted(os.listdir(pasta))
+            if re.fullmatch(nome + r"--\d{8}T\d{6}Z-[0-9a-f]{8}\.md", f)]
+
+
+def guardar_decididos(raiz, relatorio=None):
+    """Antes de um revisor regravar o relatório: cópia fiel de cada um que já tem achado decidido (o indicado, ou todos
+    os do tema). Devolve os caminhos relativos das cópias novas; sem conseguir guardar, levanta OSError."""
+    pasta_reviews = os.path.join(raiz, "sdd", "reviews")
+    if relatorio:
+        alvos = [relatorio] if os.path.isfile(relatorio) else []
+    else:
+        nomes = sorted(os.listdir(pasta_reviews)) if os.path.isdir(pasta_reviews) else []
+        alvos = [os.path.join(pasta_reviews, f) for f in nomes if f.startswith(T.relatorio + "_") and f.endswith(".md")]
+    novas = []
+    for alvo in alvos:
+        with open(alvo, "rb") as f:
+            dados = f.read()
+        if not RE_DECIDIDO.search(dados.decode("utf-8", errors="replace")):
+            continue
+        sha = hashlib.sha256(dados).hexdigest()
+        if any(sha_arquivo(c) == sha for c in copias_guardadas(raiz, alvo)):
+            continue
+        pasta = os.path.join(raiz, *PASTA_HISTORICO)
+        if not dentro(pasta, raiz):
+            raise OSError(f"{'/'.join(PASTA_HISTORICO)} aponta para fora do projeto")
+        os.makedirs(pasta, exist_ok=True)
+        agora = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        copia = os.path.join(pasta, f"{os.path.splitext(os.path.basename(alvo))[0]}--{agora}-{sha[:8]}.md")
+        gravar(copia, dados.decode("utf-8"))
+        if sha_arquivo(copia) != sha:
+            raise OSError(f"a cópia {copia} não ficou igual ao relatório")
+        novas.append(os.path.relpath(copia, raiz).replace(os.sep, "/"))
+    return novas
+
+
+def decisoes_legiveis(texto):
+    """{(achado, decisão com quem, quando e motivo)} do relatório, a vigente e as anteriores."""
+    out, achado = set(), None
+    for l in texto.splitlines():
+        m = re.match(r"###\s+(A\d+)\s", l)
+        if m:
+            achado = m.group(1)
+        m = re.match(r"\s*-\s*\*\*Decisão(?: anterior)?:\*\*\s*(.*?)\s*$", l)
+        if m and m.group(1).startswith(DECISOES):
+            out.add((achado, m.group(1)))
+    return out
+
+
+def citar_anterior(texto, copia_rel):
+    """O relatório novo com a linha **Revisão anterior:** (depois da linha DEFINE ou Resultado do cabeçalho)."""
+    fim = "\r\n" if "\r\n" in texto else "\n"
+    linha = f"**Revisão anterior:** {copia_rel}"
+    if RE_REVISAO_ANTERIOR.search(texto):
+        return RE_REVISAO_ANTERIOR.sub(lambda m: linha + ("\r" if m.group(0).endswith("\r") else ""), texto, count=1)
+    m = re.search(r"^\*\*(?:DEFINE|Resultado):\*\*.*\n", texto, re.M)
+    if not m:
+        return texto.rstrip("\r\n") + fim + fim + linha + fim
+    return texto[:m.end()] + linha + fim + texto[m.end():]
+
+
+def conferir_revisao_anterior(texto, raiz, copias):
+    """AT-014: o relatório que tomou o lugar de um já decidido cita a cópia guardada, e ela existe."""
+    m = RE_REVISAO_ANTERIOR.search(texto)
+    if m:
+        citada = m.group(1).strip().strip("`")
+        existe = any(os.path.relpath(c, raiz).replace(os.sep, "/") == citada for c in copias) if raiz else True
+        return [] if existe else [f"a linha **Revisão anterior:** cita um arquivo que não existe: {citada or '(vazia)'}"]
+    # se toda decisão da cópia ainda se lê aqui (o revisor novo não chegou a gravar), nada se perdeu
+    aqui = decisoes_legiveis(texto)
+    outras = [c for c in copias if not decisoes_legiveis(ler(c)) <= aqui]
+    if not outras:
+        return []
+    return ["falta a linha **Revisão anterior:** com o caminho da versão já decidida: "
+            + os.path.relpath(outras[-1], raiz).replace(os.sep, "/")]
+
+
 def cmd_fronteira(args):
     args = list(args)
     selo = tirar_opcao(args, "--selo")
-    if args[:1] == ["--snapshot"] and len(args) == 3:
+    if args[:1] == ["--snapshot"] and len(args) in (3, 4):
         raiz, estado = args[1], args[2]
+        alvo = args[3] if len(args) == 4 else None
         if not os.path.isdir(raiz):
             uso(f"raiz inexistente: {raiz}")
         if not os.path.isdir(os.path.dirname(os.path.abspath(estado))):
             uso(f"pasta do arquivo de estado inexistente: {estado}")
         r = canon(raiz)
+        if alvo and not dentro(alvo, r):
+            uso(f"o relatório fica fora da raiz: {alvo}")
+        try:
+            guardadas = guardar_decididos(r, alvo)
+        except (OSError, UnicodeDecodeError) as e:
+            sair(EXIT_REPROVADO, "DECISÃO ANTERIOR NÃO GUARDADA", [
+                f"o relatório já decidido não pôde ser copiado para {'/'.join(PASTA_HISTORICO)}/: {e}",
+                "libere a escrita e rode de novo; a foto não foi tirada: não despache o revisor"])
         skills = {}
         for nome, pasta in pastas_skill(r):
             skills[nome] = pasta
@@ -1497,7 +1644,7 @@ def cmd_fronteira(args):
         with open(estado, "w", encoding="utf-8", newline="\n") as f:
             f.write(texto + "\n")
         s = sha_arquivo(estado)
-        linhas = [f"{len(inv)} arquivo(s) no estado"]
+        linhas = [f"{len(inv)} arquivo(s) no estado"] + [f"versão já decidida guardada em {c}" for c in guardadas]
         if skills:
             linhas.append(f"pastas de skill vigiadas fora do projeto: {', '.join(skills[n] for n in sorted(skills))}")
         sair(EXIT_OK, "SNAPSHOT GRAVADO", linhas + [
@@ -1555,8 +1702,17 @@ def cmd_fronteira(args):
                               "Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.")
             sair(EXIT_REPROVADO, f"ESCRITA FORA DO PERMITIDO — {len(fora)} arquivo(s)", fora + fim)
         mudou = a.get(permitido) != d.get(permitido)
+        copias = copias_guardadas(r, perm_abs)
+        if mudou and copias and os.path.isfile(perm_abs):
+            copia_rel = os.path.relpath(copias[-1], r).replace(os.sep, "/")
+            try:
+                gravar(perm_abs, citar_anterior(ler(perm_abs), copia_rel))
+            except (OSError, UnicodeDecodeError) as e:
+                sair(EXIT_REPROVADO, "REVISÃO ANTERIOR NÃO CITADA", [
+                    f"não consegui escrever a linha **Revisão anterior:** em {permitido}: {e}",
+                    f"a versão já decidida está em {copia_rel}"])
         sair(EXIT_OK, "SÓ O RELATÓRIO MUDOU" if mudou else "NADA MUDOU", [f"permitido: {permitido}"])
-    uso(f"{T.script} fronteira --snapshot <raiz> <arquivo-estado> | "
+    uso(f"{T.script} fronteira --snapshot <raiz> <arquivo-estado> [<relatorio>] | "
         "--comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>")
 
 
@@ -2519,8 +2675,16 @@ def criar_propria(raiz, quem, quando):
     return escritas
 
 
-def trocar_decisao(rel_txt, achado_id, linha_nova):
-    """O relatório com a linha Decisão do achado trocada; None se o achado ou a linha não existem."""
+def exigir_dentro(raiz, resultado, *caminhos):
+    """AT-011: com os links resolvidos, o que se vai gravar fica dentro do projeto; senão, nada é lido nem gravado."""
+    fora = [c for c in caminhos if not dentro(c, raiz)]
+    if fora:
+        sair(EXIT_REPROVADO, resultado, [f"fora da raiz do projeto: {c}" for c in fora] + ["nada foi gravado"])
+
+
+def trocar_decisao(rel_txt, achado_id, linha_nova, guardar=False):
+    """O relatório com a linha Decisão do achado trocada; None se o achado ou a linha não existem. Com `guardar`, a
+    linha antiga fica logo abaixo, inteira, acima das que já estavam guardadas."""
     linhas = rel_txt.splitlines(keepends=True)
     dentro_do_achado = False
     for i, l in enumerate(linhas):
@@ -2531,8 +2695,9 @@ def trocar_decisao(rel_txt, achado_id, linha_nova):
         if l.startswith("## "):
             dentro_do_achado = False
         if dentro_do_achado and re.match(r"^\s*-\s*\*\*Decisão:\*\*", l):
-            fim = "\n" if l.endswith("\n") else ""
-            linhas[i] = linha_nova + fim
+            fim = "\r\n" if l.endswith("\r\n") else "\n" if l.endswith("\n") else ""
+            antiga = re.sub(r"^\s*-\s*\*\*Decisão:\*\*", "- **Decisão anterior:**", l.rstrip("\r\n"))
+            linhas[i] = linha_nova + (("\n" if not fim else fim) + antiga if guardar else "") + fim
             return "".join(linhas)
     return None
 
@@ -2577,6 +2742,7 @@ def cmd_registrar(args):
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])
 
     raiz = raiz_do_relatorio(relatorio, raiz)
+    exigir_dentro(raiz, "DECISÃO NÃO GRAVADA", relatorio)
     # a trava antes de ler o relatório e a tabela: dois registrar juntos nunca preparam a escrita da mesma leitura.
     # No Windows ela fica no index.md de uma base do tema, que o registrar nunca regrava (o 1º registrar regrava
     # sdd/kb/_index.yaml, e um arquivo aberto não pode ser trocado por os.replace)
@@ -2607,14 +2773,29 @@ def cmd_registrar(args):
                                                      "nada foi gravado"])
 
     rel_rel = os.path.relpath(canon(relatorio), canon(raiz)).replace(os.sep, "/")
-    linha_dec = (f"- **Decisão:** {decisao} · **Quem:** {quem} · **Quando:** {quando} · **Motivo:** {motivo or '—'} · "
-                 f"**Leitura escolhida:** {leitura or '—'}")
-    novo_rel = trocar_decisao(rel_txt, achado_id, linha_dec)
+    gravada = achado["decisao"] or {}
+    ja_decidido = gravada.get("decisao") in DECISOES
+    valor = lambda campo: "" if (gravada.get(campo) or "") in VAZIO else gravada[campo]
+    igual = ja_decidido and (gravada["decisao"], valor("quem"), valor("motivo"), valor("leitura")) == \
+        (decisao, quem, motivo, leitura)
+    if ja_decidido and not igual and not motivo:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
+            f"{achado_id} já foi decidido ({gravada['decisao']}, por {gravada['quem']}): diga por que muda, com --motivo <texto>",
+            "nada foi gravado"])
+    if igual and not (conflito and decisao == "aplicar"):
+        sair(EXIT_OK, f"DECISÃO JÁ GRAVADA — {achado_id} · {decisao}", [f"nada mudou em {rel_rel}"])
+    linha_dec = f"- **Decisão:** {decisao} · **Quem:** {quem} · **Quando:** {quando} · **Motivo:** {motivo or '—'}"
+    if T.conflito:
+        linha_dec += f" · **Leitura escolhida:** {leitura or '—'}"
+    # igual num conflito: a linha fica como está, mas a interpretação vencida ou que falta na tabela é gravada de novo
+    novo_rel = rel_txt if igual else trocar_decisao(rel_txt, achado_id, linha_dec, guardar=ja_decidido)
     if novo_rel is None:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"o achado {achado_id} não tem a linha **Decisão:**",
                                                      "nada foi gravado"])
-    escritas = {canon(relatorio): novo_rel}
+    escritas = {} if igual else {canon(relatorio): novo_rel}
     avisos = []
+    if ja_decidido and not igual:
+        avisos.append(f"a decisão anterior de {achado_id} ({gravada['decisao']}) continua no relatório, logo abaixo da nova")
     if conflito and decisao == "aplicar":
         rid = regra_da_leitura_a(achado)
         r = regras.get(rid)
@@ -2684,6 +2865,7 @@ def cmd_aplicar(args):
         if not os.path.isfile(c):
             uso(f"arquivo inexistente: {c}")
     raiz = raiz_do_relatorio(relatorio, raiz)
+    exigir_dentro(raiz, "DEFINE NÃO ALTERADO", relatorio, define)
     escopo = exigir_escopo(raiz)
     bases, regras, pendentes = exigir_bases(raiz)
     ctx = contexto_de(raiz, bases, hoje_utc(), relatorio)
@@ -2699,6 +2881,8 @@ def cmd_aplicar(args):
         r = regras.get(rid)
         return (data_base_de(raiz, r["base"]) if r else None) or data_base_geral
 
+    premissa = T.textos.get("rotulo_premissa", "Premissa")
+    origem = lambda rid: f"regra {rid}" + (f" · data-base {data_base_da(rid)}" if T.data_base else "") + f" · {rel_rel}"
     linhas = []
     for a in d["achados"]:
         dec = a["decisao"] or {}
@@ -2706,12 +2890,11 @@ def cmd_aplicar(args):
         if dec.get("decisao") == "aplicar" and a.get("leituras"):
             escolhida = dec.get("leitura")
             texto = next((x[2] for x in a["leituras"] if x[1] == escolhida), "")
-            linhas.append(f"- Premissa tributária ({rotulo}): leitura adotada {escolhida}: {uma_linha(texto)} — regra "
-                          f"{regra_da_leitura_a(a)} · data-base {data_base_da(regra_da_leitura_a(a))} · {rel_rel}")
+            linhas.append(f"- {premissa} ({rotulo}): leitura adotada {escolhida}: {uma_linha(texto)} — "
+                          + origem(regra_da_leitura_a(a)))
         elif dec.get("decisao") == "aplicar" and a.get("tipo") == "recomendação":
             regra = a["regras"][0] if a["regras"] else "—"
-            linhas.append(f"- Premissa tributária ({rotulo}): {uma_linha(a.get('premissa'))} — regra {regra} · "
-                          f"data-base {data_base_da(regra)} · {rel_rel}")
+            linhas.append(f"- {premissa} ({rotulo}): {uma_linha(a.get('premissa'))} — {origem(regra)}")
         elif dec.get("decisao") == "adiar":
             linhas.append(f"- Pendência adiada ({rotulo}): {uma_linha(a['forca_txt'])} — motivo: "
                           f"{uma_linha(dec.get('motivo'))} · {rel_rel}")
@@ -2748,6 +2931,7 @@ def cmd_aplicar(args):
 TODOS_OS_VERBOS = {
     "instalar": cmd_instalar,
     "funil": cmd_funil,
+    "alarme": cmd_alarme,
     "conferir": cmd_conferir,
     "fronteira": cmd_fronteira,
     "gabarito": cmd_gabarito,

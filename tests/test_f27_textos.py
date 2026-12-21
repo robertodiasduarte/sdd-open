@@ -26,7 +26,7 @@ def versao(skill: str) -> str:
 
 class Versoes(unittest.TestCase):
     def test_versoes(self):
-        for skill, v in (("sdd-desempenho-banco", "1.0.4"), ("sdd-define", "2.13.2"), ("sdd-design", "2.15.2"),
+        for skill, v in (("sdd-desempenho-banco", "1.0.4"), ("sdd-define", "2.14.0"), ("sdd-design", "2.16.0"),
                          ("sdd-release", "2.33.0")):
             with self.subTest(skill=skill):
                 self.assertEqual(versao(skill), v)
@@ -42,10 +42,10 @@ class Define(unittest.TestCase):
         for frase in ("**não trava** o gate", "`✅ desempenho: N.A. — <motivo>` em 1 linha e nenhuma pergunta",
                       "**no máximo 1 pergunta** (o volume da maior tabela em um ano)", "com menos de 10 mil linhas, nenhuma proposta",
                       "uma decisão por ficha", "`| **Desempenho** | … | <data> |`", "| 9 | Desempenho | 13 |",
-                      "⬜ 8 Segurança · ⬜ 9 Desempenho`", "[ ] Passo 13 rodou: linha Desempenho"):
+                      "⬜ 8 Segurança · ⬜ 9 Desempenho · ⬜ 10 Revisões NBC e RTC`", "[ ] Passo 13 rodou: linha Desempenho"):
             with self.subTest(frase=frase):
                 self.assertIn(frase, self.t)
-        self.assertIn("⬜ 9 Desempenho`", ler(".agents/skills/sdd-define/references/como-falar.md"))
+        self.assertIn("⬜ 9 Desempenho · ⬜ 10 Revisões NBC e RTC`", ler(".agents/skills/sdd-define/references/como-falar.md"))
         self.assertIn("| **Desempenho** |", ler("sdd/templates/DEFINE_TEMPLATE.md"))
 
     def test_verify_gate_nao_le_a_linha_desempenho(self):

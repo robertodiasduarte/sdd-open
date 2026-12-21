@@ -77,6 +77,21 @@ revisor_governanca:
   falha: "o marcador fica no DEFINE e o verify-gate.sh sai 5"
   prova_script: "gravado em sdd/tests/governanca/ e ligado ao cmd do Verify Gate pelo passo 11 do sdd-define; o Design só lista"
 
+revisoes_automaticas:
+  activation: "passo 14 do sdd-define, sempre: a NBC inteira e depois a RTC; o marcador é gravado antes do despacho"
+  alarme: "`<nbc|rtc>_review.py alarme <DEFINE>`: RESULTADO: ALARME ou SEM ALARME, exit 0; saída sem uma das duas é falha"
+  permitido: "sdd/reviews/<NBC|RTC>_REVIEW_<F>.md"
+  validador: "`sdd/bin/revisoes-define.py`"
+  exits:
+    "0": "revisões fechadas, ou DEFINE sem as linhas (só aviso)"
+    "5": "linha que não terminou, dispensa sem motivo, nome ou data, relatório fora da forma ou achado sem decisão"
+    "64": "uso"
+  chamado_por:
+    - "verify-gate.sh (também --checar; nunca --print)"
+    - "sdd-fluxo.sh seguir"
+  revisores: "no máximo 2 por revisão, 4 por DEFINE"
+  historico: "sdd/reviews/historico/: a versão já decidida, guardada antes da foto da fronteira"
+
 curador:
   brief: "`.agents/skills/sdd-playbook/references/curator.md`"
   script: "`sdd/bin/playbook-curator.sh`"

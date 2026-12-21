@@ -1,0 +1,15 @@
+test_at003_achado_aplicado_que_criou_teste_novo_nao_para (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_cp1252_e_crlf (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_decisao_anterior_nunca_vale_como_vigente (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_linha_dentro_de_cerca_nao_conta (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_linha_que_nao_fechou (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_relatorio_fora_da_forma_nao_vale_como_zero_achados (test_f87_revisoes_automaticas.Trava) ... ok
+test_at003_zero_achados_na_forma_e_antigo_decidido_passam (test_f87_revisoes_automaticas.Trava) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 12.491s
+
+OK

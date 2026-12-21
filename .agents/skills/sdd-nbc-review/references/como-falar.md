@@ -27,6 +27,10 @@ responsabilidade é dita sem rodeio: **a skill recomenda; o contador decide e re
   base";
 - requisito que falta — "uma regra que a norma exige no tema que o DEFINE já trata e que nenhum teste cobre";
 - achado — "um ponto do DEFINE que o relatório sugere corrigir, completar ou acrescentar";
+- correção — "o DEFINE manda fazer diferente do que a norma manda";
+- aprimoramento — "o DEFINE vai na direção certa, mas falta algo que a norma exige";
+- recomendação — "o DEFINE está de acordo, mas a regra em que ele se apoia ainda é premissa ou tem fontes que
+  divergem; aplicar grava essa premissa no DEFINE, para ninguém tratá-la como certeza";
 - teste de aceitação — "uma frase do DEFINE do tipo 'quando X, o sistema faz Y', que vira prova depois";
 - requisito EARS — "a forma dessa frase: quando, se, enquanto; é o que a sugestão de cada achado usa";
 - novidades da skill — "as regras novas ou mudadas que uma versão nova da skill traz; a sua base não muda sozinha:
@@ -66,7 +70,8 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est�
 | Fora da jurisdição | `Revisão NBC: fora da jurisdição — o sistema é de <país>; o DEFINE diz: "<trecho>". As bases são das NBC brasileiras.` |
 | Fora da jurisdição sem o trecho | `o descarte por outro país precisa do trecho do DEFINE que nomeia o país; achei termos contábeis: <termos>.` + `→ revise o DEFINE ou cite o trecho na linha Jurisdição` |
 | Revisado, 0 achados | `✅ revisão NBC: 0 achados — <linha Cobertura do relatório>` |
-| Revisado, com achados | `📋 revisão NBC: <n> achados — <n> perguntas` |
+| Revisado, com achados | `📋 revisão NBC: <n> achados (<c> correções · <a> aprimoramentos · <r> recomendações) — <n> perguntas` |
+| Revisão anterior guardada | `↻ a revisão anterior, com as suas decisões, ficou guardada em <caminho>.` |
 | Retomada | `↻ <n> de <m> achados já decididos; faltam <k>.` |
 | Escrita fora do relatório | `🛑 a revisão gravou fora do relatório: <arquivos>. Nada foi apagado; a revisão foi descartada.` |
 | A revisão mexeu na skill | `🛑 a revisão mexeu na própria skill (<pasta>): <arquivos>. Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.` |
@@ -129,11 +134,11 @@ achados, e este é o 1º. A base `nbc-pequenas-e-micro` ainda não foi revisada 
 
 **Status** — `Revisão NBC: ✅ 1 Base · ✅ 2 Escopo · ✅ 3 Funil · ✅ 4 Foto de antes · ✅ 5 Revisor · ✅ 6 Foto de depois · ✅ 7 Conferência · ▶️ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
 
-**O que foi feito** — 📋 revisão NBC: 3 achados — 3 perguntas. O revisor conferiu os 23 testes de aceitação contra
+**O que foi feito** — 📋 revisão NBC: 3 achados (1 correção · 2 aprimoramentos · 0 recomendações) — 3 perguntas. O revisor conferiu os 23 testes de aceitação contra
 as 41 regras que valem para microentidade em 2026: 20 de acordo, 1 divergente, 1 incompleto e 1 requisito que falta.
 O relatório está em `sdd/reviews/NBC_REVIEW_CONCILIADOR.md`. Nada foi alterado no DEFINE.
 
-**Agora: etapa 8 — Suas decisões** — Achado 1 de 3, divergente.
+**Agora: etapa 8 — Suas decisões** — Achado 1 de 3, correção.
 **Confira antes de aceitar** — a base que sustenta este achado ainda não foi revisada por você.
 
 - **O DEFINE diz:** "todo crédito do extrato é registrado como receita do mês em que entrou" (teste 15).
@@ -152,18 +157,24 @@ O relatório está em `sdd/reviews/NBC_REVIEW_CONCILIADOR.md`. Nada foi alterado
   norma pede e o que um auditor confere primeiro no corte de dezembro (ref: AT-015).
 - **recusar (com o motivo)** — nada muda no DEFINE; preciso do seu motivo, que fica no relatório com o seu nome, a
   data e a hora.
-- **adiar** — nada muda agora; o achado fica no relatório como adiado.
+- **adiar (com o motivo)** — nada muda nos testes; o DEFINE ganha uma linha de pendência com o seu motivo, para o Design
+  ler.
 - **não sei** — mostro a regra inteira da base e o exemplo do corte de dezembro, e repito a pergunta.
 
 **Próximo passo** — Com a sua resposta, gravo a decisão no relatório e passo ao achado 2 de 3.
 
-### Recusar sem motivo
+### Recusar ou adiar sem motivo
 
-Se a resposta for só "recusar", não grave nada e repita só a pergunta do motivo:
+Se a resposta for só "recusar" (ou só "adiar"), não grave nada e repita só a pergunta do motivo:
 
 **Sua decisão** — [D2 · muda o produto] **Qual é o motivo da recusa do achado 1?** Responda em 1 ou 2 frases (por
 exemplo, "o escritório só atende prestador de serviço com nota emitida no recebimento"): o motivo fica no relatório
 com o seu nome, a data e a hora. Ou "não sei": aí eu explico de novo o que muda e você escolhe outra vez.
+
+### Trocar uma decisão
+
+Se a pessoa muda de ideia sobre um achado já decidido, pergunte o motivo da troca antes de gravar: a decisão antiga fica
+no relatório, logo abaixo da nova, com o nome e a data dela.
 
 ### Retomada
 

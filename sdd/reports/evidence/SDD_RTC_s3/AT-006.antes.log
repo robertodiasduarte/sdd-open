@@ -1,0 +1,265 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at006
+FF
+======================================================================
+FAIL: test_at006_marcador_e_as_2_saidas (test_f87_revisoes_automaticas.Passo14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 280, in test_at006_marcador_e_as_2_saidas
+    self.assertIn(f"revisão {tema} não rodou", self.ref)
+AssertionError: 'revisão NBC não rodou' not found in ''
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada', nota='Ana, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — ', nota='Ana, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — <motivo>', nota='Ana, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — sem tempo', nota='2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — sem tempo', nota='<nome>, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — sem tempo', nota='Ana')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — sem tempo', nota='Ana, 2026-13-45')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — sem tempo', nota='Ana, <data>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada', nota='Ana, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — ', nota='Ana, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — <motivo>', nota='Ana, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo', nota='2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo', nota='<nome>, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo', nota='Ana')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo', nota='Ana, 2026-13-45')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo', nota='Ana, <data>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 419, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 117, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_marcador_da_revisao_para_com_as_2_saidas (test_f87_revisoes_automaticas.Trava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 428, in test_at006_marcador_da_revisao_para_com_as_2_saidas
+    self.para("passo 14", "dispensada — <motivo>")
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 120, in para
+    self.assertIn(t, out)
+AssertionError: 'dispensada — <motivo>' not found in "RESULTADO: CLARIFICAR\n→ resolva os marcadores de ambiguidade no DEFINE e volte ao Define.\n🛑 CLARIFICAÇÃO PENDENTE (exit 5) — 'sdd/features/DEFINE_X.md' tem marcador(es) ativo(s) de ambiguidade:\n   │ 7: - [NEEDS CLARIFICATION: revisão NBC não rodou — tentativa 1 de 2; rode só o passo 14]\n   Resolva pelo protocolo (sdd/templates/fragments/CLARIFY.md): ≤5 perguntas,\n   resposta integrada NO CORPO da spec, registro em '## Clarifications'.\n"
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.953s
+
+FAILED (failures=18)
+[exit=1]

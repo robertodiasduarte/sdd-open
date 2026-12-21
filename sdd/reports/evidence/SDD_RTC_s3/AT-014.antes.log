@@ -1,0 +1,92 @@
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at014
+F.FF
+======================================================================
+ERROR: test_at014_revisar_de_novo_guarda_e_cita_a_anterior (test_f87_revisoes_automaticas.Historico) (tema='nbc', foto='sem o relatório')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 752, in test_at014_revisar_de_novo_guarda_e_cita_a_anterior
+    selo = self.decidir_e_revisar_de_novo(tema, *extra)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 741, in decidir_e_revisar_de_novo
+    self.projeto(tema, nome="h-" + tema)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 69, in projeto
+    p = self.repo(nome)
+  File "<projeto>/tests/apoio.py", line 331, in repo
+    p.mkdir(parents=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1313, in mkdir
+    self._accessor.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '<temporario>
+
+======================================================================
+ERROR: test_at014_revisar_de_novo_guarda_e_cita_a_anterior (test_f87_revisoes_automaticas.Historico) (tema='rtc', foto='sem o relatório')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 752, in test_at014_revisar_de_novo_guarda_e_cita_a_anterior
+    selo = self.decidir_e_revisar_de_novo(tema, *extra)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 741, in decidir_e_revisar_de_novo
+    self.projeto(tema, nome="h-" + tema)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 69, in projeto
+    p = self.repo(nome)
+  File "<projeto>/tests/apoio.py", line 331, in repo
+    p.mkdir(parents=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1313, in mkdir
+    self._accessor.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '<temporario>
+
+======================================================================
+FAIL: test_at014_foto_repetida_nao_duplica_e_pendente_nao_guarda (test_f87_revisoes_automaticas.Historico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 778, in test_at014_foto_repetida_nao_duplica_e_pendente_nao_guarda
+    self.assertEqual(len(self.historico()), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_at014_revisar_de_novo_guarda_e_cita_a_anterior (test_f87_revisoes_automaticas.Historico) (tema='nbc', foto='com o relatório')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 752, in test_at014_revisar_de_novo_guarda_e_cita_a_anterior
+    selo = self.decidir_e_revisar_de_novo(tema, *extra)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 745, in decidir_e_revisar_de_novo
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: nbc_review.py fronteira --snapshot <raiz> <arquivo-estado> | --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_revisar_de_novo_guarda_e_cita_a_anterior (test_f87_revisoes_automaticas.Historico) (tema='rtc', foto='com o relatório')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 752, in test_at014_revisar_de_novo_guarda_e_cita_a_anterior
+    selo = self.decidir_e_revisar_de_novo(tema, *extra)
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 745, in decidir_e_revisar_de_novo
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: rtc_review.py fronteira --snapshot <raiz> <arquivo-estado> | --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_sem_poder_guardar_recusa_sem_mudar_nada (test_f87_revisoes_automaticas.Historico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 797, in test_at014_sem_poder_guardar_recusa_sem_mudar_nada
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: nbc_review.py fronteira --snapshot <raiz> <arquivo-estado> | --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+  → rode nbc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_troca_no_registrar_deixa_as_anteriores (test_f87_revisoes_automaticas.Historico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 806, in test_at014_troca_no_registrar_deixa_as_anteriores
+    self.assertEqual(self.registrar(tema, "recusar", "--motivo", "motivo 1")[0], 0)
+AssertionError: 64 != 0
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.228s
+
+FAILED (failures=5, errors=2)
+[exit=1]
