@@ -91,6 +91,7 @@
 
 ## Eventos
 
+- 2026-12-21 — Roberto encerrou o Grupo A na A1: a F23A2_CONFERIR_E_MEDIR (A3, conferência no gabarito; A4, planilha de custo × acerto) não será feita. As frentes de eval (F90) cobrem a medição e, se necessário, recebem a A3 e a planilha sem terminal lá. Feitos nesta sessão: os itens 1 e 2 de Falta da A1 (texto do starter), na branch `f23a2-conferir-e-medir`.
 - 2026-12-06 — Roberto retomou o Grupo A (prompt `sdd/handoffs/SESSION_PROMPT_F23A_IA_CONFIAVEL.md`): a A1 saiu na `v2.45.0`; a próxima é a F23A2_CONFERIR_E_MEDIR (A3 e A4). A linha "Grupo A em espera" de 2026-11-17 não vale mais. Ficha da A1: `sdd/handoffs/HANDOFF_F23A1_CONTRATO_FERRAMENTA.md`.
 - 2026-11-17 — Roberto: "não quero o grupo A agora, nem sei se precisa" ⇒ Grupo A em espera, sem frente aberta; a F23 para na B2.
 - 2026-11-17 — B2: Define com o par curador + avaliador (Roberto) e governança dispensada; Design com 10 decisões e revisão D1; build com a série real do curador (sonnet escolhido) e 3 tentativas do avaliador (caixa de areia, caso F11 trocado pelo F21, referência fora da meta → Roberto: registrar e seguir); 5 rodadas de revisão do código (4ª e 5ª com o OK do Roberto); rebase na F24; raio de impacto achou 3 consumidores (fronteira, papel fora da janela, script antigo); dispensa escrita do delta (Roberto); CI do Windows pegou a trava obrigatória do `msvcrt`; main andou (lote da F24) → merge da main na branch (Roberto) e squash; `v2.21.0`.
