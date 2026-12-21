@@ -1121,4 +1121,6 @@ tests/test_f75_chave_e_data.py
 tests/test_f78_cartao.py
 tests/test_f79_nbc_review.py
 tests/test_f79_nbc_s2.py
+tests/test_f87_motor_comum.py
 tests/test_f87_rtc_bases.py
+tests/test_f87_rtc_review.py
