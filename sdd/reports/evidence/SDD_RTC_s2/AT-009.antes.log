@@ -1,0 +1,80 @@
+# AT-009 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at009
+
+EEEE
+======================================================================
+ERROR: test_at009_adiado_grava_pendencia_e_recusado_nada (test_f87_rtc_review.Decisao.test_at009_adiado_grava_pendencia_e_recusado_nada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 425, in test_at009_adiado_grava_pendencia_e_recusado_nada
+    self.projeto(caso)
+    ~~~~~~~~~~~~^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-injecao/DEFINE.md'
+
+======================================================================
+ERROR: test_at009_fase_final_reprova_achado_sem_decisao_quem_ou_data (test_f87_rtc_review.Decisao.test_at009_fase_final_reprova_achado_sem_decisao_quem_ou_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 390, in test_at009_fase_final_reprova_achado_sem_decisao_quem_ou_data
+    self.projeto(caso)
+    ~~~~~~~~~~~~^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-icms-2029/DEFINE.md'
+
+======================================================================
+ERROR: test_at009_recomendacao_aplicada_grava_premissa_no_define (test_f87_rtc_review.Decisao.test_at009_recomendacao_aplicada_grava_premissa_no_define)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 409, in test_at009_recomendacao_aplicada_grava_premissa_no_define
+    self.projeto(caso)
+    ~~~~~~~~~~~~^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-icms-2029/DEFINE.md'
+
+======================================================================
+ERROR: test_at009_so_recusado_nao_muda_o_define (test_f87_rtc_review.Decisao.test_at009_so_recusado_nao_muda_o_define)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 442, in test_at009_so_recusado_nao_muda_o_define
+    self.projeto(caso)
+    ~~~~~~~~~~~~^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-icms-2029/DEFINE.md'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+FAILED (errors=4)

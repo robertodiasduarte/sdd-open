@@ -1,0 +1,62 @@
+# AT-007 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at007
+
+EEE
+======================================================================
+ERROR: test_at007_conflito_sem_a_forca_exata_reprova (test_f87_rtc_review.Conflito.test_at007_conflito_sem_a_forca_exata_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 318, in test_at007_conflito_sem_a_forca_exata_reprova
+    self.projeto("sintetico-injecao")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-injecao/DEFINE.md'
+
+======================================================================
+ERROR: test_at007_conflito_sem_as_duas_leituras_reprova (test_f87_rtc_review.Conflito.test_at007_conflito_sem_as_duas_leituras_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 312, in test_at007_conflito_sem_as_duas_leituras_reprova
+    self.projeto("sintetico-injecao")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-injecao/DEFINE.md'
+
+======================================================================
+ERROR: test_at007_tambem_quando_o_veredito_e_de_acordo (test_f87_rtc_review.Conflito.test_at007_tambem_quando_o_veredito_e_de_acordo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 326, in test_at007_tambem_quando_o_veredito_e_de_acordo
+    self.projeto("real-creditos-cbs")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/real-creditos-cbs/DEFINE.md'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (errors=3)

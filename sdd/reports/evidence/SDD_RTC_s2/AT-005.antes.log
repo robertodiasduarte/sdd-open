@@ -1,0 +1,62 @@
+# AT-005 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at005
+
+EEE
+======================================================================
+ERROR: test_at005_regra_propria_entra_marcada_nunca_descartada (test_f87_rtc_review.Funil.test_at005_regra_propria_entra_marcada_nunca_descartada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 234, in test_at005_regra_propria_entra_marcada_nunca_descartada
+    self.projeto("sintetico-conflito-proprio")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-conflito-proprio/DEFINE.md'
+
+======================================================================
+ERROR: test_at005_regra_sem_familia_entra_marcada (test_f87_rtc_review.Funil.test_at005_regra_sem_familia_entra_marcada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 222, in test_at005_regra_sem_familia_entra_marcada
+    self.projeto("sintetico-provisoes")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-provisoes/DEFINE.md'
+
+======================================================================
+ERROR: test_at005_vigencia_e_alcance_filtram_as_regras (test_f87_rtc_review.Funil.test_at005_vigencia_e_alcance_filtram_as_regras)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 210, in test_at005_vigencia_e_alcance_filtram_as_regras
+    self.projeto("sintetico-simples")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-simples/DEFINE.md'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.041s
+
+FAILED (errors=3)

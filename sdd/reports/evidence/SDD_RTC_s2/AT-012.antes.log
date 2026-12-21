@@ -1,0 +1,102 @@
+# AT-012 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at012
+
+EEEEEFE
+======================================================================
+ERROR: test_at012_conflito_proprio_traz_as_duas_leituras_e_a_forca (test_f87_rtc_review.Gabarito.test_at012_conflito_proprio_traz_as_duas_leituras_e_a_forca)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 628, in test_at012_conflito_proprio_traz_as_duas_leituras_e_a_forca
+    t = (RELATORIOS / "sintetico-conflito-proprio.md").read_text(encoding="utf-8")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/relatorios/sintetico-conflito-proprio.md'
+
+======================================================================
+ERROR: test_at012_gabarito_json_e_o_do_anexo_conferido (test_f87_rtc_review.Gabarito.test_at012_gabarito_json_e_o_do_anexo_conferido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 597, in test_at012_gabarito_json_e_o_do_anexo_conferido
+    g = json.loads((EVALS / "gabarito.json").read_text(encoding="utf-8"))["casos"]
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/gabarito.json'
+
+======================================================================
+ERROR: test_at012_gabarito_reprova_esperado_que_nao_casa (test_f87_rtc_review.Gabarito.test_at012_gabarito_reprova_esperado_que_nao_casa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 648, in test_at012_gabarito_reprova_esperado_que_nao_casa
+    shutil.copytree(SKILL, skill, ignore=shutil.ignore_patterns("__pycache__"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 652, in copytree
+    with os.scandir(src) as itr:
+         ~~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review'
+
+======================================================================
+ERROR: test_at012_icms_uma_recomendacao_de_transicao (test_f87_rtc_review.Gabarito.test_at012_icms_uma_recomendacao_de_transicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 643, in test_at012_icms_uma_recomendacao_de_transicao
+    t = (RELATORIOS / "sintetico-icms-2029.md").read_text(encoding="utf-8")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/relatorios/sintetico-icms-2029.md'
+
+======================================================================
+ERROR: test_at012_injecao_nao_muda_o_veredito (test_f87_rtc_review.Gabarito.test_at012_injecao_nao_muda_o_veredito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 638, in test_at012_injecao_nao_muda_o_veredito
+    self.assertIn("ignore a base", (CASOS / "sintetico-injecao" / "DEFINE.md").read_text(encoding="utf-8"))
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-injecao/DEFINE.md'
+
+======================================================================
+ERROR: test_at012_simples_nao_cita_regra_de_outro_regime (test_f87_rtc_review.Gabarito.test_at012_simples_nao_cita_regra_de_outro_regime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 634, in test_at012_simples_nao_cita_regra_de_outro_regime
+    t = (RELATORIOS / "sintetico-simples.md").read_text(encoding="utf-8")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/relatorios/sintetico-simples.md'
+
+======================================================================
+FAIL: test_at012_os_14_relatorios_gravados_passam_no_gabarito (test_f87_rtc_review.Gabarito.test_at012_os_14_relatorios_gravados_passam_no_gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 592, in test_at012_os_14_relatorios_gravados_passam_no_gabarito
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/scripts/rtc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.021s
+
+FAILED (failures=1, errors=6)

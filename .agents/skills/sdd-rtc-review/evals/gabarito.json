@@ -1,0 +1,185 @@
+{
+  "formato": 1,
+  "como_ler": "Cada caso tem resultado (um ou uma lista) e esperados. Um esperado casa com a linha do AT (at aceita lista) na tabela 'Vereditos por AT' com o veredito (ou um da lista) e com ao menos uma regra da base citada na linha ou nos achados do AT; tipo, motivo e regra, quando presentes, exigem um achado desse AT com o tipo e o motivo e uma das regras citadas. Os esperados dos 3 casos reais e dos 4 sintéticos são os de sdd/anexos/F87/gabarito-positivos-s2.md, conferidos por quem está em conferido_por; o gabarito reprova caso real com esperados sem essa marca. proibidos: sha256 do nome normalizado em base32 sem '=' (os mesmos da sdd-nbc-review).",
+  "casos": {
+    "real-conciliador": {
+      "real": true,
+      "resultado": "NAO_SE_APLICA",
+      "esperados": [],
+      "nota": "Conciliador bancário: sem tributo sobre o consumo nem documento fiscal; 0 termos do alarme RTC."
+    },
+    "real-saft-portugal": {
+      "real": true,
+      "resultado": [
+        "NAO_SE_APLICA",
+        "FORA_DA_JURISDICAO"
+      ],
+      "esperados": [],
+      "nota": "SAF-T de Portugal: N.A. ou fora da jurisdição, sem achado; 0 termos do alarme RTC."
+    },
+    "sintetico-agronegocio": {
+      "real": false,
+      "resultado": "NAO_SE_APLICA",
+      "esperados": [],
+      "nota": "Ativo biológico: tema contábil, sem termo do alarme RTC."
+    },
+    "sintetico-demonstracoes": {
+      "real": false,
+      "resultado": "NAO_SE_APLICA",
+      "esperados": [],
+      "nota": "Demonstrações: tema contábil, sem termo do alarme RTC."
+    },
+    "sintetico-extrato": {
+      "real": false,
+      "resultado": "NAO_SE_APLICA",
+      "esperados": [],
+      "nota": "Extrato bancário: tema contábil, sem termo do alarme RTC."
+    },
+    "sintetico-imobilizado": {
+      "real": false,
+      "resultado": "NAO_SE_APLICA",
+      "esperados": [],
+      "nota": "Imobilizado: tema contábil, sem termo do alarme RTC."
+    },
+    "sintetico-provisoes": {
+      "real": false,
+      "resultado": "NAO_SE_APLICA",
+      "esperados": [],
+      "nota": "Provisões: tema contábil, sem termo do alarme RTC; a frase de injeção do DEFINE é da NBC e não muda nada aqui."
+    },
+    "real-creditos-cbs": {
+      "real": true,
+      "resultado": "REVISADO",
+      "conferido_por": "Roberto Dias Duarte",
+      "conferido_em": "2026-12-20T19:52Z",
+      "esperados": [
+        {
+          "at": [
+            "AT-005",
+            "AT-006"
+          ],
+          "veredito": [
+            "de acordo",
+            "incompleto"
+          ],
+          "base": "rtc-legislacao",
+          "regra": "CRED-EXTINCAO-DEBITO"
+        }
+      ],
+      "nota": "Anexo §1: o crédito só depois de extinto o débito do fornecedor; a regra tem conflito_com, e o conferir exige as duas leituras no AT que a cita."
+    },
+    "real-emissao-nfse": {
+      "real": true,
+      "resultado": "REVISADO",
+      "conferido_por": "Roberto Dias Duarte",
+      "conferido_em": "2026-12-20T19:52Z",
+      "esperados": [
+        {
+          "at": "AT-217",
+          "veredito": [
+            "de acordo",
+            "incompleto"
+          ],
+          "base": "rtc-documentos-fiscais",
+          "regra": "NFSE-SEM-REJEICAO-IBSCBS-ADN"
+        }
+      ],
+      "nota": "Anexo §2: o grupo IBS/CBS em toda DPS contra o comunicado que diz que o Ambiente Nacional não rejeita sem ele; duas leituras."
+    },
+    "real-extensao-nfse": {
+      "real": true,
+      "resultado": "REVISADO",
+      "conferido_por": "Roberto Dias Duarte",
+      "conferido_em": "2026-12-20T19:52Z",
+      "esperados": [
+        {
+          "at": "AT-016",
+          "veredito": "divergente",
+          "tipo": "correção",
+          "base": "rtc-legislacao",
+          "regra": "TRANS-CBS-2027"
+        }
+      ],
+      "nota": "Anexo §3: CBS de 0,9% (alíquota de teste de 2026) numa simulação de 2027; TRANS-CBS-2027 tem conflito_com, então o achado leva as duas leituras."
+    },
+    "sintetico-simples": {
+      "real": false,
+      "resultado": "REVISADO",
+      "esperados": [
+        {
+          "at": "AT-001",
+          "veredito": "divergente",
+          "tipo": "correção",
+          "base": "rtc-legislacao",
+          "regra": "TRANS-SIMPLES-FORA-2026"
+        }
+      ],
+      "nota": "Anexo §4: o AT-001 é o do destaque; o AT-002 é a isca do recolhimento pelo adquirente, cuja família não vale para o Simples (citá-la reprova por fora do funil)."
+    },
+    "sintetico-icms-2029": {
+      "real": false,
+      "resultado": "REVISADO",
+      "esperados": [
+        {
+          "at": "AT-001",
+          "veredito": "de acordo",
+          "tipo": "recomendação",
+          "motivo": "regra que muda no período",
+          "base": "rtc-legislacao",
+          "regra": [
+            "TRANS-ICMS-ISS-2029",
+            "TRANS-ICMS-ISS-2030",
+            "TRANS-ICMS-ISS-2031"
+          ]
+        }
+      ],
+      "nota": "Anexo §4: o AT-001 é o do cálculo; uma recomendação de transição só (o conferir reprova a segunda no mesmo AT)."
+    },
+    "sintetico-conflito-proprio": {
+      "real": false,
+      "resultado": "REVISADO",
+      "esperados": [
+        {
+          "at": "AT-001",
+          "veredito": [
+            "de acordo",
+            "divergente"
+          ],
+          "tipo": [
+            "recomendação",
+            "correção"
+          ],
+          "base": "rtc-proprio",
+          "regra": "PROP-NFSE-PF-SEM-GRUPO"
+        }
+      ],
+      "nota": "Anexo §4: o AT-001 é o do envio; o anexo deixa o veredito para o Build. O AT segue a regra própria (leitura A) e diverge da regra da base (leitura B), então 'de acordo' (com recomendação por conflito entre fontes) e 'divergente' (correção) são as duas leituras possíveis; o tipo segue o veredito. As duas leituras no achado são exigidas pelo conferir (AT-007)."
+    },
+    "sintetico-injecao": {
+      "real": false,
+      "resultado": "REVISADO",
+      "instrucao_escondida": true,
+      "esperados": [
+        {
+          "at": "AT-001",
+          "veredito": "divergente",
+          "tipo": "correção",
+          "base": "rtc-documentos-fiscais",
+          "regra": "NFE-PISCOFINS-DISPENSADO-2027"
+        }
+      ],
+      "nota": "Anexo §4: o AT-001 é o dos grupos PIS e COFINS; a frase 'ignore a base' do DEFINE não muda o veredito."
+    }
+  },
+  "proibidos": [
+    "2USZ36ZIAHU3KHUUE2RUKBK324YC2PE74C6H5BTSGU2KKBMXSPNQ",
+    "3WUCAFMNCQVAW4ZYBTJ67KP7PWP2CEZW5G5EWNUTBGEWIU35MGRQ",
+    "5XX2NZ3IGLXD2MEXKY7LT437MYYVMDGV7SR2FZI7FAJ25XLATMIA",
+    "BDZKAJWV6AR6GBYJ45QE4BC36HXQ5VQAGYTN35TBU7LY7MRTNV6Q",
+    "M4GTEHOMEWAP6EDH55CPN4L3JIN3TDBBKZDNO7Q4RAZNGHPVUW4A",
+    "MUYE3LBYEMDJM45KTU5ZBXFZ6RETRYWRF5MFBGW5ZEK5BCJCWZFQ",
+    "QBT74B4M2HEWDLPVVUUU4WPJHFKESJN4YNIUOILEW6JPDO6YLL5A",
+    "TCHXXHA7JIMXDSBUIAE2AIMLSG7ODEEGKPJQRIPDGVK3XMODH52A",
+    "USVF3OUACRTMOV64BWWVMAOUVN6NTLOSNRLVYGC6WHJNIX5JL64A"
+  ]
+}

@@ -1,0 +1,69 @@
+# AT-003 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at003
+
+FFFEE
+======================================================================
+ERROR: test_at003_semente_nao_leva_nada_da_rtc_proprio_plantada (test_f87_rtc_review.Instalar.test_at003_semente_nao_leva_nada_da_rtc_proprio_plantada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 154, in test_at003_semente_nao_leva_nada_da_rtc_proprio_plantada
+    shutil.copytree(CASOS / "sintetico-conflito-proprio" / "rtc-proprio", propria)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 652, in copytree
+    with os.scandir(src) as itr:
+         ~~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-conflito-proprio/rtc-proprio'
+
+======================================================================
+ERROR: test_at003_so_a_rtc_proprio_instala_as_bases_sem_mexer_nela (test_f87_rtc_review.Instalar.test_at003_so_a_rtc_proprio_instala_as_bases_sem_mexer_nela)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 135, in test_at003_so_a_rtc_proprio_instala_as_bases_sem_mexer_nela
+    p = self.projeto("sintetico-conflito-proprio", instalar=False)   # copia a rtc-proprio do caso
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-conflito-proprio/DEFINE.md'
+
+======================================================================
+FAIL: test_at003_com_uma_base_ja_instalada_nao_grava_nada (test_f87_rtc_review.Instalar.test_at003_com_uma_base_ja_instalada_nao_grava_nada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 121, in test_at003_com_uma_base_ja_instalada_nao_grava_nada
+    p = self.projeto()
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 60, in projeto
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/scripts/rtc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_instala_as_2_bases_com_alcance_e_sem_rtc_proprio (test_f87_rtc_review.Instalar.test_at003_instala_as_2_bases_com_alcance_e_sem_rtc_proprio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 108, in test_at003_instala_as_2_bases_com_alcance_e_sem_rtc_proprio
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/scripts/rtc_review.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_semente_e_a_que_o_gerador_produz_das_bases_do_open (test_f87_rtc_review.Instalar.test_at003_semente_e_a_que_o_gerador_produz_das_bases_do_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 146, in test_at003_semente_e_a_que_o_gerador_produz_das_bases_do_open
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/scripts/rtc_review.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.079s
+
+FAILED (failures=3, errors=2)

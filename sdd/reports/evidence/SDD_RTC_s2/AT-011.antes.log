@@ -1,0 +1,167 @@
+# AT-011 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at011
+
+EEEEEEEEEE
+======================================================================
+ERROR: test_at011_fora_da_jurisdicao_sem_a_linha_reprova (test_f87_rtc_review.Alarme.test_at011_fora_da_jurisdicao_sem_a_linha_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 510, in test_at011_fora_da_jurisdicao_sem_a_linha_reprova
+    self.projeto(caso)
+    ~~~~~~~~~~~~^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/real-saft-portugal/DEFINE.md'
+
+======================================================================
+ERROR: test_at011_is_sozinho_e_receita_nao_disparam (test_f87_rtc_review.Alarme.test_at011_is_sozinho_e_receita_nao_disparam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 504, in test_at011_is_sozinho_e_receita_nao_disparam
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-provisoes/DEFINE.md'
+
+======================================================================
+ERROR: test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) [CBS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 498, in test_at011_na_com_termo_do_alarme_reprova_citando_o_termo
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 56, in projeto
+    shutil.copy2(CASOS / caso / "DEFINE.md", p / "sdd" / "features" / f"DEFINE_{feature(caso)}.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents/skills/sdd-rtc-review/evals/casos/sintetico-provisoes/DEFINE.md'
+
+======================================================================
+ERROR: test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) [IBS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 498, in test_at011_na_com_termo_do_alarme_reprova_citando_o_termo
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 53, in projeto
+    (p / "sdd" / "features").mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>/sdd-open-l4zqjwv5/aluno/sdd/features'
+
+======================================================================
+ERROR: test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) [Imposto Seletivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 498, in test_at011_na_com_termo_do_alarme_reprova_citando_o_termo
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 53, in projeto
+    (p / "sdd" / "features").mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>/sdd-open-l4zqjwv5/aluno/sdd/features'
+
+======================================================================
+ERROR: test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) [split payment]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 498, in test_at011_na_com_termo_do_alarme_reprova_citando_o_termo
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 53, in projeto
+    (p / "sdd" / "features").mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>/sdd-open-l4zqjwv5/aluno/sdd/features'
+
+======================================================================
+ERROR: test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) [NFS-e]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 498, in test_at011_na_com_termo_do_alarme_reprova_citando_o_termo
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 53, in projeto
+    (p / "sdd" / "features").mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>/sdd-open-l4zqjwv5/aluno/sdd/features'
+
+======================================================================
+ERROR: test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) [ICMS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 498, in test_at011_na_com_termo_do_alarme_reprova_citando_o_termo
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 53, in projeto
+    (p / "sdd" / "features").mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>/sdd-open-l4zqjwv5/aluno/sdd/features'
+
+======================================================================
+ERROR: test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) [cClassTrib]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 498, in test_at011_na_com_termo_do_alarme_reprova_citando_o_termo
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 53, in projeto
+    (p / "sdd" / "features").mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>/sdd-open-l4zqjwv5/aluno/sdd/features'
+
+======================================================================
+ERROR: test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) [Zona Franca]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 498, in test_at011_na_com_termo_do_alarme_reprova_citando_o_termo
+    self.projeto(self.CASO)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<repo-6afcf8fd>/tests/test_f87_rtc_review.py", line 53, in projeto
+    (p / "sdd" / "features").mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>/sdd-open-l4zqjwv5/aluno/sdd/features'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (errors=10)
