@@ -1,0 +1,24 @@
+$ /usr/bin/python3 -B scripts/gerar-motor-revisao.py >/dev/null && cd tests && /usr/bin/python3 -B -m unittest test_f87_revisoes_automaticas -k test_at014_
+# sabotagem: scripts/motor_revisao.py: «- **Decisão anterior:**» → «- **Descartada:**» (cópia de HEAD 9c0cc63c)
+# sem a sabotagem: exit 0
+....F
+======================================================================
+FAIL: test_at014_troca_no_registrar_deixa_as_anteriores (test_f87_revisoes_automaticas.Historico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 832, in test_at014_troca_no_registrar_deixa_as_anteriores
+    self.assertEqual([re.search(r"motivo \d", l).group(0) for l in velhas], ["motivo 3", "motivo 2", "motivo 1"])
+AssertionError: Lists differ: [] != ['motivo 3', 'motivo 2', 'motivo 1']
+
+Second list contains 3 additional elements.
+First extra element 0:
+'motivo 3'
+
+- []
++ ['motivo 3', 'motivo 2', 'motivo 1']
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.745s
+
+FAILED (failures=1)
+[exit=1]

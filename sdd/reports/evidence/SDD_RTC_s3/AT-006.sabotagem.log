@@ -1,0 +1,73 @@
+$ cd tests && /usr/bin/python3 -B -m unittest test_f87_revisoes_automaticas -k test_at006_
+# sabotagem: sdd/bin/revisoes-define.py: «return "dispensa sem nome"» → «return None» (cópia de HEAD 9c0cc63c)
+# sem a sabotagem: exit 0
+..
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — sem tempo', nota='2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 420, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<temporario>", line 118, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review <temporario> ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='nbc', valor='dispensada — sem tempo', nota='<nome>, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 420, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<temporario>", line 118, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review <temporario> ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo', nota='2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 420, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<temporario>", line 118, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo', nota='<nome>, 2026-12-21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 420, in test_at006_dispensa_exige_motivo_nome_e_data
+    self.para("dispensa sem " + campo)
+  File "<temporario>", line 118, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.416s
+
+FAILED (failures=4)
+[exit=1]

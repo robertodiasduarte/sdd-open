@@ -1,0 +1,33 @@
+$ /usr/bin/python3 -B scripts/gerar-motor-revisao.py >/dev/null && cd tests && /usr/bin/python3 -B -m unittest test_f87_revisoes_automaticas -k test_at011_
+# sabotagem: scripts/motor_revisao.py: «if not dentro(c, raiz)]» → «if False]» (cópia de HEAD 9c0cc63c)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_at011_fora_da_raiz_nao_grava (test_f87_revisoes_automaticas.LinkERaiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 667, in test_at011_fora_da_raiz_nao_grava
+    self.recusa(tema, "registrar", rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO, "--raiz", self.p)
+  File "<temporario>", line 655, in recusa
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → a decisão ficou em ../fora-nbc/NBC_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at011_link_para_outro_projeto_sem_raiz_nao_grava (test_f87_revisoes_automaticas.LinkERaiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 679, in test_at011_link_para_outro_projeto_sem_raiz_nao_grava
+    self.recusa("nbc", "registrar", self.rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO)
+  File "<temporario>", line 655, in recusa
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 :   → a decisão ficou em ../outro/sdd/reviews/NBC_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.164s
+
+FAILED (failures=2)
+[exit=1]

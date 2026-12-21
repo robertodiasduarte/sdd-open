@@ -1,0 +1,74 @@
+$ cd tests && /usr/bin/python3 -B -m unittest test_f87_revisoes_automaticas -k test_at003_
+# sabotagem: sdd/bin/revisoes-define.py: «return "sem quem decidiu"» → «return None» (cópia de HEAD 9c0cc63c)
+# sem a sabotagem: exit 0
+........
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='nbc', falta='sem quem decidiu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 322, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<temporario>", line 118, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review <temporario> ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f87_revisoes_automaticas.Trava) (tema='rtc', falta='sem quem decidiu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 322, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1", falta)
+  File "<temporario>", line 118, in para
+    self.assertEqual(rc, 5, out)
+AssertionError: 0 != 5 : ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+   atenção, há revisão NBC sem fechar: NBC_REVIEW_X.md: 1 achado(s) — A1 sem motivo
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) [sem quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 387, in test_at003_os_dois_leitores_dao_a_mesma_resposta
+    self.assertEqual(rc_motor == 0, rc_trava == 0, out + out2)
+AssertionError: False != True :   → A1 (AT-003): sem quem decidiu
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review <temporario> ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_os_dois_leitores_dao_a_mesma_resposta (test_f87_revisoes_automaticas.Trava) [antigo sem quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 387, in test_at003_os_dois_leitores_dao_a_mesma_resposta
+    self.assertEqual(rc_motor == 0, rc_trava == 0, out + out2)
+AssertionError: False != True :   → A1 (AT-003): sem quem decidiu
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review <temporario> ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 11.406s
+
+FAILED (failures=4)
+[exit=1]
