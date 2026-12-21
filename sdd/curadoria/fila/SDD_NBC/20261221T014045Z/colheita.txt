@@ -1,0 +1,9 @@
+SUGESTAO mordeu? LM-040 — termo `avaliador` em s2_v2.63.0.yaml:19 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=982779f70a
+PROMOVER? LM-005 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+JA_JULGADO 26 linha(s) já julgada(s) numa curadoria anterior desta feature ou já na fila da curadoria (CURATOR-colhidos.txt): não contam de novo
+resumo: deltas=0 (ajudou=0 mordeu=0) candidatos=0 rejeitados=0 promocoes=4 sugestoes=1
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

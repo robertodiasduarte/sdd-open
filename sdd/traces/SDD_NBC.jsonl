@@ -28,3 +28,4 @@
 {"ts":"2026-12-19T13:21:51Z","feature":"SDD_NBC","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_NBC.md"}
 {"ts":"2026-12-19T13:28:52Z","feature":"SDD_NBC","src":"curator","kind":"colher","exit":0,"deltas":9,"ajudou":9,"mordeu":0,"candidatos":0,"rejeitados":2,"promocoes":2,"sugestoes":5}
 {"ts":"2026-12-19T15:30:33Z","feature":"SDD_NBC","src":"fase","evento":"fim","fase":"release"}
+{"ts":"2026-12-21T01:40:45Z","feature":"SDD_NBC","src":"curator","kind":"colher","exit":0,"deltas":0,"ajudou":0,"mordeu":0,"candidatos":0,"rejeitados":0,"promocoes":4,"sugestoes":1}

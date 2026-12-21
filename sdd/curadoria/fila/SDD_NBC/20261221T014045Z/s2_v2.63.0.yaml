@@ -1,0 +1,23 @@
+feature_id: SDD_NBC
+feature_codigo: F79.1
+slice_id: s2
+versao: 2.63.0
+data: 2026-12-20
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-013 verdes (125 testes das NBC), cada um com o vermelho antes gravado; Verify Gate 0 com a suíte inteira no Terminal do Roberto sobre o código final (4517 testes, 11 pulados), depois de uma 1ª rodada vermelha com 2 falhas, corrigidas (cache na pasta da skill; pulos de plataforma sem as constantes do apoio); gabarito de 10 casos fecha 10 de 10; 1ª conferência real no CFC: 49 fontes iguais, 3 mudadas (NBC TG 12 R1, NBC TG 36 R3, NBC TG 40 R3), 0 novas; 3 ciclos do avaliador de contexto fresco (o 3º com o OK do Roberto), 6 de 7 achados corrigidos e 1 aceito como risco; 4 rodadas de revisão externa do diff inteiro (a 4ª com o OK do Roberto), 15 achados aplicados com teste vermelho antes e 1 rebatido com prova; sdd-nbc-review 1.1.0"
+descricao: "atualização periódica da base mãe das NBC: um robô do GitHub confere todo mês no site do CFC as fontes das 9 bases (SHA-256 contra o catálogo, normas novas nas listas) e abre um aviso quando algo mudou, sem gravar nada na base nem chamar IA; a sdd-nbc-review 1.1.0 avisa o aluno das regras novas ou mudadas da semente e ele decide uma por uma (trazer, recusar, adiar), com a base dele só mudando no que ele traz, a regra antiga com data final e o texto que saiu guardado; o veredito fora da jurisdição passa a exigir o trecho do DEFINE que nomeia o país, e a fronteira vigia também a pasta da skill instalada fora do projeto"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.63.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261220-153736 sha256=8f2f99f170d3c5eb6e9c24a3f1b2de244306eff94b45613835195ee1d2d4840b diversidade=vendor 2º revisor não acionado (diff sem gatilho de risco) — 4 rodadas; depois da 4ª, que o Roberto aceitou sem 5ª em 2026-12-20, mudaram só os consertos da própria 4ª rodada (trava do Windows e aviso que não grava, com teste vermelho antes) e os pulos de plataforma dos testes da s2"
+avisos:
+  - "fatia 2 de 2 da F79; a frente fecha com a atualização das regras a partir do aviso do CFC, que continua sendo um pedido do Roberto"
+  - "a 1ª conferência real achou 3 normas com PDF diferente no CFC (NBC TG 12 R1, NBC TG 36 R3, NBC TG 40 R3): o robô abre um aviso por mês até as regras serem atualizadas, a pedido do Roberto"
+  - "risco aceito pelo Roberto (DEFINE 1.4): um sobrenome, cidade, rio, rua ou marca brasileira com nome de país pode passar como 'fora da jurisdição' quando o revisor escolhe esse trecho; o trecho aparece no relatório para o contador ler"
+  - "os consertos da 4ª rodada da revisão externa (cerca de 30 linhas) foram à publicação cobertos por teste e sem a 2ª opinião de outro modelo, por decisão do Roberto"
+  - "o avaliador do ciclo 3 ficou em NEEDS_WORK pelo risco aceito acima; os outros pontos que ele deixou ficam para a próxima fatia: endurecer a lista de países, a lista de palavras do AT-013 e 3 caminhos cortados nos catálogos"
+  - "o Verify Gate rodou no Terminal do Roberto: no Claude Code a proteção do rm faz test_python_resolver estourar o tempo"
+  - "o robô mensal do CFC só roda no GitHub depois da publicação; o 1º disparo à mão (workflow_dispatch) valida a rede do runner"
+  - "a 1ª publicação da v2.63.0 (commit e829d86f) foi barrada pela CI do Windows e não virou Release: a trava do decidir criava um arquivo na base do aluno, e dois testes (gh de mentira e conexão recusada) não valiam no Windows; consertado no commit 8241396a, com a tag v2.63.0 apagada e recriada no commit corrigido, a pedido do Roberto"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml); a suíte inteira do Verify Gate cobre os testes"

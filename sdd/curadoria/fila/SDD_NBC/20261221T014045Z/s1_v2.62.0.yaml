@@ -1,0 +1,23 @@
+feature_id: SDD_NBC
+slice_id: s1
+versao: 2.62.0
+data: 2026-12-19
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-013 verdes (51 testes da F79), cada um com o vermelho antes gravado sobre a v2.61.0; gabarito de 10 casos fecha 10 de 10 (3 reais do curso e 7 sintéticos); Verify Gate 0 com a suíte inteira (4389 testes, 11 pulados) sobre o código final; 6 ciclos do avaliador de contexto fresco, o último PASS; 3 rodadas de revisão externa do diff inteiro, 1 bug real corrigido com teste (id com ponto da NBC TG 48), os outros apontamentos rebatidos com prova ou levados para a s2; sdd-nbc-review 1.0.0"
+descricao: "nova skill sdd-nbc-review: revisa o DEFINE de um sistema contábil contra as Normas Brasileiras de Contabilidade; instala no projeto, na 1ª vez, 9 bases NBC (sdd/kb/nbc-*), que passam a ser do aluno; guarda o escopo (porte, setor especial, ano) em sdd/NBC_ESCOPO.md; um revisor fresco dá um veredito por teste de aceitação e aponta o requisito que falta; um script confere cada regra citada e dispara um alarme quando um DEFINE com termo contábil é marcado como fora de escopo; o aluno decide achado a achado"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.62.0 no mesmo commit)
+trilha: completa
+feature_codigo: F79.1
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261219-090315 sha256=a6bc1ffccda957ac2a2d8d8e108b8f59337275e1bfe3e92388a787fe0890f9f6 diversidade=modelo revisor2=dispensado — decisão do Roberto em 2026-12-19: o 2º revisor (claude) revisou a frente inteira na rodada EXTERNAL_REVIEW_20261219-084833; desde então só mudaram 18 linhas do padrão de id em nbc_review.py, com teste"
+avisos:
+  - "fatia 1 de 2 da F79: a atualização periódica da base mãe das NBC no SDD Open fica para a s2"
+  - "dois apontamentos da revisão externa ficam para a s2: o veredito fora da jurisdição não passa pelo alarme de termos contábeis, e a fronteira não vigia a skill instalada fora do projeto"
+  - "o alarme separa o órgão (só Receita Federal, Estadual ou Municipal) da conta Receita pela escrita; nome de campo como receita_bruta, o verbo debitar e data impossível no escopo não são pegos pelo script, só pelo revisor"
+  - "código de revisão com letras de família de regra da base (ex.: REV-02) é lido como regra citada e reprova; a mensagem diz o que corrigir"
+  - "o Verify Gate rodou no terminal do Roberto: no Claude Code a proteção do rm faz test_python_resolver estourar o tempo"
+  - "a revisão externa do diff inteiro custou US$ 11,49 em 3 rodadas (US$ 9,86 na 2ª, por causa das 9 bases NBC no diff); o desempate (codex) estava sem crédito e o apontamento empatado foi decidido pelo Roberto"
+  - "o mapa do caminho do guia do aluno ainda não mostra a sdd-nbc-review"
+  - "Windows não conferido aqui; o CI roda no Windows em paralelo à release"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
