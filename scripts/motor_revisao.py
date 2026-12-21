@@ -2184,10 +2184,11 @@ def antes_no_log(raiz, x):
     return "?"
 
 
-def travar_sdd(raiz):
+def travar_sdd(raiz, alvo=None):
     """Um decidir (ou registrar) por vez; a trava some com o processo, mesmo depois de uma queda. No POSIX, é a da
-    pasta sdd/ (fcntl); no Windows, a do arquivo sdd/.<tmp>decidir.lock (msvcrt). Sem nenhuma das duas, não grava:
-    sem trava, duas decisões juntas perdem uma à outra."""
+    pasta sdd/ (fcntl); no Windows (msvcrt), a de um byte bem além do fim de um arquivo que já existe na base e que a
+    decisão não regrava (`alvo`; sem ele, sdd/kb/_index.yaml): nenhum arquivo novo na base do aluno, e a leitura do
+    arquivo não é bloqueada. Sem nenhuma das duas, não grava: sem trava, duas decisões juntas perdem uma à outra."""
     global _TRAVA
     ocupado = ["outro decidir está gravando nesta base agora", "→ espere ele terminar e rode de novo; nada foi gravado"]
     try:
@@ -2206,14 +2207,22 @@ def travar_sdd(raiz):
     except ImportError:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ["este sistema não tem trava de arquivo (fcntl nem msvcrt)",
                                                      "nada foi gravado"])
-    _TRAVA = os.open(os.path.join(raiz, "sdd", f".{T.tmp}decidir.lock"), os.O_RDWR | os.O_CREAT)
+    arquivo = alvo or os.path.join(raiz, "sdd", "kb", "_index.yaml")
+    try:
+        _TRAVA = os.open(arquivo, os.O_RDWR)
+        os.lseek(_TRAVA, TRAVA_POSICAO, os.SEEK_SET)
+    except OSError as e:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não consegui travar a base: {e.strerror or e}",
+                                                     f"→ feche o que estiver usando {os.path.relpath(arquivo, raiz)} "
+                                                     "e rode de novo; nada foi gravado"])
     try:
         msvcrt.locking(_TRAVA, msvcrt.LK_NBLCK, 1)
-    except OSError:
+    except OSError:   # o byte está com outro decidir
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ocupado)
 
 
 _TRAVA = None
+TRAVA_POSICAO = 0x7FFFFF00   # byte da trava do Windows: bem além do fim do arquivo
 
 
 def cmd_decidir(args):
@@ -2582,7 +2591,10 @@ def cmd_registrar(args):
     if sem_escrita:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"sem permissão de escrita: {', '.join(sem_escrita)}",
                                                      "nada foi gravado"])
-    travar_sdd(raiz)
+    # o registrar pode regravar sdd/kb/_index.yaml (a base própria nasce no 1º uso): no Windows, a trava fica no
+    # index.md de uma base do tema, que ele nunca regrava (um arquivo aberto não pode ser trocado por os.replace)
+    instaladas = bases_instaladas(raiz)
+    travar_sdd(raiz, os.path.join(raiz, "sdd", "kb", instaladas[0], "index.md") if instaladas else None)
     try:
         # a interpretação antes do relatório: a decisão só aparece gravada com a trilha já no lugar
         for cam in sorted(escritas, key=lambda c: 1 if c == canon(relatorio) else 0):
