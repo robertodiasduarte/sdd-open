@@ -435,3 +435,11 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: elefante
 - branch: f88-sdd-design-conferido
+
+## F90 Eval: medir prompt, laço e skill antes de publicar
+- features: EVAL
+- depois de: F89
+- proxima: /sdd-new-session e /sdd-define da s1 a partir do §7.2 do anexo plano-eval-v3
+- por que: o SDD Open planeja o eval e não o executa: prompt e skill publicam sem medida
+- prioridade: alta
+- esforco: elefante
