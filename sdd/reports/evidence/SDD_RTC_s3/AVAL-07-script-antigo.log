@@ -1,0 +1,14 @@
+$ bash <temporario>/p7.sh <temporario>/p
+184:| **Revisão RTC** | pendente | — |
+== verify-gate.sh publicado hoje (o que fica no projeto atualizado pela metade)
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+exit 0
+== como o drive reconhece vizinho velho
+257:    """O init não troca script que já existe: numa atualização, este pode chegar ao lado de vizinhos velhos."""
+258:    for arq, marca in (("verify-gate.sh", "--checar"), ("sdd-fluxo.sh", "--drive")):
+== --checar ja existe no verify-gate.sh de hoje:
+3
+== o DESIGN cita sdd-drive.sh no manifesto de arquivos:
+0

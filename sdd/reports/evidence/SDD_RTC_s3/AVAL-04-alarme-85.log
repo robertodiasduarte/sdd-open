@@ -1,0 +1,6 @@
+$ /usr/bin/python3 <temporario>/p4.py <temporario>
+DEFINEs: 86
+nbc hoje: 33 com o Pattern 1: 18 sem o DEFINE da s3: 18 | s3: None
+   template: []
+rtc hoje: 22 com o Pattern 1: 11 sem o DEFINE da s3: 10 | s3: ['reforma tributária']
+   template: []

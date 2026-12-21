@@ -95,23 +95,31 @@ não sabe onde. E repetir o `conferir` final reprovaria o DEFINE em que um achad
 
 | Linha do Technical Context | Relatório `sdd/reviews/<TEMA>_REVIEW_<F>.md` | Resultado |
 |---|---|---|
-| ausente | qualquer | aviso com a frase pronta; não muda o exit |
+| ausente | qualquer | aviso com a frase pronta, citando os achados sem decisão, se houver; não muda o exit |
 | `N.A. — <motivo>` | não existe, ou todo achado decidido | ok |
 | `dispensada — <motivo>`, com `<nome>, <data>` na 3ª célula | não existe, ou todo achado decidido | ok |
 | `dispensada` sem motivo, nome ou data | — | 5, citando o campo |
 | `<TEMA>_REVIEW_<F>.md · …` | existe, legível, todo achado decidido | ok |
 | `<TEMA>_REVIEW_…` | não existe, não se lê, ou é de outra feature | 5 |
+| qualquer valor | existe, mas fora da forma | 5, citando o que falta |
 | `pendente…`, `falhou…`, vazia ou outra coisa | — | 5 |
 | qualquer valor | algum achado sem decisão completa | 5, citando os achados |
+
+Na forma: Resultado com valor aceito, seção `## Achados`, todo título com `A<n>` lido como achado e nenhuma linha
+`**Decisão:**` solta. A âncora é exata: `**Decisão anterior:**` nunca é lida como decisão vigente.
 
 Decisão completa: aplicar, recusar ou adiar; quem; data e hora em UTC; motivo na recusa e no adiamento. Só o relatório
 NBC de forma antiga (nenhum achado com tipo) é aceito com adiamento sem motivo (AT-009). Conflito aplicado pede a
 `Leitura escolhida`. Dentro de cerca, linha não conta. Data aceita: `AAAA-MM-DD` ou `DD/MM/AAAA` válida.
 
-`verify-gate.sh` chama o script depois da linha Governança, também em `--checar` e nunca em `--print`; 5 vira
+`verify-gate.sh` chama o script depois do marcador e **antes** da linha Governança, também em `--checar` e nunca em
+`--print` (assim, parar pela Governança prova que as revisões passaram); 5 vira
 `CLARIFICAR` com a mensagem própria. `sdd-fluxo.sh seguir` chama o mesmo script, depois da conferência do marcador, em
-todo par de fases. O drive e a release já usam o `verify-gate.sh`. Sem Python utilizável (`lib/python.sh`) e com uma das
-linhas no DEFINE, o `verify-gate.sh` sai 5 dizendo que não deu para conferir; sem as linhas, só avisa.
+todo par de fases. O drive e a release já usam o `verify-gate.sh`. Sem Python utilizável (`lib/python.sh`), ou sem o
+`revisoes-define.py` ao lado, e com uma das linhas no DEFINE, os dois param dizendo o que instalar ou atualizar; sem as
+linhas, só avisam. Aí a linha é achada em bash só por bytes ASCII (`LC_ALL=C`, `Revis` seguido de `NBC` ou `RTC` numa
+linha de tabela): na dúvida, para. O `confere_vizinhos` do drive passa a exigir a marca `revisoes-define` no
+`verify-gate.sh`.
 
 **Rationale:** um leitor pequeno, junto do gate, funciona com a skill instalada em qualquer lugar.
 
@@ -121,7 +129,7 @@ linhas no DEFINE, o `verify-gate.sh` sai 5 dizendo que não deu para conferir; s
 3. Conferir só o marcador — o AT-003 pede parar mesmo com a linha dispensada ou N.A.
 
 **Consequences:** a forma da linha Decisão passa a ter dois leitores; um teste passa os mesmos relatórios pelos dois e
-exige a mesma resposta sobre cada achado.
+exige a mesma resposta sobre cada achado, com as 5 fixtures fora da forma e com `**Decisão anterior:**`.
 
 ---
 
@@ -132,15 +140,19 @@ exige a mesma resposta sobre cada achado.
 **Context:** AT-004 e I-19, I-24: as duas skills, chamadas à mão, não conferem nada.
 
 **Choice:** o passo 1 das duas começa por `bash sdd/bin/verify-gate.sh --checar <DEFINE>`: 5 ⇒ parar antes de escrever,
-com o motivo em palavras; 64 ⇒ avisar que o DEFINE não tem gate válido e voltar ao Define; 0 ⇒ seguir. Sem `sdd/bin/`,
-a skill abre os relatórios das duas revisões, se existirem, e para com achado `pendente`. O modo web da `sdd-design`
+com o motivo em palavras, salvo quando o motivo é só `GOVERNANÇA NÃO REVISADA` com a linha ausente (aí avisa e segue, como
+hoje; o build continua parando); 64 ⇒ avisar que o DEFINE não tem gate válido e voltar ao Define; 0 ⇒ seguir. Sem `sdd/bin/`,
+ou quando o `verify-gate.sh` do projeto não contém `revisoes-define` (versão anterior), a skill abre o DEFINE e os
+relatórios e para nos mesmos casos da tabela da Decision 2: linha pendente, falhou ou dispensa sem campo; achado sem
+decisão, quem, data e hora ou motivo. O modo web da `sdd-design`
 ganha a mesma leitura, porque é o caminho do projeto sem o `init`.
 
 **Rationale:** a mesma conferência para todos os caminhos.
 
 **Alternatives Rejected:** 1. Chamar o `revisoes-define.py` direto — deixaria passar o marcador e a governança.
 
-**Consequences:** um DEFINE sem a linha Governança (anterior à v2.4.0) passa a parar já no Design, e não só no build.
+**Consequences:** um DEFINE sem a linha Governança (anterior à v2.4.0) segue indo ao Design com aviso, e para no build,
+como hoje.
 
 ---
 
@@ -179,13 +191,14 @@ esquecido.
 **Choice:** `fronteira --snapshot <raiz> <estado> [<relatorio>]`. Se o relatório existe e tem achado decidido, o motor
 grava antes da foto uma cópia fiel em `sdd/reviews/historico/<nome>--<AAAAMMDDTHHMMSSZ>-<8 do sha256>.md`, confere os
 bytes e segue; a cópia com o mesmo sha não se repete. Sem conseguir guardar, sai 1 (`DECISÃO ANTERIOR NÃO GUARDADA`) e
-não grava a foto. O estado também leva o texto de cada relatório do tema já decidido: sem o 3º argumento, o `--comparar`
-guarda a cópia a partir dele. Aprovado o `--comparar`, o motor escreve no relatório novo a linha
+não grava a foto. Sem o 3º argumento, a própria foto guarda todo relatório do tema já
+decidido em `sdd/reviews/`: a cópia existe sempre antes de o revisor começar. Aprovado o `--comparar`, o motor escreve no relatório novo a linha
 `**Revisão anterior:** <caminho da cópia mais recente>`; o `conferir` final reprova o relatório que tem cópia guardada
 e não a cita, ou cita arquivo que não existe.
 
-**Troca de decisão:** no `registrar`, decisão ou leitura diferente da já gravada exige `--motivo`, e a linha antiga fica
-logo abaixo, como `- **Decisão anterior:** …`. Repetir a mesma decisão com os mesmos dados não muda o arquivo.
+**Troca de decisão:** no `registrar`, decisão, leitura, quem ou motivo diferente do já gravado exige `--motivo`, e a
+linha antiga inteira fica logo abaixo, como `- **Decisão anterior:** …`, sem apagar as anteriores a ela. Nada diferente,
+ou só a hora, não muda nenhum arquivo.
 
 **Rationale:** a foto é obrigatória (sem o selo dela não há comparação), então ninguém precisa lembrar.
 
@@ -204,7 +217,9 @@ logo abaixo, como `- **Decisão anterior:** …`. Repetir a mesma decisão com o
 **Context:** AT-011 (aviso W4 da s2).
 
 **Choice:** `registrar` e `aplicar` resolvem os links (`canon`) do relatório e do DEFINE e recusam, antes de ler o
-conteúdo, o que não está dentro da raiz (`--raiz`, ou a que `achar_raiz` acha a partir do relatório).
+conteúdo, o que não está dentro da raiz (`--raiz`, ou a que `achar_raiz` acha a partir do relatório). A raiz sai do
+caminho como foi chamado, sem resolver o link (`os.path.abspath`), e a contenção compara o caminho resolvido: um link
+para outro projeto fica fora.
 
 **Rationale:** a conferência já existe para a fronteira (`dentro()`).
 
@@ -241,7 +256,9 @@ ser a pasta do arquivo de verdade.
 textos, os marcadores, a retomada e as 2 saídas. Ordem fixa: NBC inteira, com decisões e `aplicar`, depois o alarme da
 RTC sobre o DEFINE já atualizado. Falha é: revisor sem relatório, `conferir --fase revisor` reprovado ou escrita fora
 do relatório. As duas primeiras permitem 1 redespacho; a escrita fora encerra a revisão na hora, porque a pessoa precisa
-olhar os arquivos. Nos dois casos, a linha vira `falhou — <motivo>` e o marcador fica.
+olhar os arquivos. Nos dois casos, a sessão regrava no DEFINE a linha `falhou — <motivo>` e o marcador, mesmo que o revisor
+os tenha apagado. O marcador diz `tentativa n de 2`, para o teto valer também depois de uma sessão interrompida. A
+revisão pedida à mão grava a mesma linha antes do despacho e a atualiza no fim.
 
 **Rationale:** 2 é o teto que as skills já usam; a escrita fora do relatório não se resolve tentando de novo.
 
@@ -287,6 +304,8 @@ achado `pendente` no disco, a dispensa não vale (AT-006). A mensagem diz isso.
 | 11 | `sdd/bin/revisoes-define.py` | Create | Decision 2 | (general) | 1 |
 | 12 | `sdd/bin/verify-gate.sh` | Modify | chama o 11; mensagem e exit 5 | (general) | 11 |
 | 13 | `sdd/bin/sdd-fluxo.sh` | Modify | o `seguir` chama o 11 | (general) | 11 |
+| 43 | `sdd/bin/sdd-drive.sh` | Modify | `confere_vizinhos` exige a marca `revisoes-define` | (general) | 12 |
+| 44 | `tests/test_drive.py` | Modify | a marca nova na lista de vizinhos | (general) | 43 |
 | 14 | `.agents/skills/sdd-define/SKILL.md` | Modify | passo 14, quality gate, fecho, versão | (general) | 3, 11 |
 | 15 | `.agents/skills/sdd-define/references/revisoes-automaticas.md` | Create | o detalhe do passo 14 | (general) | 3, 11 |
 | 16 | `.agents/skills/sdd-define/references/como-falar.md` | Modify | a etapa das revisões | (general) | 14 |
@@ -295,12 +314,12 @@ achado `pendente` no disco, a dispensa não vale (AT-006). A mensagem diz isso.
 | 19 | `.agents/skills/sdd-design/web/MODO_WEB.md` | Modify | leitura do relatório; versão | (general) | 18 |
 | 20 | `.agents/skills/sdd-ux-review/SKILL.md` | Modify | Decision 3; versão | (general) | 12 |
 | 21 | `.agents/skills/sdd-nbc-review/SKILL.md` | Modify | tipos, registrar, aplicar; versão | (general) | 4 |
-| 22 | `.agents/skills/sdd-nbc-review/references/procedimento.md` | Modify | passos 4, 5, 7, 8, 9 e aplicação | (general) | 4 |
+| 22 | `.agents/skills/sdd-nbc-review/references/procedimento.md` | Modify | passos 4, 5, 7, 8, 9, aplicação e a linha no DEFINE da revisão pedida à mão | (general) | 4 |
 | 23 | `.agents/skills/sdd-nbc-review/references/revisor.md` | Modify | tipos e recomendação no brief | (general) | 4 |
 | 24 | `.agents/skills/sdd-nbc-review/references/como-falar.md` | Modify | mensagens dos tipos e do adiar | (general) | 22 |
 | 25 | `.agents/skills/sdd-nbc-review/assets/NBC_REVIEW_TEMPLATE.md` | Modify | título com tipo e a recomendação | (general) | 4 |
 | 26 | `.agents/skills/sdd-rtc-review/SKILL.md` | Modify | alarme, histórico; versão | (general) | 5 |
-| 27 | `.agents/skills/sdd-rtc-review/references/procedimento.md` | Modify | passos 4, 6 e 8 (histórico e troca) | (general) | 5 |
+| 27 | `.agents/skills/sdd-rtc-review/references/procedimento.md` | Modify | passos 4, 6 e 8 (histórico, troca e a linha no DEFINE da revisão pedida à mão) | (general) | 5 |
 | 28 | `sdd/templates/DEFINE_TEMPLATE.md` | Modify | as duas linhas no Technical Context | (general) | 11 |
 | 29 | `sdd/templates/fragments/VERIFY_GATE.md` | Modify | o exit 5 das revisões | (general) | 12 |
 | 30 | `sdd/WORKFLOW_CONTRACTS.yaml` | Modify | o contrato do script novo | (general) | 11 |
@@ -317,7 +336,7 @@ achado `pendente` no disco, a dispensa não vale (AT-006). A mensagem diz isso.
 | 41 | `tests/test_gerar_starter.py` | Modify | 22 skills | (general) | 31 |
 | 42 | `tests/test_f27_textos.py` | Modify | o Status com o passo novo, se fixado | (general) | 14 |
 
-**Total Files:** 42
+**Total Files:** 44
 
 Outros testes que fixem versão de skill ou contagem entram no Build como ajuste de número e são listados no BUILD_REPORT.
 
@@ -350,7 +369,19 @@ Outros testes que fixem versão de skill ou contagem entram no Build como ajuste
 
 ## Contrato de aceite
 
-Preenchido no passo 1.5 do Build.
+Revisor em contexto fresco, 2026-12-21; 5 propostas. No pipeline autônomo pedido pelo Roberto, decididas pelo agente
+[auto]; só entrou o que torna o critério mais verificável. Evidência: `sdd/reports/evidence/SDD_RTC_s3/AVAL-0*.log`.
+
+| # | Alvo | Decisão | Como ficou |
+|---|---|---|---|
+| 1 | AT-003: relatório ilegível contava como 0 achados | ACEITA | "fora da forma" sai 5; 5 fixtures negativas e 2 positivas |
+| 2 | AT-005: DEFINE sem a linha e com achado pendente só avisa | ACEITA em parte | a revisão pedida à mão e a descartada gravam a linha, e a trava vale. RECUSADO mudar o exit sem a linha: contraria a resposta do Roberto ("só avisa"); o aviso cita os achados. Levar a ele no fim do Build |
+| 3 | AT-014 e AT-008: mesma decisão com outra pessoa ou motivo | ACEITA | Decision 5, "Troca de decisão" |
+| 4 | AT-004: `sdd/bin/` atualizado pela metade | ACEITA | Decisions 2 e 3; `sdd-drive.sh` no manifest |
+| 5 | Verify Gate: comentário e gabarito encolhido passavam | ACEITA | `def test_at0nn_` por AT e o total exato dos 2 gabaritos |
+
+Observações também acolhidas: lista fixa dos 85 DEFINEs na medida do alarme (aceita `features/` ou `archive/`), sabotagem
+da dispensa, contador de tentativa no marcador, e a união das fatias comparada com a lista do `unittest`.
 
 ---
 
@@ -484,14 +515,15 @@ N.A. — sem banco de dados. O script novo lê no máximo 3 arquivos de texto.
 | Divisão da suíte | AT-013 | idem | unittest | unidades de até 4; união das 16 fatias sem falta nem repetição |
 | Não-regressão | AT-009 | `test_f87*`, `test_f79*`, 2 gabaritos | unittest | tudo verde; relatório antigo aceito só na fase final |
 | Windows | saída em cp1252 e CRLF | idem | `PYTHONIOENCODING=cp1252` | cada script novo ou mudado |
-| Medida do alarme | critério de sucesso | idem | unittest | até 18 (NBC) e 10 (RTC) nos 85 DEFINEs medidos |
+| Medida do alarme | critério de sucesso | idem | unittest | até 18 (NBC) e 10 (RTC) nos 85 DEFINEs medidos, por lista fixa de nomes |
 
 **Sabotagens:**
 
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | AT-003 | `sdd/bin/revisoes-define.py` | `return "sem decisão"` | `return None` | achado `pendente` deixa de parar o gate |
-| AT-006 | `sdd/bin/revisoes-define.py` | `return "sem quem decidiu"` | `return None` | decisão sem nome passa |
+| AT-003 | `sdd/bin/revisoes-define.py` | `return "sem quem decidiu"` | `return None` | decisão sem nome passa |
+| AT-006 | `sdd/bin/revisoes-define.py` | `return "dispensa sem nome"` | `return None` | dispensa sem nome passa |
 | AT-011 | `scripts/motor_revisao.py` | `if not dentro(c, raiz)]` | `if False]` | o `registrar` grava fora da raiz |
 | AT-014 | `scripts/motor_revisao.py` | `- **Decisão anterior:**` | `- **Descartada:**` | a decisão trocada deixa de ficar legível |
 
@@ -515,6 +547,15 @@ A sabotagem no motor passa pelo gerador antes do teste, porque a entrada confere
 
 | # | Nota | Severidade | Veredito | Onde |
 |---|---|---|---|---|
+| R1@claude | Design passa a parar DEFINE sem a linha Governança | MED | APLICADA | Decisions 2 e 3 |
+| R2@claude | raiz achada a partir do próprio relatório | MED | REBATIDA_EVIDENCIA | `scripts/motor_revisao.py:1275` usa `abspath`, não o link resolvido; Decision 6 diz isso e ganha teste |
+| R3@claude | cópia só depois de o revisor sobrescrever | MED | APLICADA | Decision 5: a foto guarda antes |
+| R4@claude | leitura sem `sdd/bin/` mais fraca | LOW | APLICADA | Decision 3 |
+| R5@claude | achar a linha com acento em bash | LOW | APLICADA | Decision 2: só bytes ASCII; na dúvida, para |
+| R6@claude | `Decisão anterior` lida como vigente | LOW | APLICADA | Decision 2: âncora exata, com teste nos dois leitores |
+| N1 | passo 14 e o teto de 500 linhas | MED | REBATIDA_EVIDENCIA | 463 + 25 = 488; `tests/test_conversa.py:86` reprova acima de 500; LM-038 acima |
+
+O codex terminou em 24 s sem achados, o que não conta como revisão; os 6 achados são do 2º revisor (claude).
 
 ---
 
@@ -523,6 +564,7 @@ A sabotagem no motor passa pelo gerador antes do teste, porque a entrada confere
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-21 | design-agent | Initial version |
+| 1.1 | 2026-12-21 | design-agent | Revisão D1 (5 aplicadas, 2 rebatidas) e contrato de aceite |
 
 ---
 
