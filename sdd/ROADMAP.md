@@ -31,6 +31,14 @@ corte: v2.31.1
 - branch: f60-chave-secreta-barrada
 - decisao: encerrada 2026-12-17, v2.60.0 publicada: commit e publicação recusam chave secreta, com roteiro de troca de chave; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_CHAVE_SECRETA_NO_COMMIT.md
 
+## F89 Gate da release que distingue cada resultado
+- features: RELEASE_GATE
+- proxima: /sdd-new-session e /sdd-define a partir do §7.1 do anexo plano-eval-v3
+- por que: a release lê o gate com --strict e trata todo 64 como DEFINE antigo: gate quebrado publica com aviso
+- apetite: 8 h
+- prioridade: alta
+- esforco: formiga
+
 ## F68 Contas e chaves essenciais: MFA, recuperação e troca de chave
 - features: CONTAS_E_CHAVES
 - proxima: /sdd-brainstorm; antes da Ronda (F67), sem depender dela
