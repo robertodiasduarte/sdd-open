@@ -147,7 +147,8 @@ bytes normalizados dá o mesmo valor no checkout do Windows (LM-064, LM-048).
 achado. · 2. O `adversarial-review.sh` grava — rejeitada pelo Roberto no Define: ele não sabe se os HIGH foram
 resolvidos. · 3. Verbo próprio `concluir-design` — rejeitada pelo Roberto: um passo a mais para esquecer.
 
-**Consequences:** o loop, que só lia, passa a escrever; a escrita só acontece com `--design`, e a rodada numérica não
+**Consequences:** a seta do `CONTINUAR` numa rodada `D<n>` passa a dizer `--rodada D<n+1>` (hoje diz `--rodada <n+1>`,
+visto na rodada D1 desta fatia). O loop, que só lia, passa a escrever; a escrita só acontece com `--design`, e a rodada numérica não
 muda (AT-007). A revisão por sessão nova do agente, sem pasta `EXTERNAL_REVIEW_`, não grava conclusão: continua no
 `## Advisor Ledger` do DESIGN.
 
@@ -160,9 +161,10 @@ continuam registrando lá; o caminho com scripts passa a registrar no ledger da 
 
 **Choice:** uma função `revisao_do_design(raiz, feat, design)` lê `sdd/reviews/LEDGER_REVISAO_<feat>.md` (o `feat` é o
 nome do DEFINE) e devolve a última linha `concluída:` fora de bloco cercado. Com conclusão: o `seguir` segue quando o
-hash dela é o do DESIGN atual e nenhuma linha de achado `HIGH` com a rodada dela tem veredito `APLICADA`; senão, para
+hash dela é o do DESIGN atual e toda linha de achado `HIGH` com a rodada dela tem veredito `REBATIDA_EVIDENCIA` ou
+`REBATIDA_ESCOPO` (HIGH `APLICADA`, sem veredito ou com outro valor para); senão, para
 com `DRIVE_ACAO: REVISAO_DESIGN` sob `--drive` e o motivo ("a revisão concluída na rodada D1 é de outra versão do
-DESIGN: rode a rodada D2"; "HIGH aplicada na rodada D1 exige nova rodada"). Sem conclusão: a regra de hoje, com as
+DESIGN: rode a rodada D2"; "HIGH aplicada ou sem veredito na rodada D1 exige nova rodada"). Sem conclusão: a regra de hoje, com as
 mesmas frases (os testes e o self-test as conferem), e a frase de "não registrada" ganha no fim o caminho do ledger.
 
 **Rationale:** uma fonte decide por vez, sem somar as duas: a conclusão é mais nova e presa à versão; o Advisor Ledger é
@@ -187,10 +189,11 @@ mudou depois dela (o hash já foi cobrado na entrada do Build, e o Build costuma
 DEFINE pelo nome. Sem `--ledger`, imprime a linha para o ledger da release e sai 0, ou sai 2: `revisao_design: sem
 DESIGN` · `revisao_design: dispensável — <motivo do review-design>` · `revisao_design: concluída rodada=D<n>
 design_sha256=<hash da conclusão>` (com `⚠️ o DESIGN mudou depois da revisão (rodada D<n>)` quando o hash não é o atual)
-· `revisao_design: advisor-ledger` (sem conclusão e com o Advisor Ledger que o `seguir` aceita) · exit 2 "revisão do
+· `revisao_design: advisor-ledger` (sem conclusão e com o Advisor Ledger que o `seguir` aceita: é o registro da
+transição, do modo web e da revisão por sessão nova, AT-007) · exit 2 "revisão do
 DESIGN exigida e não registrada", com o conserto. Com `--ledger`: sem a linha `revisao_design:` ⇒ 2; `dispensada —
 <motivo>` com 3 caracteres ou mais ⇒ 0; outro valor ⇒ 0 só se for igual ao que o verbo imprimiria agora, senão 2. 64:
-uso, ledger ilegível. HIGH `APLICADA` na rodada da conclusão também é 2 aqui.
+uso, ledger ilegível. HIGH `APLICADA` ou sem veredito na rodada da conclusão também é 2 aqui.
 
 **Rationale:** espelha o `adversarial-review.sh --ledger` do `review_externo` (0, 2, 64), que a release já sabe
 tratar; morar no `sdd-fluxo.sh` reaproveita a função da Decision 5.
@@ -548,12 +551,10 @@ N.A. — sem tabela, migration, consulta nem função de banco (linha `Desempenh
 
 ## Advisor Ledger
 
-Revisão do DESIGN desta fatia: rodada D1 registrada em `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s1.md`. Como o
-`loop --design` só existe depois do Build, esta tabela é a transição que o `seguir` de hoje lê; depois do Build, o
-`loop --design` sobre a pasta da rodada D1 grava a primeira conclusão no formato novo.
-
-| # | Nota | Severidade | Veredito | Evidência |
-|---|---|---|---|---|
+A revisão do DESIGN desta fatia é dispensável pela regra (`review-design` sai 1: 2 arquivos novos, sem superfície de
+segurança) e foi feita mesmo assim, como primeiro caso real: as rodadas estão só no ledger da revisão,
+`sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s1.md` (um registro só). Como o `loop --design` só existe depois do
+Build, a conclusão no formato novo é gravada no Build, sobre a pasta da última rodada D.
 
 ---
 
@@ -562,6 +563,7 @@ Revisão do DESIGN desta fatia: rodada D1 registrada em `sdd/reviews/LEDGER_REVI
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-21 | design-agent | Versão inicial, com a decisão do Roberto de 21/12 sobre a release (Decision 6) |
+| 1.1 | 2026-12-21 | design-agent | Revisão D1: R1 (HIGH sem veredito também barra, Decision 5 e 6) e N1 (`advisor-ledger` na release como registro da transição; DEFINE 1.1) aplicados |
 
 ---
 
