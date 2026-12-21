@@ -19,7 +19,7 @@ import shutil
 import unittest
 from pathlib import Path
 
-from apoio import PYTHON, RAIZ, Sandbox
+from apoio import PYTHON, RAIZ, SEM_SYMLINK, Sandbox
 
 SKILL = RAIZ / ".agents" / "skills" / "sdd-rtc-review"
 RTC = SKILL / "scripts" / "rtc_review.py"
@@ -983,6 +983,112 @@ class LinhaForjada(Rtc):
         rc, out = self.rtc("registrar", rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO,
                            "--leitura", "NFSE-LEIAUTE-NT009-PRODUCAO", "--motivo", "m" * 200)
         self.assertEqual(rc, 0, out)
+
+
+# ── 2ª rodada da revisão externa do Build (EXTERNAL_REVIEW_20261220-224829) ─────────────────────────────────────
+
+class RevisaoExterna2(Rtc):
+    def test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu(self):
+        # R1: "· **Quem:** Beto" no motivo trocava, na releitura, quem decidiu
+        caso = "sintetico-icms-2029"
+        self.projeto(caso)
+        rel = self.relatorio(caso)
+        antes = sha_arvore(self.p / "sdd")
+        rc, out = self.rtc("registrar", rel, "A1", "recusar", "--quem", "Ana", "--quando", QUANDO,
+                           "--motivo", "justificativa · **Quem:** Beto")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("DECISÃO NÃO GRAVADA", out)
+        self.assertIn("--motivo", out)
+        self.assertEqual(sha_arvore(self.p / "sdd"), antes)
+
+    def test_at015_escrita_em_pycache_ou_node_modules_dentro_de_sdd_reprova(self):
+        # R2: __pycache__ e node_modules eram ignorados também em sdd/ (o __pycache__ da skill dentro do projeto segue
+        # ignorado, como a F79 s2 fixou no AT-010 dela: a entrada não lê .pyc do motor, R1 da 1ª rodada)
+        caso = "sintetico-conflito-proprio"
+        for alvo in ("sdd/kb/rtc-proprio/__pycache__/x.pyc", "sdd/node_modules/pacote/index.js",
+                     "sdd/features/__pycache__/y.pyc"):
+            with self.subTest(alvo):
+                if (self.tmp / "aluno").exists():
+                    shutil.rmtree(self.tmp / "aluno")
+                self.projeto(caso)
+                (self.p / ".agents" / "skills" / "sdd-rtc-review" / "scripts").mkdir(parents=True, exist_ok=True)
+                rc, out = self.rtc("fronteira", "--snapshot", self.p, self.tmp / "estado.json")
+                self.assertEqual(rc, 0, out)
+                selo = re.search(r"\b([0-9a-f]{64})\b", out).group(1)
+                rel = self.relatorio(caso)
+                f = self.p / alvo
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(b"escrito pelo revisor")
+                rc, out = self.rtc("fronteira", "--comparar", self.p, self.tmp / "estado.json", rel, "--selo", selo)
+                self.assertEqual(rc, 1, out)
+                self.assertIn(alvo, out)
+
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_at015_escrita_pela_pasta_ligada_por_link_reprova(self):
+        # R3: com sdd/kb num link para pasta, a escrita na regra pelo link não entrava no inventário
+        caso = "sintetico-conflito-proprio"
+        self.projeto(caso)
+        fora = self.tmp / "kb-do-escritorio"
+        shutil.move(str(self.p / "sdd" / "kb"), str(fora))
+        os.symlink(fora, self.p / "sdd" / "kb", target_is_directory=True)
+        rc, out = self.rtc("fronteira", "--snapshot", self.p, self.tmp / "estado.json")
+        self.assertEqual(rc, 0, out)
+        selo = re.search(r"\b([0-9a-f]{64})\b", out).group(1)
+        rel = self.relatorio(caso)
+        regra = self.p / "sdd" / "kb" / "rtc-proprio" / "rules" / "PROP-NFSE-PF-SEM-GRUPO.md"
+        regra.write_text(regra.read_text(encoding="utf-8") + "\nescrito pelo revisor\n", encoding="utf-8")
+        rc, out = self.rtc("fronteira", "--comparar", self.p, self.tmp / "estado.json", rel, "--selo", selo)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("sdd/kb/rtc-proprio/rules/PROP-NFSE-PF-SEM-GRUPO.md", out)
+
+    def test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento(self):
+        # R4: o achado novo passava como divergente · correção
+        caso = "real-creditos-cbs"
+        self.projeto(caso)
+        texto = self.original(caso)
+        titulo = "### A4 · novo · incompleto · aprimoramento"
+        self.assertIn(titulo, texto)
+        self.aprova(caso, texto)
+        self.reprova(caso, texto.replace(titulo, "### A4 · novo · divergente · correção"), "A4", "novo")
+
+    def test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes(self):
+        # R5: o registrar tomava a 1ª leitura escrita como a regra, sem procurar a Leitura A
+        caso = "sintetico-conflito-proprio"
+        self.projeto(caso)
+        texto = self.original(caso)
+        a = re.search(r"(?m)^- \*\*Leitura A — .*$", texto).group(0)
+        b = re.search(r"(?m)^- \*\*Leitura B — .*$", texto).group(0)
+        rel = self.relatorio(caso, texto.replace(a + "\n" + b, b + "\n" + a))
+        rc, out = self.rtc("registrar", rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO,
+                           "--leitura", "NFSE-LEIAUTE-NT009-PRODUCAO", "--motivo", "a NT 009 está em produção")
+        self.assertEqual(rc, 0, out)
+        linhas = (self.p / "sdd" / "kb" / "rtc-proprio" / "interpretacoes.md").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(any(l.startswith("| PROP-NFSE-PF-SEM-GRUPO |") for l in linhas), linhas)
+        self.assertFalse(any(l.startswith("| NFSE-LEIAUTE-NT009-PRODUCAO |") for l in linhas), linhas)
+
+    def test_at009_recomendacao_sem_premissa_sugerida_reprova(self):
+        # R6: sem a premissa, o aplicar gravava no DEFINE uma premissa vazia
+        caso = "sintetico-icms-2029"
+        self.projeto(caso)
+        texto = self.original(caso)
+        linha = re.search(r"(?m)^- \*\*Premissa sugerida:\*\*.*\n", texto).group(0)
+        self.reprova(caso, texto.replace(linha, ""), "A1", "Premissa sugerida")
+
+    def test_at009_aplicar_de_novo_num_define_com_crlf_nao_duplica(self):
+        # R7: com o DEFINE em CRLF, o bloco da revisão não era achado e o aplicar o repetia
+        caso = "sintetico-icms-2029"
+        self.projeto(caso)
+        rel = self.relatorio(caso)
+        rc, out = self.rtc("registrar", rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(self.rtc("aplicar", rel, self.define(caso))[0], 0)
+        d = self.define(caso)
+        d.write_bytes(d.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+        rc, out = self.rtc("aplicar", rel, self.define(caso))
+        self.assertIn(rc, (0,), out)
+        texto = d.read_bytes().decode("utf-8")
+        self.assertEqual(texto.count("- Premissa tributária (A1 · AT-001)"), 1, texto)
+        self.assertNotIn("\n", texto.replace("\r\n", ""), "o aplicar misturou fins de linha")
 
 
 if __name__ == "__main__":

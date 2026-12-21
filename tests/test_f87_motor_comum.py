@@ -98,7 +98,11 @@ class Divergencia(Arvore):
     def test_at001_sha_da_entrada_desatualizado_reprova(self):
         e = self.entrada("sdd-rtc-review")
         texto = e.read_text(encoding="utf-8")
-        e.write_text(re.sub(r'^MOTOR_SHA256 = "[0-9a-f]', 'MOTOR_SHA256 = "0', texto, count=1, flags=re.M), encoding="utf-8")
+        # troca o 1º dígito do sha por outro (o "0" fixo não mudava nada quando o sha já começava por 0)
+        novo = re.sub(r'^(MOTOR_SHA256 = ")([0-9a-f])', lambda m: m.group(1) + ("1" if m.group(2) == "0" else "0"), texto,
+                      count=1, flags=re.M)
+        self.assertNotEqual(novo, texto)
+        e.write_text(novo, encoding="utf-8")
         rc, out = self.gerador("--conferir")
         self.assertEqual(rc, 1, out)
         self.assertIn("sdd-rtc-review", out)

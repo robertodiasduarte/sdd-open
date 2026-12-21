@@ -1,0 +1,165 @@
+# 2ª rodada da revisão externa do Build (EXTERNAL_REVIEW_20261220-224829), R1 a R7 — vermelho no código antes do conserto (commit 35a55251)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_rtc_review.py' -k RevisaoExterna2 -v
+
+test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento (test_f87_rtc_review.RevisaoExterna2.test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento) ... FAIL
+test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes (test_f87_rtc_review.RevisaoExterna2.test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes) ... FAIL
+test_at009_aplicar_de_novo_num_define_com_crlf_nao_duplica (test_f87_rtc_review.RevisaoExterna2.test_at009_aplicar_de_novo_num_define_com_crlf_nao_duplica) ... FAIL
+test_at009_recomendacao_sem_premissa_sugerida_reprova (test_f87_rtc_review.RevisaoExterna2.test_at009_recomendacao_sem_premissa_sugerida_reprova) ... FAIL
+test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova) ... 
+  test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova) [.agents/skills/sdd-rtc-review/scripts/__pycache__/motor_revisao.cpython-39.pyc] ... FAIL
+  test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova) [sdd/kb/rtc-proprio/__pycache__/x.pyc] ... FAIL
+  test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova) [sdd/node_modules/pacote/index.js] ... FAIL
+test_at015_escrita_pela_pasta_ligada_por_link_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_pela_pasta_ligada_por_link_reprova) ... FAIL
+test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu (test_f87_rtc_review.RevisaoExterna2.test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu) ... FAIL
+
+======================================================================
+FAIL: test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento (test_f87_rtc_review.RevisaoExterna2.test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1051, in test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento
+    self.reprova(caso, texto.replace(titulo, "### A4 · novo · divergente · correção"), "A4", "novo")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f87_rtc_review.py", line 87, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 5 achado(s) · 23 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes (test_f87_rtc_review.RevisaoExterna2.test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1065, in test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes
+    self.assertTrue(any(l.startswith("| PROP-NFSE-PF-SEM-GRUPO |") for l in linhas), linhas)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['# Interpretações adotadas — RTC', '', '> Gravado por `rtc_review.py registrar`, uma linha por leitura escolhida num conflito entre fontes. Não apague linhas: a leitura trocada fica marcada como substituída.', '', '| Regra | Versão (sha256) | Leitura adotada | Data-base | Quem | Quando (UTC) | Motivo | Relatório | Situação |', '|---|---|---|---|---|---|---|---|---|', '| NFSE-LEIAUTE-NT009-PRODUCAO | 56c477e23989192bbdf6887b0da44801313570ef7da8cbc99600fc17ceac55b7 | NFSE-LEIAUTE-NT009-PRODUCAO | 2026-12-19 | Contadora Exemplo | 2026-12-21T10:00Z | a NT 009 está em produção | sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md | válida |']
+
+======================================================================
+FAIL: test_at009_aplicar_de_novo_num_define_com_crlf_nao_duplica (test_f87_rtc_review.RevisaoExterna2.test_at009_aplicar_de_novo_num_define_com_crlf_nao_duplica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1089, in test_at009_aplicar_de_novo_num_define_com_crlf_nao_duplica
+    self.assertEqual(texto.count("- Premissa tributária (A1 · AT-001)"), 1, texto)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : # DEFINE: Cálculo do ICMS das vendas na transição de 2029 a 2031
+
+> O sistema calcula o ICMS das vendas de uma distribuidora do regime regular, ano a ano, na transição.
+
+## Metadata
+
+| Attribute | Value |
+|-----------|-------|
+| **Feature** | ICMS_TRANSICAO |
+| **Date** | 2026-12-20 |
+| **Author** | aluno fictício, com o agente |
+| **Status** | Ready for Design |
+
+## Problem Statement
+
+De 2029 a 2031 a alíquota do ICMS cai ano a ano, e a distribuidora quer o cálculo certo em cada NF-e de venda sem
+ajustar o cadastro à mão a cada janeiro.
+
+## Acceptance Tests
+
+| ID | Padrão | Critério (EARS) | Gate (`kind`) |
+|----|--------|-----------------|---------------|
+| AT-001 | Event-driven | **When** uma venda é faturada em 2029, 2030 ou 2031, the system **shall** aplicar ao ICMS, conforme o ano da emissão, 9/10, 8/10 ou 7/10 da alíquota vigente na legislação do estado em 31/12/2028. | test |
+| AT-002 | Event-driven | **When** a NF-e de venda é emitida, the system **shall** mostrar na tela o valor do ICMS calculado antes da transmissão. | test |
+
+## Verify Gate
+
+```yaml
+kind:       test
+cmd:        pytest tests/test_icms_transicao.py
+pass_when:  exit 0
+```
+
+## Revisão RTC — premissas e pendências
+
+<!-- revisao-rtc:sdd/reviews/RTC_REVIEW_SINTETICO_ICMS_2029.md:inicio -->
+- Premissa tributária (A1 · AT-001): O cálculo do ICMS de 2029 a 2031 parte da alíquota da legislação do estado vigente em 31/12/2028, gravada uma vez, e aplica 9/10 (2029), 8/10 (2030) e 7/10 (2031) conforme o ano da emissão; benefício ou incentivo fiscal de ICMS que o cálculo use é reduzido na mesma proporção do ano (regras TRANS-ICMS-ISS-2029, -2030 e -2031, data-base 2026-12-19). — regra TRANS-ICMS-ISS-2029 · data-base 2026-12-19 · sdd/reviews/RTC_REVIEW_SINTETICO_ICMS_2029.md
+<!-- revisao-rtc:sdd/reviews/RTC_REVIEW_SINTETICO_ICMS_2029.md:fim -->
+
+<!-- revisao-rtc:sdd/reviews/RTC_REVIEW_SINTETICO_ICMS_2029.md:inicio -->
+- Premissa tributária (A1 · AT-001): O cálculo do ICMS de 2029 a 2031 parte da alíquota da legislação do estado vigente em 31/12/2028, gravada uma vez, e aplica 9/10 (2029), 8/10 (2030) e 7/10 (2031) conforme o ano da emissão; benefício ou incentivo fiscal de ICMS que o cálculo use é reduzido na mesma proporção do ano (regras TRANS-ICMS-ISS-2029, -2030 e -2031, data-base 2026-12-19). — regra TRANS-ICMS-ISS-2029 · data-base 2026-12-19 · sdd/reviews/RTC_REVIEW_SINTETICO_ICMS_2029.md
+<!-- revisao-rtc:sdd/reviews/RTC_REVIEW_SINTETICO_ICMS_2029.md:fim -->
+
+## Out of Scope
+
+- IBS e CBS da mesma venda (outra feature).
+
+
+======================================================================
+FAIL: test_at009_recomendacao_sem_premissa_sugerida_reprova (test_f87_rtc_review.RevisaoExterna2.test_at009_recomendacao_sem_premissa_sugerida_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1074, in test_at009_recomendacao_sem_premissa_sugerida_reprova
+    self.reprova(caso, texto.replace(linha, ""), "A1", "Premissa sugerida")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f87_rtc_review.py", line 87, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 2 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova) [.agents/skills/sdd-rtc-review/scripts/__pycache__/motor_revisao.cpython-39.pyc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1022, in test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+
+
+======================================================================
+FAIL: test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova) [sdd/kb/rtc-proprio/__pycache__/x.pyc]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1022, in test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+
+
+======================================================================
+FAIL: test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova) [sdd/node_modules/pacote/index.js]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1022, in test_at015_escrita_em_pycache_ou_node_modules_de_sdd_e_agents_reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+
+
+======================================================================
+FAIL: test_at015_escrita_pela_pasta_ligada_por_link_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_pela_pasta_ligada_por_link_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1040, in test_at015_escrita_pela_pasta_ligada_por_link_reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+
+
+======================================================================
+FAIL: test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu (test_f87_rtc_review.RevisaoExterna2.test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 999, in test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_ICMS_2029.md
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.838s
+
+FAILED (failures=9)

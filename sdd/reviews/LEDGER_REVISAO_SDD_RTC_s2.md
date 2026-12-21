@@ -25,3 +25,17 @@ sem resultado: rodada=1 EXTERNAL_REVIEW_20261220-212431 — codex falhou (exit 6
 | R5 | MED | APLICADA | rodada=1 | teste: `test_at007_leitura_vazia_reprova` · leitura de conflito só com marcador vazio reprova o `conferir` | sim | EXTERNAL_REVIEW_20261220-212452 |
 | R6 | MED | APLICADA | rodada=1 | teste: `test_at009_premissa_leva_a_data_base_da_base_da_regra` · a premissa gravada no DEFINE leva a data-base da base da regra, não a mais antiga do relatório | sim | EXTERNAL_REVIEW_20261220-212452 |
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 12 arquivos (limiar 8))
+
+Rodada 2 sobre os consertos da rodada 1 e os dos 2 achados do avaliador (mesmo revisor e auditor, mesmos `--paths`). O auditor concordou com os 7 e trouxe o N1, rebatido com o DEFINE. Consertos com os testes da classe `RevisaoExterna2`, vermelhos no código antigo (`sdd/reports/evidence/SDD_RTC_s2/REVISAO2.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=2 | teste: `test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu` · o `registrar` recusa `**` em quem, motivo e leitura: "· **Quem:** Beto" no motivo trocava, na releitura, quem decidiu | sim | EXTERNAL_REVIEW_20261220-224829 |
+| R2 | HIGH | APLICADA | rodada=2 | teste: `test_at015_escrita_em_pycache_ou_node_modules_dentro_de_sdd_reprova` · em `sdd/` a fronteira não ignora pasta nenhuma; o `__pycache__` da skill dentro do projeto segue ignorado, como fixa o `test_f79_nbc_s2` (AT-010 da F79 s2, que o AT-002 manda não mudar), e a entrada não lê `.pyc` do motor (R1 da rodada 1) | nao | EXTERNAL_REVIEW_20261220-224829 |
+| R3 | HIGH | APLICADA | rodada=2 | teste: `test_at015_escrita_pela_pasta_ligada_por_link_reprova` · em `sdd/` o link para pasta é seguido (com proteção de ciclo): a regra mudada pelo link da `sdd/kb` aparece na comparação | sim | EXTERNAL_REVIEW_20261220-224829 |
+| R4 | MED | APLICADA | rodada=2 | teste: `test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento` · o achado `novo` só passa como `incompleto · aprimoramento` (DESIGN, tipos de achado) | nao | EXTERNAL_REVIEW_20261220-224829 |
+| R5 | MED | APLICADA | rodada=2 | teste: `test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes` · `registrar`, `conferir` e `aplicar` procuram a Leitura A pelo rótulo, não pela ordem | sim | EXTERNAL_REVIEW_20261220-224829 |
+| R6 | MED | APLICADA | rodada=2 | teste: `test_at009_recomendacao_sem_premissa_sugerida_reprova` · recomendação sem **Premissa sugerida:** reprova o `conferir`, e o `aplicar` não grava premissa vazia no DEFINE | sim | EXTERNAL_REVIEW_20261220-224829 |
+| R7 | MED | APLICADA | rodada=2 | teste: `test_at009_aplicar_de_novo_num_define_com_crlf_nao_duplica` · o `aplicar` acha o bloco num DEFINE em CRLF e devolve o arquivo no fim de linha dele | sim | EXTERNAL_REVIEW_20261220-224829 |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | `sdd/features/DEFINE_SDD_RTC_s2.md:110`: "`vigencia.ate` a partir do início e antes do fim"; a regra que acaba no último dia do período não muda dentro dele, e `muda_no_periodo` segue a letra (`ate < fim`) | nao | EXTERNAL_REVIEW_20261220-224829 |
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 12 arquivos (limiar 8))

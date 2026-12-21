@@ -1132,7 +1132,7 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
             if escolhida not in ids_leitura:
                 incompleto.append(f"conflito aplicado sem **Leitura escolhida:** entre {', '.join(ids_leitura)}")
             else:
-                regra_a = a["leituras"][0][1]
+                regra_a = regra_da_leitura_a(a)
                 valida = interpretacao_valida(interps, sits, regra_a)
                 if valida is None or valida["leitura"] != escolhida:
                     incompleto.append(f"a leitura {escolhida} de {regra_a} não está válida em "
@@ -1147,11 +1147,19 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
     return prob, d
 
 
+def regra_da_leitura_a(a):
+    """A regra do conflito é a da Leitura A, em qualquer ordem que as leituras venham no relatório."""
+    return next((x[1] for x in a["leituras"] if x[0] == "A"), a["leituras"][0][1])
+
+
 def conferir_tipo(a, nome, regras, escopo, transicoes):
     """recursos.tipos: o tipo sai do veredito; recomendação só em AT de acordo e por um motivo que a regra sustenta."""
     prob = []
     if a["veredito"] == "fora da base":
         return [f"{nome}: veredito 'fora da base' não tem achado"]
+    if a["at"] == "novo" and (a["veredito"], a.get("tipo")) != ("incompleto", "aprimoramento"):
+        prob.append(f"{nome}: o requisito que falta (AT novo) é sempre 'incompleto · aprimoramento', "
+                    f"não '{a['veredito']} · {a.get('tipo')}'")
     esperado = TIPO_DO_VEREDITO.get(a["veredito"])
     if esperado and a.get("tipo") != esperado:
         prob.append(f"{nome}: tipo '{a.get('tipo')}' não sai do veredito '{a['veredito']}' (esperado '{esperado}')")
@@ -1164,6 +1172,8 @@ def conferir_tipo(a, nome, regras, escopo, transicoes):
                         f"({', '.join(a['regras']) or 'nenhuma'})")
         if a["forca"] != FORCA_CONFIRA:
             prob.append(f"{nome}: recomendação sem a força '{FORCA_CONFIRA} — <motivo>'")
+        if not a.get("leituras") and (a.get("premissa") or "").strip() in VAZIO:
+            prob.append(f"{nome}: recomendação sem **Premissa sugerida:** (é o texto que o DEFINE recebe se o aluno aplicar)")
         if motivo == MOTIVO_TRANSICAO:
             transicoes[a["at"]] = transicoes.get(a["at"], 0) + 1
             if transicoes[a["at"]] == 2:
@@ -1314,6 +1324,8 @@ def cmd_conferir(args):
 # ── fronteira ────────────────────────────────────────────────────────────────────────────────────────────────
 
 IGNORAR_PASTAS = {".git", "node_modules", "__pycache__"}
+# o que é do aluno (DEFINE, escopo, bases, relatórios): aí dentro nenhuma pasta é ignorada e o link para pasta é seguido
+VIGIADAS = ("sdd",)
 # de .git, o que o governanca-fronteira.sh também vigia: branch, índice, configuração, exclude e hooks
 
 
@@ -1333,7 +1345,7 @@ def sha_do_inventario(cam, rel):
 
 
 def inventario(raiz, ignorar, ignorar_pastas=IGNORAR_PASTAS, prefixo="", com_git=True, seguir_links=False,
-               _vistas=None):
+               _vistas=None, vigiadas=()):
     """{caminho relativo com '/': sha256 | 'link:<destino>[:sha256]'}; `prefixo` vai na frente de cada caminho.
 
     O link para arquivo guarda também o SHA-256 do que ele aponta, e, com `seguir_links` (as pastas de skill), o link
@@ -1343,16 +1355,18 @@ def inventario(raiz, ignorar, ignorar_pastas=IGNORAR_PASTAS, prefixo="", com_git
     for pasta, dirs, arqs in os.walk(raiz, followlinks=False):
         for dn in list(dirs):
             cam = os.path.join(pasta, dn)
-            if dn in ignorar_pastas:
+            rel = prefixo + os.path.relpath(cam, raiz).replace(os.sep, "/")
+            vigiada = rel.split("/")[0] in vigiadas
+            if dn in ignorar_pastas and not (vigiada and dn != ".git"):
                 dirs.remove(dn)
             elif os.path.islink(cam):
                 dirs.remove(dn)
-                rel = prefixo + os.path.relpath(cam, raiz).replace(os.sep, "/")
                 inv[rel] = "link:" + os.readlink(cam)
                 alvo = canon(cam)
-                if seguir_links and os.path.isdir(alvo) and alvo not in vistas:
+                if (seguir_links or vigiada) and os.path.isdir(alvo) and alvo not in vistas:
                     vistas.add(alvo)
-                    inv.update(inventario(alvo, ignorar, ignorar_pastas, rel + "/", False, True, vistas))
+                    inv.update(inventario(alvo, ignorar, {".git"} if vigiada else ignorar_pastas, rel + "/", False,
+                                          True, vistas))
         for fn in arqs:
             cam = os.path.join(pasta, fn)
             if canon(cam) in ignorar:
@@ -1457,7 +1471,7 @@ def cmd_fronteira(args):
         skills = {}
         for nome, pasta in pastas_skill(r):
             skills[nome] = pasta
-        inv = inventario(r, {canon(estado)})
+        inv = inventario(r, {canon(estado)}, vigiadas=VIGIADAS)
         inv.update(inventario_skills(skills, {canon(estado)}))
         texto = json.dumps({"formato": 1, "raiz": r, "skills": skills, "arquivos": inv}, ensure_ascii=False,
                            sort_keys=True, indent=0)
@@ -1497,7 +1511,7 @@ def cmd_fronteira(args):
             uso(f"o relatório fica fora da raiz: {relatorio}")
         permitido = os.path.relpath(perm_abs, r).replace(os.sep, "/")
         skills = antes.get("skills") if isinstance(antes.get("skills"), dict) else {}
-        a, d = antes.get("arquivos", {}), inventario(r, {canon(estado)})
+        a, d = antes.get("arquivos", {}), inventario(r, {canon(estado)}, vigiadas=VIGIADAS)
         d.update(inventario_skills(skills, {canon(estado)}))
         fora = []
         # o link da pasta irmã trocado, ou a sdd-kb criada durante a revisão, muda o que se carrega; o estado guarda o
@@ -2530,6 +2544,8 @@ def cmd_registrar(args):
     for nome, v in (("--quem", quem), ("--motivo", motivo), ("--leitura", leitura)):
         if v and v in VAZIO:
             erros.append(f"{nome} '{v}' é marcador de vazio: escreva o valor de verdade")
+        if "**" in v:
+            erros.append(f"{nome} com '**', a marca dos campos da linha de decisão: escreva sem ela")
     quem, motivo, leitura = ("" if quem in VAZIO else quem), ("" if motivo in VAZIO else motivo), \
         ("" if leitura in VAZIO else leitura)
     if not quem:
@@ -2578,7 +2594,7 @@ def cmd_registrar(args):
     escritas = {canon(relatorio): novo_rel}
     avisos = []
     if conflito and decisao == "aplicar":
-        rid = achado["leituras"][0][1]
+        rid = regra_da_leitura_a(achado)
         r = regras.get(rid)
         if r is None:
             sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{rid} (a Leitura A) não existe em sdd/kb/",
@@ -2669,7 +2685,7 @@ def cmd_aplicar(args):
             escolhida = dec.get("leitura")
             texto = next((x[2] for x in a["leituras"] if x[1] == escolhida), "")
             linhas.append(f"- Premissa tributária ({rotulo}): leitura adotada {escolhida}: {uma_linha(texto)} — regra "
-                          f"{a['leituras'][0][1]} · data-base {data_base_da(a['leituras'][0][1])} · {rel_rel}")
+                          f"{regra_da_leitura_a(a)} · data-base {data_base_da(regra_da_leitura_a(a))} · {rel_rel}")
         elif dec.get("decisao") == "aplicar" and a.get("tipo") == "recomendação":
             regra = a["regras"][0] if a["regras"] else "—"
             linhas.append(f"- Premissa tributária ({rotulo}): {uma_linha(a.get('premissa'))} — regra {regra} · "
@@ -2681,7 +2697,8 @@ def cmd_aplicar(args):
     marca = T.textos.get("marcador_define", "revisao")
     inicio, fim = f"<!-- {marca}:{rel_rel}:inicio -->", f"<!-- {marca}:{rel_rel}:fim -->"
     bloco = inicio + "\n" + "".join(l + "\n" for l in linhas) + fim + "\n"
-    texto = define_txt
+    crlf = "\r\n" in define_txt
+    texto = define_txt.replace("\r\n", "\n") if crlf else define_txt
     existente = re.search(re.escape(inicio) + r"\n.*?" + re.escape(fim) + r"\n?", texto, re.S)
     if existente:
         texto = texto[:existente.start()] + (bloco if linhas else "") + texto[existente.end():]
@@ -2692,6 +2709,8 @@ def cmd_aplicar(args):
             texto = texto[:m.start()] + novo + texto[m.start():] if m else texto.rstrip("\n") + "\n\n" + novo
         m = re.search(rf"(?m)^{re.escape(secao)}\s*\n\n?", texto)
         texto = texto[:m.end()] + bloco + "\n" + texto[m.end():]
+    if crlf:
+        texto = texto.replace("\n", "\r\n")
     if texto == define_txt:
         sair(EXIT_OK, "NADA A APLICAR", ["nenhuma recomendação aplicada nem achado adiado neste relatório; "
                                          "o DEFINE não mudou"])
