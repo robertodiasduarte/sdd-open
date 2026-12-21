@@ -175,14 +175,16 @@ O `test-baseline.sh` foi pulado (`project.test_cmd` vazio: o Open não tem `sdd/
 | gate 5 | c2d0307f | 4601 | só a falha do ambiente |
 | gate 6 | 6d2c05ed | 4604 | só a falha do ambiente (`test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica`) |
 | gate 7 (release) | 763e1e11 | 4607 | **verde, exit 0**, rodado na release sem a guarda de `rm` no `PATH`, com a autorização do Roberto |
-| gate 8 (release) | 28e72a61 | 4609 | **verde, exit 0**, sobre o código final, depois do conserto do raio de impacto (11 pulados; `test_f87*` 124, `test_f79*` 125, gabaritos 14 de 14 e 10 de 10) |
+| gate 8 (release) | 28e72a61 | 4609 | verde, exit 0, depois do conserto do raio de impacto; o código mudou de novo depois dele (a CI do Windows reprovou a 1ª publicação) |
+| gate 9 (release) | d1b7de72 | — | vermelho em 2 minutos, na 1ª etapa: o `check-versions --base origin/main` comparou com a main que já tinha recebido o 1º push da v2.64.0 e as 2 skills "não subiram a versão" |
+| gate 10 (release) | d1b7de72 | 4610 | **verde, exit 0**, sobre o código final, com a referência local `origin/main` na main de antes da release (11 pulados; `test_f87*` 125, `test_f79*` 125, gabaritos 14 de 14 e 10 de 10) |
 
 **A falha do ambiente.** A guarda de `rm` do Claude Code fica no começo do `PATH` desta sessão e faz esse teste falhar. Ela falha igual numa
 cópia limpa da `origin/main`, e o GitHub roda a mesma suíte verde. Todo o resto do gate fica verde: `check-versions`, `publish-gate`,
 `test_f87*` (122), `test_f79*` (125, sem mudança nos 2 arquivos de teste), o gabarito RTC (14 de 14) e o gabarito NBC (10 de 10).
 Depois do gate 6 entraram 3 testes (as observações LOW do avaliador, ) e a suíte da F87 passou de 119 para 122.
 
-**Recibo:** o gate 8 deu `exit 0` na release (83 minutos, com `caffeinate`), sem a guarda de `rm` no `PATH` só para esse comando, como o Roberto
+**Recibo:** o gate 10 deu `exit 0` na release (77 minutos, com `caffeinate`), sem a guarda de `rm` no `PATH` só para esse comando, como o Roberto
 autorizou; o teste que falhava passou. A linha `exit 0` está em `sdd/traces/SDD_RTC_s2.jsonl`.
 
 **Status:** ✅ Pass
@@ -250,7 +252,7 @@ nenhum além do drift acima
 **Veredito do avaliador (C1):** PASS_PENDENTE_RECIBO · ciclos: 2 · achados: 5 (ciclo 1: 2, A1 e A2, consertados · ciclo 2: 3 observações LOW, O1 a O3, consertadas) · `AVALIACAO_SDD_RTC_s2_20261221-0830.md`
 
 No ciclo 2, o avaliador passou os 16 ATs por execução e os 2 achados do ciclo 1 não se reproduzem mais. O único ponto aberto é o recibo do
-Verify Gate com `exit 0` fora da guarda de `rm`; ele chegou na release (gates 7 e 8). O avaliador sondou também os consertos das rodadas 3 e 4 da
+Verify Gate com `exit 0` fora da guarda de `rm`; ele chegou na release (gates 7, 8 e 10). O avaliador sondou também os consertos das rodadas 3 e 4 da
 revisão externa, que nenhum outro modelo tinha revisto. As 3 observações LOW foram consertadas depois do veredito, com teste vermelho antes
 (`evidence/SDD_RTC_s2/AVAL-ciclo2-LOW.antes.log`) e as 7 sabotagens de novo vermelhas; essa parte não passou por um 3º ciclo do avaliador.
 
@@ -364,8 +366,8 @@ no Windows (o Mac é UTF-8). Conserto: `_utf8()` nas duas entradas, chamada ante
 **Completion Checklist:**
 
 - [x] All tasks from manifest completed
-- [x] All verification checks pass (Verify Gate 8, exit 0)
-- [x] All tests pass (4609, 11 pulados)
+- [x] All verification checks pass (Verify Gate 10, exit 0)
+- [x] All tests pass (4610, 11 pulados)
 - [x] No blocking issues
 - [x] Acceptance tests verified — todo `true` com evidência lida (nenhum "por raciocínio")
 - [x] Avaliador de contexto fresco: PASS — o veredito gravado é PASS_PENDENTE_RECIBO e o recibo (gate com `exit 0`) chegou na release
