@@ -1,0 +1,9 @@
+$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md
+Trecho da saída colada por Roberto do Terminal do Mac em 2026-12-21 (commit 4adb4b5e, com a main dentro). Não é o log inteiro.
+PASS: check-versions — 29 skills com versão coerente, comparadas a origin/main.
+publish-gate GREEN — tree is publishable (human review of the file list still required)
+sdd-fluxo --self-test: RESULTADO: VERDE
+Ran 31 tests in 21.502s — OK
+Ran 4640 tests in 4685.479s — OK (skipped=11)
+GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
