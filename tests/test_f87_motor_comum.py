@@ -17,7 +17,7 @@ import textwrap
 import unittest
 from pathlib import Path
 
-from apoio import PYTHON, RAIZ, Sandbox
+from apoio import BASH, PYTHON, RAIZ, Sandbox
 
 FONTE = RAIZ / "scripts" / "motor_revisao.py"
 GERADOR = RAIZ / "scripts" / "gerar-motor-revisao.py"
@@ -291,7 +291,7 @@ class Adaptadores(Sandbox):
         for args in (("init", "-q"), ("commit", "-q", "--allow-empty", "-m", "0")):
             rc, out, err = self.roda(["git", *args], cwd=p)
             self.assertEqual(rc, 0, out + err)
-        rc, out, err = self.roda(["bash", RAIZ / "bin" / "sdd-open.sh", "init", "--yes", "--vendors", "claude,cursor"], cwd=p)
+        rc, out, err = self.roda([BASH, RAIZ / "bin" / "sdd-open.sh", "init", "--yes", "--vendors", "claude,cursor"], cwd=p)
         self.assertEqual(rc, 0, out + err)
         for adaptador in (".claude", ".cursor"):
             for skill, entrada in SKILLS.items():
