@@ -312,6 +312,41 @@ avaliador do ciclo 2, mas não tiveram a 2ª opinião de outro modelo revisor.
 
 ---
 
+## Raio de impacto e segurança da release (0b e 0c)
+
+A `sdd-release` rodou, com agentes frescos e só de leitura, o raio de impacto de 3 superfícies (a entrada da `sdd-nbc-review`; o inventário e a
+montagem do pacote; a base `sdd/kb/rtc-documentos-fiscais/` e a semente) e a conferência de segurança com a lista fixa. Eles acharam o que as
+4 rodadas de revisão do Build e os 2 ciclos do avaliador não acharam, porque ninguém tinha rodado a cópia da skill que o `sync` e o `init` escrevem.
+
+**Consertado antes da publicação (vermelho antes em `evidence/SDD_RTC_s2/RAIO-0b.antes.log`, verde em `RAIO-0b.log`):**
+
+| # | Achado | Conserto | Prova |
+|---|---|---|---|
+| 1 | A cópia da skill em `.claude/skills/` e `.cursor/skills/` leva 2 linhas `# sdd-open:generated` no topo de todo `.py`; o sha do motor deixava de bater e as duas entradas saíam com `MOTOR ALTERADO` (regressão da NBC, que antes não conferia sha) | a entrada confere o sha do texto sem esse envelope e executa esse mesmo texto (`_canonico`, nas duas entradas) | `test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado` (roda o `init` de verdade e as 4 cópias) |
+| 2 | O aluno no Windows com `core.autocrlf=true` recebe o motor com CRLF: o mesmo `MOTOR ALTERADO`, e a mensagem de reinstalar não resolvia | o mesmo `_canonico` troca CRLF por LF antes do sha | `test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows` (cabeçalho, CRLF e os dois; e um byte trocado, com ou sem envelope, ainda reprova) |
+| 3 | O título dos READMEs dizia "28 skills" | 29, nos 2 READMEs e nos 3 testes que fixavam o número | `test_f21_textos`, `test_f27_textos`, `test_f63_seguranca_plataforma` |
+| 4 | O `procedimento.md` e o `como-falar.md` da NBC não diziam o que fazer com `MOTOR ALTERADO` | a linha do exit 1 e a frase, como na RTC | texto |
+
+Os consertos 1 e 2 mexem só nas duas entradas (o motor e o `MOTOR_SHA256` não mudam). Não tiveram 5ª rodada de revisão externa nem 3º ciclo do
+avaliador: foram cobertos por teste, e o Verify Gate rodou de novo sobre eles.
+
+**Fica como pendência (nenhum quebra a execução; veredito CONCERNS):**
+
+- Segurança, 6 avisos baixos: **W1** os 3 `exec` sem a marca `sdd-seguranca: aceito S16`; **W2** o texto não diz como o aluno interrompe o revisor
+  nem que a fronteira só vê o projeto, as pastas da skill e o `.git`; **W3** `gabarito` e `instalar` sem a guarda de `..` por `realpath`, e a de
+  `instalar` é POSIX; **W4** `registrar` e `aplicar` não confinam `<relatorio>` e `<define>` à raiz; **W5** o `tema.json` fica fora do pino de sha;
+  **W6** `RE_QUANDO` aceita dígito não-ASCII e o `.tmp` do `gravar` não usa `O_EXCL`.
+- A entrada de 20/12 no `log.md` da base RTC usa o verbo `revisar` para uma edição de conteúdo; o protocolo da `sdd-kb` manda `ingerir` e a linha em
+  "Alterado desde a última revisão". O `validate_kb.py` passa a contar o prazo de 90 dias a partir de 20/12 enquanto o `index.md` segue
+  "PENDENTE DE REVISÃO". Decisão da base do profissional: fica para a s3.
+- O `conferir` da NBC ficou mais estrito (`n/a`, `–`, `--` no motivo e em quem decidiu): um relatório com `**Motivo:** n/a` num
+  `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO` passava e agora reprova (4 de 1158 comparações). É intencional; a versão segue 1.1.1.
+- `docs/pt-BR/guia-do-aluno.md:243` diz "As 21 skills" e o mapa não lista a NBC nem a RTC (já era assim; 21 é a conta do starter).
+- A entrada da NBC invocada por um link só do arquivo (fora da pasta) dá `MOTOR ALTERADO`; link da pasta funciona. Nenhum uso no repositório.
+- Não há teste nem lint que prenda a deriva entre a base e a semente fora do `test_at003`; nenhum workflow roda `semente --conferir`.
+
+---
+
 ## Final Status
 
 ### Overall: ✅ COMPLETE (com 1 pendência: o recibo do Verify Gate fora da guarda de `rm`)

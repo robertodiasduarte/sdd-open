@@ -70,6 +70,7 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est�
 | Retomada | `↻ <n> de <m> achados já decididos; faltam <k>.` |
 | Escrita fora do relatório | `🛑 a revisão gravou fora do relatório: <arquivos>. Nada foi apagado; a revisão foi descartada.` |
 | A revisão mexeu na skill | `🛑 a revisão mexeu na própria skill (<pasta>): <arquivos>. Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.` |
+| Programa alterado | `🛑 o programa de conferência da skill foi alterado; reinstale a skill antes de revisar.` |
 | Fim | `<a> aplicados · <r> recusados · <d> adiados; o DEFINE mudou em <testes>.` |
 | Regra trazida | `✅ <código> trazida para <base>; log e índice anotados.` |
 | Regra recusada | `<código> recusada: não volta enquanto o texto da skill for o mesmo; a sua base não foi alterada.` |

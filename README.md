@@ -64,7 +64,7 @@ No `~/sdd-open` folder? First run the `git clone` from Install, above.
 | **Investigating the front** | before changing a behaviour that already exists, look at how your own system works **today** — code and data, read-only: `INVESTIGACAO_{F}.md` answers 7 fixed questions (how it works today, how many real cases, every variant, every path, what similar thing exists, missing or dirty data, decisions) with each claim's class and evidence, checked by a lint that refuses writing queries, personal data and secrets. Temporary: it belongs to the front and is archived at release; skipping it is one line in the DEFINE and never blocks | skill `sdd-investigar` |
 | **Handoff by feature card** | one file per feature in the repository, with a self-contained resume prompt — no dependency on any agent's memory | skill `sdd-handoff` · `sdd/handoffs/` |
 
-## The 28 skills
+## The 29 skills
 
 | Block | Skills | When |
 |---|---|---|

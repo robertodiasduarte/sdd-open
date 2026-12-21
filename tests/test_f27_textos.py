@@ -123,8 +123,8 @@ class Pacote(unittest.TestCase):
         self.assertIn("sdd-desempenho-banco", ler("scripts/starter/lista.txt").splitlines())
 
     def test_readme_docs_e_guia(self):
-        for rel, frases in (("README.md", ("## The 28 skills", "`sdd-seguranca` · `sdd-desempenho-banco`", "docs/performance.md")),
-                            ("README.pt-BR.md", ("## As 28 skills", "`sdd-seguranca` · `sdd-desempenho-banco`", "docs/pt-BR/performance.md")),
+        for rel, frases in (("README.md", ("## The 29 skills", "`sdd-seguranca` · `sdd-desempenho-banco`", "docs/performance.md")),
+                            ("README.pt-BR.md", ("## As 29 skills", "`sdd-seguranca` · `sdd-desempenho-banco`", "docs/pt-BR/performance.md")),
                             ("docs/pt-BR/guia-do-aluno.md", ("#### sdd-desempenho-banco",)),
                             ("docs/cli-conventions.md", ("| `desempenho-varredura.sh` |", "| `desempenho-diagnostico.sh` |",
                                                          "**nunca `2`**"))):

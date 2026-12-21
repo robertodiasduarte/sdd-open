@@ -22,9 +22,12 @@
 | Exit | Quer dizer | O que a skill faz |
 |---|---|---|
 | 0 | ok | segue |
-| 1 | reprovado (relatório, fronteira, base não instalada, decisão não gravada) | o passo de cada um diz |
+| 1 | reprovado (relatório, fronteira, base não instalada, decisão não gravada, motor alterado) | o passo de cada um diz |
 | 3 | escopo ausente | faz as 3 perguntas do passo 2 |
 | 64 | erro de uso do script | corrige a chamada; se persistir, para e mostra a linha do erro |
+
+`RESULTADO: MOTOR ALTERADO` (em qualquer verbo) ⇒ o `motor_revisao.py` da pasta da skill não é o que veio com ela.
+Pare: `🛑 o programa de conferência da skill foi alterado; reinstale a skill antes de revisar.`
 
 **Status desta skill** (uma linha no topo de cada resposta):
 `Revisão NBC: ⬜ 1 Base · ⬜ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`

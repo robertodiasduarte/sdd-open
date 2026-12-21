@@ -137,6 +137,33 @@ class Divergencia(Arvore):
                 self.assertEqual(rc, 1, out + err)
                 self.assertIn("MOTOR ALTERADO", out + err)
 
+    def test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows(self):
+        # achado do raio de impacto da release (0b): o sync e o init escrevem a cópia da skill em .claude/skills e
+        # .cursor/skills com 2 linhas `sdd-open:generated` no topo de todo .py, e o Git do Windows (core.autocrlf)
+        # troca \n por \r\n no checkout; o sha vale para o texto do motor, não para esse envelope
+        cab = (b"# sdd-open:generated - fonte: .agents/skills/x/scripts/motor_revisao.py\n"
+               b"# sdd-open:generated - sync reescreve este arquivo; edite a fonte e rode sync\n")
+        for skill in SKILLS:
+            fonte = self.copia(skill).read_bytes()
+            casos = {"cabeçalho do adaptador": cab + fonte,
+                     "CRLF do Windows": fonte.replace(b"\n", b"\r\n"),
+                     "os dois": (cab + fonte).replace(b"\n", b"\r\n")}
+            for nome, dados in casos.items():
+                with self.subTest(skill=skill, caso=nome):
+                    self.copia(skill).write_bytes(dados)
+                    rc, out, err = self.roda([PYTHON, "-B", self.entrada(skill), "--help"], cwd=self.tmp)
+                    self.assertEqual(rc, 0, out + err)
+                    self.assertNotIn("MOTOR ALTERADO", out + err)
+            # o envelope não afrouxa a conferência: um byte do corpo trocado reprova, com ou sem cabeçalho e CRLF
+            for nome, dados in {"cabeçalho": cab + fonte + b"\n# alterado\n",
+                                "CRLF": fonte.replace(b"\n", b"\r\n") + b"# alterado\r\n",
+                                "cabeçalho no meio": fonte.replace(b"\n", b"\n" + cab, 1)}.items():
+                with self.subTest(skill=skill, caso="alterado, " + nome):
+                    self.copia(skill).write_bytes(dados)
+                    rc, out, err = self.roda([PYTHON, "-B", self.entrada(skill), "--help"], cwd=self.tmp)
+                    self.assertEqual(rc, 1, out + err)
+                    self.assertIn("MOTOR ALTERADO", out + err)
+
     def test_at001_entrada_nao_executa_bytecode_velho_do_motor(self):
         # R1 da revisão externa do Build: com a gravação de bytecode desligada, o Python ainda LÊ um .pyc de
         # __pycache__ cujo cabeçalho casa com a data e o tamanho da fonte; a entrada conferia o sha da fonte e
@@ -253,6 +280,28 @@ class SkillSozinha(Sandbox):
             - **Regimes:** regular
             - **Documentos:** nfe
             """), encoding="utf-8")
+
+
+class Adaptadores(Sandbox):
+    """A cópia que o init escreve em .claude/skills e .cursor/skills (com o envelope `sdd-open:generated`) roda."""
+
+    def test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado(self):
+        p = self.tmp / "aluno"
+        p.mkdir()
+        for args in (("init", "-q"), ("commit", "-q", "--allow-empty", "-m", "0")):
+            rc, out, err = self.roda(["git", *args], cwd=p)
+            self.assertEqual(rc, 0, out + err)
+        rc, out, err = self.roda(["bash", RAIZ / "bin" / "sdd-open.sh", "init", "--yes", "--vendors", "claude,cursor"], cwd=p)
+        self.assertEqual(rc, 0, out + err)
+        for adaptador in (".claude", ".cursor"):
+            for skill, entrada in SKILLS.items():
+                with self.subTest(adaptador=adaptador, skill=skill):
+                    motor = p / adaptador / "skills" / skill / "scripts" / "motor_revisao.py"
+                    self.assertTrue(motor.read_text(encoding="utf-8").startswith("# sdd-open:generated"), motor)
+                    rc, out, err = self.roda([PYTHON, "-B", p / adaptador / "skills" / skill / "scripts" / entrada, "--help"],
+                                             cwd=p)
+                    self.assertEqual(rc, 0, out + err)
+                    self.assertNotIn("MOTOR ALTERADO", out + err)
 
 
 if __name__ == "__main__":

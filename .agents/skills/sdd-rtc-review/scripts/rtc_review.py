@@ -46,16 +46,29 @@ MOTOR_SHA256 = "995a80ec-42071590-b9d94e27-16d97104-d8d02474-93bad644-4c7aa62c-3
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
+def _canonico(dados):
+    """O texto do motor sem o envelope das cópias: o sync escreve a cópia de .claude/skills e .cursor/skills com
+    linhas `# sdd-open:generated` no topo de todo .py, e o Git do Windows (core.autocrlf) troca \\n por \\r\\n no
+    checkout. O sha vale para este texto e é este texto que roda: o que ficou de fora (os comentários do topo e o CR)
+    nunca é executado."""
+    dados = dados.replace(b"\r\n", b"\n")
+    while dados.startswith(b"# sdd-open:generated"):
+        dados = dados.partition(b"\n")[2]
+    return dados
+
+
 def _motor():
-    """Lê o motor uma vez, confere o sha256 desses bytes e executa os mesmos bytes: nunca um .pyc de __pycache__,
-    que o Python leria mesmo com a gravação de bytecode desligada, nem um arquivo trocado entre a conferência e a
-    carga."""
+    """Lê o motor uma vez, confere o sha256 do texto canônico desses bytes e executa esse mesmo texto: nunca um .pyc
+    de __pycache__, que o Python leria mesmo com a gravação de bytecode desligada, nem um arquivo trocado entre a
+    conferência e a carga."""
     caminho = os.path.join(AQUI, "motor_revisao.py")
     try:
         with open(caminho, "rb") as f:
             dados = f.read()
     except OSError:
         dados = None
+    if dados is not None:
+        dados = _canonico(dados)
     if dados is None or hashlib.sha256(dados).hexdigest() != MOTOR_SHA256.replace("-", ""):
         print("  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill")
         print("RESULTADO: MOTOR ALTERADO")

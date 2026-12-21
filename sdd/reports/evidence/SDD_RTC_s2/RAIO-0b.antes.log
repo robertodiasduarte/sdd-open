@@ -1,0 +1,130 @@
+# raio de impacto da release (0b): a cópia da skill nos adaptadores (.claude/skills, .cursor/skills) e o motor com CRLF dão MOTOR ALTERADO — vermelho antes do conserto (commit 763e1e11)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_motor_comum.py' -k envelope -k adaptador -v
+
+test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) ... 
+  test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) (adaptador='.claude', skill='sdd-nbc-review') ... FAIL
+  test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) (adaptador='.claude', skill='sdd-rtc-review') ... FAIL
+  test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) (adaptador='.cursor', skill='sdd-nbc-review') ... FAIL
+  test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) (adaptador='.cursor', skill='sdd-rtc-review') ... FAIL
+test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) ... 
+  test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-nbc-review', caso='cabeçalho do adaptador') ... FAIL
+  test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-nbc-review', caso='CRLF do Windows') ... FAIL
+  test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-nbc-review', caso='os dois') ... FAIL
+  test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-rtc-review', caso='cabeçalho do adaptador') ... FAIL
+  test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-rtc-review', caso='CRLF do Windows') ... FAIL
+  test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-rtc-review', caso='os dois') ... FAIL
+
+======================================================================
+FAIL: test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) (adaptador='.claude', skill='sdd-nbc-review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 303, in test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) (adaptador='.claude', skill='sdd-rtc-review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 303, in test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) (adaptador='.cursor', skill='sdd-nbc-review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 303, in test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado) (adaptador='.cursor', skill='sdd-rtc-review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 303, in test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-nbc-review', caso='cabeçalho do adaptador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 155, in test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-nbc-review', caso='CRLF do Windows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 155, in test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-nbc-review', caso='os dois')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 155, in test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-rtc-review', caso='cabeçalho do adaptador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 155, in test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-rtc-review', caso='CRLF do Windows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 155, in test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows (test_f87_motor_comum.Divergencia.test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows) (skill='sdd-rtc-review', caso='os dois')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 155, in test_at001_entrada_aceita_o_envelope_da_copia_do_adaptador_e_o_crlf_do_windows
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 8.082s
+
+FAILED (failures=10)

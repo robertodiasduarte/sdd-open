@@ -64,7 +64,7 @@ Não tem a pasta `~/sdd-open`? Rode antes o `git clone` de Instalar, acima.
 | **Investigação da frente** | antes de alterar um comportamento que já existe, ver como o **seu** sistema funciona **hoje** — código e dados, só leitura: `INVESTIGACAO_{F}.md` responde 7 perguntas fixas (como funciona hoje, quantos casos reais, todas as variantes, todos os caminhos, o que já existe parecido, dados faltantes ou sujos, decisões), cada afirmação com classe e evidência, conferido por um lint que recusa consulta que grava, dado pessoal e segredo. Temporário: é da frente e vai para o arquivo na publicação; pular é uma linha no DEFINE e nunca trava | skill `sdd-investigar` |
 | **Handoff por ficha** | um arquivo por feature no repositório, com prompt de retomada autossuficiente — sem depender da memória de nenhum agente | skill `sdd-handoff` · `sdd/handoffs/` |
 
-## As 28 skills
+## As 29 skills
 
 | Bloco | Skills | Quando |
 |---|---|---|
