@@ -1,0 +1,13 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT008_RecusasDoResumo)
+test_dado_pessoal_e_dispensa_recusados_sem_gravar (test_f62_apontamento.AT008_RecusasDoResumo) ... ok
+test_dentro_de_repositorio_bare_recusa (test_f62_apontamento.AT008_RecusasDoResumo) ... ok
+test_dentro_de_repositorio_que_o_git_nao_le_tambem_recusa (test_f62_apontamento.AT008_RecusasDoResumo) ... ok
+test_email_de_pessoa_recusado_com_o_gitleaks (test_f62_apontamento.AT008_RecusasDoResumo) ... ok
+test_recusas_sem_gravar (test_f62_apontamento.AT008_RecusasDoResumo) ... ok
+test_sem_a_varredura_ao_lado_recusa (test_f62_apontamento.AT008_RecusasDoResumo) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.882s
+
+OK
+[exit=0]

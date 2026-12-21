@@ -1,0 +1,57 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT001_Extra)
+# código da base abe70f68 (o commit do DESIGN, antes do Build), com o teste final de c9e71a08
+test_a_mesma_extra_sai_10 (test_f62_apontamento.AT001_Extra) ... FAIL
+test_a_principal_sem_push_nao_mostra_o_aviso (test_f62_apontamento.AT001_Extra) ... ok
+test_extra_num_commit_so_sem_mudar_a_principal_nem_a_fila (test_f62_apontamento.AT001_Extra) ... FAIL
+test_nome_reservado_e_nome_vazio_recusados (test_f62_apontamento.AT001_Extra) ... FAIL
+test_sem_push_mostra_o_diff_e_o_aviso_e_nao_envia (test_f62_apontamento.AT001_Extra) ... FAIL
+
+======================================================================
+FAIL: test_a_mesma_extra_sai_10 (test_f62_apontamento.AT001_Extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 141, in test_a_mesma_extra_sai_10
+    self.assertEqual(rc, 10, out)
+AssertionError: 64 != 10 : 🛑 roadmap-gravar: --nome não vale para investigacao
+→ veja o uso com -h.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_extra_num_commit_so_sem_mudar_a_principal_nem_a_fila (test_f62_apontamento.AT001_Extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 104, in test_extra_num_commit_so_sem_mudar_a_principal_nem_a_fila
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: --nome não vale para investigacao
+→ veja o uso com -h.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_nome_reservado_e_nome_vazio_recusados (test_f62_apontamento.AT001_Extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 134, in test_nome_reservado_e_nome_vazio_recusados
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: --nome não vale para investigacao
+→ veja o uso com -h.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_sem_push_mostra_o_diff_e_o_aviso_e_nao_envia (test_f62_apontamento.AT001_Extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 118, in test_sem_push_mostra_o_diff_e_o_aviso_e_nao_envia
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: --nome não vale para investigacao
+→ veja o uso com -h.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.952s
+
+FAILED (failures=4)
+[exit=1]

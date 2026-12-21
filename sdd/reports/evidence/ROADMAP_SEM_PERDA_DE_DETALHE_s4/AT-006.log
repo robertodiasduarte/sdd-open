@@ -1,0 +1,11 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT006_Reenvio)
+test_a_mesma_extra_com_outro_texto_no_meio_sai_20 (test_f62_apontamento.AT006_Reenvio) ... ok
+test_o_mesmo_alvo_mudado_no_meio_sai_20 (test_f62_apontamento.AT006_Reenvio) ... ok
+test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_apontamento.AT006_Reenvio) ... ok
+test_outro_alvo_gravado_no_meio_fica (test_f62_apontamento.AT006_Reenvio) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.462s
+
+OK
+[exit=0]

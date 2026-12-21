@@ -1,0 +1,29 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT008_RecusasDoResumo.test_recusas_sem_gravar)
+# sabotagem: sdd/bin/investigacao-resumo.sh: «if dentro_git:» → «if False:» (cópia de HEAD c9e71a08)
+# sem a sabotagem: exit 0
+test_recusas_sem_gravar (test_f62_apontamento.AT008_RecusasDoResumo) ... 
+======================================================================
+FAIL: test_recusas_sem_gravar (test_f62_apontamento.AT008_RecusasDoResumo) (args=('--itens', 'I-01'), arq=None, para=PosixPath('/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-_t46n8wi/destino/r.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HPi09h/copia/tests/test_f62_apontamento.py", line 497, in test_recusas_sem_gravar
+    self.assertEqual(rc, rc_esperado, out)
+AssertionError: 0 != 2 : ⚠️  a varredura não reconhece número interno, nome de cliente nem caminho privado: leia o arquivo inteiro antes de usar.
+GRAVADO: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-_t46n8wi/destino/r.md
+→ leia o arquivo inteiro antes de usar; no destino, anexe-o com roadmap-gravar.sh anexo <ID> --de <arquivo> (com o OK de sempre).
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_recusas_sem_gravar (test_f62_apontamento.AT008_RecusasDoResumo) (args=('--itens', 'I-01'), arq=None, para=PosixPath('/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-_t46n8wi/nao-ha/r.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HPi09h/copia/tests/test_f62_apontamento.py", line 500, in test_recusas_sem_gravar
+    self.assertFalse((repo / "r.md").exists())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.914s
+
+FAILED (failures=2)
+[exit=1]

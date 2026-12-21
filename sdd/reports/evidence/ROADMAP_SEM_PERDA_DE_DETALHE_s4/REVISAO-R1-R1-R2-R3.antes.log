@@ -1,0 +1,38 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT007_Resumo.test_cerca_aninhada_nao_fecha_com_outro_marcador test_f62_apontamento.AT007_Resumo.test_item_que_entrou_pela_secao_nao_e_dado_como_de_fora test_f62_apontamento.AT008_RecusasDoResumo.test_dentro_de_repositorio_que_o_git_nao_le_tambem_recusa)
+test_cerca_aninhada_nao_fecha_com_outro_marcador (test_f62_apontamento.AT007_Resumo) ... FAIL
+test_item_que_entrou_pela_secao_nao_e_dado_como_de_fora (test_f62_apontamento.AT007_Resumo) ... FAIL
+test_dentro_de_repositorio_que_o_git_nao_le_tambem_recusa (test_f62_apontamento.AT008_RecusasDoResumo) ... FAIL
+
+======================================================================
+FAIL: test_cerca_aninhada_nao_fecha_com_outro_marcador (test_f62_apontamento.AT007_Resumo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 469, in test_cerca_aninhada_nao_fecha_com_outro_marcador
+    self.assertIn("Itens: I-01\n", out)
+AssertionError: 'Itens: I-01\n' not found in 'Itens: I-01, I-99\nSeções:\n  1. A\n  2. Falso\n  3. B\n→ escolha com --itens I-01,I-03 e/ou --secoes 2,5 e passe --para <arquivo fora de repositório>.\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_item_que_entrou_pela_secao_nao_e_dado_como_de_fora (test_f62_apontamento.AT007_Resumo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 478, in test_item_que_entrou_pela_secao_nao_e_dado_como_de_fora
+    self.assertNotIn("ficou de fora", out)
+AssertionError: 'ficou de fora' unexpectedly found in '⚠️  a varredura não reconhece número interno, nome de cliente nem caminho privado: leia o arquivo inteiro antes de usar.\n⚠️  I-03 cita I-01, que ficou de fora\n⚠️  I-03 cita I-02, que ficou de fora\nGRAVADO: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-0zr0v3x3/saida/r.md\n→ leia o arquivo inteiro antes de usar; no destino, anexe-o com roadmap-gravar.sh anexo <ID> --de <arquivo> (com o OK de sempre).\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_dentro_de_repositorio_que_o_git_nao_le_tambem_recusa (test_f62_apontamento.AT008_RecusasDoResumo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 536, in test_dentro_de_repositorio_que_o_git_nao_le_tambem_recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ⚠️  a varredura não reconhece número interno, nome de cliente nem caminho privado: leia o arquivo inteiro antes de usar.
+GRAVADO: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-2bsvefn_/cego/sub/r.md
+→ leia o arquivo inteiro antes de usar; no destino, anexe-o com roadmap-gravar.sh anexo <ID> --de <arquivo> (com o OK de sempre).
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.533s
+
+FAILED (failures=3)
+[exit=1]

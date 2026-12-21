@@ -1,0 +1,29 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT007_Resumo.test_data_e_commit_de_exemplo_em_cerca_nao_contam test_f62_apontamento.AT008_RecusasDoResumo.test_dentro_de_repositorio_bare_recusa)
+test_data_e_commit_de_exemplo_em_cerca_nao_contam (test_f62_apontamento.AT007_Resumo) ... FAIL
+test_dentro_de_repositorio_bare_recusa (test_f62_apontamento.AT008_RecusasDoResumo) ... FAIL
+
+======================================================================
+FAIL: test_data_e_commit_de_exemplo_em_cerca_nao_contam (test_f62_apontamento.AT007_Resumo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 521, in test_data_e_commit_de_exemplo_em_cerca_nao_contam
+    self.assertIn("Conferida em: 2026-12-10\nVersão do código: 1234567\n", r)
+AssertionError: 'Conferida em: 2026-12-10\nVersão do código: 1234567\n' not found in '# Resumo de investigação\n\nOrigem: investigação da frente F8\nConferida em: 2020-01-01\nVersão do código: abcdef0\n\n> Só os itens escolhidos. As provas citam arquivos do repositório de origem, que quem lê pode não alcançar.\n\n## A\n\na\n'
+
+======================================================================
+FAIL: test_dentro_de_repositorio_bare_recusa (test_f62_apontamento.AT008_RecusasDoResumo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 585, in test_dentro_de_repositorio_bare_recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ⚠️  a varredura não reconhece número interno, nome de cliente nem caminho privado: leia o arquivo inteiro antes de usar.
+GRAVADO: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-pyu0n870/nu.git/r.md
+→ leia o arquivo inteiro antes de usar; no destino, anexe-o com roadmap-gravar.sh anexo <ID> --de <arquivo> (com o OK de sempre).
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.350s
+
+FAILED (failures=2)
+[exit=1]
