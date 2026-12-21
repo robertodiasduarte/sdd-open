@@ -1,0 +1,19 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT006Seguir
+# sabotagem: sdd/bin/sdd-fluxo.sh: «if conc_sha != atual:» → «if False:» (cópia de HEAD 980c63a1)
+# sem a sabotagem: exit 0
+...F
+======================================================================
+FAIL: test_at006_versao_anterior_para_com_o_motivo_e_drive_acao (test_f88_design_conferido.AT006Seguir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HxCfjO/copia/tests/test_f88_design_conferido.py", line 412, in test_at006_versao_anterior_para_com_o_motivo_e_drive_acao
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : ✅ DESIGN pronto → seguindo para o BUILD (encadeamento ligado em sdd/config.yaml)
+→ /sdd-build sdd/features/DESIGN_V.md
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.689s
+
+FAILED (failures=1)
+[exit=1]

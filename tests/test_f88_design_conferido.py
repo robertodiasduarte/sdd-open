@@ -256,21 +256,35 @@ class AT003Avisos(Lint):
 
 
 class AT004Acervo(Sandbox):
+    """`shall continue to`: o que o lint aprovava continua aprovado, e o que reprovava continua reprovado."""
+
     def test_at004_acervo_do_repositorio(self):
         designs = acervo()
         if not designs:
             self.skipTest("sem sdd/features nem sdd/archive (pacote publicado): o acervo é do repositório")
-        self.assertLessEqual(len(EXCECOES_LINT), 10)
-        vistos = {d.name for d in designs}
-        for nome in list(EXCECOES_LINT) + list(VERMELHOS_DE_ANTES):
-            self.assertIn(nome, vistos, "exceção sem DESIGN: tire-a da lista")
         for d in designs:
+            if d.name in EXCECOES_LINT:
+                continue   # a lista fechada: conferida em ListaDeExcecoes
             with self.subTest(design=d.name):
                 rc, out, err = self.roda([PYTHON, "-B", LINT, d], RAIZ)
-                if d.name in EXCECOES_LINT or d.name in VERMELHOS_DE_ANTES:
-                    self.assertEqual(rc, 1, "%s: a exceção deixou de reprovar; tire-a da lista" % d.name)
-                else:
-                    self.assertEqual(rc, 0, out + err)
+                self.assertEqual(rc, 1 if d.name in VERMELHOS_DE_ANTES else 0, out + err)
+
+
+class ListaDeExcecoes(Sandbox):
+    """A lista de exceções do AT-004 é fechada: até 10, cada uma existe e reprova de fato no lint novo."""
+
+    def test_lista_fechada_e_cada_excecao_reprova(self):
+        designs = acervo()
+        if not designs:
+            self.skipTest("sem sdd/features nem sdd/archive (pacote publicado): o acervo é do repositório")
+        self.assertLessEqual(len(EXCECOES_LINT), 10)
+        por_nome = {d.name: d for d in designs}
+        for nome in list(EXCECOES_LINT) + list(VERMELHOS_DE_ANTES):
+            self.assertIn(nome, por_nome, "exceção sem DESIGN: tire-a da lista")
+        for nome in EXCECOES_LINT:
+            with self.subTest(design=nome):
+                rc, out, err = self.roda([PYTHON, "-B", LINT, por_nome[nome]], RAIZ)
+                self.assertEqual(rc, 1, "%s: a exceção deixou de reprovar; tire-a da lista" % nome)
 
 
 # ── sdd-fluxo.sh ─────────────────────────────────────────────────────────────────────────────────

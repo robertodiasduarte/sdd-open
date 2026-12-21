@@ -11,3 +11,4 @@ revisão do DESIGN é dispensável pela regra (2 arquivos novos) e foi feita com
 revisor2: dispensado rodada=D1 — sem superfície de risco
 sem achados: rodada=D2 EXTERNAL_REVIEW_20261221-065443
 revisor2: dispensado rodada=D2 — sem superfície de risco
+concluída: rodada=D2 design_sha256=0c13ceec8db49f7784905d05c4bf3acad828f832efefd16701f7c49c759d8256 EXTERNAL_REVIEW_20261221-065443
