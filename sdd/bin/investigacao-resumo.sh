@@ -161,6 +161,7 @@ for l in LINHAS:
     CERCA.append(True)
 POS_ITEM = {}      # código: [índices]
 TITULOS = []       # [(índice, nível, título)]
+LIMITES = []       # [(índice, nível)] de todo título, também o "# " (revisão do código, rodada 4, R1: ele fecha a seção)
 for i, l in enumerate(LINHAS):
     if CERCA[i]:
         continue
@@ -170,6 +171,9 @@ for i, l in enumerate(LINHAS):
     t = TITULO.match(l)
     if t:
         TITULOS.append((i, len(t.group(1)), t.group(2)))
+    u = re.match(r"^ {0,3}(#{1,6})(\s|$)", l)
+    if u:
+        LIMITES.append((i, len(u.group(1))))
 
 if "--listar" in OPC:
     print("Itens: %s" % (", ".join(sorted(POS_ITEM, key=lambda c: int(c[2:]))) or "nenhum (escolha por seção)"))
@@ -249,7 +253,7 @@ m_frente = FRENTE.search(os.path.abspath(ARQ).replace(os.sep, "/"))
 INTERVALOS = []
 for n in sorted(SECOES):
     i, nivel, _ = TITULOS[n - 1]
-    fim_sec = next((j for (j, nv, _) in TITULOS if j > i and nv <= nivel), len(LINHAS))
+    fim_sec = next((j for (j, nv) in LIMITES if j > i and nv <= nivel), len(LINHAS))
     INTERVALOS.append([i, fim_sec])
 INTERVALOS.sort()
 UNIDOS = []
@@ -378,7 +382,10 @@ try:
             nomes.add(re.sub(r"\.git$", "", _url.stdout.strip().rstrip("/").replace(":", "/").split("/")[-1]))
 except OSError:
     pass
-vezes = sum(ESCOLHIDO.lower().count(n.lower()) for n in nomes if len(n) >= 3)
+# revisão do código, rodada 4, R2: todo nome conta, como palavra inteira (o curto, como "rh", não some nem casa dentro
+# de outra palavra)
+vezes = sum(len(re.findall(r"(?<![0-9a-z])" + re.escape(n.lower()) + r"(?![0-9a-z])", ESCOLHIDO.lower()))
+            for n in nomes if n)
 if vezes:
     print("⚠️  o texto escolhido cita o nome do repositório de origem (%d vez(es))" % vezes)
 

@@ -520,6 +520,24 @@ class AT007_Resumo(BaseResumo):
         self.assertEqual(rc, 0, out)
         self.assertIn("Conferida em: 2026-12-10\nVersão do código: 1234567\n", r)
 
+    def test_titulo_de_nivel_1_fecha_a_secao(self):
+        # revisão do código, rodada 4, R1: o apêndice depois de um "# " não entra na seção de cima
+        arq = self.tmp / "apendice.md"
+        arq.write_text("# T\n\n## Pública\n\npublico\n\n# Apêndice\n\nAPENDICE_INTERNO\n\n## Outra\n\nx\n",
+                       encoding="utf-8")
+        rc, out, r = self.grava_resumo("--secoes", "1", arq=arq)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("publico", r)
+        self.assertNotIn("APENDICE_INTERNO", r)
+
+    def test_nome_curto_do_repositorio_tambem_avisa(self):
+        # revisão do código, rodada 4, R2: o nome curto conta como palavra inteira
+        repo = self.repo("rh")
+        arq = self.escreve(repo, "sdd/investigacoes/F9.md", EXEMPLO.replace("o leitor lê a fila", "o RH lê a fila"))
+        rc, out, r = self.grava_resumo("--itens", "I-01,I-02", arq=arq)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("cita o nome do repositório de origem (1 vez(es))", out)
+
     def test_nome_do_repositorio_no_texto_avisa_sem_mostrar_o_nome(self):
         repo = self.repo("projeto-sigiloso")
         arq = self.escreve(repo, "sdd/investigacoes/F9.md", EXEMPLO.replace("o leitor lê a fila",

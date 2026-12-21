@@ -10,6 +10,7 @@ revisor2: dispensado rodada=1 — sem superfície de risco (o mesmo perfil da s1
 revisor2: dispensado rodada=2 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 revisor2: dispensado rodada=3 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 revisor2: dispensado rodada=4 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
+revisor2: dispensado rodada=5 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -25,3 +26,5 @@ revisor2: dispensado rodada=4 — sem superfície de risco (o mesmo perfil da s1
 | R1 | MED | APLICADA | rodada=3 | a data e a versão do cabeçalho do resumo ignoram o que está dentro de cerca; teste: tests/test_f62_apontamento.py::AT007_Resumo::test_data_e_commit_de_exemplo_em_cerca_nao_contam (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R3-R1-R2.antes.log) | nao | EXTERNAL_REVIEW_20261221-174338 |
 | R2 | MED | APLICADA | rodada=3 | o destino num repositório bare também recusa (rev-parse --git-dir, e HEAD, objects e refs numa pasta acima); teste: tests/test_f62_apontamento.py::AT008_RecusasDoResumo::test_dentro_de_repositorio_bare_recusa (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-174338 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | sdd/bin/roadmap-gravar.sh:1514: o reenvio comum para com 20 quando a investigação (principal ou extra) mudou no meio; teste: tests/test_f62_apontamento.py::AT006_Reenvio::test_a_mesma_extra_com_outro_texto_no_meio_sai_20 verde (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-006.log) | nao | EXTERNAL_REVIEW_20261221-174338 |
+| R1 | HIGH | APLICADA | rodada=4 | o título de nível 1 também fecha a seção escolhida (o apêndice depois dele não entra); teste: tests/test_f62_apontamento.py::AT007_Resumo::test_titulo_de_nivel_1_fecha_a_secao (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R4-R1-R2.antes.log) | sim | EXTERNAL_REVIEW_20261221-174755 |
+| R2 | LOW | APLICADA | rodada=4 | o nome do repositório conta como palavra inteira, de qualquer tamanho; teste: tests/test_f62_apontamento.py::AT007_Resumo::test_nome_curto_do_repositorio_tambem_avisa (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-174755 |
