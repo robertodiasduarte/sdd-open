@@ -210,13 +210,6 @@ corte: v2.31.1
 - prioridade: média
 - esforco: girafa
 
-## F45 Nota de segurança no quadro
-- features: F45_NOTA_SEGURANCA_QUADRO
-- depois de: F44
-- por que: a nota só aparece no terminal e no GitHub; o quadro da frente não mostra se a segurança do app está em dia
-- prioridade: baixa
-- esforco: girafa
-
 ## F46 Conferência da fila da curadoria sem falso recuso
 - features: F24_RELEASE_ENXUTA
 - branch: fix-conferir-entrada-sugestao-log
@@ -451,3 +444,10 @@ corte: v2.31.1
 - por que: o SDD Open planeja o eval e não o executa: prompt e skill publicam sem medida
 - prioridade: alta
 - esforco: elefante
+
+## F45 Nota de segurança no quadro
+- features: F45_NOTA_SEGURANCA_QUADRO
+- depois de: F44
+- por que: a nota só aparece no terminal e no GitHub; o quadro da frente não mostra se a segurança do app está em dia
+- prioridade: baixa
+- esforco: girafa
