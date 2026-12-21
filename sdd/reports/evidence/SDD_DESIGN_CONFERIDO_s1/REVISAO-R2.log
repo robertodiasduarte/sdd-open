@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT008Release.test_at008_conclusao_de_exemplo_em_cerca_longa_nao_vale)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.896s
+
+OK
+[exit=0]

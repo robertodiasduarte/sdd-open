@@ -507,6 +507,21 @@ class AT008Release(Fluxo):
         self.escreve(r, "sdd/releases/V/s1.yaml", "feature_id: V\n" + linha)
         return "sdd/releases/V/s1.yaml"
 
+    def test_at008_conclusao_de_exemplo_em_cerca_longa_nao_vale(self):
+        """Revisão do código, R2: cerca de 4 crases com um exemplo de 3 dentro; a linha de exemplo não é conclusão."""
+        r = self.repo_fluxo()
+        h = sha(ler(r / "sdd/features/DESIGN_V.md"))
+        for abre, interna in (("````", "```"), ("~~~~", "~~~"), ("```", "~~~")):
+            with self.subTest(abre=abre, interna=interna):
+                self.escreve(r, "sdd/reviews/LEDGER_REVISAO_V.md",
+                             "# Ledger da revisão — V\n\n%smarkdown\n%s\nconcluída: rodada=D1 design_sha256=%s %s\n%s\n%s\n"
+                             % (abre, interna, h, PASTA, interna, abre))
+                rc, out = self.fluxo("revisao-design", "sdd/features/DEFINE_V.md", cwd=r)
+                self.assertEqual(rc, 2, out)
+                self.assertNotIn("revisao_design: concluída", out)
+                rc, out = self.fluxo("seguir", "design", "sdd/features/DEFINE_V.md", "build", cwd=r)
+                self.assertNotEqual(rc, 0, out)
+
     def test_at008_valores_sem_ledger(self):
         r = self.repo_fluxo()
         rc, out = self.rd(r)

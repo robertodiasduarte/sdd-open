@@ -1,0 +1,29 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT008Release.test_at008_conclusao_de_exemplo_em_cerca_longa_nao_vale)
+
+======================================================================
+FAIL: test_at008_conclusao_de_exemplo_em_cerca_longa_nao_vale (test_f88_design_conferido.AT008Release) (abre='````', interna='```')
+Revisão do código, R2: cerca de 4 crases com um exemplo de 3 dentro; a linha de exemplo não é conclusão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/tests/test_f88_design_conferido.py", line 520, in test_at008_conclusao_de_exemplo_em_cerca_longa_nao_vale
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : revisao_design: concluída rodada=D1 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838
+→ copie a linha `revisao_design:` para o ledger da release.
+
+
+======================================================================
+FAIL: test_at008_conclusao_de_exemplo_em_cerca_longa_nao_vale (test_f88_design_conferido.AT008Release) (abre='~~~~', interna='~~~')
+Revisão do código, R2: cerca de 4 crases com um exemplo de 3 dentro; a linha de exemplo não é conclusão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/tests/test_f88_design_conferido.py", line 520, in test_at008_conclusao_de_exemplo_em_cerca_longa_nao_vale
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : revisao_design: concluída rodada=D1 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838
+→ copie a linha `revisao_design:` para o ledger da release.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.638s
+
+FAILED (failures=2)
+[exit=1]

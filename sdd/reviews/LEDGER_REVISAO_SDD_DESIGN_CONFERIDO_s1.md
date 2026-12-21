@@ -12,3 +12,16 @@ revisor2: dispensado rodada=D1 — sem superfície de risco
 sem achados: rodada=D2 EXTERNAL_REVIEW_20261221-065443
 revisor2: dispensado rodada=D2 — sem superfície de risco
 concluída: rodada=D2 design_sha256=0c13ceec8db49f7784905d05c4bf3acad828f832efefd16701f7c49c759d8256 EXTERNAL_REVIEW_20261221-065443
+
+Revisão do código (passo 5c, rodadas numéricas): revisor codex, auditor openrouter:deepseek/deepseek-v4-flash, desempate
+claude no R1 (refutado), diversidade vendor.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | tests/test_f88_design_conferido.py: FRASE_ESCONDIDA é a fixture do AT-011 (S18 aplicado no DEFINE), que prova a frase dentro da cerca; o desempate refutou | nao | EXTERNAL_REVIEW_20261221-072820 |
+| R2 | HIGH | APLICADA | rodada=1 | teste: `test_at008_conclusao_de_exemplo_em_cerca_longa_nao_vale` (evidence/SDD_DESIGN_CONFERIDO_s1/REVISAO-R2.antes.log vermelho, REVISAO-R2.log verde); sdd/bin/sdd-fluxo.sh sem_cerca linha a linha | sim | EXTERNAL_REVIEW_20261221-072820 |
+| R3 | MED | REBATIDA_EVIDENCIA | rodada=1 | `git ls-files sdd/config.yaml` vazio: o arquivo é local e não está em commit nenhum; a revisão leu a pasta de trabalho | nao | EXTERNAL_REVIEW_20261221-072820 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | sdd/bin/adversarial-review.sh:738: DOC_SDD casa `/DESIGN_` em qualquer ponto; `./sdd/features/DESIGN_X.md` e `./DESIGN_X.md` dão True | nao | EXTERNAL_REVIEW_20261221-072820 |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=1 | sdd/bin/sdd-fluxo.sh highs_abertos: `len(c) < 4` é conferido antes de ler c[0] a c[3] | nao | EXTERNAL_REVIEW_20261221-072820 |
+
+revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 42 arquivos (limiar 8))

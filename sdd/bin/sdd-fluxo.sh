@@ -329,8 +329,27 @@ def sha_design(caminho):
         return None
 
 
+ABRE_CERCA = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+
+
 def sem_cerca(texto):
-    return re.sub(r"^(```|~~~).*?^\1[^\n]*$", lambda c: "\n" * c.group(0).count("\n"), texto or "", flags=re.M | re.S)
+    """O texto com cada linha de bloco cercado trocada por linha vazia (o número de linhas não muda). Como no Markdown,
+    a cerca fecha só com o mesmo caractere, no mínimo do mesmo comprimento e sem texto depois; sem fechamento, vai até
+    o fim. Revisão do código da F88, R2: a regex antiga fechava uma cerca de 4 crases num exemplo interno de 3."""
+    saida, cerca = [], None
+    for ln in (texto or "").split("\n"):
+        if cerca is None:
+            m = ABRE_CERCA.match(ln)
+            if m:
+                cerca = m.group(1)
+                saida.append("")
+            else:
+                saida.append(ln)
+            continue
+        saida.append("")
+        if re.match(r"^ {0,3}%s%s*[ \t]*$" % (re.escape(cerca), re.escape(cerca[0])), ln):
+            cerca = None
+    return "\n".join(saida)
 
 
 def highs_abertos(texto, rodada):
