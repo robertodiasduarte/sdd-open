@@ -617,13 +617,19 @@ class Ferramentas(Sandbox):
         if r is None or r[0] != 0:
             self.skipTest("sem o git da frente: a comparação com o lint de antes precisa do commit e33e5a0")
         antigo.write_text(r[1], encoding="utf-8")
+        # F88: o lint passou a exigir Landmines, Testing Strategy e Status; os DESIGNs que isso reprova estão listados,
+        # com o motivo, em test_f88_design_conferido. Os avisos novos (só aviso, exit igual) saem da comparação.
+        from test_f88_design_conferido import EXCECOES_LINT
+        aviso_f88 = re.compile(r"^⚠️ [^\n]*(\(campos do ADR\)|o DESIGN não cita AT-|linhas \(acima de 800\))[^\n]*\n", re.M)
         for d in designs:
             if re.search(r"^\|[^\n]*\|\s*ferramenta\s*\|", d.read_text(encoding="utf-8"), re.M):
                 continue   # com linha ferramenta o lint de antes recusa o Tipo: não há o que comparar
+            if d.name in EXCECOES_LINT:
+                continue
             with self.subTest(design=d.name):
                 rc, out, err = self.roda([PYTHON, "-B", SCRIPT, d], RAIZ)
                 rc0, out0, err0 = self.roda([PYTHON, "-B", antigo, d], RAIZ)
-                self.assertEqual((rc, out + err), (rc0, out0 + err0))
+                self.assertEqual((rc, aviso_f88.sub("", out) + err), (rc0, out0 + err0))
                 self.assertIsNone(MENSAGENS_DE_FERRAMENTA.search(out + err), out + err)
 
 

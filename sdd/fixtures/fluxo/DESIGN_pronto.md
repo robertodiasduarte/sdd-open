@@ -78,6 +78,14 @@ arquivo.txt ──► conta.py ──► stdout ("12 linhas")
 
 ---
 
+## Landmines aplicáveis
+
+| LM | Superfície | Veredito |
+|---|---|---|
+| `LM-001` | exemplo da fixture | N.A.: a fixture não tem código |
+
+---
+
 ## Code Patterns
 
 ### Pattern 1: Entrada

@@ -4,6 +4,8 @@
 # 2º revisor: só com superfície de risco (termo de segurança num caminho, review.security_globs, layers.sql) ou
 # revisor raso; o tamanho do diff só é medido (gatilho_regra_antiga). Desempate: padrão; --no-revisor2 e
 # --no-desempate ficam em dispensas_a_mao do META. Prompts: sdd/review/prompts/v2/, material cercado por marca.
+# F88: com --paths só de DEFINE_*.md e DESIGN_*.md (e ao menos um DESIGN), o revisor recebe também
+# reviewer-design.md (o guia do DESIGN), e o META diz guia_revisor: design.
 # Doc: docs/adversarial-review.md. Engines: sdd/review/registry.tsv (sem cadeia padrão).
 #
 # Por que existe: revisor e crítico encadeados acham mais que dois revisores em paralelo, e uma revisão
@@ -731,6 +733,20 @@ def prompt_de(nome):
     return re.sub(r"^\s*<!--.*?-->\s*", "", t, flags=re.S)
 
 
+# F88: na revisão do DESIGN (todo --paths é DEFINE_*.md ou DESIGN_*.md, com ao menos um DESIGN), o revisor recebe
+# também o guia reviewer-design.md, depois do reviewer.md e antes do material. A revisão do código não muda.
+DOC_SDD = re.compile(r"(?:^|/)(?:DEFINE|DESIGN)_[^/]+\.md$")
+
+
+def eh_revisao_de_design(paths):
+    ps = (paths or "").split()
+    return bool(ps) and all(DOC_SDD.search(p) for p in ps) and any(
+        p.rsplit("/", 1)[-1].startswith("DESIGN_") for p in ps)
+
+
+GUIA_DESIGN = eh_revisao_de_design(op["--paths"])
+
+
 def cercado(nome, texto, marca):
     return "<<<%s-%s\n%s\n%s-%s>>>" % (nome, marca, texto, nome, marca)
 
@@ -746,7 +762,8 @@ def montar(nome, extra=()):
     """Prompt + material de UMA chamada de papel, com marca própria: a do auditor nunca foi vista pelo revisor."""
     marca = secrets.token_hex(6)
     # a marca é a ÚLTIMA linha (como os prompts dizem): uma linha forjada dentro do diff vem antes dela
-    return prompt_de(nome) + material(marca, extra) + "\nMarca do material desta chamada: %s\n" % marca
+    guia = "\n\n" + prompt_de("reviewer-design").strip("\n") if nome == "reviewer" and GUIA_DESIGN else ""
+    return prompt_de(nome) + guia + material(marca, extra) + "\nMarca do material desta chamada: %s\n" % marca
 
 
 # ── chamada de um papel ──────────────────────────────────────────────────────────────────────────
@@ -1188,6 +1205,7 @@ if desconhecidos and conhecidos:
 M = [("worktree", raiz), ("branch", git(raiz, "rev-parse", "--abbrev-ref", "HEAD")[1].strip()),
      ("protocolo", "cadeia REVISOR → AUDITOR; paralelo não existe"),
      ("base", base), ("merge_base", mb), ("head", head), ("paths", op["--paths"] or "-"),
+     ("guia_revisor", "design" if GUIA_DESIGN else "-"),
      ("diff_sha256", sha), ("diff", "%dKB (%d arquivo(s))" % (len(patch) // 1024, len(arqs))),
      ("contexto", "%dKB (%d doc SDD)" % (len(ctx_txt.encode("utf-8")) // 1024, len(docs))),
      ("docs_sdd", ", ".join(nm for nm, _ in docs) or "-"), ("contexto_cortado", cortado),

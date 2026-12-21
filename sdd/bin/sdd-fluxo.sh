@@ -12,7 +12,9 @@
 #         (quem chama RODA a revisão — default seguro — e registra o motivo)
 #   sdd-fluxo.sh loop --review <dir> --ledger <arquivo> --rodada N[a]|D<n> [--teto 3]   (D<n>: revisão do DESIGN)
 #                     [--avaliacao <AVALIACAO.md> --ciclo-avaliador K] [--recibo "nome AAAA-MM-DD"]
-#                     [--log <arquivo>]
+#                     [--log <arquivo>] [--design <DESIGN.md>]
+#       --design (só com --rodada D<n>, --ledger e a pasta EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS>): em PRONTO, acrescenta
+#         ao ledger `concluída: rodada=D<n> design_sha256=<hash> EXTERNAL_REVIEW_<…>` (o ledger ausente é criado)
 #       0 PRONTO · 10 CONTINUAR · 20 BLOQUEADO (D4 teto, D4 ciclos, D5 impasse de evidência)
 #       30 AGUARDANDO_RECIBO · 64 entrada ausente ou ilegível — nunca PRONTO por omissão
 #   sdd-fluxo.sh despachar <papel> <FEATURE> <brief.md>
@@ -25,6 +27,10 @@
 #   sdd-fluxo.sh seguir <fase> <DEFINE.md> <próxima> [--parar] [--drive]
 #       0 SEGUIR (linha de transição) · 1 PARAR (o motivo) · 64 uso ou flow.autonomous inválido
 #       --drive: a chamada é de uma execução do sdd-drive: não lê flow.autonomous; `release` continua parando (D1)
+#   sdd-fluxo.sh revisao-design <DEFINE.md> [--ledger <release.yaml>]
+#       sem --ledger: 0 e a linha `revisao_design: …` para o ledger da release (sem DESIGN · dispensável — <motivo> ·
+#         concluída rodada=D<n> design_sha256=<hash> · advisor-ledger) · 2 revisão exigida e não registrada
+#       com --ledger: 0 a linha do ledger vale (igual à de agora, ou `dispensada — <motivo>`) · 2 não vale · 64 uso
 #   sdd-fluxo.sh estado
 #       0 encadeamento ligado · 1 desligado · 64 flow.autonomous inválido
 #   sdd-fluxo.sh --self-test
@@ -306,6 +312,81 @@ def cmd_review_design():
     sys.exit(rc)
 
 
+# ── conclusão da revisão do DESIGN (F88) ─────────────────────────────────────────────────────────
+import hashlib
+
+PASTA_REVIEW = r"EXTERNAL_REVIEW_\d{8}-\d{6}(?:-\d+)?"
+CONCLUIDA_RE = re.compile(r"^\s*concluída:\s*rodada=(D\d+)\s+design_sha256=([0-9a-f]{64})\s+(" + PASTA_REVIEW
+                          + r")\s*$")
+
+
+def sha_design(caminho):
+    """SHA-256 dos bytes do DESIGN com \\r\\n trocado por \\n (o checkout do Windows dá o mesmo hash); None se ilegível."""
+    try:
+        with open(caminho, "rb") as h:
+            return hashlib.sha256(h.read().replace(b"\r\n", b"\n")).hexdigest()
+    except OSError:
+        return None
+
+
+def sem_cerca(texto):
+    return re.sub(r"^(```|~~~).*?^\1[^\n]*$", lambda c: "\n" * c.group(0).count("\n"), texto or "", flags=re.M | re.S)
+
+
+def highs_abertos(texto, rodada):
+    """Ids dos achados HIGH da rodada cujo veredito não é REBATIDA_EVIDENCIA nem REBATIDA_ESCOPO."""
+    saida = []
+    for ln in sem_cerca(texto).split("\n"):
+        if not re.match(r"^\s*\|", ln):
+            continue
+        c = [x.strip() for x in re.split(r"(?<!\\)\|", ln)][1:]
+        if len(c) < 4 or c[3] != "rodada=" + rodada or c[1] != "HIGH":
+            continue
+        if c[2] not in ("REBATIDA_EVIDENCIA", "REBATIDA_ESCOPO"):
+            saida.append(c[0])
+    return saida
+
+
+def caminho_ledger_revisao(raiz, feat):
+    return os.path.join(raiz, "sdd/reviews/LEDGER_REVISAO_%s.md" % feat)
+
+
+def revisao_do_design(raiz, feat, design):
+    """A última conclusão do ledger da revisão (fora de bloco cercado), ou None:
+    {"rodada", "sha", "pasta", "atual", "abertos", "ledger"}."""
+    caminho = caminho_ledger_revisao(raiz, feat)
+    texto = ler(caminho)
+    if texto is None:
+        return None
+    ultima = None
+    for ln in sem_cerca(texto).split("\n"):
+        m = CONCLUIDA_RE.match(ln)
+        if m:
+            ultima = m
+    if ultima is None:
+        return None
+    return {"rodada": ultima.group(1), "sha": ultima.group(2), "pasta": ultima.group(3), "atual": sha_design(design),
+            "abertos": highs_abertos(texto, ultima.group(1)), "ledger": caminho}
+
+
+def advisor_ledger_aceito(design):
+    """(True, "") quando o `## Advisor Ledger` do DESIGN é o que o seguir aceita; senão (False, motivo)."""
+    linhas = ledger(ler(design))
+    if not linhas:
+        return False, "revisão do DESIGN exigida e não registrada no Advisor Ledger"
+    if any(sev is None for _, sev, _ in linhas):
+        return False, "Advisor Ledger sem coluna de severidade (Severidade ou Severity): não dá para conferir HIGH aberto"
+    abertos = [n for n, sev, ver in linhas if re.search(r"\bHIGH\b", re.sub(r"[*`_]", "", sev or "").upper())
+               and not re.match(r"^\W*(APLICADA|REBATIDA_|APPLIED|REBUTTED)", ver, re.I)]
+    if abertos:
+        return False, "HIGH aberto no Advisor Ledger: " + ", ".join(abertos)
+    return True, ""
+
+
+def proxima_rodada(rodada):
+    return "D%d" % (int(rodada[1:]) + 1)
+
+
 # ── loop ─────────────────────────────────────────────────────────────────────────────────────────
 import json
 
@@ -383,7 +464,7 @@ def recibo_valido(recibo):
 
 def _loop():
     op = {"--review": "", "--ledger": "", "--rodada": "", "--teto": "3", "--avaliacao": "",
-          "--ciclo-avaliador": "0", "--recibo": "", "--log": ""}
+          "--ciclo-avaliador": "0", "--recibo": "", "--log": "", "--design": ""}
     i = 0
     while i < len(args):
         a = args[i]
@@ -402,6 +483,15 @@ def _loop():
         erro_uso("--rodada é inteiro com sufixo de lote opcional (5 ou 5a), ou D<n> na revisão do DESIGN (D1); "
                  "--teto/--ciclo-avaliador são inteiros")
     teto, ciclo = int(teto), int(ciclo)
+    design_arg = op["--design"]
+    if design_arg:
+        if not rodada.startswith("D") or not ledger:
+            erro_uso("--design só vale na revisão do DESIGN, com --rodada D<n> e --ledger <arquivo>",
+                     "rode: sdd-fluxo.sh loop --review <pasta> --ledger <LEDGER_REVISAO_F.md> --rodada D1 "
+                     "--design <DESIGN_F.md>")
+        if not re.match(r"^" + PASTA_REVIEW + r"\Z", os.path.basename(os.path.normpath(review))):
+            erro_uso("--design exige a pasta da revisão no molde EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS>: " + review,
+                     "passe a pasta que o adversarial-review.sh imprimiu.")
 
     def sai64(msg):
         print("🛑 sdd-fluxo: " + msg, file=sys.stderr)
@@ -415,8 +505,15 @@ def _loop():
     led_txt = ""
     if ledger:
         led_txt = ler(ledger)
+        if led_txt is None and design_arg and not os.path.exists(ledger):
+            led_txt = ""   # com --design, o ledger ausente é o ledger vazio (a conclusão o cria)
         if led_txt is None:
             sai64("ledger ilegível: " + ledger)
+    sha_concl = None
+    if design_arg:
+        sha_concl = sha_design(design_arg) if ler(design_arg) is not None else None
+        if sha_concl is None:
+            sai64("DESIGN ilegível: " + design_arg)
     aval_txt = None
     if aval:
         aval_txt = ler(aval)
@@ -614,13 +711,33 @@ def _loop():
         est, rc = "BLOQUEADO", 20
     seta = {
         "PRONTO": "siga para o avaliador ou para a release.",
-        "CONTINUAR": "corrija, rode o Verify Gate e a revisão de novo com --rodada %d." % (rodada_n + 1),
+        "CONTINUAR": "corrija, rode o Verify Gate e a revisão de novo com --rodada %s."
+                     % (proxima_rodada(rodada) if rodada.startswith("D") else str(rodada_n + 1)),
         "BLOQUEADO": "pare e faça a pergunta D4 ou D5 de sdd/templates/fragments/FLUXO_ENCADEADO.md.",
         "AGUARDANDO_RECIBO": "percorra o roteiro do avaliador e rode de novo com --recibo \"nome AAAA-MM-DD\".",
     }[est]
     saida = ["ESTADO: " + est, "rodada: %s de %d" % (rodada, teto), "graves_abertos: %d" % len(abertos),
              "aplicadas: %d" % len(aplicadas), "rebatidas: %d" % len(rebatidas)]
     saida += ["motivo: " + m for m in motivos]
+    if est == "PRONTO" and design_arg:
+        linha = "concluída: rodada=%s design_sha256=%s %s" % (rodada, sha_concl,
+                                                             os.path.basename(os.path.normpath(review)))
+        try:
+            existe = os.path.exists(ledger)
+            atual = open(ledger, "rb").read() if existe else b""
+            if linha not in sem_cerca(atual.decode("utf-8", "replace")).replace("\r\n", "\n").split("\n"):
+                feat_l = re.sub(r"^LEDGER_REVISAO_|\.md$", "", os.path.basename(ledger))
+                novo = b"" if existe else ("# Ledger da revisão — %s\n\n" % feat_l).encode("utf-8")
+                if atual and not atual.endswith(b"\n"):
+                    novo = b"\n"
+                pasta_l = os.path.dirname(ledger)
+                if pasta_l:
+                    os.makedirs(pasta_l, exist_ok=True)
+                with open(ledger, "ab") as h:
+                    h.write(novo + (linha + "\n").encode("utf-8"))
+        except OSError as e:
+            sai64("não consegui gravar a conclusão no ledger %s: %s" % (ledger, e))
+        saida.append("conclusão: " + linha)
     saida += ["RESULTADO: " + est, "→ " + seta]
     texto = "\n".join(saida) + "\n"
     sys.stdout.write(texto)
@@ -740,20 +857,118 @@ def cmd_seguir():
         if r.returncode != 0:
             para("o DESIGN não passa no design-lint (saiu %d)" % r.returncode)
         if review_design(design)[0] in (0, 64):
-            linhas = ledger(ler(design))
-            if not linhas:
-                para("revisão do DESIGN exigida e não registrada no Advisor Ledger", True)
-            if any(sev is None for _, sev, _ in linhas):
-                para("Advisor Ledger sem coluna de severidade (Severidade ou Severity): não dá para conferir HIGH aberto", True)
-            abertos = [n for n, sev, ver in linhas if re.search(r"\bHIGH\b", re.sub(r"[*`_]", "", sev or "").upper())
-                       and not re.match(r"^\W*(APLICADA|REBATIDA_|APPLIED|REBUTTED)", ver, re.I)]
-            if abertos:
-                para("HIGH aberto no Advisor Ledger: " + ", ".join(abertos), True)
+            # F88: a conclusão do ledger da revisão decide quando existe; sem ela, o Advisor Ledger (transição).
+            conc = revisao_do_design(raiz, feat, design)
+            if conc is not None:
+                conc_sha, atual = conc["sha"], conc["atual"]
+                if conc_sha != atual:
+                    para("a revisão concluída na rodada %s é de outra versão do DESIGN: rode a rodada %s"
+                         % (conc["rodada"], proxima_rodada(conc["rodada"])), True)
+                if conc["abertos"]:
+                    para("HIGH aplicada ou sem veredito na rodada %s exige nova rodada: %s"
+                         % (conc["rodada"], ", ".join(conc["abertos"])), True)
+            else:
+                ok, motivo = advisor_ledger_aceito(design)
+                if not ok:
+                    if not ledger(ler(design)):
+                        motivo += " (nem concluída em %s)" % os.path.relpath(caminho_ledger_revisao(raiz, feat), raiz)
+                    para(motivo, True)
     de, para_doc = DOC[fase], DOC[prox]
     print("✅ %s %s → seguindo para %s %s (%s)"
           % (de[0], de[2], para_doc[1], para_doc[0], "execução do sdd-drive" if drive else "encadeamento ligado em sdd/config.yaml"))
     print("→ /sdd-%s %s" % (prox, alvo))
     sys.exit(0)
+
+
+# ── revisao-design (F88, DEC-1) ──────────────────────────────────────────────────────────────────
+def valor_revisao_design(define):
+    """(rc, valor, aviso, motivo): rc 0 com o valor da linha `revisao_design:`; rc 2 com o motivo."""
+    raiz = raiz_de(os.path.dirname(os.path.abspath(define)))
+    feat = re.sub(r"^DEFINE_|\.md$", "", os.path.basename(define))
+    design = os.path.join(os.path.dirname(define), "DESIGN_%s.md" % feat)
+    if not os.path.isfile(design):
+        return 0, "sem DESIGN", "", ""
+    rc, linhas = review_design(design)
+    if rc == 1:
+        return 0, "dispensável — " + re.sub(r"^DISPENSAVEL:\s*", "", linhas[0]), "", ""
+    conc = revisao_do_design(raiz, feat, design)
+    if conc is not None:
+        if conc["abertos"]:
+            return 2, "", "", ("HIGH aplicada ou sem veredito na rodada %s exige nova rodada: %s"
+                               % (conc["rodada"], ", ".join(conc["abertos"])))
+        aviso = "" if conc["sha"] == conc["atual"] else \
+            "⚠️ o DESIGN mudou depois da revisão (rodada %s)" % conc["rodada"]
+        return 0, "concluída rodada=%s design_sha256=%s" % (conc["rodada"], conc["sha"]), aviso, ""
+    ok, motivo = advisor_ledger_aceito(design)
+    if ok:
+        return 0, "advisor-ledger", "", ""
+    return 2, "", "", motivo.replace("revisão do DESIGN exigida e não registrada no Advisor Ledger",
+                                     "revisão do DESIGN exigida e não registrada")
+
+
+def cmd_revisao_design():
+    pos, rel = [], None
+    i = 0
+    while i < len(args):
+        if args[i] == "--ledger":
+            if i + 1 >= len(args):
+                erro_uso("--ledger exige o arquivo do ledger da release")
+            rel = args[i + 1]
+            i += 2
+            continue
+        pos.append(args[i])
+        i += 1
+    if len(pos) != 1 or pos[0].startswith("--"):
+        erro_uso("revisao-design exige <DEFINE.md> [--ledger <release.yaml>]")
+    define = pos[0]
+    if ler(define) is None:
+        erro_uso("DEFINE ausente ou ilegível: " + define)
+    rc, valor, aviso, motivo = valor_revisao_design(define)
+    conserto = ("rode a revisão do DESIGN (adversarial-review.sh e sdd-fluxo.sh loop --rodada D<n> --design) ou "
+                "escreva no ledger da release `revisao_design: dispensada — <motivo>`.")
+    if rel is None:
+        if rc != 0:
+            print("🛑 sdd-fluxo: " + motivo)
+            print("RESULTADO: REVISÃO DO DESIGN AUSENTE\n→ " + conserto)
+            sys.exit(2)
+        print("revisao_design: " + valor)
+        if aviso:
+            print(aviso)
+        print("→ copie a linha `revisao_design:` para o ledger da release.")
+        sys.exit(0)
+    texto = ler(rel)
+    if texto is None:
+        print("🛑 sdd-fluxo: ledger da release ilegível: " + rel, file=sys.stderr)
+        print("RESULTADO: ENTRADA ILEGÍVEL\n→ confira o caminho do ledger da release.", file=sys.stderr)
+        sys.exit(64)
+    m = None
+    for ln in texto.splitlines():
+        m = re.match(r"^\s*revisao_design:\s*(.*?)\s*$", ln) or m
+    if m is None:
+        print("🛑 sdd-fluxo: o ledger da release não tem a linha revisao_design:")
+        print("RESULTADO: REVISÃO DO DESIGN AUSENTE\n→ rode `sdd-fluxo.sh revisao-design %s` e copie a linha; ou %s"
+              % (define, conserto))
+        sys.exit(2)
+    lido = m.group(1).strip().strip('"').strip("'")
+    disp = re.match(r"^dispensada\s*(?:—|–|-{1,2})\s*(.*)$", lido)
+    if disp:
+        motivo = disp.group(1)
+        if len(motivo.strip()) >= 3:
+            print("✅ revisao_design: dispensada — " + motivo.strip())
+            sys.exit(0)
+        print("🛑 sdd-fluxo: revisao_design: dispensada sem motivo (3 caracteres ou mais)")
+        print("RESULTADO: REVISÃO DO DESIGN AUSENTE\n→ escreva o motivo depois do travessão.")
+        sys.exit(2)
+    if rc == 0 and lido == valor:
+        print("✅ revisao_design: " + valor)
+        if aviso:
+            print(aviso)
+        sys.exit(0)
+    print("🛑 sdd-fluxo: revisao_design do ledger da release não confere: '%s'" % lido)
+    print("   agora: " + (("revisao_design: " + valor) if rc == 0 else motivo))
+    print("RESULTADO: REVISÃO DO DESIGN AUSENTE\n→ " + (("copie a linha de agora para o ledger da release.")
+                                                      if rc == 0 else conserto))
+    sys.exit(2)
 
 
 # ── modelo (F23B2) ───────────────────────────────────────────────────────────────────────────────
@@ -777,7 +992,7 @@ def cmd_modelo():
 
 
 {"review-design": cmd_review_design, "loop": cmd_loop, "seguir": cmd_seguir, "estado": cmd_estado,
- "modelo": cmd_modelo}[verbo]()
+ "modelo": cmd_modelo, "revisao-design": cmd_revisao_design}[verbo]()
 PY
 }
 
@@ -880,7 +1095,7 @@ cmd_self_test() {
 }
 
 case "${1:-}" in
-  review-design|seguir|estado|modelo) precisa_python; v="$1"; shift; nucleo "$v" "$@" ;;
+  review-design|seguir|estado|modelo|revisao-design) precisa_python; v="$1"; shift; nucleo "$v" "$@" ;;
   loop)        shift; precisa_python "$@"; nucleo loop "$@" ;;
   despachar)   precisa_python; shift; cmd_despachar "$@" ;;
   --self-test) precisa_python; cmd_self_test ;;

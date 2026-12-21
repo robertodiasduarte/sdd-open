@@ -33,8 +33,11 @@ define → (governanca, se dinheiro/tributo/dado pessoal) → (ux-review, se há
   `Ready for …` (o DEFINE na define e na governança, `sdd/reviews/UX_REVIEW_<F>.md` na ux-review, o
   DESIGN na design), num repositório git, com `verify-gate.sh --print` 0 e o bloco do gate com `kind` e
   `cmd`, nenhum marcador de clarificação aberto e, na fase design, o `design-lint.py` 0 e — quando o
-  `review-design` exige a revisão — o Advisor Ledger do DESIGN com linha, coluna de severidade e
-  nenhuma nota HIGH sem APLICADA ou REBATIDA_.
+  `review-design` exige a revisão — a conclusão da revisão do DESIGN no ledger da revisão
+  (`sdd/reviews/LEDGER_REVISAO_<F>.md`, linha `concluída:` gravada pelo `loop --rodada D<n> --design`) com o hash
+  do DESIGN atual e nenhum HIGH da rodada dela sem REBATIDA_; sem conclusão, o Advisor Ledger do DESIGN (o
+  registro do modo web e dos DESIGNs antigos) com linha, coluna de severidade e nenhuma nota HIGH sem APLICADA
+  ou REBATIDA_.
   Pares válidos: define → governanca, ux-review ou design · governanca → ux-review ou design ·
   ux-review → design · design → build · qualquer → release (sempre PARAR).
 - **`review-design <DESIGN>`**: exit 0 EXIGIDO ⇒ a revisão de contexto fresco roda; exit 1 DISPENSAVEL ⇒

@@ -33,7 +33,11 @@ Uma linha por achado, por exemplo:
 - revisão: a pasta que o `adversarial-review.sh` imprimiu em `pasta:`, só o nome (EXTERNAL_REVIEW_AAAAMMDD-HHMMSS).
 - rodada em que a revisão não achou nada: uma linha fora da tabela, no formato
   sem achados: rodada=<N> EXTERNAL_REVIEW_AAAAMMDD-HHMMSS
-- revisão do DESIGN: as linhas dela vão nesta mesma tabela com `rodada=D<n>` (D1, D2…), além do Advisor Ledger do DESIGN.
+- revisão do DESIGN: as linhas dela vão nesta mesma tabela com `rodada=D<n>` (D1, D2…), e só aqui (um registro só: o
+  Advisor Ledger do DESIGN fica para o modo web e a sessão nova sem pasta de revisão). Quando o
+  `sdd-fluxo.sh loop --rodada D<n> --design <DESIGN> --ledger <este arquivo>` sai PRONTO, ele mesmo acrescenta a
+  conclusão, uma linha fora da tabela que o `seguir design` e a release leem; não a escreva à mão:
+  concluída: rodada=D<n> design_sha256=<hash do DESIGN> EXTERNAL_REVIEW_AAAAMMDD-HHMMSS
 - rodada interrompida ou sem veredito: uma linha fora da tabela, no formato
   sem resultado: rodada=<N> EXTERNAL_REVIEW_AAAAMMDD-HHMMSS — <motivo>
 - 2º revisor dispensado pela regra (sem superfície de risco): copie a linha que o adversarial-review.sh imprime,

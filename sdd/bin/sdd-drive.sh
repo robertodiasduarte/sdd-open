@@ -113,7 +113,9 @@ MOTIVOS = {
 ACOES = {
     "ESPERAR": "espere o teste final terminar e chame proximo de novo; nenhuma rodada é gasta por esperar.",
     "DESIGN": "rode a fase Design sobre este DEFINE e chame proximo de novo.",
-    "REVISAO_DESIGN": "rode a revisão de contexto fresco do DESIGN, registre no Advisor Ledger e chame proximo.",
+    "REVISAO_DESIGN": ("rode a revisão do DESIGN (adversarial-review.sh com o DEFINE e o DESIGN), registre cada nota no "
+                       "ledger da revisão com rodada=D<n>, conclua com sdd-fluxo.sh loop --rodada D<n> --design "
+                       "<DESIGN> e chame proximo."),
     "RODADA": "despache o executor (references/executor.md) só para esta tarefa, em contexto fresco, e chame proximo.",
     "CORRIGIR": "leia o log, corrija o DESIGN ou reabra a tarefa no PROGRESS (- [ ]), commite e chame proximo.",
     "COMMITAR": "commite os arquivos listados e chame proximo; nenhuma rodada foi gasta.",
@@ -1180,6 +1182,18 @@ Sem decisão real: é o self-test.
 | 2 | `b` | Modify | b | (general) | None |
 
 **Total Files:** 2
+
+## Landmines aplicáveis
+
+| LM | Onde | Resposta |
+|---|---|---|
+| LM-001 | a | fixture do self-test |
+
+## Testing Strategy
+
+| AT | Teste |
+|---|---|
+| AT-001 | self-test |
 """
 
 

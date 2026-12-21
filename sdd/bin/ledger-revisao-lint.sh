@@ -26,6 +26,9 @@
 #         sem resultado: rodada=<N ou D<n>> EXTERNAL_REVIEW_<…> — <motivo>   (rodada interrompida ou sem veredito)
 #         escapou: commit=<sha> · teste: <nome> · dano=<dado|dinheiro|acesso|publicação|disponibilidade> — <onde>
 #           (defeito desta frente achado depois de publicada; vai no ledger da frente de origem)
+#       F88: a conclusão da revisão do DESIGN, gravada pelo `sdd-fluxo.sh loop --design` em PRONTO (conta como conteúdo;
+#       outra forma da linha é acusada):
+#         concluída: rodada=D<n> design_sha256=<64 hex> EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS>
 #       linha de texto que não começa por `|` mas tem 4 ou mais barras verticais (ou a barra inicial atrás de
 #       citação, item de lista ou barra invertida) é acusada como linha do ledger fora da tabela: em texto
 #       corrido, escape cada barra com `\|` ou ponha o trecho num bloco cercado
@@ -78,6 +81,9 @@ PASTA = r"EXTERNAL_REVIEW_\d{8}-\d{6}(?:-\d+)?"
 PASTA_RE = re.compile("^" + PASTA + "$")
 SEM_ACHADOS_RE = re.compile(r"^\s*sem achados:\s*(rodada=(?:\d+[a-z]?|D\d+))\s+(" + PASTA + r")\s*$")
 SEM_ACHADOS_QUASE = re.compile(r"^\s*[-*>]*\s*\**sem achados\b", re.I)
+# F88: a mesma regex do sdd-fluxo.sh (CONCLUIDA_RE), fora do bloco compartilhado com o eval-revisores.sh.
+CONCLUIDA_RE = re.compile(r"^\s*concluída:\s*rodada=(D\d+)\s+design_sha256=([0-9a-f]{64})\s+(" + PASTA + r")\s*$")
+CONCLUIDA_QUASE = re.compile(r"^\s*[-*>]*\s*\**conclu[íi]da\**\s*:", re.I)
 RETRO_RE = re.compile(r"^retroativo: sim$")
 RETRO_QUASE = re.compile(r"^\s*[-*>]*\s*\**retroativo\**\s*:\**\s*sim\b", re.I)
 TESTE_RE = re.compile(r"(?i)\bteste:\s*`?(?:[\w./-]+::[\w.:-]+|(?:[\w]+\.)*test_\w+(?:\.py)?(?:::[\w.:-]+)?|tests/[\w./-]+)")
@@ -222,8 +228,13 @@ for arq, texto in textos:
         if not re.match(r"^\s*\|", ln):
             if dentro:
                 continue   # texto de exemplo ou de comentário: só linha de tabela conta ali dentro
-            m = SEM_ACHADOS_RE.match(ln)
+            m = SEM_ACHADOS_RE.match(ln) or CONCLUIDA_RE.match(ln)
             e = None if m else linha_especial(ln)
+            if not m and CONCLUIDA_QUASE.match(ln):
+                violacoes.append("%s:%d — a conclusão da revisão do DESIGN se escreve `concluída: rodada=D<n> "
+                                 "design_sha256=<64 hex> EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS>` (quem grava é o "
+                                 "sdd-fluxo.sh loop --design)" % (arq, n))
+                continue
             if m or (e and e[0] != "quase"):
                 sem_achados += 1   # sem achados, sem resultado e escapou: conteúdo conferido do arquivo
             elif e:
