@@ -46,6 +46,16 @@ MOTOR_SHA256 = "995a80ec-42071590-b9d94e27-16d97104-d8d02474-93bad644-4c7aa62c-3
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
+def _utf8():
+    """No Windows o stdout de um pipe é cp1252, que não tem a seta (→) das recusas: antes de escrever uma, saída em
+    UTF-8 e \\n, senão a recusa sai como Traceback."""
+    for canal in (sys.stdout, sys.stderr):
+        try:
+            canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError):
+            pass
+
+
 def _canonico(dados):
     """O texto do motor sem o envelope das cópias: o sync escreve a cópia de .claude/skills e .cursor/skills com
     linhas `# sdd-open:generated` no topo de todo .py, e o Git do Windows (core.autocrlf) troca \\n por \\r\\n no
@@ -70,6 +80,7 @@ def _motor():
     if dados is not None:
         dados = _canonico(dados)
     if dados is None or hashlib.sha256(dados).hexdigest() != MOTOR_SHA256.replace("-", ""):
+        _utf8()
         print("  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill")
         print("RESULTADO: MOTOR ALTERADO")
         sys.exit(1)
@@ -84,6 +95,7 @@ def _tema():
         with open(os.path.join(AQUI, "tema.json"), encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError) as e:
+        _utf8()
         print(f"  → tema.json ilegível: {e}")
         print("RESULTADO: TEMA FORA DA FORMA")
         sys.exit(64)

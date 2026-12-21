@@ -1,0 +1,69 @@
+# CI do Windows da v2.64.0 (fatia 4 de 16): a recusa MOTOR ALTERADO e a TEMA FORA DA FORMA saíam como Traceback (UnicodeEncodeError) com a saída em cp1252 — vermelho antes do conserto (commit 28e72a61 mais a ficha da release)
+# comando: PYTHONIOENCODING=cp1252 python3 -B -m unittest discover -s tests -p 'test_f87_motor_comum.py' -k cp1252 -v
+
+test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) ... 
+  test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) (skill='sdd-nbc-review', recusa='motor') ... FAIL
+  test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) (skill='sdd-nbc-review', recusa='tema') ... FAIL
+  test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) (skill='sdd-rtc-review', recusa='motor') ... FAIL
+  test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) (skill='sdd-rtc-review', recusa='tema') ... FAIL
+
+======================================================================
+FAIL: test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) (skill='sdd-nbc-review', recusa='motor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 179, in test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252
+    self.assertIn("RESULTADO: MOTOR ALTERADO", out + err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' not found in 'Traceback (most recent call last):\n  File "<temporario> line 86, in <module>\n    _MOTOR = _motor()\n  File "<temporario> line 67, in _motor\n    print("  \\u2192 motor_revisao.py desta skill n�o � o publicado com ela; reinstale a skill")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/encodings/cp1252.py", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: \'charmap\' codec can\'t encode character \'\\u2192\' in position 2: character maps to <undefined>\n'
+
+======================================================================
+FAIL: test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) (skill='sdd-nbc-review', recusa='tema')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 185, in test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252
+    self.assertEqual(rc, 64, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 64 : Traceback (most recent call last):
+  File "<temporario> line 86, in <module>
+    _MOTOR = _motor()
+  File "<temporario> line 67, in _motor
+    print("  \u2192 motor_revisao.py desta skill n�o � o publicado com ela; reinstale a skill")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/encodings/cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 2: character maps to <undefined>
+
+
+======================================================================
+FAIL: test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) (skill='sdd-rtc-review', recusa='motor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 179, in test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252
+    self.assertIn("RESULTADO: MOTOR ALTERADO", out + err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' not found in 'Traceback (most recent call last):\n  File "<temporario> line 92, in <module>\n    _MOTOR = _motor()\n  File "<temporario> line 73, in _motor\n    print("  \\u2192 motor_revisao.py desta skill n�o � o publicado com ela; reinstale a skill")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/encodings/cp1252.py", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: \'charmap\' codec can\'t encode character \'\\u2192\' in position 2: character maps to <undefined>\n'
+
+======================================================================
+FAIL: test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252 (test_f87_motor_comum.Divergencia.test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252) (skill='sdd-rtc-review', recusa='tema')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_motor_comum.py", line 185, in test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252
+    self.assertEqual(rc, 64, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 64 : Traceback (most recent call last):
+  File "<temporario> line 92, in <module>
+    _MOTOR = _motor()
+  File "<temporario> line 73, in _motor
+    print("  \u2192 motor_revisao.py desta skill n�o � o publicado com ela; reinstale a skill")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/encodings/cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 2: character maps to <undefined>
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.153s
+
+FAILED (failures=4)

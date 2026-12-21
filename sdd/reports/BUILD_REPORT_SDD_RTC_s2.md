@@ -333,6 +333,13 @@ montagem do pacote; a base `sdd/kb/rtc-documentos-fiscais/` e a semente) e a con
 Os consertos 1 e 2 mexem só nas duas entradas (o motor e o `MOTOR_SHA256` não mudam). Não tiveram 5ª rodada de revisão externa nem 3º ciclo do
 avaliador: foram cobertos por teste, e o Verify Gate rodou de novo sobre eles.
 
+**CI do Windows da v2.64.0 (depois do push).** A fatia 4 de 16 reprovou nos dois runs: `test_f87_motor_comum.Divergencia`, com 8 falhas. No Windows o
+stdout de um pipe é cp1252, que não tem a seta `→`; a recusa `MOTOR ALTERADO` (e a `TEMA FORA DA FORMA`) escrevia antes de a entrada trocar a saída
+para UTF-8 e saía como `Traceback` (`UnicodeEncodeError`), sem a frase de reinstalar e sem o `RESULTADO`. Era um defeito do código da fatia, que só aparece
+no Windows (o Mac é UTF-8). Conserto: `_utf8()` nas duas entradas, chamada antes de escrever uma recusa. Vermelho antes no Mac forçando `PYTHONIOENCODING=cp1252`
+(`evidence/SDD_RTC_s2/CI-WINDOWS.antes.log`), verde depois (`CI-WINDOWS.log`). Os casos de aceite (cabeçalho do adaptador e CRLF) passaram no Windows. A fatia 5 de
+16 do run da main estourou o teto de 600 s no `test_sdd_open.Projeto[4de4]` e passou no run da tag: lentidão do runner, não do código.
+
 **Fica como pendência (nenhum quebra a execução; veredito CONCERNS):**
 
 - Segurança, 6 avisos baixos: **W1** os 3 `exec` sem a marca `sdd-seguranca: aceito S16`; **W2** o texto não diz como o aluno interrompe o revisor

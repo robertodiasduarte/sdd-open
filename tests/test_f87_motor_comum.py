@@ -164,6 +164,28 @@ class Divergencia(Arvore):
                     self.assertEqual(rc, 1, out + err)
                     self.assertIn("MOTOR ALTERADO", out + err)
 
+    def test_at001_recusa_do_motor_e_do_tema_sai_inteira_com_a_saida_em_cp1252(self):
+        # achado da CI do Windows na v2.64.0: o stdout de um pipe lá é cp1252, que não tem a seta (→); a recusa era
+        # escrita antes de a entrada trocar a saída para UTF-8 e saía como Traceback (UnicodeEncodeError), sem a
+        # frase de reinstalar nem o RESULTADO
+        env = dict(self.env, PYTHONIOENCODING="cp1252")
+        env.pop("PYTHONUTF8", None)
+        for skill in SKILLS:
+            with self.subTest(skill=skill, recusa="motor"):
+                with open(self.copia(skill), "a", encoding="utf-8") as f:
+                    f.write("\n# alterado\n")
+                rc, out, err = self.roda([PYTHON, "-B", self.entrada(skill), "--help"], cwd=self.tmp, env=env)
+                self.assertEqual(rc, 1, out + err)
+                self.assertIn("RESULTADO: MOTOR ALTERADO", out + err)
+                self.assertNotIn("Traceback", out + err)
+                shutil.copy2(FONTE, self.copia(skill))
+            with self.subTest(skill=skill, recusa="tema"):
+                (self.pasta(skill) / "tema.json").write_text("{", encoding="utf-8")
+                rc, out, err = self.roda([PYTHON, "-B", self.entrada(skill), "--help"], cwd=self.tmp, env=env)
+                self.assertEqual(rc, 64, out + err)
+                self.assertIn("RESULTADO: TEMA FORA DA FORMA", out + err)
+                self.assertNotIn("Traceback", out + err)
+
     def test_at001_entrada_nao_executa_bytecode_velho_do_motor(self):
         # R1 da revisão externa do Build: com a gravação de bytecode desligada, o Python ainda LÊ um .pyc de
         # __pycache__ cujo cabeçalho casa com a data e o tamanho da fonte; a entrada conferia o sha da fonte e

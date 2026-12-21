@@ -1,0 +1,9 @@
+$ PYTHONIOENCODING=cp1252 python3 -B -m unittest discover -s tests -p 'test_f87_motor_comum.py' -k cp1252
+# sobre o código com o conserto (a recusa liga a saída em UTF-8 antes de escrever a seta)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.147s
+
+OK
+CI-WINDOWS ✅ (PASS 1 · FAIL 0)
+[exit=0]
