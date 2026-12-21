@@ -326,30 +326,19 @@ Preservar alinhamento com Acceptance Tests e Verify Gate do DEFINE.
 
 ### 13b. Registrar as Landmines aplicáveis
 
-O DESIGN sempre tem a seção `## Landmines aplicáveis`, logo depois do File Manifest, mesmo que o template não a traga:
-o `design-lint.py` reprova o DESIGN sem ela quando ele entra no projeto.
+O DESIGN sempre tem `## Landmines aplicáveis`, logo depois do File Manifest, mesmo que o template não a traga: o
+`design-lint.py` reprova o DESIGN sem ela quando ele entra no projeto. Com o playbook colado pelo usuário (o arquivo de
+landmines que o init cria em `sdd/`), uma linha por entrada que toca as superfícies do manifest (nenhuma: `0 aplicáveis`
+e a lista do que procurou). Sem o playbook, não finja a varredura: use a 2ª linha abaixo, como está.
 
-- Se o usuário colar o playbook do projeto (`sdd/playbook.md`), procure nele as entradas que tocam as superfícies do
-  File Manifest e registre uma linha por entrada aplicável:
+```markdown
+## Landmines aplicáveis
 
-  ```markdown
-  ## Landmines aplicáveis
-
-  | LM | Superfície | Veredito |
-  |---|---|---|
-  | `LM-012` | hash SHA-256 inteiro | ✔ tratado: … |
-  ```
-
-  Nenhuma aplicável: escreva `0 aplicáveis` e a lista do que procurou.
-- Sem o playbook, não finja a varredura: use a linha abaixo, como está.
-
-  ```markdown
-  ## Landmines aplicáveis
-
-  | LM | Superfície | Veredito |
-  |---|---|---|
-  | — | N.A. | modo web sem o playbook: a varredura roda quando o DESIGN entra no projeto |
-  ```
+| LM | Superfície | Veredito |
+|---|---|---|
+| `LM-012` | hash SHA-256 inteiro | ✔ tratado: … |
+| — | N.A. | modo web sem o playbook: a varredura roda quando o DESIGN entra no projeto |
+```
 
 ### 14. Definir Error Handling
 

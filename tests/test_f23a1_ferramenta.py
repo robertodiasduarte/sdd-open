@@ -36,7 +36,7 @@ TABELA = (
               "não substitui a validação")),
     (INTEGRACAO, ("Tipo=ferramenta", "#### Ferramenta", "a descrição da ferramenta")),
     (DESIGN, ("ferramenta", "#### Ferramenta", "Confirmação humana")),
-    (DESIGN_WEB, ("tool", "Read-only alternative", "Human confirmation")),
+    (DESIGN_WEB, ("ferramenta", "Alternativa só leitura", "Confirmação humana")),   # F88: os rótulos do fragmento
     (BUILD, ("Tipo=ferramenta", "argumento recusado", FRASE_CONFIRMACAO)),
     (BUILD_WEB, ("tool", "argumento recusado", FRASE_CONFIRMACAO)),
     (CATALOGO, ("Tipo=ferramenta",)),
