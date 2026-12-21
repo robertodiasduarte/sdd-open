@@ -401,13 +401,6 @@ corte: v2.31.1
 - prioridade: média
 - esforco: formiga
 
-## F85 test_python_resolver passa dentro do Claude Code
-- features: HOTFIX_PYTHON_RESOLVER_RM_GUARD
-- proxima: /sdd-define: o teste isola o PATH do rm, ou pula com motivo quando detecta a guarda
-- por que: test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica reprova só na sessão do Claude Code (a guarda de rm no PATH) e vira aviso conhecido em toda release; no CI e com o PATH do sistema passa
-- prioridade: baixa
-- esforco: formiga
-
 ## F86 Aviso de versão nova no SDD Starter
 - features: STARTER_AVISO_VERSAO
 - proxima: /sdd-brainstorm: como a skill do starter, sem o sdd/bin do Open, confere a última Release (anônima, com teto de tempo, desligável) e avisa na 1ª resposta
@@ -449,5 +442,12 @@ corte: v2.31.1
 - features: ISSUE_NA_FRENTE
 - proxima: /sdd-brainstorm só quando um aluno pedir ou houver a contagem de quem recebe issue; começar pelo campo de issue na linha da frente
 - por que: A issue 50 ficou 18 dias sem resposta e a fila não guarda a issue de origem de uma frente; benefício para alunos ainda não medido (quantos recebem issue?)
+- prioridade: baixa
+- esforco: formiga
+
+## F85 test_python_resolver passa dentro do Claude Code
+- features: HOTFIX_PYTHON_RESOLVER_RM_GUARD
+- proxima: /sdd-define: o teste isola o PATH do rm, ou pula com motivo quando detecta a guarda
+- por que: test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica reprova só na sessão do Claude Code (a guarda de rm no PATH) e vira aviso conhecido em toda release; no CI e com o PATH do sistema passa
 - prioridade: baixa
 - esforco: formiga
