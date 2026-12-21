@@ -178,7 +178,7 @@ corte: v2.31.1
 
 ## F23 Economia mensurável
 - features: F23_ECONOMIA_MENSURAVEL, F23B2_MODELO_POR_PAPEL, F23B3_CADEIA_REVISAO, F23A1_CONTRATO_FERRAMENTA
-- proxima: F23A2_CONFERIR_E_MEDIR (A3 conferir e gabarito, A4 custo × acerto); antes, 2 linhas de texto do starter (ficha da A1, Falta 1 e 2), que entram na próxima geração do starter
+- proxima: Grupo A encerrado na A1 (21/12): A3 e A4 não serão feitas, as frentes de eval cobrem; resta decidir a 10ª geração do starter e o destino das pendências da B2 e da B3, ou encerrar a frente
 - por que: Grupo A retomado em 06/12: A1 (contrato de ferramenta) publicada na v2.45.0 e v2.45.1; starter v1.5.36 (20ª geração) publicado em 07/12; medição paga acima de US$ 20 nominais pede proposta de teto antes
 
 ## F36 Conferência automática do app publicado
