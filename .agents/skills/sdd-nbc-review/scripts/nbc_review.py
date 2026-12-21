@@ -48,7 +48,7 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-MOTOR_SHA256 = "01270247-734cd1a3-224bb7ca-849ae7c4-76b3a387-456e0ab7-43bfa9cb-cb13b044"
+MOTOR_SHA256 = "42be9c0d-39007da7-d7fab5cf-669869ef-eaec0fc6-3c43eaa3-3abf114b-6ed88573"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
     AQUI = os.path.dirname(os.path.realpath(__file__))

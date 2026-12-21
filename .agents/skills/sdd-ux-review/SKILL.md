@@ -101,7 +101,8 @@ projeto, siga sem a marca (o porquê está em `sdd/templates/fragments/MARCA_FAS
      relatórios `NBC_REVIEW_<F>.md` e `RTC_REVIEW_<F>.md`. Pare se uma linha diz `pendente` ou `falhou`, ou é dispensa sem
      motivo, nome ou data; ou se um achado do relatório está sem decisão (aplicar, recusar ou adiar), sem quem, sem data e
      hora, ou sem o motivo da recusa ou do adiamento (o adiamento sem motivo vale só no relatório NBC antigo, de títulos
-     sem o tipo); ou se a linha cita um relatório que falta, não se lê, não tem fora de bloco de código o
+     sem o tipo); ou se a linha cita um relatório que falta; ou se um relatório da feature, citado ou não (vale também
+     com a linha `N.A.` ou `dispensada`), não se lê, não tem fora de bloco de código o
      `**Resultado:**` com `REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO` e a seção `## Achados`, ou tem título de
      achado fora de `### A<n> · …`. DEFINE sem as linhas ⇒ só avise.
 

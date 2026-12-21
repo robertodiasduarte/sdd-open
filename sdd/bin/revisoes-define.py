@@ -20,7 +20,7 @@ from __future__ import annotations
 import os
 import re
 import sys
-from datetime import date
+from datetime import date, datetime
 
 TEMAS = (("NBC", "/sdd-nbc-review"), ("RTC", "/sdd-rtc-review"))
 RESULTADOS = ("REVISADO", "NAO_SE_APLICA", "FORA_DA_JURISDICAO")
@@ -145,13 +145,24 @@ def ler_relatorio(texto: str, tema: str) -> tuple:
     return achados, prob
 
 
+def quando_valido(v: str) -> bool:
+    """Data e hora em UTC que existem: a forma sozinha aceitaria 2026-13-40T25:70Z."""
+    if not RE_QUANDO.fullmatch(v):
+        return False
+    try:
+        datetime.strptime(v[:-1], "%Y-%m-%dT%H:%M:%S" if len(v) == 20 else "%Y-%m-%dT%H:%M")
+    except ValueError:
+        return False
+    return True
+
+
 def falta_na_decisao(a: dict, antigo: bool) -> str | None:
     dec = a["decisao"]
     if dec is None or dec["decisao"] not in ("aplicar", "recusar", "adiar"):
         return "sem decisão"
     if vazio(dec["quem"]):
         return "sem quem decidiu"
-    if not RE_QUANDO.fullmatch(dec["quando"]):
+    if not quando_valido(dec["quando"]):
         return "sem data e hora em UTC"
     if vazio(dec["motivo"]) and (dec["decisao"] == "recusar" or (dec["decisao"] == "adiar" and not antigo)):
         return "sem motivo"

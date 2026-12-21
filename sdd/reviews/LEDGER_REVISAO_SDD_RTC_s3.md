@@ -35,3 +35,11 @@ Rodada 2 sobre os consertos da rodada 1 (mesmo revisor e auditor, mesmos `--path
 | R4 | MED | APLICADA | rodada=2 | teste: `test_r2_e_r4_a_leitura_manual` · a leitura manual aceita o adiamento sem motivo do relatório NBC antigo, como a trava | nao | EXTERNAL_REVIEW_20261221-180006 |
 | R5 | MED | APLICADA | rodada=2 | teste: `test_r5_seguir_so_avisa_no_define_sem_linha_se_o_leitor_quebra` · o `seguir` só para com o leitor quebrado se o DEFINE tem a linha; sem ela, avisa, como o `verify-gate.sh` | nao | EXTERNAL_REVIEW_20261221-180006 |
 revisor2: dispensado rodada=2 — sem superfície de risco
+
+Rodada 3 sobre os consertos da rodada 2 (mesmo revisor e auditor, mesmos `--paths`). O auditor rebateu o R1 e concordou com o R2; o desempate (claude) julgou o R1 procedente pela Decision 2 do DESIGN ("qualquer valor | existe, mas fora da forma | 5"). Consertos com os testes da classe `RevisaoExterna3`, vermelhos no código antigo (`sdd/reports/evidence/SDD_RTC_s3/REVISAO-3.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=3 | teste: `test_r1_a_leitura_manual_confere_a_forma_de_todo_relatorio` · a leitura sem `sdd/bin/` confere a forma de todo relatório da feature, também com a linha `N.A.` ou `dispensada`, como a trava | sim | EXTERNAL_REVIEW_20261221-182247 |
+| R2 | MED | APLICADA | rodada=3 | teste: `test_r2_data_e_hora_que_nao_existem_nao_valem` · a trava e o `conferir` recusam data e hora que não existem (`quando_valido`) | sim | EXTERNAL_REVIEW_20261221-182247 |
+revisor2: dispensado rodada=3 — sem superfície de risco

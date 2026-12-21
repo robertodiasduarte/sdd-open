@@ -1201,7 +1201,7 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
             incompleto.append(f"decisão '{dec}' fora de {' · '.join(DECISOES)}")
         if a["decisao"]["quem"] in VAZIO:
             incompleto.append("sem quem decidiu")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z", a["decisao"]["quando"]):
+        if not quando_valido(a["decisao"]["quando"]):
             incompleto.append("sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)")
         if dec == "recusar" and not motivo:
             incompleto.append("recusa sem motivo")

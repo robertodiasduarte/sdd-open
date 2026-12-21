@@ -1033,5 +1033,31 @@ class RevisaoExterna2(Base):
                     self.assertIn(trecho, t)
 
 
+class RevisaoExterna3(Base):
+    def test_r2_data_e_hora_que_nao_existem_nao_valem(self):
+        self.trava()
+        for tema, T in TEMAS.items():
+            for quando in ("2026-13-40T25:70Z", "2026-02-30T10:00Z", "2026-12-21T10:00:61Z"):
+                with self.subTest(tema=tema, quando=quando):
+                    self.escreve_define(linha(tema, f"{T}_REVIEW_X.md · 1 aplicado"))
+                    self.relatorio(tema, decidido(self.modelo(tema), quando=quando))
+                    self.para(f"revisão {T}", "sem data e hora em UTC")
+                    (self.p / "sdd" / "reviews" / f"{T}_REVIEW_X.md").unlink()
+        for tema in TEMAS:
+            with self.subTest(tema=tema, verbo="conferir"):
+                self.projeto(tema, nome="r2-" + tema)
+                self.rel.write_text(decidido(self.original, quando="2026-13-40T25:70Z"), encoding="utf-8")
+                rc, out = self.motor(tema, "conferir", self.rel, self.define)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("sem data e hora em UTC", out)
+                apaga(self.p)
+
+    def test_r1_a_leitura_manual_confere_a_forma_de_todo_relatorio(self):
+        for f in (SKILLS / "sdd-design" / "SKILL.md", SKILLS / "sdd-ux-review" / "SKILL.md", SKILLS / "sdd-design" / "web" / "MODO_WEB.md"):
+            with self.subTest(arquivo=f.parent.name + "/" + f.name):
+                t = re.sub(r"\s+", " ", f.read_text(encoding="utf-8"))
+                self.assertIn("um relatório da feature, citado ou não (vale também com a linha `N.A.` ou `dispensada`), não se lê", t)
+
+
 if __name__ == "__main__":
     unittest.main()
