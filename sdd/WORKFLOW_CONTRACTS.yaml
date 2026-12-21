@@ -337,11 +337,15 @@ ledger_revisao:
     - "nao"
     - "?"
   rodada_sem_achados: "sem achados: rodada=<N> EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS>"
+  conclusao_do_design: "concluída: rodada=D<n> design_sha256=<64 hex> EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS> (F88: linha fora da tabela, só a grava o loop --design; vale fora de bloco cercado e de comentário)"
   written_by:
     - "`.agents/skills/sdd-build/SKILL.md`: passo 5c, depois de cada rodada"
+    - "`sdd/bin/sdd-fluxo.sh` loop --design: a linha concluída, quando a rodada D<n> sai PRONTO"
   consumed_by:
     - "`sdd/bin/ledger-revisao-lint.sh`: todas as células"
     - "`sdd/bin/sdd-fluxo.sh` loop --ledger: as 4 primeiras células"
+    - "`sdd/bin/sdd-fluxo.sh` seguir design: a última linha concluída e os HIGH da rodada dela"
+    - "`sdd/bin/sdd-fluxo.sh` revisao-design: a última linha concluída, para a release"
     - "`sdd/bin/eval-revisores.sh`: todas as células"
     - "`.agents/skills/sdd-release/SKILL.md`: 0a, item 8"
   lint_exits:

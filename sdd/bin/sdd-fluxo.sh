@@ -333,22 +333,32 @@ ABRE_CERCA = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 
 
 def sem_cerca(texto):
-    """O texto com cada linha de bloco cercado trocada por linha vazia (o número de linhas não muda). Como no Markdown,
-    a cerca fecha só com o mesmo caractere, no mínimo do mesmo comprimento e sem texto depois; sem fechamento, vai até
-    o fim. Revisão do código da F88, R2: a regex antiga fechava uma cerca de 4 crases num exemplo interno de 3."""
-    saida, cerca = [], None
+    """O texto com cada linha de bloco cercado ou de comentário `<!-- -->` trocada por linha vazia (o número de linhas
+    não muda). Como no Markdown, a cerca fecha só com o mesmo caractere, no mínimo do mesmo comprimento e sem texto
+    depois, e ```x``` numa linha só (código em linha) não abre; sem fechamento, vai até o fim. É a mesma leitura do
+    `linhas_uteis` do ledger-revisao-lint.sh (INV-002): ali uma marca de texto dentro de cerca ou comentário não vale.
+    Revisão do código da F88, R2: a regex antiga fechava uma cerca de 4 crases num exemplo interno de 3. Raio de
+    impacto da release: o comentário e o código em linha ficavam de fora, e a conclusão dentro de um comentário valia."""
+    saida, cerca, comentario = [], None, False
     for ln in (texto or "").split("\n"):
-        if cerca is None:
-            m = ABRE_CERCA.match(ln)
-            if m:
-                cerca = m.group(1)
-                saida.append("")
-            else:
-                saida.append(ln)
+        if comentario:
+            saida.append("")
+            comentario = "-->" not in ln
             continue
-        saida.append("")
-        if re.match(r"^ {0,3}%s%s*[ \t]*$" % (re.escape(cerca), re.escape(cerca[0])), ln):
-            cerca = None
+        if cerca is not None:
+            saida.append("")
+            if re.match(r"^ {0,3}%s%s*[ \t]*$" % (re.escape(cerca), re.escape(cerca[0])), ln):
+                cerca = None
+            continue
+        m = ABRE_CERCA.match(ln)
+        if m and not (m.group(1)[0] == "`" and "`" in ln[m.end():]):
+            cerca = m.group(1)
+            saida.append("")
+        elif ln.lstrip().startswith("<!--"):
+            comentario = "-->" not in ln
+            saida.append("")
+        else:
+            saida.append(ln)
     return "\n".join(saida)
 
 
@@ -371,7 +381,7 @@ def caminho_ledger_revisao(raiz, feat):
 
 
 def revisao_do_design(raiz, feat, design):
-    """A última conclusão do ledger da revisão (fora de bloco cercado), ou None:
+    """A última conclusão do ledger da revisão (fora de bloco cercado e de comentário), ou None:
     {"rodada", "sha", "pasta", "atual", "abertos", "ledger"}."""
     caminho = caminho_ledger_revisao(raiz, feat)
     texto = ler(caminho)
@@ -738,6 +748,9 @@ def _loop():
     saida = ["ESTADO: " + est, "rodada: %s de %d" % (rodada, teto), "graves_abertos: %d" % len(abertos),
              "aplicadas: %d" % len(aplicadas), "rebatidas: %d" % len(rebatidas)]
     saida += ["motivo: " + m for m in motivos]
+    if est == "PRONTO" and rodada.startswith("D") and not design_arg:
+        saida.append("aviso: sem --design a conclusão não foi gravada no ledger: o seguir design só a lê gravada pelo "
+                     "loop --design (ou com o Advisor Ledger do DESIGN limpo); rode de novo com --design <DESIGN>")
     if est == "PRONTO" and design_arg:
         linha = "concluída: rodada=%s design_sha256=%s %s" % (rodada, sha_concl,
                                                              os.path.basename(os.path.normpath(review)))
@@ -746,8 +759,8 @@ def _loop():
             atual = open(ledger, "rb").read() if existe else b""
             visivel = sem_cerca(atual.decode("utf-8", "replace").replace("\r\n", "\n") + "\nfim")
             if not visivel.endswith("\nfim"):   # a linha gravada no fim cairia dentro da cerca: o seguir não a veria
-                sai64("o ledger %s termina num bloco cercado sem fechamento: feche a cerca e rode o loop de novo"
-                      % ledger)
+                sai64("o ledger %s termina num bloco cercado sem fechamento (ou num comentário <!-- sem fechar): "
+                      "feche-o e rode o loop de novo" % ledger)
             if linha not in visivel.split("\n"):
                 feat_l = re.sub(r"^LEDGER_REVISAO_|\.md$", "", os.path.basename(ledger))
                 novo = b"" if existe else ("# Ledger da revisão — %s\n\n" % feat_l).encode("utf-8")

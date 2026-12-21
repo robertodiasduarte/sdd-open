@@ -19,7 +19,7 @@ from pathlib import Path
 
 from apoio import BASH, PYTHON, RAIZ, Sandbox
 from test_revisao import Base as BaseRevisao, meta
-from test_drive import D as D_DRIVE, PROGRESS as PROGRESS_DRIVE, define as define_drive
+from test_drive import Base as BaseDrive, D as D_DRIVE, PROGRESS as PROGRESS_DRIVE, define as define_drive
 
 LINT = RAIZ / "sdd/bin/design-lint.py"
 FLUXO = RAIZ / "sdd/bin/sdd-fluxo.sh"
@@ -667,6 +667,25 @@ class Revisor(BaseRevisao):
         self.assertNotIn("<what_to_look_for>", auditor)
         self.assertNotIn("Guia do REVISOR", revisor)   # o comentário de cabeçalho do arquivo não vai ao modelo
 
+    def test_raio_a_dica_final_manda_o_loop_certo_para_cada_revisao(self):
+        """Raio de impacto da release: a dica do fim da revisão do DESIGN levava o comando da revisão do código
+        (sem D<n> e sem --design), e quem a seguia não gravava a conclusão."""
+        r = self.projeto()
+        self.escreve(r, "sdd/features/DEFINE_X.md", "definição\n")
+        self.escreve(r, "sdd/features/DESIGN_X.md", "design\n")
+        rc, out = self.rev(r, "--reviewer", "stub-a", "--auditor", "stub-b", "--no-revisor2", "--feature", "X",
+                           "--paths", "sdd/features/DEFINE_X.md sdd/features/DESIGN_X.md")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("--rodada D<n> --design <DESIGN>", out)
+        self.assertNotIn("--rodada <N>", out)
+
+    def test_raio_a_dica_final_da_revisao_do_codigo_continua_igual(self):
+        r = self.projeto()
+        rc, out = self.rev(r, "--reviewer", "stub-a", "--auditor", "stub-b", "--no-revisor2", "--feature", "X")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("--rodada <N>", out)
+        self.assertNotIn("--design", out)
+
     def test_at009_revisao_do_codigo_continua_igual(self):
         r = self.projeto()
         rc, out = self.rev(r, "--reviewer", "stub-a", "--auditor", "stub-b", "--no-revisor2", "--feature", "X")
@@ -756,7 +775,7 @@ class AT010Produtores(Fluxo):
     def test_at010_um_registro_so_no_drive_na_skill_e_nos_moldes(self):
         drive = ler(RAIZ / "sdd/bin/sdd-drive.sh")
         acao = re.search(r'"REVISAO_DESIGN": \((.*?)\),\n', drive, re.S).group(1)
-        self.assertIn("loop --rodada D<n> --design", acao)
+        self.assertIn("--rodada D<n> --design", acao)
         self.assertNotIn("Advisor Ledger", acao)
         skill = ler(RAIZ / ".agents/skills/sdd-design/SKILL.md")
         self.assertIn("| 4 | Fluxo, testes e erros | 5, 5.5, 5.7, 5.8 e 6 |", skill)
@@ -774,6 +793,97 @@ class AT010Produtores(Fluxo):
         web = ler(RAIZ / ".agents/skills/sdd-design/web/MODO_WEB.md")
         self.assertIn("| — | N.A. | modo web sem o playbook: a varredura roda quando o DESIGN entra no projeto |", web)
         self.assertNotIn("APPLIED ou REBUTTED", web)
+
+    def test_at010_a_tabela_de_landmines_do_modo_web_e_lida_pelo_curador(self):
+        """Raio de impacto da release: o curador do playbook só conta a landmine numa tabela com as colunas Fonte
+        (ou LM-nnn, ID) e Veredito (ou Tratamento); o cabeçalho que o passo 13b ensina precisa ter as duas."""
+        web = ler(RAIZ / ".agents/skills/sdd-design/web/MODO_WEB.md")
+        passo = web[web.index("### 13b."):web.index("### 14.")]
+        cab = next(l for l in passo.split("\n") if l.startswith("|"))
+        nomes = {c.strip(" *`").lower() for c in cab.strip("|").split("|")}
+        self.assertTrue({"fonte", "lm-nnn", "id"} & nomes, cab)
+        self.assertTrue({"veredito", "tratamento"} & nomes, cab)
+
+    def test_at010_o_exemplo_entregue_ao_aluno_passa_no_lint(self):
+        """Raio de impacto da release: o DESIGN de exemplo do starter saía 0 no lint antes da F88 e não pode passar a sair 1."""
+        exemplo = RAIZ / "scripts/starter/raiz/exemplos/baixar-nfse/DESIGN_BAIXAR_NFSE.md"
+        rc, out, err = self.roda([PYTHON, "-B", LINT, exemplo], RAIZ)
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("🛑", out + err, out + err)
+        self.assertIn("DESIGN válido", out)
+
+
+class RaioDeImpactoDoFluxo(Fluxo):
+    """Raio de impacto da release (2ª superfície: o ledger da revisão e os verbos do sdd-fluxo.sh)."""
+
+    def test_raio_conclusao_dentro_de_comentario_nao_vale(self):
+        """O lint do ledger não lê marca de texto dentro de `<!-- -->`; o seguir lia, e os dois divergiam."""
+        r = self.repo_fluxo()
+        h = sha(ler(r / "sdd/features/DESIGN_V.md"))
+        linha = "concluída: rodada=D1 design_sha256=%s %s" % (h, PASTA)
+        for nome, corpo in (("comentário", "<!--\n%s\n-->\n" % linha),
+                            ("comentário numa linha só", "<!-- %s -->\n" % linha)):
+            with self.subTest(caso=nome):
+                self.escreve(r, "sdd/reviews/LEDGER_REVISAO_V.md", "# Ledger\n\n" + corpo)
+                rc, out = self.fluxo("seguir", "design", "sdd/features/DEFINE_V.md", "build", cwd=r)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("não registrada no Advisor Ledger", out)
+        # Fora do comentário, a mesma linha vale.
+        self.escreve(r, "sdd/reviews/LEDGER_REVISAO_V.md", "# Ledger\n\n<!-- um comentário -->\n" + linha + "\n")
+        self.assertEqual(self.fluxo("seguir", "design", "sdd/features/DEFINE_V.md", "build", cwd=r)[0], 0)
+
+    def test_raio_ledger_terminando_em_comentario_aberto_nao_recebe_conclusao(self):
+        rev, d = self.review_vazia(), self.design()
+        led = self.ledger()
+        with open(led, "a", encoding="utf-8") as f:
+            f.write("\n<!--\nnota sem fechamento\n")
+        antes = ler(led)
+        rc, out = self.fluxo("loop", "--review", rev, "--ledger", led, "--rodada", "D1", "--design", d)
+        self.assertEqual(rc, 64, out)
+        self.assertNotIn("RESULTADO: PRONTO", out)
+        self.assertEqual(ler(led), antes)
+
+    def test_raio_rodada_do_design_sem_design_avisa_que_nao_gravou_a_conclusao(self):
+        rev = self.review_vazia()
+        led = self.ledger()
+        antes = ler(led)
+        rc, out = self.fluxo("loop", "--review", rev, "--ledger", led, "--rodada", "D1")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("RESULTADO: PRONTO", out)
+        self.assertIn("--design", out)
+        self.assertIn("conclusão não foi gravada", out)
+        self.assertEqual(ler(led), antes)
+        # Com --design a linha de aviso não aparece.
+        rc, out = self.fluxo("loop", "--review", rev, "--ledger", led, "--rodada", "D1", "--design", self.design())
+        self.assertNotIn("conclusão não foi gravada", out)
+        # A rodada do código (numérica) nunca leva o aviso.
+        rc, out = self.fluxo("loop", "--review", rev, "--ledger", self.ledger(nome="L3.md"), "--rodada", "1")
+        self.assertNotIn("conclusão não foi gravada", out)
+
+    def test_raio_o_contrato_do_ledger_lista_a_conclusao_e_os_verbos(self):
+        contrato = ler(RAIZ / "sdd/WORKFLOW_CONTRACTS.yaml")
+        bloco = contrato[contrato.index("\nledger_revisao:"):contrato.index("\neval_revisores:")]
+        for marca in ("concluída: rodada=D<n> design_sha256=", "loop --design", "seguir design", "revisao-design"):
+            with self.subTest(marca=marca):
+                self.assertIn(marca, bloco)
+
+
+class RaioDeImpactoDoDrive(BaseDrive):
+    def test_raio_o_texto_da_acao_do_drive_leva_o_loop_completo(self):
+        drive = ler(RAIZ / "sdd/bin/sdd-drive.sh")
+        acao = re.search(r'"REVISAO_DESIGN": \((.*?)\),\n', drive, re.S).group(1)
+        acao = re.sub(r'"\s*\n\s*"', "", acao)
+        for marca in ("loop --review <pasta> --ledger <ledger da revisão> --rodada D<n> --design <DESIGN>",):
+            self.assertIn(marca, acao)
+        skill = re.sub(r"\s+", " ", ler(RAIZ / ".agents/skills/sdd-drive/SKILL.md"))
+        self.assertIn("--review <pasta> --ledger <ledger da revisão> --rodada D<n> --design", skill)
+
+    def test_raio_drive_recusa_sdd_fluxo_que_nao_conhece_a_revisao_do_design(self):
+        """Numa atualização pela metade o drive novo chegaria ao lado de um sdd-fluxo.sh velho e daria REVISAO_DESIGN em laço."""
+        self.escreve(self.r, "sdd/bin/sdd-fluxo.sh", "#!/bin/sh\n# versão velha: só conhece --drive\n")
+        rc, out, err = self.drive("proximo")
+        self.assertNotEqual(rc, 0, out + err)
+        self.assertIn("revisao-design", out + err)
 
 
 if __name__ == "__main__":

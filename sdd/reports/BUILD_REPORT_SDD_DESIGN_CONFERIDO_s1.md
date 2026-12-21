@@ -34,7 +34,7 @@
 | **Files Created** | 2 novos (`reviewer-design.md`, `test_f88_design_conferido.py`), 39 alterados e 1 fora do manifest (`tests/test_design_lint.py`) |
 | **Lines of Code** | `design-lint.py` 607 (+215); `sdd-fluxo.sh` 1103 (+229); `test_f88_design_conferido.py` 754 (novo) |
 | **Build Time** | 1 dia (2026-12-21) |
-| **Tests Passing** | 33 testes da F88; suíte inteira no Verify Gate: ver Verification Results |
+| **Tests Passing** | 43 testes da F88; suíte inteira no Verify Gate: ver Verification Results |
 | **Agents Used** | (direct): o build-agent na sessão da frente |
 
 ---
@@ -151,7 +151,7 @@ Quatro rodadas do Verify Gate: duas na sessão do Claude e duas no Terminal do R
 | 1 | 4548 | 80 | starter, 503 linhas, contagem, rótulos, DESIGN da F78 (Issues 7) |
 | 2 | 4548 | 1 | `test_python_resolver.Limpeza`: a guarda do `rm` da sessão do Claude não deixa o teste apagar o calço; passa no Terminal (rodada 3) |
 | 3 (Terminal, `4adb4b5e`, já com a main) | 4640 | 0 (11 pulados) | exit 0: `evidence/SDD_DESIGN_CONFERIDO_s1/GATE-terminal.txt` |
-| 4 (Terminal, `fc5509b1`, a final: com o conserto da rodada 3 da revisão) | 4642 | 0 | exit 0: o fim da saída em `GATE-terminal.txt`; a linha do gate no registro de fases |
+| 4 (Terminal, `fc5509b1`, a final: com o conserto da rodada 3 da revisão) | não colado (só o fim da saída) | exit 0, sem falha | exit 0: o fim da saída em `GATE-terminal.txt`; a linha do gate no registro de fases |
 
 Os 31 testes da F88, o check-versions, o publish-gate e o self-test do `sdd-fluxo.sh` passaram nas quatro rodadas.
 
@@ -216,6 +216,9 @@ A rodada 3 foi na release, sobre o código com a main (custo US$ 1,10). Com ela,
 | No `ADVISOR_CONSULT.md`, "sem achado bloqueante" ficou numa linha só, para o texto poder ser procurado | juntar a linha de volta |
 | O `test_f23a1_ferramenta` passou a procurar no `llm-prompts.md` os rótulos do fragmento (`ferramenta`, `Alternativa só leitura`, `Confirmação humana`) no lugar dos rótulos em inglês | voltar a linha 39 do teste |
 | `tests/test_f33_roadmap.py` e `tests/test_f33s3_roadmap_quadro.py` não mudaram: citam versões de release do projeto, não de skill | — |
+| A versão da release será v2.65.0, por tag anotada (a alternativa era o patch automático v2.64.1): é o que as frentes anteriores fizeram (v2.62.0 a v2.64.0) e o lint mais estrito muda o comportamento para quem usa o pacote | trocar a tag no ledger da release antes do push |
+| Consertar no raio de impacto os pontos que quebravam consumidor (9 e 10 acima) e deixar para a s2 os do item 11, em vez de abortar a release | reverter o commit do conserto, e a release sai sem eles com o aviso |
+| O curador do playbook passa a ler a tabela do modo web: a 1ª coluna virou `Fonte` (a do molde do Open), e não o curador passou a aceitar `LM` | voltar o cabeçalho no `MODO_WEB.md` |
 
 ---
 
@@ -230,6 +233,9 @@ A rodada 3 foi na release, sobre o código com a main (custo US$ 1,10). Com ela,
 | 6 | Para rodar o gate de novo, um `pkill -f "unittest discover -s tests"` parou a suíte do gate antigo; o padrão pode ter parado também a suíte de outra sessão na mesma máquina | registrado aqui; nenhuma outra suíte estava sob o meu controle | desconhecido |
 | 7 | 1ª rodada do Verify Gate vermelha em 80 testes: o modo web citava `sdd/playbook.md` (o gerador do starter recusa caminho que só o init cria), o SKILL.md gerado da `sdd-design` ficou com 503 linhas, a contagem de perguntas subiu para 53, o `test_f23a1_ferramenta` fixava os rótulos em inglês do `llm-prompts.md` e o DESIGN do `test_f78_cartao` não tinha as seções novas | commit `8a59ca1b`; as suítes afetadas passaram antes da 2ª rodada | médio |
 | 8 | Raio de impacto da release: o `llm-prompt-gate.md` do Build web lia os rótulos da ferramenta em inglês, e o `llm-prompts.md` do Design web passou a escrevê-los em português; o `docs/cli-conventions.md` não tinha o verbo `revisao-design` | rótulos iguais nos dois, com teste (`evidence/SDD_DESIGN_CONFERIDO_s1/RAIO-rotulos.antes.log` vermelho, `RAIO-rotulos.log` verde), e a linha do doc | pequeno |
+| 9 | Raio de impacto da release, 1ª superfície (o `design-lint.py` e quem o lê): a tabela de landmines que o modo web ensina tinha o cabeçalho `LM`, que o curador do playbook não lê (só `Fonte`, `LM-nnn` ou `ID`), e o DESIGN de exemplo do starter (`DESIGN_BAIXAR_NFSE.md`) saía 0 no lint antes da F88 e passou a sair 1 | o cabeçalho do modo web virou `Fonte`; o exemplo do starter ganhou a seção `## Landmines aplicáveis` com `0 aplicáveis`; 2 testes novos, vermelhos antes | pequeno |
+| 10 | Raio de impacto da release, 2ª superfície (o ledger da revisão e os verbos do `sdd-fluxo.sh`): 6 pontos de quebra. (a) o texto da ação `REVISAO_DESIGN` do drive e da skill dele mandava o `loop` sem `--review` nem `--ledger`; (b) a guarda de vizinhos do drive só procurava `--drive` no `sdd-fluxo.sh`, e um `sdd/bin` atualizado pela metade dava `REVISAO_DESIGN` em laço; (c) a dica do fim do `adversarial-review.sh` na revisão do DESIGN mandava `--rodada <N>` sem `D<n>` nem `--design`; (d) `loop --rodada D<n>` sem `--design` saía PRONTO sem avisar que a conclusão não foi gravada; (e) o `sem_cerca` do `sdd-fluxo.sh` não conhecia o comentário `<!-- -->` nem o código em linha, e uma conclusão dentro de comentário valia no `seguir` e não no lint (INV-002); (f) o contrato `ledger_revisao` do `WORKFLOW_CONTRACTS.yaml` não listava a conclusão nem os verbos | os seis consertados, cada um com teste vermelho antes (8 testes novos em `RaioDeImpactoDoFluxo`, `RaioDeImpactoDoDrive` e `Revisor`); o código mudou depois do gate do Terminal e o gate foi pedido de novo | médio |
+| 11 | Pontos do mesmo raio que não viraram conserto: a `concluída:` conta como conteúdo no lint do ledger (um ledger só com ela sai VERDE) e a `eval-revisores.sh` mostra um aviso a mais numa rodada do DESIGN sem achados escrita só pela conclusão; o `DESIGN_TEMPLATE.md` (linhas 274 a 278) ainda diz que o `seguir design` só exige a tabela do Advisor Ledger sem HIGH; o hash gravado na conclusão é o do DESIGN na hora do `loop`, e o META da revisão não guarda o hash do DESIGN que o revisor viu (uma edição entre a revisão e o `loop` sai carimbada como revisada); o `seguir design` descarta a mensagem do lint e mostra só "saiu 1" | o lint aceitar a conclusão é o AT-005 (o ledger que o loop cria para uma rodada sem achados passa no lint); o resto vai para a s2, porque o template do DESIGN é da s2 (restrição do Roberto) e o META e a mensagem do lint mudam contrato; ficam nos avisos do ledger da release | aviso |
 | 4 | Os `[x]` do progresso foram marcados todos no fim, e não item a item | registrado aqui; todos os itens foram conferidos pela suíte antes da marca | nenhum |
 
 ---

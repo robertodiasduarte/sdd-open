@@ -1308,9 +1308,12 @@ print("custo total: " + humano(custo_total.split(" (+")[0]) + (" (+ %d papel(is)
                                                               if desconhecidos and conhecidos else ""))
 if ec == "0" and not gat2:
     # F23B3: a dispensa automática fica no ledger (o META some com a worktree); o loop já lê esta forma
-    print("→ no ledger desta rodada: revisor2: dispensado rodada=<N> — sem superfície de risco"
+    print("→ no ledger desta rodada: revisor2: dispensado rodada=%s — sem superfície de risco" % ("D<n>" if GUIA_DESIGN else "<N>")
           + ("" if regra_antiga == "-" else " (regra antiga: %s)" % regra_antiga))
-if ec == "0":
+if ec == "0" and GUIA_DESIGN:
+    print("→ rode: bash sdd/bin/sdd-fluxo.sh loop --review %s --ledger <ledger da revisão> --rodada D<n> --design <DESIGN>"
+          % rel_rev)
+elif ec == "0":
     print("→ rode: bash sdd/bin/sdd-fluxo.sh loop --review %s --ledger <ledger da revisão> --rodada <N>" % rel_rev)
 elif ec == "65":
     quem = rev if rev["exit"] == "65" else aud

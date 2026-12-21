@@ -79,7 +79,7 @@ Gate e revisão de governança. Para retomar: "continue o drive" numa sessão no
 | `ACAO:` | Quem faz | Como |
 |---|---|---|
 | `DESIGN` | você, pela fase Design | rode a `sdd-design` sobre o DEFINE; se a saída trouxer o motivo, corrija só esse ponto |
-| `REVISAO_DESIGN` | você e a revisão | `adversarial-review.sh --paths` com o DEFINE e o DESIGN; cada nota no ledger da revisão com `rodada=D<n>` (um registro só) e `sdd-fluxo.sh loop --rodada D<n> --design <DESIGN>` até PRONTO, que grava a conclusão; sem os scripts de revisão, a revisão de contexto fresco pela escada abaixo, no Advisor Ledger |
+| `REVISAO_DESIGN` | você e a revisão | `adversarial-review.sh --paths` com o DEFINE e o DESIGN; cada nota no ledger da revisão com `rodada=D<n>` (um registro só) e `sdd-fluxo.sh loop --review <pasta> --ledger <ledger da revisão> --rodada D<n> --design <DESIGN>` até PRONTO, que grava a conclusão; sem os scripts de revisão, a revisão de contexto fresco pela escada abaixo, no Advisor Ledger |
 | `RODADA` | agente fresco, um por tarefa | brief `references/executor.md`, com só os 5 campos dele e a tarefa da linha `tarefa:` |
 | `COMMITAR` | você | commite os arquivos listados (`git add` por nome) e chame `proximo` |
 | `VERIFICAR` | o script | `bash sdd/bin/sdd-drive.sh verificar <DEFINE> --fundo` e, depois, `proximo` |
