@@ -180,6 +180,7 @@ corte: v2.31.1
 - features: F23_ECONOMIA_MENSURAVEL, F23B2_MODELO_POR_PAPEL, F23B3_CADEIA_REVISAO, F23A1_CONTRATO_FERRAMENTA
 - proxima: Grupo A encerrado na A1 (21/12): A3 e A4 não serão feitas, as frentes de eval cobrem; resta decidir a 10ª geração do starter e o destino das pendências da B2 e da B3, ou encerrar a frente
 - por que: Grupo A retomado em 06/12: A1 (contrato de ferramenta) publicada na v2.45.0 e v2.45.1; starter v1.5.36 (20ª geração) publicado em 07/12; medição paga acima de US$ 20 nominais pede proposta de teto antes
+- decisao: encerrada 2026-12-21, B1, B3, B2 e A1 publicadas; Grupo A encerrado na A1; pendências fora da frente (meta do avaliador na F90, o resto no handoff)
 
 ## F36 Conferência automática do app publicado
 - features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO, F36S6_SEGURANCA_APP_CONTINUO, F36S7_SKILLS_ALERTAS_SNYK
