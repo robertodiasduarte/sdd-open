@@ -976,5 +976,62 @@ class RevisaoExterna1(Base):
                 self.assertIn(f"{T}_REVIEW_<F>.md · 0 aplicados · 0 recusados · 0 adiados", t)
 
 
+class RevisaoExterna2(Base):
+    def test_r1_titulo_de_achado_em_dois_cerquilhas_nao_vale_como_zero_achados(self):
+        self.trava()
+        for tema, T in TEMAS.items():
+            for marca in ("##", "#"):
+                with self.subTest(tema=tema, marca=marca):
+                    self.escreve_define(linha(tema, f"{T}_REVIEW_X.md · 0"))
+                    m = self.modelo(tema)
+                    self.relatorio(tema, m.replace("### A1 ", marca + " A1 "))
+                    self.para(f"revisão {T}", "título de achado fora da forma")
+        for tema in TEMAS:
+            with self.subTest(tema=tema, verbo="conferir"):
+                self.projeto(tema, nome="r1-" + tema)
+                self.rel.write_text(decidido(self.original).replace("### A1 ", "## A1 "), encoding="utf-8")
+                rc, out = self.motor(tema, "conferir", self.rel, self.define)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("título em ###", out)
+                apaga(self.p)
+
+    def test_r3_registrar_nao_troca_a_decisao_do_exemplo_cercado(self):
+        for tema in TEMAS:
+            with self.subTest(tema=tema):
+                self.projeto(tema, nome="r3-" + tema)
+                bloco = self.original[self.original.index("### A1"):]
+                bloco = bloco[:bloco.index("**Decisão:**")]
+                exemplo = "```markdown\n" + bloco + "**Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** —\n```\n\n"
+                texto = self.original.replace("### A1", exemplo + "### A1", 1)
+                self.rel.write_text(texto, encoding="utf-8")
+                rc, out = self.registrar(tema, "recusar", "--motivo", "motivo da Ana")
+                self.assertEqual(rc, 0, out)
+                novo = self.rel.read_text(encoding="utf-8")
+                fora = novo[novo.index("```\n", novo.index("```markdown") + 3):]
+                self.assertIn(exemplo, novo)                       # o exemplo ficou como estava
+                self.assertIn("**Motivo:** motivo da Ana", fora)    # e a decisão foi para o achado
+                apaga(self.p)
+
+    def test_r5_seguir_so_avisa_no_define_sem_linha_se_o_leitor_quebra(self):
+        self.trava()
+        (self.p / "sdd/bin/revisoes-define.py").write_text("isto não é python (\n", encoding="utf-8")
+        self.escreve_define()
+        rc, out = self.seguir()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("revisões NBC e RTC não conferidas", out)
+        self.escreve_define(linha("rtc", "RTC_REVIEW_X.md · 0"))
+        rc, out = self.seguir()
+        self.assertEqual(rc, 1, out)
+        self.assertIn("atualize sdd/bin/", out)
+
+    def test_r2_e_r4_a_leitura_manual(self):
+        for f in (SKILLS / "sdd-design" / "SKILL.md", SKILLS / "sdd-ux-review" / "SKILL.md", SKILLS / "sdd-design" / "web" / "MODO_WEB.md"):
+            with self.subTest(arquivo=f.parent.name + "/" + f.name):
+                t = re.sub(r"\s+", " ", f.read_text(encoding="utf-8"))
+                for trecho in ("`REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO`", "a seção `## Achados`",
+                               "`### A<n> · …`", "o adiamento sem motivo vale só no relatório NBC antigo"):
+                    self.assertIn(trecho, t)
+
+
 if __name__ == "__main__":
     unittest.main()

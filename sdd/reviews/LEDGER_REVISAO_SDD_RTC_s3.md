@@ -24,3 +24,14 @@ Revisão do código do Build (passo 5c): revisor codex (gpt-6.1-sol), auditor op
 | R5 | MED | APLICADA | rodada=1 | teste: `test_r5_cita_a_copia_da_decisao_mesmo_com_outra_mais_nova` · o `--comparar` cita a cópia com o sha do relatório na foto; a mais nova só sem ela | sim | EXTERNAL_REVIEW_20261221-172841 |
 | R6 | LOW | APLICADA | rodada=1 | teste: `test_r6_falha_na_segunda_copia_apaga_a_primeira` · `guardar_decididos` apaga as cópias desta chamada quando uma falha | nao | EXTERNAL_REVIEW_20261221-172841 |
 revisor2: dispensado rodada=1 — sem superfície de risco
+
+Rodada 2 sobre os consertos da rodada 1 (mesmo revisor e auditor, mesmos `--paths`). O auditor concordou com os 5 e não trouxe achado novo. Consertos com os testes da classe `RevisaoExterna2`, vermelhos no código antigo (`sdd/reports/evidence/SDD_RTC_s3/REVISAO-2.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=2 | teste: `test_r1_titulo_de_achado_em_dois_cerquilhas_nao_vale_como_zero_achados` · título de achado em `#` ou `##` é problema de forma na trava e no `conferir`, não seção | sim | EXTERNAL_REVIEW_20261221-180006 |
+| R2 | HIGH | APLICADA | rodada=2 | teste: `test_r2_e_r4_a_leitura_manual` · a leitura sem `sdd/bin/` confere o valor do Resultado, a seção `## Achados` e a forma dos títulos, na design, na ux e na web | sim | EXTERNAL_REVIEW_20261221-180006 |
+| R3 | MED | APLICADA | rodada=2 | teste: `test_r3_registrar_nao_troca_a_decisao_do_exemplo_cercado` · `trocar_decisao` pula as cercas, como o `ler_relatorio` | sim | EXTERNAL_REVIEW_20261221-180006 |
+| R4 | MED | APLICADA | rodada=2 | teste: `test_r2_e_r4_a_leitura_manual` · a leitura manual aceita o adiamento sem motivo do relatório NBC antigo, como a trava | nao | EXTERNAL_REVIEW_20261221-180006 |
+| R5 | MED | APLICADA | rodada=2 | teste: `test_r5_seguir_so_avisa_no_define_sem_linha_se_o_leitor_quebra` · o `seguir` só para com o leitor quebrado se o DEFINE tem a linha; sem ela, avisa, como o `verify-gate.sh` | nao | EXTERNAL_REVIEW_20261221-180006 |
+revisor2: dispensado rodada=2 — sem superfície de risco

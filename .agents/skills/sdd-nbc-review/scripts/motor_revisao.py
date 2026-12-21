@@ -851,6 +851,9 @@ def ler_relatorio(texto):
         prob.append(T.textos["falta_bases"])
     d["motivo"] = cabecalho(texto, "Motivo")
 
+    for l in texto.splitlines():   # título de achado com # a menos: viraria seção e o achado sumiria
+        if re.match(r"#{1,2}\s+A\d+\b", l):
+            prob.append(f"achado fora da forma (título em ###): {l.strip()[:80]}")
     sec = secoes(texto)
     corpo_achados = sec.get("Achados")
     if corpo_achados is None:
@@ -2714,8 +2717,13 @@ def trocar_decisao(rel_txt, achado_id, linha_nova, guardar=False):
     """O relatório com a linha Decisão do achado trocada; None se o achado ou a linha não existem. Com `guardar`, a
     linha antiga fica logo abaixo, inteira, acima das que já estavam guardadas."""
     linhas = rel_txt.splitlines(keepends=True)
-    dentro_do_achado = False
+    dentro_do_achado = cerca = False
     for i, l in enumerate(linhas):
+        if re.match(r"\s*(```|~~~)", l):   # exemplo cercado não é o achado: o mesmo critério do ler_relatorio
+            cerca = not cerca
+            continue
+        if cerca:
+            continue
         m = re.match(r"^###\s+(A\d+)\s", l)
         if m:
             dentro_do_achado = m.group(1) == achado_id

@@ -738,9 +738,13 @@ def cmd_seguir():
     if os.path.isfile(revisoes):
         r = subprocess.run([sys.executable, "-B", revisoes, os.path.abspath(define), "--raiz", raiz],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r.returncode != 0:
+        tem_linha = re.search(r"(?m)^\s*\|[\s*]*Revisão (NBC|RTC)", ler(define))
+        if r.returncode == 5 or (r.returncode != 0 and tem_linha):
             abertas = [ln[1:].strip() for ln in r.stdout.splitlines() if ln.startswith("🛑")]
             para("; ".join(abertas) or "sdd/bin/revisoes-define.py saiu %d: atualize sdd/bin/" % r.returncode)
+        elif r.returncode != 0:   # DEFINE de versão anterior, sem as linhas: como no verify-gate.sh, só avisa
+            print("⚠️  revisões NBC e RTC não conferidas (sdd/bin/revisoes-define.py saiu %d); o DEFINE não tem as linhas"
+                  % r.returncode, file=sys.stderr)
     elif re.search(r"(?m)^\s*\|[\s*]*Revisão (NBC|RTC)", ler(define)):
         para("o DEFINE tem linha de revisão NBC ou RTC e falta sdd/bin/revisoes-define.py: atualize sdd/bin/")
     if fase == "design":

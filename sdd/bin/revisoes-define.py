@@ -110,6 +110,10 @@ def ler_relatorio(texto: str, tema: str) -> tuple:
             continue
         if cerca:
             continue
+        if re.match(r"#{1,2}\s+A\d+\b", l):   # título de achado com # a menos não vira seção nem some
+            prob.append("título de achado fora da forma: " + l.strip()[:80])
+            atual = None
+            continue
         if re.match(r"##\s", l):
             secao, atual = l[2:].strip(), None
             tem_secao = tem_secao or secao == "Achados"
