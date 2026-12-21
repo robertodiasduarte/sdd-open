@@ -146,8 +146,8 @@ fixture); a F62 real passa a mostrar a linha da investigação.
 
 **Context:** o gravador envia e o leitor nunca grava; o caso real é um `INVESTIGACAO_<F>.md` de um repositório privado.
 **Choice:** `sdd/bin/investigacao-resumo.sh` (bash + Python no heredoc, como o gravador), sem git obrigatório:
-- `--listar`: os I-nn (linhas de tabela `| I-nn |` fora de cerca) e as seções numeradas (títulos `## ` e `### ` fora de
-  cerca, na ordem, com o número); 0.
+- `--listar`: os I-nn (linhas de tabela `| I-nn |` fora de cerca) e as seções numeradas (títulos `## ` a `###### `, com
+  até 3 espaços antes, fora de cerca, na ordem, com o número); 0.
 - `--itens I-01,I-03` e/ou `--secoes 2,5` + `--para <arquivo>`: item ou seção inexistente, repetido no documento, ou
   pedido 2 vezes ⇒ 2; a seção vai do título até o próximo título de nível igual ou maior.
 - `--para`: recusa se existe, se a pasta não existe, ou se `git -C <pasta> rev-parse --show-toplevel` sai 0.
@@ -295,8 +295,10 @@ if git("cat-file", "-e", "%s:%s" % (base, ALVO_PEDIDO))[0] != 0:
 ### Pattern 3: a seção do resumo
 
 ```python
+TITULO = re.compile(r"^ {0,3}(#{2,6})\s+\S")   # revisão D1, N1: até 3 espaços antes do #, como no markdown
+
 def secao(linhas, i):   # i = índice do título; vai até o próximo título de nível igual ou maior, fora de cerca
-    nivel = len(linhas[i]) - len(linhas[i].lstrip("#"))
+    nivel = len(TITULO.match(linhas[i]).group(1))
     fim = next((j for j in range(i + 1, len(linhas)) if titulo(linhas, j) and nivel_de(linhas[j]) <= nivel), len(linhas))
     return linhas[i:fim]
 ```
@@ -424,9 +426,13 @@ investigação", "o resumo"); ⚠️ do alvo que sumiu, do item citado fora do r
 
 ## Advisor Ledger
 
-Sem rodada no DESIGN: a revisão externa roda sobre o código final, antes da release (como na s2 e na s3); o Codex já
-revisou as decisões e a abordagem no brainstorm (seção "Revisão externa do brainstorm" do BRAINSTORM), e as 3 correções de
-fato entraram no DEFINE.
+Rodada D1 (`EXTERNAL_REVIEW_20261221-171740`, exigida pelo `review-design`: 3 arquivos novos): revisor `codex`, 0
+achados; auditor `openrouter:deepseek/deepseek-v4-flash`, 1 novo. O Codex já tinha revisado as decisões e a abordagem no
+brainstorm (seção "Revisão externa do brainstorm" do BRAINSTORM).
+
+| Nota | Origem | Veredito | Onde |
+|---|---|---|---|
+| N1 (MED): o nível do título conta errado com espaço antes do `#` | auditor, D1 | APLICADA | Pattern 3 e Decision 6 (até 3 espaços antes); teste no AT-007; `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md` |
 
 ---
 
@@ -434,6 +440,7 @@ fato entraram no DEFINE.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-21 | design-agent | revisão D1: N1 aplicado (título com espaço antes do #) |
 | 1.0 | 2026-12-21 | design-agent | Decisions 1 a 8, manifest de 14 arquivos; o aviso do G14 na Decision 2 |
 
 ---
