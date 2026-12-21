@@ -1,0 +1,21 @@
+$ (cópia main) /usr/bin/python3 -B -m unittest discover -s tests -p test_python_resolver.py -k Limpeza
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: True is not false : o calço de 2 dias não saiu
+
+----------------------------------------------------------------------
+Ran 1 test in 4.220s
+
+FAILED (failures=1)
+
+$ (cópia repo) /usr/bin/python3 -B -m unittest discover -s tests -p test_python_resolver.py -k Limpeza
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: True is not false : o calço de 2 dias não saiu
+
+----------------------------------------------------------------------
+Ran 1 test in 2.962s
+
+FAILED (failures=1)
+
+# PATH desta sessão começa com <home>/.claude/rm-guard/<hash> (a guarda de rm); a falha é a mesma na cópia limpa de origin/main

@@ -1,0 +1,19 @@
+# AT-013 — verde sobre o código final (commit 6d2c05ed)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at013 -v
+
+test_at013_linha_de_interpretacao_cortada_e_incompleta (test_f87_rtc_review.RevisaoExterna3.test_at013_linha_de_interpretacao_cortada_e_incompleta) ... ok
+test_at013_premissa_sem_caminho_num_define_com_crlf_reprova (test_f87_rtc_review.RevisaoExterna3.test_at013_premissa_sem_caminho_num_define_com_crlf_reprova) ... ok
+test_at013_base_propria_existente_nao_perde_indice_nem_historico (test_f87_rtc_review.Trilha.test_at013_base_propria_existente_nao_perde_indice_nem_historico) ... ok
+test_at013_escolha_sem_motivo_nao_grava_nada (test_f87_rtc_review.Trilha.test_at013_escolha_sem_motivo_nao_grava_nada) ... ok
+test_at013_interpretacao_incompleta_nao_vale (test_f87_rtc_review.Trilha.test_at013_interpretacao_incompleta_nao_vale) ... ok
+test_at013_interpretacao_incompleta_reprova_o_conferir_mesmo_com_as_duas_leituras (test_f87_rtc_review.Trilha.test_at013_interpretacao_incompleta_reprova_o_conferir_mesmo_com_as_duas_leituras) ... ok
+test_at013_interpretacao_traz_quem_quando_motivo_e_relatorio (test_f87_rtc_review.Trilha.test_at013_interpretacao_traz_quem_quando_motivo_e_relatorio) ... ok
+test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava (test_f87_rtc_review.Trilha.test_at013_marcador_de_vazio_em_quem_ou_motivo_nao_grava) ... ok
+test_at013_premissa_sem_caminho_do_relatorio_reprova (test_f87_rtc_review.Trilha.test_at013_premissa_sem_caminho_do_relatorio_reprova) ... ok
+test_at013_registrar_trava_antes_de_ler (test_f87_rtc_review.Trilha.test_at013_registrar_trava_antes_de_ler) ... ok
+test_at013_skill_repete_so_a_pergunta_do_motivo (test_f87_rtc_review.Trilha.test_at013_skill_repete_so_a_pergunta_do_motivo) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.272s
+
+OK

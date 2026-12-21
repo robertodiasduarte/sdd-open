@@ -610,13 +610,14 @@ def ler_interpretacoes(raiz):
             continue
         # a linha cortada (menos de 9 colunas) entra com as que faltam vazias: vira "incompleta", nunca some
         item = dict(zip(nomes, [x.strip() for x in c[:9]] + [""] * (9 - min(len(c), 9))))
+        item["cortada"] = len(c) < 9
         item["linha"] = i
         out.append(item)
     return out
 
 
 def situacao(interp, regras):
-    if any(not interp[c] or interp[c] in VAZIO for c in CAMPOS_INTERPRETACAO):
+    if interp.get("cortada") or any(not interp[c] or interp[c] in VAZIO for c in CAMPOS_INTERPRETACAO):
         return "incompleta"
     if any(not re.fullmatch(padrao, interp[c]) for c, padrao in FORMA_INTERPRETACAO.items()):
         return "incompleta"
@@ -696,7 +697,7 @@ def cmd_funil(args):
 SEG = r"[A-Z0-9]+(?:\.[A-Z0-9]+)*"   # segmento do id; o ponto só entre dígitos/letras (TG48-3.1.1-RECONHECER)
 RE_ID = re.compile(rf"\[([A-Z][A-Z0-9]*(?:-{SEG})+)\]")
 RE_ID_SOLTO = re.compile(rf"^[A-Z][A-Z0-9]*(?:-{SEG})+$")
-VAZIO = ("", "—", "-", "…", "...", "{…}")
+VAZIO = ("", "—", "–", "-", "--", "…", "...", "{…}", "n/a", "N/A", "n.a.", "N.A.")
 
 
 RE_ID_NO_TEXTO = re.compile(rf"(?<![A-Za-z0-9.-])[A-Z][A-Z0-9]*(?:-{SEG})+(?![.-]?[A-Za-z0-9])")
@@ -1245,7 +1246,8 @@ def conferir_conflitos(d, regras, funil_ids, interps, sits):
         if s == "incompleta":
             faltam = [c for c in CAMPOS_INTERPRETACAO if not x[c] or x[c] in VAZIO]
             prob.append(f"interpretação incompleta de {x['regra'] or '?'} em sdd/kb/{T.propria}/interpretacoes.md: "
-                        + (f"falta {', '.join(faltam)}" if faltam else "campo fora da forma")
+                        + (f"falta {', '.join(faltam)}" if faltam else
+                           "a linha tem menos de 9 colunas" if x.get("cortada") else "campo fora da forma")
                         + " (registre a decisão de novo com `registrar`)")
     dup = duplicadas(interps, sits)
     for rid, xs in sorted(dup.items()):
@@ -2595,6 +2597,9 @@ def cmd_registrar(args):
             falta.append(f"escolha a leitura: --leitura {' | '.join(ids_leitura)}")
         if not motivo:
             falta.append("diga o motivo da escolha: --motivo <texto> (fica na trilha da interpretação)")
+        texto_leitura = next((x[2] for x in achado["leituras"] if x[1] == leitura), None)
+        if texto_leitura is not None and (not texto_leitura.strip() or texto_leitura.strip() in VAZIO):
+            falta.append(f"a leitura {leitura} está vazia no relatório: peça ao revisor o que a fonte diz antes de escolher")
         if falta:
             sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", falta + ["nada foi gravado"])
     elif leitura:

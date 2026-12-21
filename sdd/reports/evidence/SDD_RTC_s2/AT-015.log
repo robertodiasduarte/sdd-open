@@ -1,0 +1,15 @@
+# AT-015 — verde sobre o código final (commit 6d2c05ed)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at015 -v
+
+test_at015_escrita_fora_do_relatorio_reprova_listando_e_sem_apagar (test_f87_rtc_review.Fronteira.test_at015_escrita_fora_do_relatorio_reprova_listando_e_sem_apagar) ... ok
+test_at015_procedimento_traz_o_teto_de_revisores (test_f87_rtc_review.Fronteira.test_at015_procedimento_traz_o_teto_de_revisores) ... ok
+test_at015_so_o_relatorio_passa (test_f87_rtc_review.Fronteira.test_at015_so_o_relatorio_passa) ... ok
+test_at015_escrita_em_pycache_ou_node_modules_dentro_de_sdd_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_em_pycache_ou_node_modules_dentro_de_sdd_reprova) ... ok
+test_at015_escrita_pela_pasta_ligada_por_link_reprova (test_f87_rtc_review.RevisaoExterna2.test_at015_escrita_pela_pasta_ligada_por_link_reprova) ... ok
+test_at015_escrita_no_pycache_da_skill_rtc_dentro_do_projeto_reprova (test_f87_rtc_review.RevisaoExterna3.test_at015_escrita_no_pycache_da_skill_rtc_dentro_do_projeto_reprova) ... ok
+test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova (test_f87_rtc_review.RevisaoExterna4.test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.680s
+
+OK

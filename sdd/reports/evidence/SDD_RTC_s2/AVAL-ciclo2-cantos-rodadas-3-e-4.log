@@ -1,0 +1,121 @@
+$ bash <c2>/probes/novos.sh <c2>/prepo <c2>/wnovos   # script copiado no fim
+### N1 fronteira: escrita em node_modules/, .DS_Store e ~ fora de sdd/ (RTC vigia o projeto inteiro)
+  → criado: .DS_Store
+  → criado: node_modules/x/i.js
+  → criado: src/app.py
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 3 arquivo(s)
+comparar exit=1
+-- controle: só .git muda (fica de fora)
+RESULTADO: ESCRITA FORA DO PERMITIDO — 1 arquivo(s)
+comparar exit=1
+-- NBC (fora do AT; segue a F79 s2): escrita em node_modules/
+RESULTADO: SÓ O RELATÓRIO MUDOU
+comparar exit=0
+### N2 Leitura B sem texto (a linha seguinte é a Força/Decisão)
+24:- **Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:**
+25-- **Sugestão (EARS):** **When** o tomador da NFS-e é pessoa física, the system **shall** enviar a DPS pelo leiaute 1.02 (NT 009) com o CST e o cClassTrib do serviço e o grupo IBS/CBS conforme o indicador ind_gIBSCBS, sem o detalhe do grupo só nos CST 400, 410 e 820. (Esta é a correção pela leitura B; quem escolhe a leitura é o contador.)
+  → A1: a Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO está vazia (diga o que a fonte diz)
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+conferir exit=1
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+registrar exit=0 · sdd/ mudou? SIM
+  → A1: a Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO está vazia (diga o que a fonte diz)
+RESULTADO: DEFINE NÃO ALTERADO
+aplicar exit=1
+-- variante: Leitura B só com espaços e um traço
+  → A1: a Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO está vazia (diga o que a fonte diz)
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+conferir exit=1
+### N3 base sem a linha Data-base (a outra datada)
+-- rtc-documentos-fiscais sem Data-base
+  → rtc-documentos-fiscais: o index.md não tem a linha Data-base: (sem ela, a idade da base e a data das citações não se conferem)
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+conferir exit=1
+RESULTADO: FUNIL — 88 de 96 regras (período de 2026-12-01 até aberto · regimes regular · documentos nfe, nfce)
+funil exit=0
+-- rtc-legislacao sem Data-base
+  → rtc-legislacao: o index.md não tem a linha Data-base: (sem ela, a idade da base e a data das citações não se conferem)
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+conferir exit=1
+RESULTADO: FUNIL — 88 de 96 regras (período de 2026-12-01 até aberto · regimes regular · documentos nfe, nfce)
+funil exit=0
+-- Data-base com data impossível
+> **Data-base:** 2026-13-45
+  → A1 (AT-005): TRANS-DISPENSA-2026 citada sem 'data-base 2026-13-45' na linha Regras
+  → A3 (AT-009): TRANS-DISPENSA-2026 citada sem 'data-base 2026-13-45' na linha Regras
+  → A4 (novo): APUR-ASSISTIDA-PRAZOS citada sem 'data-base 2026-13-45' na linha Regras
+conferir exit=1
+### N4 linha de interpretação cortada (menos de 9 colunas)
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+RESULTADO: DEFINE ATUALIZADO — 1 linha(s)
+| PROP-NFSE-PF-SEM-GRUPO | eb0b4b9b83e2a9a80c3a6eeccf9ee99c7a1d04113382a17e7e1a7a0c741aef23 | NFSE-LEIAUTE-NT009-PRODUCAO | 2026-12-19 | Av | 2026-12-20T21:00Z | a NT 009 vale | válida |
+  → A1 (AT-001): a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO não está válida em sdd/kb/rtc-proprio/interpretacoes.md (registre a decisão com `registrar`)
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+### N5 DEFINE em CRLF: premissa sem caminho reprova; aplicar 2x não duplica
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+RESULTADO: DEFINE ATUALIZADO — 1 linha(s)
+RESULTADO: NADA A APLICAR
+linhas de premissa: 1 · linhas sem CR: 0
+  → premissa ou pendência sem o caminho do relatório (sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md): - Premissa tributária (A1 · AT-001): O cálculo do ICMS de 2029 a 2031 parte da a
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+exit=0
+---- probes/novos.sh:
+# novos.sh <repo> <w> — cantos dos consertos das rodadas 3 e 4 (fronteira do projeto inteiro, leitura sem texto, base sem Data-base, linha de interpretação cortada)
+REPO=$1; W=$2; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; PY="/usr/bin/python3 -B"; MK=$(dirname $0)/mkproj.sh; rm -rf $W; mkdir -p $W
+h() { find $1/sdd -type f -exec shasum -a 256 {} + | sort | shasum -a 256 | cut -c1-16; }
+echo "### N1 fronteira: escrita em node_modules/, .DS_Store e ~ fora de sdd/ (RTC vigia o projeto inteiro)"
+set -- $(DIRREL=reviews bash $MK $REPO real-creditos-cbs $W/f); REL=$1; P=$W/f
+SELO=$($PY $R fronteira --snapshot $P $W/estado.json | sed -n 's/.*→ selo: //p')
+echo x >> $REL; mkdir -p $P/node_modules/x $P/src; echo y > $P/node_modules/x/i.js; echo z > $P/src/app.py; touch $P/.DS_Store
+$PY $R fronteira --comparar $P $W/estado.json $REL --selo $SELO; echo "comparar exit=$?"
+echo "-- controle: só .git muda (fica de fora)"; mkdir -p $P/.git; SELO=$($PY $R fronteira --snapshot $P $W/estado2.json | sed -n 's/.*→ selo: //p'); echo x >> $REL; echo ref > $P/.git/HEAD
+$PY $R fronteira --comparar $P $W/estado2.json $REL --selo $SELO | tail -1; echo "comparar exit=${PIPESTATUS[0]}"
+echo "-- NBC (fora do AT; segue a F79 s2): escrita em node_modules/"; NR=$REPO/.agents/skills/sdd-nbc-review/scripts/nbc_review.py; N=$W/nbc; mkdir -p $N/sdd/reports; $PY $NR instalar $N >/dev/null
+SELO=$($PY $NR fronteira --snapshot $N $W/estado3.json | sed -n 's/.*→ selo: //p'); echo r > $N/sdd/reports/NBC_REVIEW_X.md; mkdir -p $N/node_modules; echo y > $N/node_modules/i.js
+$PY $NR fronteira --comparar $N $W/estado3.json $N/sdd/reports/NBC_REVIEW_X.md --selo $SELO | tail -1; echo "comparar exit=${PIPESTATUS[0]}"
+
+echo "### N2 Leitura B sem texto (a linha seguinte é a Força/Decisão)"
+set -- $(DIRREL=reviews bash $MK $REPO sintetico-conflito-proprio $W/l); REL=$1; DEF=$2; P=$W/l
+/usr/bin/python3 -I -c "import sys,re;p=sys.argv[1];t=open(p,encoding='utf-8').read();n=re.sub(r'(\*\*Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:\*\*)[^\n]*', r'\1', t);assert n!=t;open(p,'w',encoding='utf-8').write(n)" $REL
+grep -n "Leitura B" -A1 $REL
+$PY $R conferir $REL $DEF --fase revisor --hoje 2026-12-21 --raiz $P | grep "Leitura\|vazia\|RESULTADO"; echo "conferir exit=${PIPESTATUS[0]}"
+H1=$(h $P); $PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-21T09:00Z --motivo "a NT 009 vale" --leitura NFSE-LEIAUTE-NT009-PRODUCAO --raiz $P | tail -2; echo "registrar exit=${PIPESTATUS[0]} · sdd/ mudou? $([ "$H1" = "$(h $P)" ] && echo não || echo SIM)"
+cp $DEF $W/def.bak; $PY $R aplicar $REL $DEF --raiz $P | tail -2; echo "aplicar exit=${PIPESTATUS[0]}"; diff $W/def.bak $DEF | grep Premissa
+echo "-- variante: Leitura B só com espaços e um traço"
+set -- $(DIRREL=reviews bash $MK $REPO sintetico-conflito-proprio $W/l2); REL=$1; DEF=$2; P=$W/l2
+/usr/bin/python3 -I -c "import sys,re;p=sys.argv[1];t=open(p,encoding='utf-8').read();n=re.sub(r'(\*\*Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:\*\*)[^\n]*', r'\1  —', t);assert n!=t;open(p,'w',encoding='utf-8').write(n)" $REL
+$PY $R conferir $REL $DEF --fase revisor --hoje 2026-12-21 --raiz $P | grep "Leitura\|vazia\|RESULTADO"; echo "conferir exit=${PIPESTATUS[0]}"
+
+echo "### N3 base sem a linha Data-base (a outra datada)"
+for b in rtc-documentos-fiscais rtc-legislacao; do
+  set -- $(DIRREL=reviews bash $MK $REPO real-creditos-cbs $W/d-$b); REL=$1; DEF=$2; P=$W/d-$b
+  sed -i '' '/\*\*Data-base:\*\*/d' $P/sdd/kb/$b/index.md; echo "-- $b sem Data-base"
+  $PY $R conferir $REL $DEF --fase revisor --hoje 2026-12-21 --raiz $P | grep -i "data-base\|RESULTADO" | head -3; echo "conferir exit=${PIPESTATUS[0]}"
+  $PY $R funil $P | tail -1; echo "funil exit=${PIPESTATUS[0]}"
+done
+echo "-- Data-base com data impossível"
+set -- $(DIRREL=reviews bash $MK $REPO real-creditos-cbs $W/d-x); REL=$1; DEF=$2; P=$W/d-x
+sed -i '' 's/\*\*Data-base:\*\* 2026-12-19/**Data-base:** 2026-13-45/' $P/sdd/kb/rtc-legislacao/index.md; grep "Data-base" $P/sdd/kb/rtc-legislacao/index.md
+$PY $R conferir $REL $DEF --fase revisor --hoje 2026-12-21 --raiz $P 2>&1 | grep -i "data-base\|RESULTADO\|Traceback\|Error" | head -3; echo "conferir exit=${PIPESTATUS[0]}"
+
+echo "### N4 linha de interpretação cortada (menos de 9 colunas)"
+set -- $(DIRREL=reviews bash $MK $REPO sintetico-conflito-proprio $W/i); REL=$1; DEF=$2; P=$W/i
+$PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z --motivo "a NT 009 vale" --leitura NFSE-LEIAUTE-NT009-PRODUCAO --raiz $P | tail -1; $PY $R aplicar $REL $DEF --raiz $P | tail -1
+I=$P/sdd/kb/rtc-proprio/interpretacoes.md
+/usr/bin/python3 -I -c "import sys;p=sys.argv[1];t=open(p,encoding='utf-8').read();n=t.replace(' | sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md | válida |',' | válida |');assert n!=t;open(p,'w',encoding='utf-8').write(n)" $I
+grep "^| PROP" $I; $PY $R funil $P | grep INTERPRETA; $PY $R conferir $REL $DEF --fase final --hoje 2026-12-21 --raiz $P | grep "interpreta\|RESULTADO"
+echo "### N5 DEFINE em CRLF: premissa sem caminho reprova; aplicar 2x não duplica"
+set -- $(DIRREL=reviews bash $MK $REPO sintetico-icms-2029 $W/c); REL=$1; DEF=$2; P=$W/c
+/usr/bin/python3 -I -c "import sys;p=sys.argv[1];b=open(p,'rb').read().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n');open(p,'wb').write(b)" $DEF
+$PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z --motivo "aceito" --raiz $P | tail -1
+$PY $R aplicar $REL $DEF --raiz $P | tail -1; $PY $R aplicar $REL $DEF --raiz $P | tail -1; echo "linhas de premissa: $(grep -c 'Premissa tributária' $DEF) · linhas sem CR: $(grep -vc $'\r$' $DEF)"
+/usr/bin/python3 -I -c "import sys,re;p=sys.argv[1];t=open(p,'rb').read();n=re.sub(rb' \xc2\xb7 sdd/reviews/RTC_REVIEW_ICMS_TRANSICAO.md\r\n', b'\r\n', t, count=1);assert n!=t;open(p,'wb').write(n)" $DEF
+$PY $R conferir $REL $DEF --fase final --hoje 2026-12-21 --raiz $P | grep "Premissa\|caminho\|RESULTADO"
+---- complemento (N1, só .git muda; N2, o que o registrar gravou):
+$ P=<wnovos>/l (N2: Leitura B sem texto, depois do registrar); grep "^| PROP" $P/sdd/kb/rtc-proprio/interpretacoes.md; rtc_review.py funil $P | grep INTERPRETA
+| PROP-NFSE-PF-SEM-GRUPO | eb0b4b9b83e2a9a80c3a6eeccf9ee99c7a1d04113382a17e7e1a7a0c741aef23 | NFSE-LEIAUTE-NT009-PRODUCAO | 2026-12-19 | Av | 2026-12-21T09:00Z | a NT 009 vale | sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md | válida |
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura NFSE-LEIAUTE-NT009-PRODUCAO · válida
+$ P=<wnovos>/i (N4: linha sem a coluna Relatório); rtc_review.py funil $P | grep -c INTERPRETA
+0

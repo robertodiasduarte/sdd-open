@@ -1,0 +1,34 @@
+$ (cd <c2>/p001b, cópia dos arquivos rastreados) printf "#" >> .agents/skills/sdd-rtc-review/scripts/motor_revisao.py; teste de divergência; rtc_review.py funil com a cópia adulterada; gerador; teste de novo
+RESULTADO: MOTOR DIVERGENTE — 1 skill(s)
+
+
+======================================================================
+FAIL: test_at001_um_byte_diferente_na_copia_reprova_citando_a_skill (test_f87_motor_comum.Divergencia) (skill='sdd-nbc-review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: 'sdd-rtc-review' unexpectedly found in '  → : a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador\n  → sdd-rtc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador\n' :   → sdd-nbc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+  → sdd-rtc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 2 skill(s)
+
+
+======================================================================
+FAIL: test_at001_um_byte_diferente_na_copia_reprova_citando_a_skill (test_f87_motor_comum.Divergencia) (skill='sdd-rtc-review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: 'sdd-nbc-review' unexpectedly found in '  → sdd-nbc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador\n  → : a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador\n' :   → sdd-nbc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+  → sdd-rtc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 2 skill(s)
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.111s
+
+FAILED (failures=4)
+--- funil com a cópia adulterada:
+  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+exit=0
+RESULTADO: MOTOR GERADO — 2 skills
+Ran 8 tests in 1.026s
+
+OK

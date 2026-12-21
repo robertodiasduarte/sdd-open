@@ -42,7 +42,7 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-MOTOR_SHA256 = "1436481e-7c9dfa9c-512ea85b-8d8133da-d1903f7a-ce4b3b99-2be31db6-27952fa5"
+MOTOR_SHA256 = "995a80ec-42071590-b9d94e27-16d97104-d8d02474-93bad644-4c7aa62c-33d3ccda"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 

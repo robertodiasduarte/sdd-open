@@ -1,0 +1,109 @@
+$ bash <c2>/probes/at005.sh <c2>/prepo <c2>/w005 <c2>/oracle/at005_oracle.py
++ REPO=<temporario>/c2/prepo
++ W=<temporario>/c2/w005
++ O=<temporario>/c2/oracle/at005_oracle.py
++ rm -rf <temporario>/c2/w005
++ mkdir -p <temporario>/c2/w005/p/sdd
++ R=<temporario>/c2/prepo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
++ /usr/bin/python3 -B <temporario>/c2/prepo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar <temporario>/c2/w005/p
++ tail -1
+RESULTADO: INSTALADO — 2 bases, 96 regras
++ printf -- '---\nregra: ZZAVAL-SEM-FAMILIA\ntitulo: regra plantada sem familia\nvigencia:\n  de: 2026-01-01\n  ate: null\nfonte:\n  id: X\n  localizador: y\nstatus: confirmado\nconflito_com: []\n---\n\n# ZZAVAL\n'
++ printf -- '---\nregra: ZZAVAL-VELHA\ntitulo: plantada fora\nvigencia:\n  de: 2020-01-01\n  ate: 2020-12-31\nfonte:\n  id: X\n  localizador: y\nstatus: confirmado\nconflito_com: []\n---\n\n# ZZ\n'
++ mkdir -p <temporario>/c2/w005/p/sdd/kb/rtc-proprio/rules
++ printf -- '---\nregra: PROP-AVAL-DENTRO\ntitulo: propria dentro\nvigencia:\n  de: 2026-01-01\n  ate: null\nfonte:\n  id: ESC\n  localizador: z\nstatus: premissa\nconflito_com: []\n---\n\n# P\n'
++ printf -- '---\nregra: PROP-AVAL-FORA\ntitulo: propria fora\nvigencia:\n  de: 2019-01-01\n  ate: 2019-12-31\nfonte:\n  id: ESC\n  localizador: z\nstatus: premissa\nconflito_com: []\n---\n\n# P\n'
++ /usr/bin/python3 -I <temporario>/c2/oracle/at005_oracle.py <temporario>/c2/prepo/.agents/skills/sdd-rtc-review/scripts/rtc_review.py <temporario>/c2/w005/p
+2026-12-01..aberto ['regular'] ['nfe', 'nfce']: esperado 90 · funil 90 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 90 de 100 regras (período de 2026-12-01 até aberto · regimes regular · documentos nfe, nfce)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+2029-01-01..2029-12-31 ['simples'] ['nfse']: esperado 54 · funil 54 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 54 de 100 regras (período de 2029-01-01 até 2029-12-31 · regimes simples · documentos nfse)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+2027-01-01..aberto ['mei'] ['nenhum']: esperado 63 · funil 63 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 63 de 100 regras (período de 2027-01-01 até aberto · regimes mei · documentos nenhum)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+2033-01-01..aberto ['simples-por-fora'] ['cte', 'bpe']: esperado 53 · funil 53 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 53 de 100 regras (período de 2033-01-01 até aberto · regimes simples-por-fora · documentos cte, bpe)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+2026-01-01..2026-03-31 ['regular', 'simples'] ['nfe']: esperado 26 · funil 26 · faltam [] · sobram [] · marca errada [] · marca indevida [] → OK
+   RESULTADO: FUNIL — 26 de 100 regras (período de 2026-01-01 até 2026-03-31 · regimes regular, simples · documentos nfe)
+   marcada: ZZAVAL-SEM-FAMILIA → regra plantada sem familia · confirmado · rtc-legislacao · data-base 2026-12-19 · sem alcance
+   marcada: PROP-AVAL-DENTRO → propria dentro · premissa · rtc-proprio · regra sua
+ORÁCULO: OK
+exit=0
+
+---- script probes/at005.sh:
+set -x
+REPO=$1; W=$2; O=$3; rm -rf $W; mkdir -p $W/p/sdd; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
+/usr/bin/python3 -B $R instalar $W/p | tail -1
+# regra com família fora do alcance.json, dentro e fora de vigência
+printf -- "---\nregra: ZZAVAL-SEM-FAMILIA\ntitulo: regra plantada sem familia\nvigencia:\n  de: 2026-01-01\n  ate: null\nfonte:\n  id: X\n  localizador: y\nstatus: confirmado\nconflito_com: []\n---\n\n# ZZAVAL\n" > $W/p/sdd/kb/rtc-legislacao/rules/ZZAVAL-SEM-FAMILIA.md
+printf -- "---\nregra: ZZAVAL-VELHA\ntitulo: plantada fora\nvigencia:\n  de: 2020-01-01\n  ate: 2020-12-31\nfonte:\n  id: X\n  localizador: y\nstatus: confirmado\nconflito_com: []\n---\n\n# ZZ\n" > $W/p/sdd/kb/rtc-legislacao/rules/ZZAVAL-VELHA.md
+# regras da rtc-proprio: uma cruzando, outra antes do período
+mkdir -p $W/p/sdd/kb/rtc-proprio/rules
+printf -- "---\nregra: PROP-AVAL-DENTRO\ntitulo: propria dentro\nvigencia:\n  de: 2026-01-01\n  ate: null\nfonte:\n  id: ESC\n  localizador: z\nstatus: premissa\nconflito_com: []\n---\n\n# P\n" > $W/p/sdd/kb/rtc-proprio/rules/PROP-AVAL-DENTRO.md
+printf -- "---\nregra: PROP-AVAL-FORA\ntitulo: propria fora\nvigencia:\n  de: 2019-01-01\n  ate: 2019-12-31\nfonte:\n  id: ESC\n  localizador: z\nstatus: premissa\nconflito_com: []\n---\n\n# P\n" > $W/p/sdd/kb/rtc-proprio/rules/PROP-AVAL-FORA.md
+/usr/bin/python3 -I $O $R $W/p
+---- oracle/at005_oracle.py:
+"""Oráculo independente do funil (AT-005): lê as regras e o alcance.json do projeto e compara com a saída do funil."""
+import json, os, re, subprocess, sys
+R, P = sys.argv[1], sys.argv[2]
+KB = os.path.join(P, "sdd", "kb")
+def fm(path):
+    t = open(path, encoding="utf-8").read()
+    m = re.match(r"---\n(.*?)\n---", t, re.S); f = m.group(1)
+    rid = re.search(r"^regra:\s*(\S+)", f, re.M).group(1)
+    de = re.search(r"^\s+de:\s*(\S+)", f, re.M); ate = re.search(r"^\s+ate:\s*(\S+)", f, re.M)
+    de = de.group(1) if de else None; ate = ate.group(1) if ate else None
+    return rid, (None if de in (None, "null") else de), (None if ate in (None, "null") else ate)
+def cruza(de, ate, ini, fim):
+    return (de is None or fim is None or de <= fim) and (ate is None or ate >= ini)
+def familia(rid, fams):
+    best = None
+    for f in fams:
+        p = f["prefixo"]
+        if rid == p or rid.startswith(p + "-"):
+            if best is None or len(p) > len(best["prefixo"]): best = f
+    return best
+def vale(v, escolhidos): return v == "todos" or bool(set(v) & set(escolhidos))
+CENARIOS = [("2026-12-01", None, ["regular"], ["nfe", "nfce"]), ("2029-01-01", "2029-12-31", ["simples"], ["nfse"]),
+            ("2027-01-01", None, ["mei"], ["nenhum"]), ("2033-01-01", None, ["simples-por-fora"], ["cte", "bpe"]),
+            ("2026-01-01", "2026-03-31", ["regular", "simples"], ["nfe"])]
+falhas = 0
+for ini, fim, regs, docs in CENARIOS:
+    open(os.path.join(P, "sdd", "RTC_ESCOPO.md"), "w").write(
+        f"# E\n\n- **Período:** de {ini} até {fim or 'aberto'}\n- **Regimes:** {', '.join(regs)}\n- **Documentos:** {', '.join(docs)}\n")
+    esperado = {}
+    for base in ("rtc-legislacao", "rtc-documentos-fiscais"):
+        fams = json.load(open(os.path.join(KB, base, "alcance.json")))["familias"]
+        for n in sorted(os.listdir(os.path.join(KB, base, "rules"))):
+            rid, de, ate = fm(os.path.join(KB, base, "rules", n))
+            if not cruza(de, ate, ini, fim): continue
+            f = familia(rid, fams)
+            if f is None: esperado[rid] = "sem alcance"
+            elif vale(f["regimes"], regs) and vale(f["documentos"], docs): esperado[rid] = ""
+    pr = os.path.join(KB, "rtc-proprio", "rules")
+    if os.path.isdir(pr):
+        for n in sorted(os.listdir(pr)):
+            rid, de, ate = fm(os.path.join(pr, n))
+            if cruza(de, ate, ini, fim): esperado[rid] = "regra sua"
+    out = subprocess.run(["/usr/bin/python3", "-B", R, "funil", P], capture_output=True, text=True).stdout
+    obtido = {}
+    for linha in out.splitlines():
+        m = re.match(r"^  → ([A-Z0-9][A-Z0-9.\-]*) · (.*)$", linha)
+        if m: obtido[m.group(1)] = m.group(2)
+    faltam = sorted(set(esperado) - set(obtido)); sobram = sorted(set(obtido) - set(esperado))
+    marca_errada = [r for r, mk in esperado.items() if mk and r in obtido and mk not in obtido[r]]
+    marca_indevida = [r for r, mk in esperado.items() if not mk and r in obtido and ("sem alcance" in obtido[r] or "regra sua" in obtido[r])]
+    ok = not (faltam or sobram or marca_errada or marca_indevida)
+    falhas += not ok
+    print(f"{ini}..{fim or 'aberto'} {regs} {docs}: esperado {len(esperado)} · funil {len(obtido)} · faltam {faltam} · sobram {sobram} · marca errada {marca_errada} · marca indevida {marca_indevida} → {'OK' if ok else 'DIVERGE'}")
+    print("   " + out.strip().splitlines()[-1])
+    for r, mk in esperado.items():
+        if mk: print(f"   marcada: {r} → {obtido.get(r, 'AUSENTE')}")
+print("ORÁCULO:", "OK" if not falhas else f"{falhas} cenário(s) divergem")

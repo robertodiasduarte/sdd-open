@@ -1192,5 +1192,63 @@ class RevisaoExterna4(Rtc):
         self.reprova(caso, self.original(caso), "rtc-legislacao", "Data-base")
 
 
+# ── observações LOW do avaliador de contexto fresco (ciclo 2), fechadas antes do recibo do gate ────────────────
+
+class Avaliador2(Rtc):
+    CASO = "sintetico-conflito-proprio"
+
+    def escolhe(self, rel: Path, **campos) -> tuple:
+        args = {"--quem": QUEM, "--motivo": "a NT 009 está em produção", "--leitura": "NFSE-LEIAUTE-NT009-PRODUCAO"}
+        args.update(campos)
+        return self.rtc("registrar", rel, "A1", "aplicar", "--quando", QUANDO,
+                        *[x for k, v in args.items() for x in (k, v)])
+
+    def test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo(self):
+        # O1: "–", "--" e "n/a" eram gravados como se fossem um motivo ou um nome
+        self.projeto(self.CASO)
+        rel = self.relatorio(self.CASO)
+        for campo in ("--quem", "--motivo"):
+            for valor in ("–", "--", "n/a", "N/A", "n.a."):
+                with self.subTest(campo=campo, valor=valor):
+                    antes = sha_arvore(self.p / "sdd")
+                    rc, out = self.escolhe(rel, **{campo: valor})
+                    self.assertEqual(rc, 1, out)
+                    self.assertIn("DECISÃO NÃO GRAVADA", out)
+                    self.assertEqual(sha_arvore(self.p / "sdd"), antes)
+
+    def test_at013_escolha_de_leitura_sem_texto_nao_grava(self):
+        # O2: o registrar gravava a interpretação de uma leitura cujo texto estava vazio (o conferir reprovava depois)
+        self.projeto(self.CASO)
+        texto = self.original(self.CASO)
+        b = re.search(r"(?m)^- \*\*Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:\*\*.*$", texto).group(0)
+        rel = self.relatorio(self.CASO, texto.replace(b, "- **Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:**"))
+        antes = sha_arvore(self.p / "sdd")
+        rc, out = self.escolhe(rel)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("DECISÃO NÃO GRAVADA", out)
+        self.assertIn("vazia", out)
+        self.assertEqual(sha_arvore(self.p / "sdd"), antes)
+
+    def test_at013_linha_sem_a_coluna_relatorio_e_incompleta_e_aparece_no_funil(self):
+        # O3: com 8 colunas, o "válida" caía na coluna Relatório e a linha virava "substituída", sumindo do funil
+        self.projeto(self.CASO)
+        rel = self.relatorio(self.CASO)
+        self.assertEqual(self.escolhe(rel)[0], 0)
+        cam = self.p / "sdd" / "kb" / "rtc-proprio" / "interpretacoes.md"
+        linhas = cam.read_text(encoding="utf-8").splitlines(True)
+        i = next(k for k, l in enumerate(linhas) if l.startswith("| PROP-NFSE-PF-SEM-GRUPO |"))
+        celulas = linhas[i].strip().strip("|").split("|")
+        del celulas[7]
+        self.assertEqual(len(celulas), 8)
+        linhas[i] = "|" + "|".join(celulas) + "|\n"
+        cam.write_text("".join(linhas), encoding="utf-8")
+        rc, out = self.rtc("funil", self.p)
+        self.assertIn("leitura NFSE-LEIAUTE-NT009-PRODUCAO · incompleta", out)
+        rc, out = self.conferir(self.CASO, self.relatorio(self.CASO))
+        self.assertEqual(rc, 1, out)
+        self.assertIn("interpretação incompleta de PROP-NFSE-PF-SEM-GRUPO", out)
+        self.assertNotIn("falta ,", out)
+
+
 if __name__ == "__main__":
     unittest.main()

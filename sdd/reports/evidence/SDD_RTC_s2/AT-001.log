@@ -1,0 +1,16 @@
+# AT-001 — verde sobre o código final (commit 6d2c05ed)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at001 -v
+
+test_at001_entrada_nao_executa_bytecode_velho_do_motor (test_f87_motor_comum.Divergencia.test_at001_entrada_nao_executa_bytecode_velho_do_motor) ... ok
+test_at001_entrada_recusa_motor_alterado (test_f87_motor_comum.Divergencia.test_at001_entrada_recusa_motor_alterado) ... ok
+test_at001_fonte_mudada_sem_rodar_o_gerador_reprova_as_duas (test_f87_motor_comum.Divergencia.test_at001_fonte_mudada_sem_rodar_o_gerador_reprova_as_duas) ... ok
+test_at001_fonte_nao_tem_nada_de_um_tema (test_f87_motor_comum.Divergencia.test_at001_fonte_nao_tem_nada_de_um_tema) ... ok
+test_at001_gerador_reescreve_so_as_copias_e_duas_rodadas_dao_o_mesmo_sha (test_f87_motor_comum.Divergencia.test_at001_gerador_reescreve_so_as_copias_e_duas_rodadas_dao_o_mesmo_sha) ... ok
+test_at001_o_motor_do_repositorio_esta_igual_nas_duas_skills (test_f87_motor_comum.Divergencia.test_at001_o_motor_do_repositorio_esta_igual_nas_duas_skills) ... ok
+test_at001_sha_da_entrada_desatualizado_reprova (test_f87_motor_comum.Divergencia.test_at001_sha_da_entrada_desatualizado_reprova) ... ok
+test_at001_um_byte_diferente_na_copia_reprova_citando_a_skill (test_f87_motor_comum.Divergencia.test_at001_um_byte_diferente_na_copia_reprova_citando_a_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.763s
+
+OK

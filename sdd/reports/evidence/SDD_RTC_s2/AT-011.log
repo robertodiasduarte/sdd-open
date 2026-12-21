@@ -1,0 +1,11 @@
+# AT-011 — verde sobre o código final (commit 6d2c05ed)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at011 -v
+
+test_at011_fora_da_jurisdicao_sem_a_linha_reprova (test_f87_rtc_review.Alarme.test_at011_fora_da_jurisdicao_sem_a_linha_reprova) ... ok
+test_at011_is_sozinho_e_receita_nao_disparam (test_f87_rtc_review.Alarme.test_at011_is_sozinho_e_receita_nao_disparam) ... ok
+test_at011_na_com_termo_do_alarme_reprova_citando_o_termo (test_f87_rtc_review.Alarme.test_at011_na_com_termo_do_alarme_reprova_citando_o_termo) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.782s
+
+OK

@@ -1,0 +1,124 @@
+$ bash <c2>/probes/at001.sh <c2>/p001   # p001 = cópia dos arquivos rastreados (HEAD 6d2c05ed); script ecoado por set -x
++ set -x
++ R=<temporario>/c2/p001
++ cd <temporario>/c2/p001
++ G='/usr/bin/python3 scripts/gerar-motor-revisao.py'
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+RESULTADO: MOTOR IGUAL — 2 skills
++ echo exit=0
+exit=0
++ cp .agents/skills/sdd-nbc-review/scripts/motor_revisao.py <temporario>/c2/tmp/x.bak
++ printf '#'
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+  → sdd-nbc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 1 skill(s)
++ echo exit=1
+exit=1
++ /usr/bin/python3 -B -m unittest tests.test_f87_motor_comum.Divergencia.test_at001_o_motor_do_repositorio_esta_igual_nas_duas_skills
++ tail -3
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
++ /usr/bin/python3 scripts/gerar-motor-revisao.py
+  → sdd-nbc-review: motor copiado e MOTOR_SHA256 gravado
+  → sdd-rtc-review: motor copiado e MOTOR_SHA256 gravado
+RESULTADO: MOTOR GERADO — 2 skills
++ echo exit=0
+exit=0
++ python3 -
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+  → sdd-rtc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 1 skill(s)
++ echo exit=1
+exit=1
++ /usr/bin/python3 scripts/gerar-motor-revisao.py
++ printf '\n# mudanca\n'
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+  → sdd-nbc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+  → sdd-rtc-review: a cópia do motor ou a linha MOTOR_SHA256 da entrada difere da fonte; rode o gerador
+RESULTADO: MOTOR DIVERGENTE — 2 skill(s)
++ echo exit=1
+exit=1
++ /usr/bin/python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py funil /nao-existe
+  → sdd/RTC_ESCOPO.md não existe
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
++ echo exit=3
+exit=3
++ find . -type f -not -path './.git/*' -exec shasum -a 256 '{}' +
++ sort -k2
++ /usr/bin/python3 scripts/gerar-motor-revisao.py
+  → sdd-nbc-review: motor copiado e MOTOR_SHA256 gravado
+  → sdd-rtc-review: motor copiado e MOTOR_SHA256 gravado
+RESULTADO: MOTOR GERADO — 2 skills
++ echo exit=0
+exit=0
++ shasum -a 256 .agents/skills/sdd-nbc-review/scripts/motor_revisao.py .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+787dd0b948817397a385f3ad8e0b34263971597173f8a9b69ec2d5c330383a3c  .agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+787dd0b948817397a385f3ad8e0b34263971597173f8a9b69ec2d5c330383a3c  .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
++ find . -type f -not -path './.git/*' -exec shasum -a 256 '{}' +
++ sort -k2
++ /usr/bin/python3 scripts/gerar-motor-revisao.py
+  → sdd-nbc-review: motor copiado e MOTOR_SHA256 gravado
+  → sdd-rtc-review: motor copiado e MOTOR_SHA256 gravado
+RESULTADO: MOTOR GERADO — 2 skills
++ echo exit=0
+exit=0
++ shasum -a 256 .agents/skills/sdd-nbc-review/scripts/motor_revisao.py .agents/skills/sdd-rtc-review/scripts/motor_revisao.py scripts/motor_revisao.py
+787dd0b948817397a385f3ad8e0b34263971597173f8a9b69ec2d5c330383a3c  .agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+787dd0b948817397a385f3ad8e0b34263971597173f8a9b69ec2d5c330383a3c  .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+787dd0b948817397a385f3ad8e0b34263971597173f8a9b69ec2d5c330383a3c  scripts/motor_revisao.py
++ find . -type f -not -path './.git/*' -exec shasum -a 256 '{}' +
++ sort -k2
++ echo '--- arquivos mudados pela 1a rodada do gerador:'
+--- arquivos mudados pela 1a rodada do gerador:
++ diff <temporario>/c2/tmp/aval_antes.txt <temporario>/c2/tmp/aval_meio.txt
++ grep '^>'
++ awk '{print $3}'
+./.agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+./.agents/skills/sdd-nbc-review/scripts/nbc_review.py
+./.agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+./.agents/skills/sdd-rtc-review/scripts/rtc_review.py
++ echo '--- arquivos mudados pela 2a rodada:'
+--- arquivos mudados pela 2a rodada:
++ diff <temporario>/c2/tmp/aval_meio.txt <temporario>/c2/tmp/aval_depois.txt
++ grep '^>'
++ awk '{print $3}'
++ echo '(fim)'
+(fim)
++ /usr/bin/python3 scripts/gerar-motor-revisao.py --conferir
+RESULTADO: MOTOR IGUAL — 2 skills
++ echo exit=0
+exit=0
+exit=0
+
+---- script probes/at001.sh:
+set -x
+R=$1; cd "$R"; G="/usr/bin/python3 scripts/gerar-motor-revisao.py"
+$G --conferir; echo "exit=$?"
+# 1 byte na cópia da NBC
+cp .agents/skills/sdd-nbc-review/scripts/motor_revisao.py <temporario>/c2/tmp/x.bak 2>/dev/null || true
+printf '#' >> .agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+$G --conferir; echo "exit=$?"
+/usr/bin/python3 -B -m unittest tests.test_f87_motor_comum.Divergencia.test_at001_o_motor_do_repositorio_esta_igual_nas_duas_skills 2>&1 | tail -3
+$G; echo "exit=$?"
+# 1 byte trocado no meio da cópia da RTC (mesmo tamanho)
+python3 - <<'P'
+p=".agents/skills/sdd-rtc-review/scripts/motor_revisao.py"; b=bytearray(open(p,"rb").read()); i=len(b)//2; b[i]=b[i]^1; open(p,"wb").write(b)
+P
+$G --conferir; echo "exit=$?"
+$G >/dev/null
+# fonte mudada sem rodar o gerador
+printf '\n# mudanca\n' >> scripts/motor_revisao.py
+$G --conferir; echo "exit=$?"
+# entrada recusa motor alterado? (rodar a skill com cópia divergente)
+/usr/bin/python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py funil /nao-existe; echo "exit=$?"
+# gerador: fotografa a árvore, roda 2x, compara
+find . -type f -not -path './.git/*' -exec shasum -a 256 {} + | sort -k2 > <temporario>/c2/tmp/aval_antes.txt
+$G; echo "exit=$?"; shasum -a 256 .agents/skills/*/scripts/motor_revisao.py
+find . -type f -not -path './.git/*' -exec shasum -a 256 {} + | sort -k2 > <temporario>/c2/tmp/aval_meio.txt
+$G; echo "exit=$?"; shasum -a 256 .agents/skills/*/scripts/motor_revisao.py scripts/motor_revisao.py
+find . -type f -not -path './.git/*' -exec shasum -a 256 {} + | sort -k2 > <temporario>/c2/tmp/aval_depois.txt
+echo "--- arquivos mudados pela 1a rodada do gerador:"; diff <temporario>/c2/tmp/aval_antes.txt <temporario>/c2/tmp/aval_meio.txt | grep '^>' | awk '{print $3}'
+echo "--- arquivos mudados pela 2a rodada:"; diff <temporario>/c2/tmp/aval_meio.txt <temporario>/c2/tmp/aval_depois.txt | grep '^>' | awk '{print $3}'; echo "(fim)"
+$G --conferir; echo "exit=$?"

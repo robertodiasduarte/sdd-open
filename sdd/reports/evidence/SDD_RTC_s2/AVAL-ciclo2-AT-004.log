@@ -1,0 +1,116 @@
+$ bash <c2>/probes/at004.sh <c2>/prepo <c2>/w004
+== caso: escopo ausente
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: sem período
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: sem início
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: sem regime
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: sem documento
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: fim antes do início
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: regime fora da lista
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: um regime válido e um fora da lista
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: documento fora da lista
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: data impossível
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: linha Período ausente
+--- funil:
+  → faça as 3 perguntas (período, regimes, documentos), grave sdd/RTC_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+funil exit=3 · linhas com id de regra: 0
+RESULTADO: ESCOPO AUSENTE
+conferir exit=3 · linhas com id de regra: 0
+== caso: válido: vários valores e fim aberto
+--- funil:
+  → ZFM-ALC-SUSP-IMPORT · Suspensão na importação pela indústria incentivada: ZFM desde 2026, ALC desde 2027 · confirmado · rtc-legislacao · data-base 2026-12-19
+RESULTADO: FUNIL — 84 de 96 regras (período de 2027-01-01 até aberto · regimes regular, simples, mei · documentos nfe, nfse, nenhum)
+funil exit=0 · linhas com id de regra: 84
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+conferir exit=1 · linhas com id de regra: 0
+== caso: válido: fim fechado
+--- funil:
+  → ZFM-ALC-SUSP-IMPORT · Suspensão na importação pela indústria incentivada: ZFM desde 2026, ALC desde 2027 · confirmado · rtc-legislacao · data-base 2026-12-19
+RESULTADO: FUNIL — 54 de 96 regras (período de 2027-01-01 até 2027-12-31 · regimes simples-por-fora · documentos cte, bpe)
+funil exit=0 · linhas com id de regra: 54
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+conferir exit=1 · linhas com id de regra: 0
+exit=0
+
+---- script probes/at004.sh:
+REPO=$1; W=$2; rm -rf $W; mkdir -p $W/p/sdd/features $W/p/sdd/reports; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; PY="/usr/bin/python3 -B"
+$PY $R instalar $W/p >/dev/null
+printf "# DEFINE: X\n\n## Acceptance Tests\n\n| AT-001 | a nota fiscal com CBS |\n" > $W/p/sdd/features/DEFINE_X.md
+cp $REPO/.agents/skills/sdd-rtc-review/evals/relatorios/sintetico-extrato.md $W/p/sdd/reports/RTC_REVIEW_X.md
+roda() { echo "== caso: $1"; echo "--- funil:"; $PY $R funil $W/p > $W/out.txt 2>&1; rc=$?; tail -2 $W/out.txt; echo "funil exit=$rc · linhas com id de regra: $(grep -c '^  → [A-Z0-9-]* · ' $W/out.txt)"
+  $PY $R conferir $W/p/sdd/reports/RTC_REVIEW_X.md $W/p/sdd/features/DEFINE_X.md --fase revisor --hoje 2026-12-21 > $W/out.txt 2>&1; rc=$?; tail -1 $W/out.txt; echo "conferir exit=$rc · linhas com id de regra: $(grep -c '^  → [A-Z0-9-]* · ' $W/out.txt)"; }
+E=$W/p/sdd/RTC_ESCOPO.md
+rm -f $E; roda "escopo ausente"
+esc() { printf "# Escopo RTC do projeto\n\n- **Período:** %s\n- **Regimes:** %s\n- **Documentos:** %s\n" "$1" "$2" "$3" > $E; }
+esc "" "regular" "nfe"; roda "sem período"
+esc "até 2027-12-31" "regular" "nfe"; roda "sem início"
+esc "de 2027-01-01 até aberto" "" "nfe"; roda "sem regime"
+esc "de 2027-01-01 até aberto" "regular" ""; roda "sem documento"
+esc "de 2027-06-01 até 2027-01-01" "regular" "nfe"; roda "fim antes do início"
+esc "de 2027-01-01 até aberto" "lucro-real" "nfe"; roda "regime fora da lista"
+esc "de 2027-01-01 até aberto" "regular, presumido" "nfe"; roda "um regime válido e um fora da lista"
+esc "de 2027-01-01 até aberto" "regular" "nf3e"; roda "documento fora da lista"
+esc "de 2027-02-30 até aberto" "regular" "nfe"; roda "data impossível"
+printf "# Escopo\n\n- **Regimes:** regular\n- **Documentos:** nfe\n" > $E; roda "linha Período ausente"
+esc "de 2027-01-01 até aberto" "regular, simples, mei" "nfe, nfse, nenhum"; roda "válido: vários valores e fim aberto"
+esc "de 2027-01-01 até 2027-12-31" "simples-por-fora" "cte, bpe"; roda "válido: fim fechado"

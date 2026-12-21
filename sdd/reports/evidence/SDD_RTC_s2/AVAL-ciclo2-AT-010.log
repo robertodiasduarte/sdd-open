@@ -1,0 +1,71 @@
+$ bash <c2>/probes/at010.sh <c2>/prepo <c2>/w010 <c2>/oracle
+== B0 controle: relatório gravado (--hoje 2026-12-21): exit=0 (esperado 0) → OK
+     → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== B1 60 dias, sem aviso (--hoje 2027-02-17): exit=0 (esperado 0) → OK
+     → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== B2 61 dias, sem aviso (--hoje 2027-02-18): exit=1 (esperado 1) → OK
+     → base com 61 dias (mais de 60): a 1ª linha depois do título tem de ser o aviso '> ⚠️ Base com 61 dias: pode haver nota técnica nova depois de 2026-12-19. …'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== B3 61 dias, aviso na 1a linha depois do título (--hoje 2027-02-18): exit=0 (esperado 0) → OK
+     → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== B4 61 dias, aviso presente mas não na 1a linha depois do título (--hoje 2027-02-18): exit=1 (esperado 1) → OK
+     → base com 61 dias (mais de 60): a 1ª linha depois do título tem de ser o aviso '> ⚠️ Base com 61 dias: pode haver nota técnica nova depois de 2026-12-19. …'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== B5 sem a linha Data-base (--hoje 2026-12-21): exit=1 (esperado 1) → OK
+     → linha Data-base: esperado '2026-12-19 · 2 dias' (a data-base mais antiga das bases e a idade na data da revisão)
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== B6 idade errada (5 dias em vez de 2) (--hoje 2026-12-21): exit=1 (esperado 1) → OK
+     → linha Data-base: esperado '2026-12-19 · 2 dias' (a data-base mais antiga das bases e a idade na data da revisão)
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+== B7 365 dias, aviso com idade/data (--hoje 2027-12-19): exit=0 (esperado 0) → OK
+     → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== B8 documentos-fiscais com data-base 2026-10-01; relatório ainda diz 2026-12-19 · 2 dias (--hoje 2026-12-21): exit=1 (esperado 1) → OK
+     → linha Data-base: esperado '2026-10-01 · 81 dias' (a data-base mais antiga das bases e a idade na data da revisão)
+     → base com 81 dias (mais de 60): a 1ª linha depois do título tem de ser o aviso '> ⚠️ Base com 81 dias: pode haver nota técnica nova depois de 2026-10-01. …'
+   RESULTADO: REPROVADO — 2 problema(s) (fase revisor)
+== B9 idem, relatório com 2026-10-01 · 81 dias e aviso (--hoje 2026-12-21): exit=0 (esperado 0) → OK
+     → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+   RESULTADO: APROVADO — fase revisor
+== B10 idem, relatório com 2026-10-01 · 81 dias sem aviso (--hoje 2026-12-21): exit=1 (esperado 1) → OK
+     → base com 81 dias (mais de 60): a 1ª linha depois do título tem de ser o aviso '> ⚠️ Base com 81 dias: pode haver nota técnica nova depois de 2026-10-01. …'
+   RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+exit=0
+
+---- script probes/at010.sh:
+REPO=$1; W=$2; O=$3; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; rm -rf $W
+set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO sintetico-provisoes $W); /usr/bin/python3 -I $O/at010.py $R $W $1 $2
+---- oracle/at010.py:
+import re, subprocess, sys, os
+R, P, REL, DEF = sys.argv[1:5]
+base = open(REL, encoding="utf-8").read()
+AV = lambda n, d: f"> ⚠️ Base com {n} dias: pode haver nota técnica nova depois de {d}. Confira as regras citadas antes de aceitar."
+def datas(t, hoje, dbase, n):
+    t = re.sub(r"\*\*Data da revisão:\*\* \S+", f"**Data da revisão:** {hoje}", t)
+    return re.sub(r"\*\*Data-base:\*\* .*", f"**Data-base:** {dbase} · {n} dias", t)
+def aviso_1a(t, n, d):
+    tit, resto = t.split("\n", 1); return f"{tit}\n\n{AV(n, d)}\n{resto}"
+def roda(nome, t, hoje, espera):
+    open(REL, "w", encoding="utf-8").write(t)
+    r = subprocess.run(["/usr/bin/python3", "-B", R, "conferir", REL, DEF, "--fase", "revisor", "--hoje", hoje, "--raiz", P], capture_output=True, text=True)
+    ls = [l for l in r.stdout.splitlines() if l.startswith("  →") or l.startswith("RESULTADO")]
+    print(f"== {nome} (--hoje {hoje}): exit={r.returncode} (esperado {espera}) → {'OK' if r.returncode == espera else 'FALHA'}"); [print("   " + l) for l in ls]
+roda("B0 controle: relatório gravado", base, "2026-12-21", 0)
+roda("B1 60 dias, sem aviso", datas(base, "2027-02-17", "2026-12-19", 60), "2027-02-17", 0)
+roda("B2 61 dias, sem aviso", datas(base, "2027-02-18", "2026-12-19", 61), "2027-02-18", 1)
+roda("B3 61 dias, aviso na 1a linha depois do título", aviso_1a(datas(base, "2027-02-18", "2026-12-19", 61), 61, "2026-12-19"), "2027-02-18", 0)
+t = datas(base, "2027-02-18", "2026-12-19", 61); t = t.replace("**Resultado:**", AV(61, "2026-12-19") + "\n\n**Resultado:**", 1)
+roda("B4 61 dias, aviso presente mas não na 1a linha depois do título", t, "2027-02-18", 1)
+roda("B5 sem a linha Data-base", "\n".join(l for l in base.splitlines() if not l.startswith("**Data-base:**")) + "\n", "2026-12-21", 1)
+roda("B6 idade errada (5 dias em vez de 2)", base.replace("· 2 dias", "· 5 dias"), "2026-12-21", 1)
+roda("B7 365 dias, aviso com idade/data", aviso_1a(datas(base, "2027-12-19", "2026-12-19", 365), 365, "2026-12-19"), "2027-12-19", 0)
+# a mais antiga das 2 bases: uma base passa a ter data-base 2026-10-01
+idx = os.path.join(P, "sdd", "kb", "rtc-documentos-fiscais", "index.md"); ti = open(idx, encoding="utf-8").read()
+open(idx, "w", encoding="utf-8").write(ti.replace("> **Data-base:** 2026-12-19", "> **Data-base:** 2026-10-01"))
+roda("B8 documentos-fiscais com data-base 2026-10-01; relatório ainda diz 2026-12-19 · 2 dias", base, "2026-12-21", 1)
+roda("B9 idem, relatório com 2026-10-01 · 81 dias e aviso", aviso_1a(datas(base, "2026-12-21", "2026-10-01", 81), 81, "2026-10-01"), "2026-12-21", 0)
+roda("B10 idem, relatório com 2026-10-01 · 81 dias sem aviso", datas(base, "2026-12-21", "2026-10-01", 81), "2026-12-21", 1)
+open(idx, "w", encoding="utf-8").write(ti); open(REL, "w", encoding="utf-8").write(base)

@@ -1,0 +1,90 @@
+$ bash <c2>/probes/at013.sh <c2>/prepo <c2>/w013 <c2>/oracle
+### T1 escolha de leitura sem --motivo
+  → diga o motivo da escolha: --motivo <texto> (fica na trilha da interpretação)
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1 · sdd/ antes 24b5325a7d08b4e5 depois 24b5325a7d08b4e5
+### T2 escolha sem --leitura
+  → escolha a leitura: --leitura PROP-NFSE-PF-SEM-GRUPO | NFSE-LEIAUTE-NT009-PRODUCAO
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1 · sdd/ antes 24b5325a7d08b4e5 depois 24b5325a7d08b4e5
+### T3 escolha com --leitura que não é do conflito
+  → escolha a leitura: --leitura PROP-NFSE-PF-SEM-GRUPO | NFSE-LEIAUTE-NT009-PRODUCAO
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1 · sdd/ antes 24b5325a7d08b4e5 depois 24b5325a7d08b4e5
+### T4 escolha com --motivo '—' (marcador de vazio)
+  → --motivo '—' é marcador de vazio: escreva o valor de verdade
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1 · sdd/ antes 24b5325a7d08b4e5 depois 24b5325a7d08b4e5
+### T5 escolha com --quem '—' (marcador de vazio)
+  → --quem '—' é marcador de vazio: escreva o valor de verdade
+  → falta --quem <nome de quem decide>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1 · sdd/ antes c4c5dd00f07a9eec depois c4c5dd00f07a9eec
+### T6 escolha válida, depois interpretação corrompida campo a campo
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+RESULTADO: DEFINE ATUALIZADO — 1 linha(s)
+RESULTADO: APROVADO — fase final
+| PROP-NFSE-PF-SEM-GRUPO | eb0b4b9b83e2a9a80c3a6eeccf9ee99c7a1d04113382a17e7e1a7a0c741aef23 | NFSE-LEIAUTE-NT009-PRODUCAO | 2026-12-19 | Av | 2026-12-20T21:00Z | a NT 009 vale | sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md | válida |
+-- trocado '| Av |' por '| — |'
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura NFSE-LEIAUTE-NT009-PRODUCAO · incompleta
+  → A1 (AT-001): a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO não está válida em sdd/kb/rtc-proprio/interpretacoes.md (registre a decisão com `registrar`)
+  → interpretação incompleta de PROP-NFSE-PF-SEM-GRUPO em sdd/kb/rtc-proprio/interpretacoes.md: falta quem (registre a decisão de novo com `registrar`)
+RESULTADO: REPROVADO — 2 problema(s) (fase final)
+-- trocado '| 2026-12-20T21' por '00Z |:| ontem |'
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura NFSE-LEIAUTE-NT009-PRODUCAO · incompleta
+  → A1 (AT-001): a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO não está válida em sdd/kb/rtc-proprio/interpretacoes.md (registre a decisão com `registrar`)
+  → interpretação incompleta de PROP-NFSE-PF-SEM-GRUPO em sdd/kb/rtc-proprio/interpretacoes.md: campo fora da forma (registre a decisão de novo com `registrar`)
+RESULTADO: REPROVADO — 2 problema(s) (fase final)
+-- trocado '| a NT 009 vale |' por '| — |'
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura NFSE-LEIAUTE-NT009-PRODUCAO · incompleta
+  → A1 (AT-001): a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO não está válida em sdd/kb/rtc-proprio/interpretacoes.md (registre a decisão com `registrar`)
+  → interpretação incompleta de PROP-NFSE-PF-SEM-GRUPO em sdd/kb/rtc-proprio/interpretacoes.md: falta motivo (registre a decisão de novo com `registrar`)
+RESULTADO: REPROVADO — 2 problema(s) (fase final)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError: | sdd/reviews/RTC_REVIEW_CONFLITO_PROPRIO.md |
+!! não achei | sdd/reviews/RTC_REVIEW_CONFLITO_PROPRIO.md |
+-- trocado '| sdd/reviews/RTC_REVIEW_CONFLITO_PROPRIO.md |' por '| — |'
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura NFSE-LEIAUTE-NT009-PRODUCAO · válida
+RESULTADO: APROVADO — fase final
+### T7 premissa no DEFINE sem o caminho do relatório
+37:- Premissa tributária (A1 · AT-001): leitura adotada NFSE-LEIAUTE-NT009-PRODUCAO: o leiaute 1.02 da NT 009 está em produção desde 08/12/2026, em paralelo ao 1.01; nele, CST e cClassTrib vêm antes do grupo IBS/CBS, o detalhe do grupo depende do indicador ind_gIBSCBS e só os CST 400, 410 e 820 o dispensam. — regra PROP-NFSE-PF-SEM-GRUPO · data-base 2026-12-19 · sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+37:- Premissa tributária (A1 · AT-001): leitura adotada NFSE-LEIAUTE-NT009-PRODUCAO: o leiaute 1.02 da NT 009 está em produção desde 08/12/2026, em paralelo ao 1.01; nele, CST e cClassTrib vêm antes do grupo IBS/CBS, o detalhe do grupo depende do indicador ind_gIBSCBS e só os CST 400, 410 e 820 o dispensam. — regra PROP-NFSE-PF-SEM-GRUPO · data-base 2026-12-19
+  → premissa ou pendência sem o caminho do relatório (sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md): - Premissa tributária (A1 · AT-001): leitura adotada NFSE-LEIAUTE-NT009-PRODUCAO
+RESULTADO: REPROVADO — 1 problema(s) (fase final)
+### T8 texto da SKILL.md
+107:   adotada em `sdd/kb/rtc-proprio/interpretacoes.md`. Sem motivo, repita **só** a pergunta do motivo.
+exit=0
+
+---- script probes/at013.sh:
+REPO=$1; W=$2; O=$3; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; PY="/usr/bin/python3 -B"; rm -rf $W
+h() { find $1/sdd -type f -exec shasum -a 256 {} + | sort | shasum -a 256 | cut -c1-16; }
+nova() { set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO sintetico-conflito-proprio $W/$1); echo "$1 $2"; }
+read REL DEF <<< "$(nova a)"; P=$W/a
+L="--leitura NFSE-LEIAUTE-NT009-PRODUCAO"
+echo "### T1 escolha de leitura sem --motivo"; H1=$(h $P); $PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z $L --raiz $P; echo "exit=$? · sdd/ antes $H1 depois $(h $P)"
+echo "### T2 escolha sem --leitura"; H1=$(h $P); $PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z --motivo "x y" --raiz $P; echo "exit=$? · sdd/ antes $H1 depois $(h $P)"
+echo "### T3 escolha com --leitura que não é do conflito"; H1=$(h $P); $PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z --motivo "x y" --leitura TRANS-CBS-2027 --raiz $P; echo "exit=$? · sdd/ antes $H1 depois $(h $P)"
+echo "### T4 escolha com --motivo '—' (marcador de vazio)"; H1=$(h $P); $PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z --motivo — $L --raiz $P; echo "exit=$? · sdd/ antes $H1 depois $(h $P)"
+cat $P/sdd/kb/rtc-proprio/interpretacoes.md 2>/dev/null | grep "^| PROP"; $PY $R funil $P | grep INTERPRETA
+read REL DEF <<< "$(nova b)"; P=$W/b
+echo "### T5 escolha com --quem '—' (marcador de vazio)"; H1=$(h $P); $PY $R registrar $REL A1 aplicar --quem — --quando 2026-12-20T21:00Z --motivo "a NT 009 vale" $L --raiz $P; echo "exit=$? · sdd/ antes $H1 depois $(h $P)"
+cat $P/sdd/kb/rtc-proprio/interpretacoes.md 2>/dev/null | grep "^| PROP"; $PY $R funil $P | grep INTERPRETA
+read REL DEF <<< "$(nova c)"; P=$W/c
+echo "### T6 escolha válida, depois interpretação corrompida campo a campo"
+$PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z --motivo "a NT 009 vale" $L --raiz $P | tail -1
+$PY $R aplicar $REL $DEF --raiz $P | tail -1; $PY $R conferir $REL $DEF --fase final --hoje 2026-12-21 --raiz $P | tail -1
+I=$P/sdd/kb/rtc-proprio/interpretacoes.md; cp $I $W/i.bak; grep "^| PROP" $I
+for par in "| Av |:| — |" "| 2026-12-20T21:00Z |:| ontem |" "| a NT 009 vale |:| — |" "| sdd/reviews/RTC_REVIEW_CONFLITO_PROPRIO.md |:| — |"; do
+  de=${par%%:*}; para=${par#*:}; /usr/bin/python3 -I -c "import sys;p=sys.argv[1];t=open(p,encoding='utf-8').read();assert sys.argv[2] in t, sys.argv[2];open(p,'w',encoding='utf-8').write(t.replace(sys.argv[2],sys.argv[3],1))" $I "$de" "$para" || echo "!! não achei $de"
+  echo "-- trocado '$de' por '$para'"; $PY $R funil $P | grep INTERPRETA; $PY $R conferir $REL $DEF --fase final --hoje 2026-12-21 --raiz $P | grep "PROP-NFSE\|interpreta\|RESULTADO"; cp $W/i.bak $I
+done
+echo "### T7 premissa no DEFINE sem o caminho do relatório"; grep -n "Premissa tributária" $DEF
+cp $DEF $W/d.bak; /usr/bin/python3 -I -c "import sys,re;p=sys.argv[1];t=open(p,encoding='utf-8').read();n=re.sub(r'(Premissa tributária.*?) · sdd/reviews/\S+', r'\1', t);assert n!=t;open(p,'w',encoding='utf-8').write(n)" $DEF
+grep -n "Premissa tributária" $DEF; $PY $R conferir $REL $DEF --fase final --hoje 2026-12-21 --raiz $P | grep "Premissa\|RESULTADO"; cp $W/d.bak $DEF
+echo "### T8 texto da SKILL.md"; grep -n "repita \*\*só\*\* a pergunta do motivo" $REPO/.agents/skills/sdd-rtc-review/SKILL.md

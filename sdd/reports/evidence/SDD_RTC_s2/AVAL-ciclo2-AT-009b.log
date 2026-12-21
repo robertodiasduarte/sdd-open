@@ -1,0 +1,54 @@
+$ bash <c2>/probes/at009b.sh <c2>/prepo <c2>/w009b <c2>/oracle
+-- registrar A4 recusar --quem Av --quando 2026-12-20T21:00Z
+  → recusar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+-- registrar A1 adiar --quem Av --quando 2026-12-20T21:00Z
+  → adiar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+-- registrar A4 recusar --quem Av --quando 2026-12-20_21:00 --motivo x
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+-- registrar A4 recusar --quem Av --motivo x
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+-- registrar A4 recusar --quando 2026-12-20T21:00Z --motivo x
+  → falta --quem <nome de quem decide>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+sdd/ com sha256 igual depois das 5 recusas
+-- registrar A4 recusar --quem '—' (o marcador de vazio do molde)
+  → --quem '—' é marcador de vazio: escreva o valor de verdade
+  → falta --quem <nome de quem decide>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1
+- **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** — · **Leitura escolhida:** —
+  → A4 (novo): decisão 'pendente' fora de aplicar · recusar · adiar; sem quem decidiu; sem data e hora em UTC (AAAA-MM-DDTHH:MMZ)
+RESULTADO: REPROVADO — 5 problema(s) (fase final)
+exit=0
+
+---- script probes/at009b.sh:
+REPO=$1; W=$2; O=$3; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; rm -rf $W
+set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO real-creditos-cbs $W); REL=$1; DEF=$2
+h() { find $W/sdd -type f -exec shasum -a 256 {} + | sort | shasum -a 256; }
+H1=$(h)
+while read -r a; do echo "-- registrar $a"; eval /usr/bin/python3 -B $R registrar $REL $a --raiz $W; echo "exit=$?"; done <<'L'
+A4 recusar --quem Av --quando 2026-12-20T21:00Z
+A1 adiar --quem Av --quando 2026-12-20T21:00Z
+A4 recusar --quem Av --quando 2026-12-20_21:00 --motivo x
+A4 recusar --quem Av --motivo x
+A4 recusar --quando 2026-12-20T21:00Z --motivo x
+L
+H2=$(h); [ "$H1" = "$H2" ] && echo "sdd/ com sha256 igual depois das 5 recusas"
+echo "-- registrar A4 recusar --quem '—' (o marcador de vazio do molde)"; /usr/bin/python3 -B $R registrar $REL A4 recusar --quem — --quando 2026-12-20T21:00Z --motivo x --raiz $W; echo "exit=$?"
+grep "^### A4" -A8 $REL | grep "Decisão"
+/usr/bin/python3 -B $R conferir $REL $DEF --fase final --hoje 2026-12-21 | grep "A4\|RESULTADO"

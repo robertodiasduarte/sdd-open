@@ -1,0 +1,46 @@
+$ bash <temporario>/c2/probes/at013b.sh <temporario>/c2/prepo <temporario>/c2/w013b <temporario>/c2/oracle   # prepo = cópia dos arquivos rastreados em HEAD 6d2c05ed; script copiado no fim
+-- --motivo '': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --motivo ' ': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --motivo '-': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --motivo '—': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --motivo ' — ': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --motivo '…': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --motivo '...': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --motivo '{…}': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --motivo '–': exit=0 · RESULTADO: DECISÃO GRAVADA — A1 · aplicar · sdd/ mudou? SIM · funil: válida
+-- --motivo '--': exit=0 · RESULTADO: DECISÃO GRAVADA — A1 · aplicar · sdd/ mudou? SIM · funil: válida
+-- --motivo 'n/a': exit=0 · RESULTADO: DECISÃO GRAVADA — A1 · aplicar · sdd/ mudou? SIM · funil: válida
+-- --quem '': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --quem ' ': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --quem '-': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --quem '—': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --quem ' — ': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --quem '…': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --quem '...': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --quem '{…}': exit=1 · RESULTADO: DECISÃO NÃO GRAVADA · sdd/ mudou? não · funil: 
+-- --quem '–': exit=0 · RESULTADO: DECISÃO GRAVADA — A1 · aplicar · sdd/ mudou? SIM · funil: válida
+-- --quem '--': exit=0 · RESULTADO: DECISÃO GRAVADA — A1 · aplicar · sdd/ mudou? SIM · funil: válida
+-- --quem 'n/a': exit=0 · RESULTADO: DECISÃO GRAVADA — A1 · aplicar · sdd/ mudou? SIM · funil: válida
+### T6b interpretação válida com o campo Relatório apagado
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+RESULTADO: DEFINE ATUALIZADO — 1 linha(s)
+| PROP-NFSE-PF-SEM-GRUPO | eb0b4b9b83e2a9a80c3a6eeccf9ee99c7a1d04113382a17e7e1a7a0c741aef23 | NFSE-LEIAUTE-NT009-PRODUCAO | 2026-12-19 | Av | 2026-12-20T21:00Z | a NT 009 vale | — | válida |
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura NFSE-LEIAUTE-NT009-PRODUCAO · incompleta
+  → A1 (AT-001): a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO não está válida em sdd/kb/rtc-proprio/interpretacoes.md (registre a decisão com `registrar`)
+  → interpretação incompleta de PROP-NFSE-PF-SEM-GRUPO em sdd/kb/rtc-proprio/interpretacoes.md: falta relatorio (registre a decisão de novo com `registrar`)
+RESULTADO: REPROVADO — 2 problema(s) (fase final)
+---- probes/at013b.sh:
+REPO=$1; W=$2; O=$3; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; PY="/usr/bin/python3 -B"; rm -rf $W
+h() { find $1/sdd -type f -exec shasum -a 256 {} + | sort | shasum -a 256 | cut -c1-16; }
+L="--leitura NFSE-LEIAUTE-NT009-PRODUCAO"; n=0
+for campo in motivo quem; do for v in "" " " "-" "—" " — " "…" "..." "{…}" "–" "--" "n/a"; do n=$((n+1))
+  set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO sintetico-conflito-proprio $W/p$n); REL=$1; P=$W/p$n
+  if [ $campo = motivo ]; then A=(--quem Av --motivo "$v"); else A=(--quem "$v" --motivo "a NT 009 vale"); fi
+  H1=$(h $P); OUT=$($PY $R registrar $REL A1 aplicar "${A[@]}" --quando 2026-12-20T21:00Z $L --raiz $P 2>&1); rc=$?
+  echo "-- --$campo '$v': exit=$rc · $(echo "$OUT" | tail -1) · sdd/ mudou? $([ "$H1" = "$(h $P)" ] && echo não || echo SIM) · funil: $($PY $R funil $P | grep INTERPRETA | sed 's/.*· //')"
+done; done
+echo "### T6b interpretação válida com o campo Relatório apagado"
+set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO sintetico-conflito-proprio $W/q); REL=$1; DEF=$2; P=$W/q
+$PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z --motivo "a NT 009 vale" $L --raiz $P | tail -1; $PY $R aplicar $REL $DEF --raiz $P | tail -1
+I=$P/sdd/kb/rtc-proprio/interpretacoes.md; sed -i '' 's#| sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md | válida |#| — | válida |#' $I; grep "^| PROP" $I
+$PY $R funil $P | grep INTERPRETA; $PY $R conferir $REL $DEF --fase final --hoje 2026-12-21 --raiz $P | grep "PROP-NFSE\|RESULTADO"

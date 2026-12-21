@@ -1,0 +1,162 @@
+# 3 observações LOW do avaliador de contexto fresco (ciclo 2: O1, O2, O3) — vermelho no código antes do conserto (commit 6d2c05ed)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_rtc_review.py' -k Avaliador2 -v
+
+test_at013_escolha_de_leitura_sem_texto_nao_grava (test_f87_rtc_review.Avaliador2.test_at013_escolha_de_leitura_sem_texto_nao_grava) ... FAIL
+test_at013_linha_sem_a_coluna_relatorio_e_incompleta_e_aparece_no_funil (test_f87_rtc_review.Avaliador2.test_at013_linha_sem_a_coluna_relatorio_e_incompleta_e_aparece_no_funil) ... FAIL
+test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) ... 
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='–') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='--') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='n/a') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='N/A') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='n.a.') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='–') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='--') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='n/a') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='N/A') ... FAIL
+  test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='n.a.') ... FAIL
+
+======================================================================
+FAIL: test_at013_escolha_de_leitura_sem_texto_nao_grava (test_f87_rtc_review.Avaliador2.test_at013_escolha_de_leitura_sem_texto_nao_grava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1227, in test_at013_escolha_de_leitura_sem_texto_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NFSE-LEIAUTE-NT009-PRODUCAO
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_linha_sem_a_coluna_relatorio_e_incompleta_e_aparece_no_funil (test_f87_rtc_review.Avaliador2.test_at013_linha_sem_a_coluna_relatorio_e_incompleta_e_aparece_no_funil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1246, in test_at013_linha_sem_a_coluna_relatorio_e_incompleta_e_aparece_no_funil
+    self.assertIn("leitura NFSE-LEIAUTE-NT009-PRODUCAO · incompleta", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'leitura NFSE-LEIAUTE-NT009-PRODUCAO · incompleta' not found in '  → ATO12-CANCELAMENTO-PRAZOS-2028 · Prazos de cancelamento do Ato 12 (NF-e 24 h, NFC-e 30 min, CT-e 168 h, NFS-e até o 5º dia do mês seguinte e outros) só a partir de 01/01/2028 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → ATO12-PRODUTOR-RURAL-TRANSITORIO · Sistemática estadual do produtor rural não contribuinte mantida até 31/12/2028 e NF-e consolidada até 31/12/2027 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → ATO12-SEM-CANCELAR-APOS-DIVIDA-ATIVA · Documento fiscal não pode ser cancelado, substituído ou complementado depois da inscrição em dívida ativa · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → CCLASSTRIB-220-ENCERRADOS · Os cClassTrib 220001, 220002 e 220003 (alíquota fixa) foram encerrados com fim de vigência em 01/01/2026 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → DERE-EVENTOS-MENSAIS · DeRE mensal entregue até o dia 15 do mês seguinte, a partir de 15/12/2026 (período de novembro de 2026), e D-1121 e D-2102 a partir de 15/02/2027 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → DFE-OBRIG-2026-08-03 · Destaque de IBS e CBS obrigatório desde 03/08/2026 em NF-e, NFC-e, CT-e, CT-e OS, MDF-e, GTV-e, NF3e, DC-e, NFS-e Via e BP-e dos demais modais · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → DFE-OBRIG-2026-10-01 · Obrigatoriedade desde 01/10/2026 para NFS-e dos serviços da LC 116 fora das alíneas a a c, NFCom, DIR e eventos de tabela da DeRE · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → DFE-OBRIG-2027-01-01 · Obrigatoriedade a partir de 01/01/2027 para NFS-e das alíneas e a h, NFGas, NFAg, Duimp, NF-e de importação e de monofásico e eventos transacionais da DeRE · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → DFE-OBRIG-2027-03-01 · Obrigatoriedade a partir de 01/03/2027 para NFS-e de plataformas e dos subitens 1.03, 1.05, 1.09 e 16.01, BP-e metropolitano e aéreo e NF-e ABI · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → EVT-110001-CANCELAVEIS · O evento de cancelamento 110001 só cancela os 13 eventos listados na RV P23-10, sem o 110300 e o 412140 · premissa · rtc-documentos-fiscais · data-base 2026-12-19\n  → EVT-112110-SO-2028 · Evento 112110 (pagamento integral para liberar crédito presumido) só aceito em produção a partir de 2028 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → EVT-211170-SO-2029 · Evento 211170 (IBS na entrada de bem em área incentivada) só aceito em produção a partir de 2029 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → EVT-COMBUSTIVEL-IBS-ZERO-ATE-2028 · Nos eventos de crédito de combustível (211140 e 211144), o IBS deve ser zero até 2028 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → EVT-RTC-LOTE1-2027-01-18 · Eventos 211122, 211134, 412150 e 412154 disponíveis em produção a partir de 18/01/2027 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → EVT-RTC-LOTE2-2027-04-05 · Eventos 112124, 112160, 211114, 211118, 211144, 211154, 211158, 211170, 211180 e 211190 disponíveis em produção a partir de 05/04/2027 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → IS-FUMIGENOS-BASE-15-VAREJO · Base do Imposto Seletivo dos fumígenos com preço tabelado no varejo igual a 15% do preço de venda a varejo, até 31/12/2027 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → NFSE-LEIAUTE-NT009-PRODUCAO · Leiaute 1.02 da NFS-e nacional (NT 009) em produção desde 08/12/2026, em paralelo ao leiaute 1.01 · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → NFSE-SEM-REJEICAO-IBSCBS-ADN · O Ambiente Nacional da NFS-e não rejeita a nota por falta do grupo IBS/CBS, segundo comunicado de 29/10/2026 · premissa · rtc-documentos-fiscais · data-base 2026-12-19\n  → SPLIT-YC-110300-PREPARATORIO · Grupo YC e evento 110300 (vinculação do documento ao pagamento) em produção desde 14/12/2026, sem exigência de uso · confirmado · rtc-documentos-fiscais · data-base 2026-12-19\n  → AEREO-ALIQ-EMISSAO-BILHETE · Transporte aéreo regular de passageiros usa a alíquota vigente na emissão do bilhete · confirmado · rtc-legislacao · data-base 2026-12-19\n  → APUR-ASSISTIDA-PRAZOS · Apuração assistida apresentada até o dia 15 (ou 20 para quem entrega a DeRE) e confirmada ou ajustada até o último dia útil do mês seguinte · confirmado · rtc-legislacao · data-base 2026-12-19\n  → CASHBACK-CBS-2027 · Devolução da CBS a famílias de baixa renda sobre o consumo a partir de janeiro de 2027 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → CASHBACK-IBS-2029 · Devolução do IBS a famílias de baixa renda sobre o consumo a partir de janeiro de 2029 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → CRED-EXTINCAO-DEBITO · Crédito de IBS e CBS só depois de extinto o débito da operação de aquisição · confirmado · rtc-legislacao · data-base 2026-12-19\n  → DERE-EVENTOS · DeRE emitida por eventos, com confissão na transmissão do evento transacional ou no fechamento mensal · confirmado · rtc-legislacao · data-base 2026-12-19\n  → DFE-DESACOBERTADO-OU · Operação desacobertada quando falta o documento fiscal ou quando o documento em contingência não é transmitido · confirmado · rtc-legislacao · data-base 2026-12-19\n  → DFE-OBRIGATORIO-CBS · Exigência de documento fiscal eletrônico e cadastro do Regulamento da CBS produzem efeitos a partir de 01/08/2026 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → DFE-OBRIGATORIO-IBS · Exigência de documento fiscal eletrônico e cadastro do Regulamento do IBS a partir do 4º mês após a publicação da Res. CGIBS 6 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → DFE-PF-NANO-TAC-2027 · Cadastro e documento fiscal de pessoa física, produtor rural pessoa física, nanoempreendedor e TAC a partir de 2027 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → DISPENSA-CNPJ-NANO-PRODUTOR-TAC-2028 · Nanoempreendedor, produtor rural pessoa física e TAC não optantes do regime regular dispensados de CNPJ até 31/12/2028 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → EXP-COMPROVACAO-180D · Exportação não comprovada em 180 dias do documento fiscal vira operação onerosa · confirmado · rtc-legislacao · data-base 2026-12-19\n  → EXT-DEBITOS-RECEPCAO-DFE · Ordem de extinção dos débitos de CBS e IBS segue a recepção do documento fiscal pelo sistema · confirmado · rtc-legislacao · data-base 2026-12-19\n  → IMP-PAGTO-ANTES-ENTREGA · IBS e CBS da importação pagos até a entrega dos bens, extintos só por recolhimento · confirmado · rtc-legislacao · data-base 2026-12-19\n  → IS-ALIQ-2027-LEI15588 · Alíquotas do Imposto Seletivo para 2027 fixadas pela Lei 15.588/2026, com efeito a partir de 02/02/2027 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → IS-INICIO-EFEITO-ALIQUOTAS · Imposto Seletivo cobrado a partir da produção de efeito das alíquotas fixadas em lei ordinária · confirmado · rtc-legislacao · data-base 2026-12-19\n  → PENALIDADE-TRIB-REF-2027 · Tributo de referência das multas a partir de 2027: alíquota de referência vezes o valor da operação · confirmado · rtc-legislacao · data-base 2026-12-19\n  → PENALIDADE-UPF · Unidade Padrão Fiscal de R$ 200,00, atualizada anualmente pelo IPCA · confirmado · rtc-legislacao · data-base 2026-12-19\n  → RAD-ADQUIRENTE-OPCAO · Adquirente do regime regular pode recolher o IBS e a CBS da operação quando o meio de pagamento não permite o split · confirmado · rtc-legislacao · data-base 2026-12-19\n  → RAD-CREDITO-INTEGRAL · Crédito do adquirente igual ao valor integral recolhido por split ou RAD quando o débito vencido é extinto em parte · confirmado · rtc-legislacao · data-base 2026-12-19\n  → RECOLHIMENTO-TRANSITORIO-2027 · Recolhimento de CBS e IBS dos períodos de janeiro a outubro de 2027 em prazos transitórios, com saldo estimado no mês seguinte · confirmado · rtc-legislacao · data-base 2026-12-19\n  → RED-30 · Redução de 30% para 18 profissões intelectuais regulamentadas · confirmado · rtc-legislacao · data-base 2026-12-19\n  → RED-60 · Redução de 60% para os 13 grupos do art. 128 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → RED-ALIQ-PADRAO · As reduções de alíquota incidem sobre a alíquota-padrão de cada ente, não sobre a de referência · confirmado · rtc-legislacao · data-base 2026-12-19\n  → REPETRO-2040 · Repetro: suspensões só para fatos geradores até 31/12/2040 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → REPORTO-2028 · Reporto: compras com suspensão só até 31/12/2028 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → RESIDUOS-CRED-PRES-CBS-2027 · Crédito presumido de CBS de 9,5% na aquisição de resíduos sólidos a partir de 2027, e diferimento na venda por coletor incentivado · confirmado · rtc-legislacao · data-base 2026-12-19\n  → RESP-SOLIDARIA-SEM-DFE · Quem adquire ou toma serviço sem documento fiscal idôneo responde solidariamente pelo IBS e pela CBS · confirmado · rtc-legislacao · data-base 2026-12-19\n  → SIMPLES-CREDITO-ADQUIRENTE · Comprador do regime regular credita o IBS e a CBS cobrados dentro do Simples · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-CBS-2027 · CBS de 2027 e 2028 é a alíquota fixada menos 0,1 ponto percentual · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-CBS-REF-2027 · Alíquota de referência da CBS de 10,5% e redutor de 39,7% nas compras públicas, para 2027 · premissa · rtc-legislacao · data-base 2026-12-19\n  → TRANS-IBS-2027 · IBS de 2027 e 2028 a 0,05% estadual mais 0,05% municipal · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-ICMS-ISS-2029 · ICMS e ISS em 9/10 das alíquotas vigentes em 31/12/2028 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-ICMS-ISS-2030 · ICMS e ISS em 8/10 das alíquotas vigentes em 31/12/2028 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-ICMS-ISS-2031 · ICMS e ISS em 7/10 das alíquotas vigentes em 31/12/2028 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-ICMS-ISS-2032 · ICMS e ISS em 6/10 das alíquotas vigentes em 31/12/2028 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-ICMS-ISS-EXT-2033 · ICMS e ISS extintos a partir de 2033 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-IPI-ZERO-2027 · IPI reduzido a zero a partir de 2027, salvo ZFM e bens do Imposto Seletivo · confirmado · rtc-legislacao · data-base 2026-12-19\n  → TRANS-PISCOFINS-EXT-2027 · PIS e Cofins extintos a partir de 2027 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → ZERO-CESTA-BASICA · Alíquota zero de IBS e CBS para a Cesta Básica Nacional do Anexo I · confirmado · rtc-legislacao · data-base 2026-12-19\n  → ZFM-ALC-CRED-PRES-CBS-2027 · Crédito presumido de CBS na saída da indústria da ZFM (6% ou 2%) e da ALC (6%) a partir de 2027 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → ZFM-ALC-FIM-92A · Benefícios de IBS e CBS da ZFM e das ALC valem até a data do ADCT art. 92-A (2073, por cálculo) · premissa · rtc-legislacao · data-base 2026-12-19\n  → ZFM-ALC-IBS-2029 · IBS na entrada a 70% e créditos presumidos de IBS da ZFM e das ALC a partir de 2029 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → ZFM-ALC-SUSP-IMPORT · Suspensão na importação pela indústria incentivada: ZFM desde 2026, ALC desde 2027 · confirmado · rtc-legislacao · data-base 2026-12-19\n  → PROP-NFSE-PF-SEM-GRUPO · NFS-e para tomador pessoa física pode seguir no leiaute 1.01 sem o grupo IBS/CBS (leitura do escritório) · premissa · rtc-proprio · regra sua\nRESULTADO: FUNIL — 64 de 97 regras (período de 2027-01-01 até aberto · regimes regular · documentos nfse)\n'
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='–')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NFSE-LEIAUTE-NT009-PRODUCAO
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='--')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='n/a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='N/A')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--quem', valor='n.a.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='–')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='--')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='n/a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='N/A')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo (test_f87_rtc_review.Avaliador2.test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo) (campo='--motivo', valor='n.a.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1215, in test_at013_traco_curto_e_n_a_valem_como_vazio_em_quem_e_motivo
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → JÁ ADOTADA: a leitura NFSE-LEIAUTE-NT009-PRODUCAO de PROP-NFSE-PF-SEM-GRUPO já é a interpretação válida; a tabela não mudou
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.538s
+
+FAILED (failures=12)

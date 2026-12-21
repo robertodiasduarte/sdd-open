@@ -1,0 +1,83 @@
+$ /usr/bin/python3 -I <c2>/oracle/at016.py <c2>/prepo <c2>/w016 <c2>/probes/mkproj.sh
+OK    --quem [quebra de linha \n]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [retorno \r]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [barra vertical]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [tab (controle)]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [NUL]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [ESC (controle)]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [DEL 0x7f]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [C1 0x85 (NEL)]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [U+2028 separador de linha]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [U+2029 separador de parágrafo]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [201 caracteres]: exit=1 · sdd/ mudou? não ·   → --quem com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --quem [200 caracteres (deve aceitar)]: exit=0 · sdd/ mudou? SIM ·   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NF | RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+OK    --quem [200 com acento (deve aceitar)]: exit=0 · sdd/ mudou? SIM ·   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NF | RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+OK    --motivo [quebra de linha \n]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [retorno \r]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [barra vertical]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [tab (controle)]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [NUL]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [ESC (controle)]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [DEL 0x7f]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [C1 0x85 (NEL)]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [U+2028 separador de linha]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [U+2029 separador de parágrafo]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [201 caracteres]: exit=1 · sdd/ mudou? não ·   → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --motivo [200 caracteres (deve aceitar)]: exit=0 · sdd/ mudou? SIM ·   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NF | RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+OK    --motivo [200 com acento (deve aceitar)]: exit=0 · sdd/ mudou? SIM ·   → interpretação adotada gravada em sdd/kb/rtc-proprio/interpretacoes.md: PROP-NFSE-PF-SEM-GRUPO → leitura NF | RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+OK    --leitura [quebra de linha \n]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [retorno \r]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [barra vertical]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [tab (controle)]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [NUL]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [ESC (controle)]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [DEL 0x7f]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [C1 0x85 (NEL)]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [U+2028 separador de linha]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [U+2029 separador de parágrafo]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    --leitura [201 caracteres]: exit=1 · sdd/ mudou? não ·   → --leitura com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres | RESULTADO: DECISÃO NÃO GRAVADA
+OK    recusar (icms) --motivo [quebra de linha \n]: exit=1 · sdd/ mudou? não · → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+OK    recusar (icms) --motivo [barra vertical]: exit=1 · sdd/ mudou? não · → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+OK    recusar (icms) --motivo [201 caracteres]: exit=1 · sdd/ mudou? não · → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+OK    recusar (icms) --motivo [ESC (controle)]: exit=1 · sdd/ mudou? não · → --motivo com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres
+exit=0
+---- oracle/at016.py:
+import hashlib, os, subprocess, sys
+REPO, W, MK = sys.argv[1:4]
+R = os.path.join(REPO, ".agents/skills/sdd-rtc-review/scripts/rtc_review.py")
+def arv(p):
+    h = hashlib.sha256()
+    for d, _, fs in sorted(os.walk(os.path.join(p, "sdd"))):
+        for f in sorted(fs):
+            x = os.path.join(d, f); h.update(x.encode()); h.update(open(x, "rb").read())
+    return h.hexdigest()[:16]
+n = [0]
+def proj():
+    n[0] += 1; d = os.path.join(W, f"p{n[0]}")
+    out = subprocess.run(["bash", MK, REPO, "sintetico-conflito-proprio", d], capture_output=True, text=True, env={**os.environ, "DIRREL": "reviews"}).stdout.split()
+    return d, out[0]
+VALORES = {"quebra de linha \\n": "linha1\nlinha2", "retorno \\r": "a\rb", "barra vertical": "a | b", "tab (controle)": "a\tb",
+           "NUL": "a\x00b"[:0] + "a\x01b", "ESC (controle)": "a\x1b[31mb", "DEL 0x7f": "a\x7fb", "C1 0x85 (NEL)": "a\x85b",
+           "U+2028 separador de linha": "a\u2028b", "U+2029 separador de parágrafo": "a\u2029b",
+           "201 caracteres": "x" * 201, "200 caracteres (deve aceitar)": "x" * 200, "200 com acento (deve aceitar)": "á" * 200}
+LEITURA = "NFSE-LEIAUTE-NT009-PRODUCAO"
+for campo in ("quem", "motivo", "leitura"):
+    for nome, v in VALORES.items():
+        if campo == "leitura" and "200" in nome: continue
+        p, rel = proj(); antes = arv(p)
+        a = {"quem": "Av", "motivo": "a NT 009 vale", "leitura": LEITURA}; a[campo] = v
+        r = subprocess.run(["/usr/bin/python3", "-B", R, "registrar", rel, "A1", "aplicar", "--quem", a["quem"], "--quando", "2026-12-20T21:00Z",
+                            "--motivo", a["motivo"], "--leitura", a["leitura"], "--raiz", p], capture_output=True, text=True)
+        ult = [l for l in (r.stdout + r.stderr).splitlines() if l.strip()]
+        mudou = arv(p) != antes
+        espera_ok = "deve aceitar" in nome
+        bom = (r.returncode == 0 and mudou) if espera_ok else (r.returncode != 0 and not mudou)
+        print(f"{'OK   ' if bom else 'FALHA'} --{campo} [{nome}]: exit={r.returncode} · sdd/ mudou? {'SIM' if mudou else 'não'} · {ult[0][:110] if ult else ''} | {ult[-1] if ult else ''}")
+# decisão sem conflito (recusar) com motivo forjado: relatório e DEFINE intactos
+p, rel = proj()
+d2 = os.path.join(W, "icms"); out = subprocess.run(["bash", MK, REPO, "sintetico-icms-2029", d2], capture_output=True, text=True, env={**os.environ, "DIRREL": "reviews"}).stdout.split()
+for nome in ("quebra de linha \\n", "barra vertical", "201 caracteres", "ESC (controle)"):
+    antes = arv(d2)
+    r = subprocess.run(["/usr/bin/python3", "-B", R, "registrar", out[0], "A1", "recusar", "--quem", "Av", "--quando", "2026-12-20T21:00Z", "--motivo", VALORES[nome], "--raiz", d2], capture_output=True, text=True)
+    mudou = arv(d2) != antes
+    print(f"{'OK   ' if r.returncode != 0 and not mudou else 'FALHA'} recusar (icms) --motivo [{nome}]: exit={r.returncode} · sdd/ mudou? {'SIM' if mudou else 'não'} · {r.stdout.strip().splitlines()[0][:110]}")

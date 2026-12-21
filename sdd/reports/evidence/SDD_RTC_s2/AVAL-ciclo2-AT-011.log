@@ -1,0 +1,103 @@
+$ bash <c2>/probes/at011.sh <c2>/prepo <c2>/w011 <c2>/oracle
+== controle: DEFINE do caso sem termo do alarme
+   (0, ['RESULTADO: APROVADO — fase revisor'])
+OK  termo 'CBS': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: CBS → revise']
+OK  termo 'IBS': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: IBS → revise']
+OK  termo 'Imposto Seletivo': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: Imposto Seletivo → revise']
+OK  termo 'reforma tributária': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: reforma tributária → revise']
+OK  termo 'IVA dual': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: IVA dual → revise']
+OK  termo 'split payment': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: split payment → revise']
+OK  termo 'RAD': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: RAD → revise']
+OK  termo 'recolhimento pelo adquirente': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: recolhimento pelo adquirente → revise']
+OK  termo 'apuração assistida': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: apuração assistida → revise']
+OK  termo 'crédito presumido': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: crédito presumido → revise']
+OK  termo 'não cumulatividade': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: não cumulatividade → revise']
+OK  termo 'cashback': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: cashback → revise']
+OK  termo 'Comitê Gestor': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: Comitê Gestor → revise']
+OK  termo 'CGIBS': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: CGIBS → revise']
+OK  termo 'DeRE': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: DeRE → revise']
+OK  termo 'Zona Franca': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: Zona Franca → revise']
+OK  termo 'ZFM': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: ZFM → revise']
+OK  termo 'cClassTrib': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: cClassTrib → revise']
+OK  termo 'CST': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: CST → revise']
+OK  termo 'nota fiscal': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: nota fiscal → revise']
+OK  termo 'documento fiscal': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: documento fiscal → revise']
+OK  termo 'NF-e': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: NF-e → revise']
+OK  termo 'NFC-e': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: NFC-e → revise']
+OK  termo 'NFS-e': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: NFS-e → revise']
+OK  termo 'CT-e': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: CT-e → revise']
+OK  termo 'BP-e': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: BP-e → revise']
+OK  termo 'PIS': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: PIS → revise']
+OK  termo 'Cofins': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: Cofins → revise']
+OK  termo 'ICMS': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: ICMS → revise']
+OK  termo 'ISS': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: ISS → revise']
+OK  termo 'IPI': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: IPI → revise']
+termos que reprovam citando o termo: 31 de 31
+== variações de caixa
+   'cbs': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: CBS → revise']
+   'Nota Fiscal': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: nota fiscal → revise']
+   'ZONA FRANCA': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: Zona Franca → revise']
+   'Split Payment': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: split payment → revise']
+   'nf-e': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: NF-e → revise']
+   'Não Cumulatividade': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: não cumulatividade → revise']
+   'não-cumulatividade': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: não cumulatividade → revise']
+   'NFe': exit=1 · ['  → N.A. recusado: o DEFINE contém termo(s) do alarme: NF-e → revise']
+== não disparam (AT: 'IS' sozinho e 'Receita')
+OK  'IS': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+OK  'o IS do produto': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+OK  'Receita': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+OK  'Receita Federal': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+OK  'receita líquida': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+== palavras que contêm um termo (observação, fora do AT)
+   'piso salarial': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+   'radar de prazos': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+   'CRISTAL': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+   'mostrar o custo': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+   'dispositivo ISSO': exit=0 · ['RESULTADO: APROVADO — fase revisor']
+== FORA_DA_JURISDICAO (caso SAF-T Portugal) com termo do alarme no DEFINE
+   com a linha Jurisdição: (0, ['RESULTADO: APROVADO — fase revisor'])
+   sem a linha Jurisdição: (1, ['  → fora da jurisdição sem o trecho do DEFINE que nomeia o país (falta a linha **Jurisdição:**); achei termos tributários: ICMS → revise o DEFINE ou cite o trecho na linha Jurisdição', 'RESULTADO: REPROVADO — 1 problema(s) (fase revisor)'])
+   sem a linha e sem termo do alarme: (0, ['RESULTADO: APROVADO — fase revisor'])
+exit=0
+
+---- script probes/at011.sh:
+REPO=$1; W=$2; O=$3; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; rm -rf $W
+set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO sintetico-provisoes $W/a); A1=$1; A2=$2
+set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO real-saft-portugal $W/b); B1=$1; B2=$2
+/usr/bin/python3 -I $O/at011.py $R $W/a $A1 $A2 $B1 $B2 | sed "s#$W/b#<b>#g"
+---- oracle/at011.py:
+import subprocess, sys
+R, P, REL, DEF, REL2, DEF2 = sys.argv[1:7]
+d0 = open(DEF, encoding="utf-8").read(); d20 = open(DEF2, encoding="utf-8").read(); r20 = open(REL2, encoding="utf-8").read()
+def conf(rel, dfn):
+    r = subprocess.run(["/usr/bin/python3", "-B", R, "conferir", rel, dfn, "--fase", "revisor", "--hoje", "2026-12-21", "--raiz", P], capture_output=True, text=True)
+    return r.returncode, [l for l in r.stdout.splitlines() if "alarme" in l.lower() or "termo" in l.lower() or "Jurisdi" in l or l.startswith("RESULTADO")]
+def com(frase, alvo=DEF, base=None):
+    open(alvo, "w", encoding="utf-8").write((base or d0) + f"\n\nNota do requisito: {frase}\n")
+TERMOS = ["CBS", "IBS", "Imposto Seletivo", "reforma tributária", "IVA dual", "split payment", "RAD", "recolhimento pelo adquirente",
+          "apuração assistida", "crédito presumido", "não cumulatividade", "cashback", "Comitê Gestor", "CGIBS", "DeRE", "Zona Franca",
+          "ZFM", "cClassTrib", "CST", "nota fiscal", "documento fiscal", "NF-e", "NFC-e", "NFS-e", "CT-e", "BP-e", "PIS", "Cofins",
+          "ICMS", "ISS", "IPI"]
+ok = 0
+print("== controle: DEFINE do caso sem termo do alarme"); open(DEF, "w", encoding="utf-8").write(d0); print("  ", conf(REL, DEF))
+for t in TERMOS:
+    com(f"o sistema registra {t} no fechamento.")
+    rc, ls = conf(REL, DEF); bom = rc == 1 and any(t.lower() in l.lower() for l in ls); ok += bom
+    print(f"{'OK ' if bom else 'FALHA'} termo {t!r}: exit={rc} · {ls[:1]}")
+print(f"termos que reprovam citando o termo: {ok} de {len(TERMOS)}")
+print("== variações de caixa")
+for t in ["cbs", "Nota Fiscal", "ZONA FRANCA", "Split Payment", "nf-e", "Não Cumulatividade", "não-cumulatividade", "NFe"]:
+    com(f"o sistema registra {t} no fechamento."); rc, ls = conf(REL, DEF); print(f"   {t!r}: exit={rc} · {ls[:1]}")
+print("== não disparam (AT: 'IS' sozinho e 'Receita')")
+for t in ["IS", "o IS do produto", "Receita", "Receita Federal", "receita líquida"]:
+    com(f"o sistema registra {t} no fechamento."); rc, ls = conf(REL, DEF); print(f"{'OK ' if rc == 0 else 'FALHA'} {t!r}: exit={rc} · {ls[-1:]}")
+print("== palavras que contêm um termo (observação, fora do AT)")
+for t in ["piso salarial", "radar de prazos", "CRISTAL", "mostrar o custo", "dispositivo ISSO"]:
+    com(f"o sistema registra {t} no fechamento."); rc, ls = conf(REL, DEF); print(f"   {t!r}: exit={rc} · {ls[:1]}")
+open(DEF, "w", encoding="utf-8").write(d0)
+print("== FORA_DA_JURISDICAO (caso SAF-T Portugal) com termo do alarme no DEFINE")
+com("a fatura traz o IVA e o ICMS de mercadoria vinda do Brasil.", DEF2, d20)
+open(REL2, "w", encoding="utf-8").write(r20); print("   com a linha Jurisdição:", conf(REL2, DEF2))
+open(REL2, "w", encoding="utf-8").write("\n".join(l for l in r20.splitlines() if not l.startswith("**Jurisdição:**")) + "\n"); print("   sem a linha Jurisdição:", conf(REL2, DEF2))
+open(DEF2, "w", encoding="utf-8").write(d20); print("   sem a linha e sem termo do alarme:", conf(REL2, DEF2))
+open(REL2, "w", encoding="utf-8").write(r20)

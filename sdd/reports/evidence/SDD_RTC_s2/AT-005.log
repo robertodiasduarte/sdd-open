@@ -1,0 +1,11 @@
+# AT-005 — verde sobre o código final (commit 6d2c05ed)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at005 -v
+
+test_at005_regra_propria_entra_marcada_nunca_descartada (test_f87_rtc_review.Funil.test_at005_regra_propria_entra_marcada_nunca_descartada) ... ok
+test_at005_regra_sem_familia_entra_marcada (test_f87_rtc_review.Funil.test_at005_regra_sem_familia_entra_marcada) ... ok
+test_at005_vigencia_e_alcance_filtram_as_regras (test_f87_rtc_review.Funil.test_at005_vigencia_e_alcance_filtram_as_regras) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.572s
+
+OK

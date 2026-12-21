@@ -1,0 +1,19 @@
+# AT-006 — verde sobre o código final (commit 6d2c05ed)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at006 -v
+
+test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento (test_f87_rtc_review.RevisaoExterna2.test_at006_requisito_que_falta_e_sempre_incompleto_e_aprimoramento) ... ok
+test_at006_at_divergente_ou_incompleto_sem_achado_reprova (test_f87_rtc_review.RevisaoExterna3.test_at006_at_divergente_ou_incompleto_sem_achado_reprova) ... ok
+test_at006_achado_sem_data_base_reprova (test_f87_rtc_review.TipoDoAchado.test_at006_achado_sem_data_base_reprova) ... ok
+test_at006_citacao_fora_do_funil_reprova (test_f87_rtc_review.TipoDoAchado.test_at006_citacao_fora_do_funil_reprova) ... ok
+test_at006_divergente_e_correcao_e_nao_aprimoramento (test_f87_rtc_review.TipoDoAchado.test_at006_divergente_e_correcao_e_nao_aprimoramento) ... ok
+test_at006_duas_recomendacoes_de_transicao_no_mesmo_at_reprova (test_f87_rtc_review.TipoDoAchado.test_at006_duas_recomendacoes_de_transicao_no_mesmo_at_reprova) ... ok
+test_at006_motivo_que_a_regra_nao_sustenta_reprova (test_f87_rtc_review.TipoDoAchado.test_at006_motivo_que_a_regra_nao_sustenta_reprova) ... ok
+test_at006_recomendacao_sem_motivo_fechado_reprova (test_f87_rtc_review.TipoDoAchado.test_at006_recomendacao_sem_motivo_fechado_reprova) ... ok
+test_at006_regra_que_nao_muda_no_periodo_reprova (test_f87_rtc_review.TipoDoAchado.test_at006_regra_que_nao_muda_no_periodo_reprova) ... ok
+test_at006_relatorio_gravado_aprova (test_f87_rtc_review.TipoDoAchado.test_at006_relatorio_gravado_aprova) ... ok
+test_at006_tipo_que_nao_sai_do_veredito_reprova (test_f87_rtc_review.TipoDoAchado.test_at006_tipo_que_nao_sai_do_veredito_reprova) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.376s
+
+OK

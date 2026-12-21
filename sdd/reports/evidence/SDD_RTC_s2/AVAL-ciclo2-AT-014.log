@@ -1,0 +1,50 @@
+$ bash <c2>/probes/at014.sh <c2>/prepo <c2>/w014 <c2>/oracle
+### 1a escolha (leitura B da base)
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+### mesma leitura de novo, noutro relatório
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_B.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+exit=0 · sdd/ mudou? SIM
+1
+### troca de leitura com motivo (relatório C)
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_C.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+exit=0
+ NFSE-LEIAUTE-NT009-PRODUCAO  |  Av  |  2026-12-20T21:00Z  |  substituída em 2026-12-22T09:00Z 
+ PROP-NFSE-PF-SEM-GRUPO  |  Bia  |  2026-12-22T09:00Z  |  válida 
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura PROP-NFSE-PF-SEM-GRUPO · válida
+RESULTADO: FUNIL — 64 de 97 regras (período de 2027-01-01 até aberto · regimes regular · documentos nfse)
+funil exit=0
+### duas válidas plantadas à mão (a anterior volta a 'válida')
+ NFSE-LEIAUTE-NT009-PRODUCAO  |  válida 
+ PROP-NFSE-PF-SEM-GRUPO  |  válida 
+funil exit=1
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura NFSE-LEIAUTE-NT009-PRODUCAO · duplicada
+  → INTERPRETAÇÃO · PROP-NFSE-PF-SEM-GRUPO · leitura PROP-NFSE-PF-SEM-GRUPO · duplicada
+  → PROP-NFSE-PF-SEM-GRUPO: 2 interpretações válidas (leitura NFSE-LEIAUTE-NT009-PRODUCAO · leitura PROP-NFSE-PF-SEM-GRUPO); nenhuma vale até ficar uma só
+RESULTADO: INTERPRETAÇÃO DUPLICADA — 1 regra(s)
+  → A1 (AT-001): a leitura PROP-NFSE-PF-SEM-GRUPO de PROP-NFSE-PF-SEM-GRUPO não está válida em sdd/kb/rtc-proprio/interpretacoes.md (registre a decisão com `registrar`)
+  → interpretação duplicada de PROP-NFSE-PF-SEM-GRUPO: leitura NFSE-LEIAUTE-NT009-PRODUCAO · leitura PROP-NFSE-PF-SEM-GRUPO
+RESULTADO: REPROVADO — 2 problema(s) (fase final)
+### nova escolha com as duas válidas já no arquivo
+  → PROP-NFSE-PF-SEM-GRUPO já tem 2 interpretações válidas na tabela (leitura NFSE-LEIAUTE-NT009-PRODUCAO · leitura PROP-NFSE-PF-SEM-GRUPO): deixe uma só antes de escolher de novo
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit=1 · sdd/ mudou? não
+exit=0
+
+---- script probes/at014.sh:
+REPO=$1; W=$2; O=$3; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; PY="/usr/bin/python3 -B"; rm -rf $W
+h() { find $1/sdd -type f -exec shasum -a 256 {} + | sort | shasum -a 256 | cut -c1-16; }
+set -- $(DIRREL=reviews bash $O/../probes/mkproj.sh $REPO sintetico-conflito-proprio $W/p); REL=$1; DEF=$2; P=$W/p; I=$P/sdd/kb/rtc-proprio/interpretacoes.md
+cp $REL $P/sdd/reviews/RTC_REVIEW_B.md; cp $REL $P/sdd/reviews/RTC_REVIEW_C.md
+echo "### 1a escolha (leitura B da base)"; $PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-20T21:00Z --motivo "a NT 009 vale" --leitura NFSE-LEIAUTE-NT009-PRODUCAO --raiz $P | tail -1
+echo "### mesma leitura de novo, noutro relatório"; H1=$(h $P); $PY $R registrar $P/sdd/reviews/RTC_REVIEW_B.md A1 aplicar --quem Av --quando 2026-12-21T09:00Z --motivo "confirmo" --leitura NFSE-LEIAUTE-NT009-PRODUCAO --raiz $P | tail -2; echo "exit=${PIPESTATUS[0]} · sdd/ mudou? $([ "$H1" = "$(h $P)" ] && echo não || echo SIM)"; grep -c "^| PROP" $I
+echo "### troca de leitura com motivo (relatório C)"; $PY $R registrar $P/sdd/reviews/RTC_REVIEW_C.md A1 aplicar --quem Bia --quando 2026-12-22T09:00Z --motivo "o cliente decidiu manter o 1.01" --leitura PROP-NFSE-PF-SEM-GRUPO --raiz $P | tail -2; echo "exit=${PIPESTATUS[0]}"
+grep "^| PROP" $I | awk -F'|' '{print $4,"|",$6,"|",$7,"|",$10}'; $PY $R funil $P | grep "INTERPRETA\|RESULTADO"; echo "funil exit=${PIPESTATUS[0]}"
+echo "### duas válidas plantadas à mão (a anterior volta a 'válida')"
+cp $I $W/i.bak; /usr/bin/python3 -I -c "import sys;p=sys.argv[1];t=open(p,encoding='utf-8').read();open(p,'w',encoding='utf-8').write(__import__('re').sub(r'\| substituída em [0-9TZ:-]+ \|','| válida |',t))" $I
+grep "^| PROP" $I | awk -F'|' '{print $4,"|",$10}'
+$PY $R funil $P > $W/f.txt; echo "funil exit=$?"; grep "INTERPRETA\|duas\|PROP-NFSE\|RESULTADO" $W/f.txt | grep -v "^  → PROP-NFSE-PF-SEM-GRUPO · NFS-e"
+$PY $R conferir $P/sdd/reviews/RTC_REVIEW_C.md $DEF --fase final --hoje 2026-12-21 --raiz $P | grep "PROP-NFSE\|interpreta\|RESULTADO"
+echo "### nova escolha com as duas válidas já no arquivo"; H1=$(h $P); $PY $R registrar $REL A1 aplicar --quem Av --quando 2026-12-23T09:00Z --motivo "outra" --leitura NFSE-LEIAUTE-NT009-PRODUCAO --raiz $P | tail -3; echo "exit=${PIPESTATUS[0]} · sdd/ mudou? $([ "$H1" = "$(h $P)" ] && echo não || echo SIM)"

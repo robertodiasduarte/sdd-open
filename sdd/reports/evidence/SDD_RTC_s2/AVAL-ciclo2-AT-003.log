@@ -1,0 +1,168 @@
+$ bash <c2>/probes/at003.sh <c2>/p003 <c2>/w003
++ REPO=<temporario>/c2/p003
++ W=<temporario>/c2/w003
++ rm -rf <temporario>/c2/w003
++ mkdir -p <temporario>/c2/w003
++ R=<temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
++ PY='/usr/bin/python3 -B'
++ mkdir -p <temporario>/c2/w003/a/sdd
++ /usr/bin/python3 -B <temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar <temporario>/c2/w003/a
++ tail -1
+RESULTADO: INSTALADO — 2 bases, 96 regras
++ ls <temporario>/c2/w003/a/sdd/kb
+_index.yaml
+rtc-documentos-fiscais
+rtc-legislacao
++ ls <temporario>/c2/w003/a/sdd/kb/rtc-documentos-fiscais/alcance.json <temporario>/c2/w003/a/sdd/kb/rtc-legislacao/alcance.json
+<temporario>/c2/w003/a/sdd/kb/rtc-documentos-fiscais/alcance.json
+<temporario>/c2/w003/a/sdd/kb/rtc-legislacao/alcance.json
++ find <temporario>/c2/w003/a/sdd/kb -path '*/rules/*.md'
++ wc -l
+      96
++ grep -n rtc- <temporario>/c2/w003/a/sdd/kb/_index.yaml
+13:  rtc-documentos-fiscais:
+15:    description: Leiaute da NF-e e NFC-e (NT 2025.002 v1.61), CST, cClassTrib e crédito presumido (IT 2025.002 v1.71), regras de validação e rejeições com as etapas de 2026 e 2027, eventos (NT 2026.011), Imposto Seletivo no documento (NT 2026.013), vinculação ao pagamento (NT 2026.006), Simples Nacional (NT 2026.005), cronograma por modelo (Atos Conjuntos 4 e 7), regras de emissão do Ato Conjunto 12, CT-e, BP-e e NFS-e nacional. A lei fica no domínio rtc-legislacao.
+16:    path: rtc-documentos-fiscais/
+19:  rtc-legislacao:
+21:    description: EC 132/2023 e EC 143/2026, LC 214/2025 e LC 227/2026, Lei 15.588/2026 (Imposto Seletivo), Regulamentos da CBS e do IBS; transição 2026 a 2033 com regras datadas; não cumulatividade, regimes diferenciados, específicos e especiais (aduaneiros, ZFM e ALC); split payment, apuração assistida e RAD; compliance (documento fiscal, cadastro, DeRE, penalidades). Leiautes e notas técnicas ficam no domínio rtc-documentos-fiscais.
+22:    path: rtc-legislacao/
++ test -e <temporario>/c2/w003/a/sdd/kb/rtc-proprio
++ echo 'rtc-proprio existe? exit=1 (1=não)'
+rtc-proprio existe? exit=1 (1=não)
+++ h <temporario>/c2/w003/a
+++ cd <temporario>/c2/w003/a
+++ find sdd/kb -type f -exec shasum -a 256 '{}' +
+++ sort -k2
+++ shasum -a 256
++ H1='33bf7a13c0b769310baa70af448e6836647557ec419242820c46ce502a36f61b  -'
++ /usr/bin/python3 -B <temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar <temporario>/c2/w003/a
++ tail -2
+  → a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada
+RESULTADO: BASE JÁ INSTALADA
++ echo exit=0
+exit=0
+++ h <temporario>/c2/w003/a
+++ cd <temporario>/c2/w003/a
+++ find sdd/kb -type f -exec shasum -a 256 '{}' +
+++ sort -k2
+++ shasum -a 256
++ H2='33bf7a13c0b769310baa70af448e6836647557ec419242820c46ce502a36f61b  -'
++ '[' '33bf7a13c0b769310baa70af448e6836647557ec419242820c46ce502a36f61b  -' = '33bf7a13c0b769310baa70af448e6836647557ec419242820c46ce502a36f61b  -' ']'
++ echo '2a instalação: sdd/kb igual (sha256)'
+2a instalação: sdd/kb igual (sha256)
++ mkdir -p <temporario>/c2/w003/b/sdd/kb
++ cp -R <temporario>/c2/w003/a/sdd/kb/rtc-documentos-fiscais <temporario>/c2/w003/b/sdd/kb/
++ echo mexido
+++ h <temporario>/c2/w003/b
+++ cd <temporario>/c2/w003/b
+++ find sdd/kb -type f -exec shasum -a 256 '{}' +
+++ sort -k2
+++ shasum -a 256
++ H1='320e803b4516d06e6368a0f3f48433cb6c2ada19d822d169c53d33326023faa6  -'
++ /usr/bin/python3 -B <temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar <temporario>/c2/w003/b
++ tail -2
+  → a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada
+RESULTADO: BASE JÁ INSTALADA
++ echo exit=0
+exit=0
+++ h <temporario>/c2/w003/b
+++ cd <temporario>/c2/w003/b
+++ find sdd/kb -type f -exec shasum -a 256 '{}' +
+++ sort -k2
+++ shasum -a 256
++ H2='320e803b4516d06e6368a0f3f48433cb6c2ada19d822d169c53d33326023faa6  -'
++ '[' '320e803b4516d06e6368a0f3f48433cb6c2ada19d822d169c53d33326023faa6  -' = '320e803b4516d06e6368a0f3f48433cb6c2ada19d822d169c53d33326023faa6  -' ']'
++ echo 'B: sdd/kb igual'
+B: sdd/kb igual
++ ls <temporario>/c2/w003/b/sdd/kb
+rtc-documentos-fiscais
++ mkdir -p <temporario>/c2/w003/c/sdd/kb/rtc-proprio/rules
++ printf -- '---\nid: PROP-X\n---\nregra minha\n'
++ printf '# interp\n'
+++ cd <temporario>/c2/w003/c
+++ find sdd/kb/rtc-proprio -type f -exec shasum -a 256 '{}' +
+++ sort -k2
+++ shasum -a 256
++ HP1='aa3cc1e203a7bef1e0f5880d6ebcb4ab34d07e85451dec69e34e5390114491df  -'
++ /usr/bin/python3 -B <temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar <temporario>/c2/w003/c
++ tail -1
+RESULTADO: INSTALADO — 2 bases, 96 regras
++ ls <temporario>/c2/w003/c/sdd/kb
+_index.yaml
+rtc-documentos-fiscais
+rtc-legislacao
+rtc-proprio
+++ cd <temporario>/c2/w003/c
+++ find sdd/kb/rtc-proprio -type f -exec shasum -a 256 '{}' +
+++ sort -k2
+++ shasum -a 256
++ HP2='aa3cc1e203a7bef1e0f5880d6ebcb4ab34d07e85451dec69e34e5390114491df  -'
++ '[' 'aa3cc1e203a7bef1e0f5880d6ebcb4ab34d07e85451dec69e34e5390114491df  -' = 'aa3cc1e203a7bef1e0f5880d6ebcb4ab34d07e85451dec69e34e5390114491df  -' ']'
++ echo 'C: rtc-proprio igual'
+C: rtc-proprio igual
++ cd <temporario>/c2/p003
++ /usr/bin/python3 -B <temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir
++ tail -1
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 146 arquivos
++ echo exit=0
+exit=0
++ mkdir -p sdd/kb/rtc-proprio/rules
++ printf -- '---\nid: PROP-PLANTADA-AVAL\ntitulo: TEXTO-PLANTADO-AVAL\n---\nTEXTO-PLANTADO-AVAL\n'
++ printf '# Interpretações\n\nINTERP-PLANTADA-AVAL\n'
++ /usr/bin/python3 -B <temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --saida <temporario>/c2/w003/semente-com-proprio.json
++ tail -1
+RESULTADO: SEMENTE GERADA — 2 bases, 146 arquivos
++ cmp <temporario>/c2/w003/semente-com-proprio.json .agents/skills/sdd-rtc-review/semente/rtc-kb.json
++ echo 'semente com rtc-proprio plantada: IGUAL byte a byte'
+semente com rtc-proprio plantada: IGUAL byte a byte
++ grep -c 'PLANTADA-AVAL\|TEXTO-PLANTADO-AVAL\|rtc-proprio' <temporario>/c2/w003/semente-com-proprio.json
+0
++ /usr/bin/python3 -B <temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir
++ tail -1
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 146 arquivos
++ echo exit=0
+exit=0
++ rm -rf sdd/kb/rtc-proprio
+++ head -1
+++ ls sdd/kb/rtc-legislacao/rules/AEREO-ALIQ-EMISSAO-BILHETE.md sdd/kb/rtc-legislacao/rules/APUR-ASSISTIDA-PRAZOS.md sdd/kb/rtc-legislacao/rules/CASHBACK-CBS-2027.md sdd/kb/rtc-legislacao/rules/CASHBACK-IBS-2029.md sdd/kb/rtc-legislacao/rules/CRED-EXTINCAO-DEBITO.md sdd/kb/rtc-legislacao/rules/DERE-EVENTOS.md sdd/kb/rtc-legislacao/rules/DFE-DESACOBERTADO-OU.md sdd/kb/rtc-legislacao/rules/DFE-OBRIGATORIO-CBS.md sdd/kb/rtc-legislacao/rules/DFE-OBRIGATORIO-IBS.md sdd/kb/rtc-legislacao/rules/DFE-PF-NANO-TAC-2027.md sdd/kb/rtc-legislacao/rules/DISPENSA-CNPJ-NANO-PRODUTOR-TAC-2028.md sdd/kb/rtc-legislacao/rules/EXP-COMPROVACAO-180D.md sdd/kb/rtc-legislacao/rules/EXT-DEBITOS-RECEPCAO-DFE.md sdd/kb/rtc-legislacao/rules/IMP-PAGTO-ANTES-ENTREGA.md sdd/kb/rtc-legislacao/rules/IS-ALIQ-2027-LEI15588.md sdd/kb/rtc-legislacao/rules/IS-ALIQ-2027-MP1399.md sdd/kb/rtc-legislacao/rules/IS-INICIO-2027-EC132.md sdd/kb/rtc-legislacao/rules/IS-INICIO-EFEITO-ALIQUOTAS.md sdd/kb/rtc-legislacao/rules/PENALIDADE-2026-SUPRIR-60D.md sdd/kb/rtc-legislacao/rules/PENALIDADE-TRIB-REF-2026.md sdd/kb/rtc-legislacao/rules/PENALIDADE-TRIB-REF-2027.md sdd/kb/rtc-legislacao/rules/PENALIDADE-UPF.md sdd/kb/rtc-legislacao/rules/RAD-ADQUIRENTE-OPCAO.md sdd/kb/rtc-legislacao/rules/RAD-CREDITO-INTEGRAL.md sdd/kb/rtc-legislacao/rules/RECOLHIMENTO-TRANSITORIO-2027.md sdd/kb/rtc-legislacao/rules/RED-30.md sdd/kb/rtc-legislacao/rules/RED-60.md sdd/kb/rtc-legislacao/rules/RED-ALIQ-PADRAO.md sdd/kb/rtc-legislacao/rules/REPETRO-2040.md sdd/kb/rtc-legislacao/rules/REPORTO-2028.md sdd/kb/rtc-legislacao/rules/RESIDUOS-CRED-PRES-CBS-2027.md sdd/kb/rtc-legislacao/rules/RESP-SOLIDARIA-SEM-DFE.md sdd/kb/rtc-legislacao/rules/SIMPLES-CREDITO-ADQUIRENTE.md sdd/kb/rtc-legislacao/rules/SIMPLES-OPCAO-REGULAR.md sdd/kb/rtc-legislacao/rules/TRANS-CBS-2026.md sdd/kb/rtc-legislacao/rules/TRANS-CBS-2027.md sdd/kb/rtc-legislacao/rules/TRANS-CBS-REF-2027.md sdd/kb/rtc-legislacao/rules/TRANS-DISPENSA-2026.md sdd/kb/rtc-legislacao/rules/TRANS-IBS-2026.md sdd/kb/rtc-legislacao/rules/TRANS-IBS-2027.md sdd/kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2029.md sdd/kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2030.md sdd/kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2031.md sdd/kb/rtc-legislacao/rules/TRANS-ICMS-ISS-2032.md sdd/kb/rtc-legislacao/rules/TRANS-ICMS-ISS-EXT-2033.md sdd/kb/rtc-legislacao/rules/TRANS-IPI-ZERO-2027.md sdd/kb/rtc-legislacao/rules/TRANS-PISCOFINS-EXT-2027.md sdd/kb/rtc-legislacao/rules/TRANS-SIMPLES-FORA-2026.md sdd/kb/rtc-legislacao/rules/ZERO-CESTA-BASICA.md sdd/kb/rtc-legislacao/rules/ZFM-ALC-CRED-PRES-CBS-2027.md sdd/kb/rtc-legislacao/rules/ZFM-ALC-FIM-92A.md sdd/kb/rtc-legislacao/rules/ZFM-ALC-IBS-2029.md sdd/kb/rtc-legislacao/rules/ZFM-ALC-SUSP-IMPORT.md
++ F=sdd/kb/rtc-legislacao/rules/AEREO-ALIQ-EMISSAO-BILHETE.md
++ cp sdd/kb/rtc-legislacao/rules/AEREO-ALIQ-EMISSAO-BILHETE.md <temporario>/c2/w003/bak.md
++ echo mudanca
++ /usr/bin/python3 -B <temporario>/c2/p003/.agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir
++ tail -2
+  → <temporario>/c2/p003/.agents/skills/sdd-rtc-review/semente/rtc-kb.json não é a cópia de sdd/kb/rtc-legislacao ou sdd/kb/rtc-documentos-fiscais → rode rtc_review.py semente <raiz-open>
+RESULTADO: SEMENTE DIFERENTE DA BASE MÃE
++ echo exit=1
+exit=1
++ cp <temporario>/c2/w003/bak.md sdd/kb/rtc-legislacao/rules/AEREO-ALIQ-EMISSAO-BILHETE.md
+exit=0
+
+---- script probes/at003.sh:
+set -x
+REPO=$1; W=$2; rm -rf $W; mkdir -p $W; R=$REPO/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; PY="/usr/bin/python3 -B"
+h() { (cd $1 && find sdd/kb -type f 2>/dev/null -exec shasum -a 256 {} + | sort -k2 | shasum -a 256); }
+# A) projeto vazio
+mkdir -p $W/a/sdd; $PY $R instalar $W/a | tail -1
+ls $W/a/sdd/kb; ls $W/a/sdd/kb/*/alcance.json; find $W/a/sdd/kb -path '*/rules/*.md' | wc -l
+grep -n "rtc-" $W/a/sdd/kb/_index.yaml; test -e $W/a/sdd/kb/rtc-proprio; echo "rtc-proprio existe? exit=$? (1=não)"
+H1=$(h $W/a); $PY $R instalar $W/a | tail -2; echo "exit=${PIPESTATUS[0]}"; H2=$(h $W/a); [ "$H1" = "$H2" ] && echo "2a instalação: sdd/kb igual (sha256)" || echo "2a instalação: MUDOU"
+# B) só uma base já existe (rtc-documentos-fiscais, com um arquivo mexido)
+mkdir -p $W/b/sdd/kb; cp -R $W/a/sdd/kb/rtc-documentos-fiscais $W/b/sdd/kb/; echo "mexido" >> $W/b/sdd/kb/rtc-documentos-fiscais/index.md
+H1=$(h $W/b); $PY $R instalar $W/b | tail -2; echo "exit=${PIPESTATUS[0]}"; H2=$(h $W/b); [ "$H1" = "$H2" ] && echo "B: sdd/kb igual" || echo "B: MUDOU"; ls $W/b/sdd/kb
+# C) só a rtc-proprio existe
+mkdir -p $W/c/sdd/kb/rtc-proprio/rules; printf -- "---\nid: PROP-X\n---\nregra minha\n" > $W/c/sdd/kb/rtc-proprio/rules/PROP-X.md; printf "# interp\n" > $W/c/sdd/kb/rtc-proprio/interpretacoes.md
+HP1=$(cd $W/c && find sdd/kb/rtc-proprio -type f -exec shasum -a 256 {} + | sort -k2 | shasum -a 256)
+$PY $R instalar $W/c | tail -1; ls $W/c/sdd/kb
+HP2=$(cd $W/c && find sdd/kb/rtc-proprio -type f -exec shasum -a 256 {} + | sort -k2 | shasum -a 256); [ "$HP1" = "$HP2" ] && echo "C: rtc-proprio igual" || echo "C: rtc-proprio MUDOU"
+# D) semente = gerador sobre as bases do Open
+cd $REPO; $PY $R semente . --conferir | tail -1; echo "exit=${PIPESTATUS[0]}"
+# E) rtc-proprio plantada na raiz do Open
+mkdir -p sdd/kb/rtc-proprio/rules; printf -- "---\nid: PROP-PLANTADA-AVAL\ntitulo: TEXTO-PLANTADO-AVAL\n---\nTEXTO-PLANTADO-AVAL\n" > sdd/kb/rtc-proprio/rules/PROP-PLANTADA-AVAL.md
+printf "# Interpretações\n\nINTERP-PLANTADA-AVAL\n" > sdd/kb/rtc-proprio/interpretacoes.md
+$PY $R semente . --saida $W/semente-com-proprio.json | tail -1
+cmp $W/semente-com-proprio.json .agents/skills/sdd-rtc-review/semente/rtc-kb.json && echo "semente com rtc-proprio plantada: IGUAL byte a byte"
+grep -c "PLANTADA-AVAL\|TEXTO-PLANTADO-AVAL\|rtc-proprio" $W/semente-com-proprio.json
+$PY $R semente . --conferir | tail -1; echo "exit=${PIPESTATUS[0]}"
+rm -rf sdd/kb/rtc-proprio
+# F) semente x base mãe: mexer 1 regra da base do Open → --conferir reprova
+F=$(ls sdd/kb/rtc-legislacao/rules/*.md | head -1); cp $F $W/bak.md; echo "mudanca" >> $F; $PY $R semente . --conferir | tail -2; echo "exit=${PIPESTATUS[0]}"; cp $W/bak.md $F
