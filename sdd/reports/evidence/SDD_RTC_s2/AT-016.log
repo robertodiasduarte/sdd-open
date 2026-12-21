@@ -1,11 +1,9 @@
-# AT-016 — verde sobre o código final (commit 6d2c05ed)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at016 -v
-
-test_at016_200_caracteres_passam (test_f87_rtc_review.LinhaForjada.test_at016_200_caracteres_passam) ... ok
-test_at016_quem_motivo_e_leitura_ruins_nao_gravam_nada (test_f87_rtc_review.LinhaForjada.test_at016_quem_motivo_e_leitura_ruins_nao_gravam_nada) ... ok
-test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu (test_f87_rtc_review.RevisaoExterna2.test_at016_motivo_com_marca_de_campo_nao_forja_quem_decidiu) ... ok
-
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at016
+# sobre o código final (commit e729ad52)
+...
 ----------------------------------------------------------------------
-Ran 3 tests in 1.537s
+Ran 3 tests in 1.403s
 
 OK
+AT-016 ✅ (PASS 3 · FAIL 0)
+[exit=0]

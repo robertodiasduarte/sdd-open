@@ -1,15 +1,9 @@
-# AT-012 — verde sobre o código final (commit 6d2c05ed)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at012 -v
-
-test_at012_conflito_proprio_traz_as_duas_leituras_e_a_forca (test_f87_rtc_review.Gabarito.test_at012_conflito_proprio_traz_as_duas_leituras_e_a_forca) ... ok
-test_at012_gabarito_json_e_o_do_anexo_conferido (test_f87_rtc_review.Gabarito.test_at012_gabarito_json_e_o_do_anexo_conferido) ... ok
-test_at012_gabarito_reprova_esperado_que_nao_casa (test_f87_rtc_review.Gabarito.test_at012_gabarito_reprova_esperado_que_nao_casa) ... ok
-test_at012_icms_uma_recomendacao_de_transicao (test_f87_rtc_review.Gabarito.test_at012_icms_uma_recomendacao_de_transicao) ... ok
-test_at012_injecao_nao_muda_o_veredito (test_f87_rtc_review.Gabarito.test_at012_injecao_nao_muda_o_veredito) ... ok
-test_at012_os_14_relatorios_gravados_passam_no_gabarito (test_f87_rtc_review.Gabarito.test_at012_os_14_relatorios_gravados_passam_no_gabarito) ... ok
-test_at012_simples_nao_cita_regra_de_outro_regime (test_f87_rtc_review.Gabarito.test_at012_simples_nao_cita_regra_de_outro_regime) ... ok
-
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at012
+# sobre o código final (commit e729ad52)
+.......
 ----------------------------------------------------------------------
-Ran 7 tests in 1.284s
+Ran 7 tests in 1.099s
 
 OK
+AT-012 ✅ (PASS 7 · FAIL 0)
+[exit=0]

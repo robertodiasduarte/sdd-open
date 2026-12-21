@@ -1,5 +1,5 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at012
 # AT-012 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at012
 
 EEEEEFE
 ======================================================================
@@ -100,3 +100,5 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 Ran 7 tests in 0.021s
 
 FAILED (failures=1, errors=6)
+AT-012 ❌ (PASS 0 · FAIL 7)
+[exit=1]

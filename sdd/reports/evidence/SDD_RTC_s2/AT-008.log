@@ -1,11 +1,9 @@
-# AT-008 — verde sobre o código final (commit 6d2c05ed)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at008 -v
-
-test_at008_escolha_grava_interpretacao_e_dispensa_o_conflito (test_f87_rtc_review.Conflito.test_at008_escolha_grava_interpretacao_e_dispensa_o_conflito) ... ok
-test_at008_primeira_escolha_cria_a_rtc_proprio_no_formato_de_base (test_f87_rtc_review.Conflito.test_at008_primeira_escolha_cria_a_rtc_proprio_no_formato_de_base) ... ok
-test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes (test_f87_rtc_review.RevisaoExterna2.test_at008_escolha_vai_para_a_regra_da_leitura_a_mesmo_com_b_antes) ... ok
-
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at008
+# sobre o código final (commit e729ad52)
+...
 ----------------------------------------------------------------------
-Ran 3 tests in 0.828s
+Ran 3 tests in 0.700s
 
 OK
+AT-008 ✅ (PASS 3 · FAIL 0)
+[exit=0]

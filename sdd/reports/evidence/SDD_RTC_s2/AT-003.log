@@ -1,13 +1,9 @@
-# AT-003 — verde sobre o código final (commit 6d2c05ed)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at003 -v
-
-test_at003_com_uma_base_ja_instalada_nao_grava_nada (test_f87_rtc_review.Instalar.test_at003_com_uma_base_ja_instalada_nao_grava_nada) ... ok
-test_at003_instala_as_2_bases_com_alcance_e_sem_rtc_proprio (test_f87_rtc_review.Instalar.test_at003_instala_as_2_bases_com_alcance_e_sem_rtc_proprio) ... ok
-test_at003_semente_e_a_que_o_gerador_produz_das_bases_do_open (test_f87_rtc_review.Instalar.test_at003_semente_e_a_que_o_gerador_produz_das_bases_do_open) ... ok
-test_at003_semente_nao_leva_nada_da_rtc_proprio_plantada (test_f87_rtc_review.Instalar.test_at003_semente_nao_leva_nada_da_rtc_proprio_plantada) ... ok
-test_at003_so_a_rtc_proprio_instala_as_bases_sem_mexer_nela (test_f87_rtc_review.Instalar.test_at003_so_a_rtc_proprio_instala_as_bases_sem_mexer_nela) ... ok
-
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at003
+# sobre o código final (commit e729ad52)
+.....
 ----------------------------------------------------------------------
-Ran 5 tests in 0.668s
+Ran 5 tests in 0.606s
 
 OK
+AT-003 ✅ (PASS 5 · FAIL 0)
+[exit=0]

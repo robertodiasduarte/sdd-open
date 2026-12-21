@@ -1,5 +1,5 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at001
 # AT-001 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at001
 
 EEEEEEE
 ======================================================================
@@ -111,3 +111,5 @@ FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/scripts
 Ran 7 tests in 0.006s
 
 FAILED (errors=7)
+AT-001 ❌ (PASS 0 · FAIL 7)
+[exit=1]

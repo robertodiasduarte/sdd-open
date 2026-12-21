@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at002
+# a skill copiada sozinha para um projeto sem sdd/bin/ (commit e729ad52)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.586s
+
+OK
+[exit=0]

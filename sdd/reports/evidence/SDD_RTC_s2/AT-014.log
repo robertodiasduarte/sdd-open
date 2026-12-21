@@ -1,10 +1,9 @@
-# AT-014 — verde sobre o código final (commit 6d2c05ed)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at014 -v
-
-test_at014_duas_validas_reprovam_funil_conferir_e_nova_escolha (test_f87_rtc_review.Trilha.test_at014_duas_validas_reprovam_funil_conferir_e_nova_escolha) ... ok
-test_at014_troca_de_leitura_marca_a_anterior_como_substituida (test_f87_rtc_review.Trilha.test_at014_troca_de_leitura_marca_a_anterior_como_substituida) ... ok
-
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at014
+# sobre o código final (commit e729ad52)
+..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.677s
+Ran 2 tests in 0.679s
 
 OK
+AT-014 ✅ (PASS 2 · FAIL 0)
+[exit=0]

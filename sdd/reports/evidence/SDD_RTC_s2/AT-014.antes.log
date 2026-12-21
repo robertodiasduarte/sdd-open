@@ -1,5 +1,5 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at014
 # AT-014 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at014
 
 EE
 ======================================================================
@@ -42,3 +42,5 @@ FileNotFoundError: [Errno 2] No such file or directory: '<repo-6afcf8fd>/.agents
 Ran 2 tests in 0.002s
 
 FAILED (errors=2)
+AT-014 ❌ (PASS 0 · FAIL 2)
+[exit=1]

@@ -1,5 +1,5 @@
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at003
 # AT-003 — vermelho antes do código (commit 6afcf8fd, merge da main antes do motor comum)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at003
 
 FFFEE
 ======================================================================
@@ -67,3 +67,5 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 Ran 5 tests in 0.079s
 
 FAILED (failures=3, errors=2)
+AT-003 ❌ (PASS 0 · FAIL 5)
+[exit=1]

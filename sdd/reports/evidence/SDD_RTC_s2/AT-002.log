@@ -1,12 +1,9 @@
-# AT-002 — verde sobre o código final (commit 6d2c05ed)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at002 -v
-
-test_at002_motor_nao_le_sdd_bin_nem_a_raiz_do_open (test_f87_motor_comum.SkillSozinha.test_at002_motor_nao_le_sdd_bin_nem_a_raiz_do_open) ... ok
-test_at002_nbc_copiada_sozinha_instala_e_fotografa (test_f87_motor_comum.SkillSozinha.test_at002_nbc_copiada_sozinha_instala_e_fotografa) ... ok
-test_at002_rtc_copiada_sozinha_instala_funila_confere_e_fotografa (test_f87_motor_comum.SkillSozinha.test_at002_rtc_copiada_sozinha_instala_funila_confere_e_fotografa) ... ok
-test_at002_testes_da_f79_continuam_os_mesmos_arquivos (test_f87_motor_comum.SkillSozinha.test_at002_testes_da_f79_continuam_os_mesmos_arquivos) ... ok
-
+$ python3 -B -m unittest discover -s tests -p 'test_f79*.py'
+# sobre o código final (commit e729ad52): os mesmos 2 arquivos de teste da F79, sem mudança, com a sdd-nbc-review usando a cópia do motor
+.............................................................................................................................
 ----------------------------------------------------------------------
-Ran 4 tests in 0.600s
+Ran 125 tests in 58.555s
 
 OK
+AT-002 ✅ (PASS 125 · FAIL 0)
+[exit=0]

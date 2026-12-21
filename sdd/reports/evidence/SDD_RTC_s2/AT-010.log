@@ -1,13 +1,9 @@
-# AT-010 — verde sobre o código final (commit 6d2c05ed)
-# comando: python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at010 -v
-
-test_at010_60_dias_dispensa_o_aviso (test_f87_rtc_review.BaseVelha.test_at010_60_dias_dispensa_o_aviso) ... ok
-test_at010_data_base_e_idade_sao_exigidas (test_f87_rtc_review.BaseVelha.test_at010_data_base_e_idade_sao_exigidas) ... ok
-test_at010_mais_de_60_dias_com_aviso_aprova (test_f87_rtc_review.BaseVelha.test_at010_mais_de_60_dias_com_aviso_aprova) ... ok
-test_at010_mais_de_60_dias_sem_aviso_reprova (test_f87_rtc_review.BaseVelha.test_at010_mais_de_60_dias_sem_aviso_reprova) ... ok
-test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada (test_f87_rtc_review.RevisaoExterna4.test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada) ... ok
-
+$ python3 -B -m unittest discover -s tests -p 'test_f87_[mr]*.py' -k test_at010
+# sobre o código final (commit e729ad52)
+.....
 ----------------------------------------------------------------------
-Ran 5 tests in 0.867s
+Ran 5 tests in 0.820s
 
 OK
+AT-010 ✅ (PASS 5 · FAIL 0)
+[exit=0]
