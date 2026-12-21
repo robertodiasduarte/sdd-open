@@ -150,11 +150,21 @@ class Divergencia(Arvore):
                 st = copia.stat()
                 cabeca = importlib.util.MAGIC_NUMBER + (0).to_bytes(4, "little") + \
                     (int(st.st_mtime) & 0xFFFFFFFF).to_bytes(4, "little") + (st.st_size & 0xFFFFFFFF).to_bytes(4, "little")
-                pyc = Path(importlib.util.cache_from_source(str(copia)))
-                pyc.parent.mkdir(exist_ok=True)
-                pyc.write_bytes(cabeca + marshal.dumps(codigo))
+                # o .pyc velho vai onde o Python o procuraria: no __pycache__ ao lado e, com prefixo de cache (o
+                # python3 da Apple traz um por padrão, fora da pasta temporária), num prefixo dentro da pasta do teste
+                prefixo = self.tmp / "pycache-prefixo"
+                env = dict(self.env, PYTHONPYCACHEPREFIX=str(prefixo))
+                antigo = _sys.pycache_prefix
+                try:
+                    for pref in (None, str(prefixo)):
+                        _sys.pycache_prefix = pref
+                        pyc = Path(importlib.util.cache_from_source(str(copia)))
+                        pyc.parent.mkdir(parents=True, exist_ok=True)
+                        pyc.write_bytes(cabeca + marshal.dumps(codigo))
+                finally:
+                    _sys.pycache_prefix = antigo
                 self.assertEqual(Path(_sys.executable).resolve(), Path(PYTHON).resolve())
-                rc, out, err = self.roda([PYTHON, "-B", self.entrada(skill), "--help"], cwd=self.tmp)
+                rc, out, err = self.roda([PYTHON, "-B", self.entrada(skill), "--help"], cwd=self.tmp, env=env)
                 self.assertEqual(rc, 0, out + err)
                 self.assertNotIn("BYTECODE-VELHO", out + err)
 
