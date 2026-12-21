@@ -269,7 +269,7 @@ corte: v2.31.1
 - esforco: girafa
 
 ## F53 Carteira de frentes: cada frente é um investimento
-- features: CARTEIRA_DE_FRENTES
+- features: CARTEIRA_DE_FRENTES, CARTEIRA_DE_FRENTES_s2
 - proxima: fatias 1 (v2.49.0) e 2, a tese (v2.51.0), publicadas; fatia 3 = orçado × realizado, quando houver alunos com frentes publicadas há 30 dias (prompt de retomada na ficha)
 - por que: o aluno não sabe priorizar: a prioridade é etiqueta sem conferência e nada mede o retorno de uma frente
 - prioridade: alta
