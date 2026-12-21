@@ -394,13 +394,6 @@ corte: v2.31.1
 - esforco: formiga
 - decisao: encerrada 2026-12-19, publicada na v2.62.2 (report-lint acha a família arquivada); issue 50 respondida e fechada
 
-## F83 Issue de origem na frente e issues sem frente na revisão semanal
-- features: ISSUE_NA_FRENTE
-- proxima: /sdd-brainstorm só quando um aluno pedir ou houver a contagem de quem recebe issue; começar pelo campo de issue na linha da frente
-- por que: A issue 50 ficou 18 dias sem resposta e a fila não guarda a issue de origem de uma frente; benefício para alunos ainda não medido (quantos recebem issue?)
-- prioridade: baixa
-- esforco: formiga
-
 ## F84 release.yml aceita disparo manual
 - features: RELEASE_DISPARO_MANUAL
 - proxima: /sdd-define: workflow_dispatch no release.yml, só na ponta da main, e o deploy-do-sha.sh redisparando por ele
@@ -451,3 +444,10 @@ corte: v2.31.1
 - por que: a nota só aparece no terminal e no GitHub; o quadro da frente não mostra se a segurança do app está em dia
 - prioridade: baixa
 - esforco: girafa
+
+## F83 Issue de origem na frente e issues sem frente na revisão semanal
+- features: ISSUE_NA_FRENTE
+- proxima: /sdd-brainstorm só quando um aluno pedir ou houver a contagem de quem recebe issue; começar pelo campo de issue na linha da frente
+- por que: A issue 50 ficou 18 dias sem resposta e a fila não guarda a issue de origem de uma frente; benefício para alunos ainda não medido (quantos recebem issue?)
+- prioridade: baixa
+- esforco: formiga
