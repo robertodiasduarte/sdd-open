@@ -359,6 +359,7 @@ corte: v2.31.1
 - por que: o aluno contador não tinha como conferir o DEFINE contra as NBC; a s1 deu a revisão (v2.62.0) e a s2 mantém as bases em dia com o CFC
 - prioridade: alta
 - esforco: girafa
+- decisao: encerrada 2026-12-21, v2.62.0 (s1) e v2.63.0 (s2) publicadas: revisão das NBC no DEFINE e atualização periódica da base mãe com aviso ao aluno; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_SDD_NBC.md
 
 ## F80 Compartilhar pelo agente: publicar KB, engenharia reversa, Brainstorm e Define na biblioteca do grupo
 - features: SDD_COMPARTILHAR
