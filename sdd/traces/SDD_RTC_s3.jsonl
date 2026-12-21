@@ -1,0 +1,5 @@
+{"ts":"2026-12-21T19:21:19Z","feature":"SDD_RTC_s3","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-21T19:22:51Z","feature":"SDD_RTC_s3","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-21T19:24:28Z","feature":"SDD_RTC_s3","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-21T19:32:37Z","feature":"SDD_RTC_s3","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-21T19:33:57Z","feature":"SDD_RTC_s3","src":"fase","evento":"inicio","fase":"design"}
