@@ -32,3 +32,12 @@ revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 42 arq
 | R2 | MED | APLICADA | rodada=2 | teste: `test_at005_ledger_terminando_em_cerca_aberta_nao_recebe_conclusao` (REVISAO-r2-R2.antes.log vermelho, REVISAO-r2-R2.log verde); o loop sai 64 sem gravar; a falha antiga era segura (o seguir parava) | nao | EXTERNAL_REVIEW_20261221-073355 |
 
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 42 arquivos (limiar 8))
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | o mesmo R1 da rodada 1: FRASE_ESCONDIDA é a fixture do AT-011; o desempate refutou de novo | nao | EXTERNAL_REVIEW_20261221-140022 |
+| R2 | HIGH | APLICADA | rodada=3 | teste: `test_at008_linha_dentro_de_outro_campo_nao_vale` (REVISAO-r3-R2.antes.log vermelho, REVISAO-r3-R2.log verde); sdd/bin/sdd-fluxo.sh: a trava só lê o campo da raiz do ledger | sim | EXTERNAL_REVIEW_20261221-140022 |
+| R3 | MED | REBATIDA_EVIDENCIA | rodada=3 | o mesmo R3 da rodada 1: `git ls-files sdd/config.yaml` vazio, arquivo local fora de commit | nao | EXTERNAL_REVIEW_20261221-140022 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | sdd/bin/sdd-fluxo.sh loop com --rodada D1 e achado aberto roda, sai 10 e manda para --rodada D2 (tests/test_f88_design_conferido.py:396) | nao | EXTERNAL_REVIEW_20261221-140022 |
+
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 47 arquivos (limiar 8))

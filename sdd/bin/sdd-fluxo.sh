@@ -966,7 +966,7 @@ def cmd_revisao_design():
         sys.exit(64)
     m = None
     for ln in texto.splitlines():
-        m = re.match(r"^\s*revisao_design:\s*(.*?)\s*$", ln) or m
+        m = re.match(r"^revisao_design:\s*(.*?)\s*$", ln) or m   # só na raiz: recuada, é texto de outro campo
     if m is None:
         print("🛑 sdd-fluxo: o ledger da release não tem a linha revisao_design:")
         print("RESULTADO: REVISÃO DO DESIGN AUSENTE\n→ rode `sdd-fluxo.sh revisao-design %s` e copie a linha; ou %s"

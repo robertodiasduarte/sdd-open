@@ -34,7 +34,7 @@
 | **Files Created** | 2 novos (`reviewer-design.md`, `test_f88_design_conferido.py`), 39 alterados e 1 fora do manifest (`tests/test_design_lint.py`) |
 | **Lines of Code** | `design-lint.py` 607 (+215); `sdd-fluxo.sh` 1103 (+229); `test_f88_design_conferido.py` 754 (novo) |
 | **Build Time** | 1 dia (2026-12-21) |
-| **Tests Passing** | 32 testes da F88; suíte inteira no Verify Gate: ver Verification Results |
+| **Tests Passing** | 33 testes da F88; suíte inteira no Verify Gate: ver Verification Results |
 | **Agents Used** | (direct): o build-agent na sessão da frente |
 
 ---
@@ -186,8 +186,13 @@ da rodada 1; diversidade de vendor; 2º revisor dispensado pela regra. Custo: ce
 | 1·N1 | caminho com `./` sem o guia | HIGH | REBATIDA_EVIDENCIA | `sdd/bin/adversarial-review.sh:738` casa `/DESIGN_` em qualquer ponto |
 | 1·N2 | IndexError em linha curta | MED | REBATIDA_EVIDENCIA | `highs_abertos` confere `len(c) < 4` antes |
 | 2·R2 | conclusão gravada dentro de cerca aberta no fim do ledger | MED | APLICADA | commit `f2884d19`; o loop sai 64 sem gravar |
+| 3·R1 e 3·R3 | os mesmos da rodada 1 (fixture e `sdd/config.yaml` local) | HIGH, MED | REBATIDA_EVIDENCIA | o desempate refutou o R1; `git ls-files` vazio |
+| 3·R2 | a trava da release aceitava `revisao_design:` recuada, dentro do texto de outro campo | HIGH | APLICADA | `evidence/SDD_DESIGN_CONFERIDO_s1/REVISAO-r3-R2.antes.log` vermelho, `REVISAO-r3-R2.log` verde |
+| 3·N1 | `int("D1")` quebraria o loop | HIGH | REBATIDA_EVIDENCIA | o caso roda, sai 10 e manda para `--rodada D2` |
 
-**Pendência para a s2:** as outras duas cópias da regex antiga de cerca (`sdd-fluxo.sh`, leitura do manifest no
+A rodada 3 foi na release, sobre o código com a main (custo US$ 1,10). Com ela, o loop chegou ao teto de 3 (D4).
+
+**Pendência para a s2:** o `adversarial-review.sh` lê `review_externo:` com o mesmo recuo livre do 3·R2 (anterior à frente). E as outras duas cópias da regex antiga de cerca (`sdd-fluxo.sh`, leitura do manifest no
 `review-design` e do `## Advisor Ledger`) têm o mesmo defeito do R2. São anteriores à frente e ficaram como estavam.
 
 ---

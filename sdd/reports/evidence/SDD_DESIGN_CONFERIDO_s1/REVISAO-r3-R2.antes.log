@@ -1,0 +1,49 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT008Release.test_at008_linha_dentro_de_outro_campo_nao_vale)
+F
+======================================================================
+FAIL: test_at008_linha_dentro_de_outro_campo_nao_vale (test_f88_design_conferido.AT008Release) (recuo='    ')
+Revisão do código, rodada 3, R2: só o campo da raiz do ledger conta, não o texto de um aviso multilinha.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f88_design_conferido.py", line 545, in test_at008_linha_dentro_de_outro_campo_nao_vale
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ✅ revisao_design: dispensada — exemplo do molde
+
+
+======================================================================
+FAIL: test_at008_linha_dentro_de_outro_campo_nao_vale (test_f88_design_conferido.AT008Release) (recuo='  ')
+Revisão do código, rodada 3, R2: só o campo da raiz do ledger conta, não o texto de um aviso multilinha.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f88_design_conferido.py", line 545, in test_at008_linha_dentro_de_outro_campo_nao_vale
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ✅ revisao_design: dispensada — exemplo do molde
+
+
+======================================================================
+FAIL: test_at008_linha_dentro_de_outro_campo_nao_vale (test_f88_design_conferido.AT008Release) (recuo='\t')
+Revisão do código, rodada 3, R2: só o campo da raiz do ledger conta, não o texto de um aviso multilinha.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f88_design_conferido.py", line 545, in test_at008_linha_dentro_de_outro_campo_nao_vale
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ✅ revisao_design: dispensada — exemplo do molde
+
+
+======================================================================
+FAIL: test_at008_linha_dentro_de_outro_campo_nao_vale (test_f88_design_conferido.AT008Release)
+Revisão do código, rodada 3, R2: só o campo da raiz do ledger conta, não o texto de um aviso multilinha.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f88_design_conferido.py", line 550, in test_at008_linha_dentro_de_outro_campo_nao_vale
+    self.assertEqual(rc, 0, out)
+AssertionError: 2 != 0 : 🛑 sdd-fluxo: revisao_design: dispensada sem motivo (3 caracteres ou mais)
+RESULTADO: REVISÃO DO DESIGN AUSENTE
+→ escreva o motivo depois do travessão.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.497s
+
+FAILED (failures=4)
+[exit=1]

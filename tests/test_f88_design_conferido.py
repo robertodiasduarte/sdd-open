@@ -535,6 +535,21 @@ class AT008Release(Fluxo):
                 rc, out = self.fluxo("seguir", "design", "sdd/features/DEFINE_V.md", "build", cwd=r)
                 self.assertNotEqual(rc, 0, out)
 
+    def test_at008_linha_dentro_de_outro_campo_nao_vale(self):
+        """Revisão do código, rodada 3, R2: só o campo da raiz do ledger conta, não o texto de um aviso multilinha."""
+        r = self.repo_fluxo()
+        for recuo in ("    ", "  ", "\t"):
+            with self.subTest(recuo=recuo):
+                rel = self.rel(r, "avisos:\n  - |\n%srevisao_design: dispensada — exemplo do molde\n" % recuo)
+                rc, out = self.rd(r, "--ledger", rel)
+                self.assertEqual(rc, 2, out)
+                self.assertIn("não tem a linha revisao_design:", out)
+        # O campo da raiz continua valendo, mesmo com um exemplo recuado depois dele.
+        rel = self.rel(r, "revisao_design: dispensada — decisão do Roberto\navisos:\n  - |\n    revisao_design: dispensada — x\n")
+        rc, out = self.rd(r, "--ledger", rel)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("decisão do Roberto", out)
+
     def test_at008_valores_sem_ledger(self):
         r = self.repo_fluxo()
         rc, out = self.rd(r)
