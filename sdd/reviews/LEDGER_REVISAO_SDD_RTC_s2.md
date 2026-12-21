@@ -39,3 +39,13 @@ Rodada 2 sobre os consertos da rodada 1 e os dos 2 achados do avaliador (mesmo r
 | R7 | MED | APLICADA | rodada=2 | teste: `test_at009_aplicar_de_novo_num_define_com_crlf_nao_duplica` · o `aplicar` acha o bloco num DEFINE em CRLF e devolve o arquivo no fim de linha dele | sim | EXTERNAL_REVIEW_20261220-224829 |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | `sdd/features/DEFINE_SDD_RTC_s2.md:110`: "`vigencia.ate` a partir do início e antes do fim"; a regra que acaba no último dia do período não muda dentro dele, e `muda_no_periodo` segue a letra (`ate < fim`) | nao | EXTERNAL_REVIEW_20261220-224829 |
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 12 arquivos (limiar 8))
+
+Rodada 3, a última do teto, sobre os consertos da rodada 2 (mesmo revisor, auditor e `--paths`). O auditor concordou com os 4; os 4 foram consertados com os testes da classe `RevisaoExterna3`, vermelhos no código antigo (`sdd/reports/evidence/SDD_RTC_s2/REVISAO3.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=3 | teste: `test_at015_escrita_no_pycache_da_skill_rtc_dentro_do_projeto_reprova` · o tema da RTC liga `recursos.vigia_skill`: a fronteira vigia `.agents/` por inteiro, com `__pycache__`; a NBC segue a regra da F79 s2 (o `test_f79_nbc_s2` não muda) | nao | EXTERNAL_REVIEW_20261220-230543 |
+| R2 | HIGH | APLICADA | rodada=3 | teste: `test_at006_at_divergente_ou_incompleto_sem_achado_reprova` · AT divergente ou incompleto na tabela sem achado reprova o `conferir`: a correção não some antes de o aluno decidir | sim | EXTERNAL_REVIEW_20261220-230543 |
+| R3 | MED | APLICADA | rodada=3 | teste: `test_at013_linha_de_interpretacao_cortada_e_incompleta` · a linha da tabela com menos de 9 colunas entra com as que faltam vazias e vira "incompleta"; antes sumia e a escolha não era cobrada | sim | EXTERNAL_REVIEW_20261220-230543 |
+| R4 | MED | APLICADA | rodada=3 | teste: `test_at013_premissa_sem_caminho_num_define_com_crlf_reprova` · a conferência das premissas lê o DEFINE em CRLF | nao | EXTERNAL_REVIEW_20261220-230543 |
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 12 arquivos (limiar 8))

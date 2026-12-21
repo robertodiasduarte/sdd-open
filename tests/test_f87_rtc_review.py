@@ -1091,5 +1091,70 @@ class RevisaoExterna2(Rtc):
         self.assertNotIn("\n", texto.replace("\r\n", ""), "o aplicar misturou fins de linha")
 
 
+# ── 3ª rodada da revisão externa do Build (EXTERNAL_REVIEW_20261220-230543) ─────────────────────────────────────
+
+class RevisaoExterna3(Rtc):
+    def test_at015_escrita_no_pycache_da_skill_rtc_dentro_do_projeto_reprova(self):
+        # R1: na RTC, a skill instalada no projeto também é vigiada por inteiro (a NBC segue a regra da F79 s2)
+        caso = "sintetico-conflito-proprio"
+        self.projeto(caso)
+        (self.p / ".agents" / "skills" / "sdd-rtc-review" / "scripts").mkdir(parents=True)
+        rc, out = self.rtc("fronteira", "--snapshot", self.p, self.tmp / "estado.json")
+        self.assertEqual(rc, 0, out)
+        selo = re.search(r"\b([0-9a-f]{64})\b", out).group(1)
+        rel = self.relatorio(caso)
+        alvo = ".agents/skills/sdd-rtc-review/scripts/__pycache__/motor_revisao.cpython-39.pyc"
+        (self.p / alvo).parent.mkdir(parents=True)
+        (self.p / alvo).write_bytes(b"plantado pelo revisor")
+        rc, out = self.rtc("fronteira", "--comparar", self.p, self.tmp / "estado.json", rel, "--selo", selo)
+        self.assertEqual(rc, 1, out)
+        self.assertIn(alvo, out)
+
+    def test_at006_at_divergente_ou_incompleto_sem_achado_reprova(self):
+        # R2: a tabela dizia divergente e a seção de achados podia vir sem o achado do AT
+        caso = "sintetico-simples"
+        self.projeto(caso)
+        texto = self.original(caso)
+        sem = re.sub(r"(?ms)^### A1 · AT-001 · .*?(?=^## )", "", texto, count=1)
+        self.assertNotEqual(sem, texto)
+        self.reprova(caso, sem, "AT-001", "sem achado")
+
+    def test_at013_linha_de_interpretacao_cortada_e_incompleta(self):
+        # R3: a linha com menos de 9 colunas era pulada pelo leitor, sem virar "incompleta"
+        caso = "sintetico-conflito-proprio"
+        self.projeto(caso)
+        rel = self.relatorio(caso)
+        rc, out = self.rtc("registrar", rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO,
+                           "--leitura", "NFSE-LEIAUTE-NT009-PRODUCAO", "--motivo", "a NT 009 está em produção")
+        self.assertEqual(rc, 0, out)
+        cam = self.p / "sdd" / "kb" / "rtc-proprio" / "interpretacoes.md"
+        linhas = cam.read_text(encoding="utf-8").splitlines(True)
+        i = next(k for k, l in enumerate(linhas) if l.startswith("| PROP-NFSE-PF-SEM-GRUPO |"))
+        celulas = linhas[i].strip().strip("|").split("|")
+        linhas[i] = "|" + "|".join(celulas[:6]) + "|\n"
+        cam.write_text("".join(linhas), encoding="utf-8")
+        rc, out = self.rtc("funil", self.p)
+        self.assertIn("leitura NFSE-LEIAUTE-NT009-PRODUCAO · incompleta", out)
+        rc, out = self.conferir(caso, self.relatorio(caso))
+        self.assertEqual(rc, 1, out)
+        self.assertIn("interpretação incompleta de PROP-NFSE-PF-SEM-GRUPO", out)
+
+    def test_at013_premissa_sem_caminho_num_define_com_crlf_reprova(self):
+        # R4: o bloco da revisão num DEFINE em CRLF escapava da conferência das premissas
+        caso = "sintetico-icms-2029"
+        self.projeto(caso)
+        rel = self.relatorio(caso)
+        self.assertEqual(self.rtc("registrar", rel, "A1", "aplicar", "--quem", QUEM, "--quando", QUANDO)[0], 0)
+        self.assertEqual(self.rtc("aplicar", rel, self.define(caso))[0], 0)
+        d = self.define(caso)
+        texto = d.read_text(encoding="utf-8")
+        caminho = f" · sdd/reviews/{rel.name}"
+        self.assertIn(caminho, texto)
+        d.write_bytes(texto.replace(caminho, "").replace("\n", "\r\n").encode("utf-8"))
+        rc, out = self.conferir(caso, rel, "final")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("sem o caminho do relatório", out)
+
+
 if __name__ == "__main__":
     unittest.main()

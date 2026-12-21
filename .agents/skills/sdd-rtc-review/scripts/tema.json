@@ -249,7 +249,8 @@
     "data_base": true,
     "aviso_base_velha_dias": 60,
     "frase_final": true,
-    "conferido": true
+    "conferido": true,
+    "vigia_skill": true
   },
   "verbos": [
     "instalar",

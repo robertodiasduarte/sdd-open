@@ -105,6 +105,7 @@ def configurar(tema, skill, entrada):
     T.base_sempre_tocada = tema.get("base_sempre_tocada")
     r = tema.get("recursos") or {}
     T.tipos = bool(r.get("tipos"))
+    T.vigia_skill = bool(r.get("vigia_skill"))
     T.conflito = bool(r.get("conflito"))
     T.data_base = bool(r.get("data_base"))
     T.aviso_dias = r.get("aviso_base_velha_dias")
@@ -605,9 +606,10 @@ def ler_interpretacoes(raiz):
     out = []
     nomes = CAMPOS_INTERPRETACAO + ("situacao",)
     for i, c in linhas_tabela(ler(cam)):
-        if len(c) < 9 or c[0] in ("Regra", "") or re.fullmatch(r":?-+:?", c[0]):
+        if not c or c[0].strip() in ("Regra", "") or re.fullmatch(r":?-+:?", c[0].strip()):
             continue
-        item = dict(zip(nomes, [x.strip() for x in c[:9]]))
+        # a linha cortada (menos de 9 colunas) entra com as que faltam vazias: vira "incompleta", nunca some
+        item = dict(zip(nomes, [x.strip() for x in c[:9]] + [""] * (9 - min(len(c), 9))))
         item["linha"] = i
         out.append(item)
     return out
@@ -1073,6 +1075,12 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
     interps = contexto.get("interps") or []
     sits = situacoes(interps, regras) if T.conflito else []
     transicoes = {}
+    if T.tipos:
+        com_achado = {a["at"] for a in d["achados"]}
+        for at, ver in veredito_at.items():
+            if ver in ("divergente", "incompleto") and at not in com_achado:
+                prob.append(f"{at}: veredito '{ver}' na tabela e sem achado (a correção ou o aprimoramento vai em "
+                            "## Achados, para o aluno decidir)")
     for a in d["achados"]:
         nome = f"{a['id']} ({a['at']})"
         if a["veredito"] not in VEREDITOS:
@@ -1249,7 +1257,7 @@ def re_bloco_define():
 def conferir_premissas_do_define(define_txt):
     """AT-013: toda premissa ou pendência gravada no DEFINE traz o caminho do relatório em que foi decidida."""
     prob = []
-    for m in re_bloco_define().finditer(define_txt):
+    for m in re_bloco_define().finditer(define_txt.replace("\r\n", "\n")):
         rel = m.group(1)
         for l in m.group(2).splitlines():
             if l.startswith("- ") and rel not in l:
@@ -1327,6 +1335,11 @@ IGNORAR_PASTAS = {".git", "node_modules", "__pycache__"}
 # o que é do aluno (DEFINE, escopo, bases, relatórios): aí dentro nenhuma pasta é ignorada e o link para pasta é seguido
 VIGIADAS = ("sdd",)
 # de .git, o que o governanca-fronteira.sh também vigia: branch, índice, configuração, exclude e hooks
+
+
+def vigiadas():
+    """`sdd/` sempre; com `recursos.vigia_skill`, também `.agents/`, a skill instalada no projeto por inteiro."""
+    return VIGIADAS + ((".agents",) if T.vigia_skill else ())
 
 
 def canon(p):
@@ -1471,7 +1484,7 @@ def cmd_fronteira(args):
         skills = {}
         for nome, pasta in pastas_skill(r):
             skills[nome] = pasta
-        inv = inventario(r, {canon(estado)}, vigiadas=VIGIADAS)
+        inv = inventario(r, {canon(estado)}, vigiadas=vigiadas())
         inv.update(inventario_skills(skills, {canon(estado)}))
         texto = json.dumps({"formato": 1, "raiz": r, "skills": skills, "arquivos": inv}, ensure_ascii=False,
                            sort_keys=True, indent=0)
@@ -1511,7 +1524,7 @@ def cmd_fronteira(args):
             uso(f"o relatório fica fora da raiz: {relatorio}")
         permitido = os.path.relpath(perm_abs, r).replace(os.sep, "/")
         skills = antes.get("skills") if isinstance(antes.get("skills"), dict) else {}
-        a, d = antes.get("arquivos", {}), inventario(r, {canon(estado)}, vigiadas=VIGIADAS)
+        a, d = antes.get("arquivos", {}), inventario(r, {canon(estado)}, vigiadas=vigiadas())
         d.update(inventario_skills(skills, {canon(estado)}))
         fora = []
         # o link da pasta irmã trocado, ou a sdd-kb criada durante a revisão, muda o que se carrega; o estado guarda o
