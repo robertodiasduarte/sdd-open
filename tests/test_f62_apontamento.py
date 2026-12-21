@@ -732,7 +732,7 @@ class AT010_ContinuaIgual(Base):
         antes = {cmd: self.doc_json(cmd) for cmd in ("quadro", "estado")}
         rc, quadro_antes = self.le("quadro")
         self.no_semente("sdd/investigacoes/F1/extra.md", "# EXTRA_MARCA\n")
-        self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "APO_MARCA")
+        self.no_semente("sdd/apontamentos/F2.md", "# Apontamentos da F2\n\n- sdd/investigacoes/F1.md · APO_MARCA\n")
         self.git(self.a, "fetch", "-q", "origin")
         for cmd in ("quadro", "estado"):
             rc, doc, bruto = self.doc_json(cmd)
@@ -751,6 +751,11 @@ class AT010_ContinuaIgual(Base):
         rc, depois = self.le("ficha", "F2", "--prompt")
         self.assertEqual(depois, antes)
         self.assertNotIn("Investigações da frente", depois)
+
+
+# ======================================================================================================================
+class AT010_VersaoDoModuloNovo(Base):
+    """AT-010, a parte nova: a conferência de versão do gravador vale também para o módulo novo."""
 
     def test_gravador_com_apontamentos_antigo_recusa(self):
         pasta = self.tmp / "bin-copia"

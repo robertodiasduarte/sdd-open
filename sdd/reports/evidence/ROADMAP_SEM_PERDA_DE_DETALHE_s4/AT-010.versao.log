@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT010_VersaoDoModuloNovo)
+test_gravador_com_apontamentos_antigo_recusa (test_f62_apontamento.AT010_VersaoDoModuloNovo) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.071s
+
+OK
+[exit=0]
