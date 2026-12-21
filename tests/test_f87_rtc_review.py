@@ -1156,5 +1156,41 @@ class RevisaoExterna3(Rtc):
         self.assertIn("sem o caminho do relatório", out)
 
 
+# ── 4ª rodada da revisão externa do Build (EXTERNAL_REVIEW_20261221-060659), com o OK do Roberto (D4) ─────────────
+
+class RevisaoExterna4(Rtc):
+    def test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova(self):
+        # R1: na RTC a fronteira vigia o projeto inteiro (só .git fica de fora)
+        caso = "sintetico-conflito-proprio"
+        self.projeto(caso)
+        rc, out = self.rtc("fronteira", "--snapshot", self.p, self.tmp / "estado.json")
+        self.assertEqual(rc, 0, out)
+        selo = re.search(r"\b([0-9a-f]{64})\b", out).group(1)
+        rel = self.relatorio(caso)
+        for alvo in ("node_modules/pacote/index.js", "__pycache__/x.pyc"):
+            (self.p / alvo).parent.mkdir(parents=True, exist_ok=True)
+            (self.p / alvo).write_bytes(b"escrito pelo revisor")
+        rc, out = self.rtc("fronteira", "--comparar", self.p, self.tmp / "estado.json", rel, "--selo", selo)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("node_modules/pacote/index.js", out)
+        self.assertIn("__pycache__/x.pyc", out)
+
+    def test_at007_leitura_sem_texto_nao_engole_a_linha_seguinte(self):
+        # R2: com a Leitura B vazia, o texto dela virava a linha de baixo
+        caso = "sintetico-conflito-proprio"
+        self.projeto(caso)
+        texto = self.original(caso)
+        b = re.search(r"(?m)^- \*\*Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:\*\*.*$", texto).group(0)
+        self.reprova(caso, texto.replace(b, "- **Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:**"), "A1", "vazia")
+
+    def test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada(self):
+        # R3: sem a Data-base numa base, as citações dela passavam sem data e a idade não era medida
+        caso = "sintetico-icms-2029"
+        self.projeto(caso)
+        idx = self.p / "sdd" / "kb" / "rtc-legislacao" / "index.md"
+        idx.write_text(re.sub(r"(?m)^> \*\*Data-base:\*\*.*\n", "", idx.read_text(encoding="utf-8")), encoding="utf-8")
+        self.reprova(caso, self.original(caso), "rtc-legislacao", "Data-base")
+
+
 if __name__ == "__main__":
     unittest.main()

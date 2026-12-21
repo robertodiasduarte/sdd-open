@@ -1,0 +1,50 @@
+# 4ª rodada da revisão externa do Build (EXTERNAL_REVIEW_20261221-060659), R1 a R3 — vermelho no código antes do conserto (commit c2d0307f)
+# comando: python3 -B -m unittest discover -s tests -p 'test_f87_rtc_review.py' -k RevisaoExterna4 -v
+
+test_at007_leitura_sem_texto_nao_engole_a_linha_seguinte (test_f87_rtc_review.RevisaoExterna4.test_at007_leitura_sem_texto_nao_engole_a_linha_seguinte) ... FAIL
+test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada (test_f87_rtc_review.RevisaoExterna4.test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada) ... FAIL
+test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova (test_f87_rtc_review.RevisaoExterna4.test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova) ... FAIL
+
+======================================================================
+FAIL: test_at007_leitura_sem_texto_nao_engole_a_linha_seguinte (test_f87_rtc_review.RevisaoExterna4.test_at007_leitura_sem_texto_nao_engole_a_linha_seguinte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1184, in test_at007_leitura_sem_texto_nao_engole_a_linha_seguinte
+    self.reprova(caso, texto.replace(b, "- **Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:**"), "A1", "vazia")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f87_rtc_review.py", line 87, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 2 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada (test_f87_rtc_review.RevisaoExterna4.test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1192, in test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada
+    self.reprova(caso, self.original(caso), "rtc-legislacao", "Data-base")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f87_rtc_review.py", line 87, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 2 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova (test_f87_rtc_review.RevisaoExterna4.test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_review.py", line 1174, in test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/RTC_REVIEW_SINTETICO_CONFLITO_PROPRIO.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.472s
+
+FAILED (failures=3)

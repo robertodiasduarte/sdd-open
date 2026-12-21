@@ -105,7 +105,7 @@ def configurar(tema, skill, entrada):
     T.base_sempre_tocada = tema.get("base_sempre_tocada")
     r = tema.get("recursos") or {}
     T.tipos = bool(r.get("tipos"))
-    T.vigia_skill = bool(r.get("vigia_skill"))
+    T.vigia_tudo = bool(r.get("vigia_tudo"))
     T.conflito = bool(r.get("conflito"))
     T.data_base = bool(r.get("data_base"))
     T.aviso_dias = r.get("aviso_base_velha_dias")
@@ -701,7 +701,7 @@ VAZIO = ("", "—", "-", "…", "...", "{…}")
 
 RE_ID_NO_TEXTO = re.compile(rf"(?<![A-Za-z0-9.-])[A-Z][A-Z0-9]*(?:-{SEG})+(?![.-]?[A-Za-z0-9])")
 RE_ID_NO_ALVO = re.compile(r"rules/([A-Za-z][A-Za-z0-9.-]*?)\.md", re.I)
-RE_LEITURA = re.compile(r"^\s*-\s*\*\*Leitura ([A-Z]) — ([^:*]+?):\*\*\s*(.*)$", re.M)
+RE_LEITURA = re.compile(r"^[ \t]*-[ \t]*\*\*Leitura ([A-Z]) — ([^:*\n]+?):\*\*[ \t]*(.*)$", re.M)
 
 
 def sem_extensao(t):
@@ -960,6 +960,10 @@ def conferir_datas(d, datas, hoje, fase):
     validas = sorted(x for x in datas.values() if x)
     if not validas:
         return ["as bases instaladas não têm a linha Data-base: no index.md"]
+    for b, x in sorted(datas.items()):
+        if not x and b != T.propria:
+            prob.append(f"{b}: o index.md não tem a linha Data-base: (sem ela, a idade da base e a data das "
+                        "citações não se conferem)")
     mais_antiga = validas[0]
     dr = d.get("data_revisao")
     if not dr or not data_valida(dr.strip()):
@@ -1338,8 +1342,8 @@ VIGIADAS = ("sdd",)
 
 
 def vigiadas():
-    """`sdd/` sempre; com `recursos.vigia_skill`, também `.agents/`, a skill instalada no projeto por inteiro."""
-    return VIGIADAS + ((".agents",) if T.vigia_skill else ())
+    """`sdd/` sempre; com `recursos.vigia_tudo`, o projeto inteiro (a skill instalada, node_modules, __pycache__)."""
+    return VIGIADAS + (("*",) if T.vigia_tudo else ())
 
 
 def canon(p):
@@ -1369,7 +1373,7 @@ def inventario(raiz, ignorar, ignorar_pastas=IGNORAR_PASTAS, prefixo="", com_git
         for dn in list(dirs):
             cam = os.path.join(pasta, dn)
             rel = prefixo + os.path.relpath(cam, raiz).replace(os.sep, "/")
-            vigiada = rel.split("/")[0] in vigiadas
+            vigiada = "*" in vigiadas or rel.split("/")[0] in vigiadas
             if dn in ignorar_pastas and not (vigiada and dn != ".git"):
                 dirs.remove(dn)
             elif os.path.islink(cam):

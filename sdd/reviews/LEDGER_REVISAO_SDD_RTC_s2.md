@@ -49,3 +49,12 @@ Rodada 3, a última do teto, sobre os consertos da rodada 2 (mesmo revisor, audi
 | R3 | MED | APLICADA | rodada=3 | teste: `test_at013_linha_de_interpretacao_cortada_e_incompleta` · a linha da tabela com menos de 9 colunas entra com as que faltam vazias e vira "incompleta"; antes sumia e a escolha não era cobrada | sim | EXTERNAL_REVIEW_20261220-230543 |
 | R4 | MED | APLICADA | rodada=3 | teste: `test_at013_premissa_sem_caminho_num_define_com_crlf_reprova` · a conferência das premissas lê o DEFINE em CRLF | nao | EXTERNAL_REVIEW_20261220-230543 |
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 12 arquivos (limiar 8))
+
+D4 (teto de 3 rodadas): Roberto escolheu "mais 1 rodada" em 2026-12-21, sobre os consertos da rodada 3; o que a 4ª achasse seria consertado com teste e não haveria 5ª. Na rodada 4, o auditor refutou o R2 e o desempate (claude) o confirmou com o regex do diff; os 3 achados foram consertados com os testes da classe `RevisaoExterna4`, vermelhos no código antigo (`sdd/reports/evidence/SDD_RTC_s2/REVISAO4.antes.log`). O recurso `vigia_skill` da rodada 3 virou `vigia_tudo`.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=4 | teste: `test_at015_escrita_em_node_modules_na_raiz_do_projeto_reprova` · na RTC (`recursos.vigia_tudo`) a fronteira vigia o projeto inteiro, só `.git` fica de fora; a NBC segue a F79 s2 | nao | EXTERNAL_REVIEW_20261221-060659 |
+| R2 | HIGH | APLICADA | rodada=4 | teste: `test_at007_leitura_sem_texto_nao_engole_a_linha_seguinte` · `RE_LEITURA` não atravessa a quebra de linha: a leitura sem texto reprova como vazia, e o `aplicar` não grava outro campo como leitura adotada | sim | EXTERNAL_REVIEW_20261221-060659 |
+| R3 | MED | APLICADA | rodada=4 | teste: `test_at010_base_sem_data_base_reprova_mesmo_com_a_outra_datada` · base do tema sem a linha `Data-base:` reprova o `conferir`, mesmo com a outra base datada | nao | EXTERNAL_REVIEW_20261221-060659 |
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 12 arquivos (limiar 8))
