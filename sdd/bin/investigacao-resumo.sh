@@ -199,7 +199,8 @@ if os.path.lexists(PARA):
 if not os.path.isdir(PASTA):
     recusa("a pasta %s não existe; nada foi gravado" % PASTA, "crie a pasta ou passe outra em --para.")
 try:
-    _git = subprocess.run(["git", "-C", PASTA, "rev-parse", "--show-toplevel"], stdout=subprocess.PIPE,
+    # revisão do código, rodada 3, R2: --git-dir também reconhece o repositório bare (sem árvore de trabalho)
+    _git = subprocess.run(["git", "-C", PASTA, "rev-parse", "--git-dir"], stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
     dentro_git = _git.returncode == 0
 except OSError:
@@ -208,7 +209,8 @@ except OSError:
 # pasta acima também conta
 _d = os.path.realpath(PASTA)
 while not dentro_git:
-    if os.path.lexists(os.path.join(_d, ".git")):
+    if os.path.lexists(os.path.join(_d, ".git")) or all(
+            os.path.exists(os.path.join(_d, n)) for n in ("HEAD", "objects", "refs")):   # .git, ou um bare
         dentro_git = True
     _cima = os.path.dirname(_d)
     if _cima == _d:
@@ -232,7 +234,9 @@ def cabecalho_da_tabela(i):
 
 
 TOPO = []
-for l in LINHAS:
+for _i, l in enumerate(LINHAS):
+    if CERCA[_i]:
+        continue   # revisão do código, rodada 3, R1: exemplo dentro de cerca não é a data nem a versão
     if TITULO.match(l):
         break
     TOPO.append(l)

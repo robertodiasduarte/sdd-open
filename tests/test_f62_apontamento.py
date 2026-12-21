@@ -510,6 +510,16 @@ class AT007_Resumo(BaseResumo):
         self.assertEqual(rc, 0, out)
         self.assertLess(r.index("| I-01 |"), r.index("### 3. Depois"))
 
+    def test_data_e_commit_de_exemplo_em_cerca_nao_contam(self):
+        # revisão do código, rodada 3, R1
+        arq = self.tmp / "sdd" / "investigacoes" / "F8.md"
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        arq.write_text("# I\n\n```\nConferido em: 2020-01-01 · Commit: abcdef0\n```\n\nConferido em: 2026-12-10 · Commit: "
+                       "1234567\n\n## A\n\na\n", encoding="utf-8")
+        rc, out, r = self.grava_resumo("--secoes", "1", arq=arq)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Conferida em: 2026-12-10\nVersão do código: 1234567\n", r)
+
     def test_nome_do_repositorio_no_texto_avisa_sem_mostrar_o_nome(self):
         repo = self.repo("projeto-sigiloso")
         arq = self.escreve(repo, "sdd/investigacoes/F9.md", EXEMPLO.replace("o leitor lê a fila",
@@ -566,6 +576,15 @@ class AT008_RecusasDoResumo(BaseResumo):
         self.assertEqual(rc, 2, out)
         self.assertIn("repositório git", out)
         self.assertFalse((repo / "sub" / "r.md").exists())
+
+    def test_dentro_de_repositorio_bare_recusa(self):
+        # revisão do código, rodada 3, R2
+        bare = self.tmp / "nu.git"
+        self.git(self.tmp, "init", "-q", "--bare", str(bare))
+        rc, out = self.resumo("--itens", "I-01", "--para", str(bare / "r.md"))
+        self.assertEqual(rc, 2, out)
+        self.assertIn("repositório git", out)
+        self.assertFalse((bare / "r.md").exists())
 
     def test_dado_pessoal_e_dispensa_recusados_sem_gravar(self):
         cpf = s1.cpf_valido()

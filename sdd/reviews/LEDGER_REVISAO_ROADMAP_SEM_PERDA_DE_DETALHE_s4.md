@@ -8,6 +8,8 @@ Engines: revisor `codex` (gpt-6.1-sol), auditor `openrouter:deepseek/deepseek-v4
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 revisor2: dispensado rodada=2 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
+revisor2: dispensado rodada=3 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
+revisor2: dispensado rodada=4 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -20,3 +22,6 @@ revisor2: dispensado rodada=2 — sem superfície de risco (o mesmo perfil da s1
 | R2 | MED | APLICADA | rodada=2 | a frase acima de 300 caracteres no arquivo é linha fora do molde (leitor 2, gravador recusa); teste: tests/test_f62_apontamento.py::AT005_Leitor::test_frase_acima_do_teto_no_arquivo_e_fora_do_molde (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-173628 |
 | R3 | MED | APLICADA | rodada=2 | a data do cabeçalho ignora a cerca aberta com outro marcador, como o resumo; teste: tests/test_f62_apontamento.py::AT005_Leitor::test_data_de_exemplo_dentro_de_cerca_nao_conta (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-173628 |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | sdd/bin/investigacao-resumo.sh:290: na expressão condicional do Python a condição é avaliada antes do ramo, e m_frente.group(1) só roda com m_frente; teste: tests/test_f62_apontamento.py::AT007_Resumo::test_sem_cabecalho_e_fora_de_sdd_investigacoes verde (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-007.log) | nao | EXTERNAL_REVIEW_20261221-173628 |
+| R1 | MED | APLICADA | rodada=3 | a data e a versão do cabeçalho do resumo ignoram o que está dentro de cerca; teste: tests/test_f62_apontamento.py::AT007_Resumo::test_data_e_commit_de_exemplo_em_cerca_nao_contam (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R3-R1-R2.antes.log) | nao | EXTERNAL_REVIEW_20261221-174338 |
+| R2 | MED | APLICADA | rodada=3 | o destino num repositório bare também recusa (rev-parse --git-dir, e HEAD, objects e refs numa pasta acima); teste: tests/test_f62_apontamento.py::AT008_RecusasDoResumo::test_dentro_de_repositorio_bare_recusa (vermelho antes: mesmo log) | nao | EXTERNAL_REVIEW_20261221-174338 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | sdd/bin/roadmap-gravar.sh:1514: o reenvio comum para com 20 quando a investigação (principal ou extra) mudou no meio; teste: tests/test_f62_apontamento.py::AT006_Reenvio::test_a_mesma_extra_com_outro_texto_no_meio_sai_20 verde (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-006.log) | nao | EXTERNAL_REVIEW_20261221-174338 |
