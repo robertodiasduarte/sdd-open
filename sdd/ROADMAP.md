@@ -39,6 +39,14 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: formiga
 
+## F92 Lint da fila reconhece fatia com sufixo _sN
+- features: LINT_FATIA_SUFIXO
+- proxima: /sdd-define direto (conserto pequeno)
+- por que: obrigatória por defeito: o lint acusa fatia _sN como feature sem frente e induz a ligá-la como feature, o que troca o código
+- apetite: 4 h
+- prioridade: alta
+- esforco: formiga
+
 ## F68 Contas e chaves essenciais: MFA, recuperação e troca de chave
 - features: CONTAS_E_CHAVES
 - proxima: /sdd-brainstorm; antes da Ronda (F67), sem depender dela
