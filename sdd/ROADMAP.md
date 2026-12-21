@@ -7,7 +7,7 @@ formato: 1
 corte: v2.31.1
 
 ## F62 Roadmap que não perde detalhe: fatia planejada, anexo e decisão datada
-- features: ROADMAP_SEM_PERDA_DE_DETALHE, ROADMAP_SEM_PERDA_DE_DETALHE_s2, ROADMAP_SEM_PERDA_DE_DETALHE_s3
+- features: ROADMAP_SEM_PERDA_DE_DETALHE
 - por que: numa sessão de investigação intensa (13/12), o desenho de uma fatia ficou sem commit, a ordem das fatias foi escrita em 5 lugares e uma investigação teve de ser copiada à mão para 3 frentes
 - prioridade: alta
 - esforco: elefante
@@ -269,7 +269,7 @@ corte: v2.31.1
 - esforco: girafa
 
 ## F53 Carteira de frentes: cada frente é um investimento
-- features: CARTEIRA_DE_FRENTES, CARTEIRA_DE_FRENTES_s2
+- features: CARTEIRA_DE_FRENTES
 - proxima: fatias 1 (v2.49.0) e 2, a tese (v2.51.0), publicadas; fatia 3 = orçado × realizado, quando houver alunos com frentes publicadas há 30 dias (prompt de retomada na ficha)
 - por que: o aluno não sabe priorizar: a prioridade é etiqueta sem conferência e nada mede o retorno de uma frente
 - prioridade: alta
@@ -409,7 +409,7 @@ corte: v2.31.1
 - esforco: girafa
 
 ## F87 Revisor da reforma tributária do consumo (sdd-rtc-review)
-- features: SDD_RTC, SDD_RTC_s2
+- features: SDD_RTC
 - branch: sdd-rtc-review
 - proxima: /sdd-brainstorm na worktree sdd-open-f87-sdd-rtc-review, com o estudo da sdd-nbc-review (anexo) e as 4 decisões de 20/12
 - por que: o aluno contador não tem como conferir o DEFINE contra CBS, IBS, IS e os documentos fiscais da reforma; a sdd-nbc-review deixa os temas tributários de fora
