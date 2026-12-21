@@ -143,15 +143,22 @@ except UnicodeDecodeError:
 LINHAS = TEXTO.split("\n")
 
 # --- leitura: itens e seções fora de cerca --------------------------------------------------------------------------
+# revisão do código, rodada 1, R2: a cerca fecha só com o mesmo caractere, de comprimento igual ou maior e sem texto
+MARCA = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 CERCA = []
-dentro = False
+aberta = None
 for l in LINHAS:
-    s = l.strip()
-    if s.startswith("```") or s.startswith("~~~"):
-        CERCA.append(True)
-        dentro = not dentro
+    m = MARCA.match(l)
+    if aberta is None:
+        if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+            aberta = m.group(1)
+            CERCA.append(True)
+            continue
+        CERCA.append(False)
         continue
-    CERCA.append(dentro)
+    if m and m.group(1)[0] == aberta[0] and len(m.group(1)) >= len(aberta) and not m.group(2).strip():
+        aberta = None
+    CERCA.append(True)
 POS_ITEM = {}      # código: [índices]
 TITULOS = []       # [(índice, nível, título)]
 for i, l in enumerate(LINHAS):
@@ -197,6 +204,16 @@ try:
     dentro_git = _git.returncode == 0
 except OSError:
     dentro_git = False
+# revisão do código, rodada 1, R1: o git falhar (safe.directory, sem git) não prova que a pasta está fora; um .git numa
+# pasta acima também conta
+_d = os.path.realpath(PASTA)
+while not dentro_git:
+    if os.path.lexists(os.path.join(_d, ".git")):
+        dentro_git = True
+    _cima = os.path.dirname(_d)
+    if _cima == _d:
+        break
+    _d = _cima
 if dentro_git:
     recusa("a pasta de --para fica dentro de um repositório git; nada foi gravado",
            "grave o resumo fora de repositório (ex.: --para ~/Desktop/resumo.md), leia-o inteiro e só então anexe-o "
@@ -224,6 +241,7 @@ m_data = CONFERIDO.search(TOPO_TEXTO)
 m_commit = COMMIT.search(TOPO_TEXTO)
 m_frente = FRENTE.search(os.path.abspath(ARQ).replace(os.sep, "/"))
 corpo = []
+LEVADAS = set()   # índices das linhas que o resumo leva (itens e seções)
 if ITENS:
     escolhidos = sorted(POS_ITEM[c][0] for c in ITENS)
     ultimo_cab = None
@@ -235,11 +253,13 @@ if ITENS:
             corpo += list(cab)
             ultimo_cab = cab
         corpo.append(LINHAS[i])
+        LEVADAS.add(i)
 if SECOES:
     for n in sorted(SECOES):
         i, nivel, _ = TITULOS[n - 1]
         fim_sec = next((j for (j, nv, _) in TITULOS if j > i and nv <= nivel), len(LINHAS))
         trecho = LINHAS[i:fim_sec]
+        LEVADAS.update(range(i, fim_sec))
         while trecho and not trecho[-1].strip():
             trecho.pop()
         if corpo:
@@ -320,11 +340,12 @@ varrer(RESUMO)
 
 # --- avisos (só na tela) --------------------------------------------------------------------------------------------
 print(AVISO_LEIA)
-if ITENS:
-    for i in sorted(POS_ITEM[c][0] for c in ITENS):
-        dono = ITEM.match(LINHAS[i].strip()).group(1)
-        for citado in sorted(set(REF_ITEM.findall(LINHAS[i])) - {dono} - set(ITENS), key=lambda c: int(c[2:])):
-            print("⚠️  %s cita %s, que ficou de fora" % (dono, citado))
+# revisão do código, rodada 1, R3: vale o que o resumo leva, pelos itens e pelas seções
+LEVADOS = {c for c, idx in POS_ITEM.items() if any(i in LEVADAS for i in idx)}
+for i in sorted(i for c in LEVADOS for i in POS_ITEM[c] if i in LEVADAS):
+    dono = ITEM.match(LINHAS[i].strip()).group(1)
+    for citado in sorted(set(REF_ITEM.findall(LINHAS[i])) - {dono} - LEVADOS, key=lambda c: int(c[2:])):
+        print("⚠️  %s cita %s, que ficou de fora" % (dono, citado))
 nomes = set()
 try:
     _top = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(ARQ)), "rev-parse", "--show-toplevel"],

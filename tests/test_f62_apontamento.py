@@ -459,6 +459,27 @@ class AT007_Resumo(BaseResumo):
         self.assertIn("dois", r)
         self.assertNotIn("três", r)
 
+    def test_cerca_aninhada_nao_fecha_com_outro_marcador(self):
+        # revisão do código, rodada 1, R2: a cerca fecha só com o mesmo caractere, de comprimento igual ou maior
+        arq = self.tmp / "cercas.md"
+        arq.write_text("# T\n\n## A\n\n| I-01 | codigo | real | x |\n\n~~~~markdown\n```\n| I-99 | codigo | exemplo | x |\n"
+                       "## Falso\n```\n~~~~\n\n## B\n\nb\n", encoding="utf-8")
+        rc, out = self.resumo("--listar", arq=arq)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Itens: I-01\n", out)
+        self.assertNotIn("I-99", out)
+        self.assertNotIn("Falso", out)
+        self.assertIn("2. B", out)
+
+    def test_item_que_entrou_pela_secao_nao_e_dado_como_de_fora(self):
+        # revisão do código, rodada 1, R3: o aviso olha o que o resumo leva, itens e seções
+        rc, out, r = self.grava_resumo("--itens", "I-03", "--secoes", "2")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("ficou de fora", out)
+        rc, out, r = self.grava_resumo("--secoes", "2", nome="s.md")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("ficou de fora", out)
+
     def test_nome_do_repositorio_no_texto_avisa_sem_mostrar_o_nome(self):
         repo = self.repo("projeto-sigiloso")
         arq = self.escreve(repo, "sdd/investigacoes/F9.md", EXEMPLO.replace("o leitor lê a fila",
@@ -505,6 +526,16 @@ class AT008_RecusasDoResumo(BaseResumo):
         self.assertEqual(rc, 64, out)
         self.assertIn("--para", out)
         self.assertEqual(list(self.saida.iterdir()), [existe])
+
+    def test_dentro_de_repositorio_que_o_git_nao_le_tambem_recusa(self):
+        # revisão do código, rodada 1, R1: o git falhar (safe.directory, git ausente) não prova que a pasta está fora
+        repo = self.repo("cego")
+        (repo / "sub").mkdir()
+        env = dict(self.env, GIT_DIR=str(self.tmp / "nao-existe"))   # o rev-parse falha, como com safe.directory
+        rc, out = self.resumo("--itens", "I-01", "--para", str(repo / "sub" / "r.md"), env=env)
+        self.assertEqual(rc, 2, out)
+        self.assertIn("repositório git", out)
+        self.assertFalse((repo / "sub" / "r.md").exists())
 
     def test_dado_pessoal_e_dispensa_recusados_sem_gravar(self):
         cpf = s1.cpf_valido()
