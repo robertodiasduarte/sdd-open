@@ -34,7 +34,7 @@
 | **Files Created** | 2 novos (`reviewer-design.md`, `test_f88_design_conferido.py`), 39 alterados e 1 fora do manifest (`tests/test_design_lint.py`) |
 | **Lines of Code** | `design-lint.py` 607 (+215); `sdd-fluxo.sh` 1103 (+229); `test_f88_design_conferido.py` 754 (novo) |
 | **Build Time** | 1 dia (2026-12-21) |
-| **Tests Passing** | 31 testes da F88; suíte inteira no Verify Gate: ver Verification Results |
+| **Tests Passing** | 32 testes da F88; suíte inteira no Verify Gate: ver Verification Results |
 | **Agents Used** | (direct): o build-agent na sessão da frente |
 
 ---
@@ -223,6 +223,7 @@ da rodada 1; diversidade de vendor; 2º revisor dispensado pela regra. Custo: ce
 | 5 | O hash inteiro gravado na linha `concluída:` pode trazer 11 dígitos seguidos (perto de 12% dos hashes), e a `docs-varredura` reprova CPF válido em documento de `sdd/` | risco perto de 0,1% por conclusão; o ledger desta frente passou na varredura; o pacote não leva `sdd/reviews` | nenhum |
 | 6 | Para rodar o gate de novo, um `pkill -f "unittest discover -s tests"` parou a suíte do gate antigo; o padrão pode ter parado também a suíte de outra sessão na mesma máquina | registrado aqui; nenhuma outra suíte estava sob o meu controle | desconhecido |
 | 7 | 1ª rodada do Verify Gate vermelha em 80 testes: o modo web citava `sdd/playbook.md` (o gerador do starter recusa caminho que só o init cria), o SKILL.md gerado da `sdd-design` ficou com 503 linhas, a contagem de perguntas subiu para 53, o `test_f23a1_ferramenta` fixava os rótulos em inglês do `llm-prompts.md` e o DESIGN do `test_f78_cartao` não tinha as seções novas | commit `8a59ca1b`; as suítes afetadas passaram antes da 2ª rodada | médio |
+| 8 | Raio de impacto da release: o `llm-prompt-gate.md` do Build web lia os rótulos da ferramenta em inglês, e o `llm-prompts.md` do Design web passou a escrevê-los em português; o `docs/cli-conventions.md` não tinha o verbo `revisao-design` | rótulos iguais nos dois, com teste (`evidence/SDD_DESIGN_CONFERIDO_s1/RAIO-rotulos.antes.log` vermelho, `RAIO-rotulos.log` verde), e a linha do doc | pequeno |
 | 4 | Os `[x]` do progresso foram marcados todos no fim, e não item a item | registrado aqui; todos os itens foram conferidos pela suíte antes da marca | nenhum |
 
 ---

@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT010Produtores.test_at010_o_build_web_le_os_rotulos_que_o_design_web_escreve)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+[exit=0]

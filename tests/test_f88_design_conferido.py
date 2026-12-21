@@ -694,6 +694,17 @@ class AT010Produtores(Fluxo):
         assert m, comeco
         return m.group(1)
 
+    def test_at010_o_build_web_le_os_rotulos_que_o_design_web_escreve(self):
+        """Raio de impacto da release: o contrato da ferramenta tem os mesmos rótulos no produtor e no consumidor."""
+        web = RAIZ / ".agents/skills"
+        produtor = ler(web / "sdd-design/web/references/llm-prompts.md")
+        consumidor = ler(web / "sdd-build/web/references/llm-prompt-gate.md")
+        for rotulo in ("Efeito", "Reversível?", "Alternativa só leitura", "Confirmação humana",
+                       "Argumentos com efeito externo", "Usada por"):
+            with self.subTest(rotulo=rotulo):
+                self.assertIn(rotulo, re.sub(r"\s+", " ", produtor))
+                self.assertIn(rotulo, re.sub(r"\s+", " ", consumidor))
+
     def test_at010_exemplo_do_advisor_ledger_passa_no_seguir(self):
         for p in (CONSULT, WEB_ADVISOR):
             with self.subTest(produtor=p.name):
