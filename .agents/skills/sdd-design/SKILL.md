@@ -86,14 +86,22 @@ qualquer documento:
   `Governança` (é de versão anterior), avise que o build vai parar nela e siga.
 - **64** ⇒ o DEFINE não tem Verify Gate válido: volte ao Define.
 - **Sem `sdd/bin/`**, ou com um `verify-gate.sh` antigo (`grep -c revisoes-define sdd/bin/verify-gate.sh` dá 0) ⇒ confira
-  lendo: na tabela do `## Technical Context`, as linhas `Revisão NBC` e `Revisão RTC`, e em `sdd/reviews/` os
-  relatórios `NBC_REVIEW_<F>.md` e `RTC_REVIEW_<F>.md`. Pare se uma linha diz `pendente` ou `falhou`, ou é dispensa sem
-  motivo, nome ou data; ou se um achado do relatório está sem decisão (aplicar, recusar ou adiar), sem quem, sem data e
-  hora, ou sem o motivo da recusa ou do adiamento (o adiamento sem motivo vale só no relatório NBC antigo, de títulos
-  sem o tipo); ou se a linha cita um relatório que falta; ou se um relatório da feature, citado ou não (vale também
-  com a linha `N.A.` ou `dispensada`), não se lê, não tem fora de bloco de código o
-  `**Resultado:**` com `REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO` e a seção `## Achados`, ou tem título de
-  achado fora de `### A<n> · …`. DEFINE sem as linhas ⇒ só avise.
+  lendo a tabela do `## Technical Context` (linhas `Revisão NBC` e `Revisão RTC`) e, em `sdd/reviews/`, os relatórios
+  `NBC_REVIEW_<F>.md` e `RTC_REVIEW_<F>.md`. É a mesma conferência do script; pare se:
+  - a linha diz `pendente`, `falhou` ou outra coisa que não é `N.A. — <motivo>`, `dispensada — <motivo>` ou o nome do
+    relatório;
+  - a linha é `N.A.` sem motivo, ou dispensa sem motivo, sem nome ou sem data válida na nota;
+  - a linha cita um relatório que não é o deste DEFINE (`NBC_REVIEW_<F>.md`, `RTC_REVIEW_<F>.md`) ou que falta em
+    `sdd/reviews/`;
+  - um relatório da feature, citado ou não (vale também com a linha `N.A.` ou `dispensada`), não se lê, ou, fora de
+    bloco de código: não tem `**Resultado:**` com `REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO`; não tem a
+    seção `## Achados`; em `REVISADO`, não tem a seção `## Vereditos por AT` (relatório cortado); tem título de
+    achado fora de `### A<n> · <AT-nnn|novo> · <veredito> · <tipo> · <força>` (sem o tipo, só no relatório NBC
+    antigo); ou tem linha `**Decisão:**` fora de um achado, ou duas no mesmo;
+  - um achado está sem decisão (`aplicar`, `recusar` ou `adiar`), sem quem decidiu, sem data e hora em UTC que
+    existam (`AAAA-MM-DDTHH:MMZ`), recusado sem motivo, adiado sem motivo (vale só no relatório NBC antigo, de
+    títulos sem o tipo), ou aplicado num conflito (com `Leitura A`/`Leitura B`) sem a `Leitura escolhida`.
+  DEFINE sem as linhas ⇒ só avise.
 
 Leia o DEFINE, o `UX_REVIEW_{FEATURE}.md` se existir, `sdd/templates/DESIGN_TEMPLATE.md`,
 `AGENTS.md`, `sdd/config.yaml` (camadas em `layers:`) e `## Sempre` do playbook. Explore o

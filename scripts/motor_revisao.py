@@ -776,11 +776,15 @@ def ats_do_define(texto):
 
 
 def secoes(texto):
-    """{título de ## : corpo}."""
+    """{título de ## : corpo}. Um título de 1º nível (# Anexo) fecha a seção."""
     out, atual, buf = {}, None, []
     for l in texto.splitlines():
         m = re.match(r"^##\s+(?!#)(.*?)\s*$", l)
-        if m:
+        if re.match(r"#\s", l):
+            if atual is not None:
+                out[atual] = "\n".join(buf)
+            atual, buf = None, []
+        elif m:
             if atual is not None:
                 out[atual] = "\n".join(buf)
             atual, buf = m.group(1), []
@@ -2728,7 +2732,7 @@ def trocar_decisao(rel_txt, achado_id, linha_nova, guardar=False):
         if m:
             dentro_do_achado = m.group(1) == achado_id
             continue
-        if l.startswith("## "):
+        if re.match(r"#{1,2}\s", l):
             dentro_do_achado = False
         if dentro_do_achado and re.match(r"^\s*-\s*\*\*Decisão:\*\*", l):
             fim = "\r\n" if l.endswith("\r\n") else "\n" if l.endswith("\n") else ""

@@ -101,9 +101,10 @@ def ler_relatorio(texto: str, tema: str) -> tuple:
     achados, prob, secao, atual, cerca = [], [], None, None, False
     fora = "\n".join(l for l, dentro in marcar_cercas(texto) if not dentro)   # exemplo cercado não vale
     m = re.search(r"(?m)^\*\*Resultado:\*\*[ \t]*(\S*)", fora)
-    if not m or m.group(1) not in RESULTADOS:
+    resultado = m.group(1) if m else None
+    if resultado not in RESULTADOS:
         prob.append("sem a linha **Resultado:** com um valor aceito")
-    tem_secao = False
+    tem_secao = tem_vereditos = False
     for l in texto.splitlines():
         if RE_CERCA.match(l):
             cerca = not cerca
@@ -114,9 +115,13 @@ def ler_relatorio(texto: str, tema: str) -> tuple:
             prob.append("título de achado fora da forma: " + l.strip()[:80])
             atual = None
             continue
+        if re.match(r"#\s", l):   # título de 1º nível (# Anexo) também fecha a seção e o achado
+            secao, atual = None, None
+            continue
         if re.match(r"##\s", l):
             secao, atual = l[2:].strip(), None
             tem_secao = tem_secao or secao == "Achados"
+            tem_vereditos = tem_vereditos or secao == "Vereditos por AT"
             continue
         titulo = re.match(r"#{3,6}\s+(.*)", l)
         if titulo:
@@ -142,6 +147,8 @@ def ler_relatorio(texto: str, tema: str) -> tuple:
             atual["leituras"] = True
     if not tem_secao:
         prob.append("sem a seção ## Achados")
+    if resultado == "REVISADO" and not tem_vereditos:   # a última seção: sem ela, o relatório foi cortado
+        prob.append("REVISADO sem a seção ## Vereditos por AT")
     return achados, prob
 
 

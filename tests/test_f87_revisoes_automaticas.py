@@ -968,7 +968,7 @@ class RevisaoExterna1(Base):
             with self.subTest(arquivo=f.parent.name + "/" + f.name):
                 t = re.sub(r"\s+", " ", f.read_text(encoding="utf-8"))
                 self.assertIn("fora de bloco de código", t)
-                self.assertRegex(t, r"relatório (que falta|que você não recebeu)")
+                self.assertRegex(t, r"ou que falta em `sdd/reviews/`|relatório que você não recebeu")
         for tema, T in TEMAS.items():
             with self.subTest(tema=tema):
                 t = re.sub(r"\s+", " ", (SKILLS / f"sdd-{tema}-review" / "references" / "procedimento.md").read_text(encoding="utf-8"))
@@ -1029,7 +1029,8 @@ class RevisaoExterna2(Base):
             with self.subTest(arquivo=f.parent.name + "/" + f.name):
                 t = re.sub(r"\s+", " ", f.read_text(encoding="utf-8"))
                 for trecho in ("`REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO`", "a seção `## Achados`",
-                               "`### A<n> · …`", "o adiamento sem motivo vale só no relatório NBC antigo"):
+                               "`### A<n> · <AT-nnn|novo> · <veredito> · <tipo> · <força>`",
+                               "adiado sem motivo (vale só no relatório NBC antigo"):
                     self.assertIn(trecho, t)
 
 
@@ -1057,6 +1058,53 @@ class RevisaoExterna3(Base):
             with self.subTest(arquivo=f.parent.name + "/" + f.name):
                 t = re.sub(r"\s+", " ", f.read_text(encoding="utf-8"))
                 self.assertIn("um relatório da feature, citado ou não (vale também com a linha `N.A.` ou `dispensada`), não se lê", t)
+
+
+class RevisaoExterna4(Base):
+    LEITURA = (SKILLS / "sdd-design" / "SKILL.md", SKILLS / "sdd-ux-review" / "SKILL.md", SKILLS / "sdd-design" / "web" / "MODO_WEB.md")
+
+    def itens(self, f: Path) -> list:
+        """Os itens da conferência lendo o texto, sem quebra de linha nem recuo."""
+        t = f.read_text(encoding="utf-8")
+        ini = t.index("pare se:") if "pare se:" in t else t.index("peça o relatório):")
+        fim = t.index("DEFINE sem as linhas", ini) if "pare se:" in t else t.index("Quem decide é o usuário", ini)
+        return [re.sub(r"\s+", " ", i).strip() for i in re.split(r"\n\s*- ", t[ini:fim])[1:]]
+
+    def test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras(self):
+        listas = [self.itens(f) for f in self.LEITURA]
+        self.assertEqual(len(listas[0]), 5)
+        self.assertEqual(listas[0], listas[1])
+        self.assertEqual(listas[0], listas[2])
+        t = " ".join(listas[0])
+        for trecho in ("sem a `Leitura escolhida`", "sem data e hora em UTC que existam (`AAAA-MM-DDTHH:MMZ`)",
+                       "não tem a seção `## Vereditos por AT` (relatório cortado)", "fora de um achado, ou duas no mesmo"):
+            self.assertIn(trecho, t)
+
+    def test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale(self):
+        self.trava()
+        for tema, T in TEMAS.items():
+            with self.subTest(tema=tema):
+                self.escreve_define(linha(tema, f"{T}_REVIEW_X.md · 0"))
+                m = decidido(self.modelo(tema))
+                self.relatorio(tema, m[:m.index("## Achados")] + "## Achados\n")
+                self.para(f"revisão {T}", "Vereditos por AT")
+                self.relatorio(tema, m)
+                self.passa()
+
+    def test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado(self):
+        self.trava()
+        for tema, T in TEMAS.items():
+            with self.subTest(tema=tema):
+                self.escreve_define(linha(tema, f"{T}_REVIEW_X.md · 1"))
+                m = self.modelo(tema)
+                ini = m.index("### A1")
+                fim = m.index("\n## ", ini)          # o achado A1 vai até a próxima seção
+                a1 = m[ini:fim]
+                dec = re.search(r"(?m)^.*\*\*Decisão:\*\*.*\n", a1).group(0)
+                # A1 sem a decisão, e a decisão completa solta depois de um título de 1º nível
+                self.relatorio(tema, m[:ini] + a1.replace(dec, "") + "\n# Anexo\n\n" + decidido(dec) + m[fim:])
+                out = self.para(f"revisão {T}")
+                self.assertRegex(out, r"não pertence a um achado|A1 sem decisão")
 
 
 if __name__ == "__main__":

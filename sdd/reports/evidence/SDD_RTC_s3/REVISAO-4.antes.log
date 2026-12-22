@@ -1,0 +1,96 @@
+test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale (test_f87_revisoes_automaticas.RevisaoExterna4.test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale) ... 
+  test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale (test_f87_revisoes_automaticas.RevisaoExterna4.test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale) (tema='nbc') ... FAIL
+  test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale (test_f87_revisoes_automaticas.RevisaoExterna4.test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale) (tema='rtc') ... FAIL
+test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado (test_f87_revisoes_automaticas.RevisaoExterna4.test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado) ... 
+  test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado (test_f87_revisoes_automaticas.RevisaoExterna4.test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado) (tema='nbc') ... FAIL
+  test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado (test_f87_revisoes_automaticas.RevisaoExterna4.test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado) (tema='rtc') ... FAIL
+test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras (test_f87_revisoes_automaticas.RevisaoExterna4.test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras) ... ERROR
+
+======================================================================
+ERROR: test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras (test_f87_revisoes_automaticas.RevisaoExterna4.test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1074, in test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras
+    listas = [self.itens(f) for f in self.LEITURA]
+              ~~~~~~~~~~^^^
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1069, in itens
+    ini = t.index("pare se:") if "pare se:" in t else t.index("peça o relatório):")
+                                                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+FAIL: test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale (test_f87_revisoes_automaticas.RevisaoExterna4.test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale) (tema='nbc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1090, in test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale
+    self.para(f"revisão {T}", "Vereditos por AT")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review /private<temporario> ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale (test_f87_revisoes_automaticas.RevisaoExterna4.test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale) (tema='rtc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1090, in test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale
+    self.para(f"revisão {T}", "Vereditos por AT")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review /private<temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado (test_f87_revisoes_automaticas.RevisaoExterna4.test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado) (tema='nbc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1106, in test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado
+    out = self.para(f"revisão {T}")
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review /private<temporario> ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado (test_f87_revisoes_automaticas.RevisaoExterna4.test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado) (tema='rtc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1106, in test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado
+    out = self.para(f"revisão {T}")
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review /private<temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.560s
+
+FAILED (failures=4, errors=1)

@@ -43,3 +43,14 @@ Rodada 3 sobre os consertos da rodada 2 (mesmo revisor e auditor, mesmos `--path
 | R1 | HIGH | APLICADA | rodada=3 | teste: `test_r1_a_leitura_manual_confere_a_forma_de_todo_relatorio` · a leitura sem `sdd/bin/` confere a forma de todo relatório da feature, também com a linha `N.A.` ou `dispensada`, como a trava | sim | EXTERNAL_REVIEW_20261221-182247 |
 | R2 | MED | APLICADA | rodada=3 | teste: `test_r2_data_e_hora_que_nao_existem_nao_valem` · a trava e o `conferir` recusam data e hora que não existem (`quando_valido`) | sim | EXTERNAL_REVIEW_20261221-182247 |
 revisor2: dispensado rodada=3 — sem superfície de risco
+
+Rodada 4, depois do teto de 3 (D4: o Roberto escolheu mais 1 rodada; na 4ª, com achados graves, escolheu consertar e rodar a 5ª). O auditor concordou com os 3 e trouxe N1 e N2. Na conferência lendo o texto, a lista de remendos virou uma lista completa, a mesma nas 3 leituras, item a item igual ao `revisoes-define.py`. Testes da classe `RevisaoExterna4`, vermelhos no código antigo (`sdd/reports/evidence/SDD_RTC_s3/REVISAO-4.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=4 | teste: `test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale` · REVISADO sem a seção `## Vereditos por AT` (a última) é relatório cortado na trava; o motor já exigia | sim | EXTERNAL_REVIEW_20261222-055908 |
+| R2 | HIGH | APLICADA | rodada=4 | teste: `test_r2_decisao_depois_de_um_titulo_de_primeiro_nivel_nao_e_do_achado` · título `#` fecha a seção e o achado na trava, no `secoes` e no `trocar_decisao` do motor | sim | EXTERNAL_REVIEW_20261222-055908 |
+| R3 | HIGH | APLICADA | rodada=4 | teste: `test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras` · a leitura manual pede a `Leitura escolhida` no conflito aplicado | sim | EXTERNAL_REVIEW_20261222-055908 |
+| N1 | MED | APLICADA | rodada=4 | teste: `test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras` · a leitura manual pede data e hora em UTC que existam | sim | EXTERNAL_REVIEW_20261222-055908 |
+| N2 | MED | APLICADA | rodada=4 | teste: `test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras` · a leitura manual trata REVISADO sem `## Vereditos por AT` como relatório cortado | sim | EXTERNAL_REVIEW_20261222-055908 |
+revisor2: dispensado rodada=4 — sem superfície de risco
