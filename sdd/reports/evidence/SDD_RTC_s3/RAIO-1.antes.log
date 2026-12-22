@@ -1,0 +1,29 @@
+$ cd tests && python3 -B -m unittest test_gate_baseline.GateBaseline.test_relatorio_de_revisao_do_build_vai_para_a_copia
+F
+======================================================================
+FAIL: test_relatorio_de_revisao_do_build_vai_para_a_copia (test_gate_baseline.GateBaseline.test_relatorio_de_revisao_do_build_vai_para_a_copia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_gate_baseline.py", line 107, in test_relatorio_de_revisao_do_build_vai_para_a_copia
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : ▶ base: main (5ae865d) · gate: sdd/bin/verify-gate.sh sdd/features/DEFINE_X.md
+   │ 🛑 REVISÃO SEM DECISÃO (exit 5) — 'sdd/features/DEFINE_X.md':
+   │ ⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review /private<temporario> ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+   │ 🛑 revisão NBC aberta — o relatório NBC_REVIEW_X.md não existe em sdd/reviews/
+   │    1. Decida cada achado (aplicar, recusar ou adiar) com /sdd-nbc-review; se a revisão não rodou, peça numa sessão nova:
+   │       "rode só o passo 14 do sdd-define sobre /private<temporario>
+   │    2. Ou dispense a revisão, na tabela do ## Technical Context: dispensada — <motivo> | <nome>, <data>.
+   │       A dispensa não vale com relatório que tem achado sem decisão: decida-os, ou apague antes o relatório descartado.
+   │ RESULTADO: CLARIFICAR
+   │ → feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.
+⚠️  o gate não chegou a avaliar na base (exit 5): ferramenta ou arquivo ausente, manual-ux, clarificação (marcador ou linha Governança sem valor final) ou DEFINE sem gate
+RESULTADO: INCONCLUSIVO
+→ faça o gate rodar no estado anterior e repita; isto não prova dentes.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.677s
+
+FAILED (failures=1)
+[exit=1]

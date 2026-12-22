@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import unittest
 
-from apoio import BASH, Sandbox
+from apoio import BASH, RAIZ, Sandbox
 
 SCRIPT = "sdd/bin/gate-baseline.sh"
 CHECA = 'grep -q novo app.txt && echo ok || { echo "RESULTADO: VERMELHO"; exit 2; }\n'
@@ -92,6 +92,20 @@ class GateBaseline(Sandbox):
         rc, out, err = self.roda([BASH, SCRIPT, "sdd/features/DEFINE_X.md", "--sobrepor", "checa.sh"], self.r)
         self.assertEqual(rc, 0, out + err)
         self.assertIn("base: main", out)
+
+    def test_relatorio_de_revisao_do_build_vai_para_a_copia(self):
+        # F87 s3 (raio de impacto da release): o DEFINE cita o relatório NBC, que só existe na branch do build;
+        # sem ele na cópia, a trava das revisões saía 5 ("não existe") e o gate-baseline ficava INCONCLUSIVO.
+        rel = (RAIZ / ".agents/skills/sdd-nbc-review/evals/relatorios/real-emissao-nfse.md").read_text(encoding="utf-8")
+        self.escreve(self.r, "sdd/reviews/NBC_REVIEW_X.md", rel)
+        linha = "| **Revisão NBC** | NBC_REVIEW_X.md · N.A. | 2026-12-22 |\n"
+        self.escreve(self.r, "sdd/features/DEFINE_X.md", define("bash checa.sh").replace(
+            "| **Governança** | N.A. — teste sem dinheiro, tributo ou dado pessoal | — |\n",
+            "| **Governança** | N.A. — teste sem dinheiro, tributo ou dado pessoal | — |\n" + linha))
+        self.commit(self.r, "build")
+        rc, out, err = self.roda([BASH, SCRIPT, "sdd/features/DEFINE_X.md", "--base", "main", "--sobrepor", "checa.sh"], self.r)
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("não existe", out + err)
 
     def test_base_invalida_sai_3(self):
         rc, out = self.roda_gate("bash checa.sh", "--base", "nao-existe")

@@ -84,7 +84,8 @@ fi
 git rev-parse --verify -q "${BASE}^{commit}" >/dev/null 2>&1 || inconclusivo "ref de base inválida: ${BASE}" "passe --base <ref> existente."
 BASE_SHA="$(git rev-parse --short "${BASE}^{commit}")"
 
-# ---- a cópia: base + DEFINE + sdd/bin + --sobrepor do build ---------------------------------
+# ---- a cópia: base + DEFINE + sdd/bin + sdd/reviews + --sobrepor do build ---------------------
+# sdd/reviews: os relatórios NBC/RTC que o DEFINE cita nascem no build; sem eles a trava das revisões sai 5.
 WORK="$(mktemp -d 2>/dev/null || mktemp -d -t gatebase)" || inconclusivo "mktemp falhou"
 trap 'rm -rf "${WORK:?}"' EXIT
 git archive --format=tar "${BASE}" 2>/dev/null | (cd "${WORK}" && tar -xf -) || inconclusivo "git archive de ${BASE} falhou"
@@ -94,6 +95,7 @@ while IFS= read -r p; do
   tar -cf - "${p}" | (cd "${WORK}" && tar -xf -) || inconclusivo "não consegui sobrepor ${p} na cópia"
 done <<EOF
 sdd/bin
+sdd/reviews
 ${SOBREPOR}
 EOF
 [ -f "${WORK}/sdd/bin/verify-gate.sh" ] || inconclusivo "sdd/bin/verify-gate.sh ausente no build"

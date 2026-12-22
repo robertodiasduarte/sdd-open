@@ -1,0 +1,7 @@
+$ cd tests && python3 -B -m unittest test_gate_baseline.GateBaseline.test_relatorio_de_revisao_do_build_vai_para_a_copia
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.702s
+
+OK
+[exit=0]
