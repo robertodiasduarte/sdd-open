@@ -36,11 +36,11 @@
 
 ## Falta
 
-1. **s2** (template do DESIGN e ordem das colunas do manifest): fazer o `DESIGN_TEMPLATE.md` (linhas 274 a 278) dizer o que o `seguir design` exige hoje (a conclusão com hash), gravar no META da revisão o hash do DESIGN que o revisor viu, e mostrar a mensagem do lint no `seguir design` (hoje aparece só "saiu 1").
-2. s2: trocar as duas cópias antigas da regex de cerca no `sdd-fluxo.sh` (o manifest do `review-design` e a leitura do `## Advisor Ledger`) pela `sem_cerca`, e deixar o `adversarial-review.sh` ler o `review_externo` com recuo livre.
+1. **s2** (classe no ledger e seções condicionais, conforme `sdd/fatias/F88.md`): a classe do achado entra como última coluna do `LEDGER_REVISAO_<F>.md`, sem deslocar o que o `loop` lê; Agent Assignment, Configuration e Observability passam a condicionais no template do DESIGN; a skill passa a citar padrão existente em vez de colar.
+2. Pendências da s1, candidatas à s2 por tocarem os mesmos arquivos (o Define decide): o `DESIGN_TEMPLATE.md` web (linhas 274 a 278) ainda descreve o `seguir design` antigo; o `seguir design` mostra só "saiu 1" em vez da mensagem do lint; o META da revisão não guarda o hash do DESIGN que o revisor viu; há 2 cópias antigas da regex de cerca no `sdd-fluxo.sh`.
 3. Rodar o eval do Prompt 1 (revisão real do `reviewer-design` em 3 DESIGNs), que a s1 não rodou: o prompt foi aprovado pela leitura e pelos testes de contrato.
 4. Cronometrar a conferência manual do DESIGN (minutos gastos): é do mantenedor, ainda não medida.
-5. s3: a ordem das colunas do ledger.
+5. **s3** (interfaces, recuperação e premissas): seção de interfaces entre camadas; seção de recuperação exigida por efeito (migration, edge, cron); premissas das decisões com origem e estado.
 6. **Outras frentes:** as tags `v2.67.0` (F62) e `v2.68.0` (F23/SDD_RTC) foram criadas em commits que não têm o conserto do heredoc (`04a4248f`); a CI do Windows trava no mesmo ponto até elas recriarem a tag num commit que o contenha. A F62 já recriou a v2.67.0 em `13cade31`.
 
 ## Definition of Done
@@ -84,7 +84,7 @@
 
 - Comece a s2 pelo template do DESIGN e pelos avisos que a s1 deixou (veja o `ledger` da v2.66.0 e a seção Falta): são pequenos e destravam o resto.
 - Antes de qualquer mudança em `adversarial-review.sh`, lembre do teste `RaioDoHeredocNoWindows`: o corpo do heredoc não pode ficar entre 65000 e 66000 bytes (trava o bash do Git for Windows).
-- Na s2, mude o template do DESIGN e a ordem das colunas do manifest; a ordem das colunas do ledger fica para a s3.
+- Na s2, a classe do achado entra no fim do ledger da revisão (o `loop` lê por posição) e o template ganha seções condicionais; nenhuma coluna nova no manifest. Interfaces, recuperação e premissas ficam para a s3.
 
 ## Veredito
 
@@ -111,7 +111,7 @@
 ## Prompt de retomada
 
 ```text
-Retomar a feature SDD_DESIGN_CONFERIDO (frente F88 do SDD Open, fatia s1: contratos e prompt do revisor).
+Retomar a feature SDD_DESIGN_CONFERIDO (frente F88 do SDD Open, fatia s2: classe no ledger e seções condicionais).
 
 Contexto: a skill sdd-design tem lint fraco (aprova DESIGN sem Landmines, sem testes e sem o inventário de prompts),
 a revisão do DESIGN por outro modelo é registrada em dois lugares e o `seguir` lê o que fica vazio, e a variante web
@@ -121,8 +121,9 @@ Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido · b
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_DESIGN_CONFERIDO.md, depois sdd/anexos/F88/aprimoramento-sdd-design.md
 (seções 2, 4 e 9), sdd/anexos/F88/revisao-codex-plano-v1.md e sdd/decisoes/F88.md.
 
-Próxima ação: /sdd-define da s2 (template do DESIGN e ordem das colunas do manifest), com os avisos do ledger da v2.66.0 como insumo.
-Não faça: mudar a ordem das colunas do ledger (é a s3); o corpo do heredoc do adversarial-review.sh não pode cair entre 65000 e 66000 bytes.
+Próxima ação: /sdd-define da s2 (classe do achado no fim do ledger da revisão; Agent Assignment, Configuration e
+Observability condicionais no template), com os avisos do ledger da v2.66.0 como insumo.
+Não faça: coluna nova no manifest nem as seções de interfaces, recuperação e premissas (são da s3); o corpo do heredoc do adversarial-review.sh não pode cair entre 65000 e 66000 bytes.
 Landmines: o loop lê o ledger por posição; o lint lê a última coluna do manifest como dependências; o sdd-drive acha
 o manifest pelo cabeçalho; campos de ADR são aviso; toda mudança vale também para a variante web.
 ```
