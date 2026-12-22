@@ -1,0 +1,28 @@
+feature_id: SDD_RTC
+feature_codigo: F87.1
+slice_id: s3
+versao: 2.68.0
+data: 2026-12-22
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-015 verdes (74 testes em test_f87_revisoes_automaticas), cada um com o vermelho antes gravado, e o AT-009 (não regressão da NBC e da RTC) verde antes e depois; 5 sabotagens dos consertos, todas pegas; gabaritos NBC 10 de 10 e RTC 14 de 14, também com a saída em cp1252; 5 rodadas de revisão externa do código (23 achados: 21 aplicados com teste vermelho antes, 2 rebatidos com prova), com a 4ª e a 5ª pedidas pelo Roberto depois do teto de 3; avaliador de contexto fresco em 2 ciclos, 1 achado baixo em cada, consertados; raio de impacto da release por 3 leitores independentes: o gate-baseline não levava sdd/reviews para a cópia (DEFINE com a linha de revisão dava INCONCLUSIVO) e o motor ignorava em silêncio um achado com título #### (a trava já reprovava), os dois consertados com teste vermelho antes; Verify Gate 0 com a suíte inteira sobre o código final, rodado sem a guarda de rm no PATH só desse comando, com a autorização do Roberto; check-versions verde contra a v2.67.0; sdd-define 2.14.0, sdd-design 2.17.0, sdd-ux-review 2.9.0, sdd-nbc-review 1.2.0, sdd-rtc-review 1.1.0"
+descricao: "as revisões NBC e RTC passam a disparar sozinhas no fim da sdd-define: o verbo alarme procura os termos do tema no DEFINE e, sem nenhum, a linha da revisão fica N.A. e o aluno só recebe um aviso; com termo, a revisão roda e só grava o relatório. Nenhum DEFINE vai ao Design com achado sem decisão: a trava nova sdd/bin/revisoes-define.py lê as linhas Revisão NBC e Revisão RTC do Technical Context e os relatórios citados, e o verify-gate.sh (também com --checar), o seguir do sdd-fluxo e o sdd-drive param com o motivo; sem sdd/bin/, a sdd-design, a sdd-ux-review e o modo web conferem o relatório pela leitura, com a mesma lista de 5 itens; DEFINE antigo, sem as linhas, só recebe aviso. A NBC ganha os 3 tipos de achado (correção, aprimoramento, recomendação), lendo também o relatório antigo sem tipo; a decisão trocada guarda a anterior logo abaixo; a sdd-rtc-review entra no sdd-starter (22 skills)"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.68.0 no mesmo commit)
+trilha: completa
+review_externo: "dispensado — 5 rodadas de revisão externa do código no Build (a última em sdd/reports/reviews/EXTERNAL_REVIEW_20261222-063104, com o loop PRONTO); depois dela mudaram só os 2 consertos do avaliador (cerca de 7 linhas), a frase do drive em 2 documentos, os 3 merges da main (v2.65.0, v2.66.0 e v2.67.0; 4 conflitos de versão e das marcas do sdd-drive resolvidos no 2º) e os 2 consertos do raio de impacto da release (3 linhas de código), cada um com teste vermelho antes e verde depois, e o Verify Gate rodou com exit 0 sobre o código final; decisão do Roberto em 2026-12-22"
+revisao_design: advisor-ledger
+avisos:
+  - "fatia 3 de 4 da F87: a atualização das bases RTC pela sdd-kb é a fatia 4"
+  - "DEFINE antigo (sem as linhas Revisão NBC e Revisão RTC) cujo relatório tem achado sem decisão só recebe aviso e a citação dos achados, como o Roberto respondeu no Define; parar quebraria DEFINEs antigos corretos"
+  - "DEFINE sem a linha Governança continua indo ao Design, com aviso, como antes desta fatia"
+  - "a trava aceita uma decisão escrita dentro de comentário HTML (só acontece com edição à mão do relatório)"
+  - "a trava e o motor leem o relatório com regras próprias e ainda divergem em casos que nenhuma ferramenta escreve: marcador * antes de Decisão (a trava aceita, o motor reprova), Quem com o texto do molde (a trava reprova), relatório NBC misto com um achado sem tipo (a trava aceita), # Anexo depois do Technical Context (só o motor fecha a seção)"
+  - "o seguir do sdd-fluxo fica calado com DEFINE antigo sem as linhas; quem avisa é o verify-gate"
+  - "texto desatualizado em skills não tocadas: a sdd-build (tabela do exit 5, passos 11 e 12, e o gate-baseline), a sdd-iterate e a sdd-release (exit 5 como spec ambígua) não citam as revisões NBC e RTC; a mensagem do próprio gate orienta certo"
+  - "segurança por modelo (0c): nenhum crítico e nenhum segredo; W3, W5 e W6 da s2 seguem pendentes"
+  - "as bases RTC têm data-base 2026-12-19 e seguem PENDENTES DE REVISÃO do profissional; as citações dos relatórios levam a data-base"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "a main recebeu a v2.65.0 e a v2.66.0 durante o Build e a v2.67.0 (F62 s4) durante a release; a sdd-design subiu para 2.17.0 e esta fatia virou a v2.68.0; somado ao da F88, o texto desta fatia levou o sdd-design do starter a 504 linhas (o teto é 500, e o Verify Gate da release pegou): o parágrafo das Landmines do modo web foi para uma linha e a lista da revisão aberta perdeu a linha em branco antes, sem mudar palavra"
+  - "depois do Verify Gate final (exit 0, 4791 testes), a main recebeu a F23 #52 (textos da sdd-build 2.22.2, ainda sem release própria, que sai junto nesta v2.68.0); o merge teve 1 conflito nas versões fixadas em test_f18_f20_textos e rodaram de novo os 11 módulos tocados ou ligados (257 testes, verdes), sem nova rodada da suíte inteira; a CI da release roda a suíte inteira antes de publicar"
+  - "dentro da sessão do Claude o test_python_resolver.Limpeza falha pela guarda de rm e passa no CI; o Verify Gate do recibo rodou sem a guarda só nesse comando"
