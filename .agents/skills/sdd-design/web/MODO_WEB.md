@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Design
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-design v2.17.0 · dez/2026`
+`sdd-design v2.18.0 · dez/2026`
 
 ## Quick start
 
@@ -259,18 +259,13 @@ Regras:
 - evitar dependência circular;
 - numerar dependências pelo índice do manifest.
 
-Se agentes especializados não forem conhecidos, usar `(general)` e registrar `Agent Discovery: Not available`.
-
-Agent Assignment Rationale é condicional: preencha quando há quem a leia (a fase Build, quando o harness tem agentes
-especialistas); sem consumidor, escreva `N.A. — <motivo>` e mantenha a subseção.
+Se agentes especializados não forem conhecidos, usar `(general)` e registrar `Agent Discovery: Not available`. O Agent
+Assignment Rationale é condicional: sem consumidor (Build sem agentes especialistas), `N.A. — <motivo>`, e a subseção fica.
 
 ### 9. Definir Code Patterns
 
-Cite o padrão que já existe, não cole o código dele: `patterns/<x>.md §Esqueleto` quando o projeto tem
-`sdd/patterns/`, ou `arquivo:linha` quando o padrão está no código, com o que muda. Escreva snippet só quando não há
-padrão para citar.
-
-Os snippets novos são curtos e copy-paste ready, somente para padrões-chave que reduzam ambiguidade no Build.
+Cite o padrão que já existe, não cole o código dele (`patterns/<x>.md §Esqueleto` ou `arquivo:linha`, com o que muda).
+Snippet curto e copy-paste ready só sem padrão para citar, e só para padrões-chave que reduzam ambiguidade no Build.
 
 Priorizar:
 - assinatura/interface central;
@@ -368,11 +363,7 @@ Registrar retry apenas quando seguro e compatível com idempotência.
 
 ### 15. Definir Configuration, Security e Observability
 
-Configuration e Observability são condicionais: preencha quando há quem as leia (o código que lê chave, variável ou
-arquivo de configuração novo; quem acompanha log, métrica ou alerta do que a feature faz). Sem consumidor, escreva
-`N.A. — <motivo>` e mantenha a seção. Security é sempre preenchida.
-
-Configuration:
+Configuration (condicional: sem código que leia configuração nova, `N.A. — <motivo>`, e a seção fica):
 - externalizar tunables;
 - evitar segredo em código;
 - marcar origem de valores sensíveis.
@@ -385,7 +376,7 @@ Security:
 - least privilege;
 - riscos específicos da feature.
 
-Observability:
+Observability (condicional: sem quem acompanhe log, métrica ou alerta, `N.A. — <motivo>`; Security é sempre preenchida):
 - logs;
 - métricas;
 - tracing quando aplicável;
@@ -467,16 +458,14 @@ Antes de marcar `Ready for Build`:
 - [ ] Toda decisão tem os rótulos do asset (Status, Context, Choice, Rationale, Alternatives Rejected, Consequences).
 - [ ] Requirements Traceability liga cada AT e cada MUST a um componente ou arquivo.
 - [ ] Code Patterns citam o padrão existente (`patterns/<x>.md §Esqueleto` ou `arquivo:linha`); snippet só sem padrão, copy-paste ready e compatível com a stack.
-- [ ] Agent Assignment, Configuration e Observability preenchidas quando há consumidor, ou `N.A. — <motivo>`, nunca removidas.
+- [ ] Agent Assignment, Configuration (sem segredo hardcoded) e Observability (sinais úteis) preenchidas quando há consumidor, ou `N.A. — <motivo>`, nunca removidas.
 - [ ] LLM Prompts segue a regra condicional.
 - [ ] Data Flow é coerente com arquitetura.
 - [ ] Integration Points têm comportamento de falha.
 - [ ] Testing Strategy cobre requisitos e riscos, numa tabela.
 - [ ] `## Landmines aplicáveis` existe: as linhas da varredura, `0 aplicáveis` ou a linha N.A. do modo web.
 - [ ] Error Handling cobre falhas relevantes.
-- [ ] Configuration, quando preenchida, não contém segredos hardcoded.
 - [ ] Security Considerations são específicas.
-- [ ] Observability, quando preenchida, define sinais úteis.
 - [ ] Não há item Out of Scope planejado para implementação.
 - [ ] Não há placeholder, TBD ou clarificação bloqueante.
 - [ ] A releitura do documento contra este checklist foi feita.

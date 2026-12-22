@@ -14,9 +14,9 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.17.0 · dez/2026`
+`sdd-design v2.18.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.17.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.18.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
