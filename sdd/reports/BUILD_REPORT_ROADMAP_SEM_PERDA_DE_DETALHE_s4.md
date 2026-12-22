@@ -160,9 +160,9 @@ s4: 57 testes OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PE
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-21 · sdd/bin/adversarial-review.sh
-**VERDICT do advisor:** APROVADO na rodada 8: revisor sem achados, 1 achado do auditor rebatido com prova (`sdd-fluxo.sh loop`: PRONTO), conferida sobre o código final
+**VERDICT do advisor:** APROVADO na rodada 9: revisor e auditor sem achados (`sdd-fluxo.sh loop`: PRONTO), conferida sobre o código final
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md`
-**Proveniência:** revisor `codex` (gpt-6.1-sol) na D1 e nas 8 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` em todas (chave carregada só no comando); nenhuma engine trocada; revisor2 dispensado em todas (sem superfície de risco)
+**Proveniência:** revisor `codex` (gpt-6.1-sol) na D1 e nas 9 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` em todas (chave carregada só no comando); nenhuma engine trocada; revisor2 dispensado em todas (sem superfície de risco)
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -191,6 +191,7 @@ s4: 57 testes OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PE
 | 7 | R1: investigação lida por link simbólico perdia o aviso do nome do repositório | MED | APLICADA | `EXTERNAL_REVIEW_20261222-063622`; `test_investigacao_lida_por_link_simbolico_tambem_avisa`, vermelho antes |
 | 8 | N1 (auditor): tabela do topo daria a data e a versão | HIGH | REBATIDA_EVIDENCIA | `EXTERNAL_REVIEW_20261222-065558`; `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R8-N1.log` |
 | 8 | sem achados do revisor | - | - | `EXTERNAL_REVIEW_20261222-065558` |
+| 9 | sem achados (revisor e auditor), sobre os testes ajustados para o Windows | - | - | `EXTERNAL_REVIEW_20261222-092132` |
 
 ---
 
