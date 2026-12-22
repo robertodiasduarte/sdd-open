@@ -12,6 +12,7 @@ exemplo do resumo são montadas aqui, sem ler sdd/investigacoes/ (LM-006: a cóp
 """
 from __future__ import annotations
 
+import hashlib
 import shutil
 import unittest
 from pathlib import Path
@@ -307,6 +308,29 @@ class AT005_Leitor(Base):
         self.assertEqual(ls[i:i + len(self.BLOCO)], self.BLOCO)
         self.assertLess(i + len(self.BLOCO), a)
 
+    def test_extras_na_ordem_do_nome_e_nao_do_hash(self):
+        # revisão do código, rodada 6, R3: o ls-tree traz o hash antes do caminho; a ordem é a do nome
+        def blob(c: str) -> str:
+            b = c.encode()
+            return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
+        achou = next(((ca, cb) for ca, cb in (("# a %d\n" % i, "# b %d\n" % i) for i in range(200))
+                      if blob(cb) < blob(ca)), None)
+        self.assertIsNotNone(achou)
+        self.no_semente("sdd/investigacoes/F2/a.md", achou[0])
+        self.no_semente("sdd/investigacoes/F2/b.md", achou[1])
+        self.git(self.a, "fetch", "-q", "origin")
+        rc, out = self.le("investigacoes", "F2")
+        self.assertEqual(rc, 0, out)
+        self.assertLess(out.index("sdd/investigacoes/F2/a.md"), out.index("sdd/investigacoes/F2/b.md"))
+
+    def test_conferido_em_no_meio_da_linha_nao_e_a_data(self):
+        # revisão do código, rodada 6, N1 do auditor (rebatido): só a linha que começa com "Conferido em" é o campo
+        self.no_semente("sdd/investigacoes/F2/ex.md", "# Ex\n\nExemplo: `Conferido em: 2020-01-01`\n\n"
+                                                      "Conferido em: 2026-12-07\n\n## A\n\nx\n")
+        self.git(self.a, "fetch", "-q", "origin")
+        rc, out = self.le("investigacoes", "F2")
+        self.assertIn("- sdd/investigacoes/F2/ex.md · conferida em 2026-12-07", out.splitlines())
+
     def test_alvo_apagado_aparece_com_aviso(self):
         self.apaga("sdd/anexos/F1/tabela.md")
         rc, out = self.le("investigacoes", "F2")
@@ -385,6 +409,15 @@ class AT006_Reenvio(Base):
         self.entre_tentativas(CABECALHO + "- sdd/investigacoes/F1.md · a minha\n")
         out = self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "a minha")
         self.assertIn("o 1º envio tinha entrado", out)
+
+    def test_retirar_com_a_linha_fora_do_molde_no_meio_nao_sai_0(self):
+        # revisão do código, rodada 6, R1: a linha do alvo que a outra sessão deixou acima do teto não é "já retirada"
+        longa = CABECALHO + "- sdd/investigacoes/F1.md · " + "x" * 301 + "\n"
+        self.entre_tentativas(longa)
+        rc, out = self.apontamento("F2", "--para", "sdd/investigacoes/F1.md", "--retirar", "--push")
+        self.assertIn(rc, (2, 20), out)
+        self.assertNotIn("o 1º envio tinha entrado", out)
+        self.assertEqual(self.no_bare(APO), longa)
 
     def test_a_mesma_extra_com_outro_texto_no_meio_sai_20(self):
         self.no_semente("sdd/investigacoes/F1/web.md", "# web v1\n")
@@ -519,6 +552,16 @@ class AT007_Resumo(BaseResumo):
         rc, out, r = self.grava_resumo("--secoes", "1", arq=arq)
         self.assertEqual(rc, 0, out)
         self.assertIn("Conferida em: 2026-12-10\nVersão do código: 1234567\n", r)
+
+    def test_data_e_commit_citados_no_meio_do_texto_nao_contam(self):
+        # revisão do código, rodada 6, R2: só a linha que começa com "Conferido em" é o campo do cabeçalho
+        arq = self.tmp / "sdd" / "investigacoes" / "F7.md"
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        arq.write_text("# I\n\nExemplo: `Conferido em: 2020-01-01 · Commit: deadbee`\n\nConferido em: 2026-12-10 · "
+                       "Commit: abc1234\n\n## A\n\na\n", encoding="utf-8")
+        rc, out, r = self.grava_resumo("--secoes", "1", arq=arq)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Conferida em: 2026-12-10\nVersão do código: abc1234\n", r)
 
     def test_titulo_de_nivel_1_fecha_a_secao(self):
         # revisão do código, rodada 4, R1: o apêndice depois de um "# " não entra na seção de cima

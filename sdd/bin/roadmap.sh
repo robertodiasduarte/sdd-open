@@ -343,7 +343,8 @@ def bloco_investigacoes(fid):
     if git("cat-file", "-e", "%s:sdd/investigacoes/%s.md" % (REF, fid))[0] == 0:
         invs.append("sdd/investigacoes/%s.md" % fid)
     rc, nomes, _ = git("ls-tree", REF, "--", "sdd/investigacoes/%s/" % fid)
-    for n in sorted(nomes.splitlines() if rc == 0 else []):
+    # revisão do código, rodada 6, R3: a ordem é a do caminho (o ls-tree traz o modo e o hash antes dele)
+    for n in sorted(nomes.splitlines() if rc == 0 else [], key=lambda n: n.split("\t", 1)[-1]):
         if "\t" in n and n.split()[1] == "blob":
             caminho = n.split("\t", 1)[1]
             if apo is None or apo.EXTRA.match(caminho):

@@ -244,9 +244,18 @@ for _i, l in enumerate(LINHAS):
     if TITULO.match(l):
         break
     TOPO.append(l)
-TOPO_TEXTO = "\n".join(TOPO)
-m_data = CONFERIDO.search(TOPO_TEXTO)
-m_commit = COMMIT.search(TOPO_TEXTO)
+# revisão do código, rodada 6, R2: o campo é a linha que começa com "Conferido em" (o "Commit" da mesma linha, ou a
+# linha que começa com "Commit"); a citação no meio do texto não conta, como no leitor (apontamentos.py)
+m_data = m_commit = None
+for l in TOPO:
+    s = re.sub(r"^\**\s*", "", l.strip())
+    if m_data is None and CONFERIDO.match(s):
+        m_data, m_commit = CONFERIDO.match(s), COMMIT.search(s)
+for l in TOPO if m_commit is None else []:
+    s = re.sub(r"^\**\s*", "", l.strip())
+    if COMMIT.match(s):
+        m_commit = COMMIT.match(s)
+        break
 m_frente = FRENTE.search(os.path.abspath(ARQ).replace(os.sep, "/"))
 # revisão do código, rodada 2, R1: as seções escolhidas viram intervalos unidos (seção e subseção saem uma vez); o item
 # que já está num intervalo não se repete; os pedaços saem na ordem do documento

@@ -1478,10 +1478,12 @@ for tentativa in (1, 2):
     if primeiro is not None and VERBO == "apontamento":
         # F62 s4 (Decision 2): a ponta da padrão é o nosso commit, ou o arquivo já tem o pedido ⇒ o 1º envio entrou; a
         # linha do mesmo alvo mudada por outra sessão ⇒ para; a linha de outro alvo não importa (fica como está)
-        _agora = {a.alvo: a for a in APO.ler(apo_atual or "")[0]}
+        _lidos_agora, _erros_agora = APO.ler(apo_atual or "")
+        _agora = {a.alvo: a for a in _lidos_agora}
         _antes = {a.alvo: a for a in APO.ler(primeiro[8] or "")[0]}
-        _pedido = (APO_ALVO not in _agora) if APO_TEXTO is None else (
-            APO_ALVO in _agora and _agora[APO_ALVO].texto == APO_TEXTO)
+        # revisão do código, rodada 6, R1: com linha fora do molde, o alvo ausente da leitura não prova que saiu
+        _pedido = not _erros_agora and ((APO_ALVO not in _agora) if APO_TEXTO is None else (
+            APO_ALVO in _agora and _agora[APO_ALVO].texto == APO_TEXTO))
         if base == primeiro[5] or _pedido:
             print("ENVIADO: a origin/%s já tem este apontamento (o 1º envio tinha entrado)." % PADRAO)
             fim(0, "nas outras pastas, git fetch origin para ver o apontamento.")
