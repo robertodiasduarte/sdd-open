@@ -33,19 +33,22 @@ Perguntar se:
 
 ## Quando true
 
-Inserir `## LLM Prompts` imediatamente após `## Code Patterns` e antes de `## Data Flow`.
+Inserir `## LLM Prompts` imediatamente após `## Code Patterns` e antes de `## Data Flow`, com os nomes de seção,
+coluna e campo exatamente como abaixo: são eles que o `design-lint.py` confere quando o DESIGN entra no projeto.
 
-### Inventory
+### Inventário
 
-| # | Path / Runtime | Type | Consumer | Output Shape |
-|---|---|---|---|---|
-| LP-001 | `path/or/service` | one-shot / loop / tool | `consumer` | `schema/type` |
+Uma linha por prompt de produção e por ferramenta que a IA do app chama:
+
+| # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
+|---|---|---|---|---|---|---|---|---|---|---|
 
 Cobrir:
 - todo arquivo planejado sob `**/prompts/**`;
-- todo serviço do File Manifest que chama LLM em runtime.
+- todo serviço do File Manifest que chama LLM em runtime;
+- toda ferramenta que a IA chama.
 
-### Classificação
+### Tipo de cada linha
 
 `one-shot`:
 - uma chamada principal;
@@ -55,44 +58,79 @@ Cobrir:
 - processo reason → act → observe → adjust;
 - o LLM é chamado novamente com base em seu próprio output/observação anterior.
 
-`tool`:
+`ferramenta`:
 - algo que a IA chama e que muda ou lê dado fora do prompt;
-- linha própria, além da linha do prompt que a chama; o nome é o verbo do efeito (`fechar_mes`, `ver_balancete`).
+- linha própria, além da linha do prompt que a chama; o nome é o verbo do efeito (`fechar_mes`, `ver_balancete`);
+- as colunas só de prompt (Origem da entrada, Consumidor da saída, Material de referência, Completeness, Refator de?)
+  ficam `n/a`.
 
-Na dúvida, perguntar.
+Na dúvida entre `one-shot` e `loop`, `loop`; na dúvida de outro tipo, perguntar.
 
 ### Contrato por prompt
 
-Para cada item registrar:
-- Purpose;
-- Type;
-- Consumer;
-- Tone/Audience;
-- Input shape;
-- Output shape;
-- Approved fallback;
-- Reference material;
-- Settled decisions: provider/model/version somente quando já decididos;
-- Failure behavior.
+Um bloco `#### Prompt N:` por linha `one-shot` ou `loop`, na ordem do inventário, com estes campos (rótulos exatos):
+Tom/audiência, Tipo de saída, Fallback aprovado, Autônomo?, Verification interna e Eval mínimo pré-ship. Em `loop`,
+também Intenção, Perfil de risco dos efeitos e Ground truth disponível. Depois da tabela, o **Material de referência a
+injetar** (cópia literal) e as **Decisões já fechadas** (provedor, modelo e versão somente quando já decididos).
 
-Para cada item `tool`, em vez do contrato acima, registrar (rótulos exatos):
-- Effect: o que a ferramenta muda, em uma frase;
-- Reversible?: sim ou não;
-- Read-only alternative: a ferramenta que mostra sem mudar (obrigatória se não reversível);
-- Human confirmation: quem aceita antes de a ação executar; o código recusa a chamada da IA sem o aceite (obrigatória se não reversível);
-- Arguments with external effect: cada um com a validação feita pelo código, ou nenhum;
-- Used by: os LP que a chamam.
+Para cada linha `ferramenta`, um bloco `#### Ferramenta N:`, onde N é o `#` da linha, com: Efeito; Reversível? (`sim`
+ou `não`); Alternativa só leitura e Confirmação humana (obrigatórias se não reversível; a confirmação é do código, que
+recusa a chamada da IA sem o aceite); Argumentos com efeito externo (cada um como `` `argumento`: validação do código ``,
+separados por `;`, ou `nenhum`); Usada por (os `#` das linhas one-shot ou loop que a chamam).
 
-Não inventar tone, fallback, provider, model ou schema.
+Exemplo preenchido, com um prompt e uma ferramenta:
+
+```markdown
+## LLM Prompts
+
+### Inventário
+
+| # | Nome | Tipo | Arquivo de destino | Versão | Provedor/Modelo | Origem da entrada | Consumidor da saída | Material de referência | Completeness | Refator de? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | resumo do fechamento | one-shot | `src/prompts/v1/resumo.md` | v1 | o que o projeto já usa | o balancete do mês | a tela de fechamento | o plano de contas | 1 resumo por mês | novo |
+| 2 | ver_balancete | ferramenta | `src/ferramentas/ver_balancete.py` | v1 | n/a | n/a | n/a | n/a | n/a | n/a |
+
+### Contrato por prompt
+
+#### Prompt 1: resumo do fechamento
+
+| Atributo | Valor |
+|---|---|
+| **Tom/audiência** | contador da empresa, em português, direto |
+| **Tipo de saída** | Markdown com 3 parágrafos curtos |
+| **Fallback aprovado** | "balancete incompleto: o resumo não foi gerado" |
+| **Autônomo?** | sim, não pode pedir nada de volta |
+| **Verification interna** | sim: todo valor citado está no balancete |
+| **Eval mínimo pré-ship** | 5 balancetes reais, 5 de 5 sem valor inventado |
+
+**Material de referência a injetar** (cópia literal; não só o ponteiro):
+- o plano de contas da empresa
+
+**Decisões já fechadas** (não reabrir na fase Build):
+- o formato de saída
+
+#### Ferramenta 2: ver_balancete
+
+| Atributo | Valor |
+|---|---|
+| **Efeito** | mostra o balancete do mês, sem mudar nada |
+| **Reversível?** | sim |
+| **Alternativa só leitura** | n/a |
+| **Confirmação humana** | n/a |
+| **Argumentos com efeito externo** | nenhum |
+| **Usada por** | 1 |
+```
+
+Não inventar tom, fallback, provedor, modelo ou schema.
 
 Não escrever o prompt final nesta fase. O DESIGN compila o contrato para uso no Build.
 
 ## Cross-check
 
 Antes de concluir:
-- todo path `prompts/` do manifest aparece no inventory;
-- todo runtime LLM conhecido aparece no inventory;
-- todo inventory aponta para consumidor e output shape;
+- todo path `prompts/` do manifest aparece no inventário;
+- todo runtime LLM conhecido aparece no inventário;
+- toda linha do inventário aponta o consumidor da saída e o tipo de saída;
 - cada item tem contrato;
-- `loop`/`one-shot`/`tool` foi classificado;
-- toda ferramenta (`tool`) tem o contrato completo.
+- `one-shot`/`loop`/`ferramenta` foi classificado;
+- toda `ferramenta` tem o contrato completo.

@@ -1,0 +1,25 @@
+$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md
+Trechos da saída colada por Roberto do Terminal do Mac em 2026-12-21. Não é o log inteiro.
+
+Rodada A (commit 4adb4b5e, com a main dentro): 4640 testes, 0 falhas, 11 pulados.
+  PASS: check-versions — 29 skills com versão coerente, comparadas a origin/main.
+  publish-gate GREEN — tree is publishable
+  sdd-fluxo --self-test: RESULTADO: VERDE
+  Ran 31 tests (F88) — OK
+  Ran 4640 tests in 4685.479s — OK (skipped=11)
+  GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+
+Rodada B, a final (commit fc5509b1: o mesmo código mais o conserto de 1 linha da rodada 3 da revisão, o teste novo e o
+ledger da revisão): o trecho colado traz só o fim.
+  GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+  RESULTADO: VERDE
+  → siga para o próximo passo.
+O registro de fases guarda a linha do gate com exit 0 (sdd/traces/SDD_DESIGN_CONFERIDO_s1.jsonl, 2026-12-21T19:06:58Z).
+
+Rodada C, a final do código (commit eda0f6ff: o fc5509b1 mais os 8 consertos do raio de impacto da release e a main com a F91 e a F92):
+  GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+  RESULTADO: VERDE
+  → siga para o próximo passo.
+  gate=0
+O registro de fases guarda a linha do gate com exit 0 (sdd/traces/SDD_DESIGN_CONFERIDO_s1.jsonl, 2026-12-22T10:59:26Z).
+Depois dela a main ganhou a release v2.65.0 da F62 (código dela, sem arquivo de teste em comum com a F88): a árvore mergeada rodou na suíte da sessão, sem nova rodada no Terminal.

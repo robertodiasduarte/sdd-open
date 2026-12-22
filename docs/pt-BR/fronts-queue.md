@@ -116,7 +116,8 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | `criar --de <arquivo>` | cria a fila (só quando ela não existe) |
 | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim), com o código dado pelo gravador (veja abaixo); com `--ficha`, a fila e `sdd/frentes/F<n>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/F<n>.md` |
 | `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) |
-| `investigacao <ID> --de <arquivo>` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB) |
+| `investigacao <ID> --de <arquivo> [--nome <nome>]` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB); com `--nome`, uma investigação extra em `sdd/investigacoes/<ID>/<nome>.md` (nome reduzido a `[a-z0-9-]`, até 60) |
+| `apontamento <ID> --para <caminho> --texto <frase>` · `apontamento <ID> --para <caminho> --retirar` | aponta, da frente `<ID>`, a investigação ou o anexo de outra frente em `sdd/apontamentos/<ID>.md` (um commit só com ele; veja abaixo) |
 | `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <quem>` | acrescenta uma decisão datada a `sdd/decisoes/<ID>.md` (um commit só com ele; veja abaixo) |
 | `fatia <ID> --nome <nome> --entrega <texto> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--depois-de s<j>\|""] [--antes-de s<j> \| --fim]` · `fatia <ID> s<m> --descartar --motivo <texto>` | inclui, edita ou descarta uma fatia planejada em `sdd/fatias/<ID>.md` (um commit só com ele; veja abaixo) |
 | `anexo <ID> --de <arquivo> [--nome <nome>] [--aceito-nao-conferido]` | grava ou troca um documento de apoio da frente em `sdd/anexos/<ID>/<nome>.<ext>` (um commit só com ele; nome reduzido a `[a-z0-9-]`, até 60; `md`, `txt`, `csv`, `json`, `yaml` ou `yml`; até 100 KB) |
@@ -208,12 +209,29 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   fatia" (só sem `proxima:`) e o `ficha <ID> --prompt` termina com a lista. `roadmap.sh fatias --checar <arquivo>`
   confere o molde. O `quadro` e o `--json` nunca leem `sdd/fatias/`. Frente com as fatias em texto na ficha passa-as à
   mão, uma por chamada. Pede o pacote `v2.57.0` ou mais novo.
+- **Investigações e apontamentos.** A frente pode ter investigações extras, `sdd/investigacoes/<ID>/<nome>.md`,
+  gravadas por `investigacao <ID> --de <arquivo> --nome <nome>` (a principal não muda). Quando a frente precisa da
+  investigação ou do anexo de outra frente, ela guarda um apontamento em vez de uma cópia: `sdd/apontamentos/<ID>.md`,
+  uma linha por alvo, `- <caminho do alvo> · <frase>`, gravada só por `apontamento <ID> --para <caminho> --texto
+  <frase>`. O alvo é `sdd/investigacoes/<ID2>.md`, `sdd/investigacoes/<ID2>/<nome>.md` ou `sdd/anexos/<ID2>/<arquivo>`,
+  de outra frente, existindo na padrão; o mesmo alvo de novo troca a frase no lugar, e `--retirar` tira a linha. Frase
+  numa linha, até 300 caracteres, pelo `docs-varredura`, sem a dispensa. Sem `--push`, o gravador mostra o diff e um
+  aviso: a varredura não reconhece nome de cliente nem outro dado pessoal em texto livre; leia antes de enviar.
+  `roadmap.sh investigacoes <ID>` (e o `ficha <ID> --prompt`, depois do prompt e antes dos anexos) mostra as
+  investigações, cada uma com `conferida em AAAA-MM-DD` (do cabeçalho `Conferido em:`) ou `gravada em AAAA-MM-DD` (o
+  último commit), e os apontamentos, com ⚠️ quando o alvo não existe mais; `0` OK, `11` nada, `2` arquivo de
+  apontamentos fora do molde. Para levar uma descoberta a **outro repositório**, `bash sdd/bin/investigacao-resumo.sh
+  <arquivo> --listar`, depois `--itens I-01,I-03` e/ou `--secoes 2,5` `--para <arquivo novo fora de repositório git>`:
+  só os itens (com o cabeçalho da tabela) ou as seções escolhidas, um cabeçalho com a frente, a data e a versão do
+  código (nunca o nome do repositório nem o do arquivo), pelo `docs-varredura`; a pessoa o lê inteiro antes de
+  anexá-lo no destino. O `quadro` e o `--json` nunca leem esses arquivos; um `roadmap.sh` antigo avisa no `lint` sobre
+  as investigações extras, sem reprovar. Pede o pacote `v2.65.0` ou mais novo.
 - **Versão do gravador.** Em todo verbo, com e sem `--push`, o gravador e os vizinhos que ele roda (`roadmap.sh`,
-  `decisoes.py`, `fatias.py`, `carteira.sh`, `docs-varredura.sh` e `.py`) são comparados com o `sdd/bin/<nome>` da `origin/<padrão>`: igual a
+  `decisoes.py`, `fatias.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` e `.py`) são comparados com o `sdd/bin/<nome>` da `origin/<padrão>`: igual a
   uma versão antiga do histórico dela ⇒ 2, nada enviado (atualize a pasta: `git pull`, ou `git merge origin/<padrão>`
   numa frente); diferente e fora do histórico ⇒ uma linha de aviso, e grava; ausente na padrão ⇒ nada.
-- **Tirar um dado pessoal que entrou.** Anexo, investigação, decisão e fatia planejada (`sdd/fatias/`) ficam no
-  histórico do git: regravar o arquivo
+- **Tirar um dado pessoal que entrou.** Anexo, investigação (também a extra), decisão, fatia planejada (`sdd/fatias/`) e
+  apontamento (`sdd/apontamentos/`) ficam no histórico do git: regravar o arquivo, ou `apontamento … --retirar`,
   não apaga a versão antiga. Se um dado pessoal entrou, tirá-lo é decisão do dono do repositório: reescrever o
   histórico com `git filter-repo` (por exemplo, `git filter-repo --replace-text <arquivo>`), enviar a branch padrão
   com força e pedir a quem tem clone ou fork que clone de novo; até lá, eles guardam uma cópia. A varredura antes do

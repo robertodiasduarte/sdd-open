@@ -13,22 +13,51 @@ Incluir:
 - material necessário do DESIGN.
 
 Pedir resposta com no máximo 300 palavras e quatro blocos:
-1. VERDICT;
-2. TOP RISKS — máximo 3, ranqueados;
-3. SPECIFIC FIXES;
-4. WHAT TO IGNORE.
+1. VERDICT — 1 linha;
+2. TOP RISKS — 0 a 3, ranqueados por severidade, cada um com a classe e a severidade `HIGH`, `MED` ou `LOW`;
+   "sem achado bloqueante" é uma resposta válida: o revisor não inventa risco para preencher;
+3. SPECIFIC FIXES — mudanças concretas, citando o trecho;
+4. WHAT TO IGNORE — o que não deve virar trabalho.
+
+Cole no pedido, como estão, as classes e a regra da severidade:
+
+```text
+Classes (guiam o que procurar; um defeito real fora delas é `outro`):
+- premissa-sem-prova — afirmação sobre código, dado ou serviço sem a fonte.
+- at-sem-cobertura — teste de aceitação do DEFINE sem decisão, arquivo ou teste que o cumpra.
+- verificacao-nao-roda — teste, comando ou Verify Gate que não roda como está escrito.
+- decisao-sem-alternativa — decisão sem alternativa rejeitada ou sem consequência.
+- sem-recuperacao — efeito persistente (grava, apaga, publica, cobra) sem como desfazer.
+- contradiz-contexto — contraria o DEFINE, o contexto da feature ou o código citado.
+- outro — defeito real fora das seis acima.
+
+Severidade pelo dano, nunca pela classe (a classe não rebaixa um risco):
+- HIGH — feito assim, afeta dado, dinheiro, acesso, publicação ou disponibilidade, ou deixa
+  um teste de aceitação sem cumprir.
+- MED — retrabalho ou comportamento errado fora do caminho principal, sem esses danos.
+- LOW — defeito real de baixo impacto.
+Estilo de texto não é risco.
+```
 
 ## Advisor Ledger
 
-Toda nota de TOP RISKS/SPECIFIC FIXES deve receber disposição explícita no DESIGN:
+Toda nota de TOP RISKS/SPECIFIC FIXES recebe um dos três vereditos, por escrito, numa seção de nível 2 do DESIGN
+(é o título que o `sdd-fluxo.sh seguir` lê quando o DESIGN entra no projeto):
 
-| # | Note | Severity | Decision | Evidence |
-|---|---|---|---|---|
-| 1 | resumo | HIGH/MEDIUM/LOW | APPLIED/REBUTTED | evidência ou razão |
+```markdown
+## Advisor Ledger
 
-Nunca descartar nota silenciosamente.
+| # | Nota | Severidade | Veredito | Evidência |
+|---|------|-----------|----------|-----------|
+| 1 | resumo em 1 linha | HIGH | APLICADA | a seção do DESIGN que mudou |
+| 2 | resumo em 1 linha | MED | REBATIDA_EVIDENCIA | o trecho que contradiz a nota |
+| 3 | resumo em 1 linha | LOW | REBATIDA_ESCOPO | onde ficou registrado para depois |
+```
 
-Itens em WHAT TO IGNORE não precisam entrar no ledger.
+- **APLICADA** — a nota procede e o DESIGN mudou: atualize as seções afetadas antes do Build.
+- **REBATIDA_EVIDENCIA** — a nota é falsa, e há um trecho que a contradiz: cite-o.
+- **REBATIDA_ESCOPO** — a nota procede, mas está fora desta entrega: diga onde ficou registrada.
 
-Quando APPLIED, atualizar as seções afetadas do DESIGN antes do Build.
-Quando REBUTTED, registrar uma razão objetiva em uma linha.
+Nunca descartar nota em silêncio. Itens em WHAT TO IGNORE não entram no ledger. Sem nenhuma nota, a tabela fica com
+uma linha que diz "sem achado bloqueante" na coluna Nota, severidade `LOW` e veredito `REBATIDA_ESCOPO`, e a evidência
+"o revisor não achou risco".

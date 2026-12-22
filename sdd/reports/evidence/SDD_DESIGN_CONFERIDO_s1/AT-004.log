@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT004Acervo)
+.
+----------------------------------------------------------------------
+Ran 1 test in 6.889s
+
+OK
+[exit=0]

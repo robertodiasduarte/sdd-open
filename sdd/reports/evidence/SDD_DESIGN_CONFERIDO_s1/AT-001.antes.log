@@ -1,0 +1,24 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT001Obrigatorio)
+EF
+======================================================================
+ERROR: test_at001_cada_falta_reprova_nomeando_a_secao (test_f88_design_conferido.AT001Obrigatorio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 91, in test_at001_cada_falta_reprova_nomeando_a_secao
+    lm = base[base.index("## Landmines aplicáveis"):base.index("## Code Patterns")]
+ValueError: substring not found
+
+======================================================================
+FAIL: test_at001_flag_efetivo_do_define_e_a_virada_no_revision_history (test_f88_design_conferido.AT001Obrigatorio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto-antes>/tests/test_f88_design_conferido.py", line 119, in test_at001_flag_efetivo_do_define_e_a_virada_no_revision_history
+    self.assertEqual(rc, 1, out + err)
+AssertionError: 0 != 1 : ✅ <temporario>/sdd-open-9qq2tko_/features/DESIGN_X.md: DESIGN válido
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.080s
+
+FAILED (failures=1, errors=1)
+[exit=1]

@@ -89,6 +89,15 @@ Quando a revisão não rodou porque ninguém configurou os revisores, a oferta v
 As opções vêm logo depois da última linha do bloco: continua sendo uma pergunta só. Formato completo de
 pergunta e de parada: `sdd/templates/fragments/PERGUNTA_DECISAO.md`.
 
+Quando o `sdd-fluxo.sh revisao-design` sai 2 — o DESIGN desta frente pedia revisão por outro modelo e ela não está
+registrada —, a pergunta é a mesma regra, sobre o DESIGN, também antes do bloco do OK:
+
+**Sua decisão** — [D3 · muda a regra do método] **O DESIGN desta frente pedia revisão por outro modelo, e ela não foi registrada. Como seguimos?**
+- **rodar agora** (recomendado) — rodo a revisão do DESIGN e a concluo; leva em geral de 2 a 15 minutos, e mostro o
+  custo no fim. Se ela achar um problema grave, a gente decide antes de publicar.
+- **publicar sem a revisão do DESIGN** — peço o motivo em uma frase; ele fica no registro da release.
+- **não sei** — explico o que a revisão do DESIGN confere e por que esta frente a pedia.
+
 ## Exemplo — o smoke reprovou depois do deploy (etapa 4 — Publicar)
 
 Situação: o deploy está no ar e o comando do slot `smoke.after_deploy_cmd` saiu 2. O código já está em

@@ -1,0 +1,24 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT005Conclusao.test_at005_ledger_terminando_em_cerca_aberta_nao_recebe_conclusao)
+F
+======================================================================
+FAIL: test_at005_ledger_terminando_em_cerca_aberta_nao_recebe_conclusao (test_f88_design_conferido.AT005Conclusao)
+Revisão do código, rodada 2, R2: a conclusão gravada dentro de uma cerca aberta seria invisível ao seguir.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f88_design_conferido.py", line 365, in test_at005_ledger_terminando_em_cerca_aberta_nao_recebe_conclusao
+    self.assertEqual(rc, 64, out)
+AssertionError: 0 != 64 : ESTADO: PRONTO
+rodada: D1 de 3
+graves_abertos: 0
+aplicadas: 0
+rebatidas: 0
+conclusão: concluída: rodada=D1 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838 EXTERNAL_REVIEW_20261221-000000
+RESULTADO: PRONTO
+→ siga para o avaliador ou para a release.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.091s
+
+FAILED (failures=1)
+[exit=1]

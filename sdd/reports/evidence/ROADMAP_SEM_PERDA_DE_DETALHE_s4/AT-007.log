@@ -1,0 +1,19 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT007_Resumo)
+test_cerca_aninhada_nao_fecha_com_outro_marcador (test_f62_apontamento.AT007_Resumo) ... ok
+test_data_e_commit_de_exemplo_em_cerca_nao_contam (test_f62_apontamento.AT007_Resumo) ... ok
+test_item_e_secao_que_se_cruzam_saem_uma_vez_na_ordem_do_documento (test_f62_apontamento.AT007_Resumo) ... ok
+test_item_que_entrou_pela_secao_nao_e_dado_como_de_fora (test_f62_apontamento.AT007_Resumo) ... ok
+test_itens_escolhidos_com_cabecalho_sem_o_nome_do_arquivo (test_f62_apontamento.AT007_Resumo) ... ok
+test_listar_mostra_itens_e_secoes (test_f62_apontamento.AT007_Resumo) ... ok
+test_nome_curto_do_repositorio_tambem_avisa (test_f62_apontamento.AT007_Resumo) ... ok
+test_nome_do_repositorio_no_texto_avisa_sem_mostrar_o_nome (test_f62_apontamento.AT007_Resumo) ... ok
+test_secoes_escolhidas_ate_o_proximo_titulo_do_mesmo_nivel (test_f62_apontamento.AT007_Resumo) ... ok
+test_sem_cabecalho_e_fora_de_sdd_investigacoes (test_f62_apontamento.AT007_Resumo) ... ok
+test_titulo_com_espacos_antes_do_cerquilha (test_f62_apontamento.AT007_Resumo) ... ok
+test_titulo_de_nivel_1_fecha_a_secao (test_f62_apontamento.AT007_Resumo) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.045s
+
+OK
+[exit=0]

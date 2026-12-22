@@ -1,0 +1,10 @@
+$ python3 -m unittest test_f33s3_roadmap_quadro.AT002_Json   # antes do conserto (gate, %cs no leitor)
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.732s
+
+FAILED (failures=1)
+AT-002 documento (PASS 22 · FAIL 0)
+AT-002 chaves fixas (PASS 6 · FAIL 0)
+AT-002 referência quebrada (PASS 1 · FAIL 0)
+[exit=0]

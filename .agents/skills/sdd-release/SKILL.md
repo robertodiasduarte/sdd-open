@@ -6,7 +6,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20. Deploy, lint e drift vêm dos s
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.33.0"
+  version: "2.34.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "4"
@@ -15,9 +15,9 @@ metadata:
 # sdd-release — Fase 4
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-release v2.33.0 · dez/2026`
+`sdd-release v2.34.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-release --versao 2.33.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-release --versao 2.34.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Você comanda, o agente executa a sequência protegida, e há **exatamente um OK humano** antes do push e do
 deploy. Nenhum loop autônomo cruza esse ponto: publicar é decisão humana e irreversível na prática.
@@ -156,6 +156,7 @@ horário).
    `sdd/templates/LEDGER_REVISAO_TEMPLATE.md` (rodada sem achados: `sem achados: rodada=N <pasta>`) e
    rode de novo. Sem esse registro, o custo por falha real de cada engine não se mede (`eval-revisores.sh`). Conserto de
    defeito de frente já publicada ⇒ a linha `escapou:` do molde no ledger da frente de origem (diz se a regra do 2º revisor volta atrás).
+   **Revisão do DESIGN (F88):** `bash sdd/bin/sdd-fluxo.sh revisao-design sdd/features/DEFINE_{F}.md` — exit 0 ⇒ guarde a linha `revisao_design: …` para o ledger (o `⚠️` de DESIGN mudado depois da revisão vai para o bloco do OK); exit 2 ⇒ antes do bloco do OK, a pergunta `[D3 · muda a regra do método]` da revisão do DESIGN em `references/como-falar.md` (rodar agora ou `revisao_design: dispensada — <motivo>`). Detalhe em `references/ledger.md`.
 
 9. **Testes do diff:** `bash sdd/bin/test-baseline.sh --touched` (base `origin/{default_branch}`), **depois do item 4**,
    nunca em paralelo com ele (a suíte dos dois na mesma árvore inventa falha). Conta o teste alterado e o teste ao
@@ -209,12 +210,12 @@ nenhuma superfície: declare a passada pulada, não "revisada sem achados".
    `feature_id`, `slice_id`, `versao`, `data`, `estado` (shipado | parcial | pausa), `veredito`, `deploy` (no-op | real),
    `dod`, `descricao`, `trilha` (do item 0) — o bloco Publicado da ficha sai desses campos —, `feature_codigo` (o
    `F<n>.<k>` de `bash sdd/bin/roadmap.sh codigo {F}`; com outra saída, ou sem o script, o campo fica de fora) e a
-   linha `review_externo:` da 0a item 8 (a que o `--conferir` imprimiu, ou a dispensa com motivo).
+   linhas `review_externo:` e `revisao_design:` da 0a item 8 (as que os comandos imprimiram, ou a dispensa com motivo).
    Sem SHA (deriva do git). Arquivo novo a cada release: append-only. Ver `references/ledger.md`.
 4. **Commit atômico.** `git add <arquivos específicos>` — **nunca `-A`**. Confira
    `git diff --cached --name-only`. Logo depois, **nesta pasta** (a da frente) e antes do passo 5:
-   `bash sdd/bin/adversarial-review.sh --ledger sdd/releases/{F}/<arquivo>.yaml` — exit ≠ 0 ⇒
-   **abortar**: sem `review_externo` válido não se publica. Roda aqui porque a pasta da revisão é
+   `bash sdd/bin/adversarial-review.sh --ledger sdd/releases/{F}/<arquivo>.yaml` e `bash sdd/bin/sdd-fluxo.sh revisao-design sdd/features/DEFINE_{F}.md --ledger <o mesmo>` — exit ≠ 0 ⇒
+   **abortar**: sem `review_externo` e `revisao_design` válidos não se publica. Roda aqui porque a pasta da revisão é
    ignorada pelo git e não existe no worktree temporário do passo 5.
 5. **Landar na branch padrão** via worktree temporário fresco de `origin/{default_branch}` +
    cherry-pick. Conflito → tentar aplicar só o incremento por patch (`git apply --check`); só
@@ -405,7 +406,7 @@ Toda mensagem daqui em diante diz que a publicação já terminou: uma espera se
 Fase 0a: landmines exit 2 · drift ≠0 · lint · Verify Gate `2` ou `5` · `3` não resolvido · testes do diff com falha nova ·
 `4` sem recibo · report-lint ≠0 · report-lint --pendente ≠0 · gate-shell-evidencia ≠0 · playbook-lint `2` · review externo sem revisão nem dispensa · ledger-revisao-lint `2`. Fase 0b: consumidor não modificado quebrado · invariante
 violado. Fase 0a.10: varredura de segurança `2` · `64` · `127`. Fase 0c: credencial hardcoded · permissão frouxa · dado pessoal exposto. Fase 1:
-arquivo inesperado no diff · conflito real · base moveu · escrita em produção sem source · `--ledger` ≠ 0.
+arquivo inesperado no diff · conflito real · base moveu · escrita em produção sem source · `--ledger` ≠ 0 · `revisao-design --ledger` ≠ 0.
 
 ## Quando pular o SDD formal
 

@@ -24,6 +24,9 @@ trilha: completa                   # curta | completa — do sdd/bin/trilha.sh n
 review_externo: sdd/reports/reviews/EXTERNAL_REVIEW_20260905-101500 sha256=<64 hex> diversidade=vendor
                                    # a linha que `adversarial-review.sh --conferir` imprime, ou:
                                    # review_externo: dispensado — <motivo em uma frase>
+revisao_design: concluída rodada=D2 design_sha256=<64 hex>
+                                   # a linha que `sdd-fluxo.sh revisao-design <DEFINE>` imprime, ou:
+                                   # revisao_design: dispensada — <motivo em uma frase>
 avisos:                            # da Fase 0 que não abortaram — não podem evaporar
   - "teste de reconciliação vermelho pré-existente na baseline (waivable, não dispensado)"
 ```
@@ -47,6 +50,25 @@ ou de que alguém decidiu publicar sem ela e disse por quê. `bash sdd/bin/adver
 <este arquivo>` confere a linha logo depois do commit atômico, na pasta da frente: ausente, malformada,
 ou com um `sha256` que não é o do `META.txt` da revisão ⇒ a release aborta. A pasta da revisão é
 ignorada pelo git: ela fica na máquina de quem publicou; o ledger guarda o caminho e o hash.
+
+## `revisao_design` (obrigatório, F88)
+
+Prova de que o DESIGN desta frente passou pela revisão por outro modelo quando ela era exigida
+(`sdd-fluxo.sh review-design` 0 ou 64), ou de que alguém decidiu publicar sem ela e disse por quê.
+`bash sdd/bin/sdd-fluxo.sh revisao-design sdd/features/DEFINE_{F}.md` imprime a linha, com um destes valores:
+
+| Valor | Quando |
+|---|---|
+| `sem DESIGN` | a frente não tem `DESIGN_{F}.md` ao lado do DEFINE |
+| `dispensável — <motivo>` | o `review-design` sai 1 (o motivo é o que ele imprime) |
+| `concluída rodada=D<n> design_sha256=<hash>` | a última linha `concluída:` do ledger da revisão (`sdd/reviews/LEDGER_REVISAO_{F}.md`), sem HIGH aplicado ou sem veredito na rodada dela; vale de qualquer versão do DESIGN, e o comando imprime `⚠️ o DESIGN mudou depois da revisão (rodada D<n>)` quando o hash não é o do DESIGN de agora (o aviso vai para o bloco do OK) |
+| `advisor-ledger` | sem conclusão, o `## Advisor Ledger` do DESIGN que o `seguir design` aceita (o modo web, os DESIGNs antigos e a revisão por sessão nova) |
+| `dispensada — <motivo>` | escrito à mão, com o motivo da pessoa (3 caracteres ou mais), depois da pergunta D3 |
+
+Revisão exigida sem nenhum desses registros ⇒ o comando sai 2. Com `--ledger <este arquivo>`, logo depois do commit
+atômico, ele confere a linha: `dispensada — <motivo>` com motivo, ou o mesmo valor que ele imprimiria agora, sai 0;
+linha ausente ou diferente sai 2, e a release aborta; arquivo ilegível sai 64. Ledger antigo sem a linha continua
+válido: só a release nova a exige.
 
 ## Convenções
 

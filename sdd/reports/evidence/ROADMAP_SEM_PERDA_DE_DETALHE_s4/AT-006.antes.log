@@ -1,0 +1,60 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT006_Reenvio)
+# código da base abe70f68 (o commit do DESIGN, antes do Build), com o teste final de c9e71a08
+test_a_mesma_extra_com_outro_texto_no_meio_sai_20 (test_f62_apontamento.AT006_Reenvio) ... FAIL
+test_o_mesmo_alvo_mudado_no_meio_sai_20 (test_f62_apontamento.AT006_Reenvio) ... FAIL
+test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_apontamento.AT006_Reenvio) ... FAIL
+test_outro_alvo_gravado_no_meio_fica (test_f62_apontamento.AT006_Reenvio) ... FAIL
+
+======================================================================
+FAIL: test_a_mesma_extra_com_outro_texto_no_meio_sai_20 (test_f62_apontamento.AT006_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 378, in test_a_mesma_extra_com_outro_texto_no_meio_sai_20
+    self.assertEqual(rc, 20, out)
+AssertionError: 64 != 20 : 🛑 roadmap-gravar: --nome não vale para investigacao
+→ veja o uso com -h.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_o_mesmo_alvo_mudado_no_meio_sai_20 (test_f62_apontamento.AT006_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 365, in test_o_mesmo_alvo_mudado_no_meio_sai_20
+    self.assertEqual(rc, 20, out)
+AssertionError: 64 != 20 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_o_mesmo_pedido_ja_na_padrao_sai_0 (test_f62_apontamento.AT006_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 370, in test_o_mesmo_pedido_ja_na_padrao_sai_0
+    out = self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "a minha")
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_outro_alvo_gravado_no_meio_fica (test_f62_apontamento.AT006_Reenvio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 358, in test_outro_alvo_gravado_no_meio_fica
+    self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "a minha")
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.212s
+
+FAILED (failures=4)
+[exit=1]

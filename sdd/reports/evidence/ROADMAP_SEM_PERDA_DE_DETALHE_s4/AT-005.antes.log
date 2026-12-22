@@ -1,0 +1,78 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT005_Leitor)
+# código da base abe70f68 (o commit do DESIGN, antes do Build), com o teste final de c9e71a08
+test_alvo_apagado_aparece_com_aviso (test_f62_apontamento.AT005_Leitor) ... FAIL
+test_frente_sem_nada_sai_11_e_fora_do_molde_sai_2 (test_f62_apontamento.AT005_Leitor) ... FAIL
+test_investigacoes_mostra_o_bloco (test_f62_apontamento.AT005_Leitor) ... FAIL
+test_lint_aceita_a_extra_de_frente_da_fila (test_f62_apontamento.AT005_Leitor) ... FAIL
+test_prompt_traz_o_bloco_depois_do_prompt_e_antes_dos_anexos (test_f62_apontamento.AT005_Leitor) ... FAIL
+
+======================================================================
+FAIL: test_alvo_apagado_aparece_com_aviso (test_f62_apontamento.AT005_Leitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 281, in setUp
+    self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "leia Achados")
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_frente_sem_nada_sai_11_e_fora_do_molde_sai_2 (test_f62_apontamento.AT005_Leitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 281, in setUp
+    self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "leia Achados")
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_investigacoes_mostra_o_bloco (test_f62_apontamento.AT005_Leitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 281, in setUp
+    self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "leia Achados")
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_lint_aceita_a_extra_de_frente_da_fila (test_f62_apontamento.AT005_Leitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 281, in setUp
+    self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "leia Achados")
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_prompt_traz_o_bloco_depois_do_prompt_e_antes_dos_anexos (test_f62_apontamento.AT005_Leitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 281, in setUp
+    self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "leia Achados")
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 9.154s
+
+FAILED (failures=5)
+[exit=1]

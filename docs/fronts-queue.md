@@ -117,7 +117,8 @@ forces.
 | `criar --de <file>` | creates the queue (only when it does not exist) |
 | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <file>] [--investigacao <file>]` | adds a front (no position: at the end), with the code the writer gives (see below); with `--ficha`, the queue and `sdd/frentes/F<n>.md` in the same commit; with `--investigacao`, also `sdd/investigacoes/F<n>.md` |
 | `ficha <ID> --de <file>` | writes or replaces the front's card (one commit with only it) |
-| `investigacao <ID> --de <file>` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB) |
+| `investigacao <ID> --de <file> [--nome <name>]` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB); with `--nome`, an extra investigation at `sdd/investigacoes/<ID>/<nome>.md` (name reduced to `[a-z0-9-]`, up to 60) |
+| `apontamento <ID> --para <path> --texto <sentence>` · `apontamento <ID> --para <path> --retirar` | points, from front `<ID>`, to another front's investigation or attachment in `sdd/apontamentos/<ID>.md` (one commit with only it; see below) |
 | `decisao <ID> --texto <text> [--decidida] [--por <who>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <who>` | appends a dated decision to `sdd/decisoes/<ID>.md` (one commit with only it; see below) |
 | `fatia <ID> --nome <name> --entrega <text> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--depois-de s<j>\|""] [--antes-de s<j> \| --fim]` · `fatia <ID> s<m> --descartar --motivo <text>` | adds, edits or drops a planned slice in `sdd/fatias/<ID>.md` (one commit with only it; see below) |
 | `anexo <ID> --de <file> [--nome <name>] [--aceito-nao-conferido]` | writes or replaces a supporting document of the front at `sdd/anexos/<ID>/<name>.<ext>` (one commit with only it; name reduced to `[a-z0-9-]`, up to 60; `md`, `txt`, `csv`, `json`, `yaml` or `yml`; up to 100 KB) |
@@ -221,13 +222,30 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   without `proxima:`), and `ficha <ID> --prompt` ends with the list. `roadmap.sh fatias --checar <file>` checks the
   format. `quadro` and `--json` never read `sdd/fatias/`. A front with its slices written as text in the card is
   moved by hand, one call per slice. Needs package `v2.57.0` or newer.
+- **Investigations and pointers.** A front may have extra investigations, `sdd/investigacoes/<ID>/<nome>.md`, written
+  by `investigacao <ID> --de <file> --nome <name>` (the main one does not change). When a front needs another front's
+  investigation or attachment, it keeps a pointer instead of a copy: `sdd/apontamentos/<ID>.md`, one line per target,
+  `- <target path> · <sentence>`, written only by `apontamento <ID> --para <path> --texto <sentence>`. The target is
+  `sdd/investigacoes/<ID2>.md`, `sdd/investigacoes/<ID2>/<nome>.md` or `sdd/anexos/<ID2>/<file>`, of another front,
+  existing in the default branch; the same target again replaces the sentence in place, and `--retirar` removes the
+  line. Sentence on one line, up to 300 characters, through `docs-varredura`, without the waiver. Without `--push`, the
+  writer shows the diff and a warning: the scan does not recognise a client's name or other personal data in free
+  text, so read it before sending. `roadmap.sh investigacoes <ID>` (and `ficha <ID> --prompt`, after the prompt and
+  before the attachments) shows the investigations, each with `conferida em YYYY-MM-DD` (from its `Conferido em:`
+  header) or `gravada em YYYY-MM-DD` (its last commit), and the pointers, with ⚠️ when the target no longer exists;
+  `0` OK, `11` nothing, `2` pointer file out of format. To take a finding to **another repository**,
+  `bash sdd/bin/investigacao-resumo.sh <file> --listar`, then `--itens I-01,I-03` and/or `--secoes 2,5`
+  `--para <new file outside any git repository>`: only the chosen items (with the table header) or sections, a header
+  with the front, the date and the code version (never the repository or file name), through `docs-varredura`; the
+  person reads it whole before attaching it at the destination. `quadro` and `--json` never read these files; an old
+  `roadmap.sh` lint warns about the extra investigations without failing. Needs package `v2.65.0` or newer.
 - **Writer version.** In every verb, with or without `--push`, the writer and the neighbours it runs (`roadmap.sh`,
-  `decisoes.py`, `fatias.py`, `carteira.sh`, `docs-varredura.sh` and `.py`) are compared with `sdd/bin/<name>` of `origin/<default>`: equal to
+  `decisoes.py`, `fatias.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` and `.py`) are compared with `sdd/bin/<name>` of `origin/<default>`: equal to
   an old version in its history ⇒ 2, nothing sent (update the folder: `git pull`, or `git merge origin/<default>` in a
   front); different and outside the history ⇒ one warning line, and it writes; missing in the default branch ⇒ nothing.
-- **Removing personal data that got in.** Attachments, investigations, decisions and planned slices (`sdd/fatias/`)
-  live in git history: rewriting
-  the queue file does not erase the old version. If personal data got in, removing it is the repository owner's
+- **Removing personal data that got in.** Attachments, investigations (also the extra ones), decisions, planned slices
+  (`sdd/fatias/`) and pointers (`sdd/apontamentos/`) live in git history: rewriting
+  the queue file, or `apontamento … --retirar`, does not erase the old version. If personal data got in, removing it is the repository owner's
   decision: rewrite history with `git filter-repo` (for example `git filter-repo --replace-text <file>`), force-push
   the default branch, and ask whoever has a clone or a fork to clone again; until then, they keep a copy. The scan
   before sending stays the barrier.

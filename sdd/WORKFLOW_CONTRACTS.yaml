@@ -230,6 +230,7 @@ roadmap:
     - "ref"
     - "decisoes"
     - "fatias"
+    - "investigacoes"
   chaves:
     - "formato"
     - "corte"
@@ -250,6 +251,8 @@ roadmap:
   garantias: "só leitura, sem rede; sem a fila, os comandos saem 11 sem aviso"
   ficha: "ficha <ID> [--prompt]: a ficha da frente (sdd/frentes/<ID>.md) lida da branch padrão; ficha --checar <arquivo> confere as 7 seções"
   codigo: "codigo <FEATURE>: CODIGO: F<n>.<k>, k a posição da feature na linha features: da frente (com _s<m>, a fatia)"
+  investigacoes: "investigacoes <ID>: as investigações da frente (sdd/investigacoes/<ID>.md e <ID>/<nome>.md), com conferida em ou gravada em, e os apontamentos de sdd/apontamentos/<ID>.md; 0 · 11 nada · 2 fora do molde; o ficha --prompt mostra o mesmo bloco antes dos anexos"
+  resumo: "`sdd/bin/investigacao-resumo.sh` <arquivo> --listar | --itens I-01,… / --secoes 2,… --para <arquivo novo fora de repositório git>: só o escolhido, pelo docs-varredura; nunca envia; 0 · 2 · 64"
   ref: "ref: REF: <nome>, a ref de onde a fila é lida (origin/<padrão> ou <padrão>), também com a fila vazia; o carteira.sh lê a tese dela"
   so_fila: "lint --so-fila: só o texto da fila e o corte, sem o disco; 0 ou 2 (o gravador valida assim)"
   descartada: "dependência descartada não libera: a dependente nunca é a próxima; sem outra candidata, proximo sai 20"
@@ -285,6 +288,7 @@ roadmap:
       - "anexo"
       - "decisao"
       - "fatia"
+      - "apontamento"
     envio: "só com --push; recusado ⇒ busca e reaplica o verbo uma vez; a mesma frente mudada em outra sessão ⇒ 20; nunca força"
     exits:
       ok: "0"
@@ -293,7 +297,7 @@ roadmap:
       pulado: "11"
       bloqueado: "20"
       uso: "64"
-    garantias: "num commit sobre origin/<padrão> buscada mudam só sdd/ROADMAP.md e, quando o verbo os traz, sdd/frentes/<ID>.md (--ficha, ficha), sdd/investigacoes/<ID>.md (--investigacao, investigacao), sdd/contas/<ID>.md (--conta, conta), sdd/TESE.md (--tese, tese), sdd/anexos/<ID>/ (anexo), sdd/decisoes/<ID>.md (decisao) e sdd/fatias/<ID>.md (fatia); nenhuma pasta, índice ou branch local muda"
+    garantias: "num commit sobre origin/<padrão> buscada mudam só sdd/ROADMAP.md e, quando o verbo os traz, sdd/frentes/<ID>.md (--ficha, ficha), sdd/investigacoes/<ID>.md (--investigacao, investigacao), sdd/contas/<ID>.md (--conta, conta), sdd/TESE.md (--tese, tese), sdd/anexos/<ID>/ (anexo), sdd/decisoes/<ID>.md (decisao), sdd/fatias/<ID>.md (fatia), sdd/investigacoes/<ID>/<nome>.md (investigacao --nome) e sdd/apontamentos/<ID>.md (apontamento); nenhuma pasta, índice ou branch local muda"
     versao: "em todo verbo: o gravador ou um vizinho que ele roda igual a uma versão antiga do da origin/<padrão> ⇒ 2, nada enviado; diferente e fora do histórico ⇒ aviso e grava"
     conta: "a conta e a tese são conferidas pelo carteira.sh (conferir --tese, conferir-tese) antes do commit, a cada tentativa; R$ seguido de número num texto que sai no quadro é recusado"
   carteira:
@@ -333,11 +337,15 @@ ledger_revisao:
     - "nao"
     - "?"
   rodada_sem_achados: "sem achados: rodada=<N> EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS>"
+  conclusao_do_design: "concluída: rodada=D<n> design_sha256=<64 hex> EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS> (F88: linha fora da tabela, só a grava o loop --design; vale fora de bloco cercado e de comentário)"
   written_by:
     - "`.agents/skills/sdd-build/SKILL.md`: passo 5c, depois de cada rodada"
+    - "`sdd/bin/sdd-fluxo.sh` loop --design: a linha concluída, quando a rodada D<n> sai PRONTO"
   consumed_by:
     - "`sdd/bin/ledger-revisao-lint.sh`: todas as células"
     - "`sdd/bin/sdd-fluxo.sh` loop --ledger: as 4 primeiras células"
+    - "`sdd/bin/sdd-fluxo.sh` seguir design: a última linha concluída e os HIGH da rodada dela"
+    - "`sdd/bin/sdd-fluxo.sh` revisao-design: a última linha concluída, para a release"
     - "`sdd/bin/eval-revisores.sh`: todas as células"
     - "`.agents/skills/sdd-release/SKILL.md`: 0a, item 8"
   lint_exits:

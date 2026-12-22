@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 >= 3.9, com o sdd/bin/ 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.11.0"
+  version: "1.12.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
@@ -14,9 +14,9 @@ metadata:
 # sdd-roadmap — a fila de frentes
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-roadmap v1.11.0 · dez/2026`
+`sdd-roadmap v1.12.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.11.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-roadmap --versao 1.12.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 A fila (`sdd/ROADMAP.md`, na branch padrão) guarda só o que uma pessoa decide: a ordem das frentes, as features de
 cada uma, a dependência, a branch, a próxima fatia, o porquê e a decisão de encerrar ou descartar. O estado (fase,
@@ -280,6 +280,18 @@ varredura recusa CPF, e-mail e segredo, sem a dispensa `docs-varredura:`. Se o g
 (o `roadmap-gravar.sh` ou um vizinho desta pasta é igual a uma versão que a branch padrão já trocou), não contorne:
 atualize a pasta (`git pull` na branch padrão; numa frente, `git merge origin/<padrão>`) e rode de novo; o aviso de
 "difere" (uma frente mexendo no gravador) só informa.
+
+**Investigação extra, apontamento e resumo** (F62 s4): uma pesquisa a mais da frente vai como investigação extra,
+`investigacao <ID> --de <arquivo> --nome <nome>` (`sdd/investigacoes/<ID>/<nome>.md`; a principal não muda). Quando a
+frente precisa da investigação ou do anexo de **outra** frente, não copie o texto: grave um apontamento,
+`apontamento <ID> --para sdd/investigacoes/<ID2>.md --texto "<o que ler lá e por quê>"` (o alvo também pode ser
+`sdd/investigacoes/<ID2>/<nome>.md` ou `sdd/anexos/<ID2>/<arquivo>`); o mesmo alvo de novo troca a frase, e
+`--retirar` tira a linha. Retirar não apaga do histórico do git. O Prompt de início e `roadmap.sh investigacoes <ID>`
+mostram as investigações (com "conferida em" ou "gravada em") e os apontamentos. Rode sem `--push`, mostre o diff e o
+aviso, e peça o OK antes do `--push`: sem **dado pessoal** de terceiros na frase nem na extra, porque a varredura não
+reconhece nome de cliente. Para levar uma descoberta a **outro repositório**: `bash sdd/bin/investigacao-resumo.sh
+<arquivo> --listar`, depois `--itens I-01,I-03` (ou `--secoes 2,5`) `--para <arquivo fora de repositório>`; peça à
+pessoa que leia o resumo inteiro antes de anexá-lo no destino (`anexo <ID> --de <resumo>`, com o OK de sempre).
 
 No título da ficha e onde citaria o número (o Prompt de início, a citação da conta `sdd/contas/{{CODIGO}}.md`),
 escreva `{{CODIGO}}`: o gravador põe ali o código que der à frente. Grave num arquivo temporário e rode `incluir --nome

@@ -1,0 +1,10 @@
+$ (cópia git archive origin/main 53fe3776) cd tests && python3 -m unittest test_python_resolver.Limpeza   # mesma sessão, guarda de rm no PATH
+    self.assertFalse(velho.exists(), "o calço de 2 dias não saiu")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : o calço de 2 dias não saiu
+
+----------------------------------------------------------------------
+Ran 1 test in 3.429s
+
+FAILED (failures=1)
+[exit=1]

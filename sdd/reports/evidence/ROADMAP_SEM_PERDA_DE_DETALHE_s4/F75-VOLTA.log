@@ -1,0 +1,7 @@
+$ python3 -m unittest test_f75_chave_e_data.Volta   # 3 vezes, sozinho, depois do 2º gate
+Ran 3 tests in 0.843s
+OK
+Ran 3 tests in 0.852s
+OK
+Ran 3 tests in 0.853s
+OK

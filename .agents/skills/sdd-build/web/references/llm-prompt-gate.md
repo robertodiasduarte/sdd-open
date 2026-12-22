@@ -60,11 +60,11 @@ teste, ou o gate acusa a cada build e passa a ser ignorado.
 ## tool
 
 A linha `tool` não é prompt: não chame a skill de prompt para ela nem materialize arquivo em `prompts/`.
-- Leia o contrato da ferramenta (Effect, Reversible?, Read-only alternative, Human confirmation, Arguments with external effect, Used by), como o DESIGN o declarou no bloco da ferramenta.
+- Leia o contrato da ferramenta (Efeito, Reversível?, Alternativa só leitura, Confirmação humana, Argumentos com efeito externo, Usada por), como o DESIGN o declarou no bloco da ferramenta.
 - A descrição que o modelo vê da ferramenta é escrita pela skill de prompt, a partir desse contrato; o código só a recebe.
 - Cada argumento com efeito externo é conferido pelo código, com 1 teste de argumento recusado (use exatamente "argumento recusado").
 - Ferramenta não reversível: escreva também o teste em que a chamada da IA sem a confirmação humana não executa a ação (use exatamente "a chamada da IA sem a confirmação humana não executa"); a confirmação é do código, não do prompt.
-- Implemente e teste a alternativa só leitura (Read-only alternative).
+- Implemente e teste a alternativa só leitura.
 - Receipt: inclua a linha `tool` com esses testes como verificação.
 
 ## loop

@@ -1,0 +1,162 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT003_Recusas)
+# código da base abe70f68 (o commit do DESIGN, antes do Build), com o teste final de c9e71a08
+test_a_mesma_frase_sai_10 (test_f62_apontamento.AT003_Recusas) ... FAIL
+test_arquivo_da_padrao_fora_do_molde_recusa (test_f62_apontamento.AT003_Recusas) ... FAIL
+test_frase_no_teto_passa (test_f62_apontamento.AT003_Recusas) ... FAIL
+test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) ... 
+======================================================================
+FAIL: test_a_mesma_frase_sai_10 (test_f62_apontamento.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 228, in test_a_mesma_frase_sai_10
+    self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "a")
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_arquivo_da_padrao_fora_do_molde_recusa (test_f62_apontamento.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 223, in test_arquivo_da_padrao_fora_do_molde_recusa
+    self.assertEqual(rc, 2, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_frase_no_teto_passa (test_f62_apontamento.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 216, in test_frase_no_teto_passa
+    self.ok("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "x" * 300)
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 89, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F9', '--para', 'sdd/investigacoes/F1.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 211, in test_recusas_sem_commit
+    self.assertEqual(rc, rc_esperado, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F7.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 211, in test_recusas_sem_commit
+    self.assertEqual(rc, rc_esperado, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/frentes/F1.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 212, in test_recusas_sem_commit
+    self.assertIn(termo, out)
+AssertionError: 'fora do molde' not found in '🛑 roadmap-gravar: verbo desconhecido: apontamento\n→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/anexos/F1/../tabela.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 212, in test_recusas_sem_commit
+    self.assertIn(termo, out)
+AssertionError: 'fora do molde' not found in '🛑 roadmap-gravar: verbo desconhecido: apontamento\n→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F2.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 211, in test_recusas_sem_commit
+    self.assertEqual(rc, rc_esperado, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F1.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 211, in test_recusas_sem_commit
+    self.assertEqual(rc, rc_esperado, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F1.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 211, in test_recusas_sem_commit
+    self.assertEqual(rc, rc_esperado, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F1.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 211, in test_recusas_sem_commit
+    self.assertEqual(rc, rc_esperado, out)
+AssertionError: 64 != 2 : 🛑 roadmap-gravar: verbo desconhecido: apontamento
+→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F1.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 212, in test_recusas_sem_commit
+    self.assertIn(termo, out)
+AssertionError: 'quebra de linha' not found in '🛑 roadmap-gravar: verbo desconhecido: apontamento\n→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F1.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 212, in test_recusas_sem_commit
+    self.assertIn(termo, out)
+AssertionError: '--texto' not found in '🛑 roadmap-gravar: verbo desconhecido: apontamento\n→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F1.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 212, in test_recusas_sem_commit
+    self.assertIn(termo, out)
+AssertionError: 'um dos dois' not found in '🛑 roadmap-gravar: verbo desconhecido: apontamento\n→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--texto', 'x'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/986059935871/scratchpad/copia-antes/tests/test_f62_apontamento.py", line 212, in test_recusas_sem_commit
+    self.assertIn(termo, out)
+AssertionError: '--para' not found in '🛑 roadmap-gravar: verbo desconhecido: apontamento\n→ use criar, incluir, feature, mover, editar, encerrar, descartar, ficha, investigacao, conta, tese, anexo, decisao ou fatia (-h mostra o uso).\nRESULTADO: ERRO DE USO\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.179s
+
+FAILED (failures=15)
+[exit=1]

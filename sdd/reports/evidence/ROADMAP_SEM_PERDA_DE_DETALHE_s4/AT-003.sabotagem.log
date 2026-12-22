@@ -1,0 +1,32 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT003_Recusas)
+# sabotagem: sdd/bin/roadmap-gravar.sh: «            if git("cat-file", "-e", "%s:%s" % (base, APO_ALVO))[0] != 0:» → «            if False:» (cópia de HEAD c9e71a08)
+# sem a sabotagem: exit 0
+test_a_mesma_frase_sai_10 (test_f62_apontamento.AT003_Recusas) ... ok
+test_arquivo_da_padrao_fora_do_molde_recusa (test_f62_apontamento.AT003_Recusas) ... ok
+test_frase_no_teto_passa (test_f62_apontamento.AT003_Recusas) ... ok
+test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) ... FAIL
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas) (args=('F2', '--para', 'sdd/investigacoes/F7.md'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.7eZ62P/copia/tests/test_f62_apontamento.py", line 211, in test_recusas_sem_commit
+    self.assertEqual(rc, rc_esperado, out)
+AssertionError: 0 != 2 : ENVIADO: 9bab54c na origin/main (roadmap: apontamento F2 sdd/investigacoes/F7.md)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_recusas_sem_commit (test_f62_apontamento.AT003_Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.7eZ62P/copia/tests/test_f62_apontamento.py", line 213, in test_recusas_sem_commit
+    self.assertEqual(self.commits_main(), antes)
+AssertionError: 6 != 5
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.615s
+
+FAILED (failures=2)
+[exit=1]
