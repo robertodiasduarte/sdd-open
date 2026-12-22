@@ -51,7 +51,7 @@
 | saída em cp1252 no Windows | LM-014 | ✔ tratado | `revisoes-define.py` troca a saída para UTF-8; os testes novos rodam também com `PYTHONIOENCODING=cp1252` |
 | plataforma por `os.name` | LM-042 | ✔ tratado | `SEM_SYMLINK` de `tests/apoio.py` (com `*`, porque é tupla) |
 | número longo e caminho da máquina nos logs | LM-012 | ✔ tratado | logs com `<projeto>`, `<home>` e `<temporario>`; `docs-varredura` verde |
-| outra frente publica durante o build | LM-081 | ✔ tratado (mordeu) | a v2.65.0 saiu durante o Build; merge da `main` em acc066ac, sem conflito; depois a v2.66.0 (F88) saiu também: merge em c4ca3156, 4 conflitos resolvidos (o `sdd-drive.sh` confere as 4 marcas, as versões fixadas nos testes), a `sdd-design` subiu para 2.17.0 e o README do starter passou a citar a v2.67.0 |
+| outra frente publica durante o build | LM-081 | ✔ tratado (mordeu) | a v2.65.0 saiu durante o Build; merge da `main` em acc066ac, sem conflito; depois a v2.66.0 (F88) saiu também: merge em c4ca3156, 4 conflitos resolvidos (o `sdd-drive.sh` confere as 4 marcas, as versões fixadas nos testes), a `sdd-design` subiu para 2.17.0; na release, a v2.67.0 (F62 s4) saiu também: merge em e72fbc92, sem conflito, e o README do starter passou a citar a v2.68.0 |
 
 ---
 
@@ -325,5 +325,5 @@ modelo revisor; o avaliador do ciclo 2 rodou depois deles.
 
 ## Next Step
 
-**If Complete:** `sdd-release` da v2.67.0 (`sdd-define` 2.14.0, `sdd-design` 2.17.0, `sdd-ux-review` 2.9.0, `sdd-nbc-review` 1.2.0,
-`sdd-rtc-review` 1.1.0 e a trava em `sdd/bin/`), com a autorização do Roberto; `check-versions --base v2.66.0`.
+**If Complete:** `sdd-release` da v2.68.0 (`sdd-define` 2.14.0, `sdd-design` 2.17.0, `sdd-ux-review` 2.9.0, `sdd-nbc-review` 1.2.0,
+`sdd-rtc-review` 1.1.0 e a trava em `sdd/bin/`), com a autorização do Roberto; `check-versions --base v2.67.0`.
