@@ -1172,5 +1172,16 @@ class AvaliadorCiclo2(Base):
                 apaga(self.p)
 
 
+class RaioRelease(AvaliadorCiclo2):
+    """Raio de impacto da release: título de achado com # a mais (#### a ######) não some no motor, como na trava."""
+    VARIANTES = {"4 #": "#### A2", "6 #": "###### A2"}
+
+    def test_a1c2_titulo_recuado_ou_em_citacao_nao_some(self):
+        pass
+
+    def test_raio_titulo_com_hash_a_mais_nao_some(self):
+        AvaliadorCiclo2.test_a1c2_titulo_recuado_ou_em_citacao_nao_some(self)
+
+
 if __name__ == "__main__":
     unittest.main()

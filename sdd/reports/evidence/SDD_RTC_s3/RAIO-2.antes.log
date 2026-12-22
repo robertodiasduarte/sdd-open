@@ -1,0 +1,25 @@
+$ cd tests && python3 -B -m unittest test_f87_revisoes_automaticas.RaioRelease
+.FF
+======================================================================
+FAIL: test_raio_titulo_com_hash_a_mais_nao_some (test_f87_revisoes_automaticas.RaioRelease.test_raio_titulo_com_hash_a_mais_nao_some) (tema='nbc', verbo='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 1170, in test_a1c2_titulo_recuado_ou_em_citacao_nao_some
+    self.assertEqual(rc, 1, (nome, out))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ('4 #', '  → Resultado REVISADO · 1 achado(s) · 5 AT(s) com veredito\nRESULTADO: APROVADO — fase final\n')
+
+======================================================================
+FAIL: test_raio_titulo_com_hash_a_mais_nao_some (test_f87_revisoes_automaticas.RaioRelease.test_raio_titulo_com_hash_a_mais_nao_some) (tema='rtc', verbo='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 1170, in test_a1c2_titulo_recuado_ou_em_citacao_nao_some
+    self.assertEqual(rc, 1, (nome, out))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ('4 #', '  → Resultado REVISADO · 1 achado(s) · 3 AT(s) com veredito\nRESULTADO: APROVADO — fase final\n')
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.577s
+
+FAILED (failures=2)
+[exit=1]

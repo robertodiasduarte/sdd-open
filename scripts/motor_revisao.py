@@ -855,8 +855,8 @@ def ler_relatorio(texto):
         prob.append(T.textos["falta_bases"])
     d["motivo"] = cabecalho(texto, "Motivo")
 
-    for l in texto.splitlines():   # título de achado com # a menos: viraria seção e o achado sumiria
-        if re.match(r"#{1,2}\s+A\d+\b", l) or re.match(r"(?: {1,3}|\s*>\s*)(?:\s*>\s*)*#{1,6}\s+A\d+\b", l):
+    for l in texto.splitlines():   # título de achado com # a menos (viraria seção) ou a mais (ficaria fora do achado): o achado sumiria
+        if re.match(r"(?:#{1,2}|#{4,6})\s+A\d+\b", l) or re.match(r"(?: {1,3}|\s*>\s*)(?:\s*>\s*)*#{1,6}\s+A\d+\b", l):
             prob.append(f"achado fora da forma (título em ###, sem recuo nem citação): {l.strip()[:80]}")
     sec = secoes(texto)
     corpo_achados = sec.get("Achados")
