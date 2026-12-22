@@ -64,7 +64,7 @@ skill says who does each one.
 | `simulacao` | 0 | Simulação: nada foi executado nem gravado. |
 | `orcamento-rodadas` | 20 | O teste final continuou vermelho nas rodadas permitidas. Nada foi publicado. |
 | `manual-ux` | 20 | O teste final precisa da conferência de uma pessoa. Nada foi publicado. |
-| `clarificacao-pendente` | 20 | O DEFINE ainda tem dúvida aberta ou a revisão de governança pendente. |
+| `clarificacao-pendente` | 20 | O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC ou RTC) pendente. |
 | `define-invalido` | 20 | O DEFINE não tem um teste final válido. |
 | `gate-inconclusivo` | 20 | O teste final não chegou ao fim: isso não é vermelho e não gastou rodada. |
 | `gate-alterado` | 20 | O comando do teste final mudou desde o início desta execução. |
