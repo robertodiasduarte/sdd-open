@@ -144,16 +144,18 @@ N/A: slot vazio.
 
 ### Testes
 
-Quatro rodadas do Verify Gate: duas na sessão do Claude e duas no Terminal do Roberto, a última sobre o código final (`evidence/SDD_DESIGN_CONFERIDO_s1/GATE.log` é a 2ª, sobre `8a59ca1b`):
+Cinco rodadas do Verify Gate: duas na sessão do Claude e três no Terminal do Roberto, a última sobre o código final, com os consertos do raio de impacto da release (`evidence/SDD_DESIGN_CONFERIDO_s1/GATE.log` é a 2ª, sobre `8a59ca1b`):
 
 | Rodada | Testes | Falhas | Causa |
 |---|---|---|---|
 | 1 | 4548 | 80 | starter, 503 linhas, contagem, rótulos, DESIGN da F78 (Issues 7) |
 | 2 | 4548 | 1 | `test_python_resolver.Limpeza`: a guarda do `rm` da sessão do Claude não deixa o teste apagar o calço; passa no Terminal (rodada 3) |
 | 3 (Terminal, `4adb4b5e`, já com a main) | 4640 | 0 (11 pulados) | exit 0: `evidence/SDD_DESIGN_CONFERIDO_s1/GATE-terminal.txt` |
-| 4 (Terminal, `fc5509b1`, a final: com o conserto da rodada 3 da revisão) | não colado (só o fim da saída) | exit 0, sem falha | exit 0: o fim da saída em `GATE-terminal.txt`; a linha do gate no registro de fases |
+| 4 (Terminal, `fc5509b1`, com o conserto da rodada 3 da revisão) | não colado (só o fim da saída) | exit 0, sem falha | exit 0: o fim da saída em `GATE-terminal.txt`; a linha do gate no registro de fases |
+| 5 (Terminal, `eda0f6ff`, a final: com os 8 consertos do raio de impacto da release e a main da F91 e F92) | não colado (só o fim da saída) | exit 0, sem falha | exit 0 (`gate=0`): o fim da saída em `GATE-terminal.txt`; a linha do gate no registro de fases |
+| 6 (sessão do Claude, árvore já mergeada com a main da release v2.65.0 da F62) | ver o ledger da release | só a falha conhecida do `test_python_resolver` | a main andou depois da rodada 5 (a F62 s4 publicou a v2.65.0); a suíte inteira rodou em paralelo sobre a árvore mergeada, sem nova rodada no Terminal |
 
-Os 31 testes da F88, o check-versions, o publish-gate e o self-test do `sdd-fluxo.sh` passaram nas quatro rodadas.
+Os 31 testes da F88, o check-versions, o publish-gate e o self-test do `sdd-fluxo.sh` passaram nas rodadas do Terminal.
 
 **Status:** ✅ Pass
 
@@ -216,7 +218,7 @@ A rodada 3 foi na release, sobre o código com a main (custo US$ 1,10). Com ela,
 | No `ADVISOR_CONSULT.md`, "sem achado bloqueante" ficou numa linha só, para o texto poder ser procurado | juntar a linha de volta |
 | O `test_f23a1_ferramenta` passou a procurar no `llm-prompts.md` os rótulos do fragmento (`ferramenta`, `Alternativa só leitura`, `Confirmação humana`) no lugar dos rótulos em inglês | voltar a linha 39 do teste |
 | `tests/test_f33_roadmap.py` e `tests/test_f33s3_roadmap_quadro.py` não mudaram: citam versões de release do projeto, não de skill | — |
-| A versão da release será v2.65.0, por tag anotada (a alternativa era o patch automático v2.64.1): é o que as frentes anteriores fizeram (v2.62.0 a v2.64.0) e o lint mais estrito muda o comportamento para quem usa o pacote | trocar a tag no ledger da release antes do push |
+| A versão da release será v2.66.0, por tag anotada (a alternativa era o patch automático): é o que as frentes anteriores fizeram (v2.62.0 a v2.65.0) e o lint mais estrito muda o comportamento para quem usa o pacote; a v2.65.0 já foi publicada pela F62 s4 enquanto esta frente esperava o gate | trocar a tag no ledger da release antes do push |
 | Consertar no raio de impacto os pontos que quebravam consumidor (9 e 10 acima) e deixar para a s2 os do item 11, em vez de abortar a release | reverter o commit do conserto, e a release sai sem eles com o aviso |
 | O curador do playbook passa a ler a tabela do modo web: a 1ª coluna virou `Fonte` (a do molde do Open), e não o curador passou a aceitar `LM` | voltar o cabeçalho no `MODO_WEB.md` |
 

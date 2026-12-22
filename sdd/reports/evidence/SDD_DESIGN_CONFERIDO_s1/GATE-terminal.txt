@@ -15,3 +15,11 @@ ledger da revisão): o trecho colado traz só o fim.
   RESULTADO: VERDE
   → siga para o próximo passo.
 O registro de fases guarda a linha do gate com exit 0 (sdd/traces/SDD_DESIGN_CONFERIDO_s1.jsonl, 2026-12-21T19:06:58Z).
+
+Rodada C, a final do código (commit eda0f6ff: o fc5509b1 mais os 8 consertos do raio de impacto da release e a main com a F91 e a F92):
+  GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+  RESULTADO: VERDE
+  → siga para o próximo passo.
+  gate=0
+O registro de fases guarda a linha do gate com exit 0 (sdd/traces/SDD_DESIGN_CONFERIDO_s1.jsonl, 2026-12-22T10:59:26Z).
+Depois dela a main ganhou a release v2.65.0 da F62 (código dela, sem arquivo de teste em comum com a F88): a árvore mergeada rodou na suíte da sessão, sem nova rodada no Terminal.
