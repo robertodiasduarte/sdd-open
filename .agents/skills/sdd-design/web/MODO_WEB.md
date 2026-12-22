@@ -261,9 +261,16 @@ Regras:
 
 Se agentes especializados não forem conhecidos, usar `(general)` e registrar `Agent Discovery: Not available`.
 
+Agent Assignment Rationale é condicional: preencha quando há quem a leia (a fase Build, quando o harness tem agentes
+especialistas); sem consumidor, escreva `N.A. — <motivo>` e mantenha a subseção.
+
 ### 9. Definir Code Patterns
 
-Fornecer snippets curtos e copy-paste ready somente para padrões-chave que reduzam ambiguidade no Build.
+Cite o padrão que já existe, não cole o código dele: `patterns/<x>.md §Esqueleto` quando o projeto tem
+`sdd/patterns/`, ou `arquivo:linha` quando o padrão está no código, com o que muda. Escreva snippet só quando não há
+padrão para citar.
+
+Os snippets novos são curtos e copy-paste ready, somente para padrões-chave que reduzam ambiguidade no Build.
 
 Priorizar:
 - assinatura/interface central;
@@ -361,6 +368,10 @@ Registrar retry apenas quando seguro e compatível com idempotência.
 
 ### 15. Definir Configuration, Security e Observability
 
+Configuration e Observability são condicionais: preencha quando há quem as leia (o código que lê chave, variável ou
+arquivo de configuração novo; quem acompanha log, métrica ou alerta do que a feature faz). Sem consumidor, escreva
+`N.A. — <motivo>` e mantenha a seção. Security é sempre preenchida.
+
 Configuration:
 - externalizar tunables;
 - evitar segredo em código;
@@ -455,16 +466,17 @@ Antes de marcar `Ready for Build`:
 - [ ] Dependências do File Manifest não são circulares; `Total Files` é igual ao número de linhas do manifest.
 - [ ] Toda decisão tem os rótulos do asset (Status, Context, Choice, Rationale, Alternatives Rejected, Consequences).
 - [ ] Requirements Traceability liga cada AT e cada MUST a um componente ou arquivo.
-- [ ] Code Patterns são copy-paste ready e compatíveis com a stack.
+- [ ] Code Patterns citam o padrão existente (`patterns/<x>.md §Esqueleto` ou `arquivo:linha`); snippet só sem padrão, copy-paste ready e compatível com a stack.
+- [ ] Agent Assignment, Configuration e Observability preenchidas quando há consumidor, ou `N.A. — <motivo>`, nunca removidas.
 - [ ] LLM Prompts segue a regra condicional.
 - [ ] Data Flow é coerente com arquitetura.
 - [ ] Integration Points têm comportamento de falha.
 - [ ] Testing Strategy cobre requisitos e riscos, numa tabela.
 - [ ] `## Landmines aplicáveis` existe: as linhas da varredura, `0 aplicáveis` ou a linha N.A. do modo web.
 - [ ] Error Handling cobre falhas relevantes.
-- [ ] Configuration não contém segredos hardcoded.
+- [ ] Configuration, quando preenchida, não contém segredos hardcoded.
 - [ ] Security Considerations são específicas.
-- [ ] Observability define sinais úteis.
+- [ ] Observability, quando preenchida, define sinais úteis.
 - [ ] Não há item Out of Scope planejado para implementação.
 - [ ] Não há placeholder, TBD ou clarificação bloqueante.
 - [ ] A releitura do documento contra este checklist foi feita.

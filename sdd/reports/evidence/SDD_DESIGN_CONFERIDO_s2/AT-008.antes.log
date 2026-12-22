@@ -1,0 +1,16 @@
+$ (árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos) SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at008 test_f88_s2_classe_condicionais
+ERROR: test_at008_design_editado_durante_o_congelamento_fica_com_o_hash_do_patch (test_f88_s2_classe_condicionais.AT008Revisao)
+ERROR: test_at008_dois_designs_com_o_mesmo_nome_e_a_chave_igual_a_do_loop (test_f88_s2_classe_condicionais.AT008Revisao)
+ERROR: test_at008_hash_do_conteudo_do_patch_novo_modificado_sem_fim_de_linha_e_sem_mudanca (test_f88_s2_classe_condicionais.AT008Revisao) (caso='novo sem fim de linha')
+ERROR: test_at008_hash_do_conteudo_do_patch_novo_modificado_sem_fim_de_linha_e_sem_mudanca (test_f88_s2_classe_condicionais.AT008Revisao) (caso='modificado')
+ERROR: test_at008_hash_do_conteudo_do_patch_novo_modificado_sem_fim_de_linha_e_sem_mudanca (test_f88_s2_classe_condicionais.AT008Revisao) (caso='modificado ganhando o fim de linha')
+ERROR: test_at008_hash_do_conteudo_do_patch_novo_modificado_sem_fim_de_linha_e_sem_mudanca (test_f88_s2_classe_condicionais.AT008Revisao) (caso='sem mudança')
+ERROR: test_at008_meta_traz_o_hash_do_design_em_lf_e_crlf_e_a_revisao_do_codigo_nao (test_f88_s2_classe_condicionais.AT008Revisao) (fim="'\\n'")
+ERROR: test_at008_meta_traz_o_hash_do_design_em_lf_e_crlf_e_a_revisao_do_codigo_nao (test_f88_s2_classe_condicionais.AT008Revisao) (fim="'\\r\\n'")
+FAIL: test_at008_hash_diferente_sem_aplicada_nao_conclui (test_f88_s2_classe_condicionais.AT008Loop) (caso='diferente')
+FAIL: test_at008_hash_diferente_sem_aplicada_nao_conclui (test_f88_s2_classe_condicionais.AT008Loop) (caso='outro DESIGN no META')
+FAIL: test_at008_hash_diferente_sem_aplicada_nao_conclui (test_f88_s2_classe_condicionais.AT008Loop) (caso='APLICADA de outra rodada')
+FAIL: test_at008_hash_diferente_sem_aplicada_nao_conclui (test_f88_s2_classe_condicionais.AT008Loop) (caso='no teto')
+Ran 7 tests in 5.474s
+FAILED (failures=4, errors=8)
+[exit=1]

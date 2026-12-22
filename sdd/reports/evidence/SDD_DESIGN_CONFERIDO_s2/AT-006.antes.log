@@ -1,0 +1,14 @@
+$ (árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos) SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at006 test_f88_s2_classe_condicionais
+FAIL: test_at006_as_3_secoes_condicionais_nos_2_templates_e_as_outras_como_antes (test_f88_s2_classe_condicionais.AT006Templates) (template='DESIGN_TEMPLATE.md', secao='Agent Assignment Rationale')
+FAIL: test_at006_as_3_secoes_condicionais_nos_2_templates_e_as_outras_como_antes (test_f88_s2_classe_condicionais.AT006Templates) (template='DESIGN_TEMPLATE.md', secao='Configuration')
+FAIL: test_at006_as_3_secoes_condicionais_nos_2_templates_e_as_outras_como_antes (test_f88_s2_classe_condicionais.AT006Templates) (template='DESIGN_TEMPLATE.md', secao='Observability')
+FAIL: test_at006_as_3_secoes_condicionais_nos_2_templates_e_as_outras_como_antes (test_f88_s2_classe_condicionais.AT006Templates) (template='DESIGN_TEMPLATE.md', secao='Agent Assignment Rationale')
+FAIL: test_at006_as_3_secoes_condicionais_nos_2_templates_e_as_outras_como_antes (test_f88_s2_classe_condicionais.AT006Templates) (template='DESIGN_TEMPLATE.md', secao='Configuration')
+FAIL: test_at006_as_3_secoes_condicionais_nos_2_templates_e_as_outras_como_antes (test_f88_s2_classe_condicionais.AT006Templates) (template='DESIGN_TEMPLATE.md', secao='Observability')
+FAIL: test_at006_as_3_secoes_condicionais_nos_2_templates_e_as_outras_como_antes (test_f88_s2_classe_condicionais.AT006Templates)
+FAIL: test_at006_skill_e_modo_web_mandam_citar_o_padrao (test_f88_s2_classe_condicionais.AT006Templates) (arquivo='SKILL')
+FAIL: test_at006_skill_e_modo_web_mandam_citar_o_padrao (test_f88_s2_classe_condicionais.AT006Templates) (arquivo='MODO_WEB')
+FAIL: test_at006_skill_e_modo_web_mandam_citar_o_padrao (test_f88_s2_classe_condicionais.AT006Templates)
+Ran 3 tests in 0.549s
+FAILED (failures=10)
+[exit=1]

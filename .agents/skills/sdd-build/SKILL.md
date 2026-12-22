@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, git >= 2.20 e python3 (report-lint.py). Roda 
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.22.2"
+  version: "2.23.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "3"
@@ -87,7 +87,7 @@ Antes da 1ª tarefa, rode `bash sdd/bin/sdd-fluxo.sh review-design sdd/features/
 
 | Exit | Ação |
 |---|---|
-| `0` exigida | se o ledger da revisão (`sdd/reviews/LEDGER_REVISAO_{F}.md`) não tem a linha `concluída:` e o Advisor Ledger do DESIGN não tem nenhuma linha de revisão, rode a revisão do DESIGN antes de codar — revisor e depois auditor, `bash sdd/bin/adversarial-review.sh --feature {F} --paths "sdd/features/DEFINE_{F}.md sdd/features/DESIGN_{F}.md"`, como na `sdd-design` —, registre cada nota só no ledger da revisão, com `rodada=D<n>`, e conclua com `bash sdd/bin/sdd-fluxo.sh loop --review <pasta> --ledger sdd/reviews/LEDGER_REVISAO_{F}.md --rodada D<n> --design sdd/features/DESIGN_{F}.md` até PRONTO |
+| `0` exigida | se o ledger da revisão (`sdd/reviews/LEDGER_REVISAO_{F}.md`) não tem a linha `concluída:` e o Advisor Ledger do DESIGN não tem nenhuma linha de revisão, rode a revisão do DESIGN antes de codar — revisor e depois auditor, `bash sdd/bin/adversarial-review.sh --feature {F} --paths "sdd/features/DEFINE_{F}.md sdd/features/DESIGN_{F}.md"`, como na `sdd-design` —, registre cada nota só no ledger da revisão, com `rodada=D<n>` e a classe (a última coluna: a linha `classe:` do achado no `reviewer.md`, ou `—` sem ela), e conclua com `bash sdd/bin/sdd-fluxo.sh loop --review <pasta> --ledger sdd/reviews/LEDGER_REVISAO_{F}.md --rodada D<n> --design sdd/features/DESIGN_{F}.md` até PRONTO |
 | `1` dispensável | registre no relatório `revisão do DESIGN: dispensável (<o motivo que o script imprimiu>)` |
 | `64` manifest ilegível | rode a revisão assim mesmo (o lado seguro) e registre por quê |
 
@@ -283,7 +283,8 @@ dispensa à mão. Decida cada achado (APLICADA · REBATIDA_EVIDENCIA ·
 REBATIDA_ESCOPO; contrato de resposta em `sdd/templates/fragments/ADVISOR_CONSULT.md`) e grave uma linha por
 achado no **ledger da revisão**, `sdd/reviews/LEDGER_REVISAO_{F}.md` (molde:
 `sdd/templates/LEDGER_REVISAO_TEMPLATE.md`): o id copiado do arquivo de vereditos da rodada, a severidade,
-o veredito, `rodada=N`, a evidência, a marca `dano` e o nome da pasta da revisão. A marca `dano` é de quem
+o veredito, `rodada=N`, a evidência, a marca `dano`, o nome da pasta da revisão e a `classe`, que na revisão do
+código é sempre `—` (a classe vale só nas rodadas do DESIGN). A marca `dano` é de quem
 decide o achado, pelo `sdd/review/CRITERIO_DANO.md`: `sim` só quando o achado foi aplicado, o conserto tem
 teste que falha no código antigo (citado como `teste: <nome>`) e o cenário afeta dado, dinheiro, acesso,
 publicação ou disponibilidade; senão `nao`. Rodada sem achados: a linha `sem achados: rodada=N <pasta>`; rodada interrompida ou sem veredito:

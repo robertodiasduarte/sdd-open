@@ -9,9 +9,11 @@
 #
 # USO-INICIO
 #   ledger-revisao-lint.sh <LEDGER_REVISAO_F.md>…
-#       o arquivo é só do ledger: toda linha de tabela é o cabeçalho abaixo ou uma linha de dados de 7 células
-#       (outra tabela no arquivo reprova, inclusive dentro de bloco cercado ou comentário; texto corrido pode ficar):
-#         | achado | sev | veredito | rodada | evidência | dano | revisão |
+#       o arquivo é só do ledger: toda linha de tabela é um dos 2 cabeçalhos abaixo ou uma linha de dados com as
+#       células do cabeçalho que vale para ela (o último acima dela; antes do primeiro, o de 7). Outra tabela no
+#       arquivo reprova, inclusive dentro de bloco cercado ou comentário; texto corrido pode ficar:
+#         | achado | sev | veredito | rodada | evidência | dano | revisão | classe |   (F88 s2, o de hoje)
+#         | achado | sev | veredito | rodada | evidência | dano | revisão |            (o antigo, continua válido)
 #         achado    o id como está no arquivo de vereditos da rodada: R<n> ou N<n>, com @<engine> quando a
 #                   rodada teve 2 revisores (R1, R1@claude, N1)
 #         sev       HIGH | MED | LOW
@@ -20,6 +22,10 @@
 #         evidência não vazia; com dano = sim, traz `teste: <nome>` (test_…, arquivo::teste ou tests/…)
 #         dano      sim | nao | ? ("?" só em arquivo com a linha `retroativo: sim`, sozinha, fora de bloco cercado)
 #         revisão   a pasta EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS> da rodada (com -<n> se o nome colidiu)
+#         classe    nas rodadas do DESIGN (rodada=D<n>), copiada da linha `classe:` do achado do revisor:
+#                   premissa-sem-prova, at-sem-cobertura, verificacao-nao-roda, decisao-sem-alternativa,
+#                   sem-recuperacao, contradiz-contexto ou outro; — sem ela (achado N<n> do auditor) e em toda
+#                   rodada do código
 #       rodada em que a revisão não achou nada: uma linha fora da tabela,
 #         sem achados: rodada=<N> EXTERNAL_REVIEW_<AAAAMMDD-HHMMSS>
 #       F23B3: rodada=D<n> é a revisão do DESIGN; e 2 linhas fora da tabela,
@@ -89,6 +95,9 @@ RETRO_QUASE = re.compile(r"^\s*[-*>]*\s*\**retroativo\**\s*:\**\s*sim\b", re.I)
 TESTE_RE = re.compile(r"(?i)\bteste:\s*`?(?:[\w./-]+::[\w.:-]+|(?:[\w]+\.)*test_\w+(?:\.py)?(?:::[\w.:-]+)?|tests/[\w./-]+)")
 SEPARADOR_RE = re.compile(r"^:?-+:?$")
 CABECALHO = ["achado", "sev", "veredito", "rodada", "evidência", "dano", "revisão"]
+# F88 s2: o cabeçalho com a classe no fim. Cada cabeçalho vale para as linhas seguintes, até o próximo; antes do
+# primeiro vale o de 7 (os ledgers antigos não mudam, e um ledger antigo ganha rodadas novas com o de 8).
+CABECALHO_8 = CABECALHO + ["classe"]
 # Cerca como no CommonMark: abre com 3 ou mais crases ou tis e qualquer rótulo (```c#, ```sh title=x, ````);
 # fecha com o mesmo caractere, em quantidade igual ou maior, sem rótulo. Código em linha (```x```) não abre.
 CERCA_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
@@ -106,6 +115,11 @@ ESCAPOU_RE = re.compile(r"^\s*escapou:\s*commit=([0-9a-f]{7,40})\s*·\s*teste:\s
 TESTE_ESCAPOU_RE = re.compile(r"^(?:[\w./-]+::[\w.:-]+|(?:\w+\.)*test_\w+(?:\.py)?(?:::[\w.:-]+)?|tests/[\w./-]+)\Z")
 DANOS_ESCAPOU = ("dado", "dinheiro", "acesso", "publicação", "disponibilidade")
 QUASE_RE = re.compile(r"^\s*[-*>]*\s*\**(sem resultado|escapou)\b", re.I)
+# F88 s2: a classe do achado, 8ª coluna do ledger, nas rodadas do DESIGN: os nomes do guia do revisor do DESIGN
+# (sdd/review/prompts/v2/reviewer-design.md, <what_to_look_for>), na ordem; um teste compara.
+CLASSES = ("premissa-sem-prova", "at-sem-cobertura", "verificacao-nao-roda", "decisao-sem-alternativa",
+           "sem-recuperacao", "contradiz-contexto", "outro")
+SEM_CLASSE = "—"
 
 
 def linha_especial(ln):
@@ -223,7 +237,7 @@ for arq, texto in textos:
         elif RETRO_QUASE.match(ln):
             violacoes.append("%s:%d — a marca de retroativo é a linha `retroativo: sim`, sozinha, sem negrito, "
                              "citação ou maiúscula" % (arq, n))
-    dados, sem_achados, cabecalho_ruim = 0, 0, False
+    dados, sem_achados, cabecalho_ruim, n_cel = 0, 0, False, len(CABECALHO)
     for n, ln, dentro in uteis:
         if not re.match(r"^\s*\|", ln):
             if dentro:
@@ -254,13 +268,13 @@ for arq, texto in textos:
         # O arquivo é só do ledger: toda linha de tabela é o cabeçalho do molde ou uma linha de dados. Não há
         # "outra tabela" a pular: uma regra que adivinhava qual tabela era o ledger deixou linha sem conferir.
         nomes = [x.strip("*` ").lower() for x in c]
-        if nomes == CABECALHO:
-            cabecalho_ruim = False
+        if nomes in (CABECALHO, CABECALHO_8):
+            cabecalho_ruim, n_cel = False, len(nomes)
             continue
         if nomes[0] == "achado" or nomes[0].startswith("achado "):
             cabecalho_ruim = True
             violacoes.append("%s:%d — o cabeçalho não é o do molde: `| achado | sev | veredito | rodada | "
-                             "evidência | dano | revisão |`" % (arq, n))
+                             "evidência | dano | revisão | classe |` (ou o antigo, sem `classe`)" % (arq, n))
             continue
         dados += 1
         if cabecalho_ruim:
@@ -269,14 +283,23 @@ for arq, texto in textos:
         def acusa(motivo):
             violacoes.append("%s:%d — %s" % (arq, n, motivo))
 
-        if len(c) < 7:
-            acusa("a linha tem %d célula(s), o ledger da revisão tem 7: falta a célula `dano` (e a pasta da revisão); "
-                  "este arquivo só tem a tabela do ledger" % len(c))
+        if len(c) < n_cel:
+            acusa("a linha tem %d célula(s) e o cabeçalho que vale para ela tem %d: falta célula (`dano`, a pasta da "
+                  "revisão ou a `classe`); este arquivo só tem a tabela do ledger" % (len(c), n_cel))
             continue
-        if len(c) > 7:
-            acusa("a linha tem %d células, o ledger da revisão tem 7: escape `|` dentro de célula com `\\|`" % len(c))
+        if len(c) > n_cel:
+            acusa("a linha tem %d células e o cabeçalho que vale para ela tem %d: escape `|` dentro de célula com "
+                  "`\\|`, ou ponha o cabeçalho com `classe` antes das linhas de 8 células" % (len(c), n_cel))
             continue
-        achado, sev, veredito, rodada, evidencia, dano, pasta = c
+        achado, sev, veredito, rodada, evidencia, dano, pasta = c[:7]
+        if n_cel == len(CABECALHO_8):
+            classe = c[7]
+            if classe not in CLASSES + (SEM_CLASSE,):
+                acusa("classe `%s` fora de %s ou %s: copie a linha `classe:` do achado do revisor do DESIGN"
+                      % (classe, ", ".join(CLASSES), SEM_CLASSE))
+            elif classe != SEM_CLASSE and not rodada.startswith("rodada=D"):
+                acusa("classe `%s` numa rodada do código: a classe vale só nas rodadas do DESIGN (rodada=D<n>); "
+                      "use %s" % (classe, SEM_CLASSE))
         if not ACHADO_RE.match(achado):
             acusa("achado `%s` fora do formato R<n> ou N<n>, com @<engine> opcional: copie o id do arquivo de "
                   "vereditos" % achado)

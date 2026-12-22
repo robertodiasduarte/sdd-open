@@ -16,6 +16,9 @@
 #       Cadeia por frente (F23B3): uma linha por ledger — rodadas, 2º revisor por risco e por raso, evitado pela
 #                 regra (a regra antiga o chamaria) e o custo dele, dispensas à mão, escapes com dano e o aviso de
 #                 revisar a regra quando houve escape numa frente com o 2º revisor dispensado pela regra
+#       Classe dos achados do DESIGN por frente (F88 s2): quantos achados das rodadas rodada=D<n> caíram em cada
+#                 uma das 7 classes do revisor do DESIGN; "sem classe" = a célula `—` (achado do auditor, revisor
+#                 que não deu a classe) e a linha de 7 células, do ledger de antes da coluna `classe`
 #       pasta: padrão review.output_dir do sdd/config.yaml da raiz git (sdd/reports/reviews se vazio)
 #       --ledgers: padrão sdd/reviews da raiz git; numa pasta, lê os LEDGER_REVISAO_*.md
 #       --registry: padrão review.registry do config, senão sdd/review/registry.tsv, senão o do pacote
@@ -103,6 +106,11 @@ ESCAPOU_RE = re.compile(r"^\s*escapou:\s*commit=([0-9a-f]{7,40})\s*·\s*teste:\s
 TESTE_ESCAPOU_RE = re.compile(r"^(?:[\w./-]+::[\w.:-]+|(?:\w+\.)*test_\w+(?:\.py)?(?:::[\w.:-]+)?|tests/[\w./-]+)\Z")
 DANOS_ESCAPOU = ("dado", "dinheiro", "acesso", "publicação", "disponibilidade")
 QUASE_RE = re.compile(r"^\s*[-*>]*\s*\**(sem resultado|escapou)\b", re.I)
+# F88 s2: a classe do achado, 8ª coluna do ledger, nas rodadas do DESIGN: os nomes do guia do revisor do DESIGN
+# (sdd/review/prompts/v2/reviewer-design.md, <what_to_look_for>), na ordem; um teste compara.
+CLASSES = ("premissa-sem-prova", "at-sem-cobertura", "verificacao-nao-roda", "decisao-sem-alternativa",
+           "sem-recuperacao", "contradiz-contexto", "outro")
+SEM_CLASSE = "—"
 
 
 def linha_especial(ln):
@@ -351,6 +359,7 @@ for ln in (ler(registry) or "").splitlines():
 # um achado. Toda linha que não entra na conta vai para "fora da conta" com arquivo:linha e o motivo.
 fora, linhas_ledger, n_ledgers, pastas_citadas, ditas_sem_achados = [], [], 0, set(), {}
 ditas_sem_resultado, pastas_frente, escapes = {}, {}, {}   # F23B3: frente = o ledger (LEDGER_REVISAO_<frente>.md)
+classes_frente = {}   # F88 s2: frente → {classe ou "sem classe": achados das rodadas D<n>}
 arquivos = []
 if os.path.isdir(ledgers):
     arquivos = [os.path.join(ledgers, f) for f in listar(ledgers)
@@ -398,15 +407,15 @@ for arq in arquivos:
         if not c or all(SEPARADOR_RE.match(x) for x in c):
             continue
         nomes = [x.strip("*` ").lower() for x in c]
-        if nomes == CABECALHO:
+        if nomes in (CABECALHO, CABECALHO + ["classe"]):
             continue
         if nomes[0] == "achado" or nomes[0].startswith("achado "):
             fora.append(("%s:%d" % (nome_arq, n), "cabeçalho fora do molde (ou linha cuja 1ª célula começa por "
                                                  "`achado`): não foi lida como achado"))
             continue
         onde = "%s:%d" % (nome_arq, n)
-        if len(c) != 7:
-            fora.append((onde, "linha com %d célula(s), o ledger tem 7 (rode o ledger-revisao-lint.sh)" % len(c)))
+        if len(c) not in (7, 8):   # F88 s2: 8 = com a classe; quem confere o casamento com o cabeçalho é o lint
+            fora.append((onde, "linha com %d célula(s), o ledger tem 7 ou 8 (rode o ledger-revisao-lint.sh)" % len(c)))
         elif c[2] not in VEREDITOS:
             fora.append((onde, "veredito `%s` fora da lista" % c[2]))
         elif not PASTA_RE.match(c[6]):
@@ -418,6 +427,10 @@ for arq in arquivos:
             da_frente.add(c[6])
             linhas_ledger.append({"pasta": c[6], "id": c[0], "veredito": c[2], "dano": c[5], "onde": onde,
                                   "usada": False, "motivo": ""})
+            if c[3].startswith("rodada=D"):   # F88 s2: a classe só vale nas rodadas do DESIGN
+                conta = classes_frente.setdefault(frente, {})
+                classe = c[7] if len(c) == 8 and c[7] in CLASSES else "sem classe"
+                conta[classe] = conta.get(classe, 0) + 1
 
 
 def ids_do(arquivo, so_novo=False):
@@ -741,6 +754,17 @@ if any(pastas_frente.get(f) for f in pastas_frente):
                                    else "(o caminho entra na superfície de risco?)"))
     for a in avisos_regra:
         print(a)
+# ── F88 s2: a classe dos achados das rodadas do DESIGN, por frente ───────────────────────────────────────────
+if classes_frente:
+    colunas = list(CLASSES) + ["sem classe"]
+    print("")
+    print("Classe dos achados do DESIGN por frente (rodadas rodada=D<n>; sem classe = `—` ou linha de 7 células):")
+    print("")
+    print("| Frente | " + " | ".join(colunas) + " |")
+    print("|---|" + "---:|" * len(colunas))
+    for frente in sorted(classes_frente):
+        conta = classes_frente[frente]
+        print("| %s | %s |" % (frente, " | ".join(str(conta.get(k, 0)) for k in colunas)))
 print("")
 print("fora da conta: %d%s" % (len(fora), (" (" + "; ".join("%s: %s" % x for x in fora) + ")") if fora else ""))
 print("RESULTADO: MEDIDO")

@@ -695,6 +695,87 @@ gat, gat_motivo = gatilho_risco()   # o texto de gatilho_2o_revisor não muda (o
 regra_antiga = gatilho_regra_antiga()
 
 
+# F88: na revisão do DESIGN (todo --paths é DEFINE_*.md ou DESIGN_*.md, com ao menos um DESIGN), o revisor recebe
+# também o guia reviewer-design.md, depois do reviewer.md e antes do material. A revisão do código não muda.
+DOC_SDD = re.compile(r"(?:^|/)(?:DEFINE|DESIGN)_[^/]+\.md$")
+
+
+def eh_revisao_de_design(paths):
+    ps = (paths or "").split()
+    return bool(ps) and all(DOC_SDD.search(p) for p in ps) and any(
+        p.rsplit("/", 1)[-1].startswith("DESIGN_") for p in ps)
+
+
+GUIA_DESIGN = eh_revisao_de_design(op["--paths"])
+
+
+# F88 s2: o hash de cada DESIGN que o revisor recebe vai no META (design_sha256), e o sdd-fluxo.sh loop --design o
+# confere. O hash sai do patch congelado, nunca do disco (revisão D2 do DESIGN, R2).
+def chave_design(caminho, raiz):
+    """A chave do DESIGN no META: o caminho relativo à raiz, com "/". A MESMA fórmula está no sdd-fluxo.sh (loop
+    --design); um teste compara as duas."""
+    return os.path.relpath(os.path.realpath(caminho), os.path.realpath(raiz)).replace(os.sep, "/")
+
+
+def do_merge_base(chave):
+    rc, corpo, err = git(raiz, "show", "%s:%s" % (mb, chave), binario=True)
+    if rc != 0:
+        uso("o DESIGN %s não está no diff nem no merge-base (%s): passe em --paths um DESIGN que existe"
+            % (chave, err.strip()))
+    return corpo
+
+
+def pos_imagem(chave):
+    """O conteúdo do DESIGN como o revisor o recebeu: o bloco dele no patch congelado aplicado ao merge-base. Arquivo
+    novo = as linhas `+`; sem bloco no patch = o do merge-base; `\\ No newline at end of file` tira o fim de linha."""
+    cab = ("diff --git a/%s b/%s\n" % (chave, chave)).encode("utf-8")
+    ini = 0 if patch.startswith(cab) else patch.find(b"\n" + cab) + 1
+    if ini == 0 and not patch.startswith(cab):
+        return do_merge_base(chave)
+    fim = patch.find(b"\ndiff --git ", ini)
+    bloco = patch[ini:] if fim < 0 else patch[ini:fim + 1]
+    cabeca, achou, corpo = bloco.partition(b"\n@@")
+    if b"\ndeleted file mode" in cabeca:
+        uso("o DESIGN %s foi apagado: a revisão do DESIGN precisa dele" % chave)
+    if b"\nGIT binary patch" in bloco or b"\nBinary files " in cabeca:
+        uso("o DESIGN %s está no diff como binário: o hash do que o revisor leu não se calcula" % chave)
+    velho = [] if b"\nnew file mode" in cabeca else do_merge_base(chave).splitlines(keepends=True)
+    saida, pos, anterior = [], 0, b""
+    for ln in (b"@@" + corpo).splitlines(keepends=True) if achou else []:
+        if ln.startswith(b"@@"):
+            m = re.match(rb"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,\d+)? @@", ln)
+            if not m:
+                uso("o bloco do DESIGN %s no diff tem um hunk ilegível: %r" % (chave, ln[:80]))
+            n_velho = 1 if m.group(2) is None else int(m.group(2))
+            ate = int(m.group(1)) - 1 if n_velho else int(m.group(1))
+            saida.extend(velho[pos:ate])
+            pos = ate
+        elif ln.startswith(b" "):
+            saida.append(ln[1:])
+            pos += 1
+        elif ln.startswith(b"-"):
+            pos += 1
+        elif ln.startswith(b"+"):
+            saida.append(ln[1:])
+        elif ln.startswith(b"\\") and anterior in (b" ", b"+") and saida and saida[-1].endswith(b"\n"):
+            saida[-1] = saida[-1][:-1]   # "\\ No newline at end of file" depois de linha que fica no DESIGN
+        anterior = ln[:1]
+    saida.extend(velho[pos:])
+    return b"".join(saida)
+
+
+DESIGN_SHA = []   # pares <chave>=<hash>, na ordem dos --paths; vazio na revisão do código (o META não ganha o campo)
+if GUIA_DESIGN:
+    for caminho_d in op["--paths"].split():   # nomes próprios: `chave` e `p` já são do script
+        if not caminho_d.replace("\\", "/").rsplit("/", 1)[-1].startswith("DESIGN_"):
+            continue
+        chave_d = chave_design(os.path.join(raiz, caminho_d), raiz)
+        if not re.match(r"^[\x21-\x7e]+\Z", chave_d) or '"' in chave_d or "\\" in chave_d:
+            uso("o caminho do DESIGN %r tem espaço, acento ou aspas: o git o põe entre aspas no diff e o META o separa "
+                "por espaço; renomeie o arquivo" % chave_d)
+        DESIGN_SHA.append("%s=%s" % (chave_d, hashlib.sha256(pos_imagem(chave_d).replace(b"\r\n", b"\n")).hexdigest()))
+
+
 if flags["--dry-run"]:
     print("  2º revisor: " + ("dispensado (--no-revisor2)" if flags["--no-revisor2"] else
                               (gat or "sem gatilho no diff (o revisor raso ainda pode acionar)")))
@@ -738,18 +819,6 @@ def prompt_de(nome):
     return re.sub(r"^\s*<!--.*?-->\s*", "", t, flags=re.S)
 
 
-# F88: na revisão do DESIGN (todo --paths é DEFINE_*.md ou DESIGN_*.md, com ao menos um DESIGN), o revisor recebe
-# também o guia reviewer-design.md, depois do reviewer.md e antes do material. A revisão do código não muda.
-DOC_SDD = re.compile(r"(?:^|/)(?:DEFINE|DESIGN)_[^/]+\.md$")
-
-
-def eh_revisao_de_design(paths):
-    ps = (paths or "").split()
-    return bool(ps) and all(DOC_SDD.search(p) for p in ps) and any(
-        p.rsplit("/", 1)[-1].startswith("DESIGN_") for p in ps)
-
-
-GUIA_DESIGN = eh_revisao_de_design(op["--paths"])
 
 
 def cercado(nome, texto, marca):
@@ -1215,6 +1284,8 @@ M = [("worktree", raiz), ("branch", git(raiz, "rev-parse", "--abbrev-ref", "HEAD
      ("contexto", "%dKB (%d doc SDD)" % (len(ctx_txt.encode("utf-8")) // 1024, len(docs))),
      ("docs_sdd", ", ".join(nm for nm, _ in docs) or "-"), ("contexto_cortado", cortado),
      ("diversidade", div)]
+if DESIGN_SHA:   # F88 s2: só a revisão do DESIGN ganha o campo
+    M.insert([k for k, _ in M].index("guia_revisor") + 1, ("design_sha256", " ".join(DESIGN_SHA)))
 
 
 def bloco_papel(pref, r, extra):

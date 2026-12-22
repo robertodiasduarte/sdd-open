@@ -18,5 +18,5 @@ revisor2: dispensado rodada=D4 — sem superfície de risco
 | R1 | HIGH | APLICADA | rodada=D3 | DESIGN v1.3, Pattern 2: `rsplit("=", 1)`, a chave com `=` volta inteira (caso no AT-008) | nao | EXTERNAL_REVIEW_20261222-154206 | outro |
 | R2 | HIGH | APLICADA | rodada=D3 | DESIGN v1.3, Decision 5: a revisão do código não ganha o campo `design_sha256`, como no DEFINE (caso no AT-008) | nao | EXTERNAL_REVIEW_20261222-154206 | contradiz-contexto |
 | N1 | HIGH | APLICADA | rodada=D3 | DESIGN v1.3, Decision 5 e Pattern 2: `chave_design` é a mesma fórmula nos dois scripts; teste com `./` e com o `loop` numa subpasta (AT-008) | nao | EXTERNAL_REVIEW_20261222-154206 | — |
-| R1 | MEDIUM | APLICADA | rodada=D4 | DESIGN v1.4, Test Strategy (regressão): exit 0 sem exceção; a rodada válida é a do Terminal ou a da CI | nao | EXTERNAL_REVIEW_20261222-174143 | contradiz-contexto |
+| R1 | MED | APLICADA | rodada=D4 | DESIGN v1.4, Test Strategy (regressão): exit 0 sem exceção; a rodada válida é a do Terminal ou a da CI | nao | EXTERNAL_REVIEW_20261222-174143 | contradiz-contexto |
 concluída: rodada=D4 design_sha256=bb12a46006b415c02de2622e6056e1cddd419c1d2c08b7f110a25ff0b2961468 EXTERNAL_REVIEW_20261222-174143

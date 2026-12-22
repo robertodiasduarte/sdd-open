@@ -211,8 +211,15 @@ linha do ledger que não casa com nenhum achado, linha repetida, rótulo que nã
 `sdd/templates/LEDGER_REVISAO_TEMPLATE.md`):
 
 ```text
-| achado | sev | veredito | rodada | evidência | dano | revisão |
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 ```
+
+A `classe` é a última coluna: nas rodadas do DESIGN, a linha `classe:` do achado na resposta do revisor
+(`premissa-sem-prova`, `at-sem-cobertura`, `verificacao-nao-roda`, `decisao-sem-alternativa`, `sem-recuperacao`,
+`contradiz-contexto` ou `outro`), ou `—` sem ela; nas rodadas do código, sempre `—`. Um ledger com o cabeçalho
+antigo, de 7 colunas, continua válido: cada cabeçalho vale para as linhas abaixo dele, e uma rodada nova num ledger
+antigo traz o cabeçalho de 8 colunas antes das linhas dela. O `eval-revisores.sh` mostra, por frente, quantos
+achados das rodadas do DESIGN caíram em cada classe, com `sem classe` para o `—` e para a linha de 7 células.
 
 As 4 primeiras células são as que o `sdd-fluxo.sh loop --ledger` já lê; `dano` (`sim`, `nao`, ou `?` num ledger
 marcado `retroativo: sim`) e a pasta da revisão vêm depois. `bash sdd/bin/ledger-revisao-lint.sh <arquivo>…`

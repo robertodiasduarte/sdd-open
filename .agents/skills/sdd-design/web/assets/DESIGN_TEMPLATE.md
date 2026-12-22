@@ -72,6 +72,9 @@
 
 ### Agent Assignment Rationale
 
+> Condicional: preencha quando há quem leia esta seção (a fase Build, quando o harness tem agentes
+> especialistas); sem consumidor, escreva `N.A. — <motivo>` e mantenha a seção.
+
 | Agent / Owner | Files Assigned | Why |
 |---|---|---|
 | {agent or (general)} | {manifest ids} | {evidence-based rationale} |
@@ -140,6 +143,9 @@
 
 ## Configuration
 
+> Condicional: preencha quando há quem leia esta seção (o código que lê chave, variável ou arquivo de configuração
+> novo); sem consumidor, escreva `N.A. — <motivo>` e mantenha a seção.
+
 | Config Key | Type | Source / Default | Sensitive? | Description |
 |---|---|---|---|---|
 | `{key or N/A}` | {type} | {source/default} | Yes / No | {purpose} |
@@ -155,6 +161,9 @@
 ---
 
 ## Observability
+
+> Condicional: preencha quando há quem leia esta seção (quem acompanha log, métrica ou alerta do que a feature
+> faz); sem consumidor, escreva `N.A. — <motivo>` e mantenha a seção.
 
 | Aspect | Implementation | Signal / Why |
 |---|---|---|
@@ -183,6 +192,10 @@
 ## Advisor Ledger
 
 {Use only if a formal external design review occurred. Otherwise: `None — no formal external design review.`}
+
+> Com a pasta da revisão e os scripts, a revisão vai no ledger da revisão (`sdd/reviews/LEDGER_REVISAO_{FEATURE}.md`),
+> com `rodada=D<n>` e a classe, e o `sdd-fluxo.sh loop --design` grava a conclusão com o hash do DESIGN. Esta seção
+> é o registro do modo web e da sessão nova sem pasta de revisão.
 
 ---
 

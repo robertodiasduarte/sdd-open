@@ -52,7 +52,8 @@ class Criterio(unittest.TestCase):
 class Molde(Sandbox):
     def test_molde_tem_o_cabecalho_e_explica_as_regras(self):
         texto = ler("sdd/templates/LEDGER_REVISAO_TEMPLATE.md")
-        self.assertIn(CABECALHO + "\n|---|---|---|---|---|---|---|", texto)
+        # F88 s2: o molde tem a classe como 8ª coluna; o cabeçalho de 7 continua valendo nos ledgers antigos
+        self.assertIn(CABECALHO.rstrip(" |") + " | classe |\n|---|---|---|---|---|---|---|---|", texto)
         for termo in ("copie o id do arquivo de vereditos", "sem achados: rodada=<N>", "retroativo: sim",
                       "sdd/review/CRITERIO_DANO.md", "sdd/bin/ledger-revisao-lint.sh"):
             with self.subTest(termo=termo):
@@ -60,8 +61,8 @@ class Molde(Sandbox):
 
     def test_molde_preenchido_com_uma_linha_passa_no_lint(self):
         texto = ler("sdd/templates/LEDGER_REVISAO_TEMPLATE.md")
-        linha = "| R1 | HIGH | APLICADA | rodada=1 | teste: `test_soma_do_mes` · x | sim | EXTERNAL_REVIEW_20260201-000001 |\n"
-        preenchido = texto.replace("|---|---|---|---|---|---|---|\n", "|---|---|---|---|---|---|---|\n" + linha, 1)
+        linha = "| R1 | HIGH | APLICADA | rodada=1 | teste: `test_soma_do_mes` · x | sim | EXTERNAL_REVIEW_20260201-000001 | — |\n"
+        preenchido = texto.replace("|---|---|---|---|---|---|---|---|\n", "|---|---|---|---|---|---|---|---|\n" + linha, 1)
         arq = self.escreve(self.tmp, "LEDGER_REVISAO_X.md", preenchido)
         rc, out, err = self.roda([BASH, RAIZ / "sdd/bin/ledger-revisao-lint.sh", arq], self.tmp)
         self.assertEqual(rc, 0, out + err)
