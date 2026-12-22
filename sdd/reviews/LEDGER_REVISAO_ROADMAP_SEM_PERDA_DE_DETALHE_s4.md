@@ -14,6 +14,8 @@ revisor2: dispensado rodada=5 — sem superfície de risco (o mesmo perfil da s1
 revisor2: dispensado rodada=6 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 revisor2: dispensado rodada=7 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 revisor2: dispensado rodada=8 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
+revisor2: dispensado rodada=9 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
+sem achados: rodada=9 EXTERNAL_REVIEW_20261222-092132
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|

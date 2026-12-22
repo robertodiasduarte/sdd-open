@@ -160,9 +160,9 @@ s4: 57 testes OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PE
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-21 · sdd/bin/adversarial-review.sh
-**VERDICT do advisor:** APROVADO na rodada 8: revisor sem achados, 1 achado do auditor rebatido com prova (`sdd-fluxo.sh loop`: PRONTO), conferida sobre o código final
+**VERDICT do advisor:** APROVADO na rodada 9: revisor e auditor sem achados (`sdd-fluxo.sh loop`: PRONTO), conferida sobre o código final
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md`
-**Proveniência:** revisor `codex` (gpt-6.1-sol) na D1 e nas 8 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` em todas (chave carregada só no comando); nenhuma engine trocada; revisor2 dispensado em todas (sem superfície de risco)
+**Proveniência:** revisor `codex` (gpt-6.1-sol) na D1 e nas 9 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` em todas (chave carregada só no comando); nenhuma engine trocada; revisor2 dispensado em todas (sem superfície de risco)
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -191,6 +191,7 @@ s4: 57 testes OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PE
 | 7 | R1: investigação lida por link simbólico perdia o aviso do nome do repositório | MED | APLICADA | `EXTERNAL_REVIEW_20261222-063622`; `test_investigacao_lida_por_link_simbolico_tambem_avisa`, vermelho antes |
 | 8 | N1 (auditor): tabela do topo daria a data e a versão | HIGH | REBATIDA_EVIDENCIA | `EXTERNAL_REVIEW_20261222-065558`; `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R8-N1.log` |
 | 8 | sem achados do revisor | - | - | `EXTERNAL_REVIEW_20261222-065558` |
+| 9 | sem achados (revisor e auditor), sobre os testes ajustados para o Windows | - | - | `EXTERNAL_REVIEW_20261222-092132` |
 
 ---
 
@@ -210,6 +211,7 @@ s4: 57 testes OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PE
 | 2 | o vermelho antes do código não foi gravado no começo | refeito numa cópia `git archive abe70f68` com o teste final, com a nota no log (como na s3) | pequeno |
 | 3 | o 1º Verify Gate reprovou: `test_f33s3_roadmap_quadro.AT002_Json` (o `%cs` no leitor) | trocado por `%cd --date=short`; vermelho e verde em `GATE-CS.antes.log` e `GATE-CS.log`; o 1º gate guardado em `GATE-1.log` | pequeno |
 | 4 | `test_python_resolver.Limpeza` falha nesta sessão (a guarda de `rm` no PATH da sessão) | falha igual numa cópia limpa da `origin/main` (`evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/RESOLVER-MAIN.log`); fora do raio da fatia | nenhum |
+| 7 | a 1ª publicação foi barrada pela CI do Windows: `AT001_Extra.test_nome_reservado_e_nome_vazio_recusados` (o Git Bash expande `***` como curinga) e `AT003_Recusas.test_recusas_sem_commit` (a quebra de linha não chega inteira num argumento) | o nome vazio passou a `!!!`, e o caso da quebra de linha roda só fora do Windows; o código não mudou; a tag v2.65.0 é recriada no commit corrigido | pequeno |
 | 6 | o gate final (sobre o código das 8 rodadas) saiu 2 só com o `test_python_resolver.Limpeza` (4671 de 4672) | dispensado pelo Roberto em 2026-12-22 (WAIVED, teste vermelho comprovadamente pré-existente; o registro no ledger da release) | nenhum |
 | 5 | no 2º gate, `test_f75_chave_e_data.Volta` (sinal na leitura da chave, sensível a tempo) falhou em 32,8 s; no 1º gate passou em 3,0 s | não usa arquivo desta fatia; sozinho passa 3 vezes em 0,85 s (`evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/F75-VOLTA.log`) | nenhum |
 

@@ -17,7 +17,7 @@ import shutil
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, SEM_SYMLINK, Sandbox
+from apoio import BASH, RAIZ, SEM_SYMLINK, WINDOWS, Sandbox
 import test_f34_sdd_investigar as f34
 import test_f38_ficha_da_frente as f38
 import test_f62_anexo as s1
@@ -130,7 +130,8 @@ class AT001_Extra(Base):
 
     def test_nome_reservado_e_nome_vazio_recusados(self):
         antes = self.commits_main()
-        for nome in ("con", "***"):
+        # CI do Windows da v2.65.0: o Git Bash expande "***" como curinga de arquivo; "!!!" também fica vazio e não é
+        for nome in ("con", "!!!"):
             rc, out = self.grava("investigacao", "F1", "--de", self.arquivo("x.md", "# x\n"), "--nome", nome, "--push")
             self.assertEqual(rc, 2, out)
         self.assertEqual(self.commits_main(), antes)
@@ -201,11 +202,13 @@ class AT003_Recusas(Base):
             (("F2", "--para", "sdd/investigacoes/F1.md", "--retirar"), 2, "não aponta"),
             (("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "   "), 2, "vazia"),
             (("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "x" * 301), 2, "301 caracteres"),
-            (("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "a\nb"), 64, "quebra de linha"),
             (("F2", "--para", "sdd/investigacoes/F1.md"), 64, "--texto"),
             (("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "x", "--retirar"), 64, "um dos dois"),
             (("F2", "--texto", "x"), 64, "--para"),
         )
+        if not WINDOWS:
+            # CI do Windows da v2.65.0: a quebra de linha não chega inteira num argumento pelo Git Bash
+            casos += ((("F2", "--para", "sdd/investigacoes/F1.md", "--texto", "a\nb"), 64, "quebra de linha"),)
         for args, rc_esperado, termo in casos:
             with self.subTest(args=args[:3]):
                 rc, out = self.apontamento(*args, "--push")

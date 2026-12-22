@@ -920,7 +920,9 @@ def cmd_seguir():
                 ok, motivo = advisor_ledger_aceito(design)
                 if not ok:
                     if not ledger(ler(design)):
-                        motivo += " (nem concluída em %s)" % os.path.relpath(caminho_ledger_revisao(raiz, feat), raiz)
+                        # sempre com barra normal: no Windows o relpath devolve `sdd\\reviews\\…` (CI da release)
+                        motivo += " (nem concluída em %s)" % os.path.relpath(
+                            caminho_ledger_revisao(raiz, feat), raiz).replace("\\", "/")
                     para(motivo, True)
     de, para_doc = DOC[fase], DOC[prox]
     print("✅ %s %s → seguindo para %s %s (%s)"

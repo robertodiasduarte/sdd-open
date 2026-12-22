@@ -238,7 +238,7 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   `--para <new file outside any git repository>`: only the chosen items (with the table header) or sections, a header
   with the front, the date and the code version (never the repository or file name), through `docs-varredura`; the
   person reads it whole before attaching it at the destination. `quadro` and `--json` never read these files; an old
-  `roadmap.sh` lint warns about the extra investigations without failing. Needs package `v2.65.0` or newer.
+  `roadmap.sh` lint warns about the extra investigations without failing. Needs package `v2.67.0` or newer.
 - **Writer version.** In every verb, with or without `--push`, the writer and the neighbours it runs (`roadmap.sh`,
   `decisoes.py`, `fatias.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` and `.py`) are compared with `sdd/bin/<name>` of `origin/<default>`: equal to
   an old version in its history ⇒ 2, nothing sent (update the folder: `git pull`, or `git merge origin/<default>` in a
