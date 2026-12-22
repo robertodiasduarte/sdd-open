@@ -1,4 +1,5 @@
-$ (árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos) SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at010 test_f88_s2_classe_condicionais
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at010 test_f88_s2_classe_condicionais)
+# árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos copiados
 FAIL: test_at010_review_design_ignora_o_manifest_cercado (test_f88_s2_classe_condicionais.AT010Cerca) (cerca='4 crases com uma de 3 dentro')
 FAIL: test_at010_review_design_ignora_o_manifest_cercado (test_f88_s2_classe_condicionais.AT010Cerca) (cerca='em comentário')
 FAIL: test_at010_seguir_ignora_o_advisor_ledger_cercado (test_f88_s2_classe_condicionais.AT010Cerca) (cerca='4 crases com uma de 3 dentro')

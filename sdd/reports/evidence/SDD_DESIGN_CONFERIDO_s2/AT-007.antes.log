@@ -1,4 +1,5 @@
-$ (árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos) SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at007 test_f88_s2_classe_condicionais
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at007 test_f88_s2_classe_condicionais)
+# árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos copiados
 FAIL: test_at007_molde_contrato_e_skills_trazem_a_classe (test_f88_s2_classe_condicionais.AT007Molde)
 FAIL: test_at007_o_exemplo_do_molde_preenchido_passa_no_lint (test_f88_s2_classe_condicionais.AT007Molde)
 Ran 2 tests in 0.046s

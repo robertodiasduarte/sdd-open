@@ -1,0 +1,94 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at008 test_f88_s2_classe_condicionais
+# sabotagem: sdd/bin/sdd-fluxo.sh: «if meta_sha not in ("", "-") and meta_sha != sha_concl and not aplicada_na_rodada:» → «if False:» (cópia de HEAD 700d8ffc)
+# sem a sabotagem: exit 0
+.FFFF..F..
+======================================================================
+FAIL: test_at008_hash_diferente_sem_aplicada_nao_conclui (test_f88_s2_classe_condicionais.AT008Loop.test_at008_hash_diferente_sem_aplicada_nao_conclui) (caso='diferente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WC569D/copia/tests/test_f88_s2_classe_condicionais.py", line 427, in test_at008_hash_diferente_sem_aplicada_nao_conclui
+    self.assertEqual(rc, esperado, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 10 : ESTADO: PRONTO
+rodada: D1 de 3
+graves_abertos: 0
+aplicadas: 0
+rebatidas: 0
+conclusão: concluída: rodada=D1 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838 EXTERNAL_REVIEW_20261222-000000
+RESULTADO: PRONTO
+→ siga para o avaliador ou para a release.
+
+
+======================================================================
+FAIL: test_at008_hash_diferente_sem_aplicada_nao_conclui (test_f88_s2_classe_condicionais.AT008Loop.test_at008_hash_diferente_sem_aplicada_nao_conclui) (caso='outro DESIGN no META')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WC569D/copia/tests/test_f88_s2_classe_condicionais.py", line 427, in test_at008_hash_diferente_sem_aplicada_nao_conclui
+    self.assertEqual(rc, esperado, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 10 : ESTADO: PRONTO
+rodada: D1 de 3
+graves_abertos: 0
+aplicadas: 0
+rebatidas: 0
+conclusão: concluída: rodada=D1 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838 EXTERNAL_REVIEW_20261222-000000
+RESULTADO: PRONTO
+→ siga para o avaliador ou para a release.
+
+
+======================================================================
+FAIL: test_at008_hash_diferente_sem_aplicada_nao_conclui (test_f88_s2_classe_condicionais.AT008Loop.test_at008_hash_diferente_sem_aplicada_nao_conclui) (caso='APLICADA de outra rodada')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WC569D/copia/tests/test_f88_s2_classe_condicionais.py", line 427, in test_at008_hash_diferente_sem_aplicada_nao_conclui
+    self.assertEqual(rc, esperado, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 10 : ESTADO: PRONTO
+rodada: D1 de 3
+graves_abertos: 0
+aplicadas: 0
+rebatidas: 0
+conclusão: concluída: rodada=D1 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838 EXTERNAL_REVIEW_20261222-000000
+RESULTADO: PRONTO
+→ siga para o avaliador ou para a release.
+
+
+======================================================================
+FAIL: test_at008_hash_diferente_sem_aplicada_nao_conclui (test_f88_s2_classe_condicionais.AT008Loop.test_at008_hash_diferente_sem_aplicada_nao_conclui) (caso='no teto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WC569D/copia/tests/test_f88_s2_classe_condicionais.py", line 427, in test_at008_hash_diferente_sem_aplicada_nao_conclui
+    self.assertEqual(rc, esperado, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 20 : ESTADO: PRONTO
+rodada: D3 de 3
+graves_abertos: 0
+aplicadas: 0
+rebatidas: 0
+conclusão: concluída: rodada=D3 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838 EXTERNAL_REVIEW_20261222-000000
+RESULTADO: PRONTO
+→ siga para o avaliador ou para a release.
+
+
+======================================================================
+FAIL: test_at008_dois_designs_com_o_mesmo_nome_e_a_chave_igual_a_do_loop (test_f88_s2_classe_condicionais.AT008Revisao.test_at008_dois_designs_com_o_mesmo_nome_e_a_chave_igual_a_do_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WC569D/copia/tests/test_f88_s2_classe_condicionais.py", line 524, in test_at008_dois_designs_com_o_mesmo_nome_e_a_chave_igual_a_do_loop
+    self.assertEqual(rc, 10, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 10 : ESTADO: PRONTO
+rodada: D1 de 3
+graves_abertos: 0
+aplicadas: 0
+rebatidas: 0
+conclusão: concluída: rodada=D1 design_sha256=d6892eacc88ccc7d3148c6af8c3cf322ef6aafc06970e27176b957c8037c47e8 EXTERNAL_REVIEW_20261222-000000
+RESULTADO: PRONTO
+→ siga para o avaliador ou para a release.
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.413s
+
+FAILED (failures=5)
+[exit=1]

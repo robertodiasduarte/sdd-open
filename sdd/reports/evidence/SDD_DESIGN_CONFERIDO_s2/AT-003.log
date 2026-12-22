@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at003 test_f88_s2_classe_condicionais)
+# árvore: HEAD dab3e4b7
+Ran 2 tests in 15.242s
+OK
+[exit=0]

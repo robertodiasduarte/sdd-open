@@ -1,4 +1,5 @@
-$ (árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos) SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at005 test_f88_s2_classe_condicionais
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at005 test_f88_s2_classe_condicionais)
+# árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos copiados
 FAIL: test_at005_8_colunas_contam_igual_e_linha_fora_do_formato_e_n_d (test_f88_s2_classe_condicionais.AT005Custo)
 Ran 1 test in 0.516s
 FAILED (failures=1)

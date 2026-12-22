@@ -8,6 +8,7 @@ revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
 revisor2: dispensado rodada=D4 — sem superfície de risco
+revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 32 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -19,4 +20,7 @@ revisor2: dispensado rodada=D4 — sem superfície de risco
 | R2 | HIGH | APLICADA | rodada=D3 | DESIGN v1.3, Decision 5: a revisão do código não ganha o campo `design_sha256`, como no DEFINE (caso no AT-008) | nao | EXTERNAL_REVIEW_20261222-154206 | contradiz-contexto |
 | N1 | HIGH | APLICADA | rodada=D3 | DESIGN v1.3, Decision 5 e Pattern 2: `chave_design` é a mesma fórmula nos dois scripts; teste com `./` e com o `loop` numa subpasta (AT-008) | nao | EXTERNAL_REVIEW_20261222-154206 | — |
 | R1 | MED | APLICADA | rodada=D4 | DESIGN v1.4, Test Strategy (regressão): exit 0 sem exceção; a rodada válida é a do Terminal ou a da CI | nao | EXTERNAL_REVIEW_20261222-174143 | contradiz-contexto |
+| R1 | MED | REBATIDA_EVIDENCIA | rodada=1 | `sdd/config.yaml` não está em commit nenhum (`git ls-files sdd/config.yaml` vazio): é o arquivo local da pasta, que nunca recebe `git add`; entrou só no diff congelado, que leva arquivo não rastreado | nao | EXTERNAL_REVIEW_20261222-181917 | — |
+| R2 | MED | REBATIDA_EVIDENCIA | rodada=1 | o diff é congelado com `--no-renames` (`adversarial-review.sh:424` e `:431`): renomeação vira um bloco de exclusão e um de criação, cada um com `a/<chave> b/<chave>` | nao | EXTERNAL_REVIEW_20261222-181917 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `raiz_de` está definida em `sdd-fluxo.sh:170`, no mesmo bloco Python (148 a 1073) do `loop`; os 7 testes `test_at008_*` passam por essa linha | nao | EXTERNAL_REVIEW_20261222-181917 | — |
 concluída: rodada=D4 design_sha256=bb12a46006b415c02de2622e6056e1cddd419c1d2c08b7f110a25ff0b2961468 EXTERNAL_REVIEW_20261222-174143
