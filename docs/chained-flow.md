@@ -48,7 +48,10 @@ decision question has one mark with the right label, exactly one recommended opt
 
 `sdd-fluxo.sh seguir <fase> <DEFINE> <próxima>` prints that line (exit `0`) only when the chain is on,
 the phase document is `Ready for …`, the Verify Gate block is valid, the DEFINE has no open question and,
-for the DESIGN, the required review is recorded in the Advisor Ledger with no open HIGH note. Otherwise it
+for the DESIGN, the required review is concluded for the current DESIGN: the `concluída:` line that
+`sdd-fluxo.sh loop --rodada D<n> --design` writes to the review ledger (`sdd/reviews/LEDGER_REVISAO_<F>.md`), with
+the hash of the DESIGN as it is now and no HIGH note of that round left applied or open; without that line, the
+DESIGN's Advisor Ledger (web mode and older DESIGNs) with no open HIGH note. Otherwise it
 exits `1` with the reason (`PARAR: …`) and the skill shows the next step. Before the line, the phase
 summary carries the receipt (`**Decidi sozinho:**`, one line per decision: what, why, how to undo it).
 

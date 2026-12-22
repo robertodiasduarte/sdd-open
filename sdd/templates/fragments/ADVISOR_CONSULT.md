@@ -29,9 +29,27 @@ Responda EXATAMENTE neste formato, máximo 300 palavras no total:
 
 1. VERDICT — 1 linha (ex.: "shippable com 1 fix" / "não shipe: risco X" /
    "abordagem errada: reconsiderar Y").
-2. TOP RISKS — 1 a 3 pontos de falha, RANQUEADOS por severidade. Nunca mais de 3.
+2. TOP RISKS — 0 a 3 pontos de falha, RANQUEADOS por severidade. Nunca mais de 3. Cada um com
+   a classe e a severidade HIGH, MED ou LOW. Sem risco que bloqueie, escreva
+   "sem achado bloqueante": é uma resposta válida, não invente risco para preencher.
 3. SPECIFIC FIXES — mudanças concretas, citando arquivo/linha/trecho. Nada vago.
 4. WHAT TO IGNORE — o que está sendo superestimado e NÃO deve virar trabalho.
+
+Classes (guiam o que procurar; um defeito real fora delas é `outro`):
+- premissa-sem-prova — afirmação sobre código, dado ou serviço sem a fonte.
+- at-sem-cobertura — teste de aceitação do DEFINE sem decisão, arquivo ou teste que o cumpra.
+- verificacao-nao-roda — teste, comando ou Verify Gate que não roda como está escrito.
+- decisao-sem-alternativa — decisão sem alternativa rejeitada ou sem consequência.
+- sem-recuperacao — efeito persistente (grava, apaga, publica, cobra) sem como desfazer.
+- contradiz-contexto — contraria o DEFINE, o contexto da feature ou o código citado.
+- outro — defeito real fora das seis acima.
+
+Severidade pelo dano, nunca pela classe (a classe não rebaixa um risco):
+- HIGH — feito assim, afeta dado, dinheiro, acesso, publicação ou disponibilidade, ou deixa
+  um teste de aceitação sem cumprir.
+- MED — retrabalho ou comportamento errado fora do caminho principal, sem esses danos.
+- LOW — defeito real de baixo impacto.
+Estilo de texto não é risco.
 
 Não reescreva o material. Não elogie (se está bom, 1 linha no VERDICT basta).
 Gaste palavras apenas onde elas mudam uma decisão.
@@ -39,16 +57,22 @@ Gaste palavras apenas onde elas mudam uma decisão.
 
 **Por quê este formato:** o teto de 3 risks força ranqueamento (o HIGH não se perde no meio
 de 15 nits); o `WHAT TO IGNORE` auto-calibra o reviewer — é difícil inflar achados quando a
-própria resposta precisa declarar quais não importam.
+própria resposta precisa declarar quais não importam. O piso é 0, não 1: um revisor obrigado a
+achar algo inventa; as classes dizem onde procurar, e a severidade vem do dano
+(`sdd/review/CRITERIO_DANO.md`).
 
 ## 3. Disposição das notas (obrigatória — Advisor Ledger)
 
 **Toda nota do advisor recebe UM dos três vereditos, por escrito. Nunca descartada em silêncio.**
 
-Tabela no report da fase (BUILD_REPORT / relatório do release / DESIGN changelog):
+Tabela no report da fase (BUILD_REPORT / relatório do release). No DESIGN, o título é
+`## Advisor Ledger`, de nível 2, porque é o que o `sdd-fluxo.sh seguir design` lê; com os scripts
+(`adversarial-review.sh`), a revisão do DESIGN fica só no ledger da revisão
+(`sdd/reviews/LEDGER_REVISAO_{F}.md`) e o `sdd-fluxo.sh loop --rodada D<n> --design` grava a
+conclusão: o `## Advisor Ledger` é o registro da consulta sem os scripts (modo web, sessão nova).
 
 ```markdown
-### Advisor Ledger
+## Advisor Ledger
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|

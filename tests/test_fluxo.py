@@ -810,7 +810,8 @@ class LoopF10(Base):
 class Base_Drive(Sandbox):
     DESIGN = ("# DESIGN: X\n\n## Metadata\n\n| Attribute | Value |\n|---|---|\n| **Status** | Ready for Build |\n\n## Key Decisions\n\n### Decision 1: x\n\nx\n\n"
               "## File Manifest\n\n| # | File | Action | Purpose | Agent / Owner | Dependencies |\n|---:|---|---|---|---|---|\n"
-              "| 1 | `a` | Modify | x | (general) | None |\n\n**Total Files:** 1\n")
+              "| 1 | `a` | Modify | x | (general) | None |\n\n**Total Files:** 1\n"
+              "\n## Landmines aplicáveis\n\n| LM | Onde | Resposta |\n|---|---|---|\n| LM-001 | a | x |\n\n## Testing Strategy\n\n| AT | Teste |\n|---|---|\n| AT-001 | t |\n")   # F88: seções que o lint exige
 
     def setUp(self):
         super().setUp()

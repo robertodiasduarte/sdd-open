@@ -46,7 +46,10 @@ nenhuma opção "Outro".
 
 `sdd-fluxo.sh seguir <fase> <DEFINE> <próxima>` só imprime essa linha (exit `0`) quando o encadeamento
 está ligado, o documento da fase está em `Ready for …`, o bloco do Verify Gate é válido, não há dúvida
-aberta no DEFINE e, no DESIGN, a revisão exigida está registrada no Advisor Ledger sem nota HIGH aberta.
+aberta no DEFINE e, no DESIGN, a revisão exigida está concluída para o DESIGN atual: a linha `concluída:` que o
+`sdd-fluxo.sh loop --rodada D<n> --design` grava no ledger da revisão (`sdd/reviews/LEDGER_REVISAO_<F>.md`), com o
+hash do DESIGN como ele está agora e nenhuma nota HIGH daquela rodada aplicada ou aberta; sem essa linha, o Advisor
+Ledger do DESIGN (o modo web e os DESIGNs antigos) sem nota HIGH aberta.
 Senão, sai `1` com o motivo (`PARAR: …`) e a skill mostra o Próximo passo. Antes da linha, o resumo da
 fase traz o recibo:
 

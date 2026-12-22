@@ -43,11 +43,16 @@ def define(cmd="echo x >> gate.calls; test -f .verde", kind="test", fallback="�
             "  pass_when: \"exit 0\"\n  threshold: \"—\"\n  manual_fallback: \"" + fallback + "\"\n```\n")
 
 
+# F88: o design-lint passou a exigir as duas seções com dados.
+LANDMINES_E_TESTES = "\n## Landmines aplicáveis\n\n| LM | Onde | Resposta |\n|---|---|---|\n| LM-001 | a | x |\n\n## Testing Strategy\n\n| AT | Teste |\n|---|---|\n| AT-001 | t |\n"
+
+
 def design(arquivos=("a", "b"), acao="Modify", ledger=""):
     linhas = "".join("| %d | `%s` | %s | x | (general) | None |\n" % (k + 1, a, acao) for k, a in enumerate(arquivos))
     return ("# DESIGN: F\n\n## Metadata\n\n| Attribute | Value |\n|---|---|\n| **Status** | Ready for Build |\n\n## Key Decisions\n\n"
             "### Decision 1: x\n\nx\n\n## File Manifest\n\n| # | File | Action | Purpose | Agent / Owner | Dependencies |\n"
-            "|---:|---|---|---|---|---|\n" + linhas + "\n**Total Files:** %d\n" % len(arquivos) + ledger)
+            "|---:|---|---|---|---|---|\n" + linhas + "\n**Total Files:** %d\n" % len(arquivos)
+            + LANDMINES_E_TESTES + ledger)
 
 
 class Base(Sandbox):

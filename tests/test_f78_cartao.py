@@ -34,6 +34,12 @@ FATIAS = ("# Fatias da frente F2\n\n- s1 · Editor · escrever e publicar um pos
 DEFINE = "# DEFINE: F2_BLOG\n\n> Publicar posts sem programador.\n> Com agenda.\n\n## Problem Statement\n\nNinguém publica.\n"
 DESIGN = """# DESIGN
 
+## Metadata
+
+| Attribute | Value |
+|---|---|
+| **Status** | Ready for Build |
+
 ## File Manifest
 
 | # | Arquivo | Ação | Propósito | Dependências |
@@ -45,7 +51,19 @@ DESIGN = """# DESIGN
 | 5 | `tests/t.py` | Create | os testes | 4 |
 
 **Total Files:** 5
-"""
+
+## Landmines aplicáveis
+
+| LM | Onde | Resposta |
+|---|---|---|
+| LM-001 | src | x |
+
+## Testing Strategy
+
+| AT | Teste |
+|---|---|
+| AT-001 | t |
+"""   # F88: Metadata, Landmines e Testing Strategy que o design-lint exige
 ITENS = ["src/post.py", "src/post.py.txt", "src/agenda.py", "src/tela.py", "tests/t.py"]
 
 

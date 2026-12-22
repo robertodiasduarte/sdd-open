@@ -68,9 +68,12 @@ class SaidaCp1252(Sandbox):
         super().setUp()
         self.env_cp = dict(self.env, PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
         self.escreve(self.tmp, "DESIGN_X.md",
-                     "# D\n\n## Key Decisions\n\n### Decision 1: x\n\ntexto\n\n## File Manifest\n\n"
+                     "# D\n\n## Metadata\n\n| Attribute | Value |\n|---|---|\n| **Status** | Ready for Build |\n\n"
+                     "## Key Decisions\n\n### Decision 1: x\n\ntexto\n\n## File Manifest\n\n"
                      "| # | File | Action | Purpose | Dependencies |\n|---|---|---|---|---|\n"
-                     "| 1 | `a.py` | Create | ação | — |\n\n**Total Files:** 1\n")
+                     "| 1 | `a.py` | Create | ação | — |\n\n**Total Files:** 1\n\n"
+                     "## Landmines aplicáveis\n\n| LM | Onde | Resposta |\n|---|---|---|\n| LM-001 | a.py | x |\n\n"
+                     "## Testing Strategy\n\n| AT | Teste |\n|---|---|\n| AT-001 | t |\n")
         (self.tmp / "vazia").mkdir()
 
     def chama(self, rel: str, *args: str) -> tuple[int, str]:
@@ -80,6 +83,7 @@ class SaidaCp1252(Sandbox):
     def test_os_scripts_imprimem_o_caractere_e_saem_com_o_exit_de_sempre(self):
         casos = (
             ("sdd/bin/design-lint.py", ("DESIGN_X.md",), 0, "✅ DESIGN_X.md: DESIGN válido"),
+            ("sdd/bin/design-lint.py", ("DESIGN_X.md",), 0, "⚠️ DESIGN_X.md: Decision 1 sem"),   # F88: aviso
             ("sdd/bin/handoff-lint.py", ("DESIGN_X.md",), 1, "🛑 DESIGN_X.md: o 1º título não é"),
             ("sdd/bin/skill-lint.py", ("vazia",), 1, "🛑 vazia: não consegui ler"),
             ("sdd/bin/kb-dominios.py", ("DESIGN_X.md",), 1, "🛑 DESIGN_X.md: falta a linha **KB Domains**"),

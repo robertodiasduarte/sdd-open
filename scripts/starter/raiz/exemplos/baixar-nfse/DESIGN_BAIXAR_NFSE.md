@@ -261,6 +261,12 @@ Projeto novo: todos os caminhos abaixo são criados pelo Build dentro de `extens
 
 ---
 
+## Landmines aplicáveis
+
+Este exemplo não passou pela varredura do playbook de landmines (o projeto do aluno ainda não tem esse playbook), então nenhuma landmine está registrada: 0 aplicáveis. Num projeto com o playbook, entra aqui uma linha por landmine que toca os arquivos do File Manifest, com a fonte e o veredito.
+
+---
+
 ## Code Patterns
 
 Os trechos definem contratos. O restante é implementado no Build.

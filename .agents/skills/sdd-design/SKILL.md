@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.16.0"
+  version: "2.17.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "2"
@@ -14,9 +14,9 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.16.0 · dez/2026`
+`sdd-design v2.17.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.16.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.17.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -35,7 +35,7 @@ Quem usa esta skill, em geral, nunca usou git nem terminal.
 | 1 | Ler | 1 |
 | 2 | Decisões | 2 e 3 |
 | 3 | Componentes e arquivos | 4 e 4.5 |
-| 4 | Fluxo, testes e erros | 5, 5.5 e 6 |
+| 4 | Fluxo, testes e erros | 5, 5.5, 5.7, 5.8 e 6 |
 | 5 | Gravar | 7 |
 | 6 | Conferir | 8 |
 
@@ -133,7 +133,8 @@ pergunte — o Design não decide isso sozinho:
 Extraia o flag **LLM Prompts** do DEFINE. Ausente ou em branco → ambíguo: pergunte antes de
 seguir. Com `false`, rode um re-check silencioso (nomes de provedor, "prompt", paths de
 prompt no escopo); hits → pergunte: corrigir o DEFINE, confirmar falso positivo, ou virar o
-flag neste DESIGN (anotando em Revision History). Com o encadeamento ligado
+flag neste DESIGN, anotando no Revision History na forma `LLM Prompts: false → true` (ou `true → false`): é essa forma
+que o `design-lint.py` lê para saber o flag que vale. Com o encadeamento ligado
 (`bash sdd/bin/sdd-fluxo.sh estado` sai 0), essas perguntas são de rotina: flag ausente vira `true`
 (o lado conservador), re-check com hits vira `true`, e os ajustes de verificabilidade que a revisão do
 DESIGN propõe (o contrato de aceite, `sdd-build/references/contexto-fresco.md`, modo `contrato`) são aceitos; cada uma vira uma linha `[auto] <decisão> — porque <…> · para
@@ -253,9 +254,13 @@ descartável e espera o teste do AT vermelho (`web/references/disciplina-de-test
 ### 8. Conferir
 
 `python3 sdd/bin/design-lint.py sdd/features/DESIGN_{FEATURE}.md` sobre o arquivo gravado: títulos
-`### Decision N: <nome>` em sequência, `**Total Files:**` igual às linhas do manifest, dependências sem
-ciclo, nenhum placeholder e, com a seção de prompts, o inventário completo. Vermelho ⇒ corrija o DESIGN e rode de novo antes de entregar.
-Um `⚠️` de segurança (item aplicado no Define sem a seção `## Segurança`) não reprova: escreva a seção e rode de novo.
+`### Decision N: <nome>` em sequência; o manifest lido como o `sdd-drive.sh` lê (a 1ª tabela, com `File` ou `Arquivo`
+no cabeçalho, `#` inteiro e único, `**Total Files:**` igual às linhas de dados, dependências pela coluna
+`Dependencies` e sem ciclo); `## Landmines aplicáveis` com linha de tabela ou `0 aplicáveis`; `## Testing Strategy`
+com linha de tabela; o Status começando por `Ready for Build`; `## LLM Prompts` quando o flag que vale é `true`, com o
+inventário completo; nenhum placeholder. Vermelho ⇒ corrija o DESIGN e rode de novo antes de entregar.
+Os `⚠️` não reprovam: item de segurança aplicado no Define sem a seção `## Segurança`, AT do DEFINE que o DESIGN não
+cita, decisão sem algum campo do ADR, documento acima de 800 linhas. Trate cada um e rode de novo.
 
 ## Review adversarial do DESIGN (recomendado)
 
@@ -285,11 +290,15 @@ computador e conduz o aluno:
 
  Exit 0 ⇒ passe a pasta ao `bash sdd/bin/sdd-fluxo.sh loop --review <pasta> …`; 65 a 68 ⇒
 repasse o `RESULTADO:` e o `→` (credencial, CLI ausente, auditor igual ao revisor, resposta fora do
-formato — que nunca é "zero achados"). O contrato de resposta segue
-`sdd/templates/fragments/ADVISOR_CONSULT.md`. Toda nota recebe **APLICADA ·
-REBATIDA_EVIDENCIA (com arquivo:linha) · REBATIDA_ESCOPO** no Advisor Ledger do DESIGN e, para a conta da
-revisão, também no ledger da revisão (`sdd/reviews/LEDGER_REVISAO_{FEATURE}.md`) com `rodada=D<n>` (D1, D2…).
-Nunca descartada em silêncio. Com uma engine só, rode com `--um-engine`: a revisão registra
+formato — que nunca é "zero achados"). Na revisão do DESIGN, o revisor recebe também o
+guia `sdd/review/prompts/v2/reviewer-design.md` (classes do que procurar, severidade pelo dano, zero achados válido).
+Toda nota recebe **APLICADA · REBATIDA_EVIDENCIA (com arquivo:linha) · REBATIDA_ESCOPO** num registro só: o ledger da
+revisão (`sdd/reviews/LEDGER_REVISAO_{FEATURE}.md`), com `rodada=D<n>` (D1, D2…). Nunca descartada em silêncio. Depois,
+`bash sdd/bin/sdd-fluxo.sh loop --review <pasta> --ledger sdd/reviews/LEDGER_REVISAO_{FEATURE}.md --rodada D<n>
+--design sdd/features/DESIGN_{FEATURE}.md`: CONTINUAR ⇒ corrija e rode a rodada seguinte; PRONTO ⇒ ele grava no ledger a
+conclusão com o hash do DESIGN, que o `seguir` e a release leem. Edite o DESIGN depois da conclusão e o `seguir` pede a
+rodada seguinte. O `## Advisor Ledger` do DESIGN (`sdd/templates/fragments/ADVISOR_CONSULT.md`) é o registro da revisão
+sem os scripts: a sessão nova abaixo e o modo web. Com uma engine só, rode com `--um-engine`: a revisão registra
 `diversidade: nenhuma` — mais fraca, mas honesta. Sem engine nenhuma, use uma **sessão nova** do
 agente como revisor. Se esta sessão não abre o papel fresco
 sozinha, grave o brief em `sdd/reports/briefs/BRIEF_revisor-design_{FEATURE}.md`, rode
@@ -354,7 +363,8 @@ desliga nesta chamada (`--parar`).
 
 Nesta skill: `seguir design sdd/features/DEFINE_{FEATURE}.md build`, depois da revisão do DESIGN
 quando `bash sdd/bin/sdd-fluxo.sh review-design sdd/features/DESIGN_{FEATURE}.md` diz que ela é
-exigida (exit 0 ou 64); o `seguir` confere que ela foi registrada no Advisor Ledger.
+exigida (exit 0 ou 64); o `seguir` confere a conclusão no ledger da revisão (com o hash do DESIGN atual) ou, sem ela,
+o Advisor Ledger.
 
 ---
 

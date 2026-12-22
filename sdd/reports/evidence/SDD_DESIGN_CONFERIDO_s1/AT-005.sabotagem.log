@@ -1,0 +1,53 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f88_design_conferido.AT005Conclusao
+# sabotagem: sdd/bin/sdd-fluxo.sh: «if est == "PRONTO" and design_arg:» → «if design_arg:» (cópia de HEAD 980c63a1)
+# sem a sabotagem: exit 0
+...
+======================================================================
+FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='CONTINUAR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
+    self.assertEqual(ler(led), antes)
+AssertionError: '# Le[220 chars]0 |\nconcluída: rodada=D1 design_sha256=07caf3[88 chars]00\n' != '# Le[220 chars]0 |\n'
+  # Ledger da revisão — X
+  
+  | achado | sev | veredito | rodada | evidência | dano | revisão |
+  |---|---|---|---|---|---|---|
+  | R1 | HIGH | APLICADA | rodada=D1 | tests/test_x.py:1 cobre | nao | EXTERNAL_REVIEW_20261221-000000 |
+- concluída: rodada=D1 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838 EXTERNAL_REVIEW_20261221-000000
+
+
+======================================================================
+FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='BLOQUEADO')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
+    self.assertEqual(ler(led), antes)
+AssertionError: '# Le[116 chars]--|\nconcluída: rodada=D3 design_sha256=07caf3[88 chars]00\n' != '# Le[116 chars]--|\n'
+  # Ledger da revisão — X
+  
+  | achado | sev | veredito | rodada | evidência | dano | revisão |
+  |---|---|---|---|---|---|---|
+- concluída: rodada=D3 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838 EXTERNAL_REVIEW_20261221-000000
+
+
+======================================================================
+FAIL: test_at005_outros_estados_nao_gravam (test_f88_design_conferido.AT005Conclusao) (estado='AGUARDANDO_RECIBO')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.vL3xF8/copia/tests/test_f88_design_conferido.py", line 367, in test_at005_outros_estados_nao_gravam
+    self.assertEqual(ler(led), antes)
+AssertionError: '# Le[230 chars]0 |\nconcluída: rodada=D1 design_sha256=07caf3[88 chars]00\n' != '# Le[230 chars]0 |\n'
+  # Ledger da revisão — X
+  
+  | achado | sev | veredito | rodada | evidência | dano | revisão |
+  |---|---|---|---|---|---|---|
+  | R1 | HIGH | REBATIDA_EVIDENCIA | rodada=D1 | tests/test_x.py:1 cobre | nao | EXTERNAL_REVIEW_20261221-000000 |
+- concluída: rodada=D1 design_sha256=07caf3205d54b168ff9bd4f46debb32198782cfeed1f65a4f4a14d85125e9838 EXTERNAL_REVIEW_20261221-000000
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.869s
+
+FAILED (failures=3)
+[exit=1]

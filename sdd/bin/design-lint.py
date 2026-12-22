@@ -8,9 +8,15 @@ Regras:
   - `## Key Decisions` presente, com ≥1 decisão; todo título `###` dentro dela é
     `### Decision N: <nome>`, com N = 1, 2, 3… em ordem. Outras ferramentas leem esses títulos:
     renomear (`### Decisão 1`, `### ADR-1`) quebra quem lê.
-  - `## File Manifest` com ≥1 linha de dados (`| 1 | …`), `**Total Files:** N` igual ao número de
-    linhas, e a última coluna (Dependencies) citando só linhas que existem, sem a própria linha e sem
-    ciclo (`None`, `—` e vazio = sem dependência). Ciclo deixa o build sem ordem possível.
+  - `## File Manifest` lido como o `sdd-drive.sh` lê (F88): só a 1ª tabela da seção, com `File` ou `Arquivo` no
+    cabeçalho; cada linha de dados (depois do separador) com `#` inteiro e único e o arquivo preenchido;
+    `**Total Files:** N` igual ao número de linhas de dados, que é o número de tarefas do drive. Dependencies é a
+    coluna `Dependencies` ou `Dependências` do cabeçalho (sem ela, a última) e cita só linhas que existem, sem a
+    própria linha e sem ciclo (`None`, `—` e vazio = sem dependência). Ciclo deixa o build sem ordem possível.
+  - O obrigatório pela forma (F88): `## Landmines aplicáveis` com linha de dados de tabela ou o texto `0 aplicáveis`;
+    `## Testing Strategy` com linha de dados de tabela; o Status da tabela de `## Metadata` começando por
+    `Ready for Build`; e `## LLM Prompts` quando o flag efetivo é `true` (o da linha `LLM Prompts` do DEFINE ao lado,
+    trocado pela última virada `LLM Prompts: true → false`, ou `false → true`, do `## Revision History`).
   - Com a seção `## LLM Prompts` (só existe quando o DEFINE tem o flag `true`): o subtítulo `### Inventário`
     com as colunas Tipo, Versão, Completeness e Refator de? e ≥1 linha; Tipo é one-shot, loop ou ferramenta.
     Cada linha one-shot ou loop tem um bloco `#### Prompt N:` (pareado na ordem), com Autônomo?, Verification
@@ -24,6 +30,9 @@ Regras:
   - Aviso, sem reprovar (F18/F20): o DEFINE ao lado (DESIGN_X.md → DEFINE_X.md, mesma pasta) tem a linha
     `| **Segurança** |` com 1 ou mais itens aplicados, e o DESIGN não tem `## Segurança` com conteúdo: o
     "como evitar" de cada item aplicado é decisão de design. Imprime ⚠️ e o exit não muda.
+  - Avisos, sem reprovar (F88): AT do DEFINE ao lado não citado no DESIGN (faixas `AT-001 a AT-010`, `até`, `…`,
+    `–` e `..` contam o intervalo; o hífen simples não); `### Decision N:` sem `**Context:**`, `**Choice:**`,
+    `**Rationale:**` ou `**Alternatives Rejected:**` com conteúdo; documento com mais de 800 linhas.
   - Nenhum placeholder do template fora de código: nome em MAIÚSCULAS entre chaves, ou prosa entre
     chaves (o template só usa chaves; « » é aspa comum em português). Bloco cercado por ``` e trecho
     entre crases não contam.
@@ -38,7 +47,6 @@ CERCA = re.compile(r"^(```|~~~).*?^\1[^\n]*$", re.M | re.S)
 CRASE = re.compile(r"`[^`\n]*`")
 PLACEHOLDER = re.compile(r"\{[A-Z][A-Z0-9_]{2,}\}|\{[^{}\n]*\s[^{}\n]*\}")
 DECISAO = re.compile(r"^### Decision (\d+): \S")
-LINHA_MANIFEST = re.compile(r"^\|\s*(\d+)\s*\|")
 TOTAL = re.compile(r"\*\*Total Files:\*\*\s*(\d+)")
 COLUNAS_PROMPT = ("Tipo", "Versão", "Completeness", "Refator de?")
 CAMPOS_PROMPT = ("Autônomo?", "Verification interna", "Eval mínimo pré-ship")
@@ -63,6 +71,13 @@ FORMA_ARGUMENTO = re.compile(r"^`[^`]+`\s*:.*\w")
 NENHUM = re.compile(r"^\W*nenhum\b", re.I)
 SO_SEPARADORES = re.compile(r"^[\s`*,;.]*$")
 NAO_SE_APLICA = re.compile(r"^\W*(n/a|n\.a\.?|nenhum[ao]?)\W*($|\s)", re.I)
+SEPARADOR = re.compile(r"[\s|:-]+")
+# F88: a virada do flag na forma canônica, numa linha do Revision History.
+VIRADA = re.compile(r"LLM Prompts[^|\n]*?\b(true|false)\b\s*(?:→|->)\s*(true|false)\b", re.I)
+AT_ID = re.compile(r"\bAT-(\d{3})\b")
+AT_FAIXA = re.compile(r"\bAT-(\d{3})\s*(?:\ba\b|\baté\b|…|–|\.\.)\s*AT-(\d{3})\b")
+CAMPOS_ADR = ("Context", "Choice", "Rationale", "Alternatives Rejected")
+TETO_LINHAS = 800
 
 
 def secao(linhas: list, titulo: str):
@@ -100,6 +115,100 @@ def ciclo(deps: dict):
 
 def celulas(ln: str) -> list:
     return [c.strip() for c in re.split(r"(?<!\\)\|", ln.strip().strip("|"))]
+
+
+def tabelas(corpo: list) -> list:
+    """Cada tabela como (cabeçalho, linhas de dados): blocos de linhas seguidas que começam por '|'."""
+    saida, bloco = [], []
+    for ln in corpo + [""]:
+        if ln.lstrip().startswith("|"):
+            bloco.append(ln)
+            continue
+        if bloco:
+            sep = next((k for k, x in enumerate(bloco) if SEPARADOR.fullmatch(x.strip())), None)
+            if sep is not None and sep > 0:
+                saida.append((celulas(bloco[sep - 1]), [celulas(x) for x in bloco[sep + 1:]
+                                                        if not SEPARADOR.fullmatch(x.strip())]))
+            bloco = []
+    return saida
+
+
+def tem_dados(corpo) -> bool:
+    """A seção tem ao menos uma linha de dados de tabela (depois do separador)?"""
+    return any(dados for _, dados in tabelas(corpo or []))
+
+
+def define_ao_lado(caminho):
+    """Texto do DEFINE ao lado (DESIGN_X.md → DEFINE_X.md, mesma pasta), ou None."""
+    if not caminho:
+        return None
+    nome = Path(caminho).name
+    if not nome.startswith("DESIGN_"):
+        return None
+    try:
+        return Path(caminho).with_name("DEFINE_" + nome[len("DESIGN_"):]).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return None
+
+
+def flag_efetivo(linhas: list, define):
+    """'true', 'false' ou None: o flag LLM Prompts do DEFINE, trocado pela última virada do Revision History."""
+    flag = None
+    if define:
+        m = re.search(r"^\|\s*\*\*LLM Prompts\*\*\s*\|\s*`?(true|false)\b", define, re.M | re.I)
+        flag = m.group(1).lower() if m else None
+    if flag is None:
+        return None
+    for ln in secao(linhas, "Revision History") or []:
+        for m in VIRADA.finditer(ln):
+            flag = m.group(2).lower()  # a última virada vale
+    return flag
+
+
+def manifest_como_o_drive(manifest: list) -> tuple:
+    """(erros, deps) do File Manifest lido como o sdd-drive.sh lê: só a 1ª tabela, com File ou Arquivo."""
+    erros = []
+    bloco, comecou = [], False
+    for ln in manifest:
+        if ln.lstrip().startswith("|"):
+            bloco.append(ln)
+            comecou = True
+        elif comecou:
+            break  # só a 1ª tabela é o manifest (a regra do drive)
+    if not bloco:
+        return ["## File Manifest sem nenhuma linha de arquivo"], {}
+    cab = celulas(bloco[0])
+    c_file = next((k for k, h in enumerate(cab) if h.lower() in ("file", "arquivo")), None)
+    if c_file is None:
+        return ["a 1ª tabela do ## File Manifest não tem a coluna File ou Arquivo no cabeçalho (o sdd-drive.sh "
+                "não acharia nenhuma tarefa): cabeçalho '%s'" % " | ".join(cab)], {}
+    c_num = cab.index("#") if "#" in cab else 0
+    c_dep = next((k for k, h in enumerate(cab) if h.strip("*` ").lower() in ("dependencies", "dependências")),
+                 len(cab) - 1)
+    deps, vistos = {}, set()
+    for pos, ln in enumerate(bloco[1:], 2):
+        cels = celulas(ln)
+        if all(re.match(r"^:?-+:?$", x) for x in cels if x) or c_file >= len(cels):
+            continue
+        arquivo = cels[c_file].strip("` ")
+        bruto = cels[c_num] if c_num < len(cels) else ""
+        numero = int(bruto) if bruto.isdecimal() else None
+        if numero is None:
+            if arquivo:
+                erros.append("linha '%s' do manifest sem # numérico (o sdd-drive.sh a conta como tarefa)"
+                             % ln.strip()[:80])
+            continue
+        if numero in vistos:
+            erros.append("linha %d do manifest repetida (o # %d aparece mais de uma vez)" % (numero, numero))
+            continue
+        vistos.add(numero)
+        if not arquivo:
+            erros.append("linha %d do manifest sem arquivo (o sdd-drive.sh não a conta como tarefa)" % numero)
+        dep = cels[c_dep] if c_dep < len(cels) and c_dep != c_num else ""
+        deps[numero] = [int(x) for x in re.findall(r"\d+", dep)] if len(cels) > 1 else []
+    if not deps and not erros:
+        erros.append("## File Manifest sem nenhuma linha de arquivo")
+    return erros, deps
 
 
 def parece_inventario(linhas: list, inicio: int) -> bool:
@@ -286,11 +395,49 @@ def lint_prompts(linhas: list) -> list:
     return [FRASE_PROMPTS] + ["  " + f for f in faltas] if faltas else []
 
 
-def lint(texto: str) -> list:
+def lint_obrigatorio(linhas: list, caminho) -> list:
+    """F88: as seções que a skill chama de obrigatórias, pela forma."""
+    erros = []
+    # O título com sufixo (`## Landmines aplicáveis — S2`, um DESIGN com várias fatias) também vale.
+    landmines = None
+    for i, ln in enumerate(linhas):
+        if re.match(r"^## Landmines aplicáveis(\s*$|\s+[—–(-])", ln):
+            fim = next((j for j in range(i + 1, len(linhas)) if linhas[j].startswith("## ")), len(linhas))
+            landmines = (landmines or []) + linhas[i + 1:fim]
+    if landmines is None:
+        erros.append("falta a seção ## Landmines aplicáveis (a varredura do playbook, ou o texto '0 aplicáveis')")
+    elif not tem_dados(landmines) and not any("0 aplicáveis" in ln for ln in landmines):
+        erros.append("## Landmines aplicáveis sem nenhuma linha de tabela nem o texto '0 aplicáveis'")
+    testes = secao(linhas, "Testing Strategy")
+    if testes is None:
+        erros.append("falta a seção ## Testing Strategy")
+    elif not tem_dados(testes):
+        erros.append("## Testing Strategy sem nenhuma linha de tabela")
+    status = None
+    for cab, dados in tabelas(secao(linhas, "Metadata") or []):
+        for cels in dados:
+            if cels and cels[0].strip("* ") == "Status" and len(cels) > 1:
+                status = cels[1].strip("*` ")
+                break
+        if status is not None:
+            break
+    if status is None:
+        erros.append("o ## Metadata não tem a linha Status (esperado 'Ready for Build')")
+    elif not status.startswith("Ready for Build"):
+        erros.append("Status do ## Metadata '%s' não começa por 'Ready for Build'" % status)
+    if flag_efetivo(linhas, define_ao_lado(caminho)) == "true" and \
+            not any(TITULO_PROMPTS.match(ln) for ln in linhas):
+        erros.append("falta a seção ## LLM Prompts: o DEFINE ao lado tem LLM Prompts true (e o ## Revision History "
+                     "não registra a virada 'LLM Prompts: true → false')")
+    return erros
+
+
+def lint(texto: str, caminho=None) -> list:
     erros = []
     linhas = CERCA.sub("", texto).splitlines()
     prompts = lint_prompts(linhas)
     erros += prompts
+    erros += lint_obrigatorio(linhas, caminho)
 
     decisoes = secao(linhas, "Key Decisions")
     if decisoes is None:
@@ -313,14 +460,8 @@ def lint(texto: str) -> list:
     if manifest is None:
         erros.append("falta a seção ## File Manifest")
     else:
-        deps = {}
-        for ln in manifest:
-            m = LINHA_MANIFEST.match(ln)
-            if m:
-                celulas = [c.strip() for c in ln.strip().strip("|").split("|")]
-                deps[int(m.group(1))] = [int(x) for x in re.findall(r"\d+", celulas[-1])] if len(celulas) > 1 else []
-        if not deps:
-            erros.append("## File Manifest sem nenhuma linha de arquivo")
+        erros_manifest, deps = manifest_como_o_drive(manifest)
+        erros += erros_manifest
         total = TOTAL.search("\n".join(manifest))
         if not total:
             erros.append("## File Manifest sem a linha **Total Files:** N")
@@ -364,6 +505,63 @@ def aviso_seguranca(caminho: str, texto: str):
             "\"como evitar\" de cada um (molde: sdd/templates/DESIGN_TEMPLATE.md); não reprova" % aplicados.group(1))
 
 
+def ats_citados(texto: str) -> set:
+    """Os AT-NNN do texto, com as faixas ('AT-001 a AT-010', 'até', '…', '–', '..') expandidas."""
+    citados = {int(m.group(1)) for m in AT_ID.finditer(texto)}
+    for m in AT_FAIXA.finditer(texto):
+        a, b = int(m.group(1)), int(m.group(2))
+        if a <= b:
+            citados.update(range(a, b + 1))
+    return citados
+
+
+def avisos(caminho, texto: str) -> list:
+    """F88: as frases de aviso (não mudam o exit): AT não citado, campo de ADR faltando, documento longo."""
+    saida = []
+    linhas = CERCA.sub("", texto).splitlines()
+    define = define_ao_lado(caminho)
+    if define:
+        ids = []
+        for _, dados in tabelas(secao(define.splitlines(), "Acceptance Tests") or []):
+            for cels in dados:
+                m = re.fullmatch(r"\**AT-(\d{3})\**", cels[0]) if cels else None
+                if m:
+                    ids.append(int(m.group(1)))
+        citados = ats_citados(texto)
+        faltam = ["AT-%03d" % n for n in ids if n not in citados]
+        if faltam:
+            saida.append("o DESIGN não cita %s do DEFINE (decisão, arquivo ou teste que cubra cada um); não reprova"
+                         % ", ".join(faltam))
+    decisoes = secao(linhas, "Key Decisions") or []
+    for i, ln in enumerate(decisoes):
+        m = DECISAO.match(ln)
+        if not m:
+            continue
+        fim = next((j for j in range(i + 1, len(decisoes)) if decisoes[j].startswith(("### ", "## "))), len(decisoes))
+        bloco = decisoes[i + 1:fim]
+        faltam = []
+        for campo in CAMPOS_ADR:
+            rotulo = "**%s:**" % campo
+            achou = False
+            for k, x in enumerate(bloco):
+                if x.lstrip().startswith(rotulo):
+                    resto = x.lstrip()[len(rotulo):].strip()
+                    if not resto:
+                        seguinte = next((y for y in bloco[k + 1:] if y.strip()), "")
+                        resto = "" if seguinte.lstrip().startswith("**") else seguinte.strip()
+                    achou = bool(resto)
+                    break
+            if not achou:
+                faltam.append(rotulo)
+        if faltam:
+            saida.append("Decision %s sem %s com conteúdo (campos do ADR); não reprova" % (m.group(1), ", ".join(faltam)))
+    n = len(texto.splitlines())
+    if n > TETO_LINHAS:
+        saida.append("o DESIGN tem %d linhas (acima de %d): cite sdd/patterns/ ou arquivo:linha em vez de colar "
+                     "código; não reprova" % (n, TETO_LINHAS))
+    return saida
+
+
 def main(argv: list) -> int:
     if len(argv) != 2 or not Path(argv[1]).is_file():
         print("uso: design-lint.py <DESIGN.md>", file=sys.stderr)
@@ -375,10 +573,13 @@ def main(argv: list) -> int:
         print("RESULTADO: VERMELHO", file=sys.stderr)
         print("→ confira a permissão e a codificação (UTF-8) do arquivo e rode de novo", file=sys.stderr)
         return 1
-    erros = lint(texto)
+    erros = lint(texto, argv[1])
     aviso = aviso_seguranca(argv[1], texto)
     if aviso:
         print(f"⚠️ {argv[1]}: {aviso}")
+    for frase in avisos(argv[1], texto):
+        print(f"⚠️ {argv[1]}: {frase}")
+    sys.stdout.flush()   # o aviso sai antes do 🛑 também num pipe, onde o stdout só sairia no fim
     for e in erros:
         print(f"🛑 {argv[1]}: {e}", file=sys.stderr)
     if erros:

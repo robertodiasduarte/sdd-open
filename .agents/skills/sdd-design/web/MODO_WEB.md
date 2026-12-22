@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Design
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-design v2.16.0 · dez/2026`
+`sdd-design v2.17.0 · dez/2026`
 
 ## Quick start
 
@@ -19,14 +19,15 @@ Transformar Brainstorm + DEFINE em um DESIGN técnico implementável.
 5. Identificar lacunas técnicas que impedem arquitetura ou File Manifest concretos.
 6. Perguntar apenas o necessário, preferencialmente uma pergunta principal por interação.
 7. Criar a arquitetura e documentar decisões significativas como ADRs inline.
-8. Criar File Manifest completo, padrões de código, fluxo de dados, integrações e estratégia de testes.
+8. Criar File Manifest completo, padrões de código, fluxo de dados, integrações, estratégia de testes e a seção
+   `## Landmines aplicáveis` (passo 13b).
 9. Aplicar a regra condicional de LLM Prompts de [references/llm-prompts.md](references/llm-prompts.md).
 10. Preencher obrigatoriamente [assets/DESIGN_TEMPLATE.md](assets/DESIGN_TEMPLATE.md).
 11. Reler o DESIGN contra o checklist de qualidade desta skill.
 12. Salvar ou entregar `DESIGN_{FEATURE_NAME}.md`.
 13. Encerrar o documento somente com `Execute o **SDD Build by RDD**.`
 
-Consultar [references/design-protocol.md](references/design-protocol.md) durante todo o fluxo. Consultar [references/advisor-review.md](references/advisor-review.md) somente se houver uma revisão técnica externa formal antes do Build.
+Consultar [references/design-protocol.md](references/design-protocol.md) durante todo o fluxo. Consultar [references/advisor-review.md](references/advisor-review.md) somente se houver uma revisão técnica externa formal antes do Build: o revisor pode responder "sem achado bloqueante", aponta de 0 a 3 riscos e cada nota recebe um veredito em português (`APLICADA`, `REBATIDA_EVIDENCIA` ou `REBATIDA_ESCOPO`) no `## Advisor Ledger`.
 
 ## Dados necessários
 
@@ -334,6 +335,23 @@ Não inventar ferramenta se o projeto não a usa ou o usuário não a confirmou.
 
 Preservar alinhamento com Acceptance Tests e Verify Gate do DEFINE.
 
+### 13b. Registrar as Landmines aplicáveis
+
+O DESIGN sempre tem `## Landmines aplicáveis`, logo depois do File Manifest, mesmo que o template não a traga: o
+`design-lint.py` reprova o DESIGN sem ela quando ele entra no projeto. Com o playbook colado pelo usuário (o arquivo de
+landmines que o init cria em `sdd/`), uma linha por entrada que toca as superfícies do manifest (nenhuma: `0 aplicáveis`
+e a lista do que procurou). Sem o playbook, não finja a varredura: use a 2ª linha abaixo, como está. Mantenha a
+primeira coluna como `Fonte` e a última como `Veredito`: é por esses nomes que o curador do playbook conta a landmine.
+
+```markdown
+## Landmines aplicáveis
+
+| Fonte | Superfície | Veredito |
+|---|---|---|
+| `LM-012` | hash SHA-256 inteiro | ✔ tratado: … |
+| — | N.A. | modo web sem o playbook: a varredura roda quando o DESIGN entra no projeto |
+```
+
 ### 14. Definir Error Handling
 
 Cobrir ao menos:
@@ -446,7 +464,8 @@ Antes de marcar `Ready for Build`:
 - [ ] LLM Prompts segue a regra condicional.
 - [ ] Data Flow é coerente com arquitetura.
 - [ ] Integration Points têm comportamento de falha.
-- [ ] Testing Strategy cobre requisitos e riscos.
+- [ ] Testing Strategy cobre requisitos e riscos, numa tabela.
+- [ ] `## Landmines aplicáveis` existe: as linhas da varredura, `0 aplicáveis` ou a linha N.A. do modo web.
 - [ ] Error Handling cobre falhas relevantes.
 - [ ] Configuration não contém segredos hardcoded.
 - [ ] Security Considerations são específicas.
@@ -468,7 +487,7 @@ Antes de marcar `Ready for Build`:
 - File Manifest não pode ser concretizado: manter status de rascunho e clarificar.
 - Biblioteca/serviço não confirmado: apresentar alternativas e perguntar se a escolha for bloqueante.
 - Usuário quiser encerrar com pendência bloqueante: entregar `Draft`/`Needs Clarification`, sem afirmar `Ready for Build`.
-- Revisão externa formal: aplicar [references/advisor-review.md](references/advisor-review.md) e registrar cada nota como APPLIED ou REBUTTED.
+- Revisão externa formal: aplicar [references/advisor-review.md](references/advisor-review.md) e registrar cada nota no `## Advisor Ledger` como `APLICADA`, `REBATIDA_EVIDENCIA` ou `REBATIDA_ESCOPO`.
 
 ---
 

@@ -1,0 +1,132 @@
+# HANDOFF: Design conferido pela máquina (F88)
+
+> Ficha da feature — **1 arquivo por feature**, slices como subseções (mais recente no topo).
+> Vive no repositório (`sdd/handoffs/HANDOFF_{FEATURE}.md`), não na memória de nenhum agente:
+> viaja com o projeto e qualquer agente, em qualquer máquina, retoma daqui.
+
+## Ficha
+
+| Attribute | Value |
+|-----------|-------|
+| **Feature** | SDD_DESIGN_CONFERIDO (frente F88; fatia em curso: s1, contratos e prompt do revisor) |
+| **Objetivo** | O DESIGN chega ao Build sem falta que a máquina possa achar: o lint confere o obrigatório, a revisão de outro modelo tem um registro só e é exigida na release, e os documentos que a skill gera ficam no formato que os scripts leem. |
+| **Status** | 🔨 em andamento (s1: Build pronto, falta o Verify Gate no Terminal e a release) |
+| **Última sessão** | 2026-12-21 |
+| **Branch / pasta** | `f88-sdd-design-conferido` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido` |
+| **Artefatos** | insumos: `sdd/anexos/F88/aprimoramento-sdd-design.md` (plano v1.1) · `sdd/anexos/F88/revisao-codex-plano-v1.md` (revisão externa do plano v1.0) · `sdd/frentes/F88.md` · `sdd/contas/F88.md` · `sdd/decisoes/F88.md` · `sdd/fatias/F88.md`. Documentos de fase da s1: `sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` (o `s` minúsculo é o padrão da fila: código F88.1/s1) · `sdd/features/DESIGN_SDD_DESIGN_CONFERIDO_s1.md` (v1.1) · `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s1.md` · `sdd/reports/BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md` |
+| **Verify Gate** | `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` — 2026-12-21, na sessão: 4548 testes, 1 falha (`test_python_resolver.Limpeza`, guarda do `rm` da sessão); falta a rodada no Terminal |
+
+## Publicado
+
+<!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+<!-- publicado:fim -->
+
+## Feito
+
+- Diagnóstico medido sobre os 67 DESIGNs (612 decisões) do repositório RDD, em 2026-12-20: plano, seção 2.
+- Pesquisa externa (Anthropic, OpenAI, 4 papers de 2026) e mapeamento para a skill: plano, seção 3.
+- Revisão adversarial do plano v1.0 pelo Codex `gpt-6-astra` (raciocínio alto, sandbox só leitura): 12 achados, todos aplicados no plano v1.1; os HIGH conferidos no código. Resposta na íntegra: `sdd/anexos/F88/revisao-codex-plano-v1.md`; vereditos: plano, seção 9.
+- DEFINE da s1 (2026-12-20): 11 ATs em EARS, Verify Gate composto (`tests/test_f88_design_conferido.py`), governança N.A. (revisor fresco), segurança S18 aplicada (AT-011) e S20 recusada, desempenho N.A.
+- DESIGN da s1 (2026-12-21): 8 decisões, 40 arquivos no manifest; revisão adversarial D1 (R1 e N1, HIGH, aplicados na v1.1) e D2 sem achados; `loop --rodada D2` = PRONTO.
+- Build da s1 (2026-12-21): 40 itens, 31 testes da F88, 4 sabotagens pegas; revisão do código em 2 rodadas (2 achados aplicados, 4 rebatidos; loop PRONTO na rodada 2); primeira linha `concluída:` gravada pelo `loop --design` (rodada D2).
+- Fila: F88 incluída (76e8950), 3 fatias planejadas (s1 355c4b1 e 4d6c23c, s2 406ba93, s3 e364bca), plano anexado (c0f1676), decisão DEC-1 decidida por Roberto (1e4611a).
+
+## Falta
+
+1. Cronometrar a conferência manual do DESIGN da s1 (antes do lint novo) e anotar aqui os minutos: é do mantenedor, ainda não feito.
+2. Verify Gate no Terminal do Roberto: `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` (na sessão do Claude, só o `test_python_resolver.Limpeza` falha).
+3. `/sdd-release` nesta pasta (para no OK do Roberto). O eval do Prompt 1 (revisão real em 3 DESIGNs) fica para a release ou para a s2.
+4. s2: as duas cópias antigas da regex de cerca no `sdd-fluxo.sh` (manifest do `review-design` e `## Advisor Ledger`) têm o defeito que o R2 da revisão do código achou.
+
+## Definition of Done
+
+- [ ] `design-lint.py` reprova DESIGN sem Landmines, sem Testing Strategy, com `#` repetido no manifest e sem `## LLM Prompts` quando o DEFINE pede; avisa AT não citado, ADR incompleto e documento acima do teto; lê Dependencies pelo cabeçalho.
+- [ ] Teste de concordância: o número de tarefas do `sdd-drive.sh` é igual ao `**Total Files:**` aprovado pelo lint, nas fixtures.
+- [ ] A revisão do DESIGN fecha com uma linha de conclusão (rodada `D<n>`, hash do DESIGN revisado, inclusive com zero achados); o `seguir design` a aceita só com o hash atual; HIGH aplicada continua exigindo nova rodada; DESIGN antigo com `## Advisor Ledger` continua valendo.
+- [ ] A `sdd-release` exige a revisão do DESIGN quando `sdd-fluxo.sh review-design` a dá como exigida, ou uma dispensa com motivo escrito (DEC-1).
+- [ ] O prompt de `plan-review` aceita 0 a 3 riscos, orienta por classes com `outro`, severidade pelo dano em `HIGH`/`MED`/`LOW`.
+- [ ] Produtores consertados: `ADVISOR_CONSULT.md` (`##`), `web/references/advisor-review.md` (coluna de veredito), `web/references/llm-prompts.md` (nomes em português), `sdd-drive.sh:116` (sem registro duplo).
+- [ ] O lint novo roda sobre um acervo de referência sem regressão além das exceções listadas no CHANGELOG.
+
+## ⛔ Landmines desta feature
+
+- O `loop` do `sdd-fluxo.sh` lê o ledger **por posição** (a rodada na 4ª célula): coluna nova só no fim, nunca no meio.
+- O `design-lint.py` lê a **última** coluna do manifest como Dependencies: coluna nova no fim esconde ciclo até a D1 trocar a leitura pelo cabeçalho.
+- O `sdd-drive.sh` acha o manifest pelo cabeçalho `File`/`Arquivo` e lê só a 1ª tabela; remover a coluna `Agent` não o afeta.
+- Exigir os campos de ADR reprovaria entre 38 e 50 das 612 decisões do acervo RDD: na s1 é aviso.
+- O `seguir` já confere o Status `Ready for Build` antes do lint; reprovar `Draft` no lint só importa no uso isolado.
+- Toda mudança vale também para a variante web da skill (`web/MODO_WEB.md`, `web/assets/DESIGN_TEMPLATE.md`, `web/references/`).
+
+## Casos e testes em aberto
+
+- Os 10 minutos por DESIGN da conta (`sdd/contas/F88.md`) são estimativa: cronometrar na s1 (decidido no Define).
+- Acervo do teste de regressão do lint: os 83 DESIGNs deste repositório, com até 10 exceções listadas no teste (decidido no Define; o RDD é privado e fica fora). Simulação do Define: 9 de 83 com alguma regra nova; confirmar no Build.
+- O AT-011 pede que o material do revisor do DESIGN mantenha a cerca contra instrução escondida: hoje a revisão do DESIGN usa o mesmo prompt do código (`sdd/review/prompts/v2/reviewer.md`).
+
+## Eventos
+
+- 2026-12-20 — Plano v1.0 escrito a partir da avaliação da `sdd-design` no repositório RDD e de pesquisa externa; revisado pelo Codex `gpt-6-astra` (o `gpt-6.2-astra` foi recusado pela conta ChatGPT do Codex); v1.1 com os 12 achados aplicados.
+- 2026-12-20 — Roberto decidiu: uma frente com 3 fatias (uma por onda), no fim da fila, conta com as 4 respostas recomendadas (veredito fatiar), ficha como proposta.
+- 2026-12-20 — Roberto decidiu (DEC-1): a release passa a exigir a revisão do DESIGN quando exigida, ou dispensa com motivo; entra na s1.
+- 2026-12-20 — Define da s1: Roberto decidiu as 4 perguntas pelas recomendações (o `loop` grava a conclusão, com o hash do DESIGN no momento da conclusão; aviso acima de 800 linhas; cronometrar os minutos; acervo = os 83 DESIGNs daqui) e, na segurança, aplicar a S18 e recusar a S20.
+- 2026-12-21 — Roberto ligou o encadeamento automático nesta worktree (`sdd/config.yaml` local, não versionado).
+- 2026-12-21 — Design: Roberto decidiu que a release aceita a conclusão da revisão de qualquer versão do DESIGN e avisa quando ele mudou depois.
+- 2026-12-21 — Build da s1 concluído; o gate da sessão ficou com 1 falha conhecida do ambiente.
+- 2026-12-20 — Frente aberta nesta worktree; a sessão que a abriu nasceu no espelho do RDD e não conduz Build nem Release.
+
+## Recomendações
+
+- Comece o Define pela D2 com a DEC-1: é a mudança que toca mais scripts (`sdd-fluxo.sh`, `adversarial-review.sh`, `sdd-release`) e a que define o formato da linha de conclusão que o resto usa.
+- Faça a revisão adversarial do DESIGN da própria s1 e registre-a no formato novo: é o primeiro caso de uso real.
+- Mantenha a s1 sem mudar o template do DESIGN (isso é s2 e s3): ela conserta contratos que já existem.
+
+## Veredito
+
+- (nenhuma release ainda)
+
+## Setup
+
+1. `cd /Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido && GIT_TERMINAL_PROMPT=0 git fetch origin && git merge origin/main` — a frente fica em dia com a fila (sem conflito esperado).
+2. Ler `sdd/anexos/F88/aprimoramento-sdd-design.md` (seções 2, 4 e 9) e `sdd/decisoes/F88.md`.
+
+## Tarefas
+
+1. **Escrever o DEFINE da s1** — Pronto quando: `sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_S1.md` sai 2 (vermelho, antes do código) e não 5 nem 64.
+2. **Escrever o DESIGN da s1 e revisá-lo por outro modelo** — Pronto quando: `python3 sdd/bin/design-lint.py` sai 0 e a revisão tem conclusão registrada.
+3. **Construir e publicar** — Pronto quando: a `sdd-release` publica com o Verify Gate em 0.
+
+## Ship
+
+- **Publicar:** pela `sdd-release` desta pasta (versão nova do pacote).
+- **Limpar:** `git worktree remove /Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido` e `git branch -d f88-sdd-design-conferido`, depois de integrar.
+
+---
+
+## Prompt de retomada
+
+```text
+Retomar a feature SDD_DESIGN_CONFERIDO (frente F88 do SDD Open, fatia s1: contratos e prompt do revisor).
+
+Contexto: a skill sdd-design tem lint fraco (aprova DESIGN sem Landmines, sem testes e sem o inventário de prompts),
+a revisão do DESIGN por outro modelo é registrada em dois lugares e o `seguir` lê o que fica vazio, e a variante web
+gera formatos que os scripts não leem. O plano v1.1 (revisado pelo Codex) está anexado; a fila já tem a frente, a
+conta, a ficha, as 3 fatias e a decisão DEC-1 (a release exige a revisão do DESIGN quando exigida). DEFINE, DESIGN e Build da s1 estão prontos.
+Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido · branch f88-sdd-design-conferido.
+Leia primeiro: sdd/handoffs/HANDOFF_SDD_DESIGN_CONFERIDO.md, depois sdd/anexos/F88/aprimoramento-sdd-design.md
+(seções 2, 4 e 9), sdd/anexos/F88/revisao-codex-plano-v1.md e sdd/decisoes/F88.md.
+
+Próxima ação: Roberto roda o Verify Gate no Terminal; depois /sdd-release nesta pasta (para no OK do Roberto).
+Não faça: mudar o template do DESIGN nem a ordem das colunas do manifest ou do ledger (é s2 e s3).
+Landmines: o loop lê o ledger por posição; o lint lê a última coluna do manifest como dependências; o sdd-drive acha
+o manifest pelo cabeçalho; campos de ADR são aviso; toda mudança vale também para a variante web.
+```
+
+---
+
+## Histórico de slices
+
+### abertura da frente — 2026-12-20
+
+- Avaliação da `sdd-design` no repositório RDD: lint rodado nos 67 DESIGNs, teste por mutação, cobertura de ATs, registro da revisão.
+- Pesquisa externa e plano v1.0; revisão do Codex com 12 achados; plano v1.1.
+- Fila do Open: F88 com conta, ficha, 3 fatias, anexo e DEC-1; worktree criada a partir de `origin/main` (4d6c23c).

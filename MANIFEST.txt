@@ -819,6 +819,7 @@ sdd/review/prompts/desempate.md
 sdd/review/prompts/reviewer.md
 sdd/review/prompts/v2/auditor.md
 sdd/review/prompts/v2/desempate.md
+sdd/review/prompts/v2/reviewer-design.md
 sdd/review/prompts/v2/reviewer.md
 sdd/review/registry.tsv
 sdd/review/stubs/cenarios.tsv
@@ -1131,3 +1132,4 @@ tests/test_f87_motor_comum.py
 tests/test_f87_revisoes_automaticas.py
 tests/test_f87_rtc_bases.py
 tests/test_f87_rtc_review.py
+tests/test_f88_design_conferido.py
