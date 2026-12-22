@@ -1,8 +1,7 @@
-test_at006_marcador_e_as_2_saidas (test_f87_revisoes_automaticas.Passo14) ... ok
-test_at006_dispensa_exige_motivo_nome_e_data (test_f87_revisoes_automaticas.Trava) ... ok
-test_at006_marcador_da_revisao_para_com_as_2_saidas (test_f87_revisoes_automaticas.Trava) ... ok
-
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at006
+...
 ----------------------------------------------------------------------
-Ran 3 tests in 3.887s
+Ran 3 tests in 3.962s
 
 OK
+[exit=0]

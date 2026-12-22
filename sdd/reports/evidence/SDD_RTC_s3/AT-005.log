@@ -1,7 +1,7 @@
-test_at005_revisao_pedida_a_mao_grava_a_linha_antes_do_despacho (test_f87_revisoes_automaticas.Trava) ... ok
-test_at005_sem_as_linhas_so_avisa_e_cita_o_pendente (test_f87_revisoes_automaticas.Trava) ... ok
-
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at005
+..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.534s
+Ran 2 tests in 0.701s
 
 OK
+[exit=0]

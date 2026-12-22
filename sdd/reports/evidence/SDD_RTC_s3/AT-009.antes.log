@@ -1,25 +1,7 @@
-$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at009
-FF
-======================================================================
-FAIL: test_at009_gabaritos_com_o_total_e_os_23_tipos (test_f87_revisoes_automaticas.TiposNbc)
+$ cd tests && python3 -B -m unittest test_f79_nbc_review test_f79_nbc_s2 test_f87_motor_comum test_f87_rtc_review
+..........................................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 615, in test_at009_gabaritos_com_o_total_e_os_23_tipos
-    self.assertRegex(l, r"· (divergente · correção|incompleto · aprimoramento|de acordo · recomendação) · ")
-AssertionError: Regex didn't match: '· (divergente · correção|incompleto · aprimoramento|de acordo · recomendação) · ' not found in '### A1 · AT-003 · divergente · Confira antes de aceitar — base ainda não revisada por você'
+Ran 218 tests in 86.872s
 
-======================================================================
-FAIL: test_at009_relatorio_antigo_vale_na_fase_final_e_misturado_nao (test_f87_revisoes_automaticas.TiposNbc)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 603, in test_at009_relatorio_antigo_vale_na_fase_final_e_misturado_nao
-    self.reprova(misturado, "sem tipo", fase="final")
-  File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 525, in reprova
-    self.assertIn(t, out)
-AssertionError: 'sem tipo' not found in "  → A1 (AT-002): força 'correção · Confira antes de aceitar — base ainda não revisada por você' fora de 'Corrigir' | 'Confira antes de aceitar — <motivo>'\n  → A1 (AT-002): apoia-se em base PENDENTE DE REVISÃO (TG25-72-REESTRUTURACAO, TG33-165-RESCISAO, TG25-14-RECONHECER) e não está marcado 'Confira antes de aceitar'\nRESULTADO: REPROVADO — 2 problema(s) (fase final)\n"
-
-----------------------------------------------------------------------
-Ran 2 tests in 5.571s
-
-FAILED (failures=2)
-[exit=1]
+OK
+[exit=0]

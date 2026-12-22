@@ -1,7 +1,7 @@
-test_at007_recomendacao_so_pelos_2_motivos_e_sustentada (test_f87_revisoes_automaticas.TiposNbc) ... ok
-test_at007_tipo_sai_do_veredito (test_f87_revisoes_automaticas.TiposNbc) ... ok
-
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at007
+..
 ----------------------------------------------------------------------
-Ran 2 tests in 2.327s
+Ran 2 tests in 1.564s
 
 OK
+[exit=0]

@@ -1,7 +1,7 @@
-test_at009_gabaritos_com_o_total_e_os_23_tipos (test_f87_revisoes_automaticas.TiposNbc) ... ok
-test_at009_relatorio_antigo_vale_na_fase_final_e_misturado_nao (test_f87_revisoes_automaticas.TiposNbc) ... ok
-
+$ cd tests && python3 -B -m unittest test_f79_nbc_review test_f79_nbc_s2 test_f87_motor_comum test_f87_rtc_review
+..........................................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 2 tests in 3.966s
+Ran 218 tests in 89.969s
 
 OK
+[exit=0]

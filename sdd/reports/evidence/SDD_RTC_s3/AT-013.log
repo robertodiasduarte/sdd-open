@@ -1,6 +1,7 @@
-test_at013_classe_lenta_em_partes_de_ate_4_e_cada_teste_uma_vez (test_f87_revisoes_automaticas.Divisao) ... ok
-
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at013
+.
 ----------------------------------------------------------------------
-Ran 1 test in 2.488s
+Ran 1 test in 5.675s
 
 OK
+[exit=0]

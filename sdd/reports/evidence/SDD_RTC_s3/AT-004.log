@@ -1,12 +1,7 @@
-test_at004_as_duas_skills_conferem_no_1o_passo (test_f87_revisoes_automaticas.Caminhos) ... ok
-test_at004_drive_para_com_o_motivo (test_f87_revisoes_automaticas.Caminhos) ... ok
-test_at004_drive_recusa_o_verify_gate_anterior (test_f87_revisoes_automaticas.Caminhos) ... ok
-test_at004_python_que_nao_roda_para_so_com_a_linha (test_f87_revisoes_automaticas.Caminhos) ... ok
-test_at004_seguir_para_e_depois_de_decidido_segue (test_f87_revisoes_automaticas.Caminhos) ... ok
-test_at004_sem_o_script_ou_sem_python_para_so_com_a_linha (test_f87_revisoes_automaticas.Caminhos) ... ok
-test_at004_so_a_falta_da_governanca_da_a_mensagem_que_o_design_reconhece (test_f87_revisoes_automaticas.Caminhos) ... ok
-
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at004
+.......
 ----------------------------------------------------------------------
-Ran 7 tests in 2.172s
+Ran 7 tests in 4.442s
 
 OK
+[exit=0]

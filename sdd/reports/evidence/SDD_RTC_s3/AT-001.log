@@ -1,12 +1,7 @@
-test_at001_arquivo_ausente_ou_ilegivel_sai_64_sem_dizer_sem_alarme (test_f87_revisoes_automaticas.Alarme) ... ok
-test_at001_as_5_linhas_do_technical_context_nao_contam_e_o_resto_conta (test_f87_revisoes_automaticas.Alarme) ... ok
-test_at001_com_termo_lista_e_termina_em_alarme (test_f87_revisoes_automaticas.Alarme) ... ok
-test_at001_medida_nos_85_defines_da_investigacao (test_f87_revisoes_automaticas.Alarme) ... ok
-test_at001_na_do_conferir_usa_a_mesma_regra (test_f87_revisoes_automaticas.Alarme) ... ok
-test_at001_saida_em_cp1252_e_crlf (test_f87_revisoes_automaticas.Alarme) ... ok
-test_at001_sem_termo_sem_alarme_e_nao_grava (test_f87_revisoes_automaticas.Alarme) ... ok
-
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at001
+.......
 ----------------------------------------------------------------------
-Ran 7 tests in 31.538s
+Ran 7 tests in 18.140s
 
 OK
+[exit=0]

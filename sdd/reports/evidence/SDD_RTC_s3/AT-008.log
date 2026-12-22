@@ -1,8 +1,7 @@
-test_at008_adiado_vira_pendencia_e_rodar_de_novo_nao_duplica (test_f87_revisoes_automaticas.TiposNbc) ... ok
-test_at008_registrar_e_aplicar_na_nbc (test_f87_revisoes_automaticas.TiposNbc) ... ok
-test_at008_sem_motivo_nao_muda_nenhum_arquivo (test_f87_revisoes_automaticas.TiposNbc) ... ok
-
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at008
+...
 ----------------------------------------------------------------------
-Ran 3 tests in 3.745s
+Ran 3 tests in 2.522s
 
 OK
+[exit=0]

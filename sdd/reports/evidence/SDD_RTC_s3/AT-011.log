@@ -1,7 +1,7 @@
-test_at011_fora_da_raiz_nao_grava (test_f87_revisoes_automaticas.LinkERaiz) ... ok
-test_at011_link_para_outro_projeto_sem_raiz_nao_grava (test_f87_revisoes_automaticas.LinkERaiz) ... ok
-
+$ python3 -B -m unittest tests/test_f87_revisoes_automaticas.py -k test_at011
+..
 ----------------------------------------------------------------------
-Ran 2 tests in 2.748s
+Ran 2 tests in 1.954s
 
 OK
+[exit=0]
