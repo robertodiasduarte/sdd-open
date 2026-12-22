@@ -147,7 +147,6 @@ Antes de desenhar, confirmar:
 - as revisões das normas estão fechadas: leia, no Technical Context do DEFINE, as linhas `Revisão NBC` e `Revisão RTC`, e os relatórios `NBC_REVIEW_{FEATURE_NAME}.md` e `RTC_REVIEW_{FEATURE_NAME}.md`, se existirem.
 
 **Revisão aberta para o Design.** Pare antes de escrever, e diga qual revisão e qual achado, quando (é a mesma conferência do script `revisoes-define.py`; se uma linha cita um relatório que você não recebeu, peça o relatório):
-
 - a linha diz `pendente`, `falhou` ou outra coisa que não é `N.A. — <motivo>`, `dispensada — <motivo>` ou o nome do relatório;
 - a linha é `N.A.` sem motivo, ou dispensa sem motivo, sem nome ou sem data válida na nota;
 - a linha cita um relatório que não é o deste DEFINE (`NBC_REVIEW_<F>.md`, `RTC_REVIEW_<F>.md`) ou que falta em `sdd/reviews/`;
@@ -337,11 +336,7 @@ Preservar alinhamento com Acceptance Tests e Verify Gate do DEFINE.
 
 ### 13b. Registrar as Landmines aplicáveis
 
-O DESIGN sempre tem `## Landmines aplicáveis`, logo depois do File Manifest, mesmo que o template não a traga: o
-`design-lint.py` reprova o DESIGN sem ela quando ele entra no projeto. Com o playbook colado pelo usuário (o arquivo de
-landmines que o init cria em `sdd/`), uma linha por entrada que toca as superfícies do manifest (nenhuma: `0 aplicáveis`
-e a lista do que procurou). Sem o playbook, não finja a varredura: use a 2ª linha abaixo, como está. Mantenha a
-primeira coluna como `Fonte` e a última como `Veredito`: é por esses nomes que o curador do playbook conta a landmine.
+O DESIGN sempre tem `## Landmines aplicáveis`, logo depois do File Manifest, mesmo que o template não a traga: o `design-lint.py` reprova o DESIGN sem ela quando ele entra no projeto. Com o playbook colado pelo usuário (o arquivo de landmines que o init cria em `sdd/`), uma linha por entrada que toca as superfícies do manifest (nenhuma: `0 aplicáveis` e a lista do que procurou). Sem o playbook, não finja a varredura: use a 2ª linha abaixo, como está. Mantenha a primeira coluna como `Fonte` e a última como `Veredito`: é por esses nomes que o curador do playbook conta a landmine.
 
 ```markdown
 ## Landmines aplicáveis
