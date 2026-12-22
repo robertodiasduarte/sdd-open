@@ -10,7 +10,7 @@
 |-----------|-------|
 | **Feature** | F23A1_CONTRATO_FERRAMENTA |
 | **Objetivo** | Quando o produto do aluno dá ferramentas à IA, o DESIGN declara o contrato de cada uma (efeito, se desfaz, alternativa só de leitura, confirmação humana, argumentos com efeito fora, quem a usa), o lint recusa contrato vazio ou incoerente e a Build lê o contrato antes de ligar a ferramenta. |
-| **Status** | 🚢 slice S1 publicada em `v2.45.0` (`main` = `23bf299`), 2026-12-06; a F23 segue com a fatia F23A2_CONFERIR_E_MEDIR (A3 e A4) e a B2 |
+| **Status** | 🚢 slice S1 publicada em `v2.45.0` (`main` = `23bf299`), 2026-12-06; o Grupo A da F23 termina aqui (Roberto, 2026-12-21: A3 e A4 não serão feitas; as frentes de eval cobrem) |
 | **Última sessão** | 2026-12-06 |
 | **Branch / pasta** | `f23a-ia-confiavel` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f23a-ia-confiavel` |
 | **Artefatos** | `sdd/features/{DEFINE,DESIGN}_F23A1_CONTRATO_FERRAMENTA.md` · `sdd/reports/BUILD_REPORT_F23A1_CONTRATO_FERRAMENTA.md` · `sdd/reviews/LEDGER_REVISAO_F23A1_CONTRATO_FERRAMENTA.md` · `sdd/reports/evidence/F23A1_CONTRATO_FERRAMENTA/` · `sdd/releases/F23A1_CONTRATO_FERRAMENTA/s1_v2.45.0.yaml` |
@@ -30,13 +30,13 @@
 
 ## Falta
 
-1. 🐛 `sdd-build/web/references/llm-prompt-gate.md:63` cita `sdd-design/web/references/llm-prompts.md`; no starter a pasta `web/` não existe, então o caminho certo lá é `sdd-design/references/llm-prompts.md`. Reescrever sem caminho ou criar uma troca em `scripts/starter/trocas/`. **Conserte antes da 10ª geração do starter.**
-2. 🐛 `sdd/templates/fragments/LLM_PROMPTS_DESIGN.md:82` cita `design-lint.py`, que o starter não tem; acrescentar uma troca em `scripts/starter/trocas/_moldes/LLM_PROMPTS_DESIGN.md` (a linha 6 já tem). **Conserte antes da 10ª geração do starter.**
+1. ~~🐛~~ feito em 2026-12-21 (branch `f23a2-conferir-e-medir`, `ddd57129`): `sdd-build/web/references/llm-prompt-gate.md:63` cita `sdd-design/web/references/llm-prompts.md`; no starter a pasta `web/` não existe, então o caminho certo lá é `sdd-design/references/llm-prompts.md`. Reescrever sem caminho ou criar uma troca em `scripts/starter/trocas/`. **Conserte antes da 10ª geração do starter.**
+2. ~~🐛~~ feito em 2026-12-21 (`ddd57129`): `sdd/templates/fragments/LLM_PROMPTS_DESIGN.md:82` cita `design-lint.py`, que o starter não tem; acrescentar uma troca em `scripts/starter/trocas/_moldes/LLM_PROMPTS_DESIGN.md` (a linha 6 já tem). **Conserte antes da 10ª geração do starter.**
 3. 🐛 `{0, 1, 2}` em "Argumentos com efeito externo" é lido como molde (falso positivo do lint); contorno: escrever "0, 1 ou 2".
 4. ✨ `sdd/templates/fragments/LLM_PROMPTS_BUILD_REPORT.md:16,19,32` ainda dizem `Tipo (one-shot · loop)` e não têm exemplo de linha `ferramenta`; `WORKER_BRIEF.md:53` só nomeia `one-shot` e `loop`.
 5. ✨ O starter fala `tool`, `LP-nnn` e rótulos em inglês (Effect, Reversible?, …); as skills construtoras citam `Tipo=ferramenta` e `#### Ferramenta N:` em português.
 6. **10ª geração do starter**: não autorizada; é decisão do Roberto, depois dos itens 1 e 2.
-7. **Fatia F23A2_CONFERIR_E_MEDIR** (A3 e A4: `conferir`, gabarito e protocolo custo × acerto). Qualquer medição paga acima de US$ 20 nominais precisa de proposta de teto antes.
+7. ~~Fatia F23A2_CONFERIR_E_MEDIR~~ — não será feita (Roberto, 2026-12-21): as frentes de eval (F90) cobrem a medição; a A3 e a planilha sem terminal só entram lá, se necessário.
 8. **Curadoria: na fila** (`sdd/curadoria/fila/F23A1_CONTRATO_FERRAMENTA/20261206T235918Z`): 8 deltas, 1 candidato (nunca use `git add -f` em pasta: levou 2 `.pyc` ao commit e custou uma rodada do gate); o lote da `sdd-playbook` julga.
 
 ## Definition of Done

@@ -10,7 +10,7 @@
 |-----------|-------|
 | **Feature** | F23_ECONOMIA_MENSURAVEL |
 | **Objetivo** | O Open passa a medir o custo de cada fase e feature e a escolher modelo e cadeia de revisão por evidência; o aluno recebe o mesmo método para o produto que constrói. |
-| **Status** | 🚢 fatia B2 publicada: `v2.21.0` (`main` = `2204a14`, PR #37, squash), 2026-11-17; B3 em `v2.19.0`, B1 em `v2.18.0`; starter **`v1.5.25`** (9ª geração, da F24, a partir da `v2.20.0`; a B2 sobe a versão do modo web da `sdd-build`: a 10ª geração é decisão do Roberto). ⏸️ **Grupo A em espera** (Roberto, 2026-11-17: não agora, e talvez nem precise) |
+| **Status** | 🏁 **frente encerrada** (Roberto, 2026-12-21): B1 `v2.18.0`, B3 `v2.19.0`, B2 `v2.21.0`, A1 `v2.45.0`; Grupo A encerrado na A1. Histórico: 🚢 fatia B2 publicada: `v2.21.0` (`main` = `2204a14`, PR #37, squash), 2026-11-17; B3 em `v2.19.0`, B1 em `v2.18.0`; starter **`v1.5.25`** (9ª geração, da F24, a partir da `v2.20.0`; a B2 sobe a versão do modo web da `sdd-build`: a 10ª geração é decisão do Roberto). ⏸️ **Grupo A em espera** (Roberto, 2026-11-17: não agora, e talvez nem precise) |
 | **Última sessão** | 2026-11-17 |
 | **Branch / pasta** | B2: `feat/f23b2-modelo-por-papel` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f23b2-modelo-por-papel` (nascida de `origin/main` em `fb7ee82`, rebaseada na F24) |
 | **Artefatos** | B1: `sdd/features/{ESCOPO,BRAINSTORM,DEFINE,DESIGN}_F23_ECONOMIA_MENSURAVEL.md` e afins · B3: `sdd/features/{DEFINE,DESIGN}_F23B3_CADEIA_REVISAO.md`, `sdd/reports/{BUILD_REPORT,CUSTO}_F23B3_CADEIA_REVISAO.md`, `sdd/reviews/LEDGER_REVISAO_F23B3_CADEIA_REVISAO.md`, `sdd/releases/F23B3_CADEIA_REVISAO/b3_v2.19.0.yaml`, `sdd/reports/evidence/F23B3_CADEIA_REVISAO/`, `sdd/reports/reviews-medicao/F23B3_CADEIA_REVISAO/` — todos na branch de documentos `docs/incorporar-starter` |
@@ -73,6 +73,8 @@
 
 ## Casos e testes em aberto
 
+> Frente encerrada em 2026-12-21: estas pendências ficam sem frente. A meta do avaliador foi para a F90 como candidata (DEC-11 da F90); as outras, quem tocar o arquivo resolve. A 10ª geração do starter sai depois do PR #52, com OK do Roberto.
+
 - ✨ Starter: a B2 só sobe a versão do modo web da `sdd-build` (2.12.0 → 2.13.0); a 10ª geração espera a próxima frente que mexer numa skill do starter (decisão do Roberto, 2026-11-17).
 - ✨ Meta do avaliador: comparar com o histórico em cada repetição não calibra (a referência errou o AT que falha no F11 e no F21); redesenhar, por exemplo pela taxa de detecção do AT que falha ao longo das repetições (B2, decisão do Roberto).
 - ✨ Caixa de areia da série: `/tmp` ainda bloqueado; o Verify Gate do caso não fecha lá dentro (B2).
@@ -91,6 +93,8 @@
 
 ## Eventos
 
+- 2026-12-21 — Roberto encerrou a frente F23 (roadmap: DEC-2 e `encerrar F23`); pendências fora da frente.
+- 2026-12-21 — Roberto encerrou o Grupo A na A1: a F23A2_CONFERIR_E_MEDIR (A3, conferência no gabarito; A4, planilha de custo × acerto) não será feita. As frentes de eval (F90) cobrem a medição e, se necessário, recebem a A3 e a planilha sem terminal lá. Feitos nesta sessão: os itens 1 e 2 de Falta da A1 (texto do starter), na branch `f23a2-conferir-e-medir`.
 - 2026-12-06 — Roberto retomou o Grupo A (prompt `sdd/handoffs/SESSION_PROMPT_F23A_IA_CONFIAVEL.md`): a A1 saiu na `v2.45.0`; a próxima é a F23A2_CONFERIR_E_MEDIR (A3 e A4). A linha "Grupo A em espera" de 2026-11-17 não vale mais. Ficha da A1: `sdd/handoffs/HANDOFF_F23A1_CONTRATO_FERRAMENTA.md`.
 - 2026-11-17 — Roberto: "não quero o grupo A agora, nem sei se precisa" ⇒ Grupo A em espera, sem frente aberta; a F23 para na B2.
 - 2026-11-17 — B2: Define com o par curador + avaliador (Roberto) e governança dispensada; Design com 10 decisões e revisão D1; build com a série real do curador (sonnet escolhido) e 3 tentativas do avaliador (caixa de areia, caso F11 trocado pelo F21, referência fora da meta → Roberto: registrar e seguir); 5 rodadas de revisão do código (4ª e 5ª com o OK do Roberto); rebase na F24; raio de impacto achou 3 consumidores (fronteira, papel fora da janela, script antigo); dispensa escrita do delta (Roberto); CI do Windows pegou a trava obrigatória do `msvcrt`; main andou (lote da F24) → merge da main na branch (Roberto) e squash; `v2.21.0`.
