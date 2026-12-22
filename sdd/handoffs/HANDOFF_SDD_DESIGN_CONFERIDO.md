@@ -8,17 +8,19 @@
 
 | Attribute | Value |
 |-----------|-------|
-| **Feature** | SDD_DESIGN_CONFERIDO (frente F88; fatia em curso: s1, contratos e prompt do revisor) |
+| **Feature** | SDD_DESIGN_CONFERIDO (frente F88; s1, contratos e prompt do revisor, publicada; faltam a s2 e a s3) |
 | **Objetivo** | O DESIGN chega ao Build sem falta que a máquina possa achar: o lint confere o obrigatório, a revisão de outro modelo tem um registro só e é exigida na release, e os documentos que a skill gera ficam no formato que os scripts leem. |
-| **Status** | 🔨 em andamento (s1: Build pronto, falta o Verify Gate no Terminal e a release) |
-| **Última sessão** | 2026-12-21 |
+| **Status** | 🚢 s1 publicada em 2026-12-22 na v2.66.0 (estado parcial, veredito CONCERNS); s2 e s3 por fazer |
+| **Última sessão** | 2026-12-22 |
 | **Branch / pasta** | `f88-sdd-design-conferido` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido` |
 | **Artefatos** | insumos: `sdd/anexos/F88/aprimoramento-sdd-design.md` (plano v1.1) · `sdd/anexos/F88/revisao-codex-plano-v1.md` (revisão externa do plano v1.0) · `sdd/frentes/F88.md` · `sdd/contas/F88.md` · `sdd/decisoes/F88.md` · `sdd/fatias/F88.md`. Documentos de fase da s1: `sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` (o `s` minúsculo é o padrão da fila: código F88.1/s1) · `sdd/features/DESIGN_SDD_DESIGN_CONFERIDO_s1.md` (v1.1) · `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s1.md` · `sdd/reports/BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md` |
-| **Verify Gate** | `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` — 2026-12-21, na sessão: 4548 testes, 1 falha (`test_python_resolver.Limpeza`, guarda do `rm` da sessão); falta a rodada no Terminal |
+| **Verify Gate** | `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` — 2026-12-22, no Terminal do Roberto, sobre o commit `eda0f6ff`: `GATE VERDE`, exit 0 (a rodada da sessão do Claude só tem a falha conhecida `test_python_resolver.Limpeza`, da guarda do `rm`). Depois dela entraram só o conserto do relpath do Windows e o comentário do corpo do `adversarial-review.sh` com o teste da faixa do heredoc; a CI da release rodou a suíte nos 3 sistemas, verde |
+| **Curadoria** | na fila: `sdd/curadoria/fila/SDD_DESIGN_CONFERIDO_s1/20261222T114452Z` (8 deltas, todos "ajudou"; 2 candidatos e 4 promoções para o lote da `sdd-playbook` julgar) |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-22 · s1 · 2.66.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.66.0 no mesmo commit) · trilha completa · 3d0ed4e6
 <!-- publicado:fim -->
 
 ## Feito
@@ -29,14 +31,17 @@
 - DEFINE da s1 (2026-12-20): 11 ATs em EARS, Verify Gate composto (`tests/test_f88_design_conferido.py`), governança N.A. (revisor fresco), segurança S18 aplicada (AT-011) e S20 recusada, desempenho N.A.
 - DESIGN da s1 (2026-12-21): 8 decisões, 40 arquivos no manifest; revisão adversarial D1 (R1 e N1, HIGH, aplicados na v1.1) e D2 sem achados; `loop --rodada D2` = PRONTO.
 - Build da s1 (2026-12-21): 40 itens, 31 testes da F88, 4 sabotagens pegas; revisão do código em 2 rodadas (2 achados aplicados, 4 rebatidos; loop PRONTO na rodada 2); primeira linha `concluída:` gravada pelo `loop --design` (rodada D2).
+- Release da s1 (2026-12-22): v2.66.0 publicada pela `sdd-release`, ledger `sdd/releases/SDD_DESIGN_CONFERIDO/s1_v2.66.0.yaml`, veredito CONCERNS, estado parcial. A CI do Windows barrou duas tentativas: a barra invertida do `relpath` na mensagem do `seguir` (consertada, com teste) e um travamento do bash do Git for Windows ao gravar um heredoc de 65537 a 65660 bytes num pipe (o corpo do `adversarial-review.sh` tinha 65670 e as sabotagens do `test_revisao_gate` o levavam para a faixa); consertado com um comentário que tira o corpo da faixa e um teste (`RaioDoHeredocNoWindows`) que vigia todo heredoc `<<'PY'` de `sdd/bin`. A tag v2.66.0 foi recriada duas vezes, sempre antes de existir Release, com o OK do Roberto. A F88 fechou com 45 testes.
 - Fila: F88 incluída (76e8950), 3 fatias planejadas (s1 355c4b1 e 4d6c23c, s2 406ba93, s3 e364bca), plano anexado (c0f1676), decisão DEC-1 decidida por Roberto (1e4611a).
 
 ## Falta
 
-1. Cronometrar a conferência manual do DESIGN da s1 (antes do lint novo) e anotar aqui os minutos: é do mantenedor, ainda não feito.
-2. Verify Gate no Terminal do Roberto: `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` (na sessão do Claude, só o `test_python_resolver.Limpeza` falha).
-3. `/sdd-release` nesta pasta (para no OK do Roberto). O eval do Prompt 1 (revisão real em 3 DESIGNs) fica para a release ou para a s2.
-4. s2: as duas cópias antigas da regex de cerca no `sdd-fluxo.sh` (manifest do `review-design` e `## Advisor Ledger`) têm o defeito que o R2 da revisão do código achou.
+1. **s2** (template do DESIGN e ordem das colunas do manifest): fazer o `DESIGN_TEMPLATE.md` (linhas 274 a 278) dizer o que o `seguir design` exige hoje (a conclusão com hash), gravar no META da revisão o hash do DESIGN que o revisor viu, e mostrar a mensagem do lint no `seguir design` (hoje aparece só "saiu 1").
+2. s2: trocar as duas cópias antigas da regex de cerca no `sdd-fluxo.sh` (o manifest do `review-design` e a leitura do `## Advisor Ledger`) pela `sem_cerca`, e deixar o `adversarial-review.sh` ler o `review_externo` com recuo livre.
+3. Rodar o eval do Prompt 1 (revisão real do `reviewer-design` em 3 DESIGNs), que a s1 não rodou: o prompt foi aprovado pela leitura e pelos testes de contrato.
+4. Cronometrar a conferência manual do DESIGN (minutos gastos): é do mantenedor, ainda não medida.
+5. s3: a ordem das colunas do ledger.
+6. **Outras frentes:** as tags `v2.67.0` (F62) e `v2.68.0` (F23/SDD_RTC) foram criadas em commits que não têm o conserto do heredoc (`04a4248f`); a CI do Windows trava no mesmo ponto até elas recriarem a tag num commit que o contenha. A F62 já recriou a v2.67.0 em `13cade31`.
 
 ## Definition of Done
 
@@ -72,17 +77,18 @@
 - 2026-12-21 — Roberto ligou o encadeamento automático nesta worktree (`sdd/config.yaml` local, não versionado).
 - 2026-12-21 — Design: Roberto decidiu que a release aceita a conclusão da revisão de qualquer versão do DESIGN e avisa quando ele mudou depois.
 - 2026-12-21 — Build da s1 concluído; o gate da sessão ficou com 1 falha conhecida do ambiente.
+- 2026-12-22 — Roberto rodou o Verify Gate no Terminal (verde, sobre `eda0f6ff`) e deu o OK da release; a v2.66.0 saiu depois de duas barragens da CI do Windows (relpath e heredoc), com a tag movida duas vezes antes de existir Release, cada uma com o OK dele.
 - 2026-12-20 — Frente aberta nesta worktree; a sessão que a abriu nasceu no espelho do RDD e não conduz Build nem Release.
 
 ## Recomendações
 
-- Comece o Define pela D2 com a DEC-1: é a mudança que toca mais scripts (`sdd-fluxo.sh`, `adversarial-review.sh`, `sdd-release`) e a que define o formato da linha de conclusão que o resto usa.
-- Faça a revisão adversarial do DESIGN da própria s1 e registre-a no formato novo: é o primeiro caso de uso real.
-- Mantenha a s1 sem mudar o template do DESIGN (isso é s2 e s3): ela conserta contratos que já existem.
+- Comece a s2 pelo template do DESIGN e pelos avisos que a s1 deixou (veja o `ledger` da v2.66.0 e a seção Falta): são pequenos e destravam o resto.
+- Antes de qualquer mudança em `adversarial-review.sh`, lembre do teste `RaioDoHeredocNoWindows`: o corpo do heredoc não pode ficar entre 65000 e 66000 bytes (trava o bash do Git for Windows).
+- Na s2, mude o template do DESIGN e a ordem das colunas do manifest; a ordem das colunas do ledger fica para a s3.
 
 ## Veredito
 
-- (nenhuma release ainda)
+- v2.66.0: CONCERNS (avisos no `s1_v2.66.0.yaml`), estado parcial (fatia 1 de 3).
 
 ## Setup
 
@@ -110,13 +116,13 @@ Retomar a feature SDD_DESIGN_CONFERIDO (frente F88 do SDD Open, fatia s1: contra
 Contexto: a skill sdd-design tem lint fraco (aprova DESIGN sem Landmines, sem testes e sem o inventário de prompts),
 a revisão do DESIGN por outro modelo é registrada em dois lugares e o `seguir` lê o que fica vazio, e a variante web
 gera formatos que os scripts não leem. O plano v1.1 (revisado pelo Codex) está anexado; a fila já tem a frente, a
-conta, a ficha, as 3 fatias e a decisão DEC-1 (a release exige a revisão do DESIGN quando exigida). DEFINE, DESIGN e Build da s1 estão prontos.
+conta, a ficha, as 3 fatias e a decisão DEC-1 (a release exige a revisão do DESIGN quando exigida). A s1 está publicada na v2.66.0.
 Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido · branch f88-sdd-design-conferido.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_DESIGN_CONFERIDO.md, depois sdd/anexos/F88/aprimoramento-sdd-design.md
 (seções 2, 4 e 9), sdd/anexos/F88/revisao-codex-plano-v1.md e sdd/decisoes/F88.md.
 
-Próxima ação: Roberto roda o Verify Gate no Terminal; depois /sdd-release nesta pasta (para no OK do Roberto).
-Não faça: mudar o template do DESIGN nem a ordem das colunas do manifest ou do ledger (é s2 e s3).
+Próxima ação: /sdd-define da s2 (template do DESIGN e ordem das colunas do manifest), com os avisos do ledger da v2.66.0 como insumo.
+Não faça: mudar a ordem das colunas do ledger (é a s3); o corpo do heredoc do adversarial-review.sh não pode cair entre 65000 e 66000 bytes.
 Landmines: o loop lê o ledger por posição; o lint lê a última coluna do manifest como dependências; o sdd-drive acha
 o manifest pelo cabeçalho; campos de ADR são aviso; toda mudança vale também para a variante web.
 ```

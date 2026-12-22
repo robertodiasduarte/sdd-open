@@ -1,0 +1,20 @@
+TABELA_SEM_CABECALHO DESIGN_SDD_DESIGN_CONFERIDO_s1.md:323 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-037 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md:46 · fp=8a3c499330
+DELTA LM-012 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md:47 · fp=421c973e90
+DELTA LM-038 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md:48 · fp=c1bb3c6fc8
+DELTA LM-061 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md:49 · fp=fe6c431689
+DELTA LM-053 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md:50 · fp=b9cf93a566
+DELTA LM-083 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md:51 · fp=59354994d6
+DELTA LM-048 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md:54 · fp=67d5b8771f
+DELTA LM-064 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md:54 · fp=98b33a2263
+CANDIDATO #1 → LM-090 · secao=Reviews / harness · sup=`design-lint` `regra nova` `DESIGN de teste` `test_drive` `self-test` · evidencia=sdd/reports/BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md (Issues Encountered, item 2) · fp=fd3ed9a5ca
+   delta: ADD Reviews / harness :: sup: `design-lint` `regra nova` `DESIGN de teste` `test_drive` `self-test` :: Regra nova no `design-lint.py` derruba todo teste e self-test que monta um DESIGN à mão (test_drive, test_fluxo, test_f16w2_saida, o self-test do `sdd-drive.sh`): nesta fatia, 82 falhas no test_drive por uma seção ausente. **Do instead:** antes do Build, procurar `## File Manifest` nos testes e scripts e pôr os moldes de DESIGN no manifest junto com a regra. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-091 · secao=Reviews / harness · sup=`shall continue to` `antes.log` `report-lint` `lista de exceções` · evidencia=sdd/reports/evidence/SDD_DESIGN_CONFERIDO_s1/AT-004.antes.log · fp=445b074f79
+   delta: ADD Reviews / harness :: sup: `shall continue to` `antes.log` `report-lint` `lista de exceções` :: O `report-lint` exige o antes verde num AT `shall continue to`; o teste que também confere a lista de exceções sai vermelho no código antigo. **Do instead:** separar a continuação (o AT) da conferência da lista fechada (outro teste da suíte). → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=8 (ajudou=8 mordeu=0) candidatos=2 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
