@@ -44,14 +44,14 @@
 | Superfície | LM-nnn | Veredito | Como / onde |
 |------------|--------|----------|-------------|
 | `description` da skill (1.024 caracteres com o prefixo do starter) | LM-035 | ✔ tratado (mordeu) | a description da `sdd-rtc-review` e da `sdd-nbc-review` passava com o prefixo do starter; encurtadas até caber |
-| versão da skill em 3 lugares e os testes que fixam a versão | LM-061 | ✔ tratado (mordeu) | 5 skills subiram (define 2.14.0, design 2.16.0, ux-review 2.9.0, nbc 1.2.0, rtc 1.1.0); `test_f27_textos`, `test_f14_textos`, `test_f18_f20_textos` e `test_contrato_build_release` atualizados; `check-versions --base v2.65.0` verde |
+| versão da skill em 3 lugares e os testes que fixam a versão | LM-061 | ✔ tratado (mordeu) | 5 skills subiram (define 2.14.0, design 2.17.0, ux-review 2.9.0, nbc 1.2.0, rtc 1.1.0); `test_f27_textos`, `test_f14_textos`, `test_f18_f20_textos` e `test_contrato_build_release` atualizados; `check-versions --base origin/main` verde depois do merge da v2.66.0 |
 | contagem de skills do starter | LM-061 | ✔ tratado (mordeu) | o 1º gate achou `test_f26_marca_starter` com 21; passou a 22 em 1bfb4101 |
 | `MANIFEST.txt` | LM-037 | ✔ tratado | os 4 arquivos novos do pacote entraram no MANIFEST |
 | teto de 500 linhas da `SKILL.md` | LM-038 | ✔ tratado | `sdd-define` com 487 linhas; o passo 14 tem ≤ 25 linhas e o detalhe vai em `references/revisoes-automaticas.md` |
 | saída em cp1252 no Windows | LM-014 | ✔ tratado | `revisoes-define.py` troca a saída para UTF-8; os testes novos rodam também com `PYTHONIOENCODING=cp1252` |
 | plataforma por `os.name` | LM-042 | ✔ tratado | `SEM_SYMLINK` de `tests/apoio.py` (com `*`, porque é tupla) |
 | número longo e caminho da máquina nos logs | LM-012 | ✔ tratado | logs com `<projeto>`, `<home>` e `<temporario>`; `docs-varredura` verde |
-| outra frente publica durante o build | LM-081 | ✔ tratado (mordeu) | a v2.65.0 saiu durante o Build; merge da `main` em acc066ac, sem conflito; o README do starter passou a citar a v2.66.0 |
+| outra frente publica durante o build | LM-081 | ✔ tratado (mordeu) | a v2.65.0 saiu durante o Build; merge da `main` em acc066ac, sem conflito; depois a v2.66.0 (F88) saiu também: merge em c4ca3156, 4 conflitos resolvidos (o `sdd-drive.sh` confere as 4 marcas, as versões fixadas nos testes), a `sdd-design` subiu para 2.17.0 e o README do starter passou a citar a v2.67.0 |
 
 ---
 
@@ -93,7 +93,7 @@ mordeu_antes: —
 | C1 | os 7, 5, 2, 5 e 2 achados das rodadas 1 a 5 da revisão externa | (direct) | ✅ Complete | - | 7ad3e8de, 6fa3e98b, ce569e3f, 65b74ce4, 7bf7b867 |
 | C2 | o 1º gate: frase do drive nos docs e a contagem do starter | (direct) | ✅ Complete | - | 1bfb4101 |
 | C3 | o achado do avaliador (ciclo 1) | (direct) | ✅ Complete | - | 55340fe9 |
-| C4 | merge da `main` (v2.65.0) e a versão citada no README do starter | (direct) | ✅ Complete | - | acc066ac, d5e986fe |
+| C4 | merge da `main` (v2.65.0 e v2.66.0) e a versão citada no README do starter | (direct) | ✅ Complete | - | acc066ac, d5e986fe, c4ca3156 |
 | C5 | o achado do avaliador (ciclo 2) | (direct) | ✅ Complete | - | 2f059b68 |
 
 ---
@@ -208,7 +208,7 @@ um exemplo dentro de cerca, ou depois de um título `# Anexo`, não vale como re
 | 1 | A revisão externa passou de 3 rodadas (7, 5, 2, 5 e 4 achados) | D4: o Roberto aprovou a 4ª rodada e, com achados graves nela, a 5ª (2026-12-22); a 5ª não teve achado grave | grande |
 | 2 | O gate parado por sinal gravou uma linha `exit 0` falsa no trace | retirada antes do commit | pequeno |
 | 3 | O 1º gate achou 2 textos antigos que a fatia devia ter atualizado | consertados em 1bfb4101 | pequeno |
-| 4 | A `main` recebeu a v2.65.0 durante o Build | merge sem conflito; testes ligados verdes depois | pequeno |
+| 4 | A `main` recebeu a v2.65.0 e a v2.66.0 durante o Build | 2 merges (o 2º com 4 conflitos de versão e da trava do drive); 743 testes ligados verdes depois | pequeno |
 | 5 | O avaliador deu NEEDS_WORK nos 2 ciclos (1 achado baixo em cada) | consertados com teste vermelho antes; sem 3º ciclo | médio |
 
 ---
@@ -325,5 +325,5 @@ modelo revisor; o avaliador do ciclo 2 rodou depois deles.
 
 ## Next Step
 
-**If Complete:** `sdd-release` da v2.66.0 (`sdd-define` 2.14.0, `sdd-design` 2.16.0, `sdd-ux-review` 2.9.0, `sdd-nbc-review` 1.2.0,
-`sdd-rtc-review` 1.1.0 e a trava em `sdd/bin/`), com a autorização do Roberto; `check-versions --base v2.65.0`.
+**If Complete:** `sdd-release` da v2.67.0 (`sdd-define` 2.14.0, `sdd-design` 2.17.0, `sdd-ux-review` 2.9.0, `sdd-nbc-review` 1.2.0,
+`sdd-rtc-review` 1.1.0 e a trava em `sdd/bin/`), com a autorização do Roberto; `check-versions --base v2.66.0`.
