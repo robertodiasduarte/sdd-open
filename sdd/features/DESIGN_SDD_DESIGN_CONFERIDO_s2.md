@@ -167,7 +167,13 @@ binário, ou com caminho que o git põe entre aspas no patch ou com espaço ⇒ 
 com o motivo. O hash é o SHA-256 desse conteúdo com `\r\n` trocado por `\n` (a regra do `sha_design` do
 `sdd-fluxo.sh:323`). O META ganha, depois de `guia_revisor`, `design_sha256 : <caminho>=<hash>` para cada DESIGN,
 separados por espaço, na ordem dos `--paths`, com o caminho relativo à raiz do repositório e `/` (revisão D2, R1: dois
-DESIGNs com o mesmo nome em pastas diferentes têm chaves diferentes); revisão do código ⇒ `-` (revisão D1, R2). No `loop`, com `--design`
+DESIGNs com o mesmo nome em pastas diferentes têm chaves diferentes). A chave sai de uma fórmula só, igual nos dois
+scripts (revisão D3, N1): `chave_design(caminho, raiz) = os.path.relpath(os.path.realpath(caminho),
+os.path.realpath(raiz)).replace(os.sep, "/")`, com `raiz` = `git rev-parse --show-toplevel`; no
+`adversarial-review.sh` o `caminho` é cada item dos `--paths` resolvido a partir da raiz, e o bloco do patch é achado
+por essa chave. A leitura separa chave e hash pelo **último** `=` (`rsplit("=", 1)`), porque o hash são 64 hex
+(revisão D3, R1: um caminho com `=` continua legível). A revisão do código **não ganha o campo** (o DEFINE, Hash do
+DESIGN no META; revisão D3, R2), nem com `-`. No `loop`, com `--design`
 numa rodada `D<n>`: o META tem o campo (não vazio e não `-`) e ou não traz o caminho do DESIGN passado (relativo à raiz, com `/`), ou traz um hash ≠
 o do DESIGN atual, e nenhuma linha `| … | APLICADA | rodada=D<n> |` da rodada está no ledger ⇒ `continuar_review = True` e o motivo
 `o DESIGN mudou depois da revisão (design_sha256 do META ≠ o atual) e a rodada D<n> não tem achado APLICADA: rode a
@@ -349,10 +355,10 @@ A mensagem do cabeçalho fora do molde passa a citar os 2 cabeçalhos válidos.
 ```python
     # F88 s2: o DESIGN mudou depois que o revisor o leu e a rodada não aplicou nada: a mudança não foi revisada
     if design_arg and rodada.startswith("D"):
-        campo = meta.get("design_sha256", "")   # "<caminho>=<hash> …" (revisões D1 e D2); "-" na revisão do código
-        hashes = dict(x.split("=", 1) for x in campo.split() if "=" in x)
+        campo = meta.get("design_sha256", "")   # "<caminho>=<hash> …" (revisões D1 a D3); ausente na revisão do código
+        hashes = dict(x.rsplit("=", 1) for x in campo.split() if "=" in x)   # último "=": o caminho pode ter "="
         d_abs = os.path.realpath(design_arg)
-        chave = os.path.relpath(d_abs, os.path.realpath(raiz_de(os.path.dirname(d_abs)))).replace(os.sep, "/")
+        chave = chave_design(d_abs, raiz_de(os.path.dirname(d_abs)))   # a mesma fórmula do adversarial-review.sh
         meta_sha = hashes.get(chave, "ausente") if campo not in ("", "-") else "-"
         aplicada_na_rodada = any(
             len(c) >= 4 and c[3] == "rodada=" + rodada and c[2] == "APLICADA"
@@ -394,7 +400,7 @@ do ledger tem <k> célula(s) (7 ou 8)")` e `marca_nd(conta)` para cada uma.
 
 | Integração | Contrato | Falha |
 |---|---|---|
-| META.txt ↔ `sdd-fluxo.sh loop` | chave `design_sha256 : <caminho>=<64 hex> …` (um par por DESIGN; caminho relativo à raiz, com `/`) ou `-` | ausente ou `-` ⇒ a regra do hash não se aplica (META antigo, revisão do código); campo sem o caminho do DESIGN passado ⇒ conta como hash diferente |
+| META.txt ↔ `sdd-fluxo.sh loop` | chave `design_sha256 : <caminho>=<64 hex> …` (um par por DESIGN; chave = `chave_design`, a mesma fórmula nos dois scripts; lida pelo último `=`); a revisão do código não tem o campo | ausente ou `-` ⇒ a regra do hash não se aplica (META antigo, revisão do código); campo sem o caminho do DESIGN passado ⇒ conta como hash diferente |
 | Ledger ↔ 4 leitores | `sdd/WORKFLOW_CONTRACTS.yaml` › `ledger_revisao` | lint 2 com `arquivo:linha`; eval e custo põem em "fora da conta" |
 | `reviewer-design.md` ↔ `CLASSES` | nomes entre crases no início dos itens de `<what_to_look_for>` | o teste reprova a divergência |
 | `seguir design` ↔ `design-lint.py` | linhas que começam por `🛑` | sem nenhuma: `sem linha 🛑 na saída` |
@@ -410,7 +416,7 @@ do ledger tem <k> célula(s) (7 ou 8)")` e `marca_nd(conta)` para cada uma.
 | unit | AT-004: `eval-revisores.sh` sobre fixture com as 7 classes e `sem classe`; demais números iguais aos da versão de 7 | `unittest` | contagem exata |
 | unit | AT-005: `custo-feature.sh` com 7, 8 e linha de 5 células; pastas, rodadas e dano iguais; a de 5 em "fora da conta" e revisão `n/d` | `unittest` | |
 | texto + consumidor | AT-006, AT-007: notas dos 2 templates, skill, `MODO_WEB.md`, molde, contrato e `sdd-build`; a fixture N.A. pelo `design-lint.py` e pelo `sdd-drive.sh`; o exemplo do molde pelo lint | `unittest` | |
-| unit | AT-008: `loop` com META com hash igual, diferente sem APLICADA, diferente com APLICADA, sem o campo; no teto ⇒ BLOQUEADO; META de uma revisão do DESIGN e de uma do código gravado pelo `adversarial-review.sh` com o adapter simulado `sdd/fixtures/revisao/adapters/stub.sh` (sem modelo, como o `test_f88_design_conferido.py` da s1), com o DESIGN em LF e em CRLF; dois DESIGNs nos `--paths` (um par por DESIGN), inclusive dois `DESIGN_X.md` em pastas diferentes com conteúdos diferentes (chaves diferentes; o `loop` de cada um só casa o seu), e o `loop` com o DESIGN que o META não cita (conta como diferente); o hash do META igual ao do conteúdo do patch: DESIGN novo, DESIGN já no merge-base e modificado, DESIGN sem `\n` no fim; o DESIGN que muda durante o congelamento, por um `git` de mentira à frente no PATH que altera o arquivo quando roda o `diff` e chama o git real ⇒ o META traz o hash do que está no `diff.patch`, não o do disco | `unittest` | |
+| unit | AT-008: `loop` com META com hash igual, diferente sem APLICADA, diferente com APLICADA, sem o campo; no teto ⇒ BLOQUEADO; META de uma revisão do DESIGN e de uma do código gravado pelo `adversarial-review.sh` com o adapter simulado `sdd/fixtures/revisao/adapters/stub.sh` (sem modelo, como o `test_f88_design_conferido.py` da s1), com o DESIGN em LF e em CRLF; dois DESIGNs nos `--paths` (um par por DESIGN), inclusive dois `DESIGN_X.md` em pastas diferentes com conteúdos diferentes (chaves diferentes; o `loop` de cada um só casa o seu), e o `loop` com o DESIGN que o META não cita (conta como diferente); um DESIGN com `=` no nome (a chave inteira volta, o `loop` conclui sem rodada a mais); a chave do META igual à do `loop` com o `--paths` dado com `./` e o `loop` rodado de uma subpasta; o META da revisão do código sem a linha `design_sha256`; o hash do META igual ao do conteúdo do patch: DESIGN novo, DESIGN já no merge-base e modificado, DESIGN sem `\n` no fim; o DESIGN que muda durante o congelamento, por um `git` de mentira à frente no PATH que altera o arquivo quando roda o `diff` e chama o git real ⇒ o META traz o hash do que está no `diff.patch`, não o do disco | `unittest` | |
 | unit | AT-009: `seguir design` com DESIGN sem Landmines, com o `relpath` do Windows imitado (o `sitecustomize` da s1) | `unittest` | linha 🛑 com `/` |
 | unit | AT-010: `review-design` e `seguir` com manifest e Advisor Ledger falsos em cerca de 4 crases, com rótulo e de tis | `unittest` | |
 | regressão | suíte inteira, `sdd-fluxo.sh --self-test`, `test_windows.py`, `RaioDoHeredocNoWindows` | `verify-gate.sh` | 0 falhas (fora a conhecida `test_python_resolver.Limpeza` na sessão do Claude) |
@@ -432,7 +438,7 @@ do ledger tem <k> célula(s) (7 ou 8)")` e `marca_nd(conta)` para cada uma.
 |---|---|
 | Linha com células ≠ cabeçalho que vale | lint 2 com `arquivo:linha`; eval e custo contam se 7 ou 8 |
 | Linha de dados com nem 7 nem 8 células | lint 2; eval "fora da conta" (como hoje); custo "fora da conta" + revisão `n/d` |
-| META sem `design_sha256` ou com `-` | o `loop` segue a regra de hoje |
+| META sem `design_sha256` (revisão do código, META antigo) ou com `-` | o `loop` segue a regra de hoje |
 | DESIGN apagado, binário, com caminho entre aspas no patch ou com espaço, no `adversarial-review.sh` | sai 64 antes de criar a pasta da revisão, com o motivo |
 | DESIGN editado durante ou depois do congelamento | o hash do META é o do patch que o revisor recebeu; o `loop` vê a diferença e não conclui sem APLICADA |
 | Lint sem linha 🛑 e exit ≠ 0 | motivo `sem linha 🛑 na saída` |
@@ -487,6 +493,7 @@ A revisão deste DESIGN vai no ledger da revisão, `sdd/reviews/LEDGER_REVISAO_S
 | 1.0 | 2026-12-22 | design-agent | Versão inicial |
 | 1.1 | 2026-12-22 | design-agent | Revisão D1: R1 (o hash vem do conteúdo congelado: leitura antes e depois de `congelar()`, diferença para com 64) e R2 (um hash por DESIGN no META, `<nome>=<hash>`; o nome ausente conta como diferente), ambos HIGH, aplicados na Decision 5, no Pattern 2, em Integration Points e em Error Handling |
 | 1.2 | 2026-12-22 | design-agent | Revisão D2: R1 (a chave do hash é o caminho relativo à raiz, com `/`, não o nome) e R2 (o hash sai do patch congelado, `pos_imagem`, e não do disco; some a leitura antes e depois), ambos HIGH, aplicados na Decision 5, no Pattern 2, em Integration Points, em Error Handling e no AT-008 da estratégia de testes |
+| 1.3 | 2026-12-22 | design-agent | Revisão D3: R1 (a leitura separa pelo último `=`), R2 (a revisão do código não ganha o campo, como diz o DEFINE) e N1 do auditor (uma fórmula só da chave, `chave_design`, nos dois scripts), os três HIGH, aplicados na Decision 5, no Pattern 2, em Integration Points, em Error Handling e no AT-008 |
 | 1.0 | 2026-12-22 | design-agent | [auto] o flag de LLM Prompts segue `false` — porque o re-check só achou o caminho `sdd/review/prompts/v2/reviewer-design.md`, citado como fonte da lista de classes e não editado, e nenhum arquivo de prompt está no manifest · para desfazer: registrar a virada do flag aqui e acrescentar a seção do inventário |
 
 ---
