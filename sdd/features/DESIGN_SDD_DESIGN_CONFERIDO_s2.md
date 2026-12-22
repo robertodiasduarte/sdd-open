@@ -157,11 +157,15 @@ aparecem com `sem classe` alto.
 conclusão com o hash do DESIGN do momento da conclusão (`sdd-fluxo.sh:755`), de propósito: as correções da rodada já
 entram (s1). Uma edição sem achado que a justifique também entra.
 
-**Choice:** O `adversarial-review.sh`, na revisão do DESIGN (`GUIA_DESIGN`), calcula o SHA-256 do único `DESIGN_*.md` dos
-`--paths`, lido do disco logo depois do congelamento, com `\r\n` trocado por `\n` (a regra do `sha_design` do
-`sdd-fluxo.sh:323`), e grava `design_sha256` no META, depois de `guia_revisor`; revisão do código, mais de um DESIGN ou
-arquivo ilegível ⇒ `-`. No `loop`, com `--design` numa rodada `D<n>`: META com hash (não vazio e não `-`), hash ≠ o do
-DESIGN atual e nenhuma linha `| … | APLICADA | rodada=D<n> |` da rodada no ledger ⇒ `continuar_review = True` e o motivo
+**Choice:** O `adversarial-review.sh`, na revisão do DESIGN (`GUIA_DESIGN`), lê os bytes de **cada** `DESIGN_*.md` dos
+`--paths` **antes** de `congelar()` e de novo **depois**; bytes diferentes (o arquivo mudou durante o congelamento) ⇒
+para com 64 (`uso`), sem pasta de revisão, pedindo para rodar de novo; arquivo ilegível ⇒ 64. Assim o hash é o do
+conteúdo que o diff congelou (revisão D1, R1). O hash é o SHA-256 dos bytes com `\r\n` trocado por `\n` (a regra do
+`sha_design` do `sdd-fluxo.sh:323`). O META ganha, depois de `guia_revisor`, `design_sha256 : <nome>=<hash>` para cada
+DESIGN, separados por espaço, na ordem dos `--paths` (`DESIGN_X.md=<64 hex>`); revisão do código ⇒ `-` (revisão D1, R2:
+com vários DESIGNs, cada um tem o seu hash, e nenhum caso de revisão do DESIGN fica sem ele). No `loop`, com `--design`
+numa rodada `D<n>`: o META tem o campo (não vazio e não `-`) e ou não traz o nome do DESIGN passado, ou traz um hash ≠
+o do DESIGN atual, e nenhuma linha `| … | APLICADA | rodada=D<n> |` da rodada está no ledger ⇒ `continuar_review = True` e o motivo
 `o DESIGN mudou depois da revisão (design_sha256 do META ≠ o atual) e a rodada D<n> não tem achado APLICADA: rode a
 rodada D<n+1>`. A regra entra antes do cálculo do estado (`sdd-fluxo.sh:730`), então o teto converte em `BLOQUEADO`
 como hoje.
@@ -171,7 +175,9 @@ sem nada aplicado e DESIGN diferente é edição que nenhum revisor leu (decisã
 
 **Alternatives Rejected:** 1. Hash do blob do `HEAD` — rejeitada porque o diff é da árvore de trabalho. 2. Concluir com
 ⚠️ — rejeitada pelo Roberto. 3. Recusar toda diferença de hash — rejeitada porque toda rodada com correção aplicada
-viraria rodada extra.
+viraria rodada extra. 4. Uma leitura só, depois do congelamento — rejeitada na revisão D1 (R1): a edição entre o
+congelamento e a leitura entraria no META sem ter sido lida. 5. `-` com mais de um DESIGN — rejeitada na revisão D1 (R2):
+desligava a regra justamente numa revisão nova.
 
 **Consequences:** Ganha: o carimbo de revisado vale para o que foi lido ou para correção registrada. Aceita: um erro de
 digitação corrigido depois de rodada limpa custa mais uma rodada; META anterior a esta fatia não tem o campo e segue a
@@ -339,7 +345,9 @@ A mensagem do cabeçalho fora do molde passa a citar os 2 cabeçalhos válidos.
 ```python
     # F88 s2: o DESIGN mudou depois que o revisor o leu e a rodada não aplicou nada: a mudança não foi revisada
     if design_arg and rodada.startswith("D"):
-        meta_sha = meta.get("design_sha256", "")
+        campo = meta.get("design_sha256", "")   # "<nome>=<hash> …" (revisão D1, R2); "-" na revisão do código
+        hashes = dict(x.split("=", 1) for x in campo.split() if "=" in x)
+        meta_sha = hashes.get(os.path.basename(design_arg), "ausente") if campo not in ("", "-") else "-"
         aplicada_na_rodada = any(
             len(c) >= 4 and c[3] == "rodada=" + rodada and c[2] == "APLICADA"
             for c in ([x.strip() for x in re.split(r"(?<!\\)\|", ln)][1:]
@@ -380,7 +388,7 @@ do ledger tem <k> célula(s) (7 ou 8)")` e `marca_nd(conta)` para cada uma.
 
 | Integração | Contrato | Falha |
 |---|---|---|
-| META.txt ↔ `sdd-fluxo.sh loop` | chave `design_sha256 : <64 hex ou ->` | ausente ou `-` ⇒ a regra do hash não se aplica (META antigo) |
+| META.txt ↔ `sdd-fluxo.sh loop` | chave `design_sha256 : <nome>=<64 hex> …` (um par por DESIGN) ou `-` | ausente ou `-` ⇒ a regra do hash não se aplica (META antigo, revisão do código); campo sem o nome do DESIGN passado ⇒ conta como hash diferente |
 | Ledger ↔ 4 leitores | `sdd/WORKFLOW_CONTRACTS.yaml` › `ledger_revisao` | lint 2 com `arquivo:linha`; eval e custo põem em "fora da conta" |
 | `reviewer-design.md` ↔ `CLASSES` | nomes entre crases no início dos itens de `<what_to_look_for>` | o teste reprova a divergência |
 | `seguir design` ↔ `design-lint.py` | linhas que começam por `🛑` | sem nenhuma: `sem linha 🛑 na saída` |
@@ -396,7 +404,7 @@ do ledger tem <k> célula(s) (7 ou 8)")` e `marca_nd(conta)` para cada uma.
 | unit | AT-004: `eval-revisores.sh` sobre fixture com as 7 classes e `sem classe`; demais números iguais aos da versão de 7 | `unittest` | contagem exata |
 | unit | AT-005: `custo-feature.sh` com 7, 8 e linha de 5 células; pastas, rodadas e dano iguais; a de 5 em "fora da conta" e revisão `n/d` | `unittest` | |
 | texto + consumidor | AT-006, AT-007: notas dos 2 templates, skill, `MODO_WEB.md`, molde, contrato e `sdd-build`; a fixture N.A. pelo `design-lint.py` e pelo `sdd-drive.sh`; o exemplo do molde pelo lint | `unittest` | |
-| unit | AT-008: `loop` com META com hash igual, diferente sem APLICADA, diferente com APLICADA, sem o campo; no teto ⇒ BLOQUEADO; META de uma revisão do DESIGN e de uma do código gravado pelo `adversarial-review.sh` com o adapter simulado `sdd/fixtures/revisao/adapters/stub.sh` (sem modelo, como o `test_f88_design_conferido.py` da s1), com o DESIGN em LF e em CRLF | `unittest` | |
+| unit | AT-008: `loop` com META com hash igual, diferente sem APLICADA, diferente com APLICADA, sem o campo; no teto ⇒ BLOQUEADO; META de uma revisão do DESIGN e de uma do código gravado pelo `adversarial-review.sh` com o adapter simulado `sdd/fixtures/revisao/adapters/stub.sh` (sem modelo, como o `test_f88_design_conferido.py` da s1), com o DESIGN em LF e em CRLF; dois DESIGNs nos `--paths` (um par por DESIGN) e o `loop` com o DESIGN que o META não cita (conta como diferente); o DESIGN que muda durante o congelamento, por um `git` de mentira à frente no PATH que altera o arquivo quando roda o `diff` e chama o git real ⇒ 64 sem pasta | `unittest` | |
 | unit | AT-009: `seguir design` com DESIGN sem Landmines, com o `relpath` do Windows imitado (o `sitecustomize` da s1) | `unittest` | linha 🛑 com `/` |
 | unit | AT-010: `review-design` e `seguir` com manifest e Advisor Ledger falsos em cerca de 4 crases, com rótulo e de tis | `unittest` | |
 | regressão | suíte inteira, `sdd-fluxo.sh --self-test`, `test_windows.py`, `RaioDoHeredocNoWindows` | `verify-gate.sh` | 0 falhas (fora a conhecida `test_python_resolver.Limpeza` na sessão do Claude) |
@@ -419,7 +427,7 @@ do ledger tem <k> célula(s) (7 ou 8)")` e `marca_nd(conta)` para cada uma.
 | Linha com células ≠ cabeçalho que vale | lint 2 com `arquivo:linha`; eval e custo contam se 7 ou 8 |
 | Linha de dados com nem 7 nem 8 células | lint 2; eval "fora da conta" (como hoje); custo "fora da conta" + revisão `n/d` |
 | META sem `design_sha256` ou com `-` | o `loop` segue a regra de hoje |
-| DESIGN ilegível no `adversarial-review.sh` | `design_sha256 : -` (o `loop` já sai 64 com DESIGN ilegível) |
+| DESIGN ilegível no `adversarial-review.sh`, ou mudou durante o congelamento | sai 64 antes de criar a pasta da revisão, com o motivo e "rode de novo" |
 | Lint sem linha 🛑 e exit ≠ 0 | motivo `sem linha 🛑 na saída` |
 
 ---
@@ -470,6 +478,7 @@ A revisão deste DESIGN vai no ledger da revisão, `sdd/reviews/LEDGER_REVISAO_S
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-22 | design-agent | Versão inicial |
+| 1.1 | 2026-12-22 | design-agent | Revisão D1: R1 (o hash vem do conteúdo congelado: leitura antes e depois de `congelar()`, diferença para com 64) e R2 (um hash por DESIGN no META, `<nome>=<hash>`; o nome ausente conta como diferente), ambos HIGH, aplicados na Decision 5, no Pattern 2, em Integration Points e em Error Handling |
 | 1.0 | 2026-12-22 | design-agent | [auto] o flag de LLM Prompts segue `false` — porque o re-check só achou o caminho `sdd/review/prompts/v2/reviewer-design.md`, citado como fonte da lista de classes e não editado, e nenhum arquivo de prompt está no manifest · para desfazer: registrar a virada do flag aqui e acrescentar a seção do inventário |
 
 ---
