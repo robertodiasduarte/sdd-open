@@ -460,3 +460,10 @@ corte: v2.31.1
 - por que: test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica reprova só na sessão do Claude Code (a guarda de rm no PATH) e vira aviso conhecido em toda release; no CI e com o PATH do sistema passa
 - prioridade: baixa
 - esforco: formiga
+
+## F93 Degrau de decisão judicial nas bases normativas
+- features: KB_DEGRAU_DECISAO_JUDICIAL
+- proxima: /sdd-brainstorm; caso real na KB reforma-tributaria-consumo da RDD (fontes/CATALOGO.md, STF-ADI8053-HOMOLOGACAO-2026-12-21)
+- por que: o catálogo da sdd-kb não tem degrau para decisão judicial: na RDD, a homologação do STF de 21/12/2026 (ADI 8.053 e 8.071), que suspende ADCT e LC 214, teve de entrar como constituicao; decidir degrau próprio, posição na ordem de força, efeito vinculante/erga omnes e decisão precária (ad referendum, liminar)
+- prioridade: média
+- esforco: formiga
