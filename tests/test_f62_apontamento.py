@@ -17,7 +17,7 @@ import shutil
 import unittest
 from pathlib import Path
 
-from apoio import BASH, RAIZ, Sandbox
+from apoio import BASH, RAIZ, SEM_SYMLINK, Sandbox
 import test_f34_sdd_investigar as f34
 import test_f38_ficha_da_frente as f38
 import test_f62_anexo as s1
@@ -578,6 +578,18 @@ class AT007_Resumo(BaseResumo):
         repo = self.repo("rh")
         arq = self.escreve(repo, "sdd/investigacoes/F9.md", EXEMPLO.replace("o leitor lê a fila", "o RH lê a fila"))
         rc, out, r = self.grava_resumo("--itens", "I-01,I-02", arq=arq)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("cita o nome do repositório de origem (1 vez(es))", out)
+
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_investigacao_lida_por_link_simbolico_tambem_avisa(self):
+        # revisão do código, rodada 7, R1: o repositório é o do arquivo de verdade, não o da pasta do link
+        repo = self.repo("projeto-sigiloso")
+        arq = self.escreve(repo, "sdd/investigacoes/F9.md", EXEMPLO.replace("o leitor lê a fila",
+                                                                             "o Projeto-Sigiloso lê a fila"))
+        link = self.saida / "entrada.md"
+        link.symlink_to(arq)
+        rc, out, r = self.grava_resumo("--itens", "I-01", arq=link)
         self.assertEqual(rc, 0, out)
         self.assertIn("cita o nome do repositório de origem (1 vez(es))", out)
 

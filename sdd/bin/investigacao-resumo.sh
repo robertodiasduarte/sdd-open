@@ -380,7 +380,8 @@ for i in sorted(i for c in LEVADOS for i in POS_ITEM[c] if i in LEVADAS):
         print("⚠️  %s cita %s, que ficou de fora" % (dono, citado))
 nomes = set()
 try:
-    _top = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(ARQ)), "rev-parse", "--show-toplevel"],
+    # revisão do código, rodada 7, R1: o repositório é o do arquivo de verdade (o link simbólico resolvido)
+    _top = subprocess.run(["git", "-C", os.path.dirname(os.path.realpath(ARQ)), "rev-parse", "--show-toplevel"],
                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
                           encoding="utf-8", errors="replace")
     if _top.returncode == 0 and _top.stdout.strip():
