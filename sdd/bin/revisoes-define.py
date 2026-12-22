@@ -28,6 +28,7 @@ VAZIO = ("", "—", "–", "-", "--", "…", "...", "{…}", "n/a", "N/A", "n.a.
 FORCAS = ("Confira antes de aceitar", "Corrigir")
 RE_QUANDO = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z")
 RE_CERCA = re.compile(r"\s*(```|~~~)")
+RE_TITULO_ESCONDIDO = re.compile(r"(?: {1,3}|\s*>\s*)(?:\s*>\s*)*#{1,6}\s+A\d+\b")
 RE_DECISAO = re.compile(r"\s*(?:[-*]\s*)?\*\*Decisão:\*\*(.*)$")
 RE_TITULO = re.compile(r"###\s+(A\d+)\s+·\s+(?:AT-\d+|novo)\s+·\s+(.+?)\s*$")
 RE_LEITURA = re.compile(r"[ \t]*-[ \t]*\*\*Leitura [A-Z] — [^:*]+:\*\*")
@@ -110,6 +111,10 @@ def ler_relatorio(texto: str, tema: str) -> tuple:
             cerca = not cerca
             continue
         if cerca:
+            continue
+        if RE_TITULO_ESCONDIDO.match(l):   # recuado ou em citação: no Markdown é título, e o achado sumiria
+            prob.append("título de achado fora da forma (recuado ou em citação): " + l.strip()[:80])
+            atual = None
             continue
         if re.match(r"#{1,2}\s+A\d+\b", l):   # título de achado com # a menos não vira seção nem some
             prob.append("título de achado fora da forma: " + l.strip()[:80])

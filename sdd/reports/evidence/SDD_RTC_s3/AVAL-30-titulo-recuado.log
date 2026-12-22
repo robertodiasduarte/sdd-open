@@ -1,0 +1,8 @@
+$ /usr/bin/python3 <temporario>/probes/p_titulo.py <projeto>
+[decidido (positivo)] revisoes-define=0 gate--checar=0 :: RESULTADO: REVISÕES FECHADAS
+[A2 pendente, titulo normal (controle)] revisoes-define=5 gate--checar=5 :: 🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A2 sem decisão
+[A2 sem linha Decisao, titulo normal (controle)] revisoes-define=5 gate--checar=5 :: 🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A2 sem decisão
+[A2 sem linha Decisao, titulo com 1 espaco antes] revisoes-define=0 gate--checar=0 :: RESULTADO: REVISÕES FECHADAS
+[A2 sem linha Decisao, titulo com 3 espacos antes] revisoes-define=0 gate--checar=0 :: RESULTADO: REVISÕES FECHADAS
+[A2 sem linha Decisao, titulo dentro de citacao (> ###)] revisoes-define=0 gate--checar=0 :: RESULTADO: REVISÕES FECHADAS
+exit=0

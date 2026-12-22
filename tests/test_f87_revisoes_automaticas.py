@@ -1141,5 +1141,36 @@ class RevisaoExterna5(Base):
                 apaga(self.p)
 
 
+class AvaliadorCiclo2(Base):
+    VARIANTES = {"1 espaço": " ### A2", "3 espaços": "   ### A2", "citação": "> ### A2", "citação recuada": "  >  ## A2"}
+
+    def com_a2(self, tema: str, prefixo: str) -> str:
+        """O relatório com A1 decidido e um A2 sem decisão, com o título recuado ou em citação."""
+        m = decidido(self.modelo(tema))
+        a2 = f"{prefixo} · AT-002 · divergente · correção · Corrigir\n\n- **O DEFINE diz:** x\n- **A regra diz:** y\n\n"
+        return m.replace("## Fora da base", a2 + "## Fora da base", 1)
+
+    def test_a1c2_titulo_recuado_ou_em_citacao_nao_some(self):
+        self.trava()
+        for tema, T in TEMAS.items():
+            self.escreve_define(linha(tema, f"{T}_REVIEW_X.md · 1"))
+            with self.subTest(tema=tema, caso="controle"):
+                self.relatorio(tema, self.com_a2(tema, "### A2"))
+                self.para(f"revisão {T}", "A2 sem decisão")
+            for nome, prefixo in self.VARIANTES.items():
+                with self.subTest(tema=tema, caso=nome):
+                    self.relatorio(tema, self.com_a2(tema, prefixo))
+                    self.para(f"revisão {T}", "título de achado fora da forma")
+        for tema in TEMAS:
+            with self.subTest(tema=tema, verbo="conferir"):
+                self.projeto(tema, nome="c2-" + tema)
+                for nome, prefixo in self.VARIANTES.items():
+                    self.rel.write_text(decidido(self.original).replace("### A1", prefixo.replace("A2", "A9") + " · AT-001 · divergente · correção · Corrigir\n\n### A1", 1), encoding="utf-8")
+                    rc, out = self.motor(tema, "conferir", self.rel, self.define)
+                    self.assertEqual(rc, 1, (nome, out))
+                    self.assertIn("título em ###", out)
+                apaga(self.p)
+
+
 if __name__ == "__main__":
     unittest.main()
