@@ -7,7 +7,7 @@ test_data_de_exemplo_dentro_de_cerca_nao_conta (test_f62_apontamento.AT005_Leito
 FAIL: test_item_e_secao_que_se_cruzam_saem_uma_vez_na_ordem_do_documento (test_f62_apontamento.AT007_Resumo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 504, in test_item_e_secao_que_se_cruzam_saem_uma_vez_na_ordem_do_documento
+  File "~/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 504, in test_item_e_secao_que_se_cruzam_saem_uma_vez_na_ordem_do_documento
     self.assertEqual(r.count("| I-03 |"), 1, r)
 AssertionError: 2 != 1 : # Resumo de investigação
 
@@ -34,7 +34,7 @@ Versão do código: abc1234
 FAIL: test_frase_acima_do_teto_no_arquivo_e_fora_do_molde (test_f62_apontamento.AT005_Leitor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 331, in test_frase_acima_do_teto_no_arquivo_e_fora_do_molde
+  File "~/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 331, in test_frase_acima_do_teto_no_arquivo_e_fora_do_molde
     self.assertEqual(rc, 2, out)
 AssertionError: 0 != 2 : Investigações da frente:
 - sdd/investigacoes/F2.md · conferida em 2026-12-05
@@ -48,7 +48,7 @@ RESULTADO: OK
 FAIL: test_data_de_exemplo_dentro_de_cerca_nao_conta (test_f62_apontamento.AT005_Leitor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 340, in test_data_de_exemplo_dentro_de_cerca_nao_conta
+  File "~/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 340, in test_data_de_exemplo_dentro_de_cerca_nao_conta
     self.assertNotIn("conferida em 2026-12-20", out)
 AssertionError: 'conferida em 2026-12-20' unexpectedly found in 'Investigações da frente:\n- sdd/investigacoes/F2.md · conferida em 2026-12-20\n- sdd/investigacoes/F2/web.md · gravada em 2026-11-20\nApontamentos da frente (sdd/apontamentos/F2.md):\n- sdd/investigacoes/F1.md · conferida em 2026-12-10 · leia Achados\n- sdd/anexos/F1/tabela.md · a tabela\nRESULTADO: OK\n'
 

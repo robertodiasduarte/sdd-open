@@ -9,7 +9,7 @@ test_conferido_em_no_meio_da_linha_nao_e_a_data (test_f62_apontamento.AT005_Leit
 FAIL: test_retirar_com_a_linha_fora_do_molde_no_meio_nao_sai_0 (test_f62_apontamento.AT006_Reenvio)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 418, in test_retirar_com_a_linha_fora_do_molde_no_meio_nao_sai_0
+  File "~/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 418, in test_retirar_com_a_linha_fora_do_molde_no_meio_nao_sai_0
     self.assertIn(rc, (2, 20), out)
 AssertionError: 0 not found in (2, 20) : ⚠️  push recusado (tentativa 1 de 2): ! [remote rejected] 908923a44c62f5315ee124af53a2c3bf4cfd04fb -> main (pre-receive hook declined)
 ENVIADO: a origin/main já tem este apontamento (o 1º envio tinha entrado).
@@ -21,7 +21,7 @@ RESULTADO: OK
 FAIL: test_extras_na_ordem_do_nome_e_nao_do_hash (test_f62_apontamento.AT005_Leitor)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 324, in test_extras_na_ordem_do_nome_e_nao_do_hash
+  File "~/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 324, in test_extras_na_ordem_do_nome_e_nao_do_hash
     self.assertLess(out.index("sdd/investigacoes/F2/a.md"), out.index("sdd/investigacoes/F2/b.md"))
 AssertionError: 185 not less than 133
 
@@ -29,7 +29,7 @@ AssertionError: 185 not less than 133
 FAIL: test_data_e_commit_citados_no_meio_do_texto_nao_contam (test_f62_apontamento.AT007_Resumo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 564, in test_data_e_commit_citados_no_meio_do_texto_nao_contam
+  File "~/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 564, in test_data_e_commit_citados_no_meio_do_texto_nao_contam
     self.assertIn("Conferida em: 2026-12-10\nVersão do código: abc1234\n", r)
 AssertionError: 'Conferida em: 2026-12-10\nVersão do código: abc1234\n' not found in '# Resumo de investigação\n\nOrigem: investigação da frente F7\nConferida em: 2020-01-01\nVersão do código: deadbee\n\n> Só os itens escolhidos. As provas citam arquivos do repositório de origem, que quem lê pode não alcançar.\n\n## A\n\na\n'
 

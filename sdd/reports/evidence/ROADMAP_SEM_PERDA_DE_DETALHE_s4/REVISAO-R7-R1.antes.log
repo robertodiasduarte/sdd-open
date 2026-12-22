@@ -6,7 +6,7 @@ test_investigacao_lida_por_link_simbolico_tambem_avisa (test_f62_apontamento.AT0
 FAIL: test_investigacao_lida_por_link_simbolico_tambem_avisa (test_f62_apontamento.AT007_Resumo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 593, in test_investigacao_lida_por_link_simbolico_tambem_avisa
+  File "~/rdd-worktrees/sdd-open-f62-roadmap-sem-perda-de-detalhe/tests/test_f62_apontamento.py", line 593, in test_investigacao_lida_por_link_simbolico_tambem_avisa
     self.assertIn("cita o nome do repositório de origem (1 vez(es))", out)
 AssertionError: 'cita o nome do repositório de origem (1 vez(es))' not found in '⚠️  a varredura não reconhece número interno, nome de cliente nem caminho privado: leia o arquivo inteiro antes de usar.\nGRAVADO: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-d1zt51gt/saida/r.md\n→ leia o arquivo inteiro antes de usar; no destino, anexe-o com roadmap-gravar.sh anexo <ID> --de <arquivo> (com o OK de sempre).\nRESULTADO: OK\n'
 

@@ -16,7 +16,7 @@
 | **Author** | build-agent |
 | **DEFINE** | [DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md](../features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md) |
 | **DESIGN** | [DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md](../features/DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md) |
-| **Status** | Complete, falta o Verify Gate verde fora da sessão do Claude |
+| **Status** | Complete |
 
 revisão do DESIGN: rodada D1 (o `review-design` disse EXIGIDO: 3 arquivos novos); 1 achado do auditor aplicado (N1).
 
@@ -29,8 +29,8 @@ revisão do DESIGN: rodada D1 (o `review-design` disse EXIGIDO: 3 arquivos novos
 | **Tasks Completed** | 10/10 |
 | **Files Created** | 3 (`sdd/bin/apontamentos.py`, `sdd/bin/investigacao-resumo.sh`, `tests/test_f62_apontamento.py`), mais 11 alterados |
 | **Lines of Code** | cerca de 1640 inserções em código, testes, skill e docs |
-| **Build Time** | 1 sessão (2026-12-21) |
-| **Tests Passing** | 57 testes da s4; suíte inteira no Verify Gate |
+| **Build Time** | 2 sessões (2026-12-21 e 2026-12-22) |
+| **Tests Passing** | 62 testes da s4; suíte inteira no Verify Gate (4671 de 4672; a falha de ambiente dispensada pelo Roberto) |
 | **Agents Used** | 0 (direct) |
 
 ---
@@ -70,7 +70,7 @@ revisão do DESIGN: rodada D1 (o `review-design` disse EXIGIDO: 3 arquivos novos
 | 7 | `verify-gate.sh` reconhece `sdd/investigacoes/<ID>.md` e a extra | (direct) | ✅ Complete | - | o defeito anotado na s3 (Issue 3 de lá) |
 | 8 | `sdd-roadmap` 1.12.0, `DEFINE_TEMPLATE.md`, `docs/fronts-queue.md` e a versão em pt-BR, `docs/cli-conventions.md`, `WORKFLOW_CONTRACTS.yaml` | (direct) | ✅ Complete | - | "retirar não é eliminar" e `sdd/apontamentos/` no caminho do G14 |
 | 9 | `tests/test_f62_apontamento.py`, o teste de versão e `MANIFEST.txt` | (direct) | ✅ Complete | - | AT-001 a AT-010 |
-| 10 | revisão do código | (direct) | ✅ Complete | - | 5 rodadas: 10 achados aplicados (rodadas 1 a 4), 4 do auditor rebatidos com prova; rodada 5 sem achados do revisor |
+| 10 | revisão do código | (direct) | ✅ Complete | - | 8 rodadas: 14 achados aplicados (rodadas 1 a 4, 6 e 7), 8 do auditor rebatidos com prova; rodadas 5 e 8 sem achados do revisor |
 
 ---
 
@@ -95,6 +95,9 @@ revisão do DESIGN: rodada D1 (o `review-design` disse EXIGIDO: 3 arquivos novos
 | 4 | `sdd/bin/apontamentos.py` | o teto de 300 caracteres vale também na leitura: a linha acima dele é fora do molde (revisão, rodada 2) | desvio aprovado | coberto pelo AT-005 |
 | 5 | `sdd/bin/investigacao-resumo.sh` | o nome do repositório conta como palavra inteira, de qualquer tamanho (revisão, rodada 4) | desvio aprovado | coberto pelo AT-007 |
 | 7 | `tests/test_f62_apontamento.py` | o AT-010 ficou em 2 classes: `AT010_ContinuaIgual` (o que já existia; antes verde, o quadro com o arquivo de apontamentos posto direto na semente) e `AT010_VersaoDoModuloNovo` (a conferência de versão do módulo novo; antes vermelho) | desvio aprovado | o `report-lint` exige o antes verde no `shall continue to` com o mesmo comando |
+| 8 | `sdd/bin/roadmap-gravar.sh` | no reenvio do `--retirar`, o arquivo da padrão com linha fora do molde não é dado como já retirado (revisão, rodada 6) | desvio aprovado | coberto pelo AT-006 |
+| 9 | `sdd/bin/roadmap.sh` | as investigações extras saem na ordem do caminho, não da linha do `ls-tree` (revisão, rodada 6) | desvio aprovado | coberto pelo AT-005 |
+| 10 | `sdd/bin/investigacao-resumo.sh` | a data e a versão do cabeçalho vêm só da linha que começa com `Conferido em` (ou `Commit`); o repositório de origem do aviso é o do arquivo de verdade, com o link simbólico resolvido (revisão, rodadas 6 e 7) | desvio aprovado | coberto pelo AT-007 |
 | 6 | `sdd/bin/roadmap.sh` | a data "gravada em" usa `%cd --date=short` (git 2.20), não `%cs` (achado do Verify Gate) | desvio aprovado | `test_f33s3_roadmap_quadro.AT002_Json`; vermelho antes em `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/GATE-CS.antes.log` |
 
 ---
@@ -157,9 +160,9 @@ s4: 57 testes OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PE
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-21 · sdd/bin/adversarial-review.sh
-**VERDICT do advisor:** APROVADO na rodada 5: revisor sem achados, 1 achado do auditor rebatido com prova (`sdd-fluxo.sh loop`: PRONTO)
+**VERDICT do advisor:** APROVADO na rodada 8: revisor sem achados, 1 achado do auditor rebatido com prova (`sdd-fluxo.sh loop`: PRONTO), conferida sobre o código final
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md`
-**Proveniência:** revisor `codex` (gpt-6.1-sol) na D1 e nas 5 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` em todas (chave carregada só no comando); nenhuma engine trocada; revisor2 dispensado em todas (sem superfície de risco)
+**Proveniência:** revisor `codex` (gpt-6.1-sol) na D1 e nas 8 rodadas; auditor `openrouter:deepseek/deepseek-v4-flash` em todas (chave carregada só no comando); nenhuma engine trocada; revisor2 dispensado em todas (sem superfície de risco)
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -179,6 +182,15 @@ s4: 57 testes OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PE
 | 4 | R2: nome curto do repositório não avisava | LOW | APLICADA | `test_nome_curto_do_repositorio_tambem_avisa`, vermelho antes |
 | 5 | N1 (auditor): recuo da subseção no `--listar` | MED | REBATIDA_EVIDENCIA | a saída tem 3 espaços; `test_listar_mostra_itens_e_secoes` verde |
 | 5 | sem achados do revisor | - | - | `EXTERNAL_REVIEW_20261221-175350` |
+| 6 | R1: o reenvio do `--retirar` dava a linha fora do molde como já retirada | MED | APLICADA | `EXTERNAL_REVIEW_20261222-061447`; `test_retirar_com_a_linha_fora_do_molde_no_meio_nao_sai_0`, vermelho antes |
+| 6 | R2: data e commit citados no meio do texto entravam no cabeçalho do resumo | MED | APLICADA | `test_data_e_commit_citados_no_meio_do_texto_nao_contam`, vermelho antes |
+| 6 | R3: as extras saíam na ordem do hash | LOW | APLICADA | `test_extras_na_ordem_do_nome_e_nao_do_hash`, vermelho antes |
+| 6 | N1 (auditor): `Conferido em` no meio da linha no leitor | MED | REBATIDA_EVIDENCIA | só o começo da linha conta; `test_conferido_em_no_meio_da_linha_nao_e_a_data` verde antes |
+| 6 | N2 (auditor): arquivo sem título `##` | MED | REBATIDA_EVIDENCIA | só a linha que começa com `Conferido em` vale, e ela é o próprio campo |
+| 6 | N3 (auditor): o gate leria a coluna errada | HIGH | REBATIDA_EVIDENCIA | o `split` do awk deixa `c[1]` vazio; `test_investigacao_da_frente_nao_avisa` verde |
+| 7 | R1: investigação lida por link simbólico perdia o aviso do nome do repositório | MED | APLICADA | `EXTERNAL_REVIEW_20261222-063622`; `test_investigacao_lida_por_link_simbolico_tambem_avisa`, vermelho antes |
+| 8 | N1 (auditor): tabela do topo daria a data e a versão | HIGH | REBATIDA_EVIDENCIA | `EXTERNAL_REVIEW_20261222-065558`; `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R8-N1.log` |
+| 8 | sem achados do revisor | - | - | `EXTERNAL_REVIEW_20261222-065558` |
 
 ---
 
@@ -198,6 +210,7 @@ s4: 57 testes OK. Suíte inteira: dentro do Verify Gate (evidence/ROADMAP_SEM_PE
 | 2 | o vermelho antes do código não foi gravado no começo | refeito numa cópia `git archive abe70f68` com o teste final, com a nota no log (como na s3) | pequeno |
 | 3 | o 1º Verify Gate reprovou: `test_f33s3_roadmap_quadro.AT002_Json` (o `%cs` no leitor) | trocado por `%cd --date=short`; vermelho e verde em `GATE-CS.antes.log` e `GATE-CS.log`; o 1º gate guardado em `GATE-1.log` | pequeno |
 | 4 | `test_python_resolver.Limpeza` falha nesta sessão (a guarda de `rm` no PATH da sessão) | falha igual numa cópia limpa da `origin/main` (`evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/RESOLVER-MAIN.log`); fora do raio da fatia | nenhum |
+| 6 | o gate final (sobre o código das 8 rodadas) saiu 2 só com o `test_python_resolver.Limpeza` (4671 de 4672) | dispensado pelo Roberto em 2026-12-22 (WAIVED, teste vermelho comprovadamente pré-existente; o registro no ledger da release) | nenhum |
 | 5 | no 2º gate, `test_f75_chave_e_data.Volta` (sinal na leitura da chave, sensível a tempo) falhou em 32,8 s; no 1º gate passou em 3,0 s | não usa arquivo desta fatia; sozinho passa 3 vezes em 0,85 s (`evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/F75-VOLTA.log`) | nenhum |
 
 ---
@@ -238,7 +251,7 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 4 
 | AT-009 | **When** a linha Investigação do DEFINE traz `sdd/investigacoes/<ID>.md` ou `sdd/investigacoes/<ID>/<nome>.md`, com ou sem crases, o `verify-gate.sh` **shall** seguir sem o aviso; **if** a linha falta, está vazia ou traz o molde sem preencher, **then** **shall** avisar como hoje, sem mudar o exit; e a skill `sdd-roadmap`, o `DEFINE_TEMPLATE.md`, os `-h` e os 2 guias da fila **shall** documentar os comandos, a leitura do resumo pela pessoa, que retirar não apaga do histórico, que a frase e a investigação extra não trazem dado pessoal de terceiros, e o caminho do pedido de eliminação (G14) para os arquivos novos | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-009.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-009.log` |
 | AT-010 | The system **shall continue to** gravar a investigação sem `--nome` no endereço de hoje, dar o mesmo `quadro --json`, `estado --json` e `sdd/ROADMAP.md` com e sem extras e apontamentos, dar o mesmo `ficha --prompt` para a frente sem investigação e sem apontamento, e aplicar a conferência de versão do gravador também ao módulo novo | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-010.antes.log` | true | `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-010.log` · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-010.versao.log` (a parte nova; antes: `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-010.versao.antes.log`, vermelho) |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 2 nesta sessão (`--strict`, 4667 testes, 11 pulados, sobre `2d2d8ae6`): 2 falhas de ambiente, `test_python_resolver.Limpeza` (falha igual na `origin/main`) e `test_f75_chave_e_data.Volta` (tempo; passa sozinho) · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/GATE.log`. O 1º gate (`GATE-1.log`) achou o `%cs`, consertado. Falta rodar o gate num terminal fora do Claude.
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 2 (`--strict`, 4672 testes, 11 pulados, sobre `0f4633ef`, o código final): a única falha é `test_python_resolver.Limpeza`, de ambiente (falha igual na `origin/main`: `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/RESOLVER-MAIN.log`), dispensada pelo Roberto em 2026-12-22 · `evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/GATE.log`. Gates anteriores: `GATE-1.log` (achou o `%cs`, consertado).
 
 ---
 
@@ -252,20 +265,20 @@ avaliador: N.A. (1 camada). No lugar dele: a revisão externa do código e as 4 
 
 ## Final Status
 
-### Overall: ⚠️ COMPLETO, falta o gate verde fora da sessão
+### Overall: ✅ COMPLETE
 
 **Completion Checklist:**
 
 - [x] All tasks from manifest completed
-- [ ] All verification checks pass — o Verify Gate desta sessão saiu 2 só com as 2 falhas de ambiente (Issues 4 e 5); falta rodá-lo num terminal fora do Claude
-- [x] All tests pass — fora as 2 de ambiente, que passam sozinhas ou falham igual na `origin/main`
-- [ ] No blocking issues — o gate verde
+- [x] All verification checks pass — o Verify Gate final saiu 2 só com a falha de ambiente do Issue 4, dispensada pelo Roberto (Issue 6)
+- [x] All tests pass — fora a de ambiente, que falha igual na `origin/main`
+- [x] No blocking issues
 - [x] Acceptance tests verified — todo `true` com evidência lida
 - [x] Avaliador de contexto fresco: N.A. (1 camada)
-- [ ] Pronto para a `sdd-release` — depois do gate verde
+- [x] Pronto para a `sdd-release`
 
 ---
 
 ## Next Step
 
-**Antes:** `bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md` num terminal fora do Claude. **If Complete:** `sdd-release` — a investigação com mais de um destino (F62, fatia 4)
+**If Complete:** `sdd-release` — a investigação com mais de um destino (F62, fatia 4)
