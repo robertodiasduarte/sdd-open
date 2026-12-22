@@ -225,7 +225,7 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   só os itens (com o cabeçalho da tabela) ou as seções escolhidas, um cabeçalho com a frente, a data e a versão do
   código (nunca o nome do repositório nem o do arquivo), pelo `docs-varredura`; a pessoa o lê inteiro antes de
   anexá-lo no destino. O `quadro` e o `--json` nunca leem esses arquivos; um `roadmap.sh` antigo avisa no `lint` sobre
-  as investigações extras, sem reprovar. Pede o pacote `v2.65.0` ou mais novo.
+  as investigações extras, sem reprovar. Pede o pacote `v2.67.0` ou mais novo.
 - **Versão do gravador.** Em todo verbo, com e sem `--push`, o gravador e os vizinhos que ele roda (`roadmap.sh`,
   `decisoes.py`, `fatias.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` e `.py`) são comparados com o `sdd/bin/<nome>` da `origin/<padrão>`: igual a
   uma versão antiga do histórico dela ⇒ 2, nada enviado (atualize a pasta: `git pull`, ou `git merge origin/<padrão>`
