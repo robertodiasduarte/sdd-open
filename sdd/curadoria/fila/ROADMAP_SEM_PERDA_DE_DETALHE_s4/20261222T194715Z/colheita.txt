@@ -1,0 +1,17 @@
+TABELA_SEM_CABECALHO DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:238 (a tabela precisa das colunas fonte ou lm-nnn ou id e veredito ou tratamento: não contei nada dela)
+DELTA LM-037 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:42 · fp=6d5c04a2c2
+DELTA LM-061 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:43 · fp=deaac23548
+DELTA LM-038 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:44 · fp=f986e5919c
+DELTA LM-064 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:45 · fp=c352e3a034
+DELTA LM-012 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:46 · fp=4c0ccb294c
+DELTA LM-081 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:47 · fp=efbda2c2d5
+SUGESTAO mordeu? LM-023 — termo `dispensa` em BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:215 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=929dc479d6
+SUGESTAO mordeu? LM-071 — termo `rodada` em BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:215 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=0d3451aac7
+SUGESTAO mordeu? LM-081 — termo `release` em BUILD_REPORT_ROADMAP_SEM_PERDA_DE_DETALHE_s4.md:215 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=e3ca03c535
+PROMOVER? LM-005 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=6 (ajudou=6 mordeu=0) candidatos=0 rejeitados=0 promocoes=4 sugestoes=3
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
