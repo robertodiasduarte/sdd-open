@@ -64,6 +64,11 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
     except (AttributeError, ValueError):
         pass
 import datetime, hashlib, json, os, re, secrets, shutil, signal, subprocess, sys, tempfile, time, fnmatch
+# ⚠️ Tamanho deste corpo (tudo entre o `exec python3` do começo e a linha PY do fim): o bash do Git for Windows trava ao gravar, num pipe de 64 KiB que
+# ninguém lê ainda, um heredoc de ~65537 a ~65660 bytes. Abaixo disso o corpo cabe no pipe; acima, o bash usa um arquivo
+# temporário. Foi o que segurou a CI da v2.66.0: os testes de sabotagem do test_revisao_gate tiram de 14 a 57 bytes
+# deste arquivo e o corpo, que tinha 65670, caía na faixa (o gate esperava 60 s por cenário). Ao editar, mantenha o corpo
+# fora de 65000–66000 bytes: tests/test_f88_design_conferido.py (RaioDoHeredocNoWindows) confere em todo script de sdd/bin.
 
 BIN = os.environ["SDD_REVIEW_BIN"]
 BASH = os.environ.get("SDD_REVIEW_BASH") or "bash"

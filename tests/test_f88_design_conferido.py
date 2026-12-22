@@ -902,3 +902,39 @@ class RaioDeImpactoDoDrive(BaseDrive):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RaioDoHeredocNoWindows(unittest.TestCase):
+    """CI da release da v2.66.0 (Windows): o bash do Git trava ao gravar um heredoc de ~65537 a ~65660 bytes num pipe de
+    64 KiB que ninguém lê ainda (diagnóstico em 4 rodadas: /proc do bash parado, 'dormindo', segurando o pipe nos
+    descritores 3 e 4). Abaixo da faixa o corpo cabe no pipe; acima dela o bash grava num arquivo temporário (os heredocs
+    de 72 a 133 KB do pacote rodam). O corpo do adversarial-review.sh tinha 65670 bytes, 7 acima da faixa, e os testes
+    de sabotagem do test_revisao_gate, que tiram de 14 a 57 bytes, caíam dentro dela: o gate travava 60 s por cenário.
+    A faixa abaixo é maior que a medida, para a próxima edição não cair nela de novo."""
+
+    FAIXA = (65000, 66000)
+
+    def corpos(self):
+        """(arquivo, bytes do corpo, com fim de linha LF) de cada heredoc <<'PY' dos scripts de sdd/bin."""
+        achados = []
+        for sh in sorted((RAIZ / "sdd/bin").glob("*.sh")):
+            b = sh.read_bytes().replace(b"\r\n", b"\n")
+            pos = 0
+            while True:     # um heredoc por vez: o próximo só começa depois do fim do anterior
+                m = re.compile(rb"<<'PY'[^\n]*\n").search(b, pos)
+                if not m:
+                    break
+                fim = b.find(b"\nPY\n", m.end() - 1)
+                if fim < 0:
+                    break
+                achados.append((sh.name, fim + 1 - m.end()))
+                pos = fim + 4
+        return achados
+
+    def test_nenhum_heredoc_python_cai_na_faixa_que_trava_no_windows(self):
+        achados = self.corpos()
+        self.assertIn("adversarial-review.sh", [n for n, _ in achados])     # o teste enxerga o arquivo do problema
+        dentro = [(n, t) for n, t in achados if self.FAIXA[0] <= t <= self.FAIXA[1]]
+        self.assertEqual(dentro, [], "heredoc com %d a %d bytes trava o bash do Git no Windows: tire texto até ficar "
+                                     "abaixo de %d ou acrescente comentário útil até passar de %d" % (
+                             self.FAIXA[0], self.FAIXA[1], self.FAIXA[0], self.FAIXA[1]))
