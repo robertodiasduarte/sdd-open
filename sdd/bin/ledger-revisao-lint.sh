@@ -284,8 +284,8 @@ for arq, texto in textos:
             violacoes.append("%s:%d — %s" % (arq, n, motivo))
 
         if len(c) < n_cel:
-            acusa("a linha tem %d célula(s) e o cabeçalho que vale para ela tem %d: falta célula (`dano`, a pasta da "
-                  "revisão ou a `classe`); este arquivo só tem a tabela do ledger" % (len(c), n_cel))
+            acusa("a linha tem %d célula(s) e o cabeçalho que vale para ela tem %d: falta a célula `dano` (e a pasta "
+                  "da revisão, ou a `classe`); este arquivo só tem a tabela do ledger" % (len(c), n_cel))
             continue
         if len(c) > n_cel:
             acusa("a linha tem %d células e o cabeçalho que vale para ela tem %d: escape `|` dentro de célula com "

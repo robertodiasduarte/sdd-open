@@ -133,9 +133,10 @@ N/A: slot vazio.
 | 1 (sessão, módulos vizinhos do ledger, do loop, do drive e das skills) | 597 | 14 | versões de skill fixadas em 7 testes; o modo web da `sdd-design` citava `sdd/patterns/` e quebrava o gerador do starter (Issues 1) |
 | 2 (sessão, os 14 módulos afetados) | 240 | 1 | o SKILL.md gerado da `sdd-design` com 511 linhas (Issues 2) |
 | 3 (sessão, `test_f17c_gerador`, `test_f17c_textos` e o da s2) | 48 | 0 | commit `dab3e4b7` |
-| Verify Gate | ver o fim desta seção | | |
+| 4 (sessão, Verify Gate completo, `0ceb8483`) | 4817 | 2 (11 pulados) | `test_ledger_revisao_lint`: a mensagem da linha curta perdeu o texto "falta a célula `dano`" (Issues 8); `test_python_resolver.Limpeza`: a guarda do `rm` da sessão do Claude, que passa no Terminal |
+| 5 (sessão, os 3 módulos do lint e da F88) | 96 | 0 | a mensagem voltou a trazer o texto antigo |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** pendente; o resultado entra aqui antes da release.
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** a rodada 4 na sessão deu 2 falhas, uma consertada e outra do ambiente; a rodada do Terminal do Roberto, sobre o código final, entra aqui antes da release.
 
 **Status:** ✅ Pass (módulos afetados); gate pendente
 
@@ -204,6 +205,7 @@ DESIGN e a conclusão `concluída: rodada=D4` com o hash da v1.4. É o primeiro 
 | 4 | Na D3 do DESIGN, a revisão chegou ao teto de 3 rodadas com 3 achados aplicados ainda não conferidos | pergunta `[D4 · limite de tentativas]`; o Roberto escolheu mais 1 rodada, e a D4 trouxe 1 médio, aplicado | médio |
 | 5 | No `adversarial-review.sh`, a variável global `chave` escondia a função `chave()` (TypeError na diversidade) | renomeada para `chave_d`/`caminho_d` | pequeno |
 | 6 | O exemplo do molde do ledger usava ` · ` dentro da evidência e dava 9 células | `;` no lugar | pequeno |
+| 8 | O Verify Gate pegou um consumidor do texto do lint: o `test_ledger_revisao_lint` procura "falta a célula `dano`" na mensagem da linha curta, e a s2 tinha reescrito a frase para falar dos 2 cabeçalhos | a frase voltou a começar pelo texto antigo, com o resto da regra nova depois | pequeno |
 | 7 | Os `[x]` do progresso foram marcados em lote, depois da suíte | registrado aqui | nenhum |
 
 ---
