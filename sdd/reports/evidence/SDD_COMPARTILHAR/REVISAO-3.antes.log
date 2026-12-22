@@ -1,0 +1,39 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at008_resposta_que_pinga -k test_at011_a_trava_vem -k test_at011_desiste_na_terceira test_f80_compartilhar
+EFF
+======================================================================
+ERROR: test_at008_resposta_que_pinga_tem_prazo_total (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 677, in test_at008_resposta_que_pinga_tem_prazo_total
+    modulo("envio").ler_ate(Pinga(), 0.3)
+AttributeError: module 'envio' has no attribute 'ler_ate'
+
+======================================================================
+FAIL: test_at011_a_trava_vem_antes_da_pasta_das_copias (test_f80_compartilhar.SemResposta)
+Dois primeiros `preparar` juntos: a trava é pedida mesmo com a pasta ainda por nascer.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 948, in test_at011_a_trava_vem_antes_da_pasta_das_copias
+    self.assertEqual((rc, pedidos), (3, [False]))
+AssertionError: Tuples differ: (0, []) != (3, [False])
+
+First differing element 0:
+0
+3
+
+- (0, [])
++ (3, [False])
+
+======================================================================
+FAIL: test_at011_desiste_na_terceira (test_f80_compartilhar.SemResposta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 1006, in test_at011_desiste_na_terceira
+    self.assertIn("RESULTADO: INDISPONIVEL", out)
+AssertionError: 'RESULTADO: INDISPONIVEL' not found in '⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).\n✅ Autorizado. Enviando 2 arquivos.\n🛑 O servidor está indisponível agora. Tente de novo em alguns minutos.\n   arquivo: honorarios/index.md\n   Como corrigir: espere alguns minutos e me peça para tentar de novo.\n🛑 Nada foi publicado agora.\nRESULTADO: RECUSADO\n→ explique à pessoa e siga o conserto; a cópia limpa ficou guardada.\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.628s
+
+FAILED (failures=2, errors=1)
+[exit=1]

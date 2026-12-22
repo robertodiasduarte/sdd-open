@@ -1,0 +1,14 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n3.py lento_grande
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### lento_grande — AT-007/011: arquivo de 900 KB por uma subida lenta (o servidor lê ~40 KB/s, sem parar): o prazo único derruba um envio que anda?
+prazo único por pedido, em s: 30
+rc 3 94s
+⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+✅ Autorizado. Enviando 3 arquivos.
+🛑 A biblioteca não respondeu.
+🛑 Nada foi publicado agora.
+RESULTADO: INDISPONIVEL
+→ rode `autorizar` de novo, com o mesmo selo; o que foi confirmado continua valendo.
+
+[exit=0]

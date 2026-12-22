@@ -240,7 +240,7 @@ o Build e a Release rodam. Ele devolve um número, e a skill traduz:
 
 ## 4. O mapa do caminho
 
-As 29 skills se dividem em quatro blocos, na ordem em que você vai usá-las.
+As 30 skills se dividem em quatro blocos, na ordem em que você vai usá-las.
 
 ```text
 PREPARAR (uma vez por computador e por projeto; a new-session, a cada frente)
@@ -622,6 +622,17 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **Como pedir** | *"use a skill sdd-seguranca-plataforma"* · *"qual a nota de segurança da minha Vercel?"* |
 | **O que produz** | Um relatório local na pasta `seguranca-plataforma/` do projeto, com a nota, o que falta e a data de refazer. Valor de chave, IP e e-mail nunca entram nele. |
 | **O que vai perguntar** | O tipo do app (interno, para clientes ou público) e, para a Cloudflare, um token só de leitura que você mesmo cria. |
+
+#### sdd-compartilhar
+
+| | |
+|---|---|
+| **Para que serve** | Publica na biblioteca do seu grupo o que você produziu: uma base de conhecimento, um estudo de engenharia reversa ou uma especificação (Brainstorm e Define). Ela trabalha numa cópia: tira CPF, CNPJ, senha, e-mail, telefone e caminho do computador, e o seu original não muda. |
+| **Quando usar** | Quando quiser mostrar o trabalho aos colegas. O grupo precisa ter uma biblioteca, e o endereço dela fica em `sdd/config.yaml` (`compartilhar: biblioteca_url`). |
+| **Quando não usar** | Para publicar o app (`sdd-release`), para mandar Design ou código, ou para mudar um item já publicado. Tirar do ar também não é por aqui: fale com quem cuida da biblioteca. |
+| **Como pedir** | *"use a skill sdd-compartilhar com sdd/kb/honorarios"* · *"compartilha minha especificação com o grupo"* |
+| **O que produz** | O item na biblioteca, visível a todos os colegas com acesso, e uma linha no registro de envio, que fica só no seu computador. |
+| **O que vai perguntar** | Que nomes de cliente trocar, o título e a categoria, e uma confirmação só, com tudo o que vai sair na tela. Depois você autoriza por um link, entrando com a sua conta no navegador. |
 
 ---
 

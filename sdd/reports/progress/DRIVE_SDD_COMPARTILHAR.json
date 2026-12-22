@@ -1,0 +1,44 @@
+{
+ "versao": 2,
+ "feature": "SDD_COMPARTILHAR",
+ "define": "sdd/features/DEFINE_SDD_COMPARTILHAR.md",
+ "gate_sha": "6bea9d8b1a41ae80c0022682afe58b22d7bce716d614907caccb9271361938e2",
+ "gate_cmd": "test -f tests/test_f80_compartilhar.py && for n in $(seq -w 1 14); do grep -qE 'def test_at0'$n'_' tests/test_f80_compartilhar.py || { echo sem teste: AT-0$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && test -f $P/.agents/skills/sdd-compartilhar/SKILL.md && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f80*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900",
+ "inicio": "8b5536fea5846bdfa1be8e0fa882c22d26b3ca3e",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        test -f tests/test_f80_compartilhar.py && for n in $(seq -w 1 14); do grep -qE 'def test_at0'$n'_' tests/test_f80_compartilhar.py || { echo sem teste: AT-0$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && test -f $P/.agents/skills/sdd-compartilhar/SKILL.md && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f80*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "8b5536fea5846bdfa1be8e0fa882c22d26b3ca3e",
+   "exit": 2,
+   "log": "sdd/reports/evidence/SDD_COMPARTILHAR/DRIVE-gate-r1.log",
+   "impressao": "6bea9d8b1a41ae80c0022682afe58b22d7bce716d614907caccb9271361938e2"
+  },
+  {
+   "n": 2,
+   "rodada": 2,
+   "commit": "cb461ab0af90cb8a28e84cc4ed95cdf3bf09de47",
+   "exit": 0,
+   "log": "sdd/reports/evidence/SDD_COMPARTILHAR/DRIVE-gate-r2.log",
+   "impressao": "6bea9d8b1a41ae80c0022682afe58b22d7bce716d614907caccb9271361938e2"
+  }
+ ],
+ "trocas_gate": [],
+ "recibos": [],
+ "repeticao": {
+  "chave": "AVALIAR_E_RELATAR||cb461ab0af90cb8a28e84cc4ed95cdf3bf09de47|d64a0985096a5dfac823981c1744b4e7f5272583702c305d8c5a9f3ebfbd921a",
+  "n": 1
+ },
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 1 de 3.",
+ "parada_gate": "",
+ "avisou_paradas": false
+}

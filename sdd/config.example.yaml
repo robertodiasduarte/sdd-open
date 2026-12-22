@@ -214,3 +214,11 @@ roadmap:
 # enviado). false desliga aqui, para o projeto todo; SDD_OPEN_CHECK_UPDATES=0 desliga só naquele terminal.
 open:
   check_updates: true
+
+# Biblioteca do grupo (skill sdd-compartilhar): para onde vão a base de conhecimento, o estudo de engenharia reversa e a
+# especificação que você decidir publicar. O endereço quem dá é quem cuida da biblioteca: https, sem usuário, senha, ? nem
+# #. Vazio = não há biblioteca, e a skill não envia nada. Nenhuma senha vai aqui: o login é por link, no navegador.
+# categorias: os nomes de categoria que ela aceita, separados por vírgula; vazio = a skill pergunta.
+compartilhar:
+  biblioteca_url: ""
+  categorias: ""

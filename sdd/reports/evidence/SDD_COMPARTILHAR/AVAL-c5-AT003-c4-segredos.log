@@ -1,0 +1,32 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n1.py segredos
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### segredos — AT-003: senha, token e api key na coluna e na linha de baixo, rótulos novos
+'API token'                saiu em todas
+'api_token'                saiu em todas
+'access_token'             saiu em todas
+'auth_token'               saiu em todas
+'refresh_token'            saiu em todas
+'Personal access token'    saiu em todas
+'GitHub token'             saiu em todas
+'Token do GitHub'          saiu em todas
+'Token (prod)'             saiu em todas
+'\U0001f511 Token'         saiu em todas
+'Token API'                saiu em todas
+'Chave API'                saiu em todas
+'Chave da API'             saiu em todas
+'Access key'               saiu em todas
+'OpenAI API key'           saiu em todas
+'API-Key'                  saiu em todas
+'apikey'                   saiu em todas
+'X-API-Key'                saiu em todas
+'JWT'                      SOBRA em: coluna, celula, abaixo:, titulo, titulo+branco, negrito, mesma
+'Secret'                   saiu em todas
+'Senha (produ\xe7\xe3o)'   saiu em todas
+'Senha do banco de dados'  saiu em todas
+'Usu\xe1rio / Senha'       saiu em todas
+'Senha atual'              saiu em todas
+'PIN/Senha'                saiu em todas
+'Palavra-passe'            saiu em todas
+'Credencial'               saiu em todas
+[exit=0]

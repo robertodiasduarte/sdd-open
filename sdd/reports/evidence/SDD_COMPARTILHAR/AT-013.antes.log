@@ -1,0 +1,79 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at013 test_f80_compartilhar
+# no código de antes (f529e163), sem a skill
+EEEEE
+======================================================================
+ERROR: test_at013_disco_cheio_abre_mas_nao_grava (test_f80_compartilhar.Registro)
+`ulimit -f 0`: abrir o arquivo dá certo e gravar falha, como num disco cheio.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at013_linha_cortada_no_passado_nao_gruda (test_f80_compartilhar.Registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at013_registra_o_que_saiu_sem_segredo_nem_trecho (test_f80_compartilhar.Registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at013_retomada_e_confirmacao_nova_na_mesma_autorizacao (test_f80_compartilhar.Registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at013_sem_registro_nao_ha_pedido (test_f80_compartilhar.Registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.142s
+
+FAILED (errors=5)
+[exit=1]

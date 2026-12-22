@@ -1,0 +1,20 @@
+$ cd <temp>/aval7 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B conserto.py
+(N = dígito, ⏎ = quebra de linha; dado falso com forma de verdadeiro trocado por marcador; linhas cortadas em 330 caracteres)
+trecho achado 1 vez
+trecho achado 1 vez
+trecho achado 1 vez
+   NN NNNN-NNNN => [telefone retirado]⏎
+   NN NNNN-NNNN => [telefone retirado]⏎
+   **Senha:** Maio-NNNN => [linha retirada]⏎
+   | Senha | Outubro-NNNN | => [linha retirada]⏎
+   **Senha:** Falso(NNNN) => [linha retirada]⏎
+   \\servidor\D\Falsa\c.pdf => [caminho retirado]⏎
+   \\fs\Clientes\Falsa\c.pdf => [caminho retirado]⏎
+e o que devia ficar:
+   Resolução NNN NNNN-NNNN => Resolução NNN NNNN-NNNN⏎
+   contrato fixo NN NNNN-NNNN => contrato fixo NN NNNN-NNNN⏎
+   | access_token | VARCHAR(NNN) | x | => | access_token | VARCHAR(NNN) | x |⏎
+   ver dez/NNNN => ver dez/NNNN⏎
+   em NNNN-NNNN => em NNNN-NNNN⏎
+documentos 796 que mudam com os três consertos: 0
+[exit=0]

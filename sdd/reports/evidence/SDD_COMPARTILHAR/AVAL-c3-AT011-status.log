@@ -1,0 +1,47 @@
+$ cd <temp>/aval3 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s4.py recusas_status truncada
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### recusas_status — AT-010/011: status fora do contrato em cada passo
+criar-rascunho 202 b'{"ok": true}'              rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+criar-rascunho 204 b''                          rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+criar-rascunho 408 b'{}'                        rc 3 x1 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+criar-rascunho 409 b'{"error": "ja_publicado"}' rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+criar-rascunho 425 b'{}'                        rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+criar-rascunho 499 b'{}'                        rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+criar-rascunho 500 b'{"error": "internal_error"' rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+criar-rascunho 503 b'x'                         rc 3 x1 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+criar-rascunho 503 b'{"error": "indisponivel_te' rc 3 x3 recusado   🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → explique à pessoa e siga o conserto; a cópia limpa ficou guard
+criar-rascunho 503 b'{"error": "inventado"}'    rc 3 x1 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+criar-rascunho 200 b'{"ok": false}'             rc 3 x1 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+criar-rascunho 200 b'{"error": "unauthorized"}' rc 3 x1 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+criar-rascunho QUEDA                            rc 3 x1 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+registrar      202 b'{"ok": true}'              rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+registrar      204 b''                          rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+registrar      408 b'{}'                        rc 3 x3 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+registrar      409 b'{"error": "ja_publicado"}' rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+registrar      425 b'{}'                        rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+registrar      499 b'{}'                        rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+registrar      500 b'{"error": "internal_error"' rc 1 x3 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+registrar      503 b'x'                         rc 3 x3 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+registrar      503 b'{"error": "indisponivel_te' rc 3 x3 recusado   🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → explique à pessoa e siga o conserto; a cópia limpa ficou guard
+registrar      503 b'{"error": "inventado"}'    rc 3 x3 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+registrar      200 b'{"ok": false}'             rc 3 x1 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+registrar      200 b'{"error": "unauthorized"}' rc 3 x1 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+registrar      QUEDA                            rc 3 x3 interrompido 🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → rode `autorizar` de novo, com o mesmo selo; o que foi confirma
+publicar       202 b'{"ok": true}'              rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+publicar       204 b''                          rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+publicar       408 b'{}'                        rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+publicar       409 b'{"error": "ja_publicado"}' rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+publicar       425 b'{}'                        rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+publicar       499 b'{}'                        rc 1 x1 recusado   🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+publicar       500 b'{"error": "internal_error"' rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+publicar       503 b'x'                         rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+publicar       503 b'{"error": "indisponivel_te' rc 3 x3 recusado   🛑 Nada foi publicado agora. | RESULTADO: INDISPONIVEL | → explique à pessoa e siga o conserto; a cópia limpa ficou guard
+publicar       503 b'{"error": "inventado"}'    rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+publicar       200 b'{"ok": false}'             rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+publicar       200 b'{"error": "unauthorized"}' rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+publicar       QUEDA                            rc 3 x1 nao_se_sabe ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título n
+
+#### truncada — AT-011: 200 de publicar cortado no meio do corpo
+⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes.
+[exit=0]

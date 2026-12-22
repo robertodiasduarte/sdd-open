@@ -1,0 +1,50 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at010 test_f80_compartilhar
+# no código de antes (f529e163), sem a skill
+EEE
+======================================================================
+ERROR: test_at010_cada_codigo_do_contrato_tem_frase_e_conserto (test_f80_compartilhar.Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at010_recusa_pelo_comando_com_arquivo_e_sem_o_dado (test_f80_compartilhar.Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at010_texto_do_servidor_nunca_e_repetido (test_f80_compartilhar.Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.093s
+
+FAILED (errors=3)
+[exit=1]

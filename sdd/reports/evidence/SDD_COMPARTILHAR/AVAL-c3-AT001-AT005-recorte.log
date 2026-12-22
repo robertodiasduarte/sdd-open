@@ -1,0 +1,34 @@
+$ cd <temp>/aval3 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s4.py recorte interrompe_preparar
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### recorte — AT-005/001: origens estranhas
+especificacao ['sdd/features/DEFINE_X.md', 'sdd/outra/DEFINE_X.md']         rc 1 🛑 a origem: há dois arquivos com o mesmo nome em pastas diferentes; diga qual deles vai. | cópias +0
+especificacao ['sdd/features/DEFINE_X.md', 'sdd/features/DESIGN_X.md']      rc 1 🛑 sdd/features/DESIGN_X.md: não entra: a especificação é só o Brainstorm e o Define (BRAINSTORM_<NOME>.md e DE | cópias +0
+especificacao ['sdd/features']                                              rc 1 🛑 sdd/features: não entra: a especificação é só o Brainstorm e o Define (BRAINSTORM_<NOME>.md e DEFINE_<NOME>. | cópias +0
+kb_sdd ['sdd/kb/oculto']                                                    rc 0 ✅ Cópia limpa pronta: 1 arquivo. Os seus originais não mudaram. | cópias +1
+       ['oculto/a.md']
+kb_sdd ['sdd/kb/up']                                                        rc 1 🛑 up/f.md: não é um arquivo comum. | cópias +0
+kb_sdd ['sdd/kb/semext']                                                    rc 1 🛑 semext/LEIAME: extensão não aceita; este tipo aceita .md, .txt, .yaml, .yml. | cópias +0
+kb_sdd ['sdd/kb/zip']                                                       rc 1 🛑 zip/a.pdf: extensão não aceita; este tipo aceita .md, .txt, .yaml, .yml. | cópias +0
+kb_sdd ['sdd/kb/design']                                                    rc 1 🛑 design/DESIGN_X.md: Design e relatório de construção não entram na biblioteca. | cópias +0
+kb_sdd ['sdd/kb/atalho']                                                    rc 1 🛑 sdd/kb/atalho: é um atalho (link simbólico); aponte o arquivo de verdade. | cópias +0
+kb_sdd ['sdd/kb/pai']                                                       rc 0 ✅ Cópia limpa pronta: 1 arquivo. Os seus originais não mudaram. | cópias +1
+       ['pai/a.md']
+kb_sdd ['sdd/kb/honorarios/../../features']                                 rc 1 🛑 sdd/features: não é uma pasta de sdd/kb/ (exemplo: sdd/kb/honorarios). | cópias +0
+kb_sdd ['sdd/kb/honorarios', 'sdd/kb/pai']                                  rc 1 🛑 a origem: a base de conhecimento é uma pasta só, dentro de sdd/kb/. | cópias +0
+kb_sdd ['/etc']                                                             rc 1 🛑 /etc: está fora da pasta do projeto. | cópias +0
+kb_sdd ['']                                                                 rc 1 🛑 .: não é uma pasta de sdd/kb/ (exemplo: sdd/kb/honorarios). | cópias +0
+kb_sdd ['sdd/kb/exato']                                                     rc 0 ✅ Cópia limpa pronta: 1 arquivo. Os seus originais não mudaram. | cópias +1
+       ['exato/g.md']
+engenharia_reversa ['er/ENGENHARIA_REVERSA_A.md', 'er/engenharia_reversa_b.md'] rc 1 🛑 er/engenharia_reversa_b.md: não é um estudo de engenharia reversa (ENGENHARIA_REVERSA_<NOME>.md). | cópias +0
+engenharia_reversa ['er']                                                   rc 1 🛑 er: não é um estudo de engenharia reversa (ENGENHARIA_REVERSA_<NOME>.md). | cópias +0
+pedidos 0
+
+#### interrompe_preparar — AT-001/005: SIGTERM durante preparar/resumo não deixa cópia parcial nem muda original
+0.15 rc -15  cópias []
+0.3 rc 1 RESULTADO: INTERROMPIDO | → retome pelo mesmo comando. cópias []
+0.6 rc 1 RESULTADO: INTERROMPIDO | → retome pelo mesmo comando. cópias []
+1.0 rc 1 RESULTADO: INTERROMPIDO | → retome pelo mesmo comando. cópias []
+1.5 rc 1 RESULTADO: INTERROMPIDO | → retome pelo mesmo comando. cópias []
+originais iguais True temporárias []
+[exit=0]

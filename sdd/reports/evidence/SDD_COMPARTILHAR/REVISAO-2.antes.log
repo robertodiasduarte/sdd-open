@@ -1,0 +1,79 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at005_o_nome_recusado -k test_at008_servidor_lento -k test_at011_repete_so test_f80_compartilhar
+⏱ 12.1 s: /bin/bash <temp> enviar 2026 (test_f80_compartilhar.Envio.test_at008_servidor_lento_nao_prende_alem_da_folga)
+FF
+======================================================================
+FAIL: test_at008_servidor_lento_nao_prende_alem_da_folga (test_f80_compartilhar.Envio)
+A consulta que não volta é cortada 5 s depois, e não 30: a folga existe para não perder uma permissão a caminho.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 636, in test_at008_servidor_lento_nao_prende_alem_da_folga
+    self.assertEqual(rc, 10, out)
+AssertionError: 0 != 10 : ⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+✅ Autorizado. Enviando 2 arquivos.
+Enviado 1 de 2: honorarios/index.md
+Enviado 2 de 2: honorarios/regras/tabela.md
+✅ Publicado: Honorários contábeis (2 arquivos), 22/12/2026 às 12:57.
+Todos os colegas com acesso à biblioteca já podem ver. Para tirar do ar, fale com quem cuida da biblioteca.
+RESULTADO: PUBLICADO
+→ diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador.
+
+
+======================================================================
+FAIL: test_at005_o_nome_recusado_nao_mostra_o_dado (test_f80_compartilhar.Recorte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 241, in test_at005_o_nome_recusado_nao_mostra_o_dado
+    self.assertNotIn(c, out)
+AssertionError: '<n>' unexpectedly found in '🛑 honorarios/falso-<n>.py: extensão não aceita; este tipo aceita .md, .txt, .yaml, .yml.\n🛑 Nada foi publicado agora.\nRESULTADO: FORA DO RECORTE\n→ explique o motivo à pessoa e peça outra origem, ou o conserto do arquivo.\n'
+
+======================================================================
+FAIL: test_at011_repete_so_o_que_nao_duplica (test_f80_compartilhar.SemResposta) (passo='publicar', resposta='<biblioteca_falsa.Crua object at 0x10648')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 853, in test_at011_repete_so_o_que_nao_duplica
+    self.assertEqual((rc, self.b.passos_pedidos().count(passo)), (rc_certo, vezes), out)
+AssertionError: Tuples differ: (0, 2) != (3, 1)
+
+First differing element 0:
+0
+3
+
+- (0, 2)
++ (3, 1) : ⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+✅ Autorizado. Enviando 2 arquivos.
+Enviado 1 de 2: honorarios/index.md
+Enviado 2 de 2: honorarios/regras/tabela.md
+✅ Publicado: Honorários contábeis (2 arquivos), 22/12/2026 às 12:57.
+Todos os colegas com acesso à biblioteca já podem ver. Para tirar do ar, fale com quem cuida da biblioteca.
+RESULTADO: PUBLICADO
+→ diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador.
+
+
+======================================================================
+FAIL: test_at011_repete_so_o_que_nao_duplica (test_f80_compartilhar.SemResposta) (passo='publicar', resposta='<biblioteca_falsa.Crua object at 0x10648')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 853, in test_at011_repete_so_o_que_nao_duplica
+    self.assertEqual((rc, self.b.passos_pedidos().count(passo)), (rc_certo, vezes), out)
+AssertionError: Tuples differ: (0, 2) != (3, 1)
+
+First differing element 0:
+0
+3
+
+- (0, 2)
++ (3, 1) : ⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+✅ Autorizado. Enviando 2 arquivos.
+Enviado 1 de 2: honorarios/index.md
+Enviado 2 de 2: honorarios/regras/tabela.md
+✅ Publicado: Honorários contábeis (2 arquivos), 22/12/2026 às 12:57.
+Todos os colegas com acesso à biblioteca já podem ver. Para tirar do ar, fale com quem cuida da biblioteca.
+RESULTADO: PUBLICADO
+→ diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 30.244s
+
+FAILED (failures=4)
+[exit=1]

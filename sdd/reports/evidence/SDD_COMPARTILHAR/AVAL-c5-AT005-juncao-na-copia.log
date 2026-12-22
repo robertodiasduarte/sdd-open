@@ -1,0 +1,29 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g2.py juncao_escrita
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### juncao_escrita — AT-005: junção simulada na cópia já confirmada: resumo, autorizar e enviar, no processo
+junção    sdd/compartilhar                         resumo    rc 1 | pedidos 0 | cópia ainda lá True | RESULTADO: PAROU
+junção    sdd/compartilhar                         autorizar rc 1 | pedidos 0 | cópia ainda lá True | RESULTADO: PAROU
+junção    sdd/compartilhar                         descartar rc 1 | pedidos 0 | cópia ainda lá True | RESULTADO: PAROU
+junção    sdd/compartilhar/ID                      resumo    rc 1 | pedidos 0 | cópia ainda lá True | 🛑 sdd/compartilhar/20261222-1436-6ad0: é um atalho (link simbólico ou junção); aponte o ar
+junção    sdd/compartilhar/ID                      autorizar rc 1 | pedidos 0 | cópia ainda lá True | 🛑 sdd/compartilhar/20261222-1436-fe3e: é um atalho (link simbólico ou junção); aponte o ar
+junção    sdd/compartilhar/ID                      descartar rc 1 | pedidos 0 | cópia ainda lá True | 🛑 sdd/compartilhar/20261222-<telefone FALSO>: é um atalho (link simbólico ou junção); aponte o ar
+junção    sdd/compartilhar/ID/arquivos             resumo    rc 1 | pedidos 0 | cópia ainda lá True | 🛑 sdd/compartilhar/20261222-1436-203e/arquivos: é um atalho (link simbólico ou junção); ap
+junção    sdd/compartilhar/ID/arquivos             autorizar rc 1 | pedidos 0 | cópia ainda lá True | 🛑 sdd/compartilhar/20261222-1436-e56e/arquivos: é um atalho (link simbólico ou junção); ap
+junção    sdd/compartilhar/ID/arquivos             descartar rc 0 | pedidos 0 | cópia ainda lá False | RESULTADO: DESCARTADO
+junção    sdd/compartilhar/ID/arquivos/honorarios  resumo    rc 1 | pedidos 0 | cópia ainda lá True | 🛑 sdd/compartilhar/20261222-<telefone FALSO>/arquivos/honorarios: é um atalho (link simbólico ou 
+junção    sdd/compartilhar/ID/arquivos/honorarios  autorizar rc 1 | pedidos 0 | cópia ainda lá True | 🛑 sdd/compartilhar/20261222-1437-31c9/arquivos/honorarios: é um atalho (link simbólico ou 
+junção    sdd/compartilhar/ID/arquivos/honorarios  descartar rc 0 | pedidos 0 | cópia ainda lá False | RESULTADO: DESCARTADO
+OneDrive  sdd/compartilhar                         resumo    rc 0 | pedidos 0 | cópia ainda lá True | RESULTADO: CARTAO PRONTO
+OneDrive  sdd/compartilhar                         autorizar rc 0 | pedidos 1 | cópia ainda lá True | RESULTADO: LINK PRONTO
+OneDrive  sdd/compartilhar                         descartar rc 0 | pedidos 0 | cópia ainda lá False | RESULTADO: DESCARTADO
+OneDrive  sdd/compartilhar/ID                      resumo    rc 0 | pedidos 0 | cópia ainda lá True | RESULTADO: CARTAO PRONTO
+OneDrive  sdd/compartilhar/ID                      autorizar rc 0 | pedidos 1 | cópia ainda lá True | RESULTADO: LINK PRONTO
+OneDrive  sdd/compartilhar/ID                      descartar rc 0 | pedidos 0 | cópia ainda lá False | RESULTADO: DESCARTADO
+OneDrive  sdd/compartilhar/ID/arquivos             resumo    rc 0 | pedidos 0 | cópia ainda lá True | RESULTADO: CARTAO PRONTO
+OneDrive  sdd/compartilhar/ID/arquivos             autorizar rc 0 | pedidos 1 | cópia ainda lá True | RESULTADO: LINK PRONTO
+OneDrive  sdd/compartilhar/ID/arquivos             descartar rc 0 | pedidos 0 | cópia ainda lá False | RESULTADO: DESCARTADO
+OneDrive  sdd/compartilhar/ID/arquivos/honorarios  resumo    rc 0 | pedidos 0 | cópia ainda lá True | RESULTADO: CARTAO PRONTO
+OneDrive  sdd/compartilhar/ID/arquivos/honorarios  autorizar rc 0 | pedidos 1 | cópia ainda lá True | RESULTADO: LINK PRONTO
+OneDrive  sdd/compartilhar/ID/arquivos/honorarios  descartar rc 0 | pedidos 0 | cópia ainda lá False | RESULTADO: DESCARTADO
+[exit=0]

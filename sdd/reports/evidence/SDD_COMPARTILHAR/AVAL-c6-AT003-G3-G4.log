@@ -1,0 +1,45 @@
+$ cd <temp>/aval6 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g34.py
+(N = dígito; dado falso com forma de verdadeiro trocado por <… FALSO>)
+G3 rótulo na linha: 48384 casos, 0 fora do esperado
+G3 lugar a preencher fica: 144 casos, 0 fora do esperado
+G4 título, valor sozinho embaixo: 84480 casos, 0 fora do esperado
+G4 título, valor em cerca: 192 casos, 0 fora do esperado
+G4 numeração de outros jeitos (romano, Passo N.): 84 casos, 56 fora do esperado
+   ## II. Senha do banco /  / FalsoNNNNxy /   =>  ## II. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## IV. Senha do banco /  / FalsoNNNNxy /   =>  ## IV. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## XII. Senha do banco /  / FalsoNNNNxy /   =>  ## XII. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## N.N.N.N.N.N. Senha do banco /  / FalsoNNNNxy /   =>  ## N.N.N.N.N.N. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Passo N. Senha do banco /  / FalsoNNNNxy /   =>  ## Passo N. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## § N. Senha do banco /  / FalsoNNNNxy /   =>  ## § N. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Nª. Senha do banco /  / FalsoNNNNxy /   =>  ## Nª. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## N\. Senha do banco /  / FalsoNNNNxy /   =>  ## N\. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Na. Senha do banco /  / FalsoNNNNxy /   =>  ## Na. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Anexo A. Senha do banco /  / FalsoNNNNxy /   =>  ## Anexo A. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## N.a. Senha do banco /  / FalsoNNNNxy /   =>  ## N.a. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## A.N. Senha do banco /  / FalsoNNNNxy /   =>  ## A.N. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Item N.N. Senha do banco /  / FalsoNNNNxy /   =>  ## Item N.N. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## NNNN. Senha do banco /  / FalsoNNNNxy /   =>  ## NNNN. Senha do banco /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## II. Token da API /  / FalsoNNNNxy /   =>  ## II. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## IV. Token da API /  / FalsoNNNNxy /   =>  ## IV. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## XII. Token da API /  / FalsoNNNNxy /   =>  ## XII. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## N.N.N.N.N.N. Token da API /  / FalsoNNNNxy /   =>  ## N.N.N.N.N.N. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Passo N. Token da API /  / FalsoNNNNxy /   =>  ## Passo N. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## § N. Token da API /  / FalsoNNNNxy /   =>  ## § N. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Nª. Token da API /  / FalsoNNNNxy /   =>  ## Nª. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## N\. Token da API /  / FalsoNNNNxy /   =>  ## N\. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Na. Token da API /  / FalsoNNNNxy /   =>  ## Na. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Anexo A. Token da API /  / FalsoNNNNxy /   =>  ## Anexo A. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## N.a. Token da API /  / FalsoNNNNxy /   =>  ## N.a. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## A.N. Token da API /  / FalsoNNNNxy /   =>  ## A.N. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Item N.N. Token da API /  / FalsoNNNNxy /   =>  ## Item N.N. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## NNNN. Token da API /  / FalsoNNNNxy /   =>  ## NNNN. Token da API /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+G4 título com ponto dentro ou interrogação sem #: 18 casos, 14 fora do esperado
+   ## Senha do sist. ERP /  / FalsoNNNNxy /   =>  ## Senha do sist. ERP /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Senha do Dr. Falso /  / FalsoNNNNxy /   =>  ## Senha do Dr. Falso /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   **Qual a senha?** /  / FalsoNNNNxy /   =>  **Qual a senha?** /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   Qual a senha? / --- /  / FalsoNNNNxy /   =>  Qual a senha? / --- /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   Senha do banco. / --- /  / FalsoNNNNxy /   =>  Senha do banco. / --- /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   **Senha.** /  / FalsoNNNNxy /   =>  **Senha.** /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+   ## Senha (ver item N. abaixo) /  / FalsoNNNNxy /   =>  ## Senha (ver item N. abaixo) /  / FalsoNNNNxy /   NADA NO RELATO (igual no c5cd3ebb)
+G4 tabela: 36288 casos, 0 fora do esperado
+[exit=0]

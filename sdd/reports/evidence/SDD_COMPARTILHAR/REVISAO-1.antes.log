@@ -1,0 +1,164 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at005_documento_de_fora -k test_at008_a_espera_pedida -k test_at009_o_login_de_uma -k test_at009_link_novo test_f80_compartilhar
+⏱ 30.0 s: /bin/bash <temp> enviar 2026 (test_f80_compartilhar.Envio.test_at008_a_espera_pedida_e_o_teto)
+FFF
+======================================================================
+FAIL: test_at008_a_espera_pedida_e_o_teto (test_f80_compartilhar.Envio)
+O servidor pede 30 s e a pessoa pediu 1: sai aguardando, sem consultar antes da hora; na repetição, também.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 567, in test_at008_a_espera_pedida_e_o_teto
+    self.assertEqual(self.cmd("enviar", ident, "--selo", selo, "--espera", "1")[0], 10)
+AssertionError: 0 != 10
+
+======================================================================
+FAIL: test_at009_link_novo_que_falha_nao_perde_o_anterior (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 663, in test_at009_link_novo_que_falha_nao_perde_o_anterior
+    self.ok("enviar", ident, "--selo", selo)
+  File "<projeto>/tests/test_f80_compartilhar.py", line 110, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 1 != 0 : 🛑 Não há link de autorização valendo (ele dura 10 minutos).
+🛑 Nada foi publicado.
+RESULTADO: SEM AUTORIZACAO
+→ rode `autorizar 20261222-1234-1b59` com o mesmo selo e mostre o link novo.
+
+
+======================================================================
+FAIL: test_at009_o_login_de_uma_biblioteca_nao_vai_a_outra (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 650, in test_at009_o_login_de_uma_biblioteca_nao_vai_a_outra
+    self.assertEqual((rc, outra.pedidos), (1, []), out)
+AssertionError: Tuples differ: (1, [{'passo': 'consultar', 'caminho': '/funct[400 chars]'}}]) != (1, [])
+
+First differing element 1:
+[{'passo': 'consultar', 'caminho': '/funct[399 chars]e'}}]
+[]
+
++ (1, [])
+- (1,
+-  [{'cabecalhos': {'Accept': 'application/json',
+-                   'Accept-Encoding': 'identity',
+-                   'Connection': 'close',
+-                   'Content-Length': '92',
+-                   'Content-Type': 'application/json',
+-                   'Host': '127.0.0.1:59113',
+-                   'User-Agent': 'sdd-compartilhar/1.0.0'},
+-    'caminho': '/functions/v1/biblioteca-sdd-autorizacao',
+-    'corpo': {'acao': 'consultar',
+-              'codigo_terminal': 'bsdt_GNwygOBeywgfxdcsV1_u3pgWzFffrD32qWlOQJ86D5E'},
+-    'hora': 39.990923166,
+-    'login': None,
+-    'passo': 'consultar'}]) : ⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+🛑 Não achamos este pedido.
+   Como corrigir: me peça um link novo.
+🛑 Nada foi publicado.
+RESULTADO: RECUSADO
+→ explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+
+
+======================================================================
+FAIL: test_at005_documento_de_fora_posto_na_copia (test_f80_compartilhar.Recorte) (intruso='DESIGN_X.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 235, in test_at005_documento_de_fora_posto_na_copia
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : CONFIRMAÇÃO
+
+O que vai
+  Título: Abc
+  Tipo: Especificação
+  Categoria: c
+  Biblioteca: http://127.0.0.1:59115
+  Arquivos: 2 (11 bytes)
+    DEFINE_X.md, 4 bytes
+    DESIGN_X.md, 7 bytes
+
+O que foi tirado da cópia (os seus originais não mudaram)
+  Não achei nada para tirar. Confira os nomes de cliente mesmo assim.
+
+Quem vai ver
+  Todos os colegas com acesso à biblioteca. Não existe item privado.
+  Eu não consigo tirar do ar depois de publicado: para isso, fale com quem cuida da biblioteca.
+
+⚠️ Antes de dizer sim
+  Nome de cliente ou de pessoa não é achado por programa: confira se sobrou algum.
+  Senha escrita no meio de uma frase também pode ter passado: confira.
+
+SELO: 85c13caeca7f0afdff04ade33ab973aa6a039cf57d5b3395e510d3f0ded1802d
+RESULTADO: CARTAO PRONTO
+→ mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 2 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.
+
+
+======================================================================
+FAIL: test_at005_documento_de_fora_posto_na_copia (test_f80_compartilhar.Recorte) (intruso='BRAINSTORM_Y.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 235, in test_at005_documento_de_fora_posto_na_copia
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : CONFIRMAÇÃO
+
+O que vai
+  Título: Abc
+  Tipo: Especificação
+  Categoria: c
+  Biblioteca: http://127.0.0.1:59115
+  Arquivos: 2 (11 bytes)
+    BRAINSTORM_Y.md, 7 bytes
+    DEFINE_X.md, 4 bytes
+
+O que foi tirado da cópia (os seus originais não mudaram)
+  Não achei nada para tirar. Confira os nomes de cliente mesmo assim.
+
+Quem vai ver
+  Todos os colegas com acesso à biblioteca. Não existe item privado.
+  Eu não consigo tirar do ar depois de publicado: para isso, fale com quem cuida da biblioteca.
+
+⚠️ Antes de dizer sim
+  Nome de cliente ou de pessoa não é achado por programa: confira se sobrou algum.
+  Senha escrita no meio de uma frase também pode ter passado: confira.
+
+SELO: 80b287cbba76a0a3679fcd91866f8f6982605629e195566f9ef63457d0269b89
+RESULTADO: CARTAO PRONTO
+→ mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 2 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.
+
+
+======================================================================
+FAIL: test_at005_documento_de_fora_posto_na_copia (test_f80_compartilhar.Recorte) (intruso='notas.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 235, in test_at005_documento_de_fora_posto_na_copia
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : CONFIRMAÇÃO
+
+O que vai
+  Título: Abc
+  Tipo: Engenharia reversa
+  Categoria: c
+  Biblioteca: http://127.0.0.1:59115
+  Arquivos: 2 (11 bytes)
+    ENGENHARIA_REVERSA_X.md, 4 bytes
+    notas.md, 7 bytes
+
+O que foi tirado da cópia (os seus originais não mudaram)
+  Não achei nada para tirar. Confira os nomes de cliente mesmo assim.
+
+Quem vai ver
+  Todos os colegas com acesso à biblioteca. Não existe item privado.
+  Eu não consigo tirar do ar depois de publicado: para isso, fale com quem cuida da biblioteca.
+
+⚠️ Antes de dizer sim
+  Nome de cliente ou de pessoa não é achado por programa: confira se sobrou algum.
+  Senha escrita no meio de uma frase também pode ter passado: confira.
+
+SELO: dd550acbe36a5243b4e16e3c9473ca7b9bd4afe8201d4393c1d4e8239b645eed
+RESULTADO: CARTAO PRONTO
+→ mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 2 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 40.709s
+
+FAILED (failures=6)
+[exit=1]

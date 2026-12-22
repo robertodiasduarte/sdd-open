@@ -1,0 +1,70 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at006_sem_selo test_f80_compartilhar
+# sabotagem: .agents/skills/sdd-compartilhar/scripts/compartilhar.py: «if not hmac.compare_digest(atual, informado):» → «if False:» (cópia de HEAD 9efc2ae6)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at006_sem_selo_ou_com_outro_nada_vai_a_rede (test_f80_compartilhar.Selo) (args=['autorizar'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 543, in test_at006_sem_selo_ou_com_outro_nada_vai_a_rede
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : Abra no navegador:  http://127.0.0.1:51450/sdd/biblioteca/autorizar/?c=ABCD-2345
+Código:             ABCD-2345
+O código da página tem de ser igual a este. Se for diferente, feche a página e me avise.
+O link vale 10 minutos.
+RESULTADO: LINK PRONTO
+→ mostre o link e o código à pessoa e rode `enviar 20261222-1304-f009` com o mesmo selo; ele espera a autorização.
+
+
+======================================================================
+FAIL: test_at006_sem_selo_ou_com_outro_nada_vai_a_rede (test_f80_compartilhar.Selo) (args=['enviar'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 543, in test_at006_sem_selo_ou_com_outro_nada_vai_a_rede
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : ⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+✅ Autorizado. Enviando 2 arquivos.
+Enviado 1 de 2: honorarios/index.md
+Enviado 2 de 2: honorarios/regras/tabela.md
+✅ Publicado:  (2 arquivos), 22/12/2026 às 13:04.
+Todos os colegas com acesso à biblioteca já podem ver. Para tirar do ar, fale com quem cuida da biblioteca.
+RESULTADO: PUBLICADO
+→ diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador.
+
+
+======================================================================
+FAIL: test_at006_sem_selo_ou_com_outro_nada_vai_a_rede (test_f80_compartilhar.Selo) (args=['autorizar', '--selo'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 544, in test_at006_sem_selo_ou_com_outro_nada_vai_a_rede
+    self.assertIn("CONFIRMACAO NAO CONFERE", out)
+AssertionError: 'CONFIRMACAO NAO CONFERE' not found in '🛑 Não achei a cópia limpa 20261222-1304-f009. Ela já foi publicada ou apagada?\nRESULTADO: SEM COPIA\n→ prepare de novo a partir dos originais.\n'
+
+======================================================================
+FAIL: test_at006_sem_selo_ou_com_outro_nada_vai_a_rede (test_f80_compartilhar.Selo) (args=['autorizar', '--selo'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 544, in test_at006_sem_selo_ou_com_outro_nada_vai_a_rede
+    self.assertIn("CONFIRMACAO NAO CONFERE", out)
+AssertionError: 'CONFIRMACAO NAO CONFERE' not found in '🛑 Não achei a cópia limpa 20261222-1304-f009. Ela já foi publicada ou apagada?\nRESULTADO: SEM COPIA\n→ prepare de novo a partir dos originais.\n'
+
+======================================================================
+FAIL: test_at006_sem_selo_ou_com_outro_nada_vai_a_rede (test_f80_compartilhar.Selo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 545, in test_at006_sem_selo_ou_com_outro_nada_vai_a_rede
+    selo, _ = self.resumo(ident)
+  File "<temp>", line 118, in resumo
+    out = self.ok("resumo", ident, "--titulo", titulo, "--categoria", categoria, "--descricao", descricao)
+  File "<temp>", line 110, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 1 != 0 : 🛑 Não achei a cópia limpa 20261222-1304-f009. Ela já foi publicada ou apagada?
+RESULTADO: SEM COPIA
+→ prepare de novo a partir dos originais.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.656s
+
+FAILED (failures=5)
+[exit=1]

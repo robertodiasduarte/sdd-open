@@ -1,0 +1,35 @@
+$ cd "$SCRATCH/contrato" && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B limpa.py
+cpf negrito            PASSA                        
+cpf html &#46;         PASSA                        
+cpf em tabela          ['CPF']                      'a | [CPF retirado] | b'
+cpf com 0 cortado      PASSA                        
+cpf largo              ['CPF']                      'a [CPF retirado] b'
+cpf quebra de linha    ['CPF']                      'a [CPF retirado]\n b'
+cpf _ colado           ['CPF']                      'a x_[CPF retirado]_y b'
+senha prosa            PASSA                        
+senha:                 ['chave ou senha']           '[linha retirada]'
+senha curta            PASSA                        
+senha 8 letras         PASSA                        
+Senha do banco:        PASSA                        
+senha negrito          PASSA                        
+senha crase            PASSA                        
+tabela senha           PASSA                        
+pwd                    PASSA                        
+password curta aspas   PASSA                        
+email maiusc           ['e-mail']                   'a [e-mail retirado] b'
+email (arroba)         PASSA                        
+mailto                 ['e-mail']                   'a [x](mailto:[e-mail retirado]) b'
+email %40              PASSA                        
+fone                   ['telefone']                 'a [telefone retirado] b'
+fone sem ddd           PASSA                        
+fone fixo junto        ['telefone']                 'a [telefone retirado] b'
+fone whats             PASSA                        
+fone ddd 0             PASSA                        
+casa win               ['caminho do computador']    'a [caminho retirado] x\\a.md b'
+casa ~                 PASSA                        
+casa file              ['caminho do computador']    'a [caminho retirado] b'
+root                   PASSA                        
+volumes                PASSA                        
+casa espaco            ['caminho do computador']    'a [caminho retirado] Silva/doc.md b'
+pares 77 com a frase de reserva 1 ['consultar/requisicao_invalida']
+[exit=0]

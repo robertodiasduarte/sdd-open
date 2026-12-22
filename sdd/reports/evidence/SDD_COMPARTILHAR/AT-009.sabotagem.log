@@ -1,0 +1,135 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at009_redirec test_f80_compartilhar
+# sabotagem: .agents/skills/sdd-compartilhar/scripts/envio.py: «return None  # sem desvio» → «return super().redirect_request(*a, **k)» (cópia de HEAD 9efc2ae6)
+# sem a sabotagem: exit 0
+
+======================================================================
+FAIL: test_at009_redirecionamento_nao_e_seguido (test_f80_compartilhar.Envio) (passo='abrir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 717, in test_at009_redirecionamento_nao_e_seguido
+    self.assertEqual(outro.pedidos, [], "a permissão não chega a outra porta")
+AssertionError: Lists differ: [{'passo': '?', 'caminho': '/functions/v1/[231 chars]e'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'passo': '?', 'caminho': '/functions/v1/artefato-escrever', 'corpo': {}, 'login': None, 'hora': 0.491374416, 'cabecalhos': {'Accept-Encoding': 'identity', 'Host': '127.0.0.1:51469', 'Accept': 'application/json', 'User-Agent': 'sdd-compartilhar/1.0.0', 'Connection': 'close'}}
+
++ []
+- [{'cabecalhos': {'Accept': 'application/json',
+-                  'Accept-Encoding': 'identity',
+-                  'Connection': 'close',
+-                  'Host': '127.0.0.1:51469',
+-                  'User-Agent': 'sdd-compartilhar/1.0.0'},
+-   'caminho': '/functions/v1/artefato-escrever',
+-   'corpo': {},
+-   'hora': 0.491374416,
+-   'login': None,
+-   'passo': '?'}] : a permissão não chega a outra porta
+
+======================================================================
+FAIL: test_at009_redirecionamento_nao_e_seguido (test_f80_compartilhar.Envio) (passo='consultar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 717, in test_at009_redirecionamento_nao_e_seguido
+    self.assertEqual(outro.pedidos, [], "a permissão não chega a outra porta")
+AssertionError: Lists differ: [{'passo': '?', 'caminho': '/functions/v1/[231 chars]e'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'passo': '?', 'caminho': '/functions/v1/artefato-escrever', 'corpo': {}, 'login': None, 'hora': 0.961362666, 'cabecalhos': {'Accept-Encoding': 'identity', 'Host': '127.0.0.1:51472', 'Accept': 'application/json', 'User-Agent': 'sdd-compartilhar/1.0.0', 'Connection': 'close'}}
+
++ []
+- [{'cabecalhos': {'Accept': 'application/json',
+-                  'Accept-Encoding': 'identity',
+-                  'Connection': 'close',
+-                  'Host': '127.0.0.1:51472',
+-                  'User-Agent': 'sdd-compartilhar/1.0.0'},
+-   'caminho': '/functions/v1/artefato-escrever',
+-   'corpo': {},
+-   'hora': 0.961362666,
+-   'login': None,
+-   'passo': '?'}] : a permissão não chega a outra porta
+
+======================================================================
+FAIL: test_at009_redirecionamento_nao_e_seguido (test_f80_compartilhar.Envio) (passo='criar-rascunho')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 717, in test_at009_redirecionamento_nao_e_seguido
+    self.assertEqual(outro.pedidos, [], "a permissão não chega a outra porta")
+AssertionError: Lists differ: [{'passo': '?', 'caminho': '/functions/v1/[360 chars]e'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'passo': '?', 'caminho': '/functions/v1/artefato-escrever', 'corpo': {}, 'login': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8', 'hora': 1.455093458, 'cabecalhos': {'Accept-Encoding': 'identity', 'Host': '127.0.0.1:51476', 'Accept': 'application/json', 'User-Agent': 'sdd-compartilhar/1.0.0', 'Authorization': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8', 'Connection': 'close'}}
+
++ []
+- [{'cabecalhos': {'Accept': 'application/json',
+-                  'Accept-Encoding': 'identity',
+-                  'Authorization': 'Bearer '
+-                                   'bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8',
+-                  'Connection': 'close',
+-                  'Host': '127.0.0.1:51476',
+-                  'User-Agent': 'sdd-compartilhar/1.0.0'},
+-   'caminho': '/functions/v1/artefato-escrever',
+-   'corpo': {},
+-   'hora': 1.455093458,
+-   'login': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8',
+-   'passo': '?'}] : a permissão não chega a outra porta
+
+======================================================================
+FAIL: test_at009_redirecionamento_nao_e_seguido (test_f80_compartilhar.Envio) (passo='registrar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 717, in test_at009_redirecionamento_nao_e_seguido
+    self.assertEqual(outro.pedidos, [], "a permissão não chega a outra porta")
+AssertionError: Lists differ: [{'passo': '?', 'caminho': '/functions/v1/[360 chars]e'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'passo': '?', 'caminho': '/functions/v1/artefato-escrever', 'corpo': {}, 'login': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8', 'hora': 1.936986458, 'cabecalhos': {'Accept-Encoding': 'identity', 'Host': '127.0.0.1:51481', 'Accept': 'application/json', 'User-Agent': 'sdd-compartilhar/1.0.0', 'Authorization': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8', 'Connection': 'close'}}
+
++ []
+- [{'cabecalhos': {'Accept': 'application/json',
+-                  'Accept-Encoding': 'identity',
+-                  'Authorization': 'Bearer '
+-                                   'bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8',
+-                  'Connection': 'close',
+-                  'Host': '127.0.0.1:51481',
+-                  'User-Agent': 'sdd-compartilhar/1.0.0'},
+-   'caminho': '/functions/v1/artefato-escrever',
+-   'corpo': {},
+-   'hora': 1.936986458,
+-   'login': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8',
+-   'passo': '?'}] : a permissão não chega a outra porta
+
+======================================================================
+FAIL: test_at009_redirecionamento_nao_e_seguido (test_f80_compartilhar.Envio) (passo='publicar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 717, in test_at009_redirecionamento_nao_e_seguido
+    self.assertEqual(outro.pedidos, [], "a permissão não chega a outra porta")
+AssertionError: Lists differ: [{'passo': '?', 'caminho': '/functions/v1/[360 chars]e'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'passo': '?', 'caminho': '/functions/v1/artefato-escrever', 'corpo': {}, 'login': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8', 'hora': 2.451778791, 'cabecalhos': {'Accept-Encoding': 'identity', 'Host': '127.0.0.1:51488', 'Accept': 'application/json', 'User-Agent': 'sdd-compartilhar/1.0.0', 'Authorization': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8', 'Connection': 'close'}}
+
++ []
+- [{'cabecalhos': {'Accept': 'application/json',
+-                  'Accept-Encoding': 'identity',
+-                  'Authorization': 'Bearer '
+-                                   'bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8',
+-                  'Connection': 'close',
+-                  'Host': '127.0.0.1:51488',
+-                  'User-Agent': 'sdd-compartilhar/1.0.0'},
+-   'caminho': '/functions/v1/artefato-escrever',
+-   'corpo': {},
+-   'hora': 2.451778791,
+-   'login': 'Bearer bsdd_DoSs6kkkNp2jHfBtnv1Hy0-tLWophgNud2NDd-Wl1M8',
+-   'passo': '?'}] : a permissão não chega a outra porta
+
+----------------------------------------------------------------------
+Ran 1 test in 2.422s
+
+FAILED (failures=5)
+[exit=1]

@@ -1,0 +1,28 @@
+feature_id: SDD_COMPARTILHAR
+feature_codigo: F80.1
+slice_id: s1
+versao: 2.69.0
+data: 2026-12-22
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-014 com teste (86 testes contra um servidor falso, 1 só no Windows), cada um com o vermelho antes; Verify Gate --strict exit 0 sobre o código final (4878 testes, 0 falhas); 5 rodadas de revisão externa do código e 4 do DESIGN, sem achado em aberto; raio de impacto e segurança por 2 leitores independentes, sem crítico"
+descricao: "skill nova sdd-compartilhar 1.0.0: publica, de dentro do agente, a base de conhecimento, a engenharia reversa ou a especificação na biblioteca do grupo; trabalha numa cópia limpa de CPF, CNPJ, chave, senha, e-mail, telefone e caminho do computador, pede uma confirmação só, com o que vai sair, e o login é por link de aprovação; sem endereço em compartilhar.biblioteca_url, não envia nada; só item novo nesta fatia"
+deploy: "release automática pelo workflow release.yml (push na main com a tag v2.69.0 no mesmo commit)"
+trilha: completa
+review_externo: "dispensado — 5 rodadas de revisão externa do código no Build (a última em sdd/reports/reviews/EXTERNAL_REVIEW_20261222-140354), acima do teto de 3 com o OK do Roberto; o que mudou depois dela (a limpeza de dado privado, o cartão, a mensagem de detector ausente e o teste da junção) foi conferido por um avaliador de contexto fresco em 3 ciclos, caminho que o Roberto escolheu e autorizou em 2026-12-22 no lugar de uma 6ª rodada"
+revisao_design: concluída rodada=D4 design_sha256=d64a0985096a5dfac823981c1744b4e7f5272583702c305d8c5a9f3ebfbd921a
+avisos:
+  - "o avaliador de contexto fresco deu NEEDS_WORK nos 7 ciclos, do 3º ao 7º só na limpeza de dado privado (AT-003); no 7º, nenhum achado grave: os 3 médios foram consertados com teste vermelho antes e os raros viraram limite escrito no DEFINE 1.5, pela regra do Roberto em 2026-12-22 (só achado grave barra); esses últimos consertos não passaram por um 8º ciclo"
+  - "a limpeza automática não pega tudo: os limites estão no DEFINE (O que a limpeza não garante) e, resumidos, no cartão que a pessoa lê antes do sim"
+  - "a junção NTFS de verdade só é testada no Windows da CI"
+  - "o contrato v1 embarcado mostra o formato das rotas do servidor da biblioteca, sem domínio nem chave"
+  - "o selo prova o que foi confirmado, não quem confirmou: um agente que desobedeça à skill pode copiá-lo; ainda depende de a pessoa autorizar no navegador"
+  - "documentação: docs/cli-conventions.md não lista os códigos de saída do compartilhar.sh, e o mapa das transversais do guia do aluno não cita a skill"
+  - "defeito antigo achado aqui, fora do escopo: o verify-gate.sh interrompido por sinal grava exit 0 no trace"
+  - "os 40 e poucos commits da frente entram na main como um commit só: um deles tem um texto de teste que a varredura de segredos lê como senha (falso positivo)"
+  - "custo: o modelo claude-opus-5-6 está sem preço na tabela"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "dentro da sessão do Claude o test_python_resolver.Limpeza falha pela guarda de rm e passa no CI; o Verify Gate do recibo rodou sem a guarda só nesse comando, com autorização do Roberto"
+flow:
+  autonomous: true

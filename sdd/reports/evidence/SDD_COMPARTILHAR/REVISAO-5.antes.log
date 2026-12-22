@@ -1,0 +1,489 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at003_sobra_depois -k test_at003_rotulo_em_qualquer -k test_at005_juncao_do_windows -k test_at007_arquivo_grande -k test_at013_o_resultado_do_interrompido test_f80_compartilhar
+F.E
+======================================================================
+ERROR: test_at005_juncao_do_windows_e_atalho (test_f80_compartilhar.Recorte)
+`islink` não vê a junção; a marca dela, sim. A pasta do OneDrive tem outra marca e continua valendo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 166, in test_at005_juncao_do_windows_e_atalho
+    for marca, recusa in ((r.JUNCAO, True), (0x9000001A, False), (0, False)):
+AttributeError: module 'recorte' has no attribute 'JUNCAO'
+
+======================================================================
+FAIL: test_at007_arquivo_grande_tem_prazo_para_subir (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 773, in test_at007_arquivo_grande_tem_prazo_para_subir
+    self.assertGreater(prazos[1], 100)
+AssertionError: 30 not greater than 100
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='API token', forma='| Sistema | ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | API token |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='Access key', forma='| Sistema | ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | Access key |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='Access key', forma='| %s | %s |\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Access key | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='access_token', forma='| Sistema | ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | access_token |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='access_token', forma='| %s | %s |\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| access_token | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='GitHub token', forma='| Sistema | ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | GitHub token |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='OpenAI API key', forma='| Sistema | ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | OpenAI API key |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='X-API-Key', forma='| Sistema | ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | X-API-Key |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='X-API-Key', forma='| %s | %s |\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| X-API-Key | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='Palavra-passe', forma='| Sistema | ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | Palavra-passe |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='Palavra-passe', forma='| %s | %s |\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Palavra-passe | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='Credencial', forma='| Sistema | ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | Credencial |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (rotulo='Credencial', forma='| %s | %s |\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 495, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo(forma % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Credencial | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (titulo='### Senha do banco de dados')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 498, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo("%s\n%s\n" % (titulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '### Senha do banco de dados\nFalso1234xy\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (titulo='**Senha atual**')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 498, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo("%s\n%s\n" % (titulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '**Senha atual**\nFalso1234xy\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (titulo='### Senha (produção)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 498, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo("%s\n%s\n" % (titulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '### Senha (produção)\nFalso1234xy\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (titulo='Usuário / Senha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 498, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo("%s\n%s\n" % (titulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in 'Usuário / Senha\nFalso1234xy\n'
+
+======================================================================
+FAIL: test_at003_rotulo_em_qualquer_ponto (test_f80_compartilhar.Limpeza) (titulo='### Token API')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 498, in test_at003_rotulo_em_qualquer_ponto
+    self.assertNotIn(s, self.limpo("%s\n%s\n" % (titulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '### Token API\nFalso1234xy\n'
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='Clientes/x #2 Falsa')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='Clientes/x “Falsa”')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='Clientes/x @ Falsa')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='Cliente: Falsa/c.pdf')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='a.doc Padaria Falsa.docx')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='x... Falsa')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='x → Falsa')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='x\tFalsa')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='Padaria\nFalsa/c.pdf')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 481, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n")[1], [(1, aviso)])
+AssertionError: Lists differ: [(1, 'caminho do computador')] != [(1, 'caminho do computador, confira o resto da linha')]
+
+First differing element 0:
+(1, 'caminho do computador')
+(1, 'caminho do computador, confira o resto da linha')
+
+- [(1, 'caminho do computador')]
++ [(1, 'caminho do computador, confira o resto da linha')]
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='Clientes/Padaria – Falsa')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 484, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n"), ("[caminho retirado]\n", [(1, "caminho do computador")]))
+AssertionError: Tuples differ: ('[caminho retirado] – Falsa\n', [(1, 'caminho do computador')]) != ('[caminho retirado]\n', [(1, 'caminho do computador')])
+
+First differing element 0:
+'[caminho retirado] – Falsa\n'
+'[caminho retirado]\n'
+
+- ('[caminho retirado] – Falsa\n', [(1, 'caminho do computador')])
+?                     --------
+
++ ('[caminho retirado]\n', [(1, 'caminho do computador')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='Clientes/Padaria  Falsa')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 484, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n"), ("[caminho retirado]\n", [(1, "caminho do computador")]))
+AssertionError: Tuples differ: ('[caminho retirado]  Falsa\n', [(1, 'caminho do computador')]) != ('[caminho retirado]\n', [(1, 'caminho do computador')])
+
+First differing element 0:
+'[caminho retirado]  Falsa\n'
+'[caminho retirado]\n'
+
+- ('[caminho retirado]  Falsa\n', [(1, 'caminho do computador')])
+?                     -------
+
++ ('[caminho retirado]\n', [(1, 'caminho do computador')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='Clientes/Padaria + Falsa')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 484, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n"), ("[caminho retirado]\n", [(1, "caminho do computador")]))
+AssertionError: Tuples differ: ('[caminho retirado] + Falsa\n', [(1, 'caminho do computador')]) != ('[caminho retirado]\n', [(1, 'caminho do computador')])
+
+First differing element 0:
+'[caminho retirado] + Falsa\n'
+'[caminho retirado]\n'
+
+- ('[caminho retirado] + Falsa\n', [(1, 'caminho do computador')])
+?                     --------
+
++ ('[caminho retirado]\n', [(1, 'caminho do computador')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='001 Padaria Falsa/c.pdf')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 484, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo(u + texto + "\n"), ("[caminho retirado]\n", [(1, "caminho do computador")]))
+AssertionError: Tuples differ: ('[caminho retirado]/c.pdf\n', [(1, 'caminho do computador, c[22 chars]a')]) != ('[caminho retirado]\n', [(1, 'caminho do computador')])
+
+First differing element 0:
+'[caminho retirado]/c.pdf\n'
+'[caminho retirado]\n'
+
++ ('[caminho retirado]\n', [(1, 'caminho do computador')])
+- ('[caminho retirado]/c.pdf\n',
+-  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='fechei dez/2026 na rota src/index.ts')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 488, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [14 chars]ado] na rota src/index.ts\n', [(1, 'caminho do[36 chars]a')]) != ('em [14 chars]ado] fechei dez/2026 na rota src/index.ts\n', [52 chars]a')])
+
+First differing element 0:
+'em [caminho retirado] na rota src/index.ts\n'
+'em [caminho retirado] fechei dez/2026 na rota src/index.ts\n'
+
+- ('em [caminho retirado] na rota src/index.ts\n',
++ ('em [caminho retirado] fechei dez/2026 na rota src/index.ts\n',
+?                         ++++++++++++++++
+
+   [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='vi em 22/dez/2026 a rota src/index.ts')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 488, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [14 chars]ado] a rota src/index.ts\n', [(1, 'caminho do [35 chars]a')]) != ('em [14 chars]ado] vi em 22/dez/2026 a rota src/index.ts\n',[53 chars]a')])
+
+First differing element 0:
+'em [caminho retirado] a rota src/index.ts\n'
+'em [caminho retirado] vi em 22/dez/2026 a rota src/index.ts\n'
+
+- ('em [caminho retirado] a rota src/index.ts\n',
++ ('em [caminho retirado] vi em 22/dez/2026 a rota src/index.ts\n',
+?                         ++++++++++++++++++
+
+   [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='vi em 2026/12/22 a rota src/index.ts')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 488, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')]) != ('em [13 chars]rado] vi em 2026/12/22 a rota src/index.ts\n',[53 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] vi em 2026/12/22 a rota src/index.ts\n'
+
+- ('em [caminho retirado]\n',
++ ('em [caminho retirado] vi em 2026/12/22 a rota src/index.ts\n',
+   [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='vi a Solução de Consulta 72 em docs/x')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 488, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')]) != ('em [13 chars]rado] vi a Solução de Consulta 72 em docs/x\n'[54 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] vi a Solução de Consulta 72 em docs/x\n'
+
+- ('em [caminho retirado]\n',
++ ('em [caminho retirado] vi a Solução de Consulta 72 em docs/x\n',
+   [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='vi a NR-12 em docs/nr.md')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 488, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')]) != ('em [13 chars]rado] vi a NR-12 em docs/nr.md\n', [(1, 'camin[41 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] vi a NR-12 em docs/nr.md\n'
+
+- ('em [caminho retirado]\n',
++ ('em [caminho retirado] vi a NR-12 em docs/nr.md\n',
+   [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_sobra_depois_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='vi a Deliberação 12 em docs/x')
+O aviso é o padrão: só cala quando nada sobra na linha, ou quando a frase segue depois da extensão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 488, in test_at003_sobra_depois_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')]) != ('em [13 chars]rado] vi a Deliberação 12 em docs/x\n', [(1, '[46 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] vi a Deliberação 12 em docs/x\n'
+
+- ('em [caminho retirado]\n',
++ ('em [caminho retirado] vi a Deliberação 12 em docs/x\n',
+   [(1, 'caminho do computador, confira o resto da linha')])
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.943s
+
+FAILED (failures=38, errors=1)
+[exit=1]

@@ -1,0 +1,26 @@
+{
+  "name": "sdd-compartilhar",
+  "version": "1.0.0",
+  "caminhos_implementados": [
+    "Copiar e limpar uma base de conhecimento, um estudo de engenharia reversa ou uma especificação",
+    "Trocar nome de cliente e valor na cópia, com o sim da pessoa",
+    "Mostrar o cartão único e prender a confirmação aos bytes mostrados",
+    "Autorizar por link e publicar item novo pelo contrato v1",
+    "Comparar o contrato com o de outro servidor"
+  ],
+  "ferramentas_necessarias": ["bash", "git", "python3 >= 3.9"],
+  "testes_escritos": ["tests/test_f80_compartilhar.py", "evals/cases.json"],
+  "testes_executados": ["tests/test_f80_compartilhar.py (servidor falso em 127.0.0.1, montado do contrato v1)"],
+  "pending": [
+    "Executar os cenários comportamentais de evals/cases.json no Claude Code e no Codex",
+    "Publicar numa biblioteca de verdade, depois que a abertura dela for ligada"
+  ],
+  "o_que_ainda_nao_prova": [
+    "Comportamento contra um servidor real",
+    "Que não sobrou nome de cliente: isso o programa não acha",
+    "Que quem confirmou foi a pessoa: o programa confere o que foi confirmado, e a autorização no navegador é a segunda barreira",
+    "Atualizar ou tirar item já publicado: fora desta versão"
+  ],
+  "author": "Roberto Dias Duarte",
+  "license": "MIT"
+}

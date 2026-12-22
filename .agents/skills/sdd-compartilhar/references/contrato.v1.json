@@ -1,0 +1,1032 @@
+{
+  "versao": 1,
+  "descricao": "Publicação pelo terminal na Biblioteca SDD: o terminal abre um pedido, a pessoa autoriza na página logada, o terminal recebe uma permissão de 30 minutos e publica KB, engenharia reversa ou especificação.",
+  "enderecos": {
+    "autorizacao": "/functions/v1/biblioteca-sdd-autorizacao",
+    "escrever": "/functions/v1/artefato-escrever",
+    "arquivo": "/functions/v1/artefato-arquivo",
+    "pagina": "/sdd/biblioteca/autorizar/"
+  },
+  "tipos_aceitos": [
+    "kb_sdd",
+    "engenharia_reversa",
+    "especificacao"
+  ],
+  "permissao": {
+    "prefixo": "bsdd_",
+    "validade_min": 30,
+    "cabecalho": "Authorization: Bearer <permissao>"
+  },
+  "erros_gerais": {
+    "descricao": "respostas do endereço de autorização que valem antes de saber o passo",
+    "respostas": {
+      "corpo_invalido": {
+        "status": 400,
+        "campos": [
+          "error",
+          "mensagem"
+        ],
+        "quando": "o corpo não é JSON ou passa do tamanho",
+        "mensagem": "O pedido chegou ilegível. Rode o comando de novo."
+      },
+      "acao_invalida": {
+        "status": 400,
+        "campos": [
+          "error",
+          "mensagem"
+        ],
+        "quando": "a ação não existe para este método",
+        "mensagem": "Ação desconhecida. Use abrir, consultar, ver, decidir ou registro."
+      },
+      "method_not_allowed": {
+        "status": 405,
+        "campos": [
+          "error",
+          "mensagem"
+        ],
+        "quando": "método diferente de GET, POST ou OPTIONS",
+        "mensagem": "Use GET ou POST."
+      }
+    }
+  },
+  "passos": [
+    {
+      "passo": "abrir",
+      "endereco": "autorizacao",
+      "metodo": "POST",
+      "corpo": {
+        "acao": "abrir",
+        "agente": "texto opcional: o nome do programa (Claude Code, Codex)"
+      },
+      "sem_login": true,
+      "mensagem_na_resposta": true,
+      "respostas": {
+        "ok": {
+          "status": 200,
+          "campos": [
+            "codigo_curto",
+            "codigo_terminal",
+            "url",
+            "expira_em",
+            "intervalo_s"
+          ],
+          "quando": "pedido aberto",
+          "mensagem": "Abra o link no navegador, entre com a sua conta e confira se o código é o mesmo deste terminal."
+        },
+        "limite_pedidos": {
+          "status": 429,
+          "campos": [
+            "error",
+            "mensagem",
+            "proximo_em"
+          ],
+          "quando": "mais de 10 pedidos na mesma hora vindos do mesmo endereço",
+          "mensagem": "Muitos pedidos seguidos deste endereço. Tente de novo depois do horário indicado."
+        },
+        "sessao_nao_aceita": {
+          "status": 400,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido veio com cabeçalho Authorization",
+          "mensagem": "Este passo não usa login. Chame sem o cabeçalho Authorization."
+        },
+        "indisponivel": {
+          "status": 503,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o servidor não respondeu",
+          "mensagem": "Não conseguimos falar com o servidor agora. Tente de novo em alguns segundos."
+        }
+      }
+    },
+    {
+      "passo": "consultar",
+      "endereco": "autorizacao",
+      "metodo": "POST",
+      "corpo": {
+        "acao": "consultar",
+        "codigo_terminal": "o codigo_terminal devolvido por abrir"
+      },
+      "sem_login": true,
+      "mensagem_na_resposta": true,
+      "respostas": {
+        "aguardando": {
+          "status": 200,
+          "campos": [
+            "situacao",
+            "intervalo_s"
+          ],
+          "quando": "a pessoa ainda não decidiu",
+          "mensagem": "Aguardando a autorização na página. Consulte de novo depois do intervalo."
+        },
+        "autorizado": {
+          "status": 200,
+          "campos": [
+            "situacao",
+            "permissao",
+            "vence_em",
+            "autor"
+          ],
+          "quando": "a pessoa autorizou; a permissão vem só nesta resposta",
+          "mensagem": "Autorizado. A permissão vale 30 minutos e publica em nome de quem autorizou."
+        },
+        "consulta_cedo": {
+          "status": 429,
+          "campos": [
+            "error",
+            "mensagem",
+            "proximo_em"
+          ],
+          "quando": "consulta antes de 5 segundos da anterior",
+          "mensagem": "Consulta cedo demais. Espere o intervalo e consulte de novo."
+        },
+        "pedido_inexistente": {
+          "status": 404,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o código do terminal não corresponde a nenhum pedido",
+          "mensagem": "Não achamos este pedido. Rode o comando de novo para gerar outro link."
+        },
+        "pedido_vencido": {
+          "status": 410,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido passou de 10 minutos sem autorização",
+          "mensagem": "Este pedido venceu (vale 10 minutos). Rode o comando de novo para gerar outro link."
+        },
+        "pedido_recusado": {
+          "status": 410,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a pessoa clicou em Não reconheço este pedido",
+          "mensagem": "Este pedido foi recusado. Nada foi publicado. Se foi engano, rode o comando de novo."
+        },
+        "pedido_ja_usado": {
+          "status": 409,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a permissão deste pedido já foi entregue",
+          "mensagem": "A permissão deste pedido já foi entregue. Se ela se perdeu, rode o comando de novo."
+        },
+        "nivel_insuficiente": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "quem autorizou está abaixo do nível 2",
+          "mensagem": "A publicação está aberta a partir do nível 2."
+        },
+        "matricula_inativa": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a matrícula de quem autorizou não está ativa",
+          "mensagem": "A matrícula de quem autorizou não está ativa. Fale com o suporte."
+        },
+        "abertura_fechada": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a publicação pelos alunos não está aberta",
+          "mensagem": "A publicação pelos alunos ainda não abriu."
+        },
+        "requisicao_invalida": {
+          "status": 400,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "falta o codigo_terminal ou ele não tem o formato",
+          "mensagem": "Falta o codigo_terminal devolvido pelo passo abrir."
+        },
+        "indisponivel": {
+          "status": 503,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o servidor não respondeu",
+          "mensagem": "Não conseguimos falar com o servidor agora. Tente de novo em alguns segundos."
+        },
+        "sessao_nao_aceita": {
+          "status": 400,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido veio com cabeçalho Authorization",
+          "mensagem": "Este passo não usa login. Chame sem o cabeçalho Authorization."
+        }
+      }
+    },
+    {
+      "passo": "ver",
+      "endereco": "autorizacao",
+      "metodo": "GET",
+      "corpo": {
+        "acao": "ver",
+        "codigo": "o código curto, com ou sem hífen (na URL)"
+      },
+      "sem_login": false,
+      "mensagem_na_resposta": true,
+      "respostas": {
+        "ok": {
+          "status": 200,
+          "campos": [
+            "codigo_curto",
+            "criado_em",
+            "vence_em",
+            "origem",
+            "agente",
+            "validade_permissao_min"
+          ],
+          "quando": "pedido aberto e quem está logado pode publicar",
+          "mensagem": "Confira se o código é o mesmo do terminal."
+        },
+        "unauthorized": {
+          "status": 401,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "sem sessão do navegador",
+          "mensagem": "Entre com a sua conta para continuar."
+        },
+        "muitas_tentativas": {
+          "status": 429,
+          "campos": [
+            "error",
+            "mensagem",
+            "proximo_em"
+          ],
+          "quando": "5 códigos errados em 15 minutos",
+          "mensagem": "Muitas tentativas seguidas. Tente de novo depois do horário indicado."
+        },
+        "pedido_inexistente": {
+          "status": 404,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o código não corresponde a nenhum pedido",
+          "mensagem": "Não achamos este pedido. Confira se o link veio inteiro do terminal ou rode o comando de novo."
+        },
+        "pedido_vencido": {
+          "status": 410,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido passou de 10 minutos",
+          "mensagem": "Este pedido venceu (vale 10 minutos). No terminal, rode o comando de novo para gerar outro link."
+        },
+        "pedido_recusado": {
+          "status": 410,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido foi recusado",
+          "mensagem": "Este pedido foi recusado. Nada foi publicado. Se foi engano, rode o comando de novo no terminal."
+        },
+        "pedido_ja_usado": {
+          "status": 409,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido já foi autorizado",
+          "mensagem": "Este pedido já foi autorizado. Volte ao terminal."
+        },
+        "nivel_insuficiente": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "quem está logado está abaixo do nível 2",
+          "mensagem": "A publicação está aberta a partir do nível 2."
+        },
+        "matricula_inativa": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a matrícula de quem está logado não está ativa",
+          "mensagem": "Sua matrícula não está ativa; fale com o suporte."
+        },
+        "abertura_fechada": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a publicação pelos alunos não está aberta",
+          "mensagem": "A publicação pelos alunos ainda não abriu."
+        },
+        "requisicao_invalida": {
+          "status": 400,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "falta o código ou ele não tem o formato",
+          "mensagem": "Falta o código do pedido. Abra o link que o terminal mostrou."
+        },
+        "origem_nao_permitida": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a chamada veio de uma página de outro site",
+          "mensagem": "Abra o link no site da plataforma."
+        },
+        "indisponivel": {
+          "status": 503,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o servidor não respondeu",
+          "mensagem": "Não conseguimos falar com o servidor agora. Tente de novo em alguns segundos."
+        }
+      }
+    },
+    {
+      "passo": "decidir",
+      "endereco": "autorizacao",
+      "metodo": "POST",
+      "corpo": {
+        "acao": "decidir",
+        "codigo": "o código curto",
+        "aprovar": "true autoriza; false recusa para sempre"
+      },
+      "sem_login": false,
+      "mensagem_na_resposta": true,
+      "respostas": {
+        "ok": {
+          "status": 200,
+          "campos": [
+            "situacao",
+            "vence_em"
+          ],
+          "quando": "decisão gravada",
+          "mensagem": "Pronto. Volte ao terminal: a publicação continua sozinha."
+        },
+        "unauthorized": {
+          "status": 401,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "sem sessão do navegador",
+          "mensagem": "Entre com a sua conta para continuar."
+        },
+        "muitas_tentativas": {
+          "status": 429,
+          "campos": [
+            "error",
+            "mensagem",
+            "proximo_em"
+          ],
+          "quando": "5 códigos errados em 15 minutos",
+          "mensagem": "Muitas tentativas seguidas. Tente de novo depois do horário indicado."
+        },
+        "pedido_inexistente": {
+          "status": 404,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o código não corresponde a nenhum pedido",
+          "mensagem": "Não achamos este pedido. Confira se o link veio inteiro do terminal ou rode o comando de novo."
+        },
+        "pedido_vencido": {
+          "status": 410,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido passou de 10 minutos",
+          "mensagem": "Este pedido venceu (vale 10 minutos). No terminal, rode o comando de novo para gerar outro link."
+        },
+        "pedido_recusado": {
+          "status": 410,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido foi recusado",
+          "mensagem": "Este pedido foi recusado. Nada foi publicado. Se foi engano, rode o comando de novo no terminal."
+        },
+        "pedido_ja_usado": {
+          "status": 409,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o pedido já foi autorizado",
+          "mensagem": "Este pedido já foi autorizado. Volte ao terminal."
+        },
+        "nivel_insuficiente": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "quem está logado está abaixo do nível 2",
+          "mensagem": "A publicação está aberta a partir do nível 2."
+        },
+        "matricula_inativa": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a matrícula de quem está logado não está ativa",
+          "mensagem": "Sua matrícula não está ativa; fale com o suporte."
+        },
+        "abertura_fechada": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a publicação pelos alunos não está aberta",
+          "mensagem": "A publicação pelos alunos ainda não abriu."
+        },
+        "requisicao_invalida": {
+          "status": 400,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "falta o código ou ele não tem o formato",
+          "mensagem": "Falta o código do pedido. Abra o link que o terminal mostrou."
+        },
+        "origem_nao_permitida": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "a chamada veio de uma página de outro site",
+          "mensagem": "Abra o link no site da plataforma."
+        },
+        "indisponivel": {
+          "status": 503,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o servidor não respondeu",
+          "mensagem": "Não conseguimos falar com o servidor agora. Tente de novo em alguns segundos."
+        }
+      }
+    },
+    {
+      "passo": "criar-rascunho",
+      "endereco": "escrever",
+      "metodo": "POST",
+      "corpo": {
+        "acao": "criar-rascunho",
+        "tipo": "kb_sdd | engenharia_reversa | especificacao",
+        "titulo": "3 a 120 caracteres",
+        "categoria_slug": "a categoria",
+        "descricao_curta": "opcional, até 280 caracteres",
+        "tags": "opcional"
+      },
+      "sem_login": false,
+      "mensagem_na_resposta": false,
+      "respostas": {
+        "ok": {
+          "status": 200,
+          "campos": [
+            "id",
+            "slug",
+            "visibilidade"
+          ],
+          "quando": "rascunho criado",
+          "mensagem": "Rascunho criado. Envie os arquivos."
+        },
+        "unauthorized": {
+          "status": 401,
+          "campos": [
+            "error"
+          ],
+          "quando": "permissão vencida, revogada, de outro tipo ou de quem deixou de poder publicar",
+          "mensagem": "A permissão não vale mais. Rode o comando de novo para autorizar outra vez."
+        },
+        "texto_com_dado_sensivel": {
+          "status": 422,
+          "campos": [
+            "error",
+            "campos"
+          ],
+          "quando": "título, descrição ou etiquetas com senha, chave, CPF ou CNPJ",
+          "mensagem": "O título, a descrição ou as etiquetas têm dado sensível. Retire e tente de novo."
+        },
+        "titulo_invalido": {
+          "status": 400,
+          "campos": [
+            "error",
+            "min",
+            "max"
+          ],
+          "quando": "título fora de 3 a 120 caracteres",
+          "mensagem": "O título precisa ter de 3 a 120 caracteres."
+        },
+        "aluno_inativo": {
+          "status": 403,
+          "campos": [
+            "error"
+          ],
+          "quando": "a conta de quem autorizou não está ativa",
+          "mensagem": "A sua conta não está ativa. Fale com o suporte."
+        },
+        "indisponivel_tente_ja": {
+          "status": 503,
+          "campos": [
+            "error"
+          ],
+          "quando": "o servidor não conseguiu gravar agora; nada mudou",
+          "mensagem": "O servidor está indisponível agora. Tente de novo em alguns minutos."
+        },
+        "internal_error": {
+          "status": 500,
+          "campos": [
+            "error"
+          ],
+          "quando": "erro inesperado no servidor",
+          "mensagem": "Algo deu errado no servidor. Tente de novo; se repetir, fale com o suporte."
+        },
+        "tipo_invalido": {
+          "status": 400,
+          "campos": [
+            "error"
+          ],
+          "quando": "tipo fora da lista",
+          "mensagem": "Tipo não aceito. Use kb_sdd, engenharia_reversa ou especificacao."
+        },
+        "categoria_obrigatoria": {
+          "status": 400,
+          "campos": [
+            "error"
+          ],
+          "quando": "sem categoria",
+          "mensagem": "Escolha a categoria do item."
+        },
+        "categoria_nao_encontrada": {
+          "status": 404,
+          "campos": [
+            "error"
+          ],
+          "quando": "a categoria não existe",
+          "mensagem": "A categoria não existe. Confira o nome."
+        },
+        "visibilidade_privada_indisponivel": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "pediu item privado",
+          "mensagem": "A Biblioteca SDD só publica itens visíveis aos colegas."
+        },
+        "tipo_restrito": {
+          "status": 403,
+          "campos": [
+            "error",
+            "tipo"
+          ],
+          "quando": "quem autorizou não pode publicar este tipo",
+          "mensagem": "A sua conta não pode publicar este tipo."
+        },
+        "visibilidade_privada_bloqueada": {
+          "status": 403,
+          "campos": [
+            "error",
+            "detalhe"
+          ],
+          "quando": "pediu item privado",
+          "mensagem": "A Biblioteca SDD só publica itens visíveis aos colegas."
+        },
+        "descricao_muito_longa": {
+          "status": 400,
+          "campos": [
+            "error",
+            "max"
+          ],
+          "quando": "descrição acima de 280 caracteres",
+          "mensagem": "A descrição passa de 280 caracteres. Encurte-a."
+        }
+      }
+    },
+    {
+      "passo": "registrar",
+      "endereco": "arquivo",
+      "metodo": "POST",
+      "corpo": {
+        "acao": "registrar",
+        "artefato_id": "o id do rascunho",
+        "nome_arquivo": "caminho relativo, com a pasta",
+        "conteudo_base64": "o arquivo em base64"
+      },
+      "sem_login": false,
+      "mensagem_na_resposta": false,
+      "respostas": {
+        "ok": {
+          "status": 200,
+          "campos": [
+            "arquivo",
+            "envio",
+            "max"
+          ],
+          "quando": "arquivo conferido e guardado no rascunho",
+          "mensagem": "Arquivo enviado."
+        },
+        "unauthorized": {
+          "status": 401,
+          "campos": [
+            "error"
+          ],
+          "quando": "permissão vencida, revogada, de item fora do acervo SDD ou de quem deixou de poder publicar",
+          "mensagem": "A permissão não vale mais. Rode o comando de novo para autorizar outra vez."
+        },
+        "secret_detectado": {
+          "status": 422,
+          "campos": [
+            "error",
+            "arquivos"
+          ],
+          "quando": "senha, chave ou caractere invisível no arquivo; o arquivo não é guardado",
+          "mensagem": "Este arquivo tem senha, chave ou caractere invisível (tipo indicado). Retire e envie de novo."
+        },
+        "extensao_invalida_para_tipo": {
+          "status": 422,
+          "campos": [
+            "error",
+            "tipo",
+            "permitidas"
+          ],
+          "quando": "extensão que o tipo não aceita",
+          "mensagem": "Este tipo não aceita esta extensão. Use uma das extensões indicadas."
+        },
+        "caminho_invalido": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "nome de arquivo com caractere proibido, pasta vazia ou longo demais",
+          "mensagem": "O nome do arquivo não é aceito. Use letras, números, hífen e barra para as pastas."
+        },
+        "aluno_inativo": {
+          "status": 403,
+          "campos": [
+            "error"
+          ],
+          "quando": "a conta de quem autorizou não está ativa",
+          "mensagem": "A sua conta não está ativa. Fale com o suporte."
+        },
+        "indisponivel_tente_ja": {
+          "status": 503,
+          "campos": [
+            "error"
+          ],
+          "quando": "o servidor não conseguiu gravar agora; nada mudou",
+          "mensagem": "O servidor está indisponível agora. Tente de novo em alguns minutos."
+        },
+        "internal_error": {
+          "status": 500,
+          "campos": [
+            "error"
+          ],
+          "quando": "erro inesperado no servidor",
+          "mensagem": "Algo deu errado no servidor. Tente de novo; se repetir, fale com o suporte."
+        },
+        "artefato_id_invalido": {
+          "status": 400,
+          "campos": [
+            "error"
+          ],
+          "quando": "o artefato_id não é um id válido",
+          "mensagem": "O id do rascunho não é válido. Crie o rascunho de novo."
+        },
+        "artefato_nao_encontrado": {
+          "status": 404,
+          "campos": [
+            "error"
+          ],
+          "quando": "o rascunho não existe",
+          "mensagem": "O rascunho não foi encontrado. Crie o rascunho de novo."
+        },
+        "nao_e_autor": {
+          "status": 403,
+          "campos": [
+            "error"
+          ],
+          "quando": "o rascunho é de outra pessoa",
+          "mensagem": "Este rascunho é de outra pessoa."
+        },
+        "artefato_deletado": {
+          "status": 410,
+          "campos": [
+            "error"
+          ],
+          "quando": "o rascunho foi apagado",
+          "mensagem": "Este rascunho foi apagado. Crie outro."
+        },
+        "arquivo_grande_demais": {
+          "status": 413,
+          "campos": [
+            "error",
+            "max_bytes"
+          ],
+          "quando": "arquivo acima do limite",
+          "mensagem": "O arquivo passa do tamanho máximo. Divida-o ou reduza-o."
+        },
+        "conteudo_base64_invalido": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "o conteúdo não é base64 válido",
+          "mensagem": "O conteúdo do arquivo chegou corrompido. Envie de novo."
+        },
+        "arquivo_vazio": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "arquivo sem conteúdo",
+          "mensagem": "O arquivo está vazio."
+        },
+        "conteudo_nao_texto": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "o arquivo não é texto",
+          "mensagem": "Só arquivos de texto são aceitos."
+        },
+        "caminho_com_dado_sensivel": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "o nome ou a pasta do arquivo tem dado pessoal ou chave",
+          "mensagem": "O nome do arquivo tem dado pessoal ou chave. Renomeie-o."
+        },
+        "limite_arquivos_atingido": {
+          "status": 422,
+          "campos": [
+            "error",
+            "max"
+          ],
+          "quando": "o rascunho já tem o máximo de arquivos",
+          "mensagem": "O rascunho já tem o máximo de arquivos."
+        }
+      }
+    },
+    {
+      "passo": "publicar",
+      "endereco": "escrever",
+      "metodo": "POST",
+      "corpo": {
+        "acao": "publicar",
+        "artefato_id": "o id do rascunho",
+        "notas_release": "opcional, até 500 caracteres"
+      },
+      "sem_login": false,
+      "mensagem_na_resposta": false,
+      "respostas": {
+        "ok": {
+          "status": 200,
+          "campos": [
+            "ok",
+            "publicado_em",
+            "versao_atual"
+          ],
+          "quando": "item publicado no acervo SDD",
+          "mensagem": "Publicado na Biblioteca SDD."
+        },
+        "unauthorized": {
+          "status": 401,
+          "campos": [
+            "error"
+          ],
+          "quando": "permissão vencida, revogada, de item fora do acervo SDD ou de quem deixou de poder publicar",
+          "mensagem": "A permissão não vale mais. Rode o comando de novo para autorizar outra vez."
+        },
+        "dado_pessoal_terminal": {
+          "status": 422,
+          "campos": [
+            "error",
+            "arquivos"
+          ],
+          "quando": "CPF ou CNPJ em algum arquivo; pelo terminal não há confirmação",
+          "mensagem": "Estes arquivos têm CPF ou CNPJ. Retire o dado, envie o arquivo de novo e publique outra vez."
+        },
+        "especificacao_sem_define": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "especificação sem um arquivo DEFINE",
+          "mensagem": "A especificação precisa do DEFINE. Envie o arquivo DEFINE e publique de novo."
+        },
+        "rascunho_sem_arquivos": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "nenhum arquivo enviado",
+          "mensagem": "O rascunho não tem arquivos. Envie ao menos um e publique de novo."
+        },
+        "aluno_inativo": {
+          "status": 403,
+          "campos": [
+            "error"
+          ],
+          "quando": "a conta de quem autorizou não está ativa",
+          "mensagem": "A sua conta não está ativa. Fale com o suporte."
+        },
+        "indisponivel_tente_ja": {
+          "status": 503,
+          "campos": [
+            "error"
+          ],
+          "quando": "o servidor não conseguiu gravar agora; nada mudou",
+          "mensagem": "O servidor está indisponível agora. Tente de novo em alguns minutos."
+        },
+        "internal_error": {
+          "status": 500,
+          "campos": [
+            "error"
+          ],
+          "quando": "erro inesperado no servidor",
+          "mensagem": "Algo deu errado no servidor. Tente de novo; se repetir, fale com o suporte."
+        },
+        "artefato_id_invalido": {
+          "status": 400,
+          "campos": [
+            "error"
+          ],
+          "quando": "o artefato_id não é um id válido",
+          "mensagem": "O id do rascunho não é válido. Crie o rascunho de novo."
+        },
+        "artefato_nao_encontrado": {
+          "status": 404,
+          "campos": [
+            "error"
+          ],
+          "quando": "o rascunho não existe",
+          "mensagem": "O rascunho não foi encontrado. Crie o rascunho de novo."
+        },
+        "nao_e_autor": {
+          "status": 403,
+          "campos": [
+            "error"
+          ],
+          "quando": "o rascunho é de outra pessoa",
+          "mensagem": "Este rascunho é de outra pessoa."
+        },
+        "artefato_deletado": {
+          "status": 410,
+          "campos": [
+            "error"
+          ],
+          "quando": "o rascunho foi apagado",
+          "mensagem": "Este rascunho foi apagado. Crie outro."
+        },
+        "tipo_restrito": {
+          "status": 403,
+          "campos": [
+            "error"
+          ],
+          "quando": "quem autorizou não pode publicar este tipo",
+          "mensagem": "A sua conta não pode publicar este tipo."
+        },
+        "envio_mudou": {
+          "status": 409,
+          "campos": [
+            "error"
+          ],
+          "quando": "os arquivos mudaram durante a publicação",
+          "mensagem": "Os arquivos mudaram enquanto publicava. Rode a publicação de novo."
+        },
+        "limite_diario": {
+          "status": 429,
+          "campos": [
+            "error",
+            "max",
+            "proximo_em"
+          ],
+          "quando": "mais itens novos que o limite de 24 horas",
+          "mensagem": "Você chegou ao limite de itens novos por dia. Tente de novo depois do horário indicado."
+        },
+        "secret_detectado": {
+          "status": 422,
+          "campos": [
+            "error",
+            "arquivos"
+          ],
+          "quando": "a conferência achou chave ou senha num arquivo",
+          "mensagem": "Um arquivo tem chave ou senha. Tire-a e envie de novo."
+        },
+        "visibilidade_privada_bloqueada": {
+          "status": 403,
+          "campos": [
+            "error"
+          ],
+          "quando": "pediu item privado",
+          "mensagem": "A Biblioteca SDD só publica itens visíveis aos colegas."
+        },
+        "visibilidade_privada_indisponivel": {
+          "status": 422,
+          "campos": [
+            "error"
+          ],
+          "quando": "pediu item privado",
+          "mensagem": "A Biblioteca SDD só publica itens visíveis aos colegas."
+        },
+        "texto_com_dado_sensivel": {
+          "status": 422,
+          "campos": [
+            "error",
+            "campos"
+          ],
+          "quando": "título, descrição, notas ou etiquetas com dado pessoal ou chave",
+          "mensagem": "O título, a descrição, as notas ou as etiquetas têm dado pessoal ou chave. Tire e publique de novo."
+        }
+      }
+    },
+    {
+      "passo": "registro",
+      "endereco": "autorizacao",
+      "metodo": "GET",
+      "corpo": {
+        "acao": "registro",
+        "limite": "1 a 200 (padrão 50)",
+        "antes_de": "opcional: id para a página seguinte"
+      },
+      "sem_login": false,
+      "mensagem_na_resposta": true,
+      "respostas": {
+        "ok": {
+          "status": 200,
+          "campos": [
+            "linhas"
+          ],
+          "quando": "leitura da trilha pela equipe",
+          "mensagem": "Trilha de autorização."
+        },
+        "unauthorized": {
+          "status": 401,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "sem sessão do navegador",
+          "mensagem": "Entre com a sua conta para continuar."
+        },
+        "fora_da_equipe": {
+          "status": 403,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "quem pediu não é da equipe",
+          "mensagem": "A trilha de autorização é só da equipe."
+        },
+        "indisponivel": {
+          "status": 503,
+          "campos": [
+            "error",
+            "mensagem"
+          ],
+          "quando": "o servidor não respondeu",
+          "mensagem": "Não conseguimos falar com o servidor agora. Tente de novo em alguns segundos."
+        }
+      }
+    }
+  ]
+}

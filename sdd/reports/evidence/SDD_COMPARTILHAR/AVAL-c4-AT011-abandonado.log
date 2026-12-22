@@ -1,0 +1,8 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n3.py abandonado
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### abandonado — AT-011: pedido abandonado pelo prazo; o servidor o conclui depois: quantas publicações? (prazo encurtado para 2 s, no mesmo processo)
+criar-rascunho Indisponivel em 2.0s | pedidos ['abrir', 'consultar', 'criar-rascunho'] | publicados []
+registrar      publicou em 2.1s | pedidos ['abrir', 'consultar', 'criar-rascunho', 'registrar', 'registrar', 'publicar'] | publicados ['rascunho-1']
+publicar       NaoSeSabe em 2.0s | pedidos ['abrir', 'consultar', 'criar-rascunho', 'registrar', 'publicar'] | publicados ['rascunho-1']
+[exit=0]

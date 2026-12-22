@@ -1,0 +1,22 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at007 test_f80_compartilhar
+# no código de antes (f529e163), sem a skill
+E
+======================================================================
+ERROR: test_at007_publica_os_3_tipos_com_os_bytes_da_copia (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+FAILED (errors=1)
+[exit=1]

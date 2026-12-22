@@ -1,0 +1,567 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at003_na_duvida -k test_at003_outros_comecos -k test_at003_coluna_e_titulo -k test_at008_resposta_que_pinga -k test_at014_pagina_em_outro test_f80_compartilhar
+FF
+======================================================================
+ERROR: test_at008_resposta_que_pinga_tem_prazo_total (test_f80_compartilhar.Envio) (onde='cabecalho')
+Um só prazo para o cabeçalho e o corpo: o servidor que pinga bytes em qualquer dos dois não prende o comando.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 736, in test_at008_resposta_que_pinga_tem_prazo_total
+    b._uma_vez("abrir", {}, None, 0.5)
+  File "<projeto>/.agents/skills/sdd-compartilhar/scripts/envio.py", line 180, in _uma_vez
+    with self.abridor.open(pedido, timeout=prazo) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1375, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1350, in do_open
+    r = h.getresponse()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1349, in getresponse
+    response.begin()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 335, in begin
+    self.headers = self.msg = parse_headers(self.fp)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 232, in parse_headers
+    headers = _read_headers(fp)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 212, in _read_headers
+    line = fp.readline(_MAXLINE + 1)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 704, in readinto
+    return self._sock.recv_into(b)
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+======================================================================
+FAIL: test_at003_coluna_e_titulo_de_token (test_f80_compartilhar.Limpeza) (rotulo='Access token')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 447, in test_at003_coluna_e_titulo_de_token
+    self.assertNotIn(s, self.limpo("| Sistema | %s |\n|---|---|\n| erp | %s |\n" % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | Access token |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_coluna_e_titulo_de_token (test_f80_compartilhar.Limpeza) (rotulo='Novo token')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 447, in test_at003_coluna_e_titulo_de_token
+    self.assertNotIn(s, self.limpo("| Sistema | %s |\n|---|---|\n| erp | %s |\n" % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | Novo token |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_coluna_e_titulo_de_token (test_f80_compartilhar.Limpeza) (rotulo='Bearer token')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 447, in test_at003_coluna_e_titulo_de_token
+    self.assertNotIn(s, self.limpo("| Sistema | %s |\n|---|---|\n| erp | %s |\n" % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | Bearer token |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_coluna_e_titulo_de_token (test_f80_compartilhar.Limpeza) (rotulo='Usuário/Token')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 447, in test_at003_coluna_e_titulo_de_token
+    self.assertNotIn(s, self.limpo("| Sistema | %s |\n|---|---|\n| erp | %s |\n" % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | Usuário/Token |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_coluna_e_titulo_de_token (test_f80_compartilhar.Limpeza) (rotulo='Minha API key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 447, in test_at003_coluna_e_titulo_de_token
+    self.assertNotIn(s, self.limpo("| Sistema | %s |\n|---|---|\n| erp | %s |\n" % (rotulo, s))[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '| Sistema | Minha API key |\n|---|---|\n| erp | Falso1234xy |\n'
+
+======================================================================
+FAIL: test_at003_coluna_e_titulo_de_token (test_f80_compartilhar.Limpeza)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 448, in test_at003_coluna_e_titulo_de_token
+    self.assertNotIn(s, self.limpo("### Chave de API\n%s\n" % s)[0])
+AssertionError: 'Falso1234xy' unexpectedly found in '### Chave de API\nFalso1234xy\n'
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Clientes/Padaria Falsa Ltda. Matriz/c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado]. Matriz/c.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado]. Matriz/c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado]. Matriz/c.pdf\n', [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Contrato, Padaria Falsa Ltda. Matriz.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado], Padaria Falsa Ltda. Matriz.pdf\n', [(1,[22 chars]r')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado], Padaria Falsa Ltda. Matriz.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado], Padaria Falsa Ltda. Matriz.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='C:\\Clientes\\Padaria Falsa Ltda. Matriz\\c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado]. Matriz\\c.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado]. Matriz\\c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado]. Matriz\\c.pdf\n', [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Clientes/Dr. Fulano Falso/c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado]. Fulano Falso/c.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado]. Fulano Falso/c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado]. Fulano Falso/c.pdf\n', [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Contrato, Dr. Fulano Falso.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado], Dr. Fulano Falso.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado], Dr. Fulano Falso.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado], Dr. Fulano Falso.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='C:\\Clientes\\Dr. Fulano Falso\\c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado]. Fulano Falso\\c.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado]. Fulano Falso\\c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado]. Fulano Falso\\c.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Clientes/Falsa, Irmaos e Cia/c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado], Irmaos e Cia/c.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado], Irmaos e Cia/c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado], Irmaos e Cia/c.pdf\n', [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Contrato, Falsa, Irmaos e Cia.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado], Falsa, Irmaos e Cia.pdf\n', [(1, 'camin[15 chars]r')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado], Falsa, Irmaos e Cia.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado], Falsa, Irmaos e Cia.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='C:\\Clientes\\Falsa, Irmaos e Cia\\c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado], Irmaos e Cia\\c.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado], Irmaos e Cia\\c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado], Irmaos e Cia\\c.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Clientes/Metalurgica S.A. Falsa/c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado].A. Falsa/c.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado].A. Falsa/c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado].A. Falsa/c.pdf\n', [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Contrato, Metalurgica S.A. Falsa.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado], Metalurgica S.A. Falsa.pdf\n', [(1, 'ca[18 chars]r')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado], Metalurgica S.A. Falsa.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado], Metalurgica S.A. Falsa.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='C:\\Clientes\\Metalurgica S.A. Falsa\\c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado].A. Falsa\\c.pdf\n', [(1, 'caminho do computador')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado].A. Falsa\\c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado].A. Falsa\\c.pdf\n', [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Clientes/J. Falso Contabilidade/c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado]. Falso Contabilidade/c.pdf\n', [(1, 'cam[17 chars]r')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado]. Falso Contabilidade/c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado]. Falso Contabilidade/c.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='/Users/fulano/Contrato, J. Falso Contabilidade.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado], J. Falso Contabilidade.pdf\n', [(1, 'ca[18 chars]r')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado], J. Falso Contabilidade.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado], J. Falso Contabilidade.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (texto='C:\\Clientes\\J. Falso Contabilidade\\c.pdf')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 424, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("ver " + texto + "\n"), ("ver [caminho retirado]\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('ver[14 chars]rado]. Falso Contabilidade\\c.pdf\n', [(1, 'ca[18 chars]r')]) != ('ver[14 chars]rado]\n', [(1, 'caminho do computador, confira[16 chars]a')])
+
+First differing element 0:
+'ver [caminho retirado]. Falso Contabilidade\\c.pdf\n'
+'ver [caminho retirado]\n'
+
+- ('ver [caminho retirado]. Falso Contabilidade\\c.pdf\n',
+-  [(1, 'caminho do computador')])
++ ('ver [caminho retirado]\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='rodei em 2026-12-22 o arquivo main.py')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador')]) != ('em [13 chars]rado] rodei em 2026-12-22 o arquivo main.py\n'[54 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] rodei em 2026-12-22 o arquivo main.py\n'
+
+- ('em [caminho retirado]\n', [(1, 'caminho do computador')])
++ ('em [caminho retirado] rodei em 2026-12-22 o arquivo main.py\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='rodei em 22.12.2026 a rota src/index.ts')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador')]) != ('em [13 chars]rado] rodei em 22.12.2026 a rota src/index.ts\[56 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] rodei em 22.12.2026 a rota src/index.ts\n'
+
+- ('em [caminho retirado]\n', [(1, 'caminho do computador')])
++ ('em [caminho retirado] rodei em 22.12.2026 a rota src/index.ts\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='desde 22 de dezembro de 2026 e/ou antes')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [14 chars]ado] antes\n', [(1, 'caminho do computador, co[21 chars]a')]) != ('em [14 chars]ado] desde 22 de dezembro de 2026 e/ou antes\n[55 chars]a')])
+
+First differing element 0:
+'em [caminho retirado] antes\n'
+'em [caminho retirado] desde 22 de dezembro de 2026 e/ou antes\n'
+
+- ('em [caminho retirado] antes\n',
++ ('em [caminho retirado] desde 22 de dezembro de 2026 e/ou antes\n',
+   [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='sobre a ISO 27001 no arquivo norma.md')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador')]) != ('em [13 chars]rado] sobre a ISO 27001 no arquivo norma.md\n'[54 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] sobre a ISO 27001 no arquivo norma.md\n'
+
+- ('em [caminho retirado]\n', [(1, 'caminho do computador')])
++ ('em [caminho retirado] sobre a ISO 27001 no arquivo norma.md\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='sobre a NR 12 em docs/nr.md')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador')]) != ('em [13 chars]rado] sobre a NR 12 em docs/nr.md\n', [(1, 'ca[44 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] sobre a NR 12 em docs/nr.md\n'
+
+- ('em [caminho retirado]\n', [(1, 'caminho do computador')])
++ ('em [caminho retirado] sobre a NR 12 em docs/nr.md\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='do Convênio ICMS 142 no arquivo c.md')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador')]) != ('em [13 chars]rado] do Convênio ICMS 142 no arquivo c.md\n',[53 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] do Convênio ICMS 142 no arquivo c.md\n'
+
+- ('em [caminho retirado]\n', [(1, 'caminho do computador')])
++ ('em [caminho retirado] do Convênio ICMS 142 no arquivo c.md\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='da Medida Provisória 1303 em docs/mp.md')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador')]) != ('em [13 chars]rado] da Medida Provisória 1303 em docs/mp.md\[56 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] da Medida Provisória 1303 em docs/mp.md\n'
+
+- ('em [caminho retirado]\n', [(1, 'caminho do computador')])
++ ('em [caminho retirado] da Medida Provisória 1303 em docs/mp.md\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='e a Instrução Normativa 2.121 e/ou outra')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [14 chars]ado] outra\n', [(1, 'caminho do computador, co[21 chars]a')]) != ('em [14 chars]ado] e a Instrução Normativa 2.121 e/ou outra\[56 chars]a')])
+
+First differing element 0:
+'em [caminho retirado] outra\n'
+'em [caminho retirado] e a Instrução Normativa 2.121 e/ou outra\n'
+
+- ('em [caminho retirado] outra\n',
++ ('em [caminho retirado] e a Instrução Normativa 2.121 e/ou outra\n',
+   [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_na_duvida_do_fim_do_caminho_avisa (test_f80_compartilhar.Limpeza) (fica='o código <n> está em main.py')
+O nome de cliente sai, a data e a norma ficam, e o relato só cala quando o fim é certo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 429, in test_at003_na_duvida_do_fim_do_caminho_avisa
+    self.assertEqual(self.limpo("em " + u + "app " + fica + "\n"), ("em [caminho retirado] " + fica + "\n", [(1, aviso)]))
+AssertionError: Tuples differ: ('em [13 chars]rado]\n', [(1, 'caminho do computador')]) != ('em [13 chars]rado] o código <n> está em main.py\n',[53 chars]a')])
+
+First differing element 0:
+'em [caminho retirado]\n'
+'em [caminho retirado] o código <n> está em main.py\n'
+
+- ('em [caminho retirado]\n', [(1, 'caminho do computador')])
++ ('em [caminho retirado] o código <n> está em main.py\n',
++  [(1, 'caminho do computador, confira o resto da linha')])
+
+======================================================================
+FAIL: test_at003_outros_comecos_de_caminho (test_f80_compartilhar.Limpeza) (ini='D:/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 438, in test_at003_outros_comecos_de_caminho
+    self.assertEqual(self.limpo("ver " + ini + "Clientes/Padaria Falsa/c.pdf\n")[0], "ver [caminho retirado]\n")
+AssertionError: 'ver D:/Clientes/Padaria Falsa/c.pdf\n' != 'ver [caminho retirado]\n'
+- ver D:/Clientes/Padaria Falsa/c.pdf
++ ver [caminho retirado]
+
+
+======================================================================
+FAIL: test_at003_outros_comecos_de_caminho (test_f80_compartilhar.Limpeza) (ini='C:/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 438, in test_at003_outros_comecos_de_caminho
+    self.assertEqual(self.limpo("ver " + ini + "Clientes/Padaria Falsa/c.pdf\n")[0], "ver [caminho retirado]\n")
+AssertionError: 'ver C:/Clientes/Padaria Falsa/c.pdf\n' != 'ver [caminho retirado]\n'
+- ver C:/Clientes/Padaria Falsa/c.pdf
++ ver [caminho retirado]
+
+
+======================================================================
+FAIL: test_at003_outros_comecos_de_caminho (test_f80_compartilhar.Limpeza) (ini='~/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 438, in test_at003_outros_comecos_de_caminho
+    self.assertEqual(self.limpo("ver " + ini + "Clientes/Padaria Falsa/c.pdf\n")[0], "ver [caminho retirado]\n")
+AssertionError: 'ver ~/Clientes/Padaria Falsa/c.pdf\n' != 'ver [caminho retirado]\n'
+- ver ~/Clientes/Padaria Falsa/c.pdf
++ ver [caminho retirado]
+
+
+======================================================================
+FAIL: test_at003_outros_comecos_de_caminho (test_f80_compartilhar.Limpeza) (ini='$HOME/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 438, in test_at003_outros_comecos_de_caminho
+    self.assertEqual(self.limpo("ver " + ini + "Clientes/Padaria Falsa/c.pdf\n")[0], "ver [caminho retirado]\n")
+AssertionError: 'ver $HOME/Clientes/Padaria Falsa/c.pdf\n' != 'ver [caminho retirado]\n'
+- ver $HOME/Clientes/Padaria Falsa/c.pdf
++ ver [caminho retirado]
+
+
+======================================================================
+FAIL: test_at003_outros_comecos_de_caminho (test_f80_compartilhar.Limpeza) (ini='%USERPROFILE%\\')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 438, in test_at003_outros_comecos_de_caminho
+    self.assertEqual(self.limpo("ver " + ini + "Clientes/Padaria Falsa/c.pdf\n")[0], "ver [caminho retirado]\n")
+AssertionError: 'ver %USERPROFILE%\\Clientes/Padaria Falsa/c.pdf\n' != 'ver [caminho retirado]\n'
+- ver %USERPROFILE%\Clientes/Padaria Falsa/c.pdf
++ ver [caminho retirado]
+
+
+======================================================================
+FAIL: test_at014_pagina_em_outro_endereco_e_avisada (test_f80_compartilhar.Registro)
+O contrato deixa a página morar fora do endereço das funções; quem confere o site é a pessoa.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 1241, in test_at014_pagina_em_outro_endereco_e_avisada
+    self.assertIn("A página fica em coleta.example.com, que não é o endereço configurado", self.ok("autorizar", ident, "--selo", selo))
+AssertionError: 'A página fica em coleta.example.com, que não é o endereço configurado' not found in 'Abra no navegador:  https://coleta.example.com/sdd/biblioteca/autorizar/?c=ABCD-2345\nCódigo:             ABCD-2345\nO código da página tem de ser igual a este. Se for diferente, feche a página e me avise.\nO link vale 10 minutos.\nRESULTADO: LINK PRONTO\n→ mostre o link e o código à pessoa e rode `enviar 20261222-1358-2751` com o mesmo selo; ele espera a autorização.\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.170s
+
+FAILED (failures=36, errors=1)
+[exit=1]

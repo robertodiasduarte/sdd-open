@@ -1,0 +1,7 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at005 test_f80_compartilhar
+....s..
+----------------------------------------------------------------------
+Ran 7 tests in 4.349s
+
+OK (skipped=1)
+[exit=0]

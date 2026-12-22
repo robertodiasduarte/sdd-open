@@ -1,0 +1,17 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at013_registra test_f80_compartilhar
+# sabotagem: .agents/skills/sdd-compartilhar/scripts/compartilhar.py: «gravar_registro(raiz, abertura)» → «None» (cópia de HEAD 9efc2ae6)
+# sem a sabotagem: exit 0
+E
+======================================================================
+ERROR: test_at013_registra_o_que_saiu_sem_segredo_nem_trecho (test_f80_compartilhar.Registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 1055, in test_at013_registra_o_que_saiu_sem_segredo_nem_trecho
+    inicio, _publicando, fim = self.registro()
+ValueError: not enough values to unpack (expected 3, got 2)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.690s
+
+FAILED (errors=1)
+[exit=1]

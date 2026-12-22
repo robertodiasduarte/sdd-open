@@ -1,0 +1,20 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s2.py espera espera_longa intervalos
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### espera — AT-008: intervalo pedido pelo servidor 6 s e --espera 1; quanto demora a sair; e 'fim da espera pedida'
+rc 10 levou 1.1s
+de novo rc 10 levou 0.1s RESULTADO: AGUARDANDO | → confirme com a pessoa que ela abriu o link e rode `enviar 20261222-1437-32a5` de novo, com o mesmo selo. cedo: 0
+retomado rc 0 RESULTADO: PUBLICADO | → diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador. cedo: 0 ['iniciado', 'retomado', 'retomado', 'publicando', 'publicado']
+
+#### espera_longa — AT-008: servidor pede 45 s; --espera 1 (corto aos 20 s)
+saiu em 1.<envio>
+
+#### intervalos — AT-008: intervalo_s estranho
+-5 rc 0 RESULTADO: LINK PRONTO | → mostre o link e o código à pessoa e rode `enviar 2026
+0 rc 0 RESULTADO: LINK PRONTO | → mostre o link e o código à pessoa e rode `enviar 2026
+'abc' rc 0 RESULTADO: LINK PRONTO | → mostre o link e o código à pessoa e rode `enviar 2026
+None rc 0 RESULTADO: LINK PRONTO | → mostre o link e o código à pessoa e rode `enviar 2026
+True rc 0 RESULTADO: LINK PRONTO | → mostre o link e o código à pessoa e rode `enviar 2026
+inf rc 0 RESULTADO: LINK PRONTO | → mostre o link e o código à pessoa e rode `enviar 2026
+[1] rc 0 RESULTADO: LINK PRONTO | → mostre o link e o código à pessoa e rode `enviar 2026
+[exit=0]

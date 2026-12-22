@@ -1,0 +1,28 @@
+$ cd "$SCRATCH/contrato" && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest sonda.S.test_a_status
+.
+----------------------------------------------------------------------
+Ran 1 test in 15.486s
+
+OK
+publicar 202 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+publicar 302 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+publicar 408 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+publicar 520 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+publicar 522 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+publicar 524 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+publicar 546 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+criar-rascunho 202 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+criar-rascunho 302 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+criar-rascunho 408 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+criar-rascunho 520 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+criar-rascunho 522 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+criar-rascunho 524 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+criar-rascunho 546 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+registrar 202 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+registrar 302 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+registrar 408 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+registrar 520 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+registrar 522 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+registrar 524 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+registrar 546 rc 1 pedidos 1 registro recusado | ['🛑 Nada foi publicado.', 'RESULTADO: RECUSADO']
+[exit=0]

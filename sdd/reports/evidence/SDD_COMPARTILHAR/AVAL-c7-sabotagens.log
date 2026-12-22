@@ -1,0 +1,17 @@
+$ cd <temp>/aval7 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B sab.py
+(N = dígito, ⏎ = quebra de linha; dado falso com forma de verdadeiro trocado por marcador; linhas cortadas em 330 caracteres)
+sem sabotagem                                  verde (Ran 20 tests in 24.628s)
+lista de barras não estica (_fone_mais)        VERMELHA: test_at003_a_lista_fechada_do_define test_at003_dois_telefones_com_barra_saem_os_dois (Ran 20 tests in 25.623s)
+segundo número sem DDD na expressão            VERMELHA: test_at003_dois_telefones_com_barra_saem_os_dois (Ran 20 tests in 25.811s)
+título marcado volta a obedecer ao ponto       VERMELHA: test_at003_a_lista_fechada_do_define test_at003_dois_telefones_com_barra_saem_os_dois (Ran 20 tests in 23.715s)
+só # vale como título                          VERMELHA: test_at003_dois_telefones_com_barra_saem_os_dois (Ran 20 tests in 23.458s)
+servidor por nome volta a pedir 3 letras       VERMELHA: test_at003_dois_telefones_com_barra_saem_os_dois (Ran 20 tests in 23.548s)
+servidor por IP volta a pedir 3 letras         verde (Ran 20 tests in 21.354s)
+régua solta volta a sublinhar                  VERMELHA: test_at003_o_que_parece_e_nao_e_fica (Ran 20 tests in 21.335s)
+cabeçalho YAML volta a sublinhar               VERMELHA: test_at003_o_que_parece_e_nao_e_fica (Ran 20 tests in 21.335s)
+palavra colada no parêntese                    verde (Ran 20 tests in 20.767s)
+anos seguidos depois da palavra                verde (Ran 20 tests in 20.865s)
+mês/ano e tipo de coluna voltam a ser senha    VERMELHA: test_at003_o_que_parece_e_nao_e_fica (Ran 20 tests in 20.887s)
+data depois da barra                           VERMELHA: test_at003_dois_telefones_com_barra_saem_os_dois (Ran 20 tests in 20.610s)
+palavra 'fax'/dito não vale                    VERMELHA: test_at003_a_lista_fechada_do_define (Ran 20 tests in 20.601s)
+[exit=0]

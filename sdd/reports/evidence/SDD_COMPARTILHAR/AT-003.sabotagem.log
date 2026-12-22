@@ -1,0 +1,27 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at003_tira test_f80_compartilhar
+# sabotagem: .agents/skills/sdd-compartilhar/scripts/limpeza.py: «return len(d) == 11 and docs.cpf_valido(d)» → «return False» (cópia de HEAD 9efc2ae6)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at003_tira_o_dado_e_relata_sem_o_valor (test_f80_compartilhar.Limpeza)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 338, in test_at003_tira_o_dado_e_relata_sem_o_valor
+    _selo, cartao = self.resumo(ident)
+  File "<temp>", line 118, in resumo
+    out = self.ok("resumo", ident, "--titulo", titulo, "--categoria", categoria, "--descricao", descricao)
+  File "<temp>", line 110, in ok
+    self.assertEqual(rc, 0, out)
+AssertionError: 1 != 0 : 🛑 A segunda conferência ainda achou dado que não pode sair na cópia.
+   honorarios/dados.md, linha 2: CPF
+   honorarios/dados.md, linha 3: CPF
+🛑 Nada foi publicado agora.
+RESULTADO: DADO NA COPIA
+→ tire o trecho da cópia (comando `trocar`, ou edite o arquivo dela) e rode `resumo` de novo.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.489s
+
+FAILED (failures=1)
+[exit=1]

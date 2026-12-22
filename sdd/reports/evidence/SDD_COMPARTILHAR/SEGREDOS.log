@@ -1,0 +1,19 @@
+▶ segredos — base: origin/main (a03b002) · olhei: 281 arquivo(s) no diff, 1 arquivo(s) novo(s), 39 commit(s) da frente
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c1-AT003-AT004-formas.log:201 · atribuição de segredo (Token) · Token=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c1-AT003-AT004-formas.log:202 · atribuição de segredo (senha) · senha=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c2-AT003-AT004-formas.log:201 · atribuição de segredo (Token) · Token=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c2-AT003-AT004-formas.log:202 · atribuição de segredo (senha) · senha=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c2-AT003-restos.log:16 · atribuição de segredo (Senha) · Senha=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c3-AT003-AT004-formas.log:201 · atribuição de segredo (Token) · Token=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c3-AT003-AT004-formas.log:202 · atribuição de segredo (senha) · senha=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c4-AT003-AT004-formas.log:201 · atribuição de segredo (Token) · Token=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c4-AT003-AT004-formas.log:202 · atribuição de segredo (senha) · senha=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c4-AT003-c4-ficam.log:20 · atribuição de segredo (token) · token=…0:00 · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c5-AT003-c4-ficam.log:20 · atribuição de segredo (token) · token=…0:00 · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c6-consertos.antes.log:58 · atribuição de segredo (senha) · senha=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c6-consertos.antes.log:63 · atribuição de segredo (senha) · senha=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c6-consertos.antes.log:67 · atribuição de segredo (senha) · senha=… · no diff
+🛑 S11 sdd/reports/evidence/SDD_COMPARTILHAR/AVAL-c6-consertos.antes.log:70 · atribuição de segredo (senha) · senha=… · no diff
+🛑 S11 tests/test_f80_compartilhar.py:65 · atribuição de segredo (COM_SENHA) · COM_SENHA=… · no diff
+🛑 S11 tests/test_f80_compartilhar.py:584 · atribuição de segredo (senha) · senha=… · no commit 0a85450
+RESULTADO: BLOQUEADO

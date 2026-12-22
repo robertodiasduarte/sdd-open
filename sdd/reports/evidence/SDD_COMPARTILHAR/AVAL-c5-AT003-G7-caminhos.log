@@ -1,0 +1,180 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g1.py g7
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### g7 — AT-003 G7: cada começo de caminho, posição e final; nome de cliente no fim, com e sem extensão
+casos: 5190 · fora do esperado: 173
+   \\192.168.0.10\ · sozinho 8 falhas
+       \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       \\192.168.0.10\Clientes\Padaria Falsa  →  ['\\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       \\192.168.0.10\Clientes\Padaria Falsa\  →  ['\\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       \\192.168.0.10\Clientes\falsa  →  ['\\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       \\192.168.0.10\Contrato Falsa.docx  →  ['\\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       \\192.168.0.10\Clientes\Falsa\a.md  →  ['\\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · meio 8 falhas
+       antes \\192.168.0.10\Clientes\Padaria Falsa\c.pdf depois  →  ['antes \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf depois'] NADA NO RELATO
+       antes \\192.168.0.10\Clientes\Padaria Falsa depois  →  ['antes \\\\192.168.0.10\\Clientes\\Padaria Falsa depois'] NADA NO RELATO
+       antes \\192.168.0.10\Clientes\Padaria Falsa\ depois  →  ['antes \\\\192.168.0.10\\Clientes\\Padaria Falsa\\ depois'] NADA NO RELATO
+       antes \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx depois  →  ['antes \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx depois'] NADA NO RELATO
+       antes \\192.168.0.10\Clientes\falsa depois  →  ['antes \\\\192.168.0.10\\Clientes\\falsa depois'] NADA NO RELATO
+       antes \\192.168.0.10\Contrato Falsa.docx depois  →  ['antes \\\\192.168.0.10\\Contrato Falsa.docx depois'] NADA NO RELATO
+       antes \\192.168.0.10\Clientes\Falsa\a.md depois  →  ['antes \\\\192.168.0.10\\Clientes\\Falsa\\a.md depois'] NADA NO RELATO
+   \\192.168.0.10\ · lista 8 falhas
+       - \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['- \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       - \\192.168.0.10\Clientes\Padaria Falsa  →  ['- \\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       - \\192.168.0.10\Clientes\Padaria Falsa\  →  ['- \\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       - \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['- \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       - \\192.168.0.10\Clientes\falsa  →  ['- \\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       - \\192.168.0.10\Contrato Falsa.docx  →  ['- \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       - \\192.168.0.10\Clientes\Falsa\a.md  →  ['- \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · lista num 8 falhas
+       1. \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['1. \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       1. \\192.168.0.10\Clientes\Padaria Falsa  →  ['1. \\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       1. \\192.168.0.10\Clientes\Padaria Falsa\  →  ['1. \\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       1. \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['1. \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       1. \\192.168.0.10\Clientes\falsa  →  ['1. \\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       1. \\192.168.0.10\Contrato Falsa.docx  →  ['1. \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       1. \\192.168.0.10\Clientes\Falsa\a.md  →  ['1. \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · citação 8 falhas
+       > \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['> \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       > \\192.168.0.10\Clientes\Padaria Falsa  →  ['> \\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       > \\192.168.0.10\Clientes\Padaria Falsa\  →  ['> \\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       > \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['> \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       > \\192.168.0.10\Clientes\falsa  →  ['> \\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       > \\192.168.0.10\Contrato Falsa.docx  →  ['> \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       > \\192.168.0.10\Clientes\Falsa\a.md  →  ['> \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · celula 8 falhas
+       | erp | \\192.168.0.10\Clientes\Padaria Falsa\c.pdf | ativo |  →  ['| erp | \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf | ativo |'] NADA NO RELATO
+       | erp | \\192.168.0.10\Clientes\Padaria Falsa | ativo |  →  ['| erp | \\\\192.168.0.10\\Clientes\\Padaria Falsa | ativo |'] NADA NO RELATO
+       | erp | \\192.168.0.10\Clientes\Padaria Falsa\ | ativo |  →  ['| erp | \\\\192.168.0.10\\Clientes\\Padaria Falsa\\ | ativo |'] NADA NO RELATO
+       | erp | \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx | ativo |  →  ['| erp | \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx | ativo |'] NADA NO RELATO
+       | erp | \\192.168.0.10\Clientes\falsa | ativo |  →  ['| erp | \\\\192.168.0.10\\Clientes\\falsa | ativo |'] NADA NO RELATO
+       | erp | \\192.168.0.10\Contrato Falsa.docx | ativo |  →  ['| erp | \\\\192.168.0.10\\Contrato Falsa.docx | ativo |'] NADA NO RELATO
+       | erp | \\192.168.0.10\Clientes\Falsa\a.md | ativo |  →  ['| erp | \\\\192.168.0.10\\Clientes\\Falsa\\a.md | ativo |'] NADA NO RELATO
+   \\192.168.0.10\ · sem borda 8 falhas
+       erp | \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['erp | \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       erp | \\192.168.0.10\Clientes\Padaria Falsa  →  ['erp | \\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       erp | \\192.168.0.10\Clientes\Padaria Falsa\  →  ['erp | \\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       erp | \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['erp | \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       erp | \\192.168.0.10\Clientes\falsa  →  ['erp | \\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       erp | \\192.168.0.10\Contrato Falsa.docx  →  ['erp | \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       erp | \\192.168.0.10\Clientes\Falsa\a.md  →  ['erp | \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · negrito 8 falhas
+       **\\192.168.0.10\Clientes\Padaria Falsa\c.pdf**  →  ['**\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf**'] NADA NO RELATO
+       **\\192.168.0.10\Clientes\Padaria Falsa**  →  ['**\\\\192.168.0.10\\Clientes\\Padaria Falsa**'] NADA NO RELATO
+       **\\192.168.0.10\Clientes\Padaria Falsa\**  →  ['**\\\\192.168.0.10\\Clientes\\Padaria Falsa\\**'] NADA NO RELATO
+       **\\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx**  →  ['**\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx**'] NADA NO RELATO
+       **\\192.168.0.10\Clientes\falsa**  →  ['**\\\\192.168.0.10\\Clientes\\falsa**'] NADA NO RELATO
+       **\\192.168.0.10\Contrato Falsa.docx**  →  ['**\\\\192.168.0.10\\Contrato Falsa.docx**'] NADA NO RELATO
+       **\\192.168.0.10\Clientes\Falsa\a.md**  →  ['**\\\\192.168.0.10\\Clientes\\Falsa\\a.md**'] NADA NO RELATO
+   \\192.168.0.10\ · crase 8 falhas
+       `\\192.168.0.10\Clientes\Padaria Falsa\c.pdf`  →  ['`\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf`'] NADA NO RELATO
+       `\\192.168.0.10\Clientes\Padaria Falsa`  →  ['`\\\\192.168.0.10\\Clientes\\Padaria Falsa`'] NADA NO RELATO
+       `\\192.168.0.10\Clientes\Padaria Falsa\`  →  ['`\\\\192.168.0.10\\Clientes\\Padaria Falsa\\`'] NADA NO RELATO
+       `\\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx`  →  ['`\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx`'] NADA NO RELATO
+       `\\192.168.0.10\Clientes\falsa`  →  ['`\\\\192.168.0.10\\Clientes\\falsa`'] NADA NO RELATO
+       `\\192.168.0.10\Contrato Falsa.docx`  →  ['`\\\\192.168.0.10\\Contrato Falsa.docx`'] NADA NO RELATO
+       `\\192.168.0.10\Clientes\Falsa\a.md`  →  ['`\\\\192.168.0.10\\Clientes\\Falsa\\a.md`'] NADA NO RELATO
+   \\192.168.0.10\ · parentese 8 falhas
+       veja (\\192.168.0.10\Clientes\Padaria Falsa\c.pdf).  →  ['veja (\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf).'] NADA NO RELATO
+       veja (\\192.168.0.10\Clientes\Padaria Falsa).  →  ['veja (\\\\192.168.0.10\\Clientes\\Padaria Falsa).'] NADA NO RELATO
+       veja (\\192.168.0.10\Clientes\Padaria Falsa\).  →  ['veja (\\\\192.168.0.10\\Clientes\\Padaria Falsa\\).'] NADA NO RELATO
+       veja (\\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx).  →  ['veja (\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx).'] NADA NO RELATO
+       veja (\\192.168.0.10\Clientes\falsa).  →  ['veja (\\\\192.168.0.10\\Clientes\\falsa).'] NADA NO RELATO
+       veja (\\192.168.0.10\Contrato Falsa.docx).  →  ['veja (\\\\192.168.0.10\\Contrato Falsa.docx).'] NADA NO RELATO
+       veja (\\192.168.0.10\Clientes\Falsa\a.md).  →  ['veja (\\\\192.168.0.10\\Clientes\\Falsa\\a.md).'] NADA NO RELATO
+   \\192.168.0.10\ · virgula 8 falhas
+       dado \\192.168.0.10\Clientes\Padaria Falsa\c.pdf, e siga  →  ['dado \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf, e siga'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\Padaria Falsa, e siga  →  ['dado \\\\192.168.0.10\\Clientes\\Padaria Falsa, e siga'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\Padaria Falsa\, e siga  →  ['dado \\\\192.168.0.10\\Clientes\\Padaria Falsa\\, e siga'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx, e siga  →  ['dado \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx, e siga'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\falsa, e siga  →  ['dado \\\\192.168.0.10\\Clientes\\falsa, e siga'] NADA NO RELATO
+       dado \\192.168.0.10\Contrato Falsa.docx, e siga  →  ['dado \\\\192.168.0.10\\Contrato Falsa.docx, e siga'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\Falsa\a.md, e siga  →  ['dado \\\\192.168.0.10\\Clientes\\Falsa\\a.md, e siga'] NADA NO RELATO
+   \\192.168.0.10\ · ponto 8 falhas
+       dado \\192.168.0.10\Clientes\Padaria Falsa\c.pdf.  →  ['dado \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf.'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\Padaria Falsa.  →  ['dado \\\\192.168.0.10\\Clientes\\Padaria Falsa.'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\Padaria Falsa\.  →  ['dado \\\\192.168.0.10\\Clientes\\Padaria Falsa\\.'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx.  →  ['dado \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx.'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\falsa.  →  ['dado \\\\192.168.0.10\\Clientes\\falsa.'] NADA NO RELATO
+       dado \\192.168.0.10\Contrato Falsa.docx.  →  ['dado \\\\192.168.0.10\\Contrato Falsa.docx.'] NADA NO RELATO
+       dado \\192.168.0.10\Clientes\Falsa\a.md.  →  ['dado \\\\192.168.0.10\\Clientes\\Falsa\\a.md.'] NADA NO RELATO
+   \\192.168.0.10\ · dois pts 8 falhas
+       Dado: \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['Dado: \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       Dado: \\192.168.0.10\Clientes\Padaria Falsa  →  ['Dado: \\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       Dado: \\192.168.0.10\Clientes\Padaria Falsa\  →  ['Dado: \\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       Dado: \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['Dado: \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       Dado: \\192.168.0.10\Clientes\falsa  →  ['Dado: \\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       Dado: \\192.168.0.10\Contrato Falsa.docx  →  ['Dado: \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       Dado: \\192.168.0.10\Clientes\Falsa\a.md  →  ['Dado: \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · colado 8 falhas
+       Dado:\\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['Dado:\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       Dado:\\192.168.0.10\Clientes\Padaria Falsa  →  ['Dado:\\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       Dado:\\192.168.0.10\Clientes\Padaria Falsa\  →  ['Dado:\\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       Dado:\\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['Dado:\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       Dado:\\192.168.0.10\Clientes\falsa  →  ['Dado:\\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       Dado:\\192.168.0.10\Contrato Falsa.docx  →  ['Dado:\\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       Dado:\\192.168.0.10\Clientes\Falsa\a.md  →  ['Dado:\\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · aspas 8 falhas
+       "\\192.168.0.10\Clientes\Padaria Falsa\c.pdf"  →  ['"\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf"'] NADA NO RELATO
+       "\\192.168.0.10\Clientes\Padaria Falsa"  →  ['"\\\\192.168.0.10\\Clientes\\Padaria Falsa"'] NADA NO RELATO
+       "\\192.168.0.10\Clientes\Padaria Falsa\"  →  ['"\\\\192.168.0.10\\Clientes\\Padaria Falsa\\"'] NADA NO RELATO
+       "\\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx"  →  ['"\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx"'] NADA NO RELATO
+       "\\192.168.0.10\Clientes\falsa"  →  ['"\\\\192.168.0.10\\Clientes\\falsa"'] NADA NO RELATO
+       "\\192.168.0.10\Contrato Falsa.docx"  →  ['"\\\\192.168.0.10\\Contrato Falsa.docx"'] NADA NO RELATO
+       "\\192.168.0.10\Clientes\Falsa\a.md"  →  ['"\\\\192.168.0.10\\Clientes\\Falsa\\a.md"'] NADA NO RELATO
+   \\192.168.0.10\ · link 8 falhas
+       [a](\\192.168.0.10\Clientes\Padaria Falsa\c.pdf)  →  ['[a](\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf)'] NADA NO RELATO
+       [a](\\192.168.0.10\Clientes\Padaria Falsa)  →  ['[a](\\\\192.168.0.10\\Clientes\\Padaria Falsa)'] NADA NO RELATO
+       [a](\\192.168.0.10\Clientes\Padaria Falsa\)  →  ['[a](\\\\192.168.0.10\\Clientes\\Padaria Falsa\\)'] NADA NO RELATO
+       [a](\\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx)  →  ['[a](\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx)'] NADA NO RELATO
+       [a](\\192.168.0.10\Clientes\falsa)  →  ['[a](\\\\192.168.0.10\\Clientes\\falsa)'] NADA NO RELATO
+       [a](\\192.168.0.10\Contrato Falsa.docx)  →  ['[a](\\\\192.168.0.10\\Contrato Falsa.docx)'] NADA NO RELATO
+       [a](\\192.168.0.10\Clientes\Falsa\a.md)  →  ['[a](\\\\192.168.0.10\\Clientes\\Falsa\\a.md)'] NADA NO RELATO
+   \\192.168.0.10\ · dois 5 falhas
+       \\192.168.0.10\Clientes\Padaria Falsa\c.pdf e \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf e \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx e \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx e \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       \\192.168.0.10\Contrato Falsa.docx e \\192.168.0.10\Contrato Falsa.docx  →  ['\\\\192.168.0.10\\Contrato Falsa.docx e \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       \\192.168.0.10\Clientes\Falsa\a.md e \\192.168.0.10\Clientes\Falsa\a.md  →  ['\\\\192.168.0.10\\Clientes\\Falsa\\a.md e \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+       \\192.168.0.10\Clientes\001 Falsa\DRE 2025.pdf e \\192.168.0.10\Clientes\001 Falsa\DRE 2025.pdf  →  ['\\\\192.168.0.10\\Clientes\\001 Falsa\\DRE 2025.pdf e \\\\192.168.0.10\\Clientes\\001 Falsa\\DRE 2025.pdf'] NADA NO RELATO
+   \\192.168.0.10\ · identado 8 falhas
+             \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['      \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+             \\192.168.0.10\Clientes\Padaria Falsa  →  ['      \\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+             \\192.168.0.10\Clientes\Padaria Falsa\  →  ['      \\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+             \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['      \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+             \\192.168.0.10\Clientes\falsa  →  ['      \\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+             \\192.168.0.10\Contrato Falsa.docx  →  ['      \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+             \\192.168.0.10\Clientes\Falsa\a.md  →  ['      \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · ponto e v 8 falhas
+       a;\\192.168.0.10\Clientes\Padaria Falsa\c.pdf;b  →  ['a;\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf;b'] NADA NO RELATO
+       a;\\192.168.0.10\Clientes\Padaria Falsa;b  →  ['a;\\\\192.168.0.10\\Clientes\\Padaria Falsa;b'] NADA NO RELATO
+       a;\\192.168.0.10\Clientes\Padaria Falsa\;b  →  ['a;\\\\192.168.0.10\\Clientes\\Padaria Falsa\\;b'] NADA NO RELATO
+       a;\\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx;b  →  ['a;\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx;b'] NADA NO RELATO
+       a;\\192.168.0.10\Clientes\falsa;b  →  ['a;\\\\192.168.0.10\\Clientes\\falsa;b'] NADA NO RELATO
+       a;\\192.168.0.10\Contrato Falsa.docx;b  →  ['a;\\\\192.168.0.10\\Contrato Falsa.docx;b'] NADA NO RELATO
+       a;\\192.168.0.10\Clientes\Falsa\a.md;b  →  ['a;\\\\192.168.0.10\\Clientes\\Falsa\\a.md;b'] NADA NO RELATO
+   \\192.168.0.10\ · lista de tarefas 8 falhas
+       - [ ] \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['- [ ] \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       - [ ] \\192.168.0.10\Clientes\Padaria Falsa  →  ['- [ ] \\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       - [ ] \\192.168.0.10\Clientes\Padaria Falsa\  →  ['- [ ] \\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       - [ ] \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['- [ ] \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       - [ ] \\192.168.0.10\Clientes\falsa  →  ['- [ ] \\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       - [ ] \\192.168.0.10\Contrato Falsa.docx  →  ['- [ ] \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       - [ ] \\192.168.0.10\Clientes\Falsa\a.md  →  ['- [ ] \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · titulo 8 falhas
+       ## \\192.168.0.10\Clientes\Padaria Falsa\c.pdf  →  ['## \\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf'] NADA NO RELATO
+       ## \\192.168.0.10\Clientes\Padaria Falsa  →  ['## \\\\192.168.0.10\\Clientes\\Padaria Falsa'] NADA NO RELATO
+       ## \\192.168.0.10\Clientes\Padaria Falsa\  →  ['## \\\\192.168.0.10\\Clientes\\Padaria Falsa\\'] NADA NO RELATO
+       ## \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx  →  ['## \\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx'] NADA NO RELATO
+       ## \\192.168.0.10\Clientes\falsa  →  ['## \\\\192.168.0.10\\Clientes\\falsa'] NADA NO RELATO
+       ## \\192.168.0.10\Contrato Falsa.docx  →  ['## \\\\192.168.0.10\\Contrato Falsa.docx'] NADA NO RELATO
+       ## \\192.168.0.10\Clientes\Falsa\a.md  →  ['## \\\\192.168.0.10\\Clientes\\Falsa\\a.md'] NADA NO RELATO
+   \\192.168.0.10\ · cerca 8 falhas
+       ``` / \\192.168.0.10\Clientes\Padaria Falsa\c.pdf / ```  →  ['```', '\\\\192.168.0.10\\Clientes\\Padaria Falsa\\c.pdf', '```'] NADA NO RELATO
+       ``` / \\192.168.0.10\Clientes\Padaria Falsa / ```  →  ['```', '\\\\192.168.0.10\\Clientes\\Padaria Falsa', '```'] NADA NO RELATO
+       ``` / \\192.168.0.10\Clientes\Padaria Falsa\ / ```  →  ['```', '\\\\192.168.0.10\\Clientes\\Padaria Falsa\\', '```'] NADA NO RELATO
+       ``` / \\192.168.0.10\Clientes\Padaria da Falsa Ltda\notas 2025.xlsx / ```  →  ['```', '\\\\192.168.0.10\\Clientes\\Padaria da Falsa Ltda\\notas 2025.xlsx', '```'] NADA NO RELATO
+       ``` / \\192.168.0.10\Clientes\falsa / ```  →  ['```', '\\\\192.168.0.10\\Clientes\\falsa', '```'] NADA NO RELATO
+       ``` / \\192.168.0.10\Contrato Falsa.docx / ```  →  ['```', '\\\\192.168.0.10\\Contrato Falsa.docx', '```'] NADA NO RELATO
+       ``` / \\192.168.0.10\Clientes\Falsa\a.md / ```  →  ['```', '\\\\192.168.0.10\\Clientes\\Falsa\\a.md', '```'] NADA NO RELATO
+[exit=0]

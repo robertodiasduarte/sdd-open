@@ -1,0 +1,22 @@
+$ cd <temp>/aval2 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s4.py registro
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### registro — AT-013: registro impossível de gravar de várias formas; campos; uma linha por gravação
+pasta no lugar: 1 🛑 Nada foi enviado agora. | RESULTADO: PAROU | → confira o espaço em disco e a permissão da pasta, e rode o mesmo comando de novo. 0
+atalho: 1 🛑 Nada foi enviado agora. | RESULTADO: PAROU | → confira o espaço em disco e a permissão d 0
+só leitura: 1 🛑 Nada foi enviado agora. | RESULTADO: PAROU | → confira o espaço em disco e a permissão d 0
+normal 0
+{"arquivos": [{"nome": "honorarios/index.md", "sha256": "<sha256>"}, {"nome": "honorarios/regras/tabela.md", "sha256": "<sha256>"}], "biblioteca": "http://127.0.0.1:<porta>", "cortes": {}, "envio": "<envio>", "etapa": "iniciado", "quando": "2026-12-22T15:51:30Z", "selo": "<sha256>", "tipo": "kb_sdd", "titulo": "Honor\u00e1rios cont\u00e1beis", "trocas": 0}
+{"biblioteca": "http://127.0.0.1:<porta>", "conteudo": "<sha256>", "envio": "<envio>", "etapa": "publicando", "quando": "2026-12-22T15:51:30Z", "selo": "<sha256>", "tentativa": "<envio>", "titulo": "Honor\u00e1rios cont\u00e1beis"}
+{"envio": "<envio>", "etapa": "publicado", "quando": "2026-12-22T15:51:30Z", "selo": "<sha256>", "tentativa": "<envio>"}
+
+== recusa · exit 1
+   ⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+   ✅ Autorizado. Enviando 3 arquivos.
+   🛑 A categoria não existe. Confira o nome.
+      Como corrigir: confira o nome da categoria na página da biblioteca e me diga; eu mostro o cartão de novo.
+   🛑 Nada foi publicado agora.
+   RESULTADO: RECUSADO
+   → explique à pessoa e siga o conserto; a cópia limpa ficou guardada.
+{"envio": "<envio>", "etapa": "recusado", "motivo": "categoria_nao_encontrada", "quando": "2026-12-22T15:51:31Z", "selo": "<sha256>", "tentativa": "<envio>"} CPF no registro: False
+[exit=0]

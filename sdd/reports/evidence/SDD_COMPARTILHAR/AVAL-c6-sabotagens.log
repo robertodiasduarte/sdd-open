@@ -1,0 +1,16 @@
+$ cd <temp>/aval6 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B sab.py
+(N = dígito; dado falso com forma de verdadeiro trocado por <… FALSO>)
+sem sabotagem                                verde
+numeração não é tirada                       VERMELHA: test_at003_a_lista_fechada_do_define
+sublinhado do título não é pulado            VERMELHA: test_at003_a_lista_fechada_do_define
+só até 1 linha em branco                     VERMELHA: test_at003_a_lista_fechada_do_define
+'>' volta a ser a 1a célula                  VERMELHA: test_at003_a_lista_fechada_do_define
+descrição longa volta a soltar a senha       VERMELHA: test_at003_a_lista_fechada_do_define
+título com interrogação                      VERMELHA: test_at003_a_lista_fechada_do_define
+segundo número da barra                      VERMELHA: test_at003_a_lista_fechada_do_define
+sinal encostado antes do DDD                 VERMELHA: test_at003_a_lista_fechada_do_define
+palavra telefone não vale                    VERMELHA: test_at003_a_lista_fechada_do_define
+servidor por IP                              VERMELHA: test_at003_a_lista_fechada_do_define
+cartão sem telefone e minúscula              VERMELHA: test_at006_o_cartao_diz_o_que_a_pessoa_precisa
+cartão sem 'código que não era segredo'      VERMELHA: test_at006_o_cartao_diz_o_que_a_pessoa_precisa
+[exit=0]

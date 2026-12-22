@@ -209,8 +209,8 @@ class Documentos(unittest.TestCase):
         self.assertIn("`sdd/features/ENGENHARIA_REVERSA_{SAAS}.md` (opcional)", linha)
 
     def test_readme_nos_dois_idiomas(self):
-        casos = {"README.md": ("## The 29 skills", "(optional) · `sdd-investigar`", "20 skills"),   # F18/F20: +1 · F34: Inv entre ER e Brainstorm
-                 "README.pt-BR.md": ("## As 29 skills", "(opcional) · `sdd-investigar`", "20 skills")}
+        casos = {"README.md": ("## The 30 skills", "(optional) · `sdd-investigar`", "20 skills"),   # F18/F20: +1 · F34: Inv entre ER e Brainstorm
+                 "README.pt-BR.md": ("## As 30 skills", "(opcional) · `sdd-investigar`", "20 skills")}
         for nome, (titulo, antes_do_brainstorm, velho) in casos.items():
             texto = ler(RAIZ / nome)
             with self.subTest(readme=nome):

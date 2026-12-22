@@ -1,0 +1,40 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s3b.py desvio cabecalhos
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### desvio — AT-<número FALSO: 15 dígitos> em cada passo para outro servidor
+abrir 301 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+abrir 302 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+abrir 303 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+abrir 307 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+abrir 308 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+consultar 301 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+consultar 302 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+consultar 303 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+consultar 307 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+consultar 308 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 301 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 302 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 303 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 307 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 308 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 301 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 302 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 303 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 307 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 308 rc 1 🛑 Nada foi publicado agora. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+publicar 301 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+publicar 302 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+publicar 303 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+publicar 307 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+publicar 308 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+disco nada
+
+#### cabecalhos — AT-009: Authorization só nos 3 passos; User-Agent
+abrir sem login sdd-compartilhar/1.0.0 ['acao', 'agente']
+consultar sem login sdd-compartilhar/1.0.0 ['acao', 'codigo_terminal']
+criar-rascunho login sdd-compartilhar/1.0.0 ['acao', 'tipo', 'titulo', 'categoria_slug']
+registrar login sdd-compartilhar/1.0.0 ['acao', 'artefato_id', 'nome_arquivo', 'conteudo_base64']
+registrar login sdd-compartilhar/1.0.0 ['acao', 'artefato_id', 'nome_arquivo', 'conteudo_base64']
+publicar login sdd-compartilhar/1.0.0 ['acao', 'artefato_id']
+disco nada
+[exit=0]

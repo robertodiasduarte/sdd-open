@@ -1,0 +1,18 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at011_depois test_f80_compartilhar
+# sabotagem: .agents/skills/sdd-compartilhar/scripts/compartilhar.py: «return sorted(abertas)» → «return []» (cópia de HEAD 9efc2ae6)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at011_depois_do_nao_sei (test_f80_compartilhar.SemResposta)
+A dúvida vale para o mesmo conteúdo, até numa cópia nova, e só sai com a pessoa dizendo que conferiu.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temp>", line 903, in test_at011_depois_do_nao_sei
+    self.assertIn("pode já estar na biblioteca", cartao, "o cartão avisa da dúvida")
+AssertionError: 'pode já estar na biblioteca' not found in 'CONFIRMAÇÃO\n\nO que vai\n  Título: Outro título\n  Tipo: Base de conhecimento\n  Categoria: contabil\n  Biblioteca: http://127.0.0.1:51448\n  Arquivos: 2 (69 bytes)\n    honorarios/index.md, 28 bytes\n    honorarios/regras/tabela.md, 41 bytes\n\nO que foi tirado da cópia (os seus originais não mudaram)\n  Não achei nada para tirar. Confira os nomes de cliente mesmo assim.\n\nQuem vai ver\n  Todos os colegas com acesso à biblioteca. Não existe item privado.\n  Eu não consigo tirar do ar depois de publicado: para isso, fale com quem cuida da biblioteca.\n\n⚠️ Antes de dizer sim\n  Nome de cliente ou de pessoa não é achado por programa: confira se sobrou algum.\n  Senha escrita no meio de uma frase também pode ter passado: confira.\n\nSELO: e0359971a787ebd9323b1f34e75565b962291f9723d41b4715e3a598acba7adc\nRESULTADO: CARTAO PRONTO\n→ mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 2 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.\n' : o cartão avisa da dúvida
+
+----------------------------------------------------------------------
+Ran 1 test in 1.049s
+
+FAILED (failures=1)
+[exit=1]

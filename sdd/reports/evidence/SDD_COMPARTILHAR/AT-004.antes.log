@@ -1,0 +1,18 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at004 test_f80_compartilhar
+# no código de antes (f529e163), sem a skill
+E
+======================================================================
+ERROR: setUpClass (test_f80_compartilhar.Limpeza)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 286, in setUpClass
+    cls.l = modulo("limpeza")
+  File "<projeto>/tests/test_f80_compartilhar.py", line 72, in modulo
+    return __import__(nome)
+ModuleNotFoundError: No module named 'limpeza'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.002s
+
+FAILED (errors=1)
+[exit=1]

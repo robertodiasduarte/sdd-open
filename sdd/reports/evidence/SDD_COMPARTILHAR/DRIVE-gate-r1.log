@@ -1,0 +1,27 @@
+$ verify-gate.sh sdd/features/DEFINE_SDD_COMPARTILHAR.md
+▶ Verify Gate [test]: test -f tests/test_f80_compartilhar.py && for n in $(seq -w 1 14); do grep -qE 'def test_at0'$n'_' tests/test_f80_compartilhar.py || { echo sem teste: AT-0$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && test -f $P/.agents/skills/sdd-compartilhar/SKILL.md && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f80*.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900
+   │ PASS: check-versions — 30 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+   │ publish-gate — tree: <temp> — mode: ci
+   │ ──────────────────────────────────────────────────────────────────
+   │ G1 secrets (gitleaks)
+   │   ✅ no secrets detected
+   │ G2 forbidden patterns
+   │   ⛔ pattern matched: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
+   │      <temp>/tests/test_f80_compartilhar.py:242:                 "https://u:s@biblioteca.example.com": "não vale", "https://biblioteca.example.com/?a=1": "não vale",
+   │      <temp>/tests/test_f80_compartilhar.py:901:                      {"codigo_curto": "ABCD\n✅"}, {"codigo_terminal": "x\ny"}, {"url": None}, {"url": "https://u:s@biblioteca.example.com/"}):
+   │ G3 allowlist (MANIFEST.txt)
+   │   ✅ tree and manifest match in both directions
+   │ G4 verify-gate exit contract
+   │   ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+   │   ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+   │   ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+   │ G5 documentation
+   │ ──────────────────────────────────────────────────────────────────
+   │ ⛔ publish-gate BLOCKED — fix the findings above. Never retry silently, never loosen a
+   │    pattern without adding an equivalent one.
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+[exit=2]

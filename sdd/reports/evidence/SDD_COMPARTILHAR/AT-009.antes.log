@@ -1,0 +1,92 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at009 test_f80_compartilhar
+# no código de antes (f529e163), sem a skill
+EEEEEE
+======================================================================
+ERROR: test_at009_descartar_e_recusa_apagam_o_codigo (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at009_interrompido_no_meio (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at009_permissao_so_nos_3_passos_e_nunca_guardada (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at009_plano_adulterado_nao_apaga_arquivo_alheio (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at009_redirecionamento_nao_e_seguido (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+======================================================================
+ERROR: test_at009_temporaria_dentro_do_projeto_para (test_f80_compartilhar.Envio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f80_compartilhar.py", line 83, in setUp
+    self.copia(rel, self.p)
+  File "<projeto>/tests/apoio.py", line 353, in copia
+    shutil.copy2(str(origem), str(alvo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 435, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 264, in copyfile
+    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '<projeto>/.agents/skills/sdd-compartilhar'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.159s
+
+FAILED (errors=6)
+[exit=1]
