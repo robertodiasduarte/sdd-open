@@ -1,0 +1,32 @@
+$ bash <temporario>/probes/p_fronteira.sh <projeto>
+RESULTADO: INSTALADO — 2 bases, 96 regras
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+== snapshot com relatório já decidido
+  → 267 arquivo(s) no estado
+  → versão já decidida guardada em sdd/reviews/historico/RTC_REVIEW_X--20261222T110424Z-b34de833.md
+  → pastas de skill vigiadas fora do projeto: <projeto>/.agents/skills/sdd-kb, <projeto>/.agents/skills/sdd-rtc-review
+  → selo: <selo>
+  → skill: 184d7972f450411259faf0abdcdbb90a9b3aa3918094f014a6da5db14b2a7906
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+RTC_REVIEW_X--20261222T110424Z-b34de833.md
+== revisor escreve relatório novo e TAMBÉM mexe no DEFINE e cria arquivo
+  → criado: intruso.txt
+  → alterado: sdd/features/DEFINE_X.md
+  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno
+RESULTADO: ESCRITA FORA DO PERMITIDO — 2 arquivo(s)
+exit 1
+arquivos continuam: <temporario>/p/intruso.txt e DEFINE com a linha: 1
+== caso limpo: só o relatório muda
+  → permitido: sdd/reviews/RTC_REVIEW_X.md
+RESULTADO: NADA MUDOU
+exit 0
+== decisão da Ana ainda legível no projeto:
+sdd/reviews/historico/RTC_REVIEW_X--20261222T110424Z-b34de833.md
+== selo errado
+  → o selo do arquivo de estado não é o que o --snapshot imprimiu: alguém reescreveu o estado
+  → descarte a revisão e despache um revisor novo
+RESULTADO: ESTADO DA FRONTEIRA ALTERADO
+exit 1
+exit=0

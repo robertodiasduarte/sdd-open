@@ -1,0 +1,13 @@
+$ bash <temporario>/p1.sh <temporario>/p
+RESULTADO: INSTALADO — 2 bases, 96 regras
+== 1a decisao
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+25:- **Decisão:** recusar · **Quem:** Ana · **Quando:** 2026-12-21T10:00Z · **Motivo:** motivo original da Ana · **Leitura escolhida:** —
+== mesma decisao, outra pessoa, hora e motivo
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+exit 0
+25:- **Decisão:** recusar · **Quem:** Bruno · **Quando:** 2026-12-21T11:00Z · **Motivo:** outro motivo · **Leitura escolhida:** —
+== ocorrencias de 'motivo original da Ana' no projeto:
+       0

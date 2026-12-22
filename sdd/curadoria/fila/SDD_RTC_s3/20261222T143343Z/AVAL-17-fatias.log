@@ -1,0 +1,15 @@
+$ bash <temporario>/probes/p_fatias.sh <projeto>
+test_sdd_open.Projeto[1de7]
+test_sdd_open.Projeto[2de7]
+test_sdd_open.Projeto[3de7]
+test_sdd_open.Projeto[4de7]
+test_sdd_open.Projeto[5de7]
+test_sdd_open.Projeto[6de7]
+test_sdd_open.Projeto[7de7]
+== total de unidades por fatia (16)
+    1165
+unidades repetidas entre fatias:        0
+unidades sem fatia:        0
+== testes por unidade de Projeto (contagem de métodos no módulo)
+testes em test_sdd_open.Projeto: 28
+exit=0

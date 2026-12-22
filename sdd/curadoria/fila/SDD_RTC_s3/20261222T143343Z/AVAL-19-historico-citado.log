@@ -1,0 +1,17 @@
+$ bash <temporario>/probes/p_fronteira2.sh <projeto>
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+  → permitido: sdd/reviews/RTC_REVIEW_X.md
+RESULTADO: SÓ O RELATÓRIO MUDOU
+exit 0
+== o relatório novo cita:
+6:**Revisão anterior:** sdd/reviews/historico/RTC_REVIEW_X--20261222T110425Z-87da375d.md
+== a versão citada existe e tem a decisão da Ana:
+1
+== sem poder guardar (historico é um arquivo, não pasta): recusa sem mudar nada
+  → libere a escrita e rode de novo; a foto não foi tirada: não despache o revisor
+RESULTADO: DECISÃO ANTERIOR NÃO GUARDADA
+exit 1
+  → a decisão ficou em sdd/reviews/RTC_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+sha do relatório igual: NAO
+exit=0

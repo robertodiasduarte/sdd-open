@@ -21,3 +21,5 @@
 {"ts":"2026-12-22T13:07:30Z","feature":"SDD_RTC_s3","src":"verify-gate","kind":"test","exit":2,"define":"sdd/features/DEFINE_SDD_RTC_s3.md"}
 {"ts":"2026-12-22T13:57:02Z","feature":"SDD_RTC_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_RTC_s3.md"}
 {"ts":"2026-12-22T14:25:34Z","feature":"SDD_RTC_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_RTC_s3.md"}
+{"ts":"2026-12-22T14:33:43Z","feature":"SDD_RTC_s3","src":"curator","kind":"colher","exit":0,"deltas":20,"ajudou":20,"mordeu":0,"candidatos":1,"rejeitados":1,"promocoes":4,"sugestoes":7}
+{"ts":"2026-12-22T20:42:34Z","feature":"SDD_RTC_s3","src":"fase","evento":"fim","fase":"release"}

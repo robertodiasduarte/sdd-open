@@ -1,0 +1,7 @@
+$ /usr/bin/python3 <temporario>/p2.py <temporario>
+relatorio do gabarito (pendente)           achados lidos=1  sem decisao=1  problemas de forma=0
+arquivo vazio                              achados lidos=0  sem decisao=0  problemas de forma=3
+cortado antes de ## Achados                achados lidos=0  sem decisao=0  problemas de forma=1
+titulos com '-' no lugar de '·'            achados lidos=0  sem decisao=0  problemas de forma=1
+secao '## Achados da revisao'              achados lidos=0  sem decisao=0  problemas de forma=1
+achados em '####'                          achados lidos=0  sem decisao=0  problemas de forma=0

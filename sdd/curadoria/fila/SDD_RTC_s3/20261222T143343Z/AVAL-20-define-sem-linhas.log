@@ -1,0 +1,14 @@
+$ bash <temporario>/probes/p_semlinhas.sh <projeto>
+⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario>/p/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review <temporario>/p/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+   atenção, há revisão RTC sem fechar: RTC_REVIEW_X.md: 1 achado(s) — A1 sem decisão
+RESULTADO: VERDE
+verify-gate --checar exit 0
+⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario>/p/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review <temporario>/p/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+   atenção, há revisão RTC sem fechar: RTC_REVIEW_X.md: 1 achado(s) — A1 sem decisão
+RESULTADO: VERDE
+verify-gate  exit 0
+== cmd do gate falhando: o exit continua o do gate
+exit 2
+exit=0

@@ -1,0 +1,37 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:349 · fp=cde3e572d4
+DELTA LM-002 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:350 · fp=fe9cbe5210
+DELTA LM-003 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:351 · fp=c2a5ce7549
+DELTA LM-006 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:352 · fp=1d690e383b
+DELTA LM-012 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:353 · fp=9055281146,49e1e52015
+DELTA LM-014 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:354 · fp=c903c83cb3,01e7fe7716
+DELTA LM-015 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:355 · fp=6c73eb883e
+DELTA LM-017 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:356 · fp=4d11a9a18e
+DELTA LM-022 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:357 · fp=bebafbf36a
+DELTA LM-035 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:358 · fp=8dd3ee4e08,92e3053bc8
+DELTA LM-037 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:359 · fp=2c08dfd0ea,9ab432836e
+DELTA LM-038 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:360 · fp=3bc219fd3e,94836d0699
+DELTA LM-053 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:361 · fp=63788d352c
+DELTA LM-061 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:361 · fp=40985446c9,ffe12c8470,0ff8b03b23
+DELTA LM-059 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:362 · fp=1afcbe4ee2
+DELTA LM-058 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:363 · fp=431a97f282
+DELTA LM-082 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:364 · fp=524d4b4115
+DELTA LM-088 ajudou+1 · conf=2026-12-22 · evidencia=DESIGN_SDD_RTC_s3.md:365 · fp=b50c993b08
+DELTA LM-042 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_RTC_s3.md:52 · fp=2f7320483d
+DELTA LM-081 ajudou+1 · conf=2026-12-22 · evidencia=BUILD_REPORT_SDD_RTC_s3.md:54 · fp=9b65ba00a1
+SUGESTAO mordeu? LM-040 — termo `avaliador` em BUILD_REPORT_SDD_RTC_s3.md:212 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=6d421df47f,e4c60ee2c5
+SUGESTAO mordeu? LM-065 — termo `contexto fresco` em BUILD_REPORT_SDD_RTC_s3.md:312 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=1d151dfa3b
+SUGESTAO mordeu? LM-074 — termo `contexto fresco` em BUILD_REPORT_SDD_RTC_s3.md:312 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=b1050e79f9
+CANDIDATO #1 → LM-090 · secao=Reviews / harness · sup=`leitura manual` `sem sdd/bin` `texto e script` `mesma conferência` · evidencia=tests/test_f87_revisoes_automaticas.py (RevisaoExterna1 a 4: test_r1_e_r3_os_textos, test_r2_e_r4_a_leitura_manual, test_r1_a_leitura_manual_confere_a_forma_de_todo_relatorio, test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras) · fp=50dfa4dd64
+   delta: ADD Reviews / harness :: sup: `leitura manual` `sem sdd/bin` `texto e script` `mesma conferência` :: Uma conferência que existe em script e também em texto (para o projeto sem o script) diverge a cada rodada de revisão: o texto cobre o caso que motivou o remendo e esquece os outros (4 rodadas seguidas acharam um caso novo no texto da leitura manual). **Do instead:** escrever o texto como a lista completa, item a item igual ao que o script confere, e um teste que exige a mesma lista em todas as cópias do texto. → ficha: — · promovido_para: —
+REJEITADO candidato em BUILD_REPORT_SDD_RTC_s3.md:72 — secao: 'Testes' não é uma das seções ativas · fp=6713ff70b1
+SUGESTAO mordeu? LM-003 — termo `review` em AVAL-A1.antes.log:4 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=853145db7d,8d8acdae33
+SUGESTAO mordeu? LM-038 — termo `SKILL.md` em AVAL-A1.antes.log:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=49bb23d09b,3c62a2f884,e17005ced0,a0b63efa18
+SUGESTAO mordeu? LM-053 — termo `web/MODO_WEB.md` em AVAL-A1.antes.log:5 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=ab3d436ceb,53bf82a1c9
+SUGESTAO mordeu? LM-061 — termo `SKILL.md` em AVAL-A1.antes.log:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=ae25556984,a16a52b9b1,35f5bbac04,b9d66c867a
+PROMOVER? LM-005 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=20 (ajudou=20 mordeu=0) candidatos=1 rejeitados=1 promocoes=4 sugestoes=7
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

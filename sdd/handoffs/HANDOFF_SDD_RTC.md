@@ -9,21 +9,28 @@
 | **Feature** | SDD_RTC |
 | **Código** | F87 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão automática dos requisitos do DEFINE contra a reforma tributária do consumo (CBS, IBS, IS e documentos fiscais), com correções, aprimoramentos e recomendações que ele decide um a um; e a revisão NBC passar a rodar automaticamente no mesmo ponto |
-| **Status** | 🚢 s1 publicada em 2026-12-20 (no-op, sem versão nova: as bases ficam em `sdd/`, fora do pacote); s2 publicada em 2026-12-21 na v2.64.0 (a skill `sdd-rtc-review` 1.0.0 e o motor comum); s3 e s4 por fazer |
-| **Última sessão** | 2026-12-21 |
+| **Status** | 🚢 s1 publicada em 2026-12-20 (no-op, sem versão nova: as bases ficam em `sdd/`, fora do pacote); s2 publicada em 2026-12-21 na v2.64.0 (a skill `sdd-rtc-review` 1.0.0 e o motor comum); s3 publicada em 2026-12-22 na Release v2.67.0 (revisões NBC e RTC automáticas no Define e a trava antes do Design; a tag v2.68.0 do ledger foi apagada sem Release); s4 por fazer |
+| **Última sessão** | 2026-12-22 |
 | **Branch / pasta** | `sdd-rtc-review` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f87-sdd-rtc-review` (nasceu de origin/main 4e024464) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_RTC.md` (as 4 fatias e as decisões do Brainstorm), `DEFINE_SDD_RTC.md` e `DESIGN_SDD_RTC.md` (da s1), `sdd/reports/BUILD_REPORT_SDD_RTC.md`, `sdd/reviews/GOVERNANCA_REVIEW_SDD_RTC.md`, `sdd/reviews/LEDGER_REVISAO_SDD_RTC.md`, `sdd/releases/SDD_RTC/s1_2026-12-20.yaml`. Da s2: `DEFINE_SDD_RTC_s2.md`, `DESIGN_SDD_RTC_s2.md`, `BUILD_REPORT_SDD_RTC_s2.md`, `GOVERNANCA_REVIEW_SDD_RTC_s2.md`, `LEDGER_REVISAO_SDD_RTC_s2.md`, as 2 `AVALIACAO_SDD_RTC_s2_*.md`, `sdd/anexos/F87/gabarito-positivos-s2.md` e `sdd/releases/SDD_RTC/s2_v2.64.0.yaml`. Anexo: `sdd/anexos/F87/estudo-sdd-nbc-review.md`. Decisões: `sdd/decisoes/F87.md` |
-| **Verify Gate** | s1: `bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_SDD_RTC.md` — 4443 testes, 1 falha anterior (`test_python_resolver.Limpeza`, só na sessão do Claude Code), dispensada pelo Roberto. s2: `bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_SDD_RTC_s2.md` — exit 0 na própria release, 4609 testes e 11 pulados, rodado sem a guarda de `rm` no `PATH` só desse comando, com a autorização do Roberto; a s3 nasce com DEFINE próprio |
+| **Verify Gate** | s1: `bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_SDD_RTC.md` — 4443 testes, 1 falha anterior (`test_python_resolver.Limpeza`, só na sessão do Claude Code), dispensada pelo Roberto. s2: `bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_SDD_RTC_s2.md` — exit 0 na própria release, 4609 testes e 11 pulados, rodado sem a guarda de `rm` no `PATH` só desse comando, com a autorização do Roberto. s3: `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_RTC_s3.md` — exit 0, 4791 testes, sem a guarda de `rm` no `PATH` só desse comando, com a autorização do Roberto (`sdd/reports/evidence/SDD_RTC_s3/VERIFY-GATE-release.log`) |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-22 · s3 · 2.68.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.68.0 no mesmo commit) · trilha completa · 262d3640
 - 2026-12-21 · s2 · 2.64.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.64.0 no mesmo commit) · trilha completa · 3db08c5b
 - 2026-12-20 · s1 · parcial · WAIVED · deploy no-op · trilha completa · 40cb6c2a
 <!-- publicado:fim -->
 
 ## Feito
 
+- **s3 publicada (2026-12-22, na Release v2.67.0):** as revisões NBC e RTC disparam sozinhas no fim da `sdd-define`, e nenhum DEFINE vai ao Design com achado sem decisão.
+  - O verbo alarme procura os termos do tema no DEFINE: sem nenhum, a linha da revisão fica N.A. e o aluno só recebe um aviso; com termo, a revisão roda e grava o relatório.
+  - A trava `sdd/bin/revisoes-define.py` lê as linhas Revisão NBC e Revisão RTC do Technical Context e os relatórios citados; o `verify-gate.sh` (também com `--checar`), o `seguir` do `sdd-fluxo` e o `sdd-drive` param com o motivo. Sem `sdd/bin/`, a `sdd-design`, a `sdd-ux-review` e o modo web conferem pela leitura, com a mesma lista de 5 itens.
+  - A NBC ganha os 3 tipos de achado (1.2.0); a `sdd-rtc-review` 1.1.0 entra no `sdd-starter` (22 skills).
+  - 5 rodadas de revisão externa (23 achados: 21 aplicados, 2 rebatidos), 2 ciclos do avaliador fresco e o raio de impacto da release (2 consertos com teste vermelho antes).
+  - **A versão:** o ledger diz v2.68.0, mas a CI da tag reprovou o Windows (teto do `test_revisao_gate`, consertado pela F88 em 04a4248f, e 1 falha passageira do `test_f79_nbc_s2`). Antes de a tag ser refeita, a F62 publicou a v2.67.0 sobre 13cade31, que já contém esta fatia, e a SDD_COMPARTILHAR marcou a v2.69.0. A tag v2.68.0, sem Release, foi apagada a pedido do Roberto (opção recomendada, 2026-12-22); o número v2.68.0 fica pulado.
 - **s2 publicada (2026-12-21, v2.64.0; a tag e a Release apontam para 3f55770e na main):** a skill `sdd-rtc-review` 1.0.0 revisa o DEFINE contra a reforma tributária do consumo.
   - O aluno diz o período, os regimes e os documentos (`sdd/RTC_ESCOPO.md`); o funil traz só as regras que valem para ele; cada achado sai como correção, aprimoramento ou recomendação (só por conflito entre fontes, premissa não confirmada ou regra que muda no período) e o aluno decide um a um.
   - A decisão sobre fontes em conflito vira interpretação adotada, com validade, na `sdd/kb/rtc-proprio` dele; o relatório leva a data-base da regra e avisa a base com mais de 60 dias; a skill só grava o relatório (foto do projeto antes e depois; a RTC vigia o projeto inteiro).
@@ -41,8 +48,7 @@
 
 Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F87`.
 
-1. **s3 — revisões automáticas no Define:** antes, uma `/sdd-investigar` (mexe na `sdd-define` e na NBC); entra também a RTC na lista do `sdd-starter` (`scripts/starter/lista.txt`, `openai.tsv`, `lint-aceitos.tsv`, README do starter).
-2. **s4 — atualização das bases RTC** pela `/sdd-kb`.
+1. **s4 — atualização das bases RTC** pela `/sdd-kb`.
 
 🐛 bug fix
 - (F79, não desta frente) o funil da NBC trata a regra com fonte desconhecida (por exemplo, um parecer do próprio aluno) como se fosse só de "normas completas": numa microentidade ela some da revisão sem aviso. A RTC não copia isso: a regra de família desconhecida nunca é descartada em silêncio. Avisar a F79 s2.
@@ -59,21 +65,28 @@ Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F87`.
 🐛 bug fix (adicionado depois da release)
 - (F87 s2, CI) `test_sdd_open.Projeto[4de4]` leva 456 s na fatia 5/16 do Windows e passou do teto de 600 s no run da main da v2.64.0: subir o teto da fatia, ou dividir a classe `Projeto` em `scripts/testes-por-modulo.py`. Antes da s3, porque o `release.yml` da main fica vermelho sem motivo do código.
 
+Pendências da s3 (do ledger `s3_v2.68.0.yaml`):
+- DEFINE antigo, sem as linhas Revisão NBC e Revisão RTC, com achado pendente só recebe aviso; DEFINE sem a linha Governança segue com aviso; decisão dentro de comentário HTML vale.
+- a trava e o motor ainda divergem em casos que nenhuma ferramenta escreve (marcador `*` antes de Decisão, Quem com o texto do molde, NBC misto com achado sem tipo, `# Anexo` depois do Technical Context).
+- o texto da `sdd-build`, da `sdd-iterate` e da `sdd-release` sobre o exit 5 ainda não cita as revisões.
+- W3, W5 e W6 da segurança seguem da s2.
+
 Avisos da release (não abortaram):
+- s3: veredito CONCERNS; Verify Gate exit 0; revisão externa dispensada com motivo (5 rodadas no Build); o merge da F23 (#52) entrou depois do gate, com 257 testes de 11 módulos verdes, e a `sdd-build` 2.22.2 saiu junto; a CI da tag v2.68.0 reprovou o Windows e a fatia saiu na v2.67.0 (ver Feito).
 - s2: veredito CONCERNS (6 avisos baixos de segurança e as pendências acima); Verify Gate com exit 0, sem WAIVED; revisão externa dispensada com motivo (4 rodadas no Build, depois só os consertos das observações do avaliador e do raio de impacto, com teste vermelho antes);
 - lint, landmines, drift, testes do diff e smokes pulados (o repositório do pacote não tem `sdd/config.yaml`);
 - Windows conferido só pelo `publish-gate.yml` e pelo `release.yml` do push (a v2.63.0 foi barrada na 1ª vez pelo Windows, e a v2.64.0 também: a 1ª publicação, 3db08c5b, caiu na fatia 4/16 porque a recusa do motor saía como `UnicodeEncodeError` na saída cp1252; consertado em `_utf8()` das duas entradas; a tag v2.64.0, sem Release na época, foi apagada e refeita em 3f55770e a pedido do Roberto).
 - o `release.yml` da main (3f55770e) ficou vermelho na fatia 5/16 do Windows: `test_sdd_open.Projeto[4de4]` passou do teto de 600 s (456 s no run da tag, que passou e publicou a Release); o job `Publicar release` do run da main ficou pulado, sem efeito, porque a Release saiu do run da tag.
 - (s1) veredito WAIVED: `classe=Verify Gate 2 · finding=test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica · motivo=falha só dentro da sessão do Claude Code, pela proteção do rm no PATH; o CI roda a suíte inteira · por=Roberto · data=2026-12-20`.
 
-Curadoria: na fila (`sdd/curadoria/fila/SDD_RTC/20261220T143712Z`, 9 deltas, da s1; `sdd/curadoria/fila/SDD_RTC/20261221T140130Z`, 0 deltas, 4 promoções e 1 sugestão, da s2).
+Curadoria: na fila (`sdd/curadoria/fila/SDD_RTC_s3/20261222T143343Z`, 20 deltas e 1 candidata, da s3; `sdd/curadoria/fila/SDD_RTC/20261220T143712Z`, 9 deltas, da s1; `sdd/curadoria/fila/SDD_RTC/20261221T140130Z`, 0 deltas, 4 promoções e 1 sugestão, da s2).
 
 ## Definition of Done
 
 - [x] Skill `sdd-rtc-review` publicada numa Release do sdd-open (v2.64.0, s2), com gabarito de 14 casos (inclui o caso real de créditos de CBS e RAD) passando no `conferir`.
 - [x] Bases RTC em `sdd/kb/rtc-*` do sdd-open (s1), com semente gerada e teste que reprova divergência (s2, AT-003).
-- [ ] Revisões NBC e RTC disparando sozinhas no fim da `sdd-define`, com alerta de escopo não aplicável e revisão manual disponível.
-- [ ] Nenhum DEFINE segue para o Design com achado sem decisão do aluno (teste prova).
+- [x] Revisões NBC e RTC disparando sozinhas no fim da `sdd-define`, com alerta de escopo não aplicável e revisão manual disponível.
+- [x] Nenhum DEFINE segue para o Design com achado sem decisão do aluno (teste prova).
 
 ## ⛔ Landmines desta feature
 
