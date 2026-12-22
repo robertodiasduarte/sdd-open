@@ -832,6 +832,20 @@ class RaioDeImpactoDoFluxo(Fluxo):
         self.escreve(r, "sdd/reviews/LEDGER_REVISAO_V.md", "# Ledger\n\n<!-- um comentário -->\n" + linha + "\n")
         self.assertEqual(self.fluxo("seguir", "design", "sdd/features/DEFINE_V.md", "build", cwd=r)[0], 0)
 
+    def test_raio_o_caminho_do_ledger_na_mensagem_leva_barra_normal_no_windows(self):
+        """O CI do Windows da release: `os.path.relpath` devolve `sdd\\reviews\\…` ali, e a mensagem do seguir dizia
+        isso. Aqui o `relpath` é trocado por um que escreve como o do Windows (sitecustomize em PYTHONPATH)."""
+        r = self.repo_fluxo()
+        gancho = self.tmp / "gancho-windows"
+        gancho.mkdir()
+        (gancho / "sitecustomize.py").write_text(
+            "import os\n_r = os.path.relpath\n"
+            "os.path.relpath = lambda p, start=os.curdir: _r(p, start).replace('/', '\\\\')\n", encoding="utf-8")
+        env = dict(self.env, PYTHONPATH=str(gancho))
+        rc, out, err = self.roda([BASH, FLUXO, "seguir", "design", "sdd/features/DEFINE_V.md", "build"], r, env)
+        self.assertEqual(rc, 1, out + err)
+        self.assertIn("(nem concluída em sdd/reviews/LEDGER_REVISAO_V.md)", out + err)
+
     def test_raio_ledger_terminando_em_comentario_aberto_nao_recebe_conclusao(self):
         rev, d = self.review_vazia(), self.design()
         led = self.ledger()
