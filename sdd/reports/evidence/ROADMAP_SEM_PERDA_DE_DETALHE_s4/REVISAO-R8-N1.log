@@ -1,0 +1,18 @@
+$ printf '# I
+⚠️  a varredura não reconhece número interno, nome de cliente nem caminho privado: leia o arquivo inteiro antes de usar.
+GRAVADO: <tmp>/saida/r.md
+→ leia o arquivo inteiro antes de usar; no destino, anexe-o com roadmap-gravar.sh anexo <ID> --de <arquivo> (com o OK de sempre).
+RESULTADO: OK
+--- r.md
+# Resumo de investigação
+
+Origem: investigação da frente F6
+Conferida em: 2026-12-10
+Versão do código: abc1234
+
+> Só os itens escolhidos. As provas citam arquivos do repositório de origem, que quem lê pode não alcançar.
+
+## A
+
+a
+[exit=0]

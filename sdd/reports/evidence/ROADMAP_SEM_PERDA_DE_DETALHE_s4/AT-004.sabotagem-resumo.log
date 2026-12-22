@@ -1,0 +1,22 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT008_RecusasDoResumo.test_dado_pessoal_e_dispensa_recusados_sem_gravar)
+# sabotagem: sdd/bin/investigacao-resumo.sh: «varrer(RESUMO)» → «pass» (cópia de HEAD c9e71a08)
+# sem a sabotagem: exit 0
+test_dado_pessoal_e_dispensa_recusados_sem_gravar (test_f62_apontamento.AT008_RecusasDoResumo) ... FAIL
+
+======================================================================
+FAIL: test_dado_pessoal_e_dispensa_recusados_sem_gravar (test_f62_apontamento.AT008_RecusasDoResumo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.uH29of/copia/tests/test_f62_apontamento.py", line 516, in test_dado_pessoal_e_dispensa_recusados_sem_gravar
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ⚠️  a varredura não reconhece número interno, nome de cliente nem caminho privado: leia o arquivo inteiro antes de usar.
+GRAVADO: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-uhfmxvar/saida/r.md
+→ leia o arquivo inteiro antes de usar; no destino, anexe-o com roadmap-gravar.sh anexo <ID> --de <arquivo> (com o OK de sempre).
+RESULTADO: OK
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.170s
+
+FAILED (failures=1)
+[exit=1]

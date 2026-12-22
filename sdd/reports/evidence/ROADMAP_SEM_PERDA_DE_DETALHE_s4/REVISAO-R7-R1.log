@@ -1,0 +1,9 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT007_Resumo.test_investigacao_lida_por_link_simbolico_tambem_avisa)
+# depois do conserto da rodada 7
+test_investigacao_lida_por_link_simbolico_tambem_avisa (test_f62_apontamento.AT007_Resumo) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.249s
+
+OK
+[exit=0]

@@ -1,0 +1,14 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -v test_f62_apontamento.AT009_Gate test_f62_apontamento.AT009_Docs)
+test_investigacao_da_frente_nao_avisa (test_f62_apontamento.AT009_Gate) ... ok
+test_vazia_molde_e_quase_caminho_avisam (test_f62_apontamento.AT009_Gate) ... ok
+test_contrato_de_maquina (test_f62_apontamento.AT009_Docs) ... ok
+test_docs (test_f62_apontamento.AT009_Docs) ... ok
+test_molde_do_define (test_f62_apontamento.AT009_Docs) ... ok
+test_skill_sdd_roadmap (test_f62_apontamento.AT009_Docs) ... ok
+test_uso_dos_tres_scripts (test_f62_apontamento.AT009_Docs) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.547s
+
+OK
+[exit=0]

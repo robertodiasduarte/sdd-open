@@ -270,9 +270,11 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
       n=split($0, c, "|"); v=c[3]; sub(/^[[:space:]]+/, "", v); sub(/[[:space:]]+$/, "", v)
       if (v == "") v="(vazio)"; print v; exit }
   ' "${DEFINE_ABS}")"
-  if ! grep -qE '^(INVESTIGACAO_[^[:space:]<{]|(N\.A\.|pulada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{])' <<<"${INV}"; then
+  # F62 s4 (Decision 7): também a investigação da frente na fila, sdd/investigacoes/<ID>[/<nome>].md, com ou sem crases
+  if ! grep -qE '^(INVESTIGACAO_[^[:space:]<{]|`?sdd/investigacoes/[A-Za-z0-9_]+(/[a-z0-9-]+)?\.md`?([[:space:]]|$)|(N\.A\.|pulada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{])' <<<"${INV}"; then
     echo "⚠️  investigação: linha ausente ou sem valor final (encontrado: ${INV:-ausente}); o gate segue."
-    echo "   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar)."
+    echo "   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;"
+    echo "   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD)."
   fi
 fi
 

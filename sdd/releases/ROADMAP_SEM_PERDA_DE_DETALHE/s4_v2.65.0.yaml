@@ -1,0 +1,21 @@
+feature_id: ROADMAP_SEM_PERDA_DE_DETALHE
+slice_id: s4
+versao: 2.65.0
+data: 2026-12-22
+estado: shipado
+veredito: WAIVED
+waived: "WAIVED · classe=teste vermelho comprovadamente pré-existente · finding=tests/test_python_resolver.py::Limpeza::test_calco_velho_sai_e_o_novo_fica (Verify Gate exit 2, a única falha de 4672 testes) · motivo=falha de ambiente: a guarda de rm no PATH da sessão do Claude; falha igual numa cópia limpa da origin/main (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/RESOLVER-MAIN.log) e passa no CI · por=Roberto Dias Duarte · data=2026-12-22"
+dod: "AT-001 a AT-010 verdes (62 testes da s4), cada um com o vermelho antes gravado numa cópia de abe70f68 com o mesmo comando (AT-010: a parte que continua igual verde antes, a parte nova vermelha); 4 sabotagens pegas; Verify Gate --strict sobre o código final: 4671 de 4672 testes, a única falha de ambiente dispensada pelo Roberto; 8 rodadas de revisão do código, 14 achados aplicados com teste e 8 do auditor rebatidos com prova, a última conferida sobre o código final; raio de impacto em 4 superfícies sem quebra; sdd-roadmap 1.12.0"
+descricao: "a investigação com mais de um destino: o gravador guarda várias investigações por frente (investigacao --nome, em sdd/investigacoes/<ID>/<nome>.md) e ganha o verbo apontamento (uma linha em sdd/apontamentos/<ID>.md para a investigação ou o anexo de outra frente, com troca no lugar e --retirar); o Prompt de início e o comando roadmap.sh investigacoes <ID> mostram cada investigação com a data e os apontamentos; investigacao-resumo.sh grava fora do repositório só os itens e as seções escolhidos, varridos antes; o Verify Gate reconhece sdd/investigacoes/<ID>.md na linha Investigação"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.65.0 no mesmo commit)
+trilha: completa
+feature_codigo: F62.1
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261222-065558 sha256=b72c1dceddf4d38f5e5e66658d993df158ac98ab03a3f03541d15525ed22c7de diversidade=vendor"
+avisos:
+  - "fatia 4 de 4 da F62: a última planejada; a frente fica sem fatia pendente"
+  - "o 1º Verify Gate achou o %cs (git 2.25) no leitor, consertado; o 2º teve também test_f75_chave_e_data.Volta (tempo) lento com outra suíte rodando na máquina, que passa sozinho"
+  - "raio de impacto, melhorias sem quebra: as skills sdd-define e sdd-investigar ainda não citam sdd/investigacoes/<ID>.md; docs/cli-conventions.md cita o exit 64 do investigacoes só como erro de uso; o próximo código de frente não olha extras nem apontamentos (só importa se uma frente sair da fila à mão); o conserto do aviso de extra fora da fila cita só <ID>.md"
+  - "lint, landmines, drift, testes do diff e os 3 smokes pulados ou declarados: o repositório do pacote não tem sdd/config.yaml"
+  - "publish-gate no modo ci, o do repositório público (o mesmo do release.yml)"
+flow:
+  autonomous: true

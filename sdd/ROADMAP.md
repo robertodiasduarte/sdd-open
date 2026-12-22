@@ -39,6 +39,14 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: formiga
 
+## F92 Lint da fila reconhece fatia com sufixo _sN
+- features: LINT_FATIA_SUFIXO
+- proxima: /sdd-define direto (conserto pequeno)
+- por que: obrigatória por defeito: o lint acusa fatia _sN como feature sem frente e induz a ligá-la como feature, o que troca o código
+- apetite: 4 h
+- prioridade: alta
+- esforco: formiga
+
 ## F68 Contas e chaves essenciais: MFA, recuperação e troca de chave
 - features: CONTAS_E_CHAVES
 - proxima: /sdd-brainstorm; antes da Ronda (F67), sem depender dela
@@ -64,6 +72,14 @@ corte: v2.31.1
 - features: LIMITES_DE_GASTO
 - proxima: /sdd-new-session e /sdd-brainstorm
 - por que: um robô numa rota sem limite gera conta de IA, banco ou hospedagem em horas; alerta de cobrança avisa, não bloqueia (revisão independente de 14/12)
+- prioridade: alta
+- esforco: girafa
+
+## F91 Sessão no navegador e script de terceiro na revisão de segurança
+- features: SESSAO_NAVEGADOR_REVISAO_SEGURANCA
+- proxima: /sdd-brainstorm com o anexo PROPOSTA; antes da Ronda (F67)
+- por que: obrigatória por segurança: a revisão aprova o app que guarda a sessão no armazenamento do navegador e não confere script de outro site
+- apetite: 24 h
 - prioridade: alta
 - esforco: girafa
 
@@ -162,8 +178,9 @@ corte: v2.31.1
 
 ## F23 Economia mensurável
 - features: F23_ECONOMIA_MENSURAVEL, F23B2_MODELO_POR_PAPEL, F23B3_CADEIA_REVISAO, F23A1_CONTRATO_FERRAMENTA
-- proxima: F23A2_CONFERIR_E_MEDIR (A3 conferir e gabarito, A4 custo × acerto); antes, 2 linhas de texto do starter (ficha da A1, Falta 1 e 2), que entram na próxima geração do starter
+- proxima: Grupo A encerrado na A1 (21/12): A3 e A4 não serão feitas, as frentes de eval cobrem; resta decidir a 10ª geração do starter e o destino das pendências da B2 e da B3, ou encerrar a frente
 - por que: Grupo A retomado em 06/12: A1 (contrato de ferramenta) publicada na v2.45.0 e v2.45.1; starter v1.5.36 (20ª geração) publicado em 07/12; medição paga acima de US$ 20 nominais pede proposta de teto antes
+- decisao: encerrada 2026-12-21, B1, B3, B2 e A1 publicadas; Grupo A encerrado na A1; pendências fora da frente (meta do avaliador na F90, o resto no handoff)
 
 ## F36 Conferência automática do app publicado
 - features: F36_SEGURANCA_APP, F36S3_SEGURANCA_APP_CONSERTOS, F36S4_AUDITAR_SKILLS, F36S5_SEGURANCA_APP_DIDATICO, F36S6_SEGURANCA_APP_CONTINUO, F36S7_SKILLS_ALERTAS_SNYK
@@ -200,13 +217,6 @@ corte: v2.31.1
 - features: F44_NOTA_SEGURANCA_RELEASE
 - por que: o motor da nota (F43) só roda se o aluno pedir; a release é o único passo por onde todo aluno passa antes de ir ao ar
 - prioridade: média
-- esforco: girafa
-
-## F45 Nota de segurança no quadro
-- features: F45_NOTA_SEGURANCA_QUADRO
-- depois de: F44
-- por que: a nota só aparece no terminal e no GitHub; o quadro da frente não mostra se a segurança do app está em dia
-- prioridade: baixa
 - esforco: girafa
 
 ## F46 Conferência da fila da curadoria sem falso recuso
@@ -393,25 +403,11 @@ corte: v2.31.1
 - esforco: formiga
 - decisao: encerrada 2026-12-19, publicada na v2.62.2 (report-lint acha a família arquivada); issue 50 respondida e fechada
 
-## F83 Issue de origem na frente e issues sem frente na revisão semanal
-- features: ISSUE_NA_FRENTE
-- proxima: /sdd-brainstorm só quando um aluno pedir ou houver a contagem de quem recebe issue; começar pelo campo de issue na linha da frente
-- por que: A issue 50 ficou 18 dias sem resposta e a fila não guarda a issue de origem de uma frente; benefício para alunos ainda não medido (quantos recebem issue?)
-- prioridade: baixa
-- esforco: formiga
-
 ## F84 release.yml aceita disparo manual
 - features: RELEASE_DISPARO_MANUAL
 - proxima: /sdd-define: workflow_dispatch no release.yml, só na ponta da main, e o deploy-do-sha.sh redisparando por ele
 - por que: a release da v2.62.1 travou: o conserto só de teste não disparou o release.yml, que não aceita workflow_dispatch, e precisou de uma linha artificial no CHANGELOG; rerun de run antigo publica código velho
 - prioridade: média
-- esforco: formiga
-
-## F85 test_python_resolver passa dentro do Claude Code
-- features: HOTFIX_PYTHON_RESOLVER_RM_GUARD
-- proxima: /sdd-define: o teste isola o PATH do rm, ou pula com motivo quando detecta a guarda
-- por que: test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica reprova só na sessão do Claude Code (a guarda de rm no PATH) e vira aviso conhecido em toda release; no CI e com o PATH do sistema passa
-- prioridade: baixa
 - esforco: formiga
 
 ## F86 Aviso de versão nova no SDD Starter
@@ -443,3 +439,31 @@ corte: v2.31.1
 - por que: o SDD Open planeja o eval e não o executa: prompt e skill publicam sem medida
 - prioridade: alta
 - esforco: elefante
+
+## F45 Nota de segurança no quadro
+- features: F45_NOTA_SEGURANCA_QUADRO
+- depois de: F44
+- por que: a nota só aparece no terminal e no GitHub; o quadro da frente não mostra se a segurança do app está em dia
+- prioridade: baixa
+- esforco: girafa
+
+## F83 Issue de origem na frente e issues sem frente na revisão semanal
+- features: ISSUE_NA_FRENTE
+- proxima: /sdd-brainstorm só quando um aluno pedir ou houver a contagem de quem recebe issue; começar pelo campo de issue na linha da frente
+- por que: A issue 50 ficou 18 dias sem resposta e a fila não guarda a issue de origem de uma frente; benefício para alunos ainda não medido (quantos recebem issue?)
+- prioridade: baixa
+- esforco: formiga
+
+## F85 test_python_resolver passa dentro do Claude Code
+- features: HOTFIX_PYTHON_RESOLVER_RM_GUARD
+- proxima: /sdd-define: o teste isola o PATH do rm, ou pula com motivo quando detecta a guarda
+- por que: test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica reprova só na sessão do Claude Code (a guarda de rm no PATH) e vira aviso conhecido em toda release; no CI e com o PATH do sistema passa
+- prioridade: baixa
+- esforco: formiga
+
+## F93 Degrau de decisão judicial nas bases normativas
+- features: KB_DEGRAU_DECISAO_JUDICIAL
+- proxima: /sdd-brainstorm; caso real na KB reforma-tributaria-consumo da RDD (fontes/CATALOGO.md, STF-ADI8053-HOMOLOGACAO-2026-12-21)
+- por que: o catálogo da sdd-kb não tem degrau para decisão judicial: na RDD, a homologação do STF de 21/12/2026 (ADI 8.053 e 8.071), que suspende ADCT e LC 214, teve de entrar como constituicao; decidir degrau próprio, posição na ordem de força, efeito vinculante/erga omnes e decisão precária (ad referendum, liminar)
+- prioridade: média
+- esforco: formiga

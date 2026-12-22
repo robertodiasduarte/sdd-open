@@ -17,8 +17,15 @@
 #   roadmap.sh lint    [--raiz <pasta>]   erros de escrita na fila (reprova) e descolamento do disco (avisa)
 #   roadmap.sh ficha <ID> [--prompt] [--raiz <pasta>]   a ficha da frente (sdd/frentes/<ID>.md) lida da branch padrão;
 #                                         --prompt: só o "Prompt de início" (vazio: 10; sem ficha: 11), e
-#                                         depois a linha dos anexos da frente (sdd/anexos/<ID>/), se houver (F62),
+#                                         depois as investigações e os apontamentos da frente, se houver (F62 s4),
+#                                         a linha dos anexos da frente (sdd/anexos/<ID>/), se houver (F62),
 #                                         e as decisões que valem (sdd/decisoes/<ID>.md): decididas, depois propostas
+#   roadmap.sh investigacoes <ID> [--raiz <pasta>]   F62 s4: as investigações da frente (sdd/investigacoes/<ID>.md e
+#                                         sdd/investigacoes/<ID>/<nome>.md), cada uma com "conferida em AAAA-MM-DD"
+#                                         (cabeçalho Conferido em:) ou "gravada em AAAA-MM-DD" (último commit), e os
+#                                         apontamentos (sdd/apontamentos/<ID>.md): "<caminho> · <data> · <frase>", ⚠️
+#                                         quando o alvo não existe mais. 0 OK · 11 nenhuma investigação nem apontamento
+#                                         · 2 arquivo de apontamentos fora do molde · 64 sem sdd/bin/apontamentos.py
 #   roadmap.sh decisoes <ID> [--raiz <pasta>]   F62 s2: todas as decisões datadas da frente, da branch padrão, cada
 #                                         uma com "vale" ou "substituída por DEC-<m>"; sem o arquivo: 11
 #   roadmap.sh decisoes --checar <arquivo>   confere o molde das decisões (sdd/bin/decisoes.py); 0 válido · 2 reprovou
@@ -248,9 +255,10 @@ SAIDA = None      # --json: o stdout de verdade; o resto do script escreve no st
 if "--json" in args:   # antes de qualquer mensagem, também a de comando desconhecido (revisão do código, item 4)
     SAIDA, sys.stdout = sys.stdout, sys.stderr
     args = [a for a in args if a != "--json"]
-if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref", "decisoes", "fatias"):
+if not args or args[0] not in ("estado", "quadro", "proximo", "lint", "ficha", "codigo", "ref", "decisoes", "fatias",
+                               "investigacoes"):
     uso("comando desconhecido: %s" % (args[0] if args else "(nenhum)"),
-        "use estado, quadro, proximo, lint, ficha, codigo, ref, decisoes ou fatias (-h mostra o uso).")
+        "use estado, quadro, proximo, lint, ficha, codigo, ref, decisoes, fatias ou investigacoes (-h mostra o uso).")
 CMD = args[0]
 RAIZ = os.getcwd()
 ENSAIO = None
@@ -274,7 +282,7 @@ while resto:
         SO_PROMPT = True; resto = resto[1:]
     elif resto[0] == "--na-ficha" and CMD == "decisoes":
         NA_FICHA = True; resto = resto[1:]
-    elif CMD in ("ficha", "decisoes", "fatias") and FICHA_ID is None and not resto[0].startswith("-"):
+    elif CMD in ("ficha", "decisoes", "fatias", "investigacoes") and FICHA_ID is None and not resto[0].startswith("-"):
         FICHA_ID = resto[0]; resto = resto[1:]
     elif CMD == "codigo" and ALVO is None and not resto[0].startswith("-"):
         ALVO = resto[0]; resto = resto[1:]
@@ -302,6 +310,69 @@ def modulo_fatias():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def modulo_apontamentos():
+    """F62 s4: o molde dos apontamentos, de sdd/bin/apontamentos.py ao lado deste script (o gravador lê o mesmo); None
+    sem ele."""
+    caminho = os.path.join(os.environ.get("SDD_ROADMAP_BIN", ""), "apontamentos.py")
+    if not os.path.isfile(caminho):
+        return None
+    spec = importlib.util.spec_from_file_location("sdd_apontamentos", caminho)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def data_investigacao(apo, caminho):
+    """F62 s4 (Decision 4): "conferida em …" pelo cabeçalho, "gravada em …" pelo último commit da ref, ou "sem data"."""
+    rc, texto, _ = git("show", "%s:%s" % (REF, caminho))
+    data = apo.data_conferida(texto) if rc == 0 else None
+    if data:
+        return "conferida em " + data
+    rc, quando, _ = git("log", "-1", "--format=%cd", "--date=short", REF, "--", caminho)
+    return "gravada em " + quando.strip() if rc == 0 and quando.strip() else "sem data"
+
+
+def bloco_investigacoes(fid):
+    """F62 s4 (Decision 5): (linhas, nº de linhas fora do molde, arquivo dos apontamentos existe) das investigações e
+    dos apontamentos da frente, lidos da REF. Sem nada: ([], 0)."""
+    apo = modulo_apontamentos()
+    linhas = []
+    invs = []
+    if git("cat-file", "-e", "%s:sdd/investigacoes/%s.md" % (REF, fid))[0] == 0:
+        invs.append("sdd/investigacoes/%s.md" % fid)
+    rc, nomes, _ = git("ls-tree", REF, "--", "sdd/investigacoes/%s/" % fid)
+    # revisão do código, rodada 6, R3: a ordem é a do caminho (o ls-tree traz o modo e o hash antes dele)
+    for n in sorted(nomes.splitlines() if rc == 0 else [], key=lambda n: n.split("\t", 1)[-1]):
+        if "\t" in n and n.split()[1] == "blob":
+            caminho = n.split("\t", 1)[1]
+            if apo is None or apo.EXTRA.match(caminho):
+                invs.append(caminho)
+    rc, texto_apo, _ = git("show", "%s:%s/%s.md" % (REF, "sdd/apontamentos", fid))
+    if apo is None:
+        if invs or rc == 0:
+            linhas.append("⚠️ não consegui ler as investigações e os apontamentos da frente: falta sdd/bin/apontamentos.py "
+                          "ao lado do roadmap.sh")
+        return linhas, 0
+    if invs:
+        linhas.append("Investigações da frente:")
+        linhas += ["- %s · %s" % (c, data_investigacao(apo, c)) for c in invs]
+    erros = []
+    if rc == 0:
+        lidos, erros = apo.ler(texto_apo)
+        if lidos:
+            linhas.append("Apontamentos da frente (%s/%s.md):" % (apo.PASTA, fid))
+        for a in lidos:
+            existe = git("cat-file", "-e", "%s:%s" % (REF, a.alvo))[0] == 0
+            partes = [a.alvo]
+            if existe and apo.e_investigacao(a.alvo):
+                partes.append(data_investigacao(apo, a.alvo))
+            partes.append(a.texto)
+            linhas.append("- " + " · ".join(partes) + ("" if existe else " ⚠️ o arquivo não existe mais"))
+        if erros:
+            linhas.append("⚠️ %s/%s.md tem %d linha(s) fora do molde" % (apo.PASTA, fid, len(erros)))
+    return linhas, len(erros)
 
 
 FATIAS_PEDIDO = None   # F62 s3 (Decision 7d): o texto de sdd/fatias/<ID>.md quando o ficha --prompt também o mostra
@@ -407,6 +478,8 @@ if CMD == "fatias" and CHECAR is not None:
     fim(0, "OK")
 if CMD == "fatias" and (not FICHA_ID or not ID.match(FICHA_ID)):
     uso("fatias pede o <ID> de uma frente (ex.: F62) ou --checar <arquivo>", "veja o uso com -h.")
+if CMD == "investigacoes" and (not FICHA_ID or not ID.match(FICHA_ID)):
+    uso("investigacoes pede o <ID> de uma frente (ex.: F62)", "veja o uso com -h.")
 if CMD == "decisoes" and not NA_FICHA and (not FICHA_ID or not ID.match(FICHA_ID)):
     uso("decisoes pede o <ID> de uma frente (ex.: F62) ou --checar <arquivo>", "veja o uso com -h.")
 if CMD == "ficha" and CHECAR is not None:
@@ -466,6 +539,23 @@ else:
     uso("a branch padrão %s não existe (nem origin/%s)" % (PADRAO, PADRAO),
         "confira project.default_branch em sdd/config.yaml ou crie a branch.")
 
+if CMD == "investigacoes":   # F62 s4 (Decision 5): só lê, da mesma ref da fila
+    if modulo_apontamentos() is None:
+        uso("falta sdd/bin/apontamentos.py ao lado do roadmap.sh", "o init do sdd-open completa o que falta em sdd/bin/.")
+    linhas_inv, fora_inv = bloco_investigacoes(FICHA_ID)
+    if not linhas_inv:
+        print("a frente %s não tem investigação nem apontamento em %s." % (FICHA_ID, REF_NOME))
+        fim(11, "PULADO", "para gravar: bash sdd/bin/roadmap-gravar.sh investigacao %s --de <arquivo> [--nome <nome>], ou "
+            "apontamento %s --para <caminho> --texto \"…\" (a skill sdd-roadmap conduz)." % (FICHA_ID, FICHA_ID))
+    for l in linhas_inv:
+        print(l)
+    if fora_inv:
+        rc, texto_apo, _ = git("show", "%s:sdd/apontamentos/%s.md" % (REF, FICHA_ID))
+        for n, motivo in modulo_apontamentos().ler(texto_apo)[1]:
+            print("🔴 sdd/apontamentos/%s.md:%d · %s" % (FICHA_ID, n, motivo))
+        fim(2, "REPROVOU", "as linhas fora do molde não são lidas; corrija o arquivo com a pessoa, na branch padrão.")
+    fim(0, "OK")
+
 if CMD == "decisoes" and not NA_FICHA:
     dec = modulo_decisoes()
     if dec is None:
@@ -506,6 +596,11 @@ if CMD == "ficha":
         print("a ficha de %s está com o Prompt de início vazio." % FICHA_ID)
         fim(10, "NADA A FAZER", "preencha a seção pela skill sdd-roadmap, se quiser um prompt pronto para a frente.")
     print(prompt)
+    linhas_inv = bloco_investigacoes(FICHA_ID)[0]   # F62 s4 (Decision 5): depois do prompt, antes dos anexos
+    if linhas_inv:
+        print("")
+        for l in linhas_inv:
+            print(l)
     # F62: os anexos da frente (sdd/anexos/<ID>/), lidos da mesma ref, numa linha depois do prompt
     # (revisão do código, rodada 2, R2: só os arquivos diretos; uma subpasta não é anexo)
     rc, nomes, _ = git("ls-tree", REF, "--", "sdd/anexos/%s/" % FICHA_ID)
@@ -1368,6 +1463,9 @@ def investigacoes_da_padrao():
     datas, soltas = {}, []
     for nome in sorted(nomes):
         m = re.match(r"^" + re.escape(INVESTIGACOES) + r"/([A-Za-z0-9_]+)\.md$", nome)
+        x = re.match(r"^" + re.escape(INVESTIGACOES) + r"/([A-Za-z0-9_]+)/[a-z0-9-]{1,60}\.md$", nome)
+        if x and x.group(1) in POR_ID:
+            continue   # F62 s4: a investigação extra de uma frente da fila (o JSON fica só com a data da principal)
         if not m or m.group(1) not in POR_ID:
             soltas.append(nome)
             continue
