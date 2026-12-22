@@ -13,6 +13,7 @@ feature_codigo: F62.1
 review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261222-065558 sha256=b72c1dceddf4d38f5e5e66658d993df158ac98ab03a3f03541d15525ed22c7de diversidade=vendor"
 avisos:
   - "fatia 4 de 4 da F62: a última planejada; a frente fica sem fatia pendente"
+  - "a 1ª publicação foi barrada pela CI do Windows: 2 testes da s4 passavam argumentos que o Git Bash muda (\"***\" vira curinga de arquivo; a quebra de linha não chega inteira); os testes foram ajustados, sem mudar o código, e a tag é recriada no commit corrigido"
   - "o 1º Verify Gate achou o %cs (git 2.25) no leitor, consertado; o 2º teve também test_f75_chave_e_data.Volta (tempo) lento com outra suíte rodando na máquina, que passa sozinho"
   - "raio de impacto, melhorias sem quebra: as skills sdd-define e sdd-investigar ainda não citam sdd/investigacoes/<ID>.md; docs/cli-conventions.md cita o exit 64 do investigacoes só como erro de uso; o próximo código de frente não olha extras nem apontamentos (só importa se uma frente sair da fila à mão); o conserto do aviso de extra fora da fila cita só <ID>.md"
   - "lint, landmines, drift, testes do diff e os 3 smokes pulados ou declarados: o repositório do pacote não tem sdd/config.yaml"
