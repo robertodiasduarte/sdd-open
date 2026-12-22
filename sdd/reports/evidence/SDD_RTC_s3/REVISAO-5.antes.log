@@ -1,0 +1,87 @@
+test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) ... 
+  test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) (tema='nbc', linha='Revisão NBC') ... FAIL
+  test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) (tema='nbc', linha='Governança') ... FAIL
+  test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) (tema='rtc', linha='Revisão NBC') ... FAIL
+  test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) (tema='rtc', linha='Governança') ... FAIL
+test_r2_copia_citada_trocada_por_link_quebrado_reprova (test_f87_revisoes_automaticas.RevisaoExterna5.test_r2_copia_citada_trocada_por_link_quebrado_reprova) ... 
+  test_r2_copia_citada_trocada_por_link_quebrado_reprova (test_f87_revisoes_automaticas.RevisaoExterna5.test_r2_copia_citada_trocada_por_link_quebrado_reprova) (tema='nbc') ... FAIL
+  test_r2_copia_citada_trocada_por_link_quebrado_reprova (test_f87_revisoes_automaticas.RevisaoExterna5.test_r2_copia_citada_trocada_por_link_quebrado_reprova) (tema='rtc') ... FAIL
+
+======================================================================
+FAIL: test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) (tema='nbc', linha='Revisão NBC')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1119, in test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: ALARME — 1 termo(s)", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: SEM ALARME' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: SEM ALARME
++ RESULTADO: ALARME — 1 termo(s)
+ : RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) (tema='nbc', linha='Governança')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1119, in test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: ALARME — 1 termo(s)", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: SEM ALARME' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: SEM ALARME
++ RESULTADO: ALARME — 1 termo(s)
+ : RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) (tema='rtc', linha='Revisão NBC')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1119, in test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: ALARME — 1 termo(s)", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: SEM ALARME' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: SEM ALARME
++ RESULTADO: ALARME — 1 termo(s)
+ : RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme (test_f87_revisoes_automaticas.RevisaoExterna5.test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme) (tema='rtc', linha='Governança')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1119, in test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme
+    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: ALARME — 1 termo(s)", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: SEM ALARME' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: SEM ALARME
++ RESULTADO: ALARME — 1 termo(s)
+ : RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_r2_copia_citada_trocada_por_link_quebrado_reprova (test_f87_revisoes_automaticas.RevisaoExterna5.test_r2_copia_citada_trocada_por_link_quebrado_reprova) (tema='nbc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1139, in test_r2_copia_citada_trocada_por_link_quebrado_reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 5 AT(s) com veredito
+RESULTADO: APROVADO — fase final
+
+
+======================================================================
+FAIL: test_r2_copia_citada_trocada_por_link_quebrado_reprova (test_f87_revisoes_automaticas.RevisaoExterna5.test_r2_copia_citada_trocada_por_link_quebrado_reprova) (tema='rtc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/antes/tests/test_f87_revisoes_automaticas.py", line 1139, in test_r2_copia_citada_trocada_por_link_quebrado_reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 3 AT(s) com veredito
+RESULTADO: APROVADO — fase final
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.229s
+
+FAILED (failures=6)

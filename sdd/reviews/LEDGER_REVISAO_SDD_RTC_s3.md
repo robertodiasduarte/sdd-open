@@ -54,3 +54,13 @@ Rodada 4, depois do teto de 3 (D4: o Roberto escolheu mais 1 rodada; na 4ª, com
 | N1 | MED | APLICADA | rodada=4 | teste: `test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras` · a leitura manual pede data e hora em UTC que existam | sim | EXTERNAL_REVIEW_20261222-055908 |
 | N2 | MED | APLICADA | rodada=4 | teste: `test_r3_n1_n2_a_mesma_lista_completa_nas_3_leituras` · a leitura manual trata REVISADO sem `## Vereditos por AT` como relatório cortado | sim | EXTERNAL_REVIEW_20261222-055908 |
 revisor2: dispensado rodada=4 — sem superfície de risco
+
+Rodada 5 sobre os consertos da rodada 4 (o Roberto escolheu consertar e rodar a 5ª). Sem achado grave do revisor. O auditor rebateu os 2 médios, sem razão (o código mostra os 2), e trouxe N1 e N2, rebatidos com o código. Consertos com os testes da classe `RevisaoExterna5`, vermelhos no código antigo (`sdd/reports/evidence/SDD_RTC_s3/REVISAO-5.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | MED | APLICADA | rodada=5 | teste: `test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme` · em `sem_linhas_de_revisao`, um título `#` fecha o Technical Context; o auditor disse que só a tabela dele conta, mas `secao` seguia verdadeiro depois do `# Anexo` | sim | EXTERNAL_REVIEW_20261222-063104 |
+| R2 | MED | APLICADA | rodada=5 | teste: `test_r2_copia_citada_trocada_por_link_quebrado_reprova` · `copias_guardadas` só lista cópia que se lê; o auditor disse que `ler(c)` reprovaria, mas com a linha citada o código só comparava o nome | sim | EXTERNAL_REVIEW_20261222-063104 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=5 | `scripts/motor_revisao.py:26` reconfigura stdout e stderr para UTF-8 com `newline="\n"` ao carregar; `test_at001_saida_em_cp1252_e_crlf` roda o `alarme` com `PYTHONIOENCODING=cp1252` e lê a última linha `RESULTADO:` | nao | EXTERNAL_REVIEW_20261222-063104 |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=5 | `ler_relatorio` só é chamado pelo `conferir` (`scripts/motor_revisao.py:1056`), que reprova o tipo misturado (Decision 4), e pelo `registrar` (:2794), que grava decisão também em relatório NBC antigo, válido pelo AT-009; nenhum caminho aceita relatório sem o `conferir` | nao | EXTERNAL_REVIEW_20261222-063104 |
+revisor2: dispensado rodada=5 — sem superfície de risco

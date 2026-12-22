@@ -937,7 +937,7 @@ def sem_linhas_de_revisao(texto):
     for l in texto.splitlines(keepends=True):
         if re.match(r"\s*(```|~~~)", l):
             cerca = not cerca
-        elif not cerca and re.match(r"##\s", l):
+        elif not cerca and re.match(r"#{1,2}\s", l):   # um título # (Anexo) também fecha o Technical Context
             secao = bool(re.match(r"##\s+Technical Context\b", l))
         elif not cerca and secao and l.lstrip().startswith("|"):
             nome = l.strip().strip("|").split("|")[0].strip().strip("*").strip()
@@ -1559,8 +1559,8 @@ def copias_guardadas(raiz, relatorio):
     nome = re.escape(os.path.splitext(os.path.basename(relatorio))[0])
     if not os.path.isdir(pasta):
         return []
-    return [os.path.join(pasta, f) for f in sorted(os.listdir(pasta))
-            if re.fullmatch(nome + r"--\d{8}T\d{6}Z-[0-9a-f]{8}\.md", f)]
+    return [os.path.join(pasta, f) for f in sorted(os.listdir(pasta))   # link quebrado não é cópia que se lê
+            if re.fullmatch(nome + r"--\d{8}T\d{6}Z-[0-9a-f]{8}\.md", f) and os.path.isfile(os.path.join(pasta, f))]
 
 
 def guardar_decididos(raiz, relatorio=None):

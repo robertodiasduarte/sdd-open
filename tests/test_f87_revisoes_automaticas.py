@@ -1107,5 +1107,39 @@ class RevisaoExterna4(Base):
                 self.assertRegex(out, r"não pertence a um achado|A1 sem decisão")
 
 
+class RevisaoExterna5(Base):
+    def test_r1_titulo_de_primeiro_nivel_fecha_o_technical_context_no_alarme(self):
+        for tema, termo in Alarme.TERMO.items():
+            for nome in ("Revisão NBC", "Governança"):
+                with self.subTest(tema=tema, linha=nome):
+                    f = self.tmp / "DEFINE_R5.md"
+                    f.write_text(f"# D\n\n## Technical Context\n\n| A | V | N |\n|---|---|---|\n\n# Anexo\n\n"
+                                 f"| A | V | N |\n|---|---|---|\n| **{nome}** | {termo} | x |\n", encoding="utf-8")
+                    rc, out = self.motor(tema, "alarme", f)
+                    self.assertEqual(out.strip().splitlines()[-1], "RESULTADO: ALARME — 1 termo(s)", out)
+
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_r2_copia_citada_trocada_por_link_quebrado_reprova(self):
+        for tema in TEMAS:
+            with self.subTest(tema=tema):
+                self.projeto(tema, nome="r5b-" + tema)
+                self.rel.write_text(decidido(self.original, "recusar", motivo="motivo da Ana"), encoding="utf-8")
+                rc, out, selo = self.foto(tema, self.rel)
+                self.assertEqual(rc, 0, out)
+                self.rel.write_text(self.original, encoding="utf-8")
+                rc, out = self.comparar(tema, selo)
+                self.assertEqual(rc, 0, out)
+                novo = self.rel.read_text(encoding="utf-8")
+                citado = self.p / re.search(r"(?m)^\*\*Revisão anterior:\*\* (\S+)$", novo).group(1)
+                self.rel.write_text(decidido(novo), encoding="utf-8")
+                self.assertEqual(self.motor(tema, "conferir", self.rel, self.define)[0], 0)
+                citado.unlink()
+                os.symlink(self.tmp / "nao-existe.md", citado)
+                rc, out = self.motor(tema, "conferir", self.rel, self.define)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("Revisão anterior", out)
+                apaga(self.p)
+
+
 if __name__ == "__main__":
     unittest.main()
