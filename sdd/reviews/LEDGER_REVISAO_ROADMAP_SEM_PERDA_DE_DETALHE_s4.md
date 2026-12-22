@@ -13,6 +13,7 @@ revisor2: dispensado rodada=4 — sem superfície de risco (o mesmo perfil da s1
 revisor2: dispensado rodada=5 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 revisor2: dispensado rodada=6 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 revisor2: dispensado rodada=7 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
+revisor2: dispensado rodada=8 — sem superfície de risco (o mesmo perfil da s1 a s3: scripts de linha de comando, sem banco nem rede)
 
 | achado | sev | veredito | rodada | evidência | dano | revisão |
 |---|---|---|---|---|---|---|
@@ -38,3 +39,4 @@ revisor2: dispensado rodada=7 — sem superfície de risco (o mesmo perfil da s1
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=6 | sem título ## o arquivo é todo cabeçalho, e só a linha que começa com Conferido em vale (sdd/bin/apontamentos.py:55); uma linha assim é o próprio campo, que a sdd-investigar grava na linha 3 (sdd/investigacoes/F62.md:3) | nao | EXTERNAL_REVIEW_20261222-061447 |
 | N3 | HIGH | REBATIDA_EVIDENCIA | rodada=6 | sdd/bin/verify-gate.sh:216: o split do awk deixa c[1] vazio (antes do 1º \|), então c[3] é o valor; teste: tests/test_f62_apontamento.py::AT009_Gate::test_investigacao_da_frente_nao_avisa, com a linha \| **Investigação** \| <valor> \| x \|, verde (evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/AT-009.log) | nao | EXTERNAL_REVIEW_20261222-061447 |
 | R1 | MED | APLICADA | rodada=7 | o repositório de origem do aviso do nome é o do arquivo de verdade (realpath, o link simbólico resolvido); teste: tests/test_f62_apontamento.py::AT007_Resumo::test_investigacao_lida_por_link_simbolico_tambem_avisa (vermelho antes: evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R7-R1.antes.log) | nao | EXTERNAL_REVIEW_20261222-063622 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=8 | sdd/bin/investigacao-resumo.sh: depois da rodada 6 (R2), só a linha que começa com Conferido em (ou Commit) é o campo; a linha de tabela começa com \|; evidence/ROADMAP_SEM_PERDA_DE_DETALHE_s4/REVISAO-R8-N1.log: com a tabela do topo citando 2020-01-01 e deadbee, o resumo sai com 2026-12-10 e abc1234 | nao | EXTERNAL_REVIEW_20261222-065558 |
