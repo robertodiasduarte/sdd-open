@@ -1,0 +1,24 @@
+$ bash <temporario>/probes/p_link_starter.sh <projeto>
+== [nbc] entrada por link só do arquivo
+RESULTADO: SEM ALARME
+exit 0
+== [nbc] link para uma cópia com motor alterado (saída cp1252)
+  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+exit 1
+== [rtc] entrada por link só do arquivo
+RESULTADO: SEM ALARME
+exit 0
+== [rtc] link para uma cópia com motor alterado (saída cp1252)
+  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+exit 1
+== starter
+blocos
+lint-aceitos.tsv
+lista.txt
+modos.tsv
+openai.tsv
+raiz
+trocas
+exit=0

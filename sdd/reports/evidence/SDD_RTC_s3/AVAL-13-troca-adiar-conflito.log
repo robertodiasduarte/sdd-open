@@ -1,0 +1,32 @@
+$ bash <temporario>/probes/p_troca.sh <projeto>
+== [NBC] aplicar por Ana, depois aplicar por Bruno sem motivo (troca de quem)
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+  → A1 já foi decidido (aplicar, por Ana): diga por que muda, com --motivo <texto>
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== com motivo
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+<p>/sdd/reviews/NBC_REVIEW_X.md:23:- **Decisão anterior:** aplicar · **Quem:** Ana · **Quando:** 2026-12-21T10:00Z · **Motivo:** —
+== [NBC] adiar com motivo e aplicar no DEFINE
+RESULTADO: DECISÃO GRAVADA — A1 · adiar
+  → 0 premissa(s) e 1 pendência(s) em 'Revisão NBC — premissas e pendências'
+  → a correção e o aprimoramento aplicados a skill reescreve nos ATs
+RESULTADO: DEFINE ATUALIZADO — 1 linha(s)
+39:<!-- revisao-nbc:sdd/reviews/NBC_REVIEW_X.md:inicio -->
+40:- Pendência adiada (A1 · AT-003): Confira antes de aceitar — base ainda não revisada por você — motivo: falta o extrato real · sdd/reviews/NBC_REVIEW_X.md
+41:<!-- revisao-nbc:sdd/reviews/NBC_REVIEW_X.md:fim -->
+== [RTC] conflito: achados
+18:### A1 · AT-001 · divergente · correção · Confira antes de aceitar — fontes em conflito
+23:- **Leitura A — PROP-NFSE-PF-SEM-GRUPO:** enquanto o leiaute 1.01 continuar em produção em paralelo ao 1.02, o escrit
+24:- **Leitura B — NFSE-LEIAUTE-NT009-PRODUCAO:** o leiaute 1.02 da NT 009 está em produção desde 08/12/2026, em paralel
+achado com leituras: A1
+  → escolha a leitura: --leitura PROP-NFSE-PF-SEM-GRUPO | NFSE-LEIAUTE-NT009-PRODUCAO
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+aplicar sem --leitura exit 1 sha_igual=sim
+== gate com conflito aplicado sem leitura (editado à mão)
+🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A1 sem a leitura escolhida
+RESULTADO: REVISÃO ABERTA
+exit 5
+exit=0

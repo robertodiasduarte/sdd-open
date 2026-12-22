@@ -1030,7 +1030,7 @@ class RevisaoExterna2(Base):
                 t = re.sub(r"\s+", " ", f.read_text(encoding="utf-8"))
                 for trecho in ("`REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO`", "a seção `## Achados`",
                                "`### A<n> · <AT-nnn|novo> · <veredito> · <tipo> · <força>`",
-                               "adiado sem motivo (vale só no relatório NBC antigo"):
+                               "adiado sem motivo (exceto no relatório NBC antigo"):
                     self.assertIn(trecho, t)
 
 

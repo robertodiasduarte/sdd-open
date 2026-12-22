@@ -1,0 +1,21 @@
+$ bash <temporario>/probes/p_tipos.sh <projeto>
+== original (revisor)
+RESULTADO: APROVADO — fase revisor
+exit 0
+== divergente com tipo aprimoramento
+  → A1 (AT-003): tipo 'aprimoramento' não sai do veredito 'divergente' (esperado 'correção')
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+exit 1
+== divergente com tipo recomendação
+  → A1 (AT-003): tipo 'recomendação' não sai do veredito 'divergente' (esperado 'correção')
+  → A1 (AT-003): recomendação sem **Motivo da recomendação:** entre conflito entre fontes · premissa ou data não confirmada
+  → A1 (AT-003): recomendação sem **Premissa sugerida:** (é o texto que o DEFINE recebe se o aluno aplicar)
+exit 1
+== sem tipo, fase revisor
+  → A1 (AT-003): achado sem tipo no título (correção · aprimoramento · recomendação)
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+exit 1
+== antigo sem tipo, adiado sem motivo, fase final
+RESULTADO: APROVADO — fase final
+exit 0
+exit=0

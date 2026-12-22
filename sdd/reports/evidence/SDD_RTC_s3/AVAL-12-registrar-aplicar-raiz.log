@@ -1,0 +1,112 @@
+$ bash <temporario>/probes/p_registrar.sh <projeto>
+RESULTADO: INSTALADO — 2 bases, 96 regras
+== [RTC] recusar sem motivo
+  → recusar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [RTC] adiar sem motivo
+  → adiar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [RTC] data impossivel 2026-02-30T10:00Z
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [RTC] hora impossivel 2026-12-21T24:61Z
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [RTC] aplicar
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+25:- **Decisão:** aplicar · **Quem:** Ana · **Quando:** 2026-12-21T10:00Z · **Motivo:** — · **Leitura escolhida:** —
+== [RTC] trocar sem motivo
+  → recusar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [RTC] repetir mesma decisao mudando so a hora
+RESULTADO: DECISÃO JÁ GRAVADA — A1 · aplicar
+sha_igual=sim
+== [RTC] 3 trocas com motivo
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+RESULTADO: DECISÃO GRAVADA — A1 · adiar
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+decisao vigente:
+- **Decisão:** aplicar · **Quem:** Duda · **Quando:** 2026-12-21T15:00Z · **Motivo:** troca3 · **Leitura escolhida:** —
+decisoes anteriores legiveis (Quem):
+   1 Quem:** Ana
+   1 Quem:** Bia
+   1 Quem:** Caio
+   1 Quem:** Duda
+gate le so a vigente:
+⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario>/rtc/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+RESULTADO: REVISÕES FECHADAS
+== [RTC] aplicar no DEFINE
+  → nenhuma recomendação aplicada nem achado adiado neste relatório; o DEFINE não mudou
+RESULTADO: NADA A APLICAR
+== [RTC] relatorio por link fora da raiz (AT-011)
+  → fora da raiz do projeto: <temporario>/rtc/sdd/reviews/LINK.md
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+aplicar exit 1 sha_igual=sim
+RESULTADO: INSTALADO — 9 bases, 379 regras
+== [NBC] recusar sem motivo
+  → recusar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [NBC] adiar sem motivo
+  → adiar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [NBC] data impossivel 2026-02-30T10:00Z
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [NBC] hora impossivel 2026-12-21T24:61Z
+  → falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [NBC] aplicar
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+22:- **Decisão:** aplicar · **Quem:** Ana · **Quando:** 2026-12-21T10:00Z · **Motivo:** —
+== [NBC] trocar sem motivo
+  → recusar pede --motivo <texto>
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+== [NBC] repetir mesma decisao mudando so a hora
+RESULTADO: DECISÃO JÁ GRAVADA — A1 · aplicar
+sha_igual=sim
+== [NBC] 3 trocas com motivo
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+RESULTADO: DECISÃO GRAVADA — A1 · adiar
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+decisao vigente:
+- **Decisão:** aplicar · **Quem:** Duda · **Quando:** 2026-12-21T15:00Z · **Motivo:** troca3
+decisoes anteriores legiveis (Quem):
+   1 Quem:** Ana
+   1 Quem:** Bia
+   1 Quem:** Caio
+   1 Quem:** Duda
+gate le so a vigente:
+⚠️  revisão RTC: o DEFINE não tem a linha; o gate segue. Peça /sdd-rtc-review <temporario>/nbc/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão RTC** | dispensada — <motivo> | <nome>, <data> |
+RESULTADO: REVISÕES FECHADAS
+== [NBC] aplicar no DEFINE
+  → nenhuma recomendação aplicada nem achado adiado neste relatório; o DEFINE não mudou
+RESULTADO: NADA A APLICAR
+== [NBC] relatorio por link fora da raiz (AT-011)
+  → fora da raiz do projeto: <temporario>/nbc/sdd/reviews/LINK.md
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+exit 1 sha_igual=sim
+aplicar exit 1 sha_igual=sim
+exit=0

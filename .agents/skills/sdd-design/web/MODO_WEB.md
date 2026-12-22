@@ -151,7 +151,7 @@ Antes de desenhar, confirmar:
 - a linha é `N.A.` sem motivo, ou dispensa sem motivo, sem nome ou sem data válida na nota;
 - a linha cita um relatório que não é o deste DEFINE (`NBC_REVIEW_<F>.md`, `RTC_REVIEW_<F>.md`) ou que falta em `sdd/reviews/`;
 - um relatório da feature, citado ou não (vale também com a linha `N.A.` ou `dispensada`), não se lê, ou, fora de bloco de código: não tem `**Resultado:**` com `REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO`; não tem a seção `## Achados`; em `REVISADO`, não tem a seção `## Vereditos por AT` (relatório cortado); tem título de achado fora de `### A<n> · <AT-nnn|novo> · <veredito> · <tipo> · <força>` (sem o tipo, só no relatório NBC antigo); ou tem linha `**Decisão:**` fora de um achado, ou duas no mesmo;
-- um achado está sem decisão (`aplicar`, `recusar` ou `adiar`), sem quem decidiu, sem data e hora em UTC que existam (`AAAA-MM-DDTHH:MMZ`), recusado sem motivo, adiado sem motivo (vale só no relatório NBC antigo, de títulos sem o tipo), ou aplicado num conflito (com `Leitura A`/`Leitura B`) sem a `Leitura escolhida`.
+- um achado está sem decisão (`aplicar`, `recusar` ou `adiar`), sem quem decidiu, sem data e hora em UTC que existam (`AAAA-MM-DDTHH:MMZ`), recusado sem motivo, adiado sem motivo (exceto no relatório NBC antigo, de títulos sem o tipo), ou aplicado num conflito (com `Leitura A`/`Leitura B`) sem a `Leitura escolhida`.
 
 Quem decide é o usuário, um achado por vez. DEFINE sem as linhas (versão anterior): avise em 1 linha que as revisões `sdd-nbc-review` e `sdd-rtc-review` podem ser pedidas antes do Design, e siga. Não diga que leu um relatório que não recebeu.
 

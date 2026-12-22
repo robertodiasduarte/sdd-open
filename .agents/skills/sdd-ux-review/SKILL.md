@@ -110,7 +110,7 @@ projeto, siga sem a marca (o porquê está em `sdd/templates/fragments/MARCA_FAS
        achado fora de `### A<n> · <AT-nnn|novo> · <veredito> · <tipo> · <força>` (sem o tipo, só no relatório NBC
        antigo); ou tem linha `**Decisão:**` fora de um achado, ou duas no mesmo;
      - um achado está sem decisão (`aplicar`, `recusar` ou `adiar`), sem quem decidiu, sem data e hora em UTC que
-       existam (`AAAA-MM-DDTHH:MMZ`), recusado sem motivo, adiado sem motivo (vale só no relatório NBC antigo, de
+       existam (`AAAA-MM-DDTHH:MMZ`), recusado sem motivo, adiado sem motivo (exceto no relatório NBC antigo, de
        títulos sem o tipo), ou aplicado num conflito (com `Leitura A`/`Leitura B`) sem a `Leitura escolhida`.
      DEFINE sem as linhas ⇒ só avise.
 
