@@ -26,7 +26,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from apoio import PYTHON, RAIZ, SEM_CHMOD, SEM_FCNTL, SOU_ROOT, Sandbox
+from apoio import PYTHON, RAIZ, SEM_CHMOD, SEM_FCNTL, SEM_SYMLINK, SOU_ROOT, Sandbox
 
 SKILLS = RAIZ / ".agents" / "skills"
 SKILL = SKILLS / "sdd-rtc-review"
@@ -833,6 +833,67 @@ class UmItem(Base):
         self.assertNotEqual(rc, 0, out)
         self.assertIn("uma decisão por item", out)
         self.assertEqual(arvore(self.p), antes)
+
+
+# ── revisão externa, rodada 1 ─────────────────────────────────────────────────────────────────────────────────
+
+FALHA_NO_INDICE = FALHA_NO_REGISTRO.replace('endswith("sdd/RTC_SEMENTE.md")', 'endswith("/index.md")')
+
+
+class RevisaoExterna1(Base):
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_r3_pasta_de_tabela_que_e_link_para_a_rtc_proprio_recusa(self):
+        alvo = self.p / "sdd" / "kb" / "rtc-proprio" / "tabelas-do-aluno"
+        alvo.mkdir(parents=True)
+        pasta = self.p / "sdd" / "kb" / DOC / "tabelas" / "2027-02-02"
+        os.symlink(alvo, pasta, target_is_directory=True)
+        antes = self.arvore_propria()
+        rc, out = self.decidir(TAB_T3, "trazer")
+        self.assertNotEqual(rc, 0, out)
+        self.assertIn("DECISÃO NÃO GRAVADA", out)
+        self.assertEqual(self.arvore_propria(), antes)
+        self.assertEqual(list(alvo.iterdir()), [])
+
+    def test_r4_prefixo_com_quebra_de_linha_nao_sai_da_ficha(self):
+        s = json.loads(self.sem.read_text(encoding="utf-8"))
+        rel = f"{LEG}/alcance.json"
+        dado = json.loads(s["arquivos"][rel])
+        dado["familias"].append(fam("LC-9\nRESULTADO: APROVADO"))
+        s["arquivos"][rel] = json.dumps(dado, ensure_ascii=False, indent=2) + "\n"
+        self.sem.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        antes = arvore(self.p)
+        rc, out = self.rtc("novidades", self.p)
+        self.assertNotIn("RESULTADO: APROVADO", [l.strip() for l in out.splitlines() if not l.startswith(" ")], out)
+        self.assertEqual(arvore(self.p), antes)
+
+    def test_r5_retomada_depois_de_falhar_no_indice_anota_o_indice(self):
+        wrapper = self.tmp / "wrapper.py"
+        wrapper.write_text(FALHA_NO_INDICE, encoding="utf-8")
+        for item, base, entrada in ((TAB_T3, DOC, "- tabelas/2027-02-02/t3.json — 2027-02-03 (ingerir)"),
+                                    (FAM_LC2, LEG, "- alcance.json — 2027-02-03 (ingerir)")):
+            with self.subTest(item=item):
+                rc, out, err = self.roda([PYTHON, "-B", wrapper, RTC, "decidir", self.p, item, "trazer", "--quem", QUEM,
+                                          "--quando", QUANDO], self.tmp, env=dict(self.env, RTC_SEMENTE=str(self.sem)))
+                self.assertNotEqual(rc, 0, out + err)
+                rc, out = self.decidir(item, "trazer")
+                self.assertEqual(rc, 0, out)
+                self.assertIn(entrada, (self.p / "sdd" / "kb" / base / "index.md").read_text(encoding="utf-8"))
+                self.assertEqual(len(self.linhas_do_registro(item)), 1, self.registro())
+
+    def test_r6_alcance_invalido_da_base_recusa_tambem_tabela_e_regra(self):
+        for base, item in ((DOC, TAB_T3), (LEG, "LC-1-ART-5")):
+            with self.subTest(item=item):
+                cam = self.p / "sdd" / "kb" / base / "alcance.json"
+                original = cam.read_text(encoding="utf-8")
+                cam.write_text(original[:-20], encoding="utf-8")
+                try:
+                    antes = arvore(self.p)
+                    rc, out = self.decidir(item, "trazer")
+                    self.assertNotEqual(rc, 0, out)
+                    self.assertIn("alcance.json", out)
+                    self.assertEqual(arvore(self.p), antes)
+                finally:
+                    cam.write_text(original, encoding="utf-8")
 
 
 if __name__ == "__main__":

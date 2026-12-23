@@ -1999,6 +1999,9 @@ def sha_familia(entrada):
     return hashlib.sha256(json.dumps(entrada, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+RE_PREFIXO = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+
+
 def ler_alcance(texto):
     """(dado, None) do arquivo de famílias na forma esperada, ou (None, o que está errado)."""
     try:
@@ -2011,6 +2014,8 @@ def ler_alcance(texto):
     for f in dado["familias"]:
         if not isinstance(f, dict) or not isinstance(f.get("prefixo"), str) or not f["prefixo"]:
             return None, "tem família sem 'prefixo'"
+        if not RE_PREFIXO.fullmatch(f["prefixo"]):   # o prefixo vai ao cabeçalho da ficha e ao id: nada de espaço
+            return None, f"tem prefixo fora da forma (só letras, dígitos, '.', '-' e '_'): {f['prefixo']!r}"
         prefixos.append(f["prefixo"])
     if len(set(prefixos)) != len(prefixos):
         repetidos = sorted({x for x in prefixos if prefixos.count(x) > 1})
@@ -2754,16 +2759,20 @@ def um_item(rid):
     return not (CURINGA.search(rid) or rid.strip().lower() in TUDO)
 
 
+def exigir_alcance_do_aluno(raiz, base):
+    """O arquivo de famílias da base, se existe, tem de estar na forma; senão, nada é gravado (AT-006)."""
+    if not base or not base_do_tema(base) or base == T.propria:
+        return
+    cam = os.path.join(raiz, "sdd", "kb", base, T.ext_familias)
+    erro = ler_alcance(ler(cam))[1] if os.path.isfile(cam) else None
+    if erro:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"o seu {T.ext_familias} de {base} {erro}",
+                                                     "→ corrija-o e rode de novo; nada foi gravado"])
+
+
 def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, registro):
     """O `decidir` de uma família ou de uma tabela (DESIGN SDD_RTC_s4, Decision 4): trocar só aquela entrada do
     arquivo de famílias, ou copiar aquela tabela; log, índice e registro como no trazer de regra."""
-    if T.ext_familias and f"/{T.ext_familias}:" in rid:
-        base_f = rid.split("/", 1)[0]
-        cam_f = os.path.join(raiz, "sdd", "kb", base_f, T.ext_familias)
-        erro = ler_alcance(ler(cam_f))[1] if base_do_tema(base_f) and os.path.isfile(cam_f) else None
-        if erro:
-            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"o seu {T.ext_familias} de {base_f} {erro}",
-                                                         "→ corrija-o e rode de novo; nada foi gravado"])
     itens, todos, _ = extras_de(raiz, semente, registro)
     x = todos.get(rid)
     rotulo = ROTULO[x["classe"]] if x else None
@@ -2787,6 +2796,8 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
     antes = item["aluno_sha"] or "—"
     if item["retomada"]:
         antes = antes_no_log(raiz, item, rotulo)
+    arquivo = (T.ext_familias if item["classe"] == "familia"
+               else f"{T.ext_tabelas}/{item['data']}/{item['arquivo']}")
     if decisao == "trazer" and not (item["retomada"] and item["estado"] == "igual"):
         if item["classe"] == "familia":
             cam = item["destino"]
@@ -2805,16 +2816,15 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
             else:
                 familias[i] = nova_entrada
             escritas[cam] = json.dumps(dado, ensure_ascii=False, indent=2) + "\n"
-            arquivo = T.ext_familias
             saiu = json.dumps(item["aluno"], ensure_ascii=False, indent=2) if item["editada"] else None
         else:
             escritas[item["destino"]] = item["texto"]
-            arquivo = f"{T.ext_tabelas}/{item['data']}/{item['arquivo']}"
             saiu = sem_cr(item["aluno"]).rstrip("\n") if item["editada"] else None
         if saiu is not None:
             cerca = cerca_para(saiu)
             lang = "json"
             blocos.append(f"### {rid} — texto que saiu em {quando}\n\n{cerca}{lang}\n{saiu}\n{cerca}\n")
+    if decisao == "trazer":
         log_cam = os.path.join(pasta, "log.md")
         log = ler(log_cam) if os.path.isfile(log_cam) else f"# Log — {base}\n"
         log = log if log.endswith("\n") else log + "\n"
@@ -2824,7 +2834,10 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
                                  f"- decisão do aluno: trazer ({quem}, {quando})\n")
         idx_cam = os.path.join(pasta, "index.md")
         if os.path.isfile(idx_cam):
-            escritas[idx_cam] = anotar_indice(ler(idx_cam), [f"- {arquivo} — {dia} (ingerir)"])
+            idx = ler(idx_cam)
+            # a retomada completa o índice, sem repetir a entrada que a 1ª tentativa já gravou (com outra data)
+            if not (item["retomada"] and re.search(rf"(?m)^- {re.escape(arquivo)} — ", idx)):
+                escritas[idx_cam] = anotar_indice(idx, [f"- {arquivo} — {dia} (ingerir)"])
         else:
             avisos.append(f"{base} não tem index.md: anote a mudança à mão")
     depois = item["sha"] if decisao == "trazer" else "—"
@@ -2848,7 +2861,8 @@ def gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid):
     """Grava a decisão: o texto que saiu e a base primeiro, o registro com as linhas por último. Nada é gravado se
     um destino não aceita escrita, ou se um caminho cai na base própria do aluno, que nunca é gravada."""
     propria = os.path.join(raiz, "sdd", "kb", T.propria) if T.propria else None
-    dentro = [c for c in escritas if propria and os.path.abspath(c).startswith(os.path.abspath(propria) + os.sep)]
+    dentro = [c for c in escritas if propria and (os.path.realpath(c) + os.sep).startswith(
+        os.path.realpath(propria) + os.sep)]
     if dentro:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"a decisão gravaria em {T.propria}, que é só sua: "
                                                      f"{os.path.relpath(dentro[0], raiz)}", "nada foi gravado"])
@@ -2939,6 +2953,9 @@ def cmd_decidir(args):
     exigir_semente_na_forma(semente)
     reg_txt, registro = ler_registro(raiz)
     itens, regras = calcular_novidades(raiz, semente, registro)
+    if T.ext_familias:   # AT-006: com o arquivo de famílias da base do item fora da forma, nada é gravado
+        base_item = rid.split("/", 1)[0] if "/" in rid else (regras.get(rid) or {}).get("base")
+        exigir_alcance_do_aluno(raiz, base_item)
     if T.extras and "/" in rid:
         return decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, registro)
     vencidas = avisos_da_propria(raiz)[0] if decisao == "trazer" else {}

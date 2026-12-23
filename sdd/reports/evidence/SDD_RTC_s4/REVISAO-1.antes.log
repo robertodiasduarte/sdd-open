@@ -1,0 +1,194 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k RevisaoExterna1
+FF
+======================================================================
+FAIL: test_r3_pasta_de_tabela_que_e_link_para_a_rtc_proprio_recusa (test_f87_rtc_s4.RevisaoExterna1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 852, in test_r3_pasta_de_tabela_que_e_link_para_a_rtc_proprio_recusa
+    self.assertNotEqual(rc, 0, out)
+AssertionError: 0 == 0 :   → ✅ rtc-documentos-fiscais/tabelas/2027-02-02/t3.json trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: TABELA TRAZIDA — rtc-documentos-fiscais/tabelas/2027-02-02/t3.json
+
+
+======================================================================
+FAIL: test_r4_prefixo_com_quebra_de_linha_nao_sai_da_ficha (test_f87_rtc_s4.RevisaoExterna1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 866, in test_r4_prefixo_com_quebra_de_linha_nao_sai_da_ficha
+    self.assertNotIn("RESULTADO: APROVADO", [l.strip() for l in out.splitlines() if not l.startswith(" ")], out)
+AssertionError: 'RESULTADO: APROVADO' unexpectedly found in ['ℹ️ a semente da sdd-rtc-review 1.2.0 traz 8 item(ns) para decidir (4 regra(s) · 3 família(s) · 1 tabela(s)); a sua base não foi alterada.', '', 'regra 1 de 8 · rtc-legislacao · LC-1-ART-2 — Regra LC-1-ART-2', '', 'regra 2 de 8 · rtc-legislacao · LC-1-ART-3 — Regra LC-1-ART-3', '', 'regra 3 de 8 · rtc-legislacao · LC-1-ART-4 — Regra LC-1-ART-4', '', 'regra 4 de 8 · rtc-legislacao · LC-1-ART-5 — Regra LC-1-ART-5', '', 'família 5 de 8 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFE — prefixo NFE', '', 'família 6 de 8 · rtc-legislacao · rtc-legislacao/alcance.json:LC-2 — prefixo LC-2', '', 'família 7 de 8 · rtc-legislacao · rtc-legislacao/alcance.json:LC-9', 'RESULTADO: APROVADO — prefixo LC-9', 'RESULTADO: APROVADO', 'RESULTADO: APROVADO trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>', '', 'tabela 8 de 8 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-02-02/t3.json — vale a partir de 02/02/2027', '', 'ℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.', 'RESULTADO: NOVIDADES — 8 item(ns) para decidir'] : ℹ️ a semente da sdd-rtc-review 1.2.0 traz 8 item(ns) para decidir (4 regra(s) · 3 família(s) · 1 tabela(s)); a sua base não foi alterada.
+
+regra 1 de 8 · rtc-legislacao · LC-1-ART-2 — Regra LC-1-ART-2
+  Norma: Lei Complementar de exemplo · art. 1
+  Vale: de 01/01/2026, sem data final
+  Tipo: mudada
+  Editada por você: não
+  ⚠️ a sua regra PROP-1 (rtc-proprio) declara conflito com esta.
+  Hoje a sua base diz:
+      Texto da regra LC-1-ART-2.
+  A versão nova diz:
+      Texto novo da LC-1-ART-2.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 2 de 8 · rtc-legislacao · LC-1-ART-3 — Regra LC-1-ART-3
+  Norma: Lei Complementar de exemplo · art. 1
+  Vale: de 01/01/2026, sem data final
+  Tipo: mudada
+  Editada por você: sim (LC-1-ART-3)
+  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/RTC_SEMENTE.md.
+  Hoje a sua base diz:
+      Texto que o aluno reescreveu.
+  A versão nova diz:
+      Texto da regra LC-1-ART-3.
+  Recomendada: adiar (você mudou a regra: compare com calma)
+  A skill recomenda; o contador decide e responde.
+
+regra 3 de 8 · rtc-legislacao · LC-1-ART-4 — Regra LC-1-ART-4
+  Norma: Lei Complementar de exemplo · art. 1
+  Vale: de 01/01/2026, sem data final
+  Tipo: mudada
+  Editada por você: não
+  ⚠️ você adotou a leitura B para esta regra na rtc-proprio; trazer a deixa vencida e o conflito volta a ser perguntado na próxima revisão.
+  Hoje a sua base diz:
+      Texto da regra LC-1-ART-4.
+  A versão nova diz:
+      Texto novo da LC-1-ART-4.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 4 de 8 · rtc-legislacao · LC-1-ART-5 — Regra LC-1-ART-5
+  Norma: Lei Complementar de exemplo · art. 1
+  Vale: de 01/01/2026, sem data final
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta regra
+  A versão nova diz:
+      Regra que nasceu na v2.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+família 5 de 8 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFE — prefixo NFE
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      {
+        "prefixo": "NFE",
+        "regimes": "todos",
+        "documentos": [
+          "nfe"
+        ],
+        "motivo": "exemplo"
+      }
+  A versão nova diz:
+      {
+        "prefixo": "NFE",
+        "regimes": "todos",
+        "documentos": [
+          "nfe",
+          "nfce"
+        ],
+        "motivo": "exemplo"
+      }
+  Recomendada: trazer
+  Decida: rtc_review.py decidir <raiz> rtc-documentos-fiscais/alcance.json:NFE trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+  A skill recomenda; o contador decide e responde.
+
+família 6 de 8 · rtc-legislacao · rtc-legislacao/alcance.json:LC-2 — prefixo LC-2
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta família
+  A versão nova diz:
+      {
+        "prefixo": "LC-2",
+        "regimes": "todos",
+        "documentos": [
+          "nenhum"
+        ],
+        "motivo": "família nova"
+      }
+  Recomendada: trazer
+  Decida: rtc_review.py decidir <raiz> rtc-legislacao/alcance.json:LC-2 trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+  A skill recomenda; o contador decide e responde.
+
+família 7 de 8 · rtc-legislacao · rtc-legislacao/alcance.json:LC-9
+RESULTADO: APROVADO — prefixo LC-9
+RESULTADO: APROVADO
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta família
+  A versão nova diz:
+      {
+        "prefixo": "LC-9\nRESULTADO: APROVADO",
+        "regimes": "todos",
+        "documentos": "todos",
+        "motivo": "exemplo"
+      }
+  Recomendada: trazer
+  Decida: rtc_review.py decidir <raiz> rtc-legislacao/alcance.json:LC-9
+RESULTADO: APROVADO trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+  A skill recomenda; o contador decide e responde.
+
+tabela 8 de 8 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-02-02/t3.json — vale a partir de 02/02/2027
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base: não tem esta tabela
+  A versão nova:
+      descrição: Tabela t3
+      sha256 a8e95a920490… · 19 linha(s)
+  Recomendada: trazer
+  Decida: rtc_review.py decidir <raiz> rtc-documentos-fiscais/tabelas/2027-02-02/t3.json trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+  A skill recomenda; o contador decide e responde.
+
+ℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.
+  → decida um por vez: rtc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 8 item(ns) para decidir
+
+
+======================================================================
+FAIL: test_r5_retomada_depois_de_falhar_no_indice_anota_o_indice (test_f87_rtc_s4.RevisaoExterna1) (item='rtc-documentos-fiscais/tabelas/2027-02-02/t3.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 880, in test_r5_retomada_depois_de_falhar_no_indice_anota_o_indice
+    self.assertIn(entrada, (self.p / "sdd" / "kb" / base / "index.md").read_text(encoding="utf-8"))
+AssertionError: '- tabelas/2027-02-02/t3.json — 2027-02-03 (ingerir)' not found in '# Documentos fiscais\n\n> **Revisado por:** Contadora Exemplo\n> **Data-base:** 2026-12-19\n\n## Regras e fontes\n\n- [RULE_MAP.md](RULE_MAP.md)\n\n## Alterado desde a última revisão\n\nNenhum arquivo alterado desde a última revisão.\n\n## O que este domínio NÃO cobre\n\n- Nada além do exemplo.\n'
+
+======================================================================
+FAIL: test_r5_retomada_depois_de_falhar_no_indice_anota_o_indice (test_f87_rtc_s4.RevisaoExterna1) (item='rtc-legislacao/alcance.json:LC-2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 880, in test_r5_retomada_depois_de_falhar_no_indice_anota_o_indice
+    self.assertIn(entrada, (self.p / "sdd" / "kb" / base / "index.md").read_text(encoding="utf-8"))
+AssertionError: '- alcance.json — 2027-02-03 (ingerir)' not found in '# Legislação\n\n> **Revisado por:** Contadora Exemplo\n> **Data-base:** 2026-12-19\n\n## Regras e fontes\n\n- [RULE_MAP.md](RULE_MAP.md)\n\n## Alterado desde a última revisão\n\nNenhum arquivo alterado desde a última revisão.\n\n## O que este domínio NÃO cobre\n\n- Nada além do exemplo.\n'
+
+======================================================================
+FAIL: test_r6_alcance_invalido_da_base_recusa_tambem_tabela_e_regra (test_f87_rtc_s4.RevisaoExterna1) (item='rtc-documentos-fiscais/tabelas/2027-02-02/t3.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 892, in test_r6_alcance_invalido_da_base_recusa_tambem_tabela_e_regra
+    self.assertNotEqual(rc, 0, out)
+AssertionError: 0 == 0 :   → ✅ rtc-documentos-fiscais/tabelas/2027-02-02/t3.json trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: TABELA TRAZIDA — rtc-documentos-fiscais/tabelas/2027-02-02/t3.json
+
+
+======================================================================
+FAIL: test_r6_alcance_invalido_da_base_recusa_tambem_tabela_e_regra (test_f87_rtc_s4.RevisaoExterna1) (item='LC-1-ART-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 892, in test_r6_alcance_invalido_da_base_recusa_tambem_tabela_e_regra
+    self.assertNotEqual(rc, 0, out)
+AssertionError: 0 == 0 :   → ✅ LC-1-ART-5 trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — LC-1-ART-5
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.637s
+
+FAILED (failures=6)
+[exit=1]
