@@ -23,3 +23,9 @@
 - fonte: NFSE-NOT-20261029-SN, relida em 2026-12-20: "devem emitir a NFS-e exclusivamente pelo Emissor Nacional (Web ou API)."
 - arquivos: rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md (só o texto de "O que a regra diz")
 - decisões: sem "(Web ou API)", a regra lia como se a emissão pela API do Ambiente Nacional ficasse de fora e a revisão acusaria divergência em todo DEFINE que emite por API; decisão de Roberto Dias Duarte, 2026-12-20; vigência, título e status não mudam
+
+## [2026-12-23] ingerir | NFSE-SIMPLES-EMISSOR-NACIONAL: correção do verbo da entrada de 2026-12-20 (F87 s4)
+
+- fonte: a mesma da entrada de 2026-12-20 (NFSE-NOT-20261029-SN); nenhum texto de regra mudou nesta entrada
+- arquivos: rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md
+- decisões: a entrada de 2026-12-20 registrou como `revisar` uma edição do texto da regra; pelo protocolo da sdd-kb, editar é `ingerir`, e `revisar` fica para a revisão do profissional. A entrada antiga fica como está (o log só cresce) e esta a corrige: a regra volta para "Alterado desde a última revisão" até a revisão do contador, na primeira atualização real depois da s4; decisão de Roberto Dias Duarte, 2026-12-23

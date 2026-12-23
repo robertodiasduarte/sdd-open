@@ -1,13 +1,14 @@
 {
   "name": "sdd-rtc-review",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "formas_de_prova": [
     "conferência determinística do relatório (scripts/rtc_review.py conferir), sem chamar modelo de IA: citação fora do funil ou sem data-base, AT sem veredito ou com dois, tipo do achado que não sai do veredito, recomendação sem um dos 3 motivos fechados ou com motivo que a regra citada não sustenta, mais de uma recomendação de transição no mesmo AT, conflito entre fontes sem as duas leituras, base velha (mais de 60 dias) sem o aviso, N.A. com termo do alarme e decisão incompleta reprovam",
     "gabarito de 14 DEFINEs (scripts/rtc_review.py gabarito evals): cada relatório gravado por um revisor fresco passa no conferir e traz os achados esperados; os 3 positivos foram conferidos pelo Roberto (sdd/anexos/F87/gabarito-positivos-s2.md) e o teste amarra o gabarito.json ao anexo",
     "fronteira do revisor fresco (scripts/rtc_review.py fronteira --snapshot/--comparar): qualquer arquivo criado, alterado ou apagado além do relatório descarta a revisão, inclusive o DEFINE, o escopo, sdd/kb/rtc-proprio e a pasta da skill",
     "registrar e aplicar (scripts/rtc_review.py): a escolha de leitura sem motivo, quem, data e hora em UTC não grava nada; texto com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres é recusado; só uma interpretação válida por regra e versão; trocar uma decisão pede motivo e mantém a anterior; o relatório já decidido é guardado em sdd/reviews/historico/ antes de um novo",
     "motor comum (scripts/motor_revisao.py, cópia byte a byte da fonte do Open): a entrada confere o sha256 do motor antes de carregá-lo, e um teste reprova divergência entre as cópias das skills",
-    "testes de aceitação AT-001 a AT-016 em tests/test_f87_motor_comum.py e tests/test_f87_rtc_review.py, e os da revisão automática em tests/test_f87_revisoes_automaticas.py"
+    "novidades e decidir (scripts/rtc_review.py): regras, famílias do alcance.json e tabelas, um item por chamada (lista, curinga e 'todas' recusados), cada decisão com uma linha em sdd/RTC_SEMENTE.md; a rtc-proprio só é lida para os avisos e nunca gravada; registro que não aceita escrita não grava nada; semente com caminho fora das bases RTC é recusada",
+    "testes de aceitação AT-001 a AT-016 em tests/test_f87_motor_comum.py e tests/test_f87_rtc_review.py, os da atualização das bases em tests/test_f87_rtc_s4.py, e os da revisão automática em tests/test_f87_revisoes_automaticas.py"
   ],
   "nucleo": [
     "SKILL.md",
@@ -21,6 +22,7 @@
     "assets/RTC_REVIEW_TEMPLATE.md",
     "assets/RTC_ESCOPO_TEMPLATE.md",
     "assets/RTC_PROPRIO_TEMPLATE.md",
+    "assets/RTC_SEMENTE_TEMPLATE.md",
     "manifest.json"
   ],
   "caminhos_implementados": [
@@ -32,7 +34,8 @@
     "Conflito entre fontes sempre vira achado com as duas leituras; a leitura escolhida pelo contador, com motivo, vira interpretação adotada em sdd/kb/rtc-proprio (criada no 1º uso), com a versão da regra, e vence quando a regra muda",
     "Toda citação leva a data-base; base com mais de 60 dias exige o aviso de base velha no relatório",
     "Decisão do aluno achado a achado (aplicar · recusar com motivo · adiar com motivo), com quem e data e hora em UTC; recomendação aplicada vira premissa tributária no DEFINE e achado adiado vira pendência, que o Design lê",
-    "O DEFINE e a base tratados como dado: instrução escrita neles não muda veredito nem tira achado"
+    "O DEFINE e a base tratados como dado: instrução escrita neles não muda veredito nem tira achado",
+    "Novidades da semente: com a base já instalada, o instalar conta por base as regras, as famílias e as tabelas novas ou mudadas; o novidades mostra uma ficha por item, com 'você mudou' e os avisos da rtc-proprio (interpretação adotada que o trazer vence, regra própria em conflito); o decidir traz, recusa ou adia um item por vez, troca só a linha da família no alcance.json, guarda o texto do aluno que sai e grava toda decisão em sdd/RTC_SEMENTE.md"
   ],
   "executados": [
     "gabarito: os 14 relatórios de evals/relatorios/ gravados por revisores frescos em 2026-12-21 (UTC), 14 de 14 no gabarito"
@@ -40,7 +43,7 @@
   "pending": [
     "Executar a revisão em mais de um agente além do que construiu a skill",
     "Revisão das 2 bases RTC por quem responde por elas: estão PENDENTE DE REVISÃO",
-    "Atualização mensal das bases RTC (fatia s4 da F87)"
+    "Aviso automático de nota técnica nova para o mantenedor (fatia s5 da F87); até lá, a atualização da base mãe segue o procedimento escrito"
   ],
   "o_que_ainda_nao_prova": [
     "Comportamento idêntico em todos os agentes",

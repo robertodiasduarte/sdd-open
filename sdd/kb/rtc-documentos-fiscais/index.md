@@ -65,7 +65,7 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 
 ## Alterado desde a última revisão
 
-Nenhum arquivo alterado desde a última revisão.
+- rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md — 2026-12-23 (ingerir)
 
 ## O que este domínio NÃO cobre
 

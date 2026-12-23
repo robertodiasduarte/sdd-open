@@ -10,7 +10,9 @@
     "tmp": "rtc-",
     "tema": "RTC",
     "bases_glob": "sdd/kb/rtc-legislacao ou sdd/kb/rtc-documentos-fiscais",
-    "n_bases": 2
+    "n_bases": 2,
+    "registro": "sdd/RTC_SEMENTE.md",
+    "registro_template": "assets/RTC_SEMENTE_TEMPLATE.md"
   },
   "bases": {
     "lista": [
@@ -264,19 +266,25 @@
     "fronteira",
     "gabarito",
     "semente",
+    "novidades",
+    "decidir",
     "registrar",
     "aplicar"
   ],
+  "novidades": {
+    "familias": "alcance.json",
+    "tabelas": "tabelas"
+  },
   "textos": {
     "falta_bases": "falta a linha **Bases:** (quantas das 2 bases RTC você ainda não revisou)",
     "ja_instalada": "o projeto já tem {n} base(s) RTC: a skill nunca sobrescreve a sua base; nada foi copiado",
-    "sem_novidades": "a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada",
     "termos_juris": "tributários",
     "rotulo_premissa": "Premissa tributária",
     "marcador_define": "revisao-rtc",
     "secao_define": "## Revisão RTC — premissas e pendências",
     "propria_template": "assets/RTC_PROPRIO_TEMPLATE.md",
     "interpretacoes_titulo": "# Interpretações adotadas — RTC\n\n> Gravado por `rtc_review.py registrar`, uma linha por leitura escolhida num conflito entre fontes. Não apague linhas: a leitura trocada fica marcada como substituída.",
-    "propria_dominio": "  rtc-proprio:\n    name: Regras e interpretações próprias do escritório (reforma tributária do consumo)\n    description: Regras que o escritório acrescentou e as leituras adotadas quando as fontes da reforma divergem; criada pela sdd-rtc-review na 1ª leitura escolhida.\n    path: rtc-proprio/\n    perfil: normativo\n    updated: {quando}\n"
+    "propria_dominio": "  rtc-proprio:\n    name: Regras e interpretações próprias do escritório (reforma tributária do consumo)\n    description: Regras que o escritório acrescentou e as leituras adotadas quando as fontes da reforma divergem; criada pela sdd-rtc-review na 1ª leitura escolhida.\n    path: rtc-proprio/\n    perfil: normativo\n    updated: {quando}\n",
+    "registro_titulo": "# RTC_SEMENTE — as suas decisões sobre as novidades da semente RTC"
   }
 }

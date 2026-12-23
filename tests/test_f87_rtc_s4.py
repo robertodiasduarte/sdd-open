@@ -181,6 +181,8 @@ class Base(Sandbox):
 
     def mae_versao(self, v: int, injecao: bool = False) -> None:
         m = self.mae
+        if m.exists():   # a versão é a base mãe inteira: o que a versão anterior tinha e esta não tem, sai
+            shutil.rmtree(m)
         self.escreve(m, "sdd/kb/_index.yaml", "version: \"1.0\"\n\ndomains:\n"
                      f"  {LEG}:\n    name: Legislação\n    path: {LEG}/\n"
                      f"  {DOC}:\n    name: Documentos fiscais\n    path: {DOC}/\n")

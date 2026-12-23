@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""rtc_review.py — instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar (skill sdd-rtc-review).
+"""rtc_review.py — instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar (skill sdd-rtc-review).
 
 Uso:
   rtc_review.py instalar <raiz>
       copia as 2 bases RTC da semente (rtc-legislacao e rtc-documentos-fiscais, com o alcance.json de cada uma) para
-      <raiz>/sdd/kb/ e registra cada uma em sdd/kb/_index.yaml, só se nenhuma das duas existe; se existe, não grava nada.
-      Nunca cria nem toca sdd/kb/rtc-proprio.
+      <raiz>/sdd/kb/ e registra cada uma em sdd/kb/_index.yaml, só se nenhuma das duas existe; se existe, não grava nada
+      e conta, por base, as regras, as famílias e as tabelas novas ou mudadas da semente. Nunca cria nem toca
+      sdd/kb/rtc-proprio.
   rtc_review.py funil <raiz>
       lista as regras das bases RTC cuja vigência cruza o período e cuja família vale para o regime e os documentos de
       sdd/RTC_ESCOPO.md; a regra sem família no alcance.json e toda regra de sdd/kb/rtc-proprio entram marcadas.
@@ -29,6 +30,12 @@ Uso:
   rtc_review.py semente <raiz-open> [--saida <arquivo>] [--conferir]
       gera semente/rtc-kb.json a partir de <raiz-open>/sdd/kb/rtc-legislacao e rtc-documentos-fiscais; com --conferir,
       só compara (diferença sai 1).
+  rtc_review.py novidades <raiz>
+      uma ficha por regra, família do alcance.json ou tabela nova ou mudada da semente em relação às bases RTC
+      instaladas, com "você mudou" e os avisos da rtc-proprio (só lida); não grava nada.
+  rtc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
+      grava a decisão de um item só (lista, curinga e "todas" são recusados) e uma linha em sdd/RTC_SEMENTE.md; trazer
+      grava o item na base, com log e índice. Nunca grava em sdd/kb/rtc-proprio.
   rtc_review.py registrar <relatorio> <achado> aplicar|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
                 [--motivo <t>] [--leitura <id>] [--raiz <raiz>]
       grava a decisão do aluno num achado; no achado de fontes em conflito, aplicar pede a leitura e o motivo e grava
@@ -47,7 +54,7 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-MOTOR_SHA256 = "91581fdf-4700cfd3-29378236-66851d5e-58ccfb64-13312681-067850c3-246ec9b2"
+MOTOR_SHA256 = "8878ed8d-b99b1e78-3bded1ab-83f1e997-3e80b5f6-0fac37d5-d924863c-b5393199"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
     AQUI = os.path.dirname(os.path.realpath(__file__))

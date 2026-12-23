@@ -1,0 +1,35 @@
+# RTC_SEMENTE — as suas decisões sobre as novidades da semente RTC
+
+> Este arquivo é a trilha das suas decisões sobre o que uma versão nova da `sdd-rtc-review` traz para as bases RTC
+> do projeto (`sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais`): regras, famílias do `alcance.json` e
+> tabelas. Quem grava é o programa de conferência da skill (`rtc_review.py decidir`), na hora de cada decisão: uma
+> linha por item decidido, inclusive quando você traz. Não apague nem edite linhas: é por elas que a skill sabe o que
+> você já trouxe, recusou ou adiou.
+>
+> A sua base própria (`sdd/kb/rtc-proprio`) nunca é gravada por aqui. A sua interpretação fica nela, e não na regra
+> padrão: assim a atualização não pisa no que você fez.
+>
+> A skill recomenda; o contador decide e responde.
+
+Como ler a tabela:
+
+- **Quando (UTC)** — a data e a hora da decisão, em UTC (`AAAA-MM-DDTHH:MMZ`).
+- **Item** e **Base** — o código da regra, a família (`<base>/alcance.json:<prefixo>`) ou a tabela
+  (`<base>/tabelas/<data>/<arquivo>`), e a base onde o item fica.
+- **Decisão** — `trazer` (o item da skill entrou na sua base), `recusar` (não entrou e não volta enquanto a skill
+  trouxer a mesma versão) ou `adiar` (não entrou e volta na próxima revisão).
+- **Quem** — quem decidiu.
+- **Semente**, **Antes** e **Depois** — a impressão digital (SHA-256) do item: o da versão da skill, o da sua base
+  antes da decisão e o dela depois; `—` quando o item não existia na sua base ou a decisão não o gravou.
+- **Motivo** — obrigatório na recusa. Quando trazer uma regra vence uma interpretação que você adotou na
+  `rtc-proprio`, o motivo diz isso ("vence a interpretação adotada B"). Nas outras decisões, `—`.
+
+## Decisões
+
+| Quando (UTC) | Item | Base | Decisão | Quem | Semente | Antes | Depois | Motivo |
+|---|---|---|---|---|---|---|---|---|
+
+## Texto que saiu
+
+Quando trazer troca um item que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco com
+o código do item e a data e a hora da troca.

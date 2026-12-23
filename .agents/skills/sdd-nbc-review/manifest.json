@@ -1,6 +1,6 @@
 {
   "name": "sdd-nbc-review",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "formas_de_prova": [
     "conferência determinística do relatório (scripts/nbc_review.py conferir), sem chamar modelo de IA: citação inexistente ou fora do funil, teste de aceitação sem veredito ou com dois, tipo do achado que não sai do veredito, recomendação sem um dos 2 motivos fechados ou com motivo que a regra citada não sustenta, força do achado errada, linha das bases não revisadas, N.A. com termo do alarme, fora da jurisdição com termo do alarme sem o trecho do DEFINE que nomeia o país e decisão incompleta reprovam",
     "gabarito de 10 DEFINEs (scripts/nbc_review.py gabarito evals): cada relatório gravado passa no conferir e traz os achados esperados do caso, e nenhuma fixture traz nome proibido nem CNPJ ou CPF válido",
