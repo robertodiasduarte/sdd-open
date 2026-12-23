@@ -1,0 +1,7 @@
+# v2.71.1, Windows fatia 3/16: test_f88_s2_classe_condicionais.AT006Templates (erro na CI)
+subprocess.CalledProcessError: Command '['git', '-C', '<projeto>', 'show', 'a03b002b:sdd\\templates\\DESIGN_TEMPLATE.md']' returned non-zero exit status 128.
+# simulação no Mac: o caminho como o str() de um caminho do Windows o escreve, antes e depois do as_posix()
+sdd\templates\DESIGN_TEMPLATE.md antes: 128 | depois: 0
+.agents\skills\sdd-design\web\assets\DESIGN_TEMPLATE.md antes: 128 | depois: 0
+# depois do conserto: python3 -B -m unittest test_f88_s2_classe_condicionais
+Ran 25 tests — OK (também com PYTHONIOENCODING=cp1252)

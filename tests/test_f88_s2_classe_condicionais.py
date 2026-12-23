@@ -294,7 +294,7 @@ class AT006Templates(Sandbox):
     def test_at006_as_3_secoes_condicionais_nos_2_templates_e_as_outras_como_antes(self):
         for p in TEMPLATES:
             texto = ler(p)
-            rel = str(p.relative_to(RAIZ))
+            rel = p.relative_to(RAIZ).as_posix()   # o git show quer /, e no Windows o str() dá \
             velho = subprocess.run(["git", "-C", str(RAIZ), "show", "%s:%s" % (ANTES, rel)], capture_output=True,
                                    check=True).stdout.decode("utf-8")
             for titulo in ("Agent Assignment Rationale", "Configuration", "Observability"):

@@ -121,20 +121,143 @@
 ## Prompt de retomada
 
 ```text
-Retomar a feature SDD_DESIGN_CONFERIDO (frente F88 do SDD Open, fatia s3: interfaces, recuperação e premissas).
+Retomar a frente F88 do SDD Open (Design conferido pela máquina) pela fatia s3: interfaces entre camadas,
+recuperação e premissas. Pipeline autônomo: Define → Design → Build e, no fim, a release, que para no OK do Roberto
+antes do push.
 
-Contexto: a s1 (v2.66.0) deu ao DESIGN um lint que confere o obrigatório e uma revisão por outro modelo com
-conclusão registrada; a s2 (v2.71.0) pôs a classe do achado no fim do ledger da revisão, o hash do DESIGN no META
-da revisão e as seções condicionais no template.
 Pasta: /Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido · branch f88-sdd-design-conferido.
-Leia primeiro: sdd/handoffs/HANDOFF_SDD_DESIGN_CONFERIDO.md (Falta), sdd/fatias/F88.md, a seção 6 de
-sdd/anexos/F88/aprimoramento-sdd-design.md e os avisos de sdd/releases/SDD_DESIGN_CONFERIDO/s2_v2.71.0.yaml.
+Feature dos documentos: SDD_DESIGN_CONFERIDO_s3 (DEFINE em sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s3.md).
+Fale sempre em português, para leigo: cada pergunta com explicação simples, prós e contras e a recomendação primeiro.
 
-Próxima ação: pôr a branch em dia com origin/main (a release aterrissa por cherry-pick; com só `?? sdd/config.yaml`
-no status, `git reset --hard origin/main`) e rodar /sdd-define da s3.
-Não faça: coluna nova no manifest; o corpo de heredoc de sdd/bin entre 65000 e 66000 bytes.
-Landmines: o loop lê o ledger por posição (4 primeiras células); o lint do ledger exige a classe sob o cabeçalho
-de 8; o sdd-drive acha o manifest pelo cabeçalho; campos de ADR são aviso; toda mudança vale também para a variante web.
+## 0. Antes de tudo, nesta ordem
+
+1. Confira que a s2 está no ar. A tag v2.71.0 (s2) não virou Release: a CI do Windows reprovou o AT-006 da s2
+   (caminho com `\` no `git show`) e um teste da F87. A sessão da F87 publica os dois consertos na v2.71.2.
+   Rode `GIT_TERMINAL_PROMPT=0 gh release list --limit 5`.
+   - Se a v2.71.2, ou uma versão mais nova que contenha o commit 0f832497, aparece como Release, siga.
+   - Se não aparece, pare e diga ao Roberto o que viu.
+   - Não conserte o AT-006 você mesmo e não mexa nas tags v2.71.x: o conserto é da F87.
+2. Ponha a branch em dia com a main. A s2 aterrissou por cherry-pick, então um `git merge origin/main` dá conflitos
+   falsos. Rode `GIT_TERMINAL_PROMPT=0 git fetch origin && git status --short`.
+   - Se a única linha for `?? sdd/config.yaml`, rode `git reset --hard origin/main`.
+   - Se houver outra linha, pare e pergunte ao Roberto.
+3. `bash sdd/bin/sdd-fluxo.sh estado` deve sair 0. O `sdd/config.yaml` desta pasta é local
+   (`flow.autonomous: true`): nunca dê `git add` nele.
+4. Nesta ficha, troque o Status e o item 🐛 do AT-006 pelo que o passo 1 mostrou. Por exemplo: "s2 publicada na
+   v2.71.2 da F87, com o conserto do AT-006". Faça um commit só com a ficha.
+
+## Escopo da s3 (sdd/fatias/F88.md)
+
+"s3 · Interfaces, recuperação e premissas · seção de interfaces entre camadas; seção de recuperação exigida por
+efeito (migration, edge, cron); premissas das decisões com origem e estado · depois de s2"
+
+Leia nesta ordem:
+- esta ficha (seções Falta e Recomendações);
+- em `sdd/anexos/F88/aprimoramento-sdd-design.md`: a D5, a D6, a seção 6 (onda 3) e a seção 8 (riscos);
+- `sdd/decisoes/F88.md`;
+- os avisos de `sdd/releases/SDD_DESIGN_CONFERIDO/s2_v2.71.0.yaml`;
+- o DEFINE e o DESIGN da s2, como modelo de forma.
+
+- D5 · Interfaces entre camadas. Nova seção `## Interfaces entre camadas` no template do DESIGN, com a tabela
+  `| Interface | Assinatura | Formato da resposta | Quem chama | Criada em (# do manifest) |`. Ela é exigida quando há
+  fronteira entre camadas (as `layers:` do `sdd/config.yaml`).
+- D5 · Recuperação. Nova seção `## Recuperação`, uma tabela SEPARADA do manifest e ligada a ele pelo `#`:
+  `| # | Efeito | Como desfazer | Reversível? |`.
+  - É exigida por efeito, não pelo número de camadas: toda linha do manifest em `supabase/migrations/**` ou
+    `supabase/functions/**`, todo cron e toda escrita em dado de produção.
+  - Operação irreversível é aceita se a estratégia estiver escrita (backup, publicação em duas etapas, janela).
+- Aceite da D5 no plano. O lint reprova:
+  - um DESIGN com migration no manifest e sem a linha correspondente em `## Recuperação`, com qualquer número de
+    camadas;
+  - um DESIGN de 2 camadas sem `## Interfaces entre camadas`.
+  O lint passa um DESIGN de 1 camada, sem efeito persistente, sem nenhuma das duas seções.
+- D6 · Premissas. Comece pelo texto, sem lint. Nas decisões que dependem de comportamento externo ou de dado, o
+  Context lista as premissas com:
+  - origem: `codigo` com `arquivo:linha`, `dados` com a consulta, `documentado` com o link, ou `informado`;
+  - estado: `conferida` ou `pendente`.
+  Reaproveite o vocabulário da `sdd-investigar` e o campo `Source` do template web
+  (`.agents/skills/sdd-design/web/assets/DESIGN_TEMPLATE.md`).
+  Premissa `pendente` numa decisão de superfície de risco: a skill oferece uma sondagem só leitura antes de gravar.
+  Aviso no lint só se o Define criar o vínculo decisão → arquivos (por exemplo, `**Arquivos:** #3, #5`). Sem esse
+  vínculo, a regra não é verificável: pergunte ao Roberto se entra agora.
+- Pendências ✨ da s2 (seção Falta desta ficha). O Define pergunta ao Roberto, numa pergunta de escopo, quais entram.
+  Recomende incluir as que tocam os mesmos arquivos:
+  - o texto da ação `REVISAO_DESIGN` do `sdd-drive` não cita a coluna `classe`;
+  - o BLOQUEADO por DESIGN mudado não tem roteiro na skill do drive (hoje a saída é `--teto` maior, LM-083);
+  - a mensagem do lint do ledger diz "falta a célula `dano`" quando falta a `classe`. Atenção: o
+    `test_ledger_revisao_lint` procura essa frase, então mantenha o começo dela;
+  - a nota do Advisor Ledger no template web cita `sdd/reviews` e o `sdd-fluxo.sh`, que o starter não tem;
+  - o `loop` diz "≠ o atual" quando o META não tem a chave do DESIGN.
+  Recomende deixar fora o eval do Prompt 1 e a cronometragem manual, que são do mantenedor.
+- Fora da s3: coluna nova no manifest (o plano proíbe) e manifest em JSON (seção 7 do plano).
+
+## Landmines
+
+- Acervo. Regra nova no `design-lint.py` pode reprovar DESIGNs antigos.
+  - Antes de virar reprovação, meça sobre todos os DESIGNs do repositório, como a s1 fez com 83.
+  - Existe uma lista fechada de 9 exceções no teste de acervo (`tests/test_f88_design_conferido.py`). O teste falha
+    se a lista crescer, então decida com o Roberto antes de ampliá-la.
+  - O que quebraria muito o acervo entra como aviso, como os campos de ADR.
+- O `design-lint.py` lê o manifest pelo cabeçalho; o `sdd-drive.sh` acha o manifest pelo cabeçalho `File`/`Arquivo`
+  e lê só a 1ª tabela. Uma tabela nova com `#` não pode ser confundida com o manifest: teste isso.
+- Cerca de código. Tabela de exemplo dentro de bloco cercado não conta. Use o `sem_cerca` do `sdd-fluxo.sh` e o mesmo
+  critério no lint (INV-002: o mesmo documento é lido do mesmo jeito em todo leitor).
+- Toda mudança vale também para a variante web (`web/MODO_WEB.md`, `web/assets/`, `web/references/`).
+  - O SKILL.md gerado da `sdd-design` está com 500 linhas, no limite do `test_f17c_gerador`. Texto novo exige tirar
+    texto.
+  - A variante web não pode citar `sdd/patterns/` (o lint do gerador do starter recusa).
+- Windows, em teste:
+  - caminho passado ao git vai com `.as_posix()`. O `relative_to` e o `relpath` dão `\` no Windows, e isso derrubou
+    a v2.71.0;
+  - caminho em mensagem sai com `/`. Teste com o `relpath` imitado (há exemplo no `test_f88_s2_classe_condicionais.py`);
+  - heredoc `<<'PY'` de `sdd/bin` não pode ter corpo entre 65000 e 66000 bytes (`RaioDoHeredocNoWindows`).
+- Versão de skill. Ao subir `sdd-design` ou `sdd-build`, ache todo teste que fixa a versão. Na s2 foram 6 arquivos
+  de teste: `test_correcoes_w0`, `test_contrato_build_release`, `test_f15_slots_textos`, `test_f19_textos`,
+  `test_f18_f20_textos` e `test_f27_textos`.
+- Campos de ADR incompletos continuam sendo aviso.
+
+## Como rodar
+
+- Comece por `/sdd-define` com o escopo acima. O encadeamento segue sozinho com o gate verde:
+  - pergunta `[auto · de rotina]` vai pela recomendada e entra no recibo "Decidi sozinho";
+  - perguntas D1 a D5 vão ao Roberto.
+- A s3 cria seções novas no template: a revisão do DESIGN por outro modelo deve ser exigida pelo
+  `sdd-fluxo.sh review-design`.
+  - A conta do Codex está sem crédito. Use `--reviewer openrouter:openai/gpt-6.1-sol` e
+    `--auditor openrouter:deepseek/deepseek-v4-flash`.
+  - A chave está em `~/.config/rdd-eval.env`: carregue só a linha `OPENROUTER_API_KEY`, sem imprimir.
+  - O saldo está em `/api/v1/credits`; o `limit_remaining` é o limite da chave, não o saldo.
+  - Um 402 com a reserva maior que o saldo pede crédito ao Roberto.
+- Suíte e gate: rode com `run_in_background`, nunca com `&`, e sob `caffeinate -i`.
+- Na sessão do Claude, o `test_python_resolver.Limpeza` falha pela guarda do `rm`; no CI e no Terminal ele passa.
+  Com só essa falha, peça ao Roberto para rodar no Terminal e colar a saída:
+  `cd /Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido && caffeinate -i bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s3.md; echo gate=$?`
+- Antes de pedir esse gate, faça o merge da origin/main na branch e rode `check-versions --base origin/main`. Na s2,
+  duas publicações de outras frentes no meio da espera custaram uma rodada do Terminal. O mesmo vale para a
+  `--conferir` da revisão do código: rode-a logo antes da release.
+- Se o código mudar depois da rodada do Terminal, peça nova rodada.
+- Com o Build pronto e o gate verde do Terminal, rode a `/sdd-release` nesta pasta. Este pedido vale como o pedido
+  da release, e ela para no OK do Roberto. A s3 fecha a F88: o estado do ledger deve ser `shipado`, o que arquiva os
+  documentos da família e encerra a frente na fila.
+
+## Lições das releases da s1 e da s2
+
+- Antes da tag, rode o `check-versions` com `--base` na última tag publicada (`git ls-remote --tags origin`) e ache
+  todo teste que fixa versão de skill.
+- Aterrisse num worktree temporário de `origin/main`, com cherry-pick dos commits da frente.
+  - Liste-os com `git log --no-merges --reverse origin/main..HEAD`. Nunca use um intervalo que comece num commit da
+    frente: os merges da main trazem commits de outras frentes.
+  - Num conflito no `MANIFEST.txt`, fique com os dois lados e confira se não sobrou linha repetida
+    (`sort MANIFEST.txt | uniq -d`).
+  - Confirme que a árvore aterrissada é igual à da frente, exceto pelo que a main ganhou.
+- A tag é anotada, no commit aterrissado. O push de main e tag é atômico, sem `--force`.
+- A CI da release leva cerca de 1h40. O `deploy-do-sha.sh` espera no máximo 40 min por chamada: repita enquanto sair 4.
+- Só diga "publicado" com a Release aparecendo no `gh release list`. Mexer de novo numa tag já enviada pede o OK do
+  Roberto.
+- Não cite id de run do GitHub (11 dígitos) em documento: a `docs-varredura` reprova a main. Dado do repositório
+  privado RDD não entra em documento do Open.
+- `git add` só por nome, nunca `git add -A`. Comandos de remoto com `GIT_TERMINAL_PROMPT=0`.
+- Este repositório não tem `CHANGELOG.md`: o commit de papel leva a ficha, o custo, o trace e a fila da curadoria.
 ```
 
 ---
