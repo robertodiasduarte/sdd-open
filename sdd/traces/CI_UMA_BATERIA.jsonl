@@ -1,0 +1,7 @@
+{"ts":"2026-12-23T17:02:09Z","feature":"CI_UMA_BATERIA","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-23T17:04:13Z","feature":"CI_UMA_BATERIA","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-23T17:05:14Z","feature":"CI_UMA_BATERIA","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-23T17:05:24Z","feature":"CI_UMA_BATERIA","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-23T17:05:25Z","feature":"CI_UMA_BATERIA","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-23T17:06:37Z","feature":"CI_UMA_BATERIA","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-23T17:06:37Z","feature":"CI_UMA_BATERIA","src":"fase","evento":"inicio","fase":"build"}
