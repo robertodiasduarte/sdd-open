@@ -1,0 +1,40 @@
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/HOTFIX_REPORT_LINT_ARQUIVO/20261219T215644Z sdd/playbook.md --inv sdd/invariants.md
+staging: <temp>
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/ROADMAP_SEM_PERDA_DE_DETALHE_s4/20261222T194715Z sdd/playbook.md --inv sdd/invariants.md
+staging: <temp>
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_COMPARTILHAR/20261223T125748Z sdd/playbook.md --inv sdd/invariants.md
+staging: <temp>
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_DESIGN_CONFERIDO_s1/20261222T114452Z sdd/playbook.md --inv sdd/invariants.md
+staging: <temp>
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_NBC/20261221T014045Z sdd/playbook.md --inv sdd/invariants.md
+staging: <temp>
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_RTC/20261220T143712Z sdd/playbook.md --inv sdd/invariants.md
+staging: <temp>
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_RTC/20261221T140130Z sdd/playbook.md --inv sdd/invariants.md
+staging: <temp>
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_RTC_s3/20261222T143343Z sdd/playbook.md --inv sdd/invariants.md
+staging: <temp>
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]

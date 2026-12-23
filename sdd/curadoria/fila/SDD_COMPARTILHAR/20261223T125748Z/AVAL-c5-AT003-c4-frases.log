@@ -1,9 +1,0 @@
-$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n1.py frases
-(dado falso com forma de verdadeiro trocado por <… FALSO>)
-
-#### frases — AT-003: data e norma depois de um caminho, com barra ou arquivo adiante: SOME é o que reprova
-SOME  CLT                                rota     avisa      Em [caminho retirado]
-SOME  CLT                                arquivo  avisa      Em [caminho retirado]
-SOME  CLT                                pasta/   avisa      Em [caminho retirado]
-fim da lista; o que não aparece ficou
-[exit=0]

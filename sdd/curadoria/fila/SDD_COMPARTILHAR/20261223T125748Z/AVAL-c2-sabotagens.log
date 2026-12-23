@@ -1,8 +1,0 @@
-$ cd <temp>/aval2 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B sab.py   (cópia do projeto)
-trava desligada                            SemResposta: PEGA test_at011_dois_envios_ao_mesmo_tempo
-dúvida só pelo conteúdo, sem o título      SemResposta: PEGA test_at011_morto_durante_o_publicar_fica_a_duvida
-qualquer desfecho solta a dúvida           SemResposta: NÃO PEGA
-espera sem teto                            Envio: PEGA test_at008_a_espera_pedida_e_o_teto
-registrar aceita 200 sem arquivo           SemResposta: PEGA test_at011_200_que_nao_confirma_nao_e_sucesso
-caminho para no espaço                     Limpeza: PEGA test_at003_outras_formas_de_gente
-link de qualquer página                    Registro: PEGA test_at014_resposta_forjada_na_autorizacao

@@ -1,6 +1,0 @@
-$ bash -c grep -n 'adiado sem motivo\|vale também com a linha' .agents/skills/sdd-design/SKILL.md .agents/skills/sdd-ux-review/SKILL.md
-.agents/skills/sdd-design/SKILL.md:96:  - um relatório da feature, citado ou não (vale também com a linha `N.A.` ou `dispensada`), não se lê, ou, fora de
-.agents/skills/sdd-design/SKILL.md:102:    existam (`AAAA-MM-DDTHH:MMZ`), recusado sem motivo, adiado sem motivo (vale só no relatório NBC antigo, de
-.agents/skills/sdd-ux-review/SKILL.md:107:     - um relatório da feature, citado ou não (vale também com a linha `N.A.` ou `dispensada`), não se lê, ou, fora
-.agents/skills/sdd-ux-review/SKILL.md:113:       existam (`AAAA-MM-DDTHH:MMZ`), recusado sem motivo, adiado sem motivo (vale só no relatório NBC antigo, de
-exit=0

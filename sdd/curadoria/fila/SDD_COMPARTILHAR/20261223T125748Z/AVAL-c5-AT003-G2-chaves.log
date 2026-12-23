@@ -1,6 +1,0 @@
-$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g1.py g2
-(dado falso com forma de verdadeiro trocado por <… FALSO>)
-
-#### g2 — AT-003 G2: chave com prefixo conhecido e PEM
-casos: 700 · fora do esperado: 0
-[exit=0]

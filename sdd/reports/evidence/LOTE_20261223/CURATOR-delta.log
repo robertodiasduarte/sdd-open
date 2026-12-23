@@ -1,0 +1,73 @@
+$ bash sdd/bin/playbook-curator.sh --aplicar lote-delta.txt sdd/playbook.md
+LM-037 ajudou+1
+LM-058 ajudou+1
+LM-002 ajudou+1
+LM-006 ajudou+1
+LM-050 ajudou+1
+LM-073 ajudou+1
+ADD Reviews / harness :: sup: `test_python_resolver` `rm-guard` `Verify Gate local` `sdd-drive verificar` :: Dentro de uma sessão do Claude Code com a guarda de `rm` no PATH, a suíte inteira falha só em `test_python_resolver.Limpeza.test_calco_velho_sai_e_o_novo_fica` (estoura os 120 s): é o ambiente, não o código. Na F82 custou 1 rodada do drive; na F81 já era aviso conhecido. **Do instead:** antes de `sdd-drive.sh verificar`, rode só esse módulo na sessão; se ele falhar, confirme que passa sem a guarda no PATH e rode o `verificar` num terminal sem ela, ou com ela fora do PATH só com o OK do dono. → ficha: — · promovido_para: —
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-012 ajudou+1
+LM-081 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-030 ajudou+1
+LM-017 ajudou+1
+LM-029 ajudou+1
+LM-034 ajudou+1
+LM-042 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-052 ajudou+1
+LM-054 ajudou+1
+LM-057 ajudou+1
+LM-061 ajudou+1
+LM-064 ajudou+1
+LM-072 ajudou+1
+LM-077 ajudou+1
+LM-082 ajudou+1
+LM-084 ajudou+1
+LM-005 mordeu+1
+LM-037 ajudou+1
+LM-012 ajudou+1
+LM-038 ajudou+1
+LM-061 ajudou+1
+LM-053 ajudou+1
+LM-083 ajudou+1
+LM-048 ajudou+1
+LM-064 ajudou+1
+ADD Reviews / harness :: sup: `design-lint` `File Manifest` `DESIGN de teste` `test_drive` :: Regra nova no `design-lint.py` reprova todo DESIGN montado à mão em teste, self-test ou exemplo do starter: na F88 s1, uma seção obrigatória nova deu 82 falhas no `test_drive` e 3 no `test_fluxo`, e o DESIGN do `test_f78_cartao` só apareceu no Verify Gate. **Do instead:** antes de fechar o manifest do DESIGN, rode `git grep -lF '## File Manifest' -- tests scripts sdd/bin .agents`, ponha no manifest todo molde achado e atualize-os no mesmo commit da regra. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `shall continue to` `antes.log` `report-lint` `lista de exceções` :: O `report-lint` exige o log de antes verde num AT `shall continue to`; se o teste do AT confere também algo novo (na F88 s1, a lista fechada de exceções do lint), o antes sai vermelho e o AT é recusado. **Do instead:** no teste desse AT, confira só o que já valia no código antigo; o que é novo vai para outro teste da suíte, fora do comando do AT. → ficha: — · promovido_para: —
+LM-062 ajudou+1
+LM-012 ajudou+1
+LM-031 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-037 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-006 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-017 ajudou+1
+LM-022 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-053 ajudou+1
+LM-061 ajudou+1
+LM-059 ajudou+1
+LM-058 ajudou+1
+LM-082 ajudou+1
+LM-088 ajudou+1
+LM-042 ajudou+1
+LM-081 ajudou+1
+ADD Reviews / harness :: sup: `leitura manual` `sem sdd/bin` `texto e script` `mesma conferência` :: Conferência que existe em script e também em texto (para o projeto sem o script) diverge a cada remendo: o texto ganha só o caso que motivou o conserto e esquece os outros (na F87 s3, 4 rodadas seguidas de revisão acharam um caso novo no texto da leitura manual). **Do instead:** escreva o texto como lista completa, item a item igual ao que o script confere, e tenha um teste que exija a mesma lista em todas as cópias do texto. → ficha: — · promovido_para: —
+RESULTADO: DELTA APLICADO (69 linha(s))
+→ o stdout é o playbook novo: rode o playbook-lint.sh nele antes de copiar por cima.
+[exit=0]

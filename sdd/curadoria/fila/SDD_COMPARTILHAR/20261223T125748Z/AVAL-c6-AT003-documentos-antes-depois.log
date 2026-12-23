@@ -1,4 +1,0 @@
-$ cd <temp>/aval6 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B repo.py
-(N = dígito; dado falso com forma de verdadeiro trocado por <… FALSO>)
-arquivos 796 · com diferença 0 · cortes {'velho': 103, 'novo': 103}
-[exit=0]
