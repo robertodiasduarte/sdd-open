@@ -13,3 +13,5 @@
 {"ts":"2026-12-23T13:09:04Z","feature":"SDD_RTC_s4","src":"fase","evento":"fim","fase":"build"}
 {"ts":"2026-12-23T13:09:42Z","feature":"SDD_RTC_s4","src":"fase","evento":"inicio","fase":"release"}
 {"ts":"2026-12-23T13:49:04Z","feature":"SDD_RTC_s4","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_RTC_s4.md"}
+{"ts":"2026-12-23T14:26:22Z","feature":"SDD_RTC_s4","src":"curator","kind":"colher","exit":0,"deltas":9,"ajudou":9,"mordeu":0,"candidatos":2,"rejeitados":0,"promocoes":4,"sugestoes":9}
+{"ts":"2026-12-23T16:11:14Z","feature":"SDD_RTC_s4","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_RTC_s4.md"}
