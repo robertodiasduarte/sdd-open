@@ -5,7 +5,7 @@ compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem re
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.2.0"
+  version: "1.2.1"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "RTC"
@@ -14,9 +14,9 @@ metadata:
 # sdd-rtc-review — revisão da reforma tributária do consumo no DEFINE
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-rtc-review v1.2.0 · dez/2026`
+`sdd-rtc-review v1.2.1 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-rtc-review --versao 1.2.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-rtc-review --versao 1.2.1` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um DEFINE de sistema fiscal traz regras (alíquota, crédito, destaque no documento, data de início) que podem divergir
 da reforma tributária do consumo, ficar incompletas para o regime e o período do sistema, ou depender de um ponto em

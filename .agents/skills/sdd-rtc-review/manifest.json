@@ -1,6 +1,6 @@
 {
   "name": "sdd-rtc-review",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "formas_de_prova": [
     "conferência determinística do relatório (scripts/rtc_review.py conferir), sem chamar modelo de IA: citação fora do funil ou sem data-base, AT sem veredito ou com dois, tipo do achado que não sai do veredito, recomendação sem um dos 3 motivos fechados ou com motivo que a regra citada não sustenta, mais de uma recomendação de transição no mesmo AT, conflito entre fontes sem as duas leituras, base velha (mais de 60 dias) sem o aviso, N.A. com termo do alarme e decisão incompleta reprovam",
     "gabarito de 14 DEFINEs (scripts/rtc_review.py gabarito evals): cada relatório gravado por um revisor fresco passa no conferir e traz os achados esperados; os 3 positivos foram conferidos pelo Roberto (sdd/anexos/F87/gabarito-positivos-s2.md) e o teste amarra o gabarito.json ao anexo",
