@@ -277,8 +277,8 @@ def trava(raiz):
         caminho = os.path.join(pasta_base(raiz, criar=True), ".trava")
         sem_atalho(raiz, caminho)
         fd = os.open(caminho, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600)
-    except (OSError, ForaDoRecorte):
-        raise sem_registro()
+    except (OSError, ForaDoRecorte) as e:
+        raise sem_registro(e)
     try:
         try:
             if fcntl:
@@ -432,6 +432,21 @@ def nome_livre(nome, usados):
     return novo
 
 
+def apagar_temporaria(pasta):
+    """Apaga também o só leitura: no Windows os objetos do git são assim, e a cópia ficaria na pasta temporária."""
+    def libera(func, caminho, _erro):
+        try:
+            if caminho != pasta:   # a de cima da nossa é a temporária do sistema: não se mexe nela
+                os.chmod(os.path.dirname(caminho), 0o700)
+            os.chmod(caminho, 0o700)
+            func(caminho)
+        except (OSError, TypeError):   # TypeError: `os.open` pede mais que o caminho
+            pass
+    shutil.rmtree(pasta, **{"onexc" if sys.version_info >= (3, 12) else "onerror": libera})
+    if os.path.lexists(pasta):
+        dizer("⚠️ Não consegui apagar a pasta temporária %s, que tem uma cópia dos arquivos; apague-a." % visivel(pasta.replace(os.sep, "/")))
+
+
 def alarme_de_commit(raiz, arquivos):
     """A segunda conferência, por outro programa: o alarme de commit do pacote sobre a cópia, num git temporário."""
     alarme = os.path.join(raiz, *ALARME)
@@ -456,7 +471,7 @@ def alarme_de_commit(raiz, arquivos):
     except (OSError, subprocess.SubprocessError):
         raise limpeza.SemDetector("/".join(ALARME))
     finally:
-        shutil.rmtree(pasta, ignore_errors=True)
+        apagar_temporaria(pasta)
     if r.returncode == 0:
         return
     # a mensagem do alarme mostra as pontas do número: daqui só saem arquivo, linha e tipo
@@ -643,8 +658,8 @@ def c_resumo(a, raiz):
     alarme_de_commit(raiz, finais)
     try:
         duvida = em_duvida(raiz, endereco, plano["titulo"], finais)
-    except (OSError, ForaDoRecorte):
-        raise sem_registro()
+    except (OSError, ForaDoRecorte) as e:
+        raise sem_registro(e)
     cartao(plano, endereco, finais, duvida)
     dizer("", "SELO: " + selo(plano, endereco, finais))
     fim("CARTAO PRONTO", "mostre o cartão inteiro, sem a linha do selo, pergunte \"Posso publicar %s na biblioteca do grupo?\" e "
@@ -671,7 +686,11 @@ def mostrar_link(url, curto, endereco):
           "O código da página tem de ser igual a este. Se for diferente, feche a página e me avise.")
 
 
-def sem_registro():
+def sem_registro(erro):
+    if isinstance(erro, ForaDoRecorte):   # o motivo de verdade: `sdd/compartilhar` ou um arquivo dela é um atalho
+        return Parar(RECUSADO, ["🛑 %s é um atalho (link simbólico ou junção); por ele a skill gravaria fora do projeto." %
+                                erro.args[0], "🛑 Nada foi enviado agora."], "PAROU",
+                     "peça à pessoa para trocar o atalho por uma pasta ou um arquivo comum, e rode o mesmo comando de novo.")
     return Parar(RECUSADO, ["🛑 Não consegui usar o registro de envio em %s/registro.jsonl; sem ele, não envio." % "/".join(PASTA),
                             "🛑 Nada foi enviado agora."], "PAROU",
                  "confira o espaço em disco e a permissão da pasta, e rode o mesmo comando de novo.")
@@ -685,8 +704,8 @@ def confirmado(a, raiz):
     arquivos = ler_copia(raiz, pasta, plano["tipo"])
     try:   # antes do selo: com dúvida, nenhuma resposta pode soar como "não publicou"
         duvida = em_duvida(raiz, endereco, plano["titulo"], arquivos)
-    except (OSError, ForaDoRecorte):
-        raise sem_registro()
+    except (OSError, ForaDoRecorte) as e:
+        raise sem_registro(e)
     if duvida and not getattr(a, "conferi", False):
         raise Parar(NAO_SEI, [DUVIDA, "Não enviei de novo."], "NAO SEI",
                     "peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode "
@@ -695,8 +714,8 @@ def confirmado(a, raiz):
     if duvida:
         try:
             gravar_registro(raiz, {"etapa": "conferido", "selo": lacre, "tentativas": duvida})
-        except (OSError, ForaDoRecorte):
-            raise sem_registro()
+        except (OSError, ForaDoRecorte) as e:
+            raise sem_registro(e)
     return endereco, pasta, plano, arquivos, lacre
 
 
@@ -732,7 +751,7 @@ def esperar_permissao(b, guardado, caminho, espera):
     """A permissão, ou None ao fim da espera. A hora da última consulta vai para o arquivo: o intervalo vale entre chamadas."""
     limite, b.piso = time.monotonic() + espera, max(b.minimo, guardado["piso"])
     while True:
-        falta = min(max(0.0, guardado["ultima"] + b.piso - time.time()), b.piso)
+        falta = min(max(0.0, guardado["ultima"] + b.piso + envio.RELOGIO - time.time()), b.piso + envio.RELOGIO)
         if falta > 0 and time.monotonic() + falta > limite:   # a próxima consulta não cabe na espera pedida
             time.sleep(max(0.0, limite - time.monotonic()))
             return None
@@ -765,8 +784,8 @@ def c_enviar(a, raiz):
                         cortes=contar(plano["cortes"]), trocas=plano["trocas"])
     try:
         gravar_registro(raiz, abertura)
-    except (OSError, ForaDoRecorte):
-        raise sem_registro()
+    except (OSError, ForaDoRecorte) as e:
+        raise sem_registro(e)
     guardado["selo_anotado"] = lacre
     escrever_codigo(plano["codigo_em"], guardado)   # já: a espera pode acabar sem nenhuma consulta
     etapa, tentativa = {"publicando": False, "atual": None}, secrets.token_hex(8)

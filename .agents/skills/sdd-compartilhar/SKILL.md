@@ -5,7 +5,7 @@ compatibility: "Requer bash >= 3.2, git e Python >= 3.9, com o SDD Open instalad
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.0"
+  version: "1.0.1"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "Transversal"
@@ -14,9 +14,9 @@ metadata:
 # sdd-compartilhar — publicar na biblioteca do grupo
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-compartilhar v1.0.0 · dez/2026`
+`sdd-compartilhar v1.0.1 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-compartilhar --versao 1.0.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-compartilhar --versao 1.0.1` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 A pessoa vai pôr o trabalho dela na frente dos colegas e tem medo de mandar dado de cliente junto. Você conduz a conversa; o
 programa `scripts/compartilhar.sh` faz a cópia, a limpeza, o cartão, o login e o envio, e é ele que segura as regras.

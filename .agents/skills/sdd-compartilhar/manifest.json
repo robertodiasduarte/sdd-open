@@ -1,6 +1,6 @@
 {
   "name": "sdd-compartilhar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "caminhos_implementados": [
     "Copiar e limpar uma base de conhecimento, um estudo de engenharia reversa ou uma especificação",
     "Trocar nome de cliente e valor na cópia, com o sim da pessoa",

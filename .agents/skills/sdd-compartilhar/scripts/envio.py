@@ -25,6 +25,7 @@ FOLGA = 5   # segundos que uma consulta já feita pode passar da espera pedida
 MAX_RESPOSTA = 1024 * 1024
 ESPERAS = (1, 3)
 INTERVALO = 5
+RELOGIO = 0.05   # folga somada ao intervalo: o relógio do Windows anda em saltos de 16 ms, e a consulta sairia cedo
 COM_PERMISSAO = ("criar-rascunho", "registrar", "publicar")
 SEM_REPETIR = ("criar-rascunho", "publicar")   # a queda depois de enviar pode ter valido
 CODIGO = re.compile(r"^[a-z_]{1,60}\Z")
@@ -223,7 +224,7 @@ class Biblioteca:
                         raise Indisponivel("não consegui falar com a biblioteca")
                 else:
                     self._perdida(passo, ultima, "a biblioteca não respondeu")
-                pausa = max(ESPERAS[tentativa], piso)
+                pausa = max(ESPERAS[tentativa], piso + RELOGIO)
                 if limite is not None and time.monotonic() + pausa > limite:
                     return {"situacao": "aguardando"}
                 self.dormir(pausa)
@@ -246,7 +247,7 @@ class Biblioteca:
                     raise Recusa(passo, codigo, dados)
                 else:
                     self._perdida(passo, ultima, "a biblioteca está fora do ar")
-                pausa = max(ESPERAS[tentativa], piso)
+                pausa = max(ESPERAS[tentativa], piso + RELOGIO)
                 if limite is not None and time.monotonic() + pausa > limite:
                     return {"situacao": "aguardando"}
                 self.dormir(pausa)

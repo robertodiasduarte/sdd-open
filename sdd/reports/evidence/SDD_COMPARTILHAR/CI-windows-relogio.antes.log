@@ -1,0 +1,5 @@
+$ python3 -B -m unittest test_f80_compartilhar.Envio   (teste novo, código anterior)
+== Envio rc=1 Ran 19 tests in 48.377s  FAILED (failures=1) 
+FAIL: test_at008_relogio_que_anda_em_saltos_nao_adianta_a_consulta (test_f80_compartilhar.Envio)
+AssertionError: 0.38400000000000034 not greater than or equal to 0.41600000000000004
+FAILED (failures=1)

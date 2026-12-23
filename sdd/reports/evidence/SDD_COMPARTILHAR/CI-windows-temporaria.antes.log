@@ -1,0 +1,5 @@
+$ python3 -B -m unittest test_f80_compartilhar.Envio   (teste novo, código anterior)
+== Envio rc=1 Ran 18 tests in 48.022s  FAILED (failures=1) 
+FAIL: test_at009_a_pasta_da_conferencia_some_mesmo_so_leitura (test_f80_compartilhar.Envio)
+AssertionError: Lists differ: [PosixPath('<temp>/_r8ph5[78 chars]1y')] != []
+FAILED (failures=1)
