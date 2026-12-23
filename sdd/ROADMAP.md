@@ -83,6 +83,14 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 
+## F96 sdd-seguranca enxerga o que a varredura Daybreak achou
+- features: SDD_SEGURANCA_DAYBREAK
+- proxima: /sdd-new-session e /sdd-define de P1 (ficha S25) com P2, P3 e P5; ver o anexo AVALIACAO_DAYBREAK
+- por que: num projeto real, a skill não pegou com sinal útil nenhum dos 14 achados de um scanner externo
+- apetite: 40 h
+- prioridade: alta
+- esforco: elefante
+
 ## F67 Ronda de segurança: a nota da plataforma ao abrir a frente
 - features: RONDA_SEGURANCA
 - depois de: F63
