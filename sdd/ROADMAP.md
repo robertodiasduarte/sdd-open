@@ -487,3 +487,10 @@ corte: v2.31.1
 - por que: a LM-005 mordeu 3 vezes; promoção aceita no lote de 2026-12-23
 - prioridade: média
 - esforco: formiga
+
+## F97 Uma bateria de testes por publicação
+- features: CI_UMA_BATERIA
+- branch: ci-uma-bateria
+- por que: metade das máquinas e da fila por publicação, com a mesma proteção
+- prioridade: média
+- esforco: formiga
