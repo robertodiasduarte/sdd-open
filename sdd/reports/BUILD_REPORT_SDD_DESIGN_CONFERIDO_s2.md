@@ -133,6 +133,7 @@ N/A: slot vazio.
 | 1 (sessão, módulos vizinhos do ledger, do loop, do drive e das skills) | 597 | 14 | versões de skill fixadas em 7 testes; o modo web da `sdd-design` citava `sdd/patterns/` e quebrava o gerador do starter (Issues 1) |
 | 2 (sessão, os 14 módulos afetados) | 240 | 1 | o SKILL.md gerado da `sdd-design` com 511 linhas (Issues 2) |
 | 3 (sessão, `test_f17c_gerador`, `test_f17c_textos` e o da s2) | 48 | 0 | commit `dab3e4b7` |
+| 7 (sessão, Verify Gate `--strict` sobre `7cdcbf64`, com a main da v2.69.0 e os 2 consertos da release) | 4903 | 1 (12 pulados) | só o `test_python_resolver.Limpeza` (guarda do `rm` da sessão) |
 | 4 (sessão, Verify Gate completo, `0ceb8483`) | 4817 | 2 (11 pulados) | `test_ledger_revisao_lint`: a mensagem da linha curta perdeu o texto "falta a célula `dano`" (Issues 8); `test_python_resolver.Limpeza`: a guarda do `rm` da sessão do Claude, que passa no Terminal |
 | 5 (sessão, os 3 módulos do lint e da F88) | 96 | 0 | a mensagem voltou a trazer o texto antigo |
 | 6 (Terminal do Roberto, `4a2eebf2`, o código final) | suíte inteira | 0 | exit 0: `evidence/SDD_DESIGN_CONFERIDO_s2/GATE-terminal.txt` |
@@ -158,16 +159,17 @@ N/A: slot vazio.
 ## Advisor Ledger
 
 **Consulta:** delivery-review (passo 5c) · 2026-12-22 · `sdd/bin/adversarial-review.sh`
-**VERDICT do advisor:** rodada 1 REPROVADO (2 médios, 1 grave do auditor), os 3 rebatidos com evidência; rodada 2, na release, sobre o código com a main: 1 médio, aplicado; o loop deu PRONTO nas duas; a rodada 3 confere o código final
+**VERDICT do advisor:** rodada 1 REPROVADO (2 médios, 1 grave do auditor), os 3 rebatidos com evidência; rodada 2, na release, sobre o código com a main: 1 médio, aplicado; rodada 3, sobre o código final (`7cdcbf64`): o revisor não achou defeito, o auditor trouxe 1 grave, rebatido; o loop deu PRONTO nas três
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s2.md` (ledger-revisao-lint verde); a coluna `classe` das linhas do código é `—`
 **Proveniência:** revisor openrouter:openai/gpt-6.1-sol (a conta do Codex está sem crédito; é o mesmo modelo), auditor
-openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispensado pela regra. Custo: US$ 0,17.
+openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispensado pela regra. Custo: US$ 0,52 nas 3 rodadas (mais US$ 0,17 de uma rodada 3 em que o auditor falhou). A 1ª tentativa da rodada 3 deu 402 na OpenRouter: a reserva do custo máximo passava do saldo; o Roberto pôs crédito.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
 | 1·R1 | `sdd/config.yaml` versionado com `flow.autonomous: true` | MED | REBATIDA_EVIDENCIA | `git ls-files sdd/config.yaml` vazio: é o arquivo local da pasta; entrou só no diff congelado, que leva arquivo não rastreado |
 | 1·R2 | DESIGN renomeado não é achado no patch | MED | REBATIDA_EVIDENCIA | o diff é congelado com `--no-renames` (`adversarial-review.sh:424` e `:431`): a renomeação vira exclusão e criação, cada uma com `a/<chave> b/<chave>` |
 | 1·N1 | `raiz_de` não definida no `loop` | HIGH | REBATIDA_EVIDENCIA | definida em `sdd-fluxo.sh:170`, no mesmo bloco Python (148 a 1073); os 7 testes `test_at008_*` passam por essa linha |
+| 3·N1 | DESIGN novo não seria achado no patch (`a/dev/null`) | HIGH | REBATIDA_EVIDENCIA | o git escreve `diff --git a/<caminho> b/<caminho>` também para arquivo novo; o caso "novo sem fim de linha" do teste do AT-008 cria um DESIGN novo e passa |
 | 2·R1 | `pos_imagem` cortava linha no `\r` sozinho (`bytes.splitlines`), e o git corta só no `\n`: hash errado no META e `loop` sem concluir | MED | APLICADA | `linhas_lf`; `evidence/SDD_DESIGN_CONFERIDO_s2/REVISAO-r2-R1.antes.log` vermelho, `REVISAO-r2-R1.log` verde; o auditor discordou sem razão (dano `sim`) |
 
 A revisão do DESIGN teve 4 rodadas (D1 a D4; a D4 com o OK do Roberto para passar do teto de 3), 8 achados aplicados no

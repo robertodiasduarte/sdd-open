@@ -10,6 +10,7 @@ revisor2: dispensado rodada=D3 — sem superfície de risco
 revisor2: dispensado rodada=D4 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 32 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 32 arquivos (limiar 8))
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 32 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -25,4 +26,5 @@ revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 32 arq
 | R2 | MED | REBATIDA_EVIDENCIA | rodada=1 | o diff é congelado com `--no-renames` (`adversarial-review.sh:424` e `:431`): renomeação vira um bloco de exclusão e um de criação, cada um com `a/<chave> b/<chave>` | nao | EXTERNAL_REVIEW_20261222-181917 | — |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `raiz_de` está definida em `sdd-fluxo.sh:170`, no mesmo bloco Python (148 a 1073) do `loop`; os 7 testes `test_at008_*` passam por essa linha | nao | EXTERNAL_REVIEW_20261222-181917 | — |
 | R1 | MED | APLICADA | rodada=2 | `pos_imagem` cortava as linhas com `bytes.splitlines`, que corta também no `\r` sozinho, e o git corta só no `\n`: o META gravava o hash errado e o `loop` não concluía; `linhas_lf` corta só no `\n`; teste: test_at008_hash_do_conteudo_do_patch_novo_modificado_sem_fim_de_linha_e_sem_mudanca (caso "CR sozinho no meio da linha", vermelho antes em `evidence/SDD_DESIGN_CONFERIDO_s2/REVISAO-r2-R1.antes.log`); o auditor discordou sem razão: o código usava `splitlines` nas linhas 742 e 744 | sim | EXTERNAL_REVIEW_20261223-063946 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | para arquivo novo o git escreve `diff --git a/<caminho> b/<caminho>` e só depois `new file mode` e `--- /dev/null` (conferido num repositório de teste); `pos_imagem` acha o bloco pelo `diff --git` e trata o `new file mode`; o caso "novo sem fim de linha" de test_at008_hash_do_conteudo_do_patch_novo_modificado_sem_fim_de_linha_e_sem_mudanca cria um DESIGN novo e passa | nao | EXTERNAL_REVIEW_20261223-084117 | — |
 concluída: rodada=D4 design_sha256=bb12a46006b415c02de2622e6056e1cddd419c1d2c08b7f110a25ff0b2961468 EXTERNAL_REVIEW_20261222-174143
