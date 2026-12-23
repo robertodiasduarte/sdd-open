@@ -1,0 +1,24 @@
+$ cd $OPEN/sdd/kb/rtc-documentos-fiscais && head -c 2514 log.md | shasum -a 256; git -C $OPEN show 4eef9297:sdd/kb/rtc-documentos-fiscais/log.md | shasum -a 256; git -C $OPEN show 4eef9297:sdd/kb/rtc-documentos-fiscais/log.md | wc -c; echo "## depois dos 2514 bytes:"; tail -c +2515 log.md; echo "## entradas depois: $(tail -c +2515 log.md | grep -c "^## \[")"; echo "## índice:"; sed -n "/^## Alterado/,/^## /p" index.md; echo "## validate_kb:"; /usr/bin/python3 -B $OPEN/.agents/skills/sdd-kb/scripts/validate_kb.py . 2>&1 | tail -4; echo "rc=$?"
+33bc50d02ed0999b0b1a00a4e1a289156ad92cbe8689c9fd3df45a6f7e0bdc68  -
+33bc50d02ed0999b0b1a00a4e1a289156ad92cbe8689c9fd3df45a6f7e0bdc68  -
+    2514
+## depois dos 2514 bytes:
+
+## [2026-12-23] ingerir | NFSE-SIMPLES-EMISSOR-NACIONAL: correção do verbo da entrada de 2026-12-20 (F87 s4)
+
+- fonte: a mesma da entrada de 2026-12-20 (NFSE-NOT-20261029-SN); nenhum texto de regra mudou nesta entrada
+- arquivos: rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md
+- decisões: a entrada de 2026-12-20 registrou como `revisar` uma edição do texto da regra; pelo protocolo da sdd-kb, editar é `ingerir`, e `revisar` fica para a revisão do profissional. A entrada antiga fica como está (o log só cresce) e esta a corrige: a regra volta para "Alterado desde a última revisão" até a revisão do contador, na primeira atualização real depois da s4; decisão de Roberto Dias Duarte, 2026-12-23
+## entradas depois: 1
+## índice:
+## Alterado desde a última revisão
+
+- rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md — 2026-12-23 (ingerir)
+
+## O que este domínio NÃO cobre
+## validate_kb:
+FAIL: index file not found: _index.yaml — register the domain (create it from KB_INDEX_TEMPLATE.yaml on the first run)
+WARN: parece normativo (LC, NT, alíquota, art., vigência) — if its rules hold only for a period, register the domain with `perfil: normativo` in the index
+WARN: index.md: 1 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+rc=0
+[exit=0]

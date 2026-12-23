@@ -1044,5 +1044,56 @@ class RevisaoExterna5(Base):
         self.assertRegex(out, rf"{DOC}: 0 regra\(s\) nova\(s\) · 0 mudada\(s\) · 0 família\(s\) · 0 tabela\(s\)")
 
 
+# ── avaliador fresco, ciclo 2 ─────────────────────────────────────────────────────────────────────────────────
+
+class Avaliador2(Base):
+    def cp1252(self, rel: str, de: str, para: str) -> None:
+        cam = self.p / "sdd" / "kb" / rel
+        texto = cam.read_text(encoding="utf-8")
+        self.assertIn(de, texto)
+        cam.write_text(texto.replace(de, para, 1), encoding="cp1252")
+
+    def test_a6_alcance_do_aluno_fora_de_utf8_diz_o_que_corrigir(self):
+        self.cp1252(f"{LEG}/alcance.json", '"motivo": "exemplo"', '"motivo": "exceção do escritório"')
+        antes = arvore(self.p)
+        rc, out = self.decidir(FAM_LC2, "trazer")
+        self.assertNotEqual(rc, 0, out)
+        self.assertNotIn("Traceback", out)
+        self.assertIn("UTF-8", out)
+        rc, out, fichas = self.novidades()
+        self.assertNotIn("Traceback", out)
+        self.assertIn("UTF-8", out)
+        self.assertIn(FAM_NFE, fichas)   # a outra base continua aparecendo
+        self.assertEqual(arvore(self.p), antes, out)
+
+    def test_a6_tabela_do_aluno_fora_de_utf8_diz_o_que_corrigir(self):
+        cam = self.p / "sdd" / "kb" / TAB_T1
+        cam.write_text(cam.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+        cam.write_bytes(cam.read_bytes().rstrip(b"\n") + "\n// ação\n".encode("cp1252"))
+        antes = arvore(self.p)
+        rc, out, fichas = self.novidades()
+        self.assertNotIn("Traceback", out)
+        self.assertIn(f"{TAB_T1} não está em UTF-8", out)
+        self.assertIn(TAB_T3, fichas)
+        rc, out = self.decidir(TAB_T1, "trazer")
+        self.assertNotEqual(rc, 0, out)
+        self.assertNotIn("Traceback", out)
+        self.assertIn("UTF-8", out)
+        self.assertEqual(arvore(self.p), antes, out)
+
+    def test_a7_titulo_da_regra_sem_controle_cru_nem_c1(self):
+        s = json.loads(self.sem.read_text(encoding="utf-8"))
+        rel = f"{LEG}/rules/LC-1-ART-5.md"
+        s["arquivos"][rel] = s["arquivos"][rel].replace('titulo: "Regra LC-1-ART-5"',
+                                                        'titulo: "Regra \x1b[31mVERMELHA\x1b[0m \x9b2J"', 1)
+        self.sem.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        rc, out, fichas = self.novidades()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("LC-1-ART-5", fichas)
+        self.assertIn("VERMELHA", fichas["LC-1-ART-5"][4])
+        self.assertNotIn("\x1b", out)
+        self.assertNotIn("\x9b", out)
+
+
 if __name__ == "__main__":
     unittest.main()

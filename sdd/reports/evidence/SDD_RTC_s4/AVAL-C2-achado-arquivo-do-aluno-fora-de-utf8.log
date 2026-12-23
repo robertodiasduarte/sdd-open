@@ -1,0 +1,19 @@
+$ echo "## alcance.json do aluno salvo em cp1252 (Bloco de Notas, ANSI) com acento"; rm -rf cx && cp -Rp c1 cx && /usr/bin/python3 -c "p=\"cx/proj/sdd/kb/rtc-legislacao/alcance.json\";t=open(p,encoding=\"utf-8\").read().replace(\"\\\"motivo\\\": \\\"exemplo\\\"\",\"\\\"motivo\\\": \\\"exceção do escritório\\\"\",1);open(p,\"w\",encoding=\"cp1252\").write(t)" && file cx/proj/sdd/kb/rtc-legislacao/alcance.json | sed "s#^[^:]*:#alcance.json:#"; RTC_SEMENTE=cx/semente.json /usr/bin/python3 -B pr.py cx/proj -- decidir cx/proj rtc-legislacao/alcance.json:LC-2 trazer --quem Av --quando 2027-03-02T12:00Z | tail -3; RTC_SEMENTE=cx/semente.json /usr/bin/python3 -B pr.py cx/proj -- novidades cx/proj | tail -2; echo "## sdd/RTC_SEMENTE.md regravado em cp1252 (quem: Contadora Ação)"; rm -rf cy && cp -Rp c1 cy && RTC_SEMENTE=cy/semente.json /usr/bin/python3 -B pr.py cy/proj -- decidir cy/proj LC-1-ART-5 adiar --quem "Contadora Ação" --quando 2027-03-02T12:00Z | tail -1 && /usr/bin/python3 -c "p=\"cy/proj/sdd/RTC_SEMENTE.md\";t=open(p,encoding=\"utf-8\").read();open(p,\"w\",encoding=\"cp1252\",errors=\"replace\").write(t)" && RTC_SEMENTE=cy/semente.json /usr/bin/python3 -B pr.py cy/proj -- novidades cy/proj | tail -2; RTC_SEMENTE=cy/semente.json /usr/bin/python3 -B pr.py cy/proj -- decidir cy/proj LC-1-ART-2 adiar --quem Av --quando 2027-03-02T12:00Z | tail -2; echo "## mesma coisa na main (motor de antes da s4): ler() com utf-8 estrito"; cd $OPEN && git show origin/main:scripts/motor_revisao.py | grep -n "def ler(" -A2
+## alcance.json do aluno salvo em cp1252 (Bloco de Notas, ANSI) com acento
+alcance.json: JSON data
+    (result, consumed) = self._buffer_decode(data, self.errors, final)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe7 in position 388: invalid continuation byte
+[rc=1] [mudados no projeto: 0] 
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe7 in position 388: invalid continuation byte
+[rc=1] [mudados no projeto: 0] 
+## sdd/RTC_SEMENTE.md regravado em cp1252 (quem: Contadora Ação)
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 14: invalid start byte
+[rc=1] [mudados no projeto: 0] 
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 14: invalid start byte
+[rc=1] [mudados no projeto: 0] 
+## mesma coisa na main (motor de antes da s4): ler() com utf-8 estrito
+160:def ler(caminho):
+161-    with open(caminho, "r", encoding="utf-8", newline="") as f:
+162-        return f.read()
+[exit=0]

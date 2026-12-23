@@ -1,0 +1,14 @@
+$ R=$OPEN/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; cp c1/semente.json h1.json; cp c1/semente.json h2.json; /usr/bin/python3 -B $R semente c1/mae --saida h1.json | tail -1; /usr/bin/python3 -B $R semente c1/mae --saida h2.json | tail -1; cmp h1.json h2.json && echo "regerar sobre a semente anterior 2x: iguais"; cmp h1.json c1/semente.json && echo "e igual à anterior (mesma base mãe)"; /usr/bin/python3 -c "import json;h=json.load(open(\"h1.json\"))[\"historico\"];[print(\" \",k,len(v)) for k,v in sorted(h.items()) if \"alcance.json:\" in k or \"/tabelas/\" in k]"
+RESULTADO: SEMENTE GERADA — 2 bases, 21 arquivos
+RESULTADO: SEMENTE GERADA — 2 bases, 21 arquivos
+regerar sobre a semente anterior 2x: iguais
+e igual à anterior (mesma base mãe)
+  rtc-documentos-fiscais/alcance.json:NFE 2
+  rtc-documentos-fiscais/alcance.json:NFSE 1
+  rtc-documentos-fiscais/tabelas/2026-10-01/t1.json 1
+  rtc-documentos-fiscais/tabelas/2026-10-30/t2.json 1
+  rtc-documentos-fiscais/tabelas/2027-02-02/t3.json 1
+  rtc-legislacao/alcance.json:LC-1 1
+  rtc-legislacao/alcance.json:LC-1-ART-3 1
+  rtc-legislacao/alcance.json:LC-2 1
+[exit=0]

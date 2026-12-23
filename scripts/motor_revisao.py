@@ -2006,6 +2006,23 @@ def sha_familia(entrada):
 RE_PREFIXO = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
 
+FORA_DE_UTF8 = "não está em UTF-8: salve-o como UTF-8"
+
+
+def ler_do_aluno(caminho):
+    """(texto, None) de um arquivo da base do aluno, ou (None, o que está errado) se ele não está em UTF-8 (A6)."""
+    try:
+        return ler(caminho), None
+    except UnicodeDecodeError:
+        return None, FORA_DE_UTF8
+
+
+def alcance_do_aluno(caminho):
+    """O arquivo de famílias do aluno lido e conferido: (dado, None) ou (None, o que está errado)."""
+    texto, erro = ler_do_aluno(caminho)
+    return (None, erro) if erro else ler_alcance(texto)
+
+
 def ler_alcance(texto):
     """(dado, None) do arquivo de famílias na forma esperada, ou (None, o que está errado)."""
     try:
@@ -2351,7 +2368,7 @@ def extras_de(raiz, semente, registro):
                 continue
             cam = os.path.join(kb, base, T.ext_familias)
             if os.path.isfile(cam):
-                dado_a, erro_a = ler_alcance(ler(cam))
+                dado_a, erro_a = alcance_do_aluno(cam)
             else:
                 dado_a, erro_a = {"familias": []}, None
             if erro_a:
@@ -2369,7 +2386,10 @@ def extras_de(raiz, semente, registro):
             if not m or m.group(1) not in instaladas:
                 continue
             destino = os.path.join(kb, *rel.split("/"))
-            aluno = ler(destino) if os.path.isfile(destino) else None
+            aluno, erro_t = ler_do_aluno(destino) if os.path.isfile(destino) else (None, None)
+            if erro_t:
+                avisos.append(f"a sua tabela {rel} {erro_t}: corrija-a para ver essa tabela")
+                continue
             novo(rel, m.group(1), "tabela", sha_texto(texto), sha_texto(aluno) if aluno is not None else None, True,
                  destino, texto=texto, aluno=aluno, data=m.group(2), arquivo=m.group(3))
     itens = []
@@ -2426,7 +2446,7 @@ def documento_da_fonte(semente, base, fonte_id):
 
 def sem_controle(texto):
     """Caractere de controle (ESC e afins) da semente não vai cru ao terminal: vira espaço; a tabulação fica."""
-    return re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", texto)
+    return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", " ", texto)
 
 
 def recuar(texto, n=6):
@@ -2437,7 +2457,7 @@ def ficha(i, n, item, semente):
     r, par, cadeia = item["regra"], item["par"], item["cadeia"]
     fm = r["regra"]
     editadas = [x["id"] for x in [r] + cadeia if x["editada"]]
-    linhas = [f"regra {i} de {n} · {item['base']} · {item['id']} — {fm.get('titulo') or item['id']}",
+    linhas = [f"regra {i} de {n} · {item['base']} · {item['id']} — {sem_controle(str(fm.get('titulo') or item['id'])).replace(chr(10), ' ')}",
               f"  Norma: {documento_da_fonte(semente, item['base'], fm.get('fonte'))} · {fm.get('localizador') or '—'}",
               f"  Vale: {vale(fm)}",
               f"  Tipo: {item['tipo']}"]
@@ -2780,7 +2800,7 @@ def exigir_alcance_do_aluno(raiz, base):
     if not base or not base_do_tema(base) or base == T.propria:
         return
     cam = os.path.join(raiz, "sdd", "kb", base, T.ext_familias)
-    erro = ler_alcance(ler(cam))[1] if os.path.isfile(cam) else None
+    erro = alcance_do_aluno(cam)[1] if os.path.isfile(cam) else None
     if erro:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"o seu {T.ext_familias} de {base} {erro}",
                                                      "→ corrija-o e rode de novo; nada foi gravado"])
@@ -2789,7 +2809,7 @@ def exigir_alcance_do_aluno(raiz, base):
 def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, registro):
     """O `decidir` de uma família ou de uma tabela (DESIGN SDD_RTC_s4, Decision 4): trocar só aquela entrada do
     arquivo de famílias, ou copiar aquela tabela; log, índice e registro como no trazer de regra."""
-    itens, todos, _ = extras_de(raiz, semente, registro)
+    itens, todos, avisos_x = extras_de(raiz, semente, registro)
     x = todos.get(rid)
     rotulo = ROTULO[x["classe"]] if x else None
     if x is not None and ultima_decisao(registro, rid, x["sha"], ("trazer", "recusar")) and not x["retomada"]:
@@ -2798,6 +2818,9 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
                                       f"({ja['decisao']}); nada foi gravado."])
     item = next((y for y in itens if y["id"] == rid), None)
     if item is None:
+        sobre = [a for a in avisos_x if f" {rid} " in f" {a} "]
+        if sobre:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", sobre + ["nada foi gravado"])
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{rid} não está na lista das novidades desta semente",
                                                      f"→ rode {T.script} novidades <raiz> e use um id da lista",
                                                      "nada foi gravado"])
@@ -2818,7 +2841,7 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
         if item["classe"] == "familia":
             cam = item["destino"]
             if os.path.isfile(cam):
-                dado, erro = ler_alcance(ler(cam))
+                dado, erro = alcance_do_aluno(cam)
                 if erro:
                     sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"o seu {T.ext_familias} de {base} {erro}",
                                                                  "→ corrija-o e rode de novo; nada foi gravado"])

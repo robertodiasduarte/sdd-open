@@ -1,0 +1,23 @@
+$ rm -rf c5p && cp -Rp c1 c5p && h(){ find c5p/proj/sdd/kb/rtc-proprio -type f -exec shasum -a 256 {} + | sort | shasum -a 256 | cut -c1-16; }; echo "rtc-proprio antes: $(h)"; RTC_SEMENTE=c5p/semente.json /usr/bin/python3 -B pr.py c5p/proj -- novidades c5p/proj | grep -E "PROP-1|leitura B|mudados"; echo "após novidades: $(h)"; for st in "LC-1-ART-4 trazer" "LC-1-ART-2 trazer" "rtc-legislacao/alcance.json:LC-2 trazer" "rtc-documentos-fiscais/tabelas/2027-02-02/t3.json trazer" "rtc-documentos-fiscais/alcance.json:NFE adiar" "LC-1-ART-5 recusar --motivo não" "LC-1-ART-3 trazer"; do RTC_SEMENTE=c5p/semente.json /usr/bin/python3 -B pr.py c5p/proj -- decidir c5p/proj $st --quem Av --quando 2027-03-02T12:00Z | tail -1 | cut -c1-60; echo "  rtc-proprio após [$st]: $(h)"; done; grep -E "LC-1-ART-(2|4) \|" c5p/proj/sdd/RTC_SEMENTE.md | cut -d"|" -f3,5,10
+rtc-proprio antes: c28f0e47b9f42435
+  ⚠️ a sua regra PROP-1 (rtc-proprio) declara conflito com esta.
+  ⚠️ você adotou a leitura B para esta regra na rtc-proprio; trazer a deixa vencida e o conflito volta a ser perguntado na próxima revisão.
+[rc=0] [mudados no projeto: 0] 
+após novidades: c28f0e47b9f42435
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc
+  rtc-proprio após [LC-1-ART-4 trazer]: c28f0e47b9f42435
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc
+  rtc-proprio após [LC-1-ART-2 trazer]: c28f0e47b9f42435
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc
+  rtc-proprio após [rtc-legislacao/alcance.json:LC-2 trazer]: c28f0e47b9f42435
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc
+  rtc-proprio após [rtc-documentos-fiscais/tabelas/2027-02-02/t3.json trazer]: c28f0e47b9f42435
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+  rtc-proprio após [rtc-documentos-fiscais/alcance.json:NFE adiar]: c28f0e47b9f42435
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+  rtc-proprio após [LC-1-ART-5 recusar --motivo não]: c28f0e47b9f42435
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc
+  rtc-proprio após [LC-1-ART-3 trazer]: c28f0e47b9f42435
+ LC-1-ART-4 | trazer | vence a interpretação adotada B 
+ LC-1-ART-2 | trazer | — 
+[exit=0]
