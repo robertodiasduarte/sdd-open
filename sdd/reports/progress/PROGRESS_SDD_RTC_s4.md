@@ -1,0 +1,21 @@
+# PROGRESS: SDD_RTC_s4
+
+- [ ] tests/test_f87_rtc_s4.py
+- [ ] scripts/motor_revisao.py
+- [ ] .agents/skills/sdd-rtc-review/scripts/tema.json
+- [ ] .agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md
+- [ ] .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+- [ ] .agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+- [ ] .agents/skills/sdd-rtc-review/scripts/rtc_review.py
+- [ ] .agents/skills/sdd-nbc-review/scripts/nbc_review.py
+- [ ] .agents/skills/sdd-rtc-review/SKILL.md
+- [ ] .agents/skills/sdd-rtc-review/references/procedimento.md
+- [ ] .agents/skills/sdd-rtc-review/references/como-falar.md
+- [ ] .agents/skills/sdd-rtc-review/manifest.json
+- [ ] .agents/skills/sdd-rtc-review/evals/cases.json
+- [ ] .agents/skills/sdd-nbc-review/SKILL.md
+- [ ] .agents/skills/sdd-nbc-review/manifest.json
+- [ ] .agents/skills/sdd-nbc-review/evals/cases.json
+- [ ] sdd/kb/rtc-documentos-fiscais/log.md
+- [ ] sdd/kb/rtc-documentos-fiscais/index.md
+- [ ] .agents/skills/sdd-rtc-review/semente/rtc-kb.json
