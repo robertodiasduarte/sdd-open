@@ -1,0 +1,7 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s11.py cabecalho
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### cabecalho — AT-008/011: cabeçalho que chega aos pingos: consultar com --espera 1 e publicar; corto aos 50 s
+consultar rc 10 5.2s RESULTADO: AGUARDANDO | → confirme com a pessoa que ela abriu o link e rode `enviar 20261222-1439-9a54` de novo, com o m
+publicar rc 3 30.2s RESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem 
+[exit=0]

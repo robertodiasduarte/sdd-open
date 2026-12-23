@@ -1,0 +1,9 @@
+$ cd "$SCRATCH/contrato" && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest mesmo_id.I
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.392s
+
+OK
+1 rc 0 ['RESULTADO: COPIA PRONTA']
+2 rc 1 ['🛑 Algo falhou aqui no computador (FileExistsError).', '🛑 Nada foi publicado.', 'RESULTADO: PAROU']
+[exit=0]

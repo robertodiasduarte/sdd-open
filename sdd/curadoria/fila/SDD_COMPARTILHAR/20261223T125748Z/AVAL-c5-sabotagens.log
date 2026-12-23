@@ -1,0 +1,14 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B sab.py 
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+#### sabotagens numa cópia: a suíte pega?
+sem sabotagem                                Recorte: verde
+sem sabotagem                                Limpeza: verde
+junção deixa de ser vista                    Recorte: vermelha test_at005_juncao_do_windows_e_atalho
+qualquer marca vira atalho (OneDrive)        Recorte: vermelha test_at005_juncao_do_windows_e_atalho
+prazo volta a 30 s para arquivo grande       Envio: vermelha test_at007_arquivo_grande_tem_prazo_para_subir
+2o Ctrl-C na espera sem sem_sinais           Envio: vermelha test_at013_o_resultado_do_interrompido_nao_perde_para_outro_ctrl_c
+rótulo no meio da coluna                     Limpeza: vermelha test_at003_a_lista_fechada_do_define test_at003_coluna_e_titulo_de_token test_at003_rotulo_em_qualquer_ponto test_at003_senha_na_coluna_e_na_linha_de_baixo
+fim incerto sem aviso                        Limpeza: vermelha test_at003_na_duvida_do_fim_do_caminho_avisa test_at003_o_caminho_acaba_onde_acaba test_at003_sobra_depois_do_caminho_avisa
+cartão sem 'não pega tudo'                   Selo: vermelha test_at006_o_cartao_diz_o_que_a_pessoa_precisa
+cartão sem 'não pega tudo'                   Limpeza: verde
+[exit=0]

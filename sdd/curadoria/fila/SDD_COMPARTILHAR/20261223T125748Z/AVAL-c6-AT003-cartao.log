@@ -1,0 +1,44 @@
+$ cd <temp>/aval6 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B cartao.py
+(N = dígito; dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### cartao — o cartão, comparado item a item com 'O que a limpeza não garante'
+CONFIRMAÇÃO
+
+O que vai
+  Título: Honorários contábeis
+  Tipo: Base de conhecimento
+  Categoria: contabil
+  Biblioteca: http://127.0.0.1:<porta>
+  Arquivos: 2 (69 bytes)
+    honorarios/index.md, 28 bytes
+    honorarios/regras/tabela.md, 41 bytes
+
+O que foi tirado da cópia (os seus originais não mudaram)
+  Não achei nada para tirar. Confira os nomes de cliente mesmo assim.
+
+Quem vai ver
+  Todos os colegas com acesso à biblioteca. Não existe item privado.
+  Eu não consigo tirar do ar depois de publicado: para isso, fale com quem cuida da biblioteca.
+
+⚠️ Antes de dizer sim
+  A limpeza automática não pega tudo. Confira a cópia antes do sim.
+  Nome de cliente ou de pessoa não é achado por programa: confira se sobrou algum.
+  Senha escrita no meio de uma frase ou em formato incomum também pode ter passado.
+  Também podem ter passado: telefone fixo escrito só com números e pasta com nome de cliente em minúscula (/users/nome, ~/projetos/nome, /media/nome).
+  Na coluna ou no título de senha, pode ter saído um código que não era segredo.
+  Onde o relato diz "confira o resto da linha", pode ter sobrado nome ou sumido um pedaço da frase.
+
+SELO: <sha256>
+RESULTADO: CARTAO PRONTO
+→ mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 2 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.
+
+não pega tudo                                                      dito
+nome de pessoa ou cliente                                          dito
+senha em frase, tabela HTML, sem rótulo, com mais texto ao lado    dito
+telefone fixo só com números                                       dito
+/users/nome                                                        dito
+~/projetos/nome                                                    dito
+/media/nome                                                        dito
+frase depois do caminho pode sair, com aviso                       dito
+valor que não é segredo sai                                        dito
+[exit=0]

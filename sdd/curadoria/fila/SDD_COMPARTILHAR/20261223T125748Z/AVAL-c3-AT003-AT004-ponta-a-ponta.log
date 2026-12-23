@@ -1,0 +1,24 @@
+$ cd <temp>/aval3 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s2.py ponta_a_ponta
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### ponta_a_ponta — AT-003/004/007: o que chega ao SERVIDOR com dado que a regra devia tirar
+== enviar · exit 0
+   ✅ Publicado: Honorários contábeis (3 arquivos), 22/12/2026 às 13:39. | Todos os colegas com acesso à biblioteca já podem ver. Para tirar do ar, fale com quem cuida da biblioteca. | RESULTADO: PUBLICADO | → diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador.
+'# FALSO
+   [linha retirada]
+   | Usuario | Senha |
+   |---|---|
+   [linha retirada]
+   [linha retirada]
+   [linha retirada]
+   ver [caminho retirado]
+   win [caminho retirado]
+   mail [e-mail retirado]
+   zap [telefone retirado]
+   tel [telefone retirado]
+   cpf [CPF retirado]**
+   oculto ab sem perguntar 
+   fim
+   '
+originais iguais: True | copia apagada: True | passos: ['abrir', 'consultar', 'criar-rascunho', 'registrar', 'registrar', 'registrar', 'publicar']
+[exit=0]

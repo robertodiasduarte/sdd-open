@@ -1,0 +1,9 @@
+$ cd <temp>/aval3 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s11.py documentos
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### documentos — AT-003: nos .md deste repositório, linhas em que o corte de caminho levou data ou norma
+sdd/features/PLANO_F4_F15_CONSOLIDADO.md 8 data/norma antes 1 depois 0 NAO avisa
+sdd/features/PLANO_F4_F15_CONSOLIDADO.md 9 data/norma antes 1 depois 0 NAO avisa
+sdd/handoffs/HANDOFF_INCORPORAR_STARTER.md 74 data/norma antes 3 depois 2 NAO avisa
+linhas com caminho: 284 · com data ou norma perdida: 3
+[exit=0]

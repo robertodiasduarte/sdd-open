@@ -1,0 +1,26 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g1.py g4
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### g4 — AT-003 G4: rótulo em qualquer ponto do cabeçalho, da primeira célula ou de um título curto
+casos: 10560 · fora do esperado: 672
+  titulo numerado              264 falhas; exemplos:
+        ## 2. senha /  / Falso1234xy  →  ['## 2. senha', '', 'Falso1234xy'] NADA NO RELATO
+        ## 2. token /  / Falso1234xy  →  ['## 2. token', '', 'Falso1234xy'] NADA NO RELATO
+        ## 2. access key /  / Falso1234xy  →  ['## 2. access key', '', 'Falso1234xy'] NADA NO RELATO
+        ## 2. palavra-passe /  / Falso1234xy  →  ['## 2. palavra-passe', '', 'Falso1234xy'] NADA NO RELATO
+  sublinhado                   264 falhas; exemplos:
+        senha / --- / Falso1234xy  →  ['senha', '---', 'Falso1234xy'] NADA NO RELATO
+        token / --- / Falso1234xy  →  ['token', '---', 'Falso1234xy'] NADA NO RELATO
+        access key / --- / Falso1234xy  →  ['access key', '---', 'Falso1234xy'] NADA NO RELATO
+        palavra-passe / --- / Falso1234xy  →  ['palavra-passe', '---', 'Falso1234xy'] NADA NO RELATO
+  celula + descrição longa     72 falhas; exemplos:
+        | Campo | Valor | Uso | / |---|---|---| / | meu_senha | Falso1234xy | usado pelo sistema da folha para enviar os eventos do mês |  →  ['| Campo | Valor | Uso |', '|---|---|---|', '| meu_senha | Falso1234xy | usado pelo sistema da folha para enviar os eventos do mês |'] NADA NO RELATO
+        | Campo | Valor | Uso | / |---|---|---| / | meu_token | Falso1234xy | usado pelo sistema da folha para enviar os eventos do mês |  →  ['| Campo | Valor | Uso |', '|---|---|---|', '| meu_token | Falso1234xy | usado pelo sistema da folha para enviar os eventos do mês |'] NADA NO RELATO
+        | Campo | Valor | Uso | / |---|---|---| / | meu_access_key | Falso1234xy | usado pelo sistema da folha para enviar os eventos do mês |  →  ['| Campo | Valor | Uso |', '|---|---|---|', '| meu_access_key | Falso1234xy | usado pelo sistema da folha para enviar os eventos do mês |'] NADA NO RELATO
+        | Campo | Valor | Uso | / |---|---|---| / | meu_palavra-passe | Falso1234xy | usado pelo sistema da folha para enviar os eventos do mês |  →  ['| Campo | Valor | Uso |', '|---|---|---|', '| meu_palavra-passe | Falso1234xy | usado pelo sistema da folha para enviar os eventos do mês |'] NADA NO RELATO
+  celula em citação            72 falhas; exemplos:
+        > | Campo | Valor | / > |---|---| / > | meu_senha | Falso1234xy |  →  ['> | Campo | Valor |', '> |---|---|', '> | meu_senha | Falso1234xy |'] NADA NO RELATO
+        > | Campo | Valor | / > |---|---| / > | meu_token | Falso1234xy |  →  ['> | Campo | Valor |', '> |---|---|', '> | meu_token | Falso1234xy |'] NADA NO RELATO
+        > | Campo | Valor | / > |---|---| / > | meu_access_key | Falso1234xy |  →  ['> | Campo | Valor |', '> |---|---|', '> | meu_access_key | Falso1234xy |'] NADA NO RELATO
+        > | Campo | Valor | / > |---|---| / > | meu_palavra-passe | Falso1234xy |  →  ['> | Campo | Valor |', '> |---|---|', '> | meu_palavra-passe | Falso1234xy |'] NADA NO RELATO
+[exit=0]

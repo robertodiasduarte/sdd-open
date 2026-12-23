@@ -10,7 +10,7 @@
 | **Feature** | SDD_COMPARTILHAR |
 | **Date** | 2026-12-22 |
 | **Author** | ux-review-command (pipeline autônomo) |
-| **DEFINE** | [DEFINE_SDD_COMPARTILHAR.md](../features/DEFINE_SDD_COMPARTILHAR.md) v1.1 |
+| **DEFINE** | [DEFINE_SDD_COMPARTILHAR.md](./DEFINE_SDD_COMPARTILHAR.md) v1.1 |
 | **Status** | Ready for Design |
 | **Lentes** | 3 recomendações · 1 alerta — não mudam o Status |
 

@@ -1,0 +1,135 @@
+$ cd <temp>/aval7 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g6.py
+(N = dígito, ⏎ = quebra de linha; dado falso com forma de verdadeiro trocado por marcador; linhas cortadas em 330 caracteres)
+celular sem +55: 10080 casos, 0 fora do esperado
+celular com +55: 5040 casos, 0 fora do esperado
+fixo sem +55: 6400 casos, 0 fora do esperado
+fixo com +55: 2880 casos, 0 fora do esperado
+fixo com começo 20NN: 900 casos, 120 fora do esperado
+   NN NNNN-NNNN⏎  =>  NN NNNN-NNNN⏎  NADA NO RELATO
+   | a | NN NNNN-NNNN |⏎  =>  | a | NN NNNN-NNNN |⏎  NADA NO RELATO
+   NN-NNNN-NNNN⏎  =>  NN-NNNN-NNNN⏎  NADA NO RELATO
+   | a | NN-NNNN-NNNN |⏎  =>  | a | NN-NNNN-NNNN |⏎  NADA NO RELATO
+fixo com final 19NN/20NN: 1200 casos, 240 fora do esperado
+   NN NNNN-NNNN⏎  =>  NN NNNN-NNNN⏎  NADA NO RELATO
+   | a | NN NNNN-NNNN |⏎  =>  | a | NN NNNN-NNNN |⏎  NADA NO RELATO
+   NN-NNNN-NNNN⏎  =>  NN-NNNN-NNNN⏎  NADA NO RELATO
+   | a | NN-NNNN-NNNN |⏎  =>  | a | NN-NNNN-NNNN |⏎  NADA NO RELATO
+fixo só com números depois da palavra: 120960 casos, 16416 fora do esperado
+   telefone NNNNNNNNNNN⏎  =>  telefone NNNNNNNNNNN⏎  NADA NO RELATO
+   - telefone NNNNNNNNNNN⏎  =>  - telefone NNNNNNNNNNN⏎  NADA NO RELATO
+   > telefone NNNNNNNNNNN⏎  =>  > telefone NNNNNNNNNNN⏎  NADA NO RELATO
+   | telefone NNNNNNNNNNN |⏎  =>  | telefone NNNNNNNNNNN |⏎  NADA NO RELATO
+   **telefone** NNNNNNNNNNN⏎  =>  **telefone** NNNNNNNNNNN⏎  NADA NO RELATO
+   telefone: NNNNNNNNNNN⏎  =>  telefone: NNNNNNNNNNN⏎  NADA NO RELATO
+   - telefone: NNNNNNNNNNN⏎  =>  - telefone: NNNNNNNNNNN⏎  NADA NO RELATO
+   > telefone: NNNNNNNNNNN⏎  =>  > telefone: NNNNNNNNNNN⏎  NADA NO RELATO
+   | telefone: NNNNNNNNNNN |⏎  =>  | telefone: NNNNNNNNNNN |⏎  NADA NO RELATO
+   **telefone**: NNNNNNNNNNN⏎  =>  **telefone**: NNNNNNNNNNN⏎  NADA NO RELATO
+   telefone:NNNNNNNNNNN⏎  =>  telefone:NNNNNNNNNNN⏎  NADA NO RELATO
+   - telefone:NNNNNNNNNNN⏎  =>  - telefone:NNNNNNNNNNN⏎  NADA NO RELATO
+   > telefone:NNNNNNNNNNN⏎  =>  > telefone:NNNNNNNNNNN⏎  NADA NO RELATO
+   | telefone:NNNNNNNNNNN |⏎  =>  | telefone:NNNNNNNNNNN |⏎  NADA NO RELATO
+   **telefone**:NNNNNNNNNNN⏎  =>  **telefone**:NNNNNNNNNNN⏎  NADA NO RELATO
+   telefone - NNNNNNNNNNN⏎  =>  telefone - NNNNNNNNNNN⏎  NADA NO RELATO
+   - telefone - NNNNNNNNNNN⏎  =>  - telefone - NNNNNNNNNNN⏎  NADA NO RELATO
+   > telefone - NNNNNNNNNNN⏎  =>  > telefone - NNNNNNNNNNN⏎  NADA NO RELATO
+   | telefone - NNNNNNNNNNN |⏎  =>  | telefone - NNNNNNNNNNN |⏎  NADA NO RELATO
+   **telefone** - NNNNNNNNNNN⏎  =>  **telefone** - NNNNNNNNNNN⏎  NADA NO RELATO
+   telefone = NNNNNNNNNNN⏎  =>  telefone = NNNNNNNNNNN⏎  NADA NO RELATO
+   - telefone = NNNNNNNNNNN⏎  =>  - telefone = NNNNNNNNNNN⏎  NADA NO RELATO
+   > telefone = NNNNNNNNNNN⏎  =>  > telefone = NNNNNNNNNNN⏎  NADA NO RELATO
+   | telefone = NNNNNNNNNNN |⏎  =>  | telefone = NNNNNNNNNNN |⏎  NADA NO RELATO
+   **telefone** = NNNNNNNNNNN⏎  =>  **telefone** = NNNNNNNNNNN⏎  NADA NO RELATO
+   telefone  NNNNNNNNNNN⏎  =>  telefone  NNNNNNNNNNN⏎  NADA NO RELATO
+   - telefone  NNNNNNNNNNN⏎  =>  - telefone  NNNNNNNNNNN⏎  NADA NO RELATO
+   > telefone  NNNNNNNNNNN⏎  =>  > telefone  NNNNNNNNNNN⏎  NADA NO RELATO
+   | telefone  NNNNNNNNNNN |⏎  =>  | telefone  NNNNNNNNNNN |⏎  NADA NO RELATO
+   **telefone**  NNNNNNNNNNN⏎  =>  **telefone**  NNNNNNNNNNN⏎  NADA NO RELATO
+   telefone: **NNNNNNNNNNN⏎  =>  telefone: **NNNNNNNNNNN⏎  NADA NO RELATO
+   - telefone: **NNNNNNNNNNN⏎  =>  - telefone: **NNNNNNNNNNN⏎  NADA NO RELATO
+   > telefone: **NNNNNNNNNNN⏎  =>  > telefone: **NNNNNNNNNNN⏎  NADA NO RELATO
+   | telefone: **NNNNNNNNNNN |⏎  =>  | telefone: **NNNNNNNNNNN |⏎  NADA NO RELATO
+   **telefone**: **NNNNNNNNNNN⏎  =>  **telefone**: **NNNNNNNNNNN⏎  NADA NO RELATO
+   telefone** NNNNNNNNNNN⏎  =>  telefone** NNNNNNNNNNN⏎  NADA NO RELATO
+   - telefone** NNNNNNNNNNN⏎  =>  - telefone** NNNNNNNNNNN⏎  NADA NO RELATO
+   > telefone** NNNNNNNNNNN⏎  =>  > telefone** NNNNNNNNNNN⏎  NADA NO RELATO
+   | telefone** NNNNNNNNNNN |⏎  =>  | telefone** NNNNNNNNNNN |⏎  NADA NO RELATO
+   **telefone**** NNNNNNNNNNN⏎  =>  **telefone**** NNNNNNNNNNN⏎  NADA NO RELATO
+barra: 2 números: 93312 casos, 0 fora do esperado
+barra: 3 e 4 números: 12000 casos, 172 fora do esperado
+   > (NN) NNNN-NNNN / NNNN/NN NNNN NNNN⏎  =>  > [telefone retirado] / NNNN/NN NNNN NNNN⏎  ['telefone']
+   | x | NN-NNNNN-NNNN/NNNN/NN-NNNN-NNNN⏎  =>  | x | [telefone retirado]/NNNN/NN-NNNN-NNNN⏎  ['telefone']
+   > (NN)NNNNN NNNN/NNNN/NN NNNN-NNNN / +NN NN NNNN-NNNN⏎  =>  > [telefone retirado]/NNNN/NN NNNN-NNNN / [telefone retirado]⏎  ['telefone']
+   | x | (NN) NNNN NNNN/NNNNNNNNNN/NN NNNNNNNNN/NN NNNN NNNN⏎  =>  | x | [telefone retirado] [CPF retirado] NNNN NNNN⏎  ['CPF', 'telefone']
+   > NN-NNNN-NNNN/NN NNNNN NNNN / NNNN/NN NNNN-NNNN⏎  =>  > [telefone retirado] / NNNN/NN NNNN-NNNN⏎  ['telefone']
+   > NNNNNNN-NNNN / NNNN/NN NNNNN-NNNN / NNNNNNNNNN⏎  =>  > [telefone retirado] / NNNN/NN [telefone retirado]⏎  ['telefone']
+   Fone: NN-NNNNN-NNNN / NN-NNNN-NNNN / NNNN/NN NNNNN-NNNN⏎  =>  Fone: [telefone retirado] / NNNN/NN [telefone retirado]⏎  ['telefone']
+   > NN-NNNN-NNNN/NNNN/NN NNNN-NNNN / NN NNNNN NNNN⏎  =>  > [telefone retirado]/NNNN/NN NNNN-NNNN / [telefone retirado]⏎  ['telefone']
+   NN NNNNN - NNNN/NN-NNNN-NNNN / NNNNNNNNN/NN NNNNNNNN⏎  =>  [telefone retirado] / [CPF retirado] NNNNNNNN⏎  ['CPF', 'telefone']
+   > (NN) NNNNN-NNNN / NNNN/NNNN/NN-NNNNN-NNNN⏎  =>  > [telefone retirado]/NNNN/NN-NNNNN-NNNN⏎  ['telefone']
+   - (NN)NNNNNNNNN / NNNN/NN NNNNN-NNNN/NNNN NNNN⏎  =>  - [telefone retirado] / NNNN/NN [telefone retirado]⏎  ['telefone']
+   NN NNNNN - NNNN/NNNNN-NNNN/(NN)NNNNNNNNN / NN NNNN-NNNN⏎  =>  [telefone retirado]/(NN)[CPF retirado] NNNN-NNNN⏎  ['CPF', 'telefone']
+   | x | NN NNNNNNNNN / (NN) NNNN-NNNN/NNNN/NN NNNNN-NNNN⏎  =>  | x | [telefone retirado]/NNNN/NN [telefone retirado]⏎  ['telefone']
+   - NNNNNNN-NNNN / +NNNNNNNNNNNNN/NN NNNNNNNNN/NN NNNNNNNNN⏎  =>  - [telefone retirado] [CPF retirado] NNNNNNNNN⏎  ['CPF', 'telefone']
+   Fone: NN NNNNNNNNN/NNNN/NN NNNN-NNNN/(NN)NNNNNNNN⏎  =>  Fone: NN NNNNNNNNN/NNNN/NN NNNN-NNNN/[telefone retirado]⏎  ['telefone']
+   Fone: (NN) NNNNN NNNN/NNNNNNN-NNNN / NNNN/NN NNNNN-NNNN⏎  =>  Fone: [telefone retirado] / NNNN/NN [telefone retirado]⏎  ['telefone']
+   (NN) NNNNNNNNN / NNNN/NN NNNNN NNNN⏎  =>  [telefone retirado] / NNNN/NN NNNNN NNNN⏎  ['telefone']
+   Fone: NN-NNNNN NNNN / NNNN/NN-NNNN-NNNN/+NN (NN) NNNNN-NNNN⏎  =>  Fone: [telefone retirado] / NNNN/NN-NNNN-NNNN/+NN [telefone retirado]⏎  ['telefone']
+   (NN) NNNNNNNNN / NNNN/NN NNNN-NNNN/NNNNN NNNN⏎  =>  [telefone retirado] / NNNN/NN NNNN-NNNN/NNNNN NNNN⏎  ['telefone']
+   - NN NNNNN-NNNN / NN NNNNNNNN / NNNN/NN NNNN-NNNN⏎  =>  - [telefone retirado] / NNNN/NN NNNN-NNNN⏎  ['telefone']
+   | x | (NN) NNNNN NNNN/NNNN/NN-NNNNN-NNNN/NNNN-NNNN⏎  =>  | x | [telefone retirado]/NNNN/NN-NNNNN-NNNN/NNNN-NNNN⏎  ['telefone']
+   > NNNNNNN-NNNN/NNNNNNN-NNNN / NNNN/NN NNNN-NNNN⏎  =>  > [telefone retirado] / NNNN/NN NNNN-NNNN⏎  ['telefone']
+   Fone: +NN NN NNNNN-NNNN/NNNN/NN-NNNN-NNNN⏎  =>  Fone: [telefone retirado]/NNNN/NN-NNNN-NNNN⏎  ['telefone']
+   > +NN NN NNNNN-NNNN/NNNN/NN NNNN-NNNN/NN NNNNN NNNN⏎  =>  > [telefone retirado]/NNNN/NN NNNN-NNNN/NN NNNNN NNNN⏎  ['telefone']
+   NNNNNNNNNNN / NNNN/NN-NNNN-NNNN⏎  =>  [telefone retirado] / NNNN/NN-NNNN-NNNN⏎  ['telefone']
+   NN NNNNN NNNN/NNNN/NN-NNNN-NNNN/(NNN) NNNN-NNNN⏎  =>  [telefone retirado]/NNNN/NN-NNNN-NNNN/[telefone retirado]⏎  ['telefone']
+   (NN)-NNNN-NNNN/NNNN/NN-NNNN-NNNN⏎  =>  [telefone retirado]/NNNN/NN-NNNN-NNNN⏎  ['telefone']
+   Fone: NN NNNNN NNNN / NN-NNNN-NNNN / NNNN/NN-NNNN-NNNN⏎  =>  Fone: [telefone retirado] / NNNN/NN-NNNN-NNNN⏎  ['telefone']
+   - (NN) NNNN-NNNN/NNNN/NN NNNNNNNN / +NN (NN) NNNNN-NNNN⏎  =>  - [telefone retirado]/NNNN/NN NNNNNNNN / [telefone retirado]⏎  ['telefone']
+   Fone: (NN) N-NNNN-NNNN / NNNN/NN NNNN NNNN/NN NNNNNNNN⏎  =>  Fone: [telefone retirado] / NNNN/NN NNNN NNNN/NN NNNNNNNN⏎  ['telefone']
+   > (NN) NNNNN NNNN/NN NNNNNNNN/NNNN/NN NNNNN-NNNN⏎  =>  > [telefone retirado]/NNNN/NN [telefone retirado]⏎  ['telefone']
+   > +NN NN NNNN-NNNN/NNNN/NN NNNNNNNN / NN NNNNNNNNN⏎  =>  > [telefone retirado]/NNNN/NN NNNNNNNN / [telefone retirado]⏎  ['telefone']
+   - (NN) NNNN-NNNN / NNNN/NN NNNNN NNNN⏎  =>  - [telefone retirado] / NNNN/NN NNNNN NNNN⏎  ['telefone']
+   (NN) NNNN NNNN / NNNNNN-NNNN / NN NNNNNNNNN / NN NNNN NNNN⏎  =>  [telefone retirado] / NN [CPF retirado] NNNN NNNN⏎  ['CPF', 'telefone']
+   +NNNNNNNNNNNNN/NNNN/NN NNNNN NNNN⏎  =>  [telefone retirado]/NNNN/NN NNNNN NNNN⏎  ['telefone']
+   Fone: (NN) NNNNN - NNNN / (NNN) NNNNN-NNNN/NNNN/NN NNNN-NNNN⏎  =>  Fone: [telefone retirado]/NNNN/NN NNNN-NNNN⏎  ['telefone']
+   > (NN)-NNNNN-NNNN / (NNN) NNNNN-NNNN/NNNN/NN-NNNN-NNNN⏎  =>  > [telefone retirado]/NNNN/NN-NNNN-NNNN⏎  ['telefone']
+   (NN)-NNNNN-NNNN/(NN) NNNNN-NNNN/NNNNNNNNN / NN NNNN-NNNN⏎  =>  [telefone retirado]/[CPF retirado] NNNN-NNNN⏎  ['CPF', 'telefone']
+   - NN-NNNNN-NNNN / NNNN/NNNN/NN NNNNN-NNNN⏎  =>  - [telefone retirado]/NNNN/NN [telefone retirado]⏎  ['telefone']
+   > (NN)NNNNN NNNN/+NNNNNNNNNNNN/NN NNNNNNNNN/NN NNNN-NNNN⏎  =>  > [telefone retirado] [CPF retirado] NNNN-NNNN⏎  ['CPF', 'telefone']
+barra depois do número de exemplo ou de número que não sai: 60 casos, 10 fora do esperado
+   (NN) NNNN-NNNN/NNNNNNNNNNN⏎  =>  (NN) NNNN-NNNN/NNNNNNNNNNN⏎  NADA NO RELATO
+   NN NNNNN-NNNN/NNNNNNNNNNN⏎  =>  NN NNNNN-NNNN/NNNNNNNNNNN⏎  NADA NO RELATO
+   NNNN NNN NNNN/NNNNNNNNNNN⏎  =>  NNNN NNN NNNN/NNNNNNNNNNN⏎  NADA NO RELATO
+   NNNN-NNNN/NNNNNNNNNNN⏎  =>  NNNN-NNNN/NNNNNNNNNNN⏎  NADA NO RELATO
+   NNNN/NNNNNNNNNNN⏎  =>  NNNN/NNNNNNNNNNN⏎  NADA NO RELATO
+encostado (celular e fixo com separador): 720 casos, 44 fora do esperado
+   _NN NNNN-NNNN_⏎  =>  _NN NNNN-NNNN_⏎  NADA NO RELATO
+   __NN NNNN-NNNN__⏎  =>  __NN NNNN-NNNN__⏎  NADA NO RELATO
+   N.NN NNNN-NNNN⏎  =>  N.NN NNNN-NNNN⏎  NADA NO RELATO
+   NN/NN/NNNN,NN NNNN-NNNN⏎  =>  NN/NN/NNNN,NN NNNN-NNNN⏎  NADA NO RELATO
+   _NN NNNNN-NNNN_⏎  =>  _NN NNNNN-NNNN_⏎  NADA NO RELATO
+   __NN NNNNN-NNNN__⏎  =>  __NN NNNNN-NNNN__⏎  NADA NO RELATO
+   _NN-NNNN-NNNN_⏎  =>  _NN-NNNN-NNNN_⏎  NADA NO RELATO
+   __NN-NNNN-NNNN__⏎  =>  __NN-NNNN-NNNN__⏎  NADA NO RELATO
+   N.NN-NNNN-NNNN⏎  =>  N.NN-NNNN-NNNN⏎  NADA NO RELATO
+   NN/NN/NNNN,NN-NNNN-NNNN⏎  =>  NN/NN/NNNN,NN-NNNN-NNNN⏎  NADA NO RELATO
+   _NN-NNNNN-NNNN_⏎  =>  _NN-NNNNN-NNNN_⏎  NADA NO RELATO
+   __NN-NNNNN-NNNN__⏎  =>  __NN-NNNNN-NNNN__⏎  NADA NO RELATO
+   N.NN-NNNNN-NNNN⏎  =>  N.NN-NNNNN-NNNN⏎  NADA NO RELATO
+   NN/NN/NNNN,NN-NNNNN-NNNN⏎  =>  NN/NN/NNNN,NN-NNNNN-NNNN⏎  NADA NO RELATO
+   _NN NNNN NNNN_⏎  =>  _NN NNNN NNNN_⏎  NADA NO RELATO
+   __NN NNNN NNNN__⏎  =>  __NN NNNN NNNN__⏎  NADA NO RELATO
+   N.NN NNNN NNNN⏎  =>  N.NN NNNN NNNN⏎  NADA NO RELATO
+   NN/NN/NNNN,NN NNNN NNNN⏎  =>  NN/NN/NNNN,NN NNNN NNNN⏎  NADA NO RELATO
+   _NN NNNNN NNNN_⏎  =>  _NN NNNNN NNNN_⏎  NADA NO RELATO
+   __NN NNNNN NNNN__⏎  =>  __NN NNNNN NNNN__⏎  NADA NO RELATO
+   N.NN NNNNN NNNN⏎  =>  N.NN NNNNN NNNN⏎  NADA NO RELATO
+   NN/NN/NNNN,NN NNNNN NNNN⏎  =>  NN/NN/NNNN,NN NNNNN NNNN⏎  NADA NO RELATO
+espaço de Word (NBSP) e traço largo — fora da lista, só informação: 8 casos, 6 fora do esperado
+   (NN) NNNN-NNNN⏎  =>  (NN) NNNN-NNNN⏎  NADA NO RELATO
+   (NN) NNNN–NNNN⏎  =>  (NN) NNNN–NNNN⏎  NADA NO RELATO
+   (NN) NNNNN‑NNNN⏎  =>  (NN) NNNNN‑NNNN⏎  NADA NO RELATO
+exemplo <telefone FALSO> fica: 6 casos, 1 fora do esperado
+   +NN NN NNNNN-NNNN⏎  =>  [telefone retirado]⏎  ['telefone']
+[exit=0]

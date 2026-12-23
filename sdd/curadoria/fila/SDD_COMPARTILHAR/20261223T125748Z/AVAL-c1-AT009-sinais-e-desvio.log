@@ -1,0 +1,62 @@
+$ cd <temp>/aval1 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s3.py sinais descartar_na_espera desvio cabecalhos
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### sinais — AT-009/011: sinal em cada passo, 1x e 2x; estado em disco, registro e frase
+consultar      1x SIGINT  rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado', 'interrompido'] | disco/saida: ['codigo-terminal codigo.json 0o600'] | traceback: False
+consultar      1x SIGTERM rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado', 'interrompido'] | disco/saida: ['codigo-terminal codigo.json 0o600'] | traceback: False
+consultar      2x SIGINT  rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado'] | disco/saida: ['codigo-terminal codigo.json 0o600'] | traceback: False
+consultar      2x SIGTERM rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado'] | disco/saida: ['codigo-terminal codigo.json 0o600'] | traceback: False
+criar-rascunho 1x SIGINT  rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado', 'interrompido'] | disco/saida: nada | traceback: False
+criar-rascunho 1x SIGTERM rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado', 'interrompido'] | disco/saida: nada | traceback: False
+criar-rascunho 2x SIGINT  rc -2 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado', 'interrompido'] | disco/saida: nada | traceback: False
+criar-rascunho 2x SIGTERM rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado'] | disco/saida: nada | traceback: False
+registrar      1x SIGINT  rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado', 'interrompido'] | disco/saida: nada | traceback: False
+registrar      1x SIGTERM rc 1 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado', 'interrompido'] | disco/saida: nada | traceback: False
+registrar      2x SIGINT  rc -2 | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | KeyboardInterrupt | registro ['iniciado', 'interrompido'] | disco/saida: nada | traceback: False
+registrar      2x SIGTERM rc -15 | 🛑 Nada foi publicado. | RESULTADO: INTERROMPIDO | → a cópia limpa ficou guardada; retome pelo mesmo comando. | registro ['iniciado', 'interrompido'] | disco/saida: nada | traceback: False
+publicar       1x SIGINT  rc 3 | ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título na bibliote | registro ['iniciado', 'publicando', 'nao_se_sabe'] | disco/saida: nada | traceback: False
+publicar       1x SIGTERM rc 3 | ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título na bibliote | registro ['iniciado', 'publicando', 'nao_se_sabe'] | disco/saida: nada | traceback: False
+publicar       2x SIGINT  rc -2 | RESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode | registro ['iniciado', 'publicando', 'nao_se_sabe'] | disco/saida: nada | traceback: False
+publicar       2x SIGTERM rc -2 |   File "<temp> | registro ['iniciado', 'publicando', 'nao_se_sabe'] | disco/saida: nada | traceback: True
+
+#### descartar_na_espera — pessoa descarta enquanto o enviar espera em segundo plano
+descartar 0 ✅ Cópia apagada. Os seus originais não mudaram e nada foi publicado agora. | RESULTADO: DESCARTADO | → para publicar depois, prepare de novo.
+enviar: 🛑 Algo falhou aqui no computador (FileNotFoundError). | 🛑 Nada foi publicado. | RESULTADO: PAROU | → tente de novo; se repetir, conte a quem cuida do SDD Open o nome entre parênteses. 1 publicados: [] registro ['iniciado', 'interrompido'] disco nada ['.gitignore', 'registro.jsonl']
+
+#### desvio — AT-<número FALSO: 15 dígitos> em cada passo para outro servidor
+abrir 301 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+abrir 302 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+abrir 303 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+abrir 307 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+abrir 308 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia e a confirmação continuam valendo. | outro servidor recebeu 0
+consultar 301 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+consultar 302 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+consultar 303 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+consultar 307 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+consultar 308 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 301 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 302 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 303 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 307 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+criar-rascunho 308 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 301 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 302 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 303 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 307 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+registrar 308 rc 1 🛑 Nada foi publicado. | RESULTADO: RECUSADO | → explique à pessoa e siga o conserto; a cópia limpa ficou guardada. | outro servidor recebeu 0
+publicar 301 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+publicar 302 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+publicar 303 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+publicar 307 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+publicar 308 rc 3 ESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes. | outro servidor recebeu 0
+disco nada
+
+#### cabecalhos — AT-009: Authorization só nos 3 passos; User-Agent
+abrir sem login sdd-compartilhar/1.0.0 ['acao', 'agente']
+consultar sem login sdd-compartilhar/1.0.0 ['acao', 'codigo_terminal']
+criar-rascunho login sdd-compartilhar/1.0.0 ['acao', 'tipo', 'titulo', 'categoria_slug']
+registrar login sdd-compartilhar/1.0.0 ['acao', 'artefato_id', 'nome_arquivo', 'conteudo_base64']
+registrar login sdd-compartilhar/1.0.0 ['acao', 'artefato_id', 'nome_arquivo', 'conteudo_base64']
+publicar login sdd-compartilhar/1.0.0 ['acao', 'artefato_id']
+disco nada
+[exit=0]

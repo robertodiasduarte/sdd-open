@@ -1,0 +1,329 @@
+$ SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at003_a_lista_fechada_do_define -k test_at006 test_f80_compartilhar
+F..
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## 2. senha\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## 2. senha\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### 1.2. Novo senha\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### 1.2. Novo senha\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## Qual senha?\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## Qual senha?\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo senha\\n------\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo senha\n------\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo senha\\n===\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo senha\n===\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### senha\\n\\n\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### senha\n\n\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'| MEU_senha | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '| MEU_senha | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'> | Campo | Valor |\\n> |---|---|\\n> | meu_senha | Falso1234xy |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '> | Campo | Valor |\n> |---|---|\n> | meu_senha | Falso1234xy |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## 2. password\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## 2. password\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### 1.2. Novo password\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### 1.2. Novo password\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## Qual password?\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## Qual password?\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo password\\n------\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo password\n------\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo password\\n===\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo password\n===\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### password\\n\\n\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### password\n\n\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'| MEU_password | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '| MEU_password | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'> | Campo | Valor |\\n> |---|---|\\n> | meu_password | Falso1234xy |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '> | Campo | Valor |\n> |---|---|\n> | meu_password | Falso1234xy |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## 2. token\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## 2. token\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### 1.2. Novo token\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### 1.2. Novo token\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## Qual token?\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## Qual token?\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo token\\n------\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo token\n------\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo token\\n===\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo token\n===\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### token\\n\\n\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### token\n\n\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'| MEU_token | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '| MEU_token | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'> | Campo | Valor |\\n> |---|---|\\n> | meu_token | Falso1234xy |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '> | Campo | Valor |\n> |---|---|\n> | meu_token | Falso1234xy |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## 2. api key\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## 2. api key\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### 1.2. Novo api key\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### 1.2. Novo api key\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## Qual api key?\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## Qual api key?\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo api key\\n------\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo api key\n------\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo api key\\n===\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo api key\n===\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### api key\\n\\n\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### api key\n\n\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'| MEU_api key | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '| MEU_api key | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'> | Campo | Valor |\\n> |---|---|\\n> | meu_api key | Falso1234xy |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '> | Campo | Valor |\n> |---|---|\n> | meu_api key | Falso1234xy |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## 2. access key\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## 2. access key\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### 1.2. Novo access key\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### 1.2. Novo access key\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## Qual access key?\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## Qual access key?\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo access key\\n------\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo access key\n------\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo access key\\n===\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo access key\n===\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### access key\\n\\n\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### access key\n\n\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'| MEU_access key | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '| MEU_access key | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'> | Campo | Valor |\\n> |---|---|\\n> | meu_access key | Falso1234xy |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '> | Campo | Valor |\n> |---|---|\n> | meu_access key | Falso1234xy |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## 2. secret\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## 2. secret\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### 1.2. Novo secret\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### 1.2. Novo secret\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## Qual secret?\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## Qual secret?\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo secret\\n------\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo secret\n------\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo secret\\n===\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo secret\n===\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### secret\\n\\n\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### secret\n\n\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'| MEU_secret | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '| MEU_secret | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'> | Campo | Valor |\\n> |---|---|\\n> | meu_secret | Falso1234xy |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '> | Campo | Valor |\n> |---|---|\n> | meu_secret | Falso1234xy |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## 2. palavra-passe\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## 2. palavra-passe\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### 1.2. Novo palavra-passe\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### 1.2. Novo palavra-passe\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## Qual palavra-passe?\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## Qual palavra-passe?\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo palavra-passe\\n------\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo palavra-passe\n------\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo palavra-passe\\n===\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo palavra-passe\n===\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### palavra-passe\\n\\n\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### palavra-passe\n\n\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'| MEU_palavra-passe | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '| MEU_palavra-passe | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'> | Campo | Valor |\\n> |---|---|\\n> | meu_palavra-passe | Falso1234xy |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '> | Campo | Valor |\n> |---|---|\n> | meu_palavra-passe | Falso1234xy |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## 2. credencial\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## 2. credencial\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### 1.2. Novo credencial\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### 1.2. Novo credencial\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'## Qual credencial?\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '## Qual credencial?\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo credencial\\n------\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo credencial\n------\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'Novo credencial\\n===\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in 'Novo credencial\n===\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'### credencial\\n\\n\\n\\nFalso1234xy'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '### credencial\n\n\n\nFalso1234xy\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'| MEU_credencial | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '| MEU_credencial | Falso1234xy | usado pela folha, pelo portal do cliente e pela rotina que roda toda noite |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G4', texto="'> | Campo | Valor |\\n> |---|---|\\n> | meu_credencial | Falso1234xy |'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falso1234xy' unexpectedly found in '> | Campo | Valor |\n> |---|---|\n> | meu_credencial | Falso1234xy |\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'Tel.(11) 3456-4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in 'Tel.(11) 3456-4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'Padaria,(11) 3456-4321,ativo'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in 'Padaria,(11) 3456-4321,ativo\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'Maria -(11) 3456-4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in 'Maria -(11) 3456-4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'(11) 3456-4321/4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in '(11) 3456-4321/4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'(11) 98765-4321/4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in '(11) 98765-4321/4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'(11) 3456-4321/3456-4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in '(11) 3456-4321/3456-4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'(11) 98765-4321/98765-4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in '(11) 98765-4321/98765-4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'(11) 3456-4321 / 3456-4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in '[telefone retirado] / 3456-4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'(11) 3456-4321/(11) 3456-4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in '(11) 3456-4321/(11) 3456-4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'(11) 98765-4321/(11) 98765-4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in '(11) 98765-4321/(11) [telefone retirado]\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'Telefone: 1134564321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in 'Telefone: 1134564321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'fone 11 34564321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in 'fone 11 34564321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'Tel. 113456-4321'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in 'Tel. 113456-4321\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'Padaria,<n>,x'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in 'Padaria,<n>,x\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G6', texto="'11 98765-4321-Maria'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: '4321' unexpectedly found in '11 98765-4321-Maria\n'
+
+FAIL: test_at003_a_lista_fechada_do_define (test_f80_compartilhar.Limpeza) (forma='G7', texto="'ver \\\\\\\\192.168.0.10\\\\Clientes/Padaria Falsa/c.pdf'")
+G1 a G7 saem e K1 a K4 ficam: é por esta lista que o AT-003 é julgado.
+AssertionError: 'Falsa' unexpectedly found in 'ver \\\\192.168.0.10\\Clientes/Padaria Falsa/c.pdf\n'
+
+FAIL: test_at006_o_cartao_diz_o_que_a_pessoa_precisa (test_f80_compartilhar.Selo)
+AssertionError: 'telefone fixo escrito só com números' not found in 'CONFIRMAÇÃO\n\nO que vai\n  Título: Honorários contábeis\n  Tipo: Base de conhecimento\n  Descrição: Uma descrição\n  Categoria: contabil\n  Biblioteca: http://127.0.0.1:60507\n  Arquivos: 14 (93 bytes)\n    honorarios/index.md, 28 bytes\n    honorarios/n00.md, 2 bytes\n    honorarios/n01.md, 2 bytes\n    honorarios/n02.md, 2 bytes\n    honorarios/n03.md, 2 bytes\n    honorarios/n04.md, 2 bytes\n    honorarios/n05.md, 2 bytes\n    honorarios/n06.md, 2 bytes\n    honorarios/n07.md, 2 bytes\n    honorarios/n08.md, 2 bytes\n    e mais 4 (me peça a lista inteira)\n\nO que foi tirado da cópia (os seus originais não mudaram)\n  Não achei nada para tirar. Confira os nomes de cliente mesmo assim.\n\nQuem vai ver\n  Todos os colegas com acesso à biblioteca. Não existe item privado.\n  Eu não consigo tirar do ar depois de publicado: para isso, fale com quem cuida da biblioteca.\n\n⚠️ Antes de dizer sim\n  A limpeza automática não pega tudo. Confira a cópia antes do sim.\n  Nome de cliente ou de pessoa não é achado por programa: confira se sobrou algum.\n  Senha escrita no meio de uma frase ou em formato incomum também pode ter passado.\n  Onde o relato diz "confira o resto da linha", pode ter sobrado nome ou sumido um pedaço da frase.\n\nSELO: ef83ac3193d29b2e59830c9e865bd5882b4d3e5f52ff50dafbfcd0d142209d6a\nRESULTADO: CARTAO PRONTO\n→ mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 14 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.\n'
+
+Ran 4 tests in 3.722s
+
+FAILED (failures=81)
+[exit=1]

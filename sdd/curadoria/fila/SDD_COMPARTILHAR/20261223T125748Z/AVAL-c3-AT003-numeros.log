@@ -1,0 +1,47 @@
+$ cd <temp>/aval3 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s8.py numeros
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### numeros — AT-003: número inválido, data, norma e telefone
+CPF inválido começado por 0 : cortados sem ponto 0 de 3000; com ponto 0 de 500; válidos que sobram 0 de 1000
+CPF inválido começado por qualquer : cortados sem ponto 194 de 3000; com ponto 0 de 500; válidos que sobram 0 de 1000
+'Resolu\xe7\xe3o <número FALSO: 11 dígitos>' fica []
+'Contrato <número FALSO: 11 dígitos>'       fica []
+'IN 2.121/2022'                fica []
+'Lei 14.133/2021'              fica []
+'NBC TG 47 (R2)'               fica []
+'<número FALSO: 12 dígitos>'             fica []
+'22/12/2026'                   fica []
+'22.12.2026'                   fica []
+'v2.67.0'                      fica []
+'Lei 13.709/2018, art. 5'      fica []
+'ISO 27001:2022'               fica []
+'EC 132/2023'                  fica []
+'LC 214/2025'                  fica []
+'processo <número FALSO: 10 dígitos>'        fica []
+'CNAE 6920-6/01'               fica []
+'NCM 8471.30.12'               fica []
+'fulano@example.com'           fica []
+'R$ 1.234.567,89'              fica []
+'Conv\xeanio ICMS 142/2018'    fica []
+'protocolo <número FALSO: 12 dígitos>'      fica []
+'CFOP 5102 6102'               fica []
+'<número FALSO: 10 dígitos>'                 fica []
+'de 2020 a <telefone FALSO>'          fica []
+'CEP 01310-100'                fica []
+'IP <número FALSO: 10 dígitos>'             fica []
+'<número FALSO: 13 dígitos>'                fica []
+fone FALSO forma <número FALSO: 12 dígitos>             saiu
+fone FALSO forma (<número FALSO: 11 dígitos>            saiu
+fone FALSO forma <número FALSO: 11 dígitos>              saiu
+fone FALSO forma <número FALSO: 11 dígitos>                saiu
+fone FALSO forma +<número FALSO: 13 dígitos>          saiu
+fone FALSO forma 9xx<número FALSO: 10 dígitos>            saiu
+fone FALSO forma (<número FALSO: 10 dígitos>             saiu
+fone FALSO forma <número FALSO: 10 dígitos>               saiu
+fone FALSO forma wa.me/<número FALSO: 13 dígitos>        saiu
+fone FALSO forma <número FALSO: 11 dígitos>              saiu
+fone FALSO forma <número FALSO: 11 dígitos>              SOBRA
+fone FALSO forma (<número FALSO: 11 dígitos>            saiu
+fone FALSO forma +<número FALSO: 11 dígitos>            saiu
+fone FALSO forma <número FALSO: 12 dígitos>               SOBRA
+[exit=0]

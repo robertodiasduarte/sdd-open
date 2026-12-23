@@ -1,0 +1,37 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f80_compartilhar.<Classe>   (uma por vez, em paralelo)
+## Configuracao
+Ran 4 tests in 6.822s
+OK
+exit=0
+## Envio
+Ran 15 tests in 47.638s
+OK
+exit=0
+## Limpeza
+Ran 15 tests in 40.054s
+OK
+exit=0
+## Pacote
+Ran 5 tests in 27.459s
+OK
+exit=0
+## Recorte
+Ran 8 tests in 14.644s
+OK
+exit=0
+## Recusas
+Ran 3 tests in 25.290s
+OK
+exit=0
+## Registro
+Ran 9 tests in 21.482s
+OK
+exit=0
+## Selo
+Ran 3 tests in 9.679s
+OK
+exit=0
+## SemResposta
+Ran 10 tests in 47.475s
+OK
+exit=0

@@ -1,0 +1,43 @@
+$ cd <temp>/aval3 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s7.py restos restos_ponta
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### restos — AT-003: o que ainda SOBRA depois dos consertos (senha, caminho)
+coluna Nova senha                saiu   ['chave ou senha']         '| Usuario | Nova senha |\n|---|---|\n[linha retirada]'
+coluna Usuario/Senha             saiu   ['chave ou senha']         '| Sistema | Login/Senha |\n|---|---|\n[linha retirada]'
+coluna A senha                   saiu   ['chave ou senha']         '| Sistema | A senha |\n|---|---|\n[linha retirada]'
+coluna com emoji                 saiu   ['chave ou senha']         '| Sistema | \U0001f511 Senha |\n|---|---|\n[linha retirada]'
+coluna Senha                     saiu   ['chave ou senha']         '| Sistema | Senha |\n|---|---|\n[linha retirada]'
+coluna Senha do ERP              saiu   ['chave ou senha']         '| Sistema | Senha do ERP |\n|---|---|\n[linha retirada]'
+celula Nova senha                saiu   ['chave ou senha']         '[linha retirada]'
+tabela sem barra na ponta        saiu   ['chave ou senha']         'Sistema | Senha\n---|---\n[linha retirada]'
+titulo Senha                     saiu   ['chave ou senha']         '### Senha\n[linha retirada]'
+negrito e linha de baixo         saiu   ['chave ou senha']         '**Senha**\n[linha retirada]'
+negrito com : e linha de baixo   saiu   ['chave ou senha']         '**Senha:**\n[linha retirada]'
+linha em branco no meio          saiu   ['chave ou senha']         'Senha:\n\n[linha retirada]'
+cerca embaixo                    saiu   ['chave ou senha']         'Senha:\n```\n[linha retirada]\n```'
+item embaixo                     saiu   ['chave ou senha']         '- Senha:\n[linha retirada]'
+usuario e senha                  saiu   ['chave ou senha']         '[linha retirada]'
+senha entre <>                   saiu   ['chave ou senha']         '[linha retirada]'
+senha entre []                   saiu   ['chave ou senha']         '[linha retirada]'
+pasta com parenteses             saiu   ['caminho do computador']  '[caminho retirado]'
+pasta com apostrofo              saiu   ['caminho do computador']  '[caminho retirado]'
+pasta com colchete               saiu   ['caminho do computador']  '[caminho retirado]'
+pasta com cifrao                 saiu   ['caminho do computador']  '[caminho retirado]'
+ultimo minusculo                 SOBRA  ['caminho do computador, confira o resto da linha'] '[caminho retirado] falsa'
+ultimo com 'da'                  saiu   ['caminho do computador']  '[caminho retirado]'
+home linux                       saiu   ['caminho do computador']  '[caminho retirado]'
+arquivo com parenteses           saiu   ['caminho do computador']  '[caminho retirado]'
+
+#### restos_ponta — AT-003: as mesmas formas de ponta a ponta: o que o SERVIDOR recebe
+['O que foi tirado da cópia (os seus originais não mudaram)', '  caminho do computador: 2 · chave ou senha: 1', '    honorarios/y.md, linha 5: chave ou senha', '    honorarios/y.md, linha 7: caminho do computador', '    honorarios/y.md, linha 8: caminho do computador', '→ mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 3 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.']
+rc 0
+# FALSO
+
+| Sistema | Nova senha |
+|---|---|
+[linha retirada]
+
+[caminho retirado]
+[caminho retirado]
+
+[exit=0]

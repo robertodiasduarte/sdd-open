@@ -1,0 +1,26 @@
+$ cd "$SCRATCH/contrato" && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest sonda.S.test_b_depois_do_nao_sei
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.212s
+
+OK
+== enviar, queda no publicar rc=3
+   ✅ Autorizado. Enviando 2 arquivos.
+   ⚠️ Não sei se publicou: a resposta se perdeu bem no fim.
+   RESULTADO: NAO SEI
+   → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes.
+== enviar de novo rc=1
+   🛑 Não há link de autorização valendo (ele dura 10 minutos).
+   🛑 Nada foi publicado.
+   RESULTADO: SEM AUTORIZACAO
+   → rode `autorizar 20261222-1215-9edf` com o mesmo selo e mostre o link novo.
+== autorizar de novo rc=0
+   RESULTADO: LINK PRONTO
+   → mostre o link e o código à pessoa e rode `enviar 20261222-1215-9edf` com o mesmo selo; ele espera a autorização.
+== enviar de novo rc=0
+   ✅ Autorizado. Enviando 2 arquivos.
+   ✅ Publicado: Honorários contábeis (2 arquivos), 22/12/2026 às 12:15.
+   RESULTADO: PUBLICADO
+   → diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador.
+vezes que publicar foi pedido: 2
+[exit=0]

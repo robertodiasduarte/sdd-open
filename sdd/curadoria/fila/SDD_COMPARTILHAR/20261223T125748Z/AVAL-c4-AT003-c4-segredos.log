@@ -1,0 +1,32 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n1.py segredos
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### segredos — AT-003: senha, token e api key na coluna e na linha de baixo, rótulos novos
+'API token'                SOBRA em: coluna
+'api_token'                SOBRA em: coluna, celula, titulo, titulo+branco, negrito
+'access_token'             SOBRA em: coluna, celula, titulo, titulo+branco, negrito
+'auth_token'               SOBRA em: coluna, celula, titulo, titulo+branco, negrito
+'refresh_token'            SOBRA em: coluna, celula, titulo, titulo+branco, negrito
+'Personal access token'    SOBRA em: coluna, celula, titulo, titulo+branco, negrito
+'GitHub token'             SOBRA em: coluna
+'Token do GitHub'          saiu em todas
+'Token (prod)'             SOBRA em: titulo, titulo+branco, negrito
+'\U0001f511 Token'         SOBRA em: coluna, celula, titulo, titulo+branco, negrito
+'Token API'                SOBRA em: titulo, titulo+branco, negrito
+'Chave API'                SOBRA em: titulo, titulo+branco, negrito
+'Chave da API'             saiu em todas
+'Access key'               SOBRA em: coluna, celula, abaixo:, titulo, titulo+branco, negrito, mesma
+'OpenAI API key'           SOBRA em: coluna
+'API-Key'                  saiu em todas
+'apikey'                   saiu em todas
+'X-API-Key'                SOBRA em: coluna, celula, titulo, titulo+branco, negrito
+'JWT'                      SOBRA em: coluna, celula, abaixo:, titulo, titulo+branco, negrito, mesma
+'Secret'                   SOBRA em: titulo, titulo+branco, negrito
+'Senha (produ\xe7\xe3o)'   SOBRA em: titulo, titulo+branco, negrito
+'Senha do banco de dados'  SOBRA em: titulo, titulo+branco, negrito
+'Usu\xe1rio / Senha'       SOBRA em: titulo, titulo+branco, negrito
+'Senha atual'              SOBRA em: titulo, titulo+branco, negrito
+'PIN/Senha'                SOBRA em: titulo, titulo+branco, negrito
+'Palavra-passe'            SOBRA em: coluna, celula, abaixo:, titulo, titulo+branco, negrito, mesma
+'Credencial'               SOBRA em: coluna, celula, abaixo:, titulo, titulo+branco, negrito, mesma
+[exit=0]

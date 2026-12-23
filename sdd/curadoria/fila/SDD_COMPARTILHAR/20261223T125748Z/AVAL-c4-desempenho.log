@@ -1,0 +1,11 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s4.py lento
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### lento — limpeza: 200 KB de marcas repetidas (comentário sem fecho, atribuições, links)
+<!-- rc 0 2.3s RESULTADO: COPIA PRONTA | → leia a cópia, proponha as trocas
+[a]: rc 0 0.7s RESULTADO: COPIA PRONTA | → leia a cópia, proponha as trocas
+senha rc 0 0.6s RESULTADO: COPIA PRONTA | → leia a cópia, proponha as trocas
+a@ rc 0 0.9s RESULTADO: COPIA PRONTA | → leia a cópia, proponha as trocas
+[x]: # ( rc 1 0.6s RESULTADO: FORA DO RECORTE | → explique o motivo à pessoa e 
+<p rc 0 0.7s RESULTADO: COPIA PRONTA | → leia a cópia, proponha as trocas
+[exit=0]

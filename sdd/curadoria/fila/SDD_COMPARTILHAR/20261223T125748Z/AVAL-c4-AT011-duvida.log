@@ -1,0 +1,58 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s2.py nada_falso duvida_titulo duvida_outra_copia
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### nada_falso — AT-011: depois do NAO SEI, toda frase 'Nada foi publicado'
+== enviar com queda no publicar · exit 3
+   Enviado 2 de 2: honorarios/regras/tabela.md | ⚠️ Não sei se publicou: a resposta se perdeu bem no fim. | RESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca antes de qualquer nova tentativa; repetir sem olhar pode publicar duas vezes.
+== enviar 20261222-1413-a9b3 --selo <selo> · exit 3
+   Não enviei de novo.
+   RESULTADO: NAO SEI
+   → peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode `autorizar 20261222-1413-a9b3 --conferi` com o mesmo selo.
+== autorizar 20261222-1413-a9b3 --selo <selo> · exit 3
+   Não enviei de novo.
+   RESULTADO: NAO SEI
+   → peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode `autorizar 20261222-1413-a9b3 --conferi` com o mesmo selo.
+== enviar 20261222-1413-a9b3 --selo <selo> --conferi · exit 64
+   🛑 Comando incompleto ou com opção que não existe.
+   RESULTADO: PAROU
+   → veja o uso: compartilhar.sh --help
+== autorizar 20261222-1413-a9b3 --selo <sha256> · exit 3
+   Não enviei de novo.
+   RESULTADO: NAO SEI
+   → peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode `autorizar 20261222-1413-a9b3 --conferi` com o mesmo selo.
+== enviar 20261222-1413-a9b3 · exit 3
+   Não enviei de novo.
+   RESULTADO: NAO SEI
+   → peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode `autorizar 20261222-1413-a9b3 --conferi` com o mesmo selo.
+== resumo 20261222-1413-a9b3 --titulo x --categoria c · exit 1
+   🛑 O título precisa ter de 3 a 120 caracteres.
+   🛑 Nada foi publicado agora.
+   RESULTADO: TEXTO NAO ACEITO
+   → peça outro texto à pessoa e rode `resumo` de novo.
+== resumo 20261222-1413-a9b3 --titulo Honorários contábeis --categoria contabil · exit 0
+   
+   
+   
+   
+   ⚠️ Antes de dizer sim
+   
+   RESULTADO: CARTAO PRONTO
+   → mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 2 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.
+== descartar 20261222-1413-a9b3 · exit 0
+   ✅ Cópia apagada. Os seus originais não mudaram e nada foi publicado agora.
+   RESULTADO: DESCARTADO
+   → para publicar depois, prepare de novo.
+pedidos a mais: 0
+
+#### duvida_titulo — AT-011: mesmo conteúdo (mesmos bytes), só o título ou a descrição mudam depois da dúvida
+cartão avisa da dúvida: True
+autorizar rc 3 RESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode `autorizar 20261222-1413-9f3e --conferi` com o mesmo selo.
+enviar rc 3 RESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode `autorizar 20261222-1413-9f3e --conferi` com o mesmo selo.
+vezes que publicar foi pedido: 1 com os mesmos arquivos
+
+#### duvida_outra_copia — AT-011: descartar e preparar de novo, mesmo conteúdo e título; e link aberto antes da dúvida
+link aberto antes: rc 3 RESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode `autorizar 20261222-1413-febc --conferi` com o mesmo selo.
+cópia nova: rc 3 RESULTADO: NAO SEI | → peça à pessoa para procurar o título na biblioteca; só se ela disser que não está lá, rode `autorizar 20261222-<telefone FALSO> --conferi` com o mesmo selo.
+pedidos a mais 0
+com --conferi: 0 ['iniciado', 'publicando', 'nao_se_sabe', 'conferido', 'iniciado', 'publicando', 'publicado']
+[exit=0]

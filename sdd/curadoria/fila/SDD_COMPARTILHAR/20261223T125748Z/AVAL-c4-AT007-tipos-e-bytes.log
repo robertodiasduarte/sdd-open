@@ -1,0 +1,19 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s5.py registrar_200_erro tipos
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### registrar_200_erro — AT-007/010: registrar responde 200 sem os campos do contrato
+== enviar · exit 3
+   ⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+   ✅ Autorizado. Enviando 2 arquivos.
+   🛑 A biblioteca respondeu algo que não entendi.
+   🛑 Nada foi publicado agora.
+   RESULTADO: INDISPONIVEL
+   → rode `autorizar` de novo, com o mesmo selo; o que foi confirmado continua valendo.
+arquivos que o servidor guardou: []
+
+#### tipos — AT-007: os 3 tipos
+kb_sdd rc 0 ['abrir', 'consultar', 'criar-rascunho', 'registrar', 'registrar', 'publicar'] {'acao': 'criar-rascunho', 'tipo': 'kb_sdd', 'titulo': 'Honorários contábeis', 'categoria_slug': 'contabil'} cópia sumiu True
+engenharia_reversa rc 0 ['abrir', 'consultar', 'criar-rascunho', 'registrar', 'publicar'] {'acao': 'criar-rascunho', 'tipo': 'engenharia_reversa', 'titulo': 'Honorários contábeis', 'categoria_slug': 'contabil'} cópia sumiu True
+especificacao rc 0 ['abrir', 'consultar', 'criar-rascunho', 'registrar', 'registrar', 'publicar'] {'acao': 'criar-rascunho', 'tipo': 'especificacao', 'titulo': 'Honorários contábeis', 'categoria_slug': 'contabil'} cópia sumiu True
+originais iguais True git vê a pasta: False
+[exit=0]
