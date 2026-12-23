@@ -1,12 +1,12 @@
 $ cd tests && python3 -B -m unittest -k test_at005_ test_f97_uma_bateria
-# sabotagem: .github/workflows/release.yml: « && needs.testes-macos.result == 'success'» → «» (cópia de HEAD cda6d043)
+# sabotagem: .github/workflows/release.yml: « && needs.testes-macos.result == 'success'» → «» (cópia de HEAD b2916f04)
 # sem a sabotagem: exit 0
 .FF
 ======================================================================
 FAIL: test_at005_release_so_com_os_tres_verdes (test_f97_uma_bateria.Cadeia.test_at005_release_so_com_os_tres_verdes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.QZFbt6/copia/tests/test_f97_uma_bateria.py", line 158, in test_at005_release_so_com_os_tres_verdes
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 158, in test_at005_release_so_com_os_tres_verdes
     self.assertEqual(fim["release"] == "success", fins == ("success",) * 3, (ref, entrada, fins))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: True != False : ('branch', 'success', ('success', 'failure', 'success'))
@@ -15,7 +15,7 @@ AssertionError: True != False : ('branch', 'success', ('success', 'failure', 'su
 FAIL: test_at005_todo_job_de_que_o_release_precisa_esta_na_condicao (test_f97_uma_bateria.Cadeia.test_at005_todo_job_de_que_o_release_precisa_esta_na_condicao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.QZFbt6/copia/tests/test_f97_uma_bateria.py", line 162, in test_at005_todo_job_de_que_o_release_precisa_esta_na_condicao
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 162, in test_at005_todo_job_de_que_o_release_precisa_esta_na_condicao
     self.assertEqual(re.findall(r"needs\.([\w-]+)\.result == 'success'", cond), precisa(RELEASE, "release"))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Lists differ: ['testes', 'testes-windows'] != ['testes', 'testes-macos', 'testes-windows']
@@ -34,7 +34,7 @@ First extra element 2:
 
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.026s
+Ran 3 tests in 0.047s
 
 FAILED (failures=2)
 [exit=1]

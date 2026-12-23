@@ -3,17 +3,17 @@ $ cd tests && python3 -B -m unittest -k test_at003_ test_f97_uma_bateria
     needs: entrada
     if: ${{ !cancelled() && (github.ref_type == 'tag' || » → «    name: Testes (só leitura)
     needs: entrada
-    if: ${{ !cancelled() && (» (cópia de HEAD cda6d043)
+    if: ${{ !cancelled() && (» (cópia de HEAD b2916f04)
 # sem a sabotagem: exit 0
 F.
 ======================================================================
 FAIL: test_at003_tag_roda_tudo_com_qualquer_entrada (test_f97_uma_bateria.Cadeia.test_at003_tag_roda_tudo_com_qualquer_entrada)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.hff7Ny/copia/tests/test_f97_uma_bateria.py", line 144, in test_at003_tag_roda_tudo_com_qualquer_entrada
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 144, in test_at003_tag_roda_tudo_com_qualquer_entrada
     self.assertRodaTudo("tag", entrada, pular)
     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.hff7Ny/copia/tests/test_f97_uma_bateria.py", line 132, in assertRodaTudo
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 132, in assertRodaTudo
     self.assertEqual({n: fim[n] for n in TESTES + ("release",)}, dict.fromkeys(TESTES + ("release",), "success"),
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                      (ref, entrada, pular))
@@ -35,7 +35,7 @@ AssertionError: {'testes': 'skipped', 'testes-macos': 'success', 'test[40 chars]
    'testes-windows': 'success'} : ('tag', 'success', 'sim')
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.152s
+Ran 2 tests in 0.246s
 
 FAILED (failures=1)
 [exit=1]

@@ -1,12 +1,39 @@
 $ cd tests && python3 -B -m unittest -k test_at006_ test_f97_uma_bateria
-# sabotagem: scripts/bateria-da-main.py: «if time.monotonic() + a.intervalo >= fim:» → «if True:» (cópia de HEAD cda6d043)
+# sabotagem: scripts/bateria-da-main.py: «if time.monotonic() + a.intervalo >= fim:» → «if True:» (cópia de HEAD b2916f04)
 # sem a sabotagem: exit 0
-FF
+FFFFF
 ======================================================================
-FAIL: test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos (test_f97_uma_bateria.Programa.test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos)
+FAIL: test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos (test_f97_uma_bateria.Programa.test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos) (demoras=[99.0])
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.F3Nl1k/copia/tests/test_f97_uma_bateria.py", line 334, in test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 348, in test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos
+    self.assertGreater(len(consultas), 1)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not greater than 1
+
+======================================================================
+FAIL: test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos (test_f97_uma_bateria.Programa.test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos) (demoras=[0.0])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 348, in test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos
+    self.assertGreater(len(consultas), 1)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not greater than 1
+
+======================================================================
+FAIL: test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos (test_f97_uma_bateria.Programa.test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos) (demoras=[9.9, 0, 0, 0, 0, 99.0])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 348, in test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos
+    self.assertGreater(len(consultas), 1)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not greater than 1
+
+======================================================================
+FAIL: test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos (test_f97_uma_bateria.Programa.test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos) (demoras=[4.5, 5.2, 0, 0, 99.0])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 348, in test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos
     self.assertGreater(len(consultas), 1)
     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 1 not greater than 1
@@ -15,7 +42,7 @@ AssertionError: 1 not greater than 1
 FAIL: test_at006_espera_a_execucao_aparecer (test_f97_uma_bateria.Programa.test_at006_espera_a_execucao_aparecer)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.F3Nl1k/copia/tests/test_f97_uma_bateria.py", line 310, in test_at006_espera_a_execucao_aparecer
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 318, in test_at006_espera_a_execucao_aparecer
     self.assertEqual((gravado, len(self.consultas())), ("pular=sim\n", 3))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Tuples differ: ('pular=nao\n', 1) != ('pular=sim\n', 3)
@@ -32,7 +59,7 @@ First differing element 0:
 
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.567s
+Ran 2 tests in 0.625s
 
-FAILED (failures=2)
+FAILED (failures=5)
 [exit=1]
