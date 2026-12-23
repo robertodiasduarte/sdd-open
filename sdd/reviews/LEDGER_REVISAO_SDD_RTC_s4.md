@@ -23,3 +23,20 @@ testes da classe `RevisaoExterna1`, vermelhos no código antigo (`sdd/reports/ev
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `scripts/motor_revisao.py`, `pendente_extra`: só há retomada quando o `log.md` já tem a entrada do trazer, que é gravada antes da base; a retomada nunca fica sem a entrada do log | nao | EXTERNAL_REVIEW_20261223-070838 |
 | N2 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `gravar_decisao` lista todo destino dentro da `rtc-proprio` (cita o 1º na mensagem); caminho fora das bases RTC é recusado antes por `exigir_semente_na_forma` (`test_at006_semente_com_caminho_fora_das_bases_rtc_recusa`) | nao | EXTERNAL_REVIEW_20261223-070838 |
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))
+
+Rodada 2 sobre os consertos da rodada 1 (mesmo revisor, auditor e `--paths`). O auditor concordou com R4 e R5 e trouxe
+N1 e N2; o desempate julgou o R1 procedente pelo material, de novo porque o `--paths` não traz as cópias do motor.
+Consertos com os testes da classe `RevisaoExterna2`, vermelhos no código antigo
+(`sdd/reports/evidence/SDD_RTC_s4/REVISAO-2.antes.log`). O R4 desta rodada é o R7 da rodada 1, agora com o auditor de
+acordo: a frase do AT-003 ("o de antes e o de depois" em toda decisão) pesa mais que o costume da NBC, e ele foi aplicado.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | o mesmo R1 da rodada 1: as cópias e os 2 `MOTOR_SHA256` estão nos commits b1e3cd97 e 8944318f, fora do `--paths`; `gerar-motor-revisao.py --conferir` dá `MOTOR IGUAL — 2 skills` | nao | EXTERNAL_REVIEW_20261223-071240 |
+| R2 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | o mesmo R2 da rodada 1: a semente regerada está no commit b1e3cd97; `rtc_review.py semente . --conferir` dá `SEMENTE IGUAL À BASE MÃE` | nao | EXTERNAL_REVIEW_20261223-071240 |
+| R3 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | o AT-006 recusa `alcance.json` inválido ou com prefixo repetido, não o ausente; sem o arquivo, o aluno não tem família, o `novidades` mostra cada uma como nova (`extras_de`: `{"familias": []}`), e trazer cria o arquivo com a família decidida | nao | EXTERNAL_REVIEW_20261223-071240 |
+| R4 | HIGH | APLICADA | rodada=2 | teste: `test_r4_recusar_e_adiar_gravam_o_sha_de_antes_e_o_de_depois` · na RTC, recusar e adiar gravam Antes = Depois = o sha do item na base do aluno (`—` se ele não tem o item); o molde do registro diz isso; a NBC não muda | nao | EXTERNAL_REVIEW_20261223-071240 |
+| R5 | MED | APLICADA | rodada=2 | teste: `test_r5_texto_da_tabela_editada_sai_inteiro_com_as_linhas_do_fim` · o texto da tabela que sai guarda as linhas em branco do fim; o fim de linha do Windows segue normalizado, como no sha (AT-004) | nao | EXTERNAL_REVIEW_20261223-071240 |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | o AT-003 manda `recusar` e `adiar` não gravar na base, e o `log.md` é da base; a trilha delas é a linha em `sdd/RTC_SEMENTE.md` (`test_at003_recusar_e_adiar_so_registram_e_o_registro_nasce_do_molde`) | nao | EXTERNAL_REVIEW_20261223-071240 |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=2 | o sha é do conteúdo (`sha_texto`, `sha_familia` sobre o JSON canônico): o mesmo conteúdo dá o mesmo sha em qualquer geração da semente; `test_at004_recusado_com_o_mesmo_texto_nao_volta` | nao | EXTERNAL_REVIEW_20261223-071240 |
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))

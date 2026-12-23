@@ -1,0 +1,31 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k RevisaoExterna2
+FF
+======================================================================
+FAIL: test_r4_recusar_e_adiar_gravam_o_sha_de_antes_e_o_de_depois (test_f87_rtc_s4.RevisaoExterna2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 907, in test_r4_recusar_e_adiar_gravam_o_sha_de_antes_e_o_de_depois
+    self.assertEqual((c[6], c[7]), (sha_familia(aluno_nfe), sha_familia(aluno_nfe)))
+AssertionError: Tuples differ: ('—', '—') != ('f6a9eb4fc82ce7cad3ccc1f126e140d0a48010996[88 chars]229')
+
+First differing element 0:
+'—'
+'f6a9eb4fc82ce7cad3ccc1f126e140d0a48010996cc4357bee0f860539b72229'
+
+- ('—', '—')
++ ('f6a9eb4fc82ce7cad3ccc1f126e140d0a48010996cc4357bee0f860539b72229',
++  'f6a9eb4fc82ce7cad3ccc1f126e140d0a48010996cc4357bee0f860539b72229')
+
+======================================================================
+FAIL: test_r5_texto_da_tabela_editada_sai_inteiro_com_as_linhas_do_fim (test_f87_rtc_s4.RevisaoExterna2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 924, in test_r5_texto_da_tabela_editada_sai_inteiro_com_as_linhas_do_fim
+    self.assertIn("\n" + editado + "```", self.registro())
+AssertionError: '\n{\n  "vigencia": {\n    "de": "2026-10-01",\n    "ate": null\n  },\n  "fonte": {\n    "id": "TAB-T1",\n    "localizador": "aba 1"\n  },\n  "descricao": "Tabela t1 do aluno",\n  "linhas": [\n    {\n      "codigo": "0"\n    },\n    {\n      "codigo": "1"\n    }\n  ]\n}\n\n\n```' not found in '# RTC_SEMENTE — as suas decisões sobre as novidades da semente RTC\n\n> Este arquivo é a trilha das suas decisões sobre o que uma versão nova da `sdd-rtc-review` traz para as bases RTC\n> do projeto (`sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais`): regras, famílias do `alcance.json` e\n> tabelas. Quem grava é o programa de conferência da skill (`rtc_review.py decidir`), na hora de cada decisão: uma\n> linha por item decidido, inclusive quando você traz. Não apague nem edite linhas: é por elas que a skill sabe o que\n> você já trouxe, recusou ou adiou.\n>\n> A sua base própria (`sdd/kb/rtc-proprio`) nunca é gravada por aqui. A sua interpretação fica nela, e não na regra\n> padrão: assim a atualização não pisa no que você fez.\n>\n> A skill recomenda; o contador decide e responde.\n\nComo ler a tabela:\n\n- **Quando (UTC)** — a data e a hora da decisão, em UTC (`AAAA-MM-DDTHH:MMZ`).\n- **Item** e **Base** — o código da regra, a família (`<base>/alcance.json:<prefixo>`) ou a tabela\n  (`<base>/tabelas/<data>/<arquivo>`), e a base onde o item fica.\n- **Decisão** — `trazer` (o item da skill entrou na sua base), `recusar` (não entrou e não volta enquanto a skill\n  trouxer a mesma versão) ou `adiar` (não entrou e volta na próxima revisão).\n- **Quem** — quem decidiu.\n- **Semente**, **Antes** e **Depois** — a impressão digital (SHA-256) do item: o da versão da skill, o da sua base\n  antes da decisão e o dela depois; `—` quando o item não existia na sua base ou a decisão não o gravou.\n- **Motivo** — obrigatório na recusa. Quando trazer uma regra vence uma interpretação que você adotou na\n  `rtc-proprio`, o motivo diz isso ("vence a interpretação adotada B"). Nas outras decisões, `—`.\n\n## Decisões\n\n| Quando (UTC) | Item | Base | Decisão | Quem | Semente | Antes | Depois | Motivo |\n|---|---|---|---|---|---|---|---|---|\n| 2027-02-03T14:05Z | rtc-documentos-fiscais/tabelas/2026-10-01/t1.json | rtc-documentos-fiscais | trazer | Contadora Exemplo | 624dbc044522d24dfe4ddc014ca1a812ac9a44929d2fe940f5c3fffcc1ed1d3e | b8992399cecbb909968ea82418ff0523952ebc04c6d96929ed4c759cc6fa6cc2 | 624dbc044522d24dfe4ddc014ca1a812ac9a44929d2fe940f5c3fffcc1ed1d3e | — |\n\n## Texto que saiu\n\nQuando trazer troca um item que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco com\no código do item e a data e a hora da troca.\n\n### rtc-documentos-fiscais/tabelas/2026-10-01/t1.json — texto que saiu em 2027-02-03T14:05Z\n\n````json\n{\n  "vigencia": {\n    "de": "2026-10-01",\n    "ate": null\n  },\n  "fonte": {\n    "id": "TAB-T1",\n    "localizador": "aba 1"\n  },\n  "descricao": "Tabela t1 do aluno",\n  "linhas": [\n    {\n      "codigo": "0"\n    },\n    {\n      "codigo": "1"\n    }\n  ]\n}\n````\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.556s
+
+FAILED (failures=2)
+[exit=1]

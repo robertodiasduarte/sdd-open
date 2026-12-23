@@ -20,7 +20,8 @@ Como ler a tabela:
   trouxer a mesma versão) ou `adiar` (não entrou e volta na próxima revisão).
 - **Quem** — quem decidiu.
 - **Semente**, **Antes** e **Depois** — a impressão digital (SHA-256) do item: o da versão da skill, o da sua base
-  antes da decisão e o dela depois; `—` quando o item não existia na sua base ou a decisão não o gravou.
+  antes da decisão e o dela depois. Na recusa e no adiamento, a base não muda, e Antes e Depois são iguais; `—`
+  quando o item não existe na sua base.
 - **Motivo** — obrigatório na recusa. Quando trazer uma regra vence uma interpretação que você adotou na
   `rtc-proprio`, o motivo diz isso ("vence a interpretação adotada B"). Nas outras decisões, `—`.
 

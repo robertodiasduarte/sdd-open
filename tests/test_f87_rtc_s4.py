@@ -896,5 +896,33 @@ class RevisaoExterna1(Base):
                     cam.write_text(original, encoding="utf-8")
 
 
+# ── revisão externa, rodada 2 ─────────────────────────────────────────────────────────────────────────────────
+
+class RevisaoExterna2(Base):
+    def test_r4_recusar_e_adiar_gravam_o_sha_de_antes_e_o_de_depois(self):
+        aluno_nfe = self.alcance_do_aluno(DOC)["familias"][0]
+        rc, out = self.decidir(FAM_NFE, "recusar", "--motivo", "não emito NFC-e")
+        self.assertEqual(rc, 0, out)
+        c = self.linhas_do_registro(FAM_NFE)[0]
+        self.assertEqual((c[6], c[7]), (sha_familia(aluno_nfe), sha_familia(aluno_nfe)))
+        rc, out = self.decidir("LC-1-ART-2", "adiar")
+        self.assertEqual(rc, 0, out)
+        texto = self.do_aluno("LC-1-ART-2").read_text(encoding="utf-8")
+        c = self.linhas_do_registro("LC-1-ART-2")[0]
+        self.assertEqual((c[6], c[7]), (sha(texto), sha(texto)))
+        rc, out = self.decidir(TAB_T3, "adiar")
+        self.assertEqual(rc, 0, out)
+        c = self.linhas_do_registro(TAB_T3)[0]
+        self.assertEqual((c[6], c[7]), ("—", "—"))
+
+    def test_r5_texto_da_tabela_editada_sai_inteiro_com_as_linhas_do_fim(self):
+        t1 = self.p / "sdd" / "kb" / DOC / "tabelas" / "2026-10-01" / "t1.json"
+        editado = t1.read_text(encoding="utf-8").replace("Tabela t1", "Tabela t1 do aluno") + "\n\n"
+        t1.write_text(editado, encoding="utf-8")
+        rc, out = self.decidir(TAB_T1, "trazer")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("\n" + editado + "```", self.registro())
+
+
 if __name__ == "__main__":
     unittest.main()

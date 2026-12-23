@@ -2819,7 +2819,9 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
             saiu = json.dumps(item["aluno"], ensure_ascii=False, indent=2) if item["editada"] else None
         else:
             escritas[item["destino"]] = item["texto"]
-            saiu = sem_cr(item["aluno"]).rstrip("\n") if item["editada"] else None
+            saiu = sem_cr(item["aluno"]) if item["editada"] else None
+            if saiu is not None and saiu.endswith("\n"):
+                saiu = saiu[:-1]   # o bloco devolve esta quebra; as linhas em branco do fim ficam
         if saiu is not None:
             cerca = cerca_para(saiu)
             lang = "json"
@@ -2841,8 +2843,8 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
         else:
             avisos.append(f"{base} não tem index.md: anote a mudança à mão")
     depois = item["sha"] if decisao == "trazer" else "—"
-    if decisao != "trazer":
-        antes = "—"
+    if decisao != "trazer":   # a base não muda: antes e depois são o que ela tem (— se não tem o item)
+        antes = depois = item["aluno_sha"] or "—"
     linha = f"| {quando} | {rid} | {base} | {decisao} | {quem} | {item['sha']} | {antes} | {depois} | {motivo or '—'} |"
     gravar_decisao(raiz, reg_txt, [linha], blocos, escritas, rid)
     nome = rotulo.upper()
@@ -2996,7 +2998,9 @@ def cmd_decidir(args):
     if retomada:
         linhas_reg.append(linha(r, r["sha"], r["sha"]))
     elif decisao != "trazer":
-        linhas_reg.append(linha(item["regra"], "—", "—"))
+        r0 = item["regra"]
+        igual = (sha_texto(r0["aluno"]) if r0["aluno"] is not None else "—") if T.extras else "—"
+        linhas_reg.append(linha(r0, igual, igual))
     else:
         gravadas = [x for x in [item["regra"]] + item["cadeia"] if x["estado"] != "igual"]
         ja = item.get("ja_gravadas") or []   # trazer pendente: gravadas antes da queda; só registro e índice
