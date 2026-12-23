@@ -409,7 +409,11 @@ class AT008Loop(s1.Fluxo):
         casos = {"igual": ("sdd/features/DESIGN_X.md=" + atual, ()),
                  "sem o campo": (None, ()),
                  "com traço": ("-", ()),
-                 "diferente com APLICADA": ("sdd/features/DESIGN_X.md=" + "0" * 64, (self.aplicada(),))}
+                 "diferente com APLICADA": ("sdd/features/DESIGN_X.md=" + "0" * 64, (self.aplicada(),)),
+                 # a APLICADA dentro de bloco cercado conta, como conta para os graves do loop e para o lint (INV-002;
+                 # raio de impacto da release)
+                 "diferente com APLICADA em cerca": ("sdd/features/DESIGN_X.md=" + "0" * 64,
+                                                     ("```\n", self.aplicada(), "```\n"))}
         for nome, (campo, linhas) in casos.items():
             with self.subTest(caso=nome):
                 rc, out, led, h = self.cena(campo, *linhas)
@@ -489,7 +493,10 @@ class AT008Revisao(BaseRevisao):
                  "modificado": ({"d/DESIGN_X.md": velho}, {"d/DESIGN_X.md": novo}, novo),
                  "modificado ganhando o fim de linha": ({"d/DESIGN_X.md": b"a\nb"}, {"d/DESIGN_X.md": b"a\nb\nc\n"},
                                                         b"a\nb\nc\n"),
-                 "sem mudança": ({"d/DESIGN_X.md": velho}, {}, velho)}
+                 "sem mudança": ({"d/DESIGN_X.md": velho}, {}, velho),
+                 # o git corta linha só no \n; um \r sozinho fica dentro da linha (revisão do código, rodada 2, R1)
+                 "CR sozinho no meio da linha": ({"d/DESIGN_X.md": b"a\rb\nc\n"}, {"d/DESIGN_X.md": b"a\rb\nd\n"},
+                                                 b"a\rb\nd\n")}
         for nome, (base, feat, esperado) in casos.items():
             with self.subTest(caso=nome):
                 r = self.projeto_com(base, dict(feat, **{"d/DEFINE_X.md": b"def\n"}))

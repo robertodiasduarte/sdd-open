@@ -158,7 +158,7 @@ N/A: slot vazio.
 ## Advisor Ledger
 
 **Consulta:** delivery-review (passo 5c) · 2026-12-22 · `sdd/bin/adversarial-review.sh`
-**VERDICT do advisor:** rodada 1 REPROVADO (2 médios, 1 grave do auditor), os 3 rebatidos com evidência; o loop deu PRONTO na rodada 1
+**VERDICT do advisor:** rodada 1 REPROVADO (2 médios, 1 grave do auditor), os 3 rebatidos com evidência; rodada 2, na release, sobre o código com a main: 1 médio, aplicado; o loop deu PRONTO nas duas; a rodada 3 confere o código final
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s2.md` (ledger-revisao-lint verde); a coluna `classe` das linhas do código é `—`
 **Proveniência:** revisor openrouter:openai/gpt-6.1-sol (a conta do Codex está sem crédito; é o mesmo modelo), auditor
 openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispensado pela regra. Custo: US$ 0,17.
@@ -168,6 +168,7 @@ openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispen
 | 1·R1 | `sdd/config.yaml` versionado com `flow.autonomous: true` | MED | REBATIDA_EVIDENCIA | `git ls-files sdd/config.yaml` vazio: é o arquivo local da pasta; entrou só no diff congelado, que leva arquivo não rastreado |
 | 1·R2 | DESIGN renomeado não é achado no patch | MED | REBATIDA_EVIDENCIA | o diff é congelado com `--no-renames` (`adversarial-review.sh:424` e `:431`): a renomeação vira exclusão e criação, cada uma com `a/<chave> b/<chave>` |
 | 1·N1 | `raiz_de` não definida no `loop` | HIGH | REBATIDA_EVIDENCIA | definida em `sdd-fluxo.sh:170`, no mesmo bloco Python (148 a 1073); os 7 testes `test_at008_*` passam por essa linha |
+| 2·R1 | `pos_imagem` cortava linha no `\r` sozinho (`bytes.splitlines`), e o git corta só no `\n`: hash errado no META e `loop` sem concluir | MED | APLICADA | `linhas_lf`; `evidence/SDD_DESIGN_CONFERIDO_s2/REVISAO-r2-R1.antes.log` vermelho, `REVISAO-r2-R1.log` verde; o auditor discordou sem razão (dano `sim`) |
 
 A revisão do DESIGN teve 4 rodadas (D1 a D4; a D4 com o OK do Roberto para passar do teto de 3), 8 achados aplicados no
 DESIGN e a conclusão `concluída: rodada=D4` com o hash da v1.4. É o primeiro uso real da coluna `classe`: 3
@@ -207,6 +208,7 @@ DESIGN e a conclusão `concluída: rodada=D4` com o hash da v1.4. É o primeiro 
 | 5 | No `adversarial-review.sh`, a variável global `chave` escondia a função `chave()` (TypeError na diversidade) | renomeada para `chave_d`/`caminho_d` | pequeno |
 | 6 | O exemplo do molde do ledger usava ` · ` dentro da evidência e dava 9 células | `;` no lugar | pequeno |
 | 8 | O Verify Gate pegou um consumidor do texto do lint: o `test_ledger_revisao_lint` procura "falta a célula `dano`" na mensagem da linha curta, e a s2 tinha reescrito a frase para falar dos 2 cabeçalhos | a frase voltou a começar pelo texto antigo, com o resto da regra nova depois | pequeno |
+| 9 | Raio de impacto da release (4 leitores independentes: o ledger, o META, o `loop`/`seguir` e os moldes com a mensagem do lint): nenhum consumidor quebra; um ponto da INV-002, a regra nova do `loop` lia a linha APLICADA sem as linhas em cerca, e os graves do mesmo `loop` leem o ledger inteiro | a APLICADA passou a ser lida como os graves; `evidence/SDD_DESIGN_CONFERIDO_s2/RAIO-cerca.antes.log` vermelho, `RAIO-cerca.log` verde. Ficam como aviso: o texto da ação `REVISAO_DESIGN` do drive não cita a coluna `classe` (o lint acusa a linha de 7 células sob o cabeçalho de 8); o BLOQUEADO da revisão do DESIGN por DESIGN mudado não tem roteiro próprio na skill do drive (saída: `--teto` maior, LM-083) | pequeno |
 | 7 | Os `[x]` do progresso foram marcados em lote, depois da suíte | registrado aqui | nenhum |
 
 ---

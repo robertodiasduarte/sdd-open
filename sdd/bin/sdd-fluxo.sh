@@ -737,7 +737,7 @@ def _loop():
         aplicada_na_rodada = any(
             len(c) >= 4 and c[3] == "rodada=" + rodada and c[2] == "APLICADA"
             for c in ([x.strip() for x in re.split(r"(?<!\\)\|", ln)][1:]
-                      for ln in sem_cerca(led_txt).split("\n") if re.match(r"^\s*\|", ln)))
+                      for ln in led_txt.split("\n") if re.match(r"^\s*\|", ln)))   # como os graves acima (INV-002)
         if meta_sha not in ("", "-") and meta_sha != sha_concl and not aplicada_na_rodada:
             continuar_review = True
             motivos.append("o DESIGN mudou depois da revisão (design_sha256 do META ≠ o atual) e a rodada %s não "

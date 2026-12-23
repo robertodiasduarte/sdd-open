@@ -725,6 +725,11 @@ def do_merge_base(chave):
     return corpo
 
 
+def linhas_lf(b):
+    """Linhas cortadas só no \\n, como o git corta; `bytes.splitlines` corta também no \\r sozinho."""
+    return re.findall(rb"[^\n]*\n|[^\n]+\Z", b)
+
+
 def pos_imagem(chave):
     """O conteúdo do DESIGN como o revisor o recebeu: o bloco dele no patch congelado aplicado ao merge-base. Arquivo
     novo = as linhas `+`; sem bloco no patch = o do merge-base; `\\ No newline at end of file` tira o fim de linha."""
@@ -739,9 +744,9 @@ def pos_imagem(chave):
         uso("o DESIGN %s foi apagado: a revisão do DESIGN precisa dele" % chave)
     if b"\nGIT binary patch" in bloco or b"\nBinary files " in cabeca:
         uso("o DESIGN %s está no diff como binário: o hash do que o revisor leu não se calcula" % chave)
-    velho = [] if b"\nnew file mode" in cabeca else do_merge_base(chave).splitlines(keepends=True)
+    velho = [] if b"\nnew file mode" in cabeca else linhas_lf(do_merge_base(chave))
     saida, pos, anterior = [], 0, b""
-    for ln in (b"@@" + corpo).splitlines(keepends=True) if achou else []:
+    for ln in linhas_lf(b"@@" + corpo) if achou else []:
         if ln.startswith(b"@@"):
             m = re.match(rb"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,\d+)? @@", ln)
             if not m:
