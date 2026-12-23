@@ -1,0 +1,29 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at004 test_f88_s3_interfaces_recuperacao
+# sabotagem: sdd/bin/design-lint.py: «if len(camadas) >= 2» → «if len(camadas) >= 3» (cópia de HEAD 11bdf623)
+# sem a sabotagem: exit 0
+.FF.
+======================================================================
+FAIL: test_at004_duas_camadas_e_secao_sem_linha_de_dados (test_f88_s3_interfaces_recuperacao.AT004Interfaces.test_at004_duas_camadas_e_secao_sem_linha_de_dados) (caso='sem a seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 280, in test_at004_duas_camadas_e_secao_sem_linha_de_dados
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-5wzzfh2u/projeto0/sdd/features/DESIGN_DUAS_CAMADAS.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at004_duas_camadas_e_secao_sem_linha_de_dados (test_f88_s3_interfaces_recuperacao.AT004Interfaces.test_at004_duas_camadas_e_secao_sem_linha_de_dados) (caso='sem linha de dados')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 280, in test_at004_duas_camadas_e_secao_sem_linha_de_dados
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-5wzzfh2u/projeto0/sdd/features/DESIGN_DUAS_CAMADAS.md: DESIGN válido
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.451s
+
+FAILED (failures=2)
+[exit=1]

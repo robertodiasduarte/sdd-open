@@ -1,0 +1,102 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at002 test_f88_s3_interfaces_recuperacao
+# sabotagem: sdd/bin/design-lint.py: «if efeitos and n not in com_recuperacao:» → «if False:» (cópia de HEAD 11bdf623)
+# sem a sabotagem: exit 0
+FFF.FF/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/sdd/bin/report-lint.py:260: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-fp72vnrw/projeto0/sdd/config.yaml' mode='r' encoding='utf-8'>
+  linhas = open(os.path.join(root, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..FFFF
+======================================================================
+FAIL: test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal) (caminho='.\\supabase\\migrations\\1.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 183, in test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-bawnavhr/proj/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal) (caminho='./supabase/./migrations/1.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 183, in test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-bawnavhr/proj/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal) (caminho='supabase/migrations/../migrations/1.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 183, in test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-bawnavhr/proj/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at002_fixtures_e_cada_linha_sem_recuperacao_com_o_numero_e_o_caminho (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_fixtures_e_cada_linha_sem_recuperacao_com_o_numero_e_o_caminho)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 160, in test_at002_fixtures_e_cada_linha_sem_recuperacao_com_o_numero_e_o_caminho
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ap7mr600/proj/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at002_glob_sql_do_projeto (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_glob_sql_do_projeto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 194, in test_at002_glob_sql_do_projeto
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-tc77cg1s/projeto0/sdd/features/DESIGN_DUAS_CAMADAS.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at002_so_migration_so_edge_e_com_config_de_1_camada (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_so_migration_so_edge_e_com_config_de_1_camada) (caso='só migration', config=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 174, in test_at002_so_migration_so_edge_e_com_config_de_1_camada
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ref0wr7m/p-tion-False/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at002_so_migration_so_edge_e_com_config_de_1_camada (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_so_migration_so_edge_e_com_config_de_1_camada) (caso='só migration', config=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 174, in test_at002_so_migration_so_edge_e_com_config_de_1_camada
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ref0wr7m/p-tion-True/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at002_so_migration_so_edge_e_com_config_de_1_camada (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_so_migration_so_edge_e_com_config_de_1_camada) (caso='só edge', config=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 174, in test_at002_so_migration_so_edge_e_com_config_de_1_camada
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ref0wr7m/p-edge-False/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at002_so_migration_so_edge_e_com_config_de_1_camada (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_so_migration_so_edge_e_com_config_de_1_camada) (caso='só edge', config=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 174, in test_at002_so_migration_so_edge_e_com_config_de_1_camada
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ref0wr7m/p-edge-True/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.518s
+
+FAILED (failures=9)
+[exit=1]

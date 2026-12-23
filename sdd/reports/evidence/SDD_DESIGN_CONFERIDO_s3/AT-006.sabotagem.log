@@ -1,0 +1,64 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at006 test_f88_s3_interfaces_recuperacao
+# sabotagem: sdd/bin/design-lint.py: «cerca = m.group(1)» → «cerca = None» (cópia de HEAD 11bdf623)
+# sem a sabotagem: exit 0
+FFFFF
+======================================================================
+FAIL: test_at006_as_2_copias_da_sem_cerca_sao_iguais (test_f88_s3_interfaces_recuperacao.AT006Cerca.test_at006_as_2_copias_da_sem_cerca_sao_iguais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 388, in test_at006_as_2_copias_da_sem_cerca_sao_iguais
+    self.assertEqual(corpo, [ast.dump(n) for n in funcao(fluxo_src, "sem_cerca").body[1:]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Ass[2016 chars]lue=Constant(value=None)), Expr(value=Call(fun[691 chars]]))"] != ["Ass[2016 chars]lue=Call(func=Attribute(value=Name(id='m'), at[751 chars]]))"]
+
+First differing element 1:
+"For([1797 chars]lue=Constant(value=None)), Expr(value=Call(fun[585 chars]])])"
+"For([1797 chars]lue=Call(func=Attribute(value=Name(id='m'), at[645 chars]])])"
+
+Diff is 3198 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_at006_interfaces_cercada_nao_atende (test_f88_s3_interfaces_recuperacao.AT006Cerca.test_at006_interfaces_cercada_nao_atende)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 426, in test_at006_interfaces_cercada_nao_atende
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-9be93pbb/projeto0/sdd/features/DESIGN_DUAS_CAMADAS.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara (test_f88_s3_interfaces_recuperacao.AT006Cerca.test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara) (cerca='4 crases com 3 dentro', caso='Recuperação cercada')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 408, in test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-w_aw4g7a/c0/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara (test_f88_s3_interfaces_recuperacao.AT006Cerca.test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara) (cerca='com rótulo', caso='Recuperação cercada')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 408, in test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-w_aw4g7a/c1/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara (test_f88_s3_interfaces_recuperacao.AT006Cerca.test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara) (cerca='de tis', caso='Recuperação cercada')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/931436472051/scratchpad/sabot-s3/tests/test_f88_s3_interfaces_recuperacao.py", line 408, in test_at006_secoes_cercadas_nao_atendem_e_migration_cercada_nao_dispara
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-w_aw4g7a/c2/sdd/features/DESIGN_X.md: DESIGN válido
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.300s
+
+FAILED (failures=5)
+[exit=1]
