@@ -39,7 +39,6 @@
 
 ## Falta
 
-- 🐛 **DEC-12 na fila (proposta pela F23) descreve uma falha que a s4 já consertou:** os dois testes do Windows (`AT003_Recusas`, `AT001_Extra`) foram ajustados no commit `a72b4925`, sem mudar o código. Falta registrar a decisão que a encerra (pede o OK do Roberto).
 - 🐛 **O bloco Publicado cita `a171831f` para a s4:** é o commit que criou o ledger; a tag v2.67.0 está em `13cade31`. O `ficha-publicado.py` pega o 1º commit do ledger, não o da tag.
 - ✨ **Raio de impacto da s4, melhorias sem quebra:** as skills `sdd-define` e `sdd-investigar` ainda não citam `sdd/investigacoes/<ID>.md`; `docs/cli-conventions.md` cita o exit 64 de `investigacoes` só como erro de uso; o próximo código de frente não olha as investigações extras nem os apontamentos (só importa se uma frente sair da fila à mão); o conserto do aviso de investigação extra fora da fila cita só `<ID>.md`.
 - ✨ **WAIVED da s4:** `test_python_resolver.Limpeza` falha só na sessão do Claude (a guarda de `rm` no PATH); passa no CI. O gate da próxima fatia rodado fora do Claude não precisa da dispensa.
