@@ -36,4 +36,4 @@ regra: LC-1-ART-3
 titulo: "Regra LC-1-ART-3"
 1
 Contadora Ação
-[exit=0]
+(saída do `head`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

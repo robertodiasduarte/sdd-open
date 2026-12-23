@@ -11,4 +11,4 @@ e igual à anterior (mesma base mãe)
   rtc-legislacao/alcance.json:LC-1 1
   rtc-legislacao/alcance.json:LC-1-ART-3 1
   rtc-legislacao/alcance.json:LC-2 1
-[exit=0]
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

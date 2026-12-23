@@ -17,4 +17,4 @@ RESULTADO: DECISÃO NÃO GRAVADA
 [rc=1] [mudados no projeto: 0] 
 99780c49a341fa98
 lrwxr-xr-x@
-[exit=0]
+(saída do `cut`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

@@ -70,4 +70,4 @@ RESULTADO: DECISÃO NÃO GRAVADA
   → → corrija e rode de novo; nada foi gravado
 RESULTADO: DECISÃO NÃO GRAVADA
 [rc=1] [mudados no projeto: 0] 
-[exit=0]
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

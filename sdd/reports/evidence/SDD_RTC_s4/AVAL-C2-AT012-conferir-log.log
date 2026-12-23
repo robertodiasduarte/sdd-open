@@ -7,4 +7,4 @@ controle revisar com revisor e lista vazia: OK
 revisado por com nome vazio: ["## [2026-12-24] revisar | conferi: revisar sem '- revisado por: <nome>, <AAAA-MM-DD>' (edição é ingerir)"]
 verbo 'Revisar' maiúsculo sem revisor: OK
 diff do validate_kb.py contra a main:        0 linha(s)
-[exit=0]
+(saída do `wc`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

@@ -57,4 +57,4 @@ Nenhum arquivo alterado desde a última revisão.
 > | 2027-03-02T12:00Z | LC-1-ART-4 | rtc-legislacao | trazer | Av | 012f9614b2088ec4b5f7ced167ff870cd979a99bfe3e5de20e975b02acc1a200 | 07b97aeef8e4db6ea1adde5de23867db817fbadd5bd7082caf5c0d98af8d830d | 012f9614b2088ec4b5f7ced167ff870cd979a99bfe3e5de20e975b02acc1a200 | vence a interpretação adotada B |
 36d40
 < o código do item e a data e a hora da troca.
-[exit=1]
+(saída do `head`: 1; o exit do comando não foi gravado nesta sondagem do avaliador)

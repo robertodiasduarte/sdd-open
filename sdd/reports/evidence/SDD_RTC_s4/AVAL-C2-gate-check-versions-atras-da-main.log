@@ -11,4 +11,4 @@ RESULTADO: VERDE
 → siga para o próximo passo.
 rc(merge-base)=0
 merge-tree rc=0 (0 = merge sem conflito)
-[exit=0]
+(saída do `cut`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

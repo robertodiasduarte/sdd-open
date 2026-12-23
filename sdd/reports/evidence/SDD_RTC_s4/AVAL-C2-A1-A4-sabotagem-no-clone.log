@@ -10,4 +10,4 @@ FAILED (failures=1)
 ## sem sabotagem
 OK
        0
-[exit=0]
+(saída do `wc`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

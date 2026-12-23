@@ -11,3 +11,4 @@
 {"ts":"2026-12-23T12:13:36Z","feature":"SDD_RTC_s4","src":"fase","evento":"fim","fase":"papel-avaliador"}
 {"ts":"2026-12-23T13:01:00Z","feature":"SDD_RTC_s4","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_RTC_s4.md"}
 {"ts":"2026-12-23T13:09:04Z","feature":"SDD_RTC_s4","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-23T13:09:42Z","feature":"SDD_RTC_s4","src":"fase","evento":"inicio","fase":"release"}

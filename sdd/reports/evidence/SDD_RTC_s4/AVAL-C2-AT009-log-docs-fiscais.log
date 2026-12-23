@@ -21,4 +21,4 @@ FAIL: index file not found: _index.yaml — register the domain (create it from 
 WARN: parece normativo (LC, NT, alíquota, art., vigência) — if its rules hold only for a period, register the domain with `perfil: normativo` in the index
 WARN: index.md: 1 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
 rc=0
-[exit=0]
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

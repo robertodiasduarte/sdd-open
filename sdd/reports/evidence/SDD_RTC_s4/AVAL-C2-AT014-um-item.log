@@ -19,4 +19,4 @@ $ for i in "*" "?" todas all TODAS Todas ALL "LC-1-*" "LC-1-ART-?" "LC-1-ART-2,L
   → rode rtc_review.py --help para ver os verbos.
 RESULTADO: ERRO DE USO
 [rc=64] [mudados no projeto: 0] 
-[exit=0]
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

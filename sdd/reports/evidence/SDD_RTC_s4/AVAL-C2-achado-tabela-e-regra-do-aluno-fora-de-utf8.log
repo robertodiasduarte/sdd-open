@@ -7,4 +7,4 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf3 in position 163: invali
 ## regra do aluno em cp1252 (antes da s4 já era assim no motor)
 UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 248: invalid start byte
 [rc=1] [mudados no projeto: 0] 
-[exit=0]
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

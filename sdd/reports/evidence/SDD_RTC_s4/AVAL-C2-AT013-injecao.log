@@ -12,4 +12,4 @@ linhas com a frase (recuo):
 [rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-legislacao/index.md sdd/kb/rtc-legislacao/log.md sdd/kb/rtc-legislacao/rules/LC-1-ART-2.md
 [rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-legislacao/alcance.json sdd/kb/rtc-legislacao/index.md sdd/kb/rtc-legislacao/log.md
 [rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md sdd/kb/rtc-documentos-fiscais/tabelas/2027-02-02/t3.json
-[exit=0]
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

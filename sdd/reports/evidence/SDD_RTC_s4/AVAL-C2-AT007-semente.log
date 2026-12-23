@@ -12,4 +12,4 @@ RESULTADO: SEMENTE GERADA — 2 bases, 21 arquivos
   rtc-legislacao/alcance.json:LC-2 1
 ## --conferir na semente publicada do Open (só leitura)
 RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 146 arquivos
-[exit=0]
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)
