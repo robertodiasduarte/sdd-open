@@ -40,3 +40,21 @@ acordo: a frase do AT-003 ("o de antes e o de depois" em toda decisão) pesa mai
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | o AT-003 manda `recusar` e `adiar` não gravar na base, e o `log.md` é da base; a trilha delas é a linha em `sdd/RTC_SEMENTE.md` (`test_at003_recusar_e_adiar_so_registram_e_o_registro_nasce_do_molde`) | nao | EXTERNAL_REVIEW_20261223-071240 |
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=2 | o sha é do conteúdo (`sha_texto`, `sha_familia` sobre o JSON canônico): o mesmo conteúdo dá o mesmo sha em qualquer geração da semente; `test_at004_recusado_com_o_mesmo_texto_nao_volta` | nao | EXTERNAL_REVIEW_20261223-071240 |
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))
+
+Rodada 3 sobre os consertos da rodada 2 (mesmo revisor, auditor e `--paths`), a última do teto de 3. O auditor não
+concordou com nenhum dos 6 e trouxe N1 a N3; o desempate julgou o R1 procedente pelo material, pela 3ª vez pelo mesmo
+motivo (o `--paths` não traz as cópias do motor). Os 2 que procedem foram consertados, com os testes das classes
+`RevisaoExterna3` e `RevisaoExterna3Log`, vermelhos no código antigo (`sdd/reports/evidence/SDD_RTC_s4/REVISAO-3.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | o mesmo R1 das rodadas 1 e 2: as cópias e os `MOTOR_SHA256` estão nos commits do Build, fora do `--paths`; `gerar-motor-revisao.py --conferir` dá `MOTOR IGUAL — 2 skills` | nao | EXTERNAL_REVIEW_20261223-071744 |
+| R2 | HIGH | APLICADA | rodada=3 | teste: `test_r2_nome_de_tabela_com_quebra_de_linha_recusa_a_semente` · `exigir_semente_na_forma` recusa caminho com caractere de controle ou quebra de linha (o `[^/]` do nome da tabela aceitava `\n`) | sim | EXTERNAL_REVIEW_20261223-071744 |
+| R3 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | o mesmo R2 das rodadas 1 e 2: a semente regerada está no commit b1e3cd97; `semente . --conferir` dá `SEMENTE IGUAL À BASE MÃE` | nao | EXTERNAL_REVIEW_20261223-071744 |
+| R4 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | a versão da semente já decidida não volta, como na NBC (`ultima_decisao` em `extras_de`); a edição do aluno depois do trazer aparece como "você mudou" quando a semente traz outra versão (`editada`: o sha do aluno fora do histórico), e o AT-004 pede só isso | nao | EXTERNAL_REVIEW_20261223-071744 |
+| R5 | MED | REBATIDA_EVIDENCIA | rodada=3 | `manifest.json` e `evals/cases.json` das 2 skills subiram no commit b1e3cd97 (fora do `--paths`); `python3 -B scripts/check-versions.py --base origin/main` dá `PASS: check-versions — 30 skills com versão coerente` | nao | EXTERNAL_REVIEW_20261223-071744 |
+| R6 | MED | APLICADA | rodada=3 | teste: `test_r6_revisao_de_outro_arquivo_com_o_mesmo_comeco_nao_conta` · o conferidor do AT-012 casa o arquivo inteiro, não um pedaço do texto | nao | EXTERNAL_REVIEW_20261223-071744 |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | `re.escape(rid)` é justamente o que impede metacaractere do id de virar padrão; o `(?<![\w-])` antes dele impede casar no meio de outro id | nao | EXTERNAL_REVIEW_20261223-071744 |
+| N2 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | `C:` como 1ª parte do caminho não é base do tema (`base_do_tema` pede o prefixo `rtc-`), e `exigir_semente_na_forma` recusa; a barra invertida é trocada por `/` antes | nao | EXTERNAL_REVIEW_20261223-071744 |
+| N3 | MED | REBATIDA_EVIDENCIA | rodada=3 | no `cmd_decidir`, o teto de 1 item e os campos (`--quem`, `--quando`, motivo) são conferidos antes de `exigir_bases`, todos com `DECISÃO NÃO GRAVADA` | nao | EXTERNAL_REVIEW_20261223-071744 |
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))

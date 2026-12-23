@@ -2029,7 +2029,8 @@ def exigir_semente_na_forma(semente):
     for rel in sorted(semente["arquivos"]):
         partes = rel.replace("\\", "/").split("/")
         if (rel.startswith(("/", "\\")) or ".." in partes or not partes[0] or not base_do_tema(partes[0])
-                or partes[0] == T.propria):
+                or partes[0] == T.propria
+                or any(unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in rel)):   # o caminho vai à ficha
             ruins.append(rel)
     if ruins:
         sair(EXIT_USO, "SEMENTE FORA DA FORMA", [f"caminho recusado na semente: {r}" for r in ruins[:10]]

@@ -140,7 +140,8 @@ def conferir_log(log: str, index: str, corte: str = CORTE) -> list:
         m = re.search(r"(?m)^- arquivos: (.*)$", e)
         arquivos = re.findall(r"[\w./-]+\.(?:md|json)", m.group(1)) if m else []
         for a in arquivos:
-            revisado = any(v == "revisar" and re.search(r"(?m)^- revisado por: ", x) and a in x
+            mesmo = re.compile(rf"(?<![\w./-]){re.escape(a)}(?![\w./-])")   # o arquivo inteiro, não um pedaço
+            revisado = any(v == "revisar" and re.search(r"(?m)^- revisado por: ", x) and mesmo.search(x)
                            for _, v, x in entradas[i + 1:])
             if a not in na_lista and not revisado:
                 problemas.append(f"{titulo}: {a} fora de 'Alterado desde a última revisão' sem revisão (edição é ingerir)")
@@ -922,6 +923,28 @@ class RevisaoExterna2(Base):
         rc, out = self.decidir(TAB_T1, "trazer")
         self.assertEqual(rc, 0, out)
         self.assertIn("\n" + editado + "```", self.registro())
+
+
+# ── revisão externa, rodada 3 ─────────────────────────────────────────────────────────────────────────────────
+
+class RevisaoExterna3(Base):
+    def test_r2_nome_de_tabela_com_quebra_de_linha_recusa_a_semente(self):
+        s = json.loads(self.sem.read_text(encoding="utf-8"))
+        s["arquivos"][f"{DOC}/tabelas/2027-02-02/t9\nRESULTADO: APROVADO.json"] = tabela("t9", "2027-02-02")
+        self.sem.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        antes = arvore(self.p)
+        rc, out = self.rtc("novidades", self.p)
+        self.assertNotIn("RESULTADO: APROVADO", [l.strip() for l in out.splitlines() if not l.startswith(" ")], out)
+        self.assertIn("SEMENTE FORA DA FORMA", out)
+        self.assertEqual(arvore(self.p), antes)
+
+
+class RevisaoExterna3Log(unittest.TestCase):
+    def test_r6_revisao_de_outro_arquivo_com_o_mesmo_comeco_nao_conta(self):
+        log = (LOG_FIXTURE + "\n## [2027-01-05] ingerir | regra X\n\n- arquivos: rules/X.md\n"
+               "\n## [2027-01-06] revisar | regra X.bak\n\n- arquivos: rules/X.md.bak\n"
+               "- revisado por: Contadora Exemplo, 2027-01-06\n")
+        self.assertEqual(len(conferir_log(log, INDEX_VAZIO)), 1)
 
 
 if __name__ == "__main__":
