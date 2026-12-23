@@ -136,7 +136,10 @@ def configurar(tema, skill, entrada):
     T.ext_familias = x.get("familias")   # nome do arquivo de famílias na base (ex.: alcance.json); None = sem fichas
     T.ext_tabelas = x.get("tabelas")     # pasta das tabelas na base (ex.: tabelas); None = sem fichas
     T.extras = bool(T.ext_familias or T.ext_tabelas)
-    T.re_tabela = (re.compile(rf"({T.re_base})/{re.escape(T.ext_tabelas)}/(\d{{4}}-\d{{2}}-\d{{2}})/([^/]+)")
+    # o nome da tabela vai ao id e ao comando que a ficha mostra: só letras, dígitos, '.', '-' e '_'; outro nome fica
+    # na contagem dos outros arquivos, sem ficha
+    T.re_tabela = (re.compile(rf"({T.re_base})/{re.escape(T.ext_tabelas)}/(\d{{4}}-\d{{2}}-\d{{2}})/"
+                              r"([A-Za-z0-9][A-Za-z0-9._-]*)")
                    if T.ext_tabelas else None)
 
 
@@ -555,12 +558,13 @@ def registrar_dominios(index_txt, dominios):
 def contagem_com_extras(raiz, semente):
     """As linhas do `instalar` com a base já instalada, no tema com famílias e tabelas: por base, regras novas e
     mudadas, famílias e tabelas (a mesma conta do `novidades`)."""
-    conta = {}
+    conta = {b: {"nova": 0, "mudada": 0, "familia": 0, "tabela": 0} for b in bases_instaladas(raiz)
+             if base_do_tema(b) and b != T.propria}   # a base sem novidade também aparece, com zeros
     for item in calcular_novidades(raiz, semente, ler_registro(raiz)[1])[0]:
         c = conta.setdefault(item["base"], {"nova": 0, "mudada": 0, "familia": 0, "tabela": 0})
         classe = item.get("classe", "regra")
         c[item["tipo"] if classe == "regra" else classe] += 1
-    if not conta:
+    if not any(any(c.values()) for c in conta.values()):
         return ["a semente desta versão não traz regra, família nem tabela nova ou mudada em relação à sua base"]
     linhas = ["a semente desta versão traz, em relação à sua base:"]
     for b in sorted(conta):

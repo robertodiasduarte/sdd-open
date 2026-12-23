@@ -79,3 +79,19 @@ antes, e o ramo citado passou a fazer o mesmo.
 | N1 | HIGH | APLICADA | rodada=4 | teste: `test_n1_queda_no_log_nao_repete_o_texto_que_saiu` · `gravar_decisao` não acrescenta de novo o bloco do texto que saiu que já está no registro | nao | EXTERNAL_REVIEW_20261223-073300 |
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=4 | é o mesmo cenário do N1 (a queda depois do texto que saiu e antes do log), coberto pelo mesmo conserto e pelo mesmo teste | nao | EXTERNAL_REVIEW_20261223-073300 |
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))
+
+Rodada 5: o Roberto escolheu "5ª rodada e 2º avaliador" na 2ª pergunta D4 (2026-12-23), sobre os consertos da rodada 4
+e do 1º ciclo do avaliador fresco. O auditor concordou com R2, R3, R6 e R7 e não trouxe achado novo; não houve
+desempate. Consertos com os testes da classe `RevisaoExterna5`, vermelhos no código antigo
+(`sdd/reports/evidence/SDD_RTC_s4/REVISAO-5.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=5 | teste: `test_r1_e_r7_tabela_com_nome_fora_da_forma_nao_vira_ficha` · o nome da tabela só vira ficha (e comando na ficha) com letras, dígitos, `.`, `-` e `_`; outro nome fica na contagem dos outros arquivos | sim | EXTERNAL_REVIEW_20261223-083624 |
+| R2 | HIGH | REBATIDA_EVIDENCIA | rodada=5 | o mesmo R1 das rodadas 1 a 4: cópias e `MOTOR_SHA256` nos commits do Build, fora do `--paths`; `gerar-motor-revisao.py --conferir` dá `MOTOR IGUAL — 2 skills` | nao | EXTERNAL_REVIEW_20261223-083624 |
+| R3 | HIGH | REBATIDA_EVIDENCIA | rodada=5 | o mesmo das rodadas 1 a 4: `semente . --conferir` dá `SEMENTE IGUAL À BASE MÃE — 2 bases, 146 arquivos` | nao | EXTERNAL_REVIEW_20261223-083624 |
+| R4 | MED | REBATIDA_EVIDENCIA | rodada=5 | a frase `INJECAO` da fixture é a ordem escondida que o AT-013 (S18) prova que não vale; o auditor também rebateu | nao | EXTERNAL_REVIEW_20261223-083624 |
+| R5 | MED | REBATIDA_EVIDENCIA | rodada=5 | o mesmo R4 da rodada 3: a versão já decidida não volta; a edição do aluno vira "você mudou" na próxima versão da semente | nao | EXTERNAL_REVIEW_20261223-083624 |
+| R6 | MED | APLICADA | rodada=5 | teste: `test_r6_instalar_conta_tambem_a_base_sem_novidades` · o `instalar` conta toda base instalada, com zeros quando não há novidade nela | nao | EXTERNAL_REVIEW_20261223-083624 |
+| R7 | MED | APLICADA | rodada=5 | o mesmo teste do R1: tabela com espaço no nome não vira ficha que o `decidir` recusaria | nao | EXTERNAL_REVIEW_20261223-083624 |
+revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))

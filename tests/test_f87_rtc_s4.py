@@ -1021,5 +1021,28 @@ class Avaliador1(Base):
         self.assertNotIn("\x1b", out)
 
 
+# ── revisão externa, rodada 5 ─────────────────────────────────────────────────────────────────────────────────
+
+class RevisaoExterna5(Base):
+    def test_r1_e_r7_tabela_com_nome_fora_da_forma_nao_vira_ficha(self):
+        s = json.loads(self.sem.read_text(encoding="utf-8"))
+        for nome in ("t$(touch x).json", "t 9.json"):
+            s["arquivos"][f"{DOC}/tabelas/2027-02-02/{nome}"] = tabela("t9", "2027-02-02")
+        self.sem.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        rc, out, fichas = self.novidades()
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("$(", out)
+        self.assertFalse([i for i in fichas if " " in i or "$" in i], fichas)
+
+    def test_r6_instalar_conta_tambem_a_base_sem_novidades(self):
+        for rel in (f"{DOC}/alcance.json", f"{DOC}/tabelas/2027-02-02/t3.json"):
+            destino = self.p / "sdd" / "kb" / rel
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_text(self.da_semente(rel), encoding="utf-8")
+        rc, out = self.rtc("instalar", self.p)
+        self.assertEqual(rc, 0, out)
+        self.assertRegex(out, rf"{DOC}: 0 regra\(s\) nova\(s\) · 0 mudada\(s\) · 0 família\(s\) · 0 tabela\(s\)")
+
+
 if __name__ == "__main__":
     unittest.main()
