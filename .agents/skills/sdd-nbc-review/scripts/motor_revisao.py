@@ -2060,6 +2060,12 @@ def historico_de(arquivos, anterior):
                 shas.add(sha_texto(arq_ant[rel]))
             shas.add(sha_texto(arquivos[rel]))
             hist[rel] = sorted(shas)
+    if T.extras:   # item de família ou de tabela que saiu desta versão guarda o histórico: se voltar, ele vale
+        for chave, shas in hist_ant.items():
+            familia = T.ext_familias and re.fullmatch(rf"({T.re_base})/{re.escape(T.ext_familias)}:[^/]+", chave)
+            tabela = T.re_tabela and T.re_tabela.fullmatch(chave)
+            if (familia or tabela) and isinstance(shas, list) and chave not in hist:
+                hist[chave] = sorted({x for x in shas if isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x)})
     if T.ext_familias:
         for rel in sorted(arquivos):
             base = rel.split("/")[0]
@@ -2664,7 +2670,7 @@ def trazer_no_log(raiz, base, rid, rotulo="Regra"):
     cam = os.path.join(raiz, "sdd", "kb", base, "log.md")
     if not os.path.isfile(cam):
         return False
-    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| {rotulo} da semente {re.escape(T.skill_nome)} \S+: {re.escape(rid)}(?![\w-])")
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| {rotulo} da semente {re.escape(T.skill_nome)} \S+: {re.escape(rid)}(?![\w.-])")
     for entrada in re.split(r"(?m)^(?=## )", sem_cr(ler(cam))):
         if titulo.match(entrada) and re.search(r"(?m)^- decisão do aluno: trazer\b", entrada):
             return True
@@ -2673,14 +2679,14 @@ def trazer_no_log(raiz, base, rid, rotulo="Regra"):
 
 def log_tem_trazer(log, rid):
     """O log.md já tem a entrada do trazer em que `rid` é a dona (ou o par de outra base)."""
-    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| Regra da semente {re.escape(T.skill_nome)} \S+: .*(?<![\w-]){re.escape(rid)}(?![\w-])")
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| Regra da semente {re.escape(T.skill_nome)} \S+: .*(?<![\w-]){re.escape(rid)}(?![\w.-])")
     return any(titulo.match(e) and re.search(r"(?m)^- decisão do aluno: trazer\b", e)
                for e in re.split(r"(?m)^(?=## )", sem_cr(log)))
 
 
 def entradas_de_trazer(log, rid, rotulo="Regra"):
     """As entradas do log.md em que `rid` foi trazida (dona, substituída ou par de outra base), na ordem do log."""
-    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| {rotulo} da semente {re.escape(T.skill_nome)} \S+: .*(?<![\w-]){re.escape(rid)}(?![\w-])")
+    titulo = re.compile(rf"^## \[[^\]]*\] ingerir \| {rotulo} da semente {re.escape(T.skill_nome)} \S+: .*(?<![\w-]){re.escape(rid)}(?![\w.-])")
     return [e for e in re.split(r"(?m)^(?=## )", sem_cr(log))
             if titulo.match(e) and re.search(r"(?m)^- decisão do aluno: trazer\b", e)]
 
@@ -2871,6 +2877,8 @@ def gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid):
                                                      f"{os.path.relpath(dentro[0], raiz)}", "nada foi gravado"])
     # o registro: criado do template se faltar; linhas na tabela, texto que saiu no fim
     reg = reg_txt
+    # o texto que saiu já guardado por uma tentativa que caiu depois de guardá-lo não entra 2 vezes
+    blocos = [b for b in blocos if not (reg and b.strip("\n") in reg)]
     template = os.path.join(T.skill, *T.registro_template.split("/")) if T.registro_template else None
     if reg is None:
         reg = ler(template) if template and os.path.isfile(template) else registro_padrao()
@@ -2996,8 +3004,8 @@ def cmd_decidir(args):
                 f"{m or '—'} |")
 
     escritas, linhas_reg, blocos, avisos = {}, [], [], []
-    if retomada:
-        linhas_reg.append(linha(r, r["sha"], r["sha"]))
+    if retomada:   # o sha de antes ficou na linha `- antes:` do log, gravado antes da regra
+        linhas_reg.append(linha(r, antes_no_log(raiz, r), r["sha"]))
     elif decisao != "trazer":
         r0 = item["regra"]
         igual = (sha_texto(r0["aluno"]) if r0["aluno"] is not None else "—") if T.extras else "—"

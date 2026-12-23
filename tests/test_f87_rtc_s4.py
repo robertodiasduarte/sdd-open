@@ -947,5 +947,67 @@ class RevisaoExterna3Log(unittest.TestCase):
         self.assertEqual(len(conferir_log(log, INDEX_VAZIO)), 1)
 
 
+# ── revisão externa, rodada 4 ─────────────────────────────────────────────────────────────────────────────────
+
+class RevisaoExterna4(Base):
+    def test_r4_prefixo_que_comeca_igual_a_outro_nao_vira_retomada(self):
+        s = json.loads(self.sem.read_text(encoding="utf-8"))
+        rel = f"{LEG}/alcance.json"
+        dado = json.loads(s["arquivos"][rel])
+        dado["familias"].append(fam("LC-2.B", motivo="outra família"))
+        s["arquivos"][rel] = json.dumps(dado, ensure_ascii=False, indent=2) + "\n"
+        self.sem.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        rc, out = self.decidir(f"{LEG}/alcance.json:LC-2.B", "trazer")
+        self.assertEqual(rc, 0, out)
+        _, nov, fichas = self.novidades()
+        self.assertIn(FAM_LC2, fichas, nov)
+        self.assertNotIn("↻", fichas[FAM_LC2][4])
+        rc, out = self.decidir(FAM_LC2, "trazer")
+        self.assertEqual(rc, 0, out)
+        log = (self.p / "sdd" / "kb" / LEG / "log.md").read_text(encoding="utf-8")
+        self.assertRegex(log, r"(?m)^## \[2027-02-03\] ingerir \| Família da semente sdd-rtc-review \S+: "
+                         + re.escape(FAM_LC2) + "$")
+
+    def test_r5_tabela_tirada_e_republicada_guarda_o_historico(self):
+        t3 = self.mae / "sdd" / "kb" / DOC / "tabelas" / "2027-02-02" / "t3.json"
+        primeira = t3.read_text(encoding="utf-8")
+        t3.unlink()
+        self.gera_semente()
+        segunda = tabela("t3", "2027-02-02", linhas=3)
+        t3.write_text(segunda, encoding="utf-8")
+        self.gera_semente()
+        h = json.loads(self.sem.read_text(encoding="utf-8"))["historico"]
+        self.assertEqual(h[TAB_T3], sorted({sha(primeira), sha(segunda)}))
+
+
+FALHA_NO_LOG = FALHA_NO_REGISTRO.replace('endswith("sdd/RTC_SEMENTE.md")', 'endswith("/log.md")')
+
+
+class RevisaoExterna4b(Base):
+    def test_r3_retomada_de_regra_grava_o_sha_de_antes(self):
+        antes_sha = sha(self.do_aluno("LC-1-ART-2").read_text(encoding="utf-8"))
+        wrapper = self.tmp / "wrapper.py"
+        wrapper.write_text(FALHA_NO_REGISTRO, encoding="utf-8")
+        rc, out, err = self.roda([PYTHON, "-B", wrapper, RTC, "decidir", self.p, "LC-1-ART-2", "trazer", "--quem", QUEM,
+                                  "--quando", QUANDO], self.tmp, env=dict(self.env, RTC_SEMENTE=str(self.sem)))
+        self.assertNotEqual(rc, 0, out + err)
+        rc, out = self.decidir("LC-1-ART-2", "trazer")
+        self.assertEqual(rc, 0, out)
+        c = self.linhas_do_registro("LC-1-ART-2")[0]
+        self.assertEqual(c[6], antes_sha)
+
+    def test_n1_queda_no_log_nao_repete_o_texto_que_saiu(self):
+        t1 = self.p / "sdd" / "kb" / DOC / "tabelas" / "2026-10-01" / "t1.json"
+        t1.write_text(t1.read_text(encoding="utf-8").replace("Tabela t1", "Tabela t1 do aluno"), encoding="utf-8")
+        wrapper = self.tmp / "wrapper.py"
+        wrapper.write_text(FALHA_NO_LOG, encoding="utf-8")
+        rc, out, err = self.roda([PYTHON, "-B", wrapper, RTC, "decidir", self.p, TAB_T1, "trazer", "--quem", QUEM,
+                                  "--quando", QUANDO], self.tmp, env=dict(self.env, RTC_SEMENTE=str(self.sem)))
+        self.assertNotEqual(rc, 0, out + err)
+        rc, out = self.decidir(TAB_T1, "trazer")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(self.registro().count(f"### {TAB_T1} — texto que saiu em {QUANDO}"), 1, self.registro())
+
+
 if __name__ == "__main__":
     unittest.main()

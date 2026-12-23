@@ -58,3 +58,24 @@ motivo (o `--paths` não traz as cópias do motor). Os 2 que procedem foram cons
 | N2 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | `C:` como 1ª parte do caminho não é base do tema (`base_do_tema` pede o prefixo `rtc-`), e `exigir_semente_na_forma` recusa; a barra invertida é trocada por `/` antes | nao | EXTERNAL_REVIEW_20261223-071744 |
 | N3 | MED | REBATIDA_EVIDENCIA | rodada=3 | no `cmd_decidir`, o teto de 1 item e os campos (`--quem`, `--quando`, motivo) são conferidos antes de `exigir_bases`, todos com `DECISÃO NÃO GRAVADA` | nao | EXTERNAL_REVIEW_20261223-071744 |
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))
+
+Rodada 4, depois do teto: o Roberto escolheu "mais 1 rodada" na pergunta D4 (2026-12-23). A 1ª tentativa
+(`EXTERNAL_REVIEW_20261223-073112`) saiu inválida: o auditor respondeu fora do formato (exit 68), o que não vale como
+zero achados. Dela ficou o achado do prefixo que começa igual a outro (`A` dentro de `A.B` no log), conferido e
+consertado (`test_r4_prefixo_que_comeca_igual_a_outro_nao_vira_retomada`, classe `RevisaoExterna4`). A 2ª tentativa
+valeu: o auditor concordou com R3 e trouxe N1 e N2; o desempate julgou o R1 procedente pelo material, pelo motivo de
+sempre. Consertos com os testes das classes `RevisaoExterna4` e `RevisaoExterna4b`, vermelhos no código antigo
+(`REVISAO-4.antes.log` e `REVISAO-4b.antes.log`), menos o do R3: o caminho que o teste reproduz já gravava o sha de
+antes, e o ramo citado passou a fazer o mesmo.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=4 | o mesmo R1 das rodadas 1 a 3: cópias e `MOTOR_SHA256` nos commits do Build, fora do `--paths`; `MOTOR IGUAL — 2 skills` | nao | EXTERNAL_REVIEW_20261223-073300 |
+| R2 | HIGH | REBATIDA_EVIDENCIA | rodada=4 | o mesmo das rodadas 1 a 3: `semente . --conferir` dá `SEMENTE IGUAL À BASE MÃE — 2 bases, 146 arquivos` | nao | EXTERNAL_REVIEW_20261223-073300 |
+| R3 | HIGH | APLICADA | rodada=4 | teste: `test_r3_retomada_de_regra_grava_o_sha_de_antes` · o ramo `retomada` do `cmd_decidir` grava em Antes o sha da linha `- antes:` do log (`antes_no_log`), como o caminho comum | nao | EXTERNAL_REVIEW_20261223-073300 |
+| R4 | HIGH | REBATIDA_EVIDENCIA | rodada=4 | o mesmo R3 da rodada 2, com o auditor contra: o AT-006 não lista o `alcance.json` ausente; sem ele, o aluno não tem família e cada uma vem como nova | nao | EXTERNAL_REVIEW_20261223-073300 |
+| R5 | MED | APLICADA | rodada=4 | teste: `test_r5_tabela_tirada_e_republicada_guarda_o_historico` · `historico_de` guarda o histórico de família e de tabela que saiu de uma versão; a NBC não muda | nao | EXTERNAL_REVIEW_20261223-073300 |
+| R6 | MED | REBATIDA_EVIDENCIA | rodada=4 | as bases RTC têm `.md`, `.json` e 2 `.txt` de captura em `fontes/`, que não se editam (o catálogo confere o SHA-256 deles); as regras são `.md` e as tabelas `.json` | nao | EXTERNAL_REVIEW_20261223-073300 |
+| N1 | HIGH | APLICADA | rodada=4 | teste: `test_n1_queda_no_log_nao_repete_o_texto_que_saiu` · `gravar_decisao` não acrescenta de novo o bloco do texto que saiu que já está no registro | nao | EXTERNAL_REVIEW_20261223-073300 |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=4 | é o mesmo cenário do N1 (a queda depois do texto que saiu e antes do log), coberto pelo mesmo conserto e pelo mesmo teste | nao | EXTERNAL_REVIEW_20261223-073300 |
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))

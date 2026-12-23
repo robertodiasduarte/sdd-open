@@ -1,0 +1,35 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k RevisaoExterna4
+FF
+======================================================================
+FAIL: test_r4_prefixo_que_comeca_igual_a_outro_nao_vira_retomada (test_f87_rtc_s4.RevisaoExterna4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 964, in test_r4_prefixo_que_comeca_igual_a_outro_nao_vira_retomada
+    self.assertNotIn("↻", fichas[FAM_LC2][4])
+AssertionError: '↻' unexpectedly found in 'família 6 de 7 · rtc-legislacao · rtc-legislacao/alcance.json:LC-2 — prefixo LC-2\n  Tipo: nova\n  Editada por você: não\n  ↻ o trazer anterior desta família parou no meio: trazer de novo completa o que falta.\n  Hoje a sua base diz:\n      não tem esta família\n  A versão nova diz:\n      {\n        "prefixo": "LC-2",\n        "regimes": "todos",\n        "documentos": [\n          "nenhum"\n        ],\n        "motivo": "família nova"\n      }\n  Recomendada: trazer\n  Decida: rtc_review.py decidir <raiz> rtc-legislacao/alcance.json:LC-2 trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>\n  A skill recomenda; o contador decide e responde.\n\n'
+
+======================================================================
+FAIL: test_r5_tabela_tirada_e_republicada_guarda_o_historico (test_f87_rtc_s4.RevisaoExterna4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 980, in test_r5_tabela_tirada_e_republicada_guarda_o_historico
+    self.assertEqual(h[TAB_T3], sorted({sha(primeira), sha(segunda)}))
+AssertionError: Lists differ: ['876[57 chars]3294'] != ['876[57 chars]3294', 'a8e95a92049045b90ea5cb8e3b38234b42ab69[23 chars]98a']
+
+Second list contains 1 additional elements.
+First extra element 1:
+'a8e95a92049045b90ea5cb8e3b38234b42ab699b16000f9e6848b4109f54898a'
+
+- ['876a63bb42ce4e5630ad7619fdbc5aa5ad050b87066ccd2780859b845f573294']
+?                                                                    ^
+
++ ['876a63bb42ce4e5630ad7619fdbc5aa5ad050b87066ccd2780859b845f573294',
+?                                                                    ^
+
++  'a8e95a92049045b90ea5cb8e3b38234b42ab699b16000f9e6848b4109f54898a']
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.176s
+
+FAILED (failures=2)
+[exit=1]
