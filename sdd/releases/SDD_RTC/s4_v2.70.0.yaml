@@ -1,0 +1,28 @@
+feature_id: SDD_RTC
+feature_codigo: F87.1
+slice_id: s4
+versao: 2.70.0
+data: 2026-12-23
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-014 verdes (62 testes em test_f87_rtc_s4), cada um com o vermelho antes gravado, e o AT-010 (não regressão da NBC e da RTC, 324 testes) verde antes, na v2.67.0, e depois; 7 sabotagens do DESIGN, todas pegas; gabaritos RTC 14 de 14 e NBC 10 de 10, também com a saída em cp1252; 5 rodadas de revisão externa do código (40 achados: 14 aplicados com teste vermelho antes, 26 rebatidos com prova), com a 4ª e a 5ª pedidas pelo Roberto depois do teto de 3; avaliador de contexto fresco em 2 ciclos (NEEDS_WORK nos 2; os achados que bloqueavam consertados com teste vermelho antes); raio de impacto da release por 2 leitores independentes, sem consumidor quebrado; Verify Gate --strict exit 0 com a suíte inteira sobre o código final, rodado sem a guarda de rm no PATH só desse comando, com a autorização do Roberto; check-versions verde contra a v2.69.1; sdd-rtc-review 1.2.0 e sdd-nbc-review 1.2.1"
+descricao: "a sdd-rtc-review passa a atualizar a base RTC do aluno: o instalar conta, por base, as regras, as famílias do alcance.json e as tabelas novas ou mudadas na semente; o novidades mostra uma ficha por item, com antes e depois, o aviso da interpretação adotada que vai vencer e da regra própria em conflito; o decidir traz, recusa (com motivo) ou adia um item por vez, troca só aquela família ou copia só aquela tabela, e grava 1 linha por decisão em sdd/RTC_SEMENTE.md; o que o aluno mudou aparece como você mudou, e o texto que sai fica no registro; a rtc-proprio nunca é gravada nem comparada. O procedimento ganha a Atualização da base mãe (Ingerir da sdd-kb; a revisão do profissional só numa entrada revisar com revisado por), e a entrada de 2026-12-20 do Emissor Nacional, gravada como revisar, é corrigida por uma entrada ingerir"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.70.0 no mesmo commit)
+trilha: completa
+review_externo: "dispensado — 5 rodadas de revisão externa do código no Build (a última em sdd/reports/reviews/EXTERNAL_REVIEW_20261223-083624), acima do teto de 3 com o OK do Roberto; depois dela mudaram só os consertos do grave da 5ª rodada (R1, a forma do nome da tabela) e do 2º ciclo do avaliador (A6, arquivo do aluno fora de UTF-8; A7, título da regra sem controle), cada um com teste vermelho antes, e os merges da main (v2.69.1 e a ficha da F80, sem conflito); o Verify Gate --strict rodou com exit 0 sobre o código final; decisão do Roberto em 2026-12-23 (seguir para o gate e a release sem a 6ª rodada)"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "fatia 4 da F87: o robô mensal de notas técnicas vai para a s5; até lá, saber da nota técnica nova depende do mantenedor, e o aviso de base com mais de 60 dias cobre o meio-tempo"
+  - "as bases RTC têm data-base 2026-12-19 e seguem PENDENTES DE REVISÃO do profissional; a revisão e as notas técnicas não lidas ficam para a 1ª atualização real, depois da s4; as citações levam a data-base"
+  - "os consertos do grave da 5ª rodada (R1) e do 2º ciclo do avaliador (A6, A7) foram vistos só pelos testes e pelo agente, sem 6ª rodada nem 3º ciclo, por decisão do Roberto"
+  - "o RTC_SEMENTE.md e as regras do aluno fora de UTF-8 ainda dão Traceback, como antes da s4 (o ler() já era assim na main, também na NBC); o alcance.json e as tabelas, não"
+  - "mensagens menores do avaliador (A8) sem conserto: → duplicado nas linhas de correção, id vazio dizendo não está na lista, Revisar com maiúscula aceito pelo conferidor do teste; o uso do decidir no motor diz <item> e a documentação da NBC, <regra>"
+  - "o registro criado da cópia em .claude ou .cursor herda as 2 linhas sdd-open:generated do molde (cosmético, como o NBC_SEMENTE.md)"
+  - "o guia do aluno (docs/pt-BR/guia-do-aluno.md) ainda não cita o novidades e o decidir da RTC nem da NBC"
+  - "15 linhas [exit=N] das sondagens do avaliador (ciclo 2) gravavam o exit do tail, head, wc ou cut; viraram a frase do que são, sem inventar o exit do comando"
+  - "a main recebeu a v2.69.0, a v2.69.1 e a ficha da F80 durante o Build e a release; merges sem conflito"
+  - "depois do Verify Gate --strict da release (exit 0, 4942 testes), a main recebeu o lote de curadoria do playbook (93 ativos) e as frentes F94 e F95 no roadmap; o merge não teve conflito nem tocou arquivo da s4, e rodaram de novo os 33 módulos de teste que leem o playbook (1096 testes, verdes), o playbook-lint, o publish-gate e o check-versions --base v2.69.1, sem nova rodada da suíte inteira; a CI da tag roda a suíte inteira antes de publicar"
+  - "segurança por modelo (0c): nenhum crítico; S18 e S20 cobertos pelo AT-013 e pelo AT-014; nenhuma dependência nova"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "dentro da sessão do Claude o test_python_resolver.Limpeza falha pela guarda de rm e passa no CI; o Verify Gate do recibo rodou sem a guarda só nesse comando, com autorização do Roberto"
