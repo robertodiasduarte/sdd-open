@@ -284,6 +284,8 @@ class Programa(Sandbox):
             "cancelada": [self.execucao(status="completed", conclusion="cancelled")],
             "estado desconhecido": [self.execucao(status="novo")],
             "sem os campos": [{}],
+            "sem endereço": [self.execucao(url="")],
+            "endereço que não é texto de uma linha": [self.execucao(url="https://example.com/a\npular=sim")],
             "lista de outra coisa": ["x", 1, None],
             "resposta que não é lista": {"saida": '{"message": "Not Found"}'},
             "resposta ilegível": {"saida": "<html>"},

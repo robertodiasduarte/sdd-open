@@ -1,0 +1,18 @@
+$ cd tests && python3 -B -m unittest -k test_at007_ test_f97_uma_bateria
+# sabotagem: .github/workflows/release.yml: «actions: read » → «actions: write » (cópia de HEAD cda6d043)
+# sem a sabotagem: exit 0
+.F.
+======================================================================
+FAIL: test_at007_entrada_so_le_e_so_o_release_escreve (test_f97_uma_bateria.Workflow.test_at007_entrada_so_le_e_so_o_release_escreve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.UfORMp/copia/tests/test_f97_uma_bateria.py", line 173, in test_at007_entrada_so_le_e_so_o_release_escreve
+    self.assertRegex(entrada, r"(?m)^    permissions:\n      contents: read\n      actions: read(?: +#.*)?\n    outputs:$")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?m)^    permissions:\\n      contents: read\\n      actions: read(?: +#.*)?\\n    outputs:$' not found in "    name: Esta execução testa, ou a da tag (só leitura)\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      actions: write         # list the runs of this workflow\n    outputs:\n      pular: ${{ steps.bateria.outputs.pular }}\n    steps:\n      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0\n        timeout-minutes: 5\n        with:\n          fetch-depth: 0   # the tags of this commit\n\n      - name: Is the run of this commit's tag going to test and publish?\n        id: bateria\n        timeout-minutes: 3\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: python3 -B scripts/bateria-da-main.py\n"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+FAILED (failures=1)
+[exit=1]

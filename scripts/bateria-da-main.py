@@ -26,6 +26,7 @@ import time
 
 VERSAO = re.compile(r"v([0-9]+)\.([0-9]+)\.([0-9]+)")
 VIVA = {"queued", "in_progress", "pending", "requested", "waiting"}
+ENDERECO = re.compile(r"https://\S+")
 CAMPOS = "headSha,headBranch,event,status,conclusion,url"
 
 
@@ -64,9 +65,12 @@ def execucao_da_tag(tag: str, sha: str, limite: float) -> str:
     dela = [r for r in lidas if isinstance(r, dict)
             and (r.get("headSha"), r.get("headBranch"), r.get("event")) == (sha, tag, "push")]
     for r in dela:
-        if r.get("status") in VIVA or (r.get("status"), r.get("conclusion")) == ("completed", "success"):
-            return str(r.get("url") or "")
-    raise Duvida("a execução da tag %s %s" % (tag, "não está na fila, rodando nem verde" if dela else "não apareceu"))
+        viva = r.get("status") in VIVA or (r.get("status"), r.get("conclusion")) == ("completed", "success")
+        url = str(r.get("url"))
+        if viva and ENDERECO.fullmatch(url):
+            return url
+    motivo = "não está na fila, rodando nem verde, ou veio sem endereço" if dela else "não apareceu"
+    raise Duvida("a execução da tag %s %s" % (tag, motivo))
 
 
 def decide(a: argparse.Namespace) -> tuple[bool, str]:
