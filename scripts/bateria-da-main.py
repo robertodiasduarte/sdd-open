@@ -76,7 +76,7 @@ def execucao_da_tag(tag: str, sha: str, limite: float) -> str:
 def decide(a: argparse.Namespace) -> tuple[bool, str]:
     """(a main para?, a frase do aviso)."""
     if os.environ.get("GITHUB_REF_TYPE") != "branch":
-        return False, "execução de tag: testa e publica"
+        return False, "esta execução não é de branch: testa e publica"
     sha = os.environ.get("GITHUB_SHA", "")
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise Duvida("GITHUB_SHA ausente ou inválido")
@@ -93,20 +93,10 @@ def decide(a: argparse.Namespace) -> tuple[bool, str]:
             if time.monotonic() + a.intervalo >= fim:
                 raise
         time.sleep(a.intervalo)
-        limite = min(a.limite, max(1.0, fim - time.monotonic()))
-
-
-def saida_utf8() -> None:
-    """No Windows, a saída padrão é cp1252 com CRLF."""
-    for canal in (sys.stdout, sys.stderr):
-        try:
-            canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
-        except (AttributeError, ValueError):   # trocada por quem chamou (um teste, por exemplo)
-            continue
+        limite = min(a.limite, max(0.0, fim - time.monotonic()))
 
 
 def main() -> int:
-    saida_utf8()
     p = argparse.ArgumentParser(prog="bateria-da-main.py", description="Decide se a execução da main testa ou deixa para a da tag.")
     p.add_argument("--espera", type=float, default=60, help="segundos, no total, à espera da execução da tag")
     p.add_argument("--intervalo", type=float, default=10, help="segundos entre duas consultas")
@@ -130,4 +120,10 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # F16W2: no Windows, a saída num pipe é cp1252 com \r\n
+    for _canal in (sys.stdout, sys.stderr):
+        try:
+            _canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main())

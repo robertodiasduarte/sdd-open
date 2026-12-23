@@ -10,3 +10,7 @@ Revisor `openrouter:openai/gpt-6.1-sol` e auditor `openrouter:deepseek/deepseek-
 | R1 | MED | APLICADA | rodada=1 | teste: `test_at004_na_duvida_roda_tudo`; execução da tag sem endereço fazia a main parar com um aviso sem saída; agora conta como dúvida | nao | EXTERNAL_REVIEW_20261223-141625 | — |
 
 revisor2: dispensado rodada=1 — sem superfície de risco
+
+sem achados: rodada=2 EXTERNAL_REVIEW_20261223-141955
+
+revisor2: dispensado rodada=2 — sem superfície de risco

@@ -1,0 +1,44 @@
+$ python3 -B <temporario>/sondas/programa.py <projeto> <temporario>
+ok    AT-001 execucao da maior tag: queued                 pular=sim exit=0 consultas=1 0.4s
+ok    AT-001 execucao da maior tag: in_progress            pular=sim exit=0 consultas=1 0.1s
+ok    AT-001 execucao da maior tag: pending                pular=sim exit=0 consultas=1 0.2s
+ok    AT-001 execucao da maior tag: requested              pular=sim exit=0 consultas=1 0.1s
+ok    AT-001 execucao da maior tag: waiting                pular=sim exit=0 consultas=1 0.1s
+ok    AT-001 execucao da maior tag: completed success      pular=sim exit=0 consultas=1 0.2s
+ok    AT-001 vermelha antiga e outra viva da mesma tag     pular=sim exit=0 consultas=1 0.2s
+ok    AT-002 commit so com v2.3.0-rc1 e x/v9.9.9           pular=nao exit=0 consultas=0 0.1s
+ok    AT-003 ref de tag, com execucao viva                 pular=nao exit=0 consultas=0 0.1s
+ok    AT-004 so a tag menor tem execucao                   pular=nao exit=0 consultas=1 0.2s
+ok    AT-004 outro commit                                  pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 evento workflow_dispatch                      pular=nao exit=0 consultas=1 0.2s
+ok    AT-004 evento ausente                                pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 lista vazia                                   pular=nao exit=0 consultas=1 0.2s
+ok    AT-004 status null                                   pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 COMPLETED/success (maiuscula)                 pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 completed sem conclusao                       pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 in_progress sem url                           pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 objeto no lugar da lista                      pular=nao exit=0 consultas=1 0.2s
+ok    AT-004 null                                          pular=nao exit=0 consultas=1 0.2s
+ok    AT-004 BOM + lixo                                    pular=nao exit=0 consultas=1 0.2s
+ok    AT-004 bytes invalidos                               pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 saida valida com exit 4                       pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 gh morto por sinal                            pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 terminada em failure                          pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 terminada em cancelled                        pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 terminada em timed_out                        pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 terminada em skipped                          pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 terminada em neutral                          pular=nao exit=0 consultas=1 0.2s
+ok    AT-004 terminada em action_required                  pular=nao exit=0 consultas=1 0.2s
+ok    AT-004 terminada em startup_failure                  pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 terminada em stale                            pular=nao exit=0 consultas=1 0.1s
+ok    AT-004 GITHUB_SHA vazio                              pular=nao exit=0 consultas=0 0.1s
+ok    AT-004 GITHUB_REF_TYPE vazio                         pular=nao exit=0 consultas=0 0.1s
+ok    AT-004 fora de um repositorio git                    pular=nao exit=0 consultas=0 0.1s
+ok    AT-004 sem gh no PATH                                pular=nao exit=0 consultas=0 0.1s
+ok    AT-004 sem git no PATH                               pular=nao exit=0 consultas=0 0.1s
+ok    AT-006 aparece na 3a consulta (vazia, erro, viva)    pular=sim exit=0 consultas=3 0.8s
+ok    AT-006 vermelha e depois refeita (viva)              pular=sim exit=0 consultas=2 0.5s
+ok    AT-006 tempos padrao, gh pendurado (exec sleep)      pular=nao exit=0 consultas=3 60.1s
+relogio simulado, 20000 sorteios: pior janela 61.00 s em 5 consultas [15, 0.36, 0.15, 4.49, 1.0]
+ruins: 0
+[exit=0]

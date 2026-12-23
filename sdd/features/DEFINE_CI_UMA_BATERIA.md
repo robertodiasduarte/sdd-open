@@ -116,7 +116,7 @@ N.A. considerado: **Where** — sem variação por configuração.
 ```yaml
 verify_gate:
   kind: test
-  cmd: "test -f tests/test_f97_uma_bateria.py && for n in 1 2 3 4 5 6 7; do grep -q 'def test_at00'$n'_' tests/test_f97_uma_bateria.py || { echo sem teste: AT-00$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v[0-9]*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f97_uma_bateria.py' && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'"
+  cmd: "test -f tests/test_f97_uma_bateria.py && for n in 1 2 3 4 5 6 7; do grep -q 'def test_at00'$n'_' tests/test_f97_uma_bateria.py || { echo sem teste: AT-00$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v[0-9]*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f97_uma_bateria.py' && SDD_TEST_BASH=/bin/bash SDD_OPEN_CHECK_UPDATES=0 /usr/bin/python3 -B scripts/testes-por-modulo.py --paralelo 6 --teto-unidade 900"
   pass_when: "exit 0"
   threshold: "—"
   manual_fallback: "—"
@@ -209,6 +209,7 @@ Nenhuma.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-23 | define-agent | Versão inicial |
+| 1.1 | 2026-12-23 | build-agent | Verify Gate: a suíte inteira roda por módulo, 6 processos ao mesmo tempo (`scripts/testes-por-modulo.py`, o executor da CI do Windows). Mesmos testes, menos tempo; nenhum AT mudou |
 
 ---
 

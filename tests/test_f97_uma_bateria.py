@@ -298,6 +298,12 @@ class Programa(Sandbox):
                 self.assertEqual(gravado, "pular=nao\n")
                 self.assertIn("na dúvida", out)
 
+    def test_at004_evento_que_nao_diz_branch_roda_tudo(self):
+        self.git(self.r, "tag", "v1.2.0")
+        for tipo in ("", "outro"):
+            with self.subTest(tipo=tipo):
+                self.assertEqual(self.entrada([self.execucao()], GITHUB_REF_TYPE=tipo)[0], "pular=nao\n")
+
     def test_at004_gh_lento_ou_git_que_falha_roda_tudo(self):
         self.git(self.r, "tag", "v1.2.0")
         lenta = {"dorme": 4, "saida": json.dumps([self.execucao()])}
@@ -315,13 +321,14 @@ class Programa(Sandbox):
         spec = importlib.util.spec_from_file_location("bateria_da_main", str(PROGRAMA))
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
-        agora, consultas = [0.0], []
+        agora, consultas, demoras = [0.0], [], []
 
-        def roda(cmd, limite):   # o git responde na hora; cada consulta ao gh gasta o limite inteiro e não acha nada
+        def roda(cmd, limite):   # o git responde na hora; cada consulta ao gh demora o que o caso diz e não acha nada
             if cmd[0] == "git":
                 return "v1.2.0\n"
+            demora = demoras[min(len(consultas), len(demoras) - 1)]
             consultas.append(agora[0])
-            agora[0] += limite
+            agora[0] += min(limite, demora)
             return "[]"
 
         def dorme(s):
@@ -331,10 +338,15 @@ class Programa(Sandbox):
         with mock.patch.object(m, "roda", roda), mock.patch.object(time, "monotonic", lambda: agora[0]), \
                 mock.patch.object(time, "sleep", dorme), mock.patch.dict(os.environ, ambiente), \
                 mock.patch.object(sys, "argv", ["bateria-da-main.py"]), mock.patch("builtins.print"):
-            self.assertEqual(m.main(), 0)
-        self.assertEqual(self.saida.read_text(encoding="utf-8"), "pular=nao\n")
-        self.assertGreater(len(consultas), 1)
-        self.assertLessEqual(agora[0], 60)
+            # a última consulta pode começar a menos de 1 s do fim: a demora da 1ª escolhe quanto falta (avaliador, A2)
+            for caso in ([99.0], [0.0], [9.9, 0, 0, 0, 0, 99.0], [4.5, 5.2, 0, 0, 99.0]):
+                with self.subTest(demoras=caso):
+                    agora[0], consultas[:], demoras[:] = 0.0, [], caso
+                    self.saida.write_text("", encoding="utf-8")
+                    self.assertEqual(m.main(), 0)
+                    self.assertEqual(self.saida.read_text(encoding="utf-8"), "pular=nao\n")
+                    self.assertGreater(len(consultas), 1)
+                    self.assertLessEqual(agora[0], 60)
 
 
 if __name__ == "__main__":

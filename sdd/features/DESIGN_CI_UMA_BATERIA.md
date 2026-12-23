@@ -81,7 +81,9 @@ execuções no mesmo segundo, então a consulta costuma achar na 1ª vez.
 Release já existe — no começo da execução ela nunca existe.
 
 **Consequences:** Se a execução da tag falhar depois, a versão espera alguém repetir os jobs que falharam nela
-(`Re-run failed jobs`), sem a segunda chance que a bateria repetida dava. É seguro: a execução da tag publica sempre a
+(`Re-run failed jobs`), sem a segunda chance que a bateria repetida dava. Isso já aconteceu duas
+vezes: na v2.55.1 e na v2.60.0 a execução da tag não ficou verde e quem publicou foi a da main (achado do avaliador).
+Repetir é seguro: a execução da tag publica sempre a
 própria tag.
 
 ### Decision 3: O `release` exige os três testes verdes por escrito
@@ -277,6 +279,7 @@ A revisão externa fica em `sdd/reviews/LEDGER_REVISAO_CI_UMA_BATERIA.md`.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-23 | design-agent | Versão inicial |
+| 1.1 | 2026-12-23 | build-agent | `cancelled() == false` no `release` (Decision 3); a segunda chance já usada (Decision 2) |
 
 ---
 
