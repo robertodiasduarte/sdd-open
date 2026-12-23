@@ -1,0 +1,25 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at007_historico -k test_at007_familia_igual
+# sabotagem: scripts/motor_revisao.py: «hist[chave_familia(base, f["prefixo"])] = sorted(shas)» → «pass» (cópia de HEAD b1e3cd97)
+# sem a sabotagem: exit 0
+FE
+======================================================================
+ERROR: test_at007_historico_tem_familias_e_tabelas_e_gerar_2_vezes_da_o_mesmo_arquivo (test_f87_rtc_s4.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.PCD3gQ/copia/tests/test_f87_rtc_s4.py", line 556, in test_at007_historico_tem_familias_e_tabelas_e_gerar_2_vezes_da_o_mesmo_arquivo
+    self.assertEqual(h[FAM_NFE], sorted({nfe_v1, nfe_v2}))
+KeyError: 'rtc-documentos-fiscais/alcance.json:NFE'
+
+======================================================================
+FAIL: test_at007_familia_igual_a_uma_versao_publicada_antiga_nao_e_edicao (test_f87_rtc_s4.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.PCD3gQ/copia/tests/test_f87_rtc_s4.py", line 567, in test_at007_familia_igual_a_uma_versao_publicada_antiga_nao_e_edicao
+    self.assertIn("Editada por você: não", fichas[FAM_NFE][4])
+AssertionError: 'Editada por você: não' not found in 'família 5 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFE — prefixo NFE\n  Tipo: mudada\n  Editada por você: sim\n  ⚠️ você mudou esta família na sua base. Trazer troca o seu texto; ele fica guardado em sdd/RTC_SEMENTE.md.\n  Hoje a sua base diz:\n      {\n        "prefixo": "NFE",\n        "regimes": "todos",\n        "documentos": [\n          "nfe"\n        ],\n        "motivo": "exemplo"\n      }\n  A versão nova diz:\n      {\n        "prefixo": "NFE",\n        "regimes": "todos",\n        "documentos": [\n          "nfe",\n          "nfce"\n        ],\n        "motivo": "exemplo"\n      }\n  Recomendada: adiar (você mudou: compare com calma)\n  Decida: rtc_review.py decidir <raiz> rtc-documentos-fiscais/alcance.json:NFE trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>\n  A skill recomenda; o contador decide e responde.\n\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.447s
+
+FAILED (failures=1, errors=1)
+[exit=1]

@@ -1,0 +1,17 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at005_
+# sabotagem: scripts/motor_revisao.py: «validas = {x["regra"]: x["leitura"] for x, s in zip(interps, sits) if s == "válida"}» → «validas = {}» (cópia de HEAD b1e3cd97)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_at005_ficha_avisa_a_interpretacao_e_a_regra_propria_em_conflito (test_f87_rtc_s4.Propria)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.mWJJX1/copia/tests/test_f87_rtc_s4.py", line 493, in test_at005_ficha_avisa_a_interpretacao_e_a_regra_propria_em_conflito
+    self.assertIn("você adotou a leitura B", fichas["LC-1-ART-4"][4])
+AssertionError: 'você adotou a leitura B' not found in 'regra 3 de 7 · rtc-legislacao · LC-1-ART-4 — Regra LC-1-ART-4\n  Norma: Lei Complementar de exemplo · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da regra LC-1-ART-4.\n  A versão nova diz:\n      Texto novo da LC-1-ART-4.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.272s
+
+FAILED (failures=1)
+[exit=1]

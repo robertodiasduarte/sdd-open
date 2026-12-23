@@ -1,0 +1,65 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at014_
+# sabotagem: scripts/motor_revisao.py: «return not (CURINGA.search(rid) or rid.strip().lower() in TUDO)» → «return True» (cópia de HEAD b1e3cd97)
+# sem a sabotagem: exit 0
+.
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='todas')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.hYF8xt/copia/tests/test_f87_rtc_s4.py", line 827, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertIn("uma decisão por item", out)
+AssertionError: 'uma decisão por item' not found in 'Traceback (most recent call last):\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 142, in <module>\n    main(sys.argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 132, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 3407, in main\n    verbo(argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in cmd_decidir\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in <genexpr>\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\nKeyError: \'cadeia\'\n'
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='ALL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.hYF8xt/copia/tests/test_f87_rtc_s4.py", line 827, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertIn("uma decisão por item", out)
+AssertionError: 'uma decisão por item' not found in 'Traceback (most recent call last):\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 142, in <module>\n    main(sys.argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 132, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 3407, in main\n    verbo(argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in cmd_decidir\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in <genexpr>\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\nKeyError: \'cadeia\'\n'
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='*')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.hYF8xt/copia/tests/test_f87_rtc_s4.py", line 827, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertIn("uma decisão por item", out)
+AssertionError: 'uma decisão por item' not found in 'Traceback (most recent call last):\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 142, in <module>\n    main(sys.argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 132, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 3407, in main\n    verbo(argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in cmd_decidir\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in <genexpr>\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\nKeyError: \'cadeia\'\n'
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='LC-1-*')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.hYF8xt/copia/tests/test_f87_rtc_s4.py", line 827, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertIn("uma decisão por item", out)
+AssertionError: 'uma decisão por item' not found in 'Traceback (most recent call last):\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 142, in <module>\n    main(sys.argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 132, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 3407, in main\n    verbo(argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in cmd_decidir\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in <genexpr>\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\nKeyError: \'cadeia\'\n'
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='LC-1-ART-2,LC-1-ART-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.hYF8xt/copia/tests/test_f87_rtc_s4.py", line 827, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertIn("uma decisão por item", out)
+AssertionError: 'uma decisão por item' not found in 'Traceback (most recent call last):\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 142, in <module>\n    main(sys.argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 132, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 3407, in main\n    verbo(argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in cmd_decidir\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in <genexpr>\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\nKeyError: \'cadeia\'\n'
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='LC-1-ART-2 LC-1-ART-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.hYF8xt/copia/tests/test_f87_rtc_s4.py", line 827, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertIn("uma decisão por item", out)
+AssertionError: 'uma decisão por item' not found in 'Traceback (most recent call last):\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 142, in <module>\n    main(sys.argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 132, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 3407, in main\n    verbo(argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in cmd_decidir\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in <genexpr>\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\nKeyError: \'cadeia\'\n'
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='LC-1-ART-?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.hYF8xt/copia/tests/test_f87_rtc_s4.py", line 827, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertIn("uma decisão por item", out)
+AssertionError: 'uma decisão por item' not found in 'Traceback (most recent call last):\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 142, in <module>\n    main(sys.argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 132, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 3407, in main\n    verbo(argv[1:])\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in cmd_decidir\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\n  File "<temporario>/sdd-sabotagem.hYF8xt/copia/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2959, in <genexpr>\n    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)\nKeyError: \'cadeia\'\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.205s
+
+FAILED (failures=7)
+[exit=1]

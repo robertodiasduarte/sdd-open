@@ -1,0 +1,24 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at003_
+# sabotagem: scripts/motor_revisao.py: «familias[i] = nova_entrada» → «dado["familias"] = [nova_entrada]» (cópia de HEAD b1e3cd97)
+# sem a sabotagem: exit 0
+..F...
+======================================================================
+FAIL: test_at003_trazer_familia_mudada_troca_no_lugar (test_f87_rtc_s4.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.0w1BMK/copia/tests/test_f87_rtc_s4.py", line 392, in test_at003_trazer_familia_mudada_troca_no_lugar
+    self.assertEqual([f["prefixo"] for f in depois["familias"]], [f["prefixo"] for f in antes_json["familias"]])
+AssertionError: Lists differ: ['NFE'] != ['NFE', 'NFSE']
+
+Second list contains 1 additional elements.
+First extra element 1:
+'NFSE'
+
+- ['NFE']
++ ['NFE', 'NFSE']
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.126s
+
+FAILED (failures=1)
+[exit=1]

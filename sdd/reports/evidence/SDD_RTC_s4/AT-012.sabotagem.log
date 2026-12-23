@@ -1,0 +1,17 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at012_revisar_sem_revisor
+# sabotagem: tests/test_f87_rtc_s4.py: «if not re.search(r"(?m)^- revisado por: .+, \d{4}-\d{2}-\d{2}\s*$", e):» → «if False:» (cópia de HEAD b1e3cd97)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at012_revisar_sem_revisor_reprova (test_f87_rtc_s4.EdicaoEIngerir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.xnrBsA/copia/tests/test_f87_rtc_s4.py", line 760, in test_at012_revisar_sem_revisor_reprova
+    self.assertEqual(len(problemas), 1, problemas)
+AssertionError: 0 != 1 : []
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,22 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at006_
+# sabotagem: scripts/motor_revisao.py: «if len(set(prefixos)) != len(prefixos):» → «if False:» (cópia de HEAD b1e3cd97)
+# sem a sabotagem: exit 0
+F..
+======================================================================
+FAIL: test_at006_alcance_do_aluno_invalido_ou_com_prefixo_repetido_recusa (test_f87_rtc_s4.Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.j7O2c8/copia/tests/test_f87_rtc_s4.py", line 540, in test_at006_alcance_do_aluno_invalido_ou_com_prefixo_repetido_recusa
+    self.assertIn("repetido", self.recusa(FAM_LC2))
+  File "<temporario>/sdd-sabotagem.j7O2c8/copia/tests/test_f87_rtc_s4.py", line 514, in recusa
+    self.assertNotEqual(rc, 0, out)
+AssertionError: 0 == 0 :   → ✅ rtc-legislacao/alcance.json:LC-2 trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: FAMÍLIA TRAZIDA — rtc-legislacao/alcance.json:LC-2
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.129s
+
+FAILED (failures=1)
+[exit=1]

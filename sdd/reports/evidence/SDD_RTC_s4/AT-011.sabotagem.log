@@ -1,0 +1,41 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at011_
+# sabotagem: scripts/motor_revisao.py: «if os.path.lexists(reg_cam) and (os.path.islink(reg_cam) or not os.path.isfile(reg_cam)):» → «if False:» (cópia de HEAD b1e3cd97)
+# sem a sabotagem: exit 0
+..
+======================================================================
+FAIL: test_at011_registro_que_e_pasta_recusa_sem_gravar (test_f87_rtc_s4.Registro) (item='rtc-legislacao/alcance.json:LC-2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.W77yx0/copia/tests/test_f87_rtc_s4.py", line 704, in test_at011_registro_que_e_pasta_recusa_sem_gravar
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → falhou ao gravar sdd/RTC_SEMENTE.md.72559.tmp: Is a directory\n  → → resolva (espaço em disco, permissão) e rode de novo o mesmo comando: o trazer de rtc-legislacao/alcance.json:LC-2 continua de onde parou\nRESULTADO: DECISÃO INTERROMPIDA\n'
+
+======================================================================
+FAIL: test_at011_registro_que_e_pasta_recusa_sem_gravar (test_f87_rtc_s4.Registro) (item='rtc-documentos-fiscais/tabelas/2027-02-02/t3.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.W77yx0/copia/tests/test_f87_rtc_s4.py", line 704, in test_at011_registro_que_e_pasta_recusa_sem_gravar
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → falhou ao gravar sdd/RTC_SEMENTE.md.72560.tmp: Is a directory\n  → → resolva (espaço em disco, permissão) e rode de novo o mesmo comando: o trazer de rtc-documentos-fiscais/tabelas/2027-02-02/t3.json continua de onde parou\nRESULTADO: DECISÃO INTERROMPIDA\n'
+
+======================================================================
+FAIL: test_at011_registro_que_e_pasta_recusa_sem_gravar (test_f87_rtc_s4.Registro) (item='LC-1-ART-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.W77yx0/copia/tests/test_f87_rtc_s4.py", line 704, in test_at011_registro_que_e_pasta_recusa_sem_gravar
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → falhou ao gravar sdd/RTC_SEMENTE.md.72561.tmp: Is a directory\n  → → resolva (espaço em disco, permissão) e rode de novo o mesmo comando: o trazer de LC-1-ART-5 continua de onde parou\nRESULTADO: DECISÃO INTERROMPIDA\n'
+
+======================================================================
+FAIL: test_at011_registro_que_e_pasta_recusa_sem_gravar (test_f87_rtc_s4.Registro) (item='rtc-documentos-fiscais/alcance.json:NFE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.W77yx0/copia/tests/test_f87_rtc_s4.py", line 704, in test_at011_registro_que_e_pasta_recusa_sem_gravar
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → falhou ao gravar sdd/RTC_SEMENTE.md.72562.tmp: Is a directory\n  → → resolva (espaço em disco, permissão) e rode de novo o mesmo comando: o trazer de rtc-documentos-fiscais/alcance.json:NFE continua de onde parou\nRESULTADO: DECISÃO INTERROMPIDA\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.158s
+
+FAILED (failures=4)
+[exit=1]
