@@ -80,8 +80,11 @@ dois lugares divergem no primeiro ajuste (INV-002).
 
 **Choice:** extrair de `camadas_do_design` a função `camadas_dos_caminhos(root, caminhos) -> set` (os globs, o `./`
 tirado, o `fnmatchcase`); `camadas_do_design` passa a chamá-la com os caminhos que já extrai (2ª célula, crases), sem
-mudar o que devolve. O `design-lint.py` carrega o `report-lint.py` da mesma pasta por `importlib` e chama a função com os
-caminhos da coluna `File`/`Arquivo` do manifest (os de dentro de crases, ou a célula inteira, como o `report-lint`). A raiz
+mudar o que devolve. Os caminhos de cada célula saem de `caminhos_da_celula(celula)`, também no `report-lint.py`: os de
+dentro de crases, ou a célula inteira, com `\` trocada por `/` e normalizados por `posixpath.normpath` (o `./` no começo
+e no meio sai: `.\supabase\migrations\1.sql` e `./supabase/./migrations/1.sql` viram `supabase/migrations/1.sql`). O
+`design-lint.py` carrega o `report-lint.py` da mesma pasta (lido e compilado, sem `__pycache__` e sem rodar o `main`) e
+chama as 2 funções com a célula da coluna `File`/`Arquivo` do manifest. A raiz
 é o 1º ancestral do DESIGN (caminho resolvido) que tem `sdd/config.yaml`; sem ele, não há camadas nem glob `sql`.
 
 **Rationale:** um ajuste na contagem vale para os dois leitores; o `importlib` não exige transformar o script em pacote.
@@ -115,7 +118,7 @@ não é efeito persistente, então `.sql` solto não serve de critério (DEFINE,
 - o Supabase guarda migration em `supabase/migrations/` e edge em `supabase/functions/` — origem: documentado
   (`.agents/skills/sdd-build/references/aplicar-migration.md`) · estado: conferida
 
-**Choice:** `efeito(caminho)` é verdadeiro quando o caminho (sem crases e sem `./`, com `/`) começa por
+**Choice:** `efeito(caminho)` é verdadeiro quando o caminho normalizado (Decision 1) começa por
 `supabase/migrations/` ou `supabase/functions/`, ou casa o glob `layers: sql:` da raiz (Decision 1). O lint lista cada
 `#` de efeito sem linha em `## Recuperação` com o caminho: `linha 3 do manifest (supabase/migrations/…sql) mexe em
 migration ou edge e ## Recuperação não tem linha com o # 3 (como desfazer, ou a estratégia da operação irreversível)`.
@@ -400,18 +403,11 @@ N.A. — o harness deste repositório não tem agentes especialistas para bash o
 ```python
 EFEITO_PREFIXOS = ("supabase/migrations/", "supabase/functions/")
 
-def caminhos_da_celula(cel):
-    """Os caminhos de uma célula do manifest, como o report-lint os tira: os de crase, ou a célula inteira."""
-    return [p.strip()[2:] if p.strip().startswith("./") else p.strip()
-            for p in (re.findall(r"`([^`]+)`", cel) or [cel])]
-
-def e_efeito(caminho, glob_sql):
-    c = caminho.replace("\\", "/")
-    return c.startswith(EFEITO_PREFIXOS) or bool(glob_sql and fnmatch.fnmatchcase(c, glob_sql))
-
-# manifest_como_o_drive passa a devolver também {numero: célula do arquivo}
-for n, cel in sorted(arquivos.items()):
-    efeitos = [p for p in caminhos_da_celula(cel) if e_efeito(p, glob_sql)]
+# manifest_como_o_drive passa a devolver também {numero: célula do arquivo}; rl = o report-lint.py carregado
+caminhos = {n: rl["caminhos_da_celula"](cel) for n, cel in arquivos.items()}   # já com / e normpath (Decision 1)
+for n in sorted(arquivos):
+    efeitos = [p for p in caminhos[n] if p.startswith(EFEITO_PREFIXOS)
+               or (glob_sql and fnmatch.fnmatchcase(p, glob_sql))]
     if efeitos and n not in recuperacao:
         erros.append("linha %d do manifest (%s) mexe em migration ou edge e ## Recuperação não tem linha com o # %d "
                      "(como desfazer, ou a estratégia da operação irreversível)" % (n, efeitos[0], n))
@@ -420,6 +416,14 @@ for n, cel in sorted(arquivos.items()):
 ### Pattern 2: a função de camadas compartilhada (`report-lint.py`)
 
 ```python
+def caminhos_da_celula(celula):
+    """Os caminhos de uma célula do manifest: os de crase, ou a célula inteira; com / e normalizados (R1 e N1 da D1)."""
+    saida = []
+    for p in re.findall(r"`([^`]+)`", celula) or [celula]:
+        p = p.strip().replace("\\", "/")
+        saida.append(posixpath.normpath(p) if p else p)
+    return saida
+
 def camadas_dos_caminhos(root, caminhos):
     """{camada} de `layers:` que algum caminho casa (globs com valor; ./ tirado). Usada pelo design-lint (INV-002)."""
     globs = dict((k, v) for k, v in ler_mapa(root, "layers").items() if v)
@@ -462,7 +466,7 @@ N.A. — o projeto não declara `layers:` e a fatia é toda do método (1 camada
 | Tipo | Escopo | Ferramenta | Meta |
 |---|---|---|---|
 | texto | AT-001: as 2 seções, as colunas, as regras, `**Premissas:**` com as 4 origens e os 2 estados, nos 2 templates; colunas do manifest iguais às da `origin/main` gravada; Components e Integration Points iguais (o AT-006 da s2 segue) | `unittest` | os 10 ATs verdes, cada um vermelho antes |
-| unit (script real) | AT-002: as fixtures 15 e 16; variações geradas no teste (só migration, só edge, glob `sql` com o projeto 12, DESIGN numa pasta sem `sdd/config.yaml`); mensagem com o `#` e o caminho com `/` | `unittest` | |
+| unit (script real) | AT-002: as fixtures 15 e 16; variações geradas no teste (só migration, só edge, glob `sql` com o projeto 12, DESIGN numa pasta sem `sdd/config.yaml`, o caminho escrito `.\supabase\migrations\1.sql`, `./supabase/./migrations/1.sql` e `supabase/migrations/../migrations/1.sql`); mensagem com o `#` e o caminho com `/`; `camadas_do_design` do `report-lint.py` conta o caminho `./src/./api/x.py` na camada `api` | `unittest` | |
 | unit | AT-003: `#` inexistente, `Reversível?` = `talvez`, `Como desfazer` vazio, `—` e com chaves, irreversível sem estratégia | `unittest` | |
 | unit | AT-004: fixture 14 (reprova, nomeia `api, ui`), fixture 13 (passa), `Criada em` = `9` inexistente e `talvez` (reprova), `existente` e `#3` (passa) | `unittest` | |
 | regressão | AT-005: `DESIGN_VALIDO.md` passa; a fixture 13 sem `layers:` (copiada para pasta sem config) passa sem Interfaces; o acervo (todo DESIGN de `sdd/features` e `sdd/archive` com o exit da `origin/main`); `sdd-drive.sh` semeia o `**Total Files:**` da fixture 15 com a Recuperação logo depois do manifest; `camadas_do_design` dá o mesmo número antes e depois sobre a fixture 13 | `unittest` | antes verde (LM-092) |
@@ -538,6 +542,7 @@ A revisão deste DESIGN vai no ledger da revisão, `sdd/reviews/LEDGER_REVISAO_S
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-23 | design-agent | Versão inicial |
+| 1.1 | 2026-12-23 | design-agent | Revisão D1: R1 (o `.\` do Windows escapava da regra) e N1 do auditor (o `./` no meio escapava), ambos HIGH e o mesmo ponto, aplicados na Decision 1, na Decision 2, nos Patterns 1 e 2 e no AT-002 da estratégia de testes: a normalização (`\` → `/` e `posixpath.normpath`) fica em `caminhos_da_celula`, a função dos 2 leitores |
 | 1.0 | 2026-12-23 | design-agent | [auto] o flag de LLM Prompts segue `false` — porque o re-check só achou `sdd/review/prompts/v2/reviewer-design.md`, citado e não editado · para desfazer: registrar a virada do flag aqui e acrescentar a seção do inventário |
 
 ---
