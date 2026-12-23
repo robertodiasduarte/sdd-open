@@ -392,6 +392,7 @@ corte: v2.31.1
 - por que: o aluno termina a KB e a especificação e não tem como publicá-las sem sair do agente; só a equipe publica, à mão
 - prioridade: alta
 - esforco: girafa
+- decisao: encerrada 2026-12-23, a skill sdd-compartilhar saiu na v2.69.1 e as lições do lote de curadoria na v2.71.2; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_SDD_COMPARTILHAR.md; a abertura da biblioteca depende da plataforma e do OK do Roberto
 
 ## F81 Hotfix: RULE_MAP da sdd-kb não afirma "em vigor" sem conferir
 - features: HOTFIX_KB_RULE_MAP_EM_VIGOR
