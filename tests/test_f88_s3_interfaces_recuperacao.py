@@ -214,6 +214,20 @@ class AT002Efeito(Lint):
         self.assertIn("não consegui carregar sdd/bin/report-lint.py", out + err)
         self.assertNotIn("rodou o falso", out + err)
 
+    def test_at002_report_lint_com_import_que_falha_reprova_com_o_motivo(self):
+        # revisão do código, rodada 2, N1 do auditor: o import que falha também é "não carrega", sem traceback
+        r = self.tmp / "import"
+        (r / "sdd/bin").mkdir(parents=True)
+        shutil.copy(str(LINT), str(r / "sdd/bin/design-lint.py"))
+        (r / "sdd/bin/report-lint.py").write_text("import modulo_que_nao_existe\n" + ler(REPORT_LINT), encoding="utf-8")
+        d = r / "sdd/features/DESIGN_X.md"
+        d.parent.mkdir(parents=True)
+        d.write_text(ler(SEM), encoding="utf-8")
+        rc, out, err = self.roda([PYTHON, "-B", r / "sdd/bin/design-lint.py", d], r)
+        self.assertEqual(rc, 1, out + err)
+        self.assertIn("não consegui carregar sdd/bin/report-lint.py", out + err)
+        self.assertNotIn("Traceback", out + err)
+
     def test_at002_report_lint_normaliza_o_caminho_da_celula(self):
         rl = carrega(ler(REPORT_LINT), str(REPORT_LINT))
         self.assertEqual(rl["caminhos_da_celula"]("`./src/./api/x.py` e `.\\src\\ui\\y.tsx`"),

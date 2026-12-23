@@ -15,8 +15,12 @@ Codex está sem crédito); teto de 3 rodadas. Ledger novo desta fatia: as rodada
 concluída: rodada=D3 design_sha256=27af43b639d34cefafdae04c2f1be0222637403c195f3d175ebc82a03c5aee7b EXTERNAL_REVIEW_20261223-190157
 
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 27 arquivos (limiar 8))
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 27 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
 | R1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `sdd/config.yaml` não está em commit nenhum (`git ls-files sdd/config.yaml` vazio): é o arquivo local da pasta, que nunca recebe `git add`; entrou só no diff congelado, que leva arquivo não rastreado (o mesmo achado da s2) | nao | EXTERNAL_REVIEW_20261223-192045 | — |
 | R2 | LOW | APLICADA | rodada=1 | o `Criada em` inválido passa a nomear as camadas tocadas ("o manifest toca N camadas de layers: (…)"), como o AT-004 pede; `evidence/SDD_DESIGN_CONFERIDO_s3/REVISAO-c1-R2.antes.log` vermelho, `REVISAO-c1-R2.log` verde | nao | EXTERNAL_REVIEW_20261223-192045 | — |
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | o mesmo da rodada 1: `git ls-files sdd/config.yaml` vazio; o arquivo local da pasta não está em commit nem vai ao pacote (o `MANIFEST.txt` não o lista de propósito, e o `publish-gate` G3 confere árvore e manifest nos 2 sentidos sobre o pacote montado do commit) | nao | EXTERNAL_REVIEW_20261223-192547 | — |
+| R2 | MED | REBATIDA_EVIDENCIA | rodada=2 | a linha com menos células que a coluna `File` é pulada antes do índice: `design-lint.py:228` (`or c_file >= len(cels): continue`), que já estava na `origin/main` | nao | EXTERNAL_REVIEW_20261223-192547 | — |
+| N1 | MED | APLICADA | rodada=2 | `import` que falha no `report-lint.py` dava traceback: o `ImportError` entra no "não consegui carregar"; `evidence/SDD_DESIGN_CONFERIDO_s3/REVISAO-c2-N1.antes.log` vermelho, `REVISAO-c2-N1.log` verde | nao | EXTERNAL_REVIEW_20261223-192547 | — |

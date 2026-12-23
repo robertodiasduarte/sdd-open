@@ -302,7 +302,7 @@ def lint_recuperacao_interfaces(linhas: list, arquivos: dict, caminho) -> list:
     erros = []
     try:
         rl = carregar_report_lint()
-    except (OSError, SyntaxError, UnicodeDecodeError, ValueError) as e:
+    except (OSError, SyntaxError, UnicodeDecodeError, ValueError, ImportError) as e:
         # o motivo sem o caminho, que no Windows sairia com \
         motivo = getattr(e, "strerror", None) or (e.msg if isinstance(e, SyntaxError) else str(e))
         return ["não consegui carregar sdd/bin/report-lint.py, que conta as camadas de layers: (%s)" % motivo]
