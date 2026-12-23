@@ -473,3 +473,9 @@ corte: v2.31.1
 - por que: a LM-061 mordeu 3 vezes; promoção aceita no lote de 2026-12-23
 - prioridade: média
 - esforco: formiga
+
+## F95 Relatório cobra mudança de abordagem na 2ª reprovação do mesmo critério
+- features: ABORDAGEM_NA_2A_REPROVACAO
+- por que: a LM-005 mordeu 3 vezes; promoção aceita no lote de 2026-12-23
+- prioridade: média
+- esforco: formiga
