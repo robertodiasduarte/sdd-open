@@ -95,3 +95,10 @@ desempate. Consertos com os testes da classe `RevisaoExterna5`, vermelhos no có
 | R6 | MED | APLICADA | rodada=5 | teste: `test_r6_instalar_conta_tambem_a_base_sem_novidades` · o `instalar` conta toda base instalada, com zeros quando não há novidade nela | nao | EXTERNAL_REVIEW_20261223-083624 |
 | R7 | MED | APLICADA | rodada=5 | o mesmo teste do R1: tabela com espaço no nome não vira ficha que o `decidir` recusaria | nao | EXTERNAL_REVIEW_20261223-083624 |
 revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 10 arquivos (limiar 8))
+
+**Fechamento (2026-12-23).** O R1 da rodada 5 foi um grave novo, e o 2º ciclo do avaliador fresco
+(`sdd/reviews/AVALIACAO_SDD_RTC_s4_20261223-1213.md`) trouxe o G1 (branch atrás da main) e o A6 (arquivo do aluno
+fora de UTF-8). Os três foram consertados, com testes que falham no commit anterior: `AVALIADOR-2.antes.log` e
+`REVISAO-5.antes.log`. A main foi trazida e o check-versions ficou VERDE. Roberto Dias Duarte decidiu (D4) seguir
+para o Verify Gate e a Release sem a 6ª rodada. Esses consertos finais ficam como pendência visível no BUILD_REPORT:
+foram vistos só pelos testes e pelo agente, não por um revisor externo.
