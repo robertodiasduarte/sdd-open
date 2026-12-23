@@ -1,0 +1,35 @@
+$ comparar, arquivo por arquivo, as linhas +/- do diff revisado (7bc760d0..7cdcbf64) com as de agora (c234a2758a19c07b1a6abb6a2a528330b0cdb9d9..79c1d82b)
+igual  1f871eec030dc6a5 .agents/skills/sdd-build/SKILL.md
+igual  a1775707cf9c87b7 .agents/skills/sdd-build/web/MODO_WEB.md
+igual  6cf9d28e9931b82d .agents/skills/sdd-design/SKILL.md
+igual  fdb0967d9c4089e7 .agents/skills/sdd-design/web/MODO_WEB.md
+igual  d8330992a5c0b427 .agents/skills/sdd-design/web/assets/DESIGN_TEMPLATE.md
+igual  a95b338ad72fffe3 MANIFEST.txt
+igual  2960a89700998741 docs/adversarial-review.md
+igual  5106289a0b352c17 docs/pt-BR/adversarial-review.md
+igual  d22c8eb664524e38 sdd/WORKFLOW_CONTRACTS.yaml
+igual  215d70eab4b6a94a sdd/bin/adversarial-review.sh
+igual  3e6192546c21a81f sdd/bin/custo-feature.sh
+igual  7c13a3f5747504e2 sdd/bin/eval-revisores.sh
+igual  c3488f83eefa10cb sdd/bin/ledger-revisao-lint.sh
+igual  537318ed33429040 sdd/bin/sdd-fluxo.sh
+igual  da39a3ee5e6b4b0d sdd/config.yaml
+igual  d960bd63d5a1c4cf sdd/fixtures/design/DESIGN_CONDICIONAIS_NA.md
+igual  b2d5081d90fab9d2 sdd/fixtures/f88s2/LEDGER_8.md
+igual  3079ee799f139410 sdd/fixtures/f88s2/LEDGER_CLASSE_INVALIDA.md
+igual  a37bfaafe964708b sdd/fixtures/f88s2/LEDGER_CLASSE_NO_CODIGO.md
+igual  f51efa995f309736 sdd/fixtures/f88s2/LEDGER_CONTAGEM_ERRADA.md
+igual  7371b87ad380bb8d sdd/fixtures/f88s2/LEDGER_MISTO.md
+igual  6f3b80f07942f5c6 sdd/fixtures/f88s2/cerca-advisor.md
+igual  7f037885f79ee75e sdd/fixtures/f88s2/cerca-manifest.md
+igual  77d3c34b040d18c2 sdd/templates/DESIGN_TEMPLATE.md
+igual  11129e0e43a4566b sdd/templates/LEDGER_REVISAO_TEMPLATE.md
+igual  5b938c60a2a36df9 tests/test_contrato_build_release.py
+igual  7b7236098abcd18b tests/test_correcoes_w0.py
+igual  99be923ec8df7e37 tests/test_f15_slots_textos.py
+igual  bbb29c4807e94940 tests/test_f18_f20_textos.py
+igual  55b14f6f7c85c03c tests/test_f19_textos.py
+igual  dfcd993d7fe3b98c tests/test_f27_textos.py
+igual  cda7eaaa6133e202 tests/test_f88_s2_classe_condicionais.py
+arquivos=32 diferentes=0
+exit=0

@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f88_s2_classe_condicionais.AT008Loop.test_at008_hash_igual_ausente_ou_com_aplicada_conclui)
+# árvore: com o conserto (a APLICADA lida como os graves do loop)
+Ran 1 test in 0.459s
+OK
+[exit=0]

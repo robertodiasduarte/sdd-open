@@ -88,7 +88,7 @@
 
 ## Landmines aplicáveis
 
-> Preenchido pelo Step 4.5 do `/design` — varredura **READ-ONLY** dos índices de memória
+> Preenchido pelo passo 4.5 da `sdd-design` — varredura **READ-ONLY** dos índices de memória
 > do `sdd/playbook.md` (`sdd/bin/playbook-lint.sh --grep`) pelas superfícies do File
 > Manifest. Seção **obrigatória**: nunca omitir — zero achados também é registrado.
 
@@ -117,6 +117,9 @@
 ---
 
 ## Agent Assignment Rationale
+
+> Condicional: preencha quando há quem leia esta seção (a fase Build, quando o harness tem agentes
+> especialistas); sem consumidor, escreva `N.A. — <motivo>` e mantenha a seção.
 
 > Agentes do seu harness (quando houver) — a fase Build invoca o especialista que casar.
 
@@ -229,6 +232,9 @@ trecho a trocar aparece exatamente 1 vez no arquivo; a fase Build roda cada linh
 
 ## Configuration
 
+> Condicional: preencha quando há quem leia esta seção (o código que lê chave, variável ou arquivo de configuração
+> novo); sem consumidor, escreva `N.A. — <motivo>` e mantenha a seção.
+
 | Config Key | Type | Default | Description |
 |------------|------|---------|-------------|
 | `{key_1}` | string | `{default}` | {What it controls} |
@@ -263,6 +269,9 @@ trecho a trocar aparece exatamente 1 vez no arquivo; a fase Build roda cada linh
 
 ## Observability
 
+> Condicional: preencha quando há quem leia esta seção (quem acompanha log, métrica ou alerta do que a feature
+> faz); sem consumidor, escreva `N.A. — <motivo>` e mantenha a seção.
+
 | Aspect | Implementation |
 |--------|----------------|
 | Logging | {Approach: e.g., "JSON estruturado no log do host"} |
@@ -273,10 +282,12 @@ trecho a trocar aparece exatamente 1 vez no arquivo; a fase Build roda cada linh
 
 ## Advisor Ledger
 
-Preenchido pela revisão de contexto fresco do DESIGN (ou por outro vendor), antes do build. Toda nota
-recebe APLICADA, REBATIDA_EVIDENCIA (com arquivo:linha) ou REBATIDA_ESCOPO. Com o encadeamento ligado,
-`sdd/bin/sdd-fluxo.sh seguir design` só segue para o build quando a revisão é dispensável ou quando esta
-tabela tem linha e nenhuma nota HIGH está sem veredito.
+A revisão do DESIGN por outro modelo vai no ledger da revisão (`sdd/reviews/LEDGER_REVISAO_{FEATURE}.md`), uma linha
+por nota, com `rodada=D<n>` e a classe que o revisor deu; o `sdd/bin/sdd-fluxo.sh loop --design` grava ali a conclusão
+com o hash do DESIGN, e é ela que o `seguir design` e a release leem (editar o DESIGN depois dela pede outra rodada).
+Esta tabela é para o modo web e a sessão nova sem pasta de revisão: toda nota recebe APLICADA, REBATIDA_EVIDENCIA (com
+arquivo:linha) ou REBATIDA_ESCOPO, e, sem a conclusão no ledger, o `seguir design` segue quando a tabela tem linha e
+nenhuma nota HIGH está sem veredito.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|---|---|---|---|

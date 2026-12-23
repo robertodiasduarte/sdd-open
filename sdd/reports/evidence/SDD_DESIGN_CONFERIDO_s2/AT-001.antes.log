@@ -1,0 +1,7 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at001 test_f88_s2_classe_condicionais)
+# árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos copiados
+FAIL: test_at001_cabecalho_de_8_e_o_misto_passam (test_f88_s2_classe_condicionais.AT001Lint) (ledger='LEDGER_8.md')
+FAIL: test_at001_cabecalho_de_8_e_o_misto_passam (test_f88_s2_classe_condicionais.AT001Lint) (ledger='LEDGER_MISTO.md')
+Ran 2 tests in 6.875s
+FAILED (failures=2)
+[exit=1]

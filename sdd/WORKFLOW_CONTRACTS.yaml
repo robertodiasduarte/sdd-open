@@ -347,6 +347,17 @@ ledger_revisao:
     - "evidência"
     - "dano"
     - "revisão"
+    - "classe"
+  colunas_antigas: "as 7 primeiras, sem `classe`: o ledger de antes da F88 s2 continua válido; cada cabeçalho vale para as linhas seguintes (antes do primeiro, o de 7)"
+  classe:
+    - "premissa-sem-prova"
+    - "at-sem-cobertura"
+    - "verificacao-nao-roda"
+    - "decisao-sem-alternativa"
+    - "sem-recuperacao"
+    - "contradiz-contexto"
+    - "outro"
+  classe_regra: "nas rodadas rodada=D<n>, a linha `classe:` do achado do revisor do DESIGN, ou `—` sem ela (achado N<n> do auditor); nas rodadas do código, sempre `—` (F88 s2; a lista é a de `sdd/review/prompts/v2/reviewer-design.md`)"
   dano:
     - "sim"
     - "nao"
@@ -361,7 +372,8 @@ ledger_revisao:
     - "`sdd/bin/sdd-fluxo.sh` loop --ledger: as 4 primeiras células"
     - "`sdd/bin/sdd-fluxo.sh` seguir design: a última linha concluída e os HIGH da rodada dela"
     - "`sdd/bin/sdd-fluxo.sh` revisao-design: a última linha concluída, para a release"
-    - "`sdd/bin/eval-revisores.sh`: todas as células"
+    - "`sdd/bin/eval-revisores.sh`: todas as células; a classe, por frente, nas rodadas D<n>"
+    - "`sdd/bin/custo-feature.sh`: pastas, rodadas e dano; linha que não tem 7 nem 8 células vai para fora da conta"
     - "`.agents/skills/sdd-release/SKILL.md`: 0a, item 8"
   lint_exits:
     ok: "0"

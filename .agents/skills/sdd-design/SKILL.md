@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.17.0"
+  version: "2.18.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "2"
@@ -14,9 +14,9 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.17.0 · dez/2026`
+`sdd-design v2.18.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.17.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.18.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -192,14 +192,21 @@ Nunca escreva no playbook a partir daqui.
 
 ### 5. Code Patterns
 
-Snippets prontos para copiar dos padrões-chave. Se o projeto tem patterns em `sdd/patterns/`
-(formato em `sdd/patterns/README.md`), **cite-os** na forma canônica e declare o que foi adaptado:
+**Cite o padrão que já existe, não cole o código dele.** Se o projeto tem patterns em `sdd/patterns/`
+(formato em `sdd/patterns/README.md`), cite-os na forma canônica e declare o que foi adaptado; se o padrão
+está no código, cite `arquivo:linha` e o que muda:
 
 `**Pattern:** \`patterns/<x>.md §Esqueleto\` (validado_em AAAA-MM-DD) — adaptações: <o que muda, ou "nenhuma">`
 
 Depois de gravar, rode `bash sdd/bin/patterns-lint.sh --design sdd/features/DESIGN_{FEATURE}.md`: exit 2
 ⇒ um pattern citado está vencido (mais de 90 dias) ou com âncora morta — revalide-o ou deixe de citá-lo.
-Sem pattern para a camada, escreva o snippet e registre `candidato a pattern: <camada>`.
+Escreva snippet só quando não há padrão para citar: o trecho novo que o Build vai copiar. Sem pattern para a camada,
+escreva o snippet e registre `candidato a pattern: <camada>`.
+
+**Seções condicionais.** Agent Assignment, Configuration e Observability são preenchidas quando há quem as leia: a
+fase Build, quando o harness tem agentes especialistas; o código que lê chave, variável ou arquivo de configuração
+novo; quem acompanha log, métrica ou alerta do que a feature faz. Sem consumidor, escreva `N.A. — <motivo>` e mantenha
+a seção. Components e Integration Points são sempre preenchidas.
 
 ### 5.5. LLM Prompts (só se `true`)
 
@@ -293,7 +300,9 @@ repasse o `RESULTADO:` e o `→` (credencial, CLI ausente, auditor igual ao revi
 formato — que nunca é "zero achados"). Na revisão do DESIGN, o revisor recebe também o
 guia `sdd/review/prompts/v2/reviewer-design.md` (classes do que procurar, severidade pelo dano, zero achados válido).
 Toda nota recebe **APLICADA · REBATIDA_EVIDENCIA (com arquivo:linha) · REBATIDA_ESCOPO** num registro só: o ledger da
-revisão (`sdd/reviews/LEDGER_REVISAO_{FEATURE}.md`), com `rodada=D<n>` (D1, D2…). Nunca descartada em silêncio. Depois,
+revisão (`sdd/reviews/LEDGER_REVISAO_{FEATURE}.md`), com `rodada=D<n>` (D1, D2…) e, na coluna `classe` (a última),
+a linha `classe:` do achado no `reviewer.md`, ou `—` sem ela (o achado `N<n>` do auditor). Nunca descartada em
+silêncio. Depois,
 `bash sdd/bin/sdd-fluxo.sh loop --review <pasta> --ledger sdd/reviews/LEDGER_REVISAO_{FEATURE}.md --rodada D<n>
 --design sdd/features/DESIGN_{FEATURE}.md`: CONTINUAR ⇒ corrija e rode a rodada seguinte; PRONTO ⇒ ele grava no ledger a
 conclusão com o hash do DESIGN, que o `seguir` e a release leem. Edite o DESIGN depois da conclusão e o `seguir` pede a

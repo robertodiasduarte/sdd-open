@@ -223,14 +223,23 @@ in those rounds as the cost avoided (`+ n/d` when part is unknown, `—` when no
 damage. An escape in a feature where the rule dispensed the 2nd reviewer prints a warning to review the rule:
 roll it back, or put the path in the risk surface.
 
+**The finding class per feature.** A third table counts, per feature, the findings of the DESIGN rounds
+(`rodada=D<n>`) by class: the 7 classes of the DESIGN reviewer guide (`sdd/review/prompts/v2/reviewer-design.md`)
+and `sem classe`, which counts the `—` cell (a finding of the auditor, or a reviewer that gave no class) and the
+7-cell lines of ledgers from before the column.
+
 **The ledger.** One file per feature, `sdd/reviews/LEDGER_REVISAO_{F}.md`, one line per decided finding
 (template: `sdd/templates/LEDGER_REVISAO_TEMPLATE.md`):
 
 ```text
-| achado | sev | veredito | rodada | evidência | dano | revisão |
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 ```
 
-`rodada=D<n>` marks the DESIGN review (the `loop` takes `--rodada D1`; `custo-feature.sh` adds its cost
+`classe` is the last column: in the DESIGN rounds, the `classe:` line of the finding in the reviewer's answer
+(`premissa-sem-prova`, `at-sem-cobertura`, `verificacao-nao-roda`, `decisao-sem-alternativa`, `sem-recuperacao`,
+`contradiz-contexto` or `outro`), or `—` without it; in the code rounds, always `—`. A ledger with the old 7-column
+header stays valid: each header holds for the lines below it, so a new round in an old ledger brings the 8-column
+header before its lines. `rodada=D<n>` marks the DESIGN review (the `loop` takes `--rodada D1`; `custo-feature.sh` adds its cost
 to the review but not to "Rodadas de revisão"). Two more lines go outside the table:
 
 ```text

@@ -1,0 +1,6 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at009 test_f88_s2_classe_condicionais)
+# árvore de antes: HEAD 6aeeb01f, com o teste e as fixtures novos copiados
+FAIL: test_at009_seguir_mostra_as_linhas_do_lint_com_barra_normal (test_f88_s2_classe_condicionais.AT009Seguir)
+Ran 1 test in 0.200s
+FAILED (failures=1)
+[exit=1]

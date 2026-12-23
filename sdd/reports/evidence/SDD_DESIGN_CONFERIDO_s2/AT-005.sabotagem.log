@@ -1,0 +1,24 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at005 test_f88_s2_classe_condicionais
+# sabotagem: sdd/bin/custo-feature.sh: «if len(c) not in (7, 8):   # F88 s2: 8 = com a classe no fim» → «if len(c) != 7:   # F88 s2: 8 = com a classe no fim» (cópia de HEAD 700d8ffc)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at005_8_colunas_contam_igual_e_linha_fora_do_formato_e_n_d (test_f88_s2_classe_condicionais.AT005Custo.test_at005_8_colunas_contam_igual_e_linha_fora_do_formato_e_n_d)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.4pBU1F/copia/tests/test_f88_s2_classe_condicionais.py", line 276, in test_at005_8_colunas_contam_igual_e_linha_fora_do_formato_e_n_d
+    self.assertEqual((rc8, self.tabela(depois)), (rc, self.tabela(antes)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, {[513 chars].0300 + n/d', '≈2.0300 + n/d', '0h08m00s'], '↳[256 chars]s']}) != (0, {[513 chars].0300', '≈2.0300', '0h08m00s'], '↳ modelo open[238 chars]s']})
+
+First differing element 1:
+{'def[509 chars].0300 + n/d', '≈2.0300 + n/d', '0h08m00s'], '↳[255 chars]0s']}
+{'def[509 chars].0300', '≈2.0300', '0h08m00s'], '↳ modelo open[237 chars]0s']}
+
+Diff is 2002 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.388s
+
+FAILED (failures=1)
+[exit=1]

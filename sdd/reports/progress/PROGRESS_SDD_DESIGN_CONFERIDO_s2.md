@@ -1,0 +1,21 @@
+# PROGRESS: SDD_DESIGN_CONFERIDO_s2
+
+- [x] sdd/bin/ledger-revisao-lint.sh
+- [x] sdd/bin/eval-revisores.sh
+- [x] sdd/bin/custo-feature.sh
+- [x] sdd/bin/adversarial-review.sh
+- [x] sdd/bin/sdd-fluxo.sh
+- [x] sdd/templates/LEDGER_REVISAO_TEMPLATE.md
+- [x] sdd/WORKFLOW_CONTRACTS.yaml
+- [x] sdd/templates/DESIGN_TEMPLATE.md
+- [x] .agents/skills/sdd-design/web/assets/DESIGN_TEMPLATE.md
+- [x] .agents/skills/sdd-design/SKILL.md
+- [x] .agents/skills/sdd-design/web/MODO_WEB.md
+- [x] .agents/skills/sdd-build/SKILL.md
+- [x] docs/adversarial-review.md
+- [x] docs/pt-BR/adversarial-review.md
+- [x] tests/test_f19_textos.py
+- [x] sdd/fixtures/f88s2/
+- [x] sdd/fixtures/design/DESIGN_CONDICIONAIS_NA.md
+- [x] tests/test_f88_s2_classe_condicionais.py
+- [x] MANIFEST.txt

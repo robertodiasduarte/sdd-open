@@ -260,8 +260,8 @@ def review_design(design):
 
     if texto is None:
         return ilegivel("DESIGN ausente ou ilegível: " + design)
-    # um File Manifest de exemplo dentro de bloco cercado não é o manifest do DESIGN
-    texto = re.sub(r"^(```|~~~).*?^\1[^\n]*$", lambda c: "\n" * c.group(0).count("\n"), texto, flags=re.M | re.S)
+    # um File Manifest de exemplo dentro de bloco cercado ou de comentário não é o manifest do DESIGN (F88 s2: a sem_cerca)
+    texto = sem_cerca(texto)
     m = re.search(r"^##[ \t]+(?:\d+(?:\.\d+)*\.?[ \t]+)?File Manifest\b[^\n]*\n(.*?)(?=^## |\Z)",
                   texto, re.M | re.S | re.I)
     if not m:
@@ -327,6 +327,12 @@ def sha_design(caminho):
             return hashlib.sha256(h.read().replace(b"\r\n", b"\n")).hexdigest()
     except OSError:
         return None
+
+
+def chave_design(caminho, raiz):
+    """A chave do DESIGN no META da revisão (design_sha256): o caminho relativo à raiz, com "/". A MESMA fórmula está no
+    adversarial-review.sh, que grava o campo; um teste compara as duas (F88 s2)."""
+    return os.path.relpath(os.path.realpath(caminho), os.path.realpath(raiz)).replace(os.sep, "/")
 
 
 ABRE_CERCA = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -721,6 +727,22 @@ def _loop():
                 aguarda_recibo = True
                 motivos.append("avaliador: PASS_PENDENTE_RECIBO — aguardando o recibo humano do roteiro (não é decisão)")
 
+    # F88 s2: o DESIGN mudou depois que o revisor o leu e a rodada não aplicou nada: a mudança não foi revisada
+    if design_arg and rodada.startswith("D"):
+        campo = meta.get("design_sha256", "")   # "<caminho>=<hash> …"; ausente na revisão do código e no META antigo
+        hashes = dict(x.rsplit("=", 1) for x in campo.split() if "=" in x)   # último "=": o caminho pode ter "="
+        d_abs = os.path.realpath(design_arg)
+        meta_sha = hashes.get(chave_design(d_abs, raiz_de(os.path.dirname(d_abs))), "ausente") \
+            if campo not in ("", "-") else "-"
+        aplicada_na_rodada = any(
+            len(c) >= 4 and c[3] == "rodada=" + rodada and c[2] == "APLICADA"
+            for c in ([x.strip() for x in re.split(r"(?<!\\)\|", ln)][1:]
+                      for ln in led_txt.split("\n") if re.match(r"^\s*\|", ln)))   # como os graves acima (INV-002)
+        if meta_sha not in ("", "-") and meta_sha != sha_concl and not aplicada_na_rodada:
+            continuar_review = True
+            motivos.append("o DESIGN mudou depois da revisão (design_sha256 do META ≠ o atual) e a rodada %s não "
+                           "tem achado APLICADA: rode a rodada %s" % (rodada, proxima_rodada(rodada)))
+
     est, rc = "PRONTO", 0
     if aguarda_recibo:
         est, rc = "AGUARDANDO_RECIBO", 30
@@ -799,7 +821,7 @@ def status_de(caminho):
 
 def ledger(texto):
     """[(nº, severidade, veredito)] das linhas de dados da tabela de `## Advisor Ledger`."""
-    texto = re.sub(r"^(```|~~~).*?^\1[^\n]*$", lambda c: "\n" * c.group(0).count("\n"), texto or "", flags=re.M | re.S)
+    texto = sem_cerca(texto or "")   # F88 s2: a mesma leitura de cerca e de comentário do resto do arquivo
     m = re.search(r"^## Advisor Ledger[^\n]*\n(.*?)(?=^## |\Z)", texto, re.M | re.S)
     if not m:
         return []
@@ -901,10 +923,14 @@ def cmd_seguir():
     elif re.search(r"(?m)^\s*\|[\s*]*Revisão (NBC|RTC)", ler(define)):
         para("o DEFINE tem linha de revisão NBC ou RTC e falta sdd/bin/revisoes-define.py: atualize sdd/bin/")
     if fase == "design":
-        r = subprocess.run([sys.executable, "-B", os.path.join(BIN, "design-lint.py"), design],
+        # F88 s2: o caminho vai com "/" (a mensagem do lint sai igual no Windows) e o motivo traz as linhas 🛑 do lint
+        r = subprocess.run([sys.executable, "-B", os.path.join(BIN, "design-lint.py"), design.replace("\\", "/")],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode != 0:
-            para("o DESIGN não passa no design-lint (saiu %d)" % r.returncode)
+            faltas = [ln.strip() for ln in (r.stdout + "\n" + r.stderr).split("\n") if ln.strip().startswith("🛑")]
+            mais = "; e mais %d" % (len(faltas) - 10) if len(faltas) > 10 else ""
+            para("o DESIGN não passa no design-lint (saiu %d): %s%s" % (
+                r.returncode, "; ".join(faltas[:10]) or "sem linha 🛑 na saída", mais))
         if review_design(design)[0] in (0, 64):
             # F88: a conclusão do ledger da revisão decide quando existe; sem ela, o Advisor Ledger (transição).
             conc = revisao_do_design(raiz, feat, design)

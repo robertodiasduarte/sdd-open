@@ -523,12 +523,13 @@ def custo_de(valor):
 
 
 def ledger_info(arq):
-    """(pastas citadas, rodadas distintas, achados com dano) de um LEDGER_REVISAO_*.md; None se ilegível."""
+    """(pastas citadas, rodadas distintas, achados com dano, fora) de um LEDGER_REVISAO_*.md; None se ilegível.
+    fora: (linha, células) de cada linha de dados da tabela que não tem 7 nem 8 células (F88 s2, G12)."""
     texto = ler(arq)
     if texto is None:
         return None
-    pastas, rodadas, dano = set(), set(), 0
-    for ln in texto.splitlines():
+    pastas, rodadas, dano, fora = set(), set(), 0, []
+    for n_ln, ln in enumerate(texto.splitlines(), 1):
         mt = SEM_ACHADOS_RE.match(ln)
         if mt:
             if not mt.group(1).startswith("D"):   # a revisão do DESIGN entra no custo, não nas rodadas
@@ -544,7 +545,10 @@ def ledger_info(arq):
         c = [x.strip() for x in re.split(r"(?<!\\)\|", ln)][1:]
         if c and c[-1] == "":
             c = c[:-1]
-        if len(c) != 7:
+        if not c or all(re.match(r"^:?-+:?$", x) for x in c) or c[0].strip("*` ").lower() == "achado":
+            continue
+        if len(c) not in (7, 8):   # F88 s2: 8 = com a classe no fim; outra contagem não some do custo em silêncio
+            fora.append((n_ln, len(c)))
             continue
         mr = RODADA_RE.match(c[3])
         if not mr and not RODADA_DESIGN_RE.match(c[3]):
@@ -555,7 +559,7 @@ def ledger_info(arq):
             pastas.add(c[6])
         if c[5] == "sim":
             dano += 1
-    return pastas, rodadas, dano
+    return pastas, rodadas, dano, fora
 
 
 def chave_modelo_revisao(engine, meta, papel):
@@ -574,6 +578,10 @@ def revisao(feat, ledger_arq, por_modelo=None):
         info = ledger_info(ledger_arq)
         if info:
             citadas = info[0]
+            for n_ln, n_cel in info[3]:
+                FORA.append(("revisão", "%s:%d fora da conta: a linha do ledger tem %d célula(s) (7 ou 8)"
+                             % (os.path.basename(ledger_arq), n_ln, n_cel)))
+                marca_nd(conta)
         else:   # R3 da rodada 4: ledger que existe e não se lê — as revisões que só ele citava ficam n/d
             FORA.append(("revisão", "ledger ilegível: %s" % os.path.basename(ledger_arq)))
             marca_nd(conta)
