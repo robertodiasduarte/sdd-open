@@ -1,0 +1,21 @@
+$ OPEN=$OPEN RTC_SEMENTE=c10/s.json /usr/bin/python3 -B pr.py c10/proj -- novidades c10/proj | grep -E -A6 "^regra .*(LC-9-ART-10|LC-9-ART-1 )|RESULTADO"; OPEN=$OPEN RTC_SEMENTE=c10/s.json /usr/bin/python3 -B pr.py c10/proj -- decidir c10/proj LC-9-ART-1 trazer --quem Av --quando 2027-03-02T15:00Z | tail -3; OPEN=$OPEN RTC_SEMENTE=c10/s.json /usr/bin/python3 -B pr.py c10/proj -- decidir c10/proj LC-9-ART-10 trazer --quem Av --quando 2027-03-02T15:00Z; grep -c "^| 2027-03-02T15:00Z" c10/proj/sdd/RTC_SEMENTE.md; grep "^| 2027-03-02T15:00Z" c10/proj/sdd/RTC_SEMENTE.md | cut -d"|" -f2-5
+regra 1 de 8 · rtc-legislacao · LC-9-ART-10 — Regra LC-9-ART-10
+  Norma: Lei · art. 9
+  Vale: de 01/01/2027, sem data final
+  Tipo: nova
+  Par: esta regra substitui LC-9-ART-1 a partir de 01/01/2027; trazer traz as duas (a antiga ganha data final em 31/12/2026)
+  Editada por você: não
+  Hoje a sua base diz:
+--
+RESULTADO: NOVIDADES — 8 item(ns) para decidir
+[rc=0] [mudados no projeto: 0] 
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+  → ✅ LC-9-ART-10 (com LC-9-ART-1, que ela substitui) trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — LC-9-ART-10
+[rc=0] [mudados no projeto: 6] sdd/RTC_SEMENTE.md sdd/kb/rtc-legislacao/RULE_MAP.md sdd/kb/rtc-legislacao/index.md sdd/kb/rtc-legislacao/log.md sdd/kb/rtc-legislacao/rules/LC-9-ART-1.md sdd/kb/rtc-legislacao/rules/LC-9-ART-10.md
+2
+ 2027-03-02T15:00Z | LC-9-ART-10 | rtc-legislacao | trazer 
+ 2027-03-02T15:00Z | LC-9-ART-1 | rtc-legislacao | trazer 

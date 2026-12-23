@@ -1,0 +1,113 @@
+$ OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- novidades c1/proj
+ℹ️ a semente da sdd-rtc-review 1.2.0 traz 7 item(ns) para decidir (4 regra(s) · 2 família(s) · 1 tabela(s)); a sua base não foi alterada.
+
+regra 1 de 7 · rtc-legislacao · LC-9-ART-2 — Regra LC-9-ART-2
+  Norma: Lei · art. 9
+  Vale: de 01/01/2026, sem data final
+  Tipo: mudada
+  Editada por você: não
+  ⚠️ a sua regra PROP-9 (rtc-proprio) declara conflito com esta.
+  Hoje a sua base diz:
+      Texto base LC-9-ART-2.
+  A versão nova diz:
+      Mudou na v2.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 2 de 7 · rtc-legislacao · LC-9-ART-3 — Regra LC-9-ART-3
+  Norma: Lei · art. 9
+  Vale: de 01/01/2026, sem data final
+  Tipo: mudada
+  Editada por você: sim (LC-9-ART-3)
+  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/RTC_SEMENTE.md.
+  Hoje a sua base diz:
+      O aluno reescreveu isto.
+  A versão nova diz:
+      Texto base LC-9-ART-3.
+  Recomendada: adiar (você mudou a regra: compare com calma)
+  A skill recomenda; o contador decide e responde.
+
+regra 3 de 7 · rtc-legislacao · LC-9-ART-4 — Regra LC-9-ART-4
+  Norma: Lei · art. 9
+  Vale: de 01/01/2026, sem data final
+  Tipo: mudada
+  Editada por você: não
+  ⚠️ você adotou a leitura B para esta regra na rtc-proprio; trazer a deixa vencida e o conflito volta a ser perguntado na próxima revisão.
+  Hoje a sua base diz:
+      Texto base LC-9-ART-4.
+  A versão nova diz:
+      Interp mudou na v2.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+regra 4 de 7 · rtc-legislacao · LC-9-ART-9 — Regra LC-9-ART-9
+  Norma: Lei · art. 9
+  Vale: de 01/01/2026, sem data final
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta regra
+  A versão nova diz:
+      Nasceu na v2.
+  Recomendada: trazer
+  A skill recomenda; o contador decide e responde.
+
+família 5 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFSE — prefixo NFSE
+  Tipo: mudada
+  Editada por você: não
+  Hoje a sua base diz:
+      {
+        "prefixo": "NFSE",
+        "regimes": "todos",
+        "documentos": [
+          "nfse"
+        ],
+        "motivo": "ok"
+      }
+  A versão nova diz:
+      {
+        "prefixo": "NFSE",
+        "regimes": "todos",
+        "documentos": [
+          "nfse",
+          "nfe"
+        ],
+        "motivo": "ok"
+      }
+  Recomendada: trazer
+  Decida: rtc_review.py decidir <raiz> rtc-documentos-fiscais/alcance.json:NFSE trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+  A skill recomenda; o contador decide e responde.
+
+família 6 de 7 · rtc-legislacao · rtc-legislacao/alcance.json:LC-8 — prefixo LC-8
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base diz:
+      não tem esta família
+  A versão nova diz:
+      {
+        "prefixo": "LC-8",
+        "regimes": "todos",
+        "documentos": [
+          "nenhum"
+        ],
+        "motivo": "família nova v2"
+      }
+  Recomendada: trazer
+  Decida: rtc_review.py decidir <raiz> rtc-legislacao/alcance.json:LC-8 trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+  A skill recomenda; o contador decide e responde.
+
+tabela 7 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-03-01/x3.json — vale a partir de 01/03/2027
+  Tipo: nova
+  Editada por você: não
+  Hoje a sua base: não tem esta tabela
+  A versão nova:
+      descrição: Tabela x3
+      sha256 815685f244a0… · 19 linha(s)
+  Recomendada: trazer
+  Decida: rtc_review.py decidir <raiz> rtc-documentos-fiscais/tabelas/2027-03-01/x3.json trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+  A skill recomenda; o contador decide e responde.
+
+ℹ️ 3 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.
+  → decida um por vez: rtc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]
+RESULTADO: NOVIDADES — 7 item(ns) para decidir
+[rc=0] [mudados no projeto: 0] 

@@ -2420,8 +2420,13 @@ def documento_da_fonte(semente, base, fonte_id):
     return achado[1][1] if achado and len(achado[1]) > 1 and achado[1][1] else fonte_id or "—"
 
 
+def sem_controle(texto):
+    """Caractere de controle (ESC e afins) da semente não vai cru ao terminal: vira espaço; a tabulação fica."""
+    return re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", texto)
+
+
 def recuar(texto, n=6):
-    return "\n".join((" " * n + l) if l.strip() else "" for l in texto.splitlines())
+    return "\n".join((" " * n + l) if l.strip() else "" for l in sem_controle(texto).splitlines())
 
 
 def ficha(i, n, item, semente):
@@ -2496,7 +2501,7 @@ def ficha_extra(i, n, item):
             desc = None
         if isinstance(desc, str) and desc.strip():
             linhas.append(recuar(f"descrição: {uma_linha(desc)}"))
-        linhas.append(recuar(f"sha256 {item['sha'][:12]}… · {len(sem_cr(item['texto']).splitlines())} linha(s)"))
+        linhas.append(recuar(f"sha256 {item['sha'][:12]}… · {len(sem_cr(item['texto']).splitlines())} linha(s) de texto"))
     linhas.append(f"  Recomendada: {'adiar (você mudou: compare com calma)' if item['editada'] else 'trazer'}")
     linhas.append(f"  Decida: {T.script} decidir <raiz> {item['id']} trazer|recusar|adiar --quem <nome> "
                   "--quando <AAAA-MM-DDTHH:MMZ>")
@@ -2984,7 +2989,7 @@ def cmd_decidir(args):
                 and not any(l["id"] == rid for l in registro) and trazer_no_log(raiz, r["base"], rid))
     if item is None and not retomada:
         linhas = [f"{rid} não está na lista das novidades desta semente"]
-        dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)
+        dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x.get("cadeia", ()))), None)
         if dono:
             linhas.append(f"→ {rid} vem junto com {dono}, que a substitui: decida {dono}")
         else:

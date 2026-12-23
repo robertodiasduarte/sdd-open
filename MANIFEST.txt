@@ -225,6 +225,7 @@
 .agents/skills/sdd-rtc-review/assets/RTC_ESCOPO_TEMPLATE.md
 .agents/skills/sdd-rtc-review/assets/RTC_PROPRIO_TEMPLATE.md
 .agents/skills/sdd-rtc-review/assets/RTC_REVIEW_TEMPLATE.md
+.agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md
 .agents/skills/sdd-rtc-review/evals/cases.json
 .agents/skills/sdd-rtc-review/evals/casos/real-conciliador/DEFINE.md
 .agents/skills/sdd-rtc-review/evals/casos/real-conciliador/RTC_ESCOPO.md
@@ -1132,6 +1133,7 @@ tests/test_f87_motor_comum.py
 tests/test_f87_revisoes_automaticas.py
 tests/test_f87_rtc_bases.py
 tests/test_f87_rtc_review.py
+tests/test_f87_rtc_s4.py
 tests/test_f88_design_conferido.py
 .agents/skills/sdd-compartilhar/SKILL.md
 .agents/skills/sdd-compartilhar/evals/cases.json

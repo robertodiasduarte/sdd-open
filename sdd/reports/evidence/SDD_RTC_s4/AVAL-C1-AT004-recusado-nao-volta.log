@@ -1,0 +1,20 @@
+$ OPEN=$OPEN RTC_SEMENTE=c2b/s.json /usr/bin/python3 -B pr.py c2b/proj -- novidades c2b/proj | grep -A30 "alcance.json:CTE —" | grep -E "Recomendada|^família"; OPEN=$OPEN RTC_SEMENTE=c2b/s.json /usr/bin/python3 -B pr.py c2b/proj -- decidir c2b/proj rtc-documentos-fiscais/alcance.json:CTE recusar --motivo "mantenho o meu" --quem Av --quando 2027-03-02T11:00Z; OPEN=$OPEN RTC_SEMENTE=c2b/s.json /usr/bin/python3 -B pr.py c2b/proj -- decidir c2b/proj rtc-documentos-fiscais/tabelas/2026-12-01/x2.json recusar --motivo "mantenho a minha" --quem Av --quando 2027-03-02T11:01Z; OPEN=$OPEN RTC_SEMENTE=c2b/s.json /usr/bin/python3 -B pr.py c2b/proj -- novidades c2b/proj | grep -E "^(regra|família|tabela) |RESULTADO"
+família 6 de 9 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:CTE — prefixo CTE
+  Recomendada: adiar (você mudou: compare com calma)
+família 7 de 9 · rtc-legislacao · rtc-legislacao/alcance.json:LC-8 — prefixo LC-8
+  → rtc-documentos-fiscais/alcance.json:CTE recusada: não volta enquanto a semente trouxer a mesma versão; a sua base não foi alterada
+  → o motivo ficou em sdd/RTC_SEMENTE.md
+RESULTADO: RECUSA REGISTRADA — rtc-documentos-fiscais/alcance.json:CTE
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+  → rtc-documentos-fiscais/tabelas/2026-12-01/x2.json recusada: não volta enquanto a semente trouxer a mesma versão; a sua base não foi alterada
+  → o motivo ficou em sdd/RTC_SEMENTE.md
+RESULTADO: RECUSA REGISTRADA — rtc-documentos-fiscais/tabelas/2026-12-01/x2.json
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+regra 1 de 7 · rtc-legislacao · LC-9-ART-2 — Regra LC-9-ART-2
+regra 2 de 7 · rtc-legislacao · LC-9-ART-3 — Regra LC-9-ART-3
+regra 3 de 7 · rtc-legislacao · LC-9-ART-4 — Regra LC-9-ART-4
+regra 4 de 7 · rtc-legislacao · LC-9-ART-9 — Regra LC-9-ART-9
+família 5 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFSE — prefixo NFSE
+família 6 de 7 · rtc-legislacao · rtc-legislacao/alcance.json:LC-8 — prefixo LC-8
+tabela 7 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-03-01/x3.json — vale a partir de 01/03/2027
+RESULTADO: NOVIDADES — 7 item(ns) para decidir

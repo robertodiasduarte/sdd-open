@@ -1,0 +1,27 @@
+$ OPEN=$OPEN /usr/bin/python3 -B $OPEN/.agents/skills/sdd-rtc-review/scripts/rtc_review.py semente c1/mae --saida s-reg1.json; cmp s-reg1.json c1/s.json && echo "2a geração = 1a (byte a byte)"; OPEN=$OPEN /usr/bin/python3 -B $OPEN/.agents/skills/sdd-rtc-review/scripts/rtc_review.py semente c1/mae --saida s-reg1.json; cmp s-reg1.json c1/s.json && echo "3a geração = 1a"; OPEN=$OPEN /usr/bin/python3 -B $OPEN/.agents/skills/sdd-rtc-review/scripts/rtc_review.py semente c1/mae --saida c1/s.json --conferir; echo rc=$?; /usr/bin/python3 -c "
+import json;h=json.load(open(\"c1/s.json\"))[\"historico\"]
+for k in sorted(h):
+  if \"alcance.json:\" in k or \"/tabelas/\" in k: print(k, len(h[k]), \"versão(ões)\")
+print(\"chaves de regra:\", sum(1 for k in h if \"/rules/\" in k))"; echo "## conferir com a base mãe mexida"; echo x >> c1/mae/sdd/kb/rtc-documentos-fiscais/concepts/c.md; OPEN=$OPEN /usr/bin/python3 -B $OPEN/.agents/skills/sdd-rtc-review/scripts/rtc_review.py semente c1/mae --saida c1/s.json --conferir; echo rc=$?; sed -i "" "\$d" c1/mae/sdd/kb/rtc-documentos-fiscais/concepts/c.md
+  → s-reg1.json
+RESULTADO: SEMENTE GERADA — 2 bases, 23 arquivos
+2a geração = 1a (byte a byte)
+  → s-reg1.json
+RESULTADO: SEMENTE GERADA — 2 bases, 23 arquivos
+3a geração = 1a
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 23 arquivos
+rc=0
+rtc-documentos-fiscais/alcance.json:CTE 1 versão(ões)
+rtc-documentos-fiscais/alcance.json:NFE 1 versão(ões)
+rtc-documentos-fiscais/alcance.json:NFSE 2 versão(ões)
+rtc-documentos-fiscais/tabelas/2026-11-01/x1.json 1 versão(ões)
+rtc-documentos-fiscais/tabelas/2026-12-01/x2.json 1 versão(ões)
+rtc-documentos-fiscais/tabelas/2027-03-01/x3.json 1 versão(ões)
+rtc-legislacao/alcance.json:LC-8 1 versão(ões)
+rtc-legislacao/alcance.json:LC-9 1 versão(ões)
+rtc-legislacao/alcance.json:LC-9-ART-3 1 versão(ões)
+chaves de regra: 6
+## conferir com a base mãe mexida
+  → c1/s.json não é a cópia de sdd/kb/rtc-legislacao ou sdd/kb/rtc-documentos-fiscais → rode rtc_review.py semente <raiz-open>
+RESULTADO: SEMENTE DIFERENTE DA BASE MÃE
+rc=1

@@ -1,0 +1,85 @@
+$ OPEN=$OPEN RTC_SEMENTE=c2/s.json /usr/bin/python3 -B pr.py c2/proj -- novidades c2/proj | grep -E -A14 "^(família|tabela) .*(CTE|x2.json)"; echo ======; OPEN=$OPEN RTC_SEMENTE=c2/s.json /usr/bin/python3 -B pr.py c2/proj -- decidir c2/proj rtc-documentos-fiscais/alcance.json:CTE trazer --quem Av --quando 2027-03-02T11:00Z; OPEN=$OPEN RTC_SEMENTE=c2/s.json /usr/bin/python3 -B pr.py c2/proj -- decidir c2/proj rtc-documentos-fiscais/tabelas/2026-12-01/x2.json trazer --quem Av --quando 2027-03-02T11:01Z; sed -n "/^## Texto que saiu/,\$p" c2/proj/sdd/RTC_SEMENTE.md
+família 6 de 9 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:CTE — prefixo CTE
+  Tipo: mudada
+  Editada por você: sim
+  ⚠️ você mudou esta família na sua base. Trazer troca o seu texto; ele fica guardado em sdd/RTC_SEMENTE.md.
+  Hoje a sua base diz:
+      {
+        "prefixo": "CTE",
+        "regimes": "todos",
+        "documentos": [
+          "nenhum"
+        ],
+        "motivo": "o aluno mudou o motivo"
+      }
+  A versão nova diz:
+      {
+--
+tabela 8 de 9 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2026-12-01/x2.json — vale a partir de 01/12/2026
+  Tipo: mudada
+  Editada por você: sim
+  ⚠️ você mudou esta tabela na sua base. Trazer troca o seu texto; ele fica guardado em sdd/RTC_SEMENTE.md.
+  Hoje a sua base: tem outra versão desta tabela (sha256 55113f4f4e3d…)
+  A versão nova:
+      descrição: Tabela x2
+      sha256 70207a8695a1… · 19 linha(s)
+  Recomendada: adiar (você mudou: compare com calma)
+  Decida: rtc_review.py decidir <raiz> rtc-documentos-fiscais/tabelas/2026-12-01/x2.json trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
+  A skill recomenda; o contador decide e responde.
+
+tabela 9 de 9 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-03-01/x3.json — vale a partir de 01/03/2027
+  Tipo: nova
+  Editada por você: não
+======
+  → ✅ rtc-documentos-fiscais/alcance.json:CTE trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: FAMÍLIA TRAZIDA — rtc-documentos-fiscais/alcance.json:CTE
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/alcance.json sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md
+  → ✅ rtc-documentos-fiscais/tabelas/2026-12-01/x2.json trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: TABELA TRAZIDA — rtc-documentos-fiscais/tabelas/2026-12-01/x2.json
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md sdd/kb/rtc-documentos-fiscais/tabelas/2026-12-01/x2.json
+## Texto que saiu
+
+Quando trazer troca um item que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco com
+o código do item e a data e a hora da troca.
+
+### rtc-documentos-fiscais/alcance.json:CTE — texto que saiu em 2027-03-02T11:00Z
+
+````json
+{
+  "prefixo": "CTE",
+  "regimes": "todos",
+  "documentos": [
+    "nenhum"
+  ],
+  "motivo": "o aluno mudou o motivo"
+}
+````
+
+### rtc-documentos-fiscais/tabelas/2026-12-01/x2.json — texto que saiu em 2027-03-02T11:01Z
+
+````json
+{
+  "vigencia": {
+    "de": "2026-12-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "TB-x2",
+    "localizador": "x"
+  },
+  "descricao": "o aluno mudou a tabela",
+  "linhas": [
+    {
+      "codigo": "0"
+    },
+    {
+      "codigo": "1"
+    },
+    {
+      "codigo": "2"
+    }
+  ]
+}
+````

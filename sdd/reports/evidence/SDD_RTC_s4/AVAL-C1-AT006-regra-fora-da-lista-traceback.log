@@ -1,0 +1,16 @@
+$ for id in LC-9-ART-1 LC-NAO-EXISTE lc-9-art-9 rtc-legislacao/rules/LC-9-ART-1.md; do OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj $id adiar --quem Av --quando 2027-03-02T12:00Z 2>&1 | tail -2; done; echo "## controle: semente só com regras novas (sem família nem tabela) — c0 com 1 regra nova"; rm -rf c0b && cp -Rp c0 c0b && /usr/bin/python3 -c "
+import json;s=json.load(open(\"c0b/s.json\"));s[\"arquivos\"][\"rtc-legislacao/rules/LC-9-ART-7.md\"]=s[\"arquivos\"][\"rtc-legislacao/rules/LC-9-ART-1.md\"].replace(\"LC-9-ART-1\",\"LC-9-ART-7\");open(\"c0b/s.json\",\"w\").write(json.dumps(s))"; OPEN=$OPEN RTC_SEMENTE=c0b/s.json /usr/bin/python3 -B pr.py c0b/proj -- decidir c0b/proj LC-9-ART-1 adiar --quem Av --quando 2027-03-02T12:00Z
+KeyError: 'cadeia'
+[rc=1] [mudados no projeto: 0] 
+KeyError: 'cadeia'
+[rc=1] [mudados no projeto: 0] 
+KeyError: 'cadeia'
+[rc=1] [mudados no projeto: 0] 
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## controle: semente só com regras novas (sem família nem tabela) — c0 com 1 regra nova
+  → LC-9-ART-1 não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 

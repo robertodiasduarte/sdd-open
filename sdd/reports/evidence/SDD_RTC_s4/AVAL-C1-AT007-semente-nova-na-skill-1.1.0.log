@@ -1,0 +1,12 @@
+$ rm -rf oldp && mkdir oldp; S=<projeto>/.agents/skills/sdd-rtc-review/semente/rtc-kb.json; grep -h "\"version\"" old/.agents/skills/sdd-rtc-review/manifest.json; RTC_SEMENTE=$S /usr/bin/python3 -B old/.agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar oldp; echo rc=$?; RTC_SEMENTE=$S /usr/bin/python3 -B old/.agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar oldp; echo rc=$?; RTC_SEMENTE=$S /usr/bin/python3 -B old/.agents/skills/sdd-rtc-review/scripts/rtc_review.py gabarito old/.agents/skills/sdd-rtc-review/evals | tail -1
+  "version": "1.1.0",
+  → bases em sdd/kb/: rtc-documentos-fiscais, rtc-legislacao
+  → 2 registrada(s) em sdd/kb/_index.yaml (nenhum domínio existente foi apagado)
+  → a base agora é sua: revise cada uma e troque 'PENDENTE DE REVISÃO' pelo seu nome no index.md
+RESULTADO: INSTALADO — 2 bases, 96 regras
+rc=0
+  → o projeto já tem 2 base(s) RTC: a skill nunca sobrescreve a sua base; nada foi copiado
+  → a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada
+RESULTADO: BASE JÁ INSTALADA
+rc=0
+RESULTADO: GABARITO APROVADO — 14 de 14 casos

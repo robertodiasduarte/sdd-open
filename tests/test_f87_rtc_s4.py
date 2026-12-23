@@ -543,6 +543,8 @@ class Recusas(Base):
     def test_at006_item_fora_da_lista_e_recusar_sem_motivo_recusam(self):
         self.assertIn("não está na lista", self.recusa(f"{LEG}/alcance.json:LC-1"))
         self.assertIn("não está na lista", self.recusa(f"{DOC}/tabelas/2026-10-01/t1.json"))
+        for rid in ("LC-NAO-EXISTE", "LC-1-ART-1"):   # regra digitada errado e regra que não mudou (avaliador, A1)
+            self.assertIn("não está na lista", self.recusa(rid, "adiar"))
         self.assertIn("motivo", self.recusa(FAM_LC2, "recusar"))
 
 
@@ -1007,6 +1009,16 @@ class RevisaoExterna4b(Base):
         rc, out = self.decidir(TAB_T1, "trazer")
         self.assertEqual(rc, 0, out)
         self.assertEqual(self.registro().count(f"### {TAB_T1} — texto que saiu em {QUANDO}"), 1, self.registro())
+
+
+class Avaliador1(Base):
+    def test_a4_caractere_de_controle_da_semente_nao_vai_cru_ao_terminal(self):
+        s = json.loads(self.sem.read_text(encoding="utf-8"))
+        s["arquivos"][f"{DOC}/tabelas/2027-02-02/t3.json"] = tabela("t3", "2027-02-02", descricao="limpa \x1b[2J a tela")
+        self.sem.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        rc, out = self.rtc("novidades", self.p)
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("\x1b", out)
 
 
 if __name__ == "__main__":
