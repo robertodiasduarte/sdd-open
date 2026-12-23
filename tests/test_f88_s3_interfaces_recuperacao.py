@@ -158,7 +158,7 @@ class AT002Efeito(Lint):
         self.assertEqual(rc, 0, out)
         rc, out = self.lint(ler(SEM))   # sem sdd/config.yaml: a regra vale com qualquer número de camadas
         self.assertEqual(rc, 1, out)
-        self.assertIn("linha 1 do manifest (supabase/migrations/20261223000000_pedidos.sql) mexe em migration ou edge "
+        self.assertIn("linha 1 do manifest (supabase/migrations/0001_pedidos.sql) mexe em migration ou edge "
                       "e ## Recuperação não tem linha com o # 1", out)
         self.assertIn("linha 2 do manifest (supabase/functions/avisa-pedido/index.ts)", out)
         self.assertNotIn("linha 3 do manifest", out)

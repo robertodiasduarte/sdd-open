@@ -69,7 +69,7 @@ arquivo.txt ──► conta.py ──► stdout ("12 linhas")
 
 | # | File | Action | Purpose | Agent | Dependencies |
 |---|------|--------|---------|-------|--------------|
-| 1 | `supabase/migrations/20261223000000_pedidos.sql` | Create | Tabela de pedidos | (general) | None |
+| 1 | `supabase/migrations/0001_pedidos.sql` | Create | Tabela de pedidos | (general) | None |
 | 2 | `supabase/functions/avisa-pedido/index.ts` | Create | Edge que avisa o pedido novo | (general) | 1 |
 | 3 | `tests/test_pedidos.py` | Create | Confere a tabela e a edge | (general) | 1, 2 |
 
