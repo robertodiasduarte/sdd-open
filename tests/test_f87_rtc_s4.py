@@ -1095,5 +1095,18 @@ class Avaliador2(Base):
         self.assertNotIn("\x9b", out)
 
 
+# ── CI do Windows da v2.70.0 ──────────────────────────────────────────────────────────────────────────────────
+
+class CiWindows(Base):
+    def test_rule_map_do_aluno_em_crlf_nao_e_regravado_sem_mudanca(self):
+        """No Windows o RULE_MAP do aluno tem CRLF; o recalculado vem em LF: só o fim de linha não é mudança."""
+        cam = self.p / "sdd" / "kb" / LEG / "RULE_MAP.md"
+        cam.write_bytes(cam.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+        antes = arvore(self.p)
+        rc, out = self.decidir("LC-1-ART-2", "trazer")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn(f"sdd/kb/{LEG}/RULE_MAP.md", mudados(antes, arvore(self.p)), out)
+
+
 if __name__ == "__main__":
     unittest.main()

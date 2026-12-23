@@ -1,0 +1,19 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k CiWindows   # na cópia do último commit (c234a275, git archive), com o teste novo
+F
+======================================================================
+FAIL: test_rule_map_do_aluno_em_crlf_nao_e_regravado_sem_mudanca (test_f87_rtc_s4.CiWindows)
+No Windows o RULE_MAP do aluno tem CRLF; o recalculado vem em LF: só o fim de linha não é mudança.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/copia-head/tests/test_f87_rtc_s4.py", line 1108, in test_rule_map_do_aluno_em_crlf_nao_e_regravado_sem_mudanca
+    self.assertNotIn(f"sdd/kb/{LEG}/RULE_MAP.md", mudados(antes, arvore(self.p)), out)
+AssertionError: 'sdd/kb/rtc-legislacao/RULE_MAP.md' unexpectedly found in {'sdd/kb/rtc-legislacao/rules/LC-1-ART-2.md', 'sdd/kb/rtc-legislacao/index.md', 'sdd/kb/rtc-legislacao/RULE_MAP.md', 'sdd/RTC_SEMENTE.md', 'sdd/kb/rtc-legislacao/log.md'} :   → ✅ LC-1-ART-2 trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — LC-1-ART-2
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.882s
+
+FAILED (failures=1)
+[exit=1]

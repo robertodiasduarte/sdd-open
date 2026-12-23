@@ -3104,7 +3104,7 @@ def cmd_decidir(args):
                 except Exception as e:   # noqa: BLE001 — catálogo ou regra que a sdd-kb recusa
                     avisos.append(f"→ regenere o RULE_MAP com a sdd-kb: kb_normativo.py rule-map sdd/kb/{base} ({e})")
                 else:
-                    if not os.path.isfile(rm_cam) or ler(rm_cam) != rm:
+                    if not os.path.isfile(rm_cam) or sem_cr(ler(rm_cam)) != sem_cr(rm):   # CRLF do Windows não é mudança
                         escritas[rm_cam] = rm
                         arquivos.append("RULE_MAP.md")
             # log.md e índice

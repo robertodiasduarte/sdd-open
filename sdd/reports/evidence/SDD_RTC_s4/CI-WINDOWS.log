@@ -1,0 +1,7 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k CiWindows
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.798s
+
+OK
+[exit=0]
