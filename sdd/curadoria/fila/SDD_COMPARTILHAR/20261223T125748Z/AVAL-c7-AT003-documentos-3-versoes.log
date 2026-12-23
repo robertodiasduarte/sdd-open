@@ -1,4 +1,0 @@
-$ cd <temp>/aval7 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B repo.py
-(N = dígito, ⏎ = quebra de linha; dado falso com forma de verdadeiro trocado por marcador; linhas cortadas em 330 caracteres)
-arquivos 796 cortes {'c5cd3ebb': 103, '67e84382': 103, '1359cf13': 103} arquivos diferentes {} tipos agora {'caminho do computador': 41, 'telefone': 2, 'comentário escondido': 52, 'marca que esconde texto': 6, 'caminho do computador, confira o resto da linha': 1, 'e-mail': 1}
-[exit=0]

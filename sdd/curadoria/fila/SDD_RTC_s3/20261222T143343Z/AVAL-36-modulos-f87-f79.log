@@ -1,9 +1,0 @@
-$ cd tests && python3 -B -m unittest test_f87_revisoes_automaticas test_f87_motor_comum test_f87_rtc_bases test_f87_rtc_review test_f79_nbc_review test_f79_nbc_s2
-................................................⏱ 10.5 s: python3 -B scripts/gerar-starter.py --tag v9.9.9 <temporario> (test_f87_revisoes_automaticas.Starter.test_at012_gera_22_skills_e_a_rtc_roda_sem_sdd_bin)
-.......................⏱ 14.2 s: /bin/bash <projeto>/bin/sdd-open.sh init --yes --vendors claude,cursor (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado)
-..........................................................................................................................................................................................................................................................
-----------------------------------------------------------------------
-Ran 321 tests in 262.679s
-
-OK
-python3 -B -m unittest test_f87_revisoes_automaticas test_f87_motor_comum      123.92s user 71.95s system 74% cpu 4:23.02 total

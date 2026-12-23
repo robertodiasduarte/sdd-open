@@ -1,6 +1,0 @@
-$ cd <temp>/aval3 && /usr/bin/python3 -B sab.py   (sabotagens numa cópia do projeto)
-trava só quando a pasta já existe        SemResposta: PEGA test_at011_a_trava_vem_antes_da_pasta_das_copias
-qualquer desfecho solta a dúvida         SemResposta: PEGA test_at011_o_desfecho_de_uma_tentativa_nao_solta_a_outra
-aviso de caminho incerto desligado       Limpeza: PEGA test_at003_o_caminho_acaba_onde_acaba
-coluna Nova senha                        Limpeza: PEGA test_at003_senha_na_coluna_e_na_linha_de_baixo
-sem teto total na leitura (envio.py)      Envio: não terminou em mais de 4 min; parei à mão (o teste fica preso, então a falta aparece)

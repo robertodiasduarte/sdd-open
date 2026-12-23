@@ -1,6 +1,0 @@
-$ bash -c /usr/bin/python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py gabarito .agents/skills/sdd-rtc-review/evals | tail -1; /usr/bin/python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py gabarito .agents/skills/sdd-nbc-review/evals | tail -1; /usr/bin/python3 -B scripts/gerar-motor-revisao.py --conferir | tail -1; grep -h '^### A' .agents/skills/sdd-nbc-review/evals/relatorios/*.md | grep -cE ' · (correção|aprimoramento|recomendação) · '
-RESULTADO: GABARITO APROVADO — 14 de 14 casos
-RESULTADO: GABARITO APROVADO — 10 de 10 casos
-RESULTADO: MOTOR IGUAL — 2 skills
-23
-exit=0

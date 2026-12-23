@@ -1,6 +1,0 @@
-$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g1.py g1
-(dado falso com forma de verdadeiro trocado por <… FALSO>)
-
-#### g1 — AT-003 G1: CPF e CNPJ válidos, com e sem pontuação, CNPJ alfanumérico, em cada posição; dado calculado na hora
-casos: 792 · fora do esperado: 0
-[exit=0]

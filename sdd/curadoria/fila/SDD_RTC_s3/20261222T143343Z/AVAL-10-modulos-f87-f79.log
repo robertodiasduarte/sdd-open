@@ -1,6 +1,0 @@
-$ cd tests && /usr/bin/python3 -B -m unittest test_f87_revisoes_automaticas test_f87_motor_comum test_f87_rtc_bases test_f87_rtc_review test_f79_nbc_review test_f79_nbc_s2
-Ran 321 tests in 223.721s
-
-OK
-/usr/bin/python3 -B -m unittest test_f87_revisoes_automaticas       148.64s user 41.53s system 84% cpu 3:43.94 total
-exit=0
