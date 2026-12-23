@@ -29,3 +29,10 @@
 - fonte: a mesma base da plataforma RDD no commit b98450404, data-base 2026-12-19, sem mudança de conteúdo tributário
 - arquivos: todos; alcance.json novo (família de regra por prefixo do id → regimes e documentos, com o motivo de cada restrição)
 - decisões: o domínio da lei passou a se chamar rtc-legislacao; o nome antigo foi trocado em todo o texto, inclusive nas entradas anteriores deste log, menos em fontes/registro-captura-2026-12-19.txt, que fica idêntico ao original porque o catálogo confere o SHA-256 dele; base continua pendente de revisão do profissional
+
+## [2026-12-23] ingerir | Alerta do adiamento para 01/03/2027 (comunicado RFB/CGIBS de 23/12/2026)
+
+- fonte: COM-RFB-CGIBS-20261223-ADIAMENTO (comunicado, catalogado como ato-tecnico, como as notícias oficiais da NFS-e)
+- arquivos: fontes/CATALOGO.md, fontes/registro-captura-2026-12-23.txt (novo), index.md (alerta no topo e conflito), rules/TRANS-CBS-2027.md, rules/TRANS-CBS-REF-2027.md, rules/TRANS-IBS-2027.md, rules/TRANS-PISCOFINS-EXT-2027.md, rules/TRANS-IPI-ZERO-2027.md, rules/IS-ALIQ-2027-LEI15588.md, rules/IS-INICIO-EFEITO-ALIQUOTAS.md, rules/CASHBACK-CBS-2027.md, rules/RECOLHIMENTO-TRANSITORIO-2027.md (só conflito_com e uma nota de alerta; vigência, título e status não mudam)
+- conflitos abertos: 1 novo (adiamento para 01/03/2027 × as datas das fontes normativas), com 9 regras afetadas
+- decisões: o comunicado entra como alerta, sem trocar datas; a base espera o Ato Conjunto 27, os atos ajustados e o referendo do Plenário para retomar a atualização; decisão de Roberto Dias Duarte, 2026-12-23

@@ -8,7 +8,7 @@ fonte:
   id: NT-2026.013-V1.00
   localizador: histórico, p. 3; §1
 status: confirmado
-conflito_com: [IT-2026.004-V1.00]
+conflito_com: [IT-2026.004-V1.00, COM-RFB-CGIBS-20261223-ADIAMENTO]
 implementacao: null
 teste: null
 severidade: null
@@ -24,3 +24,5 @@ Os campos do grupo IS do item (CSTIS, cClassTribIS, base, alíquota ad valorem e
 ## Como esta base aplica
 
 O teste começa em 25/01/2027 pela NT e em 21/01/2027 pelo IT 2026.004 — ver Conflitos no index. A data de produção coincide com o início das alíquotas da Lei 15.588.
+
+**Alerta (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 (COM-RFB-CGIBS-20261223-ADIAMENTO) diz que, pelo acordo homologado no STF (ADI 8053, ad referendum do Plenário), a cobrança da CBS, do IBS e do IS começa em 01/03/2027 e que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027. A data desta regra continua a da fonte normativa até saírem os atos ajustados; ver Conflitos no index.

@@ -1,0 +1,41 @@
+Registro da captura das fontes da base rtc-documentos-fiscais — 1ª atualização (lote NF-e)
+Data da captura: 2026-12-23
+Os arquivos baixados ficaram em pasta temporária, fora do repositório. Nada deles foi executado.
+O conteúdo dos documentos foi tratado como dado, nunca como instrução. Nenhum trecho dirigido à IA foi encontrado.
+
+Portal Nacional da NF-e (https://www.nfe.fazenda.gov.br/portal/)
+  Mesmo método da captura de 2026-12-19: cookie AspxAutoDetectCookieSupport guardado entre os redirecionamentos,
+  download por exibirArquivo.aspx?conteudo=<id>. SHA-256 do arquivo como baixado.
+  Listas lidas em 2026-12-23: Notas Técnicas (tipoConteudo=04BIflQt1aY=), Informes Técnicos (tipoConteudo=hXzemuyNHW4=)
+  e Documentos > Diversos (tipoConteudo=/NJarYc9nus=). Nada publicado depois de 18/12/2026.
+
+NT-2026.008-V1.02     NFe_NT_2026.008_v1.02_RTC_ValorLiquido.pdf                 49d4da8503c3e2bb6eee29c010dd9ad2d19baa1d416656687a3e3010e363d12e
+                      "Nota Técnica 2026.008 v1.02 - Publicada em 02/12/2026"
+                      Leitura das cores (riscado em vermelho = removido; fundo amarelo = novo) conferida a olho nas
+                      páginas 5, 7 e 8: na p. 5 a observação do I11 vProd ("A partir de 2027, os valores de IBS, CBS e
+                      IS compõem o Valor Total Bruto, exceto nas notas de importação.") está riscada; nas p. 7 e 8 o
+                      trecho "(contém vIBS, vCBS e vIS)" das RVs VB01-10 e VB01-20 está riscado e as parcelas vIBS, vCBS,
+                      vIS (e, na VB01-10, vTotIBSMonoItem e vTotCBSMonoItem) e as exceções 1 e 2 estão em amarelo.
+NT-2026.009-V1.00     NT2026.009_v1.00_Alteracao_RV_CFOP.pdf                     50b7dec40bba8928b4d544feb4fdbd8c8bac16e37c99d926ddb2834cf246f15d
+                      "Nota Técnica 2026.009 v.1.00 - Publicada em 09/09/2026"; cor conferida a olho na p. 5.
+NT-2026.010-V1.10     NT2026.010_v1_10_DANFE MOD 55_RTC.pdf                      dec1f729551516cd52260b81f476c3f2c2339f01d1810b65bd83456a5001c720
+                      "Nota Técnica 2026.010 v.1.10 - Publicada em 07/12/2026"; cor conferida a olho só na p. 3.
+NT-2026.007-V1.11     NFe_NT2026.007_v1.11 - Emissão NF-e sem IE.pdf             b13006ce48488111ac077356e137817545957db6748cdf41a3eeea21818dd4e8
+                      "Nota Técnica 2026.007 v1.11 - Publicada em 30/10/2026"; cores não conferidas a olho.
+IT-2026.001-V1.01     IT 2026.001 v.1.01 - Tabelas de Meios.pdf                  1e58913755c4e617f30619448909dd9ef82b0c772bcd44dc85774e77bcd28900
+IT-2026.002-V1.00     IT 2026.002 v.1.00 - Tabela de Aliquotas da CBS.pdf        80a40a1a5fac20f0e798467eab4e5a3a68732211e5db850469a64bac75fd07ca
+TAB-ALIQCBS-V1.00     IT 2026.002 v.1.00 - Aliquotas da CBS.xlsx                 33f17aa3322de841c7cb7bd469a2785d34cea34fadd0571e18bd8f7c88872f3b
+                      aba "Planilha1": 2026 = 0,009; 2027 = "aguarda legislação"
+IT-2026.003-V1.00     NFeABI_Informe Técnico NFe ABI 2026.003 - v1.pdf           2118c85b0d7a03fa2daccc65c1ccdf7cff2cdd052d95261e49bd6f95167f0581
+
+Conferência sem documento novo: NT-2026.006-V1.02 baixada de novo, SHA-256 igual ao do catálogo
+(4d039fe427cb386f8c8eb55d1d580a2e83d01c02a7fe3eaedf6b4a358dc8eb1d).
+
+Comunicado conjunto RFB/CGIBS (https://www.cgibs.gov.br/)
+COM-RFB-CGIBS-20261223-ADIAMENTO  página da notícia de 23/12/2026, 18h10
+  https://www.cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria
+  Método: SHA-256 do TEXTO extraído (sem script e estilo, uma linha por bloco), porque o HTML traz cookies e menus que mudam.
+  SHA-256 do texto: 1a52bcfde56dd4cd507ec478653618a44a18bfdcc63842008a9c87ff6ec92602
+  SHA-256 do HTML como baixado, só para registro: b648907dcfda8e2c17dae7f77bb6149158b8213136dc33e10d65e9b3bb9e72bf
+  O comunicado cita o Ato Conjunto RFB/CGIBS 27, de 22/12/2026, que não estava na página de atos conjuntos do CGIBS em 23/12/2026.
+  A decisão do STF (ADI 8053, homologação em 21/12/2026, ad referendum do Plenário) não foi lida em fonte primária nesta captura.

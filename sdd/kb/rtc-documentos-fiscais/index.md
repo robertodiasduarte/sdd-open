@@ -6,6 +6,8 @@
 > **Última revisão:** 2026-12-19
 > **Revisado por:** PENDENTE DE REVISÃO
 
+> ⚠️ **Alerta de vigência (2026-12-23).** Comunicado conjunto RFB/CGIBS de 23/12/2026: pelo acordo homologado pelo relator no STF em 21/12/2026 (ADI 8053, ad referendum do Plenário), a incidência e a cobrança da CBS, do IBS e do IS começam em **01/03/2027**; PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027; o cronograma de emissão de documentos fiscais fica mantido, com o destaque de CBS e IBS como teste até 28/02/2027. Os atos normativos e técnicos serão ajustados "nos próximos dias". As datas de 2027 desta base seguem as fontes normativas até esses atos saírem; as regras afetadas estão em Conflitos entre fontes. Fonte: COM-RFB-CGIBS-20261223-ADIAMENTO.
+
 ## Comece por aqui
 
 Para validar uma nota antes de mandar, siga [patterns/validar-nfe-antes-de-transmitir.md](patterns/validar-nfe-antes-de-transmitir.md). Para uma rejeição que já voltou, [patterns/diagnosticar-rejeicao.md](patterns/diagnosticar-rejeicao.md). Para saber o que vale numa data, o [RULE_MAP.md](RULE_MAP.md). Para um número rápido, a [quick-reference.md](quick-reference.md). A lei que está por trás de cada campo fica no domínio `rtc-legislacao`.
@@ -48,6 +50,7 @@ Para validar uma nota antes de mandar, siga [patterns/validar-nfe-antes-de-trans
 Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base adota até a próxima revisão.
 
 **Com regra afetada**
+- **Adiamento para 01/03/2027 (comunicado RFB/CGIBS de 23/12/2026).** O comunicado COM-RFB-CGIBS-20261223-ADIAMENTO mantém o cronograma de emissão (Ato 4, com os Atos 7 e 27), manda destacar a partir de 01/01/2027 as alíquotas reais (CBS 10,4% e IBS 0,1%) como teste até 28/02/2027, diz que o Simples Nacional não optante pelo regime regular não precisa destacar CBS e IBS até 28/02/2027, que o IS só é destacado a partir de 01/03/2027 e que PIS/Cofins e IPI seguem até 28/02/2027. As NTs ainda dão outras datas. Regras afetadas: [NFE-PISCOFINS-DISPENSADO-2027](rules/NFE-PISCOFINS-DISPENSADO-2027.md), [IS-NFE-CAMPOS-2027-02-02](rules/IS-NFE-CAMPOS-2027-02-02.md), [IS-FUMIGENOS-BASE-15-VAREJO](rules/IS-FUMIGENOS-BASE-15-VAREJO.md) e [DFE-OBRIG-SIMPLES-NACIONAL](rules/DFE-OBRIG-SIMPLES-NACIONAL.md). Esta base mantém a data das NTs e registra as duas até as NTs ajustadas e o Ato Conjunto 27.
 - **Falta do grupo IBSCBS em produção (1115).** A base de setembro dizia que a NF-e sem o grupo seria rejeitada em produção desde 03/08/2026, e o cronograma da NT ainda tem essa linha da v1.51. O texto vigente da UB12-10 e o detalhamento do cronograma dizem "implementação futura para produção" e que o preenchimento "não será exigido por regra de validação". Regra [NFE-UB12-10-PRODUCAO-SEM-REJEICAO](rules/NFE-UB12-10-PRODUCAO-SEM-REJEICAO.md). Esta base adota o texto vigente da RV.
 - **Eventos canceláveis pelo 110001.** A NT 2026.011 lista os eventos que o 110001 cancela e não inclui o 110300 (vinculação ao pagamento) nem o 412140 (Simples). A NT 2026.006 manda cancelar o 110300 pelo 110001, e a NT 2026.005 trata o 412140 como evento do fisco. Regra [EVT-110001-CANCELAVEIS](rules/EVT-110001-CANCELAVEIS.md), status premissa. Esta base registra as duas leituras e não fecha a lista.
 - **Homologação do Imposto Seletivo.** A NT 2026.013 dá homologação em 25/01/2027; o IT 2026.004 diz 21/01/2027. Produção é 02/02/2027 nos dois. Regra [IS-NFE-CAMPOS-2027-02-02](rules/IS-NFE-CAMPOS-2027-02-02.md). Esta base adota a NT para a homologação e registra a do IT.
@@ -65,7 +68,13 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 
 ## Alterado desde a última revisão
 
+- rules/NFE-PISCOFINS-DISPENSADO-2027.md — 2026-12-23 (ingerir)
+- rules/IS-NFE-CAMPOS-2027-02-02.md — 2026-12-23 (ingerir)
+- rules/IS-FUMIGENOS-BASE-15-VAREJO.md — 2026-12-23 (ingerir)
+- rules/DFE-OBRIG-SIMPLES-NACIONAL.md — 2026-12-23 (ingerir)
 - rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md — 2026-12-23 (ingerir)
+- index.md — 2026-12-23 (ingerir)
+- fontes/CATALOGO.md — 2026-12-23 (ingerir)
 
 ## O que este domínio NÃO cobre
 

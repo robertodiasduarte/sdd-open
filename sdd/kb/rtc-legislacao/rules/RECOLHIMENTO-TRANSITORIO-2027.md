@@ -8,7 +8,7 @@ fonte:
   id: ATO-CONJ-15-2026
   localizador: arts. 1º a 7º
 status: confirmado
-conflito_com: []
+conflito_com: [COM-RFB-CGIBS-20261223-ADIAMENTO]
 implementacao: null
 teste: null
 severidade: null
@@ -24,3 +24,5 @@ O IBS de janeiro a março de 2027 se paga até o último dia útil de abril de 2
 ## Como esta base aplica
 
 A vigência registra os períodos de apuração alcançados. Quem paga o saldo integral até o último dia útil do mês seguinte fica dispensado do estimado. O Fisco pode apresentar apuração assistida do saldo estimado, de uso obrigatório. O crédito pode compensar débito do mesmo tributo ainda não vencido de período anterior (art. 5º). Não vale para a importação de bens materiais (art. 7º, II). Data que não for dia útil antecipa para o dia útil anterior.
+
+**Alerta (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 (COM-RFB-CGIBS-20261223-ADIAMENTO) diz que, pelo acordo homologado no STF (ADI 8053, ad referendum do Plenário), a cobrança da CBS, do IBS e do IS começa em 01/03/2027 e que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027. A data desta regra continua a da fonte normativa até saírem os atos ajustados; ver Conflitos no index.

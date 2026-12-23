@@ -6,6 +6,8 @@
 > **Última revisão:** 2026-12-19
 > **Revisado por:** PENDENTE DE REVISÃO
 
+> ⚠️ **Alerta de vigência (2026-12-23).** Comunicado conjunto RFB/CGIBS de 23/12/2026: pelo acordo homologado pelo relator no STF em 21/12/2026 (ADI 8053, ad referendum do Plenário), a incidência e a cobrança da CBS, do IBS e do IS começam em **01/03/2027**; PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027; o cronograma de emissão de documentos fiscais fica mantido, com o destaque de CBS e IBS como teste até 28/02/2027. Os atos normativos e técnicos serão ajustados "nos próximos dias". As datas de 2027 desta base seguem as fontes normativas até esses atos saírem; as regras afetadas estão em Conflitos entre fontes. Fonte: COM-RFB-CGIBS-20261223-ADIAMENTO.
+
 ## Comece por aqui
 
 Para entender o desenho, leia [concepts/iva-dual-cbs-ibs.md](concepts/iva-dual-cbs-ibs.md) e depois [concepts/cronograma-de-transicao.md](concepts/cronograma-de-transicao.md). Para saber o que vale em uma data, vá ao [RULE_MAP.md](RULE_MAP.md) e siga [patterns/conferir-vigencia-da-regra.md](patterns/conferir-vigencia-da-regra.md). Para lembrar um número, use a [quick-reference.md](quick-reference.md).
@@ -50,6 +52,7 @@ Para entender o desenho, leia [concepts/iva-dual-cbs-ibs.md](concepts/iva-dual-c
 Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base adota até a próxima revisão.
 
 **Com regra afetada**
+- **Adiamento para 01/03/2027 (comunicado RFB/CGIBS de 23/12/2026).** As LCs e o regulamento dão 01/01/2027 (e 02/02/2027 para o IS); o comunicado COM-RFB-CGIBS-20261223-ADIAMENTO, em cumprimento ao acordo homologado no STF (ADI 8053, ad referendum do Plenário), diz que a cobrança da CBS, do IBS e do IS começa em 01/03/2027, que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027, que o crédito de PIS/Cofins de janeiro e fevereiro de 2027 poderá ser usado contra a CBS e que o cashback vale para compras a partir de março de 2027. Regras afetadas: [TRANS-CBS-2027](rules/TRANS-CBS-2027.md), [TRANS-CBS-REF-2027](rules/TRANS-CBS-REF-2027.md), [TRANS-IBS-2027](rules/TRANS-IBS-2027.md), [TRANS-PISCOFINS-EXT-2027](rules/TRANS-PISCOFINS-EXT-2027.md), [TRANS-IPI-ZERO-2027](rules/TRANS-IPI-ZERO-2027.md), [IS-ALIQ-2027-LEI15588](rules/IS-ALIQ-2027-LEI15588.md), [IS-INICIO-EFEITO-ALIQUOTAS](rules/IS-INICIO-EFEITO-ALIQUOTAS.md), [CASHBACK-CBS-2027](rules/CASHBACK-CBS-2027.md) e [RECOLHIMENTO-TRANSITORIO-2027](rules/RECOLHIMENTO-TRANSITORIO-2027.md). Esta base mantém a data da fonte normativa e registra as duas até os atos ajustados, o Ato Conjunto 27 (22/12/2026, ainda não localizado) e o referendo do Plenário.
 - **Dispensa de 2026 no IBS.** A LC 214 art. 348, § 1º, dispensa só quem cumpre as obrigações acessórias. A Res. CGIBS 6 art. 465, II, estende a dispensa a quem está desobrigado delas. Regra [TRANS-DISPENSA-2026](rules/TRANS-DISPENSA-2026.md). Esta base adota a LC e registra a extensão como infralegal.
 - **Redução da CBS em 2027 e 2028.** A LC 214 art. 347 e o ADCT dizem 0,1 ponto percentual; o Dec. 12.955 art. 585 escreve "0,1 (um décimo por cento)". Regra [TRANS-CBS-2027](rules/TRANS-CBS-2027.md). Esta base adota ponto percentual.
 - **Imposto Seletivo em 2027.** A LC 227 põe o IS na base do ICMS a partir de 01/01/2027; a Lei 15.588 dá efeito às alíquotas em 02/02/2027. Em janeiro de 2027 não há IS a incluir. Regra [IS-ALIQ-2027-LEI15588](rules/IS-ALIQ-2027-LEI15588.md). Esta base adota 02/02/2027 como início do IS.
@@ -78,7 +81,17 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 
 ## Alterado desde a última revisão
 
-Nenhum arquivo alterado desde a última revisão.
+- rules/TRANS-CBS-2027.md — 2026-12-23 (ingerir)
+- rules/TRANS-CBS-REF-2027.md — 2026-12-23 (ingerir)
+- rules/TRANS-IBS-2027.md — 2026-12-23 (ingerir)
+- rules/TRANS-PISCOFINS-EXT-2027.md — 2026-12-23 (ingerir)
+- rules/TRANS-IPI-ZERO-2027.md — 2026-12-23 (ingerir)
+- rules/IS-ALIQ-2027-LEI15588.md — 2026-12-23 (ingerir)
+- rules/IS-INICIO-EFEITO-ALIQUOTAS.md — 2026-12-23 (ingerir)
+- rules/CASHBACK-CBS-2027.md — 2026-12-23 (ingerir)
+- rules/RECOLHIMENTO-TRANSITORIO-2027.md — 2026-12-23 (ingerir)
+- index.md — 2026-12-23 (ingerir)
+- fontes/CATALOGO.md — 2026-12-23 (ingerir)
 
 ## O que este domínio NÃO cobre
 

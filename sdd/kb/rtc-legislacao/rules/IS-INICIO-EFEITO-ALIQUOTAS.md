@@ -8,7 +8,7 @@ fonte:
   id: CF-1988-COMPILADA
   localizador: ADCT art. 126-A, I e II (incluído pela EC 143/2026); CF art. 153, § 6º, VI
 status: confirmado
-conflito_com: []
+conflito_com: [COM-RFB-CGIBS-20261223-ADIAMENTO]
 implementacao: null
 teste: null
 severidade: null
@@ -24,3 +24,5 @@ A partir da produção de efeito das alíquotas fixadas na lei ordinária do art
 ## Como esta base aplica
 
 O início do IS deixou de ter data fixa. A data concreta depende do ato que fixa as alíquotas — ver [IS-ALIQ-2027-LEI15588](IS-ALIQ-2027-LEI15588.md), que dá efeito às alíquotas em 02/02/2027.
+
+**Alerta (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 (COM-RFB-CGIBS-20261223-ADIAMENTO) diz que, pelo acordo homologado no STF (ADI 8053, ad referendum do Plenário), a cobrança da CBS, do IBS e do IS começa em 01/03/2027 e que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027. A data desta regra continua a da fonte normativa até saírem os atos ajustados; ver Conflitos no index.

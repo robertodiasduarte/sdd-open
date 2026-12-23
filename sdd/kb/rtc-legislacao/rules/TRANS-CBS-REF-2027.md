@@ -8,7 +8,7 @@ fonte:
   id: RES-SF-61-2026
   localizador: arts. 1º e 2º; LC 214 arts. 347, 350 e 472
 status: premissa
-conflito_com: []
+conflito_com: [COM-RFB-CGIBS-20261223-ADIAMENTO]
 implementacao: null
 teste: null
 severidade: null
@@ -24,3 +24,5 @@ A alíquota de referência da CBS é de 10,5% para o exercício de 2027. O redut
 ## Como esta base aplica
 
 Status premissa: o texto foi lido em fac-símile do DOU obtido em sítio secundário, não no in.gov.br. Sem lei federal própria, a CBS de 2027 é a referência menos 0,1 ponto percentual ([TRANS-CBS-2027](TRANS-CBS-2027.md)), ou seja 10,4%. A conta é desta base, conferida contra o art. 347 da LC 214.
+
+**Alerta (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 (COM-RFB-CGIBS-20261223-ADIAMENTO) diz que, pelo acordo homologado no STF (ADI 8053, ad referendum do Plenário), a cobrança da CBS, do IBS e do IS começa em 01/03/2027 e que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027. A data desta regra continua a da fonte normativa até saírem os atos ajustados; ver Conflitos no index.

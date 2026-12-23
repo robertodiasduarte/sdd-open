@@ -8,7 +8,7 @@ fonte:
   id: LC214-2025-COMPILADA
   localizador: arts. 112, 113, 118 e 123, I; Dec. 12.955 art. 508
 status: confirmado
-conflito_com: []
+conflito_com: [COM-RFB-CGIBS-20261223-ADIAMENTO]
 implementacao: null
 teste: null
 severidade: null
@@ -24,3 +24,5 @@ A CBS é devolvida às famílias do CadÚnico com renda per capita de até meio 
 ## Como esta base aplica
 
 Percentuais mínimos: a União pode fixar percentuais maiores por lei, sem ultrapassar 100%.
+
+**Alerta (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 (COM-RFB-CGIBS-20261223-ADIAMENTO) diz que, pelo acordo homologado no STF (ADI 8053, ad referendum do Plenário), a cobrança da CBS, do IBS e do IS começa em 01/03/2027 e que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027. A data desta regra continua a da fonte normativa até saírem os atos ajustados; ver Conflitos no index.

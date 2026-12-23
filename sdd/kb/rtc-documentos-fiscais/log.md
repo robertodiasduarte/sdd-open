@@ -29,3 +29,10 @@
 - fonte: a mesma da entrada de 2026-12-20 (NFSE-NOT-20261029-SN); nenhum texto de regra mudou nesta entrada
 - arquivos: rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md
 - decisões: a entrada de 2026-12-20 registrou como `revisar` uma edição do texto da regra; pelo protocolo da sdd-kb, editar é `ingerir`, e `revisar` fica para a revisão do profissional. A entrada antiga fica como está (o log só cresce) e esta a corrige: a regra volta para "Alterado desde a última revisão" até a revisão do contador, na primeira atualização real depois da s4; decisão de Roberto Dias Duarte, 2026-12-23
+
+## [2026-12-23] ingerir | Alerta do adiamento para 01/03/2027 e catálogo das fontes da NF-e lidas em 23/12
+
+- fonte: COM-RFB-CGIBS-20261223-ADIAMENTO (comunicado RFB/CGIBS de 23/12/2026); NT-2026.007-V1.11, NT-2026.008-V1.02, NT-2026.009-V1.00, NT-2026.010-V1.10, IT-2026.001-V1.01, IT-2026.002-V1.00, TAB-ALIQCBS-V1.00 e IT-2026.003-V1.00 (só catalogadas)
+- arquivos: fontes/CATALOGO.md, fontes/registro-captura-2026-12-23.txt (novo), index.md (alerta no topo e conflito), rules/NFE-PISCOFINS-DISPENSADO-2027.md, rules/IS-NFE-CAMPOS-2027-02-02.md, rules/IS-FUMIGENOS-BASE-15-VAREJO.md, rules/DFE-OBRIG-SIMPLES-NACIONAL.md (só conflito_com e uma nota de alerta; vigência, título e status não mudam)
+- conflitos abertos: 1 novo (adiamento para 01/03/2027 × as datas das NTs), com 4 regras afetadas
+- decisões: o lote da NF-e (plano em sdd/reports/ATUALIZACAO_BASES_RTC_2026-12-23/PLANO.md) parou depois do catálogo: as NTs serão ajustadas "nos próximos dias", segundo o comunicado; nenhuma regra nova foi gravada; decisão de Roberto Dias Duarte, 2026-12-23

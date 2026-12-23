@@ -8,7 +8,7 @@ fonte:
   id: LEI15588-2026
   localizador: art. 22, I, a; NT 2026.013, UB05, p. 4; IT 2026.004, §5.2
 status: confirmado
-conflito_com: []
+conflito_com: [COM-RFB-CGIBS-20261223-ADIAMENTO]
 implementacao: null
 teste: null
 severidade: null
@@ -24,3 +24,5 @@ Até 31 de dezembro de 2027, na comercialização, na transferência não oneros
 ## Como esta base aplica
 
 No documento, as regras do produto VR-VAREJO-15 e VR-VALOR-LIQUIDO da tabela NCMIS. A RV UB05-10, que somava valores da nota para a base, foi riscada na NT.
+
+**Alerta (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 (COM-RFB-CGIBS-20261223-ADIAMENTO) diz que, pelo acordo homologado no STF (ADI 8053, ad referendum do Plenário), a cobrança da CBS, do IBS e do IS começa em 01/03/2027 e que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027. A data desta regra continua a da fonte normativa até saírem os atos ajustados; ver Conflitos no index.

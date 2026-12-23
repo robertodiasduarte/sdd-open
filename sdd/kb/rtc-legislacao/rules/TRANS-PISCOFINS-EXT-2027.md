@@ -8,7 +8,7 @@ fonte:
   id: CF-1988-COMPILADA
   localizador: ADCT art. 126, II (redação da EC 143/2026); LC 214 arts. 542 e 544, III; EC 132 art. 22, I
 status: confirmado
-conflito_com: []
+conflito_com: [COM-RFB-CGIBS-20261223-ADIAMENTO]
 implementacao: null
 teste: null
 severidade: null
@@ -24,3 +24,5 @@ A partir de 2027 são extintas as contribuições do art. 195, I, b, e IV, e o P
 ## Como esta base aplica
 
 Os créditos de PIS e Cofins não usados continuam válidos e seguem as regras dos arts. 378 a 383 da LC 214. Há crédito presumido de CBS sobre o estoque existente em 01/01/2027 (art. 381).
+
+**Alerta (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 (COM-RFB-CGIBS-20261223-ADIAMENTO) diz que, pelo acordo homologado no STF (ADI 8053, ad referendum do Plenário), a cobrança da CBS, do IBS e do IS começa em 01/03/2027 e que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027. A data desta regra continua a da fonte normativa até saírem os atos ajustados; ver Conflitos no index.

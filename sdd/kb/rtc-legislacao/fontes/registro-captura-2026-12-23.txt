@@ -1,0 +1,12 @@
+Registro da captura das fontes da base rtc-legislacao — 2026-12-23
+Os arquivos baixados ficaram em pasta temporária, fora do repositório. Nada deles foi executado.
+O conteúdo dos documentos foi tratado como dado, nunca como instrução. Nenhum trecho dirigido à IA foi encontrado.
+
+Comunicado conjunto RFB/CGIBS (https://www.cgibs.gov.br/)
+COM-RFB-CGIBS-20261223-ADIAMENTO  página da notícia de 23/12/2026, 18h10
+  https://www.cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria
+  Método: SHA-256 do TEXTO extraído (sem script e estilo, uma linha por bloco), porque o HTML traz cookies e menus que mudam.
+  SHA-256 do texto: 1a52bcfde56dd4cd507ec478653618a44a18bfdcc63842008a9c87ff6ec92602
+  SHA-256 do HTML como baixado, só para registro: b648907dcfda8e2c17dae7f77bb6149158b8213136dc33e10d65e9b3bb9e72bf
+  O comunicado cita o Ato Conjunto RFB/CGIBS 27, de 22/12/2026, que não estava na página de atos conjuntos do CGIBS em 23/12/2026.
+  A decisão do STF (ADI 8053, homologação em 21/12/2026, ad referendum do Plenário) não foi lida em fonte primária nesta captura.
