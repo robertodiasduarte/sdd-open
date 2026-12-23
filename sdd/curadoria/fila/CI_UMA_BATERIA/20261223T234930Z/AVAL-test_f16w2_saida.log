@@ -1,0 +1,18 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f16w2_saida.py'
+....
+======================================================================
+FAIL: test_todo_script_com_main_troca_a_saida_antes_de_tudo (test_f16w2_saida.Guarda) (script='scripts/bateria-da-main.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f16w2_saida.py", line 43, in test_todo_script_com_main_troca_a_saida_antes_de_tudo
+    self.assertEqual(linhas[0], "for _canal in (sys.stdout, sys.stderr):", rel)
+AssertionError: 'sys.exit(main())' != 'for _canal in (sys.stdout, sys.stderr):'
+- sys.exit(main())
++ for _canal in (sys.stdout, sys.stderr):
+ : scripts/bateria-da-main.py
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.482s
+
+FAILED (failures=1)
+[exit=1]

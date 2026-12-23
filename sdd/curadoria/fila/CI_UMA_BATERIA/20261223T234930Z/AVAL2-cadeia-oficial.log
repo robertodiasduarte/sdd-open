@@ -1,0 +1,19 @@
+$ node <temporario>/sondas/cadeia.mjs <temporario>/npm <projeto>/.github/workflows/release.yml
+jobs: entrada<-[] testes<-[entrada] testes-macos<-[entrada] testes-windows<-[entrada] release<-[testes,testes-macos,testes-windows]
+ok    AT-001 main que para: 1 combinacoes, 0 erradas
+ok    AT-002 main sem tag: 1 combinacoes, 0 erradas
+ok    AT-003 tag roda e publica: 24 combinacoes, 0 erradas
+ok    AT-005 release so com 3 verdes: 3072 combinacoes, 0 erradas
+ok    cancelada nao abre job: 3072 combinacoes, 0 erradas
+ok    AT-003 tag nunca pula teste: 1536 combinacoes, 0 erradas
+ok    AT-004 duvida na main roda tudo: 23 combinacoes, 0 erradas
+controle "tag sem a guarda ref_type": pego em AT-003 tag roda e publica (1); AT-003 tag nunca pula teste (63)
+controle "teste sem !cancelled()": pego em AT-003 tag roda e publica (18); AT-003 tag nunca pula teste (1134); AT-004 duvida na main roda tudo (18)
+controle "so testes-macos perde a guarda da tag": pego em AT-003 tag roda e publica (1); AT-003 tag nunca pula teste (48)
+controle "entrada vermelha deixa de contar": pego em AT-004 duvida na main roda tudo (3)
+controle "pular != 'sim' vira == 'nao'": pego em AT-004 duvida na main roda tudo (4)
+controle "main nunca para": pego em AT-001 main que para (1)
+controle "release sem if": pego em AT-003 tag roda e publica (18); AT-005 release so com 3 verdes (36); AT-004 duvida na main roda tudo (18)
+controle "release com !failure()": pego em AT-001 main que para (1); AT-003 tag roda e publica (6); AT-005 release so com 3 verdes (986); cancelada nao abre job (3072); AT-004 duvida na main roda tudo (6)
+controle "release ignora o Windows": pego em AT-005 release so com 3 verdes (141)
+[exit=0]

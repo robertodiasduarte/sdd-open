@@ -1,0 +1,28 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:152 · fp=8d9358cc9a,eb751fbe65
+DELTA LM-002 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:153 · fp=045cf9a763,e07c9496dd
+DELTA LM-009 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:154 · fp=73a8072aa7,5b7851a364
+DELTA LM-012 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:155 · fp=8be22ab4e0,cb18cddddf
+DELTA LM-014 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:156 · fp=94a5494aaa,ef47f41a9b
+DELTA LM-016 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:157 · fp=1a3be91864,e8a81c3c71
+DELTA LM-018 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:158 · fp=61bd88f194
+DELTA LM-034 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:159 · fp=c00fa576c1,553d9a440f
+DELTA LM-037 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:160 · fp=5b0f4e8618,dbf9c47d18
+DELTA LM-042 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:161 · fp=eb340d08cd,c441a84b99
+DELTA LM-089 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:162 · fp=b375288e53,fd3a3c2ae1
+DELTA LM-081 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_CI_UMA_BATERIA.md:163 · fp=a08bfe273f,404d8a3864
+SUGESTAO mordeu? LM-040 — termo `avaliador` em BUILD_REPORT_CI_UMA_BATERIA.md:214 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=627b977620
+CANDIDATO #1 → LM-094 · secao=Reviews / harness · sup=`release.yml` `deploy-do-sha.sh` `bateria-da-main.py` · evidencia=sdd/features/DESIGN_CI_UMA_BATERIA.md (Integration Points) · fp=66b35d3363
+   delta: ADD Reviews / harness :: sup: `release.yml` `deploy-do-sha.sh` `bateria-da-main.py` :: Desde a F97, a execução da main do `release.yml` pode terminar verde sem testar nem publicar, porque a da tag assumiu. **Do instead:** numa versão com tag, conferir a publicação com `deploy-do-sha.sh --branch vX.Y.Z` e a Release no ar; main verde não prova Release. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-095 · secao=Reviews / harness · sup=`release.yml` `needs` `deploy-espera-testes.py` · evidencia=sdd/reports/BUILD_REPORT_CI_UMA_BATERIA.md (Issues Encountered, item 1) · fp=7d00f785b9
+   delta: ADD Reviews / harness :: sup: `release.yml` `needs` `deploy-espera-testes.py` :: No GitHub Actions, o `success()` implícito olha a cadeia inteira de `needs`: um job de entrada vermelho ou pulado pula também o job que publica, mesmo com os testes verdes. **Do instead:** no job que publica, exigir `needs.<job>.result == 'success'` de cada teste com `cancelled() == false`; `!cancelled()` nesse job faz o `deploy-espera-testes.py` responder NAO. → ficha: — · promovido_para: —
+SUGESTAO mordeu? LM-051 — termo `test_f16w2_saida` em AVAL-test_f16w2_saida.log:4 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=d87187b483,67e412b569
+SUGESTAO mordeu? LM-015 — termo `stdout` em AVALIACAO_CI_UMA_BATERIA_20261223-1441.md:34 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=ecbbfc5c91
+SUGESTAO mordeu? LM-050 — termo `Verify Gate` em AVALIACAO_CI_UMA_BATERIA_20261223-1441.md:23 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=e6606cde8c
+SUGESTAO mordeu? LM-086 — termo `bash 3.2` em AVALIACAO_CI_UMA_BATERIA_20261223-1441.md:23 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=7011eae229
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=12 (ajudou=12 mordeu=0) candidatos=2 rejeitados=0 promocoes=4 sugestoes=5
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

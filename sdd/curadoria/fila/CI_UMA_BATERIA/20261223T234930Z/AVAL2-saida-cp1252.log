@@ -1,0 +1,6 @@
+$ /usr/bin/python3 -B <temporario>/sondas/saida.py <projeto>/scripts/bateria-da-main.py
+ok    aviso em UTF-8 com \n num pipe cp1252 b'DO\n\xe2\x86\x92 esta execu\xc3\xa7\xc3\xa3o testa e publica.\n'
+ok    sem GITHUB_OUTPUT nao quebra 
+ok    opcao invalida sai 64 exit=64
+ok    --help sai 0 exit=0
+[exit=0]

@@ -1,0 +1,15 @@
+$ ruby <temporario>/sondas/estrutura.rb <temporario>/release.antes.yml <projeto>/.github/workflows/release.yml
+ok    on (gatilhos, paths, tags) igual
+ok    permissions do topo igual e so leitura
+ok    concurrency igual, fila por ref, sem cancelar
+ok    chaves do topo iguais
+ok    unico job novo: entrada
+ok    testes: igual a base fora needs/if (7 passos)
+ok    testes-macos: igual a base fora needs/if (5 passos)
+ok    testes-windows: igual a base fora needs/if (8 passos)
+ok    release: igual a base fora o if (7 passos)
+ok    release needs os 3 testes
+ok    escrita so no release: ["release"]
+ok    entrada: {"contents"=>"read", "actions"=>"read"}
+ok    nenhum continue-on-error
+[exit=0]

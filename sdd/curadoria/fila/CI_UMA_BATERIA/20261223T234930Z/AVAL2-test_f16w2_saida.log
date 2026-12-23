@@ -1,0 +1,7 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f16w2_saida.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.474s
+
+OK
+[exit=0]

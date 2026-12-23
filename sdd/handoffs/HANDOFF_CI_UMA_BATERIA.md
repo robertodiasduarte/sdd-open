@@ -1,0 +1,58 @@
+# HANDOFF: uma bateria de testes por publicação (F97)
+
+> Ficha da feature — **1 arquivo por feature**, slices como subseções (mais recente no topo).
+
+## Ficha
+
+| Attribute | Value |
+|-----------|-------|
+| **Feature** | CI_UMA_BATERIA |
+| **Código** | F97.1 |
+| **Objetivo** | cada publicação testa uma vez só: quando a main e a tag chegam juntas, a execução da main para em verde e a da tag testa e publica |
+| **Status** | ✅ publicada em `v2.71.3` (commit `825697c2`), 2026-12-23; Release no ar com atestado; Linux, Mac e as 16 fatias do Windows verdes. Falta a prova real com main e tag juntas (item 1 de "Falta") |
+| **Última sessão** | 2026-12-23 |
+| **Branch / pasta** | nenhuma: tudo está na `main`; a branch `ci-uma-bateria` só existiu no local e é descartável |
+| **Artefatos** | `sdd/archive/CI_UMA_BATERIA/` · `sdd/reports/evidence/CI_UMA_BATERIA/` · `sdd/releases/CI_UMA_BATERIA/s1_v2.71.3.yaml` |
+| **Verify Gate** | 🟢 0 em `50cefcc7` (`--strict`; 4987 testes, 0 falhas, 12 pulados): `sdd/reports/evidence/CI_UMA_BATERIA/GATE.log` |
+
+## Publicado
+
+<!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-23 · s1 · 2.71.3 · shipado · CONCERNS · deploy release automática pelo workflow release.yml (tag v2.71.3) · trilha completa · 0019ad3b
+<!-- publicado:fim -->
+
+## Falta
+
+1. ✨ **Colher a prova real** na primeira publicação que acione a main e a tag: a execução da main do `release.yml` tem de terminar verde só com o passo de entrada, e a da tag tem de testar e publicar. Confira com `gh run list --workflow release.yml` e `gh release list`, e registre na ficha da F97. É aí também que se prova que `actions: read` basta ao passo de entrada.
+2. 🐛 Consertar o teste `test_f75_chave_e_data.Volta`: o sinal enviado antes de o `read` do bash 3.2 esperar se perde, e o teste para 30 s. Com o Mac carregado ele derrubou o Verify Gate duas vezes, e pode derrubar a execução da tag, que agora é a única.
+3. ✨ Fazer o `deploy-do-sha.sh` reconhecer a main que parou: com `--branch main` ele a lê como "no ar". Até lá, numa versão com tag, use `--branch vX.Y.Z`.
+4. ✨ Fazer o `deploy-espera-testes.py` ler `needs.<job>.result`: hoje ele responde NAO para `!cancelled()` no job que publica.
+5. ✨ O `publish-gate.yml` continua rodando a suíte em todo push na main; ficou fora do escopo.
+6. 🐛 Modelos sem preço na tabela de custo: `claude-haiku-5-5` e `claude-opus-5-6`.
+7. Lint, landmines, drift, testes do diff e smokes pulados: o repositório do pacote não tem `sdd/config.yaml`.
+8. ℹ️ Conferência do app publicado não rodou nesta publicação (sem APP_PUBLICADO.md).
+9. **Curadoria: na fila** (`sdd/curadoria/fila/CI_UMA_BATERIA/`), com 2 candidatos.
+
+Veredito 0d: 🟡 CONCERNS (itens 1 a 7); nada WAIVED.
+
+## ⛔ Landmines desta feature
+
+- **Release sem segunda chance:** se a execução da tag falhar por instabilidade, a main não publica mais no lugar dela. **Faça isto:** "Re-run failed jobs" na execução da própria tag; nunca mova nem recrie a tag.
+- **Main verde não prova Release:** ela pode ter parado de propósito. **Faça isto:** confira a execução da tag e a Release.
+- **`needs` em cadeia:** um passo de entrada vermelho pula os testes e também o job que publica. **Faça isto:** mantenha no `release` a condição `cancelled() == false` com `needs.<job>.result == 'success'` para cada teste.
+
+## Prompt de retomada
+
+```text
+A F97 está publicada (v2.71.3). Leia sdd/handoffs/HANDOFF_CI_UMA_BATERIA.md no sdd-open.
+Próxima ação: na primeira publicação que acione a main e a tag, rode gh run list --workflow release.yml e
+gh release list, confira que só a execução da tag testou e que a Release saiu, e registre o resultado na ficha
+da F97 (roadmap-gravar.sh ficha F97). Com a prova feita, proponha ao Roberto encerrar a F97.
+Não mova nem apague tag publicada.
+```
+
+## Eventos
+
+- 2026-12-23 · Verify Gate vermelho duas vezes com 6 processos, só pelo teste do item 2; verde com 3 processos e os mesmos testes.
+- 2026-12-23 · o Roberto aprovou publicar depois da v2.71.2. Main e tag subiram no mesmo envio; só a tag acionou o `release.yml`, como previsto, porque nenhum arquivo do envio está em `on.push.paths`.
+- 2026-12-23 · o passo de entrada rodou pela primeira vez no GitHub, numa tag, e liberou a bateria completa. A Release saiu cerca de 2h20 depois do envio; o Mac foi a etapa mais longa (2h15).

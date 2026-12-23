@@ -1,0 +1,32 @@
+$ bash <temporario>/sondas/real.sh <projeto> <temporario>
+== tag com execucao verde | ref=branch commit=477413c829 tags=[v2.69.1 ] exit=0 pular=sim esperado=pular=sim em 1s
+   ::notice::a execução da tag v2.69.1 testa e publica este commit; acompanhe por ela: https://github.com/robertodiasduarte/sdd-open/actions/runs/<id>
+   RESULTADO: PULAR
+   → siga a execução da tag; a main verde não prova a Release.
+   OK
+== tag com execucao rodando | ref=branch commit=df70b4d0bc tags=[v2.71.1 ] exit=0 pular=sim esperado=pular=sim em 1s
+   ::notice::a execução da tag v2.71.1 testa e publica este commit; acompanhe por ela: https://github.com/robertodiasduarte/sdd-open/actions/runs/<id>
+   RESULTADO: PULAR
+   → siga a execução da tag; a main verde não prova a Release.
+   OK
+== tag com execucao vermelha | ref=branch commit=c234a2758a tags=[v2.70.0 ] exit=0 pular=nao esperado=pular=nao em 56s
+   ::notice::na dúvida, a main roda tudo: a execução da tag v2.70.0 não está na fila, rodando nem verde, ou veio sem endereço
+   RESULTADO: RODAR TUDO
+   → esta execução testa e publica.
+   OK
+== commit sem tag | ref=branch commit=0ffa65f1b6 tags=[] exit=0 pular=nao esperado=pular=nao em 0s
+   ::notice::commit sem tag vX.Y.Z: a main testa e publica o próximo patch
+   RESULTADO: RODAR TUDO
+   → esta execução testa e publica.
+   OK
+== execucao de tag | ref=tag commit=477413c829 tags=[v2.69.1 ] exit=0 pular=nao esperado=pular=nao em 0s
+   ::notice::execução de tag: testa e publica
+   RESULTADO: RODAR TUDO
+   → esta execução testa e publica.
+   OK
+== tag criada pelo job release, sem execucao | ref=branch commit=5dc5c20b34 tags=[v2.62.3 ] exit=0 pular=nao esperado=pular=nao em 56s
+   ::notice::na dúvida, a main roda tudo: a execução da tag v2.62.3 não apareceu
+   RESULTADO: RODAR TUDO
+   → esta execução testa e publica.
+   OK
+[exit=0]
