@@ -1,2 +1,4 @@
 {"ts":"2026-12-23T00:43:51Z","feature":"SDD_RTC_s4","src":"fase","evento":"inicio","fase":"define"}
 {"ts":"2026-12-23T09:02:18Z","feature":"SDD_RTC_s4","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-23T09:38:22Z","feature":"SDD_RTC_s4","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-23T09:43:02Z","feature":"SDD_RTC_s4","src":"fase","evento":"fim","fase":"design"}
