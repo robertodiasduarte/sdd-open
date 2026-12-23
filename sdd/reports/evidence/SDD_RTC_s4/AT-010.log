@@ -1,0 +1,9 @@
+$ cd tests && /usr/bin/python3 -B -m unittest test_f79_nbc_review test_f79_nbc_s2 test_f87_motor_comum test_f87_revisoes_automaticas test_f87_rtc_bases test_f87_rtc_review
+# código final (f310720f)
+.............................................................................................................................⏱ 11.1 s: /bin/bash <projeto>/bin/sdd-open.sh init --yes --vendors claude,cursor (test_f87_motor_comum.Adaptadores.test_at002_copia_do_adaptador_gerada_pelo_init_roda_sem_motor_alterado)
+.......................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 324 tests in 306.271s
+
+OK
+[exit=0]

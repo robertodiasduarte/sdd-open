@@ -1,7 +1,16 @@
 $ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at012_
-....
+# antes da s4 não havia conferência do `revisado por`: a regra nasce no teste. Este antes roda o mesmo comando com a conferência tirada (git worktree de f310720f, `if not re.search(... revisado por ...)` → `if False:`), a mesma troca da sabotagem do DESIGN (AT-012.sabotagem.log)
+...F
+======================================================================
+FAIL: test_at012_revisar_sem_revisor_reprova (test_f87_rtc_s4.EdicaoEIngerir)
 ----------------------------------------------------------------------
-Ran 4 tests in 0.001s
+Traceback (most recent call last):
+  File "<temporario>/worktree/tests/test_f87_rtc_s4.py", line 763, in test_at012_revisar_sem_revisor_reprova
+    self.assertEqual(len(problemas), 1, problemas)
+AssertionError: 0 != 1 : []
 
-OK
-[exit=0]
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=1)
+[exit=1]

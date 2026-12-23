@@ -1,7 +1,7 @@
 $ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at004_
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 3.404s
+Ran 4 tests in 4.807s
 
 OK
 [exit=0]

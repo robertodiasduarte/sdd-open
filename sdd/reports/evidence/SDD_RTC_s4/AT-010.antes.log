@@ -1,45 +1,8 @@
-$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at010_
-FFEF
-======================================================================
-ERROR: test_at010_regra_nova_mudada_e_editada_sao_trazidas_como_na_nbc (test_f87_rtc_s4.NaoRegressao)
+$ cd tests && /usr/bin/python3 -B -m unittest test_f79_nbc_review test_f79_nbc_s2 test_f87_motor_comum test_f87_revisoes_automaticas test_f87_rtc_bases test_f87_rtc_review
+# na v2.67.0, antes da s4 (git worktree)
+....................................................................................................................................................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f87_rtc_s4.py", line 637, in test_at010_regra_nova_mudada_e_editada_sao_trazidas_como_na_nbc
-    self.assertIn("você mudou", fichas["LC-1-ART-3"][4])
-KeyError: 'LC-1-ART-3'
+Ran 324 tests in 239.554s
 
-======================================================================
-FAIL: test_at010_entrada_com_cabecalho_gerado_e_crlf_roda (test_f87_rtc_s4.NaoRegressao)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f87_rtc_s4.py", line 668, in test_at010_entrada_com_cabecalho_gerado_e_crlf_roda
-    self.assertEqual(rc, 0, out)
-AssertionError: 64 != 0 : uso: verbo desconhecido: novidades (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
-  → rode rtc_review.py --help para ver os verbos.
-RESULTADO: ERRO DE USO
-
-
-======================================================================
-FAIL: test_at010_par_e_trazido_junto (test_f87_rtc_s4.NaoRegressao)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f87_rtc_s4.py", line 627, in test_at010_par_e_trazido_junto
-    self.assertIn("LC-1-ART-6", fichas)
-AssertionError: 'LC-1-ART-6' not found in {}
-
-======================================================================
-FAIL: test_at010_segundo_decidir_concorrente_nao_grava (test_f87_rtc_s4.NaoRegressao)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f87_rtc_s4.py", line 653, in test_at010_segundo_decidir_concorrente_nao_grava
-    self.assertEqual(rc, 1, out)
-AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
-  → rode rtc_review.py --help para ver os verbos.
-RESULTADO: ERRO DE USO
-
-
-----------------------------------------------------------------------
-Ran 4 tests in 3.166s
-
-FAILED (failures=3, errors=1)
-[exit=1]
+OK
+[exit=0]
