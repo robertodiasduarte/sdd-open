@@ -1,0 +1,36 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g2.py juncao
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### juncao — AT-005: junção simulada pela marca em cada nível (leitura e escrita), no processo, comando inteiro; e controles: sem marca, OneDrive, dedup
+JUNCAO = 0xa0000003
+junção       sdd                        rc 1 | conteúdo de sdd/compartilhar: 0 | RESULTADO: PAROU
+junção       sdd/kb                     rc 1 | conteúdo de sdd/compartilhar: 2 | 🛑 sdd/kb: é um atalho (link simbólico ou junção); aponte o arquivo de verdade.
+junção       sdd/kb/honorarios          rc 1 | conteúdo de sdd/compartilhar: 2 | 🛑 sdd/kb/honorarios: é um atalho (link simbólico ou junção); aponte o arquivo de verdade.
+junção       sdd/kb/honorarios/regras   rc 1 | conteúdo de sdd/compartilhar: 2 | 🛑 sdd/kb/honorarios/regras: é um atalho (link simbólico ou junção); aponte o arquivo de verdade.
+junção       sdd/compartilhar           rc 1 | conteúdo de sdd/compartilhar: 0 | RESULTADO: PAROU
+pasta comum  sdd                        rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+pasta comum  sdd/kb                     rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+pasta comum  sdd/kb/honorarios          rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+pasta comum  sdd/kb/honorarios/regras   rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+pasta comum  sdd/compartilhar           rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive     sdd                        rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive     sdd/kb                     rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive     sdd/kb/honorarios          rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive     sdd/kb/honorarios/regras   rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive     sdd/compartilhar           rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _1  sdd                        rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _1  sdd/kb                     rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _1  sdd/kb/honorarios          rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _1  sdd/kb/honorarios/regras   rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _1  sdd/compartilhar           rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _F  sdd                        rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _F  sdd/kb                     rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _F  sdd/kb/honorarios          rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _F  sdd/kb/honorarios/regras   rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+OneDrive _F  sdd/compartilhar           rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+dedup        sdd                        rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+dedup        sdd/kb                     rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+dedup        sdd/kb/honorarios          rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+dedup        sdd/kb/honorarios/regras   rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+dedup        sdd/compartilhar           rc 0 | conteúdo de sdd/compartilhar: 3 | RESULTADO: COPIA PRONTA
+[exit=0]

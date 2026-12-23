@@ -1,0 +1,148 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g2.py ponta
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### ponta — AT-003 ponta a ponta: comandos reais, CRLF e LF, e o que o SERVIDOR recebe
+Arquivos: 4
+    honorarios/crlf.md, 2 KB
+    honorarios/index.md, 28 bytes
+    honorarios/lf.md, 1 KB
+    honorarios/regras/tabela.md, 41 bytes
+Tirado da cópia: CNPJ: 4 · CPF: 4 · caminho do computador: 18 · caminho do computador, confira o resto da linha: 26 · chave ou senha: 14 · e-mail: 2 · telefone: 4
+    honorarios/crlf.md, linha 2: CPF
+    honorarios/crlf.md, linha 3: CPF
+    honorarios/crlf.md, linha 4: CNPJ
+    honorarios/crlf.md, linha 4: CNPJ
+    honorarios/crlf.md, linha 5: chave ou senha
+    honorarios/crlf.md, linha 6: chave ou senha
+    honorarios/crlf.md, linha 7: chave ou senha
+    honorarios/crlf.md, linha 8: chave ou senha
+    honorarios/crlf.md, linha 12: chave ou senha
+    honorarios/crlf.md, linha 14: chave ou senha
+    honorarios/crlf.md, linha 18: chave ou senha
+    honorarios/crlf.md, linha 20: e-mail
+    honorarios/crlf.md, linha 21: telefone
+    honorarios/crlf.md, linha 21: telefone
+    honorarios/crlf.md, linha 22: caminho do computador
+    honorarios/crlf.md, linha 23: caminho do computador
+    honorarios/crlf.md, linha 24: caminho do computador
+    honorarios/crlf.md, linha 25: caminho do computador
+    honorarios/crlf.md, linha 26: caminho do computador
+    honorarios/crlf.md, linha 27: caminho do computador
+    honorarios/crlf.md, linha 28: caminho do computador
+    honorarios/crlf.md, linha 29: caminho do computador
+    honorarios/crlf.md, linha 30: caminho do computador
+    honorarios/crlf.md, linha 31: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 44: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 45: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 46: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 47: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 48: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 49: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 50: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 51: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 52: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 53: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 54: caminho do computador, confira o resto da linha
+    honorarios/crlf.md, linha 55: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 2: CPF
+    honorarios/lf.md, linha 3: CPF
+    honorarios/lf.md, linha 4: CNPJ
+    honorarios/lf.md, linha 4: CNPJ
+    honorarios/lf.md, linha 5: chave ou senha
+    honorarios/lf.md, linha 6: chave ou senha
+    honorarios/lf.md, linha 7: chave ou senha
+    honorarios/lf.md, linha 8: chave ou senha
+    honorarios/lf.md, linha 12: chave ou senha
+    honorarios/lf.md, linha 14: chave ou senha
+    honorarios/lf.md, linha 18: chave ou senha
+    honorarios/lf.md, linha 20: e-mail
+    honorarios/lf.md, linha 21: telefone
+    honorarios/lf.md, linha 21: telefone
+    honorarios/lf.md, linha 22: caminho do computador
+    honorarios/lf.md, linha 23: caminho do computador
+    honorarios/lf.md, linha 24: caminho do computador
+    honorarios/lf.md, linha 25: caminho do computador
+    honorarios/lf.md, linha 26: caminho do computador
+    honorarios/lf.md, linha 27: caminho do computador
+    honorarios/lf.md, linha 28: caminho do computador
+    honorarios/lf.md, linha 29: caminho do computador
+    honorarios/lf.md, linha 30: caminho do computador
+    honorarios/lf.md, linha 31: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 44: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 45: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 46: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 47: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 48: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 49: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 50: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 51: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 52: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 53: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 54: caminho do computador, confira o resto da linha
+    honorarios/lf.md, linha 55: caminho do computador, confira o resto da linha
+RESULTADO: LISTA
+→ volte ao ponto em que a pessoa estava.
+
+rc 0 Todos os colegas com acesso à biblioteca já podem ver. Para tirar do ar, fale com quem cuida da biblioteca. | RESULTADO: PUBLICADO | → diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador.
+originais iguais: True
+CRLF recebido igual ao LF, fora a quebra: True
+dado que chegou ao servidor: nenhum
+K que faltou: nenhum
+RECEBIDO:
+# FALSO
+- G1 [CPF retirado]
+> G1 [CPF retirado]
+| G1 | [CNPJ retirado] | [CNPJ retirado] |
+[linha retirada]
+[linha retirada]
+[linha retirada]
+[linha retirada]
+
+| Sistema | API token |
+|---|---|
+[linha retirada]
+
+[linha retirada]
+
+### Senha do banco de dados
+
+[linha retirada]
+
+G5 [e-mail retirado]
+G6 [telefone retirado] e [telefone retirado]
+G7 [caminho retirado]
+G7 [caminho retirado]
+G7 [caminho retirado]
+G7 [caminho retirado]
+G7 [caminho retirado]
+G7 [caminho retirado]
+G7 [caminho retirado]
+G7 [caminho retirado]
+G7 [caminho retirado]
+Aviso [caminho retirado]: Falsa/c.pdf
+K 22/12/2026
+K 2026-12-22
+K 22.12.2026
+K dez/2026
+K 22 de dezembro de 2026
+K Lei 14.133/2021
+K IN RFB 2.121/2022
+K NBC TG 47
+K NR-12
+K Solução de Consulta 72
+K ana@example.com
+K <número FALSO: 11 dígitos>
+Em [caminho retirado] vi 22/12/2026 no arquivo docs/x.md
+Em [caminho retirado] vi 2026-12-22 no arquivo docs/x.md
+Em [caminho retirado] vi 22.12.2026 no arquivo docs/x.md
+Em [caminho retirado] vi dez/2026 no arquivo docs/x.md
+Em [caminho retirado] vi 22 de dezembro de 2026 no arquivo docs/x.md
+Em [caminho retirado] vi Lei 14.133/2021 no arquivo docs/x.md
+Em [caminho retirado] vi IN RFB 2.121/2022 no arquivo docs/x.md
+Em [caminho retirado] vi NBC TG 47 no arquivo docs/x.md
+Em [caminho retirado] vi NR-12 no arquivo docs/x.md
+Em [caminho retirado] vi Solução de Consulta 72 no arquivo docs/x.md
+Em [caminho retirado] vi ana@example.com no arquivo docs/x.md
+Em [caminho retirado] vi <número FALSO: 11 dígitos> no arquivo docs/x.md
+
+[exit=0]

@@ -1,0 +1,23 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n1.py ficam
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### ficam — AT-003: texto que tem de ficar por causa das regras novas
+fica    'Token vence em 22/12/2026'                                  
+fica    '| Token | Desde |\n|---|---|\n| a | 2026-12-22 |'           
+fica    '| Token | Norma |\n|---|---|\n| cor | IN2121 |'             
+MUDOU   '### Token\n\nLei14133/2021'                                 '### Token\n\n[linha retirada]'
+MUDOU   '### Tokens do GPT\n\nmodelo2024a'                           '### Tokens do GPT\n\n[linha retirada]'
+fica    '## Chave de acesso\n\n22/12/2026'                           
+fica    '| Chave de acesso | Data |\n|---|---|\n| NF-e | 22/12/2026  
+fica    'Senha: v2.67.0'                                             
+MUDOU   'A:/B'                                                       '[caminho retirado]'
+MUDOU   'Opcao A:/B vale'                                            'Opcao [caminho retirado] vale'
+MUDOU   'op\xe7\xe3o d:/\xe1rea'                                     'op\xe7\xe3o [caminho retirado]'
+fica    '~/.zshrc e ~/projeto'                                       
+fica    '$HOME/bin'                                                  
+fica    'fonte: https://example.com<casa>/x'                         
+fica    'ratio 1:/2'                                                 
+MUDOU   'id token: <data com hora>'                              '[linha retirada]'
+fica    'Bearer token na RFC 6750'                                   
+MUDOU   '| Id | Token |\n|---|---|\n| 1 | NBC-TG-47 |'               '| Id | Token |\n|---|---|\n[linha retirada]'
+[exit=0]

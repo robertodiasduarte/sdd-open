@@ -1,0 +1,6 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g1.py g3
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### g3 — AT-003 G3: rótulo seguido de : ou =, com ou sem negrito e crase, valor de 8+ com letra e número
+casos: 5520 · fora do esperado: 0
+[exit=0]

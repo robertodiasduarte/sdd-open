@@ -25,3 +25,5 @@
 {"ts":"2026-12-22T21:28:38Z","feature":"SDD_COMPARTILHAR","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_COMPARTILHAR.md"}
 {"ts":"2026-12-22T23:53:24Z","feature":"SDD_COMPARTILHAR","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_COMPARTILHAR.md"}
 {"ts":"2026-12-23T09:08:07Z","feature":"SDD_COMPARTILHAR","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_COMPARTILHAR.md"}
+{"ts":"2026-12-23T12:57:48Z","feature":"SDD_COMPARTILHAR","src":"curator","kind":"colher","exit":0,"deltas":19,"ajudou":19,"mordeu":0,"candidatos":0,"rejeitados":2,"promocoes":4,"sugestoes":10}
+{"ts":"2026-12-23T12:58:47Z","feature":"SDD_COMPARTILHAR","src":"fase","evento":"fim","fase":"release"}

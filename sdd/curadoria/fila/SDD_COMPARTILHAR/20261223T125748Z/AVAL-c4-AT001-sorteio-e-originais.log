@@ -1,0 +1,10 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n4.py sorteio origens
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### sorteio — AT-001: o identificador sorteado repete 3 vezes e depois muda; a cópia existente fica igual
+repetido: True | novo termina em abcd | existente igual: True
+
+#### origens — AT-001: SHA-256 de cada original antes e depois de um envio inteiro com muito corte; cópia fora do git
+git vê a cópia: False
+rc 0 originais iguais: True cópia apagada: True
+[exit=0]

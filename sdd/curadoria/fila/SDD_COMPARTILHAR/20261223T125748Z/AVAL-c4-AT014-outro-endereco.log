@@ -1,0 +1,15 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n4.py outro_endereco
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### outro_endereco — AT-014/007: página em outro endereço: o aviso aparece no autorizar e no AGUARDANDO, e não aparece no mesmo endereço
+mesmo                        autorizar rc 0 avisa não | enviar rc 10 avisa False
+mesma maquina, outra porta   autorizar rc 0 avisa não | enviar rc 10 avisa False
+localhost                    autorizar rc 0 avisa ['⚠️ A página fica em localhost, que não é o endereço configurado. Só entre se for o site da sua biblioteca.'] | enviar rc 10 avisa True
+outro                        autorizar rc 0 avisa ['⚠️ A página fica em site-falso.example.net, que não é o endereço configurado. Só entre se for o site da sua biblioteca.'] | enviar rc 10 avisa True
+subdominio                   autorizar rc 0 avisa ['⚠️ A página fica em 127.0.0.1.example.net, que não é o endereço configurado. Só entre se for o site da sua biblioteca.'] | enviar rc 10 avisa True
+punycode                     autorizar rc 0 avisa ['⚠️ A página fica em xn--fals-1qa.example.net, que não é o endereço configurado. Só entre se for o site da sua biblioteca'] | enviar rc 10 avisa True
+host em maiuscula            autorizar rc 0 avisa ['⚠️ A página fica em site.example.net, que não é o endereço configurado. Só entre se for o site da sua biblioteca.'] | enviar rc 10 avisa True
+caminho no parametro         autorizar rc 3 avisa não | enviar rc - avisa False
+caminho colado               autorizar rc 0 avisa ['⚠️ A página fica em site-falso.example.net, que não é o endereço configurado. Só entre se for o site da sua biblioteca.'] | enviar rc 10 avisa True
+host longo                   autorizar rc 0 avisa ['⚠️ A página fica em aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.net, que não é o endereço confi'] | enviar rc 10 avisa True
+[exit=0]

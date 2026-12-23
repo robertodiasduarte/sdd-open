@@ -1,0 +1,6 @@
+$ cd <temp>/aval1 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s2.py bytes_exatos
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### bytes_exatos — AT-007: BOM, CRLF, emoji, sem fim de linha; bytes no servidor = bytes da cópia confirmada; troca durante a espera
+rc 0 iguais ao confirmado: True original intacto: True
+[exit=0]

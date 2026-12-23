@@ -1,0 +1,11 @@
+$ cd <temp>/aval3 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s7.py lento progresso
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### lento — AT-008: servidor demora 8 s para responder a consulta; --espera 1
+rc 10 5.2s RESULTADO: AGUARDANDO | → confirme com a pessoa que ela abriu o link e rode `enviar 20261222-1341-a9
+
+#### progresso — AT-008: intervalo 3 s e --espera 1 repetido: chega a consultar?
+1.1s rc 10 consultas 0 cedo 0
+2.3s rc 10 consultas 0 cedo 0
+3.0s rc 0 consultas 1 cedo 0
+[exit=0]

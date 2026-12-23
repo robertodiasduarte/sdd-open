@@ -1,0 +1,29 @@
+$ cd <temp>/aval3 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s9.py colunas
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### colunas — AT-003: colunas de token e chave
+coluna Token                   certo        NAO avisa  '| Sistema | Token |\n|---|---|\n[linha retirada]'
+coluna Access token            SOBRA        NAO avisa  '| Sistema | Access token |\n|---|---|\n| erp | Falso1234xy |'
+coluna Novo token              SOBRA        NAO avisa  '| Sistema | Novo token |\n|---|---|\n| erp | Falso1234xy |'
+coluna Token de acesso         certo        NAO avisa  '| Sistema | Token de acesso |\n|---|---|\n[linha retirada]'
+coluna API key                 certo        NAO avisa  '| Sistema | API key |\n|---|---|\n[linha retirada]'
+coluna Minha API key           SOBRA        NAO avisa  '| Sistema | Minha API key |\n|---|---|\n| erp | Falso1234xy |'
+coluna Chave de API            certo        NAO avisa  '| Sistema | Chave de API |\n|---|---|\n[linha retirada]'
+coluna Chave secreta           certo        NAO avisa  '| Sistema | Chave secreta |\n|---|---|\n[linha retirada]'
+coluna Client secret           certo        NAO avisa  '| Sistema | Client secret |\n|---|---|\n[linha retirada]'
+coluna Usuário e senha         certo        NAO avisa  '| Sistema | Usu\xe1rio e senha |\n|---|---|\n[linha retirada]'
+coluna Senha                   certo        NAO avisa  '| Sistema | Senha |\n|---|---|\n[linha retirada]'
+coluna Password                certo        NAO avisa  '| Sistema | Password |\n|---|---|\n[linha retirada]'
+coluna DB password             certo        NAO avisa  '| Sistema | DB password |\n|---|---|\n[linha retirada]'
+coluna SENHA                   certo        NAO avisa  '| Sistema | SENHA |\n|---|---|\n[linha retirada]'
+coluna Login / Senha           certo        NAO avisa  '| Sistema | Login / Senha |\n|---|---|\n[linha retirada]'
+coluna Usuário/Token           SOBRA        NAO avisa  '| Sistema | Usu\xe1rio/Token |\n|---|---|\n| erp | Falso1234xy |'
+coluna Bearer token            SOBRA        NAO avisa  '| Sistema | Bearer token |\n|---|---|\n| erp | Falso1234xy |'
+linha de baixo Access token    certo        NAO avisa  'Access token\n[linha retirada]'
+linha de baixo Access token:   certo        NAO avisa  'Access token:\n[linha retirada]'
+linha de baixo **Refresh token:** certo        NAO avisa  '**Refresh token:**\n[linha retirada]'
+linha de baixo Minha API key:  certo        NAO avisa  'Minha API key:\n[linha retirada]'
+linha de baixo ### Access token certo        NAO avisa  '### Access token\n[linha retirada]'
+linha de baixo ### Chave de API SOBRA        NAO avisa  '### Chave de API\nFalso1234xy'
+linha de baixo Token do ERP:   certo        NAO avisa  'Token do ERP:\n[linha retirada]'
+[exit=0]

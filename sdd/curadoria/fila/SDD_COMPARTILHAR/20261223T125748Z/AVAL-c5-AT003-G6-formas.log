@@ -1,0 +1,25 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g2.py f6
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### f6 — AT-003 G6: fixo com DDD, cada junção; e telefone encostado em outro sinal
+(NN) NNNN-NNNN                     → fone [telefone retirado]                     ['telefone']
+NN NNNN-NNNN                       → fone [telefone retirado]                     ['telefone']
+NN NNNN NNNN                       → fone [telefone retirado]                     ['telefone']
+(NN)NNNNNNNN                       → fone [telefone retirado]                     ['telefone']
++NN NN NNNNNNNN                    → fone [telefone retirado]                     ['telefone']
+NN-NNNN-NNNN                       → fone [telefone retirado]                     ['telefone']
+NN.NNNN.NNNN                       → fone NN.NNNN.NNNN                            NADA NO RELATO
+NN NNNNNNNN                        → fone NN NNNNNNNN                             NADA NO RELATO
+NN-NNNNNNNN                        → fone NN-NNNNNNNN                             NADA NO RELATO
+NNNNNNNNNN                         → fone NNNNNNNNNN                              NADA NO RELATO
+NNNNNN-NNNN                        → fone NNNNNN-NNNN                             NADA NO RELATO
+(NN) NNNN-NNNN/NNNN                → fone (NN) NNNN-NNNN/NNNN                     NADA NO RELATO
+(NN) NNNN-NNNN/NNNN-NNNN           → fone (NN) NNNN-NNNN/NNNN-NNNN                NADA NO RELATO
+(NN) NNNNN-NNNN/NNNNN-NNNN         → fone (NN) NNNNN-NNNN/NNNNN-NNNN              NADA NO RELATO
+Tel.(NN) NNNN-NNNN                 → fone Tel.(NN) NNNN-NNNN                      NADA NO RELATO
+Padaria,(NN) NNNN-NNNN             → fone Padaria,(NN) NNNN-NNNN                  NADA NO RELATO
+NN NNNNN-NNNN-Maria                → fone NN NNNNN-NNNN-Maria                     NADA NO RELATO
+(NN) NNNN-NNNN/(NN) NNNNN-NNNN     → fone (NN) NNNN-NNNN/(NN) [telefone retirado] ['telefone']
+NNNN NNN NNNN                      → fone NNNN NNN NNNN                           NADA NO RELATO
+(NN) NNNNN-NNNN                    → fone (NN) NNNNN-NNNN                         NADA NO RELATO
+[exit=0]

@@ -1,0 +1,62 @@
+$ cd <temp>/aval7 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B resto.py
+(N = dígito, ⏎ = quebra de linha; dado falso com forma de verdadeiro trocado por marcador; linhas cortadas em 330 caracteres)
+fixo depois da palavra, com e sem 0 na frente
+   telefone NNNNNNNNNN⏎ False => telefone [telefone retirado]⏎ c5 telefone NNNNNNNNNN⏎ c6 telefone [telefone retirado]⏎
+   telefone NNNNNNNNNNN⏎ False => telefone NNNNNNNNNNN⏎ c5 telefone NNNNNNNNNNN⏎ c6 telefone NNNNNNNNNNN⏎
+   telefone NN NNNNNNNN⏎ False => telefone [telefone retirado]⏎ c5 telefone NN NNNNNNNN⏎ c6 telefone [telefone retirado]⏎
+   telefone NNN NNNNNNNN⏎ False => telefone [telefone retirado]⏎ c5 telefone [telefone retirado]⏎ c6 telefone [telefone retirado]⏎
+   telefone NNNNNNNNNN⏎ True => telefone [telefone retirado]⏎ c5 telefone NNNNNNNNNN⏎ c6 telefone [telefone retirado]⏎
+   telefone NN NNNN-NNNN⏎ False => telefone [telefone retirado]⏎ c5 telefone NN NNNN-NNNN⏎ c6 telefone [telefone retirado]⏎
+   telefone NN NNNN-NNNN⏎ False => telefone [telefone retirado]⏎ c5 telefone NN NNNN-NNNN⏎ c6 telefone [telefone retirado]⏎
+   telefone NN-NNNN-NNNN⏎ False => telefone [telefone retirado]⏎ c5 telefone NN-NNNN-NNNN⏎ c6 telefone [telefone retirado]⏎
+   Tel.: NNNNNNNNNN⏎ False => Tel.: [telefone retirado]⏎ c5 Tel.: NNNNNNNNNN⏎ c6 Tel.: [telefone retirado]⏎
+   Tel.: NNNNNNNNNNN⏎ False => Tel.: NNNNNNNNNNN⏎ c5 Tel.: NNNNNNNNNNN⏎ c6 Tel.: NNNNNNNNNNN⏎
+   Tel.: NN NNNNNNNN⏎ False => Tel.: [telefone retirado]⏎ c5 Tel.: NN NNNNNNNN⏎ c6 Tel.: [telefone retirado]⏎
+   Tel.: NNN NNNNNNNN⏎ False => Tel.: [telefone retirado]⏎ c5 Tel.: [telefone retirado]⏎ c6 Tel.: [telefone retirado]⏎
+   Tel.: NNNNNNNNNN⏎ True => Tel.: [telefone retirado]⏎ c5 Tel.: NNNNNNNNNN⏎ c6 Tel.: [telefone retirado]⏎
+   Tel.: NN NNNN-NNNN⏎ False => Tel.: [telefone retirado]⏎ c5 Tel.: NN NNNN-NNNN⏎ c6 Tel.: [telefone retirado]⏎
+   Tel.: NN NNNN-NNNN⏎ False => Tel.: [telefone retirado]⏎ c5 Tel.: NN NNNN-NNNN⏎ c6 Tel.: [telefone retirado]⏎
+   Tel.: NN-NNNN-NNNN⏎ False => Tel.: [telefone retirado]⏎ c5 Tel.: NN-NNNN-NNNN⏎ c6 Tel.: [telefone retirado]⏎
+   fax NNNNNNNNNN⏎ False => fax [telefone retirado]⏎ c5 fax NNNNNNNNNN⏎ c6 fax NNNNNNNNNN⏎
+   fax NNNNNNNNNNN⏎ False => fax NNNNNNNNNNN⏎ c5 fax NNNNNNNNNNN⏎ c6 fax NNNNNNNNNNN⏎
+   fax NN NNNNNNNN⏎ False => fax [telefone retirado]⏎ c5 fax NN NNNNNNNN⏎ c6 fax NN NNNNNNNN⏎
+   fax NNN NNNNNNNN⏎ False => fax [telefone retirado]⏎ c5 fax [telefone retirado]⏎ c6 fax [telefone retirado]⏎
+   fax NNNNNNNNNN⏎ True => fax [telefone retirado]⏎ c5 fax NNNNNNNNNN⏎ c6 fax NNNNNNNNNN⏎
+   fax NN NNNN-NNNN⏎ False => fax [telefone retirado]⏎ c5 fax NN NNNN-NNNN⏎ c6 fax NN NNNN-NNNN⏎
+   fax NN NNNN-NNNN⏎ False => fax [telefone retirado]⏎ c5 fax NN NNNN-NNNN⏎ c6 fax NN NNNN-NNNN⏎
+   fax NN-NNNN-NNNN⏎ False => fax [telefone retirado]⏎ c5 fax NN-NNNN-NNNN⏎ c6 fax NN-NNNN-NNNN⏎
+   WhatsApp: NNNNNNNNNN⏎ False => WhatsApp: [telefone retirado]⏎ c5 WhatsApp: NNNNNNNNNN⏎ c6 WhatsApp: [telefone retirado]⏎
+   WhatsApp: NNNNNNNNNNN⏎ False => WhatsApp: NNNNNNNNNNN⏎ c5 WhatsApp: NNNNNNNNNNN⏎ c6 WhatsApp: NNNNNNNNNNN⏎
+   WhatsApp: NN NNNNNNNN⏎ False => WhatsApp: [telefone retirado]⏎ c5 WhatsApp: NN NNNNNNNN⏎ c6 WhatsApp: [telefone retirado]⏎
+   WhatsApp: NNN NNNNNNNN⏎ False => WhatsApp: [telefone retirado]⏎ c5 WhatsApp: [telefone retirado]⏎ c6 WhatsApp: [telefone retirado]⏎
+   WhatsApp: NNNNNNNNNN⏎ True => WhatsApp: [telefone retirado]⏎ c5 WhatsApp: NNNNNNNNNN⏎ c6 WhatsApp: [telefone retirado]⏎
+   WhatsApp: NN NNNN-NNNN⏎ False => WhatsApp: [telefone retirado]⏎ c5 WhatsApp: NN NNNN-NNNN⏎ c6 WhatsApp: [telefone retirado]⏎
+   WhatsApp: NN NNNN-NNNN⏎ False => WhatsApp: [telefone retirado]⏎ c5 WhatsApp: NN NNNN-NNNN⏎ c6 WhatsApp: [telefone retirado]⏎
+   WhatsApp: NN-NNNN-NNNN⏎ False => WhatsApp: [telefone retirado]⏎ c5 WhatsApp: NN-NNNN-NNNN⏎ c6 WhatsApp: [telefone retirado]⏎
+servidor: que combinações ficam
+   servidor ficam agora: ['D', '1', 'É', '(antigo)', '[RH]', '$x'] | no c6: ['RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x']
+   NAS ficam agora: ['D', '1', 'É', '(antigo)', '[RH]', '$x'] | no c6: ['RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x']
+   fs ficam agora: ['Clientes', 'RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x'] | no c6: ['Clientes', 'RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x']
+   s1 ficam agora: ['Clientes', 'RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x'] | no c6: ['Clientes', 'RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x']
+   10.0.0.5 ficam agora: ['(antigo)', '[RH]', '$x'] | no c6: ['RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x']
+   srv.falsa.local ficam agora: ['D', '1', 'É', '(antigo)', '[RH]', '$x'] | no c6: ['RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x']
+   -srv ficam agora: ['Clientes', 'RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x'] | no c6: ['Clientes', 'RH', 'D', 'd$', '1', 'É', '(antigo)', '[RH]', '$x', '_x']
+   II. Senha do banco⏎FalsoNNNNxy => II. Senha do banco⏎FalsoNNNNxy⏎ | c5 True c6 True agora True
+   N. Senha do banco⏎FalsoNNNNxy => N. Senha do banco⏎[linha retirada]⏎ | c5 True c6 False agora False
+   Passo N. Senha⏎FalsoNNNNxy => Passo N. Senha⏎FalsoNNNNxy⏎ | c5 True c6 True agora True
+   N.N.N.N.N.N. Senha⏎FalsoNNNNxy => N.N.N.N.N.N. Senha⏎FalsoNNNNxy⏎ | c5 True c6 True agora True
+   __Palavra-passe__⏎FalsoNNNNxy => __Palavra-passe__⏎FalsoNNNNxy⏎ | c5 True c6 True agora True
+   **Palavra-passe**⏎FalsoNNNNxy => **Palavra-passe**⏎[linha retirada]⏎ | c5 False c6 False agora False
+   __Palavra-passe:__ FalsoNNNNxy => [linha retirada]⏎ | c5 False c6 False agora False
+   | __palavra-passe__ | FalsoNNNNxy | => [linha retirada]⏎ | c5 False c6 False agora False
+   | MINHA_PALAVRA-PASSE_ERP | FalsoNNNNxy | => | MINHA_PALAVRA-PASSE_ERP | FalsoNNNNxy |⏎ | c5 True c6 True agora True
+   ## Senha⏎⏎---⏎⏎FalsoNNNNxy => ## Senha⏎⏎---⏎⏎FalsoNNNNxy⏎ | c5 True c6 False agora True
+   **Senha:**⏎⏎---⏎FalsoNNNNxy => **Senha:**⏎⏎---⏎FalsoNNNNxy⏎ | c5 True c6 False agora True
+   ## Tokens do ERP⏎FalsoNNNNxy => ## Tokens do ERP⏎[linha retirada]⏎ | c5 False c6 False agora False
+   ## Meus tokens⏎FalsoNNNNxy => ## Meus tokens⏎FalsoNNNNxy⏎ | c5 True c6 True agora True
+   ## Senhas⏎FalsoNNNNxy => ## Senhas⏎[linha retirada]⏎ | c5 False c6 False agora False
+   ## Senha do banco de dados principal da matriz em produção⏎FalsoNNNNxy => ## Senha do banco de dados principal da matriz em produção⏎FalsoNNNNxy⏎ | c5 True c6 True agora True
+   ## Uso da senha⏎⏎abcNNNNN.md => ## Uso da senha⏎⏎[linha retirada]⏎ | c5 False c6 False agora False
+   ## Senha⏎⏎NN/NN/NNNN => ## Senha⏎⏎NN/NN/NNNN⏎ | c5 False c6 False agora False
+   ## Senha⏎⏎AT-NNN-abc => ## Senha⏎⏎[linha retirada]⏎ | c5 False c6 False agora False
+[exit=0]

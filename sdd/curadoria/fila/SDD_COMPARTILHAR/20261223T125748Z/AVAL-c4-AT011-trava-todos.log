@@ -1,0 +1,20 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B s9.py trava2
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### trava2 — AT-011: todos os comandos, antes de a pasta existir e durante um enviar; dois primeiros preparar juntos
+4 primeiros preparar juntos: rc [0, 0, 3, 3] cópias 2 pedidos 0
+4 primeiros preparar juntos: rc [0, 3, 3, 3] cópias 1 pedidos 0
+4 primeiros preparar juntos: rc [0, 3, 3, 3] cópias 1 pedidos 0
+4 primeiros preparar juntos: rc [0, 3, 3, 3] cópias 1 pedidos 0
+4 primeiros preparar juntos: rc [0, 3, 3, 3] cópias 1 pedidos 0
+preparar   rc 3 ['RESULTADO: EM ANDAMENTO']
+cortes     rc 3 ['RESULTADO: EM ANDAMENTO']
+trocar     rc 3 ['RESULTADO: EM ANDAMENTO']
+resumo     rc 3 ['RESULTADO: EM ANDAMENTO']
+autorizar  rc 3 ['RESULTADO: EM ANDAMENTO']
+enviar     rc 3 ['RESULTADO: EM ANDAMENTO']
+descartar  rc 3 ['RESULTADO: EM ANDAMENTO']
+contrato   rc 0 ['RESULTADO: CONTRATO']
+de subpasta: cortes rc 3
+enviar rc 0
+[exit=0]

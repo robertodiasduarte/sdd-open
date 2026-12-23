@@ -1,0 +1,26 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g2.py f4
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### f4 — AT-003 G4: as formas da lista que não saem, uma a uma, e o controle ao lado
+linha com descrição longa          SOBRA  | Variavel | Valor | Uso | / |---|---|---| / | DB_PASSWORD | Falso1234xy | banco de producao, usado pela folha e pelo portal do cliente |  NADA NO RELATO
+controle: descrição curta          sai    | Variavel | Valor | Uso | / |---|---|---| / | DB_PASSWORD | Falso1234xy | banco |  ['chave ou senha']
+controle: rótulo no começo, longa  sai    | Variavel | Valor | Uso | / |---|---|---| / | Senha do banco | Falso1234xy | banco de producao, usado pela folha e pelo portal do cliente |  ['chave ou senha']
+access_token longa                 SOBRA  | access_token | Falso1234xy | troca a cada noventa dias, falar com o pessoal do suporte |  NADA NO RELATO
+celula em citação                  SOBRA  > | Campo | Valor | / > |---|---| / > | access_token | Falso1234xy |  NADA NO RELATO
+controle: sem citação              sai    | Campo | Valor | / |---|---| / | access_token | Falso1234xy |  ['chave ou senha']
+título numerado                    SOBRA  ## 2. Senha do banco /  / Falso1234xy  NADA NO RELATO
+título numerado 1.2.               SOBRA  ### 1.2. Token da API / Falso1234xy  NADA NO RELATO
+controle: 1.2 sem ponto            sai    ### 1.2 Token da API / Falso1234xy  ['chave ou senha']
+controle: sem número               sai    ## Senha do banco /  / Falso1234xy  ['chave ou senha']
+título com 1)                      sai    ## 1) Senha / Falso1234xy  ['chave ou senha']
+título sublinhado                  SOBRA  Senha do banco / -------------- / Falso1234xy  NADA NO RELATO
+título com pergunta                SOBRA  ## Qual a senha? / Falso1234xy  NADA NO RELATO
+título com traço                   sai    ## Senha - ERP / Falso1234xy  ['chave ou senha']
+título + '- Valor'                 sai    ### Senha / - Falso1234xy  ['chave ou senha']
+título + valor com texto           SOBRA  ### Senha / Falso1234xy (produção)  NADA NO RELATO
+título + 2 brancos                 sai    ### Senha /  /  / Falso1234xy  ['chave ou senha']
+título + 3 brancos                 SOBRA  ### Senha /  /  /  / Falso1234xy  NADA NO RELATO
+coluna, célula de 4 palavras       SOBRA  | Sistema | API token | / |---|---| / | erp | Falso1234xy só em homologação |  NADA NO RELATO
+coluna, valor com 5 palavras       SOBRA  | Sistema | Novo token | / |---|---| / | erp | Falso1234xy vence no fim do mês |  NADA NO RELATO
+segunda linha do valor             SOBRA  ### Senha / Usuario: admin / Falso1234xy  NADA NO RELATO
+[exit=0]

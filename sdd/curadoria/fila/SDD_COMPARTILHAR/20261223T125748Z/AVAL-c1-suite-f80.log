@@ -1,0 +1,37 @@
+$ cd tests && for c in Recorte Configuracao Limpeza Selo Envio Recusas SemResposta Pacote Registro; do SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest test_f80_compartilhar.$c; done
+== Configuracao
+Ran 4 tests in 5.237s
+OK
+[exit=0]
+== Envio
+Ran 10 tests in 25.138s
+OK
+[exit=0]
+== Limpeza
+Ran 10 tests in 19.172s
+OK
+[exit=0]
+== Pacote
+Ran 5 tests in 22.303s
+OK
+[exit=0]
+== Recorte
+Ran 5 tests in 7.615s
+OK
+[exit=0]
+== Recusas
+Ran 3 tests in 17.885s
+OK
+[exit=0]
+== Registro
+Ran 9 tests in 12.964s
+OK
+[exit=0]
+== Selo
+Ran 2 tests in 6.461s
+OK
+[exit=0]
+== SemResposta
+Ran 5 tests in 33.222s
+OK
+[exit=0]

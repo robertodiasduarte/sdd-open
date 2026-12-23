@@ -1,0 +1,38 @@
+DELTA LM-012 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:324 · fp=54384f8621,561020f606
+DELTA LM-014 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:325 · fp=f4cf0a8989,f33f9a3252
+DELTA LM-015 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:326 · fp=9ec453670b,6852b7816b
+DELTA LM-030 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:326 · fp=e948143431,d00eaff9d3
+DELTA LM-017 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:328 · fp=449a9e3b68
+DELTA LM-029 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:329 · fp=76d9608582
+DELTA LM-034 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:330 · fp=94df17afda
+DELTA LM-042 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:330 · fp=7b0436b1b0
+DELTA LM-037 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:331 · fp=f92ac24781,5f26c53bac
+DELTA LM-038 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:332 · fp=915e219568
+DELTA LM-052 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:333 · fp=692e6391cb
+DELTA LM-054 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:334 · fp=fbb36c21dc,e6ce95cb6d
+DELTA LM-057 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:335 · fp=d0b8936291,fd1623df03
+DELTA LM-061 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:336 · fp=8a27887810,2460e014fa
+DELTA LM-064 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:337 · fp=39b2222d12,a7b773efb7
+DELTA LM-072 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:338 · fp=89c4d47cd6
+DELTA LM-077 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:339 · fp=7261453ddc
+DELTA LM-082 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:340 · fp=ff641da541,10a3f4d41f
+DELTA LM-084 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_COMPARTILHAR.md:341 · fp=15c181c813
+SUGESTAO mordeu? LM-005 — termo `conserto` em BUILD_REPORT_SDD_COMPARTILHAR.md:215 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=44d7f75cc7,20ef4be665
+SUGESTAO mordeu? LM-040 — termo `avaliador` em BUILD_REPORT_SDD_COMPARTILHAR.md:16 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=e4c4020b98,906e95d9ae,1a6879b925,a48379a8bc,e19cd08c52
+SUGESTAO mordeu? LM-065 — termo `contexto fresco` em BUILD_REPORT_SDD_COMPARTILHAR.md:285 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=24461597ac,a99e331816,09d07eb235
+SUGESTAO mordeu? LM-074 — termo `contexto fresco` em BUILD_REPORT_SDD_COMPARTILHAR.md:285 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=f142112783,f409097a12
+REJEITADO candidato em BUILD_REPORT_SDD_COMPARTILHAR.md:49 — secao: 'Testes' não é uma das seções ativas · fp=d29f8e9f96
+REJEITADO candidato em BUILD_REPORT_SDD_COMPARTILHAR.md:60 — secao: 'Segurança' não é uma das seções ativas · fp=730c1ccd61
+SUGESTAO mordeu? LM-046 — termo `e-mail` em AVALIACAO_SDD_COMPARTILHAR_20261222-ciclo1.md:24 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=0979be7ba7
+SUGESTAO mordeu? LM-024 — termo `comparação` em AVALIACAO_SDD_COMPARTILHAR_20261222-ciclo2.md:28 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=eb0b2289ab
+SUGESTAO mordeu? LM-026 — termo `comando` em AVALIACAO_SDD_COMPARTILHAR_20261222-ciclo2.md:36 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=f8dc721a04
+SUGESTAO mordeu? LM-085 — termo `versão anterior` em AVALIACAO_SDD_COMPARTILHAR_20261222-ciclo2.md:28 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=11281a2d82
+SUGESTAO mordeu? LM-071 — termo `rodada` em HANDOFF_SDD_COMPARTILHAR.md:22 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=a43394b619
+SUGESTAO mordeu? LM-076 — termo `revisão` em HANDOFF_SDD_COMPARTILHAR.md:22 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=b54236f02f
+PROMOVER? LM-005 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=19 (ajudou=19 mordeu=0) candidatos=0 rejeitados=2 promocoes=4 sugestoes=10
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

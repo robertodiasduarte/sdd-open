@@ -1,0 +1,71 @@
+$ cd <temp>/aval4 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B n2.py ponta
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### ponta — AT-003: comandos reais: o que o relato diz e o que o SERVIDOR recebe
+✅ Cópia limpa pronta: 3 arquivos. Os seus originais não mudaram.
+ID: 20261222-1410-674e
+Pasta: sdd/compartilhar/20261222-1410-674e/arquivos
+Tirado da cópia: caminho do computador: 2 · caminho do computador, confira o resto da linha: 4
+    honorarios/w.md, linha 3: caminho do computador
+    honorarios/w.md, linha 4: caminho do computador
+    honorarios/w.md, linha 5: caminho do computador, confira o resto da linha
+    honorarios/w.md, linha 6: caminho do computador, confira o resto da linha
+    honorarios/w.md, linha 7: caminho do computador, confira o resto da linha
+    honorarios/w.md, linha 8: caminho do computador, confira o resto da linha
+RESULTADO: COPIA PRONTA
+→ leia a cópia, proponha as trocas de nome de cliente e valor, e depois rode `resumo 20261222-1410-674e`.
+
+O que foi tirado da cópia (os seus originais não mudaram)
+  caminho do computador: 2 · caminho do computador, confira o resto da linha: 4
+    honorarios/w.md, linha 3: caminho do computador
+    honorarios/w.md, linha 4: caminho do computador
+    honorarios/w.md, linha 5: caminho do computador, confira o resto da linha
+    honorarios/w.md, linha 6: caminho do computador, confira o resto da linha
+    honorarios/w.md, linha 7: caminho do computador, confira o resto da linha
+    honorarios/w.md, linha 8: caminho do computador, confira o resto da linha
+  Nome de cliente ou de pessoa não é achado por programa: confira se sobrou algum.
+  Senha escrita no meio de uma frase também pode ter passado: confira.
+→ mostre o cartão inteiro, sem a linha do selo, pergunte "Posso publicar estes 3 arquivos na biblioteca do grupo?" e espere o sim da pessoa nesta conversa; só então rode `autorizar`.
+⏸️ Aguardando a pessoa autorizar no navegador (o link vale 10 minutos).
+✅ Autorizado. Enviando 3 arquivos.
+Enviado 1 de 3: honorarios/index.md
+Enviado 2 de 3: honorarios/regras/tabela.md
+Enviado 3 de 3: honorarios/w.md
+✅ Publicado: Honorários contábeis (3 arquivos), 22/12/2026 às 14:10.
+Todos os colegas com acesso à biblioteca já podem ver. Para tirar do ar, fale com quem cuida da biblioteca.
+RESULTADO: PUBLICADO
+→ diga à pessoa que está no ar; a cópia já saiu e o registro ficou neste computador.
+
+RECEBIDO PELO SERVIDOR:
+# FALSO
+
+Pasta [caminho retirado] – Falsa
+Arquivo [caminho retirado] Padaria Falsa.docx
+Em [caminho retirado] na rota src/index.ts
+Em [caminho retirado]
+Em [caminho retirado]
+[caminho retirado] Padaria Falsa\DRE 2025.xlsx
+
+| Sistema | API token |
+|---|---|
+| erp | Falso1234xya |
+
+| Sistema | access_token |
+|---|---|
+| erp | Falso1234xyb |
+
+| Conta | GitHub token |
+|---|---|
+| x | Falso1234xyc |
+
+### Senha do banco de dados
+
+Falso1234xyd
+
+**Senha atual**
+`Falso1234xye`
+
+### Senha (produção)
+Falso1234xyf
+
+[exit=0]

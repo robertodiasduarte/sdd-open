@@ -1,0 +1,6 @@
+$ cd <temp>/aval5 && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B g1.py ks
+(dado falso com forma de verdadeiro trocado por <… FALSO>)
+
+#### ks — AT-003 K1 a K4: o que fica, sozinho, em cada posição, e depois de um caminho
+casos: 6708 · fora do esperado: 0
+[exit=0]
