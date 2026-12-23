@@ -1,7 +1,8 @@
-$ python3 -B -m unittest discover -s tests -p test_f97_uma_bateria.py -k test_at007_
-...
+$ python3 -B -m unittest discover -s tests -p test_release_workflow.py
+# com a F97
+.................................
 ----------------------------------------------------------------------
-Ran 3 tests in 0.003s
+Ran 33 tests in 1.114s
 
 OK
 [exit=0]

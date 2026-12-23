@@ -1,0 +1,12 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_CI_UMA_BATERIA.md
+# trecho: 6 processos; as unidades verdes foram tiradas
+commit: c63c29db
+Wed Dec 23 16:04:33 -03 2026
+   │ test_f75_chave_e_data.Volta                  FALHOU testes=3    falhas=1   erros=0   pulados=0      32.5s
+   │     FAIL Volta.test_at003_interrompido_a_exibicao_volta
+   │ total: 1250 unidade(s), 4987 teste(s): 1 falha(s), 0 erro(s), 12 pulado(s) em 1295.2s
+   │ unidades com problema: test_f75_chave_e_data.Volta (FALHOU)
+   │ RESULTADO: VERMELHO
+RESULTADO: VERMELHO
+Wed Dec 23 16:26:25 -03 2026
+[exit=2]
