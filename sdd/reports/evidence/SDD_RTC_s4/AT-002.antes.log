@@ -1,0 +1,45 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at002_
+FEEF
+======================================================================
+ERROR: test_at002_ficha_da_familia_mostra_prefixo_regimes_documentos_e_motivo_antes_e_depois (test_f87_rtc_s4.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 338, in test_at002_ficha_da_familia_mostra_prefixo_regimes_documentos_e_motivo_antes_e_depois
+    f = fichas[FAM_NFE][4]
+KeyError: 'rtc-documentos-fiscais/alcance.json:NFE'
+
+======================================================================
+ERROR: test_at002_ficha_da_tabela_mostra_arquivo_e_data_da_pasta (test_f87_rtc_s4.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 346, in test_at002_ficha_da_tabela_mostra_arquivo_e_data_da_pasta
+    f = fichas[TAB_T3][4]
+KeyError: 'rtc-documentos-fiscais/tabelas/2027-02-02/t3.json'
+
+======================================================================
+FAIL: test_at002_conta_os_outros_arquivos_sem_ficha (test_f87_rtc_s4.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 353, in test_at002_conta_os_outros_arquivos_sem_ficha
+    self.assertIsNotNone(m, out)
+AssertionError: unexpectedly None : uso: verbo desconhecido: novidades (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at002_sete_casos_sete_fichas_com_tipo_e_sem_gravar (test_f87_rtc_s4.Novidades)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 320, in test_at002_sete_casos_sete_fichas_com_tipo_e_sem_gravar
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: novidades (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.964s
+
+FAILED (failures=2, errors=2)
+[exit=1]

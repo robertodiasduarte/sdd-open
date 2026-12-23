@@ -1,0 +1,92 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at014_
+F
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='todas')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 824, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='ALL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 824, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='*')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 824, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='LC-1-*')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 824, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='LC-1-ART-2,LC-1-ART-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 824, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='LC-1-ART-2 LC-1-ART-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 824, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_curinga_lista_e_todas_recusam_sem_gravar (test_f87_rtc_s4.UmItem) (item='LC-1-ART-?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 824, in test_at014_curinga_lista_e_todas_recusam_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_mais_de_um_item_posicional_recusa_sem_gravar (test_f87_rtc_s4.UmItem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 832, in test_at014_mais_de_um_item_posicional_recusa_sem_gravar
+    self.assertIn("uma decisão por item", out)
+AssertionError: 'uma decisão por item' not found in 'uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)\n  → rode rtc_review.py --help para ver os verbos.\nRESULTADO: ERRO DE USO\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.193s
+
+FAILED (failures=8)
+[exit=1]

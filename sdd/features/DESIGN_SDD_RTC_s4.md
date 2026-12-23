@@ -338,7 +338,17 @@ mudaram (conceitos, padrões, índices); eles não têm decisão por item: compa
 
 ## Contrato de aceite
 
-pendente — escrito pelo passo 1.5 da `sdd-build` (avaliador fresco, modo `contrato`).
+**negociado em 2026-12-23** · 5 propostas · 5 aceitas. Revisor em contexto fresco (modo `contrato`); com o pipeline
+autorizado pelo Roberto até a release, decididas pelo agente [auto], como na s3: só entrou o que torna o critério mais
+verificável. Evidência: `sdd/reports/evidence/SDD_RTC_s4/AVAL-0*.log`.
+
+| # | Alvo | Classe | Proposta (resumo) | Decisão | Aplicado em |
+|---|------|--------|-------------------|---------|-------------|
+| 1 | Verify Gate | gate-nao-cobre-at | AT pulado passava como verde: o gate reprova `test_atNNN_` `skipped` | ACEITA | DEFINE › Verify Gate |
+| 2 | AT-011 | estado-sem-criterio | separar a recusa antes de gravar (pasta ou link, 3 tipos, sem pulo) da retomada depois da queda (só o registro muda) | ACEITA | DEFINE › AT-011 |
+| 3 | AT-009 | estado-sem-criterio | bytes e sha fixos do log antigo, 1 entrada nova, e o aviso `1 file(s) changed since the last review` | ACEITA | DEFINE › AT-009 |
+| 4 | AT-013 | efeito-nao-observavel | mesma lista de fichas com e sem a frase; frase só recuada; o trazer muda só os 4 arquivos | ACEITA | DEFINE › AT-013 |
+| 5 | AT-010 | aceite-circular | os casos da NBC provados no tema RTC, sem chamar o `nbc_review.py` | ACEITA | DEFINE › AT-010 |
 
 ---
 
@@ -528,6 +538,7 @@ se o código final usar outra forma):
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-23 | design-agent | Initial version |
+| 1.1 | 2026-12-23 | build-agent | Contrato de aceite negociado (5 ACEITAS) |
 
 ---
 

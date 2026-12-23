@@ -1,0 +1,55 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at006_
+FF
+======================================================================
+FAIL: test_at006_alcance_do_aluno_invalido_ou_com_prefixo_repetido_recusa (test_f87_rtc_s4.Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 534, in test_at006_alcance_do_aluno_invalido_ou_com_prefixo_repetido_recusa
+    self.assertIn("alcance.json", self.recusa(FAM_LC2))
+AssertionError: 'alcance.json' not found in 'uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)\n  → rode rtc_review.py --help para ver os verbos.\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_at006_item_fora_da_lista_e_recusar_sem_motivo_recusam (test_f87_rtc_s4.Recusas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 541, in test_at006_item_fora_da_lista_e_recusar_sem_motivo_recusam
+    self.assertIn("não está na lista", self.recusa(f"{LEG}/alcance.json:LC-1"))
+AssertionError: 'não está na lista' not found in 'uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)\n  → rode rtc_review.py --help para ver os verbos.\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_at006_semente_com_caminho_fora_das_bases_rtc_recusa (test_f87_rtc_s4.Recusas) (rel='rtc-proprio/rules/X.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 528, in test_at006_semente_com_caminho_fora_das_bases_rtc_recusa
+    self.assertIn("SEMENTE FORA DA FORMA", out)
+AssertionError: 'SEMENTE FORA DA FORMA' not found in 'uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)\n  → rode rtc_review.py --help para ver os verbos.\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_at006_semente_com_caminho_fora_das_bases_rtc_recusa (test_f87_rtc_s4.Recusas) (rel='rtc-legislacao/../rtc-proprio/x.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 528, in test_at006_semente_com_caminho_fora_das_bases_rtc_recusa
+    self.assertIn("SEMENTE FORA DA FORMA", out)
+AssertionError: 'SEMENTE FORA DA FORMA' not found in 'uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)\n  → rode rtc_review.py --help para ver os verbos.\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_at006_semente_com_caminho_fora_das_bases_rtc_recusa (test_f87_rtc_s4.Recusas) (rel='/etc/x.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 528, in test_at006_semente_com_caminho_fora_das_bases_rtc_recusa
+    self.assertIn("SEMENTE FORA DA FORMA", out)
+AssertionError: 'SEMENTE FORA DA FORMA' not found in 'uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)\n  → rode rtc_review.py --help para ver os verbos.\nRESULTADO: ERRO DE USO\n'
+
+======================================================================
+FAIL: test_at006_semente_com_caminho_fora_das_bases_rtc_recusa (test_f87_rtc_s4.Recusas) (rel='../fora.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 528, in test_at006_semente_com_caminho_fora_das_bases_rtc_recusa
+    self.assertIn("SEMENTE FORA DA FORMA", out)
+AssertionError: 'SEMENTE FORA DA FORMA' not found in 'uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)\n  → rode rtc_review.py --help para ver os verbos.\nRESULTADO: ERRO DE USO\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.580s
+
+FAILED (failures=6)
+[exit=1]

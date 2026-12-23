@@ -1,0 +1,73 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at003_
+FFFFFF
+======================================================================
+FAIL: test_at003_recusar_e_adiar_so_registram_e_o_registro_nasce_do_molde (test_f87_rtc_s4.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 411, in test_at003_recusar_e_adiar_so_registram_e_o_registro_nasce_do_molde
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at003_toda_decisao_acrescenta_uma_linha_e_as_anteriores_ficam_iguais (test_f87_rtc_s4.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 422, in test_at003_toda_decisao_acrescenta_uma_linha_e_as_anteriores_ficam_iguais
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at003_trazer_familia_mudada_troca_no_lugar (test_f87_rtc_s4.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 388, in test_at003_trazer_familia_mudada_troca_no_lugar
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at003_trazer_familia_nova_grava_so_aquela_entrada_log_indice_e_registro (test_f87_rtc_s4.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 365, in test_at003_trazer_familia_nova_grava_so_aquela_entrada_log_indice_e_registro
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at003_trazer_que_vence_a_interpretacao_diz_na_linha (test_f87_rtc_s4.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 435, in test_at003_trazer_que_vence_a_interpretacao_diz_na_linha
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at003_trazer_tabela_copia_o_arquivo_e_anota (test_f87_rtc_s4.Decidir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 398, in test_at003_trazer_tabela_copia_o_arquivo_e_anota
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.371s
+
+FAILED (failures=6)
+[exit=1]

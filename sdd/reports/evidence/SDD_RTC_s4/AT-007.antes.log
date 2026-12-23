@@ -1,0 +1,23 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at007_
+EE.
+======================================================================
+ERROR: test_at007_familia_igual_a_uma_versao_publicada_antiga_nao_e_edicao (test_f87_rtc_s4.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 565, in test_at007_familia_igual_a_uma_versao_publicada_antiga_nao_e_edicao
+    self.assertIn("Editada por você: não", fichas[FAM_NFE][4])
+KeyError: 'rtc-documentos-fiscais/alcance.json:NFE'
+
+======================================================================
+ERROR: test_at007_historico_tem_familias_e_tabelas_e_gerar_2_vezes_da_o_mesmo_arquivo (test_f87_rtc_s4.Semente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 554, in test_at007_historico_tem_familias_e_tabelas_e_gerar_2_vezes_da_o_mesmo_arquivo
+    self.assertEqual(h[FAM_NFE], sorted({nfe_v1, nfe_v2}))
+KeyError: 'rtc-documentos-fiscais/alcance.json:NFE'
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.233s
+
+FAILED (errors=2)
+[exit=1]

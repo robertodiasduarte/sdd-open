@@ -1,0 +1,26 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at005_
+EF
+======================================================================
+ERROR: test_at005_ficha_avisa_a_interpretacao_e_a_regra_propria_em_conflito (test_f87_rtc_s4.Propria)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 491, in test_at005_ficha_avisa_a_interpretacao_e_a_regra_propria_em_conflito
+    self.assertIn("você adotou a leitura B", fichas["LC-1-ART-4"][4])
+KeyError: 'LC-1-ART-4'
+
+======================================================================
+FAIL: test_at005_novidades_e_todo_decidir_nao_tocam_a_rtc_proprio (test_f87_rtc_s4.Propria)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 502, in test_at005_novidades_e_todo_decidir_nao_tocam_a_rtc_proprio
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.541s
+
+FAILED (failures=1, errors=1)
+[exit=1]

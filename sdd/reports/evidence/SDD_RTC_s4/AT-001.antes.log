@@ -1,0 +1,23 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at001_
+FF
+======================================================================
+FAIL: test_at001_conta_regras_familias_e_tabelas_por_base_sem_gravar (test_f87_rtc_s4.Instalar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 297, in test_at001_conta_regras_familias_e_tabelas_por_base_sem_gravar
+    self.assertRegex(out, rf"{LEG}: 1 regra\(s\) nova\(s\) · 3 mudada\(s\) · 1 família\(s\) · 0 tabela\(s\)")
+AssertionError: Regex didn't match: 'rtc-legislacao: 1 regra\\(s\\) nova\\(s\\) · 3 mudada\\(s\\) · 1 família\\(s\\) · 0 tabela\\(s\\)' not found in '  → o projeto já tem 2 base(s) RTC: a skill nunca sobrescreve a sua base; nada foi copiado\n  → a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada\nRESULTADO: BASE JÁ INSTALADA\n'
+
+======================================================================
+FAIL: test_at001_sem_nada_novo_diz_e_nao_grava (test_f87_rtc_s4.Instalar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 310, in test_at001_sem_nada_novo_diz_e_nao_grava
+    self.assertIn("não traz regra, família nem tabela nova ou mudada", out)
+AssertionError: 'não traz regra, família nem tabela nova ou mudada' not found in '  → o projeto já tem 2 base(s) RTC: a skill nunca sobrescreve a sua base; nada foi copiado\n  → a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada\nRESULTADO: BASE JÁ INSTALADA\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.692s
+
+FAILED (failures=2)
+[exit=1]

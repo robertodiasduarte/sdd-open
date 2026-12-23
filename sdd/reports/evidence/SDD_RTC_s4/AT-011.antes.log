@@ -1,0 +1,95 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at011_
+F
+======================================================================
+FAIL: test_at011_queda_antes_do_registro_e_retomada_grava_a_linha_uma_vez (test_f87_rtc_s4.Registro) (item='LC-1-ART-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 730, in test_at011_queda_antes_do_registro_e_retomada_grava_a_linha_uma_vez
+    self.assertIn(item, fichas, nov)
+AssertionError: 'LC-1-ART-5' not found in {} : uso: verbo desconhecido: novidades (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at011_queda_antes_do_registro_e_retomada_grava_a_linha_uma_vez (test_f87_rtc_s4.Registro) (item='rtc-legislacao/alcance.json:LC-2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 730, in test_at011_queda_antes_do_registro_e_retomada_grava_a_linha_uma_vez
+    self.assertIn(item, fichas, nov)
+AssertionError: 'rtc-legislacao/alcance.json:LC-2' not found in {} : uso: verbo desconhecido: novidades (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at011_queda_antes_do_registro_e_retomada_grava_a_linha_uma_vez (test_f87_rtc_s4.Registro) (item='rtc-documentos-fiscais/tabelas/2027-02-02/t3.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 730, in test_at011_queda_antes_do_registro_e_retomada_grava_a_linha_uma_vez
+    self.assertIn(item, fichas, nov)
+AssertionError: 'rtc-documentos-fiscais/tabelas/2027-02-02/t3.json' not found in {} : uso: verbo desconhecido: novidades (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at011_registro_que_e_pasta_recusa_sem_gravar (test_f87_rtc_s4.Registro) (item='rtc-legislacao/alcance.json:LC-2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 701, in test_at011_registro_que_e_pasta_recusa_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at011_registro_que_e_pasta_recusa_sem_gravar (test_f87_rtc_s4.Registro) (item='rtc-documentos-fiscais/tabelas/2027-02-02/t3.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 701, in test_at011_registro_que_e_pasta_recusa_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at011_registro_que_e_pasta_recusa_sem_gravar (test_f87_rtc_s4.Registro) (item='LC-1-ART-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 701, in test_at011_registro_que_e_pasta_recusa_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at011_registro_que_e_pasta_recusa_sem_gravar (test_f87_rtc_s4.Registro) (item='rtc-documentos-fiscais/alcance.json:NFE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 701, in test_at011_registro_que_e_pasta_recusa_sem_gravar
+    self.assertEqual(rc, 1, out)
+AssertionError: 64 != 1 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at011_registro_sem_escrita_recusa_sem_gravar (test_f87_rtc_s4.Registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 709, in test_at011_registro_sem_escrita_recusa_sem_gravar
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.063s
+
+FAILED (failures=8)
+[exit=1]

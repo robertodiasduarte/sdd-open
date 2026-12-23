@@ -1,0 +1,45 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at004_
+.FF
+======================================================================
+ERROR: test_at004_familia_e_tabela_mudadas_pelo_aluno_dizem_voce_mudou_e_recomendam_adiar (test_f87_rtc_s4.VoceMudou) (item='rtc-documentos-fiscais/alcance.json:NFSE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 455, in test_at004_familia_e_tabela_mudadas_pelo_aluno_dizem_voce_mudou_e_recomendam_adiar
+    f = fichas[item][4]
+KeyError: 'rtc-documentos-fiscais/alcance.json:NFSE'
+
+======================================================================
+ERROR: test_at004_familia_e_tabela_mudadas_pelo_aluno_dizem_voce_mudou_e_recomendam_adiar (test_f87_rtc_s4.VoceMudou) (item='rtc-documentos-fiscais/tabelas/2026-10-01/t1.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 455, in test_at004_familia_e_tabela_mudadas_pelo_aluno_dizem_voce_mudou_e_recomendam_adiar
+    f = fichas[item][4]
+KeyError: 'rtc-documentos-fiscais/tabelas/2026-10-01/t1.json'
+
+======================================================================
+FAIL: test_at004_recusado_com_o_mesmo_texto_nao_volta (test_f87_rtc_s4.VoceMudou)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 471, in test_at004_recusado_com_o_mesmo_texto_nao_volta
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at004_trazer_guarda_o_texto_do_aluno_antes_de_trocar (test_f87_rtc_s4.VoceMudou)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 463, in test_at004_trazer_guarda_o_texto_do_aluno_antes_de_trocar
+    self.assertEqual(rc, 0, out)
+AssertionError: 64 != 0 : uso: verbo desconhecido: decidir (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · registrar · aplicar)
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.967s
+
+FAILED (failures=2, errors=2)
+[exit=1]

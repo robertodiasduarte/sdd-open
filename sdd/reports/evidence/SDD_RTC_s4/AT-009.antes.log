@@ -1,0 +1,23 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at009_
+FF
+======================================================================
+FAIL: test_at009_entrada_ingerir_corrige_a_de_20_12_e_as_linhas_anteriores_nao_mudam (test_f87_rtc_s4.LogDoOpen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 602, in test_at009_entrada_ingerir_corrige_a_de_20_12_e_as_linhas_anteriores_nao_mudam
+    self.assertEqual(len(entradas), 1, novo)
+AssertionError: 0 != 1 : 
+
+======================================================================
+FAIL: test_at009_validate_kb_passa_e_avisa_o_arquivo_alterado (test_f87_rtc_s4.LogDoOpen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 614, in test_at009_validate_kb_passa_e_avisa_o_arquivo_alterado
+    self.assertIn("1 file(s) changed since the last review", out + err)
+AssertionError: '1 file(s) changed since the last review' not found in 'WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nPASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 31 source(s), 3 table(s), 0 case(s))\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.130s
+
+FAILED (failures=2)
+[exit=1]

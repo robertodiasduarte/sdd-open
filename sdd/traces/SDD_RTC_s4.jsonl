@@ -3,3 +3,5 @@
 {"ts":"2026-12-23T09:38:22Z","feature":"SDD_RTC_s4","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-23T09:43:02Z","feature":"SDD_RTC_s4","src":"fase","evento":"fim","fase":"design"}
 {"ts":"2026-12-23T09:43:11Z","feature":"SDD_RTC_s4","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-23T09:43:23Z","feature":"SDD_RTC_s4","src":"fase","evento":"inicio","fase":"papel-revisor-design"}
+{"ts":"2026-12-23T09:49:59Z","feature":"SDD_RTC_s4","src":"fase","evento":"fim","fase":"papel-revisor-design"}

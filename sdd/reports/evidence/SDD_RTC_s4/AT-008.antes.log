@@ -1,0 +1,15 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at008_
+F
+======================================================================
+FAIL: test_at008_procedimento_da_base_mae_e_orientacao_ao_aluno (test_f87_rtc_s4.Textos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f87_rtc_s4.py", line 578, in test_at008_procedimento_da_base_mae_e_orientacao_ao_aluno
+    self.assertIsNotNone(m, "falta a seção 'Atualização da base mãe'")
+AssertionError: unexpectedly None : falta a seção 'Atualização da base mãe'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]
