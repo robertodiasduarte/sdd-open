@@ -14,3 +14,7 @@ revisor2: dispensado rodada=1 — sem superfície de risco
 sem achados: rodada=2 EXTERNAL_REVIEW_20261223-141955
 
 revisor2: dispensado rodada=2 — sem superfície de risco
+
+sem achados: rodada=3 EXTERNAL_REVIEW_20261223-153319
+
+revisor2: dispensado rodada=3 — sem superfície de risco
