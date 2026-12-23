@@ -1,0 +1,214 @@
+$ python3 -B -m unittest discover -s tests -p test_f97_uma_bateria.py -k test_at004_
+FFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_at004_entrada_quebrada_ou_sem_saida_roda_tudo (test_f97_uma_bateria.Cadeia.test_at004_entrada_quebrada_ou_sem_saida_roda_tudo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 127, in setUp
+    job(RELEASE, "entrada")   # sem o job de entrada não há o que simular
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 32, in job
+    assert m, "job ausente: " + nome
+           ^
+AssertionError: job ausente: entrada
+
+======================================================================
+FAIL: test_at004_gh_lento_ou_git_que_falha_roda_tudo (test_f97_uma_bateria.Programa.test_at004_gh_lento_ou_git_que_falha_roda_tudo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 302, in test_at004_gh_lento_ou_git_que_falha_roda_tudo
+    self.assertEqual(self.entrada(lenta, limite="1")[0], "pular=nao\n")
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [sem execução da tag]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [outro commit]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [outra tag]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [a própria main]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [outro evento]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [vermelha]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [cancelada]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [estado desconhecido]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [sem os campos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [lista de outra coisa]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [resposta que não é lista]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [resposta ilegível]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [resposta vazia]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [gh com erro]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 295, in test_at004_na_duvida_roda_tudo
+    gravado, out = self.entrada(resposta)
+                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.575s
+
+FAILED (failures=16)
+[exit=1]

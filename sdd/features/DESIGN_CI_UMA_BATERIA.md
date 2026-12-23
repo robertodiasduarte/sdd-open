@@ -91,7 +91,7 @@ própria tag.
 **Context:** Sem `if`, o GitHub aplica `success()` à cadeia inteira: a entrada vermelha pularia o `release` mesmo com os
 três testes verdes, e a tag ficaria sem Release.
 
-**Choice:** `needs` continua `[testes, testes-macos, testes-windows]`, e o `if` é `!cancelled()` com
+**Choice:** `needs` continua `[testes, testes-macos, testes-windows]`, e o `if` é `cancelled() == false` com
 `needs.<job>.result == 'success'` para cada um dos três.
 
 **Rationale:** Pulado, cancelado e vermelho são todos diferentes de `success`: publicar sem a bateria completa fica
@@ -99,6 +99,11 @@ impossível, e a entrada não decide nada sobre a publicação.
 
 **Alternatives Rejected:** 1. `!cancelled()` sozinho — publicaria com teste vermelho. · 2. `!failure()` — job pulado não
 é falha: a main que parou publicaria sem teste.
+
+**Por que não `!cancelled()`:** achado do build. O `deploy-espera-testes.py` (skill `sdd-release`) trata esse texto no job
+que publica como "publica com teste vermelho", sem ler o resto da condição, e responderia NÃO. As duas formas valem o
+mesmo no GitHub. Quem prova que o teste vermelho segura a Release é o AT-005, em todas as combinações, e não o detector.
+Ensinar o detector a ler `needs.<job>.result` muda a skill do pacote: fica como sugestão de frente.
 
 **Consequences:** Um quarto job de teste no futuro precisa entrar no `needs` e no `if`; o teste confere que as duas
 listas são iguais.

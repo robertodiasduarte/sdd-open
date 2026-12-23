@@ -1,7 +1,7 @@
 # PROGRESS: CI_UMA_BATERIA
 
-- [ ] scripts/bateria-da-main.py
-- [ ] .github/workflows/release.yml
-- [ ] tests/test_f97_uma_bateria.py
-- [ ] tests/test_release_workflow.py
-- [ ] MANIFEST.txt
+- [x] scripts/bateria-da-main.py
+- [x] .github/workflows/release.yml
+- [x] tests/test_f97_uma_bateria.py
+- [x] tests/test_release_workflow.py
+- [x] MANIFEST.txt

@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_f97_uma_bateria.py -k test_at006_
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.736s
+
+OK
+[exit=0]

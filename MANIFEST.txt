@@ -371,6 +371,7 @@ docs/security.md
 docs/upgrade.md
 docs/update-your-sdd-open.md
 docs/verify-gate-contract.md
+scripts/bateria-da-main.py
 scripts/check-versions.py
 scripts/gerar-motor-revisao.py
 scripts/gerar-starter.py
@@ -1144,6 +1145,7 @@ tests/test_f87_rtc_review.py
 tests/test_f87_rtc_s4.py
 tests/test_f88_design_conferido.py
 tests/test_f88_s2_classe_condicionais.py
+tests/test_f97_uma_bateria.py
 .agents/skills/sdd-compartilhar/SKILL.md
 .agents/skills/sdd-compartilhar/evals/cases.json
 .agents/skills/sdd-compartilhar/manifest.json

@@ -1,0 +1,43 @@
+$ python3 -B -m unittest discover -s tests -p test_f97_uma_bateria.py -k test_at005_
+FFF
+======================================================================
+FAIL: test_at005_execucao_cancelada_nao_abre_job (test_f97_uma_bateria.Cadeia.test_at005_execucao_cancelada_nao_abre_job)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 127, in setUp
+    job(RELEASE, "entrada")   # sem o job de entrada não há o que simular
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 32, in job
+    assert m, "job ausente: " + nome
+           ^
+AssertionError: job ausente: entrada
+
+======================================================================
+FAIL: test_at005_release_so_com_os_tres_verdes (test_f97_uma_bateria.Cadeia.test_at005_release_so_com_os_tres_verdes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 127, in setUp
+    job(RELEASE, "entrada")   # sem o job de entrada não há o que simular
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 32, in job
+    assert m, "job ausente: " + nome
+           ^
+AssertionError: job ausente: entrada
+
+======================================================================
+FAIL: test_at005_todo_job_de_que_o_release_precisa_esta_na_condicao (test_f97_uma_bateria.Cadeia.test_at005_todo_job_de_que_o_release_precisa_esta_na_condicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 127, in setUp
+    job(RELEASE, "entrada")   # sem o job de entrada não há o que simular
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 32, in job
+    assert m, "job ausente: " + nome
+           ^
+AssertionError: job ausente: entrada
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)
+[exit=1]
