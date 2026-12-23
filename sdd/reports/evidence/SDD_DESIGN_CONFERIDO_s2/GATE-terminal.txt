@@ -1,0 +1,5 @@
+$ caffeinate -i bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s2.md; echo gate=$?
+# Terminal do Roberto, 2026-12-23, sobre 4a2eebf2; o fim da saída, colado por ele
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.

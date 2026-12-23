@@ -135,10 +135,11 @@ N/A: slot vazio.
 | 3 (sessão, `test_f17c_gerador`, `test_f17c_textos` e o da s2) | 48 | 0 | commit `dab3e4b7` |
 | 4 (sessão, Verify Gate completo, `0ceb8483`) | 4817 | 2 (11 pulados) | `test_ledger_revisao_lint`: a mensagem da linha curta perdeu o texto "falta a célula `dano`" (Issues 8); `test_python_resolver.Limpeza`: a guarda do `rm` da sessão do Claude, que passa no Terminal |
 | 5 (sessão, os 3 módulos do lint e da F88) | 96 | 0 | a mensagem voltou a trazer o texto antigo |
+| 6 (Terminal do Roberto, `4a2eebf2`, o código final) | suíte inteira | 0 | exit 0: `evidence/SDD_DESIGN_CONFERIDO_s2/GATE-terminal.txt` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** a rodada 4 na sessão deu 2 falhas, uma consertada e outra do ambiente; a rodada do Terminal do Roberto, sobre o código final, entra aqui antes da release.
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** a rodada 4 na sessão deu 2 falhas, uma consertada e outra do ambiente; a rodada 6, no Terminal do Roberto (2026-12-23, sobre `4a2eebf2`, o código final), deu exit 0 · trecho em `evidence/SDD_DESIGN_CONFERIDO_s2/GATE-terminal.txt`.
 
-**Status:** ✅ Pass (módulos afetados); gate pendente
+**Status:** ✅ Pass
 
 ---
 
