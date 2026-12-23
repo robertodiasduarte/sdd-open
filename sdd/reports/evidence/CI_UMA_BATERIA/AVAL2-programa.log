@@ -1,0 +1,59 @@
+$ /usr/bin/python3 -B <temporario>/sondas/programa.py <projeto>/scripts/bateria-da-main.py
+ok    AT-001 | execucao queued/ da maior tag | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=1 0.5s
+ok    AT-001 | execucao in_progress/ da maior tag | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=1 0.1s
+ok    AT-001 | execucao pending/None da maior tag | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=1 0.1s
+ok    AT-001 | execucao requested/ da maior tag | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=1 0.1s
+ok    AT-001 | execucao waiting/ da maior tag | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=1 0.1s
+ok    AT-001 | execucao completed/success da maior tag | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=1 0.1s
+ok    AT-001 | vermelha antiga seguida de uma viva | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=1 0.1s
+ok    AT-001 | consulta pede a maior tag, o commit, o evento e o workflow | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=1 0.1s
+ok    AT-002 | commit sem tag nenhuma | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-002 | commit so com tags fora do padrao | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-003 | ref de tag com execucao viva | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004/mutacao | GITHUB_REF_TYPE='' com execucao viva | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004/mutacao | GITHUB_REF_TYPE='outro' com execucao viva | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004/mutacao | GITHUB_REF_TYPE='BRANCH' com execucao viva | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004/mutacao | GITHUB_REF_TYPE ausente | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004 | outro commit | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | outra tag do mesmo commit | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | a propria main | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.2s
+ok    AT-004 | workflow_dispatch | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | lista vazia | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | estado novo | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | estado nulo | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | success sem completed | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | objeto | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | null | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | texto | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | vazia | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | json cortado | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | bytes invalidos | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.2s
+ok    AT-004 | itens de outro tipo | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.2s
+ok    AT-004 | sem campos | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.2s
+ok    AT-004 | rc 1 com lista boa | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.2s
+ok    AT-004 | rc 4 (sem login) | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.2s
+ok    AT-004 | morto por sinal | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | url nula | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | url com quebra | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em 'failure' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em 'cancelled' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em 'skipped' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em 'timed_out' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em 'neutral' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em 'stale' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em 'action_required' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em 'startup_failure' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | terminada em '' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 0.1s
+ok    AT-004 | gh pendurado, limite 1 s | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=1 1.1s
+ok    AT-004 | sem gh no PATH | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004 | sem git no PATH | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004 | fora de um repositorio | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004 | commit que nao existe no clone (o aviso diz 'sem tag', o resultado e o seguro) | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004 | GITHUB_SHA='' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004 | GITHUB_SHA='HEAD' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004 | GITHUB_SHA='a0fe7f0cf688' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-004 | GITHUB_SHA='a0fe7f...' | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=0 0.1s
+ok    AT-006 | aparece na 3a consulta | esperado pular=sim | observado 'pular=sim\n' exit=0 consultas=3 0.6s
+ok    AT-006 | nunca aparece, espera 3 s: consulta de novo e desiste | esperado pular=nao | observado 'pular=nao\n' exit=0 consultas=6 2.8s
+0 sonda(s) erradas
+[exit=0]
