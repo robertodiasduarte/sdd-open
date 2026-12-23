@@ -59,6 +59,9 @@ Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F87`.
 
 1. **s5 — o robô mensal de notas técnicas** (decidido no Define da s4): avisar o mantenedor quando sai nota técnica nova. Gravada no roadmap em 2026-12-23 (`roadmap.sh fatias F87`).
 2. **1ª atualização real das bases** (decidido no Define da s4): rever as 2 bases e os `alcance.json` (PENDENTE DE REVISÃO, data-base 2026-12-19) e ler as notas técnicas que o índice lista como "não lidas", pelo procedimento "Atualização da base mãe".
+   - **Em andamento, pausada em 2026-12-23** (commit local 69ef280a, sem envio). A leitura dos documentos não lidos está em `sdd/reports/ATUALIZACAO_BASES_RTC_2026-12-23/` (`PLANO.md`, 5 lotes). O comunicado conjunto RFB/CGIBS de 23/12/2026 (adiamento da cobrança para 01/03/2027) entrou como alerta: catalogado, aviso no topo dos 2 `index.md` e 13 regras com `conflito_com`, sem trocar as datas. Do lote da NF-e, só o catálogo foi gravado.
+   - **Decisão do Roberto (2026-12-23):** esperar o Ato Conjunto 27, as NTs ajustadas e a decisão do STF (ADI 8053) e publicar tudo numa release só. Quando saírem: ler de novo, retomar os 5 lotes e só então a revisão do Roberto por família.
+   - **Antes de publicar:** 8 testes da F87 assumem a base antiga e reprovam: 5 de gabarito citam NFE-PISCOFINS-DISPENSADO-2027 ou DFE-OBRIG-SIMPLES-NACIONAL, agora em conflito; 2 contam arquivos alterados e entradas `ingerir`; e o `Instalar.test_at003` compara a semente gerada sem a anterior, que perde o histórico das regras mudadas. A `sdd-rtc-review` sobe para 1.2.2.
 
 🐛 bug fix
 - (F79, não desta frente) o funil da NBC trata a regra com fonte desconhecida (por exemplo, um parecer do próprio aluno) como se fosse só de "normas completas": numa microentidade ela some da revisão sem aviso. A RTC não copia isso: a regra de família desconhecida nunca é descartada em silêncio. Avisar a F79 s2.
