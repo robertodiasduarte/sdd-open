@@ -207,7 +207,7 @@ class AT002Manifest(Lint):
         self.git(r, "symbolic-ref", "HEAD", "refs/heads/frente")
         for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py"):
             self.copia(s, r)
-        self.escreve(r, "sdd/bin/report-lint.py", "import sys\nsys.exit(0)\n")
+        self.escreve(r, "sdd/bin/report-lint.py", "import sys\nsys.exit(0)\n" + ler(RAIZ / "sdd/bin/report-lint.py"))
         self.escreve(r, ".gitignore", ".verde\ngate.calls\n")
         self.escreve(r, D_DRIVE, define_drive())
         self.escreve(r, "sdd/features/DESIGN_F.md", texto)

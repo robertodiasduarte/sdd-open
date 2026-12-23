@@ -53,6 +53,15 @@
 
 **Context:** {Why this decision was needed}
 
+**Premissas:** (só quando a decisão depende de comportamento externo ou de dado; senão, `nenhuma`)
+- {o que a decisão supõe} — origem: codigo `{arquivo:linha}` · estado: conferida
+- {o que a decisão supõe} — origem: dados `{a consulta}` · estado: pendente
+
+> Origem: `codigo` com `arquivo:linha`; `dados` com a consulta; `documentado` com o link ou `documento §seção`;
+> `informado` com quem disse e a data. Estado: `conferida` ou `pendente`. Premissa `pendente` numa decisão de risco
+> (migration, edge, cron, escrita em dado de produção, login, dinheiro, dado de terceiros): a `sdd-design` oferece uma
+> sondagem só leitura antes de gravar.
+
 **Choice:** {What we decided to do}
 
 **Rationale:** {Why this is the right choice}
@@ -83,6 +92,20 @@
 | 4 | `{path/to/test}` | Create | {Purpose} | @{agent-name} | 3 |
 
 **Total Files:** {N}
+
+---
+
+## Recuperação
+
+> Exigida **por efeito**, não pelo número de camadas: uma linha para cada linha do manifest em `supabase/migrations/`,
+> em `supabase/functions/` ou no glob `layers: sql:` do `sdd/config.yaml` (o `design-lint.py` reprova a falta), e para
+> todo cron e toda escrita em dado de produção (a skill e o revisor cobram). `#` é o do manifest. Reversível? é `sim`
+> ou `não`; a operação irreversível é aceita com a estratégia escrita em Como desfazer (backup antes, com a
+> restauração conferida; publicação em duas etapas; janela). Sem efeito persistente: `N.A. — <motivo>`.
+
+| # | Efeito | Como desfazer | Reversível? |
+|---|--------|---------------|-------------|
+| {n} | {o que muda e onde: tabela, função, agendamento} | {o comando ou a migration de volta · ou a estratégia} | sim |
 
 ---
 
@@ -200,6 +223,18 @@ Com `false`, não há seção. -->
 |-----------------|-----------------|----------------|
 | {System A} | {REST API / SDK / Queue} | {Method} |
 | {System B} | {REST API / SDK / Queue} | {Method} |
+
+---
+
+## Interfaces entre camadas
+
+> Exigida quando o manifest toca 2 ou mais camadas de `layers:` do `sdd/config.yaml` (o `design-lint.py` reprova a
+> falta): uma linha por fronteira entre as camadas do projeto. Criada em é o `#` do manifest que cria a interface, ou
+> `existente` quando a frente só usa uma que já existia. Com 1 camada, ou `layers:` vazio: `N.A. — <motivo>`.
+
+| Interface | Assinatura | Formato da resposta | Quem chama | Criada em (# do manifest) |
+|-----------|------------|---------------------|------------|---------------------------|
+| {nome da RPC, rota ou função} | {parâmetros e tipos} | {campos e tipos da resposta, e o erro} | {camada e arquivo} | {n} |
 
 ---
 

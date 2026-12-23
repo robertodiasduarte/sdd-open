@@ -284,8 +284,11 @@ for arq, texto in textos:
             violacoes.append("%s:%d — %s" % (arq, n, motivo))
 
         if len(c) < n_cel:
-            acusa("a linha tem %d célula(s) e o cabeçalho que vale para ela tem %d: falta a célula `dano` (e a pasta "
-                  "da revisão, ou a `classe`); este arquivo só tem a tabela do ledger" % (len(c), n_cel))
+            # F88 s3: a célula que falta de fato; o começo "falta a célula" é o que o test_ledger_revisao_lint procura
+            falta = ("falta a célula `classe` (a 8ª, que o cabeçalho de 8 colunas pede)" if len(c) == 7
+                     else "falta a célula `dano` (e a pasta da revisão%s)" % (", ou a `classe`" if n_cel == 8 else ""))
+            acusa("a linha tem %d célula(s) e o cabeçalho que vale para ela tem %d: %s; este arquivo só tem a tabela "
+                  "do ledger" % (len(c), n_cel, falta))
             continue
         if len(c) > n_cel:
             acusa("a linha tem %d células e o cabeçalho que vale para ela tem %d: escape `|` dentro de célula com "

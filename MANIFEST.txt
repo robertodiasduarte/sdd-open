@@ -641,6 +641,11 @@ sdd/fixtures/f88s2/LEDGER_CONTAGEM_ERRADA.md
 sdd/fixtures/f88s2/LEDGER_MISTO.md
 sdd/fixtures/f88s2/cerca-advisor.md
 sdd/fixtures/f88s2/cerca-manifest.md
+sdd/fixtures/f88s3/DESIGN_MIGRATION_COM_RECUPERACAO.md
+sdd/fixtures/f88s3/DESIGN_MIGRATION_SEM_RECUPERACAO.md
+sdd/fixtures/f88s3/projeto/sdd/config.yaml
+sdd/fixtures/f88s3/projeto/sdd/features/DESIGN_DUAS_CAMADAS.md
+sdd/fixtures/f88s3/projeto/sdd/features/DESIGN_DUAS_CAMADAS_SEM_INTERFACES.md
 sdd/fixtures/fluxo/AVALIACAO_ambigua.md
 sdd/fixtures/fluxo/AVALIACAO_needs_work.md
 sdd/fixtures/fluxo/AVALIACAO_pass.md
@@ -1145,6 +1150,7 @@ tests/test_f87_rtc_review.py
 tests/test_f87_rtc_s4.py
 tests/test_f88_design_conferido.py
 tests/test_f88_s2_classe_condicionais.py
+tests/test_f88_s3_interfaces_recuperacao.py
 tests/test_f97_uma_bateria.py
 .agents/skills/sdd-compartilhar/SKILL.md
 .agents/skills/sdd-compartilhar/evals/cases.json

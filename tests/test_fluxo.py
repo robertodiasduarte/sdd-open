@@ -816,7 +816,8 @@ class Base_Drive(Sandbox):
     def setUp(self):
         super().setUp()
         self.r = self.repo()
-        for s in ("sdd/bin/sdd-fluxo.sh", "sdd/bin/verify-gate.sh", "sdd/bin/design-lint.py"):
+        # F88 s3: o design-lint lê do report-lint ao lado as funções de camadas
+        for s in ("sdd/bin/sdd-fluxo.sh", "sdd/bin/verify-gate.sh", "sdd/bin/design-lint.py", "sdd/bin/report-lint.py"):
             self.copia(s, self.r)
         self.escreve(self.r, "sdd/features/DEFINE_X.md", "# DEFINE\n\n## Verify Gate\n\n```yaml\nverify_gate:\n  kind: test\n  cmd: \"true\"\n  pass_when: \"exit 0\"\n  threshold: \"—\"\n  manual_fallback: \"—\"\n```\n")
         self.escreve(self.r, "sdd/features/DESIGN_X.md", self.DESIGN)

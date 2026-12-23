@@ -740,8 +740,13 @@ def _loop():
                       for ln in led_txt.split("\n") if re.match(r"^\s*\|", ln)))   # como os graves acima (INV-002)
         if meta_sha not in ("", "-") and meta_sha != sha_concl and not aplicada_na_rodada:
             continuar_review = True
-            motivos.append("o DESIGN mudou depois da revisão (design_sha256 do META ≠ o atual) e a rodada %s não "
-                           "tem achado APLICADA: rode a rodada %s" % (rodada, proxima_rodada(rodada)))
+            if meta_sha == "ausente":   # F88 s3: a chave falta; não é um hash diferente
+                motivos.append("o META da revisão não tem a chave deste DESIGN (%s): a revisão leu outro arquivo, e a "
+                               "rodada %s não tem achado APLICADA: rode a rodada %s"
+                               % (chave_design(d_abs, raiz_de(os.path.dirname(d_abs))), rodada, proxima_rodada(rodada)))
+            else:
+                motivos.append("o DESIGN mudou depois da revisão (design_sha256 do META ≠ o atual) e a rodada %s não "
+                               "tem achado APLICADA: rode a rodada %s" % (rodada, proxima_rodada(rodada)))
 
     est, rc = "PRONTO", 0
     if aguarda_recibo:

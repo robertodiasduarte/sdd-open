@@ -26,7 +26,7 @@ def versao(skill: str) -> str:
 
 class Versoes(unittest.TestCase):
     def test_versoes(self):
-        for skill, v in (("sdd-desempenho-banco", "1.0.4"), ("sdd-define", "2.14.0"), ("sdd-design", "2.18.0"),
+        for skill, v in (("sdd-desempenho-banco", "1.0.4"), ("sdd-define", "2.14.0"), ("sdd-design", "2.19.0"),
                          ("sdd-release", "2.34.0")):
             with self.subTest(skill=skill):
                 self.assertEqual(versao(skill), v)

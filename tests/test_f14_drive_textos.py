@@ -204,8 +204,8 @@ class Pacote(unittest.TestCase):
         self.assertEqual(faltam, [])
 
     def test_versoes(self):
-        self.assertIn('version: "1.0.4"', SKILL)
-        self.assertIn("`sdd-drive v1.0.4 · dez/2026", SKILL)
+        self.assertIn('version: "1.1.0"', SKILL)
+        self.assertIn("`sdd-drive v1.1.0 · dez/2026", SKILL)
         self.assertIn('version: "2.34.0"', RELEASE)   # F27; F36 S2
 
     def test_bash_32(self):

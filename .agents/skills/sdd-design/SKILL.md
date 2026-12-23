@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.18.0"
+  version: "2.19.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "2"
@@ -14,9 +14,9 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.18.0 · dez/2026`
+`sdd-design v2.19.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.18.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.19.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -154,11 +154,22 @@ Para cada escolha significativa:
 ### Decision N: {Nome}
 | **Status** | Accepted | · | **Date** | YYYY-MM-DD |
 **Context:** por que a decisão foi necessária
+**Premissas:** - <o que supõe> — origem: codigo `arquivo:linha` · estado: conferida   (ou `nenhuma`)
 **Choice:** o que fazemos
 **Rationale:** por quê
 **Alternatives Rejected:** 1. … — rejeitada porque … · 2. …
 **Consequences:** o trade-off que aceitamos · o que ganhamos
 ```
+
+**Premissas.** Decisão que depende de comportamento externo ou de dado lista, separado do Context, uma premissa por
+linha, com a origem e a evidência da `sdd-investigar` (`codigo` → `arquivo:linha`; `dados` → a consulta; `documentado`
+→ o link ou `documento §seção`; `informado` → quem e a data) e o estado (`conferida` ou `pendente`); senão, `nenhuma`.
+Premissa `pendente` numa decisão de risco (migration, edge, cron, escrita em dado de produção, login, dinheiro, dado
+de terceiros) ⇒ antes de gravar, ofereça a **sondagem só leitura** (`[D1 · não se desfaz]`: usa a credencial do
+banco), com estas travas: mostre a consulta antes de rodar e peça o OK da pessoa; só leitura (nunca grava, apaga nem
+altera esquema); uma consulta por premissa; o resultado só em contagem ou formato, nunca o valor de um registro; a
+credencial de conexão nunca vai ao DESIGN, à consulta mostrada nem ao trace. Recusada ou sem acesso, a premissa fica
+`pendente`; sem banco ou sem terminal, entregue a consulta pronta para a pessoa rodar.
 
 Decisões são permanentes: documente o **porquê**, não só o quê. O título `### Decision N: <nome>` é
 contrato de máquina: o `design-lint.py` o confere e o `bash sdd/bin/docs-extract-decisions.sh` o lê para
@@ -170,7 +181,17 @@ montar o índice `docs/adr/index.md` (um título renomeado tira a decisão do í
 |---|---|---|---|---|
 
 Todo arquivo a criar ou modificar. Sem dependência circular. Cada arquivo deve funcionar
-sozinho.
+sozinho. Nenhuma coluna nova: dois scripts leem estas colunas.
+
+**`## Recuperação`** (logo depois do manifest, `| # | Efeito | Como desfazer | Reversível? |`): exigida por efeito, não
+pelo número de camadas. Uma linha com o `#` do manifest para cada arquivo em `supabase/migrations/`, em
+`supabase/functions/` ou no glob `layers: sql:` (o lint reprova a falta), e para todo cron e toda escrita em dado de
+produção. Reversível? é `sim` ou `não`; a operação irreversível leva a estratégia em Como desfazer (backup antes, com a
+restauração conferida; publicação em duas etapas; janela). Sem efeito: `N.A. — <motivo>`.
+
+**`## Interfaces entre camadas`** (logo depois de Integration Points, `| Interface | Assinatura | Formato da resposta |
+Quem chama | Criada em (# do manifest) |`): exigida quando o manifest toca 2 ou mais camadas de `layers:`; uma linha
+por fronteira, `Criada em` = o `#` que a cria ou `existente`. Com 1 camada: `N.A. — <motivo>`.
 
 ### 4.5. Varredura de landmines (obrigatória, read-only)
 
@@ -265,7 +286,9 @@ descartável e espera o teste do AT vermelho (`web/references/disciplina-de-test
 no cabeçalho, `#` inteiro e único, `**Total Files:**` igual às linhas de dados, dependências pela coluna
 `Dependencies` e sem ciclo); `## Landmines aplicáveis` com linha de tabela ou `0 aplicáveis`; `## Testing Strategy`
 com linha de tabela; o Status começando por `Ready for Build`; `## LLM Prompts` quando o flag que vale é `true`, com o
-inventário completo; nenhum placeholder. Vermelho ⇒ corrija o DESIGN e rode de novo antes de entregar.
+inventário completo; migration ou edge do manifest com a linha em `## Recuperação` (com `#` que existe, Reversível?
+`sim` ou `não` e Como desfazer escrito); 2 ou mais camadas com `## Interfaces entre camadas`; nenhum placeholder. Bloco
+cercado e comentário não contam. Vermelho ⇒ corrija o DESIGN e rode de novo antes de entregar.
 Os `⚠️` não reprovam: item de segurança aplicado no Define sem a seção `## Segurança`, AT do DEFINE que o DESIGN não
 cita, decisão sem algum campo do ADR, documento acima de 800 linhas. Trate cada um e rode de novo.
 
@@ -324,6 +347,8 @@ e pare no exit 40, repassando a parada que ele imprime. Se a revisão é exigida
 [ ] Code patterns prontos para copiar; patterns citados na forma canônica e patterns-lint.sh --design sai 0, ou candidato registrado
 [ ] CONTEXTO de domínio lido (se citado) e --validade rodado; nenhum papel de surface em aberto
 [ ] Landmines: entrada inteira aberta para cada LM do --grep
+[ ] Premissas com origem e estado nas decisões que dependem de fora; sondagem oferecida, com as travas, na pendente de risco
+[ ] ## Recuperação para cada efeito persistente; ## Interfaces entre camadas com 2+ camadas (ou N.A. com motivo)
 [ ] Estratégia de testes cobre todos os ATs
 [ ] LLM Prompts: se true, inventário 100% + contrato por linha; se false, re-check com zero hits
 [ ] ## Segurança com os 5 itens; cada item aplicado no Define com o "evitar" da ficha como decisão deste projeto

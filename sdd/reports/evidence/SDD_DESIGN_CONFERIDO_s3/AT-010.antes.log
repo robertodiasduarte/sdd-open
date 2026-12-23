@@ -1,0 +1,8 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at010 test_f88_s3_interfaces_recuperacao)
+# árvore de antes: HEAD e2f9fa35 (DESIGN concluído, sem o código da s3), com o teste e as fixtures novos copiados
+FAIL: test_at010_a_celula_que_falta (test_f88_s3_interfaces_recuperacao.AT010Ledger.test_at010_a_celula_que_falta) (caso='7 sob 8')
+FAIL: test_at010_chave_ausente_e_hash_diferente (test_f88_s3_interfaces_recuperacao.AT010Loop.test_at010_chave_ausente_e_hash_diferente) (caso='outro DESIGN')
+FAIL: test_at010_nota_do_advisor_ledger_no_template_web (test_f88_s3_interfaces_recuperacao.AT010NotaWeb.test_at010_nota_do_advisor_ledger_no_template_web)
+Ran 3 tests in 0.304s
+FAILED (failures=3)
+[exit=1]

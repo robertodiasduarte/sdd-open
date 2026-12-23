@@ -1,0 +1,17 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k at002 test_f88_s3_interfaces_recuperacao)
+# árvore de antes: HEAD e2f9fa35 (DESIGN concluído, sem o código da s3), com o teste e as fixtures novos copiados
+ERROR: test_at002_report_lint_normaliza_o_caminho_da_celula (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_report_lint_normaliza_o_caminho_da_celula)
+FAIL: test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal) (caminho='.\\supabase\\migrations\\1.sql')
+FAIL: test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal) (caminho='./supabase/./migrations/1.sql')
+FAIL: test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal) (caminho='supabase/migrations/../migrations/1.sql')
+FAIL: test_at002_config_achado_e_ilegivel_reprova (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_config_achado_e_ilegivel_reprova)
+FAIL: test_at002_fixtures_e_cada_linha_sem_recuperacao_com_o_numero_e_o_caminho (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_fixtures_e_cada_linha_sem_recuperacao_com_o_numero_e_o_caminho)
+FAIL: test_at002_glob_sql_do_projeto (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_glob_sql_do_projeto)
+FAIL: test_at002_report_lint_sem_as_funcoes_reprova_sem_rodar_o_falso (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_report_lint_sem_as_funcoes_reprova_sem_rodar_o_falso)
+FAIL: test_at002_so_migration_so_edge_e_com_config_de_1_camada (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_so_migration_so_edge_e_com_config_de_1_camada) (caso='só migration', config=False)
+FAIL: test_at002_so_migration_so_edge_e_com_config_de_1_camada (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_so_migration_so_edge_e_com_config_de_1_camada) (caso='só migration', config=True)
+FAIL: test_at002_so_migration_so_edge_e_com_config_de_1_camada (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_so_migration_so_edge_e_com_config_de_1_camada) (caso='só edge', config=False)
+FAIL: test_at002_so_migration_so_edge_e_com_config_de_1_camada (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_so_migration_so_edge_e_com_config_de_1_camada) (caso='só edge', config=True)
+Ran 7 tests in 0.396s
+FAILED (failures=11, errors=1)
+[exit=1]

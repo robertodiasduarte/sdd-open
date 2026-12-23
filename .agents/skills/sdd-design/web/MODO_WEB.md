@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Design
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-design v2.18.0 · dez/2026`
+`sdd-design v2.19.0 · dez/2026`
 
 ## Quick start
 
@@ -223,14 +223,9 @@ Evitar nova abstração quando uma estrutura existente atende ao requisito.
 
 ### 7. Documentar Key Decisions como ADRs inline
 
-Para cada decisão significativa, registrar:
-- Status;
-- Date;
-- Context;
-- Choice;
-- Rationale;
-- Alternatives Rejected;
-- Consequences.
+Para cada decisão significativa, registrar Status, Date, Context, Premissas, Choice, Rationale, Alternatives Rejected e Consequences.
+
+Premissas: na decisão que depende de comportamento externo ou de dado, uma por linha, com origem (`codigo`, `dados`, `documentado`, `informado`, cada uma com a sua evidência) e estado (`conferida` ou `pendente`); senão, `nenhuma`. Premissa `pendente` numa decisão de risco: ofereça a sondagem só leitura antes de gravar, com as travas de `references/design-protocol.md` (Gate de decisão).
 
 Registrar decisões que mudam arquitetura, custo de manutenção, contratos, dados, deployment, segurança ou testabilidade.
 
@@ -242,13 +237,9 @@ Quando a escolha vier diretamente do DEFINE, preservar a decisão e explicar ape
 
 Listar todos os arquivos que o Build deverá criar, modificar ou excluir.
 
-Cada linha deve conter:
-- número;
-- caminho;
-- ação;
-- propósito;
-- owner/agent;
-- dependências.
+Cada linha deve conter número, caminho, ação, propósito, owner/agent e dependências; nenhuma coluna a mais.
+
+Logo depois do manifest, `## Recuperação` (`| # | Efeito | Como desfazer | Reversível? |`): uma linha por migration, edge function, cron ou escrita em dado de produção do manifest, com a estratégia na irreversível (`references/design-protocol.md`, Gate do File Manifest); sem efeito, `N.A. — <motivo>`.
 
 Regras:
 - usar caminhos reais do projeto quando disponíveis;
@@ -323,6 +314,8 @@ Para cada integração externa, registrar:
 Não inventar credenciais, endpoints ou limites.
 
 Se não houver integrações, usar `None`.
+
+Logo depois, `## Interfaces entre camadas` quando o manifest toca 2 ou mais camadas do projeto: uma linha por fronteira (`references/design-protocol.md`, Gate de operabilidade); com 1 camada, `N.A. — <motivo>`.
 
 ### 13. Planejar Testing Strategy
 
@@ -450,11 +443,12 @@ Antes de marcar `Ready for Build`:
 - [ ] Contexto técnico observado ou explicitamente confirmado.
 - [ ] Architecture Overview claro, com o diagrama num bloco ```` ```text ````.
 - [ ] Components coerentes com o diagrama.
-- [ ] Decisões significativas documentadas com racional.
+- [ ] Decisões significativas documentadas com racional; premissas com origem e estado; sondagem só leitura oferecida, com as travas, na pendente de risco.
 - [ ] Alternatives Rejected e Consequences registradas nas decisões relevantes.
 - [ ] File Manifest completo, com testes/configuração quando aplicável.
 - [ ] Paths não foram falsamente apresentados como observados.
 - [ ] Dependências do File Manifest não são circulares; `Total Files` é igual ao número de linhas do manifest.
+- [ ] `## Recuperação` para cada efeito persistente; `## Interfaces entre camadas` com 2+ camadas (ou `N.A. — <motivo>`).
 - [ ] Toda decisão tem os rótulos do asset (Status, Context, Choice, Rationale, Alternatives Rejected, Consequences).
 - [ ] Requirements Traceability liga cada AT e cada MUST a um componente ou arquivo.
 - [ ] Code Patterns citam o padrão existente (`patterns/<x>.md §Esqueleto` ou `arquivo:linha`); snippet só sem padrão, copy-paste ready e compatível com a stack.

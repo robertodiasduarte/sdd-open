@@ -123,6 +123,19 @@ Uma decisão significativa deve responder:
 
 Se uma decisão já veio fechada do DEFINE, não fabricar debate; indicar sua origem e documentar impacto técnico.
 
+Premissas da decisão (o que ela supõe sobre código, dado ou serviço), separadas do Context, uma por linha:
+- origem e evidência: `codigo` com `arquivo:linha`; `dados` com a consulta; `documentado` com o link ou `documento §seção`; `informado` com quem disse e a data;
+- estado: `conferida` ou `pendente`;
+- sem premissa: `nenhuma`.
+
+Premissa `pendente` numa decisão de risco (migration, edge, cron, escrita em dado de produção, login, dinheiro, dado de terceiros): antes de gravar, ofereça uma sondagem só leitura, como pergunta `[D1 · não se desfaz]` (usa a credencial do banco), com estas travas:
+- mostrar a consulta antes de rodar e pedir o OK da pessoa;
+- só leitura: nunca grava, apaga nem altera esquema;
+- uma consulta por premissa;
+- resultado só em contagem ou formato, nunca o valor de um registro;
+- a credencial de conexão nunca vai ao DESIGN, à consulta mostrada nem ao registro da sessão;
+- recusada ou sem acesso, a premissa fica `pendente`; sem banco ou sem terminal, entregar a consulta pronta para a pessoa rodar.
+
 ## Gate do File Manifest
 
 Todo item deve ter:
@@ -135,6 +148,11 @@ Todo item deve ter:
 Incluir testes e artefatos auxiliares necessários ao Build.
 
 A graph de dependências deve ser acíclica.
+
+Logo depois do manifest, `## Recuperação`, tabela separada ligada pelo `#`: `| # | Efeito | Como desfazer | Reversível? |`.
+- Exigida por efeito, não pelo número de camadas: toda linha do manifest em `supabase/migrations/` ou `supabase/functions/` (ou na pasta de migrations da configuração do projeto), todo cron e toda escrita em dado de produção.
+- `Reversível?` é `sim` ou `não`; a operação irreversível é aceita com a estratégia escrita em `Como desfazer`: backup antes, com a restauração conferida; publicação em duas etapas; janela.
+- Sem efeito persistente: `N.A. — <motivo>`.
 
 ## Gate de snippets
 
@@ -156,6 +174,8 @@ Cobrir:
 - observability.
 
 Design pronto para Build não pode depender de “resolver depois” um comportamento que mude arquitetura.
+
+Quando o manifest toca 2 ou mais camadas do projeto (as `layers:` da configuração), `## Interfaces entre camadas` logo depois de Integration Points: `| Interface | Assinatura | Formato da resposta | Quem chama | Criada em (# do manifest) |`, uma linha por fronteira; `Criada em` é o `#` que cria a interface, ou `existente`. Com 1 camada: `N.A. — <motivo>`.
 
 ## Gate de conclusão
 
