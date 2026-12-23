@@ -137,8 +137,9 @@ N/A: slot vazio.
 | 4 (sessão, Verify Gate completo, `0ceb8483`) | 4817 | 2 (11 pulados) | `test_ledger_revisao_lint`: a mensagem da linha curta perdeu o texto "falta a célula `dano`" (Issues 8); `test_python_resolver.Limpeza`: a guarda do `rm` da sessão do Claude, que passa no Terminal |
 | 5 (sessão, os 3 módulos do lint e da F88) | 96 | 0 | a mensagem voltou a trazer o texto antigo |
 | 6 (Terminal do Roberto, `4a2eebf2`, o código final) | suíte inteira | 0 | exit 0: `evidence/SDD_DESIGN_CONFERIDO_s2/GATE-terminal.txt` |
+| 8 (Terminal do Roberto, `14943e28`: o código final com a main da v2.69.1) | 4905 | 0 (12 pulados) | exit 0: `evidence/SDD_DESIGN_CONFERIDO_s2/GATE-terminal.txt` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** a rodada 4 na sessão deu 2 falhas, uma consertada e outra do ambiente; a rodada 6, no Terminal do Roberto (2026-12-23, sobre `4a2eebf2`, o código final), deu exit 0 · trecho em `evidence/SDD_DESIGN_CONFERIDO_s2/GATE-terminal.txt`.
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** a rodada 4 na sessão deu 2 falhas, uma consertada e outra do ambiente; a rodada 6, no Terminal do Roberto (2026-12-23, sobre `4a2eebf2`, o código final), deu exit 0; a rodada 8, no Terminal do Roberto (2026-12-23, sobre `14943e28`, o código final com a main da v2.69.1), deu 4905 testes, 0 falhas, exit 0 · trechos em `evidence/SDD_DESIGN_CONFERIDO_s2/GATE-terminal.txt`. Depois dela a main ganhou a v2.70.0 da F87 (merge `79c1d82b`, sem arquivo de código em comum; só o `MANIFEST.txt`, juntado pelo git) e a árvore juntada rodou as conferências rápidas e os módulos vizinhos na sessão; a suíte inteira dela roda na CI da release antes de publicar.
 
 **Status:** ✅ Pass
 

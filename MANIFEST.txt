@@ -1143,6 +1143,7 @@ tests/test_f87_rtc_bases.py
 tests/test_f87_rtc_review.py
 tests/test_f87_rtc_s4.py
 tests/test_f88_design_conferido.py
+tests/test_f88_s2_classe_condicionais.py
 .agents/skills/sdd-compartilhar/SKILL.md
 .agents/skills/sdd-compartilhar/evals/cases.json
 .agents/skills/sdd-compartilhar/manifest.json
@@ -1157,4 +1158,3 @@ tests/test_f88_design_conferido.py
 .agents/skills/sdd-compartilhar/scripts/recorte.py
 tests/biblioteca_falsa.py
 tests/test_f80_compartilhar.py
-tests/test_f88_s2_classe_condicionais.py

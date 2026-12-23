@@ -3,3 +3,14 @@ $ caffeinate -i bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFE
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
 RESULTADO: VERDE
 → siga para o próximo passo.
+
+$ caffeinate -i bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s2.md; echo gate=$?
+# Terminal do Roberto, 2026-12-23, sobre 14943e28 (o código final com a main da v2.69.1); o fim da saída, colado por ele
+   │ PASS: check-versions — 30 skills com versão coerente, comparadas a origin/main.
+   │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+   │ Ran 70 tests in 59.903s
+   │ OK
+   │ Ran 4905 tests in 4953.887s
+   │ OK (skipped=12)
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
