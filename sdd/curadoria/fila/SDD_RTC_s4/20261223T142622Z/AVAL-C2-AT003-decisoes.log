@@ -1,0 +1,60 @@
+$ rm -rf c3 && cp -Rp c1 c3 && /usr/bin/python3 -B at003.py c3/proj c3/semente.json; echo "## log e índice"; tail -12 c3/proj/sdd/kb/rtc-documentos-fiscais/log.md; sed -n "/^## Alterado/,/^## O que/p" c3/proj/sdd/kb/rtc-documentos-fiscais/index.md; echo "## molde x registro (cabeçalho)"; diff <(sed -n "1,/^| quando/p" $OPEN/.agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md | head -40) <(sed -n "1,/^| quando/p" c3/proj/sdd/RTC_SEMENTE.md | head -40) && echo cabeçalho igual ao molde
+## trazer família NFE (mudada)
+RESULTADO: FAMÍLIA TRAZIDA — rtc-documentos-fiscais/alcance.json:NFE | [rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/alcance.json sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md
+campos do topo iguais: True
+  NFE MUDOU | = semente: True
+  NFSE igual | = semente: True
+nº famílias antes/depois: 2 2
+registro nasceu; linhas de decisão: 1
+## rtc-documentos-fiscais/tabelas/2027-02-02/t3.json trazer
+RESULTADO: TABELA TRAZIDA — rtc-documentos-fiscais/tabelas/2027-02-02/t3.json | [rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md sdd/kb/rtc-documentos-fiscais/tabelas/2027-02-02/t3.json
+  linhas anteriores idênticas e na mesma ordem: True | +linhas: 1
+  prefixo do registro anterior preservado byte a byte: True
+  nova: | 2027-03-02T12:00Z | rtc-documentos-fiscais/tabelas/2027-02-02/t3.json | rtc-documentos-fiscais | trazer | Av | a8e95a92049045b90ea5cb8e3b38234b42ab699b16000f9e6848b4109f54898a | — | a8e95a92049045b90ea5cb8e3b38234b42ab699b16000f9e6848b4109f54898a | — |
+## rtc-legislacao/alcance.json:LC-2 recusar --motivo não uso
+RESULTADO: RECUSA REGISTRADA — rtc-legislacao/alcance.json:LC-2 | [rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+  linhas anteriores idênticas e na mesma ordem: True | +linhas: 1
+  prefixo do registro anterior preservado byte a byte: True
+  nova: | 2027-03-02T12:00Z | rtc-legislacao/alcance.json:LC-2 | rtc-legislacao | recusar | Av | 27cd360d4aa8b0dbaa206b816a8a4faa3ccc26253bc020a8926197bf06f4f23f | — | — | não uso |
+## LC-1-ART-5 adiar
+RESULTADO: ADIADA — LC-1-ART-5 | [rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+  linhas anteriores idênticas e na mesma ordem: True | +linhas: 1
+  prefixo do registro anterior preservado byte a byte: True
+  nova: | 2027-03-02T12:00Z | LC-1-ART-5 | rtc-legislacao | adiar | Av | 8f580a47760cb52db9f593c905b96365d9a07ea7e9e7747c28c9c36557bb77ce | — | — | — |
+## LC-1-ART-4 trazer
+RESULTADO: REGRA TRAZIDA — LC-1-ART-4 | [rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-legislacao/index.md sdd/kb/rtc-legislacao/log.md sdd/kb/rtc-legislacao/rules/LC-1-ART-4.md
+  linhas anteriores idênticas e na mesma ordem: True | +linhas: 1
+  prefixo do registro anterior preservado byte a byte: True
+  nova: | 2027-03-02T12:00Z | LC-1-ART-4 | rtc-legislacao | trazer | Av | 012f9614b2088ec4b5f7ced167ff870cd979a99bfe3e5de20e975b02acc1a200 | 07b97aeef8e4db6ea1adde5de23867db817fbadd5bd7082caf5c0d98af8d830d | 012f9614b2088ec4b5f7ced167ff870cd979a99bfe3e5de20e975b02acc1
+t3 = semente: True
+LC-2 não entrou no alcance (recusada): True
+## log e índice
+
+## [2027-03-02] ingerir | Família da semente sdd-rtc-review 1.2.0: rtc-documentos-fiscais/alcance.json:NFE
+
+- arquivos: alcance.json, index.md
+- antes: rtc-documentos-fiscais/alcance.json:NFE f6a9eb4fc82ce7cad3ccc1f126e140d0a48010996cc4357bee0f860539b72229
+- decisão do aluno: trazer (Av, 2027-03-02T12:00Z)
+
+## [2027-03-02] ingerir | Tabela da semente sdd-rtc-review 1.2.0: rtc-documentos-fiscais/tabelas/2027-02-02/t3.json
+
+- arquivos: tabelas/2027-02-02/t3.json, index.md
+- antes: rtc-documentos-fiscais/tabelas/2027-02-02/t3.json —
+- decisão do aluno: trazer (Av, 2027-03-02T12:00Z)
+## Alterado desde a última revisão
+
+Nenhum arquivo alterado desde a última revisão.
+- alcance.json — 2027-03-02 (ingerir)
+- tabelas/2027-02-02/t3.json — 2027-03-02 (ingerir)
+
+## O que este domínio NÃO cobre
+## molde x registro (cabeçalho)
+31a32,36
+> | 2027-03-02T12:00Z | rtc-documentos-fiscais/alcance.json:NFE | rtc-documentos-fiscais | trazer | Av | 73927aa112a99d9ca7c8a07786dc02072d9e3c51483b3935bbba91f3e81fc838 | f6a9eb4fc82ce7cad3ccc1f126e140d0a48010996cc4357bee0f860539b72229 | 73927aa112a99d9ca7c8a07786dc02072d9e3c51483b3935bbba91f3e81fc838 | — |
+> | 2027-03-02T12:00Z | rtc-documentos-fiscais/tabelas/2027-02-02/t3.json | rtc-documentos-fiscais | trazer | Av | a8e95a92049045b90ea5cb8e3b38234b42ab699b16000f9e6848b4109f54898a | — | a8e95a92049045b90ea5cb8e3b38234b42ab699b16000f9e6848b4109f54898a | — |
+> | 2027-03-02T12:00Z | rtc-legislacao/alcance.json:LC-2 | rtc-legislacao | recusar | Av | 27cd360d4aa8b0dbaa206b816a8a4faa3ccc26253bc020a8926197bf06f4f23f | — | — | não uso |
+> | 2027-03-02T12:00Z | LC-1-ART-5 | rtc-legislacao | adiar | Av | 8f580a47760cb52db9f593c905b96365d9a07ea7e9e7747c28c9c36557bb77ce | — | — | — |
+> | 2027-03-02T12:00Z | LC-1-ART-4 | rtc-legislacao | trazer | Av | 012f9614b2088ec4b5f7ced167ff870cd979a99bfe3e5de20e975b02acc1a200 | 07b97aeef8e4db6ea1adde5de23867db817fbadd5bd7082caf5c0d98af8d830d | 012f9614b2088ec4b5f7ced167ff870cd979a99bfe3e5de20e975b02acc1a200 | vence a interpretação adotada B |
+36d40
+< o código do item e a data e a hora da troca.
+(saída do `head`: 1; o exit do comando não foi gravado nesta sondagem do avaliador)

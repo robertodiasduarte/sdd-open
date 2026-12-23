@@ -1,0 +1,15 @@
+$ OPEN=$OPEN bash trava.sh
+  → outro decidir está gravando nesta base agora
+  → → espere ele terminar e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+  → outro decidir está gravando nesta base agora
+  → → espere ele terminar e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+  → outro decidir está gravando nesta base agora
+  → → espere ele terminar e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+trava.sh: line 8: 82075 Terminated: 15          /usr/bin/python3 -c "
+import fcntl,os,time,sys;fd=os.open(sys.argv[1],os.O_RDONLY);fcntl.flock(fd,fcntl.LOCK_EX);open(sys.argv[2],'w').write('ok');time.sleep(20)" c11/proj/sdd trava.ok

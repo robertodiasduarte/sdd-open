@@ -1,0 +1,62 @@
+$ for c in proprio dotdot abs; do echo "## semente com caminho ruim: $c"; OPEN=$OPEN RTC_SEMENTE=c6$c/s.json /usr/bin/python3 -B pr.py c6$c/proj -- decidir c6$c/proj LC-9-ART-9 trazer --quem Av --quando 2027-03-02T12:00Z; done; ls /tmp/aval-abs.md fora.md ../fora.md 2>&1 | head -3; echo "## alcance.json do aluno não é JSON"; OPEN=$OPEN RTC_SEMENTE=c6json/s.json /usr/bin/python3 -B pr.py c6json/proj -- decidir c6json/proj rtc-documentos-fiscais/alcance.json:NFSE trazer --quem Av --quando 2027-03-02T12:00Z; echo "## prefixo repetido"; OPEN=$OPEN RTC_SEMENTE=c6dup/s.json /usr/bin/python3 -B pr.py c6dup/proj -- decidir c6dup/proj rtc-documentos-fiscais/alcance.json:NFSE trazer --quem Av --quando 2027-03-02T12:00Z; echo "## item fora das novidades"; OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj LC-9-ART-1 trazer --quem Av --quando 2027-03-02T12:00Z; OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj rtc-documentos-fiscais/alcance.json:NFE trazer --quem Av --quando 2027-03-02T12:00Z; OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj rtc-documentos-fiscais/tabelas/2026-11-01/x1.json trazer --quem Av --quando 2027-03-02T12:00Z; echo "## recusar sem motivo"; OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj rtc-legislacao/alcance.json:LC-8 recusar --quem Av --quando 2027-03-02T12:00Z; OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj rtc-documentos-fiscais/tabelas/2027-03-01/x3.json recusar --motivo "   " --quem Av --quando 2027-03-02T12:00Z
+## semente com caminho ruim: proprio
+  → caminho recusado na semente: rtc-proprio/rules/X.md
+  → nada foi gravado; reinstale a skill
+RESULTADO: SEMENTE FORA DA FORMA
+[rc=64] [mudados no projeto: 0] 
+## semente com caminho ruim: dotdot
+  → caminho recusado na semente: rtc-legislacao/../../../fora.md
+  → nada foi gravado; reinstale a skill
+RESULTADO: SEMENTE FORA DA FORMA
+[rc=64] [mudados no projeto: 0] 
+## semente com caminho ruim: abs
+  → caminho recusado na semente: /tmp/aval-abs.md
+  → nada foi gravado; reinstale a skill
+RESULTADO: SEMENTE FORA DA FORMA
+[rc=64] [mudados no projeto: 0] 
+ls: ../fora.md: No such file or directory
+ls: /tmp/aval-abs.md: No such file or directory
+ls: fora.md: No such file or directory
+## alcance.json do aluno não é JSON
+  → o seu alcance.json de rtc-documentos-fiscais não é JSON válido (Expecting value: line 1 column 17 (char 16))
+  → → corrija-o e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## prefixo repetido
+  → o seu alcance.json de rtc-documentos-fiscais tem prefixo repetido: NFE
+  → → corrija-o e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item fora das novidades
+Traceback (most recent call last):
+  File "<projeto>/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 142, in <module>
+    main(sys.argv[1:])
+  File "<projeto>/.agents/skills/sdd-rtc-review/scripts/rtc_review.py", line 132, in main
+    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))
+  File "<projeto>/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 3429, in main
+    verbo(argv[1:])
+  File "<projeto>/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2979, in cmd_decidir
+    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)
+  File "<projeto>/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py", line 2979, in <genexpr>
+    dono = next((x["id"] for x in itens if any(c["id"] == rid for c in x["cadeia"])), None)
+KeyError: 'cadeia'
+[rc=1] [mudados no projeto: 0] 
+  → rtc-documentos-fiscais/alcance.json:NFE não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+  → rtc-documentos-fiscais/tabelas/2026-11-01/x1.json não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## recusar sem motivo
+  → recusar pede --motivo <texto>: o motivo fica em sdd/RTC_SEMENTE.md
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+  → recusar pede --motivo <texto>: o motivo fica em sdd/RTC_SEMENTE.md
+  → → corrija e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 

@@ -1,0 +1,7 @@
+$ cd $SCRATCH/aval && test -f tests/test_f87_rtc_s4.py && for n in $(seq -w 1 14); do grep -qE 'def test_at0'$n'_' tests/test_f87_rtc_s4.py || { echo sem teste: AT-0$n; exit 1; }; done && PYTHONIOENCODING=cp1252 /usr/bin/python3 -B -m unittest tests.test_f87_rtc_s4; echo "exit=$?"
+ssssssssssssss
+----------------------------------------------------------------------
+Ran 14 tests in 0.000s
+
+OK (skipped=14)
+exit=0

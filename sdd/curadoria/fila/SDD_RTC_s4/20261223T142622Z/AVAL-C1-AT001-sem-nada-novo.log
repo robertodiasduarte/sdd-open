@@ -1,0 +1,8 @@
+$ OPEN=$OPEN RTC_SEMENTE=c0/s.json /usr/bin/python3 -B pr.py c0/proj -- instalar c0/proj; OPEN=$OPEN RTC_SEMENTE=c0/s.json /usr/bin/python3 -B pr.py c0/proj -- novidades c0/proj
+  → o projeto já tem 2 base(s) RTC: a skill nunca sobrescreve a sua base; nada foi copiado
+  → a semente desta versão não traz regra, família nem tabela nova ou mudada em relação à sua base
+RESULTADO: BASE JÁ INSTALADA
+[rc=0] [mudados no projeto: 0] 
+  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada
+RESULTADO: SEM NOVIDADES
+[rc=0] [mudados no projeto: 0] 

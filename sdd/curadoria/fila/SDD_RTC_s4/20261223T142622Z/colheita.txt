@@ -1,0 +1,29 @@
+DELTA LM-061 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_RTC_s4.md:327 · fp=42561ddfbf,7c3a029135
+DELTA LM-038 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_RTC_s4.md:328 · fp=7f9b4df7d4,4150b997e8
+DELTA LM-042 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_RTC_s4.md:329 · fp=5853dbcacd,dd633f7a7e
+DELTA LM-014 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_RTC_s4.md:330 · fp=7c9e0a2816,d6493a4d42
+DELTA LM-030 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_RTC_s4.md:330 · fp=2952438f74,57b8fce1bb
+DELTA LM-064 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_RTC_s4.md:331 · fp=79200232c8,3bef2fbee7
+DELTA LM-081 ajudou+1 · conf=2026-12-23 · evidencia=DESIGN_SDD_RTC_s4.md:332 · fp=00b8c352bf,ade000380a
+DELTA LM-037 ajudou+1 · conf=2026-12-23 · evidencia=BUILD_REPORT_SDD_RTC_s4.md:49 · fp=3d7fba6548
+DELTA LM-012 ajudou+1 · conf=2026-12-23 · evidencia=BUILD_REPORT_SDD_RTC_s4.md:54 · fp=eef769d9ab
+SUGESTAO mordeu? LM-005 — termo `conserto` em BUILD_REPORT_SDD_RTC_s4.md:203 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=091516e6f5
+SUGESTAO mordeu? LM-040 — termo `avaliador` em BUILD_REPORT_SDD_RTC_s4.md:203 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=4181ab3aa9,04217cac69,a8217a9a4c
+SUGESTAO mordeu? LM-050 — termo `Verify Gate` em BUILD_REPORT_SDD_RTC_s4.md:235 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=9d4c064456
+SUGESTAO mordeu? LM-065 — termo `contexto fresco` em BUILD_REPORT_SDD_RTC_s4.md:328 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=7e8d7ed890
+SUGESTAO mordeu? LM-074 — termo `contexto fresco` em BUILD_REPORT_SDD_RTC_s4.md:328 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=17ca49a955
+CANDIDATO #1 → LM-094 · secao=Reviews / harness · sup=`arquivo do aluno` `UTF-8` `cp1252` `UnicodeDecodeError` `ler()` · evidencia=tests/test_f87_rtc_s4.py (Avaliador2: test_a6_alcance_do_aluno_fora_de_utf8_diz_o_que_corrigir, test_a6_tabela_do_aluno_fora_de_utf8_diz_o_que_corrigir) · fp=34a2337941
+   delta: ADD Reviews / harness :: sup: `arquivo do aluno` `UTF-8` `cp1252` `UnicodeDecodeError` `ler()` :: Leitura de arquivo que o aluno edita (JSON, tabela, regra) com `open(..., encoding="utf-8")` fora do `try` que trata o conteúdo inválido dá Traceback quando o arquivo foi salvo em cp1252 no Windows: o `except ValueError` do `json.loads` não cobre a leitura. **Do instead:** ler o arquivo do aluno por um helper que devolve (texto, erro) e transforma `UnicodeDecodeError` em "não está em UTF-8: salve-o como UTF-8"; uma fixture em cp1252 com acento por tipo de arquivo. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-095 · secao=Reviews / harness · sup=`nome de arquivo vira id` `semente` `ficha` `comando sugerido` · evidencia=tests/test_f87_rtc_s4.py (RevisaoExterna1 test_r4_prefixo_com_quebra_de_linha_nao_sai_da_ficha, RevisaoExterna5 test_r1_e_r7_tabela_com_nome_fora_da_forma_nao_vira_ficha, Avaliador2 test_a7_titulo_da_regra_sem_controle_cru_nem_c1) · fp=644d5f9d44
+   delta: ADD Reviews / harness :: sup: `nome de arquivo vira id` `semente` `ficha` `comando sugerido` :: Quando um nome de arquivo ou um prefixo vindo de dado externo (semente, JSON) vira id que aparece na ficha e no comando que o aluno copia, cada rodada da revisão acha um caractere novo (quebra de linha, espaço, `$(`, controle C1). **Do instead:** no 1º desenho, limitar a forma do id a `[A-Za-z0-9][A-Za-z0-9._-]*` na leitura, deixar o que não casa fora da lista com aviso, e testar com espaço, `$(`, quebra de linha e ESC. → ficha: — · promovido_para: —
+SUGESTAO mordeu? LM-081 — termo `origin/main` em AVAL-C2-gate-check-versions-atras-da-main.log:5 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=b27ee7446b,f7a9937420,bdf0f69ca3
+SUGESTAO mordeu? LM-022 — termo `check-versions` em AVALIACAO_SDD_RTC_s4_20261223-1213.md:64 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=e5908915fd
+SUGESTAO mordeu? LM-053 — termo `version` em AVALIACAO_SDD_RTC_s4_20261223-1213.md:64 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=8c2ee6084a
+SUGESTAO mordeu? LM-061 — termo `version` em AVALIACAO_SDD_RTC_s4_20261223-1213.md:64 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=46f214e516
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=9 (ajudou=9 mordeu=0) candidatos=2 rejeitados=0 promocoes=4 sugestoes=9
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

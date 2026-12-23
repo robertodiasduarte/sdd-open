@@ -1,0 +1,10 @@
+$ /usr/bin/python3 -B at012.py; cd $OPEN && git diff --stat origin/main -- .agents/skills/sdd-kb/scripts/validate_kb.py; echo "diff do validate_kb.py contra a main: $(git diff origin/main -- .agents/skills/sdd-kb/scripts/validate_kb.py | wc -l) linha(s)"
+rtc-legislacao real: OK
+rtc-documentos-fiscais real: OK
+sabotagem revisar sem revisor: ["## [2026-12-24] revisar | sem revisor: revisar sem '- revisado por: <nome>, <AAAA-MM-DD>' (edição é ingerir)"]
+sabotagem arquivo tirado da lista: ["## [2026-12-23] ingerir | NFSE-SIMPLES-EMISSOR-NACIONAL: correção do verbo da entrada de 2026-12-20 (F87 s4): rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md fora de 'Alterado desde a última revisão' sem revisão (edição é ingerir)"]
+controle revisar com revisor e lista vazia: OK
+revisado por com nome vazio: ["## [2026-12-24] revisar | conferi: revisar sem '- revisado por: <nome>, <AAAA-MM-DD>' (edição é ingerir)"]
+verbo 'Revisar' maiúsculo sem revisor: OK
+diff do validate_kb.py contra a main:        0 linha(s)
+(saída do `wc`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

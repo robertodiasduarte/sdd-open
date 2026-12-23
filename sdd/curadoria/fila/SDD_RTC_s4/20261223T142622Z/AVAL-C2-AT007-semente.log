@@ -1,0 +1,15 @@
+$ R=$OPEN/.agents/skills/sdd-rtc-review/scripts/rtc_review.py; /usr/bin/python3 -B $R semente c1/mae --saida s7a.json | tail -1; /usr/bin/python3 -B $R semente c1/mae --saida s7b.json | tail -1; cmp s7a.json s7b.json && echo "2 gerações: byte a byte iguais"; /usr/bin/python3 -c "import json;h=json.load(open(\"s7a.json\"))[\"historico\"];[print(\" \",k,len(v)) for k,v in sorted(h.items()) if \"alcance.json:\" in k or \"/tabelas/\" in k]"; echo "## --conferir na semente publicada do Open (só leitura)"; cd $OPEN && /usr/bin/python3 -B $R semente . --conferir | tail -2; git status --short .agents/skills/sdd-rtc-review/semente
+RESULTADO: SEMENTE GERADA — 2 bases, 21 arquivos
+RESULTADO: SEMENTE GERADA — 2 bases, 21 arquivos
+2 gerações: byte a byte iguais
+  rtc-documentos-fiscais/alcance.json:NFE 1
+  rtc-documentos-fiscais/alcance.json:NFSE 1
+  rtc-documentos-fiscais/tabelas/2026-10-01/t1.json 1
+  rtc-documentos-fiscais/tabelas/2026-10-30/t2.json 1
+  rtc-documentos-fiscais/tabelas/2027-02-02/t3.json 1
+  rtc-legislacao/alcance.json:LC-1 1
+  rtc-legislacao/alcance.json:LC-1-ART-3 1
+  rtc-legislacao/alcance.json:LC-2 1
+## --conferir na semente publicada do Open (só leitura)
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 146 arquivos
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

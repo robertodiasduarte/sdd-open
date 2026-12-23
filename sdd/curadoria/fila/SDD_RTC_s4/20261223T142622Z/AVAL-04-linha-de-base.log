@@ -1,0 +1,6 @@
+$ /usr/bin/python3 -B .agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir; echo rc=$?; git grep -n "chega numa versão futura" -- .agents/skills/sdd-rtc-review; test -f tests/test_f87_rtc_s4.py; echo test_f87_rtc_s4_existe_rc=$?
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 146 arquivos
+rc=0
+.agents/skills/sdd-rtc-review/references/procedimento.md:331:chega numa versão futura.
+.agents/skills/sdd-rtc-review/scripts/tema.json:273:    "sem_novidades": "a atualização das bases RTC instaladas chega numa versão futura da skill; a sua base não foi alterada",
+test_f87_rtc_s4_existe_rc=1

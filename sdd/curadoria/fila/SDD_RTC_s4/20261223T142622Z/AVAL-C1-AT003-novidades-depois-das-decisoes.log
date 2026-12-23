@@ -1,0 +1,7 @@
+$ OPEN=$OPEN RTC_SEMENTE=c1a/s.json /usr/bin/python3 -B pr.py c1a/proj -- novidades c1a/proj | grep -E "^(regra|família|tabela) |RESULTADO|rc="; grep -c "^| 2027" c1a/proj/sdd/RTC_SEMENTE.md
+regra 1 de 3 · rtc-legislacao · LC-9-ART-2 — Regra LC-9-ART-2
+regra 2 de 3 · rtc-legislacao · LC-9-ART-3 — Regra LC-9-ART-3
+regra 3 de 3 · rtc-legislacao · LC-9-ART-9 — Regra LC-9-ART-9
+RESULTADO: NOVIDADES — 3 item(ns) para decidir
+[rc=0] [mudados no projeto: 0] 
+5

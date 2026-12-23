@@ -1,0 +1,4 @@
+$ cd $SCRATCH/aval && O=$(PYTHONIOENCODING=cp1252 /usr/bin/python3 -B -m unittest -v tests.test_f87_rtc_s4 2>&1); echo "unittest_rc=$?"; printf "%s\n" "$O" | grep -cE "^test_at0[0-9]{2}_.* \.\.\. skipped"; ! printf "%s\n" "$O" | grep -qE "^test_at0[0-9]{2}_.* \.\.\. skipped"; echo "sonda_rc=$?"
+unittest_rc=0
+14
+sonda_rc=1

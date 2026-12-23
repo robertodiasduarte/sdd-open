@@ -1,0 +1,46 @@
+$ OPEN=$OPEN bash seq.sh c1a; ls c1a/proj/sdd/kb/rtc-documentos-fiscais/tabelas/2027-03-01/; /usr/bin/python3 -c "import json;s=json.load(open(\"c1a/s.json\"));print(\"x3 igual a semente:\", open(\"c1a/proj/sdd/kb/rtc-documentos-fiscais/tabelas/2027-03-01/x3.json\").read()==s[\"arquivos\"][\"rtc-documentos-fiscais/tabelas/2027-03-01/x3.json\"]); print(\"ART-4 igual a semente:\", open(\"c1a/proj/sdd/kb/rtc-legislacao/rules/LC-9-ART-4.md\").read()==s[\"arquivos\"][\"rtc-legislacao/rules/LC-9-ART-4.md\"])"; tail -n 12 c1a/proj/sdd/kb/rtc-documentos-fiscais/log.md; sed -n "/Alterado desde/,/^## O que/p" c1a/proj/sdd/kb/rtc-documentos-fiscais/index.md
+  → ✅ rtc-documentos-fiscais/tabelas/2027-03-01/x3.json trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: TABELA TRAZIDA — rtc-documentos-fiscais/tabelas/2027-03-01/x3.json
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md sdd/kb/rtc-documentos-fiscais/tabelas/2027-03-01/x3.json
+  [registro] linhas removidas/alteradas: 0 · linhas acrescentadas: 1
+    + | 2027-03-02T10:01Z | rtc-documentos-fiscais/tabelas/2027-03-01/x3.json | rtc-documentos-fiscais | trazer | Avaliadora X | 815685f244a05bdc3b8d1e<num>a7f2d2dd9194b7421fd7b2cb7c6e9a | — | 815685f244a05bdc3b8d1e<num>
+  → rtc-legislacao/alcance.json:LC-8 recusada: não volta enquanto a semente trouxer a mesma versão; a sua base não foi alterada
+  → o motivo ficou em sdd/RTC_SEMENTE.md
+RESULTADO: RECUSA REGISTRADA — rtc-legislacao/alcance.json:LC-8
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+  [registro] linhas removidas/alteradas: 0 · linhas acrescentadas: 1
+    + | 2027-03-02T10:02Z | rtc-legislacao/alcance.json:LC-8 | rtc-legislacao | recusar | Avaliadora X | ce1fe3fe60932ad0c9fea072427f<num>f26d649d3b8a09ea54ce1dcc | — | — | nao uso esta familia |
+  → LC-9-ART-9 adiada: volta na próxima revisão; a sua base não foi alterada
+RESULTADO: ADIADA — LC-9-ART-9
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+  [registro] linhas removidas/alteradas: 0 · linhas acrescentadas: 1
+    + | 2027-03-02T10:03Z | LC-9-ART-9 | rtc-legislacao | adiar | Avaliadora X | 202ffea4c6a7e7fd9949011996c54335bfedec9255a25b30d0fd9b223d9d909b | — | — | — |
+  → ✅ LC-9-ART-4 trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — LC-9-ART-4
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-legislacao/index.md sdd/kb/rtc-legislacao/log.md sdd/kb/rtc-legislacao/rules/LC-9-ART-4.md
+  [registro] linhas removidas/alteradas: 0 · linhas acrescentadas: 1
+    + | 2027-03-02T10:04Z | LC-9-ART-4 | rtc-legislacao | trazer | Avaliadora X | 69fecdf156e5524c80186408df46e06919ab8c726b718013fc9b057e4547fcbc | 9bb5a23e4647efbad800634066dcc641e10dd6d449a7ec33557d39ec38806cac | 69fecdf156e5524c80
+x3.json
+x3 igual a semente: True
+ART-4 igual a semente: True
+
+## [2027-03-02] ingerir | Família da semente sdd-rtc-review 1.2.0: rtc-documentos-fiscais/alcance.json:NFSE
+
+- arquivos: alcance.json, index.md
+- antes: rtc-documentos-fiscais/alcance.json:NFSE 7b8a4a8231158896b6e6171ac3c844e9a8c43d7700247a4603cdf14c9f5ac207
+- decisão do aluno: trazer (Avaliadora X, 2027-03-02T10:00Z)
+
+## [2027-03-02] ingerir | Tabela da semente sdd-rtc-review 1.2.0: rtc-documentos-fiscais/tabelas/2027-03-01/x3.json
+
+- arquivos: tabelas/2027-03-01/x3.json, index.md
+- antes: rtc-documentos-fiscais/tabelas/2027-03-01/x3.json —
+- decisão do aluno: trazer (Avaliadora X, 2027-03-02T10:01Z)
+## Alterado desde a última revisão
+
+Nenhum arquivo alterado desde a última revisão.
+- alcance.json — 2027-03-02 (ingerir)
+- tabelas/2027-03-01/x3.json — 2027-03-02 (ingerir)
+
+## O que este domínio NÃO cobre

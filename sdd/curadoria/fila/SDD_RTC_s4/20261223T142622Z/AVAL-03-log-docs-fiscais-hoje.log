@@ -1,0 +1,7 @@
+$ /usr/bin/python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/rtc-documentos-fiscais; echo rc=$?; shasum -a 256 sdd/kb/rtc-documentos-fiscais/log.md; wc -c sdd/kb/rtc-documentos-fiscais/log.md; git log -1 --format=%h -- sdd/kb/rtc-documentos-fiscais/log.md
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 31 source(s), 3 table(s), 0 case(s))
+rc=0
+33bc50d02ed0999b0b1a00a4e1a289156ad92cbe8689c9fd3df45a6f7e0bdc68  sdd/kb/rtc-documentos-fiscais/log.md
+    2514 sdd/kb/rtc-documentos-fiscais/log.md
+4eef9297

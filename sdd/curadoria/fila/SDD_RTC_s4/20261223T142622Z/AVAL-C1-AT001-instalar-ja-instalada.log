@@ -1,0 +1,8 @@
+$ OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- instalar c1/proj
+  → o projeto já tem 2 base(s) RTC: a skill nunca sobrescreve a sua base; nada foi copiado
+  → a semente desta versão traz, em relação à sua base:
+  → rtc-documentos-fiscais: 0 regra(s) nova(s) · 0 mudada(s) · 1 família(s) · 1 tabela(s)
+  → rtc-legislacao: 1 regra(s) nova(s) · 3 mudada(s) · 1 família(s) · 0 tabela(s)
+  → a sua base não foi alterada: veja cada item com `rtc_review.py novidades <raiz>` e decida um por vez com `decidir` (trazer · recusar · adiar)
+RESULTADO: BASE JÁ INSTALADA
+[rc=0] [mudados no projeto: 0] 

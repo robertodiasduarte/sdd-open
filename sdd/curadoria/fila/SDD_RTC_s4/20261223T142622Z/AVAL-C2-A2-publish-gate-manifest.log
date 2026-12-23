@@ -1,0 +1,21 @@
+$ cd $OPEN && grep -nx -e tests/test_f87_rtc_s4.py -e .agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md MANIFEST.txt; P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P; echo "rc publish-gate=$?"
+228:.agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md
+1136:tests/test_f87_rtc_s4.py
+publish-gate — tree: /private<temporario> — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ✅ tree and manifest match in both directions
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+  ✅ docs present, cross-linked, attribution in place
+──────────────────────────────────────────────────────────────────
+✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+rc publish-gate=0
+[exit=0]

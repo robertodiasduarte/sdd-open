@@ -1,0 +1,9 @@
+$ f(){ find $1/proj/sdd/kb/rtc-proprio -type f -exec shasum -a 256 {} + | sed "s# .*rtc-proprio/# #" | sort; }; f c1 > p-antes.txt; cat p-antes.txt; echo "--- c1a (depois de 6 decidir e novidades):"; f c1a | diff p-antes.txt - && echo "rtc-proprio IGUAL (c1a)"; echo "--- interpretação vencida (sha que não é o da base):"; OPEN=$OPEN RTC_SEMENTE=c3/s.json /usr/bin/python3 -B pr.py c3/proj -- novidades c3/proj | grep -A8 "· LC-9-ART-4 —" | grep -E "⚠️|Tipo"; f c3 | grep -v interpretacoes | diff <(grep -v interpretacoes p-antes.txt) - && echo "rtc-proprio (fora a interpretacoes.md editada) IGUAL"
+16257ebf1a59739421ef42478ab39cb23628fea29ec98d1771b7505d0c2e4761 index.md
+1c9a375248a2f1cb75429ac4534ab5c49f3e5aede997072f4e81f3b4a096bc43 interpretacoes.md
+32869de58dd36bcbc<num>bfbb93c4eed7eef2192ec3f45c80eb540eea rules/PROP-9.md
+--- c1a (depois de 6 decidir e novidades):
+rtc-proprio IGUAL (c1a)
+--- interpretação vencida (sha que não é o da base):
+  Tipo: mudada
+rtc-proprio (fora a interpretacoes.md editada) IGUAL

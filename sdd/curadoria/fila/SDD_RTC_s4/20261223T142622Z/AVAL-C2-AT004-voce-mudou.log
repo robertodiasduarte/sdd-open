@@ -1,0 +1,82 @@
+$ rm -rf cm && cp -Rp c-mudou cm && RTC_SEMENTE=cm/semente.json /usr/bin/python3 -B pr.py cm/proj -- novidades cm/proj | grep -E "^(regra|família|tabela) [0-9]|você mudou|Recomendada|mudados"; echo "## trazer NFSE e t1"; for i in rtc-documentos-fiscais/alcance.json:NFSE rtc-documentos-fiscais/tabelas/2026-10-01/t1.json; do RTC_SEMENTE=cm/semente.json /usr/bin/python3 -B pr.py cm/proj -- decidir cm/proj $i trazer --quem Av --quando 2027-03-02T12:00Z | tail -2; done; sed -n "/^## Texto que saiu/,\$p" cm/proj/sdd/RTC_SEMENTE.md; echo "## recusado com o mesmo texto não volta"; rm -rf cm2 && cp -Rp c-mudou cm2 && RTC_SEMENTE=cm2/semente.json /usr/bin/python3 -B pr.py cm2/proj -- decidir cm2/proj rtc-documentos-fiscais/alcance.json:NFSE recusar --motivo "fico com a minha" --quem Av --quando 2027-03-02T12:00Z | tail -1; RTC_SEMENTE=cm2/semente.json /usr/bin/python3 -B pr.py cm2/proj -- novidades cm2/proj | grep -E "^(regra|família|tabela) [0-9]|RESULTADO"
+regra 1 de 9 · rtc-legislacao · LC-1-ART-2 — Regra LC-1-ART-2
+  Recomendada: trazer
+regra 2 de 9 · rtc-legislacao · LC-1-ART-3 — Regra LC-1-ART-3
+  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/RTC_SEMENTE.md.
+  Recomendada: adiar (você mudou a regra: compare com calma)
+regra 3 de 9 · rtc-legislacao · LC-1-ART-4 — Regra LC-1-ART-4
+  Recomendada: trazer
+regra 4 de 9 · rtc-legislacao · LC-1-ART-5 — Regra LC-1-ART-5
+  Recomendada: trazer
+família 5 de 9 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFE — prefixo NFE
+  Recomendada: trazer
+família 6 de 9 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFSE — prefixo NFSE
+  ⚠️ você mudou esta família na sua base. Trazer troca o seu texto; ele fica guardado em sdd/RTC_SEMENTE.md.
+  Recomendada: adiar (você mudou: compare com calma)
+família 7 de 9 · rtc-legislacao · rtc-legislacao/alcance.json:LC-2 — prefixo LC-2
+  Recomendada: trazer
+tabela 8 de 9 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2026-10-01/t1.json — vale a partir de 01/10/2026
+  ⚠️ você mudou esta tabela na sua base. Trazer troca o seu texto; ele fica guardado em sdd/RTC_SEMENTE.md.
+  Recomendada: adiar (você mudou: compare com calma)
+tabela 9 de 9 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-02-02/t3.json — vale a partir de 02/02/2027
+  Recomendada: trazer
+[rc=0] [mudados no projeto: 0] 
+## trazer NFSE e t1
+RESULTADO: FAMÍLIA TRAZIDA — rtc-documentos-fiscais/alcance.json:NFSE
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/alcance.json sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md
+RESULTADO: TABELA TRAZIDA — rtc-documentos-fiscais/tabelas/2026-10-01/t1.json
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md sdd/kb/rtc-documentos-fiscais/tabelas/2026-10-01/t1.json
+## Texto que saiu
+
+Quando trazer troca um item que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco com
+o código do item e a data e a hora da troca.
+
+### rtc-documentos-fiscais/alcance.json:NFSE — texto que saiu em 2027-03-02T12:00Z
+
+````json
+{
+  "prefixo": "NFSE",
+  "regimes": "todos",
+  "documentos": [
+    "nfse",
+    "nenhum"
+  ],
+  "motivo": "exemplo"
+}
+````
+
+### rtc-documentos-fiscais/tabelas/2026-10-01/t1.json — texto que saiu em 2027-03-02T12:00Z
+
+````json
+{
+  "vigencia": {
+    "de": "2026-10-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "TAB-T1",
+    "localizador": "aba 1"
+  },
+  "descricao": "Tabela t1 do aluno",
+  "linhas": [
+    {
+      "codigo": "0"
+    },
+    {
+      "codigo": "1"
+    }
+  ]
+}
+````
+## recusado com o mesmo texto não volta
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+regra 1 de 8 · rtc-legislacao · LC-1-ART-2 — Regra LC-1-ART-2
+regra 2 de 8 · rtc-legislacao · LC-1-ART-3 — Regra LC-1-ART-3
+regra 3 de 8 · rtc-legislacao · LC-1-ART-4 — Regra LC-1-ART-4
+regra 4 de 8 · rtc-legislacao · LC-1-ART-5 — Regra LC-1-ART-5
+família 5 de 8 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFE — prefixo NFE
+família 6 de 8 · rtc-legislacao · rtc-legislacao/alcance.json:LC-2 — prefixo LC-2
+tabela 7 de 8 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2026-10-01/t1.json — vale a partir de 01/10/2026
+tabela 8 de 8 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-02-02/t3.json — vale a partir de 02/02/2027
+RESULTADO: NOVIDADES — 8 item(ns) para decidir
+[exit=0]

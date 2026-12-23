@@ -1,0 +1,22 @@
+$ cd <projeto> && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P; echo "publish_gate_rc=$?"; grep -c -x -F -e tests/test_f87_rtc_s4.py -e .agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md MANIFEST.txt; git ls-files --error-unmatch tests/test_f87_rtc_s4.py .agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md
+publish-gate — tree: <temporario> — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ⛔ undeclared file: tests/test_f87_rtc_s4.py
+  ⛔ undeclared file: .agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+──────────────────────────────────────────────────────────────────
+⛔ publish-gate BLOCKED — fix the findings above. Never retry silently, never loosen a
+   pattern without adding an equivalent one.
+publish_gate_rc=1
+0
+.agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md
+tests/test_f87_rtc_s4.py

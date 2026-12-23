@@ -1,0 +1,2 @@
+$ mkdir -p "$SCRATCH/aval/proj/sdd/RTC_SEMENTE.md" && /usr/bin/python3 -B -c 'import sys,os; sys.path.insert(0,"scripts"); import motor_revisao as m; p=sys.argv[1]; print("isdir", os.path.isdir(p), "pode_gravar", m.pode_gravar(p))' "$SCRATCH/aval/proj/sdd/RTC_SEMENTE.md"
+isdir True pode_gravar True
