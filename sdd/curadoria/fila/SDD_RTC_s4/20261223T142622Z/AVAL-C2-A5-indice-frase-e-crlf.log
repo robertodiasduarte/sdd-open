@@ -1,0 +1,19 @@
+$ rm -rf c5 && cp -Rp c1 c5 && RTC_SEMENTE=c5/semente.json /usr/bin/python3 -B pr.py c5/proj -- decidir c5/proj rtc-documentos-fiscais/alcance.json:NFE trazer --quem Av --quando 2027-03-02T12:00Z && sed -n "/^## Alterado/,/^## O que/p" c5/proj/sdd/kb/rtc-documentos-fiscais/index.md; echo "## base em CRLF"; rm -rf c5c && cp -Rp c1 c5c && for f in c5c/proj/sdd/kb/rtc-documentos-fiscais/index.md c5c/proj/sdd/kb/rtc-documentos-fiscais/log.md; do /usr/bin/python3 -c "import sys;p=sys.argv[1];b=open(p,\"rb\").read().replace(b\"\\r\\n\",b\"\\n\").replace(b\"\\n\",b\"\\r\\n\");open(p,\"wb\").write(b)" $f; done && RTC_SEMENTE=c5c/semente.json /usr/bin/python3 -B pr.py c5c/proj -- decidir c5c/proj rtc-documentos-fiscais/alcance.json:NFE trazer --quem Av --quando 2027-03-02T12:00Z && for f in index.md log.md; do /usr/bin/python3 -c "import sys;b=open(sys.argv[1],\"rb\").read();print(sys.argv[1].split(\"/\")[-1], \"CRLF:\", b.count(b\"\\r\\n\"), \"LF só:\", b.count(b\"\\n\")-b.count(b\"\\r\\n\"))" c5c/proj/sdd/kb/rtc-documentos-fiscais/$f; done
+  → ✅ rtc-documentos-fiscais/alcance.json:NFE trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: FAMÍLIA TRAZIDA — rtc-documentos-fiscais/alcance.json:NFE
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/alcance.json sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md
+## Alterado desde a última revisão
+
+Nenhum arquivo alterado desde a última revisão.
+- alcance.json — 2027-03-02 (ingerir)
+
+## O que este domínio NÃO cobre
+## base em CRLF
+  → ✅ rtc-documentos-fiscais/alcance.json:NFE trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: FAMÍLIA TRAZIDA — rtc-documentos-fiscais/alcance.json:NFE
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/alcance.json sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md
+index.md CRLF: 16 LF só: 2
+log.md CRLF: 5 LF só: 6
+[exit=0]

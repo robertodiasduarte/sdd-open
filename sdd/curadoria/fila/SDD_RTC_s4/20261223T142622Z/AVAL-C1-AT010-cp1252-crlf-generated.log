@@ -1,0 +1,46 @@
+$ bash crlf.sh
+## novidades (cp1252, CRLF, cabeçalho generated)
+regra 1 de 7 · rtc-legislacao · LC-9-ART-2 — Regra LC-9-ART-2
+  Editada por você: não
+regra 2 de 7 · rtc-legislacao · LC-9-ART-3 — Regra LC-9-ART-3
+  Editada por você: sim (LC-9-ART-3)
+regra 3 de 7 · rtc-legislacao · LC-9-ART-4 — Regra LC-9-ART-4
+  Editada por você: não
+regra 4 de 7 · rtc-legislacao · LC-9-ART-9 — Regra LC-9-ART-9
+  Editada por você: não
+família 5 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFSE — prefixo NFSE
+  Editada por você: não
+família 6 de 7 · rtc-legislacao · rtc-legislacao/alcance.json:LC-8 — prefixo LC-8
+  Editada por você: não
+tabela 7 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-03-01/x3.json — vale a partir de 01/03/2027
+  Editada por você: não
+RESULTADO: NOVIDADES — 7 item(ns) para decidir
+[rc=0]
+## decidir LC-9-ART-9 trazer
+RESULTADO: REGRA TRAZIDA — LC-9-ART-9
+[rc=0]
+## decidir LC-9-ART-2 trazer
+RESULTADO: REGRA TRAZIDA — LC-9-ART-2
+[rc=0]
+## decidir LC-9-ART-3 trazer
+RESULTADO: REGRA TRAZIDA — LC-9-ART-3
+[rc=0]
+## decidir rtc-documentos-fiscais/alcance.json:NFSE trazer
+RESULTADO: FAMÍLIA TRAZIDA — rtc-documentos-fiscais/alcance.json:NFSE
+[rc=0]
+## decidir rtc-documentos-fiscais/tabelas/2027-03-01/x3.json trazer
+RESULTADO: TABELA TRAZIDA — rtc-documentos-fiscais/tabelas/2027-03-01/x3.json
+[rc=0]
+## texto que saiu (LC-9-ART-3)
+1
+## alcance.json depois: JSON válido e só NFSE mudou?
+['NFSE', 'NFE', 'CTE'] ['nfse', 'nfe']
+## registro: linhas com CR misturado?
+CRLF: 0 LF puro: 72
+sdd/kb/rtc-documentos-fiscais/alcance.json CRLF: 0 LF puro: 44
+sdd/kb/rtc-documentos-fiscais/log.md CRLF: 5 LF puro: 12
+sdd/kb/rtc-documentos-fiscais/index.md CRLF: 16 LF puro: 3
+## novidades depois
+regra 1 de 2 · rtc-legislacao · LC-9-ART-4 — Regra LC-9-ART-4
+família 2 de 2 · rtc-legislacao · rtc-legislacao/alcance.json:LC-8 — prefixo LC-8
+RESULTADO: NOVIDADES — 2 item(ns) para decidir

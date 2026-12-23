@@ -1,0 +1,7 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k test_at006_item_fora -k Avaliador1
+..
+----------------------------------------------------------------------
+Ran 2 tests in 2.002s
+
+OK
+[exit=0]

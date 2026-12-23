@@ -1,0 +1,41 @@
+$ caffeinate -i /bin/bash -c "test -f tests/test_f87_rtc_s4.py && for n in $(seq -w 1 14); do grep -qE 'def test_at0'$n'_' tests/test_f87_rtc_s4.py || { echo sem teste: AT-0$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base origin/main && /usr/bin/python3 -B scripts/gerar-motor-revisao.py --conferir && /usr/bin/python3 -B .agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir && /usr/bin/python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/rtc-legislacao && /usr/bin/python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/rtc-documentos-fiscais && O=$(PYTHONIOENCODING=cp1252 /usr/bin/python3 -B -m unittest discover -v -s tests -p test_f87_rtc_s4.py 2>&1) && ! printf '%s\n' "$O" | grep -E '^test_at0[0-9]{2}_.* \.\.\. skipped' && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f87*.py' && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' && /usr/bin/python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py gabarito .agents/skills/sdd-rtc-review/evals | grep 'APROVADO — 14 de 14 casos' && /usr/bin/python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py gabarito .agents/skills/sdd-nbc-review/evals | grep 'APROVADO — 10 de 10 casos' && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900"
+PASS: check-versions — 30 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+RESULTADO: MOTOR IGUAL — 2 skills
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 146 arquivos
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (14 concept(s), 4 pattern(s); normativo: 53 rule(s), 36 source(s), 0 table(s), 0 case(s))
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+WARN: index.md: 1 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 31 source(s), 3 table(s), 0 case(s))
+...........................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 251 tests in 179.450s
+
+OK
+.............................................................................................................................
+----------------------------------------------------------------------
+Ran 125 tests in 92.361s
+
+OK
+RESULTADO: GABARITO APROVADO — 14 de 14 casos
+RESULTADO: GABARITO APROVADO — 10 de 10 casos
+publish-gate — tree: <temporario> — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ⛔ undeclared file: tests/test_f87_rtc_s4.py
+  ⛔ undeclared file: .agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+──────────────────────────────────────────────────────────────────
+⛔ publish-gate BLOCKED — fix the findings above. Never retry silently, never loosen a
+   pattern without adding an equivalent one.
+exit=1

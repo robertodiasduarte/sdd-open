@@ -1,0 +1,50 @@
+$ for it in "*" "?" todas all TODAS "LC-9-ART-2,LC-9-ART-9" "LC-9-ART-2 LC-9-ART-9" "rtc-legislacao/alcance.json:*" "rtc-documentos-fiscais/tabelas/*" "LC-9-ART-?" "[LC-9-ART-2]"; do echo "## item: $it"; OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj "$it" trazer --quem Av --quando 2027-03-02T14:00Z | grep -E "RESULTADO|rc=|um item|uma decisão|por item" ; done; echo "## dois itens posicionais"; OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj LC-9-ART-2 LC-9-ART-9 trazer --quem Av --quando 2027-03-02T14:00Z
+## item: *
+  → uma decisão por item: '*' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: ?
+  → uma decisão por item: '?' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: todas
+  → uma decisão por item: 'todas' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: all
+  → uma decisão por item: 'all' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: TODAS
+  → uma decisão por item: 'TODAS' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: LC-9-ART-2,LC-9-ART-9
+  → uma decisão por item: 'LC-9-ART-2,LC-9-ART-9' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: LC-9-ART-2 LC-9-ART-9
+  → uma decisão por item: 'LC-9-ART-2 LC-9-ART-9' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: rtc-legislacao/alcance.json:*
+  → uma decisão por item: 'rtc-legislacao/alcance.json:*' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: rtc-documentos-fiscais/tabelas/*
+  → uma decisão por item: 'rtc-documentos-fiscais/tabelas/*' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: LC-9-ART-?
+  → uma decisão por item: 'LC-9-ART-?' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## item: [LC-9-ART-2]
+  → uma decisão por item: '[LC-9-ART-2]' parece lista, curinga ou 'todas'
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## dois itens posicionais
+uso: rtc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>] — uma decisão por item
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+[rc=64] [mudados no projeto: 0] 

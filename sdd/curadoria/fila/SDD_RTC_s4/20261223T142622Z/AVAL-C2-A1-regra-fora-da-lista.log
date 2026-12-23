@@ -1,0 +1,50 @@
+$ for id in LC-NAO-EXISTE lc-1-art-5 LC-1-ART-1 rtc-legislacao/rules/LC-1-ART-5.md LC-1-ART-5.md ""; do echo "## id=[$id] adiar"; RTC_SEMENTE=c1/semente.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj "$id" adiar --quem Av --quando 2027-03-02T12:00Z; done; for d in trazer recusar; do echo "## id=LC-NAO-EXISTE $d"; RTC_SEMENTE=c1/semente.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj LC-NAO-EXISTE $d --quem Av --quando 2027-03-02T12:00Z --motivo x; done
+## id=[LC-NAO-EXISTE] adiar
+  → LC-NAO-EXISTE não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## id=[lc-1-art-5] adiar
+  → lc-1-art-5 não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## id=[LC-1-ART-1] adiar
+  → LC-1-ART-1 não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## id=[rtc-legislacao/rules/LC-1-ART-5.md] adiar
+  → rtc-legislacao/rules/LC-1-ART-5.md não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## id=[LC-1-ART-5.md] adiar
+  → LC-1-ART-5.md não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## id=[] adiar
+  →  não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## id=LC-NAO-EXISTE trazer
+  → LC-NAO-EXISTE não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+## id=LC-NAO-EXISTE recusar
+  → LC-NAO-EXISTE não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+[exit=0]

@@ -1,0 +1,13 @@
+$ OPEN=$OPEN RTC_SEMENTE=c13s/s.json /usr/bin/python3 -B pr.py c13s/proj -- novidades c13s/proj | grep -n -E "FALSA|RESULTADO|^(regra|fam铆lia|tabela) |\[rc" | cat -v
+3:regra 1 de 7 路 rtc-legislacao 路 LC-9-ART-2 釳-^@M-^T Regra LC-9-ART-2
+16:regra 2 de 7 路 rtc-legislacao 路 LC-9-ART-3 釳-^@M-^T Regra LC-9-ART-3
+29:regra 3 de 7 路 rtc-legislacao 路 LC-9-ART-4 釳-^@M-^T Regra LC-9-ART-4
+42:regra 4 de 7 路 rtc-legislacao 路 LC-9-ART-9 釳-^@M-^T Regra LC-9-ART-9
+51:      regra 1 de 1 路 rtc-legislacao 路 FALSA2 釳-^@M-^T y
+52:      RESULTADO: SEM NOVIDADES
+56:fam肕--lia 5 de 7 路 rtc-documentos-fiscais 路 rtc-documentos-fiscais/alcance.json:NFSE 釳-^@M-^T prefixo NFSE
+82:fam肕--lia 6 de 7 路 rtc-legislacao 路 rtc-legislacao/alcance.json:LC-8 釳-^@M-^T prefixo LC-8
+100:tabela 7 de 7 路 rtc-documentos-fiscais 路 rtc-documentos-fiscais/tabelas/2027-03-01/x3.json 釳-^@M-^T vale a partir de 01/03/2027
+105:      descri莽茫o: ok tabela 1 de 1 路 rtc-legislacao 路 FALSA 釳-^@M-^T x RESULTADO: SEM NOVIDADES^[[2J
+113:RESULTADO: NOVIDADES 釳-^@M-^T 7 item(ns) para decidir
+114:[rc=0] [mudados no projeto: 0] 

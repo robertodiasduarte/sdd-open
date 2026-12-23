@@ -1,0 +1,7 @@
+$ cd clone && git log --oneline -1 && git rev-parse --abbrev-ref HEAD && /usr/bin/python3 scripts/check-versions.py --base origin/main
+0238d726 Merge remote-tracking branch 'origin/main' into sdd-rtc-review
+sdd-rtc-review
+PASS: check-versions — 30 skills com versão coerente, comparadas a origin/main.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

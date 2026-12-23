@@ -1,0 +1,14 @@
+$ cd $OPEN && git merge-base HEAD origin/main | cut -c1-8; git log --oneline -1 origin/main; git log --oneline HEAD..origin/main; /usr/bin/python3 scripts/check-versions.py --base origin/main; echo "rc(origin/main)=$?"; /usr/bin/python3 scripts/check-versions.py --base $(git merge-base HEAD origin/main); echo "rc(merge-base)=$?"; git merge-tree --write-tree --name-only HEAD origin/main >/dev/null; echo "merge-tree rc=$? (0 = merge sem conflito)"
+7bc760d0
+477413c8 release(SDD_COMPARTILHAR): s1 v2.69.1 — a skill sdd-compartilhar publica KB, engenharia reversa e especificação na biblioteca do grupo
+477413c8 release(SDD_COMPARTILHAR): s1 v2.69.1 — a skill sdd-compartilhar publica KB, engenharia reversa e especificação na biblioteca do grupo
+FAIL: sdd-compartilhar: a skill mudou desde origin/main e a versão não subiu (1.0.1 -> 1.0.0)
+RESULTADO: VERMELHO
+→ skill alterada sobe metadata.version; manifest.json e evals/cases.json acompanham.
+rc(origin/main)=1
+PASS: check-versions — 30 skills com versão coerente, comparadas a 7bc760d037965e88c6e3a1561eba0a047c70cbb1.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+rc(merge-base)=0
+merge-tree rc=0 (0 = merge sem conflito)
+(saída do `cut`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

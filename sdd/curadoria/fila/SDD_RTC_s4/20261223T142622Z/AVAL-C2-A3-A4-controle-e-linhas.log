@@ -1,0 +1,14 @@
+$ rm -rf c4 && cp -Rp c1 c4 && /usr/bin/python3 mut4.py c4/semente.json && RTC_SEMENTE=c4/semente.json /usr/bin/python3 -B pr.py c4/proj -- novidades c4/proj | /usr/bin/python3 vis.py | grep -nE "^(regra|família|tabela) [0-9]|linha\(s\)|descri|corpo|motivo .*ESC|<[0-9A-F]{2}>|mudados"
+3:regra 1 de 7 · rtc-legislacao · LC-1-ART-2 — Regra LC-1-ART-2
+16:regra 2 de 7 · rtc-legislacao · LC-1-ART-3 — Regra LC-1-ART-3
+29:regra 3 de 7 · rtc-legislacao · LC-1-ART-4 — Regra LC-1-ART-4
+42:regra 4 de 7 · rtc-legislacao · LC-1-ART-5 — Regra <1B>[31mVERMELHA<1B>[0m
+50:      corpo  ]0;titulo  OSC e  [2J
+54:família 5 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/alcance.json:NFE — prefixo NFE
+80:família 6 de 7 · rtc-legislacao · rtc-legislacao/alcance.json:LC-2 — prefixo LC-2
+92:        "motivo": "motivo \u001b[2J com ESC"
+98:tabela 7 de 7 · rtc-documentos-fiscais · rtc-documentos-fiscais/tabelas/2027-02-02/t3.json — vale a partir de 02/02/2027
+103:      descrição: limpa  [2J a tela e <9B>2J C1  sino
+104:      sha256 c3c4ed0c97df… · 19 linha(s) de texto
+112:[rc=0] [mudados no projeto: 0] 
+[exit=0]

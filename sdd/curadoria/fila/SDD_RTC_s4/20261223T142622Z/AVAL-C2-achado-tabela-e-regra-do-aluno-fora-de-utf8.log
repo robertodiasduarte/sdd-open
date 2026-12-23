@@ -1,0 +1,10 @@
+$ echo "## tabela t1.json do aluno em cp1252 (descrição com acento)"; rm -rf cz && cp -Rp c1 cz && /usr/bin/python3 -c "p=\"cz/proj/sdd/kb/rtc-documentos-fiscais/tabelas/2026-10-01/t1.json\";t=open(p,encoding=\"utf-8\").read().replace(\"Tabela t1\",\"Tabela t1 do escritório\");open(p,\"w\",encoding=\"cp1252\").write(t)"; RTC_SEMENTE=cz/semente.json /usr/bin/python3 -B pr.py cz/proj -- novidades cz/proj | tail -2; RTC_SEMENTE=cz/semente.json /usr/bin/python3 -B pr.py cz/proj -- decidir cz/proj rtc-documentos-fiscais/tabelas/2026-10-01/t1.json trazer --quem Av --quando 2027-03-02T12:00Z | tail -2; echo "## regra do aluno em cp1252 (antes da s4 já era assim no motor)"; rm -rf cz2 && cp -Rp c1 cz2 && /usr/bin/python3 -c "p=\"cz2/proj/sdd/kb/rtc-legislacao/rules/LC-1-ART-3.md\";t=open(p,encoding=\"utf-8\").read().replace(\"reescreveu\",\"reescreveu à mão\");open(p,\"w\",encoding=\"cp1252\").write(t)"; RTC_SEMENTE=cz2/semente.json /usr/bin/python3 -B pr.py cz2/proj -- novidades cz2/proj | tail -2
+## tabela t1.json do aluno em cp1252 (descrição com acento)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf3 in position 163: invalid continuation byte
+[rc=1] [mudados no projeto: 0] 
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf3 in position 163: invalid continuation byte
+[rc=1] [mudados no projeto: 0] 
+## regra do aluno em cp1252 (antes da s4 já era assim no motor)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 248: invalid start byte
+[rc=1] [mudados no projeto: 0] 
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

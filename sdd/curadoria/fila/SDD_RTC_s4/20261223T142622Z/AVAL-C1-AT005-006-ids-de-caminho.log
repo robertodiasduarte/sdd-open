@@ -1,0 +1,25 @@
+$ for it in rtc-proprio/alcance.json:LC-8 rtc-proprio/rules/PROP-9.md ../rtc-legislacao/alcance.json:LC-8 rtc-legislacao/../rtc-proprio/alcance.json:LC-8 rtc-documentos-fiscais/tabelas/../../rtc-proprio/x.json /tmp/x.json; do echo "## $it"; OPEN=$OPEN RTC_SEMENTE=c1/s.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj "$it" trazer --quem Av --quando 2027-03-02T20:00Z | grep -E "→|RESULTADO|rc=|Error" | head -3; done
+## rtc-proprio/alcance.json:LC-8
+  → rtc-proprio/alcance.json:LC-8 não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+## rtc-proprio/rules/PROP-9.md
+  → rtc-proprio/rules/PROP-9.md não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+## ../rtc-legislacao/alcance.json:LC-8
+  → ../rtc-legislacao/alcance.json:LC-8 não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+## rtc-legislacao/../rtc-proprio/alcance.json:LC-8
+  → rtc-legislacao/../rtc-proprio/alcance.json:LC-8 não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+## rtc-documentos-fiscais/tabelas/../../rtc-proprio/x.json
+  → rtc-documentos-fiscais/tabelas/../../rtc-proprio/x.json não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+## /tmp/x.json
+  → /tmp/x.json não está na lista das novidades desta semente
+  → → rode rtc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado

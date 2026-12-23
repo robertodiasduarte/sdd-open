@@ -1,0 +1,60 @@
+$ OPEN=$OPEN bash retomada.sh
+[rc=0] [mudados no projeto: 5] sdd/RTC_SEMENTE.md sdd/kb/rtc-legislacao/RULE_MAP.md sdd/kb/rtc-legislacao/index.md sdd/kb/rtc-legislacao/log.md sdd/kb/rtc-legislacao/rules/LC-9-ART-9.md
+## retomada de LC-9-ART-9
+  → ✅ LC-9-ART-9 trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — LC-9-ART-9
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+   linhas trazer de LC-9-ART-9 no registro: 1
+## de novo (3ª vez)
+RESULTADO: JÁ DECIDIDA
+[rc=0] [mudados no projeto: 0] 
+   linhas trazer: 1
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-legislacao/index.md sdd/kb/rtc-legislacao/log.md sdd/kb/rtc-legislacao/rules/LC-9-ART-2.md
+## retomada de LC-9-ART-2
+  → ✅ LC-9-ART-2 trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — LC-9-ART-2
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+   linhas trazer de LC-9-ART-2 no registro: 1
+## de novo (3ª vez)
+RESULTADO: JÁ DECIDIDA
+[rc=0] [mudados no projeto: 0] 
+   linhas trazer: 1
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-legislacao/alcance.json sdd/kb/rtc-legislacao/index.md sdd/kb/rtc-legislacao/log.md
+## retomada de rtc-legislacao/alcance.json:LC-8
+  → ✅ rtc-legislacao/alcance.json:LC-8 trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: FAMÍLIA TRAZIDA — rtc-legislacao/alcance.json:LC-8
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+   linhas trazer de rtc-legislacao/alcance.json:LC-8 no registro: 1
+## de novo (3ª vez)
+RESULTADO: JÁ DECIDIDA
+[rc=0] [mudados no projeto: 0] 
+   linhas trazer: 1
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/alcance.json sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md
+## retomada de rtc-documentos-fiscais/alcance.json:NFSE
+  → ✅ rtc-documentos-fiscais/alcance.json:NFSE trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: FAMÍLIA TRAZIDA — rtc-documentos-fiscais/alcance.json:NFSE
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+   linhas trazer de rtc-documentos-fiscais/alcance.json:NFSE no registro: 1
+## de novo (3ª vez)
+RESULTADO: JÁ DECIDIDA
+[rc=0] [mudados no projeto: 0] 
+   linhas trazer: 1
+[rc=0] [mudados no projeto: 4] sdd/RTC_SEMENTE.md sdd/kb/rtc-documentos-fiscais/index.md sdd/kb/rtc-documentos-fiscais/log.md sdd/kb/rtc-documentos-fiscais/tabelas/2027-03-01/x3.json
+## retomada de rtc-documentos-fiscais/tabelas/2027-03-01/x3.json
+  → ✅ rtc-documentos-fiscais/tabelas/2027-03-01/x3.json trazida para rtc-documentos-fiscais; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: TABELA TRAZIDA — rtc-documentos-fiscais/tabelas/2027-03-01/x3.json
+[rc=0] [mudados no projeto: 1] sdd/RTC_SEMENTE.md
+   linhas trazer de rtc-documentos-fiscais/tabelas/2027-03-01/x3.json no registro: 1
+## de novo (3ª vez)
+RESULTADO: JÁ DECIDIDA
+[rc=0] [mudados no projeto: 0] 
+   linhas trazer: 1
+## registro ausente e pasta sdd/ sem escrita
+  → → libere a escrita e rode de novo; nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 

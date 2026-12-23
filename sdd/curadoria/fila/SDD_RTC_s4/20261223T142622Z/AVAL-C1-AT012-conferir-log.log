@@ -1,0 +1,11 @@
+$ cd <projeto> && /usr/bin/python3 -B <temporario>/aval/at012.py; git diff --quiet origin/main -- .agents/skills/sdd-kb/scripts/validate_kb.py && echo 'validate_kb.py da sdd-kb igual à main'
+rtc-legislacao real: OK
+rtc-legislacao sab1 revisar sem revisor: ["## [2026-12-24] revisar | conferi a regra X: revisar sem '- revisado por: <nome>, <AAAA-MM-DD>' (edição é ingerir)"]
+rtc-legislacao sab2 arquivo fora da lista: ["## [2026-12-24] ingerir | editei: rules/QUALQUER-COISA.md fora de 'Alterado desde a última revisão' sem revisão (edição é ingerir)"]
+rtc-legislacao controle com revisar+revisor: OK
+rtc-documentos-fiscais real: OK
+rtc-documentos-fiscais sab1 revisar sem revisor: ["## [2026-12-24] revisar | conferi a regra X: revisar sem '- revisado por: <nome>, <AAAA-MM-DD>' (edição é ingerir)"]
+rtc-documentos-fiscais sab2 arquivo fora da lista: ["## [2026-12-24] ingerir | editei: rules/QUALQUER-COISA.md fora de 'Alterado desde a última revisão' sem revisão (edição é ingerir)"]
+rtc-documentos-fiscais controle com revisar+revisor: OK
+docs-fiscais sem o arquivo na lista: ["## [2026-12-23] ingerir | NFSE-SIMPLES-EMISSOR-NACIONAL: correção do verbo da entrada de 2026-12-20 (F87 s4): rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md fora de 'Alterado desde a última revisão' sem revisão (edição é ingerir)"]
+validate_kb.py da sdd-kb igual à main

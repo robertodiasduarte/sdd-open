@@ -1,0 +1,7 @@
+$ /usr/bin/python3 -B -m unittest discover -s tests -p test_f87_rtc_s4.py -k Avaliador2
+...
+----------------------------------------------------------------------
+Ran 3 tests in 2.718s
+
+OK
+[exit=0]

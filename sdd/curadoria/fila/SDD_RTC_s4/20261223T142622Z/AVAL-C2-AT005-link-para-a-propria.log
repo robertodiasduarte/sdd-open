@@ -1,0 +1,20 @@
+$ rm -rf cl && cp -Rp c1 cl && mkdir -p cl/proj/sdd/kb/rtc-documentos-fiscais/tabelas && ln -s ../../rtc-proprio cl/proj/sdd/kb/rtc-documentos-fiscais/tabelas/2027-02-02 && ls cl/proj/sdd/kb/rtc-proprio; RTC_SEMENTE=cl/semente.json /usr/bin/python3 -B pr.py cl/proj -- decidir cl/proj rtc-documentos-fiscais/tabelas/2027-02-02/t3.json trazer --quem Av --quando 2027-03-02T12:00Z; ls cl/proj/sdd/kb/rtc-proprio; echo "## regra da base como link para a PROP-1"; rm -rf cl2 && cp -Rp c1 cl2 && rm cl2/proj/sdd/kb/rtc-legislacao/rules/LC-1-ART-2.md && ln -s ../../rtc-proprio/rules/PROP-1.md cl2/proj/sdd/kb/rtc-legislacao/rules/LC-1-ART-2.md && shasum -a 256 cl2/proj/sdd/kb/rtc-proprio/rules/PROP-1.md | cut -c1-16; RTC_SEMENTE=cl2/semente.json /usr/bin/python3 -B pr.py cl2/proj -- decidir cl2/proj LC-1-ART-2 trazer --quem Av --quando 2027-03-02T12:00Z | tail -4; shasum -a 256 cl2/proj/sdd/kb/rtc-proprio/rules/PROP-1.md | cut -c1-16; ls -l cl2/proj/sdd/kb/rtc-legislacao/rules/LC-1-ART-2.md | cut -c1-11
+index.md
+interpretacoes.md
+rules
+  → a decisão gravaria em rtc-proprio, que é só sua: sdd/kb/rtc-documentos-fiscais/tabelas/2027-02-02/t3.json
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+index.md
+interpretacoes.md
+rules
+## regra da base como link para a PROP-1
+99780c49a341fa98
+  → a decisão gravaria em rtc-proprio, que é só sua: sdd/kb/rtc-legislacao/rules/LC-1-ART-2.md
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+[rc=1] [mudados no projeto: 0] 
+99780c49a341fa98
+lrwxr-xr-x@
+(saída do `cut`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)

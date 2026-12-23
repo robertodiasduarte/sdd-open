@@ -1,0 +1,9 @@
+$ cd $OPEN && for b in rtc-legislacao rtc-documentos-fiscais; do echo "## $b"; /usr/bin/python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/$b > /tmp/vk.$$ 2>&1; rc=$?; grep -E "FAIL|changed since|RESULT|PASS" /tmp/vk.$$ | head -5; echo "rc=$rc"; done; rm -f /tmp/vk.$$
+## rtc-legislacao
+PASS: KB lint passed (14 concept(s), 4 pattern(s); normativo: 53 rule(s), 36 source(s), 0 table(s), 0 case(s))
+rc=0
+## rtc-documentos-fiscais
+WARN: index.md: 1 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 31 source(s), 3 table(s), 0 case(s))
+rc=0
+[exit=0]

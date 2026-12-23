@@ -1,0 +1,3 @@
+$ diff <(grep "^| 2027" cn/proj/sdd/RTC_SEMENTE.md | cut -d"|" -f3,7-10) <(grep "^| 2027" ct2/proj/sdd/RTC_SEMENTE.md | cut -d"|" -f3,7-10) && echo "linhas da retomada (ct2) = linhas do trazer sem queda (cn): item, semente, antes, depois, motivo"
+linhas da retomada (ct2) = linhas do trazer sem queda (cn): item, semente, antes, depois, motivo
+[exit=0]

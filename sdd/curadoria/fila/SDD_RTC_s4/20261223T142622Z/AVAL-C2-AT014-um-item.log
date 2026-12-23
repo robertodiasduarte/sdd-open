@@ -1,0 +1,22 @@
+$ for i in "*" "?" todas all TODAS Todas ALL "LC-1-*" "LC-1-ART-?" "LC-1-ART-2,LC-1-ART-5" "LC-1-ART-2 LC-1-ART-5" "LC-1-ART-2;LC-1-ART-5" "[LC-1-ART-2]" "rtc-documentos-fiscais/tabelas/*/t3.json" "rtc-legislacao/alcance.json:*" "tudo"; do printf "%-45s " "[$i]"; RTC_SEMENTE=c1/semente.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj "$i" trazer --quem Av --quando 2027-03-02T12:00Z > o14; printf "%s | %s\n" "$(grep -o "uma decisão por item\|não está na lista" o14 | head -1)" "$(tail -1 o14)"; done; echo "## 2 posicionais"; RTC_SEMENTE=c1/semente.json /usr/bin/python3 -B pr.py c1/proj -- decidir c1/proj LC-1-ART-2 LC-1-ART-5 trazer --quem Av --quando 2027-03-02T12:00Z | tail -3
+[*]                                           uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[?]                                           uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[todas]                                       uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[all]                                         uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[TODAS]                                       uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[Todas]                                       uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[ALL]                                         uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[LC-1-*]                                      uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[LC-1-ART-?]                                  uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[LC-1-ART-2,LC-1-ART-5]                       uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[LC-1-ART-2 LC-1-ART-5]                       uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[LC-1-ART-2;LC-1-ART-5]                       uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[[LC-1-ART-2]]                                uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[rtc-documentos-fiscais/tabelas/*/t3.json]    uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[rtc-legislacao/alcance.json:*]               uma decisão por item | [rc=1] [mudados no projeto: 0] 
+[tudo]                                        uma decisão por item | [rc=1] [mudados no projeto: 0] 
+## 2 posicionais
+  → rode rtc_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+[rc=64] [mudados no projeto: 0] 
+(saída do `tail`: 0; o exit do comando não foi gravado nesta sondagem do avaliador)
