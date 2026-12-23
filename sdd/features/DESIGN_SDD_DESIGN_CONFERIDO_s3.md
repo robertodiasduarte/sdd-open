@@ -34,7 +34,8 @@
                                                │      └─▶ cada # de efeito precisa de linha em ## Recuperação
                                                └─▶ report-lint.camadas_dos_caminhos(raiz, caminhos)   (uma função, 2 leitores)
                                                       └─▶ ≥ 2 camadas ⇒ ## Interfaces entre camadas com linha de dados
-   raiz = 1º ancestral do DESIGN com sdd/config.yaml (sem ⇒ sem layers:, só a regra de migration e edge vale)
+   raiz = 1º ancestral do DESIGN com sdd/config.yaml (sem ⇒ sem layers:, só a regra de migration e edge vale;
+   achado e ilegível ⇒ 🛑, nunca "sem camadas")
 
  sdd-drive.sh · sdd-fluxo.sh review-design · cartao.sh · report-lint.py: leem só a seção ## File Manifest até o
  próximo "## " ⇒ a tabela de Recuperação, que é outra seção, nunca é lida como manifest (AT-005 prova)
@@ -85,9 +86,13 @@ dentro de crases, ou a célula inteira, com `\` trocada por `/` e normalizados p
 e no meio sai: `.\supabase\migrations\1.sql` e `./supabase/./migrations/1.sql` viram `supabase/migrations/1.sql`). O
 `design-lint.py` carrega o `report-lint.py` da mesma pasta (lido e compilado, sem `__pycache__` e sem rodar o `main`) e
 chama as 2 funções com a célula da coluna `File`/`Arquivo` do manifest. A raiz
-é o 1º ancestral do DESIGN (caminho resolvido) que tem `sdd/config.yaml`; sem ele, não há camadas nem glob `sql`.
+é o 1º ancestral do DESIGN (caminho resolvido) em que `sdd/config.yaml` existe (o `os.stat` acha; um erro que não seja
+"não existe" também conta como achado); sem ele, não há camadas nem glob `sql`. Achado mas ilegível (sem permissão, ou
+uma pasta com esse nome), o lint reprova com "não consegui ler sdd/config.yaml": tratar a falha de leitura como "sem
+`layers:`" dispensaria as 2 regras num projeto que declara camadas (D2, R1).
 
-**Rationale:** um ajuste na contagem vale para os dois leitores; o `importlib` não exige transformar o script em pacote.
+**Rationale:** um ajuste na contagem vale para os dois leitores; carregar o script pelo caminho não exige transformá-lo
+em pacote.
 
 **Alternatives Rejected:**
 1. Copiar a contagem no lint — rejeitada: são 2 cópias a manter iguais à mão, o que a INV-002 proíbe.
@@ -98,6 +103,7 @@ chama as 2 funções com a célula da coluna `File`/`Arquivo` do manifest. A rai
 **Consequences:**
 - o lint depende do `report-lint.py` ao lado; os dois vão juntos em `sdd/bin/` desde a F10
 - um projeto sem `sdd/config.yaml` acima do DESIGN não conta camadas: a regra de Interfaces não vale (AT-005)
+- um `sdd/config.yaml` achado e ilegível reprova o DESIGN (AT-002): a pessoa conserta a permissão antes de seguir
 
 ---
 
@@ -242,7 +248,7 @@ documentado|informado> <evidência> · estado: <conferida|pendente>`, com a evid
 campo `Source` fica. A `sdd-design` (passo 3 no Open, passo 7 no web, com o detalhe em
 `web/references/design-protocol.md`, "Gate de decisão") diz: premissa `pendente` numa decisão de superfície de risco
 (migration, edge, cron, escrita em dado de produção, login, dinheiro, dado de terceiros) ⇒ ofereça, antes de gravar,
-a sondagem só leitura: mostre a consulta antes de rodar, peça o OK da pessoa (`[D3 · custo ou risco]`), rode só leitura
+a sondagem só leitura: mostre a consulta antes de rodar, peça o OK da pessoa (`[D1 · não se desfaz]`: usa a credencial do banco), rode só leitura
 (nunca grava, apaga nem altera esquema; uma consulta por premissa), devolva só contagem ou formato (nunca o valor de um
 registro), nunca escreva a credencial de conexão no DESIGN, na consulta mostrada nem no trace; recusada ou sem acesso, a
 premissa fica `pendente`. Sem banco ou sem terminal, entregue a consulta pronta para a pessoa rodar.
@@ -466,7 +472,7 @@ N.A. — o projeto não declara `layers:` e a fatia é toda do método (1 camada
 | Tipo | Escopo | Ferramenta | Meta |
 |---|---|---|---|
 | texto | AT-001: as 2 seções, as colunas, as regras, `**Premissas:**` com as 4 origens e os 2 estados, nos 2 templates; colunas do manifest iguais às da `origin/main` gravada; Components e Integration Points iguais (o AT-006 da s2 segue) | `unittest` | os 10 ATs verdes, cada um vermelho antes |
-| unit (script real) | AT-002: as fixtures 15 e 16; variações geradas no teste (só migration, só edge, glob `sql` com o projeto 12, DESIGN numa pasta sem `sdd/config.yaml`, o caminho escrito `.\supabase\migrations\1.sql`, `./supabase/./migrations/1.sql` e `supabase/migrations/../migrations/1.sql`); mensagem com o `#` e o caminho com `/`; `camadas_do_design` do `report-lint.py` conta o caminho `./src/./api/x.py` na camada `api` | `unittest` | |
+| unit (script real) | AT-002: as fixtures 15 e 16; variações geradas no teste (só migration, só edge, glob `sql` com o projeto 12, DESIGN numa pasta sem `sdd/config.yaml`, `sdd/config.yaml` que é uma pasta (ilegível: reprova com "não consegui ler"), o caminho escrito `.\supabase\migrations\1.sql`, `./supabase/./migrations/1.sql` e `supabase/migrations/../migrations/1.sql`); mensagem com o `#` e o caminho com `/`; `camadas_do_design` do `report-lint.py` conta o caminho `./src/./api/x.py` na camada `api` | `unittest` | |
 | unit | AT-003: `#` inexistente, `Reversível?` = `talvez`, `Como desfazer` vazio, `—` e com chaves, irreversível sem estratégia | `unittest` | |
 | unit | AT-004: fixture 14 (reprova, nomeia `api, ui`), fixture 13 (passa), `Criada em` = `9` inexistente e `talvez` (reprova), `existente` e `#3` (passa) | `unittest` | |
 | regressão | AT-005: `DESIGN_VALIDO.md` passa; a fixture 13 sem `layers:` (copiada para pasta sem config) passa sem Interfaces; o acervo (todo DESIGN de `sdd/features` e `sdd/archive` com o exit da `origin/main`); `sdd-drive.sh` semeia o `**Total Files:**` da fixture 15 com a Recuperação logo depois do manifest; `camadas_do_design` dá o mesmo número antes e depois sobre a fixture 13 | `unittest` | antes verde (LM-092) |
@@ -480,7 +486,7 @@ N.A. — o projeto não declara `layers:` e a fatia é toda do método (1 camada
 
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
-| AT-002 | `sdd/bin/design-lint.py` | `if efeitos and n not in recuperacao:` | `if False:` | a migration sem Recuperação passa |
+| AT-002 | `sdd/bin/design-lint.py` | `if efeitos and n not in com_recuperacao:` | `if False:` | a migration sem Recuperação passa |
 | AT-004 | `sdd/bin/design-lint.py` | `if len(camadas) >= 2` | `if len(camadas) >= 3` | o DESIGN de 2 camadas sem Interfaces passa |
 | AT-003 | `sdd/bin/design-lint.py` | `if reversivel not in ("sim", "não"):` | `if False:` | o `Reversível?` = `talvez` passa |
 | AT-006 | `sdd/bin/design-lint.py` | `cerca = m.group(1)` | `cerca = None` | a Recuperação dentro da cerca de 4 crases atende a regra |
@@ -492,7 +498,8 @@ N.A. — o projeto não declara `layers:` e a fatia é toda do método (1 camada
 | Caso | Comportamento |
 |---|---|
 | `report-lint.py` ausente ou que não carrega | 🛑 com o motivo, exit 1 |
-| `sdd/config.yaml` ilegível ou sem `layers:` | sem camadas: só a regra de migration e edge vale |
+| `sdd/config.yaml` ausente, ou sem `layers:` | sem camadas: só a regra de migration e edge vale |
+| `sdd/config.yaml` achado e ilegível (sem permissão, pasta com esse nome) | 🛑 `não consegui ler sdd/config.yaml …`, exit 1 |
 | Linha do manifest sem `#` numérico | como hoje (erro do manifest); não entra na conferência de efeito |
 | `## Recuperação` sem tabela e sem efeito | passa |
 | Tabela de Recuperação sem a coluna `Reversível?` ou `Como desfazer` | 🛑 `## Recuperação sem a coluna …` |
@@ -543,6 +550,7 @@ A revisão deste DESIGN vai no ledger da revisão, `sdd/reviews/LEDGER_REVISAO_S
 |---------|------|--------|---------|
 | 1.0 | 2026-12-23 | design-agent | Versão inicial |
 | 1.1 | 2026-12-23 | design-agent | Revisão D1: R1 (o `.\` do Windows escapava da regra) e N1 do auditor (o `./` no meio escapava), ambos HIGH e o mesmo ponto, aplicados na Decision 1, na Decision 2, nos Patterns 1 e 2 e no AT-002 da estratégia de testes: a normalização (`\` → `/` e `posixpath.normpath`) fica em `caminhos_da_celula`, a função dos 2 leitores |
+| 1.2 | 2026-12-23 | design-agent | Revisão D2: R1 HIGH (o `sdd/config.yaml` ilegível era tratado como "sem `layers:`" e dispensava as 2 regras) aplicado na Decision 1, no Error Handling, na Architecture e no AT-002 da estratégia: achado e ilegível ⇒ 🛑. Junto: a marca da sondagem na Decision 6 passa a `[D1 · não se desfaz]` (a `[D3 · custo ou risco]` não existe no `PERGUNTA_DECISAO.md`) e a sabotagem do AT-002 cita `com_recuperacao`, o nome do código |
 | 1.0 | 2026-12-23 | design-agent | [auto] o flag de LLM Prompts segue `false` — porque o re-check só achou `sdd/review/prompts/v2/reviewer-design.md`, citado e não editado · para desfazer: registrar a virada do flag aqui e acrescentar a seção do inventário |
 
 ---

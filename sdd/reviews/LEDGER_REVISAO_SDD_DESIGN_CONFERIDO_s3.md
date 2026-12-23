@@ -11,3 +11,4 @@ Codex está sem crédito); teto de 3 rodadas. Ledger novo desta fatia: as rodada
 |---|---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=D1 | DESIGN v1.1, Decisions 1 e 2, Patterns 1 e 2: `caminhos_da_celula` troca `\` por `/` e normaliza com `posixpath.normpath`, então `.\supabase\migrations\1.sql` cai na regra (caso no AT-002) | nao | EXTERNAL_REVIEW_20261223-185147 | contradiz-contexto |
 | N1 | HIGH | APLICADA | rodada=D1 | DESIGN v1.1, a mesma normalização tira o `./` do meio: `./supabase/./migrations/1.sql` cai na regra (caso no AT-002) | nao | EXTERNAL_REVIEW_20261223-185147 | — |
+| R1 | HIGH | APLICADA | rodada=D2 | DESIGN v1.2, Decision 1 e Error Handling: `sdd/config.yaml` achado e ilegível reprova com "não consegui ler sdd/config.yaml" em vez de valer como "sem `layers:`" (caso no AT-002: config que é uma pasta) | nao | EXTERNAL_REVIEW_20261223-185618 | contradiz-contexto |
