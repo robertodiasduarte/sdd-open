@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_release_workflow.py
+FAIL: test_job_macos_nos_dois_workflows (test_release_workflow.PisoNoMacos) (workflow='release.yml')
+AssertionError: Regex didn't match: '(?m)^    timeout-minutes: 180$' not found in '    name: Testes no piso (macOS, só leitura)\n    runs-on: macos-latest\n    
+FAIL: test_job_macos_nos_dois_workflows (test_release_workflow.PisoNoMacos) (workflow='publish-gate.yml')
+AssertionError: Regex didn't match: '(?m)^    timeout-minutes: 180$' not found in '    name: Testes no piso (macOS, só leitura)\n    runs-on: macos-latest\n    
+Ran 33 tests in 2.004s
+FAILED (failures=2)

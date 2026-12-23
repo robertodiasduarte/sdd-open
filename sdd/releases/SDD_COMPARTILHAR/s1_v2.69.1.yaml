@@ -1,18 +1,20 @@
 feature_id: SDD_COMPARTILHAR
 feature_codigo: F80.1
 slice_id: s1
-versao: 2.69.0
+versao: 2.69.1
 data: 2026-12-22
 estado: shipado
 veredito: CONCERNS
 waived: null
-dod: "AT-001 a AT-014 com teste (86 testes contra um servidor falso, 1 só no Windows), cada um com o vermelho antes; Verify Gate --strict exit 0 sobre o código final (4878 testes, 0 falhas); 5 rodadas de revisão externa do código e 4 do DESIGN, sem achado em aberto; raio de impacto e segurança por 2 leitores independentes, sem crítico"
-descricao: "skill nova sdd-compartilhar 1.0.0: publica, de dentro do agente, a base de conhecimento, a engenharia reversa ou a especificação na biblioteca do grupo; trabalha numa cópia limpa de CPF, CNPJ, chave, senha, e-mail, telefone e caminho do computador, pede uma confirmação só, com o que vai sair, e o login é por link de aprovação; sem endereço em compartilhar.biblioteca_url, não envia nada; só item novo nesta fatia"
-deploy: "release automática pelo workflow release.yml (push na main com a tag v2.69.0 no mesmo commit)"
+dod: "AT-001 a AT-014 com teste (88 testes contra um servidor falso, 1 só no Windows), cada um com o vermelho antes; Verify Gate --strict exit 0 sobre o código final (4880 testes, 0 falhas); 5 rodadas de revisão externa do código e 4 do DESIGN, sem achado em aberto; raio de impacto e segurança por 2 leitores independentes, sem crítico"
+descricao: "skill nova sdd-compartilhar 1.0.1: publica, de dentro do agente, a base de conhecimento, a engenharia reversa ou a especificação na biblioteca do grupo; trabalha numa cópia limpa de CPF, CNPJ, chave, senha, e-mail, telefone e caminho do computador, pede uma confirmação só, com o que vai sair, e o login é por link de aprovação; sem endereço em compartilhar.biblioteca_url, não envia nada; só item novo nesta fatia"
+deploy: "release automática pelo workflow release.yml (push na main com a tag v2.69.1 no mesmo commit)"
 trilha: completa
 review_externo: "dispensado — 5 rodadas de revisão externa do código no Build (a última em sdd/reports/reviews/EXTERNAL_REVIEW_20261222-140354), acima do teto de 3 com o OK do Roberto; o que mudou depois dela (a limpeza de dado privado, o cartão, a mensagem de detector ausente e o teste da junção) foi conferido por um avaliador de contexto fresco em 3 ciclos, caminho que o Roberto escolheu e autorizou em 2026-12-22 no lugar de uma 6ª rodada"
 revisao_design: concluída rodada=D4 design_sha256=d64a0985096a5dfac823981c1744b4e7f5272583702c305d8c5a9f3ebfbd921a
 avisos:
+  - "a suíte do Mac no GitHub leva de 107 a 118 min, desde antes desta frente, e a prova desta versão foi cortada 3 vezes no teto de 120, sem teste vermelho; o teto foi a 180 nos dois workflows, com o OK do Roberto; o conserto definitivo é dividir a suíte do Mac, em outra frente"
+  - "a tag v2.69.0 existe no remoto sem Release: a CI do Windows a barrou por dois defeitos: a conferência da cópia deixava uma pasta temporária com os arquivos (os objetos do git são só leitura no Windows), e a recusa da junção NTFS explicava o motivo errado; a prova num ramo à parte achou mais um (a consulta podia sair 16 ms antes do intervalo); os três consertados com teste vermelho antes, sem nova rodada de avaliador; a tag barrada não foi movida nem apagada, pela regra do repositório"
   - "o avaliador de contexto fresco deu NEEDS_WORK nos 7 ciclos, do 3º ao 7º só na limpeza de dado privado (AT-003); no 7º, nenhum achado grave: os 3 médios foram consertados com teste vermelho antes e os raros viraram limite escrito no DEFINE 1.5, pela regra do Roberto em 2026-12-22 (só achado grave barra); esses últimos consertos não passaram por um 8º ciclo"
   - "a limpeza automática não pega tudo: os limites estão no DEFINE (O que a limpeza não garante) e, resumidos, no cartão que a pessoa lê antes do sim"
   - "a junção NTFS de verdade só é testada no Windows da CI"

@@ -22,8 +22,8 @@
 | Metric | Value |
 |--------|-------|
 | **Tasks Completed** | o File Manifest inteiro, mais 5 rodadas da revisão externa e 4 ciclos do avaliador |
-| **Lines of Code** | scripts da skill 2043; `tests/test_f80_compartilhar.py` com 86 testes; `tests/biblioteca_falsa.py` 160 |
-| **Tests Passing** | os 86 da F80 sobre o código final; suíte inteira: ver "Verification Results" |
+| **Lines of Code** | scripts da skill 2043; `tests/test_f80_compartilhar.py` com 88 testes; `tests/biblioteca_falsa.py` 160 |
+| **Tests Passing** | os 88 da F80 sobre o código final; suíte inteira: ver "Verification Results" |
 | **Agents Used** | revisor externo `codex`, 2º revisor `qwen`, auditor `deepseek`, desempate `claude`; avaliador de contexto fresco (4 ciclos) |
 
 ---
@@ -37,7 +37,7 @@
 | `MANIFEST.txt` | LM-037 | ✔ tratado | os arquivos novos do pacote têm linha |
 | fixture com forma de segredo | LM-054 | ✔ tratado (mordeu) | o gitleaks lia segredo numa frase de teste; literal partido |
 | redirecionamento leva a permissão | LM-057 | ✔ tratado | `redirect_request` devolve `None`; teste com 5 desvios |
-| versão em mais de um arquivo | LM-061 | ✔ tratado | 1.0.0 nos 3; `check-versions` verde |
+| versão em mais de um arquivo | LM-061 | ✔ tratado | 1.0.1 nos 3; `check-versions` verde |
 | fim de linha trocado na leitura | LM-064 | ✔ tratado | leitura e escrita em bytes |
 | suíte com `&` | LM-082 | ✔ tratado | segundo plano da ferramenta, sob `caffeinate` |
 
@@ -121,11 +121,11 @@ N/A: slot vazio.
 
 | O quê | Código | Resultado |
 |---|---|---|
-| 86 testes da F80 | final | verdes |
+| 88 testes da F80 | final | verdes |
 | `check-versions --base origin/main` | final | verde |
 | `publish-gate` no pacote montado | final | verde |
 | 8 arquivos de teste que a frente alterou | final | verdes |
-| suíte inteira, dentro do Verify Gate | final (cb461ab0) | 1211 grupos, 4878 testes, 12 pulados, 0 falhas, 0 erros |
+| suíte inteira, dentro do Verify Gate | final (e6e60ebb) | 1211 grupos, 4880 testes, 12 pulados, 0 falhas, 0 erros |
 
 **Verify Gate:** `exit 0` na rodada 2 do drive, sobre o commit cb461ab0 (`evidence/SDD_COMPARTILHAR/DRIVE-gate-r2.log`). Repetido na
 release com `--strict`, sobre o commit ef0ac222, também com `exit 0` (`evidence/SDD_COMPARTILHAR/VERIFY-GATE-release.log`). Rodou sem a proteção de
@@ -251,6 +251,27 @@ Ledger: `sdd/reviews/LEDGER_REVISAO_SDD_COMPARTILHAR.md` (lint verde). Custo nom
 As rodadas 4, 5 e D4 (DESIGN, `EXTERNAL_REVIEW_20261222-133841`, PRONTO) passaram do teto com o OK do Roberto. Na 4 e na 5
 houve achado grave que virou conserto, e o método pede outra rodada sobre o código novo: `sdd-fluxo.sh loop` responde BLOQUEADO. Não houve 6ª
 rodada: por decisão do Roberto (2026-12-22), o que mudou depois da 5ª foi conferido pelo avaliador nos ciclos 5, 6 e 7.
+
+---
+
+## Depois da 1ª tentativa de publicar
+
+A tag v2.69.0 foi barrada pela CI do Windows (6 das 16 fatias, todas em testes da F80). Eram três causas:
+
+| Causa | Onde | Conserto | Vermelho antes |
+|---|---|---|---|
+| a segunda conferência deixava `sdd-conferencia-*` na pasta temporária, com a cópia dos arquivos: no Windows os objetos do git são só leitura, e o `rmtree` desistia calado | skill | libera a permissão, apaga e avisa se ainda sobrar | `evidence/SDD_COMPARTILHAR/CI-windows-temporaria.antes.log` |
+| com a junção em `sdd/compartilhar`, a skill recusava e não gravava nada fora do projeto, mas a mensagem falava em espaço em disco | skill | a mensagem diz que é um atalho | `evidence/SDD_COMPARTILHAR/CI-windows-atalho.antes.log` |
+| o teste lia `.trava`, que o Windows não deixa ler enquanto está travada, e apagava uma pasta já apagada | teste | `.trava` (vazia) fica fora da leitura; a limpeza repetida saiu | a própria CI |
+
+A skill foi a 1.0.1 e a versão a v2.69.1. Antes da tag nova, a suíte do Windows roda num ramo de prova.
+A 1ª prova achou um resto: a barra do Windows saía como `?` na mensagem do atalho; consertado em `recorte.py`.
+A 2ª achou uma corrida: o relógio do Windows anda em saltos de 16 ms, e a consulta podia sair um instante antes do intervalo
+pedido pelo servidor; a espera ganhou 50 ms de folga (`evidence/SDD_COMPARTILHAR/CI-windows-relogio.antes.log`). Na mesma
+prova, a suíte do Mac passou do teto de 2 h do workflow, sem falha; na `main` ela já levava de 107 a 118 min antes da F80.
+Na 3ª prova, Windows e Linux ficaram verdes e o Mac foi cortado mais duas vezes, com cerca de 4.590 dos 4.880 testes feitos e
+nenhum vermelho. O teto foi de 120 a 180 min em `release.yml` e `publish-gate.yml`, com o OK do Roberto
+(`evidence/SDD_COMPARTILHAR/CI-mac-teto.antes.log`).
 
 ---
 

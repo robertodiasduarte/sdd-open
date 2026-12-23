@@ -49,12 +49,12 @@ def sem_atalho(raiz, caminho):
     """Nenhuma parte do caminho, da raiz para baixo, é um atalho, e ele está dentro da raiz."""
     rel = os.path.relpath(caminho, raiz)
     if rel == os.pardir or rel.startswith(os.pardir + os.sep) or os.path.isabs(rel):
-        raise ForaDoRecorte(visivel(caminho), "está fora da pasta do projeto")
+        raise ForaDoRecorte(visivel(caminho.replace(os.sep, "/")), "está fora da pasta do projeto")
     atual = raiz
     for parte in ([] if rel == os.curdir else rel.split(os.sep)):
         atual = os.path.join(atual, parte)
         if e_atalho(atual):
-            raise ForaDoRecorte(visivel(os.path.relpath(atual, raiz)), "é um atalho (link simbólico ou junção); aponte o arquivo de verdade")
+            raise ForaDoRecorte(visivel(os.path.relpath(atual, raiz).replace(os.sep, "/")), "é um atalho (link simbólico ou junção); aponte o arquivo de verdade")
     return rel.replace(os.sep, "/")
 
 

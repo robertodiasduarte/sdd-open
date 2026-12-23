@@ -157,7 +157,9 @@ jobs:
     # F16: com 1.936 testes, o job levou 47m19s no PR (folga de 12 min sobre 60): 75, antes da tag.
     # F55: em 09/12/2026, 4 de 7 execuções do publish-gate foram cortadas nos 75 min (as outras: 59m42s, 70m22s e
     # 72m35s), e a release v2.46.1 levou 73m42s: 120, provisório até a F56 dividir a suíte do Mac.
-    timeout-minutes: 120
+    # F80: em 22/12/2026, 3 cortes seguidos nos 120 min, sem vermelho; nos 2 medidos, cerca de 4.590 de 4.880 testes (a
+    # suíte inteira levou de 106 a 118 min nas que terminaram): 180, ainda provisório até a suíte do Mac ser dividida.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:

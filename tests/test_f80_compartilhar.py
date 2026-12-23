@@ -21,6 +21,7 @@ import threading
 import time
 import unittest
 import unicodedata
+from pathlib import Path
 from unittest import mock
 
 from apoio import (BASH, PYTHON, RAIZ, SEM_CHMOD, SEM_SINAL, SEM_SYMLINK, WINDOWS, Sandbox, apaga)
@@ -174,18 +175,19 @@ class Recorte(Base):
     def test_at005_juncao_de_verdade(self):
         fora = self.p.parent / (self.p.name + "-fora")
         fora.mkdir()
-        self.addCleanup(apaga, fora)
         (fora / ".gitignore").write_bytes(b"original")
         subprocess.run(["cmd", "/c", "mklink", "/J", str(self.p / "sdd" / "compartilhar"), str(fora)], check=True, stdout=subprocess.DEVNULL)
         rc, out = self.cmd("preparar", "--tipo", "kb_sdd", "--origem", "sdd/kb/honorarios")
         self.assertNotEqual(rc, 0, out)
         self.assertIn("atalho", out)
         self.assertEqual((fora / ".gitignore").read_bytes(), b"original")
+        os.rmdir(self.p / "sdd" / "compartilhar")   # desfaz só a junção; senão a recusa de baixo seria a dela
         (fora / "index.md").write_text("# De fora\n", encoding="utf-8")
         subprocess.run(["cmd", "/c", "mklink", "/J", str(self.p / "sdd" / "kb" / "ligada"), str(fora)], check=True, stdout=subprocess.DEVNULL)
         rc, out = self.cmd("preparar", "--tipo", "kb_sdd", "--origem", "sdd/kb/ligada")
         self.assertNotEqual(rc, 0, out)
         self.assertIn("atalho", out)
+        self.assertIn("ligada", out)
 
     def test_at001_copia_so_o_tipo_e_nao_toca_no_original(self):
         self.escreve(self.p, "sdd/kb/honorarios/.DS_Store", "x")
@@ -304,6 +306,8 @@ class Recorte(Base):
         (self.p / "sdd/compartilhar").symlink_to(alvo)
         rc, out = self.cmd("preparar", "--tipo", "kb_sdd", "--origem", "sdd/kb/honorarios")
         self.assertEqual((rc, list(alvo.iterdir())), (1, []))
+        self.assertIn("sdd/compartilhar é um atalho", out)   # o motivo de verdade, não "espaço em disco"
+        self.assertIn("Nada foi enviado agora", out)
 
 
 # ── AT-002: a biblioteca só vem da configuração ─────────────────────────────────────────────────────────────────
@@ -897,6 +901,21 @@ class Envio(Base):
                 self.assertLess(time.monotonic() - antes, 3)
                 linha.join(10)
 
+    def test_at008_relogio_que_anda_em_saltos_nao_adianta_a_consulta(self):
+        """O relógio do Windows salta 16 ms: a última consulta parece mais antiga do que é, e a seguinte sairia cedo."""
+        c, envio, dormiu = modulo("compartilhar"), modulo("envio"), []
+        horas = iter([100.0, 100.0, 100.016, 100.016])   # o salto cai entre anotar a consulta e calcular a espera
+        relogio = mock.Mock(time=lambda: next(horas), monotonic=lambda: 0.0, sleep=dormiu.append)
+        b = mock.Mock(minimo=0.4, piso=0.4, consultar=mock.Mock(side_effect=[None, "permissao"]))
+        with mock.patch.object(c, "time", relogio), mock.patch.object(c, "escrever_codigo"):
+            c.esperar_permissao(b, {"codigo": "x", "ultima": 0.0, "piso": 0.4}, "", 60)
+        self.assertGreaterEqual(dormiu[1], 0.4 + 0.016)
+        dormiu.clear()
+        b = envio.Biblioteca(envio.Contrato(str(RAIZ / SKILL / "references")), "http://127.0.0.1:9", "0", dormir=dormiu.append)
+        with mock.patch.object(b, "_uma_vez", side_effect=[TimeoutError(), (200, {"situacao": "aguardando"})]):
+            b.pedir("consultar", {}, piso=1.6)
+        self.assertGreaterEqual(dormiu[0], 1.6 + 0.016)
+
     def test_at008_a_repeticao_tambem_respeita_o_intervalo(self):
         self.b.intervalo = 1.6   # maior que a 1ª espera da retentativa (1 s)
         ident, selo = self.pronto()
@@ -920,9 +939,9 @@ class Envio(Base):
         if not WINDOWS:
             self.assertEqual(achados[0].stat().st_mode & 0o777, 0o600)
         self.sem_segredo(codigo_vivo=True)
-        no_meio = []
+        no_meio = []   # `.trava` fica de fora: é vazia, e o Windows não deixa ler um arquivo travado por outro processo
         self.b.ao_receber = lambda passo: passo in COM_LOGIN and no_meio.append(
-            [f for base in (self.p, self.temp) for f in base.rglob("*") if f.is_file() and
+            [f for base in (self.p, self.temp) for f in base.rglob("*") if f.is_file() and f.name != ".trava" and
              (self.b.permissao.encode() in f.read_bytes() or self.b.codigo_terminal.encode() in f.read_bytes())])
         self.ok("enviar", ident, "--selo", selo)
         self.assertEqual(no_meio, [[]] * 4, "nem durante o envio")
@@ -930,6 +949,25 @@ class Envio(Base):
             self.assertEqual(p["login"], "Bearer " + self.b.permissao if p["passo"] in COM_LOGIN else None, p["passo"])
             self.assertNotIn(self.b.permissao, json.dumps(p["corpo"]))
         self.sem_segredo()
+
+    def test_at009_a_pasta_da_conferencia_some_mesmo_so_leitura(self):
+        """No Windows os objetos do git são só leitura; no Mac e no Linux, quem impede de apagar é a pasta só leitura."""
+        c = modulo("compartilhar")
+
+        def git_falso(*_a, cwd, **_k):
+            presa = Path(cwd) / "objetos"
+            if not presa.exists():
+                presa.mkdir()
+                (presa / "obj").write_bytes(b"x")
+                (presa / "obj").chmod(0o400)
+                presa.chmod(0o500)
+            return mock.Mock(returncode=0, stdout=b"")
+        with mock.patch.object(c.tempfile, "tempdir", str(self.temp)), mock.patch.object(c.subprocess, "run", git_falso):
+            c.alarme_de_commit(str(self.p), [("a.md", b"texto\n")])
+        sobrou = list(self.temp.iterdir())
+        for p in self.temp.rglob("*"):
+            p.chmod(0o700)
+        self.assertEqual(sobrou, [])
 
     def test_at009_redirecionamento_nao_e_seguido(self):
         for passo in DO_TERMINAL:
