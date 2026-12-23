@@ -13,3 +13,10 @@ Codex está sem crédito); teto de 3 rodadas. Ledger novo desta fatia: as rodada
 | N1 | HIGH | APLICADA | rodada=D1 | DESIGN v1.1, a mesma normalização tira o `./` do meio: `./supabase/./migrations/1.sql` cai na regra (caso no AT-002) | nao | EXTERNAL_REVIEW_20261223-185147 | — |
 | R1 | HIGH | APLICADA | rodada=D2 | DESIGN v1.2, Decision 1 e Error Handling: `sdd/config.yaml` achado e ilegível reprova com "não consegui ler sdd/config.yaml" em vez de valer como "sem `layers:`" (caso no AT-002: config que é uma pasta) | nao | EXTERNAL_REVIEW_20261223-185618 | contradiz-contexto |
 concluída: rodada=D3 design_sha256=27af43b639d34cefafdae04c2f1be0222637403c195f3d175ebc82a03c5aee7b EXTERNAL_REVIEW_20261223-190157
+
+revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 27 arquivos (limiar 8))
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `sdd/config.yaml` não está em commit nenhum (`git ls-files sdd/config.yaml` vazio): é o arquivo local da pasta, que nunca recebe `git add`; entrou só no diff congelado, que leva arquivo não rastreado (o mesmo achado da s2) | nao | EXTERNAL_REVIEW_20261223-192045 | — |
+| R2 | LOW | APLICADA | rodada=1 | o `Criada em` inválido passa a nomear as camadas tocadas ("o manifest toca N camadas de layers: (…)"), como o AT-004 pede; `evidence/SDD_DESIGN_CONFERIDO_s3/REVISAO-c1-R2.antes.log` vermelho, `REVISAO-c1-R2.log` verde | nao | EXTERNAL_REVIEW_20261223-192045 | — |

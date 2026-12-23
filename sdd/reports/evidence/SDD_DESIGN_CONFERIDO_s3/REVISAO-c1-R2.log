@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f88_s3_interfaces_recuperacao.AT004Interfaces.test_at004_criada_em)
+# árvore: HEAD c093e9d4 com o teste novo e o conserto do R2
+Ran 1 test in 0.314s
+OK
+[exit=0]

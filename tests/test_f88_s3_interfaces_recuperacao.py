@@ -293,6 +293,8 @@ class AT004Interfaces(Lint):
                 self.assertEqual(rc, esperado, out)
                 if esperado:
                     self.assertIn("Criada em '%s' (esperado o # de uma linha do manifest, ou existente)" % valor, out)
+                    # revisão do código, R2: o AT-004 pede as camadas também aqui
+                    self.assertIn("o manifest toca 3 camadas de layers: (api, sql, ui)", out)
 
 
 # ── AT-005: o que passava continua passando ────────────────────────────────────────────────────────────────────

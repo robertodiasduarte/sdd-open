@@ -346,6 +346,8 @@ def lint_recuperacao_interfaces(linhas: list, arquivos: dict, caminho) -> list:
             erros.append("linha %d do manifest (%s) mexe em migration ou edge e ## Recuperação não tem linha com o # %d "
                          "(como desfazer, ou a estratégia da operação irreversível)" % (n, efeitos[0], n))
 
+    camadas = rl["camadas_dos_caminhos"](str(raiz), [p for ps in caminhos.values() for p in ps]) if raiz else set()
+    tocadas = "o manifest toca %d camadas de layers: (%s)" % (len(camadas), ", ".join(sorted(camadas)))
     inter = secao(linhas, TITULO_INTERFACES)
     tab = tabela_com(inter, ("Interface", "Criada em…")) if inter is not None else None
     for cels in (tab[1] if tab else []):
@@ -357,12 +359,11 @@ def lint_recuperacao_interfaces(linhas: list, arquivos: dict, caminho) -> list:
             continue
         if not partes or not all(citados) or any(int(m.group(1)) not in arquivos for m in citados):
             erros.append("## Interfaces entre camadas, '%s': Criada em '%s' (esperado o # de uma linha do manifest, "
-                         "ou existente)" % (valor.get("Interface", "")[:60], criada))
-    camadas = rl["camadas_dos_caminhos"](str(raiz), [p for ps in caminhos.values() for p in ps]) if raiz else set()
+                         "ou existente)%s" % (valor.get("Interface", "")[:60], criada,
+                                              "; " + tocadas if len(camadas) > 1 else ""))
     if len(camadas) >= 2 and not (tab and tab[1]):
-        erros.append("o manifest toca %d camadas de layers: (%s) e falta ## Interfaces entre camadas com uma linha por "
-                     "fronteira (Interface, Assinatura, Formato da resposta, Quem chama, Criada em)"
-                     % (len(camadas), ", ".join(sorted(camadas))))
+        erros.append(tocadas + " e falta ## Interfaces entre camadas com uma linha por fronteira (Interface, "
+                     "Assinatura, Formato da resposta, Quem chama, Criada em)")
     return erros
 
 
