@@ -1,0 +1,5 @@
+$ (cd tests && python3 -m unittest test_f88_s3_interfaces_recuperacao.AT002Efeito)
+# Árvore: a conferência olha só os caminhos do manifest citados na mensagem (o caminho do DESIGN sai como veio, igual à v2.71.3).
+Ran 10 tests in 0.858s
+OK
+exit=0

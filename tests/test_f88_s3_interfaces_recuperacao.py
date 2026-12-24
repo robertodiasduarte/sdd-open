@@ -182,7 +182,21 @@ class AT002Efeito(Lint):
                 rc, out = self.lint(caminho_da_linha(ler(SEM), 1, escrito))
                 self.assertEqual(rc, 1, out)
                 self.assertIn("linha 1 do manifest (supabase/migrations/1.sql)", out)
-                self.assertNotIn("\\", out)
+                self.sem_barra_invertida_no_manifest(out)
+
+    def test_at002_caminho_do_design_com_barra_invertida_nao_conta(self):
+        # Windows (v2.72.0): o lint repete o caminho do DESIGN como veio (`D:\a\_temp\...`); a regra é a do caminho do
+        # manifest. O nome com `\` imita isso no Mac e no Linux; no Windows, vira uma pasta a mais
+        rc, out = self.lint(caminho_da_linha(ler(SEM), 1, ".\\supabase\\migrations\\1.sql"), nome="W\\X")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("\\", out)
+        self.sem_barra_invertida_no_manifest(out)
+
+    def sem_barra_invertida_no_manifest(self, out: str):
+        citados = re.findall(r"linha \d+ do manifest \(([^)]*)\)", out)
+        self.assertTrue(citados, out)
+        for c in citados:
+            self.assertNotIn("\\", c, out)
 
     def test_at002_pasta_com_barra_no_fim_cai_na_regra(self):
         # raio de impacto da release: a normpath tirava a barra, e `supabase/migrations/` escapava da regra
