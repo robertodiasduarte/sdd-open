@@ -1,7 +1,8 @@
 $ cd /Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido && caffeinate -i bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s3.md; echo gate=$?
-# Rodado pelo Roberto no Terminal dele em 2026-12-24, sobre o commit d3bc41a0 (código final da s3, depois da rodada 4 da revisão do código).
+# Rodado pelo Roberto no Terminal dele em 2026-12-24, sobre o commit 2b3528de (código final da s3: o conserto da barra no fim e a rodada 5 da revisão do código, sem achados).
+# A rodada anterior dele, sobre d3bc41a0, também deu RESULTADO: VERDE.
 # Fim da saída, colado por ele:
-   │ sys:1: ResourceWarning: unclosed <socket.socket fd=40, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0,laddr=('127.0.0.1', 59874)>
+   │ sys:1: ResourceWarning: unclosed <socket.socket fd=40, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 60720)>
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
 RESULTADO: VERDE
 → siga para o próximo passo.

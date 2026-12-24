@@ -140,10 +140,12 @@ N/A: slot vazio.
 | 6 (sessão, Verify Gate completo sobre `81f4f52c`) | 5017 | 4 (12 pulados) | `test_f17c_textos` (o molde cita `functions/`), `test_f22_versao` (a skill do drive cita um `LM-nnn`), `test_f30_agents_qualidade` (a cópia do `ler_mapa` no `qualidade-regras.sh`) e o `test_python_resolver.Limpeza` (guarda do `rm` da sessão) (Issues 7) |
 | 7 (sessão, a s3 e os 5 módulos das 3 falhas) | 110 | 0 | os 3 consertos |
 | 8 (sessão, depois do conserto da barra no fim: os 3 da F88, os 3 do report-lint, design-lint, drive, fluxo, agents_qualidade, f17c_gerador, f17c_textos e f22_versao) | 539 | 0 (1 pulado) | `evidence/SDD_DESIGN_CONFERIDO_s3/RELEASE-raio-barra.antes.log` (vermelho) e `RELEASE-raio-barra.log` (verde) |
+| 9 (Terminal do Roberto, Verify Gate completo sobre `2b3528de`) | suíte inteira | 0 | `evidence/SDD_DESIGN_CONFERIDO_s3/GATE-terminal.txt` (RESULTADO: VERDE) |
+| 10 (sessão, depois do merge da origin/main `9bb0e535`, que mudou o `tests/apoio.py` da F75) | 113 | 0 | os 3 da F88 e o `test_f75_chave_e_data` · `evidence/SDD_DESIGN_CONFERIDO_s3/RELEASE-merge-main.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 no Terminal do Roberto sobre `d3bc41a0` (RESULTADO: VERDE) · `evidence/SDD_DESIGN_CONFERIDO_s3/GATE-terminal.txt`. Na sessão, só a `Limpeza` falhava, pela guarda do `rm`. Depois dele, o raio de impacto da release mudou o `caminhos_da_celula` (Issue 8): o gate roda de novo no Terminal sobre o código novo.
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 no Terminal do Roberto sobre `2b3528de`, o código final, depois do conserto da barra no fim (Issue 8) e da rodada 5 da revisão (RESULTADO: VERDE) · `evidence/SDD_DESIGN_CONFERIDO_s3/GATE-terminal.txt`. A rodada anterior dele, sobre `d3bc41a0`, também deu verde. Na sessão, só a `Limpeza` falhava, pela guarda do `rm`. O merge seguinte da origin/main só trouxe o `tests/apoio.py` da F75, com um parâmetro opcional que nenhum teste da F88 usa: os 113 testes da F88 e da F75 passaram sobre a árvore juntada.
 
-**Status:** ⏳ Pending
+**Status:** ✅ Pass
 
 ---
 
