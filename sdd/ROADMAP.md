@@ -512,6 +512,7 @@ corte: v2.31.1
 - por que: metade das máquinas e da fila por publicação, com a mesma proteção
 - prioridade: média
 - esforco: formiga
+- decisao: encerrada 2026-12-24, v2.71.3 publicada: uma bateria de testes por publicação; prova real na v2.72.2 (main parou verde na entrada, a tag testou e publicou); veredito CONCERNS, pendências na ficha HANDOFF_CI_UMA_BATERIA.md e na F99
 
 ## F99 Conferência da publicação reconhece a main que parou
 - features: DEPLOY_DO_SHA_MAIN_PARADA
