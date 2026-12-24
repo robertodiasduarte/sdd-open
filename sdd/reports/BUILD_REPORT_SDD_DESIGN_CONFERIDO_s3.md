@@ -162,10 +162,10 @@ N/A: slot vazio.
 ## Advisor Ledger
 
 **Consulta:** delivery-review (passo 5c) · 2026-12-23 · `sdd/bin/adversarial-review.sh`
-**VERDICT do advisor:** rodada 1 REPROVADO (1 grave, 1 leve): o grave rebatido com evidência, o leve aplicado; rodada 2 (1 grave, 1 médio e 1 médio novo do auditor): os 2 do revisor rebatidos, o do auditor aplicado; rodada 3 (`9773ad8f`): 1 médio, rebatido; rodada 4, com o OK do Roberto para passar do teto (`[D4]`), sobre o código final depois dos 3 consertos do gate (`90f6020a`): 2 médios, rebatidos; o loop deu PRONTO nas quatro, e a `--conferir` CONFERE com a rodada 4
+**VERDICT do advisor:** rodada 1 REPROVADO (1 grave, 1 leve): o grave rebatido com evidência, o leve aplicado; rodada 2 (1 grave, 1 médio e 1 médio novo do auditor): os 2 do revisor rebatidos, o do auditor aplicado; rodada 3 (`9773ad8f`): 1 médio, rebatido; rodada 4, com o OK do Roberto para passar do teto (`[D4]`), sobre o código final depois dos 3 consertos do gate (`90f6020a`): 2 médios, rebatidos; rodada 5, com o OK do Roberto (`[D3]`), sobre o conserto da barra no fim que o raio de impacto da release achou (`c0022753`): sem achados; o loop deu PRONTO nas cinco, e a `--conferir` CONFERE com a rodada 5
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s3.md` (ledger-revisao-lint verde); a coluna `classe` das linhas do código é `—`
 **Proveniência:** revisor openrouter:openai/gpt-6.1-sol (a conta do Codex está sem crédito; é o mesmo modelo), auditor
-openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispensado pela regra. Custo do código: US$ 0,70 nas 4 rodadas (mais uma rodada 2 parada no meio, quando o `publish-gate` pediu a troca do nome da fixture).
+openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispensado pela regra. Custo do código: US$ 0,89 nas 5 rodadas (mais uma rodada 2 parada no meio, quando o `publish-gate` pediu a troca do nome da fixture).
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|

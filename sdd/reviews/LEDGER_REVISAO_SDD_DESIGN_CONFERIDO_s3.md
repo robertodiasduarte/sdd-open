@@ -18,6 +18,7 @@ revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 27 arq
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 27 arquivos (limiar 8))
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 27 arquivos (limiar 8))
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 28 arquivos (limiar 8))
+revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 28 arquivos (limiar 8))
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -29,3 +30,4 @@ revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 28 arq
 | R1 | MED | REBATIDA_EVIDENCIA | rodada=3 | a suíte roda no checkout do repositório, com o histórico inteiro: `fetch-depth: 0` em todos os jobs do `.github/workflows/release.yml` (linhas 75, 95, 204, 261 e 340) e o `unittest discover` no checkout (linha 171), não no pacote; a s1 e a s2 já comparam com um commit fixo (`test_f88_s2_classe_condicionais.py:106` e `:298`) e passaram na CI da v2.71.2 | nao | EXTERNAL_REVIEW_20261223-192933 | — |
 | R1 | MED | REBATIDA_ESCOPO | rodada=4 | a leitura do manifest sem pular cerca em `camadas_do_design` já estava na `origin/main` (`report-lint.py:487`, a mesma linha); o AT-005 desta fatia exige que o `report-lint.py` conte as mesmas camadas de antes, e mudar a leitura dele muda quando o avaliador é exigido; fica registrado na ficha da frente como pendência | nao | EXTERNAL_REVIEW_20261223-211851 | — |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=4 | `tem_dados` (`design-lint.py:172`) conta só linha de dados de tabela: um DESIGN com `## Recuperação` e `## Interfaces entre camadas` só com `N.A. — <motivo>` passa no lint (exit 0, conferido sobre `sdd/fixtures/design/DESIGN_VALIDO.md` com as 2 seções em N.A.) | nao | EXTERNAL_REVIEW_20261223-211851 | — |
+sem achados: rodada=5 EXTERNAL_REVIEW_20261224-071650
