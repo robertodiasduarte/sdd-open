@@ -158,6 +158,7 @@ class Instalar(Rtc):
         regra = propria / "rules" / "PROP-NFSE-PF-SEM-GRUPO.md"
         regra.write_text(regra.read_text(encoding="utf-8") + f"\n{plantado}\n", encoding="utf-8")
         saida = self.tmp / "semente.json"
+        shutil.copy2(SEMENTE, saida)   # parte da semente publicada, como o comando real: o histórico das regras vem dela
         rc, out = self.rtc("semente", raiz, "--saida", saida)
         self.assertEqual(rc, 0, out)
         self.assertEqual(saida.read_bytes(), SEMENTE.read_bytes())

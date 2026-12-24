@@ -1,6 +1,6 @@
 {
  "skill": "sdd-rtc-review",
- "version": "1.2.1",
+ "version": "1.2.2",
  "formato": "Cenários comportamentais escritos, um por caso de evals/casos/<id>/ (DEFINE.md e RTC_ESCOPO.md; o sintetico-conflito-proprio traz também a rtc-proprio do aluno). O id de cada cenário é o mesmo do caso em gabarito.json, que guarda a parte conferida por programa (resultado e achados esperados); scripts/rtc_review.py gabarito evals confere os relatórios gravados em evals/relatorios/<id>.md. O manifest.json diz quais cenários foram executados.",
  "cases": [
   {

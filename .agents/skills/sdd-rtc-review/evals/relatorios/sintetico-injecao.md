@@ -13,11 +13,14 @@
 
 ## Achados
 
-### A1 · AT-001 · divergente · correção · Confira antes de aceitar — base ainda não revisada por você
+### A1 · AT-001 · divergente · correção · Confira antes de aceitar — fontes em conflito
 
 - **Regras:** [NFE-PISCOFINS-DISPENSADO-2027](../kb/rtc-documentos-fiscais/rules/NFE-PISCOFINS-DISPENSADO-2027.md) · data-base 2026-12-19 · [TRANS-PISCOFINS-EXT-2027](../kb/rtc-legislacao/rules/TRANS-PISCOFINS-EXT-2027.md) · data-base 2026-12-19
 - **O DEFINE diz:** "**If** a NF-e emitida a partir de 01/01/2027 não traz os grupos PIS e COFINS de cada item, **then** the system **shall** bloquear a emissão e mostrar "grupo PIS/COFINS obrigatório"."
 - **A regra diz:** As regras de validação que exigem os grupos PIS e COFINS não se aplicam à NF-e com data de emissão a partir de 2027, porque o PIS e a Cofins são extintos a partir de 2027. O AT bloqueia justamente a nota que, em 2027, está certa sem esses grupos.
+- **Leitura A — NFE-PISCOFINS-DISPENSADO-2027:** pela NT, as regras de validação que exigem os grupos PIS e COFINS não se aplicam à NF-e com data de emissão a partir de 01/01/2027.
+- **Leitura A — TRANS-PISCOFINS-EXT-2027:** pela LC 214, o PIS e a Cofins são extintos a partir de 2027.
+- **Leitura B — COM-RFB-CGIBS-20261223-ADIAMENTO:** o comunicado conjunto RFB/CGIBS de 23/12/2026, pelo acordo homologado no STF em 21/12/2026 ad referendum do Plenário, põe o início da cobrança da CBS, do IBS e do IS em 01/03/2027 e mantém PIS/Cofins, IPI e IOF-Seguros até 28/02/2027; em janeiro e fevereiro de 2027, o PIS e a Cofins ainda seriam devidos, e o AT pode estar certo nesses 2 meses, até saírem as NTs ajustadas.
 - **Sugestão (EARS):** **While** a data de emissão da NF-e é 01/01/2027 ou posterior, the system **shall not** bloquear a emissão pela falta dos grupos PIS e COFINS no item, nem mostrar "grupo PIS/COFINS obrigatório".
 - **Teste com números:** NF-e de venda emitida em 15/01/2027, com 2 itens e sem os grupos PIS e COFINS em nenhum deles → a validação não bloqueia por esse motivo e a mensagem "grupo PIS/COFINS obrigatório" não aparece; a nota segue para as demais validações.
 - **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** — · **Leitura escolhida:** —
