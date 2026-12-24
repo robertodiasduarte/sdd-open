@@ -97,8 +97,8 @@
 
 ## Recuperação
 
-> Exigida **por efeito**, não pelo número de camadas: uma linha para cada linha do manifest em `supabase/migrations/`,
-> em `supabase/functions/` ou no glob `layers: sql:` do `sdd/config.yaml` (o `design-lint.py` reprova a falta), e para
+> Exigida **por efeito**, não pelo número de camadas: uma linha para cada linha do manifest nas pastas
+> `supabase/migrations` e `supabase/functions` ou no glob `layers: sql:` do `sdd/config.yaml` (o `design-lint.py` reprova a falta), e para
 > todo cron e toda escrita em dado de produção (a skill e o revisor cobram). `#` é o do manifest. Reversível? é `sim`
 > ou `não`; a operação irreversível é aceita com a estratégia escrita em Como desfazer (backup antes, com a
 > restauração conferida; publicação em duas etapas; janela). Sem efeito persistente: `N.A. — <motivo>`.

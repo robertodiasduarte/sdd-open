@@ -121,7 +121,7 @@ class AT001Templates(Sandbox):
                 rec = s2.secao(texto, "Recuperação")
                 self.assertIn(CAB_REC, rec)
                 regra = plano(rec)
-                for termo in ("**por efeito**", "`supabase/migrations/`", "`supabase/functions/`", "`layers: sql:`",
+                for termo in ("**por efeito**", "`supabase/migrations`", "`supabase/functions`", "`layers: sql:`",
                               "todo cron", "escrita em dado de produção", "`sim` ou `não`",
                               "backup antes, com a restauração conferida", "publicação em duas etapas",
                               "`N.A. — <motivo>`"):
@@ -506,7 +506,7 @@ class AT009Drive(Sandbox):
         skill = plano(ler(RAIZ / ".agents/skills/sdd-drive/SKILL.md"))
         self.assertIn("na 8ª coluna, a `classe` do revisor", skill)
         for termo in ("sai BLOQUEADO (20) com `o DESIGN mudou depois da revisão` ou `não tem a chave deste DESIGN`",
-                      "`[D4 · limite de tentativas]`", "`--teto <n+1>`", "LM-083"):
+                      "`[D4 · limite de tentativas]`", "`--teto <n+1>`", "continua a numeração do ledger da frente"):
             self.assertIn(termo, skill)
 
 

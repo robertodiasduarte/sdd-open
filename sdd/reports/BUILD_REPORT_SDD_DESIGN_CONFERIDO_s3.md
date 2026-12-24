@@ -137,6 +137,8 @@ N/A: slot vazio.
 | 3 (sessão, `test_fluxo.SeguirDoDrive` e o AT-002) | 11 | 0 | commit `11bdf623` |
 | 4 (sessão, a s3 depois do R2 e da fixture renomeada) | 29 | 0 | commit `666d8b6e` |
 | 5 (sessão, a s3 depois do N1) | 30 | 0 | commit `9773ad8f`; os logs `AT-NNN.log` são desta árvore |
+| 6 (sessão, Verify Gate completo sobre `81f4f52c`) | 5017 | 4 (12 pulados) | `test_f17c_textos` (o molde cita `functions/`), `test_f22_versao` (a skill do drive cita um `LM-nnn`), `test_f30_agents_qualidade` (a cópia do `ler_mapa` no `qualidade-regras.sh`) e o `test_python_resolver.Limpeza` (guarda do `rm` da sessão) (Issues 7) |
+| 7 (sessão, a s3 e os 5 módulos das 3 falhas) | 110 | 0 | os 3 consertos |
 
 **Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** pendente — roda no Terminal do Roberto sobre o código final.
 
@@ -210,6 +212,7 @@ e `—` no do auditor) e a conclusão `concluída: rodada=D3` com o hash da v1.2
 | 3 | O `ler_mapa` do `report-lint.py` quebrava (`IndexError`) com uma camada sem valor (`ui:`), porque `"" in "\"'"` é verdadeiro; já estava na `origin/main` | `if v[:1] and …`; caso "layers: vazio" no `test_at005` | pequeno |
 | 4 | 3 testes do `test_fluxo.SeguirDoDrive` copiavam o `design-lint.py` sem o `report-lint.py` ao lado e passaram a parar no lint | o teste copia os dois, como num projeto instalado | pequeno |
 | 5 | A mensagem "não consegui carregar" trazia o texto do erro do sistema, com o caminho absoluto (no Windows, com `\`) | a mensagem leva só o motivo (`strerror` ou a mensagem do `SyntaxError`) | pequeno |
+| 7 | O Verify Gate na sessão pegou 3 leitores que a s3 não previu: o `test_f17c_textos` barra `functions/` nos moldes do Open (sobra de outro projeto), o `test_f22_versao` barra `LM-nnn` nas skills, e o `test_f30_agents_qualidade` exige o `ler_mapa` do `qualidade-regras.sh` igual ao do `report-lint.py` | os 2 templates citam as pastas sem a barra no fim (`supabase/migrations` e `supabase/functions`); a skill do drive diz a regra pelo texto; a cópia do `qualidade-regras.sh` recebeu a mesma linha | pequeno |
 | 6 | O `publish-gate` barrou o nome da migration das fixtures (`<14 dígitos>_pedidos.sql`), pela regra de números com 11 ou mais dígitos | a fixture usa `0001_pedidos.sql`; a rodada 2 da revisão do código, que já tinha começado, foi parada e rodada de novo sobre `666d8b6e` | pequeno |
 
 ---
@@ -219,6 +222,7 @@ e `—` no do auditor) e a conclusão `concluída: rodada=D3` com o hash da v1.2
 | Deviation | Reason | Impact |
 |-----------|--------|--------|
 | `tests/test_drive.py`, `tests/test_fluxo.py` e `tests/test_f88_design_conferido.py` mudaram sem estar no manifest | o falso do `report-lint.py` (ou a falta dele) ao lado do `design-lint.py` (Issues 2 e 4) | 1 a 3 linhas em cada |
+| `sdd/bin/qualidade-regras.sh` mudou sem estar no manifest | a cópia do `ler_mapa`, que um teste mantém igual à do `report-lint.py` (Issues 7) | 1 linha |
 | `tests/test_f88_s2_classe_condicionais.py` mudou além do falso | a frase nova do `loop` (ponto ✨ 5) | 3 linhas |
 | `carregar_report_lint` pelo `ast`, e não pelo `exec` do arquivo | Issues 2; cabe no que o DESIGN escreveu ("sem rodar o `main`"; "que não carrega ⇒ 🛑") | nenhum |
 

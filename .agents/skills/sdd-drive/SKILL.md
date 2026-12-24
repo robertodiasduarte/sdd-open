@@ -89,8 +89,9 @@ Gate e revisão de governança. Para retomar: "continue o drive" numa sessão no
 
 **O `loop` da revisão do DESIGN sai BLOQUEADO (20) com `o DESIGN mudou depois da revisão` ou `não tem a chave deste DESIGN`
 no motivo:** a última rodada leu outra versão (ou outro arquivo) e não aplicou nada, e o teto chegou. Mostre o
-motivo e pergunte `[D4 · limite de tentativas]`: mais uma rodada `D<n+1>` sobre o DESIGN de agora, com `--teto <n+1>` no `loop` (recomendado: a mudança ainda não foi revisada;
-LM-083), ou voltar o DESIGN ao texto que a revisão leu.
+motivo e pergunte `[D4 · limite de tentativas]`: mais uma rodada `D<n+1>` sobre o DESIGN de agora, com
+`--teto <n+1>` no `loop` (recomendado: a mudança ainda não foi revisada, e a rodada nova continua a numeração do
+ledger da frente), ou voltar o DESIGN ao texto que a revisão leu.
 
 **O teste final pode levar mais que o limite de um comando do seu agente:** por isso `verificar --fundo`, que devolve na
 hora e deixa o teste rodando destacado. Só o script roda o teste que decide: o resultado do executor não conta.

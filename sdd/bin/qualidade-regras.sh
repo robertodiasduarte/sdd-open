@@ -127,7 +127,7 @@ def ler_mapa(root, mapa):
         m = re.match(r"^\s+([A-Za-z0-9_-]+):\s*(.*)$", linha) if dentro else None
         if m and m.group(1) not in valores:
             v = m.group(2).strip()
-            if v[:1] in "\"'":
+            if v[:1] and v[:1] in "\"'":   # F88 s3: "" in "…" é True, e a camada vazia (`ui:`) quebrava
                 v = v[1:].split(v[0], 1)[0].strip()
             else:
                 v = v.split("#", 1)[0].strip()
