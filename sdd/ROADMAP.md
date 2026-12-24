@@ -511,3 +511,11 @@ corte: v2.31.1
 - apetite: 6 h
 - prioridade: média
 - esforco: formiga
+
+## F100 O deploy espera os testes? lê a condição do job que publica
+- features: DEPLOY_ESPERA_LE_CONDICAO
+- proxima: /sdd-new-session e /sdd-define a partir dos quatro casos medidos na ficha
+- por que: o deploy-espera-testes.py diz sim para uma condição que publica com teste vermelho, e não para uma que exige o teste verde
+- apetite: 8 h
+- prioridade: média
+- esforco: formiga
