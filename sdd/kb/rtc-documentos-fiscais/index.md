@@ -7,6 +7,8 @@
 > **Revisado por:** PENDENTE DE REVISÃO
 
 > ⚠️ **Alerta de vigência (2026-12-23).** Comunicado conjunto RFB/CGIBS de 23/12/2026: pelo acordo homologado pelo relator no STF em 21/12/2026 (ADI 8053, ad referendum do Plenário), a incidência e a cobrança da CBS, do IBS e do IS começam em **01/03/2027**; PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027; o cronograma de emissão de documentos fiscais fica mantido, com o destaque de CBS e IBS como teste até 28/02/2027. Os atos normativos e técnicos serão ajustados "nos próximos dias". As datas de 2027 desta base seguem as fontes normativas até esses atos saírem; as regras afetadas estão em Conflitos entre fontes. Fonte: COM-RFB-CGIBS-20261223-ADIAMENTO.
+>
+> **Atualização (2026-12-24).** O referendo do Plenário saiu do plenário virtual: com o placar em 3 a 0 para confirmar o acordo, o ministro Flávio Dino pediu destaque, e o julgamento vai ao plenário presencial, sem data marcada. Segundo as notícias, a homologação continua valendo até lá, mas o Plenário ainda pode mudá-la. Fonte secundária (notícias de 22 e 23/12/2026); a decisão não foi lida em fonte primária.
 
 ## Comece por aqui
 

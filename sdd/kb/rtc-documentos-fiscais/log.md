@@ -36,3 +36,10 @@
 - arquivos: fontes/CATALOGO.md, fontes/registro-captura-2026-12-23.txt (novo), index.md (alerta no topo e conflito), rules/NFE-PISCOFINS-DISPENSADO-2027.md, rules/IS-NFE-CAMPOS-2027-02-02.md, rules/IS-FUMIGENOS-BASE-15-VAREJO.md, rules/DFE-OBRIG-SIMPLES-NACIONAL.md (só conflito_com e uma nota de alerta; vigência, título e status não mudam)
 - conflitos abertos: 1 novo (adiamento para 01/03/2027 × as datas das NTs), com 4 regras afetadas
 - decisões: o lote da NF-e (plano em sdd/reports/ATUALIZACAO_BASES_RTC_2026-12-23/PLANO.md) parou depois do catálogo: as NTs serão ajustadas "nos próximos dias", segundo o comunicado; nenhuma regra nova foi gravada; decisão de Roberto Dias Duarte, 2026-12-23
+
+## [2026-12-24] ingerir | Alerta do adiamento: o referendo do STF foi para o plenário presencial
+
+- fonte: notícias de 22 e 23/12/2026 (STF Notícias sobre a sessão extraordinária; CNN Brasil, Assertif e outras sobre o destaque); fonte secundária, sem entrada no catálogo; a decisão não foi lida em fonte primária
+- arquivos: index.md (uma linha no alerta de vigência)
+- conflitos abertos: nenhum novo; o conflito do adiamento continua aberto
+- decisões: acrescentar ao alerta que o referendo foi ao plenário presencial, sem data, e seguir esperando as NTs ajustadas e a decisão do STF; decisão de Roberto Dias Duarte, 2026-12-24

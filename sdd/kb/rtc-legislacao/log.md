@@ -36,3 +36,10 @@
 - arquivos: fontes/CATALOGO.md, fontes/registro-captura-2026-12-23.txt (novo), index.md (alerta no topo e conflito), rules/TRANS-CBS-2027.md, rules/TRANS-CBS-REF-2027.md, rules/TRANS-IBS-2027.md, rules/TRANS-PISCOFINS-EXT-2027.md, rules/TRANS-IPI-ZERO-2027.md, rules/IS-ALIQ-2027-LEI15588.md, rules/IS-INICIO-EFEITO-ALIQUOTAS.md, rules/CASHBACK-CBS-2027.md, rules/RECOLHIMENTO-TRANSITORIO-2027.md (só conflito_com e uma nota de alerta; vigência, título e status não mudam)
 - conflitos abertos: 1 novo (adiamento para 01/03/2027 × as datas das fontes normativas), com 9 regras afetadas
 - decisões: o comunicado entra como alerta, sem trocar datas; a base espera o Ato Conjunto 27, os atos ajustados e o referendo do Plenário para retomar a atualização; decisão de Roberto Dias Duarte, 2026-12-23
+
+## [2026-12-24] ingerir | Alerta do adiamento: o referendo do STF foi para o plenário presencial
+
+- fonte: notícias de 22 e 23/12/2026 (STF Notícias sobre a sessão extraordinária; CNN Brasil, Assertif e outras sobre o destaque); fonte secundária, sem entrada no catálogo; a decisão não foi lida em fonte primária
+- arquivos: index.md (uma linha no alerta de vigência)
+- conflitos abertos: nenhum novo; o conflito do adiamento continua aberto
+- decisões: acrescentar ao alerta que o referendo foi ao plenário presencial, sem data, e seguir esperando as NTs ajustadas e a decisão do STF; decisão de Roberto Dias Duarte, 2026-12-24
