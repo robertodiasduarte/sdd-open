@@ -26,7 +26,7 @@ BIN = RAIZ / "sdd" / "bin"
 QUEM = "Contadora Exemplo"
 QUANDO = "2026-12-21T10:00Z"
 TEMAS = {"nbc": "NBC", "rtc": "RTC"}
-CASO = {"nbc": "sintetico-extrato", "rtc": "sintetico-simples"}   # 1 achado cada, sem conflito entre fontes
+CASO = {"nbc": "sintetico-extrato", "rtc": "sintetico-icms-2029"}   # 1 achado cada, sem conflito entre fontes (o do Simples passou a ter conflito com o comunicado de 23/12/2026)
 GATE = '## Verify Gate\n\n```yaml\nverify_gate:\n  kind: test\n  cmd: "true"\n  pass_when: "exit 0"\n```\n'
 GOV = "| **Governança** | N.A. — teste | 2026-12-21 |"
 
