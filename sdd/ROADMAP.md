@@ -503,3 +503,11 @@ corte: v2.31.1
 - por que: metade das máquinas e da fila por publicação, com a mesma proteção
 - prioridade: média
 - esforco: formiga
+
+## F99 Conferência da publicação reconhece a main que parou
+- features: DEPLOY_DO_SHA_MAIN_PARADA
+- proxima: /sdd-new-session e /sdd-define; conferir antes o estado da F84, que mexe no mesmo script
+- por que: desde a F97 a execução da main pode terminar verde sem publicar, e o deploy-do-sha.sh a lê como no ar
+- apetite: 6 h
+- prioridade: média
+- esforco: formiga
