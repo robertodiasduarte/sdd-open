@@ -520,3 +520,10 @@ corte: v2.31.1
 - apetite: 6 h
 - prioridade: média
 - esforco: formiga
+
+## F101 Arremates da F88: leitores do DESIGN e do custo
+- features: SDD_ARREMATES_F88
+- proxima: /sdd-define a partir da ficha (pendências 10 a 14 da F88)
+- por que: 5 pendências pequenas que a F88 deixou anotadas; nenhuma quebra consumidor hoje
+- prioridade: baixa
+- esforco: formiga
