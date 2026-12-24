@@ -1,0 +1,25 @@
+feature_id: SDD_RTC
+feature_codigo: F87.1
+slice_id: bases-1
+versao: 2.72.2
+data: 2026-12-24
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "as 2 bases RTC passam no validate_kb e no rule-map; a semente é a cópia delas (semente --conferir); os 188 testes da F87 verdes; Verify Gate --strict do DEFINE da s4 verde com a suíte completa; a revisão por modelo do Codex Sol (12 achados) aplicada"
+descricao: "1ª atualização das bases RTC depois da s4: o comunicado conjunto RFB/CGIBS de 23/12/2026 (adiamento da incidência e da cobrança da CBS, do IBS e do IS para 01/03/2027) entra como alerta nas duas bases, sem trocar datas: aviso no topo dos 2 index.md, 14 regras com conflito_com, a linha do STF (plenário presencial, fonte secundária) e a linha Curadoria (a base é interpretação primária de curadoria prévia, e o contador que a usa a ajusta); 8 NTs e ITs da NF-e catalogadas; sdd-rtc-review 1.2.2 com a semente nova e os gabaritos acompanhando os conflitos"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.72.2 no mesmo commit)
+trilha: completa
+review_externo: "dispensado — revisão por modelo do conteúdo, pedida pelo Roberto em 2026-12-24: Codex CLI com openai/gpt-6.1-sol pela OpenRouter sobre o diff das bases e o texto do comunicado (sdd/reports/ATUALIZACAO_BASES_RTC_2026-12-23/REVISAO_CODEX_SOL_2026-12-24.md), 12 achados aplicados; o código das skills não mudou: o diff fora das bases é a versão da skill, 4 relatórios-gabarito e 2 arquivos de teste que acompanham a base"
+revisao_design: "dispensada — atualização de conteúdo da base pelo procedimento Atualização da base mãe da s4, sem DESIGN novo"
+avisos:
+  - "as bases seguem PENDENTE DE REVISÃO de propósito: são a interpretação primária de uma curadoria prévia, e cada contador que as usa revisa a sua cópia; o Roberto é o curador, não o contador"
+  - "os 5 lotes do plano de ingestão (sdd/reports/ATUALIZACAO_BASES_RTC_2026-12-23/PLANO.md) esperam as NTs ajustadas ao adiamento e o referendo do STF; esta release publica só o alerta e o catálogo da NF-e"
+  - "publicados em 23/12/2026 e ainda não lidos: NT 2026.007 v1.12, NT 2026.012 v1.00 e IT 2025.002 v1.80 da NF-e, NT 2026.005 v1.02 do CT-e, o Ato Conjunto 27 e as minutas dos Atos Conjuntos 25 e 26"
+  - "o número das ações no STF (ADIs 8.053 e 8.071), a data da homologação e o destaque do ministro Flávio Dino vêm de notícias (fonte secundária); a decisão não foi lida em fonte primária"
+  - "os 4 relatórios-gabarito ganharam as leituras do comunicado; os vereditos por AT e o gabarito.json conferido não mudaram"
+  - "o 1º Verify Gate desta release ficou vermelho em 13 testes da s3 (test_f87_revisoes_automaticas), que usavam o caso sintetico-simples como caso sem conflito; com o alerta ele passou a ter conflito, e os testes passaram a usar o sintetico-icms-2029; os 12 módulos que tocam a skill RTC (393 testes) ficaram verdes antes do 2º gate"
+  - "a revisão do código (adversarial-review) não rodou: o diff de código é só testes e gabaritos"
+  - "depois do Verify Gate --strict da release (exit 0, 5019 testes), a main recebeu a v2.72.0 e a v2.72.1 da SDD_DESIGN_CONFERIDO_s3 (um teste do AT-002 dela); o merge não teve conflito nem tocou os arquivos desta release; o número v2.72.1 já era dela, e esta release é a v2.72.2"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "dentro da sessão do Claude o test_python_resolver.Limpeza falha pela guarda de rm e passa no CI; o Verify Gate do recibo rodou sem a guarda só nesse comando, com autorização do Roberto"

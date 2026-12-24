@@ -1,0 +1,196 @@
+▶ Verify Gate [test]: test -f tests/test_f87_rtc_s4.py && for n in $(seq -w 1 14); do grep -qE 'def test_at0'$n'_' tests/test_f87_rtc_s4.py || { echo sem teste: AT-0$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base origin/main && /usr/bin/python3 -B scripts/gerar-motor-revisao.py --conferir && /usr/bin/python3 -B .agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir && /usr/bin/python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/rtc-legislacao && /usr/bin/python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/rtc-documentos-fiscais && O=$(PYTHONIOENCODING=cp1252 /usr/bin/python3 -B -m unittest discover -v -s tests -p test_f87_rtc_s4.py 2>&1) && ! printf '%s\n' "$O" | grep -E '^test_at0[0-9]{2}_.* \.\.\. skipped' && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f87*.py' && /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f79*.py' && /usr/bin/python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py gabarito .agents/skills/sdd-rtc-review/evals | grep 'APROVADO — 14 de 14 casos' && /usr/bin/python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py gabarito .agents/skills/sdd-nbc-review/evals | grep 'APROVADO — 10 de 10 casos' && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900
+   │ PASS: check-versions — 30 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+   │ RESULTADO: MOTOR IGUAL — 2 skills
+   │ RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 148 arquivos
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 12 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (14 concept(s), 4 pattern(s); normativo: 53 rule(s), 37 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 7 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 40 source(s), 3 table(s), 0 case(s))
+   │ ...........................F.F.....F...............................F............................................................................................................................................................................................
+   │ ======================================================================
+   │ ERROR: test_at014_revisar_de_novo_guarda_e_cita_a_anterior (test_f87_revisoes_automaticas.Historico) (tema='rtc', foto='sem o relatório')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 768, in test_at014_revisar_de_novo_guarda_e_cita_a_anterior
+   │     selo = self.decidir_e_revisar_de_novo(tema, *extra)
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 757, in decidir_e_revisar_de_novo
+   │     self.projeto(tema, nome="h-" + tema)
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 70, in projeto
+   │     p = self.repo(nome)
+   │   File "<projeto>/tests/apoio.py", line 343, in repo
+   │     p.mkdir(parents=True)
+   │   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1313, in mkdir
+   │     self._accessor.mkdir(self, mode)
+   │ FileExistsError: [Errno 17] File exists: '<temporario>
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at004_seguir_para_e_depois_de_decidido_segue (test_f87_revisoes_automaticas.Caminhos)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 459, in test_at004_seguir_para_e_depois_de_decidido_segue
+   │     self.assertEqual(rc, 0, out)
+   │ AssertionError: 1 != 0 : PARAR: revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A1 sem a leitura escolhida
+   │ RESULTADO: PARAR
+   │ → Próximo passo: /sdd-design sdd/features/DEFINE_X.md
+   │ 
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at004_so_a_falta_da_governanca_da_a_mensagem_que_o_design_reconhece (test_f87_revisoes_automaticas.Caminhos)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 519, in test_at004_so_a_falta_da_governanca_da_a_mensagem_que_o_design_reconhece
+   │     self.assertIn("GOVERNANÇA NÃO REVISADA", out)
+   │ AssertionError: 'GOVERNANÇA NÃO REVISADA' not found in 'RESULTADO: CLARIFICAR\n→ feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.\n🛑 REVISÃO SEM DECISÃO (exit 5) — \'sdd/features/DEFINE_X.md\':\n⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |\n🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A1 sem a leitura escolhida\n   1. Decida cada achado (aplicar, recusar ou adiar) com /sdd-rtc-review; se a revisão não rodou, peça numa sessão nova:\n      "rode só o passo 14 do sdd-define sobre <temporario>   2. Ou dispense a revisão, na tabela do ## Technical Context: dispensada — <motivo> | <nome>, <data>.\n      A dispensa não vale com relatório que tem achado sem decisão: decida-os, ou apague antes o relatório descartado.\n'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at014_revisar_de_novo_guarda_e_cita_a_anterior (test_f87_revisoes_automaticas.Historico) (tema='rtc', foto='com o relatório')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 782, in test_at014_revisar_de_novo_guarda_e_cita_a_anterior
+   │     self.assertEqual(rc, 0, out)
+   │ AssertionError: 1 != 0 :   → A1 (AT-001): conflito aplicado sem **Leitura escolhida:** entre DFE-OBRIG-SIMPLES-NACIONAL, COM-RFB-CGIBS-20261223-ADIAMENTO
+   │ RESULTADO: REPROVADO — 1 problema(s) (fase final)
+   │ 
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at014_troca_no_registrar_deixa_as_anteriores (test_f87_revisoes_automaticas.Historico)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 829, in test_at014_troca_no_registrar_deixa_as_anteriores
+   │     self.assertEqual(rc, 0, out)
+   │ AssertionError: 1 != 0 :   → escolha a leitura: --leitura DFE-OBRIG-SIMPLES-NACIONAL | COM-RFB-CGIBS-20261223-ADIAMENTO
+   │   → nada foi gravado
+   │ RESULTADO: DECISÃO NÃO GRAVADA
+   │ 
+   │ 
+   │ ======================================================================
+   │ FAIL: test_n1_conferir_nao_le_relatorio_de_dentro_de_cerca (test_f87_revisoes_automaticas.RevisaoExterna1) (tema='rtc')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 911, in test_n1_conferir_nao_le_relatorio_de_dentro_de_cerca
+   │     self.assertEqual(self.motor(tema, "conferir", self.rel, self.define)[0], 0)
+   │ AssertionError: 1 != 0
+   │ 
+   │ ======================================================================
+   │ FAIL: test_r2_resultado_so_dentro_de_cerca_nao_vale (test_f87_revisoes_automaticas.RevisaoExterna1) (tema='rtc')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 902, in test_r2_resultado_so_dentro_de_cerca_nao_vale
+   │     self.passa()
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 127, in passa
+   │     self.assertEqual(rc, 0, out)
+   │ AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+   │ → feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.
+   │ 🛑 REVISÃO SEM DECISÃO (exit 5) — 'sdd/features/DEFINE_X.md':
+   │ ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+   │ 🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A1 sem a leitura escolhida
+   │    1. Decida cada achado (aplicar, recusar ou adiar) com /sdd-rtc-review; se a revisão não rodou, peça numa sessão nova:
+   │       "rode só o passo 14 do sdd-define sobre <temporario>
+   │    2. Ou dispense a revisão, na tabela do ## Technical Context: dispensada — <motivo> | <nome>, <data>.
+   │       A dispensa não vale com relatório que tem achado sem decisão: decida-os, ou apague antes o relatório descartado.
+   │ 
+   │ 
+   │ ======================================================================
+   │ FAIL: test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale (test_f87_revisoes_automaticas.RevisaoExterna4) (tema='rtc')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 1092, in test_r1_relatorio_revisado_cortado_depois_de_achados_nao_vale
+   │     self.passa()
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 127, in passa
+   │     self.assertEqual(rc, 0, out)
+   │ AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+   │ → feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.
+   │ 🛑 REVISÃO SEM DECISÃO (exit 5) — 'sdd/features/DEFINE_X.md':
+   │ ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+   │ 🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A1 sem a leitura escolhida
+   │    1. Decida cada achado (aplicar, recusar ou adiar) com /sdd-rtc-review; se a revisão não rodou, peça numa sessão nova:
+   │       "rode só o passo 14 do sdd-define sobre <temporario>
+   │    2. Ou dispense a revisão, na tabela do ## Technical Context: dispensada — <motivo> | <nome>, <data>.
+   │       A dispensa não vale com relatório que tem achado sem decisão: decida-os, ou apague antes o relatório descartado.
+   │ 
+   │ 
+   │ ======================================================================
+   │ FAIL: test_r2_copia_citada_trocada_por_link_quebrado_reprova (test_f87_revisoes_automaticas.RevisaoExterna5) (tema='rtc')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 1135, in test_r2_copia_citada_trocada_por_link_quebrado_reprova
+   │     self.assertEqual(self.motor(tema, "conferir", self.rel, self.define)[0], 0)
+   │ AssertionError: 1 != 0
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at008_sem_motivo_nao_muda_nenhum_arquivo (test_f87_revisoes_automaticas.TiposNbc)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 597, in test_at008_sem_motivo_nao_muda_nenhum_arquivo
+   │     self.assertEqual(self.registrar(tema, "aplicar")[0], 0)
+   │ AssertionError: 1 != 0
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='RTC_REVIEW_X.md · 1 aplicado')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 309, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+   │     self.passa()
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 127, in passa
+   │     self.assertEqual(rc, 0, out)
+   │ AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+   │ → feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.
+   │ 🛑 REVISÃO SEM DECISÃO (exit 5) — 'sdd/features/DEFINE_X.md':
+   │ ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+   │ 🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A1 sem a leitura escolhida
+   │    1. Decida cada achado (aplicar, recusar ou adiar) com /sdd-rtc-review; se a revisão não rodou, peça numa sessão nova:
+   │       "rode só o passo 14 do sdd-define sobre <temporario>
+   │    2. Ou dispense a revisão, na tabela do ## Technical Context: dispensada — <motivo> | <nome>, <data>.
+   │       A dispensa não vale com relatório que tem achado sem decisão: decida-os, ou apague antes o relatório descartado.
+   │ 
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='N.A. — não trata')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 309, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+   │     self.passa()
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 127, in passa
+   │     self.assertEqual(rc, 0, out)
+   │ AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+   │ → feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.
+   │ 🛑 REVISÃO SEM DECISÃO (exit 5) — 'sdd/features/DEFINE_X.md':
+   │ ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+   │ 🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A1 sem a leitura escolhida
+   │    1. Decida cada achado (aplicar, recusar ou adiar) com /sdd-rtc-review; se a revisão não rodou, peça numa sessão nova:
+   │       "rode só o passo 14 do sdd-define sobre <temporario>
+   │    2. Ou dispense a revisão, na tabela do ## Technical Context: dispensada — <motivo> | <nome>, <data>.
+   │       A dispensa não vale com relatório que tem achado sem decisão: decida-os, ou apague antes o relatório descartado.
+   │ 
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa (test_f87_revisoes_automaticas.Trava) (tema='rtc', valor='dispensada — sem tempo')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 309, in test_at003_achado_pendente_para_com_qualquer_linha_e_decidido_passa
+   │     self.passa()
+   │   File "<projeto>/tests/test_f87_revisoes_automaticas.py", line 127, in passa
+   │     self.assertEqual(rc, 0, out)
+   │ AssertionError: 5 != 0 : RESULTADO: CLARIFICAR
+   │ → feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.
+   │ 🛑 REVISÃO SEM DECISÃO (exit 5) — 'sdd/features/DEFINE_X.md':
+   │ ⚠️  revisão NBC: o DEFINE não tem a linha; o gate segue. Peça /sdd-nbc-review <temporario> ou dispense no ## Technical Context: | **Revisão NBC** | dispensada — <motivo> | <nome>, <data> |
+   │ 🛑 revisão RTC aberta — RTC_REVIEW_X.md: 1 achado(s) — A1 sem a leitura escolhida
+   │    1. Decida cada achado (aplicar, recusar ou adiar) com /sdd-rtc-review; se a revisão não rodou, peça numa sessão nova:
+   │       "rode só o passo 14 do sdd-define sobre <temporario>
+   │    2. Ou dispense a revisão, na tabela do ## Technical Context: dispensada — <motivo> | <nome>, <data>.
+   │       A dispensa não vale com relatório que tem achado sem decisão: decida-os, ou apague antes o relatório descartado.
+   │ 
+   │ 
+   │ ----------------------------------------------------------------------
+   │ Ran 262 tests in 213.808s
+   │ 
+   │ FAILED (failures=12, errors=1)
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+exit=2
