@@ -456,6 +456,7 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: elefante
 - branch: f88-sdd-design-conferido
+- decisao: encerrada 2026-12-24, s1, s2 e s3 publicadas: s1 na v2.66.0, s2 na v2.71.2 (a tag v2.71.0 não virou Release), s3 na v2.72.1 (a tag v2.72.0 não virou Release); veredito CONCERNS nas 3, com as pendências na ficha
 
 ## F90 Eval: medir prompt, laço e skill antes de publicar
 - features: EVAL
