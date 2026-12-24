@@ -35,7 +35,7 @@
 | **Files Created** | 6 novos (o teste e as 5 fixtures de `sdd/fixtures/f88s3/`), 16 alterados no manifest e 3 fora dele (ver Deviations) |
 | **Lines of Code** | `design-lint.py` 764 (+168 −11); `report-lint.py` 1001 (+21 −10); `sdd-drive.sh` (+6 −3); `sdd-fluxo.sh` (+7 −2); `ledger-revisao-lint.sh` (+5 −2); `test_f88_s3_interfaces_recuperacao.py` 556 (novo) |
 | **Build Time** | 1 dia (2026-12-23) |
-| **Tests Passing** | 33 testes da s3; módulos vizinhos: ver Verification Results |
+| **Tests Passing** | 34 testes da s3; módulos vizinhos: ver Verification Results |
 | **Agents Used** | (direct): o build-agent na sessão da frente |
 
 ---
@@ -219,6 +219,7 @@ e `—` no do auditor) e a conclusão `concluída: rodada=D3` com o hash da v1.2
 | 5 | A mensagem "não consegui carregar" trazia o texto do erro do sistema, com o caminho absoluto (no Windows, com `\`) | a mensagem leva só o motivo (`strerror` ou a mensagem do `SyntaxError`) | pequeno |
 | 7 | O Verify Gate na sessão pegou 3 leitores que a s3 não previu: o `test_f17c_textos` barra `functions/` nos moldes do Open (sobra de outro projeto), o `test_f22_versao` barra `LM-nnn` nas skills, e o `test_f30_agents_qualidade` exige o `ler_mapa` do `qualidade-regras.sh` igual ao do `report-lint.py` | os 2 templates citam as pastas sem a barra no fim (`supabase/migrations` e `supabase/functions`); a skill do drive diz a regra pelo texto; a cópia do `qualidade-regras.sh` recebeu a mesma linha | pequeno |
 | 8 | O raio de impacto da release achou que a `normpath` do `caminhos_da_celula` tirava a barra do fim de uma pasta (`src/api/` virava `src/api`): o `report-lint` contava menos camadas que antes da s3 (o `src/api/**` não casava mais), e uma linha do manifest só com `supabase/migrations/` escapava da regra da Recuperação | a barra do fim volta depois da `normpath`; 3 testes novos (AT-002 e AT-005) vermelhos antes e verdes depois | pequeno |
+| 9 | A CI da tag v2.72.0 reprovou no Windows (fatia 7/16) os 3 casos de `test_at002_caminho_escrito_de_outro_jeito_cai_na_regra_com_barra_normal`: o teste exigia nenhuma `\` na mensagem inteira, e o lint repete o caminho do DESIGN como veio (`D:\a\_temp\...`), igual à v2.71.3; o caminho do manifest saía certo | o teste olha só os caminhos do manifest citados na mensagem, e um caso novo imita no Mac o caminho do DESIGN com `\`; `evidence/SDD_DESIGN_CONFERIDO_s3/RELEASE-windows-barra.antes.log` (vermelho) e `RELEASE-windows-barra.log` (verde); publicado na v2.72.1 (a tag v2.72.0 ficou sem Release) | pequeno |
 | 6 | O `publish-gate` barrou o nome da migration das fixtures (`<14 dígitos>_pedidos.sql`), pela regra de números com 11 ou mais dígitos | a fixture usa `0001_pedidos.sql`; a rodada 2 da revisão do código, que já tinha começado, foi parada e rodada de novo sobre `666d8b6e` | pequeno |
 
 ---

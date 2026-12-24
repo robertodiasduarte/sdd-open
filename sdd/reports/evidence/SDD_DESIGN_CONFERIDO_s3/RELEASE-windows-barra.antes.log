@@ -1,0 +1,7 @@
+$ (cd tests && python3 -m unittest test_f88_s3_interfaces_recuperacao.AT002Efeito)
+# Árvore: o teste novo que imita o caminho do DESIGN com \ do Windows (v2.72.0, fatia 7/16), com a conferência velha (nenhuma \ na mensagem inteira).
+FAIL: test_at002_caminho_do_design_com_barra_invertida_nao_conta (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_caminho_do_design_com_barra_invertida_nao_conta)
+AssertionError: '\\' unexpectedly found in '🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-b97ofl28/proj/sdd/features/DESIGN_W\\X.md: linha 1 do manifest (supabase/migrations/1.sql) mexe em migration
+Ran 10 tests in 0.818s
+FAILED (failures=1)
+exit=1
