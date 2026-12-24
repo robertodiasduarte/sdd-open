@@ -199,12 +199,16 @@ class Terminal:
 
 
 def roda_pty(args, cwd, env, frase: bytes, entrada: bytes = b"", sinal=None, espera: bool = True,
-             prazo: float = 30.0) -> Terminal:
+             prazo: float = 30.0, repete: float | None = None) -> Terminal:
     """Roda `args` num terminal de mentira e, quando a `frase` aparece, digita a `entrada` (ou manda o `sinal` ao script).
 
     Com espera=True só digita depois que a exibição do terminal está desligada, lida no próprio terminal: digitar ao ver a
     frase era uma corrida com o script, e o segredo aparecia na saída numa máquina lenta (F48). Se ela não desliga no
-    `prazo`, é AssertionError com esse motivo. espera=False digita ao ver a frase: é o teste da corrida em si."""
+    `prazo`, é AssertionError com esse motivo. espera=False digita ao ver a frase: é o teste da corrida em si.
+
+    Com `repete`, se o script não terminar em tantos segundos, digita (ou manda o sinal) de novo, como faria quem aperta
+    Ctrl-C outra vez: no bash 3.2, o sinal que chega entre o `stty -echo` e o começo do `read` se perde, e o script
+    espera no `read` até o prazo (F75; com a máquina carregada, 1 em cada 3 interrupções)."""
     import pty       # só aqui: no Windows, pty e termios não importam (SEM_PTY)
     import select
     import termios
@@ -222,7 +226,7 @@ def roda_pty(args, cwd, env, frase: bytes, entrada: bytes = b"", sinal=None, esp
             os.execve(PYTHON, [PYTHON, "-B", str(TERMINAL_LIDER), str(resultado)] + [str(a) for a in args], env)
         finally:
             os._exit(127)
-    saida, ao_ver, enviado, vivo = b"", None, False, True
+    saida, ao_ver, enviado, vivo, enviado_em = b"", None, False, True, 0.0
     limite = time.monotonic() + prazo
     try:
         while True:
@@ -238,6 +242,8 @@ def roda_pty(args, cwd, env, frase: bytes, entrada: bytes = b"", sinal=None, esp
                 if not d:         # macOS: idem
                     break
                 saida += d
+            if enviado and repete is not None and time.monotonic() - enviado_em > repete:
+                enviado = False   # não terminou: manda de novo
             if enviado or frase not in saida:
                 continue
             if ao_ver is None:
@@ -247,10 +253,16 @@ def roda_pty(args, cwd, env, frase: bytes, entrada: bytes = b"", sinal=None, esp
             if sinal is not None:
                 if not arquivo_pid.exists():   # a frase pode aparecer antes de o lider.py gravar o PID
                     continue
-                os.kill(int(arquivo_pid.read_text(encoding="ascii")), sinal)
+                try:
+                    os.kill(int(arquivo_pid.read_text(encoding="ascii")), sinal)
+                except ProcessLookupError:   # terminou entre a volta do laço e o envio
+                    pass
             else:
-                os.write(fd, entrada)
-            enviado = True
+                try:
+                    os.write(fd, entrada)
+                except OSError:   # idem: o terminal já acabou
+                    pass
+            enviado, enviado_em = True, time.monotonic()
         os.waitpid(pid, 0)
         vivo = False
         fim = json.loads(resultado.read_text(encoding="ascii"))

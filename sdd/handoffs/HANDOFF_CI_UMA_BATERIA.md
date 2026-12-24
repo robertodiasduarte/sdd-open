@@ -24,7 +24,7 @@
 ## Falta
 
 1. ✨ **Colher a prova real** na primeira publicação que acione a main e a tag: a execução da main do `release.yml` tem de terminar verde só com o passo de entrada, e a da tag tem de testar e publicar. Confira com `gh run list --workflow release.yml` e `gh release list`, e registre na ficha da F97. É aí também que se prova que `actions: read` basta ao passo de entrada.
-2. 🐛 Consertar o teste `test_f75_chave_e_data.Volta`: o sinal enviado antes de o `read` do bash 3.2 esperar se perde, e o teste para 30 s. Com o Mac carregado ele derrubou o Verify Gate duas vezes, e pode derrubar a execução da tag, que agora é a única.
+2. ✅ ~~Consertar o teste `test_f75_chave_e_data.Volta`~~ — consertado em 2026-12-24 (branch `f75-volta-sinal`): o `roda_pty` ganhou `repete`, e a interrupção do AT-003 manda o sinal (ou o Ctrl-C) de novo se o script não terminar em 1 s. Sob carga (10 processos ocupando a CPU, 90 interrupções), as falhas foram de 28 para 0; sem o `trap`, o AT-003 continua reprovando.
 3. ✨ Fazer o `deploy-do-sha.sh` reconhecer a main que parou: com `--branch main` ele a lê como "no ar". Até lá, numa versão com tag, use `--branch vX.Y.Z`.
 4. ✨ Fazer o `deploy-espera-testes.py` ler `needs.<job>.result`: hoje ele responde NAO para `!cancelled()` no job que publica.
 5. ✨ O `publish-gate.yml` continua rodando a suíte em todo push na main; ficou fora do escopo.

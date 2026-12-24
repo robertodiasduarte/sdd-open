@@ -87,7 +87,7 @@ class Corrida(Base):
 @unittest.skipIf(*SEM_PTY)
 class Volta(Base):
     def interrompe(self, pedido: Pedido, esperado: int, **opc) -> None:
-        t = self.pede(pedido, **opc)
+        t = self.pede(pedido, repete=1.0, **opc)   # o sinal perdido antes do read (bash 3.2) vai de novo
         self.assertEqual(t.rc, -esperado, t.saida)
         self.assertTrue(t.no_fim, "a exibição ficou desligada")
         self.assertFalse(self.gravado(pedido).exists())
