@@ -1,0 +1,21 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k barra_no_fim -k normaliza test_f88_s3_interfaces_recuperacao)
+# árvore: a mesma do .antes, com o conserto da barra no fim em sdd/bin/report-lint.py (caminhos_da_celula)
+./Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/sdd/bin/report-lint.py:260: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-g_2hib6b/projeto0/sdd/config.yaml' mode='r' encoding='utf-8'>
+  linhas = open(os.path.join(root, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.report-lint-antes.py:259: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-uk4hl11s/projeto0/sdd/config.yaml' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+report-lint-antes.py:481: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-uk4hl11s/projeto0/sdd/features/DESIGN_DUAS_CAMADAS.md' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/sdd/bin/report-lint.py:260: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-uk4hl11s/projeto0/sdd/config.yaml' mode='r' encoding='utf-8'>
+  linhas = open(os.path.join(root, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/sdd/bin/report-lint.py:501: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-uk4hl11s/projeto0/sdd/features/DESIGN_DUAS_CAMADAS.md' mode='r' encoding='utf-8'>
+  texto = open(caminho, encoding="utf-8", errors="replace").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 3 tests in 0.160s
+
+OK
+[exit=0]

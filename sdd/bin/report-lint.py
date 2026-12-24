@@ -475,7 +475,10 @@ def caminhos_da_celula(celula):
     saida = []
     for p in re.findall(r"`([^`]+)`", celula) or [celula]:
         p = p.strip().replace("\\", "/")   # o `.\` do Windows e o `./` no meio também saem (F88 s3, revisão D1)
-        saida.append(posixpath.normpath(p) if p else p)
+        n = posixpath.normpath(p) if p else p
+        if p.endswith("/") and n not in (".", "/"):
+            n += "/"   # a pasta (`src/api/`) segue casando `src/api/**`, como antes da s3 (raio de impacto da release)
+        saida.append(n)
     return saida
 
 

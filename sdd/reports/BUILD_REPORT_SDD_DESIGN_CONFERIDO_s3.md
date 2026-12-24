@@ -35,7 +35,7 @@
 | **Files Created** | 6 novos (o teste e as 5 fixtures de `sdd/fixtures/f88s3/`), 16 alterados no manifest e 3 fora dele (ver Deviations) |
 | **Lines of Code** | `design-lint.py` 764 (+168 −11); `report-lint.py` 1001 (+21 −10); `sdd-drive.sh` (+6 −3); `sdd-fluxo.sh` (+7 −2); `ledger-revisao-lint.sh` (+5 −2); `test_f88_s3_interfaces_recuperacao.py` 556 (novo) |
 | **Build Time** | 1 dia (2026-12-23) |
-| **Tests Passing** | 30 testes da s3; módulos vizinhos: ver Verification Results |
+| **Tests Passing** | 33 testes da s3; módulos vizinhos: ver Verification Results |
 | **Agents Used** | (direct): o build-agent na sessão da frente |
 
 ---
@@ -139,10 +139,11 @@ N/A: slot vazio.
 | 5 (sessão, a s3 depois do N1) | 30 | 0 | commit `9773ad8f`; os logs `AT-NNN.log` são desta árvore |
 | 6 (sessão, Verify Gate completo sobre `81f4f52c`) | 5017 | 4 (12 pulados) | `test_f17c_textos` (o molde cita `functions/`), `test_f22_versao` (a skill do drive cita um `LM-nnn`), `test_f30_agents_qualidade` (a cópia do `ler_mapa` no `qualidade-regras.sh`) e o `test_python_resolver.Limpeza` (guarda do `rm` da sessão) (Issues 7) |
 | 7 (sessão, a s3 e os 5 módulos das 3 falhas) | 110 | 0 | os 3 consertos |
+| 8 (sessão, depois do conserto da barra no fim: os 3 da F88, os 3 do report-lint, design-lint, drive, fluxo, agents_qualidade, f17c_gerador, f17c_textos e f22_versao) | 539 | 0 (1 pulado) | `evidence/SDD_DESIGN_CONFERIDO_s3/RELEASE-raio-barra.antes.log` (vermelho) e `RELEASE-raio-barra.log` (verde) |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 no Terminal do Roberto, sobre o código final `d3bc41a0` (RESULTADO: VERDE) · `evidence/SDD_DESIGN_CONFERIDO_s3/GATE-terminal.txt`. Na sessão, só a `Limpeza` falhava, pela guarda do `rm`.
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 no Terminal do Roberto sobre `d3bc41a0` (RESULTADO: VERDE) · `evidence/SDD_DESIGN_CONFERIDO_s3/GATE-terminal.txt`. Na sessão, só a `Limpeza` falhava, pela guarda do `rm`. Depois dele, o raio de impacto da release mudou o `caminhos_da_celula` (Issue 8): o gate roda de novo no Terminal sobre o código novo.
 
-**Status:** ✅ Pass
+**Status:** ⏳ Pending
 
 ---
 
@@ -215,6 +216,7 @@ e `—` no do auditor) e a conclusão `concluída: rodada=D3` com o hash da v1.2
 | 4 | 3 testes do `test_fluxo.SeguirDoDrive` copiavam o `design-lint.py` sem o `report-lint.py` ao lado e passaram a parar no lint | o teste copia os dois, como num projeto instalado | pequeno |
 | 5 | A mensagem "não consegui carregar" trazia o texto do erro do sistema, com o caminho absoluto (no Windows, com `\`) | a mensagem leva só o motivo (`strerror` ou a mensagem do `SyntaxError`) | pequeno |
 | 7 | O Verify Gate na sessão pegou 3 leitores que a s3 não previu: o `test_f17c_textos` barra `functions/` nos moldes do Open (sobra de outro projeto), o `test_f22_versao` barra `LM-nnn` nas skills, e o `test_f30_agents_qualidade` exige o `ler_mapa` do `qualidade-regras.sh` igual ao do `report-lint.py` | os 2 templates citam as pastas sem a barra no fim (`supabase/migrations` e `supabase/functions`); a skill do drive diz a regra pelo texto; a cópia do `qualidade-regras.sh` recebeu a mesma linha | pequeno |
+| 8 | O raio de impacto da release achou que a `normpath` do `caminhos_da_celula` tirava a barra do fim de uma pasta (`src/api/` virava `src/api`): o `report-lint` contava menos camadas que antes da s3 (o `src/api/**` não casava mais), e uma linha do manifest só com `supabase/migrations/` escapava da regra da Recuperação | a barra do fim volta depois da `normpath`; 3 testes novos (AT-002 e AT-005) vermelhos antes e verdes depois | pequeno |
 | 6 | O `publish-gate` barrou o nome da migration das fixtures (`<14 dígitos>_pedidos.sql`), pela regra de números com 11 ou mais dígitos | a fixture usa `0001_pedidos.sql`; a rodada 2 da revisão do código, que já tinha começado, foi parada e rodada de novo sobre `666d8b6e` | pequeno |
 
 ---

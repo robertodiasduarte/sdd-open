@@ -184,6 +184,14 @@ class AT002Efeito(Lint):
                 self.assertIn("linha 1 do manifest (supabase/migrations/1.sql)", out)
                 self.assertNotIn("\\", out)
 
+    def test_at002_pasta_com_barra_no_fim_cai_na_regra(self):
+        # raio de impacto da release: a normpath tirava a barra, e `supabase/migrations/` escapava da regra
+        for escrito in ("supabase/migrations/", "supabase/functions/avisa-pedido/"):
+            with self.subTest(caminho=escrito):
+                rc, out = self.lint(caminho_da_linha(ler(SEM), 1, escrito))
+                self.assertEqual(rc, 1, out)
+                self.assertIn("linha 1 do manifest (%s)" % escrito, out)
+
     def test_at002_glob_sql_do_projeto(self):
         r = self.projeto()
         d = r / "sdd/features/DESIGN_DUAS_CAMADAS.md"
@@ -234,6 +242,7 @@ class AT002Efeito(Lint):
                          ["src/api/x.py", "src/ui/y.tsx"])
         r = self.projeto()
         self.assertEqual(rl["camadas_dos_caminhos"](str(r), rl["caminhos_da_celula"]("`./src/./api/x.py`")), {"api"})
+        self.assertEqual(rl["caminhos_da_celula"]("`src/api/` e `./db/migrations/`"), ["src/api/", "db/migrations/"])
 
 
 # ── AT-003: a linha de ## Recuperação fora da forma ────────────────────────────────────────────────────────────
@@ -370,6 +379,17 @@ class AT005Continua(Lint):
             with self.subTest(feature=feature):
                 self.assertEqual(novo["camadas_do_design"](str(r), feature), velho["camadas_do_design"](str(r), feature))
                 self.assertEqual(novo["camadas_do_design"](str(r), feature)[0], 3)
+
+    def test_at005_pasta_com_barra_no_fim_conta_como_antes(self):
+        # raio de impacto da release: `src/api/` casava `src/api/**` antes da s3 e tem de continuar casando
+        r = self.projeto()
+        d = r / "sdd/features/DESIGN_DUAS_CAMADAS.md"
+        texto = caminho_da_linha(caminho_da_linha(ler(d), 1, "src/api/"), 2, "src/ui/")
+        d.write_text(texto, encoding="utf-8")
+        velho = carrega(do_antes("sdd/bin/report-lint.py"), "report-lint-antes.py")
+        novo = carrega(ler(REPORT_LINT), str(REPORT_LINT))
+        self.assertEqual(velho["camadas_do_design"](str(r), "DUAS_CAMADAS")[0], 3)
+        self.assertEqual(novo["camadas_do_design"](str(r), "DUAS_CAMADAS"), velho["camadas_do_design"](str(r), "DUAS_CAMADAS"))
 
 
 # ── AT-006: a cerca, como a sem_cerca do sdd-fluxo.sh ─────────────────────────────────────────────────────────
