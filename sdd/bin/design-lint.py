@@ -39,11 +39,15 @@ Regras:
 """
 from __future__ import annotations
 
+import ast
+import fnmatch
+import os
 import re
 import sys
 from pathlib import Path
 
-CERCA = re.compile(r"^(```|~~~).*?^\1[^\n]*$", re.M | re.S)
+# F88 s3: a mesma leitura de cerca e de comentário da `sem_cerca` do sdd-fluxo.sh (INV-002; um teste compara as duas).
+ABRE_CERCA = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 CRASE = re.compile(r"`[^`\n]*`")
 PLACEHOLDER = re.compile(r"\{[A-Z][A-Z0-9_]{2,}\}|\{[^{}\n]*\s[^{}\n]*\}")
 DECISAO = re.compile(r"^### Decision (\d+): \S")
@@ -78,6 +82,38 @@ AT_ID = re.compile(r"\bAT-(\d{3})\b")
 AT_FAIXA = re.compile(r"\bAT-(\d{3})\s*(?:\ba\b|\baté\b|…|–|\.\.)\s*AT-(\d{3})\b")
 CAMPOS_ADR = ("Context", "Choice", "Rationale", "Alternatives Rejected")
 TETO_LINHAS = 800
+# F88 s3: efeito persistente que o caminho mostra (migration e edge do Supabase; o glob `layers: sql:` soma-se a eles).
+EFEITO_PREFIXOS = ("supabase/migrations/", "supabase/functions/")
+TITULO_RECUPERACAO = "Recuperação"
+TITULO_INTERFACES = "Interfaces entre camadas"
+CITA_MANIFEST = re.compile(r"#?\s*(\d+)")
+
+
+def sem_cerca(texto: str) -> str:
+    """O texto com cada linha de bloco cercado ou de comentário `<!-- -->` trocada por linha vazia (o número de linhas
+    não muda). Cópia da `sem_cerca` do sdd-fluxo.sh (F88 s3, INV-002): a cerca fecha só com o mesmo caractere, no
+    mínimo do mesmo comprimento e sem texto depois; ```x``` numa linha só não abre; sem fechamento, vai até o fim."""
+    saida, cerca, comentario = [], None, False
+    for ln in (texto or "").split("\n"):
+        if comentario:
+            saida.append("")
+            comentario = "-->" not in ln
+            continue
+        if cerca is not None:
+            saida.append("")
+            if re.match(r"^ {0,3}%s%s*[ \t]*$" % (re.escape(cerca), re.escape(cerca[0])), ln):
+                cerca = None
+            continue
+        m = ABRE_CERCA.match(ln)
+        if m and not (m.group(1)[0] == "`" and "`" in ln[m.end():]):
+            cerca = m.group(1)
+            saida.append("")
+        elif ln.lstrip().startswith("<!--"):
+            comentario = "-->" not in ln
+            saida.append("")
+        else:
+            saida.append(ln)
+    return "\n".join(saida)
 
 
 def secao(linhas: list, titulo: str):
@@ -166,8 +202,9 @@ def flag_efetivo(linhas: list, define):
 
 
 def manifest_como_o_drive(manifest: list) -> tuple:
-    """(erros, deps) do File Manifest lido como o sdd-drive.sh lê: só a 1ª tabela, com File ou Arquivo."""
-    erros = []
+    """(erros, deps, arquivos) do File Manifest lido como o sdd-drive.sh lê: só a 1ª tabela, com File ou Arquivo;
+    arquivos = {#: célula do arquivo}."""
+    erros, arquivos = [], {}
     bloco, comecou = [], False
     for ln in manifest:
         if ln.lstrip().startswith("|"):
@@ -176,12 +213,12 @@ def manifest_como_o_drive(manifest: list) -> tuple:
         elif comecou:
             break  # só a 1ª tabela é o manifest (a regra do drive)
     if not bloco:
-        return ["## File Manifest sem nenhuma linha de arquivo"], {}
+        return ["## File Manifest sem nenhuma linha de arquivo"], {}, {}
     cab = celulas(bloco[0])
     c_file = next((k for k, h in enumerate(cab) if h.lower() in ("file", "arquivo")), None)
     if c_file is None:
         return ["a 1ª tabela do ## File Manifest não tem a coluna File ou Arquivo no cabeçalho (o sdd-drive.sh "
-                "não acharia nenhuma tarefa): cabeçalho '%s'" % " | ".join(cab)], {}
+                "não acharia nenhuma tarefa): cabeçalho '%s'" % " | ".join(cab)], {}, {}
     c_num = cab.index("#") if "#" in cab else 0
     c_dep = next((k for k, h in enumerate(cab) if h.strip("*` ").lower() in ("dependencies", "dependências")),
                  len(cab) - 1)
@@ -202,13 +239,132 @@ def manifest_como_o_drive(manifest: list) -> tuple:
             erros.append("linha %d do manifest repetida (o # %d aparece mais de uma vez)" % (numero, numero))
             continue
         vistos.add(numero)
+        arquivos[numero] = cels[c_file]
         if not arquivo:
             erros.append("linha %d do manifest sem arquivo (o sdd-drive.sh não a conta como tarefa)" % numero)
         dep = cels[c_dep] if c_dep < len(cels) and c_dep != c_num else ""
         deps[numero] = [int(x) for x in re.findall(r"\d+", dep)] if len(cels) > 1 else []
     if not deps and not erros:
         erros.append("## File Manifest sem nenhuma linha de arquivo")
-    return erros, deps
+    return erros, deps, arquivos
+
+
+def raiz_do_projeto(caminho):
+    """O 1º ancestral do DESIGN que tem sdd/config.yaml, ou None (F88 s3: o lint é chamado de qualquer pasta)."""
+    if not caminho:
+        return None
+    try:
+        pais = Path(caminho).resolve().parents
+    except (OSError, RuntimeError):
+        return None
+    for d in pais:
+        try:
+            os.stat(d / "sdd" / "config.yaml")
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        except OSError:
+            return d   # existe e não dá para ver: a leitura em lint_recuperacao_interfaces reprova (D2, R1)
+        return d
+    return None
+
+
+FUNCOES_DO_REPORT_LINT = ("ler_mapa", "caminhos_da_celula", "camadas_dos_caminhos")
+
+
+def carregar_report_lint():
+    """As 3 funções de camadas do report-lint.py desta pasta (F88 s3, Decision 1). Só os imports e essas funções rodam:
+    nada do resto do módulo (nem o main, nem um sys.exit solto), e sem gravar __pycache__. Falta uma ⇒ ValueError."""
+    alvo = Path(__file__).resolve().with_name("report-lint.py")
+    arvore = ast.parse(alvo.read_text(encoding="utf-8"), str(alvo))
+    corpo = [n for n in arvore.body if isinstance(n, (ast.Import, ast.ImportFrom))
+             or (isinstance(n, ast.FunctionDef) and n.name in FUNCOES_DO_REPORT_LINT)]
+    faltam = sorted(set(FUNCOES_DO_REPORT_LINT) - {n.name for n in corpo if isinstance(n, ast.FunctionDef)})
+    if faltam:
+        raise ValueError("faltam as funções %s" % ", ".join(faltam))
+    modulo = {"__name__": "report_lint", "__file__": str(alvo)}
+    exec(compile(ast.Module(body=corpo, type_ignores=[]), str(alvo), "exec"), modulo)
+    return modulo
+
+
+def tabela_com(corpo, colunas):
+    """(cabeçalho limpo, linhas de dados) da 1ª tabela cujo cabeçalho tem cada coluna (a coluna que termina em '…'
+    vale pelo começo), ou None."""
+    for cab, dados in tabelas(corpo or []):
+        nomes = [c.strip("*` ") for c in cab]
+        if all(any(n == c or (c.endswith("…") and n.startswith(c[:-1])) for n in nomes) for c in colunas):
+            return nomes, dados
+    return None
+
+
+def lint_recuperacao_interfaces(linhas: list, arquivos: dict, caminho) -> list:
+    """F88 s3 (D5): migration ou edge do manifest sem linha em ## Recuperação; linha de Recuperação fora da forma;
+    2 ou mais camadas de layers: sem ## Interfaces entre camadas; Criada em que não é # do manifest nem existente."""
+    erros = []
+    try:
+        rl = carregar_report_lint()
+    except (OSError, SyntaxError, UnicodeDecodeError, ValueError, ImportError) as e:
+        # o motivo sem o caminho, que no Windows sairia com \
+        motivo = getattr(e, "strerror", None) or (e.msg if isinstance(e, SyntaxError) else str(e))
+        return ["não consegui carregar sdd/bin/report-lint.py, que conta as camadas de layers: (%s)" % motivo]
+    raiz = raiz_do_projeto(caminho)
+    if raiz is not None:
+        try:
+            with open(raiz / "sdd" / "config.yaml", encoding="utf-8", errors="replace") as f:
+                f.read()
+        except OSError as e:
+            return ["não consegui ler sdd/config.yaml (%s), que diz as camadas de layers: e o glob sql: sem ele as "
+                    "regras de Recuperação e de Interfaces não valem; corrija a permissão ou o arquivo"
+                    % (e.strerror or e.__class__.__name__)]
+    glob_sql = rl["ler_mapa"](str(raiz), "layers").get("sql", "") if raiz else ""
+    caminhos = {n: rl["caminhos_da_celula"](cel) for n, cel in arquivos.items()}   # com / e normalizados
+
+    rec = secao(linhas, TITULO_RECUPERACAO)
+    com_recuperacao = set()
+    tab = tabela_com(rec, ("#", "Efeito", "Como desfazer", "Reversível?")) if rec is not None else None
+    if rec is not None and tab is None and tem_dados(rec):
+        erros.append("## Recuperação sem a tabela de colunas #, Efeito, Como desfazer e Reversível? "
+                     "(molde: sdd/templates/DESIGN_TEMPLATE.md)")
+    for cels in (tab[1] if tab else []):
+        valor = dict(zip(tab[0], cels))
+        bruto = valor.get("#", "").strip("`* ")
+        if not bruto.isdecimal() or int(bruto) not in arquivos:
+            erros.append("## Recuperação cita o # '%s', que não existe no manifest" % bruto)
+            continue
+        n = int(bruto)
+        com_recuperacao.add(n)
+        reversivel = valor.get("Reversível?", "").strip("`* ").lower()
+        if reversivel not in ("sim", "não"):
+            erros.append("## Recuperação, # %d: Reversível? '%s' (esperado sim ou não)" % (n, reversivel))
+        if vazio_ou_molde(valor.get("Como desfazer", "")):
+            erros.append("## Recuperação, # %d: sem Como desfazer%s" % (n, (
+                " (operação irreversível: escreva a estratégia, como backup antes com a restauração conferida, "
+                "publicação em duas etapas ou janela)") if reversivel == "não" else ""))
+    for n in sorted(arquivos):
+        efeitos = [p for p in caminhos[n] if p.startswith(EFEITO_PREFIXOS)
+                   or (glob_sql and fnmatch.fnmatchcase(p, glob_sql))]
+        if efeitos and n not in com_recuperacao:
+            erros.append("linha %d do manifest (%s) mexe em migration ou edge e ## Recuperação não tem linha com o # %d "
+                         "(como desfazer, ou a estratégia da operação irreversível)" % (n, efeitos[0], n))
+
+    camadas = rl["camadas_dos_caminhos"](str(raiz), [p for ps in caminhos.values() for p in ps]) if raiz else set()
+    tocadas = "o manifest toca %d camadas de layers: (%s)" % (len(camadas), ", ".join(sorted(camadas)))
+    inter = secao(linhas, TITULO_INTERFACES)
+    tab = tabela_com(inter, ("Interface", "Criada em…")) if inter is not None else None
+    for cels in (tab[1] if tab else []):
+        valor = dict(zip(tab[0], cels))
+        criada = next((v for k, v in valor.items() if k.startswith("Criada em")), "").strip("`* ")
+        partes = [x.strip() for x in re.split(r"[,;]", criada) if x.strip()]
+        citados = [CITA_MANIFEST.fullmatch(x) for x in partes]
+        if criada.lower() == "existente":
+            continue
+        if not partes or not all(citados) or any(int(m.group(1)) not in arquivos for m in citados):
+            erros.append("## Interfaces entre camadas, '%s': Criada em '%s' (esperado o # de uma linha do manifest, "
+                         "ou existente)%s" % (valor.get("Interface", "")[:60], criada,
+                                              "; " + tocadas if len(camadas) > 1 else ""))
+    if len(camadas) >= 2 and not (tab and tab[1]):
+        erros.append(tocadas + " e falta ## Interfaces entre camadas com uma linha por fronteira (Interface, "
+                     "Assinatura, Formato da resposta, Quem chama, Criada em)")
+    return erros
 
 
 def parece_inventario(linhas: list, inicio: int) -> bool:
@@ -434,7 +590,7 @@ def lint_obrigatorio(linhas: list, caminho) -> list:
 
 def lint(texto: str, caminho=None) -> list:
     erros = []
-    linhas = CERCA.sub("", texto).splitlines()
+    linhas = sem_cerca(texto).splitlines()
     prompts = lint_prompts(linhas)
     erros += prompts
     erros += lint_obrigatorio(linhas, caminho)
@@ -460,7 +616,7 @@ def lint(texto: str, caminho=None) -> list:
     if manifest is None:
         erros.append("falta a seção ## File Manifest")
     else:
-        erros_manifest, deps = manifest_como_o_drive(manifest)
+        erros_manifest, deps, arquivos = manifest_como_o_drive(manifest)
         erros += erros_manifest
         total = TOTAL.search("\n".join(manifest))
         if not total:
@@ -477,8 +633,9 @@ def lint(texto: str, caminho=None) -> list:
         c = ciclo(validas)
         if c is not None:
             erros.append(f"dependências do manifest formam ciclo (passa pela linha {c})")
+        erros += lint_recuperacao_interfaces(linhas, arquivos, caminho)
 
-    for n, ln in enumerate(CRASE.sub("", CERCA.sub(lambda m: "\n" * m.group(0).count("\n"), texto)).splitlines(), 1):
+    for n, ln in enumerate(CRASE.sub("", sem_cerca(texto)).splitlines(), 1):
         m = PLACEHOLDER.search(ln)
         if m:
             erros.append(f"linha {n}: placeholder do template sem preencher: {m.group(0)}")
@@ -498,7 +655,7 @@ def aviso_seguranca(caminho: str, texto: str):
     aplicados = re.search(r"(\d+)\s+aplicad", linha.group(1)) if linha else None
     if not aplicados or int(aplicados.group(1)) == 0:
         return None
-    corpo = secao(CERCA.sub("", texto).splitlines(), "Segurança")
+    corpo = secao(sem_cerca(texto).splitlines(), "Segurança")
     if corpo and any(ln.strip() and not ln.lstrip().startswith(">") and ln.strip() != "---" for ln in corpo):
         return None
     return ("o DEFINE tem %s item(ns) de segurança aplicado(s) e este DESIGN não tem a seção ## Segurança com o "
@@ -518,7 +675,7 @@ def ats_citados(texto: str) -> set:
 def avisos(caminho, texto: str) -> list:
     """F88: as frases de aviso (não mudam o exit): AT não citado, campo de ADR faltando, documento longo."""
     saida = []
-    linhas = CERCA.sub("", texto).splitlines()
+    linhas = sem_cerca(texto).splitlines()
     define = define_ao_lado(caminho)
     if define:
         ids = []

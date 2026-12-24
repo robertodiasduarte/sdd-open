@@ -1,0 +1,32 @@
+$ python3 -B -m unittest discover -s tests -p test_f97_uma_bateria.py -k test_at002_
+FF
+======================================================================
+FAIL: test_at002_main_sem_tag_testa_e_publica (test_f97_uma_bateria.Cadeia.test_at002_main_sem_tag_testa_e_publica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 127, in setUp
+    job(RELEASE, "entrada")   # sem o job de entrada não há o que simular
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 32, in job
+    assert m, "job ausente: " + nome
+           ^
+AssertionError: job ausente: entrada
+
+======================================================================
+FAIL: test_at002_commit_sem_tag_de_versao_testa_e_publica (test_f97_uma_bateria.Programa.test_at002_commit_sem_tag_de_versao_testa_e_publica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 267, in test_at002_commit_sem_tag_de_versao_testa_e_publica
+    gravado, _ = self.entrada([self.execucao(headSha=novo, headBranch="v2.3.0")], GITHUB_SHA=novo)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.252s
+
+FAILED (failures=2)
+[exit=1]

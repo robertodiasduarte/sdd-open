@@ -9,9 +9,18 @@ name: release
 # in the SAME job (`gh release create --target` creates the tag): a design of "push the tag and let
 # another workflow publish" would create the tag and never publish, with nothing in the log.
 #
-# Two jobs: `testes` holds a read-only token; `release` (needs: testes) is the only one with
+# The three test jobs hold a read-only token; `release` (needs: the three) is the only one with
 # contents: write. A red test ⇒ `release` is skipped and no tag is created. Nothing here uses
 # continue-on-error or `|| true`: a check that cannot fail is not a check.
+#
+# One battery per release (F97): main and its vX.Y.Z tag are pushed together, and each starts a run.
+# The job `entrada` makes the main run stop green when the run of that tag exists; the tag run tests
+# and publishes. ⛔ A tag alone is not enough: more than three tags in one push start no run, and
+# neither does a tag created with the GITHUB_TOKEN. In doubt, main runs everything: the worst case
+# is testing twice, never a version without a Release.
+# ⛔ A green main run therefore does not prove a Release. To check a tagged version:
+#   bash sdd/bin/deploy-do-sha.sh --commit <sha> --workflow release.yml --branch vX.Y.Z
+# If the tag run fails on a flaky machine, use "Re-run failed jobs" on it: it publishes its own tag.
 #
 # GitHub does not evaluate `paths` on tag pushes: a vX.Y.Z tag always runs, and publishes exactly
 # the tag that was pushed (next-version.sh receives it). Tags like v2.3.0-rc1 do not trigger.
@@ -49,8 +58,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A step over its time limit fails the job, and a failed `entrada` makes main run everything.
+  entrada:
+    name: Esta execução testa, ou a da tag (só leitura)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read         # list the runs of this workflow
+    outputs:
+      pular: ${{ steps.bateria.outputs.pular }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        timeout-minutes: 5
+        with:
+          fetch-depth: 0   # the tags of this commit
+
+      - name: Is the run of this commit's tag going to test and publish?
+        id: bateria
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/bateria-da-main.py
+
+  # Every test job starts unless a green `entrada` said exactly `sim`, and a tag never asks: without
+  # `!cancelled()`, GitHub would skip the whole chain when `entrada` fails, and the tag would get no Release.
   testes:
     name: Testes (só leitura)
+    needs: entrada
+    if: ${{ !cancelled() && (github.ref_type == 'tag' || needs.entrada.result != 'success' || needs.entrada.outputs.pular != 'sim') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90   # F19: com 25 min, a v2.10.0 ficou sem Release. F60: com 45, a v2.59.0 também; a suíte levou 47 min no publish-gate
     steps:
@@ -150,6 +186,8 @@ jobs:
   # `release` needs it too: a script that breaks on bash 3.2 does not become a Release.
   testes-macos:
     name: Testes no piso (macOS, só leitura)
+    needs: entrada
+    if: ${{ !cancelled() && (github.ref_type == 'tag' || needs.entrada.result != 'success' || needs.entrada.outputs.pular != 'sim') }}
     runs-on: macos-latest
     # F12: mesma suíte, mesmo commit: 1ª tentativa cancelada nos 30 min, 2ª em 27m06s (F11: 17m31s): o runner varia
     # muito. Um corte aqui impede a publicação, e não há teste a menos que justifique arriscar: 45.
@@ -201,6 +239,8 @@ jobs:
   # o job está no `needs:` do job `release` (release.yml): um vermelho aqui segura a Release.
   testes-windows:
     name: Testes no Windows, fatia ${{ matrix.fatia }}/16 (Git Bash + Python nativo, só leitura)
+    needs: entrada
+    if: ${{ !cancelled() && (github.ref_type == 'tag' || needs.entrada.result != 'success' || needs.entrada.outputs.pular != 'sim') }}
     runs-on: windows-latest
     # F16W: a suíte inteira, módulo a módulo, em 16 fatias paralelas (scripts/testes-por-modulo.py). Cada unidade (a
     # classe de teste) roda num processo próprio com teto de 600 s: uma classe pendurada diz o próprio nome e não come
@@ -284,6 +324,10 @@ jobs:
   release:
     name: Publicar release
     needs: [testes, testes-macos, testes-windows]
+    # Written out: the default success() looks at the whole chain, `entrada` included. A skipped job is not a success.
+    # `cancelled() == false`, not `!cancelled()`: deploy-espera-testes.py takes the second for "publishes on red",
+    # without reading the rest of the line. The three results are what holds the release.
+    if: ${{ cancelled() == false && needs.testes.result == 'success' && needs.testes-macos.result == 'success' && needs.testes-windows.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -340,8 +384,8 @@ jobs:
             dist/SHA256SUMS.txt > dist/NOTAS.md
           cat dist/NOTAS.md
 
-      # A tag push and a main push can carry the same commit; the second run finds the Release
-      # already there and stops green instead of failing on a duplicate.
+      # When `entrada` is in doubt, main and the tag both run on the same commit; the second finds the
+      # Release already there and stops green instead of failing on a duplicate.
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}

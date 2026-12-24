@@ -1,0 +1,7 @@
+$ python3 <temporario>/sondas/folga.py <projeto> <temporario>
+--espera 3: durou 3.55s, exit=0, consultas=2
+::notice::na dúvida, a main roda tudo: gh não respondeu (TimeoutExpired)
+RESULTADO: RODAR TUDO
+→ esta execução testa e publica.
+
+[exit=0]

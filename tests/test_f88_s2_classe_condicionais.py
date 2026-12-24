@@ -343,7 +343,7 @@ class AT006Templates(Sandbox):
         self.git(r, "symbolic-ref", "HEAD", "refs/heads/frente")
         for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py"):
             self.copia(s, r)
-        self.escreve(r, "sdd/bin/report-lint.py", "import sys\nsys.exit(0)\n")
+        self.escreve(r, "sdd/bin/report-lint.py", "import sys\nsys.exit(0)\n" + ler(RAIZ / "sdd/bin/report-lint.py"))
         self.escreve(r, ".gitignore", ".verde\ngate.calls\n")
         self.escreve(r, D_DRIVE, define_drive())
         self.escreve(r, "sdd/features/DESIGN_F.md", texto)
@@ -429,7 +429,9 @@ class AT008Loop(s1.Fluxo):
             with self.subTest(caso=nome):
                 rc, out, led, _ = self.cena(campo, *linhas, rodada=rodada)
                 self.assertEqual(rc, esperado, out)
-                self.assertIn("o DESIGN mudou depois da revisão (design_sha256 do META ≠ o atual)", out)
+                # F88 s3: sem a chave deste DESIGN no META, a frase diz que a chave falta, não "≠ o atual"
+                self.assertIn("o META da revisão não tem a chave deste DESIGN" if nome == "outro DESIGN no META"
+                              else "o DESIGN mudou depois da revisão (design_sha256 do META ≠ o atual)", out)
                 self.assertNotIn("concluída:", led)
 
     def test_at008_caminho_com_igual_e_dois_designs(self):

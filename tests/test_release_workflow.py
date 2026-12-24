@@ -33,6 +33,17 @@ def job(texto: str, nome: str) -> str:
     return m.group(1)
 
 
+# F97: as 2 linhas que ligam um job de teste do release.yml ao job de entrada; o publish-gate.yml não as tem
+ENTRADA = ("    needs: entrada\n    if: ${{ !cancelled() && (github.ref_type == 'tag' || needs.entrada.result != 'success' || "
+           "needs.entrada.outputs.pular != 'sim') }}\n")
+
+
+def sem_entrada(bloco: str) -> str:
+    """O bloco sem as 2 linhas da entrada: o resto é o mesmo desenho do publish-gate.yml."""
+    assert bloco.count(ENTRADA) == 1, "o job não espera a entrada como os outros"
+    return bloco.replace(ENTRADA, "")
+
+
 class Release(unittest.TestCase):
     def test_token_global_so_le(self):
         topo = RELEASE.split("\njobs:\n", 1)[0]
@@ -150,6 +161,7 @@ class Windows(unittest.TestCase):
         for texto, nome in ((RELEASE, "release.yml"), (GATE, "publish-gate.yml")):
             with self.subTest(workflow=nome):
                 bloco = job(texto, "testes-windows")
+                bloco = sem_entrada(bloco) if texto is RELEASE else bloco
                 self.assertIn("    runs-on: windows-latest\n", bloco)
                 self.assertRegex(bloco, r"(?m)^    defaults:\n      run:\n        shell: bash$")
                 self.assertRegex(bloco, r"(?m)^    timeout-minutes: \d+")
@@ -200,7 +212,7 @@ class Windows(unittest.TestCase):
 
     def test_o_job_windows_e_igual_nos_dois_workflows(self):
         # mesmo N, mesmos tetos, mesmos passos: um só desenho a manter
-        self.assertEqual(job(RELEASE, "testes-windows").rstrip(), job(GATE, "testes-windows").rstrip())
+        self.assertEqual(sem_entrada(job(RELEASE, "testes-windows")).rstrip(), job(GATE, "testes-windows").rstrip())
 
     def test_frases_dizem_o_que_o_workflow_prova(self):
         piso = "testes-windows" in re.search(r"(?m)^    needs: (.*)$", job(RELEASE, "release")).group(1)
@@ -236,6 +248,7 @@ class PisoNoMacos(unittest.TestCase):
         for texto, nome in ((RELEASE, "release.yml"), (GATE, "publish-gate.yml")):
             with self.subTest(workflow=nome):
                 bloco = job(texto, "testes-macos")
+                bloco = sem_entrada(bloco) if texto is RELEASE else bloco
                 self.assertIn("    runs-on: macos-latest\n", bloco)
                 self.assertIn("SDD_TEST_BASH: /bin/bash", bloco)
                 self.assertIn("run: /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*.py'", bloco)

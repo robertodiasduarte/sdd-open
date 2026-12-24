@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_release_workflow.py
+# no commit eda70aad, antes da F97
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 1.078s
+
+OK
+[exit=0]

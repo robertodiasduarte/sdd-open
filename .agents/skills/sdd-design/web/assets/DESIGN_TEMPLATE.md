@@ -45,6 +45,14 @@
 
 **Context:** {why this decision is needed}
 
+**Premissas:** (só quando a decisão depende de comportamento externo ou de dado; senão, `nenhuma`)
+- {o que a decisão supõe} — origem: codigo `{arquivo:linha}` · estado: conferida
+- {o que a decisão supõe} — origem: informado `{quem, data}` · estado: pendente
+
+> Origem: `codigo` com `arquivo:linha`; `dados` com a consulta; `documentado` com o link ou `documento §seção`;
+> `informado` com quem disse e a data. Estado: `conferida` ou `pendente`. O campo Source acima diz de onde veio a
+> decisão; as premissas dizem em que ela se apoia.
+
 **Choice:** {what will be done}
 
 **Rationale:** {why this choice fits the requirements and project}
@@ -80,6 +88,20 @@
 | {agent or (general)} | {manifest ids} | {evidence-based rationale} |
 
 **Agent Discovery:** {scanned source and matching rule, or `Not available`}
+
+---
+
+## Recuperação
+
+> Exigida **por efeito**, não pelo número de camadas: uma linha para cada linha do manifest nas pastas
+> `supabase/migrations` e `supabase/functions` ou no glob `layers: sql:` da configuração do projeto, e para todo cron e toda escrita em
+> dado de produção. `#` é o do manifest. Reversível? é `sim` ou `não`; a operação irreversível é aceita com a
+> estratégia escrita em Como desfazer (backup antes, com a restauração conferida; publicação em duas etapas; janela).
+> Sem efeito persistente: `N.A. — <motivo>`.
+
+| # | Efeito | Como desfazer | Reversível? |
+|---|--------|---------------|-------------|
+| {n} | {o que muda e onde: tabela, função, agendamento} | {o comando ou a migration de volta · ou a estratégia} | sim |
 
 ---
 
@@ -120,6 +142,18 @@
 | External System | Integration Type | Authentication | Direction | Failure / Retry |
 |---|---|---|---|---|
 | {system or None} | {REST / SDK / Queue / DB / N/A} | {method / N/A} | {in/out/bidirectional} | {behavior} |
+
+---
+
+## Interfaces entre camadas
+
+> Exigida quando o manifest toca 2 ou mais camadas de `layers:` da configuração do projeto: uma linha por fronteira
+> entre as camadas. Criada em é o `#` do manifest que cria a interface, ou `existente` quando a frente só usa uma que
+> já existia. Com 1 camada, ou sem camadas declaradas: `N.A. — <motivo>`.
+
+| Interface | Assinatura | Formato da resposta | Quem chama | Criada em (# do manifest) |
+|---|---|---|---|---|
+| {nome da RPC, rota ou função} | {parâmetros e tipos} | {campos e tipos da resposta, e o erro} | {camada e arquivo} | {n} |
 
 ---
 
@@ -193,9 +227,8 @@
 
 {Use only if a formal external design review occurred. Otherwise: `None — no formal external design review.`}
 
-> Com a pasta da revisão e os scripts, a revisão vai no ledger da revisão (`sdd/reviews/LEDGER_REVISAO_{FEATURE}.md`),
-> com `rodada=D<n>` e a classe, e o `sdd-fluxo.sh loop --design` grava a conclusão com o hash do DESIGN. Esta seção
-> é o registro do modo web e da sessão nova sem pasta de revisão.
+> Com os scripts de revisão do método, a revisão vai no ledger da revisão da frente, com a rodada `D<n>` e a classe
+> de cada achado, e a conclusão leva o hash do DESIGN. Esta seção é o registro da revisão feita sem eles.
 
 ---
 

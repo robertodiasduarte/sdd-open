@@ -1,0 +1,14 @@
+$ ruby <temporario>/sondas/estrutura.rb <temporario>/base.yml <projeto>/.github/workflows/release.yml
+ok    gatilhos, permissoes, fila, passos, tetos e matriz iguais aos da main; nos jobs antigos so mudaram needs/if
+      entrada: permissions={"contents"=>"read", "actions"=>"read"} passos=2
+      testes: permissions=herda contents: read passos=7
+      testes-macos: permissions=herda contents: read passos=5
+      testes-windows: permissions=herda contents: read passos=8
+      release: permissions={"contents"=>"write", "id-token"=>"write", "attestations"=>"write"} passos=7
+controle "actions: write na entrada": pego: escrita em ["entrada", "release"]
+controle "cancel-in-progress true": pego: topo concurrency mudou
+controle "passo do release alterado": pego: release.steps mudou
+controle "teto do teste mudado": pego: testes.timeout-minutes mudou
+controle "gatilho de tag mudado": pego: topo true mudou
+controle "checkout sem tags": pego: entrada nao traz as tags
+[exit=0]

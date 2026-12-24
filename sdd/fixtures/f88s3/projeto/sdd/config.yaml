@@ -1,0 +1,5 @@
+# Fixture da F88 s3: as camadas do projeto de teste (tests/test_f88_s3_interfaces_recuperacao.py).
+layers:
+  api: "src/api/**"
+  ui: "src/ui/**"
+  sql: "db/migrations/**"

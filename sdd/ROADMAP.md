@@ -31,6 +31,22 @@ corte: v2.31.1
 - branch: f60-chave-secreta-barrada
 - decisao: encerrada 2026-12-17, v2.60.0 publicada: commit e publicação recusam chave secreta, com roteiro de troca de chave; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_CHAVE_SECRETA_NO_COMMIT.md
 
+## F98 Teste de Ctrl-C estável com a máquina carregada
+- features: HOTFIX_F75_SINAL_SOB_CARGA
+- proxima: /sdd-new-session e /sdd-define: provar a causa do sinal perdido antes de consertar
+- por que: o teste de Ctrl-C da F75 falha com a máquina carregada; desde a F97 só a execução da tag publica, e uma queda dele deixa a versão sem Release até alguém repetir
+- apetite: 6 h
+- prioridade: alta
+- esforco: formiga
+
+## F100 O deploy espera os testes? lê a condição do job que publica
+- features: DEPLOY_ESPERA_LE_CONDICAO
+- proxima: /sdd-new-session e /sdd-define a partir dos quatro casos medidos na ficha
+- por que: o deploy-espera-testes.py diz sim para uma condição que publica com teste vermelho, e não para uma que exige o teste verde
+- apetite: 8 h
+- prioridade: média
+- esforco: formiga
+
 ## F89 Gate da release que distingue cada resultado
 - features: RELEASE_GATE
 - proxima: /sdd-new-session e /sdd-define a partir do §7.1 do anexo plano-eval-v3
@@ -392,6 +408,7 @@ corte: v2.31.1
 - por que: o aluno termina a KB e a especificação e não tem como publicá-las sem sair do agente; só a equipe publica, à mão
 - prioridade: alta
 - esforco: girafa
+- decisao: encerrada 2026-12-23, a skill sdd-compartilhar saiu na v2.69.1 e as lições do lote de curadoria na v2.71.2; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_SDD_COMPARTILHAR.md; a abertura da biblioteca depende da plataforma e do OK do Roberto
 
 ## F81 Hotfix: RULE_MAP da sdd-kb não afirma "em vigor" sem conferir
 - features: HOTFIX_KB_RULE_MAP_EM_VIGOR
@@ -492,5 +509,13 @@ corte: v2.31.1
 - features: CI_UMA_BATERIA
 - branch: ci-uma-bateria
 - por que: metade das máquinas e da fila por publicação, com a mesma proteção
+- prioridade: média
+- esforco: formiga
+
+## F99 Conferência da publicação reconhece a main que parou
+- features: DEPLOY_DO_SHA_MAIN_PARADA
+- proxima: /sdd-new-session e /sdd-define; conferir antes o estado da F84, que mexe no mesmo script
+- por que: desde a F97 a execução da main pode terminar verde sem publicar, e o deploy-do-sha.sh a lê como no ar
+- apetite: 6 h
 - prioridade: média
 - esforco: formiga

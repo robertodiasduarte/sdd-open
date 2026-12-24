@@ -1,0 +1,15 @@
+$ node <temporario>/sondas/cadeia.mjs <temporario>/npm <projeto>/.github/workflows/release.yml
+ok    AT-001 main que para: 3 testes e release pulados: 1 combinacoes, 0 erradas
+ok    AT-004 duvida na main roda os 3 e publica: 22 combinacoes, 0 erradas
+ok    AT-005 release so com os 3 verdes: 3008 combinacoes, 0 erradas
+ok    cancelada nao abre job nem publica: 47 combinacoes, 0 erradas
+ok    AT-003 tag roda os 3 e publica: 24 combinacoes, 0 erradas
+ok    AT-003 tag nunca pula teste: 1536 combinacoes, 0 erradas
+ok    AT-002 main sem tag roda os 3 e publica: 1 combinacoes, 0 erradas
+controle "release sem if (success() da cadeia)": pego em AT-004(18), AT-005(36), AT-003(18)
+controle "release com !failure()": pego em AT-001(1), AT-004(6), AT-005(922), cancelada(35), AT-003(6)
+controle "testes sem ref_type==tag": pego em AT-005(1), AT-003(1), AT-003(63)
+controle "testes sem !cancelled()": pego em AT-004(18), AT-005(36), cancelada(11), AT-003(18), AT-003(1134)
+controle "release sem o Windows": pego em AT-005(141)
+controle "pular != 'sim' vira == 'nao'": pego em AT-004(4), AT-005(4)
+[exit=0]

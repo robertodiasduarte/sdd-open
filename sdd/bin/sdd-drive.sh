@@ -114,8 +114,9 @@ ACOES = {
     "ESPERAR": "espere o teste final terminar e chame proximo de novo; nenhuma rodada é gasta por esperar.",
     "DESIGN": "rode a fase Design sobre este DEFINE e chame proximo de novo.",
     "REVISAO_DESIGN": ("rode a revisão do DESIGN (adversarial-review.sh com o DEFINE e o DESIGN), registre cada nota no "
-                       "ledger da revisão com rodada=D<n>, conclua com sdd-fluxo.sh loop --review <pasta> --ledger "
-                       "<ledger da revisão> --rodada D<n> --design <DESIGN> e chame proximo."),
+                       "ledger da revisão com rodada=D<n> e, na 8ª coluna, a classe do revisor (— sem ela), conclua "
+                       "com sdd-fluxo.sh loop --review <pasta> --ledger <ledger da revisão> --rodada D<n> --design "
+                       "<DESIGN> e chame proximo."),
     "RODADA": "despache o executor (references/executor.md) só para esta tarefa, em contexto fresco, e chame proximo.",
     "CORRIGIR": "leia o log, corrija o DESIGN ou reabra a tarefa no PROGRESS (- [ ]), commite e chame proximo.",
     "COMMITAR": "commite os arquivos listados e chame proximo; nenhuma rodada foi gasta.",
@@ -1229,7 +1230,9 @@ def cmd_self_test(args):
         for arq in ("verify-gate.sh", "sdd-fluxo.sh", "design-lint.py"):
             shutil.copy(os.path.join(BIN, arq), os.path.join(r, "sdd/bin", arq))
         shutil.copy(SELF, os.path.join(r, "sdd/bin/sdd-drive.sh"))
-        grava(r, "sdd/bin/report-lint.py", "import sys\nsys.exit(0)\n")
+        # o report-lint de mentira sai 0, e as funções de camadas que o design-lint lê dele ficam (F88 s3)
+        with open(os.path.join(BIN, "report-lint.py"), encoding="utf-8") as f:
+            grava(r, "sdd/bin/report-lint.py", "import sys\nsys.exit(0)\n" + f.read())
         grava(r, "sdd/features/DEFINE_FIXTURE.md", define)
         grava(r, "sdd/features/DESIGN_FIXTURE.md", FIXTURE_DESIGN)
         grava(r, ".gitignore", ".verde\n")

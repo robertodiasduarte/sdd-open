@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2, Python >= 3.9 e git >= 2.20; roda sdd/bin/sdd
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.4"
+  version: "1.1.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "orquestração"
@@ -14,9 +14,9 @@ metadata:
 # sdd-drive — o piloto
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-drive v1.0.4 · dez/2026`
+`sdd-drive v1.1.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-drive --versao 1.0.4` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-drive --versao 1.1.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Levar um DEFINE aprovado até o teste final verde e os relatórios prontos, voltando à pessoa só quando a decisão
 é dela. **Quem decide é o script** `sdd/bin/sdd-drive.sh`: ele guarda o estado, roda o teste final, conta as rodadas e
@@ -79,13 +79,19 @@ Gate e revisão de governança. Para retomar: "continue o drive" numa sessão no
 | `ACAO:` | Quem faz | Como |
 |---|---|---|
 | `DESIGN` | você, pela fase Design | rode a `sdd-design` sobre o DEFINE; se a saída trouxer o motivo, corrija só esse ponto |
-| `REVISAO_DESIGN` | você e a revisão | `adversarial-review.sh --paths` com o DEFINE e o DESIGN; cada nota no ledger da revisão com `rodada=D<n>` (um registro só) e `sdd-fluxo.sh loop --review <pasta> --ledger <ledger da revisão> --rodada D<n> --design <DESIGN>` até PRONTO, que grava a conclusão; sem os scripts de revisão, a revisão de contexto fresco pela escada abaixo, no Advisor Ledger |
+| `REVISAO_DESIGN` | você e a revisão | `adversarial-review.sh --paths` com o DEFINE e o DESIGN; cada nota no ledger da revisão com `rodada=D<n>` e, na 8ª coluna, a `classe` do revisor (`—` sem ela; um registro só) e `sdd-fluxo.sh loop --review <pasta> --ledger <ledger da revisão> --rodada D<n> --design <DESIGN>` até PRONTO, que grava a conclusão; sem os scripts de revisão, a revisão de contexto fresco pela escada abaixo, no Advisor Ledger |
 | `RODADA` | agente fresco, um por tarefa | brief `references/executor.md`, com só os 5 campos dele e a tarefa da linha `tarefa:` |
 | `COMMITAR` | você | commite os arquivos listados (`git add` por nome) e chame `proximo` |
 | `VERIFICAR` | o script | `bash sdd/bin/sdd-drive.sh verificar <DEFINE> --fundo` e, depois, `proximo` |
 | `ESPERAR` | ninguém | espere alguns minutos e chame `proximo`; o teste final roda destacado de você |
 | `CORRIGIR` | você | leia o log citado; se o DESIGN estava errado, corrija-o; se foi uma tarefa, reabra a linha com `- [ ]` no `PROGRESS`; commite e chame `proximo` |
 | `AVALIAR_E_RELATAR` | agente fresco e você | avaliador de contexto fresco (`sdd-build/references/contexto-fresco.md`, modo `veredito`, até 2 ciclos) e o `BUILD_REPORT`; depois `bash sdd/bin/sdd-drive.sh concluir <DEFINE>` |
+
+**O `loop` da revisão do DESIGN sai BLOQUEADO (20) com `o DESIGN mudou depois da revisão` ou `não tem a chave deste DESIGN`
+no motivo:** a última rodada leu outra versão (ou outro arquivo) e não aplicou nada, e o teto chegou. Mostre o
+motivo e pergunte `[D4 · limite de tentativas]`: mais uma rodada `D<n+1>` sobre o DESIGN de agora, com
+`--teto <n+1>` no `loop` (recomendado: a mudança ainda não foi revisada, e a rodada nova continua a numeração do
+ledger da frente), ou voltar o DESIGN ao texto que a revisão leu.
 
 **O teste final pode levar mais que o limite de um comando do seu agente:** por isso `verificar --fundo`, que devolve na
 hora e deixa o teste rodando destacado. Só o script roda o teste que decide: o resultado do executor não conta.

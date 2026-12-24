@@ -1,0 +1,21 @@
+$ cd tests && python3 -B -m unittest -k test_at004_ test_f97_uma_bateria
+# sabotagem: scripts/bateria-da-main.py: «== (sha, tag, "push")]» → «== (r.get("headSha"), tag, "push")]» (cópia de HEAD b2916f04)
+# sem a sabotagem: exit 0
+...F
+======================================================================
+FAIL: test_at004_na_duvida_roda_tudo (test_f97_uma_bateria.Programa.test_at004_na_duvida_roda_tudo) [outro commit]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 298, in test_at004_na_duvida_roda_tudo
+    self.assertEqual(gravado, "pular=nao\n")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pular=sim\n' != 'pular=nao\n'
+- pular=sim
++ pular=nao
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.904s
+
+FAILED (failures=1)
+[exit=1]

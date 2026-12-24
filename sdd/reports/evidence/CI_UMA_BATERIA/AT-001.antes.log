@@ -1,0 +1,119 @@
+$ python3 -B -m unittest discover -s tests -p test_f97_uma_bateria.py -k test_at001_
+FFFFFFFEF
+======================================================================
+ERROR: test_at001_main_com_a_execucao_da_tag_para (test_f97_uma_bateria.Programa.test_at001_main_com_a_execucao_da_tag_para)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 250, in test_at001_main_com_a_execucao_da_tag_para
+    c = self.consultas()[0]
+        ~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_at001_main_que_para_nao_abre_teste_nem_publica (test_f97_uma_bateria.Cadeia.test_at001_main_que_para_nao_abre_teste_nem_publica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 127, in setUp
+    job(RELEASE, "entrada")   # sem o job de entrada não há o que simular
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 32, in job
+    assert m, "job ausente: " + nome
+           ^
+AssertionError: job ausente: entrada
+
+======================================================================
+FAIL: test_at001_main_com_a_execucao_da_tag_para (test_f97_uma_bateria.Programa.test_at001_main_com_a_execucao_da_tag_para) (estado='queued')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 246, in test_at001_main_com_a_execucao_da_tag_para
+    gravado, out = self.entrada([self.execucao(status=estado, conclusion=fim)])
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at001_main_com_a_execucao_da_tag_para (test_f97_uma_bateria.Programa.test_at001_main_com_a_execucao_da_tag_para) (estado='in_progress')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 246, in test_at001_main_com_a_execucao_da_tag_para
+    gravado, out = self.entrada([self.execucao(status=estado, conclusion=fim)])
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at001_main_com_a_execucao_da_tag_para (test_f97_uma_bateria.Programa.test_at001_main_com_a_execucao_da_tag_para) (estado='pending')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 246, in test_at001_main_com_a_execucao_da_tag_para
+    gravado, out = self.entrada([self.execucao(status=estado, conclusion=fim)])
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at001_main_com_a_execucao_da_tag_para (test_f97_uma_bateria.Programa.test_at001_main_com_a_execucao_da_tag_para) (estado='requested')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 246, in test_at001_main_com_a_execucao_da_tag_para
+    gravado, out = self.entrada([self.execucao(status=estado, conclusion=fim)])
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at001_main_com_a_execucao_da_tag_para (test_f97_uma_bateria.Programa.test_at001_main_com_a_execucao_da_tag_para) (estado='waiting')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 246, in test_at001_main_com_a_execucao_da_tag_para
+    gravado, out = self.entrada([self.execucao(status=estado, conclusion=fim)])
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at001_main_com_a_execucao_da_tag_para (test_f97_uma_bateria.Programa.test_at001_main_com_a_execucao_da_tag_para) (estado='completed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 246, in test_at001_main_com_a_execucao_da_tag_para
+    gravado, out = self.entrada([self.execucao(status=estado, conclusion=fim)])
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at001_vale_a_maior_tag_do_commit (test_f97_uma_bateria.Programa.test_at001_vale_a_maior_tag_do_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 258, in test_at001_vale_a_maior_tag_do_commit
+    gravado, _ = self.entrada([self.execucao(headBranch="v1.10.0")])
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 231, in entrada
+    self.assertEqual(rc, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/bateria-da-main.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.374s
+
+FAILED (failures=8, errors=1)
+[exit=1]

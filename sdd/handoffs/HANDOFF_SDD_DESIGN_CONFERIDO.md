@@ -8,9 +8,9 @@
 
 | Attribute | Value |
 |-----------|-------|
-| **Feature** | SDD_DESIGN_CONFERIDO (frente F88; s1 e s2 publicadas; falta a s3) |
+| **Feature** | SDD_DESIGN_CONFERIDO (frente F88; s1 e s2 publicadas; s3 em andamento) |
 | **Objetivo** | O DESIGN chega ao Build sem falta que a máquina possa achar: o lint confere o obrigatório, a revisão de outro modelo tem um registro só e é exigida na release, e os documentos que a skill gera ficam no formato que os scripts leem. |
-| **Status** | 🚢 s2 na main desde 2026-12-23 com a tag v2.71.0 (estado parcial, veredito CONCERNS), mas a tag não virou Release: a CI do Windows reprovou o AT-006 da s2 e um teste da F87; o código da s2 vai ao ar na v2.71.2, publicada pela F87 com os dois consertos. s3 por fazer |
+| **Status** | 🚢 s2 publicada na v2.71.2 (a tag v2.71.0 não virou Release: a CI do Windows reprovou o AT-006 da s2 e um teste da F87, e a F87 publicou os dois consertos na v2.71.2 em 2026-12-23, com o commit `0f832497` da s2). s3 em andamento |
 | **Última sessão** | 2026-12-23 |
 | **Branch / pasta** | `f88-sdd-design-conferido` · `/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido` |
 | **Artefatos** | insumos: `sdd/anexos/F88/aprimoramento-sdd-design.md` (plano v1.1) · `sdd/anexos/F88/revisao-codex-plano-v1.md` (revisão externa do plano v1.0) · `sdd/frentes/F88.md` · `sdd/contas/F88.md` · `sdd/decisoes/F88.md` · `sdd/fatias/F88.md`. Documentos de fase da s1: `sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s1.md` (o `s` minúsculo é o padrão da fila: código F88.1/s1) · `sdd/features/DESIGN_SDD_DESIGN_CONFERIDO_s1.md` (v1.1) · `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s1.md` · `sdd/reports/BUILD_REPORT_SDD_DESIGN_CONFERIDO_s1.md` · documentos de fase da s2: `sdd/features/DEFINE_SDD_DESIGN_CONFERIDO_s2.md` · `sdd/features/DESIGN_SDD_DESIGN_CONFERIDO_s2.md` (v1.4) · `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s2.md` · `sdd/reports/BUILD_REPORT_SDD_DESIGN_CONFERIDO_s2.md` · `sdd/releases/SDD_DESIGN_CONFERIDO/s2_v2.71.0.yaml` |
@@ -45,7 +45,7 @@
 5. ✨ A nota do Advisor Ledger no template web do DESIGN cita `sdd/reviews` e o `sdd-fluxo.sh`, que o starter não tem (o texto é condicional).
 6. ✨ O `loop` diz "≠ o atual" quando o META não tem a chave deste DESIGN; a frase devia dizer que a chave falta.
 7. Rodar o eval do Prompt 1 (revisão real do `reviewer-design` em 3 DESIGNs) e cronometrar a conferência manual do DESIGN: são do mantenedor, ainda não feitos.
-8. 🐛 O `AT006Templates` da s2 (`tests/test_f88_s2_classe_condicionais.py:297`) reprova no Windows: `str(p.relative_to(RAIZ))` dá `sdd\templates\…` e o `git show <ref>:<caminho>` exige `/` (exit 128). Achado pela sessão da F87, que publica o conserto (`.as_posix()`) na v2.71.2; a CI do Windows da v2.71.0 deve cair por ele e pelo teste da F87 do CRLF. Não publicar o mesmo conserto em paralelo.
+8. ✅ ~~🐛 O `AT006Templates` da s2 reprovava no Windows~~ (`str(p.relative_to(RAIZ))` dava `\` no `git show`): consertado com `.as_posix()` e publicado na v2.71.2 pela F87.
 9. **Outras frentes:** as tags `v2.67.0` (F62) e `v2.68.0` (F23/SDD_RTC) foram criadas em commits sem o conserto do heredoc (`04a4248f`); a F62 já recriou a v2.67.0 em `13cade31`.
 
 ## Definition of Done

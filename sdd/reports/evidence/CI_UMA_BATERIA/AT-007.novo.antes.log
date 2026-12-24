@@ -1,0 +1,43 @@
+$ python3 -B -m unittest discover -s tests -p test_f97_uma_bateria.py -k test_at007_
+FFF
+======================================================================
+FAIL: test_at007_entrada_falha_em_vez_de_pendurar (test_f97_uma_bateria.Workflow.test_at007_entrada_falha_em_vez_de_pendurar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 179, in test_at007_entrada_falha_em_vez_de_pendurar
+    entrada = sem_comentarios(job(RELEASE, "entrada"))
+                              ~~~^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 32, in job
+    assert m, "job ausente: " + nome
+           ^
+AssertionError: job ausente: entrada
+
+======================================================================
+FAIL: test_at007_entrada_so_le_e_so_o_release_escreve (test_f97_uma_bateria.Workflow.test_at007_entrada_so_le_e_so_o_release_escreve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 172, in test_at007_entrada_so_le_e_so_o_release_escreve
+    entrada = sem_comentarios(job(RELEASE, "entrada"))
+                              ~~~^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 32, in job
+    assert m, "job ausente: " + nome
+           ^
+AssertionError: job ausente: entrada
+
+======================================================================
+FAIL: test_at007_fila_e_passos_dos_jobs_seguem_iguais (test_f97_uma_bateria.Workflow.test_at007_fila_e_passos_dos_jobs_seguem_iguais)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f97_uma_bateria.py", line 189, in test_at007_fila_e_passos_dos_jobs_seguem_iguais
+    self.assertEqual(sem_entrada(job(RELEASE, "testes-windows")).rstrip(), job(GATE, "testes-windows").rstrip())
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_release_workflow.py", line 43, in sem_entrada
+    assert bloco.count(ENTRADA) == 1, "o job não espera a entrada como os outros"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: o job não espera a entrada como os outros
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=3)
+[exit=1]

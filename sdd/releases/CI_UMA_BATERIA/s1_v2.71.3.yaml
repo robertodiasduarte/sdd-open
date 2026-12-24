@@ -1,0 +1,24 @@
+feature_id: CI_UMA_BATERIA
+feature_codigo: F97.1
+slice_id: s1
+versao: 2.71.3
+data: 2026-12-23
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-007 verdes, com o antes gravado; 7 sabotagens pegas; avaliador PASS no ciclo 2; Verify Gate --strict exit 0 (4987 testes, 0 falhas) sobre a árvore juntada com a main da v2.71.2"
+descricao: "quando o commit enviado à main já leva uma tag vX.Y.Z e a execução dessa tag existe, a execução da main do release.yml para em verde no job de entrada, e a da tag testa e publica; main sem tag segue como antes; em qualquer dúvida a main roda tudo; o release exige os três jobs de teste verdes por escrito"
+deploy: release automática pelo workflow release.yml (tag v2.71.3)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261223-153319 sha256=c8ec89be0dd4f5700475b4580f5e3e8e87136eb6197477a3d4dba4f69ac59a4f diversidade=modelo"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "prova real pendente: nenhum arquivo deste push está em on.push.paths, então só a tag dispara; a prova de uma bateria só, e a de que actions: read basta ao job de entrada (A-004), ficam para a primeira publicação que dispare main e tag; o resultado vai para a ficha da F97"
+  - "sem a segunda bateria, uma execução de tag que falhe por instabilidade espera alguém usar Re-run failed jobs; na v2.55.1 e na v2.60.0 a execução da tag não ficou verde e quem publicou foi a da main"
+  - "o Verify Gate ficou vermelho 2 vezes, com 6 processos, só por test_f75_chave_e_data.Volta (sinal perdido antes do read do bash 3.2, teste anterior à F97); verde com 3 processos e os mesmos testes; sugestão de frente: consertar o teste"
+  - "deploy-do-sha.sh com --branch main lê a main que parou como no ar; numa versão com tag, usar --branch vX.Y.Z; sugestão de frente"
+  - "deploy-espera-testes.py não lê needs.<job>.result e trata !cancelled() no job que publica como NAO; sugestão de frente"
+  - "o publish-gate.yml continua rodando a suíte em todo push na main; fora do escopo desta frente"
+  - "modelos sem preço em sdd/precos/: claude-haiku-5-5 e claude-opus-5-6"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o repositório do pacote não tem sdd/config.yaml)"
+  - "o Verify Gate rodou sem a guarda do rm só nesse comando, com autorização do Roberto"

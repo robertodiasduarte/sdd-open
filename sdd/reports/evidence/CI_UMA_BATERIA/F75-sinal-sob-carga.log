@@ -1,0 +1,8 @@
+$ seq 1 K | xargs -P N -n 1 <um processo: python3 -m unittest discover -s tests -p test_f75_chave_e_data.py -k test_at003>
+juntos=1 rodadas=8 falhas=0
+juntos=2 rodadas=12 falhas=1
+juntos=4 rodadas=24 falhas=1
+juntos=8 rodadas=48 falhas=5
+juntos=24 rodadas=48 falhas=18
+AssertionError: o script não terminou em 30 s no terminal de teste
+[exit=1]

@@ -63,7 +63,9 @@ class Base(Sandbox):
         for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py"):
             self.copia(s, self.r)
         self.escreve(self.r, "sdd/bin/report-lint.py",
-                     "import os, sys\nrc = int(open('.lint-rc').read()) if os.path.exists('.lint-rc') else 0\nprint('lint ' + ' '.join(sys.argv[1:]))\nsys.exit(rc)\n")
+                     "import os, sys\nrc = int(open('.lint-rc').read()) if os.path.exists('.lint-rc') else 0\nprint('lint ' + ' '.join(sys.argv[1:]))\nsys.exit(rc)\n"
+                     # F88 s3: o design-lint lê do report-lint as funções de camadas; o de mentira sai antes delas
+                     + (RAIZ / "sdd/bin/report-lint.py").read_text(encoding="utf-8"))
         self.escreve(self.r, ".gitignore", ".verde\ngate.calls\n.lint-rc\n.rc\nbrief.md\n")
         self.escreve(self.r, D, define())
         self.escreve(self.r, "sdd/features/DESIGN_F.md", design())

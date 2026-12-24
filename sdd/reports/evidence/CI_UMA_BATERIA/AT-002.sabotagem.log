@@ -1,0 +1,39 @@
+$ cd tests && python3 -B -m unittest -k test_at002_ test_f97_uma_bateria
+# sabotagem: scripts/bateria-da-main.py: «VERSAO.fullmatch» → «VERSAO.match» (cópia de HEAD b2916f04)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_at002_commit_sem_tag_de_versao_testa_e_publica (test_f97_uma_bateria.Programa.test_at002_commit_sem_tag_de_versao_testa_e_publica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/sdd-sabotagem.X/copia/tests/test_f97_uma_bateria.py", line 268, in test_at002_commit_sem_tag_de_versao_testa_e_publica
+    self.assertEqual((gravado, self.consultas()), ("pular=nao\n", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('pular=sim\n', [['run', 'list', '--workflow', 'r[183 chars]l']]) != ('pular=nao\n', [])
+
+First differing element 0:
+'pular=sim\n'
+'pular=nao\n'
+
++ ('pular=nao\n', [])
+- ('pular=sim\n',
+-  [['run',
+-    'list',
+-    '--workflow',
+-    'release.yml',
+-    '--branch',
+-    'v2.3.0',
+-    '--event',
+-    'push',
+-    '--commit',
+-    'defb0b9786ab3ce3450f548a3e29367370b2f8af',
+-    '--limit',
+-    '20',
+-    '--json',
+-    'headSha,headBranch,event,status,conclusion,url']])
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.632s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,30 @@
+$ bash <temporario>/sondas/real.sh <projeto> <temporario>
+ok    execucao da tag verde | ref=branch commit=477413c829 tags=[v2.69.1 ] exit=0 pular=sim (esperado sim) 1s
+        ::notice::a execução da tag v2.69.1 testa e publica este commit; acompanhe por ela: https://github.com/robertodiasduarte/sdd-open/actions/runs/<id>
+        RESULTADO: PULAR
+        → siga a execução da tag; a main verde não prova a Release.
+ok    execucao da tag rodando | ref=branch commit=df70b4d0bc tags=[v2.71.1 ] exit=0 pular=sim (esperado sim) 1s
+        ::notice::a execução da tag v2.71.1 testa e publica este commit; acompanhe por ela: https://github.com/robertodiasduarte/sdd-open/actions/runs/<id>
+        RESULTADO: PULAR
+        → siga a execução da tag; a main verde não prova a Release.
+ok    commit sem tag | ref=branch commit=0ffa65f1b6 tags=[] exit=0 pular=nao (esperado nao) 0s
+        ::notice::commit sem tag vX.Y.Z: a main testa e publica o próximo patch
+        RESULTADO: RODAR TUDO
+        → esta execução testa e publica.
+ok    a propria tag | ref=tag commit=df70b4d0bc tags=[v2.71.1 ] exit=0 pular=nao (esperado nao) 0s
+        ::notice::esta execução não é de branch: testa e publica
+        RESULTADO: RODAR TUDO
+        → esta execução testa e publica.
+ok    ref sem tipo | ref= commit=df70b4d0bc tags=[v2.71.1 ] exit=0 pular=nao (esperado nao) 0s
+        ::notice::esta execução não é de branch: testa e publica
+        RESULTADO: RODAR TUDO
+        → esta execução testa e publica.
+ok    execucao da tag vermelha | ref=branch commit=c234a2758a tags=[v2.70.0 ] exit=0 pular=nao (esperado nao) 55s
+        ::notice::na dúvida, a main roda tudo: a execução da tag v2.70.0 não está na fila, rodando nem verde, ou veio sem endereço
+        RESULTADO: RODAR TUDO
+        → esta execução testa e publica.
+ok    tag criada pelo job release, sem execucao | ref=branch commit=5dc5c20b34 tags=[v2.62.3 ] exit=0 pular=nao (esperado nao) 55s
+        ::notice::na dúvida, a main roda tudo: a execução da tag v2.62.3 não apareceu
+        RESULTADO: RODAR TUDO
+        → esta execução testa e publica.
+[exit=0]

@@ -1,0 +1,17 @@
+$ /usr/bin/python3 -B <temporario>/sondas/mutacoes.py <temporario>/copia
+sem mutacao: f97 rc=0 []
+pega    | a que escapou no ciclo 1: != branch vira == tag | f97_uma_bateria rc=1 test_at004_evento_que_nao_diz_branch_roda_tudo
+pega    | A2 volta: minimo de 1 s na ultima consulta | f97_uma_bateria rc=1 test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos
+pega    | limite da consulta nao encolhe | f97_uma_bateria rc=1 test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos
+pega    | A1 volta: sem o laco da saida no __main__ | f16w2_saida rc=1 test_todo_script_com_main_troca_a_saida_antes_de_tudo
+pega    | menor tag em vez da maior | f97_uma_bateria rc=1 test_at001_vale_a_maior_tag_do_commit
+pega    | ordem de texto na tag | f97_uma_bateria rc=1 test_at001_vale_a_maior_tag_do_commit
+pega    | vermelha conta como verde | f97_uma_bateria rc=1 test_at004_na_duvida_roda_tudo
+pega    | evento nao conferido | f97_uma_bateria rc=1 test_at004_na_duvida_roda_tudo
+pega    | duvida vira pular | f97_uma_bateria rc=1 test_at004_gh_lento_ou_git_que_falha_roda_tudo, test_at004_na_duvida_roda_tudo, test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos
+pega    | nao consulta de novo | f97_uma_bateria rc=1 test_at006_com_os_tempos_padrao_nunca_passa_de_60_segundos, test_at006_espera_a_execucao_aparecer
+pega    | tag sem guarda no Windows | f97_uma_bateria rc=1 test_at003_tag_roda_tudo_com_qualquer_entrada, test_at007_fila_e_passos_dos_jobs_seguem_iguais
+pega    | release sem o Mac | f97_uma_bateria rc=1 test_at005_release_so_com_os_tres_verdes, test_at005_todo_job_de_que_o_release_precisa_esta_na_condicao
+pega    | entrada com escrita | f97_uma_bateria rc=1 test_at007_entrada_so_le_e_so_o_release_escreve
+copia limpa: ''
+[exit=0]

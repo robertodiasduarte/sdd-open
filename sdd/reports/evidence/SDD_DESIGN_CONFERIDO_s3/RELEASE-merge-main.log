@@ -1,0 +1,5 @@
+$ (cd tests && python3 -m unittest test_f88_design_conferido test_f88_s2_classe_condicionais test_f88_s3_interfaces_recuperacao test_f75_chave_e_data)
+# Sobre 75349412: o merge da origin/main 9bb0e535 (F75: tests/apoio.py ganhou o parâmetro opcional repete do roda_pty; nenhum teste da F88 usa roda_pty), depois do gate verde do Roberto sobre 2b3528de.
+Ran 113 tests in 128.014s
+OK
+exit=0

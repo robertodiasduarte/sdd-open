@@ -1,0 +1,73 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest -k barra_no_fim -k normaliza test_f88_s3_interfaces_recuperacao)
+# árvore: 787bc939 + merge da main (a427fa6e) com só os 3 testes novos do raio de impacto da release; sem o conserto
+FF/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/sdd/bin/report-lint.py:260: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-u9li3c20/projeto0/sdd/config.yaml' mode='r' encoding='utf-8'>
+  linhas = open(os.path.join(root, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Freport-lint-antes.py:259: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-v2fryrrz/projeto0/sdd/config.yaml' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+report-lint-antes.py:481: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-v2fryrrz/projeto0/sdd/features/DESIGN_DUAS_CAMADAS.md' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/sdd/bin/report-lint.py:260: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-v2fryrrz/projeto0/sdd/config.yaml' mode='r' encoding='utf-8'>
+  linhas = open(os.path.join(root, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/sdd/bin/report-lint.py:498: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-v2fryrrz/projeto0/sdd/features/DESIGN_DUAS_CAMADAS.md' mode='r' encoding='utf-8'>
+  texto = open(caminho, encoding="utf-8", errors="replace").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F
+======================================================================
+FAIL: test_at002_pasta_com_barra_no_fim_cai_na_regra (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_pasta_com_barra_no_fim_cai_na_regra) (caminho='supabase/migrations/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/tests/test_f88_s3_interfaces_recuperacao.py", line 193, in test_at002_pasta_com_barra_no_fim_cai_na_regra
+    self.assertIn("linha 1 do manifest (%s)" % escrito, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'linha 1 do manifest (supabase/migrations/)' not found in '🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-9v18c_az/proj/sdd/features/DESIGN_X.md: linha 2 do manifest (supabase/functions/avisa-pedido/index.ts) mexe em migration ou edge e ## Recuperação não tem linha com o # 2 (como desfazer, ou a estratégia da operação irreversível)\nRESULTADO: VERMELHO\n→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo\n'
+
+======================================================================
+FAIL: test_at002_pasta_com_barra_no_fim_cai_na_regra (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_pasta_com_barra_no_fim_cai_na_regra) (caminho='supabase/functions/avisa-pedido/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/tests/test_f88_s3_interfaces_recuperacao.py", line 193, in test_at002_pasta_com_barra_no_fim_cai_na_regra
+    self.assertIn("linha 1 do manifest (%s)" % escrito, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'linha 1 do manifest (supabase/functions/avisa-pedido/)' not found in '🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-9v18c_az/proj/sdd/features/DESIGN_X.md: linha 1 do manifest (supabase/functions/avisa-pedido) mexe em migration ou edge e ## Recuperação não tem linha com o # 1 (como desfazer, ou a estratégia da operação irreversível)\n🛑 /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-9v18c_az/proj/sdd/features/DESIGN_X.md: linha 2 do manifest (supabase/functions/avisa-pedido/index.ts) mexe em migration ou edge e ## Recuperação não tem linha com o # 2 (como desfazer, ou a estratégia da operação irreversível)\nRESULTADO: VERMELHO\n→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo\n'
+
+======================================================================
+FAIL: test_at002_report_lint_normaliza_o_caminho_da_celula (test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_report_lint_normaliza_o_caminho_da_celula)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/tests/test_f88_s3_interfaces_recuperacao.py", line 245, in test_at002_report_lint_normaliza_o_caminho_da_celula
+    self.assertEqual(rl["caminhos_da_celula"]("`src/api/` e `./db/migrations/`"), ["src/api/", "db/migrations/"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['src/api', 'db/migrations'] != ['src/api/', 'db/migrations/']
+
+First differing element 0:
+'src/api'
+'src/api/'
+
+- ['src/api', 'db/migrations']
++ ['src/api/', 'db/migrations/']
+?          +                 +
+
+
+======================================================================
+FAIL: test_at005_pasta_com_barra_no_fim_conta_como_antes (test_f88_s3_interfaces_recuperacao.AT005Continua.test_at005_pasta_com_barra_no_fim_conta_como_antes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/robertoduarte/rdd-worktrees/sdd-open-f88-sdd-design-conferido/tests/test_f88_s3_interfaces_recuperacao.py", line 392, in test_at005_pasta_com_barra_no_fim_conta_como_antes
+    self.assertEqual(novo["camadas_do_design"](str(r), "DUAS_CAMADAS"), velho["camadas_do_design"](str(r), "DUAS_CAMADAS"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'sql', '') != (3, 'api, sql, ui', '')
+
+First differing element 0:
+1
+3
+
+- (1, 'sql', '')
++ (3, 'api, sql, ui', '')
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.143s
+
+FAILED (failures=4)
+[exit=1]

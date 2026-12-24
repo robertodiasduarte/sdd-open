@@ -50,6 +50,7 @@ Contrato completo: sdd/templates/fragments/EVIDENCIA.md
 import fnmatch
 import glob
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -267,7 +268,7 @@ def ler_mapa(root, mapa):
         m = re.match(r"^\s+([A-Za-z0-9_-]+):\s*(.*)$", linha) if dentro else None
         if m and m.group(1) not in valores:
             v = m.group(2).strip()
-            if v[:1] in "\"'":
+            if v[:1] and v[:1] in "\"'":   # F88 s3: "" in "…" é True, e a camada vazia (`ui:`) quebrava
                 v = v[1:].split(v[0], 1)[0].strip()
             else:
                 v = v.split("#", 1)[0].strip()
@@ -469,6 +470,25 @@ def caminho_do_design(root, feature):
     return None, None
 
 
+def caminhos_da_celula(celula):
+    """Os caminhos de uma célula do File Manifest: os de dentro de crases, ou a célula inteira; com `/` e normalizados."""
+    saida = []
+    for p in re.findall(r"`([^`]+)`", celula) or [celula]:
+        p = p.strip().replace("\\", "/")   # o `.\` do Windows e o `./` no meio também saem (F88 s3, revisão D1)
+        n = posixpath.normpath(p) if p else p
+        if p.endswith("/") and n not in (".", "/"):
+            n += "/"   # a pasta (`src/api/`) segue casando `src/api/**`, como antes da s3 (raio de impacto da release)
+        saida.append(n)
+    return saida
+
+
+def camadas_dos_caminhos(root, caminhos):
+    """As camadas de `layers:` (globs com valor) que algum caminho casa. Uma função só para o report-lint e o
+    design-lint (F88 s3, INV-002): o mesmo manifest dá o mesmo número de camadas nos dois."""
+    globs = dict((k, v) for k, v in ler_mapa(root, "layers").items() if v)
+    return {camada for p in caminhos for camada, g in globs.items() if fnmatch.fnmatchcase(p, g)}
+
+
 def camadas_do_design(root, feature):
     """(n, 'nomes, separados', causa). n=None quando não dá para contar; a causa vai no aviso."""
     globs = dict((k, v) for k, v in ler_mapa(root, "layers").items() if v)
@@ -485,17 +505,11 @@ def camadas_do_design(root, feature):
     if not m:
         return None, "", f"DESIGN_{nome}.md sem `File Manifest`"
     linhas = [l for l in m.group(1).split("\n") if re.match(r"^\|\s*\d+\s*\|", l)]
-    camadas = set()
+    caminhos = []
     for l in linhas:
         cols = l.split("|")
-        celula = cols[2] if len(cols) > 2 else ""
-        for p in re.findall(r"`([^`]+)`", celula) or [celula]:
-            p = p.strip()
-            if p.startswith("./"):
-                p = p[2:]
-            for camada, g in globs.items():
-                if fnmatch.fnmatchcase(p, g):
-                    camadas.add(camada)
+        caminhos += caminhos_da_celula(cols[2] if len(cols) > 2 else "")
+    camadas = camadas_dos_caminhos(root, caminhos)
     if not camadas:
         return None, "", f"nenhum caminho do File Manifest de DESIGN_{nome}.md casa os globs de `layers:`"
     return len(camadas), ", ".join(sorted(camadas)), ""

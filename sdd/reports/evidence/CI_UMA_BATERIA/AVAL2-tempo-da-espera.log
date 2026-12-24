@@ -1,0 +1,7 @@
+$ /usr/bin/python3 -B <temporario>/sondas/tempo.py <projeto>/scripts/bateria-da-main.py
+ok    simulado: pior total 60.000 s, ultima consulta comeca em ate 60.000 s, minimo de 3 consultas
+ok    real A2, --espera 3 --intervalo 2: 3.07 s (teto da sonda 3.4, com a partida do Python), 2 consultas, 'pular=nao\n'
+ok    real A2, --espera 3 --intervalo 2: 3.09 s (teto da sonda 3.4, com a partida do Python), 2 consultas, 'pular=nao\n'
+ok    real A2, --espera 3 --intervalo 2: 3.08 s (teto da sonda 3.4, com a partida do Python), 2 consultas, 'pular=nao\n'
+ok    real tempos padrao, gh pendurado da 2a em diante: 50.51 s (teto da sonda 60.9, com a partida do Python), 3 consultas, 'pular=nao\n'
+[exit=0]

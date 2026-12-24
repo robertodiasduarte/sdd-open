@@ -1,0 +1,5 @@
+$ (cd tests && SDD_TEST_BASH=/bin/bash python3 -B -m unittest test_f88_s3_interfaces_recuperacao.AT002Efeito.test_at002_report_lint_com_import_que_falha_reprova_com_o_motivo)
+# árvore: HEAD 666d8b6e com o teste novo e o conserto do N1
+Ran 1 test in 0.049s
+OK
+[exit=0]
