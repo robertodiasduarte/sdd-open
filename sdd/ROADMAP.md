@@ -38,6 +38,7 @@ corte: v2.31.1
 - apetite: 6 h
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-24, consertado no commit 9bb0e535 (main, publish-gate verde): o roda_pty repete o sinal se o script não terminar em 1 s; 0 de 90 travamentos sob carga, contra 28 antes
 
 ## F100 O deploy espera os testes? lê a condição do job que publica
 - features: DEPLOY_ESPERA_LE_CONDICAO
