@@ -140,9 +140,9 @@ N/A: slot vazio.
 | 6 (sessão, Verify Gate completo sobre `81f4f52c`) | 5017 | 4 (12 pulados) | `test_f17c_textos` (o molde cita `functions/`), `test_f22_versao` (a skill do drive cita um `LM-nnn`), `test_f30_agents_qualidade` (a cópia do `ler_mapa` no `qualidade-regras.sh`) e o `test_python_resolver.Limpeza` (guarda do `rm` da sessão) (Issues 7) |
 | 7 (sessão, a s3 e os 5 módulos das 3 falhas) | 110 | 0 | os 3 consertos |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** pendente — roda no Terminal do Roberto sobre o código final.
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 no Terminal do Roberto, sobre o código final `d3bc41a0` (RESULTADO: VERDE) · `evidence/SDD_DESIGN_CONFERIDO_s3/GATE-terminal.txt`. Na sessão, só a `Limpeza` falhava, pela guarda do `rm`.
 
-**Status:** ⏳ Pending
+**Status:** ✅ Pass
 
 ---
 
