@@ -495,3 +495,11 @@ corte: v2.31.1
 - por que: metade das máquinas e da fila por publicação, com a mesma proteção
 - prioridade: média
 - esforco: formiga
+
+## F98 Teste de Ctrl-C estável com a máquina carregada
+- features: HOTFIX_F75_SINAL_SOB_CARGA
+- proxima: /sdd-new-session e /sdd-define: provar a causa do sinal perdido antes de consertar
+- por que: o teste de Ctrl-C da F75 falha com a máquina carregada; desde a F97 só a execução da tag publica, e uma queda dele deixa a versão sem Release até alguém repetir
+- apetite: 6 h
+- prioridade: alta
+- esforco: formiga
