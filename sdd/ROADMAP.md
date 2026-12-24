@@ -31,6 +31,14 @@ corte: v2.31.1
 - branch: f60-chave-secreta-barrada
 - decisao: encerrada 2026-12-17, v2.60.0 publicada: commit e publicação recusam chave secreta, com roteiro de troca de chave; veredito CONCERNS, pendências em sdd/handoffs/HANDOFF_CHAVE_SECRETA_NO_COMMIT.md
 
+## F98 Teste de Ctrl-C estável com a máquina carregada
+- features: HOTFIX_F75_SINAL_SOB_CARGA
+- proxima: /sdd-new-session e /sdd-define: provar a causa do sinal perdido antes de consertar
+- por que: o teste de Ctrl-C da F75 falha com a máquina carregada; desde a F97 só a execução da tag publica, e uma queda dele deixa a versão sem Release até alguém repetir
+- apetite: 6 h
+- prioridade: alta
+- esforco: formiga
+
 ## F89 Gate da release que distingue cada resultado
 - features: RELEASE_GATE
 - proxima: /sdd-new-session e /sdd-define a partir do §7.1 do anexo plano-eval-v3
@@ -494,12 +502,4 @@ corte: v2.31.1
 - branch: ci-uma-bateria
 - por que: metade das máquinas e da fila por publicação, com a mesma proteção
 - prioridade: média
-- esforco: formiga
-
-## F98 Teste de Ctrl-C estável com a máquina carregada
-- features: HOTFIX_F75_SINAL_SOB_CARGA
-- proxima: /sdd-new-session e /sdd-define: provar a causa do sinal perdido antes de consertar
-- por que: o teste de Ctrl-C da F75 falha com a máquina carregada; desde a F97 só a execução da tag publica, e uma queda dele deixa a versão sem Release até alguém repetir
-- apetite: 6 h
-- prioridade: alta
 - esforco: formiga
