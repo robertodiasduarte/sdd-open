@@ -8,7 +8,7 @@ fonte:
   id: DEC12955-2026
   localizador: art. 105, § 4º-A; art. 115, § 3º; art. 619, II, f e g (redação do Dec. 13.075/2026); Res. CGIBS 13 (Res. 6 art. 617, IV)
 status: confirmado
-conflito_com: [RES-CGIBS-13-2026]
+conflito_com: [RES-CGIBS-13-2026, COM-RFB-CGIBS-20261223-ADIAMENTO]
 implementacao: null
 teste: null
 severidade: null
@@ -24,3 +24,5 @@ As exigências de inscrição e de documento fiscal produzem efeitos a partir de
 ## Como esta base aplica
 
 No IBS, a Res. 13 adia também a alínea a do art. 115, VI, sem restringir à pessoa física; na CBS só a pessoa física foi adiada. Resultado: o produtor rural PJ não contribuinte ficaria obrigado na CBS desde 01/08/2026 e no IBS só em 2027 — ver Conflitos no index.
+
+**Alerta (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 (COM-RFB-CGIBS-20261223-ADIAMENTO) diz que, pelo acordo homologado pelo ministro relator no STF e submetido a referendo do Plenário, a incidência e a cobrança da CBS, do IBS e do IS começam em 01/03/2027, que o destaque de CBS e IBS segue como teste, sem incidência ou recolhimento, até 28/02/2027, e que PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027. Para esta regra, só a parte do cadastro: sobre o CNPJ Técnico, a incidência começa em 01/03/2027, e os sistemas ficam abertos para a regularização até 28/02/2027, evitando penalidades; o cronograma de emissão de documentos fiscais foi mantido. A data desta regra continua a da fonte normativa até saírem os atos ajustados; ver Conflitos no index.

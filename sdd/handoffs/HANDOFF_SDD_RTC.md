@@ -29,7 +29,7 @@
 - **s4 publicada (2026-12-23, v2.71.2):** a `sdd-rtc-review` 1.2.1 atualiza a base RTC do aluno, uma decisão por item, sem tocar a base própria.
   - O `instalar` conta, por base, as regras, as famílias do `alcance.json` e as tabelas novas ou mudadas na semente; o `novidades` mostra uma ficha por item, com antes e depois, o aviso da interpretação adotada que vai vencer e da regra própria em conflito; conceitos, padrões e índices só são contados.
   - O `decidir` traz, recusa (com motivo) ou adia um item por vez (curinga, "todas" e lista são recusados), troca só aquela família ou copia só aquela tabela e grava 1 linha por decisão em `sdd/RTC_SEMENTE.md`; o que o aluno mudou aparece como "você mudou" e o texto que sai fica no registro. A `rtc-proprio` nunca é gravada nem comparada.
-  - Base mãe: a entrada de 2026-12-20 do Emissor Nacional (verbo `revisar`) foi corrigida por uma entrada `ingerir`, e a regra voltou a "Alterado desde a última revisão" (decisão do Roberto, como contador); o procedimento ganhou a "Atualização da base mãe" e um teste reprova `revisar` sem `- revisado por: <nome>, <AAAA-MM-DD>`.
+  - Base mãe: a entrada de 2026-12-20 do Emissor Nacional (verbo `revisar`) foi corrigida por uma entrada `ingerir`, e a regra voltou a "Alterado desde a última revisão" (decisão do Roberto, como curador da base); o procedimento ganhou a "Atualização da base mãe" e um teste reprova `revisar` sem `- revisado por: <nome>, <AAAA-MM-DD>`.
   - A `sdd-nbc-review` passa a 1.2.2 só pela cópia do motor (comportamento igual, 125 testes da F79 sem mudança).
   - **A versão:** a CI do Windows barrou a tag v2.70.0 (fatia 11/16, AT-013): o `trazer` regravava o `RULE_MAP.md` do aluno em CRLF só pelo fim de linha, defeito do motor anterior à s4 (também na NBC). Consertado com teste vermelho antes; a F88 s2 marcou a v2.71.0 sobre o código da v2.70.0 nesse meio-tempo, e o conserto foi na v2.71.1. A CI barrou também a v2.71.1 (Windows, fatia 3/16) num teste da F88 que entrou pela main: o caminho ia ao `git show` com `\`; consertado com `as_posix()` e a F88 avisada, e a s4 saiu na v2.71.2. As tags v2.70.0 e v2.71.1 não foram movidas nem apagadas (decisão do Roberto).
   - 5 rodadas de revisão externa (40 achados: 14 aplicados com teste vermelho antes, 26 rebatidos com prova; a 4ª e a 5ª com o OK do Roberto), 2 ciclos do avaliador fresco (NEEDS_WORK nos 2, com os achados que bloqueavam consertados) e o raio de impacto por 2 leitores, sem consumidor quebrado.
@@ -60,7 +60,8 @@ Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F87`.
 1. **s5 — o robô mensal de notas técnicas** (decidido no Define da s4): avisar o mantenedor quando sai nota técnica nova. Gravada no roadmap em 2026-12-23 (`roadmap.sh fatias F87`).
 2. **1ª atualização real das bases** (decidido no Define da s4): rever as 2 bases e os `alcance.json` (PENDENTE DE REVISÃO, data-base 2026-12-19) e ler as notas técnicas que o índice lista como "não lidas", pelo procedimento "Atualização da base mãe".
    - **Em andamento, pausada em 2026-12-23** (commit local 69ef280a, sem envio). A leitura dos documentos não lidos está em `sdd/reports/ATUALIZACAO_BASES_RTC_2026-12-23/` (`PLANO.md`, 5 lotes). O comunicado conjunto RFB/CGIBS de 23/12/2026 (adiamento da cobrança para 01/03/2027) entrou como alerta: catalogado, aviso no topo dos 2 `index.md` e 13 regras com `conflito_com`, sem trocar as datas. Do lote da NF-e, só o catálogo foi gravado.
-   - **Decisão do Roberto (2026-12-23):** esperar o Ato Conjunto 27, as NTs ajustadas e a decisão do STF (ADI 8053) e publicar tudo numa release só. Quando saírem: ler de novo, retomar os 5 lotes e só então a revisão do Roberto por família.
+   - **O Roberto não é o contador (2026-12-24):** os contadores são os alunos. A base mãe é a interpretação primária de uma curadoria prévia e fica `PENDENTE DE REVISÃO` de propósito; cada aluno revisa a sua cópia e a ajusta à sua interpretação. Não há "revisão do Roberto por família"; a revisão por modelo (Codex Sol) confere a fidelidade às fontes.
+   - **Decisão do Roberto (2026-12-23):** esperar o Ato Conjunto 27, as NTs ajustadas e a decisão do STF (ADI 8053) e publicar tudo numa release só. Quando saírem: ler de novo e retomar os 5 lotes.
    - **2026-12-24:** o Ato Conjunto RFB/CGIBS 27 está no site do CGIBS (página Atos Conjuntos, arquivo de 23/12/2026 21h21), com as minutas dos Atos Conjuntos 25 e 26; ainda não lidos. O Roberto decidiu esperar também as NTs ajustadas e a decisão do STF antes de retomar.
    - **Antes de publicar:** 8 testes da F87 assumem a base antiga e reprovam: 5 de gabarito citam NFE-PISCOFINS-DISPENSADO-2027 ou DFE-OBRIG-SIMPLES-NACIONAL, agora em conflito; 2 contam arquivos alterados e entradas `ingerir`; e o `Instalar.test_at003` compara a semente gerada sem a anterior, que perde o histórico das regras mudadas. A `sdd-rtc-review` sobe para 1.2.2.
 
@@ -68,7 +69,7 @@ Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F87`.
 - (F79, não desta frente) o funil da NBC trata a regra com fonte desconhecida (por exemplo, um parecer do próprio aluno) como se fosse só de "normas completas": numa microentidade ela some da revisão sem aviso. A RTC não copia isso: a regra de família desconhecida nunca é descartada em silêncio. Avisar a F79 s2.
 
 ✨ melhoria
-- o gabarito dos 3 casos positivos (créditos de CBS e RAD, emissão de NFS-e, extensão de NFS-e) é proposto na s2 e conferido pelo Roberto, como contador, antes do Build.
+- o gabarito dos 3 casos positivos (créditos de CBS e RAD, emissão de NFS-e, extensão de NFS-e) é proposto na s2 e conferido pelo Roberto, como curador, antes do Build.
 - o `alcance.json` é uma leitura dos títulos, também `PENDENTE DE REVISÃO`: rever junto com as bases.
 - (s2, segurança 0c, 6 avisos baixos) os 3 `exec` sem a marca `sdd-seguranca: aceito S16` (W1); dizer no texto como o aluno interrompe o revisor e que a fronteira só vê o projeto, as pastas da skill e o `.git` (W2); guarda de `..` por `realpath` em `gabarito` e `instalar`, a de `instalar` é POSIX (W3); confinar `<relatorio>` e `<define>` à raiz no `registrar` e no `aplicar` (W4); `tema.json` dentro do pino de sha (W5); `RE_QUANDO` com dígito ASCII e `.tmp` do `gravar` com `O_EXCL` (W6).
 - (s2) o `conferir` da NBC ficou mais estrito (`n/a` e traços valem como vazio no motivo e em quem decidiu): 4 de 1158 comparações passaram a reprovar; avisar quem usa a NBC.
@@ -119,7 +120,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_RTC_s4/20261223T142622Z`, 9 deltas, 
 ## Casos e testes em aberto
 
 - O gabarito da RTC (14 casos: os 10 da NBC com escopo RTC e 4 sintéticos) está em `.agents/skills/sdd-rtc-review/evals/` e fecha 14 de 14 (`rtc_review.py gabarito`); o da NBC fecha 10 de 10. Na s3, acrescentar o caso do disparo automático no fim da `sdd-define`.
-- O gabarito foi conferido pelo Roberto como contador nos 3 casos positivos (créditos de CBS e RAD, emissão de NFS-e, extensão de NFS-e); 12 dos 14 revisores do gabarito viram as respostas da conversa (contaminação marcada no BUILD_REPORT).
+- O gabarito foi conferido pelo Roberto, como curador, nos 3 casos positivos (créditos de CBS e RAD, emissão de NFS-e, extensão de NFS-e); 12 dos 14 revisores do gabarito viram as respostas da conversa (contaminação marcada no BUILD_REPORT).
 
 ## Eventos
 

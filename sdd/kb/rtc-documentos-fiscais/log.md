@@ -43,3 +43,11 @@
 - arquivos: index.md (uma linha no alerta de vigência)
 - conflitos abertos: nenhum novo; o conflito do adiamento continua aberto
 - decisões: acrescentar ao alerta que o referendo foi ao plenário presencial, sem data, e seguir esperando as NTs ajustadas e a decisão do STF; decisão de Roberto Dias Duarte, 2026-12-24
+
+## [2026-12-24] ingerir | Ajustes do alerta do adiamento pela revisão externa por modelo
+
+- fonte: COM-RFB-CGIBS-20261223-ADIAMENTO (o mesmo texto, SHA-256 do texto já catalogado); as listas do portal da NF-e e do CT-e de 24/12/2026, só para os documentos pendentes
+- revisão externa por modelo: Codex CLI com openai/gpt-6.1-sol pela OpenRouter, em 24/12/2026, sobre o diff desde a v2.71.2 e o texto do comunicado; veredito "aprovar com ajustes", 12 achados; é revisão de fidelidade às fontes, não revisão de contador: a base mãe segue PENDENTE DE REVISÃO, e cada contador que a usa revisa a sua cópia e a ajusta à sua interpretação
+- arquivos: index.md (alerta do topo, conflito e a linha Curadoria: a base é interpretação primária de curadoria prévia, e o contador que a usa a ajusta), fontes/CATALOGO.md, fontes/registro-captura-2026-12-23.txt, as notas "Alerta (2026-12-23)" das 4 regras afetadas
+- conflitos abertos: nenhum novo; o do adiamento passa a ter 4 regras
+- decisões: o alerta diz "incidência e cobrança", o teste sem incidência ou recolhimento, os redutores, o Simples "puro", o destaque do IS só a partir de 01/03/2027 e o Programa de Conformidade; o número das ações e a data da homologação saem da atribuição ao comunicado (vêm das notícias); a origem da data de 02/02/2027 do IS é a Lei 15.588, art. 40, III, e as regras afetadas têm fontes legais, normativas e técnicas, não só NTs (corrige a entrada de 2026-12-23); decisão de Roberto Dias Duarte, 2026-12-24

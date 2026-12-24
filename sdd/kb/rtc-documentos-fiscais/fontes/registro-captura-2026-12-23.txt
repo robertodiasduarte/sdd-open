@@ -38,4 +38,12 @@ COM-RFB-CGIBS-20261223-ADIAMENTO  página da notícia de 23/12/2026, 18h10
   SHA-256 do texto: 1a52bcfde56dd4cd507ec478653618a44a18bfdcc63842008a9c87ff6ec92602
   SHA-256 do HTML como baixado, só para registro: b648907dcfda8e2c17dae7f77bb6149158b8213136dc33e10d65e9b3bb9e72bf
   O comunicado cita o Ato Conjunto RFB/CGIBS 27, de 22/12/2026, que não estava na página de atos conjuntos do CGIBS em 23/12/2026.
-  A decisão do STF (ADI 8053, homologação em 21/12/2026, ad referendum do Plenário) não foi lida em fonte primária nesta captura.
+  A decisão do STF não foi lida em fonte primária nesta captura; o número das ações (ADIs 8.053 e 8.071) e a data da homologação (21/12/2026) vêm das notícias.
+
+[2026-12-24] Conferência das listas do portal nacional da NF-e (Notas Técnicas e Informes Técnicos) e do portal do CT-e da SVRS
+  A frase "Nada publicado depois de 18/12/2026" vale para a conferência de 23/12/2026; nas listas de 24/12/2026 aparecem, publicados em 23/12/2026:
+  - NT 2026.007 v1.12 (LCC-RFB e CCC), entre as vigentes; a v1.11 catalogada passa a histórica.
+  - NT 2026.012 v1.00 (valor final do produto, "preço de gôndola").
+  - IT 2025.002 v1.80 (tabela de classificação tributária, CST e crédito presumido do IBS e da CBS).
+  - CT-e: NT 2026.005 v1.02 (Simples Nacional; o portal diz "posterga datas de RVs").
+  Nenhum deles foi baixado nem lido: pendentes de leitura, sem SHA-256.

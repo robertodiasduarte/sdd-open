@@ -9,4 +9,4 @@ COM-RFB-CGIBS-20261223-ADIAMENTO  página da notícia de 23/12/2026, 18h10
   SHA-256 do texto: 1a52bcfde56dd4cd507ec478653618a44a18bfdcc63842008a9c87ff6ec92602
   SHA-256 do HTML como baixado, só para registro: b648907dcfda8e2c17dae7f77bb6149158b8213136dc33e10d65e9b3bb9e72bf
   O comunicado cita o Ato Conjunto RFB/CGIBS 27, de 22/12/2026, que não estava na página de atos conjuntos do CGIBS em 23/12/2026.
-  A decisão do STF (ADI 8053, homologação em 21/12/2026, ad referendum do Plenário) não foi lida em fonte primária nesta captura.
+  A decisão do STF não foi lida em fonte primária nesta captura; o número das ações (ADIs 8.053 e 8.071) e a data da homologação (21/12/2026) vêm das notícias.
