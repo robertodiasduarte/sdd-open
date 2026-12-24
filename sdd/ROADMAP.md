@@ -445,7 +445,7 @@ corte: v2.31.1
 ## F87 Revisor da reforma tributária do consumo (sdd-rtc-review)
 - features: SDD_RTC
 - branch: sdd-rtc-review
-- proxima: /sdd-brainstorm na worktree sdd-open-f87-sdd-rtc-review, com o estudo da sdd-nbc-review (anexo) e as 4 decisões de 20/12
+- proxima: s6: quando saírem as NTs ajustadas e a decisão do STF, retomar a atualização das bases (PLANO.md, 5 lotes); depois s5, o robô mensal
 - por que: o aluno contador não tem como conferir o DEFINE contra CBS, IBS, IS e os documentos fiscais da reforma; a sdd-nbc-review deixa os temas tributários de fora
 - prioridade: alta
 - esforco: elefante
