@@ -1,0 +1,15 @@
+DELTA LM-091 ajudou+1 · conf=2026-12-24 · evidencia=DESIGN_SDD_DESIGN_CONFERIDO_s3.md:378 · fp=d845104960,614a6d068a
+DELTA LM-092 ajudou+1 · conf=2026-12-24 · evidencia=DESIGN_SDD_DESIGN_CONFERIDO_s3.md:379 · fp=9fce8c05e1,58189a579f
+DELTA LM-053 ajudou+1 · conf=2026-12-24 · evidencia=DESIGN_SDD_DESIGN_CONFERIDO_s3.md:381 · fp=d6dd0afca6,79c71882df
+DELTA LM-038 ajudou+1 · conf=2026-12-24 · evidencia=DESIGN_SDD_DESIGN_CONFERIDO_s3.md:382 · fp=b94bce499d,7ae4dc9254
+DELTA LM-061 ajudou+1 · conf=2026-12-24 · evidencia=DESIGN_SDD_DESIGN_CONFERIDO_s3.md:383 · fp=83860ea063,e40a8538d5
+DELTA LM-037 ajudou+1 · conf=2026-12-24 · evidencia=DESIGN_SDD_DESIGN_CONFERIDO_s3.md:384 · fp=d5a1b853eb,6fba386220
+DELTA LM-064 ajudou+1 · conf=2026-12-24 · evidencia=BUILD_REPORT_SDD_DESIGN_CONFERIDO_s3.md:53 · fp=1f14314bd8
+REJEITADO candidato em BUILD_REPORT_SDD_DESIGN_CONFERIDO_s3.md:62 — secao: 'Scripts / testes' não é uma das seções ativas · fp=ea4885562c
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=7 (ajudou=7 mordeu=0) candidatos=0 rejeitados=1 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
