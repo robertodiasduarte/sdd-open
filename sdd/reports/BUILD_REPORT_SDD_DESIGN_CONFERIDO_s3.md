@@ -161,10 +161,10 @@ N/A: slot vazio.
 ## Advisor Ledger
 
 **Consulta:** delivery-review (passo 5c) · 2026-12-23 · `sdd/bin/adversarial-review.sh`
-**VERDICT do advisor:** rodada 1 REPROVADO (1 grave, 1 leve): o grave rebatido com evidência, o leve aplicado; rodada 2 (1 grave, 1 médio e 1 médio novo do auditor): os 2 do revisor rebatidos, o do auditor aplicado; rodada 3, sobre o código final (`9773ad8f`): 1 médio, rebatido; o loop deu PRONTO nas três, e a `--conferir` CONFERE com a rodada 3
+**VERDICT do advisor:** rodada 1 REPROVADO (1 grave, 1 leve): o grave rebatido com evidência, o leve aplicado; rodada 2 (1 grave, 1 médio e 1 médio novo do auditor): os 2 do revisor rebatidos, o do auditor aplicado; rodada 3 (`9773ad8f`): 1 médio, rebatido; rodada 4, com o OK do Roberto para passar do teto (`[D4]`), sobre o código final depois dos 3 consertos do gate (`90f6020a`): 2 médios, rebatidos; o loop deu PRONTO nas quatro, e a `--conferir` CONFERE com a rodada 4
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_DESIGN_CONFERIDO_s3.md` (ledger-revisao-lint verde); a coluna `classe` das linhas do código é `—`
 **Proveniência:** revisor openrouter:openai/gpt-6.1-sol (a conta do Codex está sem crédito; é o mesmo modelo), auditor
-openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispensado pela regra. Custo do código: US$ 0,51 nas 3 rodadas (mais uma rodada 2 parada no meio, quando o `publish-gate` pediu a troca do nome da fixture).
+openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispensado pela regra. Custo do código: US$ 0,70 nas 4 rodadas (mais uma rodada 2 parada no meio, quando o `publish-gate` pediu a troca do nome da fixture).
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|-----------|----------|-----------|
@@ -173,6 +173,8 @@ openrouter:deepseek/deepseek-v4-flash; diversidade de modelo; 2º revisor dispen
 | 2·R1 | o mesmo `sdd/config.yaml` local | HIGH | REBATIDA_EVIDENCIA | `git ls-files sdd/config.yaml` vazio; o `publish-gate` G3 confere o pacote montado do commit contra o `MANIFEST.txt` |
 | 2·R2 | `cels[c_file]` sem guarda numa linha truncada do manifest | MED | REBATIDA_EVIDENCIA | `design-lint.py:228` pula a linha com menos células que a coluna `File` antes do índice (já na `origin/main`) |
 | 2·N1 | `import` que falha no `report-lint.py` dava traceback | MED | APLICADA | `evidence/SDD_DESIGN_CONFERIDO_s3/REVISAO-c2-N1.antes.log` vermelho, `REVISAO-c2-N1.log` verde |
+| 4·R1 | `camadas_do_design` do `report-lint.py` lê o manifest sem pular cerca e pode divergir do `design-lint.py` | MED | REBATIDA_ESCOPO | já estava na `origin/main` (`report-lint.py:487`); o AT-005 exige a contagem de antes; pendência na ficha da frente |
+| 4·N1 | `## Recuperação` só com `N.A. — <motivo>` reprovaria | MED | REBATIDA_EVIDENCIA | `tem_dados` conta só linha de tabela; o DESIGN com as 2 seções em N.A. passa (exit 0) |
 | 3·R1 | o teste compara com um commit fixo e quebraria sem o histórico do git | MED | REBATIDA_EVIDENCIA | a CI roda a suíte no checkout com `fetch-depth: 0` (`release.yml:75`, `:171`); a s1 e a s2 fazem o mesmo e passaram na v2.71.2 |
 
 A revisão do DESIGN teve 3 rodadas (D1 a D3), 3 achados graves aplicados no DESIGN (classe `contradiz-contexto` em 2
