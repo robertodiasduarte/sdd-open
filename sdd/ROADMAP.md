@@ -39,6 +39,14 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: formiga
 
+## F100 O deploy espera os testes? lê a condição do job que publica
+- features: DEPLOY_ESPERA_LE_CONDICAO
+- proxima: /sdd-new-session e /sdd-define a partir dos quatro casos medidos na ficha
+- por que: o deploy-espera-testes.py diz sim para uma condição que publica com teste vermelho, e não para uma que exige o teste verde
+- apetite: 8 h
+- prioridade: média
+- esforco: formiga
+
 ## F89 Gate da release que distingue cada resultado
 - features: RELEASE_GATE
 - proxima: /sdd-new-session e /sdd-define a partir do §7.1 do anexo plano-eval-v3
@@ -509,13 +517,5 @@ corte: v2.31.1
 - proxima: /sdd-new-session e /sdd-define; conferir antes o estado da F84, que mexe no mesmo script
 - por que: desde a F97 a execução da main pode terminar verde sem publicar, e o deploy-do-sha.sh a lê como no ar
 - apetite: 6 h
-- prioridade: média
-- esforco: formiga
-
-## F100 O deploy espera os testes? lê a condição do job que publica
-- features: DEPLOY_ESPERA_LE_CONDICAO
-- proxima: /sdd-new-session e /sdd-define a partir dos quatro casos medidos na ficha
-- por que: o deploy-espera-testes.py diz sim para uma condição que publica com teste vermelho, e não para uma que exige o teste verde
-- apetite: 8 h
 - prioridade: média
 - esforco: formiga
