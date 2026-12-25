@@ -529,3 +529,10 @@ corte: v2.31.1
 - por que: 5 pendências pequenas que a F88 deixou anotadas; nenhuma quebra consumidor hoje
 - prioridade: baixa
 - esforco: formiga
+
+## F102 Atualização semanal do SDD Open
+- features: ATUALIZACAO_SEMANAL
+- proxima: /sdd-brainstorm na worktree: rotina semanal no GitHub que abre pull request com o upgrade; combinar com a F72
+- por que: o aviso de versão nova só aparece quando alguém abre uma skill e ninguém executa a atualização: a RDD ficou 10 versões atrás (v2.62.1 → v2.72.2) até 25/12
+- prioridade: média
+- esforco: girafa
