@@ -1,5 +1,26 @@
 # Changelog — sdd-kb
 
+## 2.4.0 — dez/2026
+
+Decisão judicial, decisão administrativa, solução de consulta e orientação oficial entram na base com a força que têm (F93).
+
+- Três tipos de fonte novos: `decisao-judicial`, `decisao-administrativa` e `orientacao-oficial` (perguntas e respostas,
+  comunicado, notícia de órgão público). A documentação passa a separar as normas, em ordem de força, dos atos que
+  interpretam ou afastam norma.
+- **Ficha do ato** em `fontes/fichas/<id>.md` (molde `FICHA_TEMPLATE.md`): quem o ato obriga, se ainda vale, quem o
+  classificou e quando. Obrigatória para decisão judicial e administrativa; solução de consulta sem ficha só gera `WARN`.
+- **Teto do status:** `confirmado` só sobre norma ou sobre ato que obriga a administração tributária e está vigente. Ato
+  provisório, com recurso pendente, que só vale entre as partes ou só obriga julgadores, e orientação oficial: no máximo `premissa`. Regra
+  aberta sobre ato superado reprova.
+- Decisão que suspende ou afasta uma regra reprova enquanto a regra não declarar o conflito.
+- Campo `apoio` na regra: fontes que a reforçam, na célula Fonte do RULE_MAP. Regra sem `apoio` gera a mesma linha de antes.
+- CPF ou CNPJ formatado na ficha reprova; número de processo passa.
+- **Compatibilidade:** base sem os tipos novos, sem `fontes/fichas/` e sem `apoio` dá o mesmo resultado da 2.3.4, e não
+  precisa regerar o RULE_MAP. Base com solução de consulta ganha um aviso por solução sem ficha. **O caminho de volta não
+  existe:** a `sdd-kb` anterior reprova base com tipo novo (`degrau ... unknown`) e com `apoio` (o RULE_MAP diverge); quem
+  divide a base com outra pessoa atualiza as duas instalações.
+- `gate.sh`: 10 aceitas e 26 rejeitadas (eram 7 e 17).
+
 ## 2.3.4 — dez/2026
 
 - RULE_MAP: regra sem data final (`vigencia.ate: null`) sai com a célula Vigência "`<de>` → sem termo final", para
