@@ -1,0 +1,18 @@
+{
+  "id": "multa-atraso-devido-60000",
+  "regra": "PAG-MULTA-DECLARACAO-2025",
+  "data_fato": "2025-12-31",
+  "descricao": "Imposto devido de R$ 60.000,00 e R$ 51.000,00 já pagos: a multa incide sobre o devido, e não sobre o saldo de R$ 9.000,00",
+  "entrada": {
+    "imposto_devido": 60000.0,
+    "imposto_pago": 51000.0
+  },
+  "esperado": {
+    "multa_minima": 600.0,
+    "multa_maxima": 12000.0
+  },
+  "fonte": {
+    "id": "RFB-PR-IRPF-2026",
+    "localizador": "pergunta 24, exemplo 2"
+  }
+}

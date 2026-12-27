@@ -1,0 +1,18 @@
+{
+  "vigencia": {
+    "de": "2026-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI9250-1995-COMPILADA",
+    "localizador": "art. 3º-A"
+  },
+  "descricao": "Redutor mensal: medido pelo rendimento tributável antes das deduções e limitado ao imposto da tabela",
+  "dados": {
+    "zera_ate": 5000.0,
+    "reducao_maxima": 312.89,
+    "some_acima_de": 7350.0,
+    "constante": 978.62,
+    "fator": 0.133145
+  }
+}

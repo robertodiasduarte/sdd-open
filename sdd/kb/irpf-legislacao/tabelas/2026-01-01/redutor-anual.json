@@ -1,0 +1,18 @@
+{
+  "vigencia": {
+    "de": "2026-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI9250-1995-COMPILADA",
+    "localizador": "art. 11-A"
+  },
+  "descricao": "Redutor anual: medido pelo rendimento tributável antes das deduções e limitado ao imposto da tabela",
+  "dados": {
+    "zera_ate": 60000.0,
+    "reducao_maxima": 2694.15,
+    "some_acima_de": 88200.0,
+    "constante": 8429.73,
+    "fator": 0.095575
+  }
+}

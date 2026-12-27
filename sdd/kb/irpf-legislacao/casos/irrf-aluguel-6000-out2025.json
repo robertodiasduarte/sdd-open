@@ -1,0 +1,21 @@
+{
+  "id": "irrf-aluguel-6000-out2025",
+  "regra": "TAB-MENSAL-2025-MAI",
+  "data_fato": "2025-10-05",
+  "descricao": "Pessoa jurídica paga aluguel de R$ 6.000,00 a pessoa física; desconto simplificado mensal",
+  "entrada": {
+    "rendimento": 6000.0,
+    "deducoes_legais": 0
+  },
+  "esperado": {
+    "desconto_usado": 607.2,
+    "base": 5392.8,
+    "imposto_tabela": 574.29,
+    "reducao": 0,
+    "irrf": 574.29
+  },
+  "fonte": {
+    "id": "RFB-PR-IRPF-2026",
+    "localizador": "pergunta 207, exemplo 1"
+  }
+}

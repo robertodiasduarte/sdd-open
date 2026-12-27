@@ -1,0 +1,284 @@
+"""F103 s1 — a base do IRPF no SDD Open (sdd/kb/irpf-legislacao).
+
+Prova:
+  AT-001 a base existe, com 238 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
+         sai 0;
+  AT-002 todo link relativo aponta para arquivo que existe, e toda tabela ou caso citado entre crases também;
+  AT-003 o alcance.json cobre toda regra com uma família, só com valores das listas fechadas, e a família restrita
+         cita um trecho de título que nomeia o valor;
+  AT-004 a conferência do alcance reprova regra sem família, prefixo repetido, valor fora da lista e motivo sem trecho;
+  AT-005 a base não traz caminho de máquina, nome do repositório privado nem CPF/CNPJ válido;
+  AT-006 o índice e o alcance trazem a data-base e PENDENTE DE REVISÃO, e o log não tem entrada "revisar";
+  AT-007 a vigência segue o ano-calendário: regra do exercício 2026 termina em 2025-12-31;
+  AT-008 os exemplos numéricos da Receita dão o mesmo resultado com as tabelas da base;
+  AT-009 toda regra com conflito_com aparece em "Conflitos entre fontes" do índice.
+
+Só a biblioteca padrão, sem rede.
+"""
+import importlib.util
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from decimal import ROUND_HALF_UP, Decimal as D
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+KB = RAIZ / "sdd" / "kb"
+BASE = KB / "irpf-legislacao"
+N_REGRAS = 238
+DATA_BASE = "2026-12-27"
+PENDENTE = "PENDENTE DE REVISÃO"
+FAMILIAS = set("TAB DED DAA PAG FONTE CLEAO ISEN MINIMA RESID NRES SAIDA TRAB ALUG LUCRO APLIC GCAP EXT RURAL PENSAO "
+               "RRA PREMIO".split())
+VALORES = {
+    "residencia": {"residente", "nao-residente", "saida-definitiva"},
+    "rendimentos": {"trabalho", "aluguel", "lucros-dividendos", "aplicacoes", "ganho-de-capital", "exterior", "rural",
+                    "outros"},
+}
+# Como cada valor aparece no título: o motivo de uma dimensão restrita cita um trecho que nomeia um deles.
+NOMES_DOS_VALORES = {
+    "residente": ("residente",), "nao-residente": ("não residente",), "saida-definitiva": ("saída definitiva",),
+    "trabalho": ("trabalho",), "aluguel": ("aluguel",), "lucros-dividendos": ("lucros e dividendos",),
+    "aplicacoes": ("aplicações",), "ganho-de-capital": ("ganho de capital",),
+    "exterior": ("exterior", "moeda estrangeira"), "rural": ("rural",), "outros": ("pensão", "prêmio"),
+}
+
+
+def _carregar(nome, caminho):
+    spec = importlib.util.spec_from_file_location(nome, caminho)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+sys.dont_write_bytecode = True  # carregar o validador não pode deixar __pycache__ dentro da skill (o auditor da F66 acusa)
+RTC = _carregar("bases_rtc", RAIZ / "tests" / "test_f87_rtc_bases.py")
+
+
+def campo(texto, nome):
+    m = re.search(rf"^\s*{nome}:\s*(.+?)\s*$", texto, re.M)
+    return m.group(1) if m else ""
+
+
+def conferir_alcance(base_dir):
+    """Lista de problemas do alcance.json da base (vazia quando está certo)."""
+    prob, familias = [], json.loads((base_dir / "alcance.json").read_text(encoding="utf-8")).get("familias") or []
+    prefixos = [f.get("prefixo") for f in familias]
+    titulos = RTC.titulos_das_regras(base_dir)
+    for p in sorted({p for p in prefixos if prefixos.count(p) > 1}):
+        prob.append(f"família {p} repetida")
+    for f in familias:
+        pre, motivo = f.get("prefixo"), str(f.get("motivo") or "").strip()
+        if not motivo:
+            prob.append(f"família {pre}: sem motivo")
+        da_familia = [t.lower() for rid, t in titulos.items() if RTC.familia_de(rid, prefixos) == pre]
+        trechos = [t.lower() for t in re.findall(r"'([^']+)'", motivo)]
+        for dim, lista in VALORES.items():
+            v = f.get(dim)
+            if v == "todos":
+                continue
+            if not isinstance(v, list) or not v or set(v) - lista:
+                prob.append(f"família {pre}: {dim} fora da lista")
+                continue
+            if not trechos or any(not any(t in ti for ti in da_familia) for t in trechos):
+                prob.append(f"família {pre}: motivo sem trecho do título entre aspas")
+            elif not any(n in t for t in trechos for x in v for n in NOMES_DOS_VALORES[x]):
+                prob.append(f"família {pre}: nenhum trecho citado nomeia {dim}")
+    usados = {rid: RTC.familia_de(rid, prefixos) for rid in titulos}
+    prob += [f"regra {rid} sem família" for rid, fam in usados.items() if fam is None]
+    prob += [f"família {p} não casa com nenhuma regra" for p in prefixos if p not in usados.values()]
+    return prob
+
+
+def ler(rel):
+    return json.loads((BASE / rel).read_text(encoding="utf-8"), parse_float=D)
+
+
+def cent(x):
+    return x.quantize(D("0.01"), ROUND_HALF_UP)
+
+
+def tabela(nome, data):
+    """Os dados da tabela que vale na data (a pasta é a data de início)."""
+    for arq in sorted((BASE / "tabelas").glob(f"*/{nome}.json"), reverse=True):
+        t = ler(arq.relative_to(BASE))
+        if t["vigencia"]["de"] <= data and (t["vigencia"]["ate"] or "9999") >= data:
+            return t["dados"]
+    raise AssertionError(f"sem tabela {nome} em {data}")
+
+
+def imposto(faixas, base):
+    for f in faixas:
+        if f["ate"] is None or base <= f["ate"]:
+            return max(cent(base * D(f["aliquota"]) - D(f["deduzir"])), D(0))
+
+
+def calcular(caso):
+    e, data = caso["entrada"], caso["data_fato"]
+    if caso["regra"] == "PAG-MULTA-DECLARACAO-2025":
+        dev, minimo = D(e["imposto_devido"]), D("165.74")
+        return {"multa_minima": max(cent(dev / 100), minimo), "multa_maxima": max(cent(dev / 5), minimo)}
+    if caso["regra"] == "GCAP-PERMUTA":
+        ganho = cent(e["torna"] * e["torna"] / (e["custo"] + e["torna"]))
+        return {"ganho": ganho, "custo_da_torna": e["torna"] - ganho,
+                "custo_do_imovel_recebido": e["custo"] - (e["torna"] - ganho)}
+    if caso["regra"] == "ALUG-IPTU":
+        abate = min(e["aluguel"], e["iptu_a_abater"])
+        return {"rendimento_tributavel": e["aluguel"] - abate, "iptu_saldo": e["iptu_a_abater"] - abate}
+    # retenção mensal e carnê-leão
+    faixas = tabela("tabela-mensal", data)["faixas"]
+    rend = D(e["rendimento"]) - D(e.get("exclusoes", 0))
+    ded = max(cent(faixas[0]["ate"] * D("0.25")), D(e["deducoes_legais"]))
+    imp, reducao = imposto(faixas, rend - ded), D(0)
+    if data >= "2026":
+        r = tabela("redutor-mensal", data)
+        if rend <= r["zera_ate"]:
+            reducao = min(imp, r["reducao_maxima"])
+        elif rend <= r["some_acima_de"]:
+            reducao = min(imp, cent(r["constante"] - r["fator"] * rend))
+    return {"rendimento_tributavel": rend, "desconto_usado": ded, "base": rend - ded, "imposto_tabela": imp,
+            "reducao": reducao, "irrf": imp - reducao, "imposto": imp - reducao}
+
+
+class AT001Base(unittest.TestCase):
+    def test_regras_e_familias(self):
+        ids = RTC.ids_das_regras(BASE)
+        self.assertEqual(len(ids), N_REGRAS)
+        self.assertEqual({i.split("-")[0] for i in ids}, FAMILIAS)
+
+    def test_registrada_no_indice(self):
+        idx = (KB / "_index.yaml").read_text(encoding="utf-8")
+        bloco = re.search(r"^  irpf-legislacao:\n((?:    .*\n)+)", idx, re.M)
+        self.assertIsNotNone(bloco, "irpf-legislacao fora do _index.yaml")
+        self.assertIn("path: irpf-legislacao/", bloco.group(1))
+        self.assertIn("perfil: normativo", bloco.group(1))
+
+    def test_validate_kb(self):
+        r = subprocess.run([sys.executable, str(RTC.VALIDATE), str(BASE)], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+
+
+class AT002Links(unittest.TestCase):
+    def test_links_e_arquivos_citados(self):
+        faltam, n = [], 0
+        for f in sorted(BASE.rglob("*.md")):
+            for num, alvo in RTC.VALIDA.links_em_prosa(f):
+                n += 1
+                if not (f.parent / alvo).exists():
+                    faltam.append(f"{f.relative_to(BASE)}:{num} → {alvo}")
+            for alvo in re.findall(r"`((?:tabelas|casos)/[^`*]+\.json)`", f.read_text(encoding="utf-8")):
+                if not (BASE / alvo).is_file():
+                    faltam.append(f"{f.relative_to(BASE)} → {alvo}")
+        self.assertGreater(n, 300, "poucos links lidos: o leitor não está vendo a base")
+        self.assertEqual(faltam, [])
+
+
+class AT003Alcance(unittest.TestCase):
+    def test_toda_regra_com_uma_familia(self):
+        self.assertEqual(conferir_alcance(BASE), [])
+
+
+class AT004AlcanceReprova(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.base = self.tmp / "irpf-legislacao"
+        shutil.copytree(BASE, self.base)
+        self.alc = json.loads((self.base / "alcance.json").read_text(encoding="utf-8"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def _familia(self, prefixo):
+        return next(f for f in self.alc["familias"] if f["prefixo"] == prefixo)
+
+    def _conferir(self):
+        (self.base / "alcance.json").write_text(json.dumps(self.alc), encoding="utf-8")
+        return conferir_alcance(self.base)
+
+    def test_regra_sem_familia(self):
+        self.alc["familias"].remove(self._familia("SAIDA"))
+        self.assertIn("regra SAIDA-CALCULO sem família", self._conferir())
+
+    def test_prefixo_repetido(self):
+        self.alc["familias"].append(dict(self._familia("GCAP")))
+        self.assertIn("família GCAP repetida", self._conferir())
+
+    def test_valor_fora_da_lista(self):
+        self._familia("RURAL")["rendimentos"] = ["rural", "pesca"]
+        self.assertIn("família RURAL: rendimentos fora da lista", self._conferir())
+
+    def test_motivo_sem_trecho(self):
+        self._familia("APLIC")["motivo"] = "só para quem investe"
+        self.assertIn("família APLIC: motivo sem trecho do título entre aspas", self._conferir())
+
+    def test_trecho_que_nao_nomeia_o_valor(self):
+        self._familia("NRES")["motivo"] = "o título diz 'retenção de 25%'"
+        self.assertIn("família NRES: nenhum trecho citado nomeia residencia", self._conferir())
+
+
+class AT005Rastros(unittest.TestCase):
+    def test_sem_rastro(self):
+        self.assertTrue((BASE / "rules").is_dir())
+        self.assertEqual(RTC.conferir_rastros(BASE), [])
+
+
+class AT006DataBase(unittest.TestCase):
+    def test_pendente_e_data_base(self):
+        idx = (BASE / "index.md").read_text(encoding="utf-8")
+        self.assertRegex(idx, rf"\*\*Data-base:\*\*\s*{DATA_BASE}")
+        self.assertRegex(idx, rf"\*\*Revisado por:\*\*\s*{PENDENTE}")
+        alc = json.loads((BASE / "alcance.json").read_text(encoding="utf-8"))
+        self.assertEqual((alc.get("data_base"), alc.get("revisado_por")), (DATA_BASE, PENDENTE))
+
+    def test_log_sem_revisao(self):
+        log = (BASE / "log.md").read_text(encoding="utf-8")
+        self.assertNotRegex(log, r"(?m)^## \[\d{4}-\d{2}-\d{2}\] revisar")
+
+
+class AT007AnoCalendario(unittest.TestCase):
+    def test_exercicio_2026_e_renda_de_2025(self):
+        vistas = 0
+        for f in sorted((BASE / "rules").glob("*.md")):
+            t = f.read_text(encoding="utf-8")
+            if "exercício 2026" in campo(t, "titulo"):
+                vistas += 1
+                with self.subTest(regra=f.stem):
+                    self.assertEqual((campo(t, "de"), campo(t, "ate")), ("2025-01-01", "2025-12-31"))
+        self.assertGreaterEqual(vistas, 8)
+
+
+class AT008ExemplosDaReceita(unittest.TestCase):
+    def test_casos(self):
+        casos = sorted((BASE / "casos").glob("*.json"))
+        self.assertEqual(len(casos), 13)
+        for arq in casos:
+            caso = ler(arq.relative_to(BASE))
+            with self.subTest(caso=caso["id"]):
+                feito = calcular(caso)
+                for chave, valor in caso["esperado"].items():
+                    self.assertEqual(feito[chave], D(valor), chave)
+
+    def test_acumulados_iguais_a_tabela_mensal(self):
+        for data in ("2025-01-01", "2025-05-01"):
+            for a, m in zip(tabela("rra", data)["faixas"], tabela("tabela-mensal", data)["faixas"]):
+                self.assertEqual(a["ate"], m["ate"])
+                self.assertLessEqual(abs(D(a["deduzir"]) - D(m["deduzir"])), D("0.01"))
+
+
+class AT009Conflitos(unittest.TestCase):
+    def test_todo_conflito_esta_no_indice(self):
+        idx = (BASE / "index.md").read_text(encoding="utf-8")
+        secao = idx.split("## Conflitos entre fontes", 1)[1].split("\n## ", 1)[0]
+        com = [f.stem for f in sorted((BASE / "rules").glob("*.md"))
+               if campo(f.read_text(encoding="utf-8"), "conflito_com") not in ("", "[]")]
+        self.assertGreater(len(com), 10)
+        self.assertEqual([r for r in com if f"[{r}]" not in secao], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

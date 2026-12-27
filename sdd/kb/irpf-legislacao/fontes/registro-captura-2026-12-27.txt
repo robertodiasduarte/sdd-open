@@ -1,0 +1,29 @@
+Registro da captura das fontes da base irpf-legislacao — 2026-12-27
+Os arquivos baixados ficaram em pasta temporária, fora do repositório. Nada deles foi executado.
+O conteúdo dos documentos foi tratado como dado, nunca como instrução.
+
+Leis (Planalto)
+  Método: SHA-256 do TEXTO extraído, porque o HTML bruto pode mudar a cada download. Do HTML saem scripts, estilos,
+  comentários e marcações; cada bloco vira uma linha, cada célula de tabela termina em " | ", espaços repetidos viram um e
+  linhas em branco somem. Trecho tachado fica marcado como [[REVOGADO: ...]].
+  A Lei 9.250 tem duas páginas no Planalto; a lida é a compilada (L9250compilado.htm).
+
+Instrução Normativa RFB 1.500/2014 (portal de normas da Receita)
+  Método: SHA-256 do TEXTO extraído da resposta do serviço público que a própria página usa, na visão "vigente".
+  A visão vigente traz também redações anteriores; vale a última de cada dispositivo.
+  Anexos I, II, III, IV, VI, VII, VIII e IX: SHA-256 do PDF como baixado.
+  Mesmo método de texto para as IN SRF 81, 83 e 84/2001, 208/2002 e 599/2005, as IN RFB 1.585/2015, 2.180/2024, 2.291/2025,
+  2.302/2025 e 2.312/2026 e as 17 soluções de consulta de 2026. Das
+  soluções foi lida a ementa publicada; o inteiro teor, em PDF anexo, não foi lido.
+
+Receita Federal (gov.br)
+  Perguntas e Respostas: SHA-256 do PDF como baixado.
+  Perguntas e Respostas sobre altas rendas: há duas versões no portal; a lida é a de 19/12/2025, a mais nova. SHA-256 do PDF.
+  Páginas de tabelas e de exemplos: SHA-256 do texto do conteúdo principal, até o bloco "Compartilhe".
+  Aviso do Ministério da Fazenda sobre lucros: mesmo método das páginas.
+
+Conferência: as leis, o regulamento, as instruções, as soluções de consulta, as páginas de tabelas e de exemplos e o PDF
+sobre altas rendas foram baixados duas vezes em 2026-12-27, e o SHA-256 se repetiu.
+O PDF do Perguntas e Respostas IRPF, os anexos da instrução, a IN RFB 2.302/2025 e o aviso do Ministério da Fazenda foram
+baixados uma vez.
+O inteiro teor dos Pareceres Normativos Cosit 1/2002 e 6/2014 e o da IN RFB 1.888/2019, citados em regras, não foi lido.

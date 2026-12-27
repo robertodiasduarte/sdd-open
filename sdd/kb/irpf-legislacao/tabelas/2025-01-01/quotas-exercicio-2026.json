@@ -1,0 +1,26 @@
+{
+  "vigencia": {
+    "de": "2025-01-01",
+    "ate": "2025-12-31"
+  },
+  "fonte": {
+    "id": "IN2312-2026",
+    "localizador": "art. 12"
+  },
+  "descricao": "Vencimento das quotas do imposto da declaração do exercício 2026",
+  "dados": {
+    "maximo_de_quotas": 8,
+    "quota_minima": 50.0,
+    "quota_unica_abaixo_de": 100.0,
+    "vencimentos": [
+      "2026-05-29",
+      "2026-06-30",
+      "2026-07-31",
+      "2026-08-31",
+      "2026-09-30",
+      "2026-10-30",
+      "2026-11-30",
+      "2026-12-30"
+    ]
+  }
+}

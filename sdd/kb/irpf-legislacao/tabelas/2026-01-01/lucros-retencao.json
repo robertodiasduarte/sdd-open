@@ -1,0 +1,16 @@
+{
+  "vigencia": {
+    "de": "2026-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI9250-1995-COMPILADA",
+    "localizador": "art. 6º-A"
+  },
+  "descricao": "Retenção sobre lucros e dividendos da mesma empresa à mesma pessoa física residente, no mês, em reais",
+  "dados": {
+    "retem_acima_de": 50000.0,
+    "aliquota": 0.1,
+    "incide_sobre": "total do mês"
+  }
+}

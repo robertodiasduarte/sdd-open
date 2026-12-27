@@ -1,0 +1,14 @@
+{
+  "vigencia": {
+    "de": "2027-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI15588-2026",
+    "localizador": "arts. 36 a 38"
+  },
+  "descricao": "Retenção sobre rendimento de LCI, CRI, LCA, CRA e LIG não emitidos e integralizados até 2026-12-31",
+  "dados": {
+    "aliquota": 0.05
+  }
+}

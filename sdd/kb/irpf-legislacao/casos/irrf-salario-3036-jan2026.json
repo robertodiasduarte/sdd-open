@@ -1,0 +1,21 @@
+{
+  "id": "irrf-salario-3036-jan2026",
+  "regra": "TAB-REDUTOR-MENSAL-2026",
+  "data_fato": "2026-01-02",
+  "descricao": "Salário de R$ 3.036,00: base na faixa zero, sem imposto a reduzir (a página escreve a base como 2.428,00; a conta dá 2.428,80)",
+  "entrada": {
+    "rendimento": 3036.0,
+    "deducoes_legais": 257.73
+  },
+  "esperado": {
+    "desconto_usado": 607.2,
+    "base": 2428.8,
+    "imposto_tabela": 0,
+    "reducao": 0,
+    "irrf": 0
+  },
+  "fonte": {
+    "id": "RFB-EXEMPLOS-LEI15270",
+    "localizador": "exemplo 1"
+  }
+}

@@ -1,0 +1,52 @@
+# Log — Imposto sobre a Renda da Pessoa Física
+
+> **Só acréscimo:** cada operação que grava na base acrescenta uma entrada no fim, com a data do dia. Nada se apaga ou
+> reescreve aqui; uma correção é uma entrada nova. As últimas 5: `grep '^## \[' log.md | tail -5`.
+
+## [2026-12-27] criar | Primeiro lote: tabelas, deduções, retenção em geral e trabalho
+
+- arquivos: index.md, quick-reference.md, 4 conceitos, 2 receitas, 40 regras, 8 tabelas, 6 casos, alcance.json, catálogo e registro de captura
+- fonte: Leis 9.250, 11.482, 8.134, 7.713, 10.101, 9.532, 9.430, 11.196, 15.191 e 15.270, LC 222 e 224, IN RFB 1.500 com anexos, Perguntas e Respostas 2026 e páginas de tabelas e exemplos da Receita
+- conflitos abertos: 3 com regra afetada e 4 pontos que as normas lidas não resolvem, listados no index
+- decisões: vigência pelo ano-calendário do rendimento; início da cobertura em 2025-01-01; decisões judiciais esperam um degrau próprio no catálogo
+
+## [2026-12-27] ingerir | Segundo lote: lucros, tributação mínima, aluguel e carnê-leão
+
+- arquivos: 49 regras, 4 tabelas, 3 casos, 2 conceitos e 2 receitas novos; index.md, quick-reference.md, alcance.json, catálogo e registro de captura atualizados
+- fonte: Leis 9.249, 7.739 e 14.754, LC 123 e LC 224, RIR/2018, IN SRF 208, IN RFB 1.500 e 2.180, manual da Receita sobre altas rendas (19/12/2025) e seis soluções de consulta de 2026
+- conflitos abertos: 5 novos com regra afetada, 1 assunto em discussão no STF e 4 pontos sem resposta, listados no index
+- decisões: a leitura da Receita sobre Simples e capitalização entra como premissa; a tributação mínima sai só do texto da lei
+
+## [2026-12-27] ingerir | Terceiro lote: declaração, pagamento, isentos e pensão
+
+- arquivos: 53 regras, 2 tabelas, 3 casos, 2 conceitos e 1 receita novos; index.md, quick-reference.md, alcance.json, catálogo e registro de captura atualizados
+- fonte: IN RFB 2.312/2026, IN SRF 81, IN RFB 1.500, Leis 8.981, 9.250, 9.430 e 7.713, CTN com a LC 236/2026 e Perguntas e Respostas 2026
+- conflitos abertos: 3 com regra afetada, listados no index
+- decisões: prazos e limites do exercício 2026 valem só para o ano-calendário 2025; o exercício 2027 fica como lacuna
+
+## [2026-12-27] ingerir | Quarto lote: aplicações, ganho de capital e exterior
+
+- arquivos: 47 regras, 3 tabelas, 1 caso, 3 conceitos e 1 receita novos
+- fonte: Leis 8.981, 9.250, 11.033, 11.196, 14.754, 15.265 e 15.588, IN SRF 84 e 599, IN RFB 1.585, 2.180, 2.291 e 2.302
+- conflitos abertos: 2 com regra afetada e 1 ponto sem resposta, listados no index
+- decisões: LCI, LCA, CRI, CRA e LIG a 5% desde 2027-01-01, com a transição da Lei 15.588
+
+## [2026-12-27] ingerir | Quinto lote: rural, acumulados, prêmios, residência, não residente e saída
+
+- arquivos: 46 regras, 2 tabelas, 2 conceitos e 1 receita novos; a base passa a ter as 21 famílias previstas
+- fonte: Leis 8.023, 7.713, 9.250, 9.779 e 14.790, MP 1.394/2026, RIR/2018, IN SRF 83 e 208, IN RFB 1.500 com o Anexo IV
+- conflitos abertos: 2 com regra afetada e 2 pontos sem resposta, listados no index
+- decisões: apostas de 2026 como premissa, até o Congresso votar a medida provisória; redutor nos acumulados como nao-confirmado
+
+## [2026-12-27] ingerir | Onze soluções de consulta de 2026, lidas pela ementa
+
+- arquivos: 3 regras novas (TRAB-DEVOLVIDO, GCAP-BEM-COMUM, GCAP-PRECO-CONDICIONAL) e 9 ajustadas; catálogo, registro de captura e index.md atualizados
+- fonte: Soluções de Consulta Cosit 28, 92, 96, 108, 113, 130, 157, 161, 163 e 223 de 2026 e Disit/SRRF04 4010/2026
+- correções: em DED-SAUDE, o reembolso de ano posterior só é tributável se a despesa foi deduzida; em GCAP-IMOVEL-180-DIAS, quitar financiamento de construção não dá isenção
+
+---
+
+> **Formato de cada entrada:** `## [AAAA-MM-DD] <operação> | <título>`, com `<operação>` ∈ `criar`, `adotar`,
+> `ingerir`, `arquivar`, `revisar`, `lint`; abaixo, de 1 a 5 linhas: arquivos tocados, fonte, conflitos abertos,
+> decisões. O título fica numa linha só, sem quebra de linha e sem `## [` dentro dele, mesmo quando vem do título de uma
+> fonte. O `validate_kb.py` confere o formato e que as datas nunca descem.

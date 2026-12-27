@@ -1,0 +1,19 @@
+{
+  "id": "gcap-permuta-com-torna-mai2025",
+  "regra": "GCAP-PERMUTA",
+  "data_fato": "2025-05-05",
+  "descricao": "Permuta de casa de custo R$ 60.000,00 por apartamento, com torna de R$ 10.000,00; ganho antes da redução por tempo de posse",
+  "entrada": {
+    "custo": 60000.0,
+    "torna": 10000.0
+  },
+  "esperado": {
+    "ganho": 1428.57,
+    "custo_da_torna": 8571.43,
+    "custo_do_imovel_recebido": 51428.57
+  },
+  "fonte": {
+    "id": "RFB-PR-IRPF-2026",
+    "localizador": "pergunta 632, exemplo 2"
+  }
+}

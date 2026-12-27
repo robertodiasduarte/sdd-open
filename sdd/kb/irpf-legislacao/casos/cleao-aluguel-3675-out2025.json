@@ -1,0 +1,22 @@
+{
+  "id": "cleao-aluguel-3675-out2025",
+  "regra": "ALUG-PF",
+  "data_fato": "2025-10-17",
+  "descricao": "Pessoa física paga aluguel de R$ 3.500,00 com multa de R$ 175,00; a imobiliária cobra 10%; desconto simplificado mensal",
+  "entrada": {
+    "rendimento": 3675.0,
+    "exclusoes": 367.5,
+    "deducoes_legais": 0
+  },
+  "esperado": {
+    "rendimento_tributavel": 3307.5,
+    "desconto_usado": 607.2,
+    "base": 2700.3,
+    "imposto_tabela": 20.36,
+    "imposto": 20.36
+  },
+  "fonte": {
+    "id": "RFB-PR-IRPF-2026",
+    "localizador": "pergunta 207, exemplo 2"
+  }
+}

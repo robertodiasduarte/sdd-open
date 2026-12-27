@@ -1,0 +1,18 @@
+{
+  "id": "aluguel-iptu-a-vista-mar2025",
+  "regra": "ALUG-IPTU",
+  "data_fato": "2025-03-10",
+  "descricao": "IPTU de R$ 5.000,00 pago à vista em janeiro; R$ 3.000,00 já abatidos em fevereiro; aluguel de março de R$ 3.500,00",
+  "entrada": {
+    "aluguel": 3500.0,
+    "iptu_a_abater": 2000.0
+  },
+  "esperado": {
+    "rendimento_tributavel": 1500.0,
+    "iptu_saldo": 0
+  },
+  "fonte": {
+    "id": "RFB-PR-IRPF-2026",
+    "localizador": "pergunta 446, exemplo 1"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "vigencia": {
+    "de": "2025-01-01",
+    "ate": "2025-12-31"
+  },
+  "fonte": {
+    "id": "IN1500-2014-ANEXO-VII",
+    "localizador": "item IX"
+  },
+  "descricao": "Tabela progressiva anual, por base de cálculo, em reais",
+  "dados": {
+    "faixas": [
+      {
+        "ate": 28467.2,
+        "aliquota": 0,
+        "deduzir": 0
+      },
+      {
+        "ate": 33919.8,
+        "aliquota": 0.075,
+        "deduzir": 2135.04
+      },
+      {
+        "ate": 45012.6,
+        "aliquota": 0.15,
+        "deduzir": 4679.03
+      },
+      {
+        "ate": 55976.16,
+        "aliquota": 0.225,
+        "deduzir": 8054.97
+      },
+      {
+        "ate": null,
+        "aliquota": 0.275,
+        "deduzir": 10853.78
+      }
+    ]
+  }
+}

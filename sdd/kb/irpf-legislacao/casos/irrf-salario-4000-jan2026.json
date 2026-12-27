@@ -1,0 +1,21 @@
+{
+  "id": "irrf-salario-4000-jan2026",
+  "regra": "TAB-REDUTOR-MENSAL-2026",
+  "data_fato": "2026-01-02",
+  "descricao": "Salário de R$ 4.000,00: redução limitada ao imposto da tabela",
+  "entrada": {
+    "rendimento": 4000.0,
+    "deducoes_legais": 373.41
+  },
+  "esperado": {
+    "desconto_usado": 607.2,
+    "base": 3392.8,
+    "imposto_tabela": 114.76,
+    "reducao": 114.76,
+    "irrf": 0
+  },
+  "fonte": {
+    "id": "RFB-EXEMPLOS-LEI15270",
+    "localizador": "exemplo 2"
+  }
+}

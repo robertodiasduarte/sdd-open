@@ -76,3 +76,9 @@ domains:
     path: rtc-documentos-fiscais/
     perfil: normativo
     updated: 2026-12-19
+  irpf-legislacao:
+    name: Imposto sobre a Renda da Pessoa Física — IRPF (legislação)
+    description: Imposto de renda da pessoa física e retenção na fonte de quem paga a ela, nos anos-calendário 2025 e 2026 e no que já foi publicado para 2027, com regras datadas pelo ano do rendimento. Tabelas, deduções, declaração, pagamento, trabalho, aluguel, lucros, aplicações, ganho de capital, exterior, rural, não residente e saída definitiva.
+    path: irpf-legislacao/
+    perfil: normativo
+    updated: 2026-12-27

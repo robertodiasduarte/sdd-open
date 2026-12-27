@@ -1,0 +1,18 @@
+{
+  "vigencia": {
+    "de": "2025-01-01",
+    "ate": "2025-12-31"
+  },
+  "fonte": {
+    "id": "IN2312-2026",
+    "localizador": "art. 2º, caput"
+  },
+  "descricao": "Limites que obrigam a entregar a declaração do exercício 2026: obriga o valor superior ao limite, em reais",
+  "dados": {
+    "rendimentos_tributaveis": 35584.0,
+    "rendimentos_isentos_e_exclusivos": 200000.0,
+    "vendas_em_bolsa_no_ano": 40000.0,
+    "receita_bruta_rural": 177920.0,
+    "bens_e_direitos_em_31_de_dezembro": 800000.0
+  }
+}

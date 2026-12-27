@@ -1,0 +1,18 @@
+{
+  "id": "multa-atraso-sem-imposto",
+  "regra": "PAG-MULTA-DECLARACAO-2025",
+  "data_fato": "2025-12-31",
+  "descricao": "Declaração obrigatória sem imposto devido, entregue fora do prazo",
+  "entrada": {
+    "imposto_devido": 0,
+    "imposto_pago": 0
+  },
+  "esperado": {
+    "multa_minima": 165.74,
+    "multa_maxima": 165.74
+  },
+  "fonte": {
+    "id": "RFB-PR-IRPF-2026",
+    "localizador": "pergunta 24, exemplo 2"
+  }
+}

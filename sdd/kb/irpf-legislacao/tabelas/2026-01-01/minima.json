@@ -1,0 +1,18 @@
+{
+  "vigencia": {
+    "de": "2026-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI9250-1995-COMPILADA",
+    "localizador": "art. 16-A, § 2º"
+  },
+  "descricao": "Alíquota da tributação mínima anual, em %: rendimentos / divisor - constante, limitada ao teto",
+  "dados": {
+    "acima_de": 600000.0,
+    "teto_a_partir_de": 1200000.0,
+    "divisor": 60000,
+    "constante": 10,
+    "aliquota_teto": 0.1
+  }
+}

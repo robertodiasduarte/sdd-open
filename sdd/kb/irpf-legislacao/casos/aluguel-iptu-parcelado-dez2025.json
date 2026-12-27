@@ -1,0 +1,18 @@
+{
+  "id": "aluguel-iptu-parcelado-dez2025",
+  "regra": "ALUG-IPTU",
+  "data_fato": "2025-12-10",
+  "descricao": "IPTU em 10 parcelas de R$ 500,00, das quais 8 pagas; as parcelas 4 a 8 são abatidas em dezembro; as não pagas ficam fora",
+  "entrada": {
+    "aluguel": 5500.0,
+    "iptu_a_abater": 2500.0
+  },
+  "esperado": {
+    "rendimento_tributavel": 3000.0,
+    "iptu_saldo": 0
+  },
+  "fonte": {
+    "id": "RFB-PR-IRPF-2026",
+    "localizador": "pergunta 446, exemplo 2"
+  }
+}

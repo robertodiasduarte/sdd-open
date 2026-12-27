@@ -1,0 +1,31 @@
+{
+  "vigencia": {
+    "de": "2025-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI11033-2004",
+    "localizador": "art. 1º"
+  },
+  "descricao": "Retenção sobre rendimento de renda fixa, por prazo da aplicação em dias",
+  "dados": {
+    "faixas": [
+      {
+        "ate_dias": 180,
+        "aliquota": 0.225
+      },
+      {
+        "ate_dias": 360,
+        "aliquota": 0.2
+      },
+      {
+        "ate_dias": 720,
+        "aliquota": 0.175
+      },
+      {
+        "ate_dias": null,
+        "aliquota": 0.15
+      }
+    ]
+  }
+}

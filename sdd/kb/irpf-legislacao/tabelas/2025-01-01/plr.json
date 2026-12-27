@@ -1,0 +1,40 @@
+{
+  "vigencia": {
+    "de": "2025-01-01",
+    "ate": "2025-04-30"
+  },
+  "fonte": {
+    "id": "IN1500-2014-ANEXO-III",
+    "localizador": "item VI"
+  },
+  "descricao": "Tabela anual da participação nos lucros ou resultados, em reais",
+  "dados": {
+    "faixas": [
+      {
+        "ate": 7640.8,
+        "aliquota": 0,
+        "deduzir": 0
+      },
+      {
+        "ate": 9922.28,
+        "aliquota": 0.075,
+        "deduzir": 573.06
+      },
+      {
+        "ate": 13167.0,
+        "aliquota": 0.15,
+        "deduzir": 1317.23
+      },
+      {
+        "ate": 16380.38,
+        "aliquota": 0.225,
+        "deduzir": 2304.76
+      },
+      {
+        "ate": null,
+        "aliquota": 0.275,
+        "deduzir": 3123.78
+      }
+    ]
+  }
+}

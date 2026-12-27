@@ -1,0 +1,234 @@
+{
+  "data_base": "2026-12-27",
+  "revisado_por": "PENDENTE DE REVISÃO",
+  "como_casa": "cada regra casa com a família de prefixo mais longo que seja igual ao id ou seguido de '-' no id; prefixo repetido é erro",
+  "criterio": "regra conservadora: 'todos' por padrão; só se restringe quando o título da regra nomeia a residência ou o rendimento. Erro de inclusão custa uma regra a mais; erro de exclusão esconde a regra.",
+  "valores": {
+    "residencia": [
+      "residente",
+      "nao-residente",
+      "saida-definitiva"
+    ],
+    "rendimentos": [
+      "trabalho",
+      "aluguel",
+      "lucros-dividendos",
+      "aplicacoes",
+      "ganho-de-capital",
+      "exterior",
+      "rural",
+      "outros"
+    ]
+  },
+  "familias": [
+    {
+      "prefixo": "ALUG",
+      "residencia": "todos",
+      "rendimentos": [
+        "aluguel"
+      ],
+      "motivo": "os títulos da família nomeiam o 'aluguel'"
+    },
+    {
+      "prefixo": "ALUG-NRES",
+      "residencia": [
+        "nao-residente",
+        "saida-definitiva"
+      ],
+      "rendimentos": [
+        "aluguel"
+      ],
+      "motivo": "o título diz 'Aluguel recebido por não residente'"
+    },
+    {
+      "prefixo": "APLIC",
+      "residencia": "todos",
+      "rendimentos": [
+        "aplicacoes"
+      ],
+      "motivo": "os títulos da família nomeiam as 'Aplicações'"
+    },
+    {
+      "prefixo": "CLEAO",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "DAA",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "DED",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "EXT",
+      "residencia": "todos",
+      "rendimentos": [
+        "exterior"
+      ],
+      "motivo": "os títulos da família nomeiam o 'exterior' ou a 'Moeda estrangeira'"
+    },
+    {
+      "prefixo": "FONTE",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "GCAP",
+      "residencia": "todos",
+      "rendimentos": [
+        "ganho-de-capital"
+      ],
+      "motivo": "os títulos da família nomeiam o 'Ganho de capital'"
+    },
+    {
+      "prefixo": "GCAP-RURAL",
+      "residencia": "todos",
+      "rendimentos": [
+        "ganho-de-capital",
+        "rural"
+      ],
+      "motivo": "o título diz 'Ganho de capital na venda de imóvel rural'"
+    },
+    {
+      "prefixo": "ISEN",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "LUCRO",
+      "residencia": "todos",
+      "rendimentos": [
+        "lucros-dividendos"
+      ],
+      "motivo": "os títulos da família nomeiam os 'lucros e dividendos'"
+    },
+    {
+      "prefixo": "LUCRO-JCP",
+      "residencia": "todos",
+      "rendimentos": [
+        "lucros-dividendos",
+        "aplicacoes"
+      ],
+      "motivo": "o título diz 'pagos ao sócio à parte dos lucros e dividendos'; quem só investe em ações também recebe esses juros"
+    },
+    {
+      "prefixo": "LUCRO-NRES",
+      "residencia": [
+        "nao-residente",
+        "saida-definitiva"
+      ],
+      "rendimentos": [
+        "lucros-dividendos"
+      ],
+      "motivo": "os títulos dizem 'Lucros e dividendos' e 'não residente'"
+    },
+    {
+      "prefixo": "MINIMA",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "NRES",
+      "residencia": [
+        "nao-residente",
+        "saida-definitiva"
+      ],
+      "rendimentos": "todos",
+      "motivo": "os títulos da família dizem 'Não residente'"
+    },
+    {
+      "prefixo": "PAG",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "PENSAO",
+      "residencia": "todos",
+      "rendimentos": [
+        "outros"
+      ],
+      "motivo": "os títulos da família nomeiam a 'Pensão', que está em outros rendimentos"
+    },
+    {
+      "prefixo": "PREMIO",
+      "residencia": "todos",
+      "rendimentos": [
+        "outros"
+      ],
+      "motivo": "os títulos da família nomeiam o 'Prêmio', que está em outros rendimentos"
+    },
+    {
+      "prefixo": "RESID",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "RRA",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "RURAL",
+      "residencia": "todos",
+      "rendimentos": [
+        "rural"
+      ],
+      "motivo": "os títulos da família nomeiam a 'Atividade rural'"
+    },
+    {
+      "prefixo": "RURAL-EXTERIOR",
+      "residencia": "todos",
+      "rendimentos": [
+        "rural",
+        "exterior"
+      ],
+      "motivo": "o título diz 'Atividade rural no exterior'"
+    },
+    {
+      "prefixo": "RURAL-NRES",
+      "residencia": [
+        "nao-residente",
+        "saida-definitiva"
+      ],
+      "rendimentos": [
+        "rural"
+      ],
+      "motivo": "o título diz 'Atividade rural no Brasil de não residente'"
+    },
+    {
+      "prefixo": "SAIDA",
+      "residencia": [
+        "saida-definitiva"
+      ],
+      "rendimentos": "todos",
+      "motivo": "os títulos da família dizem 'Saída definitiva'"
+    },
+    {
+      "prefixo": "TAB",
+      "residencia": "todos",
+      "rendimentos": "todos",
+      "motivo": "o título não limita residência nem rendimento"
+    },
+    {
+      "prefixo": "TRAB",
+      "residencia": "todos",
+      "rendimentos": [
+        "trabalho"
+      ],
+      "motivo": "os títulos da família nomeiam o 'rendimento do trabalho'"
+    }
+  ]
+}

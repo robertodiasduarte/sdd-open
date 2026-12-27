@@ -1,0 +1,14 @@
+{
+  "vigencia": {
+    "de": "2026-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI9249-1995",
+    "localizador": "art. 9º, § 2º, redação da LC 224/2025"
+  },
+  "descricao": "Retenção sobre juros sobre capital próprio",
+  "dados": {
+    "aliquota": 0.175
+  }
+}

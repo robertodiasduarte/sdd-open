@@ -1,0 +1,40 @@
+{
+  "vigencia": {
+    "de": "2025-01-01",
+    "ate": "2025-04-30"
+  },
+  "fonte": {
+    "id": "LEI11482-2007",
+    "localizador": "art. 1º, XI"
+  },
+  "descricao": "Tabela progressiva mensal, por base de cálculo, em reais",
+  "dados": {
+    "faixas": [
+      {
+        "ate": 2259.2,
+        "aliquota": 0,
+        "deduzir": 0
+      },
+      {
+        "ate": 2826.65,
+        "aliquota": 0.075,
+        "deduzir": 169.44
+      },
+      {
+        "ate": 3751.05,
+        "aliquota": 0.15,
+        "deduzir": 381.44
+      },
+      {
+        "ate": 4664.68,
+        "aliquota": 0.225,
+        "deduzir": 662.77
+      },
+      {
+        "ate": null,
+        "aliquota": 0.275,
+        "deduzir": 896.0
+      }
+    ]
+  }
+}

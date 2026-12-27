@@ -1,0 +1,21 @@
+{
+  "id": "irrf-salario-5000-jan2026",
+  "regra": "TAB-REDUTOR-MENSAL-2026",
+  "data_fato": "2026-01-02",
+  "descricao": "Salário de R$ 5.000,00: a redução máxima zera o imposto",
+  "entrada": {
+    "rendimento": 5000.0,
+    "deducoes_legais": 509.6
+  },
+  "esperado": {
+    "desconto_usado": 607.2,
+    "base": 4392.8,
+    "imposto_tabela": 312.89,
+    "reducao": 312.89,
+    "irrf": 0
+  },
+  "fonte": {
+    "id": "RFB-EXEMPLOS-LEI15270",
+    "localizador": "exemplo 3"
+  }
+}

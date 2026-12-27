@@ -1,0 +1,26 @@
+---
+regra: ISEN-RESCISAO
+titulo: "Rescisão do contrato: indenização e aviso prévio não trabalhado até o limite legal, e FGTS, são isentos"
+vigencia:
+  de: 2025-01-01
+  ate: null
+fonte:
+  id: LEI7713-1988
+  localizador: art. 6º, V; IN 1.500, art. 7º, III; Perguntas e Respostas 2026, pergunta 275
+status: confirmado
+conflito_com: []
+implementacao: null
+teste: null
+severidade: null
+codigo: null
+---
+
+# ISEN-RESCISAO — Rescisão do contrato: indenização e aviso prévio não trabalhado até o limite legal, e FGTS, são isentos
+
+## O que a regra diz
+
+São isentos a indenização e o aviso prévio pagos na despedida ou rescisão, até o limite da lei trabalhista, de dissídio ou de convenção homologada, e os depósitos, juros e correção do FGTS.
+
+## Como esta base aplica
+
+O que passa do limite é liberalidade e é tributado como salário. Aviso prévio trabalhado é salário. Férias da rescisão: ver [TRAB-FERIAS-INDENIZADAS](TRAB-FERIAS-INDENIZADAS.md).

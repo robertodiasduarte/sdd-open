@@ -1,0 +1,21 @@
+{
+  "id": "irrf-salario-7607-jan2026",
+  "regra": "TAB-REDUTOR-MENSAL-2026",
+  "data_fato": "2026-01-02",
+  "descricao": "Salário de R$ 7.607,20: o rendimento passa de R$ 7.350,00 e não há redução, embora a base seja menor",
+  "entrada": {
+    "rendimento": 7607.2,
+    "deducoes_legais": 0
+  },
+  "esperado": {
+    "desconto_usado": 607.2,
+    "base": 7000.0,
+    "imposto_tabela": 1016.27,
+    "reducao": 0,
+    "irrf": 1016.27
+  },
+  "fonte": {
+    "id": "RFB-EXEMPLOS-LEI15270",
+    "localizador": "exemplo 5"
+  }
+}

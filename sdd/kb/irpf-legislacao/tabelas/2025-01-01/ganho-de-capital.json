@@ -1,0 +1,32 @@
+{
+  "vigencia": {
+    "de": "2025-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI8981-1995",
+    "localizador": "art. 21, redação da Lei 13.259/2016"
+  },
+  "descricao": "Alíquota por parcela do ganho de capital, em reais: cada parcela paga a sua alíquota",
+  "dados": {
+    "por_parcela": true,
+    "faixas": [
+      {
+        "ate": 5000000.0,
+        "aliquota": 0.15
+      },
+      {
+        "ate": 10000000.0,
+        "aliquota": 0.175
+      },
+      {
+        "ate": 30000000.0,
+        "aliquota": 0.2
+      },
+      {
+        "ate": null,
+        "aliquota": 0.225
+      }
+    ]
+  }
+}
