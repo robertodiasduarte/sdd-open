@@ -51,7 +51,7 @@ Uma regra por arquivo, com id estável — nunca reaproveitar nem renumerar. Fro
 
 **Mudou a regra? Não edite o passado.** Feche a regra antiga com `ate:` e crie outra a partir da nova data. O histórico continua respondendo por notas antigas.
 
-**`confirmado` exige norma, ou ato que obrigue a administração.** Regra cuja fonte é `orientacao-oficial`, `doutrina` ou `pratica-propria` não pode ser `confirmado`, e a que se apoia em decisão ou solução de consulta segue o teto da seção seguinte — o validador reprova. A honestidade passa a ser da estrutura, não só de quem redige.
+**`confirmado` exige norma, ou ato que obrigue a administração.** Regra cuja fonte é `orientacao-oficial`, `doutrina` ou `pratica-propria` não pode ser `confirmado`, e a que tem como `fonte` uma decisão ou solução de consulta segue o teto da seção seguinte — o validador reprova. A honestidade passa a ser da estrutura, não só de quem redige.
 
 ## Atos que interpretam ou afastam norma (`fontes/fichas/`)
 

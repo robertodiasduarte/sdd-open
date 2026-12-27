@@ -1,6 +1,6 @@
 # Manutenção da base: ingerir, arquivar, revisar, adotar
 
-Referência de apoio da skill `sdd-kb` (2.3.0). A primeira escrita de uma base está no procedimento da `SKILL.md`; este
+Referência de apoio da skill `sdd-kb`. A primeira escrita de uma base está no procedimento da `SKILL.md`; este
 arquivo cuida da vida dela depois: fonte nova, resposta que vale guardar, revisão periódica e base criada antes do log.
 
 O ciclo vem do "LLM Wiki" (Andrej Karpathy, 2026): uma base que acumula conhecimento, com histórico e checagem de
