@@ -720,7 +720,7 @@ class AtosInterpretativos(unittest.TestCase):
             ("reconferir_em", {"reconferir_em": "2027-13-01"}),
             ("superada_em", {"situacao": "superada", "superada_por": "Ato 2"}),
             ("superada_por", {"situacao": "superada", "superada_em": "2026-09-20"}),
-            ("regras_afetadas", {"regras_afetadas": "UB12-10-CRT3"}), ("regras_afetadas", {"regras_afetadas": "[[a]]"}),
+            ("regras_afetadas", {"regras_afetadas": "UB12-10-CRT3"}), ("regras_afetadas", {"regras_afetadas": "[" "[a]]"}),
             ("regras_afetadas", {"regras_afetadas": "[null]"}), ("regra_afetada", {"regra_afetada": "[UB12-10-CRT3]"}),
         ]
         for campo, campos in self.casos(lista):
