@@ -16,3 +16,11 @@ Rodada D2 sobre os consertos da D1, com os mesmos modelos; o auditor concordou c
 |---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=D2 | teste: `test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero`, com 5 documentos em 5 vizinhanças · só um dígito vizinho afasta a trava; número antigo do CARF e endereço de site continuam passando (`test_f93_at005_numero_de_processo_passa`); vermelho no protótipo anterior | sim | EXTERNAL_REVIEW_20261227-153317 |
 revisor2: dispensado rodada=D2 — sem superfície de risco (regra antiga: 146 KB (limiar 120))
+
+Rodada D3 sobre os consertos da D2, com os mesmos modelos: nenhum achado grave. Custo: US$ 0,1969.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão |
+|---|---|---|---|---|---|---|
+| R1 | MED | REBATIDA_EVIDENCIA | rodada=D3 | nesta gramática `null` é "campo sem valor", igual a não escrever a linha: `parse_frontmatter` devolve `None` nos dois casos, o `RULE_TEMPLATE.md` ensina `null`, e o `sanitize_rule` já aceita `conflito_com: null` do mesmo jeito (`if cc is not None and …`). Nenhum id se perde, então nenhuma trava é desligada; reprovar só o `apoio` criaria duas regras para o mesmo sinal | nao | EXTERNAL_REVIEW_20261227-153825 |
+revisor2: dispensado rodada=D3 — sem superfície de risco (regra antiga: 148 KB (limiar 120))
+concluída: rodada=D3 design_sha256=c05da20d994a706cb0541a1e70763cfeb6b6bbc0f10dc957eb05da08fe3c4106 EXTERNAL_REVIEW_20261227-153825
