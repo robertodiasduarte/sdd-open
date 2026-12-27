@@ -6,9 +6,13 @@
 |---|---|---|---|---|---|---|---|
 | {ID} | {nome oficial do documento} | {degrau} | {versão ou data de publicação} | {URL oficial} | {AAAA-MM-DD} | {caminho em fontes/ ou —} | {64 hex ou —} |
 
-## Degraus (do mais forte ao mais fraco)
+## Tipos de fonte
 
-`constituicao` · `lei-complementar` · `lei-ordinaria` · `decreto` · `ato-normativo` (resolução, instrução normativa, portaria) · `ato-tecnico` (nota técnica, informe técnico, manual oficial, ato conjunto) · `solucao-de-consulta` · `doutrina` (artigo, curso, reportagem, parecer de terceiro) · `pratica-propria`
+**Normas, da mais forte à mais fraca:** `constituicao` · `lei-complementar` · `lei-ordinaria` · `decreto` · `ato-normativo` (resolução, instrução normativa, portaria) · `ato-tecnico` (nota técnica, informe técnico, manual oficial, ato conjunto)
+
+**Atos que interpretam, suspendem ou afastam norma:** `solucao-de-consulta` · `decisao-judicial` · `decisao-administrativa` (CARF, DRJ, tribunal administrativo estadual). A força não vem do tipo: vem da ficha do ato, em `fontes/fichas/<id>.md`.
+
+**Não confirmam regra:** `orientacao-oficial` (perguntas e respostas, comunicado ou notícia de órgão público) · `doutrina` (artigo, curso, reportagem, parecer de terceiro) · `pratica-propria`
 
 ---
 
