@@ -164,7 +164,8 @@ Tipos, landmines, drift e smoke também saíram como pulados: o `sdd/config.yaml
 - 10 sabotagens do DESIGN e mais 3 (AT-010, AT-011 e AT-012), todas acusadas (`evidence/KB_DEGRAU_DECISAO_JUDICIAL/AT-nnn.sabotagem.log`).
 - Suíte inteira (5061 testes, 12 pulados), no commit 03c6c987: 3 falhas, nenhuma do código. Duas eram de documentos da frente (a tabela de
   verificação dentro da seção do manifest, no DESIGN; uma frase do DEFINE lida como CNPJ) e foram corrigidas, com os módulos de novo verdes.
-  A terceira é o `test_python_resolver.Limpeza`, que falha só dentro do Claude Code, pela proteção do `rm`.
+  A terceira é o `test_python_resolver.Limpeza`, que falha só dentro do Claude Code, pela proteção do `rm`; sem ela só
+  nesse comando, com a autorização do Roberto, passou (`evidence/KB_DEGRAU_DECISAO_JUDICIAL/LIMPEZA-sem-guarda.log`).
 - Raio de impacto por 2 leitores independentes: nenhum consumidor quebrado, nenhuma invariante violada.
 
 ---
