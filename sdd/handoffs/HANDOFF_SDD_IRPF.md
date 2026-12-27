@@ -9,7 +9,7 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | ⏸ pausado: a base da s1 está escrita e commitada só na branch local; espera a s1 da F93 (tipos, ficha do ato e travas na `sdd-kb`) |
+| **Status** | ⏸ pausado: a base da s1 está escrita e enviada na branch `kb-irpf`, fora da main; espera a s1 da F93 (tipos, ficha do ato e travas na `sdd-kb`) |
 | **Última sessão** | 2026-12-27 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (nasceu de origin/main e53fb4a5; base em 53329391) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py`. DEFINE e DESIGN ainda não existem |
@@ -18,7 +18,7 @@
 ## Feito
 
 - **Brainstorm (2026-12-27):** uma base só, a da lei (`irpf-legislacao`), e as leituras do aluno em `irpf-proprio`; escopo por período, residência fiscal e rendimentos; vigência pelo ano-calendário do rendimento, nunca pelo exercício; 21 prefixos de regra; 10 itens fora, com o motivo.
-- **Base da s1 escrita (2026-12-27, commit local 228aa10d, sem envio):** 238 regras em 21 famílias (228 `confirmado`, 9 `premissa`, 1 `nao-confirmado`), 68 fontes, 19 tabelas, 13 casos de cálculo, 13 conceitos e 7 receitas. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito.
+- **Base da s1 escrita (2026-12-27, commit 228aa10d, na branch `kb-irpf` do GitHub, fora da main):** 238 regras em 21 famílias (228 `confirmado`, 9 `premissa`, 1 `nao-confirmado`), 68 fontes, 19 tabelas, 13 casos de cálculo, 13 conceitos e 7 receitas. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito.
 - **Conferência:** `validate_kb.py` PASS; `test_f103_irpf_base.py` com 17 testes OK; `docs-varredura.sh` VERDE. Suíte completa: 168 de 171 arquivos verdes; 2 falharam por `__pycache__` criado pela própria rodada e passaram depois da limpeza; `test_python_resolver` falhou em `Limpeza` (a guarda de `rm` da sessão do Claude Code) e não foi repetido.
 - **Fila (2026-12-27):** as 4 fatias e a próxima ação da F103 estão na main. Conferir: `bash sdd/bin/roadmap.sh fatias F103`.
 
@@ -61,6 +61,7 @@
 - 2026-12-27 — As regras de tribunal esperam a F93 (decisão do Roberto no Brainstorm).
 - 2026-12-27 — A s4 deixa de ser a atualização da base do aluno, que entra na s2, e passa a ser a declaração do exercício 2027 (decisão do Roberto).
 - 2026-12-27 — Commit local e pausa até a s1 da F93 (decisão do Roberto).
+- 2026-12-27 — Branch `kb-irpf` enviada ao GitHub, sem PR (OK do Roberto).
 
 ## Recomendações
 
@@ -73,7 +74,7 @@
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open.
 
-Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao, já escrita (238 regras) e commitada só na branch local kb-irpf (228aa10d). Ela parou à espera da s1 da F93, que cria os tipos decisão judicial e orientação oficial, a ficha do ato e o teto de status.
+Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao, já escrita (238 regras) e enviada na branch kb-irpf do GitHub (228aa10d), fora da main. Ela parou à espera da s1 da F93, que cria os tipos decisão judicial e orientação oficial, a ficha do ato e o teto de status.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/features/BRAINSTORM_SDD_IRPF.md, .agents/skills/sdd-kb/SKILL.md e .agents/skills/sdd-kb/references/normativo.md.
 
