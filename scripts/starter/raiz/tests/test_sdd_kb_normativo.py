@@ -753,6 +753,15 @@ class AtosInterpretativos(unittest.TestCase):
         out = self.reprova(r"ATO-FICT-1\.md: not UTF-8")
         self.assertRegex(out, r"ATO-FICT-2\.md: vincula 'todos'")
 
+    def test_f93_at004_ficha_que_nao_abre_reprova_sem_caminho_da_maquina(self):
+        self.cataloga("decisao-judicial")
+        self.cataloga("decisao-judicial", "ATO-FICT-2")
+        self.grava_ficha(sid="ATO-FICT-2", vincula="todos")
+        (self.kb / "fontes" / "fichas" / "ATO-FICT-1.md").mkdir()
+        out = self.reprova(r"fontes/fichas/ATO-FICT-1\.md: cannot be read")
+        self.assertRegex(out, r"ATO-FICT-2\.md: vincula 'todos'")
+        self.assertNotIn("Errno", out)
+
     def test_f93_at004_limite_exato_bom_e_crlf_passam(self):
         t = ficha_md()
         cheia = t + "linha\n" * (80 - len(t.splitlines()))
@@ -970,7 +979,8 @@ class AtosInterpretativos(unittest.TestCase):
         "situacao provisoria without reconferir_em", "situacao superada without superada_em",
         "write the text or remove the line", "regras_afetadas must be a list of rule ids",
         "vinculada_a is only for a solucao-de-consulta", "use the catalog id of the Cosit ruling",
-        "keep the record, not the full text", "CPF or CNPJ in the record", "not UTF-8", "mark it premissa",
+        "keep the record, not the full text", "CPF or CNPJ in the record", "not UTF-8", "cannot be read",
+        "mark it premissa",
         "close it with vigencia.ate", "whose conflito_com does not cite", "which only repeats",
         "apoio must be a list of source ids", "catalog the source first", "apoio repeats fonte.id",
         "apoio has a repeated id", "due for recheck since", "without regras_afetadas", "is not a rule of this base",

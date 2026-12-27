@@ -109,8 +109,9 @@ Diga qual ato ou qual regra, o motivo em uma frase e o conserto. Nunca mostre a 
 | `keep the record, not the full text` | "A ficha passou de 80 linhas: fica o resumo, o texto inteiro da decisão não entra." |
 | `CPF or CNPJ in the record` | "Há um CPF ou CNPJ na ficha. Tire: o número do processo basta." Não repita o número |
 | `not UTF-8` | "O arquivo foi salvo num formato que embaralha os acentos: salve como UTF-8." |
+| `cannot be read` | "Não consegui abrir esta ficha: ou é uma pasta com nome de ficha, ou o arquivo está sem permissão de leitura." |
 | `mark it premissa` | "A regra está como confirmada, mas o que a sustenta não obriga a administração, ou ainda pode mudar. O certo é premissa." |
-| `close it with vigencia.ate` | "A regra se apoia num ato que já caiu: precisa de data final, ou de outra fonte." |
+| `close it with vigencia.ate` | "A fonte da regra é um ato que já caiu: precisa de data final, ou de outra fonte." |
 | `whose conflito_com does not cite` | "A decisão suspende ou afasta esta regra, e a regra não avisa. O conflito tem de aparecer nela e no índice." |
 | `which only repeats` | "Esta solução só repete a da Cosit: use a da Cosit como fonte e esta como apoio." |
 | `apoio must be a list of source ids` | "O apoio vai numa lista entre colchetes, com ids do catálogo." |

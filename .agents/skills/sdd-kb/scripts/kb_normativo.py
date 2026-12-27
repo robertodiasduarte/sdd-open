@@ -192,7 +192,9 @@ def read_fichas(root: Path) -> list:
             out.append((p, parse_frontmatter(p), texto, None))
         except UnicodeDecodeError:
             out.append((p, None, "", f"{p.name}: not UTF-8 — save the file as UTF-8"))
-        except (KBError, OSError) as e:
+        except OSError:   # its own text carries the absolute path of the machine
+            out.append((p, None, "", f"{p.name}: cannot be read — it must be a file you can open, not a folder"))
+        except KBError as e:
             out.append((p, None, texto, str(e)))
     return out
 
