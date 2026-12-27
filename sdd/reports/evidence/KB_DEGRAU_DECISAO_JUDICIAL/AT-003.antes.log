@@ -1,0 +1,51 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at003_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x1075a6130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 731, in test_f93_at003_ato_superado_so_sustenta_regra_encerrada
+    self.reprova(r"rules/UB12-10-CRT3\.md: open rule rests on ATO-FICT-1, superseded on 2026-09-20")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFF
+======================================================================
+ERROR: test_f93_at003_ato_superado_so_sustenta_regra_encerrada (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at003_ato_superado_so_sustenta_regra_encerrada) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at003_ato_superado_so_sustenta_regra_encerrada (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at003_ato_superado_so_sustenta_regra_encerrada) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at003_ato_superado_so_sustenta_regra_encerrada (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at003_ato_superado_so_sustenta_regra_encerrada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 731, in test_f93_at003_ato_superado_so_sustenta_regra_encerrada
+    self.reprova(r"rules/UB12-10-CRT3\.md: open rule rests on ATO-FICT-1, superseded on 2026-09-20")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'rules/UB12-10-CRT3\\.md: open rule rests on ATO-FICT-1, superseded on 2026-09-20' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at003_superado_que_so_valia_entre_as_partes_nao_confirma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at003_superado_que_so_valia_entre_as_partes_nao_confirma)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 738, in test_f93_at003_superado_que_so_valia_entre_as_partes_nao_confirma
+    self.reprova(r"status confirmado rests on ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'status confirmado rests on ATO-FICT-1' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.170s
+
+FAILED (failures=2, errors=2)
+[exit=1]

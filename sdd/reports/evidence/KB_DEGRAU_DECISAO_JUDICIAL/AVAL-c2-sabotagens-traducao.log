@@ -1,0 +1,21 @@
+$ python3 -B sab.py <cópia do HEAD>   # sabotagens do DESIGN + 2
+AT-001 trecho=1x `if rec["degrau"] in kn.FICHA_OBRIGATORIA:` -> `if False:`: ACUSADA · FAILED (failures=1, errors=2) · ['test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra']
+AT-002 trecho=1x `if fm.get("status") == "confirmado" and not (f["vincula"]` -> `if False and not (f["vincula"]`: ACUSADA · FAILED (failures=1, errors=2) · ['test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa']
+AT-003 trecho=1x `if f["situacao"] == "superada" and not (fm.get("vigencia")` -> `if False and not (fm.get("vigencia")`: ACUSADA · FAILED (failures=1, errors=2) · ['test_f93_at003_ato_superado_so_sustenta_regra_encerrada']
+AT-004 trecho=1x `if k not in FICHA_CAMPOS:` -> `if False:`: ACUSADA · FAILED (failures=1, errors=1) · ['test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome']
+AT-005 trecho=1x `if CPF_CNPJ.search(f"{path.name}\n{texto}"):` -> `if False:`: ACUSADA · FAILED (failures=3, errors=4) · ['test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero', 'test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma', 'test_f93_at005_numero_no_nome_do_arquivo_sai_coberto']
+AT-006 trecho=1x `elif not (do_ato - {rid}) &` -> `elif False and not (do_ato - {rid}) &`: ACUSADA · FAILED (failures=2, errors=4) · ['test_f93_at006_regra_atingida_sem_conflito_reprova', 'test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara']
+AT-007 trecho=1x `elif a == fid:` -> `elif False:`: ACUSADA · FAILED (failures=1, errors=2) · ['test_f93_at007_apoio_errado_reprova']
+AT-008 trecho=1x `if f.get("vinculada_a"):` -> `if False:`: ACUSADA · FAILED (failures=1) · ['test_f93_at008_solucao_vinculada_e_apoio_nunca_fonte']
+AT-009 trecho=1x `_dt.date.fromisoformat(f["reconferir_em"]) < hoje()` -> `_dt.date.fromisoformat(f["reconferir_em"]) <=`: ACUSADA · FAILED (failures=1) · ['test_f93_at009_reconferir_vencido_avisa_sem_reprovar']
+AT-013 trecho=1x `fm["classificada_em"]) > hoje():` -> `fm["classificada_em"]) > _dt.date.max:`: ACUSADA · FAILED (failures=1, errors=1) · ['test_f93_at013_quem_classificou_e_quando']
+AT-004 trecho=1x `not re.search(r"\{[^{}]*\}", v)` -> `not PLACEHOLDER.search(v)`: ACUSADA · FAILED (failures=2, errors=4) · ['test_f93_at004_marcacao_sem_espaco_tambem_reprova', 'test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado']
+AT-007 trecho=1x `fonte_txt += f" · apoio: {_cell(fm['apoio'])}"` -> `pass`: ACUSADA · FAILED (failures=1) · ['test_f93_at007_apoio_aparece_na_celula_fonte_do_mapa']
+sem sabotagem: ['Ran 41 tests in 11.131s', '', 'OK']
+--- mensagens provocadas x tabela de como-falar.md
+222 mensagens distintas; 30 linhas na tabela; linhas nunca provocadas: []
+sem traducao na tabela: 4
+FAIL: fontes/fichas/ATO-X.md: frontmatter missing — the file must start with a `---` block
+FAIL: fontes/fichas/ATO-X.md: frontmatter not closed — add the closing `---` line
+FAIL: fontes/fichas/ATO-X.md: vincula '
+FAIL: fontes/fichas/ATO-X.md:18: key 'orgao' repeated — keep one, remove the other

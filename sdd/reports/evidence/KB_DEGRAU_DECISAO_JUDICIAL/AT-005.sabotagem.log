@@ -1,0 +1,85 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at005_
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if CPF_CNPJ.search(f"{path.name}\n{texto}"):» → «if False:» (cópia de HEAD 27136476)
+# sem a sabotagem: exit 0
+EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x10a1aa130>:
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 838, in test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero
+    self.assertNotIn(doc, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EF.EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x104fa0ae0>:
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 849, in test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma
+    self.assertNotIn(cpf, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFF
+======================================================================
+ERROR: test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 838, in test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero
+    self.assertNotIn(doc, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))
+
+
+======================================================================
+FAIL: test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 849, in test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma
+    self.assertNotIn(cpf, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'ATO-FICT-1\\.md: CPF or CNPJ in the record — remove it' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/fichas/ATO-FICT-1.md: vincula '<DOC>' — use one of administracao, julgadores, partes\n"
+
+======================================================================
+FAIL: test_f93_at005_numero_no_nome_do_arquivo_sai_coberto (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_no_nome_do_arquivo_sai_coberto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 854, in test_f93_at005_numero_no_nome_do_arquivo_sai_coberto
+    self.assertNotIn(cpf, self.reprova(r"fontes/fichas/\[…\]\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.G8albD/copia/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'fontes/fichas/\\[…\\]\\.md: CPF or CNPJ in the record — remove it' not found in 'WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/fichas/<DOC>.md: <DOC> is not in fontes/CATALOGO.md as solucao-de-consulta, decisao-judicial, decisao-administrativa — the file name is the catalog id\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.342s
+
+FAILED (failures=3, errors=4)
+[exit=1]

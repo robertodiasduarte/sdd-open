@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at006_
+# commit 27136476
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.753s
+
+OK
+[exit=0]

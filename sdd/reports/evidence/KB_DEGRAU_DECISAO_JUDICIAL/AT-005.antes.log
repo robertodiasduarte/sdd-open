@@ -1,0 +1,117 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at005_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x107d82130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 838, in test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero
+    self.assertNotIn(doc, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x102aecae0>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 864, in test_f93_at005_numero_de_processo_passa
+    self.passa()
+    ~~~~~~~~~~^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x102aecae0>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 849, in test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma
+    self.assertNotIn(cpf, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFF
+======================================================================
+ERROR: test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at005_numero_de_processo_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_de_processo_passa) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at005_numero_de_processo_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_de_processo_passa) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 838, in test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero
+    self.assertNotIn(doc, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'ATO-FICT-1\\.md: CPF or CNPJ in the record — remove it' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at005_numero_de_processo_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_de_processo_passa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 864, in test_f93_at005_numero_de_processo_passa
+    self.passa()
+    ~~~~~~~~~~^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-administrativa' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+
+
+======================================================================
+FAIL: test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 849, in test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma
+    self.assertNotIn(cpf, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'ATO-FICT-1\\.md: CPF or CNPJ in the record — remove it' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at005_numero_no_nome_do_arquivo_sai_coberto (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at005_numero_no_nome_do_arquivo_sai_coberto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 854, in test_f93_at005_numero_no_nome_do_arquivo_sai_coberto
+    self.assertNotIn(cpf, self.reprova(r"fontes/fichas/\[…\]\.md: CPF or CNPJ in the record — remove it"))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.211s
+
+FAILED (failures=4, errors=6)
+[exit=1]

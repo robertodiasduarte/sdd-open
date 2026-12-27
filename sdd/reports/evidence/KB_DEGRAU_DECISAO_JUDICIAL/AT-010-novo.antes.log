@@ -1,0 +1,31 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at010_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+.FE
+======================================================================
+ERROR: test_f93_at010_molde_da_ficha (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at010_molde_da_ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 986, in test_f93_at010_molde_da_ficha
+    molde = (SKILL / "assets" / "FICHA_TEMPLATE.md").read_text(encoding="utf-8")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private<copia>/.agents/skills/sdd-kb/assets/FICHA_TEMPLATE.md'
+
+======================================================================
+FAIL: test_f93_at010_exemplo_traz_ato_ficha_e_apoio (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at010_exemplo_traz_ato_ficha_e_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 979, in test_f93_at010_exemplo_traz_ato_ficha_e_apoio
+    self.assertEqual(len(fichas), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.056s
+
+FAILED (failures=1, errors=1)
+[exit=1]

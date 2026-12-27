@@ -1,0 +1,84 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at002_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x10a08a130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 707, in test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa
+    self.reprova(r"rules/UB12-10-CRT3\.md: status confirmado rests on ATO-FICT-1 .* — mark it premissa")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x10a08a130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 715, in test_f93_at002_ato_que_obriga_a_administracao_confirma
+    self.passa()
+    ~~~~~~~~~~^^
+RuntimeError: generator ignored GeneratorExit
+EFF
+======================================================================
+ERROR: test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at002_ato_que_obriga_a_administracao_confirma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at002_ato_que_obriga_a_administracao_confirma) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at002_ato_que_obriga_a_administracao_confirma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at002_ato_que_obriga_a_administracao_confirma) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 707, in test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa
+    self.reprova(r"rules/UB12-10-CRT3\.md: status confirmado rests on ATO-FICT-1 .* — mark it premissa")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'rules/UB12-10-CRT3\\.md: status confirmado rests on ATO-FICT-1 .* — mark it premissa' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at002_ato_que_obriga_a_administracao_confirma (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at002_ato_que_obriga_a_administracao_confirma)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 715, in test_f93_at002_ato_que_obriga_a_administracao_confirma
+    self.passa()
+    ~~~~~~~~~~^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+
+
+======================================================================
+FAIL: test_f93_at002_orientacao_oficial_nao_confirma_e_nao_pede_ficha (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at002_orientacao_oficial_nao_confirma_e_nao_pede_ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 720, in test_f93_at002_orientacao_oficial_nao_confirma_e_nao_pede_ficha
+    self.reprova(r"status confirmado rests on a orientacao-oficial source \(ATO-FICT-1\) .* mark it premissa")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'status confirmado rests on a orientacao-oficial source \\(ATO-FICT-1\\) .* mark it premissa' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'orientacao-oficial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.250s
+
+FAILED (failures=3, errors=4)
+[exit=1]

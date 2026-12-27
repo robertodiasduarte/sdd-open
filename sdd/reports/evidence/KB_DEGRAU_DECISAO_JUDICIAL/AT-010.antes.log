@@ -1,0 +1,9 @@
+$ bash .agents/skills/sdd-kb/scripts/gate.sh && python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at010_catalogo
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+RESULTADO: VERDE — 7 aceitas, 17 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.048s
+
+OK
+[exit=0]

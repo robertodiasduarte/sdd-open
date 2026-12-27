@@ -1,0 +1,27 @@
+# PROGRESS: KB_DEGRAU_DECISAO_JUDICIAL
+
+- [x] tests/test_sdd_kb_normativo.py
+- [x] .agents/skills/sdd-kb/scripts/kb_normativo.py
+- [x] .agents/skills/sdd-kb/scripts/validate_kb.py
+- [x] .agents/skills/sdd-kb/assets/FICHA_TEMPLATE.md
+- [x] .agents/skills/sdd-kb/assets/CATALOGO_FONTES_TEMPLATE.md
+- [x] .agents/skills/sdd-kb/assets/RULE_TEMPLATE.md
+- [x] .agents/skills/sdd-kb/assets/example-kb-normativo/fontes/fichas/ATO-FICTICIO-2026.md
+- [x] .agents/skills/sdd-kb/assets/example-kb-normativo/fontes/CATALOGO.md
+- [x] .agents/skills/sdd-kb/assets/example-kb-normativo/rules/UB12-10-EXC1.md
+- [x] .agents/skills/sdd-kb/assets/example-kb-normativo/RULE_MAP.md
+- [x] .agents/skills/sdd-kb/assets/example-kb-normativo/index.md
+- [x] .agents/skills/sdd-kb/assets/example-kb-normativo/log.md
+- [x] tests/test_sdd_kb.py
+- [x] .agents/skills/sdd-kb/scripts/gate.sh
+- [x] .agents/skills/sdd-kb/references/normativo.md
+- [x] .agents/skills/sdd-kb/references/sourcing.md
+- [x] .agents/skills/sdd-kb/references/kb-protocol.md
+- [x] .agents/skills/sdd-kb/references/manutencao.md
+- [x] .agents/skills/sdd-kb/references/como-falar.md
+- [x] .agents/skills/sdd-kb/SKILL.md
+- [x] .agents/skills/sdd-kb/CHANGELOG.md
+- [x] tests/test_f32_kb_wiki.py
+- [x] .agents/skills/sdd-kb/evals/cases.json
+- [x] scripts/starter/raiz/tests/test_sdd_kb_normativo.py
+- [x] MANIFEST.txt

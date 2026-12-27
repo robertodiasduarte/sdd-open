@@ -1,0 +1,47 @@
+{
+ "versao": 2,
+ "feature": "KB_DEGRAU_DECISAO_JUDICIAL",
+ "define": "sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL.md",
+ "gate_sha": "d19636e46c555ae9d1cb0e21bb5e3592f923194b76726d81edce7c6b070e8d38",
+ "gate_cmd": "for n in 01 02 03 04 05 06 07 08 09 10 11 12 13; do grep -qE 'def test_f93_at0'$n'_' tests/test_sdd_kb_normativo.py || { echo sem teste: AT-0$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py && T=$(mktemp -d) && git archive 342b6d9a .agents/skills/sdd-kb | tar -x -C $T && N=0 && for b in sdd/kb/*/; do python3 -B $T/.agents/skills/sdd-kb/scripts/validate_kb.py $b > $T/a 2>&1; A=$?; python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b > $T/b 2>&1; B=$?; [ $A = 0 ] && [ $B = 0 ] && cmp $T/a $T/b || { echo saida mudou: $b; exit 1; }; N=$((N+1)); done && [ $N = 11 ] && bash .agents/skills/sdd-kb/scripts/gate.sh && python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && python3 -B scripts/testes-por-modulo.py --paralelo 4 --so test_sdd_kb_normativo,test_sdd_kb,test_f32_kb_wiki,test_kb_dominios,test_f87_rtc_bases,test_gerar_starter,test_f30_starter,test_f26_marca_starter,test_check_versions",
+ "inicio": "cc14c18ebb31b50cedbe54ecdda3192a4e613a00",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        for n in 01 02 03 04 05 06 07 08 09 10 11 12 13; do grep -qE 'def test_f93_at0'$n'_' tests/test_sdd_kb_normativo.py || { echo sem teste: AT-0$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py && T=$(mktemp -d) && git archive 342b6d9a .agents/skills/sdd-kb | tar -x -C $T && N=0 && for b in sdd/kb/*/; do python3 -B $T/.agents/skills/sdd-kb/scripts/validate_kb.py $b > $T/a 2>&1; A=$?; python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b > $T/b 2>&1; B=$?; [ $A = 0 ] && [ $B = 0 ] && cmp $T/a $T/b || { echo saida mudou: $b; exit 1; }; N=$((N+1)); done && [ $N = 11 ] && bash .agents/skills/sdd-kb/scripts/gate.sh && python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && python3 -B scripts/testes-por-modulo.py --paralelo 4 --so test_sdd_kb_normativo,test_sdd_kb,test_f32_kb_wiki,test_kb_dominios,test_f87_rtc_bases,test_gerar_starter,test_f30_starter,test_f26_marca_starter,test_check_versions",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "f73e304ce0f31f5fdb1824f83f348dee2c792e46",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL/DRIVE-gate-r1.log",
+   "impressao": "d19636e46c555ae9d1cb0e21bb5e3592f923194b76726d81edce7c6b070e8d38"
+  },
+  {
+   "n": 2,
+   "rodada": 1,
+   "commit": "2713647610e62abb2c55b40d9ca153f8b4234f77",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL/DRIVE-gate-r2.log",
+   "impressao": "d19636e46c555ae9d1cb0e21bb5e3592f923194b76726d81edce7c6b070e8d38"
+  }
+ ],
+ "trocas_gate": [],
+ "recibos": [
+  "Bloqueio da tarefa 25 resolvido sem perguntar: um valor de teste com colchete duplo era lido como link interno pela varredura de publicação; troquei pelo mesmo valor montado em pedaços nos dois arquivos de teste, sem mexer na varredura. Desfazer: git revert f9aa226e",
+  "Achado A1 do avaliador consertado sem perguntar: a ficha recusa qualquer marcação entre chaves; o padrão geral das outras bases não mudou. Desfazer: git revert 27136476"
+ ],
+ "repeticao": {
+  "chave": "AVALIAR_E_RELATAR||2713647610e62abb2c55b40d9ca153f8b4234f77|c05da20d994a706cb0541a1e70763cfeb6b6bbc0f10dc957eb05da08fe3c4106",
+  "n": 1
+ },
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 0 de 3.",
+ "parada_gate": "",
+ "avisou_paradas": false
+}

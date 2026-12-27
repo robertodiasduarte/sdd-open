@@ -1,0 +1,202 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at004_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x10836e130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 778, in test_f93_at004_arquivo_da_ficha_errado_reprova
+    self.reprova(motivo)
+    ~~~~~~~~~~~~^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x1030acae0>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 761, in test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome
+    self.reprova(rf"FAIL: fontes/fichas/ATO-FICT-1\.md: .*{campo}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFFFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x1086c9030>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 824, in test_f93_at004_limite_exato_bom_e_crlf_passam
+    self.passa()
+    ~~~~~~~~~~^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x1086ca240>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 802, in test_f93_at004_marcacao_sem_espaco_tambem_reprova
+    self.reprova(rf"ATO-FICT-1\.md: {campo} missing or not filled in")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFEEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x1086c9030>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 807, in test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado
+    self.reprova(r"ATO-FICT-1\.md: vincula administracao without base_do_vinculo")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EF
+======================================================================
+ERROR: test_f93_at004_arquivo_da_ficha_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_arquivo_da_ficha_errado_reprova) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_arquivo_da_ficha_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_arquivo_da_ficha_errado_reprova) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_limite_exato_bom_e_crlf_passam (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_limite_exato_bom_e_crlf_passam) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_limite_exato_bom_e_crlf_passam (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_limite_exato_bom_e_crlf_passam) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_marcacao_sem_espaco_tambem_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_marcacao_sem_espaco_tambem_reprova) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_marcacao_sem_espaco_tambem_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_marcacao_sem_espaco_tambem_reprova) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_titulo_do_molde_por_preencher_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_titulo_do_molde_por_preencher_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 810, in test_f93_at004_titulo_do_molde_por_preencher_reprova
+    titulo = [l for l in (SKILL / "assets" / "FICHA_TEMPLATE.md").read_text(encoding="utf-8").splitlines()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private<copia>/.agents/skills/sdd-kb/assets/FICHA_TEMPLATE.md'
+
+======================================================================
+ERROR: test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at004_arquivo_da_ficha_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_arquivo_da_ficha_errado_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 778, in test_f93_at004_arquivo_da_ficha_errado_reprova
+    self.reprova(motivo)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '81 lines, limit is 80' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 761, in test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome
+    self.reprova(rf"FAIL: fontes/fichas/ATO-FICT-1\.md: .*{campo}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'FAIL: fontes/fichas/ATO-FICT-1\\.md: .*ficha' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at004_ficha_fora_de_utf8_reprova_e_as_outras_seguem (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_ficha_fora_de_utf8_reprova_e_as_outras_seguem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 785, in test_f93_at004_ficha_fora_de_utf8_reprova_e_as_outras_seguem
+    out = self.reprova(r"ATO-FICT-1\.md: not UTF-8")
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'ATO-FICT-1\\.md: not UTF-8' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\nFAIL: fontes/CATALOGO.md: ATO-FICT-2: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at004_ficha_que_nao_abre_reprova_sem_caminho_da_maquina (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_ficha_que_nao_abre_reprova_sem_caminho_da_maquina)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 793, in test_f93_at004_ficha_que_nao_abre_reprova_sem_caminho_da_maquina
+    out = self.reprova(r"fontes/fichas/ATO-FICT-1\.md: cannot be read")
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'fontes/fichas/ATO-FICT-1\\.md: cannot be read' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\nFAIL: fontes/CATALOGO.md: ATO-FICT-2: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at004_limite_exato_bom_e_crlf_passam (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_limite_exato_bom_e_crlf_passam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 824, in test_f93_at004_limite_exato_bom_e_crlf_passam
+    self.passa()
+    ~~~~~~~~~~^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+
+
+======================================================================
+FAIL: test_f93_at004_marcacao_sem_espaco_tambem_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_marcacao_sem_espaco_tambem_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 802, in test_f93_at004_marcacao_sem_espaco_tambem_reprova
+    self.reprova(rf"ATO-FICT-1\.md: {campo} missing or not filled in")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'ATO-FICT-1\\.md: orgao missing or not filled in' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 807, in test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado
+    self.reprova(r"ATO-FICT-1\.md: vincula administracao without base_do_vinculo")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'ATO-FICT-1\\.md: vincula administracao without base_do_vinculo' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.399s
+
+FAILED (failures=7, errors=11)
+[exit=1]

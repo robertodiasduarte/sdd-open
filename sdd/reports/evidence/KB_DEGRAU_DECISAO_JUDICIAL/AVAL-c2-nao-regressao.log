@@ -1,0 +1,48 @@
+$ bash nr.sh   # 11 bases: validador e RULE_MAP, 2.3.4 (342b6d9a) contra HEAD
+nbc-agronegocio normal: exit 0/0 igual
+nbc-agronegocio --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+nbc-ativos normal: exit 0/0 igual
+nbc-ativos --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+nbc-demonstracoes-contabeis normal: exit 0/0 igual
+nbc-demonstracoes-contabeis --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+nbc-entidades-sem-fins-lucrativos normal: exit 0/0 igual
+nbc-entidades-sem-fins-lucrativos --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+nbc-grupos-e-investimentos normal: exit 0/0 igual
+nbc-grupos-e-investimentos --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+nbc-instrumentos-financeiros normal: exit 0/0 igual
+nbc-instrumentos-financeiros --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+nbc-pequenas-e-micro normal: exit 0/0 igual
+nbc-pequenas-e-micro --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+nbc-quadro-geral normal: exit 0/0 igual
+nbc-quadro-geral --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+nbc-receitas-e-passivos normal: exit 0/0 igual
+nbc-receitas-e-passivos --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+rtc-documentos-fiscais normal: exit 0/0 igual
+rtc-documentos-fiscais --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+rtc-legislacao normal: exit 0/0 igual
+rtc-legislacao --strict: exit 2/2 igual
+  RULE_MAP identico nos 2 geradores e ao gravado (0/0)
+bases: 11
+arquivos mudados em sdd/kb e motor:        0
+--- 2.3.4 sobre o exemplo 2.4.0 (aviso do CHANGELOG)
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICTICIO-2026: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+FAIL: RULE_MAP.md: missing or differs from rules/ — run `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map <domain>` (never edit it by hand)
+WARN: log.md: last revisar/lint (or first entry) on 2026-09-27, 91 days ago (limit 90) — offer the Revisar mode (references/manutencao.md)
+--- 2.4.0 e 2.3.4 sobre o exemplo antigo
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))
+exit=0
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))
+exit=0

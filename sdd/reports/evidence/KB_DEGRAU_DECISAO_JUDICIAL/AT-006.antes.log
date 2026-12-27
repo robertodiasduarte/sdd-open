@@ -1,0 +1,169 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at006_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x107e66130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 893, in test_f93_at006_conflito_com_o_ato_ou_com_a_regra_dele_passa
+    self.passa()
+    ~~~~~~~~~~^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x107e66130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 899, in test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito
+    self.passa()
+    ~~~~~~~~~~^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x107e66130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 871, in test_f93_at006_regra_atingida_sem_conflito_reprova
+    self.reprova(rf"{efeito} the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x107e66130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 908, in test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam
+    self.passa(f"WARN: fontes/fichas/ATO-FICT-1.md: {aviso}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x107e66130>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 882, in test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara
+    self.reprova(r"suspende the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EF
+======================================================================
+ERROR: test_f93_at006_conflito_com_o_ato_ou_com_a_regra_dele_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_conflito_com_o_ato_ou_com_a_regra_dele_passa) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_conflito_com_o_ato_ou_com_a_regra_dele_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_conflito_com_o_ato_ou_com_a_regra_dele_passa) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_atingida_sem_conflito_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_atingida_sem_conflito_reprova) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_atingida_sem_conflito_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_atingida_sem_conflito_reprova) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at006_conflito_com_o_ato_ou_com_a_regra_dele_passa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_conflito_com_o_ato_ou_com_a_regra_dele_passa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 893, in test_f93_at006_conflito_com_o_ato_ou_com_a_regra_dele_passa
+    self.passa()
+    ~~~~~~~~~~^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+
+
+======================================================================
+FAIL: test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 899, in test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito
+    self.passa()
+    ~~~~~~~~~~^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+
+
+======================================================================
+FAIL: test_f93_at006_regra_atingida_sem_conflito_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_atingida_sem_conflito_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 871, in test_f93_at006_regra_atingida_sem_conflito_reprova
+    self.reprova(rf"{efeito} the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'suspende the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+======================================================================
+FAIL: test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 908, in test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam
+    self.passa(f"WARN: fontes/fichas/ATO-FICT-1.md: {aviso}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+
+
+======================================================================
+FAIL: test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 882, in test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara
+    self.reprova(r"suspende the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 666, in reprova
+    self.assertRegex(out, motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'suspende the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1' not found in "WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria\n"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.351s
+
+FAILED (failures=5, errors=10)
+[exit=1]

@@ -1,0 +1,43 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at001_
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if rec["degrau"] in kn.FICHA_OBRIGATORIA:» → «if False:» (cópia de HEAD 27136476)
+# sem a sabotagem: exit 0
+EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x10763a130>:
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.Aef68S/copia/tests/test_sdd_kb_normativo.py", line 687, in test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra
+    self.reprova(rf"FAIL: fontes/CATALOGO\.md: ATO-FICT-1: {degrau} without fontes/fichas/ATO-FICT-1\.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EF.
+======================================================================
+ERROR: test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.Aef68S/copia/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.Aef68S/copia/tests/test_sdd_kb_normativo.py", line 687, in test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra
+    self.reprova(rf"FAIL: fontes/CATALOGO\.md: ATO-FICT-1: {degrau} without fontes/fichas/ATO-FICT-1\.md")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.Aef68S/copia/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+WARN: fontes/CATALOGO.md: ATO-FICT-1: decisao-judicial without fontes/fichas/ATO-FICT-1.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.142s
+
+FAILED (failures=1, errors=2)
+[exit=1]

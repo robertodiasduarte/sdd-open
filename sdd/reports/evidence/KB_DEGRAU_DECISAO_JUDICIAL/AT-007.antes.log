@@ -1,0 +1,69 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at007_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+FEException ignored while closing generator <generator object AtosInterpretativos.casos at 0x105338ae0>:
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 932, in test_f93_at007_apoio_errado_reprova
+    self.reprova(r"rules/UB12-10-CRT3\.md: " + motivo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EFF
+======================================================================
+ERROR: test_f93_at007_apoio_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at007_apoio_errado_reprova) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at007_apoio_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at007_apoio_errado_reprova) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at007_apoio_aparece_na_celula_fonte_do_mapa (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at007_apoio_aparece_na_celula_fonte_do_mapa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 913, in test_f93_at007_apoio_aparece_na_celula_fonte_do_mapa
+    self.reprova(r"RULE_MAP\.md: missing or differs")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))
+
+
+======================================================================
+FAIL: test_f93_at007_apoio_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at007_apoio_errado_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 932, in test_f93_at007_apoio_errado_reprova
+    self.reprova(r"rules/UB12-10-CRT3\.md: " + motivo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 4 source(s), 1 table(s), 1 case(s))
+
+
+======================================================================
+FAIL: test_f93_at007_o_apoio_nao_muda_o_teto (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at007_o_apoio_nao_muda_o_teto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 940, in test_f93_at007_o_apoio_nao_muda_o_teto
+    self.passa()
+    ~~~~~~~~~~^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.199s
+
+FAILED (failures=3, errors=2)
+[exit=1]

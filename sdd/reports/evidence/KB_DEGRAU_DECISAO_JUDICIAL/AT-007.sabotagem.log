@@ -1,0 +1,42 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at007_
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «elif a == fid:» → «elif False:» (cópia de HEAD 27136476)
+# sem a sabotagem: exit 0
+.EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x10807d030>:
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.3lVeJk/copia/tests/test_sdd_kb_normativo.py", line 932, in test_f93_at007_apoio_errado_reprova
+    self.reprova(r"rules/UB12-10-CRT3\.md: " + motivo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EF.
+======================================================================
+ERROR: test_f93_at007_apoio_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at007_apoio_errado_reprova) (caso=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.3lVeJk/copia/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at007_apoio_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at007_apoio_errado_reprova) (caso=2)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at007_apoio_errado_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at007_apoio_errado_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.3lVeJk/copia/tests/test_sdd_kb_normativo.py", line 932, in test_f93_at007_apoio_errado_reprova
+    self.reprova(r"rules/UB12-10-CRT3\.md: " + motivo)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.3lVeJk/copia/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 5 source(s), 1 table(s), 1 case(s))
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.419s
+
+FAILED (failures=1, errors=2)
+[exit=1]

@@ -1,0 +1,22 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at009_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+F
+======================================================================
+FAIL: test_f93_at009_reconferir_vencido_avisa_sem_reprovar (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at009_reconferir_vencido_avisa_sem_reprovar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 973, in test_f93_at009_reconferir_vencido_avisa_sem_reprovar
+    self.assertNotIn("due for recheck", self.passa(hoje="2026-10-10"))
+                                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: fontes/CATALOGO.md: ATO-FICT-1: degrau 'decisao-judicial' unknown — use one of constituicao, lei-complementar, lei-ordinaria, decreto, ato-normativo, ato-tecnico, solucao-de-consulta, doutrina, pratica-propria
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,75 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at006_
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «elif not (do_ato - {rid}) &» → «elif False and not (do_ato - {rid}) &» (cópia de HEAD 27136476)
+# sem a sabotagem: exit 0
+..EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x108276130>:
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.jadagg/copia/tests/test_sdd_kb_normativo.py", line 871, in test_f93_at006_regra_atingida_sem_conflito_reprova
+    self.reprova(rf"{efeito} the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EF.EException ignored while closing generator <generator object AtosInterpretativos.casos at 0x108276130>:
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.jadagg/copia/tests/test_sdd_kb_normativo.py", line 882, in test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara
+    self.reprova(r"suspende the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generator ignored GeneratorExit
+EF
+======================================================================
+ERROR: test_f93_at006_regra_atingida_sem_conflito_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_atingida_sem_conflito_reprova) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.jadagg/copia/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_atingida_sem_conflito_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_atingida_sem_conflito_reprova) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara) (caso=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.jadagg/copia/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+ERROR: test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara) (caso=1)
+----------------------------------------------------------------------
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at006_regra_atingida_sem_conflito_reprova (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_atingida_sem_conflito_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.jadagg/copia/tests/test_sdd_kb_normativo.py", line 871, in test_f93_at006_regra_atingida_sem_conflito_reprova
+    self.reprova(rf"{efeito} the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.jadagg/copia/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))
+
+
+======================================================================
+FAIL: test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.jadagg/copia/tests/test_sdd_kb_normativo.py", line 882, in test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara
+    self.reprova(r"suspende the rule UB12-10-CRT3, whose conflito_com does not cite ATO-FICT-1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.jadagg/copia/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.529s
+
+FAILED (failures=2, errors=4)
+[exit=1]

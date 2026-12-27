@@ -1,0 +1,90 @@
+$ caffeinate -i bash -c "<verify_gate.cmd do DEFINE, sem alteração>"
+RESULTADO: VERDE — 10 aceitas, 26 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+PASS: check-versions — 30 skills com versão coerente, comparadas a v2.72.2.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+publish-gate — tree: <tmp>/tmp.e1FMdyPkXJ — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ✅ tree and manifest match in both directions
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+  ✅ docs present, cross-linked, attribution in place
+──────────────────────────────────────────────────────────────────
+✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+fatia 1/1: 65 unidade(s), 310 teste(s); teto por unidade 900s; paralelo 4
+test_check_versions.SkillsDoPacote           OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+test_check_versions.CheckVersions[1de2]      OK     testes=8    falhas=0   erros=0   pulados=0       1.4s
+test_check_versions.CheckVersions[2de2]      OK     testes=7    falhas=0   erros=0   pulados=0       1.6s
+test_f32_kb_wiki.AT001LogFormato             OK     testes=7    falhas=0   erros=0   pulados=0       0.6s
+test_f32_kb_wiki.AT002DataDesce              OK     testes=3    falhas=0   erros=0   pulados=0       0.2s
+test_f32_kb_wiki.AT003LogAusente             OK     testes=2    falhas=0   erros=0   pulados=0       0.2s
+test_f32_kb_wiki.AT004Orfao                  OK     testes=7    falhas=0   erros=0   pulados=0       0.5s
+test_f32_kb_wiki.AT004OrfaoNormativo         OK     testes=2    falhas=0   erros=0   pulados=0       0.2s
+test_f32_kb_wiki.AT005LinkQuebradoNormativo  OK     testes=1    falhas=0   erros=0   pulados=0       0.2s
+test_f32_kb_wiki.AT005LinkQuebrado[1de3]     OK     testes=8    falhas=0   erros=0   pulados=0       0.5s
+test_f32_kb_wiki.AT005LinkQuebrado[2de3]     OK     testes=8    falhas=0   erros=0   pulados=0       0.5s
+test_f32_kb_wiki.AT005LinkQuebrado[3de3]     OK     testes=6    falhas=0   erros=0   pulados=0       0.4s
+test_f32_kb_wiki.AT006AlteradoNormativoStrict OK     testes=2    falhas=0   erros=0   pulados=0       0.2s
+test_f32_kb_wiki.AT006AlteradoSemRevisao     OK     testes=3    falhas=0   erros=0   pulados=0       0.2s
+test_f32_kb_wiki.AT007Prazo                  OK     testes=5    falhas=0   erros=0   pulados=0       0.3s
+test_f32_kb_wiki.AT007PrazoNormativo         OK     testes=2    falhas=0   erros=0   pulados=0       0.2s
+test_f32_kb_wiki.AT008FontesGeral            OK     testes=1    falhas=0   erros=0   pulados=0       0.2s
+test_f32_kb_wiki.AT011RegrasDeTexto          OK     testes=6    falhas=0   erros=0   pulados=0       0.1s
+test_f87_rtc_bases.AT001BasesNoOpen          OK     testes=3    falhas=0   erros=0   pulados=0       0.3s
+test_f87_rtc_bases.AT002Links                OK     testes=3    falhas=0   erros=0   pulados=0       0.1s
+test_f87_rtc_bases.AT003Alcance              OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+test_f87_rtc_bases.AT004AlcanceReprova       OK     testes=6    falhas=0   erros=0   pulados=0       0.1s
+test_f87_rtc_bases.AT005Rastros              OK     testes=3    falhas=0   erros=0   pulados=0       0.2s
+test_f87_rtc_bases.AT006DataBase             OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+test_f87_rtc_bases.AT007FunilNbc             OK     testes=1    falhas=0   erros=0   pulados=0       0.4s
+test_f87_rtc_bases.AT008MotivoDaRestricao[1de2] OK     testes=7    falhas=0   erros=0   pulados=0       0.4s
+test_f87_rtc_bases.AT008MotivoDaRestricao[2de2] OK     testes=7    falhas=0   erros=0   pulados=0       0.3s
+test_gerar_starter.CaminhoDoIniciante        OK     testes=1    falhas=0   erros=0   pulados=0       9.8s
+test_f26_marca_starter.OpenSemMarca          OK     testes=3    falhas=0   erros=0   pulados=0      19.1s
+test_f30_starter.AT008Starter                OK     testes=3    falhas=0   erros=0   pulados=0      25.4s
+test_f26_marca_starter.Marca                 OK     testes=7    falhas=0   erros=0   pulados=0      38.3s
+test_gerar_starter.ReadmeEInit               OK     testes=3    falhas=0   erros=0   pulados=0       3.7s
+test_gerar_starter.Lint                      OK     testes=3    falhas=0   erros=0   pulados=0      22.4s
+test_gerar_starter.Recusa                    OK     testes=8    falhas=0   erros=0   pulados=0      24.8s
+test_gerar_starter.Gera[2de2]                OK     testes=5    falhas=0   erros=0   pulados=0      50.2s
+test_kb_dominios.KbDominios[1de3]            OK     testes=7    falhas=0   erros=0   pulados=0       0.3s
+test_kb_dominios.KbDominios[2de3]            OK     testes=7    falhas=0   erros=0   pulados=0       0.3s
+test_kb_dominios.KbDominios[3de3]            OK     testes=6    falhas=0   erros=0   pulados=0       0.3s
+test_kb_dominios.PassoDaDefine               OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
+test_sdd_kb.Gate[1de2]                       OK     testes=5    falhas=0   erros=0   pulados=0      11.1s
+test_gerar_starter.Gera[1de2]                OK     testes=5    falhas=0   erros=0   pulados=0      69.8s
+test_sdd_kb.RuleMapCheck                     OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+test_sdd_kb.Strict                           OK     testes=8    falhas=0   erros=0   pulados=0       1.2s
+test_sdd_kb.TextoDaSkill                     OK     testes=3    falhas=0   erros=0   pulados=0       0.1s
+test_sdd_kb_normativo.AtosInterpretativos[1de5] OK     testes=8    falhas=0   erros=0   pulados=0       2.9s
+test_sdd_kb.Gate[2de2]                       OK     testes=4    falhas=0   erros=0   pulados=0      15.2s
+test_sdd_kb_normativo.AtosInterpretativos[2de5] OK     testes=8    falhas=0   erros=0   pulados=0       5.5s
+test_sdd_kb_normativo.AtosInterpretativos[3de5] OK     testes=8    falhas=0   erros=0   pulados=0       1.9s
+test_sdd_kb_normativo.AtosInterpretativos[4de5] OK     testes=8    falhas=0   erros=0   pulados=0       1.4s
+test_sdd_kb_normativo.GeralNonUtf8           OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+test_sdd_kb_normativo.GeralNormativeMarkers  OK     testes=3    falhas=0   erros=0   pulados=0       0.2s
+test_sdd_kb_normativo.GeralUntouched         OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+test_gerar_starter.Trava                     OK     testes=4    falhas=0   erros=0   pulados=0      32.5s
+test_sdd_kb_normativo.AtosInterpretativos[5de5] OK     testes=6    falhas=0   erros=0   pulados=0       0.7s
+test_sdd_kb_normativo.NormativeKB[1de7]      OK     testes=8    falhas=0   erros=0   pulados=0       0.5s
+test_sdd_kb_normativo.NormativeKB[2de7]      OK     testes=8    falhas=0   erros=0   pulados=0       0.6s
+test_sdd_kb_normativo.NormativeKB[3de7]      OK     testes=8    falhas=0   erros=0   pulados=0       0.5s
+test_sdd_kb_normativo.NormativeKB[4de7]      OK     testes=8    falhas=0   erros=0   pulados=0       0.7s
+test_sdd_kb_normativo.NormativeKB[6de7]      OK     testes=8    falhas=0   erros=0   pulados=0       0.6s
+test_sdd_kb_normativo.NormativeKB[5de7]      OK     testes=8    falhas=0   erros=0   pulados=0       0.6s
+test_sdd_kb_normativo.RuleMapCheckArgOrder   OK     testes=3    falhas=0   erros=0   pulados=0       0.2s
+test_sdd_kb_normativo.NormativeKB[7de7]      OK     testes=6    falhas=0   erros=0   pulados=0       0.5s
+test_sdd_kb_normativo.RuleMapVigencia[1de2]  OK     testes=5    falhas=0   erros=0   pulados=0       0.4s
+test_sdd_kb_normativo.RuleMapVigencia[2de2]  OK     testes=4    falhas=0   erros=0   pulados=0       0.7s
+test_gerar_starter.SkillDeModo               OK     testes=5    falhas=0   erros=0   pulados=0      63.7s
+total: 65 unidade(s), 310 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 112.9s
+RESULTADO: VERDE
+[exit=0]
