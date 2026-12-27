@@ -1,0 +1,4 @@
+{"ts":"2026-12-27T18:03:47Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-27T18:09:41Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-27T18:12:08Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-27T18:14:10Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL","src":"fase","evento":"fim","fase":"define"}
