@@ -536,3 +536,10 @@ corte: v2.31.1
 - por que: o aviso de versão nova só aparece quando alguém abre uma skill e ninguém executa a atualização: a RDD ficou 10 versões atrás (v2.62.1 → v2.72.2) até 25/12
 - prioridade: média
 - esforco: girafa
+
+## F103 Revisor do IRPF no DEFINE (sdd-irpf-review)
+- features: SDD_IRPF
+- branch: kb-irpf
+- proxima: /sdd-brainstorm na worktree kb-irpf: escopo e fatias; depois a base normativa do IRPF pela sdd-kb
+- por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
+- esforco: elefante
