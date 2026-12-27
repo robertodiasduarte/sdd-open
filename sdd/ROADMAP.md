@@ -544,3 +544,4 @@ corte: v2.31.1
 - proxima: esperar a s1 da F93; depois, na worktree kb-irpf, rever as 11 regras apoiadas só em orientação ou solução regional da Receita e publicar a base
 - por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
 - esforco: elefante
+- depois de: F93
