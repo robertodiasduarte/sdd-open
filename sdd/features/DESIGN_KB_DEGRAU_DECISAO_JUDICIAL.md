@@ -246,7 +246,7 @@ N.A. — nenhum efeito persistente: só arquivos do repositório; `git revert` d
 | Arquivo novo fora do pacote | LM-037 | ✔ tratado | tarefa 25; o pacote sai do commit, então o gate roda depois dele |
 | Modo novo sem linha em `modos.tsv` | LM-053 | N.A. | a fatia não cria modo; o Pesquisar é a s2 |
 | Versão da skill em lugar esquecido | LM-061 | ✔ tratado | `git grep -nF '2.3.4' -- tests .agents/skills/sdd-kb`: tarefas 20 a 23; o `2.3.4` de `tests/test_f14_textos.py` é da `sdd-playbook` |
-| Expressão regular testada por um exemplo só | LM-062 | ✔ tratado | 3 formas que reprovam e 2 que passam no AT-005 |
+| Expressão regular testada por um exemplo só | LM-062 | ✔ tratado | 5 documentos em 5 vizinhanças reprovam, e 4 números que não são documento passam (AT-005) |
 | Ledger de outra frente | LM-083 | ✔ tratado | `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL.md` |
 | Troca do starter que deixa de casar | LM-088 | ✔ tratado | os 2 trechos de `scripts/starter/trocas/sdd-kb.md` não mudam |
 
@@ -294,9 +294,13 @@ if f["situacao"] == "superada" and not (fm.get("vigencia") or {}).get("ate"):
 ### Pattern 3: CPF e CNPJ, sem pegar número de processo
 
 ```python
-CPF_CNPJ = re.compile(r"(?<![\w.-])(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
-                      r"|[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2})(?![\w-])", re.I)
+CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
+                      r"|[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}"
+                      r"|(?=[a-z.]*\d)[0-9a-z]{2}\.[0-9a-z]{3}\.[0-9a-z]{3}/[0-9a-z]{4}-\d{2})(?!\d)")
 ```
+
+Colado em letra, hífen, ponto ou sublinhado também reprova; só um dígito vizinho afasta, porque é assim que o número
+antigo de processo do CARF aparece. Em minúsculas, pede um dígito antes da barra, para não pegar endereço de site.
 
 A mensagem diz o arquivo e o conserto, nunca o número. Esta conferência vem **antes** de todas as outras da ficha e, quando
 acusa, é a única mensagem daquela ficha: as demais citam o conteúdo do arquivo, inclusive a de cabeçalho que não abre.
@@ -410,6 +414,7 @@ Rastreabilidade: o número no nome do teste é o do AT.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-27 | design-agent | Initial version |
 | 1.1 | 2026-12-27 | design-agent | Revisão externa D1: a trava de CPF e CNPJ vem primeiro e sozinha (R1); a regra que tem o ato como fonte também declara o conflito (R2) |
+| 1.2 | 2026-12-27 | design-agent | Revisão externa D2: CPF e CNPJ colados em letra, hífen ou ponto também reprovam (R1) |
 
 ---
 

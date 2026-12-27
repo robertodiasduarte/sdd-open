@@ -790,7 +790,7 @@ index 341ddf6..39d224b 100644
              _cell(fm.get("regra")),
              f"{_cell(vig.get('de'))} → {_cell(vig.get('ate')) if vig.get('ate') else SEM_TERMO_FINAL}",
 diff --git a/.agents/skills/sdd-kb/scripts/validate_kb.py b/.agents/skills/sdd-kb/scripts/validate_kb.py
-index 756e35f..aa7a12b 100644
+index 756e35f..07cbbbd 100644
 --- a/.agents/skills/sdd-kb/scripts/validate_kb.py
 +++ b/.agents/skills/sdd-kb/scripts/validate_kb.py
 @@ -17,6 +17,11 @@ marked PENDENTE DE REVISÃO and a rule whose `implementacao` has no `teste`, or
@@ -805,7 +805,7 @@ index 756e35f..aa7a12b 100644
  Maintenance (both profiles, sdd-kb 2.3.0): every relative markdown link outside code and outside fontes/ must
  resolve; every .md under concepts/, patterns/ and reference/ must be reachable by links from index.md (rules/ and
  fontes/ stay out); log.md, when present, has entries `## [AAAA-MM-DD] <criar|adotar|ingerir|arquivar|revisar|lint> |
-@@ -182,6 +187,138 @@ def sanitize_rule(name, fm):
+@@ -182,6 +187,141 @@ def sanitize_rule(name, fm):
  
  VAZIO = (None, "", "—", "-", "null")
  
@@ -814,9 +814,12 @@ index 756e35f..aa7a12b 100644
 +FICHA_LISTAS = (("vincula", kn.VINCULOS), ("situacao", kn.SITUACOES), ("efeito", kn.EFEITOS))
 +FICHA_CAMPOS = FICHA_TEXTO + ("data_ato", "vincula", "base_do_vinculo", "situacao", "reconferir_em", "superada_em",
 +                              "superada_por", "efeito", "classificada_em", "regras_afetadas", "vinculada_a")
-+# Formatted CPF or CNPJ (digits, or the alphanumeric CNPJ). Court (CNJ) and CARF case numbers do not match.
-+CPF_CNPJ = re.compile(r"(?<![\w.-])(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
-+                      r"|[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2})(?![\w-])", re.I)
++# Formatted CPF or CNPJ (digits, or the alphanumeric CNPJ), even glued to a word or a hyphen. Only a digit next to it
++# rules it out: that is how old CARF case numbers look. In lower case it needs a digit before the slash, or a web
++# address such as www.abc.com/2026-10 would match.
++CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
++                      r"|[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}"
++                      r"|(?=[a-z.]*\d)[0-9a-z]{2}\.[0-9a-z]{3}\.[0-9a-z]{3}/[0-9a-z]{4}-\d{2})(?!\d)")
 +
 +
 +def _texto(v):
@@ -944,7 +947,7 @@ index 756e35f..aa7a12b 100644
  
  def raiz_do_projeto(root):
      """<raiz>/sdd/kb/<slug> → <raiz>; anywhere else, the current directory (commands run from the root)."""
-@@ -292,7 +429,8 @@ def check_normativo(root, concepts, patterns, strict):
+@@ -292,7 +432,8 @@ def check_normativo(root, concepts, patterns, strict):
              if not fonte.get("localizador"):
                  ok = fail(f"{name}: fonte.localizador missing — page, article or section where the rule is written") and ok
              if fm.get("status") == "confirmado" and catalogo[fonte["id"]]["degrau"] in kn.NAO_CONFIRMAM:
@@ -954,7 +957,7 @@ index 756e35f..aa7a12b 100644
          if fm.get("status") not in kn.STATUS:
              ok = fail(f"{name}: status {fm.get('status')!r} — use one of {', '.join(sorted(kn.STATUS))}") and ok
          if strict:
-@@ -313,6 +451,7 @@ def check_normativo(root, concepts, patterns, strict):
+@@ -313,6 +454,7 @@ def check_normativo(root, concepts, patterns, strict):
                      ok = fail(f"{name}: teste {teste!r}: {arquivo} is outside the project root {projeto} — use a path relative to it") and ok
                  elif not alvo.is_file():
                      ok = fail(f"{name}: teste {teste!r}: {arquivo} not found from the project root {projeto}") and ok
@@ -1009,7 +1012,7 @@ index 45e1fae..43a75f7 100644
  REGRA = "rules/UB12-10-CRT3.md"
  
 diff --git a/tests/test_sdd_kb_normativo.py b/tests/test_sdd_kb_normativo.py
-index 0f523a9..de30659 100644
+index 0f523a9..c5511be 100644
 --- a/tests/test_sdd_kb_normativo.py
 +++ b/tests/test_sdd_kb_normativo.py
 @@ -11,6 +11,7 @@ do que a skill entrega.
@@ -1037,7 +1040,7 @@ index 0f523a9..de30659 100644
          mapas = {k: v for k, v in json.loads(semente.read_text(encoding="utf-8"))["arquivos"].items()
                   if k.endswith("/RULE_MAP.md")}  # "em vigor" no texto das normas é da norma, não do rótulo
          # a semente é só da sdd-nbc-review: as bases rtc-* (F87) passam pelo --check acima, mas não entram nela
-@@ -598,5 +598,474 @@ class RuleMapVigencia(unittest.TestCase):
+@@ -598,5 +598,479 @@ class RuleMapVigencia(unittest.TestCase):
          self.assertEqual(achados, [])
  
  
@@ -1244,9 +1247,12 @@ index 0f523a9..de30659 100644
 +        docs = ["-".join([".".join(["123", "456", "789"]), "09"]),
 +                "-".join(["/".join([".".join(["12", "345", "678"]), "0001"]), "95"]),
 +                "-".join(["/".join([".".join(["12", "ABC", "345"]), "01DE"]), "35"])]
-+        for doc in self.casos(docs):
++        docs += [docs[2].lower(), "-".join(["/".join([".".join(["AB", "CDE", "FGH"]), "0001"]), "10"])]
++        # colado em letra, hífen, ponto ou sublinhado também é o documento de alguém
++        for doc, antes, depois in self.casos([(d, a, b) for d in docs for a, b in (
++                (" ", "."), ("titular-", "-filial"), ("cpf", "x"), ("n.", "."), ("_", "_"))]):
 +            self.cataloga("decisao-judicial")
-+            self.grava_ficha(texto=ficha_md() + f"\nParte: {doc}.\n")
++            self.grava_ficha(texto=ficha_md() + f"\nParte:{antes}{doc}{depois}\n")
 +            self.assertNotIn(doc, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
 +
 +    def test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma(self):
@@ -1263,7 +1269,9 @@ index 0f523a9..de30659 100644
 +    def test_f93_at005_numero_de_processo_passa(self):
 +        cnj = "-".join(["0001234", ".".join(["56", "2026", "4", "01", "3400"])])
 +        carf = "-".join(["/".join([".".join(["10880", "720001"]), "2026"]), "11"])
-+        for numero in self.casos([cnj, carf]):
++        carf_antigo = "-".join(["/".join([".".join(["10880", "720", "001"]), "2026"]), "11"])
++        site = "www.abc.com/2026-10-01/ato"
++        for numero in self.casos([cnj, carf, carf_antigo, site]):
 +            self.cataloga("decisao-administrativa")
 +            self.grava_ficha(ato=f"Processo {numero}")
 +            self.passa()
