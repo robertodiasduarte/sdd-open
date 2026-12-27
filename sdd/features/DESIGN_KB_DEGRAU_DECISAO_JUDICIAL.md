@@ -48,7 +48,7 @@
 | exemplo normativo | um ato fictício com ficha, apoio de uma regra | Markdown |
 | `gate.sh` | 3 casos bons e 9 ruins a mais: 10 aceitas, 26 rejeitadas | bash 3.2 |
 | `references/`, `SKILL.md` | os dois grupos de fonte, a tabela do teto, a ficha nos modos, a tradução das mensagens | Markdown |
-| testes | 36 testes `test_f93_at001_` a `test_f93_at013_`, na suíte do Open e na cópia do starter | unittest |
+| testes | 37 testes `test_f93_at001_` a `test_f93_at013_`, na suíte do Open e na cópia do starter | unittest |
 
 ---
 
@@ -165,7 +165,7 @@ exigência não some quando o ato vira `superada`.
 grava os testes e os vê falhar no código atual; as outras leem o trecho do seu arquivo, revisam linha a linha contra o
 DEFINE e aplicam só ele: `git apply --include='<arquivo>' sdd/anexos/F93/s1-prototipo.patch`.
 
-**Rationale:** o texto já foi provado junto (gate verde, 36 testes, 11 bases iguais), e 25 agentes não o reinventam de 25 jeitos.
+**Rationale:** o texto já foi provado junto (gate verde, 37 testes, 11 bases iguais), e 25 agentes não o reinventam de 25 jeitos.
 
 **Alternatives Rejected:**
 1. Todo o código em Code Patterns - 1.500 linhas dentro do DESIGN.
@@ -213,7 +213,7 @@ Comandos a partir de `tests/`: `python3 -B -m unittest test_sdd_kb_normativo.Ato
 
 | Tarefa | Está pronta quando |
 |---|---|
-| 1 | os 36 testes `test_f93_` são encontrados; no código atual, 35 falham e só `test_f93_at010_catalogo_segue_com_8_colunas` passa (é não regressão). O vermelho aqui é o esperado: marque a tarefa e escreva a contagem no commit. Dos testes antigos, só `test_example_passes_with_pending_warning` fica vermelho, até a tarefa 8 |
+| 1 | os 37 testes `test_f93_` são encontrados; no código atual, 36 falham e só `test_f93_at010_catalogo_segue_com_8_colunas` passa (é não regressão). O vermelho aqui é o esperado: marque a tarefa e escreva a contagem no commit. Dos testes antigos, só `test_example_passes_with_pending_warning` fica vermelho, até a tarefa 8 |
 | 2 | `test_f93_at007_apoio_aparece_na_celula_fonte_do_mapa` passa; `kb_normativo.py rule-map --check` continua `PASS` nas 11 bases de `sdd/kb/` |
 | 3 | verdes: todos os `at001` a `at009`, `at011_instrucao…`, `at013_quem…` e `at013_classificada_hoje…`; as 11 bases com a saída idêntica à do commit 342b6d9a |
 | 4 | `test_f93_at010_molde_da_ficha` |
@@ -246,7 +246,7 @@ N.A. — nenhum efeito persistente: só arquivos do repositório; `git revert` d
 | Arquivo novo fora do pacote | LM-037 | ✔ tratado | tarefa 25; o pacote sai do commit, então o gate roda depois dele |
 | Modo novo sem linha em `modos.tsv` | LM-053 | N.A. | a fatia não cria modo; o Pesquisar é a s2 |
 | Versão da skill em lugar esquecido | LM-061 | ✔ tratado | `git grep -nF '2.3.4' -- tests .agents/skills/sdd-kb`: tarefas 20 a 23; o `2.3.4` de `tests/test_f14_textos.py` é da `sdd-playbook` |
-| Expressão regular testada por um exemplo só | LM-062 | ✔ tratado | 5 documentos em 5 vizinhanças reprovam, e 4 números que não são documento passam (AT-005) |
+| Expressão regular testada por um exemplo só | LM-062 | ✔ tratado | 6 documentos em 5 vizinhanças reprovam, e 4 números que não são documento passam (AT-005) |
 | Ledger de outra frente | LM-083 | ✔ tratado | `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL.md` |
 | Troca do starter que deixa de casar | LM-088 | ✔ tratado | os 2 trechos de `scripts/starter/trocas/sdd-kb.md` não mudam |
 
@@ -296,14 +296,14 @@ if f["situacao"] == "superada" and not (fm.get("vigencia") or {}).get("ate"):
 ```python
 CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
                       r"|[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}"
-                      r"|(?=[a-z.]*\d)[0-9a-z]{2}\.[0-9a-z]{3}\.[0-9a-z]{3}/[0-9a-z]{4}-\d{2})(?!\d)")
+                      r"|(?=[A-Za-z.]*\d)[0-9A-Za-z]{2}\.[0-9A-Za-z]{3}\.[0-9A-Za-z]{3}/[0-9A-Za-z]{4}-\d{2})(?!\d)")
 ```
 
 Colado em letra, hífen, ponto ou sublinhado também reprova; só um dígito vizinho afasta, porque é assim que o número
-antigo de processo do CARF aparece. Em minúsculas, pede um dígito antes da barra, para não pegar endereço de site.
+antigo de processo do CARF aparece. Com letra minúscula, pede um dígito antes da barra, para não pegar endereço de site.
 
 A mensagem diz o arquivo e o conserto, nunca o número. Esta conferência vem **antes** de todas as outras da ficha e, quando
-acusa, é a única mensagem daquela ficha: as demais citam o conteúdo do arquivo, inclusive a de cabeçalho que não abre.
+acusa, é a única mensagem daquela ficha (se o número está no nome do arquivo, o nome sai coberto): as demais citam o conteúdo do arquivo, inclusive a de cabeçalho que não abre.
 
 ---
 
@@ -363,7 +363,7 @@ Rastreabilidade: o número no nome do teste é o do AT.
 | `AT-002` | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `if fm.get("status") == "confirmado" and not (f["vincula"]` | `if False and not (f["vincula"]` | ato entre as partes sustenta `confirmado` |
 | `AT-003` | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `if f["situacao"] == "superada" and not (fm.get("vigencia")` | `if False and not (fm.get("vigencia")` | regra aberta sobre ato superado passa |
 | `AT-004` | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `if k not in FICHA_CAMPOS:` | `if False:` | `regra_afetada` digitado errado passa |
-| `AT-005` | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `if CPF_CNPJ.search(texto):` | `if False:` | CPF na ficha passa |
+| `AT-005` | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `if CPF_CNPJ.search(f"{path.name}\n{texto}"):` | `if False:` | CPF na ficha passa |
 | `AT-006` | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `elif not (do_ato - {rid}) &` | `elif False and not (do_ato - {rid}) &` | regra suspensa sem conflito passa |
 | `AT-007` | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `elif a == fid:` | `elif False:` | apoio igual à fonte passa |
 | `AT-008` | `.agents/skills/sdd-kb/scripts/validate_kb.py` | `if f.get("vinculada_a"):` | `if False:` | solução vinculada vira fonte |

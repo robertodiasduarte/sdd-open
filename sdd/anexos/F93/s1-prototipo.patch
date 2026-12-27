@@ -790,7 +790,7 @@ index 341ddf6..39d224b 100644
              _cell(fm.get("regra")),
              f"{_cell(vig.get('de'))} → {_cell(vig.get('ate')) if vig.get('ate') else SEM_TERMO_FINAL}",
 diff --git a/.agents/skills/sdd-kb/scripts/validate_kb.py b/.agents/skills/sdd-kb/scripts/validate_kb.py
-index 756e35f..07cbbbd 100644
+index 756e35f..611d640 100644
 --- a/.agents/skills/sdd-kb/scripts/validate_kb.py
 +++ b/.agents/skills/sdd-kb/scripts/validate_kb.py
 @@ -17,6 +17,11 @@ marked PENDENTE DE REVISÃO and a rule whose `implementacao` has no `teste`, or
@@ -819,7 +819,7 @@ index 756e35f..07cbbbd 100644
 +# address such as www.abc.com/2026-10 would match.
 +CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
 +                      r"|[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}"
-+                      r"|(?=[a-z.]*\d)[0-9a-z]{2}\.[0-9a-z]{3}\.[0-9a-z]{3}/[0-9a-z]{4}-\d{2})(?!\d)")
++                      r"|(?=[A-Za-z.]*\d)[0-9A-Za-z]{2}\.[0-9A-Za-z]{3}\.[0-9A-Za-z]{3}/[0-9A-Za-z]{4}-\d{2})(?!\d)")
 +
 +
 +def _texto(v):
@@ -884,8 +884,8 @@ index 756e35f..07cbbbd 100644
 +    boas, lidas = {}, set()
 +    for path, fm, texto, erro in kn.read_fichas(root):
 +        lidas.add(path.stem)
-+        if CPF_CNPJ.search(texto):   # first and alone: the other messages quote what is in the file
-+            ok = fail(f"fontes/fichas/{path.name}: CPF or CNPJ in the record — remove it; cite only the number of the act")
++        if CPF_CNPJ.search(f"{path.name}\n{texto}"):   # first and alone: the other messages quote what is in the file
++            ok = fail(f"fontes/fichas/{CPF_CNPJ.sub('[…]', path.name)}: CPF or CNPJ in the record — remove it; cite only the number of the act")
 +        elif erro:
 +            ok = fail(f"fontes/fichas/{erro}")
 +        elif check_ficha(path, fm, texto, catalogo):
@@ -1012,7 +1012,7 @@ index 45e1fae..43a75f7 100644
  REGRA = "rules/UB12-10-CRT3.md"
  
 diff --git a/tests/test_sdd_kb_normativo.py b/tests/test_sdd_kb_normativo.py
-index 0f523a9..c5511be 100644
+index 0f523a9..c409d3e 100644
 --- a/tests/test_sdd_kb_normativo.py
 +++ b/tests/test_sdd_kb_normativo.py
 @@ -11,6 +11,7 @@ do que a skill entrega.
@@ -1040,7 +1040,7 @@ index 0f523a9..c5511be 100644
          mapas = {k: v for k, v in json.loads(semente.read_text(encoding="utf-8"))["arquivos"].items()
                   if k.endswith("/RULE_MAP.md")}  # "em vigor" no texto das normas é da norma, não do rótulo
          # a semente é só da sdd-nbc-review: as bases rtc-* (F87) passam pelo --check acima, mas não entram nela
-@@ -598,5 +598,479 @@ class RuleMapVigencia(unittest.TestCase):
+@@ -598,5 +598,484 @@ class RuleMapVigencia(unittest.TestCase):
          self.assertEqual(achados, [])
  
  
@@ -1247,7 +1247,7 @@ index 0f523a9..c5511be 100644
 +        docs = ["-".join([".".join(["123", "456", "789"]), "09"]),
 +                "-".join(["/".join([".".join(["12", "345", "678"]), "0001"]), "95"]),
 +                "-".join(["/".join([".".join(["12", "ABC", "345"]), "01DE"]), "35"])]
-+        docs += [docs[2].lower(), "-".join(["/".join([".".join(["AB", "CDE", "FGH"]), "0001"]), "10"])]
++        docs += [docs[2].lower(), docs[2].replace("ABC", "aBc"), "-".join(["/".join([".".join(["AB", "CDE", "FGH"]), "0001"]), "10"])]
 +        # colado em letra, hífen, ponto ou sublinhado também é o documento de alguém
 +        for doc, antes, depois in self.casos([(d, a, b) for d in docs for a, b in (
 +                (" ", "."), ("titular-", "-filial"), ("cpf", "x"), ("n.", "."), ("_", "_"))]):
@@ -1265,6 +1265,11 @@ index 0f523a9..c5511be 100644
 +            self.cataloga("decisao-judicial")
 +            self.grava_ficha(texto=texto)
 +            self.assertNotIn(cpf, self.reprova(r"ATO-FICT-1\.md: CPF or CNPJ in the record — remove it"))
++
++    def test_f93_at005_numero_no_nome_do_arquivo_sai_coberto(self):
++        cpf = "-".join([".".join(["123", "456", "789"]), "09"])
++        self.grava_ficha(sid=cpf)
++        self.assertNotIn(cpf, self.reprova(r"fontes/fichas/\[…\]\.md: CPF or CNPJ in the record — remove it"))
 +
 +    def test_f93_at005_numero_de_processo_passa(self):
 +        cnj = "-".join(["0001234", ".".join(["56", "2026", "4", "01", "3400"])])
