@@ -24,6 +24,7 @@ sdd/kb/<slug>/
 ├── patterns/           ← + linha "Vale para:" no cabeçalho
 ├── rules/              ← regra atômica com vigência (obrigatório, ≥ 1)
 ├── fontes/CATALOGO.md  ← cada documento citado (obrigatório)
+├── fontes/fichas/      ← uma ficha por decisão ou solução de consulta (quando houver)
 ├── tabelas/AAAA-MM-DD/ ← valores por vigência (quando houver)
 ├── casos/              ← entrada → resultado esperado (quando houver)
 └── RULE_MAP.md         ← gerado a partir de rules/ (obrigatório)
@@ -42,18 +43,59 @@ Uma regra por arquivo, com id estável — nunca reaproveitar nem renumerar. Fro
 | `regra` | sim | id estável (ex.: o id da NT, `UB12-10`, ou um id próprio) |
 | `vigencia.de` / `vigencia.ate` | `de` sim | datas reais do calendário; `ate: null` quando não há termo final |
 | `fonte.id` / `fonte.localizador` | sim | id do catálogo + página, artigo ou seção |
-| `status` | sim | `confirmado` · `premissa` (interpretação sem texto explícito) · `nao-confirmado` |
+| `apoio` | não | ids do catálogo que reforçam a regra, além da `fonte`; não muda o status |
+| `status` | sim | `confirmado` (obriga a administração tributária) · `premissa` (interpretação sem texto explícito, ou ato que não obriga a administração ou ainda pode mudar) · `nao-confirmado` |
 | `conflito_com` | não | ids de regras ou de fontes em conflito; explicar no `index.md` |
 | `implementacao` / `teste` | não | onde o software implementa (`scripts/engine.py:vbc`) e o **caminho do arquivo de teste** a partir da raiz do projeto, com sufixo `:`/`::` opcional (`tests/test_engine.py::test_vbc`) — não um comando; o `--strict` confere que o arquivo existe e que regra implementada tem teste |
 | `severidade` / `codigo` | não | E/A/I e código de rejeição, quando a regra é de validação |
 
 **Mudou a regra? Não edite o passado.** Feche a regra antiga com `ate:` e crie outra a partir da nova data. O histórico continua respondendo por notas antigas.
 
-**`confirmado` exige degrau normativo.** Regra cuja única fonte é `doutrina` ou `pratica-propria` não pode ser `confirmado` — o validador reprova. A honestidade passa a ser da estrutura, não só de quem redige.
+**`confirmado` exige norma, ou ato que obrigue a administração.** Regra cuja fonte é `orientacao-oficial`, `doutrina` ou `pratica-propria` não pode ser `confirmado`, e a que se apoia em decisão ou solução de consulta segue o teto da seção seguinte — o validador reprova. A honestidade passa a ser da estrutura, não só de quem redige.
+
+## Atos que interpretam ou afastam norma (`fontes/fichas/`)
+
+Decisão judicial, acórdão do CARF e solução de consulta não têm força pelo tipo: a mesma palavra "decisão" serve para a que obriga o fisco inteiro e para a que só vale entre duas partes. Por isso cada ato ganha uma **ficha** curta, `fontes/fichas/<id do catálogo>.md` (molde `FICHA_TEMPLATE.md`, até 80 linhas), que responde a duas perguntas: **quem ele obriga** (`vincula`) e **se ainda vale** (`situacao`).
+
+- `decisao-judicial` e `decisao-administrativa` sem ficha: o validador reprova.
+- `solucao-de-consulta` sem ficha: só avisa, porque o tipo é mais antigo que a ficha.
+- `orientacao-oficial` (perguntas e respostas, comunicado, notícia de órgão público) não tem ficha. Se a resposta cita a norma, a norma é a `fonte` e a orientação é o `apoio`.
+
+O ato que é a `fonte` da regra limita o status dela:
+
+| Ato que sustenta a regra | Status máximo |
+|---|---|
+| `vincula: administracao` e `situacao: vigente` | `confirmado` |
+| `vincula: julgadores` ou `partes` | `premissa` |
+| `situacao: recorrivel` ou `provisoria` | `premissa` |
+| `situacao: superada` | só regra encerrada (`vigencia.ate`); `confirmado` se obrigava a administração |
+| `orientacao-oficial` | `premissa` |
+
+`confirmado` quer dizer "obriga a administração tributária". Não é previsão do que a Justiça decidirá, e `premissa` não quer dizer que a decisão está errada.
+
+Onde costumam cair os casos comuns, para a pessoa conferir e decidir:
+
+| Ato | `vincula` | Onde está escrito |
+|---|---|---|
+| Decisão definitiva do STF em controle concentrado; súmula vinculante | `administracao` | Constituição, arts. 102, § 2º, e 103-A |
+| Repercussão geral ou recurso repetitivo com manifestação da PGFN | `administracao` | Lei 10.522/2002, arts. 19 e 19-A |
+| Repercussão geral ou recurso repetitivo sem essa manifestação | `julgadores` | os mesmos artigos, que exigem a manifestação |
+| Solução de Consulta Cosit e Solução de Divergência | `administracao` | IN RFB 2.058/2021 (a) |
+| Súmula do CARF com ato do Ministro da Fazenda | `administracao` | Regimento Interno do CARF (a) |
+| Súmula do CARF sem esse ato | `julgadores` | Regimento Interno do CARF (a) |
+| Acórdão de turma, do CARF ou de tribunal | `partes` | vale para quem está no processo |
+
+(a) Texto não relido na fonte oficial em 2026-12-27: os sites não abriram para leitura automática. Confira a redação atual do artigo antes de escrever `base_do_vinculo`.
+
+**Decisão que suspende ou afasta uma regra** (`efeito`) lista a regra em `regras_afetadas`, e a regra declara o ato em `conflito_com`: as duas pontas se citam, e o validador reprova quando só a ficha fala.
+
+**Solução de consulta vinculada** repete uma da Cosit: `vinculada_a` traz o id dela no catálogo. A da Cosit é a `fonte`; a vinculada entra em `apoio`.
+
+**Quem classifica é a pessoa.** `classificada_por` e `classificada_em` dizem quem decidiu e quando; o validador confere a coerência da ficha, não o mérito. Ficha sem nome de parte, CPF ou CNPJ; processo em segredo de justiça não entra. O validador só reconhece CPF e CNPJ formatados: o nome fica com a revisão.
 
 ## Catálogo de fontes (`fontes/CATALOGO.md`)
 
-Uma linha por documento: id, documento, degrau, versão, origem (URL oficial), data de captura, arquivo e SHA-256. **A data do arquivo e o nome não provam vigência**: a versão e o hash provam qual texto foi lido. Guardou o arquivo em `fontes/`? O validador recalcula o SHA-256 e reprova se o arquivo mudou — versão nova é linha nova, com id novo. Calcule com `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py sha sdd/kb/<slug>/fontes/<arquivo>`.
+Uma linha por documento: id, documento, degrau (o tipo da fonte, ver [sourcing.md](sourcing.md)), versão, origem (URL oficial), data de captura, arquivo e SHA-256. **A data do arquivo e o nome não provam vigência**: a versão e o hash provam qual texto foi lido. Guardou o arquivo em `fontes/`? O validador recalcula o SHA-256 e reprova se o arquivo mudou — versão nova é linha nova, com id novo. Calcule com `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py sha sdd/kb/<slug>/fontes/<arquivo>`.
 
 ## Conflitos entre fontes
 
@@ -69,7 +111,7 @@ Entrada e resultado esperado de uma regra (molde `CASO_TEMPLATE.json`), com `dat
 
 ## RULE_MAP
 
-`python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/<slug>` gera o `RULE_MAP.md`: cada regra com vigência, fonte (documento · localizador · degrau), status, conflito, implementação, teste, severidade e código. Não edite à mão — o validador compara com o gerado.
+`python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/<slug>` gera o `RULE_MAP.md`: cada regra com vigência, fonte (documento · localizador · degrau · apoio, se houver), status, conflito, implementação, teste, severidade e código. Não edite à mão — o validador compara com o gerado.
 
 Sem `ate`, a célula Vigência diz "<de> → sem termo final": repete o arquivo da regra e não afirma que ela vale hoje (o mapa não lê relógio, para continuar igual byte a byte em qualquer data). Uma legenda fixa, entre o título e a tabela, lembra que `premissa` e `nao-confirmado` não se aplicam sem ressalva escrita. Para saber se uma regra vale numa data, compare a data do fato com `de` e `ate`.
 
