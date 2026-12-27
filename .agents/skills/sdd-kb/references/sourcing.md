@@ -26,7 +26,9 @@ Todo conteúdo de KB vem de uma destas três, e cada uma se declara de um jeito:
 
 ## Em norma, a origem tem degrau
 
-Em domínio normativo (`perfil: normativo`), "documentação oficial" é largo demais: a Emenda Constitucional e o artigo de blog não podem cair no mesmo balde. A escada, do degrau mais forte ao mais fraco:
+Em domínio normativo (`perfil: normativo`), "documentação oficial" é largo demais: a Emenda Constitucional e o artigo de blog não podem cair no mesmo balde. As fontes ficam em dois grupos, e o que sobra não confirma regra.
+
+**Normas**, do degrau mais forte ao mais fraco:
 
 | Degrau | O que entra |
 |---|---|
@@ -36,14 +38,28 @@ Em domínio normativo (`perfil: normativo`), "documentação oficial" é largo d
 | `decreto` | decretos e regulamentos |
 | `ato-normativo` | resoluções (inclusive CGSN), instruções normativas, portarias |
 | `ato-tecnico` | notas técnicas, informes técnicos, manuais oficiais, atos conjuntos |
-| `solucao-de-consulta` | respostas da administração tributária a consulta formal |
+
+**Atos que interpretam, suspendem ou afastam norma.** Não há ordem entre eles: a força de cada um está na ficha (`fontes/fichas/<id>.md`), que diz quem ele obriga e se ainda vale:
+
+| Tipo | O que entra |
+|---|---|
+| `solucao-de-consulta` | Solução de Consulta e Solução de Divergência, federais, estaduais ou municipais |
+| `decisao-judicial` | decisão de qualquer instância: STF, STJ, tribunais e primeiro grau |
+| `decisao-administrativa` | súmula ou acórdão do CARF, decisão de DRJ, de tribunal administrativo estadual ou municipal |
+
+**Não confirmam regra**, por mais úteis que sejam:
+
+| Tipo | O que entra |
+|---|---|
+| `orientacao-oficial` | perguntas e respostas, comunicado e notícia de órgão público |
 | `doutrina` | artigo, livro, curso, reportagem, parecer de terceiro |
 | `pratica-propria` | o que o escritório faz e já verificou na prática |
 
-Duas regras derivam da escada:
+Três regras derivam dos grupos:
 
 1. **Conflito se resolve citando os dois degraus, não escolhendo em silêncio.** Registre o conflito; diga o que a base adota e por quê.
-2. **Regra sustentada só por `doutrina` ou `pratica-propria` não é `confirmado`.** É `nao-confirmado` até alguém achar o texto normativo — o validador reprova o contrário.
+2. **Regra sustentada só por `doutrina` ou `pratica-propria` não é `confirmado`.** É `nao-confirmado` até alguém achar o texto normativo — o validador reprova o contrário. Sustentada só por `orientacao-oficial`, é no máximo `premissa`.
+3. **Regra sustentada por um ato segue a ficha dele.** Só o que obriga a administração tributária e está vigente chega a `confirmado`; a tabela completa está em [normativo.md](normativo.md).
 
 E uma que vale sempre: **a data do arquivo e o nome não provam vigência.** Um PDF chamado `nt-2025.002-v1.51.pdf`, baixado ontem, pode ser a versão de três meses atrás. O que prova qual texto foi lido é a versão declarada, a data de captura e o SHA-256 do arquivo — por isso eles moram no `fontes/CATALOGO.md`. Detalhes em [normativo.md](normativo.md).
 
