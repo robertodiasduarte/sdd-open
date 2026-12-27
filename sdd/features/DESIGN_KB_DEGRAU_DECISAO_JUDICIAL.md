@@ -207,7 +207,7 @@ DEFINE e aplicam só ele: `git apply --include='<arquivo>' sdd/anexos/F93/s1-pro
 
 **Total Files:** 25
 
-### Verificação por tarefa
+## Verificação por tarefa
 
 Comandos a partir de `tests/`: `python3 -B -m unittest test_sdd_kb_normativo.AtosInterpretativos.<teste>` (sem `-k` amplo).
 

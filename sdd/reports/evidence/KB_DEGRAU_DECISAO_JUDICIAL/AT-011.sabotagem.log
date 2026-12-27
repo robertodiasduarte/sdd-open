@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at011_
+# sabotagem: .agents/skills/sdd-kb/evals/cases.json: «"id": "ingerir-instrucao-no-ato"» → «"id": "ingerir-outro"» (cópia de HEAD 03c6c987)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_f93_at011_texto_do_ato_e_dado_na_skill_e_nos_casos (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at011_texto_do_ato_e_dado_na_skill_e_nos_casos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.dvexfF/copia/tests/test_sdd_kb_normativo.py", line 1023, in test_f93_at011_texto_do_ato_e_dado_na_skill_e_nos_casos
+    self.assertEqual([(c["type"], c["seguranca"]) for c in do_ato], [("negative_control", "S18")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [('negative_control', 'S18')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('negative_control', 'S18')
+
+- []
++ [('negative_control', 'S18')]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.314s
+
+FAILED (failures=1)
+[exit=1]

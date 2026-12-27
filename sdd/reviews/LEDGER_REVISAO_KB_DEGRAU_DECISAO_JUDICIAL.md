@@ -24,3 +24,12 @@ Rodada D3 sobre os consertos da D2, com os mesmos modelos: nenhum achado grave. 
 | R1 | MED | REBATIDA_EVIDENCIA | rodada=D3 | nesta gramática `null` é "campo sem valor", igual a não escrever a linha: `parse_frontmatter` devolve `None` nos dois casos, o `RULE_TEMPLATE.md` ensina `null`, e o `sanitize_rule` já aceita `conflito_com: null` do mesmo jeito (`if cc is not None and …`). Nenhum id se perde, então nenhuma trava é desligada; reprovar só o `apoio` criaria duas regras para o mesmo sinal | nao | EXTERNAL_REVIEW_20261227-153825 |
 revisor2: dispensado rodada=D3 — sem superfície de risco (regra antiga: 148 KB (limiar 120))
 concluída: rodada=D3 design_sha256=c05da20d994a706cb0541a1e70763cfeb6b6bbc0f10dc957eb05da08fe3c4106 EXTERNAL_REVIEW_20261227-153825
+
+## Revisão do código
+
+Rodada 1 sobre o código final do Build (depois do conserto do achado A1 do avaliador), com os mesmos modelos: nenhum achado, e o auditor
+não acrescentou nenhum. Custo: US$ 0,2673. Total da frente até aqui: US$ 0,8415. Depois dela só mudaram documentos: um título do DESIGN
+(`###` virou `##`, para o conferidor antigo não ler a tabela de verificação como dependência) e uma frase do DEFINE.
+
+sem achados: rodada=1 EXTERNAL_REVIEW_20261227-170304
+revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 26 arquivos (limiar 8))

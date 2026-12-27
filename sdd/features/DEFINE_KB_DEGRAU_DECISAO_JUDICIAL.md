@@ -244,7 +244,7 @@ antes da publicação, e de novo no CI da tag (Linux, macOS e Windows).
 | Technical | o motor dos revisores gera o RULE_MAP numa pasta só com `rules/` e o catálogo | o `render_rule_map` não pode depender das fichas |
 | Compatibilidade | catálogo com 8 colunas exatas; RULE_MAP sem `apoio` igual | a ficha é arquivo à parte |
 | Pacote | arquivo novo no `MANIFEST.txt`; versão 2.4.0 em `SKILL.md`, `evals/cases.json` e `CHANGELOG.md`; a cópia do teste em `scripts/starter/raiz/tests/`; nenhum `sdd/bin/` novo em texto que vai ao starter | `check-versions`, `publish-gate` e `test_gerar_starter` no gate |
-| Repositório público | exemplo fictício; sem nome de parte, CPF, CNPJ, 11 dígitos seguidos ou caminho da máquina; número de teste montado em pedaços | `publish-gate` no gate |
+| Repositório público | exemplo fictício; sem nome de parte, sem documento de pessoa ou empresa, sem sequência de 11 dígitos e sem caminho da máquina; número de teste montado em pedaços | `publish-gate` no gate |
 | Mensagens | o validador fala inglês (exceção declarada em `docs/cli-conventions.md`); a skill traduz | `references/como-falar.md` ganha as traduções |
 
 ---
