@@ -490,10 +490,11 @@ corte: v2.31.1
 
 ## F93 Jurisprudência, CARF, soluções de consulta e FAQ oficial nas bases normativas
 - features: KB_DEGRAU_DECISAO_JUDICIAL
-- proxima: /sdd-new-session e /sdd-define da s1 (tipos, ficha do ato e travas no validador) a partir do anexo plano-atos-interpretativos; depois s2 modo Pesquisar, s3 motor dos revisores, s4 bases existentes; a base da F103 precisa da s1
+- proxima: /sdd-define da s1 (tipos, ficha do ato e travas no validador) na branch da frente, em pipeline autônomo a partir do anexo plano-atos-interpretativos; a base da F103 espera a s1
 - por que: a sdd-kb só cataloga norma: decisão judicial, CARF e FAQ não têm tipo, solução de consulta superada passa por certa, decisão provisória fica como confirmado (caso real: STF, ADI 8.053 e 8.071, catalogada como constituicao) e nenhum passo da skill pesquisa os atos
 - prioridade: alta
 - esforco: girafa
+- branch: kb-atos-interpretativos
 
 ## F94 Conferência de versões aponta o teste preso ao número antigo
 - features: VERSAO_ANTIGA_NOS_TESTES
