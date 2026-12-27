@@ -794,6 +794,25 @@ class AtosInterpretativos(unittest.TestCase):
         self.assertRegex(out, r"ATO-FICT-2\.md: vincula 'todos'")
         self.assertNotIn("Errno", out)
 
+    def test_f93_at004_marcacao_sem_espaco_tambem_reprova(self):
+        for campo, valor in self.casos([(c, v) for c in ("orgao", "ambito", "ato", "classificada_por")
+                                        for v in ("{\u2026}", "{campo}", "Ato {n} de 2026")]):
+            self.cataloga("decisao-judicial")
+            self.grava_ficha(**{campo: valor})
+            self.reprova(rf"ATO-FICT-1\.md: {campo} missing or not filled in")
+
+    def test_f93_at004_vinculo_por_preencher_nao_sustenta_confirmado(self):
+        for valor in self.casos(["{artigo}", "{\u2026}"]):
+            self.ato(status="confirmado", vincula="administracao", situacao="vigente", base_do_vinculo=valor)
+            self.reprova(r"ATO-FICT-1\.md: vincula administracao without base_do_vinculo")
+
+    def test_f93_at004_titulo_do_molde_por_preencher_reprova(self):
+        titulo = [l for l in (SKILL / "assets" / "FICHA_TEMPLATE.md").read_text(encoding="utf-8").splitlines()
+                  if l.startswith("# ")][0]
+        self.cataloga("decisao-judicial")
+        self.grava_ficha(texto=ficha_md() + "\n" + titulo.replace("{assunto em uma linha}", "um assunto") + "\n")
+        self.reprova(r"ATO-FICT-1\.md.*placeholder")
+
     def test_f93_at004_limite_exato_bom_e_crlf_passam(self):
         t = ficha_md()
         cheia = t + "linha\n" * (80 - len(t.splitlines()))

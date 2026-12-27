@@ -17,7 +17,7 @@ regras_afetadas: []
 vinculada_a: null
 ---
 
-# {ato}: {assunto em uma linha}
+# {o ato}: {assunto em uma linha}
 
 ## O que decidiu
 

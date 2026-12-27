@@ -201,8 +201,9 @@ CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
 
 
 def _texto(v):
-    """A filled text field: a string that is neither empty, nor a dash, nor a {placeholder} left from the template."""
-    return isinstance(v, str) and v.strip() not in VAZIO and not PLACEHOLDER.search(v)
+    """A filled text field: a string that is neither empty, nor a dash, nor has a {placeholder} left in it. Any braces
+    count here: PLACEHOLDER lets {campo} go, for the prose of the bases that already exist."""
+    return isinstance(v, str) and v.strip() not in VAZIO and not re.search(r"\{[^{}]*\}", v)
 
 
 def _lista_de_ids(v):
