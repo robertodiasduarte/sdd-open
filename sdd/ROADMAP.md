@@ -488,12 +488,12 @@ corte: v2.31.1
 - prioridade: baixa
 - esforco: formiga
 
-## F93 Degrau de decisão judicial nas bases normativas
+## F93 Jurisprudência, CARF, soluções de consulta e FAQ oficial nas bases normativas
 - features: KB_DEGRAU_DECISAO_JUDICIAL
-- proxima: /sdd-brainstorm; caso real na KB reforma-tributaria-consumo da RDD (fontes/CATALOGO.md, STF-ADI8053-HOMOLOGACAO-2026-12-21)
-- por que: o catálogo da sdd-kb não tem degrau para decisão judicial: na RDD, a homologação do STF de 21/12/2026 (ADI 8.053 e 8.071), que suspende ADCT e LC 214, teve de entrar como constituicao; decidir degrau próprio, posição na ordem de força, efeito vinculante/erga omnes e decisão precária (ad referendum, liminar)
-- prioridade: média
-- esforco: formiga
+- proxima: /sdd-new-session e /sdd-define da s1 (tipos, ficha do ato e travas no validador) a partir do anexo plano-atos-interpretativos; depois s2 modo Pesquisar, s3 motor dos revisores, s4 bases existentes; a base da F103 precisa da s1
+- por que: a sdd-kb só cataloga norma: decisão judicial, CARF e FAQ não têm tipo, solução de consulta superada passa por certa, decisão provisória fica como confirmado (caso real: STF, ADI 8.053 e 8.071, catalogada como constituicao) e nenhum passo da skill pesquisa os atos
+- prioridade: alta
+- esforco: girafa
 
 ## F94 Conferência de versões aponta o teste preso ao número antigo
 - features: VERSAO_ANTIGA_NOS_TESTES
