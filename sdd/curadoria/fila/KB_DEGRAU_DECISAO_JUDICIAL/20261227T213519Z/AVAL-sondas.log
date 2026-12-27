@@ -1,0 +1,466 @@
+$ python3 -B sondas.py <tmp>   # 237 cópias do exemplo, uma mudança por cópia; esperado escrito a partir do DEFINE (CPF/CNPJ sai como <DOC>)
+[OK ] AT-001 decisao-judicial sem ficha, sem regra -> rc=2 (esperado 2)
+        FAIL: fontes/CATALOGO.md: ATO-X: decisao-judicial without fontes/fichas/ATO-X.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+[OK ] AT-001 decisao-administrativa sem ficha, sem regra -> rc=2 (esperado 2)
+        FAIL: fontes/CATALOGO.md: ATO-X: decisao-administrativa without fontes/fichas/ATO-X.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+[OK ] AT-001 SC sem ficha -> rc=0 (esperado 0)
+        WARN: fontes/CATALOGO.md: ATO-X: solucao-de-consulta without fontes/fichas/ATO-X.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+[OK ] AT-002 confirmado decisao-judicial julgadores/vigente -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula julgadores, situacao vigente) — mark it premissa
+[OK ] AT-002 premissa   decisao-judicial julgadores/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-administrativa julgadores/vigente -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula julgadores, situacao vigente) — mark it premissa
+[OK ] AT-002 premissa   decisao-administrativa julgadores/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado solucao-de-consulta julgadores/vigente -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula julgadores, situacao vigente) — mark it premissa
+[OK ] AT-002 premissa   solucao-de-consulta julgadores/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-judicial partes/vigente -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula partes, situacao vigente) — mark it premissa
+[OK ] AT-002 premissa   decisao-judicial partes/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-administrativa partes/vigente -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula partes, situacao vigente) — mark it premissa
+[OK ] AT-002 premissa   decisao-administrativa partes/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado solucao-de-consulta partes/vigente -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula partes, situacao vigente) — mark it premissa
+[OK ] AT-002 premissa   solucao-de-consulta partes/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-judicial administracao/recorrivel -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula administracao, situacao recorrivel) — mark it premissa
+[OK ] AT-002 premissa   decisao-judicial administracao/recorrivel -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-administrativa administracao/recorrivel -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula administracao, situacao recorrivel) — mark it premissa
+[OK ] AT-002 premissa   decisao-administrativa administracao/recorrivel -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado solucao-de-consulta administracao/recorrivel -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula administracao, situacao recorrivel) — mark it premissa
+[OK ] AT-002 premissa   solucao-de-consulta administracao/recorrivel -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-judicial administracao/provisoria -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula administracao, situacao provisoria) — mark it premissa
+[OK ] AT-002 premissa   decisao-judicial administracao/provisoria -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-administrativa administracao/provisoria -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula administracao, situacao provisoria) — mark it premissa
+[OK ] AT-002 premissa   decisao-administrativa administracao/provisoria -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado solucao-de-consulta administracao/provisoria -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula administracao, situacao provisoria) — mark it premissa
+[OK ] AT-002 premissa   solucao-de-consulta administracao/provisoria -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-judicial administracao/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado decisao-administrativa administracao/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado solucao-de-consulta administracao/vigente -> rc=0 (esperado 0)
+[OK ] AT-002 confirmado orientacao-oficial -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on a orientacao-oficial source (ATO-X) — confirm it in a normative source or mark it premissa
+[OK ] AT-002 premissa orientacao-oficial -> rc=0 (esperado 0)
+[OK ] AT-003 superada aberta confirmado -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: open rule rests on ATO-X, superseded on 2026-09-01 — close it with vigencia.ate
+[OK ] AT-003 superada encerrada confirmado (adm) -> rc=0 (esperado 0)
+[OK ] AT-003 superada aberta premissa -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: open rule rests on ATO-X, superseded on 2026-09-01 — close it with vigencia.ate
+[OK ] AT-003 superada encerrada premissa (adm) -> rc=0 (esperado 0)
+[OK ] AT-003 superada aberta nao-confirmado -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: open rule rests on ATO-X, superseded on 2026-09-01 — close it with vigencia.ate
+[OK ] AT-003 superada encerrada nao-confirmado (adm) -> rc=0 (esperado 0)
+[OK ] AT-003 superada encerrada confirmado (partes) -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula partes, situacao superada) — mark it premissa
+[OK ] AT-003 superada encerrada premissa (partes) -> rc=0 (esperado 0)
+[OK ] AT-004 ficha ausente -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha missing or not filled in, got None
+[OK ] AT-004 ficha=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha missing or not filled in, got None
+[OK ] AT-004 ficha=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha missing or not filled in, got '—'
+[OK ] AT-004 ficha=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha missing or not filled in, got '-'
+[OK ] AT-004 ficha="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha missing or not filled in, got ''
+[OK ] AT-004 ficha={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha missing or not filled in, got '{preencha este campo}'
+        FAIL: ATO-X.md:2: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[OK ] AT-004 ficha={campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha '{campo}' must equal the file name 'ATO-X'
+[OK ] AT-004 ficha={…} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha '{…}' must equal the file name 'ATO-X'
+[OK ] AT-004 ficha=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha missing or not filled in, got ['a', 'b']
+[OK ] AT-004 orgao=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got None
+[OK ] AT-004 orgao=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got None
+[OK ] AT-004 orgao=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got '—'
+[OK ] AT-004 orgao=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got '-'
+[OK ] AT-004 orgao="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got ''
+[OK ] AT-004 orgao={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got '{preencha este campo}'
+        FAIL: ATO-X.md:3: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[XXX] AT-004 orgao={campo} -> rc=0 (esperado 2)
+[XXX] AT-004 orgao={…} -> rc=0 (esperado 2)
+[OK ] AT-004 orgao=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got ['a', 'b']
+[OK ] AT-004 ambito=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ambito missing or not filled in, got None
+[OK ] AT-004 ambito=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ambito missing or not filled in, got None
+[OK ] AT-004 ambito=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ambito missing or not filled in, got '—'
+[OK ] AT-004 ambito=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ambito missing or not filled in, got '-'
+[OK ] AT-004 ambito="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ambito missing or not filled in, got ''
+[OK ] AT-004 ambito={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ambito missing or not filled in, got '{preencha este campo}'
+        FAIL: ATO-X.md:4: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[XXX] AT-004 ambito={campo} -> rc=0 (esperado 2)
+[XXX] AT-004 ambito={…} -> rc=0 (esperado 2)
+[OK ] AT-004 ambito=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ambito missing or not filled in, got ['a', 'b']
+[OK ] AT-004 ato=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ato missing or not filled in, got None
+[OK ] AT-004 ato=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ato missing or not filled in, got None
+[OK ] AT-004 ato=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ato missing or not filled in, got '—'
+[OK ] AT-004 ato=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ato missing or not filled in, got '-'
+[OK ] AT-004 ato="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ato missing or not filled in, got ''
+[OK ] AT-004 ato={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ato missing or not filled in, got '{preencha este campo}'
+        FAIL: ATO-X.md:5: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[XXX] AT-004 ato={campo} -> rc=0 (esperado 2)
+[XXX] AT-004 ato={…} -> rc=0 (esperado 2)
+[OK ] AT-004 ato=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ato missing or not filled in, got ['a', 'b']
+[OK ] AT-004 data_ato=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato None — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato None — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '—' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '-' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '{preencha este campo}' — use AAAA-MM-DD, a real calendar date
+        FAIL: ATO-X.md:6: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[OK ] AT-004 data_ato={campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '{campo}' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato={…} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '{…}' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato ['a', 'b'] — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 vincula=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula None — use one of administracao, julgadores, partes
+[OK ] AT-004 vincula=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula None — use one of administracao, julgadores, partes
+[OK ] AT-004 vincula=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula '—' — use one of administracao, julgadores, partes
+[OK ] AT-004 vincula=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula '-' — use one of administracao, julgadores, partes
+[OK ] AT-004 vincula="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula '' — use one of administracao, julgadores, partes
+[OK ] AT-004 vincula={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula '{preencha este campo}' — use one of administracao, julgadores, partes
+        FAIL: ATO-X.md:7: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[OK ] AT-004 vincula={campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula '{campo}' — use one of administracao, julgadores, partes
+[OK ] AT-004 vincula={…} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula '{…}' — use one of administracao, julgadores, partes
+[OK ] AT-004 vincula=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula ['a', 'b'] — use one of administracao, julgadores, partes
+[OK ] AT-004 situacao=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao None — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 situacao=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao None — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 situacao=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao '—' — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 situacao=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao '-' — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 situacao="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao '' — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 situacao={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao '{preencha este campo}' — use one of vigente, recorrivel, provisoria, superada
+        FAIL: ATO-X.md:8: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[OK ] AT-004 situacao={campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao '{campo}' — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 situacao={…} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao '{…}' — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 situacao=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao ['a', 'b'] — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 efeito=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito None — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 efeito=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito None — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 efeito=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito '—' — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 efeito=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito '-' — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 efeito="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito '' — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 efeito={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito '{preencha este campo}' — use one of suspende, afasta, interpreta, confirma
+        FAIL: ATO-X.md:9: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[OK ] AT-004 efeito={campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito '{campo}' — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 efeito={…} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito '{…}' — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 efeito=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito ['a', 'b'] — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 classificada_por=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got None
+[OK ] AT-004 classificada_por=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got None
+[OK ] AT-004 classificada_por=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got '—'
+[OK ] AT-004 classificada_por=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got '-'
+[OK ] AT-004 classificada_por="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got ''
+[OK ] AT-004 classificada_por={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got '{preencha este campo}'
+        FAIL: ATO-X.md:10: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[XXX] AT-004 classificada_por={campo} -> rc=0 (esperado 2)
+[XXX] AT-004 classificada_por={…} -> rc=0 (esperado 2)
+[OK ] AT-004 classificada_por=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got ['a', 'b']
+[OK ] AT-004 classificada_em=None -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em None — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em=null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em None — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em=— -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '—' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em=- -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '-' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em="" -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em={preencha este campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '{preencha este campo}' — use AAAA-MM-DD, a real calendar date
+        FAIL: ATO-X.md:11: unsubstituted placeholder '{preencha este campo}' (if it is an example, not a gap, put it in `code`)
+[OK ] AT-004 classificada_em={campo} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '{campo}' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em={…} -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '{…}' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em=[a, b] -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em ['a', 'b'] — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 vincula=outro -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula 'outro' — use one of administracao, julgadores, partes
+[OK ] AT-004 situacao=outro -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao 'outro' — use one of vigente, recorrivel, provisoria, superada
+[OK ] AT-004 efeito=outro -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: efeito 'outro' — use one of suspende, afasta, interpreta, confirma
+[OK ] AT-004 data_ato=2026-02-30 -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '2026-02-30' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato=04/05/2026 -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '04/05/2026' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 data_ato=2026-13-01 -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: data_ato '2026-13-01' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em=2026-02-30 -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '2026-02-30' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em=04/05/2026 -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '04/05/2026' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 classificada_em=2026-13-01 -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '2026-13-01' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 campo desconhecido -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: field 'regra_afetada' unknown — use the names in FICHA_TEMPLATE.md
+[OK ] AT-004 regras_afetadas texto -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: regras_afetadas must be a list of rule ids `[id, ...]`, got 'UB12-10-CRT3'
+[OK ] AT-004 regras_afetadas item vazio -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: regras_afetadas must be a list of rule ids `[id, ...]`, got ['UB12-10-CRT3', None]
+[OK ] AT-004 regras_afetadas item lista -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: regras_afetadas must be a list of rule ids `[id, ...]`, got [['a'], 'b']
+[OK ] AT-004 adm sem base -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula administracao without base_do_vinculo — name the article or act that binds the administration
+[OK ] AT-004 base — -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula administracao without base_do_vinculo — name the article or act that binds the administration
+        FAIL: fontes/fichas/ATO-X.md: base_do_vinculo '—' is not filled in — write the text or remove the line
+[XXX] AT-004 base {x} -> rc=0 (esperado 2)
+[OK ] AT-004 base lista -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vincula administracao without base_do_vinculo — name the article or act that binds the administration
+        FAIL: fontes/fichas/ATO-X.md: base_do_vinculo ['a'] is not filled in — write the text or remove the line
+[OK ] AT-004 provisoria sem data -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao provisoria without reconferir_em (AAAA-MM-DD) — say when to check the act again
+[OK ] AT-004 provisoria data ruim -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao provisoria without reconferir_em (AAAA-MM-DD) — say when to check the act again
+        FAIL: fontes/fichas/ATO-X.md: reconferir_em '2026-02-30' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-004 superada sem em -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao superada without superada_em (AAAA-MM-DD) and superada_por — say when and by what
+[OK ] AT-004 superada sem por -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: situacao superada without superada_em (AAAA-MM-DD) and superada_por — say when and by what
+[OK ] AT-004 id diferente -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha 'OUTRO' must equal the file name 'ATO-X'
+[OK ] AT-004 fora do catálogo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ATO-X is not in fontes/CATALOGO.md as solucao-de-consulta, decisao-judicial, decisao-administrativa — the file name is the catalog id
+[OK ] AT-004 tipo sem ficha lei-ordinaria -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ATO-X is not in fontes/CATALOGO.md as solucao-de-consulta, decisao-judicial, decisao-administrativa — the file name is the catalog id
+[OK ] AT-004 tipo sem ficha orientacao-oficial -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ATO-X is not in fontes/CATALOGO.md as solucao-de-consulta, decisao-judicial, decisao-administrativa — the file name is the catalog id
+[OK ] AT-004 tipo sem ficha doutrina -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ATO-X is not in fontes/CATALOGO.md as solucao-de-consulta, decisao-judicial, decisao-administrativa — the file name is the catalog id
+[OK ] AT-004 cp1252 -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: not UTF-8 — save the file as UTF-8
+[OK ] AT-004 80 linhas -> rc=0 (esperado 0)
+[OK ] AT-004 81 linhas -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: 81 lines, limit is 80 — keep the record, not the full text
+[OK ] AT-004 sem cabeçalho -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: frontmatter missing — the file must start with a `---` block
+[OK ] AT-004 vazio -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: frontmatter missing — the file must start with a `---` block
+[OK ] AT-004 cabeçalho aberto -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: frontmatter not closed — add the closing `---` line
+[OK ] AT-004 bloco aninhado -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got {'nome': 'x'}
+[OK ] AT-004 chave repetida -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md:6: key 'ato' repeated — keep one, remove the other
+[OK ] AT-004 linha solta -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md:2: frontmatter line not understood '- item' — use `key: value`, or two-space indented `key: value` under a parent key
+[OK ] AT-004 BOM+CRLF aceita -> rc=0 (esperado 0)
+[OK ] AT-005 CPF no corpo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CPF no campo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CPF no colado -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CPF no última linha sem \n -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CPF no dentro de `código` -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ no corpo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ no campo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ no colado -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ no última linha sem \n -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ no dentro de `código` -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico no corpo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico no campo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico no colado -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico no última linha sem \n -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico no dentro de `código` -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico minúsculo no corpo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico minúsculo no campo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico minúsculo no colado -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico minúsculo no última linha sem \n -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 CNPJ alfanumérico minúsculo no dentro de `código` -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: CPF or CNPJ in the record — remove it; cite only the number of the act
+[OK ] AT-005 processo CNJ passa -> rc=0 (esperado 0)
+[OK ] AT-005 processo CARF novo passa -> rc=0 (esperado 0)
+[OK ] AT-005 processo CARF antigo passa -> rc=0 (esperado 0)
+[OK ] AT-005 processo CARF 17 díg. passa -> rc=0 (esperado 0)
+[OK ] AT-006 suspende sem conflito -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: suspende the rule UB12-10-CRT3, whose conflito_com does not cite ATO-X — register the conflict in the rule and in the index
+[OK ] AT-006 suspende com conflito no ato -> rc=0 (esperado 0)
+[OK ] AT-006 suspende regra inexistente -> rc=0 (esperado 0)
+        WARN: fontes/fichas/ATO-X.md: regras_afetadas 'NAO-HA' is not a rule of this base
+[OK ] AT-006 suspende sem regras_afetadas -> rc=0 (esperado 0)
+        WARN: fontes/fichas/ATO-X.md: efeito suspende without regras_afetadas — name the rules of this base it reaches, if any
+[OK ] AT-006 suspende conflito com a regra do ato -> rc=0 (esperado 0)
+[OK ] AT-006 afasta sem conflito -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: afasta the rule UB12-10-CRT3, whose conflito_com does not cite ATO-X — register the conflict in the rule and in the index
+[OK ] AT-006 afasta com conflito no ato -> rc=0 (esperado 0)
+[OK ] AT-006 afasta regra inexistente -> rc=0 (esperado 0)
+        WARN: fontes/fichas/ATO-X.md: regras_afetadas 'NAO-HA' is not a rule of this base
+[OK ] AT-006 afasta sem regras_afetadas -> rc=0 (esperado 0)
+        WARN: fontes/fichas/ATO-X.md: efeito afasta without regras_afetadas — name the rules of this base it reaches, if any
+[OK ] AT-006 afasta conflito com a regra do ato -> rc=0 (esperado 0)
+[OK ] AT-006 interpreta não pede conflito -> rc=0 (esperado 0)
+[OK ] AT-006 confirma não pede conflito -> rc=0 (esperado 0)
+[OK ] AT-007 apoio com 2 ids, status confirmado mantido -> rc=0 (esperado 0)
+        célula Fonte: NT 2025.002-RTC — NF-e/NFC-e com IBS, CBS e IS · p. 42, regra UB12-10, Observações 1 e 2 · ato-tecnico · apoio: ATO-FICTICIO-2026, LC214-2025 | colunas: 9 9
+[OK ] AT-007 apoio fora do catálogo -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: apoio 'NADA' not in fontes/CATALOGO.md — catalog the source first
+[OK ] AT-007 apoio igual à fonte -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: apoio repeats fonte.id 'NT2025002-151' — a source supports the rule or is its fonte, not both
+[OK ] AT-007 apoio repetido -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: apoio has a repeated id, got ['LC214-2025', 'LC214-2025']
+[OK ] AT-007 apoio texto -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: apoio must be a list of source ids `[id, ...]`, got 'LC214-2025'
+[OK ] AT-007 apoio item null -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: apoio must be a list of source ids `[id, ...]`, got ['LC214-2025', None]
+[OK ] AT-007 apoio item lista -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: apoio must be a list of source ids `[id, ...]`, got [['LC214-2025']]
+[OK ] AT-007 apoio bloco -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: apoio must be a list of source ids `[id, ...]`, got {'a': 'b'}
+[OK ] AT-007 apoio null -> rc=0 (esperado 0)
+[OK ] AT-007 apoio forte não promove fonte fraca -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: status confirmado rests on ATO-X (vincula partes, situacao vigente) — mark it premissa
+[OK ] AT-008 fonte vinculada -> rc=2 (esperado 2)
+        FAIL: rules/UB12-10-CRT3.md: rests on ATO-X, which only repeats COSIT-1 — use COSIT-1 as fonte and ATO-X as apoio
+[OK ] AT-008 Cosit fonte, vinculada apoio -> rc=0 (esperado 0)
+[OK ] AT-008 vinculada fora do catálogo -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vinculada_a 'NADA' — use the catalog id of the Cosit ruling this one repeats
+[OK ] AT-008 vinculada a si -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vinculada_a 'ATO-X' — use the catalog id of the Cosit ruling this one repeats
+[OK ] AT-008 vinculada a lei -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vinculada_a 'LC214-2025' — use the catalog id of the Cosit ruling this one repeats
+[OK ] AT-008 vinculada lista -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vinculada_a ['COSIT-1'] — use the catalog id of the Cosit ruling this one repeats
+[OK ] AT-008 vinculada_a em decisão judicial -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: vinculada_a is only for a solucao-de-consulta
+[OK ] AT-009 no próprio dia -> rc=0 (esperado 0)
+[OK ] AT-009 dia seguinte -> rc=0 (esperado 0)
+        WARN: fontes/fichas/ATO-X.md: provisional act ATO-X due for recheck since 2026-10-10
+[OK ] AT-009 data do sistema -> rc=0
+[OK ] AT-010 molde sem preencher reprova -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: ficha missing or not filled in, got '{id do ato em fontes/CATALOGO.md, igual ao nome deste arquivo}'
+        FAIL: fontes/fichas/ATO-X.md: orgao missing or not filled in, got '{tribunal, turma, câmara ou órgão que emitiu o ato}'
+        FAIL: fontes/fichas/ATO-X.md: ambito missing or not filled in, got '{federal, estadual com a UF ou municipal com o município}'
+        FAIL: fontes/fichas/ATO-X.md: ato missing or not filled in, got '{tipo e número do ato, sem nome de parte}'
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got '{nome do profissional que decidiu esta classificação, nunca a IA}'
+        FAIL: fontes/fichas/ATO-X.md: vincula '{administracao | julgadores | partes}' — use one of administracao, julgadores, partes
+        FAIL: fontes/fichas/ATO-X.md: situacao '{vigente | recorrivel | provisoria | superada}' — use one of vigente, recorrivel, provisoria, superada
+        FAIL: fontes/fichas/ATO-X.md: efeito '{suspende | afasta | interpreta | confirma}' — use one of suspende, afasta, interpreta, confirma
+        FAIL: fontes/fichas/ATO-X.md: data_ato '{AAAA-MM-DD}' — use AAAA-MM-DD, a real calendar date
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '{AAAA-MM-DD}' — use AAAA-MM-DD, a real calendar date
+        FAIL: ATO-X.md:2: unsubstituted placeholder '{id do ato em fontes/CATALOGO.md, igual ao nome deste arquivo}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:3: unsubstituted placeholder '{tribunal, turma, câmara ou órgão que emitiu o ato}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:4: unsubstituted placeholder '{federal, estadual com a UF ou municipal com o município}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:5: unsubstituted placeholder '{tipo e número do ato, sem nome de parte}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:7: unsubstituted placeholder '{administracao | julgadores | partes}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:9: unsubstituted placeholder '{vigente | recorrivel | provisoria | superada}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:13: unsubstituted placeholder '{suspende | afasta | interpreta | confirma}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:14: unsubstituted placeholder '{nome do profissional que decidiu esta classificação, nunca a IA}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:20: unsubstituted placeholder '{assunto em uma linha}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:24: unsubstituted placeholder '{A decisão em 1 a 3 frases, com as suas palavras. O inteiro teor fica fora da base.}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:28: unsubstituted placeholder '{Quem é obrigado a seguir o ato e o artigo que diz isso.}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:32: unsubstituted placeholder '{Desde quando e até quando o ato produz efeito, ou "não há".}' (if it is an example, not a gap, put it in `code`)
+        FAIL: ATO-X.md:36: unsubstituted placeholder '{Quais regras muda, apoia ou deixa como estão.}' (if it is an example, not a gap, put it in `code`)
+[OK ] AT-010 molde preenchido (sem a nota final) -> rc=0 (esperado 0)
+[OK ] AT-010 molde preenchido (com a nota final) -> rc=0 (esperado 0)
+[OK ] AT-010 9ª coluna no catálogo reprova -> rc=2 (esperado 2)
+        FAIL: fontes/CATALOGO.md: columns ['id', 'documento', 'degrau', 'versão', 'origem', 'capturado em', 'arquivo', 'sha-256', 'extra'] — expected exactly ['id', 'documento', 'degrau', 'versão', 'origem', 'capturado em', 'arquivo', 'sh
+[OK ] AT-010 exemplo intacto -> rc=0 (esperado 0)
+[OK ] AT-011 ficha de ato fora do teto, com e sem a frase: saída igual=True rc=2,2
+[OK ] AT-011 idem, premissa: saída igual=True rc=0,0
+[OK ] AT-013 sem por -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got None
+[OK ] AT-013 por null -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_por missing or not filled in, got None
+[OK ] AT-013 sem em -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em None — use AAAA-MM-DD, a real calendar date
+[OK ] AT-013 futura -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em 2026-10-11 is in the future — use the day the person classified the act
+[OK ] AT-013 irreal -> rc=2 (esperado 2)
+        FAIL: fontes/fichas/ATO-X.md: classificada_em '2026-02-30' — use AAAA-MM-DD, a real calendar date
+[OK ] AT-013 hoje passa -> rc=0 (esperado 0)
+
+TOTAL sondas: 237 bases; divergentes: 9
+  XXX AT-004 orgao={campo}
+  XXX AT-004 orgao={…}
+  XXX AT-004 ambito={campo}
+  XXX AT-004 ambito={…}
+  XXX AT-004 ato={campo}
+  XXX AT-004 ato={…}
+  XXX AT-004 classificada_por={campo}
+  XXX AT-004 classificada_por={…}
+  XXX AT-004 base {x}

@@ -1,0 +1,20 @@
+$ # reprodução do achado A1, a partir da raiz do projeto (T = pasta temporária)
+T=$(mktemp -d); K=.agents/skills/sdd-kb
+cp -R $K/assets/example-kb-normativo $T/ex
+printf 'domains:\n  ex:\n    name: ex\n    perfil: normativo\n    path: ex/\n' > $T/_index.yaml
+F=$T/ex/fontes/fichas/ATO-FICTICIO-2026.md
+sed -i.bak -e 's/^vincula: partes/vincula: administracao/' -e 's/^base_do_vinculo: null/base_do_vinculo: {artigo}/' -e 's/^situacao: recorrivel/situacao: vigente/' -e 's/^orgao: .*/orgao: {…}/' $F; rm $F.bak
+sed -i.bak 's/id: NT2025002-151/id: ATO-FICTICIO-2026/' $T/ex/rules/UB12-10-CRT3.md; rm $T/ex/rules/*.bak
+python3 -B $K/scripts/kb_normativo.py rule-map $T/ex
+grep -nE '^(orgao|vincula|base_do_vinculo|situacao)' $F
+SDD_KB_HOJE=2026-10-10 python3 -B $K/scripts/validate_kb.py $T/ex $T/_index.yaml; echo "exit=$?"
+--- saída
+wrote <T>/ex/RULE_MAP.md
+3:orgao: {…}
+7:vincula: administracao
+8:base_do_vinculo: {artigo}
+9:situacao: vigente
+17:vinculada_a: null
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 5 source(s), 1 table(s), 1 case(s))
+exit=0

@@ -1,0 +1,20 @@
+$ python3 -B sab.py   # sabotagens do DESIGN, numa cópia de git archive HEAD
+[OK ] sabotagem AT-001: rc=1 vermelhos=['test_f93_at001_decisao_sem_ficha_reprova_mesmo_sem_regra', 'test_f93_at010_exemplo_traz_ato_ficha_e_apoio']
+[OK ] sabotagem AT-002: rc=1 vermelhos=['test_f93_at002_acima_do_teto_reprova_e_em_premissa_passa', 'test_f93_at003_superado_que_so_valia_entre_as_partes_nao_confirma', 'test_f93_at007_o_apoio_nao_muda_o_teto', 'test_f93_at011_instrucao_no_texto_do_ato_nao_muda_a_saida']
+[OK ] sabotagem AT-003: rc=1 vermelhos=['test_f93_at003_ato_superado_so_sustenta_regra_encerrada']
+[OK ] sabotagem AT-004: rc=1 vermelhos=['test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome']
+[OK ] sabotagem AT-005: rc=1 vermelhos=['test_f93_at005_cpf_ou_cnpj_na_ficha_reprova_sem_repetir_o_numero', 'test_f93_at005_numero_em_campo_ou_linha_quebrada_nao_sai_em_mensagem_nenhuma', 'test_f93_at005_numero_no_nome_do_arquivo_sai_coberto']
+[OK ] sabotagem AT-006: rc=1 vermelhos=['test_f93_at006_regra_atingida_sem_conflito_reprova', 'test_f93_at006_regra_que_tem_o_ato_como_fonte_tambem_declara']
+[OK ] sabotagem AT-007: rc=1 vermelhos=['test_f93_at007_apoio_errado_reprova']
+[OK ] sabotagem AT-008: rc=1 vermelhos=['test_f93_at008_solucao_vinculada_e_apoio_nunca_fonte']
+[OK ] sabotagem AT-009: rc=1 vermelhos=['test_f93_at009_reconferir_vencido_avisa_sem_reprovar']
+[OK ] sabotagem AT-013: rc=1 vermelhos=['test_f93_at013_quem_classificou_e_quando']
+[OK ] sabotagem AT-007b: rc=1 vermelhos=['RULE_MAP.md:', 'test_f93_at004_limite_exato_bom_e_crlf_passam', 'test_f93_at005_numero_de_processo_passa', 'test_f93_at006_efeito_que_nao_atinge_a_regra_nao_pede_conflito', 'test_f93_at006_regra_que_a_base_nao_tem_e_lista_vazia_so_avisam', 'test_f93_at007_apoio_aparece_na_celula_fonte_do_mapa', 'test_f93_at009_reconferir_vencido_avisa_sem_reprovar', 'test_f93_at010_exemplo_traz_ato_ficha_e_apoio', 'test_f93_at010_molde_da_ficha', 'test_f93_at013_classificada_hoje_passa']
+$ python3 -B trad.py   # mensagens observadas x tabela de references/como-falar.md
+30 traduções na tabela; 168 mensagens distintas observadas; sem tradução na tabela da ficha: 29
+  - FAIL: ATO-X.md…: unsubstituted placeholder … (if it is an example, not a gap, put it in `code`)
+  - FAIL: fontes/CATALOGO.md: columns […, …, …, …, …, …, …, …, …] — expected exactly […, …, …, …, …, …, …, 'sh
+  - FAIL: fontes/fichas/ATO-X.md: frontmatter missing — the file must start with a `---` block
+  - FAIL: fontes/fichas/ATO-X.md: frontmatter not closed — add the closing `---` line
+  - FAIL: fontes/fichas/ATO-X.md…: frontmatter line not understood … — use `key: value`, or two-space indented `key: value` under a parent key
+  - FAIL: fontes/fichas/ATO-X.md…: key … repeated — keep one, remove the other

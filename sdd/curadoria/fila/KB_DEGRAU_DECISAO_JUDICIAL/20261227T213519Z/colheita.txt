@@ -1,0 +1,22 @@
+DELTA LM-003 ajudou+1 · conf=2026-12-27 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL.md:243 · fp=9df0b2f7f9,572999371f
+DELTA LM-012 ajudou+1 · conf=2026-12-27 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL.md:244 · fp=6e9844fe8e,27bebfc911
+DELTA LM-035 ajudou+1 · conf=2026-12-27 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL.md:245 · fp=0f74c29d1f,36faa1d556
+DELTA LM-037 ajudou+1 · conf=2026-12-27 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL.md:246 · fp=eb26db5b96,94e1b8190d
+DELTA LM-061 ajudou+1 · conf=2026-12-27 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL.md:248 · fp=2b0bf6a96b,ac39112e7a
+DELTA LM-062 ajudou+1 · conf=2026-12-27 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL.md:249 · fp=d489cb0ed3,7e893c74db
+DELTA LM-083 ajudou+1 · conf=2026-12-27 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL.md:250 · fp=762bbf70c5,c3760e19bc
+DELTA LM-088 ajudou+1 · conf=2026-12-27 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL.md:251 · fp=ca9011e6a0,069dcf3228
+DELTA LM-062 mordeu+1 · conf=2026-12-27 · evidencia=BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL.md:57 · fp=25064d5c8d,f3f5870432
+CANDIDATO #1 → LM-094 · secao=Reviews / harness · sup=`PLACEHOLDER` `validate_kb.py` · evidencia=sdd/reviews/AVALIACAO_KB_DEGRAU_DECISAO_JUDICIAL_20261227-1640.md (achado A1) · fp=c569e8675d
+   delta: ADD Reviews / harness :: sup: `PLACEHOLDER` `validate_kb.py` :: padrão que procura marcação em prosa livre não serve para validar campo: ele deixa passar de propósito o que é ambíguo no texto (`{campo}`). **Do instead:** no campo estruturado, recusar qualquer par de chaves e testar a marcação com e sem espaço. → ficha: — · promovido_para: —
+SUGESTAO mordeu? LM-021 — termo `premissa` em AVAL-c2-sabotagens-traducao.log:3 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=beb9d93b3b,c353f52b9d,95cf68cc99,b5c1fe4970,8ddb84d9eb,13ba5a1f29,7d22ab34ad,49cdadf601,0d63f6060b,c353f52b9d,95cf68cc99,b5c1fe4970,8ddb84d9eb,13ba5a1f29,7d22ab34ad,49cdadf601,0d63f6060b,c353f52b9d,95cf68cc99,b5c1fe4970,8ddb84d9eb,13ba5a1f29,7d22ab34ad,49cdadf601,0d63f6060b,c0a1cbedc1,b568168c86,b568168c86,f683872ec7,f683872ec7,7d22ab34ad,012de27a8e,012de27a8e,012de27a8e,a583c0eacf,a583c0eacf,a583c0eacf,b9600d3f1f,b9600d3f1f,b9600d3f1f,70d7ce0263,70d7ce0263,70d7ce0263,9d14d4bd7e,85158eb005,a583c0eacf
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+INV_PENDENTE LM-062 (mordeu 0→1) · delta: LM-062 mordeu+1
+   proposta A: - [INV-005] estado=<ok|auto|humano> origem=LM-062 :: <regra> · por quê: <…> · tarefa|motivo: <…>
+   proposta B: - [LM-062] descartado :: <motivo>
+resumo: deltas=9 (ajudou=8 mordeu=1) candidatos=1 rejeitados=0 promocoes=4 sugestoes=1
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
