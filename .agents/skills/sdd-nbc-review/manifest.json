@@ -1,11 +1,11 @@
 {
   "name": "sdd-nbc-review",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "formas_de_prova": [
     "conferência determinística do relatório (scripts/nbc_review.py conferir), sem chamar modelo de IA: citação inexistente ou fora do funil, teste de aceitação sem veredito ou com dois, tipo do achado que não sai do veredito, recomendação sem um dos 2 motivos fechados ou com motivo que a regra citada não sustenta, força do achado errada, linha das bases não revisadas, N.A. com termo do alarme, fora da jurisdição com termo do alarme sem o trecho do DEFINE que nomeia o país e decisão incompleta reprovam",
     "gabarito de 10 DEFINEs (scripts/nbc_review.py gabarito evals): cada relatório gravado passa no conferir e traz os achados esperados do caso, e nenhuma fixture traz nome proibido nem CNPJ ou CPF válido",
     "fronteira do revisor fresco (scripts/nbc_review.py fronteira --snapshot/--comparar): qualquer arquivo criado, alterado ou apagado além do relatório descarta a revisão, inclusive na pasta da skill e na da sdd-kb quando estão instaladas fora do projeto",
-    "novidades e decidir (scripts/nbc_review.py): a lista não grava nada; cada decisão grava só a regra trazida (e a que ela substitui), o catálogo, o RULE_MAP, o log e o índice da base, e a linha em sdd/NBC_SEMENTE.md; entrada errada e decisão repetida não gravam",
+    "novidades e decidir (scripts/nbc_review.py): a lista não grava nada; cada decisão grava só o item trazido (a regra, a que ela substitui e as fontes que ela cita, com a ficha de cada ato), o catálogo, o RULE_MAP, o log e o índice da base, e a linha em sdd/NBC_SEMENTE.md; entrada errada e decisão repetida não gravam",
     "registrar e aplicar (scripts/nbc_review.py): recusa ou adiamento sem motivo não grava nada; trocar uma decisão pede motivo e mantém a anterior; o relatório já decidido é guardado em sdd/reviews/historico/ antes de um novo",
     "testes de aceitação AT-001 a AT-013 em tests/test_f79_nbc_review.py (s1) e em tests/test_f79_nbc_s2.py (s2), e os da revisão automática em tests/test_f87_revisoes_automaticas.py"
   ],
@@ -25,7 +25,7 @@
   ],
   "caminhos_implementados": [
     "Base: instala as 9 bases NBC da semente em sdd/kb/nbc-* na 1ª vez e as registra em sdd/kb/_index.yaml; com alguma nbc-* no projeto, não grava nada e só avisa quantas regras da semente são novas ou mudadas, por base",
-    "Novidades da semente: no fim da revisão, uma ficha por regra nova ou mudada (antes e depois, norma, vigência, o aviso \"você mudou esta regra\" e o par da regra que substitui outra); o aluno decide uma por vez (trazer · recusar com motivo · adiar), e só o trazido entra na base dele, com log, índice e o registro em sdd/NBC_SEMENTE.md",
+    "Novidades da semente: no fim da revisão, uma ficha por regra nova ou mudada (antes e depois, norma, vigência, o aviso \"você mudou esta regra\" e o par da regra que substitui outra); o aluno decide uma por vez (trazer · recusar com motivo · adiar), e só o trazido entra na base dele, com as fontes de apoio e a ficha do ato que sustenta a regra, log, índice e o registro em sdd/NBC_SEMENTE.md; a ficha que mudou sozinha é um item próprio",
     "Escopo do projeto (porte contábil, setor especial, ano) em sdd/NBC_ESCOPO.md, perguntado uma vez e confirmado a cada revisão; sem escopo, funil e conferir saem com código de escopo ausente",
     "Funil: só as regras cuja vigência cobre o ano e cuja fonte vale para o porte e o setor chegam ao revisor",
     "Triagem pelo sentido (N.A. · fora da jurisdição · revisar), com alarme por termos que impede o descarte indevido; fora da jurisdição com termo do alarme exige a linha Jurisdição com o trecho do DEFINE que nomeia o país",
