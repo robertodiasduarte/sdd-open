@@ -139,6 +139,7 @@ Tipos, landmines, drift e smoke também saíram como pulados: o `sdd/config.yaml
 ### Testes
 
 - Verify Gate do piloto sobre o texto final: exit 0, 331 testes, em `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/DRIVE-gate-r2.log` (a rodada 1, antes dos consertos da revisão, também saiu 0). Repetido, rodado pelo avaliador: exit 0, 331 testes, em `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/AVAL-gate.log`.
+- Suíte inteira no commit `a11c3eef` (cópia limpa): 5079 testes, 1 falha, 12 pulados. A falha é a do `test_python_resolver.Limpeza`, que reprova dentro do Claude Code pela proteção do `rm`; sem ela só nesse comando, com a autorização do Roberto, passou (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/LIMPEZA-sem-guarda.log`).
 - As 11 bases de `sdd/kb/` dão a mesma saída e o mesmo código da 2.4.0; `sdd/kb/`, `scripts/motor_revisao.py` e os scripts da skill não mudaram.
 - 13 sabotagens, uma por critério, todas acusadas (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/AT-nnn.sabotagem.log`).
 - Raio de impacto por 2 leitores independentes: o aviso de segurança dos READMEs ficou incompleto (consertado) e o ledger usava `não` onde o
