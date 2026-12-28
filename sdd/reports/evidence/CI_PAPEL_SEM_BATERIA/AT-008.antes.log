@@ -1,19 +1,7 @@
-$ python3 -B -m unittest discover -s tests -p test_f104_papel_sem_bateria.py -k test_at008_
-F...
-======================================================================
-FAIL: test_at008_execucao_cancelada_nao_abre_job (test_f104_papel_sem_bateria.Cadeia)
+$ python3 -B -m unittest discover -s tests -p test_release_workflow.py
+.................................
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<temporario>", line 57, in setUp
-    self.assertEqual({n: precisa(GATE, n) for n in TESTES}, {n: ["entrada"] for n in TESTES})
-AssertionError: {'gate': [], 'testes-windows': [], 'testes-macos': []} != {'gate': ['entrada'], 'testes-windows': ['entrada'][25 chars]da']}
-- {'gate': [], 'testes-macos': [], 'testes-windows': []}
-+ {'gate': ['entrada'],
-+  'testes-macos': ['entrada'],
-+  'testes-windows': ['entrada']}
+Ran 33 tests in 14.009s
 
-----------------------------------------------------------------------
-Ran 4 tests in 0.005s
-
-FAILED (failures=1)
-[exit=1]
+OK
+[exit=0]

@@ -12,6 +12,9 @@ sem achados: rodada=D1 EXTERNAL_REVIEW_20261228-110613
 revisor2: dispensado rodada=D1 — sem superfície de risco
 concluída: rodada=D1 design_sha256=ea876476fb1dbb68746973dc7d68d1cf01fb9a0dc7bb84e2d38ba3fd86b3978c EXTERNAL_REVIEW_20261228-110613
 
+sem achados: rodada=D2 EXTERNAL_REVIEW_20261228-112057
+revisor2: dispensado rodada=D2 — sem superfície de risco
+
 ## Código
 
 2º revisor: claude (claude-fable-5-2), que entrou sozinho pela superfície de risco.
@@ -25,3 +28,4 @@ concluída: rodada=D1 design_sha256=ea876476fb1dbb68746973dc7d68d1cf01fb9a0dc7bb
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=1 | `scripts/papel-sem-bateria.py:25` é lista de permissão com `fullmatch`: `sdd/features/`, `sdd/reports/` e as outras não estão nela e contam como código; provado em `test_at006_nome_so_parecido` | nao | EXTERNAL_REVIEW_20261228-110616 | — |
 | R1@claude | HIGH | REBATIDA_EVIDENCIA | rodada=2 | o mesmo R1 da rodada 1, com a premissa ainda não lida pelo revisor: `scripts/bateria-da-main.py:56` consulta só o `release.yml`, da tag e do mesmo commit, e nunca o `publish-gate.yml`; o `paths:` do `release.yml` não tem a fila, então gravação da fila não o dispara | nao | EXTERNAL_REVIEW_20261228-111643 | — |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | `scripts/papel-sem-bateria.py:114` grava com `with`: falha ao gravar é exceção, o programa sai com erro e o `if` de `.github/workflows/publish-gate.yml:72` roda tudo; o próprio auditor conclui que o diff está seguro em cada cenário | nao | EXTERNAL_REVIEW_20261228-111643 | — |
+concluída: rodada=D2 design_sha256=f259fac1083c3f12ac725ac2b3e45816e744d4fc9f1e3a07536ea62c9232435d EXTERNAL_REVIEW_20261228-112057
