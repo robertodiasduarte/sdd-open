@@ -1,26 +1,31 @@
-$ cd tests && python3 -B -m unittest test_f103_irpf_base.AT012Centavos
-F.....
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT012
+# cópia da origin/main, sem a base e sem o kb-frescor.py, com os testes desta fatia
+test_f103_irpf_base (unittest.loader._FailedTest.test_f103_irpf_base) ... ERROR
+
 ======================================================================
-FAIL: test_a_base_diz_o_criterio (test_f103_irpf_base.AT012Centavos.test_a_base_diz_o_criterio)
+ERROR: test_f103_irpf_base (unittest.loader._FailedTest.test_f103_irpf_base)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_f103_irpf_base
 Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 413, in test_a_base_diz_o_criterio
-    self.assertEqual(conferir_centavos(BASE), [])
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Lists differ: ['index.md: o critério (arredonda, meio ce[138 chars]ota'] != []
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "./tests/test_f103_irpf_base.py", line 62, in <module>
+    e_pessoa = _carregar("kb_frescor", RAIZ / "scripts" / "kb-frescor.py").e_pessoa
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./tests/test_f103_irpf_base.py", line 56, in _carregar
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 743, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 876, in get_code
+  File "<frozen importlib._bootstrap_external>", line 922, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
 
-First list contains 4 additional elements.
-First extra element 0:
-'index.md: o critério (arredonda, meio centavo para cima)'
-
-+ []
-- ['index.md: o critério (arredonda, meio centavo para cima)',
--  'index.md: a sobra na primeira quota',
--  'index.md: a leitura contrária (Lei 9.069)',
--  'PAG-QUOTAS: a sobra na primeira quota']
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.005s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)
 [exit=1]

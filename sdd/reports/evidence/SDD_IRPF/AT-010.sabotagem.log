@@ -1,12 +1,12 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_kb_frescor.py -k Frescor.test
-# sabotagem: scripts/kb-frescor.py: «if idade > dias:» → «if False:» (cópia de HEAD 1d4e18d9)
+# sabotagem: scripts/kb-frescor.py: «if idade > dias:» → «if False:» (cópia de HEAD 6e427c79)
 # sem a sabotagem: exit 0
-.........F........FF
+..........F.........FF
 ======================================================================
 FAIL: test_linha_de_comando (test_f103_kb_frescor.Frescor.test_linha_de_comando) (args=('--dias', '7', '--hoje', '2027-03-20'))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.88H2AX/copia/tests/test_f103_kb_frescor.py", line 161, in test_linha_de_comando
+  File "<tmp>/test_f103_kb_frescor.py", line 181, in test_linha_de_comando
     self.assertEqual(r.returncode, rc, r.stdout + r.stderr)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ✅ o que ainda pode mudar em base foi conferido há 7 dias ou menos
@@ -18,14 +18,14 @@ RESULTADO: VERDE
 FAIL: test_um_assunto_esquecido_reprova_so_ele (test_f103_kb_frescor.Frescor.test_um_assunto_esquecido_reprova_so_ele)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.88H2AX/copia/tests/test_f103_kb_frescor.py", line 107, in test_um_assunto_esquecido_reprova_so_ele
+  File "<tmp>/test_f103_kb_frescor.py", line 107, in test_um_assunto_esquecido_reprova_so_ele
     self.reprova("Bets: conferido há 37 dias", linha() + linha("Bets", quando="2027-02-01"),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  log="## [2027-02-01] lint | x\n\n- Bets, por Fulana de Tal\n\n"
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                      "## [2027-03-05] lint | x\n\n- Liminar, por Fulana de Tal\n")
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.88H2AX/copia/tests/test_f103_kb_frescor.py", line 61, in reprova
+  File "<tmp>/test_f103_kb_frescor.py", line 61, in reprova
     self.assertEqual(len(p), 1, p)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : []
@@ -34,18 +34,18 @@ AssertionError: 0 != 1 : []
 FAIL: test_um_dia_alem_do_limite_reprova (test_f103_kb_frescor.Frescor.test_um_dia_alem_do_limite_reprova)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.88H2AX/copia/tests/test_f103_kb_frescor.py", line 71, in test_um_dia_alem_do_limite_reprova
+  File "<tmp>/test_f103_kb_frescor.py", line 71, in test_um_dia_alem_do_limite_reprova
     self.reprova("Liminar: conferido há 8 dias", linha(quando="2027-03-02"),
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                  log="## [2027-03-02] lint | x\n\n- Liminar, por Fulana de Tal\n")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.88H2AX/copia/tests/test_f103_kb_frescor.py", line 61, in reprova
+  File "<tmp>/test_f103_kb_frescor.py", line 61, in reprova
     self.assertEqual(len(p), 1, p)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : []
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.532s
+Ran 22 tests in 0.346s
 
 FAILED (failures=3)
 [exit=1]

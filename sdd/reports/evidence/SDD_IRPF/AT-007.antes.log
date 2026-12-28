@@ -1,42 +1,31 @@
-$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -k AT007
-# cópia da origin/main, sem a base, com o teste desta fatia
-FFE
-======================================================================
-ERROR: test_exemplo (test_f103_irpf_base.AT007PrecoCondicional.test_exemplo)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 400, in test_exemplo
-    t = (BASE / "rules" / "GCAP-PRECO-CONDICIONAL.md").read_text(encoding="utf-8")
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao/rules/GCAP-PRECO-CONDICIONAL.md'
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT007
+# cópia da origin/main, sem a base e sem o kb-frescor.py, com os testes desta fatia
+test_f103_irpf_base (unittest.loader._FailedTest.test_f103_irpf_base) ... ERROR
 
 ======================================================================
-FAIL: test_acumulados_iguais_a_tabela_mensal (test_f103_irpf_base.AT007ExemplosDaReceita.test_acumulados_iguais_a_tabela_mensal)
+ERROR: test_f103_irpf_base (unittest.loader._FailedTest.test_f103_irpf_base)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_f103_irpf_base
 Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 318, in test_acumulados_iguais_a_tabela_mensal
-    for a, m in zip(tabela("rra", data)["faixas"], tabela("tabela-mensal", data)["faixas"]):
-                    ~~~~~~^^^^^^^^^^^^^
-  File "./tests/test_f103_irpf_base.py", line 132, in tabela
-    raise AssertionError(f"sem tabela {nome} em {data}")
-AssertionError: sem tabela rra em 2025-01-01
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "./tests/test_f103_irpf_base.py", line 62, in <module>
+    e_pessoa = _carregar("kb_frescor", RAIZ / "scripts" / "kb-frescor.py").e_pessoa
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./tests/test_f103_irpf_base.py", line 56, in _carregar
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 743, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 876, in get_code
+  File "<frozen importlib._bootstrap_external>", line 922, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
 
-======================================================================
-FAIL: test_casos (test_f103_irpf_base.AT007ExemplosDaReceita.test_casos)
+
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 308, in test_casos
-    self.assertEqual(len(casos), 13)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
-AssertionError: 0 != 13
+Ran 1 test in 0.000s
 
-----------------------------------------------------------------------
-Ran 3 tests in 0.011s
-
-FAILED (failures=2, errors=1)
+FAILED (errors=1)
 [exit=1]

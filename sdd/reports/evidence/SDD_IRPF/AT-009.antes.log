@@ -1,87 +1,31 @@
-$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -k AT009
-# cópia da origin/main, sem a base, com o teste desta fatia
-EEEEE
-======================================================================
-ERROR: test_liminar (test_f103_irpf_base.AT009Decisoes.test_liminar)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 382, in test_liminar
-    f = self._fichas()["STF-ADI-7912-MC"]
-        ~~~~~~~~~~~~^^
-  File "./tests/test_f103_irpf_base.py", line 358, in _fichas
-    cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao/fontes/CATALOGO.md'
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT009
+# cópia da origin/main, sem a base e sem o kb-frescor.py, com os testes desta fatia
+test_f103_irpf_base (unittest.loader._FailedTest.test_f103_irpf_base) ... ERROR
 
 ======================================================================
-ERROR: test_regra_da_ficha_cita_o_ato (test_f103_irpf_base.AT009Decisoes.test_regra_da_ficha_cita_o_ato)
+ERROR: test_f103_irpf_base (unittest.loader._FailedTest.test_f103_irpf_base)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_f103_irpf_base
 Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 375, in test_regra_da_ficha_cita_o_ato
-    for nome, f in self._fichas().items():
-                   ~~~~~~~~~~~~^^
-  File "./tests/test_f103_irpf_base.py", line 358, in _fichas
-    cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao/fontes/CATALOGO.md'
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "./tests/test_f103_irpf_base.py", line 62, in <module>
+    e_pessoa = _carregar("kb_frescor", RAIZ / "scripts" / "kb-frescor.py").e_pessoa
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./tests/test_f103_irpf_base.py", line 56, in _carregar
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 743, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 876, in get_code
+  File "<frozen importlib._bootstrap_external>", line 922, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
 
-======================================================================
-ERROR: test_regra_segue_a_forca_da_ficha (test_f103_irpf_base.AT009Decisoes.test_regra_segue_a_forca_da_ficha)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 364, in test_regra_segue_a_forca_da_ficha
-    fichas, vistas = self._fichas(), 0
-                     ~~~~~~~~~~~~^^
-  File "./tests/test_f103_irpf_base.py", line 358, in _fichas
-    cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao/fontes/CATALOGO.md'
-
-======================================================================
-ERROR: test_toda_solucao_tem_ficha (test_f103_irpf_base.AT009Fichas.test_toda_solucao_tem_ficha)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 337, in test_toda_solucao_tem_ficha
-    cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao/fontes/CATALOGO.md'
-
-======================================================================
-ERROR: test_pagina_da_receita_e_orientacao_e_nao_confirma (test_f103_irpf_base.AT009Orientacao.test_pagina_da_receita_e_orientacao_e_nao_confirma)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "./tests/test_f103_irpf_base.py", line 170, in test_pagina_da_receita_e_orientacao_e_nao_confirma
-    cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao/fontes/CATALOGO.md'
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.018s
+Ran 1 test in 0.000s
 
-FAILED (errors=5)
+FAILED (errors=1)
 [exit=1]

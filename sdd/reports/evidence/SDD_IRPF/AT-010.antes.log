@@ -1,10 +1,34 @@
-$ python3 -B -m unittest discover -s tests -p 'test_f103_kb_frescor.py'
-EEEEEEEEEEEEEEEEEEEE
+$ python3 -B -m unittest discover -s tests -p test_f103_kb_frescor.py -v
+# cópia da origin/main, sem a base e sem o kb-frescor.py, com os testes desta fatia
+test_os_quatro_assuntos_estao_na_tabela (test_f103_kb_frescor.BaseDoIrpf.test_os_quatro_assuntos_estao_na_tabela) ... ERROR
+test_assunto_repetido_reprova (test_f103_kb_frescor.Frescor.test_assunto_repetido_reprova) ... ERROR
+test_conferencia_fora_do_log_reprova (test_f103_kb_frescor.Frescor.test_conferencia_fora_do_log_reprova) ... ERROR
+test_data_futura_reprova (test_f103_kb_frescor.Frescor.test_data_futura_reprova) ... ERROR
+test_data_impossivel_ou_fora_da_forma_reprova (test_f103_kb_frescor.Frescor.test_data_impossivel_ou_fora_da_forma_reprova) ... ERROR
+test_ficha_com_data_ilegivel_reprova (test_f103_kb_frescor.Frescor.test_ficha_com_data_ilegivel_reprova) ... ERROR
+test_ficha_no_dia_passa_e_sem_data_passa (test_f103_kb_frescor.Frescor.test_ficha_no_dia_passa_e_sem_data_passa) ... ERROR
+test_ficha_sem_o_campo_ou_fora_do_utf8_reprova (test_f103_kb_frescor.Frescor.test_ficha_sem_o_campo_ou_fora_do_utf8_reprova) ... ERROR
+test_ficha_vencida_reprova (test_f103_kb_frescor.Frescor.test_ficha_vencida_reprova) ... ERROR
+test_fonte_sem_endereco_reprova (test_f103_kb_frescor.Frescor.test_fonte_sem_endereco_reprova) ... ERROR
+test_linha_com_coluna_a_menos_reprova (test_f103_kb_frescor.Frescor.test_linha_com_coluna_a_menos_reprova) ... ERROR
+test_linha_de_comando (test_f103_kb_frescor.Frescor.test_linha_de_comando) ... ERROR
+test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova (test_f103_kb_frescor.Frescor.test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova) ... ERROR
+test_no_limite_dos_dias_passa (test_f103_kb_frescor.Frescor.test_no_limite_dos_dias_passa) ... ERROR
+test_nome_de_pessoa_parecido_com_marca_passa (test_f103_kb_frescor.Frescor.test_nome_de_pessoa_parecido_com_marca_passa) ... ERROR
+test_pessoa_confirma_em_outro_dia_sem_mexer_no_log (test_f103_kb_frescor.Frescor.test_pessoa_confirma_em_outro_dia_sem_mexer_no_log) ... ERROR
+test_registro_completo_passa (test_f103_kb_frescor.Frescor.test_registro_completo_passa) ... ERROR
+test_resultado_com_mudanca_passa (test_f103_kb_frescor.Frescor.test_resultado_com_mudanca_passa) ... ERROR
+test_resultado_fora_da_forma_reprova (test_f103_kb_frescor.Frescor.test_resultado_fora_da_forma_reprova) ... ERROR
+test_sem_pessoa_reprova (test_f103_kb_frescor.Frescor.test_sem_pessoa_reprova) ... ERROR
+test_sem_secao_ou_sem_linha_reprova (test_f103_kb_frescor.Frescor.test_sem_secao_ou_sem_linha_reprova) ... ERROR
+test_um_assunto_esquecido_reprova_so_ele (test_f103_kb_frescor.Frescor.test_um_assunto_esquecido_reprova_so_ele) ... ERROR
+test_um_dia_alem_do_limite_reprova (test_f103_kb_frescor.Frescor.test_um_dia_alem_do_limite_reprova) ... ERROR
+
 ======================================================================
 ERROR: test_os_quatro_assuntos_estao_na_tabela (test_f103_kb_frescor.BaseDoIrpf.test_os_quatro_assuntos_estao_na_tabela)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "./tests/test_f103_kb_frescor.py", line 159, in test_os_quatro_assuntos_estao_na_tabela
+  File "./tests/test_f103_kb_frescor.py", line 189, in test_os_quatro_assuntos_estao_na_tabela
     linhas, _ = carregar().registros((BASE / "index.md").read_text(encoding="utf-8"))
                 ~~~~~~~~^^
   File "./tests/test_f103_kb_frescor.py", line 29, in carregar
@@ -106,6 +130,21 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
 
 ======================================================================
+ERROR: test_ficha_sem_o_campo_ou_fora_do_utf8_reprova (test_f103_kb_frescor.Frescor.test_ficha_sem_o_campo_ou_fora_do_utf8_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_kb_frescor.py", line 44, in setUp
+    self.mod = carregar()
+               ~~~~~~~~^^
+  File "./tests/test_f103_kb_frescor.py", line 29, in carregar
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 743, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 876, in get_code
+  File "<frozen importlib._bootstrap_external>", line 922, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
+
+======================================================================
 ERROR: test_ficha_vencida_reprova (test_f103_kb_frescor.Frescor.test_ficha_vencida_reprova)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
@@ -166,6 +205,21 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
 
 ======================================================================
+ERROR: test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova (test_f103_kb_frescor.Frescor.test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_kb_frescor.py", line 44, in setUp
+    self.mod = carregar()
+               ~~~~~~~~^^
+  File "./tests/test_f103_kb_frescor.py", line 29, in carregar
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 743, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 876, in get_code
+  File "<frozen importlib._bootstrap_external>", line 922, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
+
+======================================================================
 ERROR: test_no_limite_dos_dias_passa (test_f103_kb_frescor.Frescor.test_no_limite_dos_dias_passa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
@@ -182,6 +236,21 @@ FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py
 
 ======================================================================
 ERROR: test_nome_de_pessoa_parecido_com_marca_passa (test_f103_kb_frescor.Frescor.test_nome_de_pessoa_parecido_com_marca_passa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_kb_frescor.py", line 44, in setUp
+    self.mod = carregar()
+               ~~~~~~~~^^
+  File "./tests/test_f103_kb_frescor.py", line 29, in carregar
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 743, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 876, in get_code
+  File "<frozen importlib._bootstrap_external>", line 922, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
+
+======================================================================
+ERROR: test_pessoa_confirma_em_outro_dia_sem_mexer_no_log (test_f103_kb_frescor.Frescor.test_pessoa_confirma_em_outro_dia_sem_mexer_no_log)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "./tests/test_f103_kb_frescor.py", line 44, in setUp
@@ -301,7 +370,7 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: './scripts/kb-frescor.py'
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.040s
+Ran 23 tests in 0.026s
 
-FAILED (errors=20)
+FAILED (errors=23)
 [exit=1]
