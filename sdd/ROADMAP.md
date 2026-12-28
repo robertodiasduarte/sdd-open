@@ -554,3 +554,11 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: formiga
 - decisao: encerrada 2026-12-28, Push só de papel da fila passou de 18 tarefas para 2 no GitHub; código continua com a bateria inteira. Publicada na main em bd92aabd, sem tag.
+
+## F105 Grupo lento de testes do Windows longe do teto de tempo
+- features: TETO_TESTES_WINDOWS
+- proxima: /sdd-new-session e /sdd-define: medir os grupos acima de 400 s no Windows e dividir os lentos pelo GRUPO_DA_CLASSE
+- por que: um grupo de testes leva até 569 s de um teto de 600 s no Windows; estourou em 28/12 sem teste reprovado e pode segurar a publicação de uma versão
+- apetite: 2 h
+- prioridade: alta
+- esforco: formiga
