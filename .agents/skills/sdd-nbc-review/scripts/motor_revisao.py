@@ -2506,7 +2506,13 @@ def levar_fontes(raiz, semente, base, fids, do_aluno, mandou=()):
         elif sha_linha(do_aluno[fid][0]) != sha_linha(linha):
             dele = do_aluno[fid][0]
             publicadas = hist.get(chave_linha(base, fid)) or []
-            if sha_linha(dele) in publicadas or fid in mandou:
+            tem_ficha = os.path.lexists(os.path.join(raiz, "sdd", "kb", base, "fontes", "fichas", f"{fid}.md"))
+            if x is None and tem_ficha and degrau_da_linha(do_aluno[fid][1]) != degrau_da_linha(final):
+                # outro tipo de documento, sem ficha na semente: a linha nova com a ficha dele lá reprova no validador
+                v["avisos"].append(f"⚠️ {fid}: o tipo deste ato mudou na versão nova e ele não tem mais ficha; a sua linha "
+                                   "e a sua ficha ficaram como estão → acerte as duas com a sdd-kb")
+                final = do_aluno[fid][1]
+            elif sha_linha(dele) in publicadas or fid in mandou:
                 v["trocas"][fid] = linha
                 trocou.append(f"linha do catálogo {sha_linha(dele)} → {sha_linha(linha)}")
                 if sha_linha(dele) not in publicadas:
@@ -2654,6 +2660,9 @@ def fichas_de(raiz, semente, registro, itens_regra):
     instaladas = set(bases_instaladas(raiz))
     for rel in sorted(semente["arquivos"]):
         m = T.re_ficha.fullmatch(rel)
+        if not m and "/fontes/fichas/" in rel and rel.split("/")[0] in instaladas:
+            avisos.append(f"a ficha {uma_linha(sem_controle(rel))} tem o nome fora da forma na semente da skill: ela ficou "
+                          "de fora; atualize a skill ou avise o autor dela")
         if not m or m.group(1) not in instaladas:
             continue
         base, fid = m.groups()

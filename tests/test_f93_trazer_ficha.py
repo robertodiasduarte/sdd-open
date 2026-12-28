@@ -673,12 +673,28 @@ class Cenario:
                                         a.pop(self.iid("SC-1"))))
         self.assertIn("SC-1 falta no catálogo", self.traz("R-1"))
 
-    def test_f93s3_at010_ficha_com_nome_fora_da_forma_e_ignorada(self):
+    def test_f93s3_at010_ficha_com_nome_fora_da_forma_e_avisada(self):
         self.com_ato_instalado()
         ruim = f"{self.BASE}/fontes/fichas/DEC 1; rm.md"
         self.mexe_na_semente(lambda a: a.update({ruim: ficha("DEC-1")}))
-        self.assertIn("SEM NOVIDADES", self.novidades())
+        out = self.novidades()
+        self.assertIn("SEM NOVIDADES", out)
+        self.assertRegex(out, r"DEC 1; rm\.md tem o nome fora da forma")
         self.assertEqual(self.decidir(ruim, "trazer")[0], 1)
+
+    def test_f93s3_at010_ato_que_muda_de_tipo_e_perde_a_ficha(self):
+        """A versão nova diz que a fonte é outro tipo de documento, sem ficha: a linha não troca com a ficha dele lá."""
+        self.com_ato_instalado()
+        antes = self.catalogo()["DEC-1"]
+        self.fontes["DEC-1"] = linha("DEC-1", "lei-ordinaria")
+        dela = self.fichas.pop("DEC-1")
+        self.regras["R-1"] = regra("R-1", conflito="[DEC-1]", status="premissa", corpo="Outro texto.")
+        self.publica()
+        out = self.traz("R-1")
+        self.valida()
+        self.assertIn("DEC-1: o tipo deste ato mudou", out)
+        self.assertEqual(self.catalogo()["DEC-1"], antes)
+        self.assertEqual(self.le("fontes/fichas/DEC-1.md"), dela)
 
     def test_f93s3_at010_ficha_do_aluno_fora_de_utf8(self):
         self.com_ato_instalado()

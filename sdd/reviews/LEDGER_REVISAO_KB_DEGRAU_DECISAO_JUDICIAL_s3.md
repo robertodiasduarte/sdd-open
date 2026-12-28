@@ -18,3 +18,12 @@ Rodada 1 sobre o código, com os mesmos modelos. O auditor concordou com o R1 e 
 | R1 | HIGH | APLICADA | rodada=1 | teste: `test_f93s3_at009_o_mapa_de_regras_tambem_se_completa`, vermelho antes · a retomada de um ato trazido sozinho sempre confere o `RULE_MAP.md` | sim | EXTERNAL_REVIEW_20261228-134958 | — |
 | R2 | MED | REBATIDA_EVIDENCIA | rodada=1 | `comparar-motor.py` está versionado no commit d11ffb00, fora do anexo; o Verify Gate o chama pelo caminho e saiu 0 | nao | EXTERNAL_REVIEW_20261228-134958 | — |
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+
+Rodada 2 sobre o conserto da rodada 1, com os mesmos modelos. O auditor concordou com os dois achados e trouxe um. Custo: US$ 0,3788.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=2 | teste: `test_f93s3_at010_ato_que_muda_de_tipo_e_perde_a_ficha`, vermelho antes (o `validate_kb.py` reprovava a base) · a linha e a ficha do aluno ficam como estão, com aviso | sim | EXTERNAL_REVIEW_20261228-135727 | — |
+| R2 | MED | APLICADA | rodada=2 | teste: `test_f93s3_at010_ficha_com_nome_fora_da_forma_e_avisada`, vermelho antes · o `novidades` diz qual ficha ficou de fora e o que fazer | nao | EXTERNAL_REVIEW_20261228-135727 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | `base` é definida no começo de `decidir_extra`, fora do trecho que mudou; `test_f93s3_at007_ato_que_mudou_sozinho_e_item` traz um ato sozinho nos dois revisores e passa | nao | EXTERNAL_REVIEW_20261228-135727 | — |
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
