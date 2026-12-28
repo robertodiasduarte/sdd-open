@@ -1,5 +1,5 @@
 diff --git a/.agents/skills/sdd-nbc-review/SKILL.md b/.agents/skills/sdd-nbc-review/SKILL.md
-index 788e557f..e82d2f4b 100644
+index 788e557f..061b9929 100644
 --- a/.agents/skills/sdd-nbc-review/SKILL.md
 +++ b/.agents/skills/sdd-nbc-review/SKILL.md
 @@ -5,7 +5,7 @@ compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem re
@@ -23,6 +23,24 @@ index 788e557f..e82d2f4b 100644
  
  Um DEFINE de sistema contábil traz regras (reconhecer, mensurar, apresentar, divulgar) que podem divergir das
  Normas Brasileiras de Contabilidade, ficar incompletas para o porte e o ano do sistema, ou esquecer o que a norma
+@@ -40,7 +40,7 @@ Quem usa esta skill é o contador que escreveu o DEFINE; em geral, nunca usou gi
+ | 7 | Conferência | Passo 7 |
+ | 8 | Suas decisões | Passo 8 |
+ | 9 | Conferência final | Passo 9 e a aplicação no DEFINE |
+-| 10 | Novidades | Passo 10, só quando a versão da skill traz regras novas ou mudadas |
++| 10 | Novidades | Passo 10, só quando a versão da skill traz regras novas ou mudadas, ou ficha de ato |
+ 
+ Quem decide cada achado é o contador responsável: na etapa 8, uma pergunta por achado; na etapa 10, uma pergunta
+ por regra nova ou mudada da skill.
+@@ -80,7 +80,7 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer
+ 
+ 1. **Base** — `instalar .`: na 1ª vez copia as 9 bases da semente (`semente/nbc-kb.json`) para `sdd/kb/nbc-*` e as
+    registra em `sdd/kb/_index.yaml`. Se já existe alguma `sdd/kb/nbc-*`, **não grava nada** e só conta, por base,
+-   as regras da semente novas ou mudadas: 1 linha ao aluno, sem pergunta (`a sua base não foi alterada`); a oferta
++   as regras da semente novas ou mudadas e, à parte, as fichas de ato: 1 linha ao aluno, sem pergunta (`a sua base não foi alterada`); a oferta
+    de ver vem na etapa 10.
+ 2. **Escopo** — `sdd/NBC_ESCOPO.md` (molde `assets/NBC_ESCOPO_TEMPLATE.md`): porte contábil, setor especial e ano.
+    Na 1ª vez, as 3 perguntas numa mensagem só; depois, confirme em 1 linha a cada revisão ("Mudou alguma coisa?").
 @@ -108,11 +108,12 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer
  9. **Conferência final** — `conferir <relatório> <DEFINE>` (fase final). Aprovou ⇒ `aplicar` grava no
     DEFINE as premissas contábeis e as pendências adiadas; **a skill** (não o revisor) reescreve os testes das correções
@@ -108,7 +126,7 @@ index 8d1ba7b6..841cf385 100644
      "Funil: só as regras cuja vigência cobre o ano e cuja fonte vale para o porte e o setor chegam ao revisor",
      "Triagem pelo sentido (N.A. · fora da jurisdição · revisar), com alarme por termos que impede o descarte indevido; fora da jurisdição com termo do alarme exige a linha Jurisdição com o trecho do DEFINE que nomeia o país",
 diff --git a/.agents/skills/sdd-nbc-review/references/como-falar.md b/.agents/skills/sdd-nbc-review/references/como-falar.md
-index 52ffcddc..24a79f00 100644
+index 52ffcddc..dc31258e 100644
 --- a/.agents/skills/sdd-nbc-review/references/como-falar.md
 +++ b/.agents/skills/sdd-nbc-review/references/como-falar.md
 @@ -36,6 +36,8 @@ responsabilidade é dita sem rodeio: **a skill recomenda; o contador decide e re
@@ -120,6 +138,24 @@ index 52ffcddc..24a79f00 100644
  - você mudou esta regra — "o texto da regra na sua base não é nenhuma versão que a skill publicou: foi editado por
    você ou por alguém do projeto";
  - regra que substitui outra — "quando a norma é revisada, a regra antiga fica, com data final, e a nova começa no
+@@ -53,7 +55,7 @@ nunca em código. Os símbolos ✅ ⚠️ 🛑 ℹ️ ⏸️ ⚖️ 📋 ↻ vê
+ 
+ No Status: "Foto de antes" e "Foto de depois" são a impressão digital de cada arquivo do projeto, tirada antes e
+ depois do revisor, que prova que ele só gravou o relatório; "Conferência" é o programa que confere as citações e os
+-vereditos do relatório; "Novidades" são as regras novas ou mudadas que esta versão da skill traz, e fica `➖`
++vereditos do relatório; "Novidades" são as regras novas ou mudadas e as fichas de ato que esta versão da skill traz, e fica `➖`
+ quando não há nenhuma ou quando você escolhe vê-las na próxima revisão.
+ 
+ ## Mensagens fixas
+@@ -63,7 +65,7 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est
+ | Momento | Mensagem |
+ |---|---|
+ | Base instalada (1ª vez) | `✅ base NBC instalada: 9 bases, <n> regras em sdd/kb/ — agora é sua; a skill nunca a sobrescreve.` |
+-| Semente com regra nova (etapa 1) | `ℹ️ a versão <versão> da skill traz <n> regras novas e <m> mudadas (<Base>: <k> · <Base>: <k>); a sua base não foi alterada.` |
++| Semente com regra nova (etapa 1) | `ℹ️ a versão <versão> da skill traz <n> regras novas e <m> mudadas (<Base>: <k> · <Base>: <k>); a sua base não foi alterada.` · com ficha de ato, antes do ponto e vírgula: ` e <a> fichas de ato` |
+ | Escopo já gravado | `Usando o escopo do projeto: porte <…> · setor <…> · ano <AAAA>. Mudou alguma coisa?` |
+ | Despacho do revisor | `⚖️ revisão NBC: revisando em contexto fresco (alguns minutos) — não precisa responder.` |
+ | N.A. | `Revisão NBC: N.A. — o DEFINE <motivo em palavras do contador>. Siga para a próxima fase.` |
 @@ -78,6 +80,9 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est
  | Programa alterado | `🛑 o programa de conferência da skill foi alterado; reinstale a skill antes de revisar.` |
  | Fim | `<a> aplicados · <r> recusados · <d> adiados; o DEFINE mudou em <testes>.` |
@@ -131,10 +167,50 @@ index 52ffcddc..24a79f00 100644
  | Regra adiada | `<código> adiada: volta na próxima revisão; a sua base não foi alterada.` |
  | Já decidida | `ℹ️ esta versão de <código> já foi decidida em <DD/MM/AAAA> (<decisão>); nada foi gravado.` |
 diff --git a/.agents/skills/sdd-nbc-review/references/procedimento.md b/.agents/skills/sdd-nbc-review/references/procedimento.md
-index f5bcc85e..fabe4291 100644
+index f5bcc85e..07f35a65 100644
 --- a/.agents/skills/sdd-nbc-review/references/procedimento.md
 +++ b/.agents/skills/sdd-nbc-review/references/procedimento.md
-@@ -343,7 +343,7 @@ depois dele.
+@@ -1,7 +1,7 @@
+ # Procedimento da revisão NBC
+ 
+ > Nove passos, sempre nesta ordem, mais a aplicação no DEFINE e, quando a versão da skill traz regras novas ou
+-> mudadas, o passo 10 (Novidades da semente), no fim. O script é `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` (só
++> mudadas, ou ficha de ato, o passo 10 (Novidades da semente), no fim. O script é `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` (só
+ > Python 3 da biblioteca padrão, sem rede); o relatório segue `assets/NBC_REVIEW_TEMPLATE.md`; o escopo segue
+ > `assets/NBC_ESCOPO_TEMPLATE.md`; o registro das decisões sobre as novidades segue
+ > `assets/NBC_SEMENTE_TEMPLATE.md`; o revisor fresco segue `references/revisor.md`; o tom e as perguntas,
+@@ -33,7 +33,7 @@ Pare: `🛑 o programa de conferência da skill foi alterado; reinstale a skill
+ **Status desta skill** (uma linha no topo de cada resposta):
+ `Revisão NBC: ⬜ 1 Base · ⬜ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
+ 
+-A etapa 10 fica `➖` (pulada) quando o passo 1 não contou regra nova nem mudada, ou quando o aluno escolhe ver as
++A etapa 10 fica `➖` (pulada) quando o passo 1 não contou regra nova, regra mudada nem ficha de ato, ou quando o aluno escolhe ver as
+ novidades na próxima revisão.
+ 
+ ## Passo 1 — Base (instalar)
+@@ -51,10 +51,13 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py instalar .
+ - **Já existe alguma `sdd/kb/nbc-*`** ⇒ o script não cria, não altera e não apaga nada em `sdd/kb/`
+   (`RESULTADO: BASE JÁ INSTALADA`). Se ele contar regras novas ou mudadas da semente em relação à base do aluno
+   (uma linha por base: `<base>: <n> nova(s) · <m> mudada(s)`), repasse em 1 linha, sem pergunta, com o nome de cada
+-  base em palavras (Ativos, Receitas e passivos…) e a versão da skill:
++  base em palavras (Ativos, Receitas e passivos…) e a versão da skill. A linha `<a> ficha(s) de ato nova(s) ou
++  mudada(s)` conta as fichas de ato que mudaram sem regra junto: entra como `e <a> fichas de ato` antes do ponto e
++  vírgula, mesmo com 0 regras, e sai quando não há nenhuma:
+   `ℹ️ a versão <versão> da skill traz <n> regras novas e <m> mudadas (<Base>: <k> · <Base>: <k>); a sua base não foi alterada.`
+   e siga a revisão. A oferta de ver cada uma vem no fim, depois das decisões dos achados (passo 10), para não
+-  atrasar a revisão. Sem regra nova nem mudada, não diga nada e siga.
++  atrasar a revisão. Sem regra nova, regra mudada nem ficha de ato, não diga nada
++  e siga.
+ - Nunca copie à mão um arquivo da semente para a base do aluno, nem para "atualizar": a base é dele, e regra da
+   semente só entra pelo `decidir … trazer`, uma por vez, com a decisão dele.
+ 
+@@ -338,12 +341,12 @@ o revisor tenha apagado a linha. O `verify-gate.sh` lê esta linha e as decisõe
+ 
+ Feche com o resumo: `<a> aplicados · <r> recusados · <d> adiados; o DEFINE mudou em <ATs>.` e o próximo passo do
+ fluxo. A última linha do relatório continua: **A skill recomenda; o contador decide e responde.** Se o passo 1
+-contou regras novas ou mudadas, a mesma resposta termina na oferta do passo 10, e o próximo passo do fluxo vem
++contou regras novas ou mudadas, ou ficha de ato, a mesma resposta termina na oferta do passo 10, e o próximo passo do fluxo vem
+ depois dele.
  
  ## Passo 10 — Novidades da semente
  
@@ -143,7 +219,7 @@ index f5bcc85e..fabe4291 100644
  das decisões dos achados e da aplicação no DEFINE (ou logo depois da linha de resultado, em N.A., fora da
  jurisdição e 0 achados), para não atrasar a revisão.
  
-@@ -377,6 +377,24 @@ opções, com o efeito de cada uma:
+@@ -377,6 +380,24 @@ opções, com o efeito de cada uma:
  A recomendada é a que a ficha diz em `Recomendada:`: **trazer**, ou **adiar** quando `Editada por você: sim`. Nesse
  caso, antes da pergunta, a ficha traz
  `⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.`
@@ -168,7 +244,7 @@ index f5bcc85e..fabe4291 100644
  Regra que substitui outra (linha `Par:`) é **uma ficha só**: diga
  `esta regra substitui <código> a partir de <data>; trazer traz as duas (a antiga ganha data final em <véspera>).`
  O código da regra antiga não se decide sozinho. Quem pulou uma versão pode receber uma cadeia (linhas `Cadeia:`: a
-@@ -394,6 +412,7 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir . <código>
+@@ -394,6 +415,7 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir . <código>
  - `REGRA TRAZIDA` ⇒ `✅ <código> trazida para <base>; log e índice anotados.` Com aviso `→ regenere o RULE_MAP com a
    sdd-kb` (a `sdd-kb` não está instalada ao lado desta skill), diga em 1 frase que o mapa de regras da base ficou
    desatualizado e que a `/sdd-kb` o refaz.
@@ -176,7 +252,7 @@ index f5bcc85e..fabe4291 100644
  - `RECUSA REGISTRADA` e `ADIADA` ⇒ 1 linha com o efeito; a base dele não foi alterada.
  - `JÁ DECIDIDA` (exit 0) ⇒ `ℹ️ esta versão de <código> já foi decidida em <DD/MM/AAAA> (<decisão>); nada foi gravado.`
    e siga para a próxima ficha.
-@@ -409,6 +428,15 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir . <código>
+@@ -409,6 +431,15 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py decidir . <código>
  faltam (a trazida e a recusada saem da lista; a adiada nesta revisão volta com `Adiada por você em …`: pule-a até a
  próxima revisão). A volta começa por `↻ <k> de <n> regras já decididas; faltam <m>.`
  
@@ -221,7 +297,7 @@ index 18ce1264..ae9343da 100755
  if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
      AQUI = os.path.dirname(os.path.realpath(__file__))
 diff --git a/.agents/skills/sdd-rtc-review/SKILL.md b/.agents/skills/sdd-rtc-review/SKILL.md
-index a21f3cf3..ec11beff 100644
+index a21f3cf3..d1347a64 100644
 --- a/.agents/skills/sdd-rtc-review/SKILL.md
 +++ b/.agents/skills/sdd-rtc-review/SKILL.md
 @@ -5,7 +5,7 @@ compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem re
@@ -245,6 +321,24 @@ index a21f3cf3..ec11beff 100644
  
  Um DEFINE de sistema fiscal traz regras (alíquota, crédito, destaque no documento, data de início) que podem divergir
  da reforma tributária do consumo, ficar incompletas para o regime e o período do sistema, ou depender de um ponto em
+@@ -41,7 +41,7 @@ Quem usa esta skill é o contador que escreveu o DEFINE; em geral, nunca usou gi
+ | 7 | Conferência | Passo 7 |
+ | 8 | Suas decisões | Passo 8 |
+ | 9 | Conferência final | Passo 9 e a aplicação no DEFINE |
+-| 10 | Novidades | Passo 10, só quando a versão da skill traz regras, famílias ou tabelas novas ou mudadas |
++| 10 | Novidades | Passo 10, só quando a versão da skill traz regras, famílias ou tabelas novas ou mudadas, ou ficha de ato |
+ 
+ Quem decide cada achado, e a leitura de cada conflito entre fontes, é o contador responsável: na etapa 8, uma
+ pergunta por achado.
+@@ -81,7 +81,7 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer
+ 
+ 1. **Base** — `instalar .`: na 1ª vez copia as 2 bases da semente (`semente/rtc-kb.json`), com o `alcance.json` de
+    cada uma, para `sdd/kb/` e as registra em `sdd/kb/_index.yaml`. Se já existe alguma delas, **não grava nada** e
+-   conta, por base, as regras, as famílias e as tabelas novas ou mudadas desta versão (etapa 10). A
++   conta, por base, as regras, as famílias e as tabelas novas ou mudadas desta versão e, à parte, as fichas de ato (etapa 10). A
+    `sdd/kb/rtc-proprio` nunca é criada aqui.
+ 2. **Escopo** — `sdd/RTC_ESCOPO.md` (molde `assets/RTC_ESCOPO_TEMPLATE.md`): período (de, até ou aberto), regimes e
+    documentos, cada um com mais de um valor. Na 1ª vez, as 3 perguntas numa mensagem só; depois, confirme em 1 linha a
 @@ -112,11 +112,12 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer
     premissas tributárias e as pendências adiadas, e **a skill** reescreve os ATs das correções e dos aprimoramentos
     aplicados e atualiza a linha `Revisão RTC` do DEFINE com as contas.
@@ -330,7 +424,7 @@ index 83a6c1d1..ab911fa2 100644
    "executados": [
      "gabarito: os 14 relatórios de evals/relatorios/ gravados por revisores frescos em 2026-12-21 (UTC), 14 de 14 no gabarito"
 diff --git a/.agents/skills/sdd-rtc-review/references/como-falar.md b/.agents/skills/sdd-rtc-review/references/como-falar.md
-index f0702577..624bed44 100644
+index f0702577..167d0aed 100644
 --- a/.agents/skills/sdd-rtc-review/references/como-falar.md
 +++ b/.agents/skills/sdd-rtc-review/references/como-falar.md
 @@ -44,6 +44,8 @@ Por isso a força de cada achado vem na 1ª linha, toda regra traz a data-base,
@@ -342,6 +436,15 @@ index f0702577..624bed44 100644
  - família — "a linha do `alcance.json` que diz para quais regimes e documentos valem as regras de um prefixo";
  - tabela — "um arquivo de códigos (CST, cClassTrib e afins) que vale a partir de uma data, guardado numa pasta com
    essa data".
+@@ -60,7 +62,7 @@ símbolos ✅ ⚠️ 🛑 ℹ️ ⏸️ ⚖️ 📋 ↻ vêm sempre com a palavr
+ 
+ No Status: "Foto de antes" e "Foto de depois" são a impressão digital de cada arquivo do projeto, tirada antes e
+ depois do revisor, que prova que ele só gravou o relatório; "Conferência" é o programa que confere as citações, os
+-tipos e as datas do relatório; "Novidades" são as regras, as famílias e as tabelas novas ou mudadas que esta versão
++tipos e as datas do relatório; "Novidades" são as regras, as famílias, as tabelas e as fichas de ato novas ou mudadas que esta versão
+ da skill traz, e fica `➖` quando não há nenhuma ou quando o aluno escolhe ver na próxima revisão.
+ 
+ ## Mensagens fixas
 @@ -86,8 +88,11 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est
  | Escrita fora do relatório | `🛑 a revisão gravou fora do relatório: <arquivos>. Nada foi apagado; a revisão foi descartada.` |
  | Programa alterado | `🛑 o programa de conferência da skill foi alterado; reinstale a skill antes de revisar.` |
@@ -356,9 +459,18 @@ index f0702577..624bed44 100644
  | Regra própria em conflito | `⚠️ a sua regra <id> (base própria) declara conflito com esta; a sua base própria não muda.` |
  | Retomada das novidades | `↻ <k> de <n> itens já decididos; faltam <m>.` |
 diff --git a/.agents/skills/sdd-rtc-review/references/procedimento.md b/.agents/skills/sdd-rtc-review/references/procedimento.md
-index b3df4028..73ffe4cc 100644
+index b3df4028..49ff4493 100644
 --- a/.agents/skills/sdd-rtc-review/references/procedimento.md
 +++ b/.agents/skills/sdd-rtc-review/references/procedimento.md
+@@ -47,7 +47,7 @@ python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar .
+   essa marca pelo nome dele no `index.md` de cada base, e até lá todo achado traz "Confira antes de aceitar".
+ - **Já existe alguma das duas** ⇒ o script não cria, não altera e não apaga nada em `sdd/kb/`
+   (`RESULTADO: BASE JÁ INSTALADA`) e conta, por base, o que a semente desta versão traz de novo ou mudado
+-  (`<base>: <n> regra(s) nova(s) · <m> mudada(s) · <f> família(s) · <t> tabela(s)`), ou diz que não traz nada. Siga
++  (`<base>: <n> regra(s) nova(s) · <m> mudada(s) · <f> família(s) · <t> tabela(s)` e, à parte, as fichas de ato que mudaram sem regra junto), ou diz que não traz nada. Siga
+   sem dizer nada além da data-base, que aparece no passo 3; se houver novidades, a oferta do passo 10 vem no fim.
+ - A `sdd/kb/rtc-proprio` (a base própria do escritório) **nunca** é criada pelo `instalar`: ela nasce no 1º
+   `registrar` de uma leitura escolhida (passo 8). Nunca a apague, nem a "limpe": é do aluno.
 @@ -337,7 +337,7 @@ python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py novidades .
  
  `RESULTADO: SEM NOVIDADES` ⇒ diga que não há item para decidir e feche. Senão, a 1ª linha (`ℹ️ a semente da
@@ -1493,10 +1605,10 @@ index 00000000..6b526384
 +    sys.exit(main())
 diff --git a/tests/test_f93_trazer_ficha.py b/tests/test_f93_trazer_ficha.py
 new file mode 100644
-index 00000000..86c76cc3
+index 00000000..5fa40f8d
 --- /dev/null
 +++ b/tests/test_f93_trazer_ficha.py
-@@ -0,0 +1,767 @@
+@@ -0,0 +1,773 @@
 +#!/usr/bin/env python3
 +"""F93 s3 — os revisores NBC e RTC levam a ficha do ato e as fontes de apoio para a base do aluno.
 +
@@ -2242,7 +2354,13 @@ index 00000000..86c76cc3
 +        self.assertIn("validate_kb.py", proc)
 +        self.assertRegex(proc, r"texto da ficha é dado")
 +        self.assertIn("ficha do ato", (pasta / "references" / "como-falar.md").read_text(encoding="utf-8"))
-+        self.assertIn("ficha do ato", (pasta / "SKILL.md").read_text(encoding="utf-8"))
++        skill = (pasta / "SKILL.md").read_text(encoding="utf-8")
++        self.assertIn("ficha do ato", skill)
++        # a versão que só muda uma ficha também é novidade: o passo 1 conta, a etapa 10 não é pulada
++        self.assertRegex(skill, r"\| 10 \| Novidades \|[^\n]*ficha de ato")
++        passo1 = proc.split("## Passo 1 ", 1)[1].split("## Passo 2 ", 1)[0]
++        self.assertIn("fichas de ato", passo1)
++        self.assertNotIn("Sem regra nova nem mudada, não diga nada", passo1)
 +        rc, out, err = self.roda([PYTHON, "-B", RAIZ / "scripts" / "gerar-motor-revisao.py", "--conferir"], RAIZ)
 +        self.assertEqual(rc, 0, out + err)
 +

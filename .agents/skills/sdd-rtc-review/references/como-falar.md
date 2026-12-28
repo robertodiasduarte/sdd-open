@@ -62,7 +62,7 @@ símbolos ✅ ⚠️ 🛑 ℹ️ ⏸️ ⚖️ 📋 ↻ vêm sempre com a palavr
 
 No Status: "Foto de antes" e "Foto de depois" são a impressão digital de cada arquivo do projeto, tirada antes e
 depois do revisor, que prova que ele só gravou o relatório; "Conferência" é o programa que confere as citações, os
-tipos e as datas do relatório; "Novidades" são as regras, as famílias e as tabelas novas ou mudadas que esta versão
+tipos e as datas do relatório; "Novidades" são as regras, as famílias, as tabelas e as fichas de ato novas ou mudadas que esta versão
 da skill traz, e fica `➖` quando não há nenhuma ou quando o aluno escolhe ver na próxima revisão.
 
 ## Mensagens fixas

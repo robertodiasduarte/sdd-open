@@ -55,7 +55,7 @@ nunca em código. Os símbolos ✅ ⚠️ 🛑 ℹ️ ⏸️ ⚖️ 📋 ↻ vê
 
 No Status: "Foto de antes" e "Foto de depois" são a impressão digital de cada arquivo do projeto, tirada antes e
 depois do revisor, que prova que ele só gravou o relatório; "Conferência" é o programa que confere as citações e os
-vereditos do relatório; "Novidades" são as regras novas ou mudadas que esta versão da skill traz, e fica `➖`
+vereditos do relatório; "Novidades" são as regras novas ou mudadas e as fichas de ato que esta versão da skill traz, e fica `➖`
 quando não há nenhuma ou quando você escolhe vê-las na próxima revisão.
 
 ## Mensagens fixas
@@ -65,7 +65,7 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est�
 | Momento | Mensagem |
 |---|---|
 | Base instalada (1ª vez) | `✅ base NBC instalada: 9 bases, <n> regras em sdd/kb/ — agora é sua; a skill nunca a sobrescreve.` |
-| Semente com regra nova (etapa 1) | `ℹ️ a versão <versão> da skill traz <n> regras novas e <m> mudadas (<Base>: <k> · <Base>: <k>); a sua base não foi alterada.` |
+| Semente com regra nova (etapa 1) | `ℹ️ a versão <versão> da skill traz <n> regras novas e <m> mudadas (<Base>: <k> · <Base>: <k>); a sua base não foi alterada.` · com ficha de ato, antes do ponto e vírgula: ` e <a> fichas de ato` |
 | Escopo já gravado | `Usando o escopo do projeto: porte <…> · setor <…> · ano <AAAA>. Mudou alguma coisa?` |
 | Despacho do revisor | `⚖️ revisão NBC: revisando em contexto fresco (alguns minutos) — não precisa responder.` |
 | N.A. | `Revisão NBC: N.A. — o DEFINE <motivo em palavras do contador>. Siga para a próxima fase.` |

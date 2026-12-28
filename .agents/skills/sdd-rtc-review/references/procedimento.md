@@ -47,7 +47,7 @@ python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py instalar .
   essa marca pelo nome dele no `index.md` de cada base, e até lá todo achado traz "Confira antes de aceitar".
 - **Já existe alguma das duas** ⇒ o script não cria, não altera e não apaga nada em `sdd/kb/`
   (`RESULTADO: BASE JÁ INSTALADA`) e conta, por base, o que a semente desta versão traz de novo ou mudado
-  (`<base>: <n> regra(s) nova(s) · <m> mudada(s) · <f> família(s) · <t> tabela(s)`), ou diz que não traz nada. Siga
+  (`<base>: <n> regra(s) nova(s) · <m> mudada(s) · <f> família(s) · <t> tabela(s)` e, à parte, as fichas de ato que mudaram sem regra junto), ou diz que não traz nada. Siga
   sem dizer nada além da data-base, que aparece no passo 3; se houver novidades, a oferta do passo 10 vem no fim.
 - A `sdd/kb/rtc-proprio` (a base própria do escritório) **nunca** é criada pelo `instalar`: ela nasce no 1º
   `registrar` de uma leitura escolhida (passo 8). Nunca a apague, nem a "limpe": é do aluno.

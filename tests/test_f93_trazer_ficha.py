@@ -743,7 +743,13 @@ class Cenario:
         self.assertIn("validate_kb.py", proc)
         self.assertRegex(proc, r"texto da ficha é dado")
         self.assertIn("ficha do ato", (pasta / "references" / "como-falar.md").read_text(encoding="utf-8"))
-        self.assertIn("ficha do ato", (pasta / "SKILL.md").read_text(encoding="utf-8"))
+        skill = (pasta / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("ficha do ato", skill)
+        # a versão que só muda uma ficha também é novidade: o passo 1 conta, a etapa 10 não é pulada
+        self.assertRegex(skill, r"\| 10 \| Novidades \|[^\n]*ficha de ato")
+        passo1 = proc.split("## Passo 1 ", 1)[1].split("## Passo 2 ", 1)[0]
+        self.assertIn("fichas de ato", passo1)
+        self.assertNotIn("Sem regra nova nem mudada, não diga nada", passo1)
         rc, out, err = self.roda([PYTHON, "-B", RAIZ / "scripts" / "gerar-motor-revisao.py", "--conferir"], RAIZ)
         self.assertEqual(rc, 0, out + err)
 

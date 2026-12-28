@@ -1,7 +1,7 @@
 # Procedimento da revisão NBC
 
 > Nove passos, sempre nesta ordem, mais a aplicação no DEFINE e, quando a versão da skill traz regras novas ou
-> mudadas, o passo 10 (Novidades da semente), no fim. O script é `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` (só
+> mudadas, ou ficha de ato, o passo 10 (Novidades da semente), no fim. O script é `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` (só
 > Python 3 da biblioteca padrão, sem rede); o relatório segue `assets/NBC_REVIEW_TEMPLATE.md`; o escopo segue
 > `assets/NBC_ESCOPO_TEMPLATE.md`; o registro das decisões sobre as novidades segue
 > `assets/NBC_SEMENTE_TEMPLATE.md`; o revisor fresco segue `references/revisor.md`; o tom e as perguntas,
@@ -33,7 +33,7 @@ Pare: `🛑 o programa de conferência da skill foi alterado; reinstale a skill 
 **Status desta skill** (uma linha no topo de cada resposta):
 `Revisão NBC: ⬜ 1 Base · ⬜ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
 
-A etapa 10 fica `➖` (pulada) quando o passo 1 não contou regra nova nem mudada, ou quando o aluno escolhe ver as
+A etapa 10 fica `➖` (pulada) quando o passo 1 não contou regra nova, regra mudada nem ficha de ato, ou quando o aluno escolhe ver as
 novidades na próxima revisão.
 
 ## Passo 1 — Base (instalar)
@@ -51,10 +51,13 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py instalar .
 - **Já existe alguma `sdd/kb/nbc-*`** ⇒ o script não cria, não altera e não apaga nada em `sdd/kb/`
   (`RESULTADO: BASE JÁ INSTALADA`). Se ele contar regras novas ou mudadas da semente em relação à base do aluno
   (uma linha por base: `<base>: <n> nova(s) · <m> mudada(s)`), repasse em 1 linha, sem pergunta, com o nome de cada
-  base em palavras (Ativos, Receitas e passivos…) e a versão da skill:
+  base em palavras (Ativos, Receitas e passivos…) e a versão da skill. A linha `<a> ficha(s) de ato nova(s) ou
+  mudada(s)` conta as fichas de ato que mudaram sem regra junto: entra como `e <a> fichas de ato` antes do ponto e
+  vírgula, mesmo com 0 regras, e sai quando não há nenhuma:
   `ℹ️ a versão <versão> da skill traz <n> regras novas e <m> mudadas (<Base>: <k> · <Base>: <k>); a sua base não foi alterada.`
   e siga a revisão. A oferta de ver cada uma vem no fim, depois das decisões dos achados (passo 10), para não
-  atrasar a revisão. Sem regra nova nem mudada, não diga nada e siga.
+  atrasar a revisão. Sem regra nova, regra mudada nem ficha de ato, não diga nada
+  e siga.
 - Nunca copie à mão um arquivo da semente para a base do aluno, nem para "atualizar": a base é dele, e regra da
   semente só entra pelo `decidir … trazer`, uma por vez, com a decisão dele.
 
@@ -338,7 +341,7 @@ o revisor tenha apagado a linha. O `verify-gate.sh` lê esta linha e as decisõe
 
 Feche com o resumo: `<a> aplicados · <r> recusados · <d> adiados; o DEFINE mudou em <ATs>.` e o próximo passo do
 fluxo. A última linha do relatório continua: **A skill recomenda; o contador decide e responde.** Se o passo 1
-contou regras novas ou mudadas, a mesma resposta termina na oferta do passo 10, e o próximo passo do fluxo vem
+contou regras novas ou mudadas, ou ficha de ato, a mesma resposta termina na oferta do passo 10, e o próximo passo do fluxo vem
 depois dele.
 
 ## Passo 10 — Novidades da semente

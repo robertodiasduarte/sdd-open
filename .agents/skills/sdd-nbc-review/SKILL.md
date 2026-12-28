@@ -40,7 +40,7 @@ Quem usa esta skill é o contador que escreveu o DEFINE; em geral, nunca usou gi
 | 7 | Conferência | Passo 7 |
 | 8 | Suas decisões | Passo 8 |
 | 9 | Conferência final | Passo 9 e a aplicação no DEFINE |
-| 10 | Novidades | Passo 10, só quando a versão da skill traz regras novas ou mudadas |
+| 10 | Novidades | Passo 10, só quando a versão da skill traz regras novas ou mudadas, ou ficha de ato |
 
 Quem decide cada achado é o contador responsável: na etapa 8, uma pergunta por achado; na etapa 10, uma pergunta
 por regra nova ou mudada da skill.
@@ -80,7 +80,7 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
 
 1. **Base** — `instalar .`: na 1ª vez copia as 9 bases da semente (`semente/nbc-kb.json`) para `sdd/kb/nbc-*` e as
    registra em `sdd/kb/_index.yaml`. Se já existe alguma `sdd/kb/nbc-*`, **não grava nada** e só conta, por base,
-   as regras da semente novas ou mudadas: 1 linha ao aluno, sem pergunta (`a sua base não foi alterada`); a oferta
+   as regras da semente novas ou mudadas e, à parte, as fichas de ato: 1 linha ao aluno, sem pergunta (`a sua base não foi alterada`); a oferta
    de ver vem na etapa 10.
 2. **Escopo** — `sdd/NBC_ESCOPO.md` (molde `assets/NBC_ESCOPO_TEMPLATE.md`): porte contábil, setor especial e ano.
    Na 1ª vez, as 3 perguntas numa mensagem só; depois, confirme em 1 linha a cada revisão ("Mudou alguma coisa?").
