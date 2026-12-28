@@ -5,7 +5,7 @@ FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
 FAIL: test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa) [CATALOGO.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 685, in test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 728, in test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa
     self.assertIn("DECISÃO INTERROMPIDA", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → nbc-ativos/fontes/fichas/PR-1.md não está na lista das novidades desta semente\n  → → rode nbc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -14,7 +14,7 @@ AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → nbc-ativos/fontes/fi
 FAIL: test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa) [index.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 685, in test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 728, in test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa
     self.assertIn("DECISÃO INTERROMPIDA", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → nbc-ativos/fontes/fichas/PR-1.md não está na lista das novidades desta semente\n  → → rode nbc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -23,7 +23,7 @@ AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → nbc-ativos/fontes/fi
 FAIL: test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa) [NBC_SEMENTE.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 685, in test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 728, in test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa
     self.assertIn("DECISÃO INTERROMPIDA", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → nbc-ativos/fontes/fichas/PR-1.md não está na lista das novidades desta semente\n  → → rode nbc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -32,7 +32,7 @@ AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → nbc-ativos/fontes/fi
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_queda_no_meio_se_completa) [rules/R-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('rules/R-1.md', 'fontes/CATALOGO.md')
@@ -41,7 +41,7 @@ AssertionError: 0 != 1 : ('rules/R-1.md', 'fontes/CATALOGO.md')
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_queda_no_meio_se_completa) [CATALOGO.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 843, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 990, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
@@ -53,7 +53,7 @@ RESULTADO: REGRA TRAZIDA — R-1
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_queda_no_meio_se_completa) [fichas/SC-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 843, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 990, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
@@ -66,7 +66,7 @@ RESULTADO: REGRA TRAZIDA — R-1
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_a_queda_no_meio_se_completa) [RTC_SEMENTE.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 1 : ('RTC_SEMENTE.md', 'rules/R-1.md')
@@ -75,7 +75,7 @@ AssertionError: 2 != 1 : ('RTC_SEMENTE.md', 'rules/R-1.md')
 FAIL: test_f93s3_at009_o_ato_sozinho_tambem_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_o_ato_sozinho_tambem_se_completa) [fichas/DEC-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 865, in test_f93s3_at009_o_ato_sozinho_tambem_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1012, in test_f93s3_at009_o_ato_sozinho_tambem_se_completa
     self.assertIn("DECISÃO INTERROMPIDA", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → rtc-legislacao/fontes/fichas/DEC-1.md não está na lista das novidades desta semente\n  → → rode rtc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -84,7 +84,7 @@ AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → rtc-legislacao/fonte
 FAIL: test_f93s3_at009_o_ato_sozinho_tambem_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_o_ato_sozinho_tambem_se_completa) [CATALOGO.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 865, in test_f93s3_at009_o_ato_sozinho_tambem_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1012, in test_f93s3_at009_o_ato_sozinho_tambem_se_completa
     self.assertIn("DECISÃO INTERROMPIDA", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → rtc-legislacao/fontes/fichas/DEC-1.md não está na lista das novidades desta semente\n  → → rode rtc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -93,7 +93,7 @@ AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → rtc-legislacao/fonte
 FAIL: test_f93s3_at009_o_ato_sozinho_tambem_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_o_ato_sozinho_tambem_se_completa) [index.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 865, in test_f93s3_at009_o_ato_sozinho_tambem_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1012, in test_f93s3_at009_o_ato_sozinho_tambem_se_completa
     self.assertIn("DECISÃO INTERROMPIDA", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → rtc-legislacao/fontes/fichas/DEC-1.md não está na lista das novidades desta semente\n  → → rode rtc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -102,7 +102,7 @@ AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → rtc-legislacao/fonte
 FAIL: test_f93s3_at009_o_ato_sozinho_tambem_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_o_ato_sozinho_tambem_se_completa) [RTC_SEMENTE.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 865, in test_f93s3_at009_o_ato_sozinho_tambem_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1012, in test_f93s3_at009_o_ato_sozinho_tambem_se_completa
     self.assertIn("DECISÃO INTERROMPIDA", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → rtc-legislacao/fontes/fichas/DEC-1.md não está na lista das novidades desta semente\n  → → rode rtc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -112,13 +112,13 @@ FAIL: test_f93s3_at009_o_mapa_de_regras_tambem_se_completa (test_f93_trazer_fich
 O ato é a fonte da regra e muda de nome: a queda no RULE_MAP deixa o catálogo novo com o mapa antigo.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 888, in test_f93s3_at009_o_mapa_de_regras_tambem_se_completa
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1035, in test_f93s3_at009_o_mapa_de_regras_tambem_se_completa
     self.assertIn("DECISÃO INTERROMPIDA", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DECISÃO INTERROMPIDA' not found in '  → rtc-legislacao/fontes/fichas/SC-1.md não está na lista das novidades desta semente\n  → → rode rtc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
 
 ----------------------------------------------------------------------
-Ran 8 tests in 14.178s
+Ran 8 tests in 19.167s
 
 FAILED (failures=30)
 [exit=1]

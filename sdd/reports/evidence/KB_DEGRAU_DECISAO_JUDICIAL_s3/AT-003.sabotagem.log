@@ -1,33 +1,75 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at003_
-# sabotagem: scripts/motor_revisao.py: «fila.append(uma_linha(sem_controle(mae)))» → «pass» (cópia de HEAD cdc21e8d)
+# sabotagem: scripts/motor_revisao.py: «fila.append(uma_linha(sem_controle(mae)))» → «pass» (cópia de HEAD 536b4e4f)
 # sem a sabotagem: exit 0
-.......F.......F
+...F..F...F...F..F...F
+======================================================================
+FAIL: test_f93s3_at003_conferencia_que_nao_roda_e_dita (test_f93_trazer_ficha.Nbc.test_f93s3_at003_conferencia_que_nao_roda_e_dita)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 328, in test_f93s3_at003_conferencia_que_nao_roda_e_dita
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats
+
+======================================================================
+FAIL: test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso (test_f93_trazer_ficha.Nbc.test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 307, in test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso
+    self.assertNotIn("recusaria", self.traz("R-1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'recusaria' unexpectedly found in "  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\n  → ⚠️ a sdd-kb recusaria a base nbc-ativos: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats\n  → → decida o que ainda está nas novidades e tem a ver com isso, ou acerte a base com a sdd-kb\nRESULTADO: REGRA TRAZIDA — R-1\n"
+
 ======================================================================
 FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Nbc.test_f93s3_at003_solucao_vinculada_como_apoio)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.PaR55j/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
     self.valida()
     ~~~~~~~~~~~^^
-  File "<tmp>/sdd-sabotagem.PaR55j/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
     self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats
+
+======================================================================
+FAIL: test_f93s3_at003_conferencia_que_nao_roda_e_dita (test_f93_trazer_ficha.Rtc.test_f93s3_at003_conferencia_que_nao_roda_e_dita)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 328, in test_f93s3_at003_conferencia_que_nao_roda_e_dita
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats
+
+======================================================================
+FAIL: test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso (test_f93_trazer_ficha.Rtc.test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 307, in test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso
+    self.assertNotIn("recusaria", self.traz("R-1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'recusaria' unexpectedly found in "  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\n  → ⚠️ a sdd-kb recusaria a base rtc-legislacao: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats\n  → → decida o que ainda está nas novidades e tem a ver com isso, ou acerte a base com a sdd-kb\nRESULTADO: REGRA TRAZIDA — R-1\n"
 
 ======================================================================
 FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Rtc.test_f93s3_at003_solucao_vinculada_como_apoio)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.PaR55j/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
     self.valida()
     ~~~~~~~~~~~^^
-  File "<tmp>/sdd-sabotagem.PaR55j/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
+  File "<tmp>/sdd-sabotagem.IEUVeg/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
     self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats
 
 ----------------------------------------------------------------------
-Ran 16 tests in 9.433s
+Ran 22 tests in 15.369s
 
-FAILED (failures=2)
+FAILED (failures=6)
 [exit=1]

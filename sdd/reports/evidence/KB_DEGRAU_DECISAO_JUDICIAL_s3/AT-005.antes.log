@@ -5,7 +5,7 @@ FFFFFF
 FAIL: test_f93s3_at005_ato_mudado_vem_com_a_regra (test_f93_trazer_ficha.Nbc.test_f93s3_at005_ato_mudado_vem_com_a_regra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 371, in test_f93s3_at005_ato_mudado_vem_com_a_regra
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 414, in test_f93s3_at005_ato_mudado_vem_com_a_regra
     self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[170 chars]o.\n' != '---\[131 chars]cao: vigente\nefeito: suspende\nclassificada_p[152 chars]a.\n'
@@ -37,7 +37,7 @@ AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[1
 FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Nbc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 386, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 429, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
     self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[170 chars]o.\n' != '---\[131 chars]cao: vigente\nefeito: suspende\nclassificada_p[152 chars]a.\n'
@@ -75,7 +75,7 @@ AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[1
 FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Rtc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 386, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 429, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
     self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[170 chars]o.\n' != '---\[131 chars]cao: vigente\nefeito: suspende\nclassificada_p[152 chars]a.\n'
@@ -107,7 +107,7 @@ AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[1
 FAIL: test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato (test_f93_trazer_ficha.Rtc.test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 1202, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1359, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
     self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27 chars] — |' != '| PR[26 chars]-1 | orientacao-oficial | 2026 | https://exemp[34 chars] — |'
@@ -118,7 +118,7 @@ AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 3.188s
+Ran 6 tests in 3.078s
 
 FAILED (failures=6)
 [exit=1]

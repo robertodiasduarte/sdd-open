@@ -1,13 +1,13 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at002_
 # sabotagem: scripts/motor_revisao.py: «            escritas.update(v["fichas"])
-            arquivos += v["arquivos"]» → «            arquivos += v["arquivos"]» (cópia de HEAD cdc21e8d)
+            arquivos += v["arquivos"]» → «            arquivos += v["arquivos"]» (cópia de HEAD 536b4e4f)
 # sem a sabotagem: exit 0
 F.F.
 ======================================================================
 FAIL: test_f93s3_at002_fichas_entram_com_log_e_indice (test_f93_trazer_ficha.Nbc.test_f93s3_at002_fichas_entram_com_log_e_indice)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.FWdGq7/copia/tests/test_f93_trazer_ficha.py", line 244, in test_f93s3_at002_fichas_entram_com_log_e_indice
+  File "<tmp>/sdd-sabotagem.sERPdG/copia/tests/test_f93_trazer_ficha.py", line 244, in test_f93s3_at002_fichas_entram_com_log_e_indice
     self.assertEqual(mudados(antes, arvore(self.kb)), {
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         "rules/R-1.md", "fontes/CATALOGO.md", "fontes/fichas/SC-1.md", "fontes/fichas/SC-2.md", "RULE_MAP.md",
@@ -15,14 +15,14 @@ Traceback (most recent call last):
         "index.md", "log.md"} - ({"RULE_MAP.md"} if antes["RULE_MAP.md"] == arvore(self.kb)["RULE_MAP.md"] else set()))
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Items in the second set but not the first:
-'fontes/fichas/SC-1.md'
 'fontes/fichas/SC-2.md'
+'fontes/fichas/SC-1.md'
 
 ======================================================================
 FAIL: test_f93s3_at002_fichas_entram_com_log_e_indice (test_f93_trazer_ficha.Rtc.test_f93s3_at002_fichas_entram_com_log_e_indice)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.FWdGq7/copia/tests/test_f93_trazer_ficha.py", line 244, in test_f93s3_at002_fichas_entram_com_log_e_indice
+  File "<tmp>/sdd-sabotagem.sERPdG/copia/tests/test_f93_trazer_ficha.py", line 244, in test_f93s3_at002_fichas_entram_com_log_e_indice
     self.assertEqual(mudados(antes, arvore(self.kb)), {
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         "rules/R-1.md", "fontes/CATALOGO.md", "fontes/fichas/SC-1.md", "fontes/fichas/SC-2.md", "RULE_MAP.md",
@@ -30,11 +30,11 @@ Traceback (most recent call last):
         "index.md", "log.md"} - ({"RULE_MAP.md"} if antes["RULE_MAP.md"] == arvore(self.kb)["RULE_MAP.md"] else set()))
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Items in the second set but not the first:
-'fontes/fichas/SC-1.md'
 'fontes/fichas/SC-2.md'
+'fontes/fichas/SC-1.md'
 
 ----------------------------------------------------------------------
-Ran 4 tests in 1.947s
+Ran 4 tests in 2.389s
 
 FAILED (failures=2)
 [exit=1]

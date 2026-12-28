@@ -71,3 +71,13 @@ grave. Custo: US$ 0,4750. Total da fatia: US$ 3,1260.
 |---|---|---|---|---|---|---|---|
 | R1 | MED | REBATIDA_ESCOPO | rodada=7 | reproduzido: com a ficha na semente e sem a linha dela no catálogo da semente, trazer só o ato registra a decisão e não muda a ficha · o `validate_kb.py` reprova base mãe assim (`check_ficha`: "is not in fontes/CATALOGO.md"), e nenhuma base publicada tem ficha · nada do aluno se perde · fica como candidata para a s4 | nao | EXTERNAL_REVIEW_20261228-150527 | — |
 revisor2: dispensado rodada=7 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+
+Rodada 8, liberada pelo Roberto em 2026-12-28 depois da terceira avaliação em contexto fresco, com a regra de parada: o que sobrar de raro,
+sem perda de texto do aluno e fora das bases publicadas, sai como limite conhecido, em nome dele. O R1 da rodada 7 foi corrigido de passagem
+(`test_f93s3_at007_ato_sem_linha_na_semente_nao_diz_que_trouxe`, vermelho antes). Custo: US$ 0,5129. Total da fatia: US$ 3,6389.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=8 | o cenário pede o catálogo gravado antes da ficha, e a ordem é log, fichas, catálogo (`plano_do_ato` e a ordenação estável de `gravar_decisao`, que o revisor disse não ter visto) · queda simulada em 7 pontos do trazer só da SC-2 com a SC-1 vinculada nova: a repetição completou as 2 fichas e o catálogo em todos, e o `validate_kb.py` aprovou | nao | EXTERNAL_REVIEW_20261228-153204 | — |
+| R2 | MED | REBATIDA_ESCOPO | rodada=8 | reproduzido: `novidades` para com erro do Python quando uma regra da semente cita ato que só o catálogo do aluno tem · o `validate_kb.py` reprova base mãe assim ("not in fontes/CATALOGO.md"), e nenhuma base publicada tem ato · nada é gravado · limite conhecido pela regra de parada do Roberto, candidata para a s4 | nao | EXTERNAL_REVIEW_20261228-153204 | — |
+revisor2: dispensado rodada=8 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))

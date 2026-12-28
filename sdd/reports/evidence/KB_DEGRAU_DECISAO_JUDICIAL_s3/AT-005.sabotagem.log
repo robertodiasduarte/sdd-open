@@ -1,12 +1,12 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at005_
-# sabotagem: scripts/motor_revisao.py: «if sha_linha(dele) in publicadas or fid in mandou:» → «if fid in mandou:» (cópia de HEAD cdc21e8d)
+# sabotagem: scripts/motor_revisao.py: «if sha_linha(dele) in publicadas or fid in mandou:» → «if fid in mandou:» (cópia de HEAD 536b4e4f)
 # sem a sabotagem: exit 0
 FFFFFF
 ======================================================================
 FAIL: test_f93s3_at005_ato_mudado_vem_com_a_regra (test_f93_trazer_ficha.Nbc.test_f93s3_at005_ato_mudado_vem_com_a_regra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.7FFcIV/copia/tests/test_f93_trazer_ficha.py", line 372, in test_f93s3_at005_ato_mudado_vem_com_a_regra
+  File "<tmp>/sdd-sabotagem.3Wm1Dt/copia/tests/test_f93_trazer_ficha.py", line 415, in test_f93s3_at005_ato_mudado_vem_com_a_regra
     self.assertEqual(self.catalogo()["DEC-1"], self.fontes["DEC-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '| DEC-1 | Documento fictício DEC-1 | decisao-judicial | 2026 [50 chars] — |' != '| DEC-1 | Documento com o trânsito em julgado | decisao-judic[61 chars] — |'
@@ -20,7 +20,7 @@ AssertionError: '| DEC-1 | Documento fictício DEC-1 | decisao-judicial | 2026 [
 FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Nbc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.7FFcIV/copia/tests/test_f93_trazer_ficha.py", line 385, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
+  File "<tmp>/sdd-sabotagem.3Wm1Dt/copia/tests/test_f93_trazer_ficha.py", line 428, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
     self.assertNotIn("você mudou", out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 'você mudou' unexpectedly found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\n  → ⚠️ DEC-1: você mudou a linha dele em fontes/CATALOGO.md de nbc-ativos; ela ficou como está → decida o ato em `nbc_review.py novidades <raiz>`\nRESULTADO: REGRA TRAZIDA — R-1\n'
@@ -29,7 +29,7 @@ AssertionError: 'você mudou' unexpectedly found in '  → ✅ R-1 trazida para 
 FAIL: test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato (test_f93_trazer_ficha.Nbc.test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.7FFcIV/copia/tests/test_f93_trazer_ficha.py", line 1202, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
+  File "<tmp>/sdd-sabotagem.3Wm1Dt/copia/tests/test_f93_trazer_ficha.py", line 1359, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
     self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27 chars] — |' != '| PR[26 chars]-1 | orientacao-oficial | 2026 | https://exemp[34 chars] — |'
@@ -43,7 +43,7 @@ AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27
 FAIL: test_f93s3_at005_ato_mudado_vem_com_a_regra (test_f93_trazer_ficha.Rtc.test_f93s3_at005_ato_mudado_vem_com_a_regra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.7FFcIV/copia/tests/test_f93_trazer_ficha.py", line 372, in test_f93s3_at005_ato_mudado_vem_com_a_regra
+  File "<tmp>/sdd-sabotagem.3Wm1Dt/copia/tests/test_f93_trazer_ficha.py", line 415, in test_f93s3_at005_ato_mudado_vem_com_a_regra
     self.assertEqual(self.catalogo()["DEC-1"], self.fontes["DEC-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '| DEC-1 | Documento fictício DEC-1 | decisao-judicial | 2026 [50 chars] — |' != '| DEC-1 | Documento com o trânsito em julgado | decisao-judic[61 chars] — |'
@@ -57,7 +57,7 @@ AssertionError: '| DEC-1 | Documento fictício DEC-1 | decisao-judicial | 2026 [
 FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Rtc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.7FFcIV/copia/tests/test_f93_trazer_ficha.py", line 385, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
+  File "<tmp>/sdd-sabotagem.3Wm1Dt/copia/tests/test_f93_trazer_ficha.py", line 428, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
     self.assertNotIn("você mudou", out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 'você mudou' unexpectedly found in '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\n  → ⚠️ DEC-1: você mudou a linha dele em fontes/CATALOGO.md de rtc-legislacao; ela ficou como está → decida o ato em `rtc_review.py novidades <raiz>`\nRESULTADO: REGRA TRAZIDA — R-1\n'
@@ -66,7 +66,7 @@ AssertionError: 'você mudou' unexpectedly found in '  → ✅ R-1 trazida para 
 FAIL: test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato (test_f93_trazer_ficha.Rtc.test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.7FFcIV/copia/tests/test_f93_trazer_ficha.py", line 1202, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
+  File "<tmp>/sdd-sabotagem.3Wm1Dt/copia/tests/test_f93_trazer_ficha.py", line 1359, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
     self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27 chars] — |' != '| PR[26 chars]-1 | orientacao-oficial | 2026 | https://exemp[34 chars] — |'
@@ -77,7 +77,7 @@ AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 3.130s
+Ran 6 tests in 3.338s
 
 FAILED (failures=6)
 [exit=1]

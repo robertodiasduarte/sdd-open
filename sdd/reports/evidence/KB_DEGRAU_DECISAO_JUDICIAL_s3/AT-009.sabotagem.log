@@ -1,13 +1,13 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at009_
 # sabotagem: scripts/motor_revisao.py: «item["id"], dia)
-                    arquivos += [a for a in ja_anunciados if a not in arquivos]» → «item["id"], dia)» (cópia de HEAD cdc21e8d)
+                    arquivos += [a for a in ja_anunciados if a not in arquivos]» → «item["id"], dia)» (cópia de HEAD 536b4e4f)
 # sem a sabotagem: exit 0
 .FFFF...FFFF..
 ======================================================================
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_queda_no_meio_se_completa) [fichas/SC-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.QqSjcf/copia/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<tmp>/sdd-sabotagem.R3Un1e/copia/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('fichas/SC-1.md', 'fontes/CATALOGO.md')
@@ -16,7 +16,7 @@ AssertionError: 0 != 1 : ('fichas/SC-1.md', 'fontes/CATALOGO.md')
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_queda_no_meio_se_completa) [fichas/SC-2.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.QqSjcf/copia/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<tmp>/sdd-sabotagem.R3Un1e/copia/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('fichas/SC-2.md', 'fontes/CATALOGO.md')
@@ -25,7 +25,7 @@ AssertionError: 0 != 1 : ('fichas/SC-2.md', 'fontes/CATALOGO.md')
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_queda_no_meio_se_completa) [RULE_MAP.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.QqSjcf/copia/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<tmp>/sdd-sabotagem.R3Un1e/copia/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('RULE_MAP.md', 'fontes/CATALOGO.md')
@@ -34,7 +34,7 @@ AssertionError: 0 != 1 : ('RULE_MAP.md', 'fontes/CATALOGO.md')
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Nbc.test_f93s3_at009_a_queda_no_meio_se_completa) [index.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.QqSjcf/copia/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<tmp>/sdd-sabotagem.R3Un1e/copia/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('index.md', 'fontes/CATALOGO.md')
@@ -43,7 +43,7 @@ AssertionError: 0 != 1 : ('index.md', 'fontes/CATALOGO.md')
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_a_queda_no_meio_se_completa) [fichas/SC-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.QqSjcf/copia/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<tmp>/sdd-sabotagem.R3Un1e/copia/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('fichas/SC-1.md', 'fontes/CATALOGO.md')
@@ -52,7 +52,7 @@ AssertionError: 0 != 1 : ('fichas/SC-1.md', 'fontes/CATALOGO.md')
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_a_queda_no_meio_se_completa) [fichas/SC-2.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.QqSjcf/copia/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<tmp>/sdd-sabotagem.R3Un1e/copia/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('fichas/SC-2.md', 'fontes/CATALOGO.md')
@@ -61,7 +61,7 @@ AssertionError: 0 != 1 : ('fichas/SC-2.md', 'fontes/CATALOGO.md')
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_a_queda_no_meio_se_completa) [RULE_MAP.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.QqSjcf/copia/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<tmp>/sdd-sabotagem.R3Un1e/copia/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('RULE_MAP.md', 'fontes/CATALOGO.md')
@@ -70,13 +70,13 @@ AssertionError: 0 != 1 : ('RULE_MAP.md', 'fontes/CATALOGO.md')
 FAIL: test_f93s3_at009_a_queda_no_meio_se_completa (test_f93_trazer_ficha.Rtc.test_f93s3_at009_a_queda_no_meio_se_completa) [index.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.QqSjcf/copia/tests/test_f93_trazer_ficha.py", line 850, in test_f93s3_at009_a_queda_no_meio_se_completa
+  File "<tmp>/sdd-sabotagem.R3Un1e/copia/tests/test_f93_trazer_ficha.py", line 997, in test_f93s3_at009_a_queda_no_meio_se_completa
     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : ('index.md', 'fontes/CATALOGO.md')
 
 ----------------------------------------------------------------------
-Ran 8 tests in 19.428s
+Ran 8 tests in 21.283s
 
 FAILED (failures=8)
 [exit=1]

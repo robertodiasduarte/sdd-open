@@ -34,7 +34,7 @@ AssertionError: Items in the second set but not the first:
 'fontes/CATALOGO.md'
 
 ----------------------------------------------------------------------
-Ran 4 tests in 2.270s
+Ran 4 tests in 2.165s
 
 FAILED (failures=2)
 [exit=1]
