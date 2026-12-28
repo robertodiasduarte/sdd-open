@@ -5,7 +5,7 @@ E
 ERROR: test_f93s2_at013_a_linha_guarda_as_lacunas (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at013_a_linha_guarda_as_lacunas)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_sdd_kb_pesquisar.py", line 185, in test_f93s2_at013_a_linha_guarda_as_lacunas
+  File "<copia>/tests/test_sdd_kb_pesquisar.py", line 190, in test_f93s2_at013_a_linha_guarda_as_lacunas
     escolha = self.secao("references/pesquisar.md", "4. Escolha", "###")
   File "<copia>/tests/test_sdd_kb_pesquisar.py", line 38, in secao
     t = ler(rel)

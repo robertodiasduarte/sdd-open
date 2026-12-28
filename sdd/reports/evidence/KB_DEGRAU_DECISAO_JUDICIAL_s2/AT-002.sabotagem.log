@@ -1,15 +1,15 @@
 $ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at002_
-# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «nenhuma busca e nenhuma página aberta» → «só buscas rápidas» (cópia de HEAD 5b26e7f8)
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «nenhuma busca e nenhuma página aberta» → «só buscas rápidas» (cópia de HEAD da8f4d9f)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_f93s2_at002_recorte_antes_da_busca (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at002_recorte_antes_da_busca)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.pXYsQA/copia/tests/test_sdd_kb_pesquisar.py", line 63, in test_f93s2_at002_recorte_antes_da_busca
+  File "<tmp>/sdd-sabotagem.h4JKz2/copia/tests/test_sdd_kb_pesquisar.py", line 63, in test_f93s2_at002_recorte_antes_da_busca
     self.tem(self.regra(2), "assunto, tributo, período, tipos de ato e sites", "espere a resposta", "nenhuma busca e nenhuma página aberta")
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>/sdd-sabotagem.pXYsQA/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
+  File "<tmp>/sdd-sabotagem.h4JKz2/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
     self.assertIn(f, junto(texto))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
 AssertionError: 'nenhuma busca e nenhuma página aberta' not found in '2. **O recorte vem antes da busca.** Mostre assunto, tributo, período, tipos de ato e sites, e espere a resposta. Até lá, só buscas rápidas.'

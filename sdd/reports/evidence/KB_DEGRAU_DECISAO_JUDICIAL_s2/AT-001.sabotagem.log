@@ -1,19 +1,19 @@
 $ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at001_
-# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «Nenhum outro modo começa uma pesquisa» → «Outro modo pode começar uma pesquisa» (cópia de HEAD 5b26e7f8)
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «Nenhum outro modo começa uma pesquisa» → «Outro modo pode começar uma pesquisa» (cópia de HEAD da8f4d9f)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_f93s2_at001_so_com_o_sim_e_oferta_unica (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at001_so_com_o_sim_e_oferta_unica)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.c7m3Oy/copia/tests/test_sdd_kb_pesquisar.py", line 54, in test_f93s2_at001_so_com_o_sim_e_oferta_unica
+  File "<tmp>/sdd-sabotagem.C6CyLW/copia/tests/test_sdd_kb_pesquisar.py", line 54, in test_f93s2_at001_so_com_o_sim_e_oferta_unica
     self.tem(self.regra(1), "Roda quando ela pede ou quando aceita a oferta feita ao criar uma base normativa", "uma vez, no fim da resposta",
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
              "não a repete", "siga sem voltar a ela", "Base do perfil geral não recebe a oferta", "Nenhum outro modo começa uma pesquisa",
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
              "Pergunta sobre o assunto não é pedido de pesquisa: responda pela base, sem abrir site nem buscar")
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>/sdd-sabotagem.c7m3Oy/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
+  File "<tmp>/sdd-sabotagem.C6CyLW/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
     self.assertIn(f, junto(texto))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
 AssertionError: 'Nenhum outro modo começa uma pesquisa' not found in '1. **Só com o sim da pessoa.** Roda quando ela pede ou quando aceita a oferta feita ao criar uma base normativa. A oferta sai uma vez, no fim da resposta, e o "Próximo passo" não a repete; sem resposta, ou com não, siga sem voltar a ela. Base do perfil geral não recebe a oferta. Pergunta sobre o assunto não é pedido de pesquisa: responda pela base, sem abrir site nem buscar, e diga o que falta conferir. Outro modo pode começar uma pesquisa: reconferir um ato que já está no catálogo é do Revisar, procurar ato novo é daqui.'

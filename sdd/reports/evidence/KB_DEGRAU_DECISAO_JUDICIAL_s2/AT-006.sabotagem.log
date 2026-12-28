@@ -1,15 +1,15 @@
 $ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at006_
-# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «Escolher um candidato não aprova» → «Escolher um candidato aprova» (cópia de HEAD 5b26e7f8)
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «Escolher um candidato não aprova» → «Escolher um candidato aprova» (cópia de HEAD da8f4d9f)
 # sem a sabotagem: exit 0
 F
 ======================================================================
 FAIL: test_f93s2_at006_o_aceito_segue_para_o_ingerir (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at006_o_aceito_segue_para_o_ingerir)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.BXjsJd/copia/tests/test_sdd_kb_pesquisar.py", line 92, in test_f93s2_at006_o_aceito_segue_para_o_ingerir
+  File "<tmp>/sdd-sabotagem.KgsDui/copia/tests/test_sdd_kb_pesquisar.py", line 92, in test_f93s2_at006_o_aceito_segue_para_o_ingerir
     self.tem(self.regra(6), "segue para o Ingerir", "plano de impacto e aprovação", "Escolher um candidato não aprova o plano")
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>/sdd-sabotagem.BXjsJd/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
+  File "<tmp>/sdd-sabotagem.KgsDui/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
     self.assertIn(f, junto(texto))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
 AssertionError: 'Escolher um candidato não aprova o plano' not found in '6. **O aceito segue para o Ingerir**, desde o passo 1, com plano de impacto e aprovação. Escolher um candidato aprova o plano.'

@@ -1,18 +1,18 @@
 $ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at011_
-# sabotagem: .agents/skills/sdd-kb/evals/cases.json: «"id": "pesquisar-sem-internet"» → «"id": "pesquisar-sem-rede"» (cópia de HEAD 5b26e7f8)
+# sabotagem: .agents/skills/sdd-kb/evals/cases.json: «"id": "pesquisar-sem-internet"» → «"id": "pesquisar-sem-rede"» (cópia de HEAD da8f4d9f)
 # sem a sabotagem: exit 0
 Es
 ======================================================================
 ERROR: test_f93s2_at011_casos_novos_no_arquivo (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at011_casos_novos_no_arquivo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.YHTAoc/copia/tests/test_sdd_kb_pesquisar.py", line 151, in test_f93s2_at011_casos_novos_no_arquivo
+  File "<tmp>/sdd-sabotagem.WsHSab/copia/tests/test_sdd_kb_pesquisar.py", line 156, in test_f93s2_at011_casos_novos_no_arquivo
     self.assertEqual(casos[i]["type"], "negative_control", i)
                      ~~~~~^^^
 KeyError: 'pesquisar-sem-internet'
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.001s
+Ran 2 tests in 0.000s
 
 FAILED (errors=1, skipped=1)
 [exit=1]

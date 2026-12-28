@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at004_
-# copia do commit final da construcao
+# copia do commit final da fatia
 .
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s

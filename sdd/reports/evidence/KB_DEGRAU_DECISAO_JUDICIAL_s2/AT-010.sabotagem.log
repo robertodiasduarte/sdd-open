@@ -1,12 +1,12 @@
 $ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at010_
-# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «\] (criar|adotar|ingerir|arquivar|revisar|lint) \|» → «\] (criar|adotar|ingerir|arquivar|revisar|lint|pesquisar) \|» (cópia de HEAD 5b26e7f8)
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «\] (criar|adotar|ingerir|arquivar|revisar|lint) \|» → «\] (criar|adotar|ingerir|arquivar|revisar|lint|pesquisar) \|» (cópia de HEAD da8f4d9f)
 # sem a sabotagem: exit 0
 .F
 ======================================================================
 FAIL: test_f93s2_at010_log_continua_recusando_operacao_nova (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at010_log_continua_recusando_operacao_nova)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.k6Is5N/copia/tests/test_sdd_kb_pesquisar.py", line 138, in test_f93s2_at010_log_continua_recusando_operacao_nova
+  File "<tmp>/sdd-sabotagem.pm0TGO/copia/tests/test_sdd_kb_pesquisar.py", line 143, in test_f93s2_at010_log_continua_recusando_operacao_nova
     self.assertEqual(rc, 2, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
@@ -15,7 +15,7 @@ PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 5 source
 
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.144s
+Ran 2 tests in 0.134s
 
 FAILED (failures=1)
 [exit=1]

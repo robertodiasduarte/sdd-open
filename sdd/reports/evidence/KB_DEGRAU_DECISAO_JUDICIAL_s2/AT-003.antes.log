@@ -25,7 +25,7 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: '<copia>/.agents/skills/sdd-kb/references/pesquisar.md'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.002s
+Ran 1 test in 0.001s
 
 FAILED (errors=1)
 [exit=1]

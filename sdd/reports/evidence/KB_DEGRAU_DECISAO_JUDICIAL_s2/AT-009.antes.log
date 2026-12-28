@@ -5,7 +5,7 @@ E
 ERROR: test_f93s2_at009_sem_internet_entrega_o_roteiro (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at009_sem_internet_entrega_o_roteiro)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_sdd_kb_pesquisar.py", line 106, in test_f93s2_at009_sem_internet_entrega_o_roteiro
+  File "<copia>/tests/test_sdd_kb_pesquisar.py", line 111, in test_f93s2_at009_sem_internet_entrega_o_roteiro
     self.tem(self.regra(9), "o que procurar, em qual site e com quais termos", "Não cite ato de memória", 'não escreva "não encontrado"')
              ~~~~~~~~~~^^^
   File "<copia>/tests/test_sdd_kb_pesquisar.py", line 44, in regra
