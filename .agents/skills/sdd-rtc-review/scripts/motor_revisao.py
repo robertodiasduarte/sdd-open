@@ -132,6 +132,8 @@ def configurar(tema, skill, entrada):
     else:
         T.re_base = "(?:" + "|".join(re.escape(x) for x in T.lista) + ")"
     T.re_regra_semente = re.compile(rf"({T.re_base})/rules/([^/]+)\.md")
+    # a ficha do ato (sdd-kb 2.4.0): o nome do arquivo é o id do catálogo e vai ao comando que a tela mostra
+    T.re_ficha = re.compile(rf"({T.re_base})/fontes/fichas/([A-Za-z0-9][A-Za-z0-9._-]*)\.md")
     x = tema.get("novidades") if isinstance(tema.get("novidades"), dict) else {}
     T.ext_familias = x.get("familias")   # nome do arquivo de famílias na base (ex.: alcance.json); None = sem fichas
     T.ext_tabelas = x.get("tabelas")     # pasta das tabelas na base (ex.: tabelas); None = sem fichas
@@ -228,7 +230,27 @@ def ler_lista_yaml(valor):
 
 
 def ler_regra(texto):
-    """Frontmatter simples (sem PyYAML): regra, titulo, vigencia.de/ate, fonte.id, status, conflito_com."""
+    """Frontmatter simples (sem PyYAML): regra, titulo, vigencia.de/ate, fonte.id, apoio, status, conflito_com."""
+    campos = campos_do_topo(texto)
+    if campos is None:
+        return None
+    nulo = lambda v: None if v in (None, "", "null", "~") else v
+    return {
+        "id": campos.get("regra", ""),
+        "titulo": campos.get("titulo", ""),
+        "de": nulo(campos.get("vigencia.de")),
+        "ate": nulo(campos.get("vigencia.ate")),
+        "fonte": campos.get("fonte.id", ""),
+        "localizador": campos.get("fonte.localizador", ""),
+        "apoio": ler_lista_yaml(nulo(campos.get("apoio"))),
+        "status": campos.get("status", ""),
+        "substitui": nulo(campos.get("substitui")),
+        "conflito_com": ler_lista_yaml(campos.get("conflito_com")),
+    }
+
+
+def campos_do_topo(texto):
+    """{campo: valor cru} do bloco `---` do começo do arquivo (`pai.filho` no 2º nível), ou None sem ele."""
     m = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", texto, re.S)
     if not m:
         return None
@@ -247,18 +269,7 @@ def ler_regra(texto):
             campos[chave] = valor
         elif pai:
             campos[f"{pai}.{chave}"] = valor
-    nulo = lambda v: None if v in (None, "", "null", "~") else v
-    return {
-        "id": campos.get("regra", ""),
-        "titulo": campos.get("titulo", ""),
-        "de": nulo(campos.get("vigencia.de")),
-        "ate": nulo(campos.get("vigencia.ate")),
-        "fonte": campos.get("fonte.id", ""),
-        "localizador": campos.get("fonte.localizador", ""),
-        "status": campos.get("status", ""),
-        "substitui": nulo(campos.get("substitui")),
-        "conflito_com": ler_lista_yaml(campos.get("conflito_com")),
-    }
+    return campos
 
 
 def sem_cr(texto):
@@ -560,20 +571,30 @@ def contagem_com_extras(raiz, semente):
     mudadas, famílias e tabelas (a mesma conta do `novidades`)."""
     conta = {b: {"nova": 0, "mudada": 0, "familia": 0, "tabela": 0} for b in bases_instaladas(raiz)
              if base_do_tema(b) and b != T.propria}   # a base sem novidade também aparece, com zeros
+    n_fichas = 0
     for item in calcular_novidades(raiz, semente, ler_registro(raiz)[1])[0]:
         c = conta.setdefault(item["base"], {"nova": 0, "mudada": 0, "familia": 0, "tabela": 0})
         classe = item.get("classe", "regra")
+        if classe == "ficha":
+            n_fichas += 1
+            continue
         c[item["tipo"] if classe == "regra" else classe] += 1
-    if not any(any(c.values()) for c in conta.values()):
+    if not n_fichas and not any(any(c.values()) for c in conta.values()):
         return ["a semente desta versão não traz regra, família nem tabela nova ou mudada em relação à sua base"]
     linhas = ["a semente desta versão traz, em relação à sua base:"]
     for b in sorted(conta):
         c = conta[b]
         linhas.append(f"{b}: {c['nova']} regra(s) nova(s) · {c['mudada']} mudada(s) · {c['familia']} família(s) · "
                       f"{c['tabela']} tabela(s)")
+    if n_fichas:
+        linhas.append(linha_das_fichas(n_fichas))
     linhas.append(f"a sua base não foi alterada: veja cada item com `{T.script} novidades <raiz>` e decida um por vez "
                   "com `decidir` (trazer · recusar · adiar)")
     return linhas
+
+
+def linha_das_fichas(n):
+    return f"{n} ficha(s) de ato nova(s) ou mudada(s), sem regra que a(s) traga junto"
 
 
 def cmd_instalar(args):
@@ -595,15 +616,20 @@ def cmd_instalar(args):
             exigir_semente_na_forma(semente)
             sair(EXIT_OK, "BASE JÁ INSTALADA", linhas + contagem_com_extras(raiz, semente))
         # a mesma conta do `novidades`: fim de linha do Windows não conta, recusada com o mesmo texto não volta
-        novas, mudadas = {}, {}
+        novas, mudadas, n_fichas = {}, {}, 0
         for item in calcular_novidades(raiz, semente, ler_registro(raiz)[1])[0]:
+            if item.get("classe") == "ficha":
+                n_fichas += 1
+                continue
             alvo = novas if item["tipo"] == "nova" else mudadas
             alvo[item["base"]] = alvo.get(item["base"], 0) + 1
         total_n, total_m = sum(novas.values()), sum(mudadas.values())
-        if total_n or total_m:
+        if total_n or total_m or n_fichas:
             linhas.append(f"a semente desta versão traz {total_n} regra(s) nova(s) e {total_m} mudada(s) em relação à sua base:")
             for b in sorted(set(novas) | set(mudadas)):
                 linhas.append(f"{b}: {novas.get(b, 0)} nova(s) · {mudadas.get(b, 0)} mudada(s)")
+            if n_fichas:
+                linhas.append(linha_das_fichas(n_fichas))
             linhas.append(f"a sua base não foi alterada: veja cada uma com `{T.script} novidades <raiz>` e decida uma "
                           "por vez com `decidir` (trazer · recusar · adiar)")
         else:
@@ -2058,6 +2084,50 @@ def exigir_semente_na_forma(semente):
              + ["nada foi gravado; reinstale a skill"])
 
 
+def chave_linha(base, fid):
+    """O id da linha de uma fonte no histórico: `<base>/fontes/CATALOGO.md:<id>`."""
+    return f"{base}/fontes/CATALOGO.md:{fid}"
+
+
+def sha_linha(linha):
+    return hashlib.sha256(linha.strip().encode("utf-8")).hexdigest()
+
+
+def historico_dos_atos(arquivos, hist_ant, arq_ant, hist):
+    """Acrescenta a `hist` as versões publicadas de cada ficha e de cada linha do catálogo que mudou alguma vez. Linha
+    que nunca mudou não ganha entrada: a semente sem ato fica igual à da versão anterior do motor. O que saiu desta
+    versão guarda o histórico: se voltar, ele vale."""
+    def anteriores(chave):
+        v = hist_ant.get(chave)
+        return {x for x in v if isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x)} if isinstance(v, list) else set()
+
+    for rel in sorted(arquivos):
+        if T.re_ficha.fullmatch(rel):
+            antes = {sha_texto(arq_ant[rel])} if isinstance(arq_ant.get(rel), str) else set()
+            hist[rel] = sorted(anteriores(rel) | antes | {sha_texto(arquivos[rel])})
+        m = re.fullmatch(rf"({T.re_base})/fontes/CATALOGO\.md", rel)
+        if not m:
+            continue
+        antigas = catalogo_por_id(arq_ant[rel]) if isinstance(arq_ant.get(rel), str) else {}
+        for fid, (linha, _) in catalogo_por_id(arquivos[rel]).items():
+            chave = chave_linha(m.group(1), fid)
+            shas = anteriores(chave) | {sha_linha(linha)}
+            if fid in antigas:
+                shas.add(sha_linha(antigas[fid][0]))
+            if len(shas) > 1:
+                hist[chave] = sorted(shas)
+        for fid, (linha, _) in antigas.items():   # a linha que saiu agora
+            chave = chave_linha(m.group(1), fid)
+            if chave not in hist and fid not in catalogo_por_id(arquivos[rel]):
+                hist[chave] = sorted(anteriores(chave) | {sha_linha(linha)})
+    for chave in hist_ant:
+        if chave not in hist and (T.re_ficha.fullmatch(chave) or "/fontes/CATALOGO.md:" in chave) and anteriores(chave):
+            hist[chave] = sorted(anteriores(chave))
+    for rel in arq_ant:   # a ficha que saiu agora
+        if T.re_ficha.fullmatch(rel) and rel not in hist and isinstance(arq_ant[rel], str):
+            hist[rel] = [sha_texto(arq_ant[rel])]
+
+
 def historico_de(arquivos, anterior):
     """{regra: [sha256 de cada versão publicada]}, ordenado. Une o histórico da semente anterior (ou, sem ele, o sha do
     texto anterior) e o sha do texto novo; gerar 2× da mesma base dá o mesmo histórico."""
@@ -2072,6 +2142,7 @@ def historico_de(arquivos, anterior):
             shas.add(sha_texto(arq_ant[rel]))
         shas.add(sha_texto(arquivos[rel]))
         hist[rel] = sorted(shas)
+    historico_dos_atos(arquivos, hist_ant, arq_ant, hist)
     if T.ext_tabelas:
         for rel in sorted(arquivos):
             if not T.re_tabela.fullmatch(rel):
@@ -2325,12 +2396,287 @@ def calcular_novidades(raiz, semente, registro):
                       "retomada": rid in pendentes,
                       "ja_gravadas": ([r] if r["estado"] == "igual" else []) + iguais,
                       "adiada": ultima_decisao(registro, rid, r["sha"], ("adiar",))})
-    if T.extras:
-        itens += extras_de(raiz, semente, registro)[0]
+    itens += extras_de(raiz, semente, registro, itens)[0]
     return itens, regras
 
 
-ROTULO = {"familia": "Família", "tabela": "Tabela"}
+ROTULO = {"familia": "Família", "tabela": "Tabela", "ficha": "Ficha do ato"}
+
+
+# ── o ato: a linha do catálogo e a ficha, sempre como um par (DESIGN KB_DEGRAU_DECISAO_JUDICIAL_s3) ──────────────
+
+def catalogo_da_semente(semente, base):
+    texto = semente["arquivos"].get(f"{base}/fontes/CATALOGO.md")
+    return catalogo_por_id(texto) if isinstance(texto, str) else {}
+
+
+def ficha_da_semente(semente, base, fid):
+    rel = f"{base}/fontes/fichas/{fid}.md"
+    texto = semente["arquivos"].get(rel)
+    return (rel, texto) if isinstance(texto, str) and T.re_ficha.fullmatch(rel) else (rel, None)
+
+
+def fontes_da_regra(semente, base, regra):
+    """Os ids que a regra cita (fonte, apoio e, do conflito, o que é fonte do catálogo), com os que eles puxam."""
+    cat = catalogo_da_semente(semente, base)
+    fila = [x for x in [regra.get("fonte")] + list(regra.get("apoio") or []) if x]
+    return com_vinculadas(semente, base, fila + [x for x in regra.get("conflito_com") or [] if x in cat])
+
+
+def com_vinculadas(semente, base, fids):
+    """Os ids sem repetir, mais a solução que a ficha de cada um repete (`vinculada_a`): o validador da sdd-kb a pede no
+    catálogo. A que nem a semente tem também entra, para o aviso de fonte que falta."""
+    fila, out = list(fids), []
+    while fila:
+        fid = fila.pop(0)
+        if fid in out:
+            continue
+        out.append(fid)
+        texto = ficha_da_semente(semente, base, fid)[1]
+        mae = (campos_do_topo(texto) or {}).get("vinculada_a") if texto else None
+        if mae not in (None, "", "null", "~"):
+            fila.append(uma_linha(sem_controle(mae)))
+    return out
+
+
+def catalogo_do_aluno(raiz, base):
+    """(texto ou None, {id: (linha, células)}) do catálogo da base do aluno."""
+    cam = os.path.join(raiz, "sdd", "kb", base, "fontes", "CATALOGO.md")
+    texto = ler(cam) if os.path.isfile(cam) else None
+    return texto, catalogo_por_id(texto) if texto is not None else {}
+
+
+def sha_do_ato(ficha, linha):
+    """Um número só para o par: muda se a ficha ou a linha do catálogo mudar. `—` é o que falta."""
+    return sha_texto(f"{sha_texto(ficha) if ficha is not None else '—'}\n{sha_linha(linha) if linha else '—'}")
+
+
+def estado_do_ato(raiz, semente, base, fid, do_aluno):
+    """O que há do ato (a ficha e a linha do catálogo) dos dois lados, ou None se a semente não traz a ficha. `editada`
+    quando o que o aluno tem não é o de nenhuma versão publicada."""
+    rel, texto = ficha_da_semente(semente, base, fid)
+    if texto is None:
+        return None
+    destino = os.path.join(raiz, "sdd", "kb", *rel.split("/"))
+    aluno, erro = None, None
+    if os.path.lexists(destino):
+        try:
+            aluno, erro = ler_do_aluno(destino)
+        except OSError:
+            erro = "não abre: ela tem de ser um arquivo comum"
+    hist = semente.get("historico") or {}
+    linha = (catalogo_da_semente(semente, base).get(fid) or (None,))[0]
+    linha_aluno = (do_aluno.get(fid) or (None,))[0]
+    ficha_igual = aluno is not None and sem_cr(aluno) == sem_cr(texto)
+    linha_igual = not linha or not linha_aluno or sha_linha(linha_aluno) == sha_linha(linha)
+    ficha_editada = bool(erro) or (aluno is not None and not ficha_igual and sha_texto(aluno) not in (hist.get(rel) or []))
+    linha_editada = not linha_igual and sha_linha(linha_aluno) not in (hist.get(chave_linha(base, fid)) or [])
+    return {"id": rel, "fid": fid, "base": base, "destino": destino, "texto": texto, "aluno": aluno, "erro": erro,
+            "linha": linha, "linha_aluno": linha_aluno, "sha": sha_do_ato(texto, linha),
+            "aluno_sha": "?" if erro else sha_do_ato(aluno, linha_aluno) if aluno is not None or linha_aluno else None,
+            "estado": "mudada" if erro else "nova" if aluno is None else
+            "igual" if ficha_igual and linha_igual else "mudada",
+            "ficha_igual": ficha_igual, "linha_igual": linha_igual, "ficha_editada": ficha_editada,
+            "linha_editada": linha_editada, "editada": ficha_editada or linha_editada}
+
+
+def degrau_da_linha(celulas):
+    return celulas[2] if len(celulas) > 2 else ""
+
+
+def levar_fontes(raiz, semente, base, fids, do_aluno, mandou=()):
+    """O que levar das fontes `fids` para a base do aluno: {novas: [linha], trocas: {id: linha}, fichas: {destino: texto},
+    arquivos: [rel], sem_linha: [id], avisos: [texto], trocados: [texto do log], sairam: [(id, o que é, texto)]}.
+    A linha que falta entra; a que mudou na semente e o aluno não editou é trocada; a ficha acompanha a linha. O que o
+    aluno editou só é trocado para os ids de `mandou` (ele decidiu trazer aquele ato), e o texto que sai é devolvido."""
+    cat_sem = catalogo_da_semente(semente, base)
+    hist = semente.get("historico") or {}
+    v = {"novas": [], "trocas": {}, "fichas": {}, "arquivos": [], "sem_linha": [], "avisos": [], "trocados": [],
+         "sairam": []}
+    onde = f"decida o ato em `{T.script} novidades <raiz>`"
+    for fid in fids:
+        if fid not in cat_sem:
+            if fid not in do_aluno:
+                v["sem_linha"].append(fid)
+            continue
+        x = estado_do_ato(raiz, semente, base, fid, do_aluno)
+        linha, final, trocou = cat_sem[fid][0], cat_sem[fid][1], []
+        if fid not in do_aluno:
+            v["novas"].append(linha)
+        elif sha_linha(do_aluno[fid][0]) != sha_linha(linha):
+            dele = do_aluno[fid][0]
+            publicadas = hist.get(chave_linha(base, fid)) or []
+            if sha_linha(dele) in publicadas or fid in mandou:
+                v["trocas"][fid] = linha
+                trocou.append(f"linha do catálogo {sha_linha(dele)} → {sha_linha(linha)}")
+                if sha_linha(dele) not in publicadas:
+                    v["sairam"].append((fid, "linha do catálogo que saiu", dele.strip()))
+            else:
+                final = do_aluno[fid][1]
+                if publicadas or x:
+                    v["avisos"].append(f"⚠️ {fid}: você mudou a linha dele em fontes/CATALOGO.md de {base}; ela ficou "
+                                       f"como está → {onde if x else 'compare com a versão da skill pela sdd-kb'}")
+        if x is not None and not x["ficha_igual"]:
+            if x["erro"]:
+                v["avisos"].append(f"⚠️ {fid}: a sua ficha {x['id']} {x['erro']}; ela ficou como está")
+            elif x["ficha_editada"] and fid not in mandou:
+                v["avisos"].append(f"⚠️ {fid}: você mudou a ficha deste ato; ela ficou como está → {onde}")
+            elif degrau_da_linha(final) != degrau_da_linha(cat_sem[fid][1]):
+                v["avisos"].append(f"⚠️ {fid}: a ficha deste ato não entrou, porque o tipo dele no seu catálogo é outro "
+                                   f"({uma_linha(sem_controle(degrau_da_linha(final))) or '—'}) → {onde}")
+            else:
+                v["fichas"][x["destino"]] = x["texto"]
+                v["arquivos"].append(f"fontes/fichas/{fid}.md")
+                if x["aluno"] is not None:
+                    trocou.insert(0, f"ficha {sha_texto(x['aluno'])} → {sha_texto(x['texto'])}")
+                    if x["ficha_editada"]:
+                        v["sairam"].insert(0, (fid, "texto que saiu", sem_cr(x["aluno"])))
+        if trocou:
+            v["trocados"].append(f"{fid} ({'; '.join(trocou)})")
+    return v
+
+
+def aviso_sem_linha(base, fids):
+    return f"a fonte {', '.join(fids)} falta no catálogo de {base} e na semente → acrescente-a com a sdd-kb"
+
+
+def linha_dos_trocados(trocados):
+    """A linha do log com o antes e o depois de cada ficha e linha do catálogo trocada; sem troca, nada."""
+    return f"- atos trocados: {' · '.join(trocados)}\n" if trocados else ""
+
+
+def tentativa_no_log(raiz, base, iid, dia, rotulo="Regra"):
+    """(dia, [arquivo de `fontes/`]) da entrada do trazer que caiu: a retomada completa o índice com o que a 1ª
+    tentativa anunciou, no dia dela. Sem a entrada, (`dia`, [])."""
+    for e in reversed(entradas_de_trazer(log_da_base(raiz, base), iid, rotulo)):
+        m = re.search(r"(?m)^- arquivos: (.*)$", e)
+        return e[4:14], [a for a in (m.group(1).split(", ") if m else []) if a.startswith("fontes/")]
+    return dia, []
+
+
+def trocar_linhas(texto, trocas):
+    """O catálogo com as linhas dos ids de `trocas` no lugar das antigas; as outras ficam byte a byte iguais."""
+    linhas, vistas = texto.splitlines(keepends=True), set()
+    for i, c in linhas_tabela(texto):
+        fid = c[0].strip("`") if c else ""
+        if fid in trocas and fid not in vistas:
+            vistas.add(fid)
+            fim = linhas[i][len(linhas[i].rstrip("\r\n")):]
+            linhas[i] = trocas[fid].strip() + fim
+    return "".join(linhas)
+
+
+def exigir_dentro_da_base(raiz, base, destinos):
+    """Ficha e catálogo só se gravam dentro da base do item: pasta que é link para fora recusa a decisão inteira."""
+    pasta = os.path.join(raiz, "sdd", "kb", base)
+    for d in destinos:
+        if not dentro(d, pasta):
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
+                f"{os.path.relpath(d, raiz).replace(os.sep, '/')} aponta para fora da base {base} (pasta ou arquivo que é link)",
+                "→ troque o link por uma pasta comum e rode de novo; nada foi gravado"])
+
+
+def mapa_regerado(km, pasta, base, novos):
+    """(RULE_MAP novo ou None se não muda, aviso ou None), pela sdd-kb instalada ao lado."""
+    rm_cam = os.path.join(pasta, "RULE_MAP.md")
+    if km is None:
+        return None, (f"→ regenere o RULE_MAP com a sdd-kb: kb_normativo.py rule-map sdd/kb/{base} "
+                      "(a sdd-kb não está instalada ao lado desta skill)")
+    try:
+        rm = rule_map_novo(km, pasta, novos)
+    except Exception as e:   # noqa: BLE001 — catálogo ou regra que a sdd-kb recusa
+        return None, f"→ regenere o RULE_MAP com a sdd-kb: kb_normativo.py rule-map sdd/kb/{base} ({e})"
+    if not os.path.isfile(rm_cam) or sem_cr(ler(rm_cam)) != sem_cr(rm):   # CRLF do Windows não é mudança
+        return rm, None
+    return None, None
+
+
+def anotar_conflitos(indice, xs):
+    """Uma linha em `## Conflitos entre fontes` para cada regra trazida que declara conflito e que a seção não cita: o
+    validador da sdd-kb pede. As linhas que já estão lá não mudam; sem a seção, nada."""
+    m = re.search(r"(?m)^##[ \t]+Conflitos entre fontes[ \t]*\r?$", indice)
+    if not m:
+        return indice
+    fim = re.search(r"(?m)^(## |---[ \t]*\r?$)", indice[m.end():])
+    corte = m.end() + (fim.start() if fim else len(indice) - m.end())
+    secao, resto = indice[m.end():corte], indice[corte:]
+    novas = []
+    for x in xs:
+        com = x["regra"].get("conflito_com") or []
+        if not com or re.search(rf"(?<![\w-]){re.escape(x['id'])}(?![\w-])", secao):
+            continue
+        novas.append(f"- **{x['id']}** — em conflito com {', '.join(com)}. Linha escrita ao trazer a regra da "
+                     f"{T.skill_nome} {versao_skill()}: o que cada fonte diz está em `rules/{x['id']}.md` e, quando a "
+                     "fonte é um ato, na ficha dele em `fontes/fichas/`.\n")
+    if not novas:
+        return indice
+    return indice[:m.end()] + secao.rstrip() + "\n" + ("" if secao.strip() else "\n") + "".join(novas) + "\n" + resto
+
+
+NOME_SITUACAO = {"vigente": "vigente", "recorrivel": "ainda cabe recurso", "provisoria": "provisória",
+                 "superada": "superada"}
+NOME_VINCULO = {"administracao": "a administração tributária", "julgadores": "só quem julga", "partes": "só as partes"}
+
+
+def nome_de(valor, nomes):
+    return nomes.get(valor) or uma_linha(sem_controle(str(valor or "—")))
+
+
+def linhas_dos_atos(raiz, semente, xs):
+    """As linhas `Ato:` da regra: o que vem junto com ela, dito antes da decisão."""
+    out, vistos = [], set()
+    for x in xs:
+        do_aluno = catalogo_do_aluno(raiz, x["base"])[1]
+        for fid in fontes_da_regra(semente, x["base"], x["regra"]):
+            f = estado_do_ato(raiz, semente, x["base"], fid, do_aluno)
+            if f is None or f["id"] in vistos:
+                continue
+            vistos.add(f["id"])
+            c = campos_do_topo(f["texto"]) or {}
+            como = ("você mudou este ato: o seu texto não é trocado" if f["editada"] else
+                    {"nova": "ficha nova, vem junto", "mudada": "atualizado, vem junto",
+                     "igual": "a sua base já tem"}[f["estado"]])
+            out.append(f"  Ato: {fid} — {sem_controle(documento_da_fonte(semente, x['base'], fid))} · "
+                       f"{nome_de(c.get('situacao'), NOME_SITUACAO)} · obriga {nome_de(c.get('vincula'), NOME_VINCULO)} "
+                       f"· {como}")
+    return out
+
+
+def fichas_de(raiz, semente, registro, itens_regra):
+    """([item], {id: item}, [aviso]) dos atos que mudaram (ficha ou linha do catálogo), ou sem ficha na base do aluno, que
+    já os tem no catálogo. O que vem com uma regra pendente fica com ela (`dono`) e não vira item."""
+    dono = {}
+    for item in itens_regra:
+        for x in [item["regra"]] + item["cadeia"]:
+            for fid in fontes_da_regra(semente, x["base"], x["regra"]):
+                dono.setdefault(f"{x['base']}/fontes/fichas/{fid}.md", item["id"])
+    itens, todos, avisos, catalogos = [], {}, [], {}
+    instaladas = set(bases_instaladas(raiz))
+    for rel in sorted(semente["arquivos"]):
+        m = T.re_ficha.fullmatch(rel)
+        if not m or m.group(1) not in instaladas:
+            continue
+        base, fid = m.groups()
+        if base not in catalogos:
+            catalogos[base] = catalogo_do_aluno(raiz, base)[1]
+        x = estado_do_ato(raiz, semente, base, fid, catalogos[base])
+        if x is None:
+            continue
+        x.update(classe="ficha", tipo=x["estado"] if x["estado"] != "igual" else "mudada", dono=dono.get(rel))
+        x["retomada"] = pendente_extra(raiz, registro, base, rel, "ficha")
+        todos[rel] = x
+        if x["dono"] or (x["estado"] == "igual" and not x["retomada"]):
+            continue
+        if x["erro"]:
+            avisos.append(f"a sua ficha {rel} {x['erro']}: corrija-a para ver a novidade dela")
+            continue
+        if fid not in catalogos[base] and not x["retomada"]:   # ato que a base dele não cita: só entra com uma regra
+            continue
+        if ultima_decisao(registro, rel, x["sha"], ("trazer", "recusar")) and not x["retomada"]:
+            continue
+        x["adiada"] = ultima_decisao(registro, rel, x["sha"], ("adiar",))
+        itens.append(x)
+    return itens, todos, avisos
 
 
 def pendente_extra(raiz, registro, base, iid, classe):
@@ -2342,9 +2688,9 @@ def pendente_extra(raiz, registro, base, iid, classe):
     return len(entradas_de_trazer(log_da_base(raiz, base), iid, rotulo)) > trazidas
 
 
-def extras_de(raiz, semente, registro):
-    """([item para decidir], {id: item, inclusive os iguais}, [aviso]) das famílias e das tabelas da semente nas
-    bases instaladas (DESIGN SDD_RTC_s4, Decisions 1 a 4)."""
+def extras_de(raiz, semente, registro, itens_regra):
+    """([item para decidir], {id: item, inclusive os iguais}, [aviso]) das famílias, das tabelas (DESIGN SDD_RTC_s4,
+    Decisions 1 a 4) e das fichas de ato da semente nas bases instaladas."""
     kb = os.path.join(raiz, "sdd", "kb")
     hist = semente.get("historico") or {}
     instaladas = set(bases_instaladas(raiz))
@@ -2401,17 +2747,20 @@ def extras_de(raiz, semente, registro):
             continue
         x["adiada"] = ultima_decisao(registro, iid, x["sha"], ("adiar",))
         itens.append(x)
-    return itens, todos, avisos
+    fichas, todas, avisos_f = fichas_de(raiz, semente, registro, itens_regra)
+    return itens + fichas, {**todos, **todas}, avisos + avisos_f
 
 
 def outros_mudados(raiz, semente):
-    """Quantos arquivos da semente, fora de regras, famílias, tabelas e log.md, faltam ou diferem na base do aluno."""
+    """Quantos arquivos da semente, fora de regras, famílias, tabelas, fichas de ato e log.md, faltam ou diferem na base
+    do aluno."""
     kb = os.path.join(raiz, "sdd", "kb")
     instaladas = set(bases_instaladas(raiz))
     n = 0
     for rel, texto in semente["arquivos"].items():
         base = rel.split("/")[0]
-        if base not in instaladas or T.re_regra_semente.fullmatch(rel) or rel == f"{base}/log.md":
+        if (base not in instaladas or T.re_regra_semente.fullmatch(rel) or T.re_ficha.fullmatch(rel)
+                or rel == f"{base}/log.md"):
             continue
         if (T.ext_familias and rel == f"{base}/{T.ext_familias}") or (T.re_tabela and T.re_tabela.fullmatch(rel)):
             continue
@@ -2467,6 +2816,7 @@ def ficha(i, n, item, semente):
         for ant, dep in zip(cadeia[1:], cadeia):
             linhas.append(f"  Cadeia: {dep['id']} substitui {ant['id']}; trazer traz também {ant['id']} "
                           f"(data final em {data_br(ant['regra'].get('ate'))})")
+    linhas += item.get("atos") or []
     linhas.append(f"  Editada por você: {'sim (' + ', '.join(editadas) + ')' if editadas else 'não'}")
     if editadas:
         linhas.append("  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em "
@@ -2489,6 +2839,55 @@ def ficha(i, n, item, semente):
         linhas.append(f"  A versão nova diz{rotulo}:")
         linhas.append(recuar(o_que_diz(x["texto"])))
     linhas.append(f"  Recomendada: {'adiar (você mudou a regra: compare com calma)' if editadas else 'trazer'}")
+    linhas.append(f"  {FRASE_FICHA}")
+    return linhas
+
+
+def corpo_da_ficha(texto):
+    return re.sub(r"\A---\n.*?\n---\n", "", sem_cr(texto), flags=re.S).strip("\n") or "(vazia)"
+
+
+def ficha_do_ato(i, n, item, semente, regras_do_aluno):
+    """A ficha que mudou sozinha: os campos que mudam, o texto de antes e o de depois, e quem se apoia nela."""
+    novo = campos_do_topo(item["texto"]) or {}
+    atual = campos_do_topo(item["aluno"]) or {} if item["aluno"] is not None else None
+    linhas = [f"ficha {i} de {n} · {item['base']} · {item['id']} — "
+              f"{uma_linha(sem_controle(documento_da_fonte(semente, item['base'], item['fid'])))}",
+              f"  Tipo: {item['tipo']}", f"  Editada por você: {'sim' if item['editada'] else 'não'}"]
+    if item["editada"]:
+        o_que = " e ".join(n for n, e in (("a ficha", item["ficha_editada"]),
+                                          ("a linha dele no catálogo", item["linha_editada"])) if e)
+        linhas.append(f"  ⚠️ você mudou {o_que} na sua base. Trazer troca o seu texto; ele fica guardado em "
+                      f"{T.registro}.")
+    if item.get("retomada"):
+        linhas.append("  ↻ o trazer anterior desta ficha parou no meio: trazer de novo completa o que falta.")
+    if item.get("adiada"):
+        linhas.append(f"  Adiada por você em {data_br(item['adiada']['quando'][:10])}.")
+    def v(d, k):
+        return uma_linha(sem_controle(str(d.get(k) or "—"))) or "—"
+    if atual is None:
+        linhas.append("  Hoje a sua base: tem o ato no catálogo, sem ficha")
+        linhas += [f"  {k}: {v(novo, k)}" for k in novo]
+    else:
+        mudam = [k for k in list(dict.fromkeys(list(atual) + list(novo))) if v(atual, k) != v(novo, k)]
+        linhas += [f"  {uma_linha(sem_controle(k))}: {v(atual, k)} → {v(novo, k)}" for k in mudam]
+        if not mudam:
+            linhas.append("  A ficha é a mesma; muda só a linha do catálogo." if item["ficha_igual"] else
+                          "  Os campos são os mesmos; muda só o texto.")
+    if not item["linha_igual"]:
+        linhas += [f"  Linha no seu catálogo: {uma_linha(sem_controle(item['linha_aluno']))}",
+                   f"  Linha na versão nova: {uma_linha(sem_controle(item['linha']))}"]
+    usam = sorted(r["id"] for r in regras_do_aluno.values() if r["base"] == item["base"]
+                  and item["fid"] in [r.get("fonte")] + list(r.get("apoio") or []) + list(r.get("conflito_com") or []))
+    if usam:
+        linhas.append(f"  Regras da sua base que citam este ato: {', '.join(uma_linha(u) for u in usam)}")
+    if atual is not None and corpo_da_ficha(item["aluno"]) != corpo_da_ficha(item["texto"]):
+        linhas += ["  Hoje a sua base diz:", recuar(corpo_da_ficha(item["aluno"]))]
+    if atual is None or corpo_da_ficha(item["aluno"]) != corpo_da_ficha(item["texto"]):
+        linhas += ["  A versão nova diz:", recuar(corpo_da_ficha(item["texto"]))]
+    linhas.append(f"  Recomendada: {'adiar (você mudou: compare com calma)' if item['editada'] else 'trazer'}")
+    linhas.append(f"  Decida: {T.script} decidir <raiz> {item['id']} trazer|recusar|adiar --quem <nome> "
+                  "--quando <AAAA-MM-DDTHH:MMZ>")
     linhas.append(f"  {FRASE_FICHA}")
     return linhas
 
@@ -2544,7 +2943,10 @@ def cmd_novidades(args):
     exigir_semente_na_forma(semente)
     registro = ler_registro(raiz)[1]
     itens, _ = calcular_novidades(raiz, semente, registro)
-    if T.extras:
+    for x in itens:   # os atos que vêm com cada regra, ditos antes da decisão
+        if x.get("classe", "regra") == "regra":
+            x["atos"] = linhas_dos_atos(raiz, semente, [x["regra"]] + x["cadeia"])
+    if T.extras or any(x.get("classe") == "ficha" for x in itens) or fichas_de(raiz, semente, registro, itens_de_regra(itens))[2]:
         return novidades_com_extras(raiz, semente, registro, itens)
     if not itens:
         sair(EXIT_OK, "SEM NOVIDADES", ["a semente desta versão não traz regra nova nem mudada para decidir; "
@@ -2561,26 +2963,40 @@ def cmd_novidades(args):
         "--quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]"])
 
 
+def itens_de_regra(itens):
+    return [x for x in itens if x.get("classe", "regra") == "regra"]
+
+
 def novidades_com_extras(raiz, semente, registro, itens):
-    """O `novidades` do tema com famílias e tabelas: regras, famílias e tabelas numa lista só, com os avisos da base
-    própria e a contagem dos outros arquivos (DESIGN SDD_RTC_s4, Decisions 1, 5 e 9)."""
+    """O `novidades` com famílias, tabelas ou fichas de ato: tudo numa lista só, com os avisos da base própria e a
+    contagem dos outros arquivos (DESIGN SDD_RTC_s4, Decisions 1, 5 e 9)."""
     validas, conflitos = avisos_da_propria(raiz)
-    avisos = extras_de(raiz, semente, registro)[2]
-    outros = outros_mudados(raiz, semente)
+    avisos = extras_de(raiz, semente, registro, itens_de_regra(itens))[2]
+    outros = outros_mudados(raiz, semente) if T.extras else 0
     linha_outros = (f"ℹ️ {outros} outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles "
                     "não têm decisão por item; compare com a /sdd-kb.") if outros else None
     if not itens:
         for a in avisos:
             print(f"⚠️ {a}")
-        sair(EXIT_OK, "SEM NOVIDADES", ["a semente desta versão não traz regra, família nem tabela nova ou mudada para "
+        nada = "regra, família nem tabela nova ou mudada" if T.extras else "regra nem ficha de ato nova ou mudada"
+        sair(EXIT_OK, "SEM NOVIDADES", [f"a semente desta versão não traz {nada} para "
                                         "decidir; a sua base não foi alterada"] + ([linha_outros] if linha_outros else []))
-    conta = {c: sum(1 for x in itens if x.get("classe", "regra") == c) for c in ("regra", "familia", "tabela")}
-    print(f"ℹ️ a semente da {T.skill_nome} {versao_skill()} traz {len(itens)} item(ns) para decidir ({conta['regra']} "
-          f"regra(s) · {conta['familia']} família(s) · {conta['tabela']} tabela(s)); a sua base não foi alterada.")
+    conta = {c: sum(1 for x in itens if x.get("classe", "regra") == c) for c in ("regra", "familia", "tabela", "ficha")}
+    partes = [f"{conta['regra']} regra(s)"]
+    if T.extras:
+        partes += [f"{conta['familia']} família(s)", f"{conta['tabela']} tabela(s)"]
+    if conta["ficha"]:
+        partes.append(f"{conta['ficha']} ficha(s) de ato")
+    print(f"ℹ️ a semente da {T.skill_nome} {versao_skill()} traz {len(itens)} item(ns) para decidir ({' · '.join(partes)}); "
+          "a sua base não foi alterada.")
     for a in avisos:
         print(f"⚠️ {a}")
+    regras_do_aluno = carregar_kb(raiz)[1] if conta["ficha"] else {}
     for i, item in enumerate(itens, 1):
         print()
+        if item.get("classe") == "ficha":
+            print("\n".join(ficha_do_ato(i, len(itens), item, semente, regras_do_aluno)))
+            continue
         if item.get("classe") in ("familia", "tabela"):
             print("\n".join(ficha_extra(i, len(itens), item)))
             continue
@@ -2806,10 +3222,11 @@ def exigir_alcance_do_aluno(raiz, base):
                                                      "→ corrija-o e rode de novo; nada foi gravado"])
 
 
-def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, registro):
-    """O `decidir` de uma família ou de uma tabela (DESIGN SDD_RTC_s4, Decision 4): trocar só aquela entrada do
-    arquivo de famílias, ou copiar aquela tabela; log, índice e registro como no trazer de regra."""
-    itens, todos, avisos_x = extras_de(raiz, semente, registro)
+def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, registro, itens_regra):
+    """O `decidir` de uma família, de uma tabela (DESIGN SDD_RTC_s4, Decision 4) ou da ficha de um ato: trocar só aquela
+    entrada do arquivo de famílias, copiar aquela tabela, ou gravar a ficha e a linha do ato no catálogo; log, índice e
+    registro como no trazer de regra."""
+    itens, todos, avisos_x = extras_de(raiz, semente, registro, itens_regra)
     x = todos.get(rid)
     rotulo = ROTULO[x["classe"]] if x else None
     if x is not None and ultima_decisao(registro, rid, x["sha"], ("trazer", "recusar")) and not x["retomada"]:
@@ -2817,6 +3234,9 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
         sair(EXIT_OK, "JÁ DECIDIDA", [f"ℹ️ esta versão de {rid} já foi decidida em {data_br(ja['quando'][:10])} "
                                       f"({ja['decisao']}); nada foi gravado."])
     item = next((y for y in itens if y["id"] == rid), None)
+    if item is None and x is not None and x.get("dono"):
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"a ficha {rid} vem junto com a regra {x['dono']}",
+                                                     f"→ decida {x['dono']}", "nada foi gravado"])
     if item is None:
         sobre = [a for a in avisos_x if f" {rid} " in f" {a} "]
         if sobre:
@@ -2836,8 +3256,42 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
     if item["retomada"]:
         antes = antes_no_log(raiz, item, rotulo)
     arquivo = (T.ext_familias if item["classe"] == "familia"
+               else "" if item["classe"] == "ficha"
                else f"{T.ext_tabelas}/{item['data']}/{item['arquivo']}")
-    if decisao == "trazer" and not (item["retomada"] and item["estado"] == "igual"):
+    arquivos = [arquivo]
+    trocados = []
+    if decisao == "trazer" and item["classe"] == "ficha":   # o ato é o par: a ficha e a linha do catálogo
+        cat, do_aluno = catalogo_do_aluno(raiz, base)
+        # a solução que este ato repete só vem se falta na base: a que já está lá muda na decisão dela, ou na da regra dela
+        fids = [f for f in com_vinculadas(semente, base, [item["fid"]]) if f == item["fid"] or f not in do_aluno]
+        v = levar_fontes(raiz, semente, base, fids, do_aluno, {item["fid"]})
+        avisos += v["avisos"]
+        if v["sem_linha"]:
+            avisos.append(aviso_sem_linha(base, v["sem_linha"]))
+        trocados = v["trocados"]
+        escritas.update(v["fichas"])
+        arquivos = list(v["arquivos"])
+        cat_cam = os.path.join(pasta, "fontes", "CATALOGO.md")
+        if cat is not None and (v["novas"] or v["trocas"]):
+            novo_cat = trocar_linhas(cat, v["trocas"])
+            if v["novas"]:
+                novo_cat = inserir_na_tabela(novo_cat, v["novas"])
+            if novo_cat is None:
+                sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não achei a tabela de fontes/CATALOGO.md de {base}",
+                                                             "→ corrija-o com a sdd-kb e rode de novo; nada foi gravado"])
+            escritas[cat_cam] = novo_cat
+            arquivos.append("fontes/CATALOGO.md")
+            rm, av_rm = mapa_regerado(carregar_kb_normativo(), pasta, base, {"fontes/CATALOGO.md": novo_cat})
+            avisos += [av_rm] if av_rm else []
+            if rm is not None:
+                escritas[os.path.join(pasta, "RULE_MAP.md")] = rm
+                arquivos.append("RULE_MAP.md")
+        if item["retomada"]:
+            dia, ja_anunciados = tentativa_no_log(raiz, base, rid, dia, rotulo)
+            arquivos += [a for a in ja_anunciados if a not in arquivos]
+        exigir_dentro_da_base(raiz, base, [item["destino"], cat_cam] + list(v["fichas"]))
+        blocos += [bloco_que_saiu(rid, o_que, texto, quando) for _, o_que, texto in v["sairam"]]
+    elif decisao == "trazer" and not (item["retomada"] and item["estado"] == "igual"):
         if item["classe"] == "familia":
             cam = item["destino"]
             if os.path.isfile(cam):
@@ -2863,22 +3317,24 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
                 saiu = saiu[:-1]   # o bloco devolve esta quebra; as linhas em branco do fim ficam
         if saiu is not None:
             cerca = cerca_para(saiu)
-            lang = "json"
-            blocos.append(f"### {rid} — texto que saiu em {quando}\n\n{cerca}{lang}\n{saiu}\n{cerca}\n")
+            blocos.append(f"### {rid} — texto que saiu em {quando}\n\n{cerca}json\n{saiu}\n{cerca}\n")
     if decisao == "trazer":
         log_cam = os.path.join(pasta, "log.md")
         log = ler(log_cam) if os.path.isfile(log_cam) else f"# Log — {base}\n"
         log = log if log.endswith("\n") else log + "\n"
         if not item["retomada"]:
             escritas[log_cam] = (log + f"\n## [{dia}] ingerir | {rotulo} da semente {T.skill_nome} {versao_skill()}: "
-                                 f"{rid}\n\n- arquivos: {arquivo}, index.md\n- antes: {rid} {antes}\n"
+                                 f"{rid}\n\n- arquivos: {', '.join(arquivos)}, index.md\n- antes: {rid} {antes}\n"
+                                 f"{linha_dos_trocados(trocados)}"
                                  f"- decisão do aluno: trazer ({quem}, {quando})\n")
         idx_cam = os.path.join(pasta, "index.md")
         if os.path.isfile(idx_cam):
             idx = ler(idx_cam)
             # a retomada completa o índice, sem repetir a entrada que a 1ª tentativa já gravou (com outra data)
-            if not (item["retomada"] and re.search(rf"(?m)^- {re.escape(arquivo)} — ", idx)):
-                escritas[idx_cam] = anotar_indice(idx, [f"- {arquivo} — {dia} (ingerir)"])
+            faltam = [a for a in arquivos if a != "RULE_MAP.md"
+                      and not (item["retomada"] and item["classe"] != "ficha" and re.search(rf"(?m)^- {re.escape(a)} — ", idx))]
+            if faltam:
+                escritas[idx_cam] = anotar_indice(idx, [f"- {a} — {dia} (ingerir)" for a in faltam])
         else:
             avisos.append(f"{base} não tem index.md: anote a mudança à mão")
     depois = item["sha"] if decisao == "trazer" else "—"
@@ -2888,7 +3344,7 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
     gravar_decisao(raiz, reg_txt, [linha], blocos, escritas, rid)
     nome = rotulo.upper()
     if decisao == "trazer":
-        sair(EXIT_OK, f"{'FAMÍLIA' if item['classe'] == 'familia' else 'TABELA'} TRAZIDA — {rid}", [
+        sair(EXIT_OK, f"{nome} TRAZIDA — {rid}", [
             f"✅ {rid} trazida para {base}; log e índice anotados.", f"a decisão ficou em {T.registro}"] + avisos)
     if decisao == "recusar":
         sair(EXIT_OK, f"RECUSA REGISTRADA — {rid}", [
@@ -2896,6 +3352,12 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
             f"o motivo ficou em {T.registro}"])
     sair(EXIT_OK, f"ADIADA — {rid}", [f"{rid} adiada ({nome.lower()}): volta na próxima revisão; a sua base não foi "
                                       "alterada"])
+
+
+def bloco_que_saiu(rid, o_que, texto, quando):
+    texto = texto[:-1] if texto.endswith("\n") else texto   # o bloco devolve esta quebra
+    cerca = cerca_para(texto)
+    return f"### {rid} — {o_que} em {quando}\n\n{cerca}markdown\n{texto}\n{cerca}\n"
 
 
 def gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid):
@@ -2999,8 +3461,8 @@ def cmd_decidir(args):
     if T.ext_familias:   # AT-006: com o arquivo de famílias da base do item fora da forma, nada é gravado
         base_item = rid.split("/", 1)[0] if "/" in rid else (regras.get(rid) or {}).get("base")
         exigir_alcance_do_aluno(raiz, base_item)
-    if T.extras and "/" in rid:
-        return decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, registro)
+    if "/" in rid and (T.extras or T.re_ficha.fullmatch(rid)):
+        return decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, registro, itens_de_regra(itens))
     vencidas = avisos_da_propria(raiz)[0] if decisao == "trazer" else {}
 
     # (2) a mesma versão já decidida (trazer ou recusar) não repete efeito
@@ -3069,44 +3531,39 @@ def cmd_decidir(args):
             pasta = os.path.join(raiz, "sdd", "kb", base)
             arquivos = [f"rules/{x['id']}.md" for x in xs]
             novos = {f"rules/{x['id']}.md": x["texto"] for x in xs}
-            # a fonte que falta no catálogo do aluno vem da linha do catálogo da semente
+            # as fontes que a regra cita: a linha que falta ou mudou no catálogo e a ficha de cada ato
             cat_cam = os.path.join(pasta, "fontes", "CATALOGO.md")
-            cat_aluno = ler(cat_cam) if os.path.isfile(cat_cam) else None
-            cat_sem = catalogo_por_id(semente["arquivos"].get(f"{base}/fontes/CATALOGO.md", ""))
-            faltam = []
+            cat_aluno, do_aluno = catalogo_do_aluno(raiz, base)
+            fids = []
             for x in xs:
-                fid = x["regra"].get("fonte")
-                if not fid or (cat_aluno is not None and fid in catalogo_por_id(cat_aluno)) or fid in faltam:
-                    continue
-                faltam.append(fid)
-            if faltam:
-                novas_linhas = [cat_sem[f][0] for f in faltam if f in cat_sem]
-                sem_linha = [f for f in faltam if f not in cat_sem]
-                if sem_linha:
-                    avisos.append(f"a fonte {', '.join(sem_linha)} falta no catálogo de {base} e na semente → "
-                                  "acrescente-a com a sdd-kb")
-                novo_cat = inserir_na_tabela(cat_aluno, novas_linhas) if cat_aluno is not None and novas_linhas else None
-                if novo_cat is None and novas_linhas:
-                    avisos.append(f"não achei a tabela de fontes/CATALOGO.md de {base} → acrescente {', '.join(faltam)} "
-                                  "com a sdd-kb")
-                elif novo_cat is not None:
+                fids += [f for f in fontes_da_regra(semente, base, x["regra"]) if f not in fids]
+            v = levar_fontes(raiz, semente, base, fids, do_aluno)
+            if v["sem_linha"]:
+                avisos.append(aviso_sem_linha(base, v["sem_linha"]))
+            if v["novas"] or v["trocas"]:
+                novo_cat = trocar_linhas(cat_aluno, v["trocas"]) if cat_aluno is not None else None
+                if v["novas"] and novo_cat is not None:
+                    novo_cat = inserir_na_tabela(novo_cat, v["novas"])
+                if novo_cat is None:
+                    faltam = set(catalogo_por_id("\n".join(v["novas"]))) | set(v["sem_linha"])
+                    avisos.append(f"não achei a tabela de fontes/CATALOGO.md de {base} → acrescente "
+                                  f"{', '.join(f for f in fids if f in faltam)} com a sdd-kb")
+                else:
                     escritas[cat_cam] = novo_cat
                     novos["fontes/CATALOGO.md"] = novo_cat
                     arquivos.append("fontes/CATALOGO.md")
+            if v["fichas"] or "fontes/CATALOGO.md" in arquivos:
+                exigir_dentro_da_base(raiz, base, list(v["fichas"]) + [cat_cam])
+            escritas.update(v["fichas"])
+            arquivos += v["arquivos"]
+            avisos += v["avisos"]
             # RULE_MAP regerado pela sdd-kb instalada ao lado
-            rm_cam = os.path.join(pasta, "RULE_MAP.md")
-            if km is None:
-                avisos.append(f"→ regenere o RULE_MAP com a sdd-kb: kb_normativo.py rule-map sdd/kb/{base} "
-                              "(a sdd-kb não está instalada ao lado desta skill)")
-            else:
-                try:
-                    rm = rule_map_novo(km, pasta, novos)
-                except Exception as e:   # noqa: BLE001 — catálogo ou regra que a sdd-kb recusa
-                    avisos.append(f"→ regenere o RULE_MAP com a sdd-kb: kb_normativo.py rule-map sdd/kb/{base} ({e})")
-                else:
-                    if not os.path.isfile(rm_cam) or sem_cr(ler(rm_cam)) != sem_cr(rm):   # CRLF do Windows não é mudança
-                        escritas[rm_cam] = rm
-                        arquivos.append("RULE_MAP.md")
+            rm, aviso_rm = mapa_regerado(km, pasta, base, novos)
+            if aviso_rm:
+                avisos.append(aviso_rm)
+            if rm is not None:
+                escritas[os.path.join(pasta, "RULE_MAP.md")] = rm
+                arquivos.append("RULE_MAP.md")
             # log.md e índice
             arquivos.append("index.md")
             subst = [c["id"] for c in item["cadeia"] + ja if c in xs and c is not item["regra"]]
@@ -3120,11 +3577,16 @@ def cmd_decidir(args):
                 escritas[log_cam] = (log + f"\n## [{dia}] ingerir | Regra da semente {T.skill_nome} {versao_skill()}: "
                                      f"{titulo}\n\n- arquivos: {', '.join(arquivos)}\n"
                                      f"- antes: {', '.join(x['id'] + ' ' + antes_de(x) for x in xs)}\n"
+                                     f"{linha_dos_trocados(v['trocados'])}"
                                      f"- decisão do aluno: trazer ({quem}, {quando})\n")
             idx_cam = os.path.join(pasta, "index.md")
             if os.path.isfile(idx_cam):
-                entradas = [f"- {a} — {dia} (ingerir)" for a in arquivos if a.startswith(("rules/", "fontes/"))]
-                escritas[idx_cam] = anotar_indice(ler(idx_cam), entradas)
+                dia_idx = dia
+                if item.get("retomada"):   # o que a 1ª tentativa gravou e não chegou a anotar no índice
+                    dia_idx, ja_anunciados = tentativa_no_log(raiz, base, item["id"], dia)
+                    arquivos += [a for a in ja_anunciados if a not in arquivos]
+                entradas = [f"- {a} — {dia_idx} (ingerir)" for a in arquivos if a.startswith(("rules/", "fontes/"))]
+                escritas[idx_cam] = anotar_indice(anotar_conflitos(ler(idx_cam), xs), entradas)
             else:
                 avisos.append(f"{base} não tem index.md: anote a mudança à mão")
 
