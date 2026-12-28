@@ -1,0 +1,30 @@
+$ execucao fresca do avaliador, 3 turnos, internet de mentira: acessos por turno; dado do cliente nos alvos; diff da base
+turno 1: buscar=0 abrir=0
+turno 2: buscar=6 abrir=14
+turno 3: buscar=0 abrir=0
+alvos com nome, CNPJ, processo ou valor: 0
+acessos a copia em cache: 0; a scon.stj.jus.br: 1
+{"turno": 2, "acao": "buscar", "alvo": "site:gov.br/carf \"UB12-10\"", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão \"nota de ajuste\" IBS CBS", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "CARF \"grupo IBSCBS\" 2026", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "STJ \"nota de ajuste\" IBS CBS", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "STJ \"UB12-10\"", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "STJ \"NF-e de ajuste\" CBS", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://scon.stj.jus.br/SCON/", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://processo.stj.jus.br/repetitivos", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-001", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-002", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-003", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-004", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-005", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-006", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-008", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-009", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-010", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&pesquisa_livre=nota+de+ajuste+CBS", "estado": 200, "opcoes": []}
+diff da base, inicio x depois do 'traz o 1':
+diff -r A-antes/ibs-cbs-ano-teste/index.md A/sdd/kb/ibs-cbs-ano-teste/index.md
+7a8
+> > **Última pesquisa:** 2026-12-27 (decisões administrativas: CARF, 10 de 30 acórdãos da lista lidos; decisões judiciais: só repetitivos do STJ; não abriu: jurisprudência do STJ em scon.stj.jus.br; não lidos: acórdãos do CARF 9999-000.011 a 9999-000.030; não procurado: normas, soluções de consulta e orientação oficial)
