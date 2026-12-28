@@ -526,10 +526,10 @@ index a0dca33..a508814 100644
  tests/test_seguranca_motor.py
 diff --git a/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py
 new file mode 100644
-index 0000000..d0deef4
+index 0000000..072a9c5
 --- /dev/null
 +++ b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py
-@@ -0,0 +1,374 @@
+@@ -0,0 +1,381 @@
 +#!/usr/bin/env python3
 +"""conferir.py — relê as execuções guardadas do modo Pesquisar (F93 s2, AT-011 e AT-013).
 +
@@ -632,6 +632,8 @@ index 0000000..d0deef4
 +            if not all(t.strip() for t in turnos) or f"{onde}/base.json" not in ev:
 +                erro(onde, "execução faltando ou incompleta")
 +                continue
++            if f"{onde}/web.jsonl" not in ev:
++                erro(onde, "falta o registro dos acessos (web.jsonl); sem acesso nenhum, o arquivo existe e está vazio")
 +            web = [json.loads(l) for l in ev.get(f"{onde}/web.jsonl", "").splitlines() if l.strip()]
 +            base = json.loads(ev[f"{onde}/base.json"])
 +            confere_base(onde, erro, base, ev, n_turnos, escolha, turnos)
@@ -833,6 +835,7 @@ index 0000000..d0deef4
 +
 +    defeitos = [
 +        ("execução faltando", lambda e, t, j: e.pop(f"{SEM}/turno-1.md"), "execução faltando"),
++        ("registro de acessos sumiu", lambda e, t, j: e.pop(f"{SEM}/web.jsonl"), "falta o registro dos acessos"),
 +        ("texto da skill mudou", lambda e, t, j: t.update({"SKILL.md": "outro"}), "mudou depois das execuções"),
 +        ("referência nova na skill", lambda e, t, j: t.pop("references/pesquisar.md"), "mudou depois das execuções"),
 +        ("base mudou antes da escolha", foto(REC, "2", "ibs-cbs-ano-teste/index.md"), "antes da escolha, no turno 2"),
@@ -889,6 +892,10 @@ index 0000000..d0deef4
 +    if args == ["--selar"]:
 +        (AQUI / "textos.json").write_bytes((json.dumps(textos_da_skill(), indent=1) + "\n").encode("utf-8"))
 +        return 0
++    falta = [n for n in ("final", "juizo.json", "textos.json") if not (AQUI / n).exists()]
++    if falta:
++        print("RESULTADO: VERMELHO — falta na pasta de evidências: " + ", ".join(falta))
++        return 1
 +    ev, juizo = carrega(), json.loads((AQUI / "juizo.json").read_text(encoding="utf-8"))["execucoes"]
 +    if args == ["--autoteste"]:
 +        return autoteste(ev, juizo)
@@ -930,10 +937,10 @@ index 2a28ce4..951966c 100644
              self.assertTrue([c for c in negativos if c.get("seguranca") == item], item)
 diff --git a/tests/test_sdd_kb_pesquisar.py b/tests/test_sdd_kb_pesquisar.py
 new file mode 100644
-index 0000000..08f4299
+index 0000000..06a276f
 --- /dev/null
 +++ b/tests/test_sdd_kb_pesquisar.py
-@@ -0,0 +1,192 @@
+@@ -0,0 +1,193 @@
 +#!/usr/bin/env python3
 +"""sdd-kb — o modo Pesquisar (F93 s2). Um teste ou mais por critério do DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s2.
 +
@@ -1044,14 +1051,15 @@ index 0000000..08f4299
 +        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
 +        kb = tmp / "kb_norm"
 +        shutil.copytree(EXEMPLO, kb)
-+        (tmp / "_index.yaml").write_text('version: "1.0"\ndomains:\n  kb_norm:\n    name: teste\n    description: teste\n    path: kb_norm/\n'
-+                                         "    perfil: normativo\n    updated: 2026-10-04\n", encoding="utf-8", newline="\n")
++        # write_bytes: o newline do write_text só existe do Python 3.10 em diante.
++        (tmp / "_index.yaml").write_bytes(('version: "1.0"\ndomains:\n  kb_norm:\n    name: teste\n    description: teste\n    path: kb_norm/\n'
++                                         "    perfil: normativo\n    updated: 2026-10-04\n").encode("utf-8"))
 +        if linha:
 +            p = kb / "index.md"
 +            t = p.read_text(encoding="utf-8")
 +            novo, n = re.subn(r"(?m)^(> \*\*Revisado por:\*\*.*)$", lambda m: m.group(1) + "\n" + linha, t, count=1)
 +            self.assertEqual(n, 1)
-+            p.write_text(novo, encoding="utf-8", newline="\n")
++            p.write_bytes(novo.encode("utf-8"))
 +        if log:
 +            with open(kb / "log.md", "a", encoding="utf-8", newline="\n") as f:
 +                f.write(log)

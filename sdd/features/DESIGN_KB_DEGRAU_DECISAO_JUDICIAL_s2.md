@@ -369,6 +369,7 @@ N.A. — o registro da pesquisa é a linha do `index.md`, que o git versiona.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-27 | design-agent | Initial version. `[auto]` a oferta fica no fim da resposta e o que vem da pesquisa anterior leva a data dela — porque a 1ª rodada de execuções mostrou a oferta repetida e a lacuna sem origem · para desfazer: os dois trechos em `pesquisar.md` |
+| 1.1 | 2026-12-27 | design-agent | Revisão externa D1: `write_bytes` no lugar de `write_text(newline=)`, que o Python 3.9 não tem (R1); execução sem o registro de acessos reprova (R2); evidência incompleta sai com mensagem, não com erro de arquivo (N2) |
 
 ---
 
