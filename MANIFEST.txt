@@ -147,6 +147,7 @@
 .agents/skills/sdd-kb/references/kb-protocol.md
 .agents/skills/sdd-kb/references/manutencao.md
 .agents/skills/sdd-kb/references/normativo.md
+.agents/skills/sdd-kb/references/pesquisar.md
 .agents/skills/sdd-kb/references/sourcing.md
 .agents/skills/sdd-kb/scripts/gate.sh
 .agents/skills/sdd-kb/scripts/kb_normativo.py
@@ -1017,6 +1018,7 @@ tests/test_revisao_gate.py
 tests/test_sdd_archive.py
 tests/test_sdd_kb.py
 tests/test_sdd_kb_normativo.py
+tests/test_sdd_kb_pesquisar.py
 tests/test_sdd_open.py
 tests/test_seguranca_catalogo.py
 tests/test_seguranca_motor.py
