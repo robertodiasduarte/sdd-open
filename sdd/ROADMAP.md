@@ -549,7 +549,6 @@ corte: v2.31.1
 ## F104 Conferência do main não roda em commit só de roadmap
 - features: CI_PAPEL_SEM_BATERIA
 - branch: ci-papel-sem-bateria
-- proxima: /sdd-new-session e /sdd-define; escolher entre pular o publish-gate em commit só de papel (sdd/ROADMAP.md, sdd/fatias, sdd/decisoes, sdd/anexos, sdd/frentes) e cancelar a execução antiga do main quando chega uma nova; conferir antes a F99 e o release.yml, que usam o mesmo workflow
 - por que: em 27/12 14 pushes de roadmap (F93 e F103) dispararam 14 publish-gate de cerca de 18 tarefas cada, ocuparam a cota de jobs da conta e seguraram o deploy do site da RDD por mais de 20 minutos; 13 foram canceladas à mão
 - apetite: 4 h
 - prioridade: alta
