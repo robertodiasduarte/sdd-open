@@ -36,6 +36,8 @@ responsabilidade é dita sem rodeio: **a skill recomenda; o contador decide e re
 - novidades da skill — "as regras novas ou mudadas que uma versão nova da skill traz; a sua base não muda sozinha:
   você vê cada uma e decide trazer, recusar ou adiar";
 - trazer — "copiar a regra da skill para a sua base, com o log e o índice da base anotados";
+- ficha do ato — "o resumo de uma decisão ou solução de consulta que sustenta a regra: o que decidiu, a quem obriga e
+  se ainda pode mudar; vem junto com a regra que a cita";
 - você mudou esta regra — "o texto da regra na sua base não é nenhuma versão que a skill publicou: foi editado por
   você ou por alguém do projeto";
 - regra que substitui outra — "quando a norma é revisada, a regra antiga fica, com data final, e a nova começa no
@@ -78,6 +80,9 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est�
 | Programa alterado | `🛑 o programa de conferência da skill foi alterado; reinstale a skill antes de revisar.` |
 | Fim | `<a> aplicados · <r> recusados · <d> adiados; o DEFINE mudou em <testes>.` |
 | Regra trazida | `✅ <código> trazida para <base>; log e índice anotados.` |
+| Atos que vêm com a regra | `Com ela vêm <n> atos: <código> (<situação>; obriga <quem>), <…>.` |
+| Ato que você mudou | `⚠️ você mudou o ato <código> na sua base; ele ficou como está. Quer comparar com o da skill?` |
+| Ficha do ato trazida | `✅ ficha do ato <código> trazida para <base>; o antes e o depois ficaram no log.` |
 | Regra recusada | `<código> recusada: não volta enquanto o texto da skill for o mesmo; a sua base não foi alterada.` |
 | Regra adiada | `<código> adiada: volta na próxima revisão; a sua base não foi alterada.` |
 | Já decidida | `ℹ️ esta versão de <código> já foi decidida em <DD/MM/AAAA> (<decisão>); nada foi gravado.` |
