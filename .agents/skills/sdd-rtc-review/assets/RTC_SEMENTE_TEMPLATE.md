@@ -1,8 +1,8 @@
 # RTC_SEMENTE — as suas decisões sobre as novidades da semente RTC
 
 > Este arquivo é a trilha das suas decisões sobre o que uma versão nova da `sdd-rtc-review` traz para as bases RTC
-> do projeto (`sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais`): regras, famílias do `alcance.json` e
-> tabelas. Quem grava é o programa de conferência da skill (`rtc_review.py decidir`), na hora de cada decisão: uma
+> do projeto (`sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais`): regras, famílias do `alcance.json`,
+> tabelas e fichas de ato. Quem grava é o programa de conferência da skill (`rtc_review.py decidir`), na hora de cada decisão: uma
 > linha por item decidido, inclusive quando você traz. Não apague nem edite linhas: é por elas que a skill sabe o que
 > você já trouxe, recusou ou adiou.
 >
@@ -14,8 +14,9 @@
 Como ler a tabela:
 
 - **Quando (UTC)** — a data e a hora da decisão, em UTC (`AAAA-MM-DDTHH:MMZ`).
-- **Item** e **Base** — o código da regra, a família (`<base>/alcance.json:<prefixo>`) ou a tabela
-  (`<base>/tabelas/<data>/<arquivo>`), e a base onde o item fica.
+- **Item** e **Base** — o código da regra, a família (`<base>/alcance.json:<prefixo>`), a tabela
+  (`<base>/tabelas/<data>/<arquivo>`) ou a ficha do ato (`<base>/fontes/fichas/<código>.md`), e a base onde o item fica.
+  No ato, a impressão digital é uma só para a ficha e a linha dele no catálogo; a de cada um está no `log.md`.
 - **Decisão** — `trazer` (o item da skill entrou na sua base), `recusar` (não entrou e não volta enquanto a skill
   trouxer a mesma versão) ou `adiar` (não entrou e volta na próxima revisão).
 - **Quem** — quem decidiu.
