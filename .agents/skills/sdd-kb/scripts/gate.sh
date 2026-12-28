@@ -16,6 +16,7 @@ V="$DIR/validate_kb.py"; RM="$DIR/kb_normativo.py"; ASSETS="$DIR/../assets"
 PY="${PYTHON:-python3}"
 ACEITAS=0; REJEITADAS=0
 T=""
+FICHA=fontes/fichas/ATO-FICTICIO-2026.md
 
 falha() {  # $1 caso · $2 o que houve · $3 conserto — roda no shell principal, nunca dentro de $( )
   echo "🛑 $1: $2"
@@ -89,6 +90,16 @@ revisa() {  # $1 caso — o exemplo normativo vem PENDENTE DE REVISÃO; a cópia
     "Revisora do Exemplo, registro de teste"
 }
 
+sustenta() {  # $1 caso — a regra UB12-10-CRT3, confirmada, passa a ter como fonte o ato fictício do exemplo
+  troca "$1" rules/UB12-10-CRT3.md "  id: NT2025002-151" "  id: ATO-FICTICIO-2026"
+}
+
+obriga() {  # $1 caso — a ficha do ato fictício passa a dizer que ele obriga a administração e está vigente
+  troca "$1" "$FICHA" "vincula: partes" "vincula: administracao"
+  troca "$1" "$FICHA" "base_do_vinculo: null" "base_do_vinculo: ato fictício, art. 1"
+  troca "$1" "$FICHA" "situacao: recorrivel" "situacao: vigente"
+}
+
 aceita() {  # $1 caso · $2 trecho obrigatório na saída (ou vazio) · $3… argumentos do validador
   caso="$1"; trecho="$2"; shift 2; rm -f "$T/saida"
   "$PY" -B "$V" "$@" > "$T/saida" 2>&1 || falha "$caso" "caso bom REJEITADO" "o validador passou a reprovar conteúdo válido"
@@ -152,6 +163,24 @@ anexa fontes-geral fontes/manual-erp.md '# Manual do ERP\n\nVeja [o anexo](anexo
 anexa fontes-geral fontes/planilha-modelo.csv 'conta;valor\n'
 aceita fontes-geral "" "$(dom fontes-geral)"
 
+projeto ato-que-obriga example-kb-normativo normativo   # ficha: obriga a administração e está vigente
+obriga ato-que-obriga
+sustenta ato-que-obriga
+regera ato-que-obriga
+aceita ato-que-obriga "rule(s)" "$(dom ato-que-obriga)"
+
+projeto ato-em-premissa example-kb-normativo normativo   # o mesmo ato, só entre as partes, em premissa
+sustenta ato-em-premissa
+troca ato-em-premissa rules/UB12-10-CRT3.md "status: confirmado" "status: premissa"
+regera ato-em-premissa
+aceita ato-em-premissa "rule(s)" "$(dom ato-em-premissa)"
+
+projeto solucao-sem-ficha example-kb-normativo normativo   # base de antes da 2.4.0: só o aviso
+troca solucao-sem-ficha fontes/CATALOGO.md "| decisao-judicial |" "| solucao-de-consulta |"
+rm -f "$T/solucao-sem-ficha/sdd/kb/dom/$FICHA"
+regera solucao-sem-ficha
+aceita solucao-sem-ficha "solucao-de-consulta without fontes/fichas/" "$(dom solucao-sem-ficha)"
+
 # ── rejeitadas: perfil geral ──────────────────────────────────────────────────
 projeto limite-conceito example-kb geral
 estica limite-conceito concepts/regime-de-competencia.md 151
@@ -207,6 +236,58 @@ troca teste-inexistente-strict rules/UB12-10-CRT3.md "implementacao: null" "impl
 troca teste-inexistente-strict rules/UB12-10-CRT3.md "teste: null" "teste: tests/test_engine.py::test_vbc"
 regera teste-inexistente-strict
 rejeita teste-inexistente-strict "not found from the project root" "$(dom teste-inexistente-strict)" --strict
+
+# ── rejeitadas: atos que interpretam ou afastam norma ─────────────────────────
+projeto decisao-sem-ficha example-kb-normativo normativo
+rm -f "$T/decisao-sem-ficha/sdd/kb/dom/$FICHA"
+rejeita decisao-sem-ficha "decisao-judicial without fontes/fichas/" "$(dom decisao-sem-ficha)"
+
+projeto acima-do-teto example-kb-normativo normativo
+sustenta acima-do-teto
+regera acima-do-teto
+rejeita acima-do-teto "mark it premissa" "$(dom acima-do-teto)"
+
+projeto superada-aberta example-kb-normativo normativo
+obriga superada-aberta
+troca superada-aberta "$FICHA" "situacao: vigente" "situacao: superada"
+troca superada-aberta "$FICHA" "superada_em: null" "superada_em: 2026-09-20"
+troca superada-aberta "$FICHA" "superada_por: null" "superada_por: Acórdão fictício nº 2"
+sustenta superada-aberta
+regera superada-aberta
+rejeita superada-aberta "open rule rests on" "$(dom superada-aberta)"
+
+projeto ficha-incompleta example-kb-normativo normativo
+troca ficha-incompleta "$FICHA" "situacao: recorrivel" "situacao: null"
+rejeita ficha-incompleta "situacao None — use one of" "$(dom ficha-incompleta)"
+
+projeto ficha-sem-quem example-kb-normativo normativo
+troca ficha-sem-quem "$FICHA" "classificada_por: Revisora do Exemplo (fictícia)" "classificada_por: null"
+rejeita ficha-sem-quem "classificada_por missing" "$(dom ficha-sem-quem)"
+
+projeto ficha-com-cpf example-kb-normativo normativo
+CPF='123.456'; CPF="$CPF.789-09"   # em 2 partes: nem fictício, um CPF inteiro entra no repositório
+anexa ficha-com-cpf "$FICHA" "\nParte: $CPF.\n"
+rejeita ficha-com-cpf "CPF or CNPJ in the record" "$(dom ficha-com-cpf)"
+
+projeto suspende-calada example-kb-normativo normativo
+troca suspende-calada "$FICHA" "efeito: interpreta" "efeito: suspende"
+troca suspende-calada "$FICHA" "regras_afetadas: []" "regras_afetadas: [UB12-10-CRT3]"
+rejeita suspende-calada "whose conflito_com does not cite" "$(dom suspende-calada)"
+
+projeto apoio-fora example-kb-normativo normativo
+troca apoio-fora rules/UB12-10-EXC1.md "apoio: [ATO-FICTICIO-2026]" "apoio: [FONTE-QUE-NAO-EXISTE]"
+regera apoio-fora
+rejeita apoio-fora "apoio 'FONTE-QUE-NAO-EXISTE' not in" "$(dom apoio-fora)"
+
+projeto vinculada-como-fonte example-kb-normativo normativo
+troca vinculada-como-fonte fontes/CATALOGO.md "| decisao-judicial |" "| solucao-de-consulta |"
+troca vinculada-como-fonte fontes/CATALOGO.md "| CAPTURA-2026-09-27 |" "| COSIT-FICTICIA | Solução fictícia | solucao-de-consulta | 2026 | — | 2026-10-04 | — | — |
+| CAPTURA-2026-09-27 |"
+obriga vinculada-como-fonte
+troca vinculada-como-fonte "$FICHA" "vinculada_a: null" "vinculada_a: COSIT-FICTICIA"
+sustenta vinculada-como-fonte
+regera vinculada-como-fonte
+rejeita vinculada-como-fonte "which only repeats COSIT-FICTICIA" "$(dom vinculada-como-fonte)"
 
 # ── rejeitadas: manutenção (os dois perfis) ───────────────────────────────────
 projeto orfao example-kb geral

@@ -20,8 +20,9 @@ import re
 import sys
 from pathlib import Path
 
-# Normative ladder, strongest first. A rule may be `confirmado` only when its source sits
-# above `doutrina`: a news article or a course cannot confirm what the law says.
+# Source types. The norms (constituicao … ato-tecnico) are a ladder, strongest first. The acts that interpret, suspend
+# or set aside a norm come next: their weight is not in the type, it is in the record (fontes/fichas/<id>.md).
+# A rule may be `confirmado` only on a norm or on an act that binds the tax administration and still stands.
 DEGRAUS = [
     "constituicao",
     "lei-complementar",
@@ -30,10 +31,18 @@ DEGRAUS = [
     "ato-normativo",
     "ato-tecnico",
     "solucao-de-consulta",
+    "decisao-judicial",
+    "decisao-administrativa",
+    "orientacao-oficial",
     "doutrina",
     "pratica-propria",
 ]
-NAO_CONFIRMAM = {"doutrina", "pratica-propria"}
+NAO_CONFIRMAM = {"orientacao-oficial", "doutrina", "pratica-propria"}
+COM_FICHA = ("solucao-de-consulta", "decisao-judicial", "decisao-administrativa")
+FICHA_OBRIGATORIA = ("decisao-judicial", "decisao-administrativa")  # solucao-de-consulta is older than the record: WARN
+VINCULOS = ("administracao", "julgadores", "partes")
+SITUACOES = ("vigente", "recorrivel", "provisoria", "superada")
+EFEITOS = ("suspende", "afasta", "interpreta", "confirma")
 STATUS = {"confirmado", "premissa", "nao-confirmado"}
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA = re.compile(r"^[0-9a-f]{64}$")
@@ -171,6 +180,25 @@ def read_rules(root: Path) -> list:
     return sorted(out, key=lambda pr: str(pr[1].get("regra") or pr[0].stem))
 
 
+def read_fichas(root: Path) -> list:
+    """fontes/fichas/*.md → list of (path, frontmatter or None, text, error); the file name is the catalog id.
+    A record that cannot be read comes with its error, so the others are still checked."""
+    d = root / "fontes" / "fichas"
+    out = []
+    for p in sorted(d.glob("*.md")) if d.is_dir() else []:
+        texto = ""
+        try:
+            texto = p.read_text(encoding="utf-8-sig")
+            out.append((p, parse_frontmatter(p), texto, None))
+        except UnicodeDecodeError:
+            out.append((p, None, "", f"{p.name}: not UTF-8 — save the file as UTF-8"))
+        except OSError:   # its own text carries the absolute path of the machine
+            out.append((p, None, "", f"{p.name}: cannot be read — it must be a file you can open, not a folder"))
+        except KBError as e:
+            out.append((p, None, texto, str(e)))
+    return out
+
+
 def _cell(v) -> str:
     if v is None or v == []:
         return "—"
@@ -197,6 +225,8 @@ def render_rule_map(root: Path) -> str:
         fonte_txt = " · ".join(
             _cell(x) for x in (src.get("documento"), fonte.get("localizador"), src.get("degrau")) if x
         ) or "—"
+        if isinstance(fm.get("apoio"), list) and fm["apoio"]:
+            fonte_txt += f" · apoio: {_cell(fm['apoio'])}"
         lines.append("| " + " | ".join([
             _cell(fm.get("regra")),
             f"{_cell(vig.get('de'))} → {_cell(vig.get('ate')) if vig.get('ate') else SEM_TERMO_FINAL}",

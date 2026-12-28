@@ -113,6 +113,7 @@
 .agents/skills/sdd-kb/assets/CASO_TEMPLATE.json
 .agents/skills/sdd-kb/assets/CATALOGO_FONTES_TEMPLATE.md
 .agents/skills/sdd-kb/assets/CONCEPT_TEMPLATE.md
+.agents/skills/sdd-kb/assets/FICHA_TEMPLATE.md
 .agents/skills/sdd-kb/assets/INDEX_NORMATIVO_TEMPLATE.md
 .agents/skills/sdd-kb/assets/INDEX_TEMPLATE.md
 .agents/skills/sdd-kb/assets/KB_INDEX_TEMPLATE.yaml
@@ -126,6 +127,7 @@
 .agents/skills/sdd-kb/assets/example-kb-normativo/casos/ub12-crt3-2026-09.json
 .agents/skills/sdd-kb/assets/example-kb-normativo/concepts/ano-teste-2026.md
 .agents/skills/sdd-kb/assets/example-kb-normativo/fontes/CATALOGO.md
+.agents/skills/sdd-kb/assets/example-kb-normativo/fontes/fichas/ATO-FICTICIO-2026.md
 .agents/skills/sdd-kb/assets/example-kb-normativo/fontes/registro-captura-2026-09-27.txt
 .agents/skills/sdd-kb/assets/example-kb-normativo/index.md
 .agents/skills/sdd-kb/assets/example-kb-normativo/log.md

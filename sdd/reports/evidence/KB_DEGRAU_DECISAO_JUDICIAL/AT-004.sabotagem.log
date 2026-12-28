@@ -1,0 +1,31 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at004_
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if k not in FICHA_CAMPOS:» → «if False:» (cópia de HEAD 27136476)
+# sem a sabotagem: exit 0
+.EF......
+======================================================================
+ERROR: test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome) (caso=30)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.fuNa2X/copia/tests/test_sdd_kb_normativo.py", line 681, in casos
+    yield caso
+GeneratorExit
+
+======================================================================
+FAIL: test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.fuNa2X/copia/tests/test_sdd_kb_normativo.py", line 761, in test_f93_at004_campo_da_ficha_errado_reprova_pelo_nome
+    self.reprova(rf"FAIL: fontes/fichas/ATO-FICT-1\.md: .*{campo}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.fuNa2X/copia/tests/test_sdd_kb_normativo.py", line 665, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.837s
+
+FAILED (failures=1, errors=1)
+[exit=1]

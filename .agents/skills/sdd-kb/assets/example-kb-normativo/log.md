@@ -13,3 +13,9 @@
 - arquivos: rules/ALIQ-REF-2026.md (nova), tabelas/2026-01-01/aliquotas-referencia.json (nova), index.md, RULE_MAP.md
 - fonte: REPORT-2026 (degrau doutrina), comparada com a NT 2025.002 v1.51
 - conflito: a reportagem dizia "cerca de 0,1% de cada"; a base adota a NT (degrau superior) e registra o conflito em "Conflitos entre fontes"
+
+## [2026-10-04] ingerir | Acórdão fictício sobre a Exceção 1 da UB12-10
+
+- arquivos: fontes/CATALOGO.md, fontes/fichas/ATO-FICTICIO-2026.md (nova), rules/UB12-10-EXC1.md (`apoio`), index.md, RULE_MAP.md
+- fonte: ATO-FICTICIO-2026 (decisao-judicial, ato inventado para o exemplo)
+- classificação de ATO-FICTICIO-2026: antes, ato novo; depois, vincula partes, situacao recorrivel, efeito interpreta; motivo: acórdão de turma, ainda cabe recurso

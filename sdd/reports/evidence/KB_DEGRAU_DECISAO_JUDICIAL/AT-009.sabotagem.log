@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at009_
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «_dt.date.fromisoformat(f["reconferir_em"]) < hoje()» → «_dt.date.fromisoformat(f["reconferir_em"]) <= hoje()» (cópia de HEAD 27136476)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f93_at009_reconferir_vencido_avisa_sem_reprovar (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at009_reconferir_vencido_avisa_sem_reprovar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.54a5U6/copia/tests/test_sdd_kb_normativo.py", line 973, in test_f93_at009_reconferir_vencido_avisa_sem_reprovar
+    self.assertNotIn("due for recheck", self.passa(hoje="2026-10-10"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'due for recheck' unexpectedly found in 'WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nWARN: fontes/fichas/ATO-FICT-1.md: provisional act ATO-FICT-1 due for recheck since 2026-10-10\nPASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.050s
+
+FAILED (failures=1)
+[exit=1]

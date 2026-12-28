@@ -17,6 +17,11 @@ marked PENDENTE DE REVISÃO and a rule whose `implementacao` has no `teste`, or 
 before the first ":") is missing from the project root — the folder above sdd/kb/ (run it before software
 consumes the KB).
 
+Interpretive acts (sdd-kb 2.4.0): a decisao-judicial or decisao-administrativa in the catalog needs a record,
+fontes/fichas/<id>.md (whom it binds, whether it still stands); a solucao-de-consulta without one is a WARN. The record
+caps the status of the rules whose `fonte` is the act: `confirmado` only when it binds the administration and stands.
+`apoio: [ids]` in a rule lists the sources that support it; support never raises or lowers the status.
+
 Maintenance (both profiles, sdd-kb 2.3.0): every relative markdown link outside code and outside fontes/ must
 resolve; every .md under concepts/, patterns/ and reference/ must be reachable by links from index.md (rules/ and
 fontes/ stay out); log.md, when present, has entries `## [AAAA-MM-DD] <criar|adotar|ingerir|arquivar|revisar|lint> |
@@ -182,6 +187,142 @@ def sanitize_rule(name, fm):
 
 VAZIO = (None, "", "—", "-", "null")
 
+FICHA_MAX = 80   # lines: the record says what matters, it is not the full text of the act
+FICHA_TEXTO = ("ficha", "orgao", "ambito", "ato", "classificada_por")
+FICHA_LISTAS = (("vincula", kn.VINCULOS), ("situacao", kn.SITUACOES), ("efeito", kn.EFEITOS))
+FICHA_CAMPOS = FICHA_TEXTO + ("data_ato", "vincula", "base_do_vinculo", "situacao", "reconferir_em", "superada_em",
+                              "superada_por", "efeito", "classificada_em", "regras_afetadas", "vinculada_a")
+# Formatted CPF or CNPJ (digits, or the alphanumeric CNPJ), even glued to a word or a hyphen. Only a digit next to it
+# rules it out: that is how old CARF case numbers look. In lower case it needs a digit before the slash, or a web
+# address such as www.abc.com/2026-10 would match.
+CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
+                      r"|[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}"
+                      r"|(?=[A-Za-z.]*\d)[0-9A-Za-z]{2}\.[0-9A-Za-z]{3}\.[0-9A-Za-z]{3}/[0-9A-Za-z]{4}-\d{2})(?!\d)")
+
+
+def _texto(v):
+    """A filled text field: a string that is neither empty, nor a dash, nor has a {placeholder} left in it. Any braces
+    count here: PLACEHOLDER lets {campo} go, for the prose of the bases that already exist."""
+    return isinstance(v, str) and v.strip() not in VAZIO and not re.search(r"\{[^{}]*\}", v)
+
+
+def _lista_de_ids(v):
+    return isinstance(v, list) and all(_texto(x) for x in v)
+
+
+def check_ficha(path, fm, texto, catalogo):
+    """One record, by itself. True only when every field can be trusted by the checks on the rules."""
+    nome, sid, ok = f"fontes/fichas/{path.name}", path.stem, True
+    tipo = catalogo[sid]["degrau"] if sid in catalogo else None
+    if tipo not in kn.COM_FICHA:
+        ok = fail(f"{nome}: {sid} is not in fontes/CATALOGO.md as {', '.join(kn.COM_FICHA)} — the file name is the catalog id")
+    for k in fm:
+        if k not in FICHA_CAMPOS:
+            ok = fail(f"{nome}: field {k!r} unknown — use the names in FICHA_TEMPLATE.md")
+    for k in FICHA_TEXTO:
+        if not _texto(fm.get(k)):
+            ok = fail(f"{nome}: {k} missing or not filled in, got {fm.get(k)!r}")
+    if _texto(fm.get("ficha")) and fm["ficha"] != sid:
+        ok = fail(f"{nome}: ficha {fm['ficha']!r} must equal the file name {sid!r}")
+    for k, validos in FICHA_LISTAS:
+        if _s(fm.get(k)) not in validos:
+            ok = fail(f"{nome}: {k} {fm.get(k)!r} — use one of {', '.join(validos)}")
+    for k in ("data_ato", "classificada_em"):
+        if not _date(fm.get(k)):
+            ok = fail(f"{nome}: {k} {fm.get(k)!r} — use AAAA-MM-DD, a real calendar date")
+    if _date(fm.get("classificada_em")) and _dt.date.fromisoformat(fm["classificada_em"]) > hoje():
+        ok = fail(f"{nome}: classificada_em {fm['classificada_em']} is in the future — use the day the person classified the act")
+    if fm.get("vincula") == "administracao" and not _texto(fm.get("base_do_vinculo")):
+        ok = fail(f"{nome}: vincula administracao without base_do_vinculo — name the article or act that binds the administration")
+    if fm.get("situacao") == "provisoria" and not _date(fm.get("reconferir_em")):
+        ok = fail(f"{nome}: situacao provisoria without reconferir_em (AAAA-MM-DD) — say when to check the act again")
+    if fm.get("situacao") == "superada" and not (_date(fm.get("superada_em")) and _texto(fm.get("superada_por"))):
+        ok = fail(f"{nome}: situacao superada without superada_em (AAAA-MM-DD) and superada_por — say when and by what")
+    for k in ("reconferir_em", "superada_em"):
+        if fm.get(k) is not None and not _date(fm[k]):
+            ok = fail(f"{nome}: {k} {fm[k]!r} — use AAAA-MM-DD, a real calendar date")
+    for k in ("base_do_vinculo", "superada_por"):
+        if fm.get(k) is not None and not _texto(fm[k]):
+            ok = fail(f"{nome}: {k} {fm[k]!r} is not filled in — write the text or remove the line")
+    if fm.get("regras_afetadas") is not None and not _lista_de_ids(fm["regras_afetadas"]):
+        ok = fail(f"{nome}: regras_afetadas must be a list of rule ids `[id, ...]`, got {fm['regras_afetadas']!r}")
+    mae = fm.get("vinculada_a")
+    if mae is not None:
+        if tipo != "solucao-de-consulta":
+            ok = fail(f"{nome}: vinculada_a is only for a solucao-de-consulta")
+        if _s(mae) not in catalogo or mae == sid or catalogo[mae]["degrau"] != "solucao-de-consulta":
+            ok = fail(f"{nome}: vinculada_a {mae!r} — use the catalog id of the Cosit ruling this one repeats")
+    if len(texto.splitlines()) > FICHA_MAX:
+        ok = fail(f"{nome}: {len(texto.splitlines())} lines, limit is {FICHA_MAX} — keep the record, not the full text")
+    return check_placeholders(path, ok)
+
+
+def check_fichas(root, catalogo, rules):
+    """The records, and what each one allows the rules that rest on it to say. `rules` already went through sanitize_rule."""
+    ok = True
+    boas, lidas = {}, set()
+    for path, fm, texto, erro in kn.read_fichas(root):
+        lidas.add(path.stem)
+        if CPF_CNPJ.search(f"{path.name}\n{texto}"):   # first and alone: the other messages quote what is in the file
+            ok = fail(f"fontes/fichas/{CPF_CNPJ.sub('[…]', path.name)}: CPF or CNPJ in the record — remove it; cite only the number of the act")
+        elif erro:
+            ok = fail(f"fontes/fichas/{erro}")
+        elif check_ficha(path, fm, texto, catalogo):
+            boas[path.stem] = fm
+        else:
+            ok = False
+    for sid, rec in catalogo.items():
+        if rec["degrau"] in kn.COM_FICHA and sid not in lidas:
+            msg = (f"fontes/CATALOGO.md: {sid}: {rec['degrau']} without fontes/fichas/{sid}.md — "
+                   "record whom it binds and whether it still stands (FICHA_TEMPLATE.md)")
+            if rec["degrau"] in kn.FICHA_OBRIGATORIA:
+                ok = fail(msg)
+            else:
+                warn(msg)
+
+    por_id = {fm["regra"]: fm for _p, fm in rules if fm.get("regra")}
+    fonte_de = {rid: (fm.get("fonte") or {}).get("id") for rid, fm in por_id.items()}
+    for sid, f in boas.items():
+        nome = f"fontes/fichas/{sid}.md"
+        if f["situacao"] == "provisoria" and _dt.date.fromisoformat(f["reconferir_em"]) < hoje():
+            warn(f"{nome}: provisional act {sid} due for recheck since {f['reconferir_em']}")
+        if f["efeito"] not in ("suspende", "afasta"):
+            continue
+        if not f.get("regras_afetadas"):
+            warn(f"{nome}: efeito {f['efeito']} without regras_afetadas — name the rules of this base it reaches, if any")
+        do_ato = {sid} | {rid for rid, fid in fonte_de.items() if fid == sid}
+        for rid in f.get("regras_afetadas") or []:
+            if rid not in por_id:
+                warn(f"{nome}: regras_afetadas {rid!r} is not a rule of this base")
+            elif not (do_ato - {rid}) & set(por_id[rid].get("conflito_com") or []):
+                ok = fail(f"{nome}: {f['efeito']} the rule {rid}, whose conflito_com does not cite {sid} — "
+                          "register the conflict in the rule and in the index")
+
+    for path, fm in rules:
+        nome = f"rules/{path.name}"
+        fid = (fm.get("fonte") or {}).get("id")
+        apoio = fm.get("apoio")
+        if apoio is not None and not _lista_de_ids(apoio):
+            ok = fail(f"{nome}: apoio must be a list of source ids `[id, ...]`, got {apoio!r}")
+            apoio = fm["apoio"] = []
+        for a in apoio or []:
+            if a not in catalogo:
+                ok = fail(f"{nome}: apoio {a!r} not in fontes/CATALOGO.md — catalog the source first")
+            elif a == fid:
+                ok = fail(f"{nome}: apoio repeats fonte.id {a!r} — a source supports the rule or is its fonte, not both")
+        if len(set(apoio or [])) != len(apoio or []):
+            ok = fail(f"{nome}: apoio has a repeated id, got {apoio!r}")
+        f = boas.get(fid)
+        if not f:
+            continue   # a norm, or a record already reported above
+        if f.get("vinculada_a"):
+            ok = fail(f"{nome}: rests on {fid}, which only repeats {f['vinculada_a']} — use {f['vinculada_a']} as fonte and {fid} as apoio")
+        if fm.get("status") == "confirmado" and not (f["vincula"] == "administracao" and f["situacao"] in ("vigente", "superada")):
+            ok = fail(f"{nome}: status confirmado rests on {fid} (vincula {f['vincula']}, situacao {f['situacao']}) — mark it premissa")
+        if f["situacao"] == "superada" and not (fm.get("vigencia") or {}).get("ate"):
+            ok = fail(f"{nome}: open rule rests on {fid}, superseded on {f['superada_em']} — close it with vigencia.ate")
+    return ok
+
 
 def raiz_do_projeto(root):
     """<raiz>/sdd/kb/<slug> → <raiz>; anywhere else, the current directory (commands run from the root)."""
@@ -292,7 +433,8 @@ def check_normativo(root, concepts, patterns, strict):
             if not fonte.get("localizador"):
                 ok = fail(f"{name}: fonte.localizador missing — page, article or section where the rule is written") and ok
             if fm.get("status") == "confirmado" and catalogo[fonte["id"]]["degrau"] in kn.NAO_CONFIRMAM:
-                ok = fail(f"{name}: status confirmado rests on a {catalogo[fonte['id']]['degrau']} source ({fonte['id']}) — confirm it in a normative source or mark it nao-confirmado") and ok
+                rebaixa = "premissa" if catalogo[fonte["id"]]["degrau"] == "orientacao-oficial" else "nao-confirmado"
+                ok = fail(f"{name}: status confirmado rests on a {catalogo[fonte['id']]['degrau']} source ({fonte['id']}) — confirm it in a normative source or mark it {rebaixa}") and ok
         if fm.get("status") not in kn.STATUS:
             ok = fail(f"{name}: status {fm.get('status')!r} — use one of {', '.join(sorted(kn.STATUS))}") and ok
         if strict:
@@ -313,6 +455,7 @@ def check_normativo(root, concepts, patterns, strict):
                     ok = fail(f"{name}: teste {teste!r}: {arquivo} is outside the project root {projeto} — use a path relative to it") and ok
                 elif not alvo.is_file():
                     ok = fail(f"{name}: teste {teste!r}: {arquivo} not found from the project root {projeto}") and ok
+    ok = check_fichas(root, catalogo, rules) and ok
     known = set(ids) | set(catalogo)
     com_conflito = []
     for path, fm in rules:

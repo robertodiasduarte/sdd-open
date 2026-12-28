@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at012_
+# sabotagem: .agents/skills/sdd-kb/references/como-falar.md: «| `cannot be read` | » → «| `cannot be opened` | » (cópia de HEAD 03c6c987)
+# sem a sabotagem: exit 0
+F..
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='cannot be read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.q6IjJY/copia/tests/test_sdd_kb_normativo.py", line 1046, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertRegex(falas, re.escape(f"| `{m}` | ") + r"\S")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '\\|\\ `cannot\\ be\\ read`\\ \\|\\ \\S' not found in '# Como falar com o aluno — sdd-kb\n\nQuem monta uma base de conhecimento sabe muito do assunto e pouco de como a IA consulta. A seção "Como\nfalar com o aluno" do `SKILL.md` dá o formato; este arquivo dá as palavras e um exemplo inteiro. Pergunta e\nparada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`.\n\n## Glossário (explique na primeira vez em que o termo aparecer)\n\n- base de conhecimento (KB) — "o que você sabe sobre um assunto, organizado de um jeito que a IA consegue\n  consultar de verdad […cortado: 10983 caracteres]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.028s
+
+FAILED (failures=1)
+[exit=1]

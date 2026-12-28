@@ -488,12 +488,13 @@ corte: v2.31.1
 - prioridade: baixa
 - esforco: formiga
 
-## F93 Degrau de decisão judicial nas bases normativas
+## F93 Jurisprudência, CARF, soluções de consulta e FAQ oficial nas bases normativas
 - features: KB_DEGRAU_DECISAO_JUDICIAL
-- proxima: /sdd-brainstorm; caso real na KB reforma-tributaria-consumo da RDD (fontes/CATALOGO.md, STF-ADI8053-HOMOLOGACAO-2026-12-21)
-- por que: o catálogo da sdd-kb não tem degrau para decisão judicial: na RDD, a homologação do STF de 21/12/2026 (ADI 8.053 e 8.071), que suspende ADCT e LC 214, teve de entrar como constituicao; decidir degrau próprio, posição na ordem de força, efeito vinculante/erga omnes e decisão precária (ad referendum, liminar)
-- prioridade: média
-- esforco: formiga
+- proxima: /sdd-define da s2 (modo Pesquisar da sdd-kb), pelo prompt de retomada da ficha HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL; a s1 saiu na v2.73.0
+- por que: a sdd-kb só cataloga norma: decisão judicial, CARF e FAQ não têm tipo, solução de consulta superada passa por certa, decisão provisória fica como confirmado (caso real: STF, ADI 8.053 e 8.071, catalogada como constituicao) e nenhum passo da skill pesquisa os atos
+- prioridade: alta
+- esforco: girafa
+- branch: kb-atos-interpretativos
 
 ## F94 Conferência de versões aponta o teste preso ao número antigo
 - features: VERSAO_ANTIGA_NOS_TESTES
@@ -540,6 +541,16 @@ corte: v2.31.1
 ## F103 Revisor do IRPF no DEFINE (sdd-irpf-review)
 - features: SDD_IRPF
 - branch: kb-irpf
-- proxima: /sdd-brainstorm na worktree kb-irpf: escopo e fatias; depois a base normativa do IRPF pela sdd-kb
+- proxima: esperar a s1 da F93; depois, na worktree kb-irpf, rever as 11 regras apoiadas só em orientação ou solução regional da Receita e publicar a base
 - por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
 - esforco: elefante
+- depois de: F93
+
+## F104 Conferência do main não roda em commit só de roadmap
+- features: CI_PAPEL_SEM_BATERIA
+- branch: ci-papel-sem-bateria
+- proxima: /sdd-new-session e /sdd-define; escolher entre pular o publish-gate em commit só de papel (sdd/ROADMAP.md, sdd/fatias, sdd/decisoes, sdd/anexos, sdd/frentes) e cancelar a execução antiga do main quando chega uma nova; conferir antes a F99 e o release.yml, que usam o mesmo workflow
+- por que: em 27/12 14 pushes de roadmap (F93 e F103) dispararam 14 publish-gate de cerca de 18 tarefas cada, ocuparam a cota de jobs da conta e seguraram o deploy do site da RDD por mais de 20 minutos; 13 foram canceladas à mão
+- apetite: 4 h
+- prioridade: alta
+- esforco: formiga

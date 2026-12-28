@@ -1,0 +1,37 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at010_
+# sabotagem: .agents/skills/sdd-kb/scripts/kb_normativo.py: «if isinstance(fm.get("apoio"), list) and fm["apoio"]:» → «if False:» (cópia de HEAD 03c6c987)
+# sem a sabotagem: exit 0
+.FF
+======================================================================
+FAIL: test_f93_at010_exemplo_traz_ato_ficha_e_apoio (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at010_exemplo_traz_ato_ficha_e_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.54b7nR/copia/tests/test_sdd_kb_normativo.py", line 981, in test_f93_at010_exemplo_traz_ato_ficha_e_apoio
+    self.assertNotIn(fichas[0], self.passa())
+                                ~~~~~~~~~~^^
+  File "<tmp>/sdd-sabotagem.54b7nR/copia/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: RULE_MAP.md: missing or differs from rules/ — run `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map <domain>` (never edit it by hand)
+
+
+======================================================================
+FAIL: test_f93_at010_molde_da_ficha (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at010_molde_da_ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.54b7nR/copia/tests/test_sdd_kb_normativo.py", line 997, in test_f93_at010_molde_da_ficha
+    self.passa()
+    ~~~~~~~~~~^^
+  File "<tmp>/sdd-sabotagem.54b7nR/copia/tests/test_sdd_kb_normativo.py", line 652, in passa
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+FAIL: RULE_MAP.md: missing or differs from rules/ — run `python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map <domain>` (never edit it by hand)
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.257s
+
+FAILED (failures=2)
+[exit=1]

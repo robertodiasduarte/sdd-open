@@ -1,0 +1,27 @@
+feature_id: KB_DEGRAU_DECISAO_JUDICIAL
+feature_codigo: F93.1
+slice_id: s1
+versao: 2.73.0
+data: 2026-12-27
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-013 verdes (41 testes test_f93_), cada um com o vermelho antes gravado contra a 2.3.4; 13 sabotagens, todas pegas; avaliador de contexto fresco PASS no ciclo 2 (o achado A1 do ciclo 1 consertado com teste vermelho antes); revisão externa em 3 rodadas do DESIGN e 1 do código, sem achado pendente; as 11 bases de sdd/kb com saída, código e RULE_MAP idênticos aos da 2.3.4; raio de impacto por 2 leitores, sem consumidor quebrado; Verify Gate --strict exit 0 no código final (313 testes, 0 falhas); sdd-kb 2.4.0"
+descricao: "a sdd-kb 2.4.0 cataloga decisão judicial, decisão administrativa (como a do CARF) e orientação oficial, além da solução de consulta; cada ato tem uma ficha curta em fontes/fichas/<id>.md, que diz quem ele obriga, se ainda vale, o que faz com as regras, quem o classificou e quando; só ato vigente que obriga a administração tributária sustenta confirmado, e os outros ficam em premissa; a regra ganha o campo apoio, que aparece no RULE_MAP sem mudar o status; o validador reprova decisão sem ficha, status acima do teto, regra aberta sobre ato superado, conflito não declarado e CPF ou CNPJ na ficha; base existente não muda, e solução de consulta sem ficha só gera aviso"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.73.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261227-170304 sha256=f5f36f3e5b1506fa580ed95e7a0be741b4fc295f5c1b1b9213d4ca37fe8d7247 diversidade=modelo"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "a sdd-kb anterior (2.3.4) reprova base que use os tipos novos: quem recebe uma base assim atualiza a skill antes (está no CHANGELOG)"
+  - "os revisores NBC e RTC ainda não levam a ficha nem a fonte de apoio para a base do aluno; até a fatia 3, nenhuma base mãe do Open publica regra com ficha ou apoio"
+  - "a legenda de sdd/kb/rtc-legislacao/fontes/CATALOGO.md ainda lista os 9 tipos antigos e põe notícia oficial em ato-tecnico: é da fatia 4"
+  - "base legal: lidos na fonte oficial os arts. 102 e 103-A da Constituição e os arts. 19 e 19-A da Lei 10.522/2002; a IN RFB 2.058/2021 e o Regimento do CARF consolidado não abriram por acesso automático, e os textos da skill dizem isso"
+  - "o CPF sem pontuação na ficha não é barrado (G14): 11 dígitos seguidos também aparecem em número de processo"
+  - "o caso ingerir-instrucao-no-ato existe em evals/cases.json, mas não foi rodado contra um modelo"
+  - "o RULE_MAP e a saída do exemplo normativo dão WARN de log.md com mais de 90 dias pela data de hoje; não muda o código de saída"
+  - "depois da revisão do DESIGN, um título dele passou de ### para ##, só para o conferidor antigo não ler a tabela de verificação como dependência"
+  - "suíte inteira no commit 03c6c987: 5061 testes, 3 falhas, nenhuma do código; 2 eram de forma nos documentos da frente e foram corrigidas, com os módulos verdes; a 3ª é o test_python_resolver.Limpeza, que falha dentro do Claude Code pela proteção do rm e passou sozinho, sem ela só nesse comando, com autorização do Roberto em 2026-12-27"
+  - "o sdd-starter publicado não foi alterado: a cópia foi gerada só como teste, e a publicação dele fica pendente"
+  - "sem Windows neste computador: ele roda na CI da tag, antes de a Release sair"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o sdd/config.yaml desta pasta é local e só liga o encadeamento)"

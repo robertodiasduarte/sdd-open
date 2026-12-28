@@ -1,0 +1,305 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_normativo.py -k test_f93_at012_
+# copia do commit final com a sdd-kb do commit 342b6d9a (2.3.4)
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEEF
+======================================================================
+ERROR: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1048, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    trecho = codigo.split("def check_ficha(", 1)[1].split("\ndef check_normativo", 1)[0]
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_f93_at012_textos_da_skill (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_textos_da_skill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1057, in test_f93_at012_textos_da_skill
+    normas, atos = t.index("**Normas"), t.index("**Atos que interpretam, suspendem ou afastam norma")
+                   ~~~~~~~^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='record whom it binds and whether it still stands')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'record whom it binds and whether it still stands' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts […cortado: 48829 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='is not in fontes/CATALOGO.md as')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'is not in fontes/CATALOGO.md as' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfil […cortado: 48812 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='use the names in FICHA_TEMPLATE.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'use the names in FICHA_TEMPLATE.md' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nPro […cortado: 48815 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='missing or not filled in')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'missing or not filled in' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `per […cortado: 48805 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='must equal the file name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1046, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertRegex(falas, re.escape(f"| `{m}` | ") + r"\S")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '\\|\\ `must\\ equal\\ the\\ file\\ name`\\ \\|\\ \\S' not found in '# Como falar com o aluno — sdd-kb\n\nQuem monta uma base de conhecimento sabe muito do assunto e pouco de como a IA consulta. A seção "Como\nfalar com o aluno" do `SKILL.md` dá o formato; este arquivo dá as palavras e um exemplo inteiro. Pergunta e\nparada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`.\n\n## Glossário (explique na primeira vez em que o termo aparecer)\n\n- base de conhecimento (KB) — "o que você sabe sobre um assunto, organizado de um jeito que a IA consegue\n  consu […cortado: 6631 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='— use one of')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1046, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertRegex(falas, re.escape(f"| `{m}` | ") + r"\S")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '\\|\\ `—\\ use\\ one\\ of`\\ \\|\\ \\S' not found in '# Como falar com o aluno — sdd-kb\n\nQuem monta uma base de conhecimento sabe muito do assunto e pouco de como a IA consulta. A seção "Como\nfalar com o aluno" do `SKILL.md` dá o formato; este arquivo dá as palavras e um exemplo inteiro. Pergunta e\nparada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`.\n\n## Glossário (explique na primeira vez em que o termo aparecer)\n\n- base de conhecimento (KB) — "o que você sabe sobre um assunto, organizado de um jeito que a IA consegue\n  consultar de verdad […cortado: 6617 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='use AAAA-MM-DD, a real calendar date')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'use AAAA-MM-DD, a real calendar date' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nP […cortado: 48817 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='is in the future')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'is in the future' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perfil: nor […cortado: 48797 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='vincula administracao without base_do_vinculo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'vincula administracao without base_do_vinculo' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts th […cortado: 48826 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='situacao provisoria without reconferir_em')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'situacao provisoria without reconferir_em' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there. […cortado: 48822 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='situacao superada without superada_em')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'situacao superada without superada_em' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\n […cortado: 48818 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='write the text or remove the line')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'write the text or remove the line' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProf […cortado: 48814 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='regras_afetadas must be a list of rule ids')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'regras_afetadas must be a list of rule ids' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there […cortado: 48823 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='vinculada_a is only for a solucao-de-consulta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'vinculada_a is only for a solucao-de-consulta' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts th […cortado: 48826 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='use the catalog id of the Cosit ruling')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'use the catalog id of the Cosit ruling' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\ […cortado: 48819 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='keep the record, not the full text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'keep the record, not the full text' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nPro […cortado: 48815 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='CPF or CNPJ in the record')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'CPF or CNPJ in the record' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `pe […cortado: 48806 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='not UTF-8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'not UTF-8' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perfil: normativo  […cortado: 48790 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='cannot be read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'cannot be read' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perfil: norma […cortado: 48795 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='mark it premissa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'mark it premissa' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perfil: nor […cortado: 48797 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='close it with vigencia.ate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1046, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertRegex(falas, re.escape(f"| `{m}` | ") + r"\S")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '\\|\\ `close\\ it\\ with\\ vigencia\\.ate`\\ \\|\\ \\S' not found in '# Como falar com o aluno — sdd-kb\n\nQuem monta uma base de conhecimento sabe muito do assunto e pouco de como a IA consulta. A seção "Como\nfalar com o aluno" do `SKILL.md` dá o formato; este arquivo dá as palavras e um exemplo inteiro. Pergunta e\nparada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`.\n\n## Glossário (explique na primeira vez em que o termo aparecer)\n\n- base de conhecimento (KB) — "o que você sabe sobre um assunto, organizado de um jeito que a IA consegue\n  con […cortado: 6633 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='whose conflito_com does not cite')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'whose conflito_com does not cite' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfi […cortado: 48813 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='which only repeats')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'which only repeats' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perfil: n […cortado: 48799 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='apoio must be a list of source ids')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'apoio must be a list of source ids' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nPro […cortado: 48815 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='catalog the source first')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1046, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertRegex(falas, re.escape(f"| `{m}` | ") + r"\S")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '\\|\\ `catalog\\ the\\ source\\ first`\\ \\|\\ \\S' not found in '# Como falar com o aluno — sdd-kb\n\nQuem monta uma base de conhecimento sabe muito do assunto e pouco de como a IA consulta. A seção "Como\nfalar com o aluno" do `SKILL.md` dá o formato; este arquivo dá as palavras e um exemplo inteiro. Pergunta e\nparada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`.\n\n## Glossário (explique na primeira vez em que o termo aparecer)\n\n- base de conhecimento (KB) — "o que você sabe sobre um assunto, organizado de um jeito que a IA consegue\n  consult […cortado: 6629 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='apoio repeats fonte.id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'apoio repeats fonte.id' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perfi […cortado: 48803 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='apoio has a repeated id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'apoio has a repeated id' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perf […cortado: 48804 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='due for recheck since')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'due for recheck since' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perfil […cortado: 48802 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='without regras_afetadas')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'without regras_afetadas' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `perf […cortado: 48804 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao) (mensagem='is not a rule of this base')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1045, in test_f93_at012_cada_mensagem_nova_tem_traducao
+    self.assertIn(m, codigo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'is not a rule of this base' not found in '#!/usr/bin/env python3\n"""Structural and size lint for a knowledge-base domain folder.\n\nUsage: python3 .agents/skills/sdd-kb/scripts/validate_kb.py <kb-domain-dir> [index-file] [--strict]\n\nChecks the minimum viable KB (index + quick-reference + >=1 concept + >=1 pattern),\nthe per-type line limits, leftover template placeholders, and registration in the index.\nBraces inside code (fenced blocks or `inline`) are examples — JSON, sets, template\nexpressions — and only an unmistakable {{UPPER_CASE}} token counts there.\n\nProfile: `p […cortado: 48807 caracteres]
+
+======================================================================
+FAIL: test_f93_at012_versao_igual_e_aviso_de_compatibilidade (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_versao_igual_e_aviso_de_compatibilidade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<copia>/tests/test_sdd_kb_normativo.py", line 1080, in test_f93_at012_versao_igual_e_aviso_de_compatibilidade
+    self.assertIn("\n## 2.4.0 ", log)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\n## 2.4.0 ' not found in '# Changelog — sdd-kb\n\n## 2.3.4 — dez/2026\n\n- RULE_MAP: regra sem data final (`vigencia.ate: null`) sai com a célula Vigência "`<de>` → sem termo final", para\n  todo status e toda data de início. O mapa não olhava o `status` nem o `de` e dizia que a regra valia hoje até\n  para `premissa`, `nao-confirmado` e regra que só começa no futuro (issue #51). O gerador continua sem ler o relógio:\n  o mesmo mapa vale hoje e amanhã.\n- RULE_MAP: uma linha de legenda fixa, entre o título e a tabela, avisa que a célula não afirma que a regra vale numa\n  dat […cortado: 7924 caracteres]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.026s
+
+FAILED (failures=31, errors=2)
+[exit=1]
