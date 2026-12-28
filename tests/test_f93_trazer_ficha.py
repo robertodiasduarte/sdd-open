@@ -586,6 +586,88 @@ class Cenario:
         self.assertNotIn("⚠️", self.traz("R-2"))
         self.valida()
 
+    def com_orientacao(self, tipo: str = "orientacao-oficial", **kw) -> None:
+        """A orientação oficial é ato sem ficha obrigatória: a base guarda só a linha dela no catálogo."""
+        self.fontes["PR-1"] = linha("PR-1", tipo)
+        self.regras["R-1"] = regra("R-1", **(kw or {"apoio": "[PR-1]"}))
+        self.instala()
+
+    def test_f93s3_at007_orientacao_sem_ficha_tambem_e_item(self):
+        self.com_orientacao()
+        self.fontes["PR-1"] = linha("PR-1", "orientacao-oficial", "Perguntas com o nome novo")
+        self.publica()
+        iid = self.iid("PR-1")
+        out = self.novidades()
+        self.assertIn(f"ficha 1 de 1 · {self.BASE} · {iid} — Perguntas com o nome novo", out)
+        self.assertIn("Este ato não tem ficha; muda só a linha do catálogo.", out)
+        self.assertRegex(out, r"Linha na versão nova: .*Perguntas com o nome novo")
+        self.assertIn("Regras da sua base que citam este ato: R-1", out)
+        antes = arvore(self.kb)
+        self.assertEqual(self.decidir(iid, "adiar")[0], 0)
+        self.assertIn("Adiada por você em 03/02/2027", self.novidades())
+        self.assertEqual(arvore(self.kb), antes)
+        self.traz(iid)
+        self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
+        self.assertFalse((self.kb / "fontes" / "fichas").exists())
+        self.assertRegex(self.entrada_do_log(iid), r"PR-1 \(linha do catálogo [0-9a-f]{64} → [0-9a-f]{64}\)")
+        self.assertIn("SEM NOVIDADES", self.novidades())
+        self.assertIn("JÁ DECIDIDA", self.traz(iid))
+        self.valida()
+
+    def test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai(self):
+        self.com_orientacao()
+        self.acerta("fontes/CATALOGO.md", "Documento fictício PR-1", "Como eu escrevo")
+        self.fontes["PR-1"] = linha("PR-1", "orientacao-oficial", "Perguntas com o nome novo")
+        self.publica()
+        out = self.novidades()
+        self.assertIn("Editada por você: sim", out)
+        self.assertIn("Recomendada: adiar", out)
+        self.traz(self.iid("PR-1"))
+        self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
+        self.assertIn("Como eu escrevo", self.registro())
+        self.valida()
+
+    def test_f93s3_at007_orientacao_que_nao_sustenta_confirmado(self):
+        self.com_orientacao("ato-tecnico", fonte="PR-1")
+        self.fontes["PR-1"] = linha("PR-1", "orientacao-oficial")
+        self.regras["R-1"] = regra("R-1", fonte="PR-1", status="premissa")
+        self.publica()
+        self.assertEqual(self.decidir("R-1", "recusar", "--motivo", "prefiro a minha")[0], 0)
+        self.so_o_ato("PR-1", "R-1", "confirmado")
+        self.acerta("rules/R-1.md", "status: confirmado", "status: premissa")
+        self.traz(self.iid("PR-1"))
+        self.valida()
+
+    def test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra(self):
+        self.regras["R-2"] = regra("R-2", fonte="PR-1")
+        self.com_orientacao("ato-tecnico", fonte="PR-1")
+        self.fontes["PR-1"] = linha("PR-1", "orientacao-oficial")
+        for rid in ("R-1", "R-2"):
+            self.regras[rid] = regra(rid, fonte="PR-1", status="premissa")
+        self.publica()
+        self.assertIn("decida R-2 em seguida", self.traz("R-1"))
+        self.assertNotIn("⚠️", self.traz("R-2"))
+        self.valida()
+
+    def test_f93s3_at009_a_orientacao_sozinha_tambem_se_completa(self):
+        for trecho in ("CATALOGO.md", "index.md", self.REGISTRO):
+            with self.subTest(trecho):
+                self.tearDown()
+                self.setUp()
+                self.com_orientacao()
+                self.fontes["PR-1"] = linha("PR-1", "orientacao-oficial", "Perguntas com o nome novo")
+                self.publica()
+                iid = self.iid("PR-1")
+                rc, out = self.decidir(iid, "trazer", script=self.cai_ao_gravar(trecho))
+                self.assertIn("DECISÃO INTERROMPIDA", out)
+                self.assertIn("o trazer anterior desta ficha parou no meio", self.novidades())
+                self.traz(iid, quando="2027-02-04T10:00Z")
+                self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
+                self.assertEqual(len(self.linhas_do_registro(iid)), 1)
+                self.entrada_do_log(iid)
+                self.valida()
+                self.assertIn("SEM NOVIDADES", self.novidades())
+
     # ── AT-008 ────────────────────────────────────────────────────────────────────────────────────────────────
 
     def test_f93s3_at008_a_regra_diz_quais_atos_vem_junto(self):
@@ -602,6 +684,18 @@ class Cenario:
         self.assertIn("atualizado, vem junto", por_id["DEC-1"])
         self.assertIn("a administração tributária", por_id["SC-1"])
         self.assertIn("ficha nova, vem junto", por_id["SC-2"])
+
+    def test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra(self):
+        self.com_orientacao()
+        self.fontes["PR-1"] = linha("PR-1", "orientacao-oficial", "Perguntas com o nome novo")
+        self.regras["R-1"] = regra("R-1", apoio="[PR-1]", corpo="Outro texto.")
+        self.publica()
+        out = self.novidades()
+        self.assertIn("Ato: PR-1 — Perguntas com o nome novo · orientação oficial, sem ficha · atualizado, vem junto", out)
+        self.assertNotIn(self.iid("PR-1"), out)
+        rc, saida = self.decidir(self.iid("PR-1"), "trazer")
+        self.assertEqual(rc, 1, saida)
+        self.assertIn("vem junto com a regra R-1", saida)
 
     def test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha(self):
         self.com_ato_instalado()

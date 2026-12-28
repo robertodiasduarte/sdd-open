@@ -45,3 +45,11 @@ Nenhum achado grave. Custo: US$ 0,3978. Total da fatia: US$ 1,7756.
 | R1 | MED | REBATIDA_EVIDENCIA | rodada=4 | a ordem das gravações é log, fichas, catálogo (`escritas` em `decidir_extra` e a ordenação estável de `gravar_decisao`): não há queda com o catálogo novo e a ficha faltando · queda simulada em 6 pontos nos dois revisores, e a repetição completou a ficha, o catálogo e o mapa | nao | EXTERNAL_REVIEW_20261228-140816 | — |
 | R2 | LOW | REBATIDA_ESCOPO | rodada=4 | procede, só para espaços e linhas em branco no fim da seção de conflitos; nenhum texto do aluno se perde · fica como candidata para a s4 | nao | EXTERNAL_REVIEW_20261228-140816 | — |
 revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+
+Rodada 5, a última das 2 liberadas pelo Roberto em 2026-12-28. O código mudou depois da rodada 4 por achados da avaliação em contexto fresco
+(A1 a A5) e do raio de impacto, por isso a versão nova foi revisada. Custo: US$ 0,4291. Total da fatia: US$ 2,2047.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=5 | teste: `test_f93s3_at007_orientacao_sem_ficha_tambem_e_item`, vermelho antes · a linha de um ato sem ficha que muda sozinha vira item · o Roberto decidiu corrigir nesta fatia e liberou mais 1 rodada | nao | EXTERNAL_REVIEW_20261228-142644 | — |
+revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))

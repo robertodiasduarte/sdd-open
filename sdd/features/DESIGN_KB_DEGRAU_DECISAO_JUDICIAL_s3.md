@@ -127,7 +127,8 @@ A ficha não entra quando a linha que ficou no catálogo tem outro tipo, porque 
 
 **Consequences:**
 - a linha de lei ou norma, sem ficha, fica como está, como na v2.74.0 (AT-012); a de orientação oficial, que é ato sem ficha
-  obrigatória, é atualizada.
+  obrigatória, é atualizada com a regra e, quando muda sozinha, vira item próprio, com o mesmo formato de id.
+- a conferência de antes de trazer olha também a linha: tipo novo que não sustenta `confirmado` recusa ou avisa, como a ficha.
 
 ---
 
@@ -433,6 +434,7 @@ N.A. — a trilha é o `log.md` da base e o registro `sdd/*_SEMENTE.md`, que o g
 | 1.0 | 2026-12-28 | design-agent | Initial version. `[auto]` o sha256 do item é do par, e linha sem ficha também é atualizada com a regra — porque o tipo do ato mora no catálogo · para desfazer: `sha_do_ato` e o ramo das trocas em `levar_fontes` |
 | 1.1 | 2026-12-28 | design-agent | Revisão externa D1: o ato trazido sozinho não atualiza a solução vinculada que pertence a outra regra (R1); a vinculada que nem a semente tem é avisada (R2) |
 | 1.2 | 2026-12-28 | build | Avaliação em contexto fresco e raio de impacto: `[auto]` o trazer só do ato recusa quando a base deixaria de passar no validador (Decision 2) · para desfazer: `choques_novos`; a linha de lei deixa de ser trocada (Decision 3, desfaz o `[auto]` da 1.0); a pasta de regras que é link para fora também recusa |
+| 1.3 | 2026-12-28 | build | Rodada 5 da revisão: ato sem ficha vira item (`ato_sem_ficha`), e a troca de tipo da linha entra na conferência (`choques_novos`) |
 
 ---
 

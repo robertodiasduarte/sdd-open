@@ -2452,11 +2452,23 @@ def sha_do_ato(ficha, linha):
     return sha_texto(f"{sha_texto(ficha) if ficha is not None else '—'}\n{sha_linha(linha) if linha else '—'}")
 
 
+TIPOS_DE_ATO = ("decisao-judicial", "decisao-administrativa", "solucao-de-consulta", "orientacao-oficial")
+
+
+def ato_sem_ficha(semente, base, fid, do_aluno):
+    """A fonte é um ato pelo tipo, na semente ou no catálogo do aluno, e a semente não traz a ficha dele: a orientação
+    oficial, por exemplo, não a pede."""
+    tipos = {degrau_da_linha(c[fid][1]) for c in (catalogo_da_semente(semente, base), do_aluno) if fid in c}
+    return ficha_da_semente(semente, base, fid)[1] is None and bool(tipos & set(TIPOS_DE_ATO))
+
+
 def estado_do_ato(raiz, semente, base, fid, do_aluno):
-    """O que há do ato (a ficha e a linha do catálogo) dos dois lados, ou None se a semente não traz a ficha. `editada`
-    quando o que o aluno tem não é o de nenhuma versão publicada."""
+    """O que há do ato (a ficha e a linha do catálogo) dos dois lados, ou None se a fonte não é um ato. No ato sem ficha
+    (`texto` None), vale só a linha; se o aluno tem ficha dele, não se compara. `editada` quando o que o aluno tem não é
+    o de nenhuma versão publicada."""
     rel, texto = ficha_da_semente(semente, base, fid)
-    if texto is None:
+    if texto is None and (not ato_sem_ficha(semente, base, fid, do_aluno) or os.path.lexists(
+            os.path.join(raiz, "sdd", "kb", *rel.split("/")))):
         return None
     destino = os.path.join(raiz, "sdd", "kb", *rel.split("/"))
     aluno, erro = None, None
@@ -2468,20 +2480,19 @@ def estado_do_ato(raiz, semente, base, fid, do_aluno):
     hist = semente.get("historico") or {}
     linha = (catalogo_da_semente(semente, base).get(fid) or (None,))[0]
     linha_aluno = (do_aluno.get(fid) or (None,))[0]
-    ficha_igual = aluno is not None and sem_cr(aluno) == sem_cr(texto)
+    ficha_igual = texto is None or aluno is not None and sem_cr(aluno) == sem_cr(texto)
     linha_igual = not linha or not linha_aluno or sha_linha(linha_aluno) == sha_linha(linha)
     ficha_editada = bool(erro) or (aluno is not None and not ficha_igual and sha_texto(aluno) not in (hist.get(rel) or []))
     linha_editada = not linha_igual and sha_linha(linha_aluno) not in (hist.get(chave_linha(base, fid)) or [])
     return {"id": rel, "fid": fid, "base": base, "destino": destino, "texto": texto, "aluno": aluno, "erro": erro,
             "linha": linha, "linha_aluno": linha_aluno, "sha": sha_do_ato(texto, linha),
             "aluno_sha": "?" if erro else sha_do_ato(aluno, linha_aluno) if aluno is not None or linha_aluno else None,
-            "estado": "mudada" if erro else "nova" if aluno is None else
+            "estado": "mudada" if erro else "nova" if (aluno if texto is not None else linha_aluno) is None else
             "igual" if ficha_igual and linha_igual else "mudada",
             "ficha_igual": ficha_igual, "linha_igual": linha_igual, "ficha_editada": ficha_editada,
             "linha_editada": linha_editada, "editada": ficha_editada or linha_editada}
 
 
-TIPOS_DE_ATO = ("decisao-judicial", "decisao-administrativa", "solucao-de-consulta", "orientacao-oficial")
 
 
 def degrau_da_linha(celulas):
@@ -2517,7 +2528,7 @@ def levar_fontes(raiz, semente, base, fids, do_aluno, mandou=()):
                 v["avisos"].append(f"⚠️ {fid}: o tipo deste ato mudou na versão nova e ele não tem mais ficha; a sua linha "
                                    "e a sua ficha ficaram como estão → acerte as duas com a sdd-kb")
                 final = do_aluno[fid][1]
-            elif x is None and not {degrau_da_linha(do_aluno[fid][1]), degrau_da_linha(final)} & set(TIPOS_DE_ATO):
+            elif x is None and not ato_sem_ficha(semente, base, fid, do_aluno):
                 final = do_aluno[fid][1]   # lei ou norma: a linha dela fica como está, como sempre foi (AT-012)
             elif sha_linha(dele) in publicadas or fid in mandou:
                 v["trocas"][fid] = linha
@@ -2574,11 +2585,14 @@ def choques_da_ficha(fid, texto, regras):
     return out
 
 
-def choques_novos(raiz, base, fichas, textos=()):
-    """[(regra, frase)] do que passa a ser recusado pela sdd-kb quando as `fichas` {destino: texto} entram na base do
-    aluno, junto com as regras de `textos`. O que já era recusado com a ficha de hoje fica de fora."""
-    regras, out = {}, []
-    if fichas:
+NAO_CONFIRMAM = ("orientacao-oficial", "doutrina", "pratica-propria")   # os mesmos da sdd-kb
+
+
+def choques_novos(raiz, base, v, do_aluno, textos=()):
+    """[(regra, frase)] do que passa a ser recusado pela sdd-kb quando o que `levar_fontes` devolveu (`v`: as fichas e as
+    linhas trocadas) entra na base do aluno, junto com as regras de `textos`. O que já era recusado hoje fica de fora."""
+    regras, out, fichas = {}, [], v["fichas"]
+    if fichas or v["trocas"]:
         carregar_regras_da_pasta(raiz, base, regras)
     for r in filter(None, map(ler_regra, textos)):
         regras[r["id"]] = r
@@ -2587,14 +2601,19 @@ def choques_novos(raiz, base, fichas, textos=()):
         hoje = choques_da_ficha(fid, ler_do_aluno(destino)[0] if os.path.isfile(destino) else None, regras)
         out += [(uma_linha(sem_controle(rid)), frase)
                 for (rid, tipo), frase in choques_da_ficha(fid, texto, regras).items() if (rid, tipo) not in hoje]
+    for fid, linha in v["trocas"].items():
+        novo, hoje = degrau_da_linha(catalogo_por_id(linha)[fid][1]), degrau_da_linha(do_aluno[fid][1])
+        if novo in NAO_CONFIRMAM and hoje not in NAO_CONFIRMAM:
+            out += [(uma_linha(sem_controle(rid)), "ela está como confirmado, e a fonte dela não sustenta mais isso")
+                    for rid, r in regras.items() if r["fonte"] == fid and r["status"] == "confirmado"]
     return out
 
 
 def choques_do_ato(raiz, semente, item):
     """Os `choques_novos` de trazer só este ato (com a solução que ele repete, se falta na base)."""
     do_aluno = catalogo_do_aluno(raiz, item["base"])[1]
-    return choques_novos(raiz, item["base"], levar_fontes(raiz, semente, item["base"], fids_do_ato(semente, item, do_aluno),
-                                                          do_aluno, {item["fid"]})["fichas"])
+    v = levar_fontes(raiz, semente, item["base"], fids_do_ato(semente, item, do_aluno), do_aluno, {item["fid"]})
+    return choques_novos(raiz, item["base"], v, do_aluno)
 
 
 def fids_do_ato(semente, item, do_aluno):
@@ -2716,13 +2735,16 @@ def linhas_dos_atos(raiz, semente, xs):
             if f is None or f["id"] in vistos:
                 continue
             vistos.add(f["id"])
-            c = campos_do_topo(f["texto"]) or {}
             como = ("você mudou este ato: o seu texto não é trocado" if f["editada"] else
-                    {"nova": "ficha nova, vem junto", "mudada": "atualizado, vem junto",
+                    {"nova": "ficha nova, vem junto" if f["texto"] is not None else "novo, vem junto", "mudada": "atualizado, vem junto",
                      "igual": "a sua base já tem"}[f["estado"]])
-            out.append(f"  Ato: {fid} — {sem_controle(documento_da_fonte(semente, x['base'], fid))} · "
-                       f"{nome_de(c.get('situacao'), NOME_SITUACAO)} · obriga {nome_de(c.get('vincula'), NOME_VINCULO)} "
-                       f"· {como}")
+            if f["texto"] is None:
+                tipo = degrau_da_linha(catalogo_da_semente(semente, x["base"])[fid][1])
+                sit = ("orientação oficial" if tipo == "orientacao-oficial" else uma_linha(sem_controle(tipo))) + ", sem ficha"
+            else:
+                c = campos_do_topo(f["texto"]) or {}
+                sit = f"{nome_de(c.get('situacao'), NOME_SITUACAO)} · obriga {nome_de(c.get('vincula'), NOME_VINCULO)}"
+            out.append(f"  Ato: {fid} — {sem_controle(documento_da_fonte(semente, x['base'], fid))} · {sit} · {como}")
     return out
 
 
@@ -2736,9 +2758,10 @@ def fichas_de(raiz, semente, registro, itens_regra):
                 dono.setdefault(f"{x['base']}/fontes/fichas/{fid}.md", item["id"])
     itens, todos, avisos, catalogos = [], {}, [], {}
     instaladas = set(bases_instaladas(raiz))
-    for rel in sorted(semente["arquivos"]):
+    sem_ficha = [f"{base}/fontes/fichas/{fid}.md" for base in sorted(instaladas) for fid in catalogo_da_semente(semente, base)]
+    for rel in sorted(set(semente["arquivos"]) | set(sem_ficha)):   # o ato sem ficha entra pela linha do catálogo
         m = T.re_ficha.fullmatch(rel)
-        if not m and "/fontes/fichas/" in rel and rel.split("/")[0] in instaladas:
+        if not m and rel in semente["arquivos"] and "/fontes/fichas/" in rel and rel.split("/")[0] in instaladas:
             avisos.append(f"a ficha {uma_linha(sem_controle(rel))} tem o nome fora da forma na semente da skill: ela ficou "
                           "de fora; atualize a skill ou avise o autor dela")
         if not m or m.group(1) not in instaladas:
@@ -2936,6 +2959,9 @@ def corpo_da_ficha(texto):
 
 def ficha_do_ato(i, n, item, semente, regras_do_aluno, choques=()):
     """A ficha que mudou sozinha: os campos que mudam, o texto de antes e o de depois, e quem se apoia nela."""
+    if item["texto"] is None:   # ato sem ficha: só a linha do catálogo
+        item = dict(item, texto="", aluno="")
+    sem_ficha = item["texto"] == ""
     novo = campos_do_topo(item["texto"]) or {}
     atual = campos_do_topo(item["aluno"]) or {} if item["aluno"] is not None else None
     linhas = [f"ficha {i} de {n} · {item['base']} · {item['id']} — "
@@ -2959,7 +2985,8 @@ def ficha_do_ato(i, n, item, semente, regras_do_aluno, choques=()):
         mudam = [k for k in list(dict.fromkeys(list(atual) + list(novo))) if v(atual, k) != v(novo, k)]
         linhas += [f"  {uma_linha(sem_controle(k))}: {v(atual, k)} → {v(novo, k)}" for k in mudam]
         if not mudam:
-            linhas.append("  A ficha é a mesma; muda só a linha do catálogo." if item["ficha_igual"] else
+            linhas.append("  Este ato não tem ficha; muda só a linha do catálogo." if sem_ficha else
+                          "  A ficha é a mesma; muda só a linha do catálogo." if item["ficha_igual"] else
                           "  Os campos são os mesmos; muda só o texto.")
     if not item["linha_igual"]:
         linhas += [f"  Linha no seu catálogo: {uma_linha(sem_controle(item['linha_aluno']))}",
@@ -3356,10 +3383,10 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
     if decisao == "trazer" and item["classe"] == "ficha":   # o ato é o par: a ficha e a linha do catálogo
         cat, do_aluno = catalogo_do_aluno(raiz, base)
         v = levar_fontes(raiz, semente, base, fids_do_ato(semente, item, do_aluno), do_aluno, {item["fid"]})
-        choques = [] if item["retomada"] else choques_novos(raiz, base, v["fichas"])   # a retomada só completa
+        choques = [] if item["retomada"] else choques_novos(raiz, base, v, do_aluno)   # a retomada só completa
         if choques:
             sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
-                f"só com esta ficha, a base {base} deixaria de passar na conferência da sdd-kb"]
+                f"só com este ato, a base {base} deixaria de passar na conferência da sdd-kb"]
                 + [linha_do_choque(rid_x, frase, itens_regra) for rid_x, frase in choques]
                 + ["ou adie este ato; nada foi gravado"])
         avisos += v["avisos"]
@@ -3661,7 +3688,7 @@ def cmd_decidir(args):
             # o ato que veio pode alcançar outra regra da base: recusar travaria duas regras do mesmo ato, então avisa
             outras = [x for x in itens_de_regra(itens) if x is not item]
             avisos += [f"⚠️ {linha_do_choque(rid_x, frase, outras, 'em seguida')}"
-                       for rid_x, frase in choques_novos(raiz, base, v["fichas"], [x["texto"] for x in xs])]
+                       for rid_x, frase in choques_novos(raiz, base, v, do_aluno, [x["texto"] for x in xs])]
             # RULE_MAP regerado pela sdd-kb instalada ao lado
             rm, aviso_rm = mapa_regerado(km, pasta, base, novos)
             if aviso_rm:

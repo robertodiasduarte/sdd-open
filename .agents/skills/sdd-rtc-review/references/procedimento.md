@@ -357,7 +357,8 @@ situação (vigente, ainda cabe recurso, provisória, superada) e a quem ele obr
   está, e o programa diz qual ficou para comparar.
 - **O ato que mudou sozinho** (`ficha i de n · <base> · <base>/fontes/fichas/<código>.md — <documento>`): vira um item
   próprio, com os campos que mudam, `Regras da sua base que citam este ato:` e o texto. Trazer troca a ficha e a linha do
-  catálogo. O id para o `decidir` é o caminho que a ficha mostra.
+  catálogo. O id para o `decidir` é o caminho que a ficha mostra. A orientação oficial não pede ficha: o item mostra só a
+  linha do catálogo de antes e a de depois, com o mesmo tipo de id.
 - **`vem junto com a regra <código>`** (exit 1, nada gravado) ⇒ esse ato pertence a uma regra que ainda espera decisão:
   mostre a regra.
 - **`trazer só este ato não é aceito por enquanto`** (na ficha; no `decidir`, exit 1, nada gravado) ⇒ a situação nova do

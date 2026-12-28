@@ -64,7 +64,7 @@ com ficha ou apoio.
 
 | Termo | O que é |
 |---|---|
-| **Ato** | a linha do ato no catálogo (`fontes/CATALOGO.md`) e a ficha dele (`fontes/fichas/<id>.md`), sempre como um par |
+| **Ato** | a linha do ato no catálogo (`fontes/CATALOGO.md`) e a ficha dele (`fontes/fichas/<id>.md`), sempre como um par; a orientação oficial não pede ficha, e o ato é só a linha |
 | **Fontes da regra** | os ids do catálogo da semente citados em `fonte.id`, `apoio` e `conflito_com`, mais o `vinculada_a` das fichas desses atos |
 | **Editado pelo aluno** | o texto difere do da semente e de toda versão já publicada nela; fim de linha do Windows não conta |
 | **Vem junto** | entra na mesma decisão da regra, sem pergunta a mais |
@@ -216,6 +216,7 @@ None - ready for Design.
 | 1.1 | 2026-12-28 | define-agent | AT-014 (governança), AT-007 com a linha do catálogo, AT-012 com a exceção do conflito |
 | 1.2 | 2026-12-28 | design-agent | AT-012: o texto de explicação do molde do registro também é exceção, porque o AT-013 o muda |
 | 1.3 | 2026-12-28 | build | AT-007: `[auto · de rotina]` trazer só o ato é recusado quando a base deixaria de passar no validador — porque o MUST pede base aprovada depois do `trazer` · para desfazer: tirar a frase e `choques_novos` do motor |
+| 1.4 | 2026-12-28 | build | Termo Ato: a orientação oficial, sem ficha, também é ato e item das novidades (AT-007) — achado da rodada 5 da revisão; o Roberto decidiu corrigir nesta fatia |
 
 ---
 
