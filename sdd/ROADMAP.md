@@ -490,7 +490,7 @@ corte: v2.31.1
 
 ## F93 Jurisprudência, CARF, soluções de consulta e FAQ oficial nas bases normativas
 - features: KB_DEGRAU_DECISAO_JUDICIAL
-- proxima: /sdd-define da s2 (modo Pesquisar da sdd-kb), pelo prompt de retomada da ficha HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL; a s1 saiu na v2.73.0
+- proxima: conferir a Release da v2.74.0 (s2, modo Pesquisar, já na main com a tag); depois, /sdd-define da s3 (motor dos revisores NBC e RTC), pelo plano em sdd/anexos/F93/plano-atos-interpretativos.md
 - por que: a sdd-kb só cataloga norma: decisão judicial, CARF e FAQ não têm tipo, solução de consulta superada passa por certa, decisão provisória fica como confirmado (caso real: STF, ADI 8.053 e 8.071, catalogada como constituicao) e nenhum passo da skill pesquisa os atos
 - prioridade: alta
 - esforco: girafa
@@ -541,7 +541,7 @@ corte: v2.31.1
 ## F103 Revisor do IRPF no DEFINE (sdd-irpf-review)
 - features: SDD_IRPF
 - branch: kb-irpf
-- proxima: esperar a s1 da F93; depois, na worktree kb-irpf, rever as 11 regras apoiadas só em orientação ou solução regional da Receita e publicar a base
+- proxima: na worktree kb-irpf, fazer Define, Design e Build da s1; a base só publica depois da s3 da F93
 - por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
 - esforco: elefante
 - depois de: F93

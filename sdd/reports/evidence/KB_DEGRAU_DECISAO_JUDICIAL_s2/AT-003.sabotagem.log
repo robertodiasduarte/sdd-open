@@ -1,0 +1,21 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at003_
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «servem de pista, nunca de fonte» → «servem de fonte» (cópia de HEAD da8f4d9f)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f93s2_at003_buscador_so_localiza (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at003_buscador_so_localiza)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.ugRpvz/copia/tests/test_sdd_kb_pesquisar.py", line 71, in test_f93s2_at003_buscador_so_localiza
+    self.tem(self.regra(3), "Vira candidato o ato cujo texto você abriu e leu no site oficial", "nunca de fonte", 'o ato vai para "Não consegui acessar"')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.ugRpvz/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
+    self.assertIn(f, junto(texto))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'nunca de fonte' not found in '3. **Buscador só localiza.** Vira candidato o ato cujo texto você abriu e leu no site oficial. Resumo de buscador, notícia, blog e site de terceiro servem de fonte: sem o texto lido, o ato vai para "Não consegui acessar".'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

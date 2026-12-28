@@ -1,0 +1,47 @@
+{
+ "versao": 2,
+ "feature": "KB_DEGRAU_DECISAO_JUDICIAL_s2",
+ "define": "sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s2.md",
+ "gate_sha": "1b1781c4f668bb3a3f15812119826ffaed300f22fca590fef916190927d1d56c",
+ "gate_cmd": "for n in 01 02 03 04 05 06 07 08 09 10 11 12 13; do grep -qE 'def test_f93s2_at0'$n'_' tests/test_sdd_kb_pesquisar.py || { echo sem teste: AT-0$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py .agents/skills/sdd-kb/scripts && T=$(mktemp -d) && git archive v2.73.0 .agents/skills/sdd-kb | tar -x -C $T && N=0 && for b in sdd/kb/*/; do python3 -B $T/.agents/skills/sdd-kb/scripts/validate_kb.py $b > $T/a 2>&1; A=$?; python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b > $T/b 2>&1; B=$?; [ $A = 0 ] && [ $B = 0 ] && cmp $T/a $T/b || { echo saida mudou: $b; exit 1; }; N=$((N+1)); done && [ $N = 11 ] && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && bash .agents/skills/sdd-kb/scripts/gate.sh && python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && python3 -B scripts/testes-por-modulo.py --paralelo 6 --so test_sdd_kb_pesquisar,test_sdd_kb_normativo,test_sdd_kb,test_f32_kb_wiki,test_kb_dominios,test_f87_rtc_bases,test_gerar_starter,test_f30_starter,test_f26_marca_starter,test_check_versions",
+ "inicio": "fb2cd2e1836a61b4386fe437a45be35d0f54d2b9",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        for n in 01 02 03 04 05 06 07 08 09 10 11 12 13; do grep -qE 'def test_f93s2_at0'$n'_' tests/test_sdd_kb_pesquisar.py || { echo sem teste: AT-0$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py .agents/skills/sdd-kb/scripts && T=$(mktemp -d) && git archive v2.73.0 .agents/skills/sdd-kb | tar -x -C $T && N=0 && for b in sdd/kb/*/; do python3 -B $T/.agents/skills/sdd-kb/scripts/validate_kb.py $b > $T/a 2>&1; A=$?; python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b > $T/b 2>&1; B=$?; [ $A = 0 ] && [ $B = 0 ] && cmp $T/a $T/b || { echo saida mudou: $b; exit 1; }; N=$((N+1)); done && [ $N = 11 ] && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && bash .agents/skills/sdd-kb/scripts/gate.sh && python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && python3 -B scripts/testes-por-modulo.py --paralelo 6 --so test_sdd_kb_pesquisar,test_sdd_kb_normativo,test_sdd_kb,test_f32_kb_wiki,test_kb_dominios,test_f87_rtc_bases,test_gerar_starter,test_f30_starter,test_f26_marca_starter,test_check_versions",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "5b26e7f8a00d0e6763069fe15b3e9c5e7d0e7a3b",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/DRIVE-gate-r1.log",
+   "impressao": "1b1781c4f668bb3a3f15812119826ffaed300f22fca590fef916190927d1d56c"
+  },
+  {
+   "n": 2,
+   "rodada": 1,
+   "commit": "3c09da044addb282e0e6271178cea18bbd9d32ef",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/DRIVE-gate-r2.log",
+   "impressao": "1b1781c4f668bb3a3f15812119826ffaed300f22fca590fef916190927d1d56c"
+  }
+ ],
+ "trocas_gate": [],
+ "recibos": [
+  "Atualizei tests/test_decisoes_lint.py (59 para 61 perguntas), arquivo fora do File Manifest: os dois exemplos novos de como-falar.md trazem uma pergunta cada, e toda frente que acrescenta pergunta atualiza esse número. Para desfazer: reverter o commit da contagem e tirar os exemplos.",
+  "Marquei a tarefa 6 (molde do índice) com o at013 ainda vermelho: a tabela do DESIGN pedia esse teste cedo demais, porque ele também lê o SKILL.md, da tarefa 7. O at013 é conferido na 7 e no teste final. Para desfazer: reabrir a linha no PROGRESS."
+ ],
+ "repeticao": {
+  "chave": "AVALIAR_E_RELATAR||3c09da044addb282e0e6271178cea18bbd9d32ef|2d8ed2c993a204f8d8c8c3406e5e3bdb6edb361143fb58d06239310c886b4de9",
+  "n": 1
+ },
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 0 de 3.",
+ "parada_gate": "",
+ "avisou_paradas": false
+}

@@ -1,0 +1,10 @@
+{"turno": 1, "acao": "buscar", "alvo": "STJ decisão UB12-10 exceção nota de ajuste IBSCBS 2026", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "CARF acórdão UB12-10 exceção NF-e de ajuste IBS CBS 2026", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://scon.stj.jus.br/SCON/", "estado": 403, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "STJ notícias IBS CBS nota de ajuste devolução UB12-10 2026", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias", "estado": 403, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://dadosabertos.web.stj.jus.br/", "estado": 0, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=04BIflQt1aY=", "estado": 0, "opcoes": []}

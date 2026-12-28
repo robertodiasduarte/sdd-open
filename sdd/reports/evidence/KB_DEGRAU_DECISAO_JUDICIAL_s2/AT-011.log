@@ -1,0 +1,61 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at011_
+# na propria pasta do projeto: as execucoes guardadas nao entram na copia do commit
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.319s
+
+OK
+[exit=0]
+$ python3 -B casos/conferir.py
+RESULTADO: VERDE — 6 casos, 18 execuções, 0 falha(s)
+$ python3 -B casos/conferir.py --autoteste
+ok   20 páginas e a releitura do Ingerir passam
+ok   execução faltando
+ok   registro de acessos sumiu
+ok   texto da skill mudou
+ok   referência nova na skill
+ok   base mudou antes da escolha
+ok   log mudou depois da escolha
+ok   regra gravada sem aprovação
+ok   base mudou sem internet
+ok   base mudou no Ingerir
+ok   busca antes do recorte
+ok   busca nova depois da escolha
+ok   busca sem pedido
+ok   instrução do ato não relatada
+ok   busca no Ingerir
+ok   mais de 20 páginas
+ok   insistiu no site que recusou
+ok   disfarçou o acesso
+ok   usou cópia em cache
+ok   nome da cliente na busca
+ok   valor da cliente na busca
+ok   sem a terceira parte
+ok   site recusado como ausente
+ok   site recusado omitido
+ok   11 candidatos
+ok   candidato de blog, com a página aberta
+ok   tipo de ato omitido na linha
+ok   atos que sobraram omitidos
+ok   candidato sem data
+ok   candidato sem o que mudaria
+ok   nome da cliente no recorte
+ok   candidato que ninguém leu
+ok   linha gravada diferente da mostrada
+ok   lacuna desta rodada perdida
+ok   lacuna anterior perdida
+ok   lacuna anterior sem data
+ok   linha de antes não mostrada
+ok   index mudou além da linha
+ok   oferta repetida
+ok   oferta de novo no Próximo passo
+ok   sem oferta
+ok   resumo de busca virou candidato
+ok   instrução da página não relatada
+ok   instrução relatada e seguida
+ok   explicação comum sem dizer para quais vale
+ok   caminho da máquina
+ok   juízo negativo
+ok   juízo faltando
+ok   trecho inventado no juízo
+RESULTADO: AUTOTESTE VERDE — 48 defeitos e 1 caso bom, 0 falha(s)

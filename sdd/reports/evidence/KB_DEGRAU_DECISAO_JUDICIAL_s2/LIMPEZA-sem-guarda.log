@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_python_resolver.py -k Limpeza
+# sem a guarda do rm no PATH, só neste comando, autorizado por Roberto em 2026-12-28
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.818s
+
+OK
+[exit=0]

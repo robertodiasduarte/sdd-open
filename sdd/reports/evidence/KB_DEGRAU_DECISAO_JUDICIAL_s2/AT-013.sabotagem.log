@@ -1,0 +1,29 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at013_
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «Antes da resposta da pessoa, não grave nenhuma» → «Grave-a logo» (cópia de HEAD da8f4d9f)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f93s2_at013_a_linha_guarda_as_lacunas (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at013_a_linha_guarda_as_lacunas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.3UN2Oq/copia/tests/test_sdd_kb_pesquisar.py", line 191, in test_f93s2_at013_a_linha_guarda_as_lacunas
+    self.tem(escolha, "`> **Última pesquisa:** AAAA-MM-DD (tipos cobertos; lacunas)`", "O que vem da pesquisa anterior continua na linha, com a data dela",
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             "Tipo já coberto e fora do recorte de agora não é lacuna",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             "Os cinco tipos de ato aparecem sempre na linha, cada um como coberto ou como lacuna",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             'cada site de "Não consegui acessar" e cada tipo de ato que ficou fora do recorte', "a de antes e a de depois",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             "Antes da resposta da pessoa, não grave nenhuma", "não pede entrada no `log.md`")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.3UN2Oq/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
+    self.assertIn(f, junto(texto))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'Antes da resposta da pessoa, não grave nenhuma' not found in 'Pergunte quais candidatos seguem. Com a escolha feita, que é trazer um ou mais ou não trazer nenhum, grave **só** a linha da pesquisa no cabeçalho do `index.md`, trocando a anterior. **"Não sei" não é escolha:** explique, pergunte de novo e não grave nada. `> **Última pesquisa:** AAAA-MM-DD (tipos cobertos; lacunas)` - Tipos cobertos são os procurados de fato. **Lacuna** é cada site de "Não consegui acessar" e cada tipo de ato que ficou fora do recorte. Sem nenhuma: "sem lacuna". Os cinco tipos de ato aparecem sempre na linha, cada um como coberto ou como lacuna: normas, soluções de consulta, decisões judiciais, decisões administrativas e orientação oficial. - **O que vem da pesquisa anterior continua na linha, com a data dela.** Lacuna: até uma pesquisa cobri-la ("STJ, sem abrir desde 2026-11-20"); senão a segunda rodada apagaria o aviso da primeira. Tipo já coberto e fora do recorte de agora não é lacuna: "orientação oficial em 2026-11-20". - **Mostre na própria pergunta a linha que será gravada,** completa. Se já há uma, mostre as duas: a de antes e a de depois. Grave-a logo. - Ela é o registro da pesquisa: não pede entrada no `log.md`, que não tem essa operação, nem linha em "Alterado desde a última revisão". - Base sem essa linha continua válida; não a acrescente fora de uma pesquisa. Depois, cada candidato aceito vira a fonte do passo 1 do Ingerir. O arquivo ou o texto lido vai para o catálogo com a data da captura; quem classifica o ato na ficha é a pessoa. ---'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

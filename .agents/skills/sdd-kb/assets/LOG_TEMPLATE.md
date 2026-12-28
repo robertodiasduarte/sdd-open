@@ -1,7 +1,8 @@
 # Log — {NOME DO DOMÍNIO}
 
-> **Só acréscimo:** cada operação que grava na base acrescenta uma entrada no fim, com a data do dia. Nada se apaga ou
-> reescreve aqui; uma correção é uma entrada nova. As últimas 5: `grep '^## \[' log.md | tail -5`.
+> **Só acréscimo:** cada operação que grava na base acrescenta uma entrada no fim, com a data do dia (menos a linha "Última
+> pesquisa" do `index.md`). Nada se apaga ou reescreve aqui; uma correção é uma entrada nova. As últimas 5:
+> `grep '^## \[' log.md | tail -5`.
 
 ## [{AAAA-MM-DD}] criar | {título curto, numa linha só}
 

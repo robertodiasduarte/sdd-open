@@ -5,6 +5,7 @@
 > **Data-base:** {AAAA-MM-DD — a data em que o conteúdo foi conferido contra as fontes do catálogo}
 > **Última revisão:** {AAAA-MM-DD}
 > **Revisado por:** {nome e registro profissional de quem conferiu — ou `PENDENTE DE REVISÃO`}
+> **Última pesquisa:** {AAAA-MM-DD (tipos cobertos; lacunas) — só quando houve uma pesquisa; sem pesquisa, apague esta linha}
 
 ## Comece por aqui
 

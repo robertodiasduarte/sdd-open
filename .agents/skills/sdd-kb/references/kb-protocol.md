@@ -107,7 +107,7 @@ Detalhes em [sourcing.md](sourcing.md).
 
 ## 6b. Manutenção: a base continua navegável
 
-Depois da primeira escrita, a base muda por quatro modos (Ingerir, Arquivar, Revisar, Adotar), descritos em
+Depois da primeira escrita, a base muda por cinco modos (Ingerir, Arquivar, Revisar, Adotar, Pesquisar), descritos em
 [manutencao.md](manutencao.md). O validador confere o que dá para medir:
 
 - **órfão:** todo arquivo de `concepts/`, `patterns/` e `reference/` tem de ser alcançado por links a partir do

@@ -1,0 +1,21 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at004_
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «Nada é gravado na base nesta etapa» → «Grave o que for óbvio» (cópia de HEAD da8f4d9f)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f93s2_at004_lista_com_teto_e_sem_gravar (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at004_lista_com_teto_e_sem_gravar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.74TS1u/copia/tests/test_sdd_kb_pesquisar.py", line 76, in test_f93s2_at004_lista_com_teto_e_sem_gravar
+    self.tem(self.regra(4), "Até 10 candidatos e até 20 páginas abertas por rodada", "diga o que ficou para a próxima rodada", "Nada é gravado na base nesta etapa")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.74TS1u/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
+    self.assertIn(f, junto(texto))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'Nada é gravado na base nesta etapa' not found in '4. **Lista antes de gravar.** Até 10 candidatos e até 20 páginas abertas por rodada. Chegou ao teto, pare, mostre o que tem e diga o que ficou para a próxima rodada. Grave o que for óbvio.'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

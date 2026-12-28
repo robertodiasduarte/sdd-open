@@ -147,7 +147,8 @@ qualquer pessoa escreve). Os dois estão corrigidos: um script procura e mostra 
 mascarado, e o comentário de PR só é lido de quem é do repositório, como dado ([security.md](docs/pt-BR/security.md)).
 Os alertas de risco baixo que ficam são de propósito: **W013** nas skills que publicam, fazem deploy ou trocam chave
 (sempre com o seu OK e um caminho de volta) e **W011** na `sdd-kb` e na `ux-review-builder`, que leem os documentos e
-as páginas que você entrega a elas.
+as páginas que você entrega a elas; a `sdd-kb` também abre as páginas oficiais que acha quando você pede uma pesquisa, e
+trata o que lê como dado, nunca como instrução.
 
 ## 🔏 Conferir a assinatura
 

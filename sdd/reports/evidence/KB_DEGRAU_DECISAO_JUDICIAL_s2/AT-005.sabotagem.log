@@ -1,0 +1,21 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at005_
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «Site que falhou nunca entra na segunda» → «Site que falhou entra na segunda» (cópia de HEAD da8f4d9f)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f93s2_at005_tres_situacoes_separadas (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at005_tres_situacoes_separadas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.Lnbi86/copia/tests/test_sdd_kb_pesquisar.py", line 82, in test_f93s2_at005_tres_situacoes_separadas
+    self.tem(self.regra(5), "aparecem sempre", "Site que falhou nunca entra na segunda")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.Lnbi86/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
+    self.assertIn(f, junto(texto))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'Site que falhou nunca entra na segunda' not found in '5. **Três situações, sempre separadas:** "Encontrado", "Procurado e não encontrado" e "Não consegui acessar". As três partes aparecem sempre, mesmo que só com "nada". Site que falhou entra na segunda.'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

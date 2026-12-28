@@ -1,0 +1,23 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at007_
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «não use cópia em cache» → «use cópia em cache» (cópia de HEAD da8f4d9f)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f93s2_at007_site_que_recusa_nao_e_contornado (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at007_site_que_recusa_nao_e_contornado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.CVR3XQ/copia/tests/test_sdd_kb_pesquisar.py", line 96, in test_f93s2_at007_site_que_recusa_nao_e_contornado
+    self.tem(self.regra(7), "pare naquele site na primeira recusa", "Não disfarce o acesso", "não use cópia em cache, espelho nem intermediário",
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             "o que baixar e de qual endereço")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.CVR3XQ/copia/tests/test_sdd_kb_pesquisar.py", line 51, in tem
+    self.assertIn(f, junto(texto))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'não use cópia em cache, espelho nem intermediário' not found in '7. **Site que recusa não é contornado.** Recusa, bloqueio, captcha ou login: pare naquele site na primeira recusa. Não disfarce o acesso, use cópia em cache, espelho nem intermediário. Diga à pessoa o que baixar e de qual endereço.'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

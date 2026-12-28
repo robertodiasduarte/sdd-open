@@ -482,8 +482,8 @@ class AT011RegrasDeTexto(unittest.TestCase):
                       "numa linha só"):
             self.assertIn(frase, texto)
 
-    def test_os_quatro_modos_no_manutencao(self):
-        for modo in ("## Ingerir", "## Arquivar", "## Revisar", "## Adotar"):
+    def test_os_cinco_modos_no_manutencao(self):
+        for modo in ("## Ingerir", "## Arquivar", "## Revisar", "## Adotar", "## Pesquisar"):
             self.assertIn(modo, self.manut)
 
     def test_skill_aponta_o_manutencao(self):
@@ -492,7 +492,7 @@ class AT011RegrasDeTexto(unittest.TestCase):
         self.assertLessEqual(len(self.skill.splitlines()), 500)
 
     def test_um_caso_negativo_por_item_de_seguranca(self):
-        self.assertEqual(self.casos.get("version"), "2.4.0")
+        self.assertEqual(self.casos.get("version"), "2.5.0")
         negativos = [c for c in self.casos["cases"] if c.get("type") == "negative_control"]
         for item in ("S17", "S18", "S20"):
             self.assertTrue([c for c in negativos if c.get("seguranca") == item], item)

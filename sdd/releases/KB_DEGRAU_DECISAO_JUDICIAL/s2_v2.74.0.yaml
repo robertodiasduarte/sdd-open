@@ -1,0 +1,26 @@
+feature_id: KB_DEGRAU_DECISAO_JUDICIAL
+feature_codigo: F93.1
+slice_id: s2
+versao: 2.74.0
+data: 2026-12-28
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-013 verdes (18 testes em test_sdd_kb_pesquisar), cada um com o antes gravado contra a 2.4.0 (12 vermelhos; o AT-010 é de não regressão e já nascia verde); 13 sabotagens, todas pegas; 18 execuções dos 6 casos com agentes em contexto fresco sobre o texto final, relidas por conferir.py e por um avaliador que não sabia o que se esperava (51 sim, 0 não); avaliador de contexto fresco PASS no ciclo 1, sem achado; revisão externa em 3 rodadas do DESIGN e 2 do código, sem achado pendente; as 11 bases de sdd/kb com a mesma saída e o mesmo código da 2.4.0; raio de impacto por 2 leitores, sem consumidor quebrado depois do conserto; Verify Gate exit 0 no código final (331 testes, 0 falhas); sdd-kb 2.5.0"
+descricao: "a sdd-kb 2.5.0 ganha o modo Pesquisar: a pedido, ou aceitando a oferta feita uma vez ao criar uma base normativa, ela mostra o recorte e espera o sim, procura atos em site oficial e apresenta até 10 candidatos antes de gravar, separando encontrado, procurado e não encontrado, e não consegui acessar; só texto lido no site oficial vira candidato; site que recusa acesso automático não é contornado; dado de cliente não entra na consulta e texto de página é dado, nunca instrução; sem internet, entrega o roteiro do que procurar e onde; o que a pessoa aceita segue para o Ingerir, com plano e aprovação; feita a escolha, o índice guarda a linha Última pesquisa com a data, os tipos cobertos e as lacunas ainda abertas; base sem a linha continua válida"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.74.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261227-224001 sha256=e8e929d7651c5b7cc329fe4a20d383d806227c0a475801dff8b0699671601ce4 diversidade=modelo"
+revisao_design: "concluída rodada=D3 design_sha256=2d8ed2c993a204f8d8c8c3406e5e3bdb6edb361143fb58d06239310c886b4de9"
+avisos:
+  - "as execuções usaram uma internet de mentira, com páginas fictícias: elas provam o comportamento da skill, não o acesso aos sites reais"
+  - "o teto de 20 páginas por rodada não foi exercido no limite, e a recusa da oferta (a pessoa responde não) só tem prova de texto"
+  - "nas execuções, a recomendação e a classificação de um mesmo ato fictício variaram entre rodadas; quem decide é a pessoa, no Ingerir"
+  - "as bases NBC, RTC e IRPF ainda não foram atualizadas com o modo novo: isso vem depois da s3, por decisão do Roberto em 2026-12-27"
+  - "gravar a linha Última pesquisa numa base nbc-* ou rtc-* do Open pede regerar a semente dos revisores, senão os testes deles reprovam"
+  - "revisões NBC e RTC da spec dispensadas pelo Roberto em 2026-12-27: o alarme veio só de nomes de site"
+  - "o sdd-starter publicado não foi alterado: a cópia foi gerada só como teste, e a publicação dele fica pendente"
+  - "modelos sem preço em sdd/precos: claude-opus-5-6 e claude-sonnet-5-6; o custo da sessão sai n/d"
+  - "suíte inteira no commit a11c3eef: 5079 testes, 1 falha, que não é do código: o test_python_resolver.Limpeza falha dentro do Claude Code pela proteção do rm e passou sozinho, sem ela só nesse comando, com autorização do Roberto em 2026-12-28"
+  - "sem Windows neste computador: ele roda na CI da tag, antes de a Release sair"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o sdd/config.yaml desta pasta é local e só liga o encadeamento)"
