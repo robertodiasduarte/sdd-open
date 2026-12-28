@@ -27,9 +27,11 @@ Uso:
       gera semente/nbc-kb.json a partir de <raiz-open>/sdd/kb/nbc-*; com --conferir, só compara (diferença sai 1).
       A chave `historico` guarda o sha256 de cada versão publicada de cada regra (lido da semente anterior).
   nbc_review.py novidades <raiz>
-      lista, uma ficha por regra, o que a semente traz de novo ou de mudado em relação à base do aluno; não grava nada.
-  nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
-      grava uma decisão: trazer copia a regra (e a substituída, num par), anota catálogo, RULE_MAP, log e índice da
+      lista, uma ficha por item (regra, ou ficha de ato que mudou sozinha), o que a semente traz de novo ou de mudado
+      em relação à base do aluno; não grava nada.
+  nbc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
+      grava uma decisão: trazer copia a regra (e a substituída, num par), as fontes que ela cita, com a
+      ficha de cada ato, e anota catálogo, RULE_MAP, log e índice da
       base; recusar (com motivo) e adiar só registram. Tudo fica em sdd/NBC_SEMENTE.md.
   nbc_review.py registrar <relatorio> <achado> aplicar|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
                 [--motivo <t>] [--raiz <raiz>]
