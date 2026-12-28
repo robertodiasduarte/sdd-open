@@ -76,7 +76,8 @@ quem o segura é o Verify Gate, antes do push, e as sabotagens dos testes.
 **Premissas:** - `github.event.before` é a ponta anterior da branch — origem: documentado `https://docs.github.com/webhooks/webhook-events-and-payloads#push` · estado: pendente (prova real no encerramento; errada, cai na dúvida)
 
 **Choice:** `git merge-base --is-ancestor <before> <sha>`; depois `git rev-list <before>..<sha>` alimenta
-`git diff-tree --stdin -r -m --root --no-commit-id --no-renames --raw -z`. Todo registro precisa ser `A` ou `M`, com modo
+`git diff-tree --stdin -r -m --root --no-commit-id --no-renames
+--ignore-submodules=none --raw -z`. Todo registro precisa ser `A` ou `M`, com modo
 novo `100644` e caminho da lista. Nenhum registro, ou qualquer falha, é dúvida.
 
 **Rationale:** São comandos de base do git: não seguem a configuração de quem roda, e o `-z` aguenta qualquer nome. Sem
@@ -95,11 +96,12 @@ gravador faz commit linear sobre a main e não cai nisso.
 
 **Context:** Papel só é neutro se nenhum teste o lê e se ele não vai no pacote.
 
-**Premissas:** - fora a exceção e o `test_f17_textos.py`, nenhum teste lê a lista — origem: dados: suíte inteira num clone com os papéis trocados e as leituras registradas · estado: pendente (medida em andamento)
+**Premissas:** - fora as exceções, o `test_f17_textos.py` e o `test_seguranca_catalogo.py`, nenhum teste depende do texto da lista — origem: dados: suíte inteira num clone com os papéis trocados e as leituras registradas · estado: pendente (medida em andamento)
 
 **Choice:** `sdd/ROADMAP.md`, `sdd/TESE.md` e `sdd/(frentes|contas|fatias|decisoes|apontamentos|investigacoes|anexos)/**.md`,
-menos `sdd/anexos/F87/gabarito-positivos-s2.md`. O `test_f17_textos.py` passa a ler só o que está no `MANIFEST.txt`, que é o que ele
-promete ("arquivo do pacote").
+menos `sdd/anexos/F87/gabarito-positivos-s2.md` e todo `DEFINE_*.md`, que o `test_f87_revisoes_automaticas.py` mede em
+qualquer pasta de `sdd/`. O `test_f17_textos.py` e o `test_seguranca_catalogo.py` liam o repositório inteiro e passam a ler
+só o que está no `MANIFEST.txt`, que é o que eles prometem (o pacote).
 
 **Rationale:** São os lugares que o `roadmap-gravar.sh` escreve. Um teste confere que nenhum caminho da lista vai no
 pacote (`git check-attr export-ignore` e `MANIFEST.txt`) e que nenhum teste cita papel da lista pela raiz do repositório.
@@ -140,8 +142,9 @@ prejuízo é limitado: o teste novo é código, roda contra o papel do dia, e o 
 | 5 | `tests/test_f97_uma_bateria.py` | Modify | a mesma comparação do job Windows | (geral) | 4 |
 | 6 | `tests/test_f104_papel_sem_bateria.py` | Create | AT-001 a AT-008 | (geral) | 1, 2, 3, 4 |
 | 7 | `MANIFEST.txt` | Modify | declara os arquivos 1 e 6 | (geral) | 1, 6 |
+| 8 | `tests/test_seguranca_catalogo.py` | Modify | lê só os arquivos do pacote | (geral) | None |
 
-**Total Files:** 7
+**Total Files:** 8
 
 ---
 
@@ -295,6 +298,7 @@ A revisão externa fica em `sdd/reviews/LEDGER_REVISAO_CI_PAPEL_SEM_BATERIA.md`.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-28 | design-agent | Versão inicial |
+| 1.1 | 2026-12-28 | build-agent | Decision 3: `DEFINE_*.md` é código e o `test_seguranca_catalogo.py` lê só o pacote; Decision 2: `--ignore-submodules=none` |
 
 ---
 

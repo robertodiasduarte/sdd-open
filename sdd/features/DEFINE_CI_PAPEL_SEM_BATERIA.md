@@ -52,7 +52,8 @@ mais de 20 minutos; 13 foram canceladas à mão.
 - **Papel neutro** (a lista): `sdd/ROADMAP.md`, `sdd/TESE.md` e arquivo `.md` dentro de `sdd/frentes/`, `sdd/contas/`,
   `sdd/fatias/`, `sdd/decisoes/`, `sdd/apontamentos/`, `sdd/investigacoes/` e `sdd/anexos/`. São os lugares que o
   `roadmap-gravar.sh` escreve. A lista é de permissão: o que não está nela é código.
-- **Exceção:** papel que um teste lê não é neutro. Hoje é um: `sdd/anexos/F87/gabarito-positivos-s2.md`.
+- **Exceção:** papel que um teste lê não é neutro. Hoje são dois casos: `sdd/anexos/F87/gabarito-positivos-s2.md`
+  e todo arquivo `DEFINE_*.md`, que a bateria mede em qualquer pasta de `sdd/`.
 - **Só criar e alterar arquivo comum.** Apagar, renomear, trocar por link ou marcar como executável conta como código.
 - **O push todo.** Valem todos os commits entre o `before` e o commit enviado, um por um, inclusive código que um commit
   põe e o seguinte tira. Nunca só o último commit.
@@ -200,6 +201,7 @@ Nenhuma.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-28 | define-agent | Versão inicial |
+| 1.1 | 2026-12-28 | build-agent | Regras: `DEFINE_*.md` guardado como papel conta como código (achado no build); nenhum AT nem o gate mudou |
 
 ---
 
