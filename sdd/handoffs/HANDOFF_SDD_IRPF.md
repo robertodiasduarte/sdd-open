@@ -9,11 +9,11 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | ▶ em andamento: a base da s1 está escrita na branch `kb-irpf`, fora da main, já ajustada à s1 da F93 (v2.73.0), com as fichas das soluções de consulta e das decisões de tribunal. Falta o Define; a publicação espera a s3 da F93 |
+| **Status** | ▶ em andamento: a base da s1 está escrita na branch `kb-irpf`, fora da main, já ajustada à s1 da F93 (v2.73.0), com as fichas das soluções de consulta e das decisões de tribunal. O Define está pronto; falta o Design. A publicação espera a s3 da F93 |
 | **Última sessão** | 2026-12-28 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (nasceu de origin/main e53fb4a5; base em 53329391) |
-| **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py`. DEFINE e DESIGN ainda não existem |
-| **Verify Gate** | não rodado: não há DEFINE. A conferência da base é o `validate_kb.py`, PASS em 2026-12-28 |
+| **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md`. DESIGN ainda não existe |
+| **Verify Gate** | definido no DEFINE e ainda vermelho: falta o Build criar o `kb-frescor.py` e os testes do AT-006, do AT-010 e do AT-012. A conferência da base é o `validate_kb.py`, PASS em 2026-12-28 |
 
 ## Feito
 
@@ -31,7 +31,7 @@
 2. ~~Rever as 11 regras~~: feito em 2026-12-27.
 3. ~~Dar ficha às soluções de consulta~~: feito em 2026-12-28.
 4. ~~Catalogar as decisões do STF e do STJ~~: feito em 2026-12-28.
-5. **Fazer o Define, o Design e o Build da s1** e publicar pela `sdd-release`. Pelo plano da F93, base mãe com ficha ou `apoio` só publica depois da s3 dela.
+5. **Fazer o Design e o Build da s1** (o Define saiu em 2026-12-28, com 12 ATs) e publicar pela `sdd-release`. Pelo plano da F93, base mãe com ficha ou `apoio` só publica depois da s3 dela.
 6. **Seguir para a s2** (a skill): o motor comum precisa aprender os filtros de residência e rendimentos e a conferir CPF antes de chamar o revisor.
 
 ## Definition of Done
@@ -70,6 +70,7 @@
 - 2026-12-27 — Branch `kb-irpf` enviada ao GitHub, sem PR (OK do Roberto).
 - 2026-12-28 — Classificação de 25 soluções de consulta decidida pelo Roberto; a de divergência 9/2012 fica sem ficha.
 - 2026-12-28 — Lista de 18 decisões e atos da PGFN aprovada pelo Roberto, com a base mantendo a data da lei para os lucros de 2025.
+- 2026-12-28 — Main trazida para a branch (sdd-kb 2.5.0) e Define da s1 fechado. Decisões do Roberto: conferência de até 7 dias na publicação, com um registro por assunto; centavos arredondados, com a sobra na primeira quota; revisão NBC dispensada.
 
 ## Recomendações
 
@@ -96,7 +97,7 @@ Tarefas:
 2. Conferir se mudou algo desde 2026-12-28 nas listas da Receita e da PGFN.
 3. Conferir se mudou algo desde 2026-12-27: MP 1.394, instrução da tributação mínima, IN da declaração de 2027.
 4. Conferir: python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/irpf-legislacao; python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/irpf-legislacao; python3 -B -m unittest discover -s tests -p 'test_f103*'; bash sdd/bin/docs-varredura.sh .
-5. Seguir com sdd-define, sdd-design e sdd-build da s1; publicar pela sdd-release.
+5. Seguir com sdd-design e sdd-build da s1, sobre sdd/features/DEFINE_SDD_IRPF.md; publicar pela sdd-release.
 
 Não faça: push, tag, Release ou mudança na fila sem o OK do Roberto; editar a sdd-nbc-review, a sdd-rtc-review ou as bases delas; versionar o PROMPT_KB_IRPF.md; usar dado real em exemplo; gravar entrada "revisar" no log da base.
 Landmines: exercício 2026 = ano-calendário 2025; toda regra só entra depois de lida na fonte oficial; base mãe com ficha ou apoio só publica depois da s3 da F93.
