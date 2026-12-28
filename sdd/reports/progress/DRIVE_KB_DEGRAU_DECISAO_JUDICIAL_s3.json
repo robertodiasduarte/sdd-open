@@ -1,0 +1,106 @@
+{
+ "versao": 2,
+ "feature": "KB_DEGRAU_DECISAO_JUDICIAL_s3",
+ "define": "sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md",
+ "gate_sha": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5",
+ "gate_cmd": "for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do grep -qE 'def test_f93s3_at0'$n'_' tests/test_f93_trazer_ficha.py || { echo sem teste: AT-0$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb .agents/skills/sdd-kb .agents/skills/sdd-nbc-review/semente .agents/skills/sdd-rtc-review/semente && python3 scripts/gerar-motor-revisao.py --conferir && python3 -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py semente . --conferir && python3 -B .agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/comparar-motor.py v2.74.0 && python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && python3 -B scripts/testes-por-modulo.py --paralelo 6 --so test_f93_trazer_ficha,test_f79_nbc_review,test_f79_nbc_s2,test_f87_rtc_review,test_f87_rtc_s4,test_f87_rtc_bases,test_f87_motor_comum,test_f87_revisoes_automaticas,test_check_versions",
+ "inicio": "e53cd7fe6398fc89c7e021699f084462f4be32dd",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do grep -qE 'def test_f93s3_at0'$n'_' tests/test_f93_trazer_ficha.py || { echo sem teste: AT-0$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb .agents/skills/sdd-kb .agents/skills/sdd-nbc-review/semente .agents/skills/sdd-rtc-review/semente && python3 scripts/gerar-motor-revisao.py --conferir && python3 -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py semente . --conferir && python3 -B .agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/comparar-motor.py v2.74.0 && python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && python3 -B scripts/testes-por-modulo.py --paralelo 6 --so test_f93_trazer_ficha,test_f79_nbc_review,test_f79_nbc_s2,test_f87_rtc_review,test_f87_rtc_s4,test_f87_rtc_bases,test_f87_motor_comum,test_f87_revisoes_automaticas,test_check_versions",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "1eeb28c356034d6aa17c2c9bc2a3f5e6ce45a091",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r1.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  },
+  {
+   "n": 2,
+   "rodada": 1,
+   "commit": "9ba93bf720e4c3b281e46386dfc1f8dbdd3c2429",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r2.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  },
+  {
+   "n": 3,
+   "rodada": 1,
+   "commit": "22b15fd665760fb3b88bb185b1118e0e0e803019",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r3.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  },
+  {
+   "n": 4,
+   "rodada": 1,
+   "commit": "fa2af4e0baacedcdc8b316dfe43d4cf24d353cec",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r4.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  },
+  {
+   "n": 5,
+   "rodada": 1,
+   "commit": "cd1208f1b5dcc8ad49afa0e5f6edc27e13bf0928",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r5.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  },
+  {
+   "n": 6,
+   "rodada": 1,
+   "commit": "83fc9e7aa5d30f0ae795ddc3843c22e2037c9edf",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r6.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  },
+  {
+   "n": 7,
+   "rodada": 1,
+   "commit": "cdc21e8d7c349b010be221fdd7c585bead43ca95",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r7.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  },
+  {
+   "n": 8,
+   "rodada": 1,
+   "commit": "536b4e4f0afa9c95be83038227b0ff877b10f7f6",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r8.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  },
+  {
+   "n": 9,
+   "rodada": 1,
+   "commit": "eadcb3b34e785e1c020b5f20a08523d209451f8b",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r9.log",
+   "impressao": "9dfb6dfcc26399289abd4e2a92f78802b190291b06a5514f66991f4e7d4150f5"
+  }
+ ],
+ "trocas_gate": [],
+ "recibos": [
+  "A sdd-nbc-review e a sdd-rtc-review passam a avisar quando a versão só muda uma ficha de ato, sem regra nova; achado do executor na tarefa 14, corrigido no anexo, nos textos e no teste at013. Desfazer: git revert do commit 831c7d4a.",
+  "Limite da revisão externa: o Roberto liberou até 2 rodadas além das 3 (D4, 2026-12-28). Nada a desfazer: é só leitura do código.",
+  "Trazer só o ato é recusado quando a base do aluno deixaria de passar no validador (AT-007) — por que: o MUST pede base aprovada depois do trazer — para desfazer: tirar a frase do AT-007 e choques_novos do motor",
+  "Avaliação em contexto fresco reprovada 2 vezes: o Roberto liberou o 3º ciclo em 2026-12-28, com proteção geral (o validador da sdd-kb confere uma cópia antes de gravar), mais 1 avaliação e 1 rodada da revisão externa",
+  "Avaliação em contexto fresco reprovada pela 3ª vez: em 2026-12-28 o Roberto mandou corrigir, com mais 1 rodada da revisão externa e 1 avaliação; se depois sobrar só caso raro, que não perde texto do aluno e não ocorre com as bases publicadas, publica-se com ele como limite conhecido, em nome dele; mais que isso, parar e perguntar"
+ ],
+ "repeticao": {
+  "chave": "",
+  "n": 0
+ },
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 0 de 3.",
+ "parada_gate": "",
+ "avisou_paradas": false
+}
