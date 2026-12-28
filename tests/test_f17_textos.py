@@ -12,10 +12,6 @@ from pathlib import Path
 from apoio import RAIZ
 
 
-# documentos SDD de uma frente ficam fora do git (não são pacote): a frente que cita o defeito não reprova
-DOCUMENTOS_DA_FRENTE = {"reports", "features", "reviews", "handoffs", "releases", "archive", "curadoria"}   # F28: archive e curadoria são documentos desde a F26 (export-ignore)
-
-
 def ler(rel: str) -> str:
     return (RAIZ / rel).read_text(encoding="utf-8")
 
@@ -24,11 +20,12 @@ class Consertos(unittest.TestCase):
     """AT-009."""
 
     def test_nenhum_arquivo_do_pacote_cita_skill_rdd_audita(self):
-        achados = []
-        for p in sorted((RAIZ / ".agents").rglob("*")) + sorted((RAIZ / "sdd").rglob("*")):
-            if p.is_file() and not DOCUMENTOS_DA_FRENTE & set(p.parts) and p.suffix in (".md", ".json", ".py", ".sh", ".yaml"):
-                if "rdd-audita-" in p.read_text(encoding="utf-8", errors="replace"):
-                    achados.append(str(p.relative_to(RAIZ)))
+        # F104: só o que está no MANIFEST.txt é pacote; papel da fila e documento de frente podem citar o defeito
+        pacote = [rel for rel in ler("MANIFEST.txt").splitlines()
+                  if rel.startswith((".agents/", "sdd/")) and rel.endswith((".md", ".json", ".py", ".sh", ".yaml"))]
+        self.assertIn(".agents/skills/sdd-governanca/SKILL.md", pacote)   # lista vazia passaria sem ler nada
+        achados = [rel for rel in pacote
+                   if "rdd-audita-" in (RAIZ / rel).read_text(encoding="utf-8", errors="replace")]
         self.assertEqual(achados, [])
 
     def test_governanca_prova_pos_build_pela_leitura_do_aplicar_a_migration(self):
