@@ -490,7 +490,7 @@ corte: v2.31.1
 
 ## F93 Jurisprudência, CARF, soluções de consulta e FAQ oficial nas bases normativas
 - features: KB_DEGRAU_DECISAO_JUDICIAL
-- proxima: /sdd-define da s3 (motor dos revisores NBC e RTC), pelo prompt de retomada da ficha HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL; a s2 saiu na v2.74.0. Depois da s3, atualizar as bases RTC e NBC (s4) e IRPF (F103) com a sdd-kb nova
+- proxima: /sdd-define da s4 (correção das bases RTC e atualização da base NBC), só até o DEFINE com a lista item por item para o Roberto decidir, pelo prompt de retomada da ficha HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL; a s3 saiu na v2.75.0. A base IRPF é atualizada na F103
 - por que: a sdd-kb só cataloga norma: decisão judicial, CARF e FAQ não têm tipo, solução de consulta superada passa por certa, decisão provisória fica como confirmado (caso real: STF, ADI 8.053 e 8.071, catalogada como constituicao) e nenhum passo da skill pesquisa os atos
 - prioridade: alta
 - esforco: girafa
