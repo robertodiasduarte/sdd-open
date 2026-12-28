@@ -30,6 +30,10 @@ parada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`.
   é você";
 - log — "o histórico da base: cada mudança ganha uma linha no fim, com a data, e nada se apaga";
 - plano de impacto — "a lista do que uma fonte nova muda na base, mostrada antes de gravar";
+- pesquisa — "eu procuro atos nos sites oficiais e trago uma lista para você escolher; nada entra na base sozinho";
+- recorte — "o que vou procurar e onde: assunto, tributo, período, tipos de ato e sites, combinado antes de buscar";
+- candidato — "um ato que achei e li no site oficial; ele só entra na base se você escolher";
+- lacuna — "o que ficou sem procurar ou sem abrir, anotado para ninguém achar que a busca cobriu tudo";
 - arquivo órfão — "um arquivo que nenhum link alcança a partir do índice: a IA nunca chega nele".
 
 Não fale em chunk, embedding, markdown ou frontmatter sem traduzir: "um pedaço do texto", "a forma como
@@ -45,6 +49,7 @@ a IA encontra o texto", "o formato de texto simples dos arquivos", "o cabeçalho
 - `KB · Arquivar: ▶️ 1 Oferta · ⬜ 2 Escrever · ⬜ 3 Registro`
 - `KB · Revisar: ▶️ 1 Ler a base · ⬜ 2 Achados · ⬜ 3 Suas decisões · ⬜ 4 Registro`
 - `KB · Adotar: ▶️ 1 Plano · ⬜ 2 Gravar · ⬜ 3 Validador`
+- `KB · Pesquisar: ▶️ 1 Recorte · ⬜ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
 
 ## Exemplo de resposta completa, com decisão (etapa 1 — Domínio)
 
@@ -146,3 +151,70 @@ registrado como conflito resolvido, com as duas fontes. A nota não traz nenhuma
 - **não sei** — mostro o trecho da nota que sustenta cada item.
 
 **Próximo passo** — Com a sua decisão, gravo o que foi aprovado e rodo o validador.
+
+## A oferta da pesquisa (uma vez, ao criar base normativa)
+
+"Quer que eu procure, nos sites oficiais, decisões e soluções de consulta sobre este assunto? Eu mostro a lista antes de
+gravar qualquer coisa."
+
+É a última coisa da resposta: não a repita no "Próximo passo". Sem resposta, ou com não, siga a conversa e não volte ao
+assunto.
+
+## Exemplo — o recorte (Pesquisar, etapa 1)
+
+**Status** — `KB · Pesquisar: ▶️ 1 Recorte · ⬜ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
+
+**O que foi feito** — Li o índice e o catálogo da base. Ainda não procurei nada. Tirei do seu pedido o nome do cliente: ele
+não precisa ir para a busca.
+
+**Agora: etapa 1 — Recorte** — Isto é o que vou procurar e onde:
+- assunto: a exceção de preenchimento do grupo de tributos vale para nota de ajuste?
+- tributo: IBS e CBS
+- período: de 04/10/2026, a data-base, até hoje
+- tipos de ato: soluções de consulta, decisões judiciais e decisões do CARF
+- sites: normas da Receita Federal, STF, STJ e CARF
+
+**Sua decisão** — [D2 · muda o produto] **Posso procurar assim?**
+- **procurar assim** (recomendado) — abro só sites oficiais e trago até 10 atos para você escolher; nada é gravado.
+- **mudar o recorte** — diga o que tirar ou acrescentar.
+- **não procurar** — a base fica como está.
+- **não sei** — explico o que cada tipo de ato pode mudar na sua base.
+
+**Próximo passo** — Com o seu sim, procuro e mostro a lista em três partes.
+
+## Exemplo — a lista de candidatos (Pesquisar, etapa 3)
+
+Atos fictícios. Na resposta de verdade, o link é o da página que foi lida.
+
+**Status** — `KB · Pesquisar: ✅ 1 Recorte · ✅ 2 Busca · ▶️ 3 Candidatos · ⬜ 4 Sua escolha`
+
+**O que foi feito** — Abri 6 páginas em 4 sites oficiais. Nada foi gravado na base.
+
+**Agora: etapa 3 — Candidatos**
+
+Encontrado — 1 candidato
+1. Decisão administrativa · acórdão fictício nº 7 · 10/11/2026
+   Link: (o endereço da página lida)
+   Por que importa: diz que a exceção não alcança nota de ajuste.
+   O que mudaria na base: a regra UB12-10-EXC1 ganharia um conflito a registrar.
+
+Procurado e não encontrado
+- Recursos repetitivos no STJ, com os termos "nota de ajuste" e "CBS".
+
+Não consegui acessar
+- STF: o portal recusou o acesso automático. Para resolver: abra o portal no seu navegador, procure pelos mesmos termos e
+  me traga o arquivo da decisão.
+- Normas da Receita Federal: a página abriu sem o texto. Para resolver: abra-a no seu navegador e me traga a solução de
+  consulta que achar.
+
+**Sua decisão** — [D2 · muda o produto] **O que faço com esta lista?**
+- **trazer o 1** (recomendado) — preparo o plano do que ele muda na base e peço o seu OK antes de gravar.
+- **não trazer nenhum** — nenhuma regra muda.
+- **não sei** — mostro o trecho do ato que me fez incluí-lo.
+
+Em qualquer resposta, troco esta linha no índice da base, para quem consultar saber o que já foi procurado:
+- antes: Última pesquisa: 2026-11-20 (orientação oficial; não abriu: Diário Oficial da União)
+- depois: Última pesquisa: 2026-12-27 (decisões do CARF e repetitivos do STJ; orientação oficial em 2026-11-20; não abriu:
+  STF, normas da Receita Federal e, desde 2026-11-20, Diário Oficial da União; não procurado: normas)
+
+**Próximo passo** — Com a sua escolha, anoto a pesquisa e monto o plano do que você aceitou.
