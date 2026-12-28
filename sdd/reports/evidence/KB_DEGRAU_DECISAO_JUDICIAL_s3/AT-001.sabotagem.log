@@ -1,12 +1,12 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at001_
-# sabotagem: scripts/motor_revisao.py: «fila + [x for x in regra.get("conflito_com") or [] if x in cat]» → «fila» (cópia de HEAD fa2af4e0)
+# sabotagem: scripts/motor_revisao.py: «fila + [x for x in regra.get("conflito_com") or [] if x in cat]» → «fila» (cópia de HEAD 83fc9e7a)
 # sem a sabotagem: exit 0
 FF
 ======================================================================
 FAIL: test_f93s3_at001_linhas_que_faltam_entram_uma_vez (test_f93_trazer_ficha.Nbc.test_f93s3_at001_linhas_que_faltam_entram_uma_vez)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.VOnF8m/copia/tests/test_f93_trazer_ficha.py", line 228, in test_f93s3_at001_linhas_que_faltam_entram_uma_vez
+  File "<tmp>/sdd-sabotagem.lYhyC8/copia/tests/test_f93_trazer_ficha.py", line 228, in test_f93s3_at001_linhas_que_faltam_entram_uma_vez
     self.assertEqual(set(depois) - set(antes), {"SC-1", "SC-2", "DEC-1"})   # a R-2 é regra, não fonte
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Items in the second set but not the first:
@@ -16,14 +16,14 @@ AssertionError: Items in the second set but not the first:
 FAIL: test_f93s3_at001_linhas_que_faltam_entram_uma_vez (test_f93_trazer_ficha.Rtc.test_f93s3_at001_linhas_que_faltam_entram_uma_vez)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.VOnF8m/copia/tests/test_f93_trazer_ficha.py", line 228, in test_f93s3_at001_linhas_que_faltam_entram_uma_vez
+  File "<tmp>/sdd-sabotagem.lYhyC8/copia/tests/test_f93_trazer_ficha.py", line 228, in test_f93s3_at001_linhas_que_faltam_entram_uma_vez
     self.assertEqual(set(depois) - set(antes), {"SC-1", "SC-2", "DEC-1"})   # a R-2 é regra, não fonte
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Items in the second set but not the first:
 'DEC-1'
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.989s
+Ran 2 tests in 0.887s
 
 FAILED (failures=2)
 [exit=1]

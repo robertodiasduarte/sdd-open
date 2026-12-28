@@ -1,8 +1,8 @@
 $ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at012_
-# copia do commit fa2af4e0
-....
+# copia do commit 83fc9e7a
+......
 ----------------------------------------------------------------------
-Ran 4 tests in 2.742s
+Ran 6 tests in 3.427s
 
 OK
 [exit=0]

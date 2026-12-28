@@ -1,12 +1,12 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at004_
-# sabotagem: scripts/motor_revisao.py: «anotar_conflitos(ler(idx_cam), xs)» → «ler(idx_cam)» (cópia de HEAD fa2af4e0)
+# sabotagem: scripts/motor_revisao.py: «anotar_conflitos(ler(idx_cam), xs)» → «ler(idx_cam)» (cópia de HEAD 83fc9e7a)
 # sem a sabotagem: exit 0
-F.FF.F
+F.FFF.FF
 ======================================================================
 FAIL: test_f93s3_at004_conflito_entra_no_indice (test_f93_trazer_ficha.Nbc.test_f93s3_at004_conflito_entra_no_indice)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.YVxYCs/copia/tests/test_f93_trazer_ficha.py", line 312, in test_f93s3_at004_conflito_entra_no_indice
+  File "<tmp>/sdd-sabotagem.8p7t8S/copia/tests/test_f93_trazer_ficha.py", line 312, in test_f93s3_at004_conflito_entra_no_indice
     self.assertEqual(len(novas), 1, secao)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
@@ -15,10 +15,19 @@ AssertionError: 0 != 1 :
 
 
 ======================================================================
+FAIL: test_f93s3_at004_indice_do_windows_fica_como_estava (test_f93_trazer_ficha.Nbc.test_f93s3_at004_indice_do_windows_fica_como_estava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.8p7t8S/copia/tests/test_f93_trazer_ficha.py", line 351, in test_f93s3_at004_indice_do_windows_fica_como_estava
+    self.assertIn(b"- Nota minha.  \r\n- **R-1**", depois)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'- Nota minha.  \r\n- **R-1**' not found in b'# Exemplo\r\n\r\n> **Revisado por:** Contadora Exemplo\r\n> **Data-base:** 2026-12-20\r\n\r\n## Regras e fontes\r\n\r\n- [RULE_MAP.md](RULE_MAP.md)\r\n- [Cat\xc3\xa1logo](fontes/CATALOGO.md)\r\n- [Vis\xc3\xa3o](concepts/visao.md)\r\n- [Uso](patterns/uso.md)\r\n- [Refer\xc3\xaancia](quick-reference.md)\r\n\r\n## Conflitos entre fontes\r\n\r\n- Nota minha.  \r\n\r\n\r\n## Alterado desde a \xc3\xbaltima revis\xc3\xa3o\r\n\r\nNenhum arquivo alterado desde a \xc3\xbaltima revis\xc3\xa3o.\r\n\r\n- rules/R-1.md \xe2\x80\x94 2027-02-03 (ingerir)\n- fontes/CATALOGO.md \xe2\x80\x94 2027-02-03 (ingerir)\n- fontes/fichas/DEC-1.md \xe2\x80\x94 2027-02-03 (ingerir)\n\n## O que este dom\xc3\xadnio N\xc3\x83O cobre\r\n\r\n- Nada al\xc3\xa9m do exemplo.\r\n\r\n> Conte\xc3\xbado fict\xc3\xadcio: n\xc3\xa3o \xc3\xa9 aconselhamento tribut\xc3\xa1rio.\r\n'
+
+======================================================================
 FAIL: test_f93s3_at004_sem_a_secao_ela_e_criada (test_f93_trazer_ficha.Nbc.test_f93s3_at004_sem_a_secao_ela_e_criada)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.YVxYCs/copia/tests/test_f93_trazer_ficha.py", line 336, in test_f93s3_at004_sem_a_secao_ela_e_criada
+  File "<tmp>/sdd-sabotagem.8p7t8S/copia/tests/test_f93_trazer_ficha.py", line 336, in test_f93s3_at004_sem_a_secao_ela_e_criada
     self.assertEqual(indice.count("## Conflitos entre fontes"), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -27,7 +36,7 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at004_conflito_entra_no_indice (test_f93_trazer_ficha.Rtc.test_f93s3_at004_conflito_entra_no_indice)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.YVxYCs/copia/tests/test_f93_trazer_ficha.py", line 312, in test_f93s3_at004_conflito_entra_no_indice
+  File "<tmp>/sdd-sabotagem.8p7t8S/copia/tests/test_f93_trazer_ficha.py", line 312, in test_f93s3_at004_conflito_entra_no_indice
     self.assertEqual(len(novas), 1, secao)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : 
@@ -36,16 +45,25 @@ AssertionError: 0 != 1 :
 
 
 ======================================================================
+FAIL: test_f93s3_at004_indice_do_windows_fica_como_estava (test_f93_trazer_ficha.Rtc.test_f93s3_at004_indice_do_windows_fica_como_estava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.8p7t8S/copia/tests/test_f93_trazer_ficha.py", line 351, in test_f93s3_at004_indice_do_windows_fica_como_estava
+    self.assertIn(b"- Nota minha.  \r\n- **R-1**", depois)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'- Nota minha.  \r\n- **R-1**' not found in b'# Exemplo\r\n\r\n> **Revisado por:** Contadora Exemplo\r\n> **Data-base:** 2026-12-20\r\n\r\n## Regras e fontes\r\n\r\n- [RULE_MAP.md](RULE_MAP.md)\r\n- [Cat\xc3\xa1logo](fontes/CATALOGO.md)\r\n- [Vis\xc3\xa3o](concepts/visao.md)\r\n- [Uso](patterns/uso.md)\r\n- [Refer\xc3\xaancia](quick-reference.md)\r\n\r\n## Conflitos entre fontes\r\n\r\n- Nota minha.  \r\n\r\n\r\n## Alterado desde a \xc3\xbaltima revis\xc3\xa3o\r\n\r\nNenhum arquivo alterado desde a \xc3\xbaltima revis\xc3\xa3o.\r\n\r\n- rules/R-1.md \xe2\x80\x94 2027-02-03 (ingerir)\n- fontes/CATALOGO.md \xe2\x80\x94 2027-02-03 (ingerir)\n- fontes/fichas/DEC-1.md \xe2\x80\x94 2027-02-03 (ingerir)\n\n## O que este dom\xc3\xadnio N\xc3\x83O cobre\r\n\r\n- Nada al\xc3\xa9m do exemplo.\r\n\r\n> Conte\xc3\xbado fict\xc3\xadcio: n\xc3\xa3o \xc3\xa9 aconselhamento tribut\xc3\xa1rio.\r\n'
+
+======================================================================
 FAIL: test_f93s3_at004_sem_a_secao_ela_e_criada (test_f93_trazer_ficha.Rtc.test_f93s3_at004_sem_a_secao_ela_e_criada)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.YVxYCs/copia/tests/test_f93_trazer_ficha.py", line 336, in test_f93s3_at004_sem_a_secao_ela_e_criada
+  File "<tmp>/sdd-sabotagem.8p7t8S/copia/tests/test_f93_trazer_ficha.py", line 336, in test_f93s3_at004_sem_a_secao_ela_e_criada
     self.assertEqual(indice.count("## Conflitos entre fontes"), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
 
 ----------------------------------------------------------------------
-Ran 6 tests in 2.899s
+Ran 8 tests in 3.490s
 
-FAILED (failures=4)
+FAILED (failures=6)
 [exit=1]

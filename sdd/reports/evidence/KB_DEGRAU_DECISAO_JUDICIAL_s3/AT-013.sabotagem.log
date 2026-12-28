@@ -1,18 +1,18 @@
 $ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at013_
-# sabotagem: .agents/skills/sdd-nbc-review/references/procedimento.md: «Sem regra nova, regra mudada nem ficha de ato, não diga nada» → «Sem regra nova nem mudada, não diga nada» (cópia de HEAD fa2af4e0)
+# sabotagem: .agents/skills/sdd-nbc-review/references/procedimento.md: «Sem regra nova, regra mudada nem ficha de ato, não diga nada» → «Sem regra nova nem mudada, não diga nada» (cópia de HEAD 83fc9e7a)
 # sem a sabotagem: exit 0
 F.
 ======================================================================
 FAIL: test_f93s3_at013_os_textos_explicam_a_ficha (test_f93_trazer_ficha.Nbc.test_f93s3_at013_os_textos_explicam_a_ficha)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.BnhDOx/copia/tests/test_f93_trazer_ficha.py", line 836, in test_f93s3_at013_os_textos_explicam_a_ficha
+  File "<tmp>/sdd-sabotagem.eKsc2e/copia/tests/test_f93_trazer_ficha.py", line 1117, in test_f93s3_at013_os_textos_explicam_a_ficha
     self.assertNotIn("Sem regra nova nem mudada, não diga nada", passo1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Sem regra nova nem mudada, não diga nada' unexpectedly found in '— Base (instalar)\n\n```bash\npython3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py instalar .\n```\n\n- **Nenhuma pasta `sdd/kb/nbc-*`** ⇒ o script copia as 9 bases da semente da skill para `sdd/kb/` e as registra em\n  `sdd/kb/_index.yaml` (cria o índice se faltar; nunca apaga domínio existente). `RESULTADO: INSTALADO — 9 bases, <n>\n  regras`. Diga ao aluno, em 1 linha:\n  `✅ base NBC instalada: 9 bases, <n> regras em sdd/kb/ — agora é sua; a skill nunca a sobrescreve.`\n  E em seguida, em 1 frase: as 9 bases chegam marcadas "PENDENTE DE REVISÃO"; ele as revisa quando quiser, trocando\n  essa marca pelo nome dele no `index.md` de cada base, e até lá o relatório avisa.\n- **Já existe alguma `sdd/kb/nbc-*`** ⇒ o script não cria, não altera e não apaga nada em `sdd/kb/`\n  (`RESULTADO: BASE JÁ INSTALADA`). Se ele contar regras novas ou mudadas da semente em relação à base do aluno\n  (uma linha por base: `<base>: <n> nova(s) · <m> mudada(s)`), repasse em 1 linha, sem pergunta, com o nome de cada\n  base em palavras (Ativos, Receitas e passivos…) e a versão da skill. A linha `<a> ficha(s) de ato nova(s) ou\n  mudada(s)` conta as fichas de ato que mudaram sem regra junto: entra como `e <a> fichas de ato` antes do ponto e\n  vírgula, mesmo com 0 regras, e sai quando não há nenhuma:\n  `ℹ️ a versão <versão> da skill traz <n> regras novas e <m> mudadas (<Base>: <k> · <Base>: <k>); a sua base não foi alterada.`\n  e siga a revisão. A oferta de ver cada uma vem no fim, depois das decisões dos achados (passo 10), para não\n  atrasar a revisão. Sem regra nova nem mudada, não diga nada\n  e siga.\n- Nunca copie à mão um arquivo da semente para a base do aluno, nem para "atualizar": a base é dele, e regra da\n  semente só entra pelo `decidir … trazer`, uma por vez, com a decisão dele.\n\n'
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.030s
+Ran 2 tests in 0.028s
 
 FAILED (failures=1)
 [exit=1]

@@ -1,6 +1,6 @@
 $ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at004_
 # copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
-F.FF.F
+F.FFF.FF
 ======================================================================
 FAIL: test_f93s3_at004_conflito_entra_no_indice (test_f93_trazer_ficha.Nbc.test_f93s3_at004_conflito_entra_no_indice)
 ----------------------------------------------------------------------
@@ -12,6 +12,15 @@ AssertionError: 0 != 1 :
 
 - R-2 e R-3: explicação que já estava aqui.
 
+
+======================================================================
+FAIL: test_f93s3_at004_indice_do_windows_fica_como_estava (test_f93_trazer_ficha.Nbc.test_f93s3_at004_indice_do_windows_fica_como_estava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 351, in test_f93s3_at004_indice_do_windows_fica_como_estava
+    self.assertIn(b"- Nota minha.  \r\n- **R-1**", depois)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'- Nota minha.  \r\n- **R-1**' not found in b'# Exemplo\r\n\r\n> **Revisado por:** Contadora Exemplo\r\n> **Data-base:** 2026-12-20\r\n\r\n## Regras e fontes\r\n\r\n- [RULE_MAP.md](RULE_MAP.md)\r\n- [Cat\xc3\xa1logo](fontes/CATALOGO.md)\r\n- [Vis\xc3\xa3o](concepts/visao.md)\r\n- [Uso](patterns/uso.md)\r\n- [Refer\xc3\xaancia](quick-reference.md)\r\n\r\n## Conflitos entre fontes\r\n\r\n- Nota minha.  \r\n\r\n\r\n## Alterado desde a \xc3\xbaltima revis\xc3\xa3o\r\n\r\nNenhum arquivo alterado desde a \xc3\xbaltima revis\xc3\xa3o.\r\n\r\n- rules/R-1.md \xe2\x80\x94 2027-02-03 (in
 
 ======================================================================
 FAIL: test_f93s3_at004_sem_a_secao_ela_e_criada (test_f93_trazer_ficha.Nbc.test_f93s3_at004_sem_a_secao_ela_e_criada)
@@ -35,6 +44,15 @@ AssertionError: 0 != 1 :
 
 
 ======================================================================
+FAIL: test_f93s3_at004_indice_do_windows_fica_como_estava (test_f93_trazer_ficha.Rtc.test_f93s3_at004_indice_do_windows_fica_como_estava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 351, in test_f93s3_at004_indice_do_windows_fica_como_estava
+    self.assertIn(b"- Nota minha.  \r\n- **R-1**", depois)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'- Nota minha.  \r\n- **R-1**' not found in b'# Exemplo\r\n\r\n> **Revisado por:** Contadora Exemplo\r\n> **Data-base:** 2026-12-20\r\n\r\n## Regras e fontes\r\n\r\n- [RULE_MAP.md](RULE_MAP.md)\r\n- [Cat\xc3\xa1logo](fontes/CATALOGO.md)\r\n- [Vis\xc3\xa3o](concepts/visao.md)\r\n- [Uso](patterns/uso.md)\r\n- [Refer\xc3\xaancia](quick-reference.md)\r\n\r\n## Conflitos entre fontes\r\n\r\n- Nota minha.  \r\n\r\n\r\n## Alterado desde a \xc3\xbaltima revis\xc3\xa3o\r\n\r\nNenhum arquivo alterado desde a \xc3\xbaltima revis\xc3\xa3o.\r\n\r\n- rules/R-1.md \xe2\x80\x94 2027-02-03 (in
+
+======================================================================
 FAIL: test_f93s3_at004_sem_a_secao_ela_e_criada (test_f93_trazer_ficha.Rtc.test_f93s3_at004_sem_a_secao_ela_e_criada)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
@@ -44,7 +62,7 @@ Traceback (most recent call last):
 AssertionError: 0 != 1
 
 ----------------------------------------------------------------------
-Ran 6 tests in 2.819s
+Ran 8 tests in 4.505s
 
-FAILED (failures=4)
+FAILED (failures=6)
 [exit=1]

@@ -1,97 +1,109 @@
 $ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at007_
 # copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
-.FFFFF.FFFFF
+.FFFFFFFFFFFFF.FFFFFFFFFFFFF
 ======================================================================
 FAIL: test_f93s3_at007_ato_que_mudou_sozinho_e_item (test_f93_trazer_ficha.Nbc.test_f93s3_at007_ato_que_mudou_sozinho_e_item)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 418, in test_f93s3_at007_ato_que_mudou_sozinho_e_item
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 431, in test_f93s3_at007_ato_que_mudou_sozinho_e_item
     self.assertIn(f"ficha 1 de 1 · {self.BASE} · {self.iid('DEC-1')} — ", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'ficha 1 de 1 · nbc-ativos · nbc-ativos/fontes/fichas/DEC-1.md — ' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
 
 ======================================================================
+FAIL: test_f93s3_at007_ato_sozinho_que_nao_sustenta_confirmado (test_f93_trazer_ficha.Nbc.test_f93s3_at007_ato_sozinho_que_nao_sustenta_confirmado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 551, in test_f93s3_at007_ato_sozinho_que_nao_sustenta_confirmado
+    self.so_o_ato("SC-1", "R-1", "confirmado")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+    self.assertIn("Recomendada: adiar", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
+FAIL: test_f93s3_at007_ato_sozinho_que_passa_a_repetir_outro (test_f93_trazer_ficha.Nbc.test_f93s3_at007_ato_sozinho_que_passa_a_repetir_outro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 564, in test_f93s3_at007_ato_sozinho_que_passa_a_repetir_outro
+    self.so_o_ato("SC-1", "R-1", "SC-9")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+    self.assertIn("Recomendada: adiar", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
+FAIL: test_f93s3_at007_ato_sozinho_que_suspende_regra_recusada (test_f93_trazer_ficha.Nbc.test_f93s3_at007_ato_sozinho_que_suspende_regra_recusada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 520, in test_f93s3_at007_ato_sozinho_que_suspende_regra_recusada
+    self.so_o_ato("DEC-1", "R-2", "conflito_com")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+    self.assertIn("Recomendada: adiar", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
+FAIL: test_f93s3_at007_ato_sozinho_superado_com_a_regra_aberta (test_f93_trazer_ficha.Nbc.test_f93s3_at007_ato_sozinho_superado_com_a_regra_aberta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 539, in test_f93s3_at007_ato_sozinho_superado_com_a_regra_aberta
+    self.so_o_ato("SC-1", "R-1", "decida R-1 primeiro")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+    self.assertIn("Recomendada: adiar", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Recomendada: adiar' not found in 'ℹ️ a semente da sdd-nbc-review 1.2.2 traz 1 regra(s) para decidir (0 nova(s) · 1 mudada(s)); a sua base não foi alterada.\n\nregra 1 de 1 · nbc-ativos · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da regra R-1.\n  A versão nova diz:\n      Agora pela lei.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\n  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar 
+
+======================================================================
 FAIL: test_f93s3_at007_ato_sozinho_traz_o_vinculado_que_falta (test_f93_trazer_ficha.Nbc.test_f93s3_at007_ato_sozinho_traz_o_vinculado_que_falta)
+[… corte …]
+
+======================================================================
+FAIL: test_f93s3_at007_orientacao_que_nao_sustenta_confirmado (test_f93_trazer_ficha.Rtc.test_f93s3_at007_orientacao_que_nao_sustenta_confirmado)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 531, in test_f93s3_at007_ato_sozinho_traz_o_vinculado_que_falta
-    self.traz(self.iid("SC-2"))
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 636, in test_f93s3_at007_orientacao_que_nao_sustenta_confirmado
+    self.so_o_ato("PR-1", "R-1", "confirmado")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+    self.assertIn("Recomendada: adiar", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
+FAIL: test_f93s3_at007_orientacao_sem_ficha_tambem_e_item (test_f93_trazer_ficha.Rtc.test_f93s3_at007_orientacao_sem_ficha_tambem_e_item)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 601, in test_f93s3_at007_orientacao_sem_ficha_tambem_e_item
+    self.assertIn(f"ficha 1 de 1 · {self.BASE} · {iid} — Perguntas com o nome novo", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ficha 1 de 1 · rtc-legislacao · rtc-legislacao/fontes/fichas/PR-1.md — Perguntas com o nome novo' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
+FAIL: test_f93s3_at007_problema_que_ja_estava_na_base_nao_trava_o_ato (test_f93_trazer_ficha.Rtc.test_f93s3_at007_problema_que_ja_estava_na_base_nao_trava_o_ato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 573, in test_f93s3_at007_problema_que_ja_estava_na_base_nao_trava_o_ato
+    self.traz(self.iid("SC-1"))
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^
   File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 1 != 0 :   → nbc-ativos/fontes/fichas/SC-2.md não está na lista das novidades desta semente
-  → → rode nbc_review.py novidades <raiz> e use um id da lista
-  → nada foi gravado
-RESULTADO: DECISÃO NÃO GRAVADA
-
-
-======================================================================
-FAIL: test_f93s3_at007_ficha_que_falta_para_ato_do_catalogo (test_f93_trazer_ficha.Nbc.test_f93s3_at007_ficha_que_falta_para_ato_do_catalogo)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 445, in test_f93s3_at007_ficha_que_falta_para_ato_do_catalogo
-    self.assertIn("Tipo: nova", out)
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-AssertionError: 'Tipo: nova' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
-
-======================================================================
-FAIL: test_f93s3_at007_recusar_pede_motivo_e_adiar_volta (test_f93_trazer_ficha.Nbc.test_f93s3_at007_recusar_pede_motivo_e_adiar_volta)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 466, in test_f93s3_at007_recusar_pede_motivo_e_adiar_volta
-    self.assertEqual(self.decidir(iid, "adiar")[0], 0)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 1 != 0
-
-======================================================================
-FAIL: test_f93s3_at007_so_a_linha_do_catalogo_mudou (test_f93_trazer_ficha.Nbc.test_f93s3_at007_so_a_linha_do_catalogo_mudou)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 434, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
-    self.assertIn("muda só a linha do catálogo", self.novidades())
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'muda só a linha do catálogo' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
-
-======================================================================
-FAIL: test_f93s3_at007_ato_que_mudou_sozinho_e_item (test_f93_trazer_ficha.Rtc.test_f93s3_at007_ato_que_mudou_sozinho_e_item)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 418, in test_f93s3_at007_ato_que_mudou_sozinho_e_item
-    self.assertIn(f"ficha 1 de 1 · {self.BASE} · {self.iid('DEC-1')} — ", out)
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'ficha 1 de 1 · rtc-legislacao · rtc-legislacao/fontes/fichas/DEC-1.md — ' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
-
-======================================================================
-FAIL: test_f93s3_at007_ato_sozinho_traz_o_vinculado_que_falta (test_f93_trazer_ficha.Rtc.test_f93s3_at007_ato_sozinho_traz_o_vinculado_que_falta)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 531, in test_f93s3_at007_ato_sozinho_traz_o_vinculado_que_falta
-    self.traz(self.iid("SC-2"))
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
-    self.assertEqual(rc, 0, out)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 1 != 0 :   → rtc-legislacao/fontes/fichas/SC-2.md não está na lista das novidades desta semente
+AssertionError: 1 != 0 :   → rtc-legislacao/fontes/fichas/SC-1.md não está na lista das novidades desta semente
   → → rode rtc_review.py novidades <raiz> e use um id da lista
   → nada foi gravado
 RESULTADO: DECISÃO NÃO GRAVADA
 
 
 ======================================================================
-FAIL: test_f93s3_at007_ficha_que_falta_para_ato_do_catalogo (test_f93_trazer_ficha.Rtc.test_f93s3_at007_ficha_que_falta_para_ato_do_catalogo)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 445, in test_f93s3_at007_ficha_que_falta_para_ato_do_catalogo
-    self.assertIn("Tipo: nova", out)
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-AssertionError: 'Tipo: nova' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
-
-======================================================================
 FAIL: test_f93s3_at007_recusar_pede_motivo_e_adiar_volta (test_f93_trazer_ficha.Rtc.test_f93s3_at007_recusar_pede_motivo_e_adiar_volta)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 466, in test_f93s3_at007_recusar_pede_motivo_e_adiar_volta
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 479, in test_f93s3_at007_recusar_pede_motivo_e_adiar_volta
     self.assertEqual(self.decidir(iid, "adiar")[0], 0)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 1 != 0
@@ -100,13 +112,13 @@ AssertionError: 1 != 0
 FAIL: test_f93s3_at007_so_a_linha_do_catalogo_mudou (test_f93_trazer_ficha.Rtc.test_f93s3_at007_so_a_linha_do_catalogo_mudou)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 434, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 447, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
     self.assertIn("muda só a linha do catálogo", self.novidades())
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'muda só a linha do catálogo' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
 
 ----------------------------------------------------------------------
-Ran 12 tests in 7.631s
+Ran 28 tests in 16.108s
 
-FAILED (failures=10)
+FAILED (failures=26)
 [exit=1]

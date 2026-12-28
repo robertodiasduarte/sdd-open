@@ -53,3 +53,12 @@ Rodada 5, a última das 2 liberadas pelo Roberto em 2026-12-28. O código mudou 
 |---|---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=5 | teste: `test_f93s3_at007_orientacao_sem_ficha_tambem_e_item`, vermelho antes · a linha de um ato sem ficha que muda sozinha vira item · o Roberto decidiu corrigir nesta fatia e liberou mais 1 rodada | nao | EXTERNAL_REVIEW_20261228-142644 | — |
 revisor2: dispensado rodada=5 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+
+Rodada 6, liberada pelo Roberto em 2026-12-28 ao decidir corrigir o R1 da rodada 5. Nenhum achado grave do revisor; o do auditor não procede.
+Custo: US$ 0,4463. Total da fatia: US$ 2,6510.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | MED | REBATIDA_ESCOPO | rodada=6 | reproduzido: o id de uma fonte com caractere de controle sai cru na linha `Ato:` do `novidades`; nada é gravado errado · o AT-010 trata do texto da ficha, e o id só teria esse caractere se a semente publicada pelo projeto o trouxesse · fica como candidata para a s4 | nao | EXTERNAL_REVIEW_20261228-144026 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=6 | `catalogo_por_id` lê linha por linha e aceita uma linha só: `test_f93s3_at007_orientacao_que_nao_sustenta_confirmado` e `test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra` dependem dessa leitura e passam nos dois revisores | nao | EXTERNAL_REVIEW_20261228-144026 | — |
+revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))

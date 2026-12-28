@@ -1,14 +1,14 @@
 $ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at014_
 # copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
-FFFFFFFEFFFFFFFE
+FFFFF.FFEFFFFF.FFE
 ======================================================================
 ERROR: test_f93s3_at014_troca_registra_antes_e_depois (test_f93_trazer_ficha.Nbc.test_f93s3_at014_troca_registra_antes_e_depois)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 619, in test_f93s3_at014_troca_registra_antes_e_depois
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 827, in test_f93s3_at014_troca_registra_antes_e_depois
     self.confere_antes_e_depois(self.entrada_do_log("R-1"), ficha_antes, linha_antes)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 607, in confere_antes_e_depois
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 815, in confere_antes_e_depois
     l = next(x for x in entrada.splitlines() if x.startswith("- atos trocados: "))
 StopIteration
 
@@ -16,10 +16,10 @@ StopIteration
 ERROR: test_f93s3_at014_troca_registra_antes_e_depois (test_f93_trazer_ficha.Rtc.test_f93s3_at014_troca_registra_antes_e_depois)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 619, in test_f93s3_at014_troca_registra_antes_e_depois
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 827, in test_f93s3_at014_troca_registra_antes_e_depois
     self.confere_antes_e_depois(self.entrada_do_log("R-1"), ficha_antes, linha_antes)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 607, in confere_antes_e_depois
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 815, in confere_antes_e_depois
     l = next(x for x in entrada.splitlines() if x.startswith("- atos trocados: "))
 StopIteration
 
@@ -27,7 +27,7 @@ StopIteration
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Nbc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [fichas/DEC-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 671, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 895, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.traz(self.iid("DEC-1"))
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
   File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
@@ -43,7 +43,7 @@ RESULTADO: DECISÃO NÃO GRAVADA
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Nbc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [CATALOGO.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 671, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 895, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.traz(self.iid("DEC-1"))
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
   File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
@@ -59,10 +59,10 @@ RESULTADO: DECISÃO NÃO GRAVADA
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Nbc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [index.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 671, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 895, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
 [… corte …]
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 671, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 895, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.traz(self.iid("DEC-1"))
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
   File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
@@ -78,7 +78,7 @@ RESULTADO: DECISÃO NÃO GRAVADA
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Rtc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [RTC_SEMENTE.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 671, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 895, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.traz(self.iid("DEC-1"))
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
   File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
@@ -94,7 +94,7 @@ RESULTADO: DECISÃO NÃO GRAVADA
 FAIL: test_f93s3_at014_o_texto_editado_que_sai_fica_guardado (test_f93_trazer_ficha.Rtc.test_f93s3_at014_o_texto_editado_que_sai_fica_guardado)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 630, in test_f93s3_at014_o_texto_editado_que_sai_fica_guardado
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 838, in test_f93s3_at014_o_texto_editado_que_sai_fica_guardado
     self.assertIn("Editada por você: sim", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Editada por você: sim' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
@@ -103,7 +103,7 @@ AssertionError: 'Editada por você: sim' not found in '  → a semente desta ver
 FAIL: test_f93s3_at014_sem_registro_nada_e_gravado (test_f93_trazer_ficha.Rtc.test_f93s3_at014_sem_registro_nada_e_gravado) [RTC_SEMENTE.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 655, in test_f93s3_at014_sem_registro_nada_e_gravado
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 863, in test_f93s3_at014_sem_registro_nada_e_gravado
     self.assertIn("sem permissão de escrita", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'sem permissão de escrita' not found in '  → rtc-legislacao/fontes/fichas/DEC-1.md não está na lista das novidades desta semente\n  → → rode rtc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -112,13 +112,13 @@ AssertionError: 'sem permissão de escrita' not found in '  → rtc-legislacao/f
 FAIL: test_f93s3_at014_sem_registro_nada_e_gravado (test_f93_trazer_ficha.Rtc.test_f93s3_at014_sem_registro_nada_e_gravado) [log.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 655, in test_f93s3_at014_sem_registro_nada_e_gravado
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 863, in test_f93s3_at014_sem_registro_nada_e_gravado
     self.assertIn("sem permissão de escrita", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'sem permissão de escrita' not found in '  → rtc-legislacao/fontes/fichas/DEC-1.md não está na lista das novidades desta semente\n  → → rode rtc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
 
 ----------------------------------------------------------------------
-Ran 8 tests in 9.853s
+Ran 10 tests in 11.130s
 
 FAILED (failures=14, errors=2)
 [exit=1]

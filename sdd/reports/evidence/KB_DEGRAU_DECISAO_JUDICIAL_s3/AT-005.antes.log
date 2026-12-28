@@ -1,11 +1,11 @@
 $ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at005_
 # copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
-FFFF
+FFFFFF
 ======================================================================
 FAIL: test_f93s3_at005_ato_mudado_vem_com_a_regra (test_f93_trazer_ficha.Nbc.test_f93s3_at005_ato_mudado_vem_com_a_regra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 358, in test_f93s3_at005_ato_mudado_vem_com_a_regra
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 371, in test_f93s3_at005_ato_mudado_vem_com_a_regra
     self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[170 chars]o.\n' != '---\[131 chars]cao: vigente\nefeito: suspende\nclassificada_p[152 chars]a.\n'
@@ -37,7 +37,7 @@ AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[1
 FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Nbc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 373, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 386, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
     self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[170 chars]o.\n' != '---\[131 chars]cao: vigente\nefeito: suspende\nclassificada_p[152 chars]a.\n'
@@ -61,6 +61,24 @@ AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[1
   
   ## O que decidiu
 [… corte …]
+  ---
+  
+  # Ato fictício DEC-1
+  
+  ## O que decidiu
+  
+- Texto fictício.
++ A decisão ficou definitiva.
+
+
+======================================================================
+FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Rtc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 386, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
+    self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[170 chars]o.\n' != '---\[131 chars]cao: vigente\nefeito: suspende\nclassificada_p[152 chars]a.\n'
   ---
   ficha: DEC-1
   orgao: Tribunal Fictício
@@ -86,39 +104,21 @@ AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[1
 
 
 ======================================================================
-FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Rtc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
+FAIL: test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato (test_f93_trazer_ficha.Rtc.test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 373, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
-    self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[170 chars]o.\n' != '---\[131 chars]cao: vigente\nefeito: suspende\nclassificada_p[152 chars]a.\n'
-  ---
-  ficha: DEC-1
-  orgao: Tribunal Fictício
-  ambito: federal
-  ato: Acórdão fictício DEC-1
-  data_ato: 2026-05-04
-  vincula: partes
-- situacao: provisoria
-+ situacao: vigente
-  efeito: suspende
-  classificada_por: Revisora Fictícia
-  classificada_em: 2026-12-20
-- reconferir_em: 2027-12-20
-  regras_afetadas: [R-1]
-  ---
-  
-  # Ato fictício DEC-1
-  
-  ## O que decidiu
-  
-- Texto fictício.
-+ A decisão ficou definitiva.
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1094, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
+    self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27 chars] — |' != '| PR[26 chars]-1 | orientacao-oficial | 2026 | https://exemp[34 chars] — |'
+- | PR-1 | Documento fictício PR-1 | ato-tecnico | 2026 | https://exemplo.invalid/PR-1 | 2026-12-20 | — | — |
+?                                     ^  ^^^^  ^
++ | PR-1 | Documento fictício PR-1 | orientacao-oficial | 2026 | https://exemplo.invalid/PR-1 | 2026-12-20 | — | — |
+?                                    ++++++ ^^  ^^  ^^^
 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 1.606s
+Ran 6 tests in 3.715s
 
-FAILED (failures=4)
+FAILED (failures=6)
 [exit=1]
