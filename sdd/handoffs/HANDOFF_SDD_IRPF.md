@@ -34,8 +34,9 @@
 4. ~~Catalogar as decisões do STF e do STJ~~: feito em 2026-12-28.
 5. ~~Fazer o Design e o Build da s1~~: feito em 2026-12-28.
 6. **Roberto confirmar as 4 conferências** e o critério dos centavos. O nome entra em `Quem conferiu` no `index.md` e, na linha de cada assunto, numa entrada `lint` nova do `log.md`.
-7. **Publicar pela `sdd-release`, depois da s3 da F93.** No dia, refazer as 4 conferências, trazer a main e revisar a versão final.
-8. **Seguir para a s2** (a skill): o motor comum precisa aprender os filtros de residência e rendimentos e a conferir CPF antes de chamar o revisor.
+7. **Passar a base pelo modo Pesquisar da `sdd-kb` 2.5.0, depois da s3 da F93** (DEC-7 da F93, 2026-12-28): a lista de candidatos vai ao Roberto antes de gravar.
+8. **Publicar pela `sdd-release`, depois da s3 da F93.** No dia, refazer as 4 conferências, trazer a main e revisar a versão final.
+9. **Seguir para a s2** (a skill): o motor comum precisa aprender os filtros de residência e rendimentos e a conferir CPF antes de chamar o revisor.
 
 ## Definition of Done
 
@@ -45,6 +46,7 @@
 - [x] Decisões de tribunal catalogadas, com ficha
 - [x] Design e Build da s1
 - [ ] As 4 conferências confirmadas por uma pessoa
+- [ ] Base passada pelo modo Pesquisar da `sdd-kb` 2.5.0 (DEC-7 da F93)
 - [ ] s1 publicada
 - [ ] s2, s3 e s4 publicadas
 
@@ -79,7 +81,7 @@
 - 2026-12-28 — Classificação de 25 soluções de consulta decidida pelo Roberto; a de divergência 9/2012 fica sem ficha.
 - 2026-12-28 — Lista de 18 decisões e atos da PGFN aprovada pelo Roberto, com a base mantendo a data da lei para os lucros de 2025.
 - 2026-12-28 — Main trazida para a branch (sdd-kb 2.5.0) e Define da s1 fechado. Decisões do Roberto: conferência de até 7 dias na publicação, com um registro por assunto; centavos arredondados, com a sobra na primeira quota; revisão NBC dispensada.
-- 2026-12-28 — Pipeline autônomo do Design até a publicação (OK do Roberto). Build concluído; parou na confirmação das 4 conferências e na s3 da F93.
+- 2026-12-28 — Pipeline autônomo do Design até a publicação (OK do Roberto). Build concluído e branch enviada, sem PR; parou na confirmação das 4 conferências e na s3 da F93.
 
 ## Recomendações
 
@@ -92,7 +94,7 @@
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open.
 
-Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao, já escrita (242 regras) na branch kb-irpf, fora da main, e ajustada à s1 da F93 (sdd-kb 2.4.0). As 11 regras apoiadas só em orientação ou solução regional já foram revistas, e 25 soluções de consulta e 18 decisões de tribunal e atos da PGFN já têm ficha.
+Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao, já escrita (242 regras) na branch kb-irpf, fora da main, e ajustada à s1 da F93. Define, Design e Build prontos; falta a pessoa confirmar as 4 conferências. As 11 regras apoiadas só em orientação ou solução regional já foram revistas, e 25 soluções de consulta e 18 decisões de tribunal e atos da PGFN já têm ficha.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/features/BRAINSTORM_SDD_IRPF.md, .agents/skills/sdd-kb/SKILL.md e .agents/skills/sdd-kb/references/normativo.md.
 
@@ -107,7 +109,8 @@ Tarefas:
 3. Conferir se mudou algo desde 2026-12-27: MP 1.394, instrução da tributação mínima, IN da declaração de 2027.
 4. Conferir: python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/irpf-legislacao; python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/irpf-legislacao; python3 -B -m unittest discover -s tests -p 'test_f103*'; bash sdd/bin/docs-varredura.sh .
 5. Refazer as 4 conferências de "O que ainda pode mudar" (index.md), com o nome do Roberto só depois que ele vir os resultados, e rodar: python3 scripts/kb-frescor.py sdd/kb/irpf-legislacao --dias 7
-6. Com o Verify Gate verde e a s3 da F93 publicada, publicar pela sdd-release.
+6. Com a s3 da F93 publicada, passar a base pelo modo Pesquisar da sdd-kb 2.5.0 (DEC-7 da F93) e levar a lista ao Roberto antes de gravar.
+7. Com o Verify Gate verde, revisar a versão final e publicar pela sdd-release.
 
 Não faça: push, tag, Release ou mudança na fila sem o OK do Roberto; editar a sdd-nbc-review, a sdd-rtc-review ou as bases delas; versionar o PROMPT_KB_IRPF.md; usar dado real em exemplo; gravar entrada "revisar" no log da base.
 Landmines: exercício 2026 = ano-calendário 2025; toda regra só entra depois de lida na fonte oficial; base mãe com ficha ou apoio só publica depois da s3 da F93.
