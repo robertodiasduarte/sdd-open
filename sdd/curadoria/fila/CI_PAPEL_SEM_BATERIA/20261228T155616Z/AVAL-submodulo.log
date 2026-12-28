@@ -1,4 +1,0 @@
-$ bash submod.sh <raiz>   # submódulo com ignore=all trocado: com a opção e sem ela
-papel-sem-bateria.py: ::notice::o push mexe no que não é papel da fila ('m', estado M, modo 160000): roda a bateria inteira
-sem.py: ::notice::só papel da fila: 1 arquivo(s) em 1 commit(s); a bateria não roda, a varredura dos documentos roda
-0

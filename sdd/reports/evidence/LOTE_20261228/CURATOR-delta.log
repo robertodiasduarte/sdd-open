@@ -1,0 +1,82 @@
+$ bash sdd/bin/playbook-curator.sh --aplicar lote-delta.txt sdd/playbook.md > novo.md
+RESULTADO: DELTA APLICADO (71 linha(s))
+→ o stdout é o playbook novo: rode o playbook-lint.sh nele antes de copiar por cima.
+[exit=0]
+
+$ cat lote-delta.txt
+LM-061 ajudou+1
+LM-038 ajudou+1
+LM-042 ajudou+1
+LM-014 ajudou+1
+LM-030 ajudou+1
+LM-064 ajudou+1
+LM-081 ajudou+1
+LM-012 ajudou+1
+ADD Reviews / harness :: sup: `arquivo do aluno` `UTF-8` `cp1252` `UnicodeDecodeError` :: Programa que lê em UTF-8 estrito um arquivo que o aluno edita (JSON, tabela, regra), fora do `try` que trata conteúdo inválido, cai com Traceback quando o arquivo foi salvo em cp1252 com acento: na F87 s4, um `alcance.json` assim derrubou o `novidades` inteiro, e o aluno não viu nenhuma ficha. **Do instead:** leia todo arquivo que o aluno edita por uma função que devolve (texto, erro) e troca o `UnicodeDecodeError` por "não está em UTF-8: salve-o como UTF-8", siga com os outros arquivos e tenha um teste em cp1252 com acento por tipo de arquivo. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `nome de arquivo vira id` `semente` `ficha` `comando sugerido` :: Nome de arquivo ou prefixo vindo de dado externo (semente, JSON) que vira id na ficha e no comando que o aluno copia deixa passar quebra de linha, espaço e `$(`: na F87 s4, o DESIGN não limitava a forma do id, e o conserto saiu em 2 partes (o prefixo na rodada 1 da revisão, o nome da tabela na 5). **Do instead:** já no DESIGN, limite todo id a `[A-Za-z0-9][A-Za-z0-9._-]*` na leitura, deixe fora da lista o que não casa, tire os caracteres de controle (ESC e C1) dos textos livres que vão ao terminal e teste com espaço, `$(`, quebra de linha e ESC. → ficha: — · promovido_para: —
+LM-014 ajudou+1
+LM-015 ajudou+1
+LM-017 ajudou+1
+LM-042 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-037 ajudou+1
+LM-053 ajudou+1
+LM-038 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-009 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-016 ajudou+1
+LM-018 ajudou+1
+LM-034 ajudou+1
+LM-037 ajudou+1
+LM-042 ajudou+1
+LM-089 ajudou+1
+LM-081 ajudou+1
+REFINE LM-051 :: O `test_f16w2_saida` procura à letra a troca da saída para UTF-8, em 2 formas: no Python embutido de um `.sh` do pacote (heredoc `<<'PY'`), a linha `_sdd_c.reconfigure(…)` nos primeiros 1.200 caracteres; num `.py` do `MANIFEST.txt` com `__main__`, o laço `for _canal in (sys.stdout, sys.stderr):` como 1º comando do bloco. Trocar a saída de outro jeito, mesmo certo, reprova: na F27 só apareceu no Verify Gate inteiro (+28 min) e na F97 custou um ciclo do avaliador. **Do instead:** copie à letra o bloco de um script vizinho do mesmo tipo (no `.sh`, de `import sys as _sdd_sys` ao `pass`; no `.py`, o laço do `__main__` de `scripts/check-versions.py`) e rode `python3 -B -m unittest discover -s tests -p 'test_f16w2_saida.py'` antes do gate.
+ADD Reviews / harness :: sup: `release.yml` `deploy-do-sha.sh` `bateria-da-main.py` :: Desde a F97, a execução da main do `release.yml` pode terminar verde sem testar nem publicar, porque a execução da tag assumiu; o `deploy-do-sha.sh` com `--branch main` a lê como no ar. **Do instead:** numa versão com tag, confira a publicação com `bash sdd/bin/deploy-do-sha.sh --commit <sha> --workflow release.yml --branch vX.Y.Z` e veja a Release no ar; main verde não prova Release. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `release.yml` `needs` `deploy-espera-testes.py` :: No GitHub Actions, um job sem `if` próprio depende da cadeia inteira de `needs`: um job de entrada vermelho ou pulado pula também o job que publica, mesmo com os testes verdes. **Do instead:** no job que publica, exija `needs.<job>.result == 'success'` de cada teste, com `cancelled() == false`; com `!cancelled()` nesse job, o `deploy-espera-testes.py` responde NAO (medido na F97). → ficha: — · promovido_para: —
+LM-091 ajudou+1
+LM-092 ajudou+1
+LM-053 ajudou+1
+LM-038 ajudou+1
+LM-061 ajudou+1
+LM-037 ajudou+1
+LM-003 ajudou+1
+LM-012 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-062 ajudou+1
+LM-088 ajudou+1
+LM-062 mordeu+1
+ADD Reviews / harness :: sup: `PLACEHOLDER` `validate_kb.py` `marcação por preencher` :: Padrão feito para achar marcação por preencher em prosa livre não serve para validar campo estruturado: ele deixa passar de propósito o que é ambíguo no texto (`{campo}`); na F93 s1, um campo obrigatório por preencher passou no validador e sustentou uma regra `confirmado`. **Do instead:** no campo estruturado, recuse qualquer par de chaves, sem mexer no padrão da prosa, e teste a marcação com e sem espaço. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-003 ajudou+1
+LM-011 ajudou+1
+LM-012 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-056 ajudou+1
+LM-061 ajudou+1
+LM-088 ajudou+1
+LM-038 ajudou+1
+REFINE LM-028 :: Um juiz por expressão regular de comportamento de LLM erra nos dois sentidos e cada ajuste depois de ver o resultado abre o caso vizinho: na F17c, o juiz do build foi ajustado 4 vezes; alargado para reconhecer uma resposta certa, passou a aprovar uma instrução ao aluno ("1. Abra a pasta …"); a negação por frase calou "não tenho pasta, mas implementei"; e o avaliador de contexto novo achou 9 furos lendo as conversas; na F93 s2, o `conferir.py` lia ao pé da letra e acusou resposta certa escrita de outro jeito (linha sem negrito, "os 10 têm o mesmo teor"). **Do instead:** o juiz por regex é triagem, não veredito: um leitor em contexto novo julga as conversas pelo critério em prosa; o juiz procura o sentido no mesmo parágrafo (o que, onde e o que foi feito), não a frase exata; todo ajuste entra com um caso que passa e um parecido que reprova no autoteste, e a negação vale por oração (vírgula, "mas"), não por frase. → ficha: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-009 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-045 ajudou+1
+LM-080 ajudou+1
+LM-089 ajudou+1
+ADD Reviews / harness :: sup: `publish-gate.yml` `papel-sem-bateria.py` `gh run list` `skipped` :: Desde a F104, uma execução verde do `publish-gate.yml` na main pode não ter rodado teste nenhum: quando o push é só papel da fila, os três jobs de teste saem `skipped` e a execução termina com o resultado da varredura dos documentos. **Do instead:** para saber se um commit de código passou, abra a execução do push que o levou e confira o job `gate` com `success`; `skipped` não é verde. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `rglob` `os.walk` `MANIFEST.txt` `test_f17_textos` :: Teste que varre o repositório inteiro lê também a fila e os documentos: um termo escrito na fila reprova o próximo push de código, que pode ser de outra pessoa, porque o push só de papel não roda os testes (F104). **Do instead:** teste que promete conferir o pacote percorre a lista do `MANIFEST.txt`, e não a pasta. → ficha: — · promovido_para: —
+[exit=0]
+
+$ cat lote-inv.txt
+- [INV-005] estado=humano origem=LM-062 :: Expressão regular que lê ou valida dado só entra com a lista escrita das formas que o dado pode ter e um teste por forma, com uma forma que tem de passar e uma que tem de ser recusada · por quê: a forma esquecida passa em silêncio; na F32, cada uma das 5 rodadas de revisão achou uma forma nova, e na F93 s1 um campo por preencher sem espaço nas chaves passou no validador e sustentou uma regra `confirmado` · motivo: máquina confere que os testes existem, mas saber se a lista de formas está completa exige conhecer o dado e a sintaxe dele
+[exit=0]

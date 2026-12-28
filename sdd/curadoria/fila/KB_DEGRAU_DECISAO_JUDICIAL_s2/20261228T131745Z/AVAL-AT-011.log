@@ -1,3 +1,0 @@
-$ python3 -B casos/conferir.py; python3 -B casos/conferir.py --autoteste | tail -1
-RESULTADO: VERDE — 6 casos, 18 execuções, 0 falha(s)
-RESULTADO: AUTOTESTE VERDE — 48 defeitos e 1 caso bom, 0 falha(s)

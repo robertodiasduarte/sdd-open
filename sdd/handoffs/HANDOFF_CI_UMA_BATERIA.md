@@ -31,7 +31,7 @@
 6. 🐛 Modelos sem preço na tabela de custo: `claude-haiku-5-5` e `claude-opus-5-6`.
 7. Lint, landmines, drift, testes do diff e smokes pulados: o repositório do pacote não tem `sdd/config.yaml`.
 8. ℹ️ Conferência do app publicado não rodou nesta publicação (sem APP_PUBLICADO.md).
-9. **Curadoria: na fila** (`sdd/curadoria/fila/CI_UMA_BATERIA/`), com 2 candidatos.
+9. ✅ ~~Curadoria na fila~~ — julgada no lote de 2026-12-28: os 2 candidatos viraram lições em `sdd/playbook.md`; prova em `sdd/reports/evidence/LOTE_20261228/`.
 
 Veredito 0d: 🟡 CONCERNS (itens 1 a 7); nada WAIVED.
 
