@@ -9,11 +9,11 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | ▶ em andamento: a base da s1 está escrita na branch `kb-irpf`, fora da main, já ajustada à s1 da F93 (v2.73.0), com as fichas das soluções de consulta e das decisões de tribunal. Define, Design e Build prontos; o Verify Gate espera só o nome de quem confirma 4 conferências. A publicação espera a s3 da F93 |
+| **Status** | ▶ em andamento: a base da s1 está escrita na branch `kb-irpf`, fora da main, já ajustada à s1 da F93 (v2.73.0), com as fichas das soluções de consulta e das decisões de tribunal. Define, Design e Build prontos, com o Verify Gate verde. A publicação espera a s3 da F93 |
 | **Última sessão** | 2026-12-28 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (nasceu de origin/main e53fb4a5; base em 53329391) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/features/DESIGN_SDD_IRPF.md` · `scripts/kb-frescor.py` · `sdd/reports/BUILD_REPORT_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md` · `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md` |
-| **Verify Gate** | vermelho por um motivo só: `Quem conferiu` está `PENDENTE` nos 4 assuntos de "O que ainda pode mudar". O resto do comando está verde em 2026-12-28 |
+| **Verify Gate** | verde em 2026-12-28 (`sdd/reports/evidence/SDD_IRPF/GATE.log`). Volta a reprovar 7 dias depois da última conferência, de propósito |
 
 ## Feito
 
@@ -33,7 +33,7 @@
 3. ~~Dar ficha às soluções de consulta~~: feito em 2026-12-28.
 4. ~~Catalogar as decisões do STF e do STJ~~: feito em 2026-12-28.
 5. ~~Fazer o Design e o Build da s1~~: feito em 2026-12-28.
-6. **Roberto confirmar as 4 conferências** e o critério dos centavos. O nome entra em `Quem conferiu` no `index.md` e, na linha de cada assunto, numa entrada `lint` nova do `log.md`.
+6. ~~Roberto confirmar as 4 conferências e o critério dos centavos~~: feito em 2026-12-28.
 7. **Passar a base pelo modo Pesquisar da `sdd-kb` 2.5.0, depois da s3 da F93** (DEC-7 da F93, 2026-12-28): a lista de candidatos vai ao Roberto antes de gravar.
 8. **Publicar pela `sdd-release`, depois da s3 da F93.** No dia, refazer as 4 conferências, trazer a main e revisar a versão final.
 9. **Seguir para a s2** (a skill): o motor comum precisa aprender os filtros de residência e rendimentos e a conferir CPF antes de chamar o revisor.
@@ -45,7 +45,7 @@
 - [x] Fichas das soluções de consulta
 - [x] Decisões de tribunal catalogadas, com ficha
 - [x] Design e Build da s1
-- [ ] As 4 conferências confirmadas por uma pessoa
+- [x] As 4 conferências confirmadas por uma pessoa
 - [ ] Base passada pelo modo Pesquisar da `sdd-kb` 2.5.0 (DEC-7 da F93)
 - [ ] s1 publicada
 - [ ] s2, s3 e s4 publicadas
@@ -61,7 +61,7 @@
 - Edite a base à mão. Ela nasceu de geradores temporários, que não foram guardados.
 - Depois de editar, rode o `rule-map` e ajuste `N_REGRAS` no teste, se o número de regras mudar.
 - Rode os testes com `python3 -B`, como o CI. Sem o `-B`, um `__pycache__` dentro da skill reprova o `test_f66_abertura.py`.
-- Centavos: a decisão de arredondar veio antes de lidas a Lei 9.069/1995 e o manual do eSocial, que apontam para o corte. Se o critério mudar, mudam o `index.md`, `PAG-QUOTAS`, a receita do IRRF e a função `cent` do teste.
+- Centavos: o Roberto manteve o arredondamento em 2026-12-28, sabendo que a Lei 9.069/1995 e o manual do eSocial apontam para o corte. Se o critério mudar, mudam o `index.md`, `PAG-QUOTAS`, a receita do IRRF e a função `cent` do teste.
 - A cópia do `sabotagem.sh` não leva `sdd/kb`: use `-k` com testes que não leem a base.
 - O Roberto é o curador, não o contador. Nunca grave uma entrada "revisar" no `log.md`.
 
@@ -82,6 +82,7 @@
 - 2026-12-28 — Lista de 18 decisões e atos da PGFN aprovada pelo Roberto, com a base mantendo a data da lei para os lucros de 2025.
 - 2026-12-28 — Main trazida para a branch (sdd-kb 2.5.0) e Define da s1 fechado. Decisões do Roberto: conferência de até 7 dias na publicação, com um registro por assunto; centavos arredondados, com a sobra na primeira quota; revisão NBC dispensada.
 - 2026-12-28 — Pipeline autônomo do Design até a publicação (OK do Roberto). Build concluído e branch enviada, sem PR; parou na confirmação das 4 conferências e na s3 da F93.
+- 2026-12-28 — Roberto confirmou as 4 conferências e manteve o arredondamento dos centavos. Verify Gate verde.
 
 ## Recomendações
 
@@ -94,7 +95,7 @@
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open.
 
-Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao, já escrita (242 regras) na branch kb-irpf, fora da main, e ajustada à s1 da F93. Define, Design e Build prontos; falta a pessoa confirmar as 4 conferências. As 11 regras apoiadas só em orientação ou solução regional já foram revistas, e 25 soluções de consulta e 18 decisões de tribunal e atos da PGFN já têm ficha.
+Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao, já escrita (242 regras) na branch kb-irpf, fora da main, e ajustada à s1 da F93. Define, Design e Build prontos, com o Verify Gate verde em 2026-12-28. As 11 regras apoiadas só em orientação ou solução regional já foram revistas, e 25 soluções de consulta e 18 decisões de tribunal e atos da PGFN já têm ficha.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/features/BRAINSTORM_SDD_IRPF.md, .agents/skills/sdd-kb/SKILL.md e .agents/skills/sdd-kb/references/normativo.md.
 

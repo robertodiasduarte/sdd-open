@@ -100,3 +100,12 @@
 - fonte: Lei 9.250/1995, art. 4º, VI e § 2º; Lei 7.713/1988, art. 6º, XV; IN 1.500, art. 52; Perguntas e Respostas 2026, pergunta 018
 - conteúdo que mudou: DED-MENSAL-LISTA dava a entender que o simplificado mensal substitui a isenção dos 65 anos, e ISEN-65-ANOS dizia o contrário; as duas agora dizem que não substitui, com a dúvida escrita no índice
 - dúvida nova no índice: o redutor de 2026 na participação nos lucros, que TRAB-PLR já não aplicava
+
+## [2026-12-28] lint | Conferências do que ainda pode mudar confirmadas pelo curador
+
+- Liminar dos lucros de 2025: sem mudança, confirmado por Roberto Dias Duarte
+- Medida provisória das apostas: sem mudança, confirmado por Roberto Dias Duarte
+- Instrução da tributação mínima: sem mudança, confirmado por Roberto Dias Duarte
+- Instrução da declaração do exercício 2027: sem mudança, confirmado por Roberto Dias Duarte
+- como foi: o agente de IA abriu as fontes, e o curador confirmou os resultados que recebeu; as duas instruções foram procuradas pela ementa dos atos publicados de 10 a 28/12/2026
+- centavos: o critério de arredondar fica mantido por Roberto Dias Duarte, depois de avisado de que a Lei 9.069/1995 e o manual do eSocial apontam para o corte

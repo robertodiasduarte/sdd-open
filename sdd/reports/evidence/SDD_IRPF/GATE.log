@@ -5,16 +5,26 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md
    │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 242 rule(s), 105 source(s), 19 table(s), 13 case(s))
    │ .............................................................
    │ ----------------------------------------------------------------------
-   │ Ran 61 tests in 3.222s
+   │ Ran 61 tests in 2.260s
    │ 
    │ OK
-   │ 🛑 Liminar dos lucros de 2025: falta a pessoa que conferiu (está 'PENDENTE')
-   │ 🛑 Medida provisória das apostas: falta a pessoa que conferiu (está 'PENDENTE')
-   │ 🛑 Instrução da tributação mínima: falta a pessoa que conferiu (está 'PENDENTE')
-   │ 🛑 Instrução da declaração do exercício 2027: falta a pessoa que conferiu (está 'PENDENTE')
-   │ RESULTADO: REPROVADO
-   │ → confira cada assunto na fonte, atualize a tabela e o log.md e rode de novo.
-🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
-RESULTADO: VERMELHO
-→ corrija o que o comando acima apontou e rode de novo.
-[exit=2]
+   │ ✅ o que ainda pode mudar em irpf-legislacao foi conferido há 7 dias ou menos
+   │ RESULTADO: VERDE
+   │ → siga.
+   │ .............................................................................................................................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 173 tests in 56.220s
+   │ 
+   │ OK
+   │ .............................................................................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 125 tests in 76.066s
+   │ 
+   │ OK
+   │ ✅ documentos do repositório: 7987 arquivo(s), nada achado.
+   │ RESULTADO: VERDE
+   │ → siga.
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

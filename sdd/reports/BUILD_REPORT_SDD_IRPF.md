@@ -1,7 +1,7 @@
 # BUILD REPORT: SDD_IRPF (F103 s1)
 
 > A base `irpf-legislacao` ganha a conferência do que ainda pode mudar, o critério dos centavos e testes alinhados aos 12 critérios do
-> DEFINE. Tudo está pronto, menos a confirmação de uma pessoa em 4 conferências, que o Verify Gate exige.
+> DEFINE. Verify Gate verde em 2026-12-28; a publicação espera a s3 da F93.
 
 ## Metadata
 
@@ -12,7 +12,7 @@
 | **Author** | build-agent |
 | **DEFINE** | [DEFINE_SDD_IRPF.md](../features/DEFINE_SDD_IRPF.md) (12 ATs) |
 | **DESIGN** | [DESIGN_SDD_IRPF.md](../features/DESIGN_SDD_IRPF.md) (1.2) |
-| **Status** | Blocked |
+| **Status** | Complete |
 
 ---
 
@@ -90,7 +90,7 @@ revisão do DESIGN: dispensável (2 arquivo(s) novo(s), sem superfície de segur
 | 1 | sabotagens | a cópia do pacote não leva `sdd/kb` | desvio aprovado [auto] | comandos com `-k` (DESIGN 1.1) |
 | 2 | `alcance.json` | 10 regras cujo título nomeia dois rendimentos ficavam escondidas de quem marca só um | defeito, achado da revisão | 9 famílias novas e um teste que olha todas as regras |
 | 3 | `DED-MENSAL-LISTA`, `ISEN-65-ANOS` | uma regra contradizia a outra sobre o simplificado mensal | defeito, achado da revisão | as duas acertadas, e a dúvida da lei no índice |
-| 4 | centavos | a decisão de arredondar foi tomada antes de lidas a Lei 9.069/1995 e o manual do eSocial, que apontam para o corte | **a confirmar com o Roberto** | critério mantido, com a divergência escrita no índice |
+| 4 | centavos | a decisão de arredondar foi tomada antes de lidas a Lei 9.069/1995 e o manual do eSocial, que apontam para o corte | confirmado pelo Roberto em 2026-12-28, já com as duas fontes à vista | critério mantido, com a divergência escrita no índice |
 
 ---
 
@@ -172,7 +172,6 @@ nenhum
 
 | Blocker | Required Action | Owner |
 |---------|-----------------|-------|
-| as 4 conferências de "O que ainda pode mudar" estão com `PENDENTE` em "Quem conferiu" | ver os 4 resultados e confirmar; o nome entra na tabela e numa entrada `lint` do log | Roberto |
 | a publicação espera a s3 da F93 (os revisores aprendem a ler ficha e fonte de apoio) | construir a s3 da F93; no dia da publicação, refazer as 4 conferências | Roberto |
 
 ---
@@ -204,23 +203,23 @@ O `Antes` roda os testes desta fatia na `origin/main`, que não tem a base. O AT
 | AT-011 | The system **shall continue to** passar os testes das bases e dos revisores NBC e RTC sem mudança neles, e o funil dos dois **shall continue to** não listar regra de `irpf-legislacao` | `evidence/SDD_IRPF/AT-011.antes.log` | true | `evidence/SDD_IRPF/AT-011.log` |
 | AT-012 | **If** a base não diz como o valor calculado vai ao centavo e em qual quota entra o centavo que sobra, com a fonte oficial lida ou, na falta dela, em "Pontos que as normas lidas não resolvem" do `index.md` com o critério adotado (arredondar o valor final do imposto, meio centavo para cima; sobra na primeira quota), **then** a conferência da base **shall** reprovar; **if** um caso é calculado em ponto flutuante ou com outro critério, **then** o teste **shall** reprovar (base de R$ 5.350,50 na tabela mensal desde mai./2025 ⇒ R$ 562,66, e não R$ 562,65; R$ 1.000,00 em 3 quotas ⇒ R$ 333,34 + 333,33 + 333,33) | `evidence/SDD_IRPF/AT-012.antes.log` | true | `evidence/SDD_IRPF/AT-012.log` · `evidence/SDD_IRPF/AT-012.sabotagem.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 2 · `evidence/SDD_IRPF/GATE.log`. Para no `kb-frescor.py`, só pela pessoa que falta nas
-4 conferências. As outras partes do comando, rodadas à parte, estão verdes.
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/SDD_IRPF/GATE.log`, depois que o Roberto confirmou
+as 4 conferências.
 
 ---
 
 ## Final Status
 
-### Overall: ❌ BLOCKED
+### Overall: ✅ COMPLETE
 
 - [x] As 10 tarefas do manifest concluídas
 - [x] Todo `true` com evidência lida
 - [x] Revisão externa do código: PRONTO
-- [ ] Verify Gate verde: falta a confirmação da pessoa
+- [x] Verify Gate verde, com as 4 conferências confirmadas pelo Roberto
 - [ ] Publicação: espera a s3 da F93
 
 ---
 
 ## Next Step
 
-O Roberto confirma as 4 conferências; o Verify Gate roda de novo. Depois da s3 da F93, `sdd-release`.
+Depois da s3 da F93: passar a base pelo modo Pesquisar (DEC-7 da F93), refazer as 4 conferências, revisar a versão final e `sdd-release`.
