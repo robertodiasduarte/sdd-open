@@ -93,3 +93,10 @@
 
 - arquivos: alcance.json (9 famílias novas)
 - conteúdo que mudou: regra cujo título nomeia dois rendimentos aparece para quem marca qualquer um deles; antes, a de criptoativos no País, por exemplo, ficava escondida de quem marcava só ganho de capital
+
+## [2026-12-28] ingerir | Isenção dos 65 anos no cálculo mensal e outros acertos da revisão externa
+
+- arquivos: rules/DED-MENSAL-LISTA.md, rules/ISEN-65-ANOS.md, rules/TRAB-PLR.md, rules/CLEAO-EXTERIOR.md e index.md
+- fonte: Lei 9.250/1995, art. 4º, VI e § 2º; Lei 7.713/1988, art. 6º, XV; IN 1.500, art. 52; Perguntas e Respostas 2026, pergunta 018
+- conteúdo que mudou: DED-MENSAL-LISTA dava a entender que o simplificado mensal substitui a isenção dos 65 anos, e ISEN-65-ANOS dizia o contrário; as duas agora dizem que não substitui, com a dúvida escrita no índice
+- dúvida nova no índice: o redutor de 2026 na participação nos lucros, que TRAB-PLR já não aplicava

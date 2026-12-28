@@ -80,7 +80,7 @@ class Frescor(unittest.TestCase):
                 self.reprova("Liminar: data", linha(quando=quando))
 
     def test_sem_pessoa_reprova(self):
-        for quem in ("", "—", "PENDENTE", "PENDENTE DE REVISÃO", "a confirmar", "N/A", "Claude", "agente de IA", "GPT-6",
+        for quem in ("", "—", "PENDENTE", "PENDENTE DE REVISÃO", "a confirmar", "N/A", "null", "ninguém", "Claude", "agente de IA", "GPT-6",
                      "Codex", "Gemini"):
             with self.subTest(quem=quem):
                 self.reprova("Liminar: falta a pessoa", linha(quem=quem))
@@ -119,11 +119,28 @@ class Frescor(unittest.TestCase):
 
     def test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova(self):
         for log, falta in (("## [2027-03-05] ingerir | x\n\n- Liminar, por Fulana de Tal\n", "não está no log.md"),
-                           ("## [2027-03-05] lint | x\n\n- Liminar\n", "não diz quem conferiu"),
+                           ("## [2027-03-05] lint | x\n\n- Liminar\n", "não diz que Fulana"),
                            ("## [2027-03-05] lint | x\n\n- Liminar\n\n## [2027-03-05] lint | y\n\n- Bets, por Fulana de Tal\n",
-                            "não diz quem conferiu")):
+                            "não diz que Fulana")):
             with self.subTest(log=log):
                 self.reprova(falta, log=log)
+
+    def test_pessoa_confirma_em_outro_dia_sem_mexer_no_log(self):
+        antes = "## [2027-03-05] lint | x\n\n- Liminar\n\n"
+        self.assertEqual(self.problemas(log=antes + "## [2027-03-08] lint | Confirmação\n\n- Liminar, por Fulana de Tal\n"), [])
+        for data in ("2027-03-04", "2027-03-11"):  # antes da conferência ou no futuro não vale
+            with self.subTest(data=data):
+                self.reprova("não diz que Fulana", log=antes + f"## [{data}] lint | y\n\n- Liminar, por Fulana de Tal\n")
+
+    def test_ficha_sem_o_campo_ou_fora_do_utf8_reprova(self):
+        ficha = self.base / "fontes" / "fichas" / "STF-X.md"
+        for conteudo, falta in ((b"---\nreconferir-em: 2027-01-05\n---\n", "falta o campo reconferir_em"),
+                                ("reconferir_em: null\nsituação\n".encode("latin-1"), "ficha ilegível")):
+            with self.subTest(falta=falta):
+                self.gravar(linha())
+                ficha.write_bytes(conteudo)
+                self.assertEqual(len(p := self.mod.conferir(self.base, 7, HOJE)), 1, p)
+                self.assertIn(f"STF-X: {falta}", p[0])
 
     def test_linha_com_coluna_a_menos_reprova(self):
         self.reprova("5 colunas", linha() + "| Bets | 2027-03-05 | Fulana de Tal |\n")

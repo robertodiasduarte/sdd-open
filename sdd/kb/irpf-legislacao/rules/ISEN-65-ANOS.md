@@ -23,4 +23,4 @@ São isentos, até R$ 1.903,98 por mês, os proventos de aposentadoria, reserva,
 
 ## Como esta base aplica
 
-A isenção soma-se à faixa zero da tabela e não é trocada pelo desconto simplificado. O valor não acompanhou as mudanças da tabela em 2025 e 2026. Não alcança salário nem aluguel da mesma pessoa. Só vale para o residente (Perguntas e Respostas 2026, pergunta 174).
+A isenção soma-se à faixa zero da tabela e não é trocada pelo desconto simplificado: R$ 7.000,00 em junho de 2025, sem outra dedução, dão base de 7.000,00 − 1.903,98 − 607,20 = R$ 4.488,82. No cálculo mensal, é leitura desta base (ver "Isenção dos 65 anos" no [índice](../index.md)). O valor não acompanhou as mudanças da tabela em 2025 e 2026. Não alcança salário nem aluguel da mesma pessoa. Só vale para o residente (Perguntas e Respostas 2026, pergunta 174).

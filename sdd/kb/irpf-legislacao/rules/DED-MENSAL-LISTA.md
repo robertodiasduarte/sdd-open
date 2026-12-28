@@ -23,4 +23,4 @@ Da base mensal da retenção deduzem-se: pensão alimentícia do direito de fam�
 
 ## Como esta base aplica
 
-A lista é fechada: despesa médica e instrução **não** entram na base mensal, só na declaração anual. O livro-caixa entra no carnê-leão, e não na retenção pela fonte. A alternativa a toda a lista é o desconto simplificado: ver [DED-SIMPLIF-MENSAL-2025-MAI](DED-SIMPLIF-MENSAL-2025-MAI.md).
+A lista é fechada: despesa médica e instrução **não** entram na base mensal, só na declaração anual. O livro-caixa entra no carnê-leão, e não na retenção pela fonte. A alternativa às deduções é o desconto simplificado: ver [DED-SIMPLIF-MENSAL-2025-MAI](DED-SIMPLIF-MENSAL-2025-MAI.md). A parcela dos 65 anos é rendimento isento: sai da base antes, e o simplificado não a substitui. O art. 4º, § 2º, lido ao pé da letra, permitiria o contrário (ver "Isenção dos 65 anos" no [índice](../index.md)).

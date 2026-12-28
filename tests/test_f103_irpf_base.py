@@ -273,7 +273,9 @@ class AT004Rastros(unittest.TestCase):
         self.assertEqual(RTC.conferir_rastros(BASE), [])
 
     def test_fixtures_reprovam(self):
-        rastros = {"caminho": "/" + "Users/fulano/base", "cpf": "111.444.777" + "-35"}  # montados aqui, fora do texto
+        # montados aqui, fora do texto; o nome do repositório privado tem prova própria em test_f87_rtc_bases.py
+        rastros = {"caminho": "/" + "Users/fulano/base", "cpf": "111.444.777" + "-35",
+                   "cnpj": RTC._formata_cnpj(RTC._cnpj_com_dv("11222333" + "0001"))}
         for nome, rastro in rastros.items():
             with self.subTest(rastro=nome), tempfile.TemporaryDirectory() as tmp:
                 (Path(tmp) / "nota.md").write_text(f"exemplo: {rastro}\n", encoding="utf-8")
@@ -415,6 +417,15 @@ class AT009Decisoes(unittest.TestCase):
             t = (BASE / "rules" / f"{r}.md").read_text(encoding="utf-8")
             self.assertIn("STF-ADI-7912-MC", campo(t, "conflito_com"))
             self.assertIn("31/01/2026", t)
+
+
+class AT007Isencao65Anos(unittest.TestCase):
+    def test_exemplo_da_regra(self):
+        caso = {"regra": "ISEN-65-ANOS", "data_fato": "2025-06-10",
+                "entrada": {"rendimento": D("7000.00"), "exclusoes": D("1903.98"), "deducoes_legais": D(0)}}
+        self.assertEqual(calcular(caso)["base"], D("4488.82"))
+        self.assertIn("R$ 4.488,82", (BASE / "rules" / "ISEN-65-ANOS.md").read_text(encoding="utf-8"))
+        self.assertIn("o simplificado não a substitui", (BASE / "rules" / "DED-MENSAL-LISTA.md").read_text(encoding="utf-8"))
 
 
 class AT007PrecoCondicional(unittest.TestCase):

@@ -9,7 +9,7 @@ test_nenhum_numero_lido_em_ponto_flutuante (test_f103_irpf_base.AT012Centavos.te
 test_sobra_na_primeira_quota (test_f103_irpf_base.AT012Centavos.test_sobra_na_primeira_quota) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.009s
+Ran 8 tests in 0.006s
 
 OK
 [exit=0]

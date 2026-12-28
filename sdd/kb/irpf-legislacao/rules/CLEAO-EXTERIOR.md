@@ -23,4 +23,4 @@ Rendimentos de aplicações financeiras no exterior e lucros e dividendos de ent
 
 ## Como esta base aplica
 
-A IN 1.500, art. 53, II, ainda cita "lucros e dividendos" do exterior no carnê-leão. A lei é posterior, e a própria IN, no art. 78-A, manda declará-los à parte: esta base adota a lei. O detalhe fica na família `EXT`, ainda não escrita.
+A IN 1.500, art. 53, II, ainda cita "lucros e dividendos" do exterior no carnê-leão. A lei é posterior, e a própria IN, no art. 78-A, manda declará-los à parte: esta base adota a lei. O detalhe está na família `EXT`: ver [EXT-APLICACOES](EXT-APLICACOES.md) e [EXT-CONTROLADAS](EXT-CONTROLADAS.md).

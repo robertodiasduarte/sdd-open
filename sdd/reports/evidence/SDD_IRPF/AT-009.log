@@ -8,7 +8,7 @@ test_toda_solucao_tem_ficha (test_f103_irpf_base.AT009Fichas.test_toda_solucao_t
 test_pagina_da_receita_e_orientacao_e_nao_confirma (test_f103_irpf_base.AT009Orientacao.test_pagina_da_receita_e_orientacao_e_nao_confirma) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.047s
+Ran 7 tests in 0.056s
 
 OK
 [exit=0]

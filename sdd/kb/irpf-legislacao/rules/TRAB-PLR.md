@@ -23,4 +23,4 @@ A participação dos trabalhadores nos lucros ou resultados é tributada exclusi
 
 ## Como esta base aplica
 
-A única dedução prevista é a pensão alimentícia que corresponda a esse rendimento. Dependente, INSS e desconto simplificado não entram. A lei liga o redutor de 2026 à incidência mensal e ao 13º, sem citar a participação nos lucros: esta base entende que ele não se aplica aqui. Participação paga a sócio ou administrador não segue esta regra: vai para a tabela mensal (IN 1.500, art. 22, VII).
+A única dedução prevista é a pensão alimentícia que corresponda a esse rendimento. Dependente, INSS e desconto simplificado não entram. A lei liga o redutor de 2026 à incidência mensal e ao 13º, sem citar a participação nos lucros: esta base entende que ele não se aplica aqui (ver "Redutor de 2026 na participação nos lucros" no [índice](../index.md)). Participação paga a sócio ou administrador não segue esta regra: vai para a tabela mensal (IN 1.500, art. 22, VII).

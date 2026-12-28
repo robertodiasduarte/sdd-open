@@ -7,8 +7,9 @@ Uso:
   kb-frescor.py <base> --dias N [--hoje AAAA-MM-DD]
       Lê a tabela da seção "O que ainda pode mudar" do index.md (Assunto | Conferido em | Quem conferiu | Fonte
       consultada | Resultado) e reprova o registro com campo vazio, data impossível, futura ou com mais de N dias, sem
-      nome de pessoa, sem endereço da fonte, com resultado fora da forma ("sem mudança…" ou "mudou: o quê") ou sem a
-      entrada `lint` da mesma data no log.md com o assunto e a pessoa. Reprova também a ficha com `reconferir_em` vencido.
+      nome e sobrenome de pessoa, sem endereço da fonte, com resultado fora da forma ("sem mudança…" ou "mudou: o quê"),
+      sem a entrada `lint` da mesma data no log.md com o assunto, ou sem uma entrada `lint` dessa data em diante com o
+      assunto e a pessoa. Reprova também a ficha com `reconferir_em` vencido, ausente ou ilegível.
       Exit 0 = pode publicar · 1 = reprovado, uma linha por problema · 64 = uso.
 
 O script prova que o registro está completo, não que a pessoa abriu a fonte. Python >= 3.9, só a biblioteca padrão.
@@ -25,7 +26,8 @@ EXIT_OK, EXIT_REPROVADO, EXIT_USO = 0, 1, 64
 SECAO = "O que ainda pode mudar"
 COLUNAS = ("assunto", "quando", "quem", "fonte", "resultado")
 VAZIOS = ("", "-", "–", "—", "pendente")
-RE_MARCADOR = re.compile(r"\b(pendente|confirmar|definir|preencher|n/a)\b", re.I)
+RE_MARCADOR = re.compile(r"\b(pendente|confirmar|definir|preencher)\b", re.I)
+RE_NOME = re.compile(r"[^\W\d_][\w'’.-]*(\s+[^\W\d_][\w'’.-]*)+")  # ao menos duas palavras: nome e sobrenome
 RE_DATA = re.compile(r"\d{4}-\d{2}-\d{2}")
 RE_IA = re.compile(r"\b(ia|ai|agente|claude|codex|chatgpt|gpt|gemini|copilot|llm)\b", re.I)
 RE_URL = re.compile(r"https://[^\s/|)]+\.[^\s|)]+")
@@ -44,8 +46,8 @@ def data_real(texto: str) -> dt.date | None:
 
 
 def e_pessoa(quem: str) -> bool:
-    """Se o texto pode ser o nome de uma pessoa: nem vazio, nem marcador de pendência, nem agente de IA."""
-    return quem.lower() not in VAZIOS and not RE_MARCADOR.search(quem) and not RE_IA.search(quem)
+    """Se o texto pode ser o nome e o sobrenome de uma pessoa: nem marcador de pendência, nem agente de IA."""
+    return bool(RE_NOME.fullmatch(quem)) and not RE_MARCADOR.search(quem) and not RE_IA.search(quem)
 
 
 def registros(index: str) -> tuple[list[dict[str, str]], list[str]]:
@@ -66,11 +68,11 @@ def registros(index: str) -> tuple[list[dict[str, str]], list[str]]:
     return regs, problemas
 
 
-def conferencias_no_log(log: str, quando: str) -> list[str]:
-    """O texto, em minúsculas, de cada entrada `lint` do log naquela data."""
+def conferencias_no_log(log: str, assunto: str, de: str, ate: str) -> list[tuple[str, str]]:
+    """(data, texto em minúsculas) de cada entrada `lint` do log que cita o assunto, entre as duas datas."""
     partes = RE_ENTRADA.split(log)
-    return [corpo.lower() for data, operacao, corpo in zip(partes[1::3], partes[2::3], partes[3::3])
-            if (data, operacao) == (quando, "lint")]
+    return [(data, corpo.lower()) for data, operacao, corpo in zip(partes[1::3], partes[2::3], partes[3::3])
+            if operacao == "lint" and de <= data <= ate and assunto.lower() in corpo.lower()]
 
 
 def conferir_registro(reg: dict[str, str], log: str, dias: int, hoje: dt.date) -> list[str]:
@@ -84,11 +86,12 @@ def conferir_registro(reg: dict[str, str], log: str, dias: int, hoje: dt.date) -
             problemas.append(f"{nome}: data futura ({quando})")
         if idade > dias:
             problemas.append(f"{nome}: conferido há {idade} dias; o limite é {dias}")
-        entradas = [e for e in conferencias_no_log(log, reg["quando"]) if nome.lower() in e]
-        if not entradas:
+        # o log só cresce: a pessoa pode confirmar num dia posterior, em entrada nova, sem mexer na da conferência
+        entradas = conferencias_no_log(log, nome, reg["quando"], max(hoje, quando).isoformat())
+        if not any(data == reg["quando"] for data, _ in entradas):
             problemas.append(f"{nome}: a conferência de {quando} não está no log.md")
-        elif e_pessoa(reg["quem"]) and not any(reg["quem"].lower() in e for e in entradas):
-            problemas.append(f"{nome}: a entrada de {quando} no log.md não diz quem conferiu ({reg['quem']})")
+        elif e_pessoa(reg["quem"]) and not any(reg["quem"].lower() in texto for _, texto in entradas):
+            problemas.append(f"{nome}: o log.md não diz que {reg['quem']} conferiu, de {quando} em diante")
     if not e_pessoa(reg["quem"]):
         problemas.append(f"{nome}: falta a pessoa que conferiu (está {reg['quem']!r})")
     if not RE_URL.search(reg["fonte"]):
@@ -101,8 +104,15 @@ def conferir_registro(reg: dict[str, str], log: str, dias: int, hoje: dt.date) -
 def conferir_fichas(base: Path, hoje: dt.date) -> list[str]:
     problemas = []
     for arq in sorted((base / "fontes" / "fichas").glob("*.md")):
-        m = RE_RECONFERIR.search(arq.read_text(encoding="utf-8"))
-        valor = m.group(1) if m else ""
+        try:
+            m = RE_RECONFERIR.search(arq.read_text(encoding="utf-8"))
+        except UnicodeDecodeError:
+            problemas.append(f"{arq.stem}: ficha ilegível, não está em UTF-8")
+            continue
+        if m is None:
+            problemas.append(f"{arq.stem}: falta o campo reconferir_em (use null quando não há data)")
+            continue
+        valor = m.group(1)
         if valor in ("", "null"):
             continue
         ate = data_real(valor)

@@ -2,7 +2,7 @@ $ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT008
 test_todo_conflito_esta_no_indice (test_f103_irpf_base.AT008Conflitos.test_todo_conflito_esta_no_indice) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.008s
+Ran 1 test in 0.049s
 
 OK
 [exit=0]

@@ -3,7 +3,7 @@ test_exercicio_2026_e_renda_de_2025 (test_f103_irpf_base.AT006AnoCalendario.test
 test_exercicio_2027_fora_ate_haver_regra (test_f103_irpf_base.AT006AnoCalendario.test_exercicio_2027_fora_ate_haver_regra) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.072s
+Ran 2 tests in 0.035s
 
 OK
 [exit=0]

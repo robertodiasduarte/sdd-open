@@ -3,7 +3,7 @@ test_log_sem_revisao (test_f103_irpf_base.AT005DataBase.test_log_sem_revisao) ..
 test_pendente_e_data_base (test_f103_irpf_base.AT005DataBase.test_pendente_e_data_base) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.001s
+Ran 2 tests in 0.002s
 
 OK
 [exit=0]
