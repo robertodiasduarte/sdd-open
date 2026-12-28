@@ -30,7 +30,7 @@
 5. ✨ Ficha, colheita e relatórios (`sdd/handoffs/`, `sdd/curadoria/`, `sdd/reports/`) não são papel da lista: o commit de encerramento de uma frente ainda roda a bateria inteira.
 6. 🐛 Modelo sem preço na tabela de custo: `claude-opus-5-6`.
 7. Lint, landmines, drift, testes do diff e smokes pulados: slots vazios.
-8. **Curadoria: na fila** (`sdd/curadoria/fila/CI_PAPEL_SEM_BATERIA/`), com 2 candidatos.
+8. ✅ ~~Curadoria na fila~~ — julgada no lote de 2026-12-28: os 2 candidatos viraram lições em `sdd/playbook.md`; prova em `sdd/reports/evidence/LOTE_20261228/`.
 
 Veredito 0d: 🟡 CONCERNS (itens 1 a 7). WAIVED · classe=Verify Gate · finding=repetição do teste final na árvore juntada · motivo=a main ganhou só documentos depois do teste verde, 226 testes repetidos na árvore juntada e a bateria inteira roda no push · por=Roberto · data=2026-12-28
 
