@@ -55,3 +55,11 @@ revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 13 arq
 **Consertos do raio de impacto, na mesma leva** (`test_f93s2_at008_aviso_de_seguranca_dos_readmes` e o do AT-013, vermelhos antes): o aviso de
 segurança dos dois READMEs diz que a `sdd-kb` abre páginas oficiais quando a pessoa pede uma pesquisa; o checklist da `SKILL.md` e o molde do
 log citam a exceção da linha "Última pesquisa". O texto da skill mudou, então as 18 execuções são refeitas sobre ele.
+
+Rodada 2 sobre os consertos da rodada 1, com os mesmos modelos. Custo: US$ 0,1617.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | a revisão não recebe `sdd/reports`; o `conferir.py` está no commit 5b26e7f8, e o Verify Gate o chama pelo caminho, sem pular: arquivo ausente dá exit diferente de 0. O teste só pula no pacote instalado, que não leva evidência | nao | EXTERNAL_REVIEW_20261227-224001 | — |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=2 | `test_f93s2_at013_a_linha_guarda_as_lacunas` já exige as duas frases, e foi visto vermelho sem elas | nao | EXTERNAL_REVIEW_20261227-224001 | — |
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 16 arquivos (limiar 8))
