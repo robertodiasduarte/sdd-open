@@ -1,0 +1,42 @@
+{
+ "versao": 2,
+ "feature": "CI_PAPEL_SEM_BATERIA",
+ "define": "sdd/features/DEFINE_CI_PAPEL_SEM_BATERIA.md",
+ "gate_sha": "faa07303c2cf393dffca817977d427d2fdc9cdec67ea6f6cb5bd58bfd7525bf3",
+ "gate_cmd": "test -f tests/test_f104_papel_sem_bateria.py && for n in 1 2 3 4 5 6 7 8; do grep -q 'def test_at00'$n'_' tests/test_f104_papel_sem_bateria.py || { echo sem teste: AT-00$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v[0-9]*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && bash sdd/bin/docs-varredura.sh . && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f104_papel_sem_bateria.py' && SDD_TEST_BASH=/bin/bash SDD_OPEN_CHECK_UPDATES=0 /usr/bin/python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900",
+ "inicio": "518cce3bbeed30fd44e59e2925fdfdfde8a7951c",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        test -f tests/test_f104_papel_sem_bateria.py && for n in 1 2 3 4 5 6 7 8; do grep -q 'def test_at00'$n'_' tests/test_f104_papel_sem_bateria.py || { echo sem teste: AT-00$n; exit 1; }; done && /usr/bin/python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 --match 'v[0-9]*' origin/main) && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && bash sdd/bin/docs-varredura.sh . && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest discover -s tests -p 'test_f104_papel_sem_bateria.py' && SDD_TEST_BASH=/bin/bash SDD_OPEN_CHECK_UPDATES=0 /usr/bin/python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "8174735fd514999d3cdf2e83bb625611e46f7b95",
+   "exit": 0,
+   "log": "sdd/reports/evidence/CI_PAPEL_SEM_BATERIA/DRIVE-gate-r1.log",
+   "impressao": "faa07303c2cf393dffca817977d427d2fdc9cdec67ea6f6cb5bd58bfd7525bf3"
+  }
+ ],
+ "trocas_gate": [],
+ "recibos": [
+  "Lista de papel inclui também contas, investigações, apontamentos e TESE.md, porque o gravador os envia no mesmo commit; para desfazer, tire a pasta da lista em scripts/papel-sem-bateria.py",
+  "DEFINE_*.md guardado numa pasta da fila conta como código, porque test_f87_revisoes_automaticas.py mede todos eles; para desfazer, tire o (?!DEFINE_) da lista em scripts/papel-sem-bateria.py",
+  "test_f17_textos.py e test_seguranca_catalogo.py passam a ler só o MANIFEST.txt, porque liam a fila; sdd/kb, sdd/precos e GOVERNANCA_PADRAO.md, que não vão no pacote, saem dessas duas buscas; para desfazer, reverta 59816f73 e 71be0be7",
+  "Apagar papel, e código posto e tirado no mesmo push, rodam a bateria inteira: na dúvida, testa; para desfazer, aceite o estado D em papel_neutro",
+  "Roberto autorizou em 2026-12-28 rodar o teste final sem a proteção do rm no PATH, só nesse comando, por causa do test_python_resolver.Limpeza"
+ ],
+ "repeticao": {
+  "chave": "",
+  "n": 0
+ },
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 0 de 3.",
+ "parada_gate": "",
+ "avisou_paradas": false
+}
