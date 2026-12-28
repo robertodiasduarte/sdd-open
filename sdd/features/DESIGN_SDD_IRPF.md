@@ -294,7 +294,9 @@ N.A. — 1 camada; `layers:` vazio no projeto.
 | AT | Arquivo | Trocar | Por | O que o teste deve acusar |
 |---|---|---|---|---|
 | `AT-010` | `scripts/kb-frescor.py` | `if idade > dias:` | `if False:` | o registro de 8 dias passa |
-| `AT-012` | `tests/test_f103_irpf_base.py` | `ROUND_HALF_UP)  # o critério da base` | `ROUND_DOWN)  # o critério da base` | R$ 562,65 no lugar de R$ 562,66 |
+| `AT-012` | `tests/test_f103_irpf_base.py` | `ROUND_HALF_UP)  # o critério da base` | `ROUND_DOWN)  # o critério da base` | as 6 contas da pergunta 639 do guia em que cortar dá um centavo a menos |
+
+A cópia da sabotagem é a do pacote, sem `sdd/kb`: os comandos rodam só os testes que não leem a base (`-k Frescor.test` e `-k contas_do_guia`).
 
 ---
 
@@ -341,6 +343,7 @@ N.A. — a saída do script é lida por quem publica.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-28 | design-agent | Initial version |
+| 1.1 | 2026-12-28 | build-agent | Sabotagens rodam só os testes que não leem a base: a cópia do pacote não leva `sdd/kb` |
 
 ---
 

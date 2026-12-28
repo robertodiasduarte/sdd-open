@@ -1,0 +1,63 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -k contas_do_guia
+# sabotagem: tests/test_f103_irpf_base.py: «ROUND_HALF_UP)  # o critério da base» → «ROUND_DOWN)  # o critério da base» (cópia de HEAD 4300c624)
+# sem a sabotagem: exit 0
+FFFFFF
+======================================================================
+FAIL: test_contas_do_guia_da_receita (test_f103_irpf_base.AT012Centavos.test_contas_do_guia_da_receita) (base='48651.30')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yV3Pbk/copia/tests/test_f103_irpf_base.py", line 432, in test_contas_do_guia_da_receita
+    self.assertEqual(cent(exato), D(publicado))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('7297.69') != Decimal('7297.70')
+
+======================================================================
+FAIL: test_contas_do_guia_da_receita (test_f103_irpf_base.AT012Centavos.test_contas_do_guia_da_receita) (base='166606.50')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yV3Pbk/copia/tests/test_f103_irpf_base.py", line 432, in test_contas_do_guia_da_receita
+    self.assertEqual(cent(exato), D(publicado))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('24990.97') != Decimal('24990.98')
+
+======================================================================
+FAIL: test_contas_do_guia_da_receita (test_f103_irpf_base.AT012Centavos.test_contas_do_guia_da_receita) (base='14174.10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yV3Pbk/copia/tests/test_f103_irpf_base.py", line 432, in test_contas_do_guia_da_receita
+    self.assertEqual(cent(exato), D(publicado))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('2126.11') != Decimal('2126.12')
+
+======================================================================
+FAIL: test_contas_do_guia_da_receita (test_f103_irpf_base.AT012Centavos.test_contas_do_guia_da_receita) (base='49707.30')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yV3Pbk/copia/tests/test_f103_irpf_base.py", line 432, in test_contas_do_guia_da_receita
+    self.assertEqual(cent(exato), D(publicado))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('7456.09') != Decimal('7456.10')
+
+======================================================================
+FAIL: test_contas_do_guia_da_receita (test_f103_irpf_base.AT012Centavos.test_contas_do_guia_da_receita) (base='168882.50')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yV3Pbk/copia/tests/test_f103_irpf_base.py", line 432, in test_contas_do_guia_da_receita
+    self.assertEqual(cent(exato), D(publicado))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('25332.37') != Decimal('25332.38')
+
+======================================================================
+FAIL: test_contas_do_guia_da_receita (test_f103_irpf_base.AT012Centavos.test_contas_do_guia_da_receita) (base='3596.32')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.yV3Pbk/copia/tests/test_f103_irpf_base.py", line 432, in test_contas_do_guia_da_receita
+    self.assertEqual(cent(exato), D(publicado))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('539.44') != Decimal('539.45')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=6)
+[exit=1]
