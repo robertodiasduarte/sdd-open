@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at010_
+# copia do commit final com a sdd-kb da v2.73.0 (2.4.0)
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.203s
+
+OK
+[exit=0]

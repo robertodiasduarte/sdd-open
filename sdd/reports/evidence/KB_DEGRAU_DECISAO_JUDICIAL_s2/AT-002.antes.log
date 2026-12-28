@@ -1,0 +1,31 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at002_
+# copia do commit final com a sdd-kb da v2.73.0 (2.4.0)
+E
+======================================================================
+ERROR: test_f93s2_at002_recorte_antes_da_busca (test_sdd_kb_pesquisar.Pesquisar.test_f93s2_at002_recorte_antes_da_busca)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_sdd_kb_pesquisar.py", line 63, in test_f93s2_at002_recorte_antes_da_busca
+    self.tem(self.regra(2), "assunto, tributo, período, tipos de ato e sites", "espere a resposta", "nenhuma busca e nenhuma página aberta")
+             ~~~~~~~~~~^^^
+  File "<copia>/tests/test_sdd_kb_pesquisar.py", line 44, in regra
+    itens = re.split(r"\n(?=\d+\. )", self.secao("references/pesquisar.md", "Regras do modo"))
+                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_sdd_kb_pesquisar.py", line 38, in secao
+    t = ler(rel)
+  File "<copia>/tests/test_sdd_kb_pesquisar.py", line 29, in ler
+    return (SKILL / rel).read_text(encoding="utf-8")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<copia>/.agents/skills/sdd-kb/references/pesquisar.md'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)
+[exit=1]

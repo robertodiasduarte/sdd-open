@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_sdd_kb_pesquisar.py -k test_f93s2_at012_
+# copia do commit final da construcao
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+[exit=0]
