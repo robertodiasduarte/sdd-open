@@ -1,7 +1,8 @@
-# Manutenção da base: ingerir, arquivar, revisar, adotar
+# Manutenção da base: ingerir, arquivar, revisar, adotar, pesquisar
 
 Referência de apoio da skill `sdd-kb`. A primeira escrita de uma base está no procedimento da `SKILL.md`; este
-arquivo cuida da vida dela depois: fonte nova, resposta que vale guardar, revisão periódica e base criada antes do log.
+arquivo cuida da vida dela depois: fonte nova, resposta que vale guardar, revisão periódica, base criada antes do log e
+procura de atos novos.
 
 O ciclo vem do "LLM Wiki" (Andrej Karpathy, 2026): uma base que acumula conhecimento, com histórico e checagem de
 saúde. O modelo de autoria dele não vem junto: aqui a IA organiza, propõe e redige, e o profissional aprova antes de
@@ -23,7 +24,8 @@ gravar e responde pelo conteúdo.
    de controle e qualquer `## [` (o título muitas vezes vem do título da fonte, e uma quebra ali forjaria uma entrada
    falsa no histórico).
 5. **Toda operação que grava acrescenta uma entrada no fim do `log.md`**, com a data do dia, no formato de
-   `assets/LOG_TEMPLATE.md`. O log nunca é reescrito; correção é entrada nova.
+   `assets/LOG_TEMPLATE.md`. O log nunca é reescrito; correção é entrada nova. Única exceção: a linha "Última pesquisa" do
+   `index.md`, que o Pesquisar grava e que já é o registro da pesquisa.
 6. **Arquivo de conteúdo tocado por Ingerir ou Arquivar entra em "Alterado desde a última revisão"** no `index.md`,
    uma linha por arquivo: `- caminho — AAAA-MM-DD (operação)`. Adotar, Revisar e o registro de `lint` não acrescentam
    itens (o log e a própria seção não são conteúdo a revisar). A revisão do profissional esvazia a lista e registra
@@ -128,3 +130,19 @@ registra-se na data do registro, citando a data do fato, e não se antedata. Nã
 `Revisado por:`: a revisão que o profissional já fez continua valendo.
 
 Depois de gravar, rode o validador e ofereça o Revisar uma vez: é o momento natural de conferir a base inteira.
+
+---
+
+## Pesquisar
+
+**Quando:** a pessoa pede para procurar atos ou normas ("tem decisão sobre isto?", "saiu solução de consulta nova?") ou
+aceita a oferta feita ao criar uma base normativa. Leia [pesquisar.md](pesquisar.md) antes: as nove regras, onde procurar
+cada tipo de ato e o formato da lista estão lá.
+
+1. **Recorte:** mostre assunto, tributo, período, tipos de ato e sites, e espere a resposta. Nenhuma busca antes dela.
+2. **Busca** só em site oficial, sem dado de cliente nos termos. Buscador só localiza; site que recusa não é contornado.
+3. **Candidatos,** sem gravar nada: "Encontrado", "Procurado e não encontrado" e "Não consegui acessar", sempre as três.
+4. **Escolha:** depois da resposta, a linha "Última pesquisa" entra no `index.md`, com todas as lacunas, inclusive as de antes
+   ainda abertas; cada ato aceito segue para o Ingerir, com plano de impacto e aprovação próprios.
+
+Sem internet, a entrega é o roteiro do que procurar e onde.
