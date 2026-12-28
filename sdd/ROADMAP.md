@@ -554,3 +554,4 @@ corte: v2.31.1
 - apetite: 4 h
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2026-12-28, Push só de papel da fila passou de 18 tarefas para 2 no GitHub; código continua com a bateria inteira. Publicada na main em bd92aabd, sem tag.
