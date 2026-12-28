@@ -101,6 +101,10 @@ trazido sozinho leva a solução que ele repete (`vinculada_a`) só se ela falta
 - o ato que o aluno recusou sozinho volta a ser oferecido, à vista, se uma regra nova o citar.
 - trazer só o ato é recusado, com 0 arquivos, quando a ficha nova deixaria uma regra da base fora do que a `sdd-kb` aceita: o ato
   suspende regra que não o cita em conflito, foi superado com a regra aberta, não sustenta mais `confirmado` ou só repete outro.
+- além dessa conferência, que diz qual regra decidir, o `validate_kb.py` da `sdd-kb` roda numa cópia temporária da base, antes e
+  depois do que seria gravado (`recusas_novas`): o que ele passaria a reprovar recusa o ato sozinho e vira aviso no trazer de regra
+  com ato, apoio ou conflito. Só conta o que é novo. Sem a `sdd-kb` ao lado, ou se a cópia falha, a decisão segue, e vale a
+  conferência que o procedimento manda fazer no fim. Regra sem ato, apoio nem conflito não passa por ela (AT-012).
 - o ato que vem com uma regra e alcança outra entra, com aviso de qual decidir ou acertar em seguida: recusar travaria duas
   regras pendentes do mesmo ato.
 - regra adiada segura o ato dela até ser decidida.
@@ -128,6 +132,8 @@ A ficha não entra quando a linha que ficou no catálogo tem outro tipo, porque 
 **Consequences:**
 - a linha de lei ou norma, sem ficha, fica como está, como na v2.74.0 (AT-012); a de orientação oficial, que é ato sem ficha
   obrigatória, é atualizada com a regra e, quando muda sozinha, vira item próprio, com o mesmo formato de id.
+- quando a semente traz o ato sem ficha e o aluno tem a dele, a ficha dele fica, e só a linha muda. Se a linha nova tem outro tipo,
+  ela também fica (`presa`), com aviso, e trazer só o ato recusa: não há o que gravar.
 - a conferência de antes de trazer olha também a linha: tipo novo que não sustenta `confirmado` recusa ou avisa, como a ficha.
 
 ---
@@ -403,6 +409,7 @@ N.A. — sem banco de dados.
 | ficha do aluno que não abre como texto | fica como está, com aviso; o item não é oferecido até ele corrigir | Depois de corrigir |
 | destino que é link para fora da base | `DECISÃO NÃO GRAVADA`, 0 arquivos | Depois de trocar o link |
 | log, registro ou outro destino sem permissão | `DECISÃO NÃO GRAVADA`, 0 arquivos | Depois de liberar |
+| o validador da `sdd-kb` recusaria a base | ato sozinho: `DECISÃO NÃO GRAVADA`, 0 arquivos, com a linha dele; regra: traz e avisa | Depois de decidir ou acertar o que ele aponta |
 | disco cheio no meio | `DECISÃO INTERROMPIDA`; o mesmo comando completa | Sim |
 
 ---
@@ -435,6 +442,7 @@ N.A. — a trilha é o `log.md` da base e o registro `sdd/*_SEMENTE.md`, que o g
 | 1.1 | 2026-12-28 | design-agent | Revisão externa D1: o ato trazido sozinho não atualiza a solução vinculada que pertence a outra regra (R1); a vinculada que nem a semente tem é avisada (R2) |
 | 1.2 | 2026-12-28 | build | Avaliação em contexto fresco e raio de impacto: `[auto]` o trazer só do ato recusa quando a base deixaria de passar no validador (Decision 2) · para desfazer: `choques_novos`; a linha de lei deixa de ser trocada (Decision 3, desfaz o `[auto]` da 1.0); a pasta de regras que é link para fora também recusa |
 | 1.3 | 2026-12-28 | build | Rodada 5 da revisão: ato sem ficha vira item (`ato_sem_ficha`), e a troca de tipo da linha entra na conferência (`choques_novos`) |
+| 1.4 | 2026-12-28 | build | Avaliação do 2º ciclo: ficha que só o aluno tem deixa de esconder a mudança da linha (`ficha_dele`, `presa`); o validador da `sdd-kb` roda numa cópia antes de gravar (`recusas_novas`), proteção que o Roberto escolheu |
 
 ---
 

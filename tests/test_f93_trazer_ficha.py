@@ -638,6 +638,29 @@ class Cenario:
         self.traz(self.iid("PR-1"))
         self.valida()
 
+    def test_f93s3_at003_a_conferencia_da_sdd_kb_avisa_o_que_sobrou(self):
+        """O que nenhuma regra do motor prevê: quem diz é o validador, sobre uma cópia da base."""
+        self.com_ato_instalado()
+        self.regras["R-1"] = regra("R-1", conflito="[DEC-1, R-9]", status="premissa", corpo="Outro texto.")
+        self.regras["R-9"] = regra("R-9", conflito="[R-1]", status="premissa")
+        self.conflitos = ["R-1 × DEC-1 × R-9: ver a regra."]
+        self.publica()
+        out = self.traz("R-1")
+        self.assertIn("⚠️ a sdd-kb recusaria a base", out)
+        self.assertIn("R-9", out)
+        self.valida(2)
+        self.assertNotIn("a sdd-kb recusaria", self.traz("R-9"))
+        self.valida()
+
+    def test_f93s3_at003_a_conferencia_nao_repete_o_que_ja_reprovava(self):
+        self.com_ato_instalado()
+        (self.kb / "quick-reference.md").unlink()
+        self.valida(2)
+        self.ato_muda()
+        self.publica()
+        self.assertNotIn("a sdd-kb recusaria", self.novidades())
+        self.assertNotIn("a sdd-kb recusaria", self.traz(self.iid("DEC-1")))
+
     def test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra(self):
         self.regras["R-2"] = regra("R-2", fonte="PR-1")
         self.com_orientacao("ato-tecnico", fonte="PR-1")
@@ -668,6 +691,60 @@ class Cenario:
                 self.valida()
                 self.assertIn("SEM NOVIDADES", self.novidades())
 
+    def com_ficha_so_do_aluno(self) -> None:
+        """A base mãe traz a solução sem ficha, como o validador deixa; o aluno escreveu a dele."""
+        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta")
+        self.regras["R-1"] = regra("R-1", apoio="[SC-1]")
+        self.instala()
+        self.minha = ficha("SC-1", corpo="Ficha que eu escrevi.")
+        self.escreve(self.kb, "fontes/fichas/SC-1.md", self.minha)
+        self.valida()
+
+    def test_f93s3_at007_a_linha_muda_e_a_ficha_e_so_do_aluno(self):
+        self.com_ficha_so_do_aluno()
+        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta", "Nome corrigido")
+        self.publica()
+        out = self.novidades()
+        self.assertIn(self.iid("SC-1"), out)
+        self.assertIn("A sua ficha deste ato fica como está; muda só a linha do catálogo.", out)
+        self.assertIn("Recomendada: trazer", out)
+        self.traz(self.iid("SC-1"))
+        self.assertEqual(self.catalogo()["SC-1"], self.fontes["SC-1"])
+        self.assertEqual(self.le("fontes/fichas/SC-1.md"), self.minha)
+        self.assertIn("SEM NOVIDADES", self.novidades())
+        self.valida()
+
+    def test_f93s3_at007_ato_que_perde_a_ficha_e_muda_de_tipo_sozinho(self):
+        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta")
+        self.fichas["SC-1"] = ficha("SC-1")
+        self.regras["R-1"] = regra("R-1", apoio="[SC-1]")
+        self.instala()
+        self.fontes["SC-1"], self.fichas = linha("SC-1", "orientacao-oficial"), {}
+        self.publica()
+        self.so_o_ato("SC-1", "o tipo deste ato mudou na versão nova")
+        self.assertEqual(self.decidir(self.iid("SC-1"), "recusar", "--motivo", "vou acertar")[0], 0)
+        self.assertIn("SEM NOVIDADES", self.novidades())
+
+    def test_f93s3_at007_ato_que_repete_outro_de_tipo_antigo(self):
+        sc = {"vincula": "administracao", "base_do_vinculo": "norma fictícia, art. 1"}
+        self.fontes["SC-9"], self.fontes["SC-2"] = linha("SC-9", "orientacao-oficial"), linha("SC-2", "solucao-de-consulta")
+        self.fichas["SC-2"] = ficha("SC-2", **sc)
+        self.regras["R-1"] = regra("R-1", apoio="[SC-9, SC-2]")
+        self.instala()
+        self.fontes["SC-9"], self.fichas["SC-9"] = linha("SC-9", "solucao-de-consulta"), ficha("SC-9", **sc)
+        self.fichas["SC-2"] = ficha("SC-2", vinculada_a="SC-9", **sc)
+        self.publica()
+        antes = arvore(self.p)
+        rc, saida = self.decidir(self.iid("SC-2"), "trazer")
+        self.assertEqual(rc, 1, saida)
+        self.assertIn("a sdd-kb recusaria", saida)
+        self.assertIn("vinculada_a", saida)
+        self.assertIn("a sdd-kb recusaria", self.novidades())
+        self.assertEqual(arvore(self.p), antes)
+        self.traz(self.iid("SC-9"))
+        self.traz(self.iid("SC-2"))
+        self.valida()
+
     # ── AT-008 ────────────────────────────────────────────────────────────────────────────────────────────────
 
     def test_f93s3_at008_a_regra_diz_quais_atos_vem_junto(self):
@@ -696,6 +773,16 @@ class Cenario:
         rc, saida = self.decidir(self.iid("PR-1"), "trazer")
         self.assertEqual(rc, 1, saida)
         self.assertIn("vem junto com a regra R-1", saida)
+
+    def test_f93s3_at008_ato_com_ficha_so_do_aluno_e_dito(self):
+        self.com_ficha_so_do_aluno()
+        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta", "Nome corrigido")
+        self.regras["R-1"] = regra("R-1", apoio="[SC-1]", corpo="Outro texto.")
+        self.publica()
+        self.assertIn("Ato: SC-1 — Nome corrigido · solucao-de-consulta, sem ficha · atualizado, vem junto", self.novidades())
+        self.traz("R-1")
+        self.assertEqual(self.le("fontes/fichas/SC-1.md"), self.minha)
+        self.valida()
 
     def test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha(self):
         self.com_ato_instalado()
@@ -933,6 +1020,16 @@ class Cenario:
         self.assertRegex(out, r"DEC 1; rm\.md tem o nome fora da forma")
         self.assertEqual(self.decidir(ruim, "trazer")[0], 1)
 
+    def test_f93s3_at010_ficha_com_nome_ruim_e_dita_ao_trazer_a_regra(self):
+        self.instala()
+        self.fontes["a b"] = linha("a b", "decisao-judicial")
+        self.fichas["a b"] = ficha("a b")
+        self.regras["R-1"] = regra("R-1", apoio="[a b]", corpo="Outro texto.")
+        self.publica()
+        out = self.traz("R-1")
+        self.assertIn("a sdd-kb recusaria a base", out)
+        self.assertIn("a b", out)
+
     def test_f93s3_at010_ato_que_muda_de_tipo_e_perde_a_ficha(self):
         """A versão nova diz que a fonte é outro tipo de documento, sem ficha: a linha não troca com a ficha dele lá."""
         self.com_ato_instalado()
@@ -1009,6 +1106,17 @@ class Cenario:
         self.sem.write_text(bruto.replace("apoio: [SC-7]", "apoio: [SC\\u001b[31m-7]"), encoding="utf-8")
         rc, out = self.decidir("R-1", "trazer")
         self.assertIn("SC", out)
+        self.assertNotIn("\x1b", out)
+
+    def test_f93s3_at010_id_do_ato_com_controle_sai_limpo_nas_novidades(self):
+        self.instala()
+        self.fontes["SC-7"] = linha("SC-7", "orientacao-oficial")
+        self.regras["R-1"] = regra("R-1", apoio="[SC-7]", corpo="Outro texto.")
+        self.publica()
+        bruto = self.sem.read_text(encoding="utf-8")
+        self.sem.write_text(bruto.replace("SC-7", "SC\\u001b[31m-7"), encoding="utf-8")
+        out = self.novidades()
+        self.assertIn("Ato: SC", out)
         self.assertNotIn("\x1b", out)
 
     def test_f93s3_at010_texto_da_ficha_e_dado(self):

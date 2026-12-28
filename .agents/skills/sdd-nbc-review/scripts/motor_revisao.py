@@ -10,7 +10,9 @@ um tema (nomes, bases, perguntas do escopo, modo do funil, termos do alarme, tex
 Exit: 0 ok · 1 reprovado · 3 escopo ausente · 64 uso.
 """
 import base64
+import contextlib
 import hashlib
+import io
 import json
 import os
 import re
@@ -2463,20 +2465,22 @@ def ato_sem_ficha(semente, base, fid, do_aluno):
 
 
 def estado_do_ato(raiz, semente, base, fid, do_aluno):
-    """O que há do ato (a ficha e a linha do catálogo) dos dois lados, ou None se a fonte não é um ato. No ato sem ficha
-    (`texto` None), vale só a linha; se o aluno tem ficha dele, não se compara. `editada` quando o que o aluno tem não é
-    o de nenhuma versão publicada."""
+    """O que há do ato (a ficha e a linha do catálogo) dos dois lados, ou None se a fonte não é um ato. No ato que a
+    semente traz sem ficha (`texto` None), vale só a linha: a ficha que o aluno tenha é dele e fica (`ficha_dele`).
+    `presa`: a linha também fica, porque o tipo mudou e a ficha dele não caberia no tipo novo. `editada` quando o que o
+    aluno tem não é o de nenhuma versão publicada."""
     rel, texto = ficha_da_semente(semente, base, fid)
-    if texto is None and (not ato_sem_ficha(semente, base, fid, do_aluno) or os.path.lexists(
-            os.path.join(raiz, "sdd", "kb", *rel.split("/")))):
+    if texto is None and not ato_sem_ficha(semente, base, fid, do_aluno):
         return None
     destino = os.path.join(raiz, "sdd", "kb", *rel.split("/"))
     aluno, erro = None, None
-    if os.path.lexists(destino):
+    if texto is not None and os.path.lexists(destino):
         try:
             aluno, erro = ler_do_aluno(destino)
         except OSError:
             erro = "não abre: ela tem de ser um arquivo comum"
+    ficha_dele = texto is None and os.path.lexists(destino)
+    tipos = [degrau_da_linha(c[fid][1]) for c in (catalogo_da_semente(semente, base), do_aluno) if fid in c]
     hist = semente.get("historico") or {}
     linha = (catalogo_da_semente(semente, base).get(fid) or (None,))[0]
     linha_aluno = (do_aluno.get(fid) or (None,))[0]
@@ -2490,7 +2494,7 @@ def estado_do_ato(raiz, semente, base, fid, do_aluno):
             "estado": "mudada" if erro else "nova" if (aluno if texto is not None else linha_aluno) is None else
             "igual" if ficha_igual and linha_igual else "mudada",
             "ficha_igual": ficha_igual, "linha_igual": linha_igual, "ficha_editada": ficha_editada,
-            "linha_editada": linha_editada, "editada": ficha_editada or linha_editada}
+            "linha_editada": linha_editada, "ficha_dele": ficha_dele, "presa": ficha_dele and len(set(tipos)) > 1, "editada": ficha_editada or linha_editada}
 
 
 
@@ -2522,13 +2526,12 @@ def levar_fontes(raiz, semente, base, fids, do_aluno, mandou=()):
         elif sha_linha(do_aluno[fid][0]) != sha_linha(linha):
             dele = do_aluno[fid][0]
             publicadas = hist.get(chave_linha(base, fid)) or []
-            tem_ficha = os.path.lexists(os.path.join(raiz, "sdd", "kb", base, "fontes", "fichas", f"{fid}.md"))
-            if x is None and tem_ficha and degrau_da_linha(do_aluno[fid][1]) != degrau_da_linha(final):
+            if x is not None and x["presa"]:
                 # outro tipo de documento, sem ficha na semente: a linha nova com a ficha dele lá reprova no validador
                 v["avisos"].append(f"⚠️ {fid}: o tipo deste ato mudou na versão nova e ele não tem mais ficha; a sua linha "
                                    "e a sua ficha ficaram como estão → acerte as duas com a sdd-kb")
                 final = do_aluno[fid][1]
-            elif x is None and not ato_sem_ficha(semente, base, fid, do_aluno):
+            elif x is None:
                 final = do_aluno[fid][1]   # lei ou norma: a linha dela fica como está, como sempre foi (AT-012)
             elif sha_linha(dele) in publicadas or fid in mandou:
                 v["trocas"][fid] = linha
@@ -2609,11 +2612,106 @@ def choques_novos(raiz, base, v, do_aluno, textos=()):
     return out
 
 
-def choques_do_ato(raiz, semente, item):
-    """Os `choques_novos` de trazer só este ato (com a solução que ele repete, se falta na base)."""
-    do_aluno = catalogo_do_aluno(raiz, item["base"])[1]
-    v = levar_fontes(raiz, semente, item["base"], fids_do_ato(semente, item, do_aluno), do_aluno, {item["fid"]})
-    return choques_novos(raiz, item["base"], v, do_aluno)
+def conferidor_da_kb():
+    """O validate_kb.py da sdd-kb instalada ao lado da skill, como módulo, ou None. Lido da fonte e sem gravar cache."""
+    pasta = os.path.join(os.path.dirname(T.skill), "sdd-kb", "scripts")
+    cam = os.path.join(pasta, "validate_kb.py")
+    if not os.path.isfile(cam):
+        return None
+    caminhos, antes, cache = list(sys.path), sys.modules.pop("kb_normativo", None), sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    mod = types.ModuleType("validate_kb_sdd_kb")
+    mod.__file__ = cam
+    try:
+        exec(compile(ler(cam), cam, "exec", dont_inherit=True), mod.__dict__)
+    except (Exception, SystemExit):   # noqa: BLE001 — sdd-kb quebrada: fica a conferência que o procedimento manda fazer no fim
+        return None
+    finally:
+        sys.path[:], sys.dont_write_bytecode = caminhos, cache
+        sys.modules.pop("kb_normativo", None)
+        if antes is not None:
+            sys.modules["kb_normativo"] = antes
+    return mod
+
+
+def reprovacoes(mod, pasta):
+    """O que o validador reprova na base em `pasta`, sem o número da linha, que muda quando o arquivo cresce."""
+    saida, argv = io.StringIO(), sys.argv
+    sys.argv = [mod.__file__, pasta]
+    try:
+        with contextlib.redirect_stdout(saida):
+            mod.main()
+    finally:
+        sys.argv = argv
+    return [re.sub(r":\d+(?=\W)", "", l[6:]) for l in saida.getvalue().splitlines() if l.startswith("FAIL: ")]
+
+
+def recusas_novas(raiz, base, escritas):
+    """O que o validador da sdd-kb passaria a reprovar na base do aluno com as `escritas` {caminho: texto}. Confere numa
+    cópia temporária, antes e depois; a base dele não é tocada. Sem a sdd-kb ao lado, ou se a cópia não dá certo, []."""
+    mod = conferidor_da_kb()
+    if mod is None:
+        return []
+    kb = os.path.join(raiz, "sdd", "kb")
+    tmp = tempfile.mkdtemp(prefix=f"{T.tmp}conferir-")
+    try:
+        copia = os.path.join(tmp, "sdd", "kb", base)
+        shutil.copytree(os.path.join(kb, base), copia)
+        if os.path.isfile(os.path.join(kb, "_index.yaml")):
+            shutil.copy(os.path.join(kb, "_index.yaml"), os.path.dirname(copia))
+        antes = reprovacoes(mod, copia)
+        for caminho, texto in escritas.items():
+            rel = os.path.relpath(caminho, os.path.join(kb, base))
+            if not rel.startswith(os.pardir):
+                gravar(os.path.join(copia, rel), texto)
+        return [uma_linha(sem_controle(l)) for l in reprovacoes(mod, copia) if l not in antes]
+    except (Exception, SystemExit):   # noqa: BLE001 — a conferência só ajuda: ela nunca derruba a decisão
+        return []
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def linhas_das_recusas(base, recusas):
+    """O que a sdd-kb diria, com o que fazer. O texto é o do validador: quem conduz a conversa o diz em palavras."""
+    mais = [f"e mais {len(recusas) - 5}"] if len(recusas) > 5 else []
+    return [f"a sdd-kb recusaria a base {base}: {l}" for l in recusas[:5]] + mais
+
+
+def plano_do_ato(raiz, semente, item):
+    """O que trazer só este ato (com a solução que ele repete, se falta na base) grava: (o de `levar_fontes`, {caminho:
+    texto}, {rel: texto} do que muda o RULE_MAP, o catálogo do aluno), sem gravar nada."""
+    base = item["base"]
+    pasta = os.path.join(raiz, "sdd", "kb", base)
+    cat, do_aluno = catalogo_do_aluno(raiz, base)
+    v = levar_fontes(raiz, semente, base, fids_do_ato(semente, item, do_aluno), do_aluno, {item["fid"]})
+    escritas, novos = dict(v["fichas"]), {}
+    if cat is not None and (v["novas"] or v["trocas"]):
+        novo_cat = trocar_linhas(cat, v["trocas"])
+        if v["novas"]:
+            novo_cat = inserir_na_tabela(novo_cat, v["novas"])
+        novos["fontes/CATALOGO.md"] = escritas[os.path.join(pasta, "fontes", "CATALOGO.md")] = novo_cat
+    return v, escritas, novos, do_aluno
+
+
+def travas_do_ato(raiz, semente, item, itens_regra):
+    """As linhas do que impede trazer só este ato: a regra que ele atinge, o que ficaria como está ou o que o validador
+    da sdd-kb recusaria. A retomada só completa: nunca trava."""
+    if item["retomada"]:
+        return []
+    v, escritas, novos, do_aluno = plano_do_ato(raiz, semente, item)
+    choques = choques_novos(raiz, item["base"], v, do_aluno)
+    if choques:
+        return [linha_do_choque(rid, frase, itens_regra) for rid, frase in choques]
+    if not escritas:
+        return v["avisos"]
+    if None in escritas.values():   # catálogo sem tabela: quem diz é o decidir
+        return []
+    rm = mapa_regerado(carregar_kb_normativo(), os.path.join(raiz, "sdd", "kb", item["base"]), item["base"], novos)[0]
+    if rm is not None:
+        escritas[os.path.join(raiz, "sdd", "kb", item["base"], "RULE_MAP.md")] = rm
+    recusas = recusas_novas(raiz, item["base"], escritas)
+    return linhas_das_recusas(item["base"], recusas) + (["→ decida antes o outro ato, se ele está na lista, ou acerte a "
+                                                         "base com a sdd-kb"] if recusas else [])
 
 
 def fids_do_ato(semente, item, do_aluno):
@@ -2735,7 +2833,8 @@ def linhas_dos_atos(raiz, semente, xs):
             if f is None or f["id"] in vistos:
                 continue
             vistos.add(f["id"])
-            como = ("você mudou este ato: o seu texto não é trocado" if f["editada"] else
+            como = ("você tem a ficha dele, e o tipo mudou: a sua linha não é trocada" if f["presa"] else
+                    "você mudou este ato: o seu texto não é trocado" if f["editada"] else
                     {"nova": "ficha nova, vem junto" if f["texto"] is not None else "novo, vem junto", "mudada": "atualizado, vem junto",
                      "igual": "a sua base já tem"}[f["estado"]])
             if f["texto"] is None:
@@ -2744,7 +2843,7 @@ def linhas_dos_atos(raiz, semente, xs):
             else:
                 c = campos_do_topo(f["texto"]) or {}
                 sit = f"{nome_de(c.get('situacao'), NOME_SITUACAO)} · obriga {nome_de(c.get('vincula'), NOME_VINCULO)}"
-            out.append(f"  Ato: {fid} — {sem_controle(documento_da_fonte(semente, x['base'], fid))} · {sit} · {como}")
+            out.append(f"  Ato: {uma_linha(sem_controle(fid))} — {sem_controle(documento_da_fonte(semente, x['base'], fid))} · {sit} · {como}")
     return out
 
 
@@ -2957,7 +3056,7 @@ def corpo_da_ficha(texto):
     return re.sub(r"\A---\n.*?\n---\n", "", sem_cr(texto), flags=re.S).strip("\n") or "(vazia)"
 
 
-def ficha_do_ato(i, n, item, semente, regras_do_aluno, choques=()):
+def ficha_do_ato(i, n, item, semente, regras_do_aluno, travas=()):
     """A ficha que mudou sozinha: os campos que mudam, o texto de antes e o de depois, e quem se apoia nela."""
     if item["texto"] is None:   # ato sem ficha: só a linha do catálogo
         item = dict(item, texto="", aluno="")
@@ -2985,7 +3084,8 @@ def ficha_do_ato(i, n, item, semente, regras_do_aluno, choques=()):
         mudam = [k for k in list(dict.fromkeys(list(atual) + list(novo))) if v(atual, k) != v(novo, k)]
         linhas += [f"  {uma_linha(sem_controle(k))}: {v(atual, k)} → {v(novo, k)}" for k in mudam]
         if not mudam:
-            linhas.append("  Este ato não tem ficha; muda só a linha do catálogo." if sem_ficha else
+            linhas.append("  A sua ficha deste ato fica como está; muda só a linha do catálogo." if item["ficha_dele"] else
+                          "  Este ato não tem ficha; muda só a linha do catálogo." if sem_ficha else
                           "  A ficha é a mesma; muda só a linha do catálogo." if item["ficha_igual"] else
                           "  Os campos são os mesmos; muda só o texto.")
     if not item["linha_igual"]:
@@ -2999,10 +3099,10 @@ def ficha_do_ato(i, n, item, semente, regras_do_aluno, choques=()):
         linhas += ["  Hoje a sua base diz:", recuar(corpo_da_ficha(item["aluno"]))]
     if atual is None or corpo_da_ficha(item["aluno"]) != corpo_da_ficha(item["texto"]):
         linhas += ["  A versão nova diz:", recuar(corpo_da_ficha(item["texto"]))]
-    if choques:
+    if travas:
         linhas.append("  ⚠️ trazer só este ato não é aceito por enquanto:")
-        linhas += [f"    {x}" for x in choques]
-    linhas.append("  Recomendada: " + ("adiar (acerte antes o que está acima)" if choques else
+        linhas += [f"    {x}" for x in travas]
+    linhas.append("  Recomendada: " + ("adiar (acerte antes o que está acima)" if travas else
                                        "adiar (você mudou: compare com calma)" if item["editada"] else "trazer"))
     linhas.append(f"  Decida: {T.script} decidir <raiz> {item['id']} trazer|recusar|adiar --quem <nome> "
                   "--quando <AAAA-MM-DDTHH:MMZ>")
@@ -3113,9 +3213,8 @@ def novidades_com_extras(raiz, semente, registro, itens):
     for i, item in enumerate(itens, 1):
         print()
         if item.get("classe") == "ficha":
-            choques = [] if item["retomada"] else [linha_do_choque(rid, frase, itens_de_regra(itens))
-                                                   for rid, frase in choques_do_ato(raiz, semente, item)]
-            print("\n".join(ficha_do_ato(i, len(itens), item, semente, regras_do_aluno, choques)))
+            travas = travas_do_ato(raiz, semente, item, itens_de_regra(itens))
+            print("\n".join(ficha_do_ato(i, len(itens), item, semente, regras_do_aluno, travas)))
             continue
         if item.get("classe") in ("familia", "tabela"):
             print("\n".join(ficha_extra(i, len(itens), item)))
@@ -3381,30 +3480,23 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
     arquivos = [arquivo]
     trocados = []
     if decisao == "trazer" and item["classe"] == "ficha":   # o ato é o par: a ficha e a linha do catálogo
-        cat, do_aluno = catalogo_do_aluno(raiz, base)
-        v = levar_fontes(raiz, semente, base, fids_do_ato(semente, item, do_aluno), do_aluno, {item["fid"]})
-        choques = [] if item["retomada"] else choques_novos(raiz, base, v, do_aluno)   # a retomada só completa
-        if choques:
+        travas = travas_do_ato(raiz, semente, item, itens_regra)
+        if travas:
             sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
-                f"só com este ato, a base {base} deixaria de passar na conferência da sdd-kb"]
-                + [linha_do_choque(rid_x, frase, itens_regra) for rid_x, frase in choques]
-                + ["ou adie este ato; nada foi gravado"])
+                f"trazer só este ato não é aceito por enquanto: a base {base} ficaria fora do que a sdd-kb aceita"]
+                + travas + ["ou adie este ato; nada foi gravado"])
+        v, do_ato, novos, _ = plano_do_ato(raiz, semente, item)
         avisos += v["avisos"]
         if v["sem_linha"]:
             avisos.append(aviso_sem_linha(base, v["sem_linha"]))
         trocados = v["trocados"]
-        escritas.update(v["fichas"])
+        escritas.update(do_ato)
         arquivos = list(v["arquivos"])
         cat_cam = os.path.join(pasta, "fontes", "CATALOGO.md")
-        novos = {}
-        if cat is not None and (v["novas"] or v["trocas"]):
-            novo_cat = trocar_linhas(cat, v["trocas"])
-            if v["novas"]:
-                novo_cat = inserir_na_tabela(novo_cat, v["novas"])
-            if novo_cat is None:
+        if novos:
+            if novos["fontes/CATALOGO.md"] is None:
                 sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não achei a tabela de fontes/CATALOGO.md de {base}",
                                                              "→ corrija-o com a sdd-kb e rode de novo; nada foi gravado"])
-            escritas[cat_cam] = novos["fontes/CATALOGO.md"] = novo_cat
             arquivos.append("fontes/CATALOGO.md")
         if novos or item["retomada"]:   # a 1ª tentativa pode ter gravado o catálogo e caído antes do mapa
             rm, av_rm = mapa_regerado(carregar_kb_normativo(), pasta, base, novos)
@@ -3624,7 +3716,7 @@ def cmd_decidir(args):
         return (f"| {quando} | {x['id']} | {x['base']} | {decisao} | {quem} | {x['sha']} | {antes} | {depois} | "
                 f"{m or '—'} |")
 
-    escritas, linhas_reg, blocos, avisos = {}, [], [], []
+    escritas, linhas_reg, blocos, avisos, conferir = {}, [], [], [], []
     if retomada:   # o sha de antes ficou na linha `- antes:` do log, gravado antes da regra
         linhas_reg.append(linha(r, antes_no_log(raiz, r), r["sha"]))
     elif decisao != "trazer":
@@ -3687,8 +3779,11 @@ def cmd_decidir(args):
             avisos += v["avisos"]
             # o ato que veio pode alcançar outra regra da base: recusar travaria duas regras do mesmo ato, então avisa
             outras = [x for x in itens_de_regra(itens) if x is not item]
-            avisos += [f"⚠️ {linha_do_choque(rid_x, frase, outras, 'em seguida')}"
-                       for rid_x, frase in choques_novos(raiz, base, v, do_aluno, [x["texto"] for x in xs])]
+            choques = choques_novos(raiz, base, v, do_aluno, [x["texto"] for x in xs])
+            avisos += [f"⚠️ {linha_do_choque(rid_x, frase, outras, 'em seguida')}" for rid_x, frase in choques]
+            if any(x["regra"].get("apoio") or x["regra"].get("conflito_com") for x in xs) or any(
+                    estado_do_ato(raiz, semente, base, f, do_aluno) for f in fids):   # regra sem ato segue como na v2.74.0
+                conferir.append((base, {rid_x for rid_x, _ in choques}))
             # RULE_MAP regerado pela sdd-kb instalada ao lado
             rm, aviso_rm = mapa_regerado(km, pasta, base, novos)
             if aviso_rm:
@@ -3722,6 +3817,12 @@ def cmd_decidir(args):
             else:
                 avisos.append(f"{base} não tem index.md: anote a mudança à mão")
 
+    for base, ditas in conferir:   # o que as regras acima não previram: quem diz é o validador, sobre uma cópia
+        recusas = [l for l in recusas_novas(raiz, base, escritas)
+                   if not any(re.search(rf"(?<![\w-]){re.escape(d)}(?![\w-])", l) for d in ditas)]
+        avisos += [f"⚠️ {l}" for l in linhas_das_recusas(base, recusas)]
+        if recusas:
+            avisos.append(f"→ decida em seguida o que ainda está em `{T.script} novidades <raiz>`, ou acerte a base com a sdd-kb")
     gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid)
 
     if retomada:
