@@ -1,0 +1,27 @@
+$ RAIZ_PROJ=<copia> python3 -B <tmp>/p/at.py; RAIZ_PROJ=<copia> python3 -B <tmp>/p/ext.py … ext4.py   # linhas do AT-010
+[PASS] AT-010 nbc | sonda: ESC e BEL na ficha | esperado: nenhum caractere de controle; decisão única | observado: []
+[PASS] AT-010 rtc | sonda: ESC e BEL na ficha | esperado: nenhum caractere de controle; decisão única | observado: []
+[PASS] AT-010 nbc | sonda: fontes/fichas é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 nbc | sonda: fontes é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 nbc | sonda: fontes/CATALOGO.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 nbc | sonda: rules é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 nbc | sonda: fontes/fichas/DEC-1.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 nbc | sonda: index.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (0, 'RESULTADO: REGRA TRAZIDA — R-1', set())
+[PASS] AT-010 nbc | sonda: log.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (0, 'RESULTADO: REGRA TRAZIDA — R-1', set())
+[PASS] AT-010 nbc | sonda: RULE_MAP.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (0, 'RESULTADO: REGRA TRAZIDA — R-1', set())
+[PASS] AT-010 rtc | sonda: fontes/fichas é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 rtc | sonda: fontes é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 rtc | sonda: fontes/CATALOGO.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 rtc | sonda: rules é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 rtc | sonda: fontes/fichas/DEC-1.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (1, 'RESULTADO: DECISÃO NÃO GRAVADA', set())
+[PASS] AT-010 rtc | sonda: index.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (0, 'RESULTADO: REGRA TRAZIDA — R-1', set())
+[PASS] AT-010 rtc | sonda: log.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (0, 'RESULTADO: REGRA TRAZIDA — R-1', set())
+[PASS] AT-010 rtc | sonda: RULE_MAP.md é link para fora | esperado: 0 arquivos fora da base, sem Traceback | observado: (0, 'RESULTADO: REGRA TRAZIDA — R-1', set())
+[PASS] AT-010 nbc | sonda: apoio que nem a semente tem | esperado: traz e avisa FANTASMA | observado: ['  → a fonte FANTASMA falta no catálogo de nbc-ativos e na semente → acrescente-a com a sdd-kb', "  → ⚠️ a sdd-kb recusaria a base nbc-ativos: rules/R-1.md: apoio 'FANTASMA' not in fontes/CATALOGO.md — catalog the source first"]
+[PASS] AT-010 rtc | sonda: apoio que nem a semente tem | esperado: traz e avisa FANTASMA | observado: ['  → a fonte FANTASMA falta no catálogo de rtc-legislacao e na semente → acrescente-a com a sdd-kb', "  → ⚠️ a sdd-kb recusaria a base rtc-legislacao: rules/R-1.md: apoio 'FANTASMA' not in fontes/CATALOGO.md — catalog the source first"]
+[PASS] AT-010 nbc | sonda: ficha do aluno em latin-1 | esperado: sem Traceback, ficha intacta, aviso | observado: ['  → ⚠️ DEC-1: a sua ficha nbc-ativos/fontes/fichas/DEC-1.md não está em UTF-8: salve-o como UTF-8; ela ficou como está']
+[PASS] AT-010 nbc | sonda: ficha é link quebrado | esperado: aviso, sem Traceback | observado: ['⚠️ a sua ficha nbc-ativos/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum: corrija-a para ver a novidade dela']
+[PASS] AT-010 rtc | sonda: ficha do aluno em latin-1 | esperado: sem Traceback, ficha intacta, aviso | observado: ['  → ⚠️ DEC-1: a sua ficha rtc-legislacao/fontes/fichas/DEC-1.md não está em UTF-8: salve-o como UTF-8; ela ficou como está']
+[PASS] AT-010 rtc | sonda: ficha é link quebrado | esperado: aviso, sem Traceback | observado: ['⚠️ a sua ficha rtc-legislacao/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum: corrija-a para ver a novidade dela']
+[FALHA] AT-010 nbc | sonda: id do ato sem ficha com ESC, linha editada pelo aluno | esperado: saída sem ESC | observado: ["'  → ⚠️ PR-\\x1b[31m9: você mudou a linha dele em fontes/CATALOGO.md de nbc-ativos; ela ficou como está → decida o ato em `nbc_review.py novidades <raiz>`'"]
+[FALHA] AT-010 rtc | sonda: id do ato sem ficha com ESC, linha editada pelo aluno | esperado: saída sem ESC | observado: ["'  → ⚠️ PR-\\x1b[31m9: você mudou a linha dele em fontes/CATALOGO.md de rtc-legislacao; ela ficou como está → decida o ato em `rtc_review.py novidades <raiz>`'"]

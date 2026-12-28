@@ -208,6 +208,22 @@ None - ready for Design.
 
 ---
 
+## Limites conhecidos
+
+O Roberto mandou publicar com eles em 2026-12-28: são raros, não perdem texto do aluno e não ocorrem com as bases nem com as sementes
+publicadas, que não têm ficha nem linha de ato. A s4, a primeira a publicar ato, os corrige ou evita antes.
+
+| # | Limite | AT que ele toca | O que a s4 faz |
+|---|---|---|---|
+| 1 | ato com cópia guardada (coluna `Arquivo`) vem sem o arquivo, e a base reprova, com aviso; na regra comum já era assim na v2.74.0 | AT-003 | levar o arquivo, ou deixar `—` na linha do ato |
+| 2 | ato sem ficha, com id fora de letras sem acento, números, `.`, `_` e `-`, muda sozinho e não aparece nas novidades | AT-007 | usar ids na forma, ou avisar |
+| 3 | ficha da base mãe com BOM ou espaço depois do `---` não traz a solução vinculada; o programa avisa | AT-001 | gravar a ficha sem BOM nem espaço, ou ler como a `sdd-kb` |
+| 4 | caractere de controle no id de um ato sai cru no aviso de linha editada | AT-010 | limpar o id no aviso |
+| 5 | regra da semente que cita ato fora do catálogo dela, e que o aluno tem, para as novidades com erro do Python; o `validate_kb.py` reprova base mãe assim | AT-010 | tratar a falta da linha |
+| 6 | queda, atualização da skill e o mesmo comando de novo: a linha `atos trocados` do log guarda a impressão da versão anterior; o registro fica certo | AT-014 | refazer a linha na retomada |
+
+---
+
 ## Revision History
 
 | Version | Date | Author | Changes |
@@ -219,6 +235,7 @@ None - ready for Design.
 | 1.4 | 2026-12-28 | build | Termo Ato: a orientação oficial, sem ficha, também é ato e item das novidades (AT-007) — achado da rodada 5 da revisão; o Roberto decidiu corrigir nesta fatia |
 | 1.5 | 2026-12-28 | build | AT-007: a recusa vale para a base inteira, medida pelo próprio `validate_kb.py` numa cópia, e não só para a regra atingida — avaliação do 2º ciclo; o Roberto escolheu a proteção geral |
 | 1.6 | 2026-12-28 | build | AT-012: o aviso da conferência entra nas exceções da regra que declara conflito — 3º ciclo da avaliação; o Roberto mandou corrigir os achados e autorizou publicar com o que sobrar de raro, sem perda de texto e fora das bases publicadas, como limite conhecido |
+| 1.7 | 2026-12-28 | build | Seção "Limites conhecidos": o que sobrou da rodada 8 da revisão e do 3º e do 4º ciclos da avaliação, pela regra de parada do Roberto |
 
 ---
 
