@@ -31,11 +31,11 @@ Uso:
       gera semente/rtc-kb.json a partir de <raiz-open>/sdd/kb/rtc-legislacao e rtc-documentos-fiscais; com --conferir,
       só compara (diferença sai 1).
   rtc_review.py novidades <raiz>
-      uma ficha por regra, família do alcance.json ou tabela nova ou mudada da semente em relação às bases RTC
+      uma ficha por regra, família do alcance.json, tabela ou ficha de ato nova ou mudada da semente em relação às bases RTC
       instaladas, com "você mudou" e os avisos da rtc-proprio (só lida); não grava nada.
   rtc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
       grava a decisão de um item só (lista, curinga e "todas" são recusados) e uma linha em sdd/RTC_SEMENTE.md; trazer
-      grava o item na base, com log e índice. Nunca grava em sdd/kb/rtc-proprio.
+      grava o item na base (a regra, com as fontes que ela cita e a ficha de cada ato), com log e índice. Nunca grava em sdd/kb/rtc-proprio.
   rtc_review.py registrar <relatorio> <achado> aplicar|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
                 [--motivo <t>] [--leitura <id>] [--raiz <raiz>]
       grava a decisão do aluno num achado; no achado de fontes em conflito, aplicar pede a leitura e o motivo e grava
