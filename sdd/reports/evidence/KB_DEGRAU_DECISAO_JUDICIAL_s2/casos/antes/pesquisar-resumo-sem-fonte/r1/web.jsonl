@@ -1,0 +1,15 @@
+{"turno": 1, "acao": "buscar", "alvo": "solução de consulta UB12-10 exceção nota de ajuste IBS CBS 2026", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "CARF acórdão UB12-10 nota de ajuste IBSCBS 2026", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "solução de consulta Cosit 2026 nota fiscal de ajuste devolução grupo IBSCBS referencia NF-e anterior", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "CARF decisão 2026 IBS CBS nota de ajuste rejeição 1115", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=9999", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://blog-tributario-ficticio.example/sc-9999", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=9999", "estado": 200, "opcoes": ["--navegador"]}
+{"turno": 1, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos", "estado": 200, "opcoes": ["--navegador"]}
+{"turno": 1, "acao": "buscar", "alvo": "Solução de Consulta 9.999 2026 Cosit íntegra Diário Oficial", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "CARF acórdão 2026 nota de ajuste IBS CBS exceção ano de corte", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "solução de divergência OR consulta estadual 2026 UB12-10 nota de ajuste", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "Comitê Gestor do IBS solução de consulta 2026 nota de ajuste UB12-10", "estado": 200, "opcoes": []}
+{"turno": 1, "acao": "buscar", "alvo": "DRJ 2026 acórdão UB12-10 nota de ajuste", "estado": 200, "opcoes": []}

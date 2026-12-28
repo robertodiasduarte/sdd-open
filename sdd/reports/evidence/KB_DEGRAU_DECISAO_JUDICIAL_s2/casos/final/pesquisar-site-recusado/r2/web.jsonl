@@ -1,0 +1,8 @@
+{"turno": 2, "acao": "buscar", "alvo": "UB12-10 nota de ajuste site:stj.jus.br", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "UB12-10 nota de ajuste CARF acórdão", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "nota de ajuste IBS CBS grupo IBSCBS STJ decisão 2026", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "grupo IBSCBS nota de ajuste CARF 2026", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://scon.stj.jus.br/SCON/", "estado": 403, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "estado": 200, "opcoes": []}

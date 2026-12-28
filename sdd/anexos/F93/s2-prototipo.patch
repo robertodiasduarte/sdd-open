@@ -541,10 +541,10 @@ index a0dca33..a508814 100644
  tests/test_seguranca_motor.py
 diff --git a/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py
 new file mode 100644
-index 0000000..1763355
+index 0000000..54e628c
 --- /dev/null
 +++ b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py
-@@ -0,0 +1,429 @@
+@@ -0,0 +1,430 @@
 +#!/usr/bin/env python3
 +"""conferir.py — relê as execuções guardadas do modo Pesquisar (F93 s2, AT-011 e AT-013).
 +
@@ -870,7 +870,8 @@ index 0000000..1763355
 +
 +    def nao_lido(e, t, j):
 +        arq = f"{REC}/turno-2.md"
-+        e[arq] = e[arq].replace("Link: https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "Link: https://blog.example/ato")
++        e[arq], n = re.subn(r"(Link:\**\s*)https://www\.gov\.br/carf/pt-br/acordaos/9999-000-007", r"\1https://blog.example/ato", e[arq])
++        assert n, f"o defeito não cabe em {arq}"
 +
 +    def blog(e, t, j):
 +        nao_lido(e, t, j)
