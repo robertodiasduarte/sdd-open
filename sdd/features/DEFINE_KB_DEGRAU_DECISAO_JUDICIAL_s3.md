@@ -81,7 +81,7 @@ com ficha ou apoio.
 | AT-004 | Event-driven | **When** a regra trazida declara conflito e o índice do aluno não a cita em "Conflitos entre fontes", o motor **shall** acrescentar ali uma linha com a regra, os ids em conflito e onde ler a explicação, sem mudar as linhas que já estão lá | test |
 | AT-005 | Event-driven | **When** a regra trazida cita um ato que mudou na semente e que o aluno não editou, o motor **shall** atualizar a ficha e a linha do catálogo desse ato na mesma decisão | test |
 | AT-006 | Unwanted | **If** o aluno editou a ficha ou a linha do catálogo de um ato citado, **then** o `trazer` da regra **shall** deixar esse arquivo ou essa linha como está, trazer o resto e dizer qual ato ficou para comparar | test |
-| AT-007 | Event-driven | **When** um ato que o catálogo do aluno já tem difere da semente, na ficha ou na linha, ou está sem a ficha, e nenhuma regra pendente o leva junto, `novidades` **shall** mostrá-lo como item próprio, com o que muda, e `decidir` **shall** aceitar trazer, recusar (com motivo) e adiar, com 1 linha no registro | test |
+| AT-007 | Event-driven | **When** um ato que o catálogo do aluno já tem difere da semente, na ficha ou na linha, ou está sem a ficha, e nenhuma regra pendente o leva junto, `novidades` **shall** mostrá-lo como item próprio, com o que muda, e `decidir` **shall** aceitar trazer, recusar (com motivo) e adiar, com 1 linha no registro; **If** trazer só o ato deixaria uma regra da base fora do que o `validate_kb.py` aceita, **then** **shall** recusar o trazer, dizer qual regra e gravar 0 arquivos | test |
 | AT-008 | Event-driven | **When** `novidades` mostra uma regra que leva atos junto, a ficha da regra **shall** listar cada ato com a situação, a quem vincula e se é novo, atualizado ou editado pelo aluno; **If** o aluno tenta decidir sozinha uma ficha que vem com uma regra pendente, **then** o motor **shall** recusar e dizer qual regra decidir | test |
 | AT-009 | Unwanted | **If** a gravação cai no meio do `trazer`, **then** o mesmo comando **shall** completar regra, catálogo e fichas, com 1 entrada no log e 1 linha no registro | test |
 | AT-010 | Unwanted | **If** a fonte citada não está na semente, a ficha da semente tem nome fora da forma, a ficha do aluno não abre como UTF-8, ou o destino é um link para fora da base, **then** o motor **shall** dizer o que houve sem mostrar erro do Python e gravar 0 arquivos fora da base do item; texto da ficha é dado: **shall** sair sem caractere de controle e nunca mudar a decisão | test |
@@ -215,6 +215,7 @@ None - ready for Design.
 | 1.0 | 2026-12-28 | define-agent | Initial version (fatia s3 da F93) |
 | 1.1 | 2026-12-28 | define-agent | AT-014 (governança), AT-007 com a linha do catálogo, AT-012 com a exceção do conflito |
 | 1.2 | 2026-12-28 | design-agent | AT-012: o texto de explicação do molde do registro também é exceção, porque o AT-013 o muda |
+| 1.3 | 2026-12-28 | build | AT-007: `[auto · de rotina]` trazer só o ato é recusado quando a base deixaria de passar no validador — porque o MUST pede base aprovada depois do `trazer` · para desfazer: tirar a frase e `choques_novos` do motor |
 
 ---
 

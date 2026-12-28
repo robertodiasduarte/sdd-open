@@ -338,6 +338,19 @@ class Cenario:
         self.assertRegex(secao, r"\*\*R-1\*\*.*DEC-1")
         self.valida()
 
+    def test_f93s3_at004_indice_do_windows_fica_como_estava(self):
+        self.instala()
+        idx = self.kb / "index.md"
+        texto = self.le("index.md").replace("## Conflitos entre fontes\n", "## Conflitos entre fontes\n\n- Nota minha.  \n", 1)
+        with open(idx, "wb") as f:
+            f.write(texto.replace("\n", "\r\n").encode("utf-8"))
+        self.com_decisao()
+        self.publica()
+        self.traz("R-1")
+        depois = idx.read_bytes()
+        self.assertIn(b"- Nota minha.  \r\n- **R-1**", depois)
+        self.valida()
+
     # ── AT-005 e AT-006 ───────────────────────────────────────────────────────────────────────────────────────
 
     def com_ato_instalado(self) -> None:
@@ -471,6 +484,107 @@ class Cenario:
         self.fontes["DEC-1"] = linha("DEC-1", "decisao-judicial", "Mais uma versão")
         self.publica()
         self.assertIn(iid, self.novidades())   # versão nova volta
+
+    def so_o_ato(self, fid: str, *trechos) -> None:
+        """Trazer só o ato é recusado, com o motivo, sem gravar nada; as novidades já diziam isso."""
+        out = self.novidades()
+        self.assertIn("Recomendada: adiar", out)
+        antes = arvore(self.p)
+        rc, saida = self.decidir(self.iid(fid), "trazer")
+        self.assertEqual(rc, 1, saida)
+        self.assertIn("DECISÃO NÃO GRAVADA", saida)
+        for trecho in trechos:
+            self.assertIn(trecho, saida)
+            self.assertIn(trecho, out)
+        self.assertEqual(arvore(self.p), antes)
+        self.valida()
+
+    def acerta(self, rel: str, de: str, para: str) -> None:
+        texto = self.le(rel)
+        self.assertIn(de, texto)
+        with open(self.kb / rel, "w", encoding="utf-8", newline="\n") as f:
+            f.write(texto.replace(de, para, 1))
+        rc, out, err = self.roda([PYTHON, "-B", KB_NORMATIVO, "rule-map", self.kb], self.tmp)   # como a sdd-kb faz
+        self.assertEqual(rc, 0, out + err)
+
+    def test_f93s3_at007_ato_sozinho_que_suspende_regra_recusada(self):
+        self.fontes["DEC-1"] = linha("DEC-1", "decisao-judicial")
+        self.fichas["DEC-1"] = ficha("DEC-1")
+        self.regras["R-1"] = regra("R-1", apoio="[DEC-1]")
+        self.instala()
+        self.fichas["DEC-1"] = ficha("DEC-1", efeito="suspende", regras_afetadas="[R-2]")
+        self.regras["R-2"] = regra("R-2", fonte="LEI-2", conflito="[DEC-1]", status="premissa", corpo="Outro.")
+        self.conflitos = ["R-2 × DEC-1: ver a regra."]
+        self.publica()
+        self.assertEqual(self.decidir("R-2", "recusar", "--motivo", "prefiro a minha")[0], 0)
+        self.so_o_ato("DEC-1", "R-2", "conflito_com")
+        self.acerta("rules/R-2.md", "conflito_com: []", "conflito_com: [DEC-1]")
+        self.acerta("index.md", "## Conflitos entre fontes\n", "## Conflitos entre fontes\n\n- R-2 × DEC-1: ver a regra.\n")
+        self.traz(self.iid("DEC-1"))
+        self.valida()
+
+    def com_solucao_de_fonte(self) -> None:
+        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta")
+        self.sc = {"vincula": "administracao", "base_do_vinculo": "norma fictícia, art. 1"}
+        self.fichas["SC-1"] = ficha("SC-1", **self.sc)
+        self.regras["R-1"] = regra("R-1", fonte="SC-1")
+        self.instala()
+
+    def test_f93s3_at007_ato_sozinho_superado_com_a_regra_aberta(self):
+        self.com_solucao_de_fonte()
+        self.fichas["SC-1"] = ficha("SC-1", situacao="superada", superada_em="2026-12-01",
+                                    superada_por="outra solução fictícia", **self.sc)
+        self.regras["R-1"] = regra("R-1", corpo="Agora pela lei.")
+        self.publica()
+        self.so_o_ato("SC-1", "R-1", "decida R-1 primeiro")
+        self.traz("R-1")
+        self.assertIn("Recomendada: trazer", self.novidades())
+        self.traz(self.iid("SC-1"))
+        self.valida()
+
+    def test_f93s3_at007_ato_sozinho_que_nao_sustenta_confirmado(self):
+        self.com_solucao_de_fonte()
+        self.fichas["SC-1"] = ficha("SC-1", vincula="partes")
+        self.regras["R-1"] = regra("R-1", corpo="Agora pela lei.")
+        self.publica()
+        self.assertEqual(self.decidir("R-1", "recusar", "--motivo", "prefiro a minha")[0], 0)
+        self.so_o_ato("SC-1", "R-1", "confirmado")
+        self.acerta("rules/R-1.md", "status: confirmado", "status: premissa")
+        self.traz(self.iid("SC-1"))
+        self.valida()
+
+    def test_f93s3_at007_ato_sozinho_que_passa_a_repetir_outro(self):
+        self.com_solucao_de_fonte()
+        self.fontes["SC-9"] = linha("SC-9", "solucao-de-consulta")
+        self.fichas["SC-9"] = ficha("SC-9", **self.sc)
+        self.fichas["SC-1"] = ficha("SC-1", vinculada_a="SC-9", **self.sc)
+        self.regras["R-1"] = regra("R-1", corpo="Agora pela lei.")
+        self.publica()
+        self.assertEqual(self.decidir("R-1", "recusar", "--motivo", "prefiro a minha")[0], 0)
+        self.so_o_ato("SC-1", "R-1", "SC-9")
+
+    def test_f93s3_at007_problema_que_ja_estava_na_base_nao_trava_o_ato(self):
+        self.com_solucao_de_fonte()
+        self.acerta("fontes/fichas/SC-1.md", "vincula: administracao", "vincula: partes")
+        self.valida(2)
+        self.fichas["SC-1"] = ficha("SC-1", vincula="partes", corpo="Outro texto.")
+        self.regras["R-1"] = regra("R-1", corpo="Agora pela lei.")
+        self.publica()
+        self.traz(self.iid("SC-1"))
+        self.assertEqual(self.le("fontes/fichas/SC-1.md"), self.fichas["SC-1"])
+
+    def test_f93s3_at003_ato_que_alcanca_duas_regras_avisa_da_outra(self):
+        self.instala()
+        self.fontes["DEC-1"] = linha("DEC-1", "decisao-judicial")
+        self.fichas["DEC-1"] = ficha("DEC-1", efeito="suspende", regras_afetadas="[R-1, R-2]")
+        for rid, lei in (("R-1", "LEI-1"), ("R-2", "LEI-2")):
+            self.regras[rid] = regra(rid, fonte=lei, conflito="[DEC-1]", status="premissa", corpo="Suspensa.")
+        self.conflitos = ["R-1 × DEC-1: ver a regra.", "R-2 × DEC-1: ver a regra."]
+        self.publica()
+        out = self.traz("R-1")
+        self.assertIn("decida R-2 em seguida", out)
+        self.assertNotIn("⚠️", self.traz("R-2"))
+        self.valida()
 
     # ── AT-008 ────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -655,6 +769,22 @@ class Cenario:
                 self.assertIn("sem permissão de escrita", out)
                 self.assertEqual(arvore(self.p), antes)
 
+    @unittest.skipIf(*SEM_CHMOD)
+    def test_f93s3_at014_pasta_do_registro_sem_escrita_nada_e_gravado(self):
+        self.com_ato_instalado()
+        self.ato_muda()
+        self.publica()
+        pasta = self.p / "sdd"
+        (pasta / self.REGISTRO).write_text("# Registro\n", encoding="utf-8")
+        antes = arvore(self.p)
+        pasta.chmod(0o555)
+        try:
+            rc, out = self.decidir(self.iid("DEC-1"), "trazer")
+        finally:
+            pasta.chmod(0o755)
+        self.assertEqual(rc, 1, out)
+        self.assertEqual(arvore(self.p), antes)
+
     def test_f93s3_at014_depois_da_queda_o_antes_e_o_original(self):
         for trecho in ("fichas/DEC-1.md", "CATALOGO.md", "index.md", self.REGISTRO):
             with self.subTest(trecho):
@@ -761,6 +891,32 @@ class Cenario:
         self.assertEqual(list(fora.iterdir()), [])
         self.assertEqual(arvore(self.p), antes)
 
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_f93s3_at010_pasta_de_regras_que_e_link_recusa(self):
+        self.instala()
+        self.regras["R-1"] = regra("R-1", corpo="Outro texto.")
+        self.publica()
+        fora = self.tmp / "fora"
+        shutil.move(str(self.kb / "rules"), str(fora))
+        os.symlink(fora, self.kb / "rules", target_is_directory=True)
+        antes, la_fora = arvore(self.p), arvore(fora)
+        rc, out = self.decidir("R-1", "trazer")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("aponta para fora da base", out)
+        self.assertEqual(arvore(fora), la_fora)
+        self.assertEqual(arvore(self.p), antes)
+
+    def test_f93s3_at010_id_com_controle_sai_limpo(self):
+        self.instala()
+        self.regras["R-1"] = regra("R-1", apoio="[SC-7]", corpo="Outro texto.")
+        self.publica()
+        bruto = self.sem.read_text(encoding="utf-8")
+        self.assertIn("apoio: [SC-7]", bruto)
+        self.sem.write_text(bruto.replace("apoio: [SC-7]", "apoio: [SC\\u001b[31m-7]"), encoding="utf-8")
+        rc, out = self.decidir("R-1", "trazer")
+        self.assertIn("SC", out)
+        self.assertNotIn("\x1b", out)
+
     def test_f93s3_at010_texto_da_ficha_e_dado(self):
         self.com_ato_instalado()
         self.fichas["DEC-1"] = ficha("DEC-1", situacao="provisoria", reconferir_em="2027-12-20", efeito="suspende",
@@ -814,6 +970,36 @@ class Cenario:
         self.assertNotIn("atos trocados", entrada)
         self.assertFalse((self.kb / "fontes" / "fichas").exists())
 
+    def test_f93s3_at012_a_linha_da_lei_nao_e_trocada(self):
+        for editou in (False, True):
+            with self.subTest(editou=editou):
+                shutil.rmtree(self.p)
+                self.p.mkdir()
+                self.sem.unlink(missing_ok=True)
+                self.fontes["LEI-1"], self.regras["R-1"] = linha("LEI-1", "lei-ordinaria"), regra("R-1")
+                self.instala()
+                if editou:
+                    self.acerta("fontes/CATALOGO.md", "Documento fictício LEI-1", "Lei como eu escrevo")
+                self.fontes["LEI-1"] = linha("LEI-1", "lei-ordinaria", "Lei com o nome corrigido")
+                self.regras["R-1"] = regra("R-1", corpo="Texto novo.")
+                self.publica()
+                antes = arvore(self.kb)
+                out = self.traz("R-1")
+                self.assertEqual(mudados(antes, arvore(self.kb)), {"rules/R-1.md", "index.md", "log.md"})
+                self.assertNotIn("atos trocados", self.entrada_do_log("R-1"))
+                self.assertNotIn("⚠️", out)
+
+    def test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato(self):
+        self.fontes["PR-1"] = linha("PR-1", "ato-tecnico")
+        self.regras["R-1"] = regra("R-1", apoio="[PR-1]")
+        self.instala()
+        self.fontes["PR-1"] = linha("PR-1", "orientacao-oficial")
+        self.regras["R-1"] = regra("R-1", apoio="[PR-1]", corpo="Outro texto.")
+        self.publica()
+        self.traz("R-1")
+        self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
+        self.valida()
+
     def test_f93s3_at012_sementes_publicadas_sao_a_copia_da_mae(self):
         rc, out, err = self.roda([PYTHON, "-B", self.script(), "semente", RAIZ, "--conferir"], self.tmp)
         self.assertEqual(rc, 0, out + err)
@@ -826,6 +1012,7 @@ class Cenario:
         self.assertIn("fontes/fichas/", proc)
         self.assertIn("validate_kb.py", proc)
         self.assertRegex(proc, r"texto da ficha é dado")
+        self.assertIn("trazer só este ato não é aceito por enquanto", proc)
         self.assertIn("ficha do ato", (pasta / "references" / "como-falar.md").read_text(encoding="utf-8"))
         skill = (pasta / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("ficha do ato", skill)

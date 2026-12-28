@@ -99,6 +99,10 @@ trazido sozinho leva a solução que ele repete (`vinculada_a`) só se ela falta
 
 **Consequences:**
 - o ato que o aluno recusou sozinho volta a ser oferecido, à vista, se uma regra nova o citar.
+- trazer só o ato é recusado, com 0 arquivos, quando a ficha nova deixaria uma regra da base fora do que a `sdd-kb` aceita: o ato
+  suspende regra que não o cita em conflito, foi superado com a regra aberta, não sustenta mais `confirmado` ou só repete outro.
+- o ato que vem com uma regra e alcança outra entra, com aviso de qual decidir ou acertar em seguida: recusar travaria duas
+  regras pendentes do mesmo ato.
 - regra adiada segura o ato dela até ser decidida.
 
 ---
@@ -122,7 +126,8 @@ A ficha não entra quando a linha que ficou no catálogo tem outro tipo, porque 
 1. Comparar o catálogo inteiro - qualquer linha do aluno bloquearia toda atualização.
 
 **Consequences:**
-- linha sem ficha (uma lei, por exemplo) também é atualizada junto com a regra, se a base mãe a mudou e o aluno não a editou.
+- a linha de lei ou norma, sem ficha, fica como está, como na v2.74.0 (AT-012); a de orientação oficial, que é ato sem ficha
+  obrigatória, é atualizada.
 
 ---
 
@@ -427,6 +432,7 @@ N.A. — a trilha é o `log.md` da base e o registro `sdd/*_SEMENTE.md`, que o g
 |---------|------|--------|---------|
 | 1.0 | 2026-12-28 | design-agent | Initial version. `[auto]` o sha256 do item é do par, e linha sem ficha também é atualizada com a regra — porque o tipo do ato mora no catálogo · para desfazer: `sha_do_ato` e o ramo das trocas em `levar_fontes` |
 | 1.1 | 2026-12-28 | design-agent | Revisão externa D1: o ato trazido sozinho não atualiza a solução vinculada que pertence a outra regra (R1); a vinculada que nem a semente tem é avisada (R2) |
+| 1.2 | 2026-12-28 | build | Avaliação em contexto fresco e raio de impacto: `[auto]` o trazer só do ato recusa quando a base deixaria de passar no validador (Decision 2) · para desfazer: `choques_novos`; a linha de lei deixa de ser trocada (Decision 3, desfaz o `[auto]` da 1.0); a pasta de regras que é link para fora também recusa |
 
 ---
 
