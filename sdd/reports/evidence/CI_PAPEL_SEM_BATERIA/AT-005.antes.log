@@ -1,0 +1,52 @@
+$ python3 -B -m unittest discover -s tests -p test_f104_papel_sem_bateria.py -k test_at005_
+F
+======================================================================
+FAIL: test_at005_pull_request_e_disparo_manual_rodam_tudo (test_f104_papel_sem_bateria.Cadeia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 57, in setUp
+    self.assertEqual({n: precisa(GATE, n) for n in TESTES}, {n: ["entrada"] for n in TESTES})
+AssertionError: {'testes-windows': [], 'gate': [], 'testes-macos': []} != {'testes-windows': ['entrada'], 'gate': ['entrada'], 'testes-[15 chars]da']}
+- {'gate': [], 'testes-macos': [], 'testes-windows': []}
++ {'gate': ['entrada'],
++  'testes-macos': ['entrada'],
++  'testes-windows': ['entrada']}
+
+======================================================================
+FAIL: test_at005_o_programa_so_pula_em_push (test_f104_papel_sem_bateria.Programa) (evento='pull_request')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 263, in test_at005_o_programa_so_pula_em_push
+    self.assertEqual(self.entrada(self.r, self.base, sha, evento=evento)[0], "nao")
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_o_programa_so_pula_em_push (test_f104_papel_sem_bateria.Programa) (evento='workflow_dispatch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 263, in test_at005_o_programa_so_pula_em_push
+    self.assertEqual(self.entrada(self.r, self.base, sha, evento=evento)[0], "nao")
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at005_o_programa_so_pula_em_push (test_f104_papel_sem_bateria.Programa) (evento='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 263, in test_at005_o_programa_so_pula_em_push
+    self.assertEqual(self.entrada(self.r, self.base, sha, evento=evento)[0], "nao")
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.422s
+
+FAILED (failures=4)
+[exit=1]

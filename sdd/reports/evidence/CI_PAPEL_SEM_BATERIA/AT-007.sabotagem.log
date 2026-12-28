@@ -1,0 +1,60 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at007_ test_f104_papel_sem_bateria
+# sabotagem: scripts/papel-sem-bateria.py: «{b"sdd/anexos/F87/gabarito-positivos-s2.md"}» → «set()» (cópia de HEAD 0cc9b11f)
+# sem a sabotagem: exit 0
+...F.F
+======================================================================
+FAIL: test_at007_so_a_excecao_e_lida_por_teste (test_f104_papel_sem_bateria.Lista)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 418, in test_at007_so_a_excecao_e_lida_por_teste
+    self.assertEqual(lidos, {p.decode("utf-8") for p in programa().LIDO_POR_TESTE},
+AssertionError: Items in the first set but not the second:
+'sdd/anexos/F87/gabarito-positivos-s2.md' : papel lido por teste entra em LIDO_POR_TESTE (scripts/papel-sem-bateria.py), e só ele
+
+======================================================================
+FAIL: test_at007_excecao_com_outra_caixa_e_codigo (test_f104_papel_sem_bateria.Programa) [sdd/anexos/f87/gabarito-positivos-s2.md]
+No macOS e no Windows, um nome que só muda a caixa cai em cima do arquivo que o teste lê.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 313, in test_at007_excecao_com_outra_caixa_e_codigo
+    self.assertRodaTudo(self.base, self.comita({caminho: COMUM}))
+  File "<temporario>", line 176, in assertRodaTudo
+    self.assertEqual(pular, "nao", out)
+AssertionError: 'sim' != 'nao'
+- sim
++ nao
+ : ::notice::só papel da fila: 1 arquivo(s) em 1 commit(s); a bateria não roda, a varredura dos documentos roda
+RESULTADO: PULAR
+→ confira o job da varredura dos documentos.
+
+
+======================================================================
+FAIL: test_at007_excecao_com_outra_caixa_e_codigo (test_f104_papel_sem_bateria.Programa) [sdd/anexos/F87/Gabarito-Positivos-S2.md]
+No macOS e no Windows, um nome que só muda a caixa cai em cima do arquivo que o teste lê.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 313, in test_at007_excecao_com_outra_caixa_e_codigo
+    self.assertRodaTudo(self.base, self.comita({caminho: COMUM}))
+  File "<temporario>", line 176, in assertRodaTudo
+    self.assertEqual(pular, "nao", out)
+AssertionError: 'sim' != 'nao'
+- sim
++ nao
+ : ::notice::só papel da fila: 1 arquivo(s) em 1 commit(s); a bateria não roda, a varredura dos documentos roda
+RESULTADO: PULAR
+→ confira o job da varredura dos documentos.
+
+
+======================================================================
+FAIL: test_at007_papel_lido_por_teste_e_codigo (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 317, in test_at007_papel_lido_por_teste_e_codigo
+    self.assertIn(b"sdd/anexos/F87/gabarito-positivos-s2.md", lidos)
+AssertionError: b'sdd/anexos/F87/gabarito-positivos-s2.md' not found in set()
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.959s
+
+FAILED (failures=4)
+[exit=1]

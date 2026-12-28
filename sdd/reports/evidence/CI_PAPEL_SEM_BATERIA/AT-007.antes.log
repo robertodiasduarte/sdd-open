@@ -1,0 +1,156 @@
+$ python3 -B -m unittest discover -s tests -p test_f104_papel_sem_bateria.py -k test_at007_
+.EEEFE
+======================================================================
+ERROR: test_at007_a_busca_de_termos_do_repositorio_nao_le_papel (test_f104_papel_sem_bateria.Lista)
+O teste que lia o repositório inteiro: um termo citado na fila passaria aqui e reprovaria o próximo push de código.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 423, in test_at007_a_busca_de_termos_do_repositorio_nao_le_papel
+    m = programa()
+  File "<temporario>", line 36, in programa
+    spec.loader.exec_module(m)
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 982, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1039, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<temporario>'
+
+======================================================================
+ERROR: test_at007_nenhum_papel_da_lista_vai_no_pacote (test_f104_papel_sem_bateria.Lista)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 404, in test_at007_nenhum_papel_da_lista_vai_no_pacote
+    m = programa()
+  File "<temporario>", line 36, in programa
+    spec.loader.exec_module(m)
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 982, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1039, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<temporario>'
+
+======================================================================
+ERROR: test_at007_so_a_excecao_e_lida_por_teste (test_f104_papel_sem_bateria.Lista)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 418, in test_at007_so_a_excecao_e_lida_por_teste
+    self.assertEqual(lidos, {p.decode("utf-8") for p in programa().LIDO_POR_TESTE},
+  File "<temporario>", line 36, in programa
+    spec.loader.exec_module(m)
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 982, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1039, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<temporario>'
+
+======================================================================
+ERROR: test_at007_papel_lido_por_teste_e_codigo (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 316, in test_at007_papel_lido_por_teste_e_codigo
+    lidos = programa().LIDO_POR_TESTE
+  File "<temporario>", line 36, in programa
+    spec.loader.exec_module(m)
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 982, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1039, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<temporario>'
+
+======================================================================
+FAIL: test_at007_define_guardado_como_papel_e_codigo (test_f104_papel_sem_bateria.Programa) [sdd/anexos/DEFINE_X.md]
+test_f87_revisoes_automaticas.py mede todo DEFINE_*.md debaixo de sdd/, em qualquer pasta.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 302, in test_at007_define_guardado_como_papel_e_codigo
+    self.assertRodaTudo(self.base, self.comita({caminho: COMUM, "sdd/ROADMAP.md": COMUM}))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_define_guardado_como_papel_e_codigo (test_f104_papel_sem_bateria.Programa) [sdd/anexos/F9/DEFINE_X.md]
+test_f87_revisoes_automaticas.py mede todo DEFINE_*.md debaixo de sdd/, em qualquer pasta.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 302, in test_at007_define_guardado_como_papel_e_codigo
+    self.assertRodaTudo(self.base, self.comita({caminho: COMUM, "sdd/ROADMAP.md": COMUM}))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_define_guardado_como_papel_e_codigo (test_f104_papel_sem_bateria.Programa) [sdd/frentes/a/b/DEFINE_X.md]
+test_f87_revisoes_automaticas.py mede todo DEFINE_*.md debaixo de sdd/, em qualquer pasta.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 302, in test_at007_define_guardado_como_papel_e_codigo
+    self.assertRodaTudo(self.base, self.comita({caminho: COMUM, "sdd/ROADMAP.md": COMUM}))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_define_guardado_como_papel_e_codigo (test_f104_papel_sem_bateria.Programa)
+test_f87_revisoes_automaticas.py mede todo DEFINE_*.md debaixo de sdd/, em qualquer pasta.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 305, in test_at007_define_guardado_como_papel_e_codigo
+    self.assertEqual(self.entrada(self.r, self.base, sha)[0], "sim")   # só o nome do arquivo conta
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_excecao_com_outra_caixa_e_codigo (test_f104_papel_sem_bateria.Programa) [sdd/anexos/f87/gabarito-positivos-s2.md]
+No macOS e no Windows, um nome que só muda a caixa cai em cima do arquivo que o teste lê.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 313, in test_at007_excecao_com_outra_caixa_e_codigo
+    self.assertRodaTudo(self.base, self.comita({caminho: COMUM}))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_excecao_com_outra_caixa_e_codigo (test_f104_papel_sem_bateria.Programa) [sdd/anexos/F87/Gabarito-Positivos-S2.md]
+No macOS e no Windows, um nome que só muda a caixa cai em cima do arquivo que o teste lê.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 313, in test_at007_excecao_com_outra_caixa_e_codigo
+    self.assertRodaTudo(self.base, self.comita({caminho: COMUM}))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_excecao_com_outra_caixa_e_codigo (test_f104_papel_sem_bateria.Programa) [sdd/anexos/F9/define_x.md]
+No macOS e no Windows, um nome que só muda a caixa cai em cima do arquivo que o teste lê.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 313, in test_at007_excecao_com_outra_caixa_e_codigo
+    self.assertRodaTudo(self.base, self.comita({caminho: COMUM}))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.017s
+
+FAILED (failures=7, errors=4)
+[exit=1]

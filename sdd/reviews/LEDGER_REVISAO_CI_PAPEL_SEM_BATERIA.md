@@ -1,0 +1,25 @@
+# Ledger da revisão — CI_PAPEL_SEM_BATERIA
+
+> Uma linha por achado decidido. Conferido por `bash sdd/bin/ledger-revisao-lint.sh`; critério da coluna `dano`:
+> `sdd/review/CRITERIO_DANO.md`.
+
+Revisor: openai/gpt-6.1-sol pela OpenRouter (o `codex` configurado está sem crédito desde 2026-12-22). Auditor:
+deepseek/deepseek-v4-flash pela OpenRouter.
+
+## DESIGN
+
+sem achados: rodada=D1 EXTERNAL_REVIEW_20261228-110613
+revisor2: dispensado rodada=D1 — sem superfície de risco
+concluída: rodada=D1 design_sha256=ea876476fb1dbb68746973dc7d68d1cf01fb9a0dc7bb84e2d38ba3fd86b3978c EXTERNAL_REVIEW_20261228-110613
+
+## Código
+
+2º revisor: claude (claude-fable-5-2), que entrou sozinho pela superfície de risco.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1@claude | MED | REBATIDA_EVIDENCIA | rodada=1 | `scripts/bateria-da-main.py:57` consulta só execuções de `release.yml`, da tag, e a linha 67 exige o mesmo commit e o evento push; o `publish-gate.yml` não aparece no programa | nao | EXTERNAL_REVIEW_20261228-110616 | — |
+| R2@claude | LOW | APLICADA | rodada=1 | teste: `test_at007_a_busca_acha_cada_forma_de_ler`; a busca passa a ver `ler(...)`, função do módulo que junta a raiz e `os.path.join` | nao | EXTERNAL_REVIEW_20261228-110616 | — |
+| R3@claude | LOW | APLICADA | rodada=1 | teste: `test_at007_excecao_com_outra_caixa_e_codigo`; a exceção não olha mais a caixa das letras | nao | EXTERNAL_REVIEW_20261228-110616 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `.github/workflows/publish-gate.yml` não tem `concurrency`, então nenhum push cancela outro; o checkout sem `ref` traz o commit do próprio push, e `sdd/bin/docs-varredura.sh:7` varre os documentos da árvore, não o histórico | nao | EXTERNAL_REVIEW_20261228-110616 | — |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=1 | `scripts/papel-sem-bateria.py:25` é lista de permissão com `fullmatch`: `sdd/features/`, `sdd/reports/` e as outras não estão nela e contam como código; provado em `test_at006_nome_so_parecido` | nao | EXTERNAL_REVIEW_20261228-110616 | — |
