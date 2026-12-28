@@ -509,7 +509,8 @@ class Cenario:
     # ── AT-009 e AT-014 ───────────────────────────────────────────────────────────────────────────────────────
 
     def test_f93s3_at009_a_queda_no_meio_se_completa(self):
-        for trecho in ("rules/R-1.md", "CATALOGO.md", "fichas/SC-1.md", "fichas/SC-2.md", "index.md", self.REGISTRO):
+        for trecho in ("rules/R-1.md", "CATALOGO.md", "fichas/SC-1.md", "fichas/SC-2.md", "RULE_MAP.md", "index.md",
+                       self.REGISTRO):
             with self.subTest(trecho):
                 self.tearDown()
                 self.setUp()
@@ -527,6 +528,46 @@ class Cenario:
                     self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
                 self.valida()
                 self.assertIn("SEM NOVIDADES", self.novidades())
+
+    def test_f93s3_at009_o_ato_sozinho_tambem_se_completa(self):
+        for trecho in ("fichas/DEC-1.md", "CATALOGO.md", "index.md", self.REGISTRO):
+            with self.subTest(trecho):
+                self.tearDown()
+                self.setUp()
+                self.com_ato_instalado()
+                self.ato_muda()
+                self.publica()
+                iid = self.iid("DEC-1")
+                rc, out = self.decidir(iid, "trazer", script=self.cai_ao_gravar(trecho))
+                self.assertEqual(rc, 1, out)
+                self.assertIn("DECISÃO INTERROMPIDA", out)
+                self.traz(iid, quando="2027-02-04T10:00Z")
+                self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
+                self.assertEqual(self.catalogo()["DEC-1"], self.fontes["DEC-1"])
+                self.entrada_do_log(iid)
+                self.assertEqual(len(self.linhas_do_registro(iid)), 1)
+                indice = self.le("index.md")
+                for rel in ("fontes/fichas/DEC-1.md", "fontes/CATALOGO.md"):
+                    self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
+                self.valida()
+                self.assertIn("SEM NOVIDADES", self.novidades())
+
+    def test_f93s3_at009_o_mapa_de_regras_tambem_se_completa(self):
+        """O ato é a fonte da regra e muda de nome: a queda no RULE_MAP deixa o catálogo novo com o mapa antigo."""
+        vinculo = {"vincula": "administracao", "base_do_vinculo": "norma fictícia, art. 1"}
+        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta")
+        self.fichas["SC-1"] = ficha("SC-1", **vinculo)
+        self.regras["R-1"] = regra("R-1", fonte="SC-1")
+        self.instala()
+        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta", "Documento com outro nome")
+        self.publica()
+        rc, out = self.decidir(self.iid("SC-1"), "trazer", script=self.cai_ao_gravar("RULE_MAP.md"))
+        self.assertEqual(rc, 1, out)
+        self.assertIn("DECISÃO INTERROMPIDA", out)
+        self.assertNotIn("Documento com outro nome", self.le("RULE_MAP.md"))
+        self.traz(self.iid("SC-1"), quando="2027-02-04T10:00Z")
+        self.assertIn("Documento com outro nome", self.le("RULE_MAP.md"))
+        self.valida()
 
     def edita_o_ato(self) -> tuple:
         f, c = self.kb / "fontes/fichas/DEC-1.md", self.kb / "fontes/CATALOGO.md"

@@ -269,7 +269,7 @@ index f5bcc85e..07f35a65 100644
  responde.** e o próximo passo do fluxo.
  
 diff --git a/.agents/skills/sdd-nbc-review/scripts/nbc_review.py b/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
-index 18ce1264..ae9343da 100755
+index 18ce1264..1f766f46 100755
 --- a/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
 +++ b/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
 @@ -27,9 +27,11 @@ Uso:
@@ -292,7 +292,7 @@ index 18ce1264..ae9343da 100755
  
  sys.dont_write_bytecode = True
 -MOTOR_SHA256 = "261f334d-f08a2a64-cd2fae9a-73ad53fc-1c4a1a07-6677d6ba-ab9f2044-ec525fbc"
-+MOTOR_SHA256 = "c4458eea-dfad71f4-5cae7bca-3e8b3e9b-93da0d49-25b401f0-2fd9b552-3ad50619"
++MOTOR_SHA256 = "d6905267-dce0a7af-3cd116fa-82f4e5e4-a2acc736-d594a67c-6a643fd3-7ee63bee"
  AQUI = os.path.dirname(os.path.abspath(__file__))
  if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
      AQUI = os.path.dirname(os.path.realpath(__file__))
@@ -560,7 +560,7 @@ index b3df4028..49ff4493 100644
  responde.** e o próximo passo do fluxo.
  
 diff --git a/.agents/skills/sdd-rtc-review/scripts/rtc_review.py b/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
-index 37cf1b15..48a4cd02 100644
+index 37cf1b15..deb2c423 100644
 --- a/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
 +++ b/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
 @@ -31,11 +31,11 @@ Uso:
@@ -582,7 +582,7 @@ index 37cf1b15..48a4cd02 100644
  
  sys.dont_write_bytecode = True
 -MOTOR_SHA256 = "261f334d-f08a2a64-cd2fae9a-73ad53fc-1c4a1a07-6677d6ba-ab9f2044-ec525fbc"
-+MOTOR_SHA256 = "c4458eea-dfad71f4-5cae7bca-3e8b3e9b-93da0d49-25b401f0-2fd9b552-3ad50619"
++MOTOR_SHA256 = "d6905267-dce0a7af-3cd116fa-82f4e5e4-a2acc736-d594a67c-6a643fd3-7ee63bee"
  AQUI = os.path.dirname(os.path.abspath(__file__))
  if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
      AQUI = os.path.dirname(os.path.realpath(__file__))
@@ -599,7 +599,7 @@ index a508814e..cd5c299a 100644
  tests/test_seguranca_catalogo.py
  tests/test_seguranca_motor.py
 diff --git a/scripts/motor_revisao.py b/scripts/motor_revisao.py
-index 9aa67eb7..56957189 100644
+index 9aa67eb7..5db51580 100644
 --- a/scripts/motor_revisao.py
 +++ b/scripts/motor_revisao.py
 @@ -132,6 +132,8 @@ def configurar(tema, skill, entrada):
@@ -1255,7 +1255,7 @@ index 9aa67eb7..56957189 100644
      if item is None:
          sobre = [a for a in avisos_x if f" {rid} " in f" {a} "]
          if sobre:
-@@ -2836,8 +3256,42 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2836,8 +3256,44 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
      if item["retomada"]:
          antes = antes_no_log(raiz, item, rotulo)
      arquivo = (T.ext_familias if item["classe"] == "familia"
@@ -1276,6 +1276,7 @@ index 9aa67eb7..56957189 100644
 +        escritas.update(v["fichas"])
 +        arquivos = list(v["arquivos"])
 +        cat_cam = os.path.join(pasta, "fontes", "CATALOGO.md")
++        novos = {}
 +        if cat is not None and (v["novas"] or v["trocas"]):
 +            novo_cat = trocar_linhas(cat, v["trocas"])
 +            if v["novas"]:
@@ -1283,9 +1284,10 @@ index 9aa67eb7..56957189 100644
 +            if novo_cat is None:
 +                sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não achei a tabela de fontes/CATALOGO.md de {base}",
 +                                                             "→ corrija-o com a sdd-kb e rode de novo; nada foi gravado"])
-+            escritas[cat_cam] = novo_cat
++            escritas[cat_cam] = novos["fontes/CATALOGO.md"] = novo_cat
 +            arquivos.append("fontes/CATALOGO.md")
-+            rm, av_rm = mapa_regerado(carregar_kb_normativo(), pasta, base, {"fontes/CATALOGO.md": novo_cat})
++        if novos or item["retomada"]:   # a 1ª tentativa pode ter gravado o catálogo e caído antes do mapa
++            rm, av_rm = mapa_regerado(carregar_kb_normativo(), pasta, base, novos)
 +            avisos += [av_rm] if av_rm else []
 +            if rm is not None:
 +                escritas[os.path.join(pasta, "RULE_MAP.md")] = rm
@@ -1299,7 +1301,7 @@ index 9aa67eb7..56957189 100644
          if item["classe"] == "familia":
              cam = item["destino"]
              if os.path.isfile(cam):
-@@ -2863,22 +3317,24 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2863,22 +3319,24 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
                  saiu = saiu[:-1]   # o bloco devolve esta quebra; as linhas em branco do fim ficam
          if saiu is not None:
              cerca = cerca_para(saiu)
@@ -1329,7 +1331,7 @@ index 9aa67eb7..56957189 100644
          else:
              avisos.append(f"{base} não tem index.md: anote a mudança à mão")
      depois = item["sha"] if decisao == "trazer" else "—"
-@@ -2888,7 +3344,7 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2888,7 +3346,7 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
      gravar_decisao(raiz, reg_txt, [linha], blocos, escritas, rid)
      nome = rotulo.upper()
      if decisao == "trazer":
@@ -1338,7 +1340,7 @@ index 9aa67eb7..56957189 100644
              f"✅ {rid} trazida para {base}; log e índice anotados.", f"a decisão ficou em {T.registro}"] + avisos)
      if decisao == "recusar":
          sair(EXIT_OK, f"RECUSA REGISTRADA — {rid}", [
-@@ -2898,6 +3354,12 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2898,6 +3356,12 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
                                        "alterada"])
  
  
@@ -1351,7 +1353,7 @@ index 9aa67eb7..56957189 100644
  def gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid):
      """Grava a decisão: o texto que saiu e a base primeiro, o registro com as linhas por último. Nada é gravado se
      um destino não aceita escrita, ou se um caminho cai na base própria do aluno, que nunca é gravada."""
-@@ -2999,8 +3461,8 @@ def cmd_decidir(args):
+@@ -2999,8 +3463,8 @@ def cmd_decidir(args):
      if T.ext_familias:   # AT-006: com o arquivo de famílias da base do item fora da forma, nada é gravado
          base_item = rid.split("/", 1)[0] if "/" in rid else (regras.get(rid) or {}).get("base")
          exigir_alcance_do_aluno(raiz, base_item)
@@ -1362,7 +1364,7 @@ index 9aa67eb7..56957189 100644
      vencidas = avisos_da_propria(raiz)[0] if decisao == "trazer" else {}
  
      # (2) a mesma versão já decidida (trazer ou recusar) não repete efeito
-@@ -3069,44 +3531,39 @@ def cmd_decidir(args):
+@@ -3069,44 +3533,39 @@ def cmd_decidir(args):
              pasta = os.path.join(raiz, "sdd", "kb", base)
              arquivos = [f"rules/{x['id']}.md" for x in xs]
              novos = {f"rules/{x['id']}.md": x["texto"] for x in xs}
@@ -1434,7 +1436,7 @@ index 9aa67eb7..56957189 100644
              # log.md e índice
              arquivos.append("index.md")
              subst = [c["id"] for c in item["cadeia"] + ja if c in xs and c is not item["regra"]]
-@@ -3120,11 +3577,16 @@ def cmd_decidir(args):
+@@ -3120,11 +3579,16 @@ def cmd_decidir(args):
                  escritas[log_cam] = (log + f"\n## [{dia}] ingerir | Regra da semente {T.skill_nome} {versao_skill()}: "
                                       f"{titulo}\n\n- arquivos: {', '.join(arquivos)}\n"
                                       f"- antes: {', '.join(x['id'] + ' ' + antes_de(x) for x in xs)}\n"
@@ -1617,10 +1619,10 @@ index 00000000..6b526384
 +    sys.exit(main())
 diff --git a/tests/test_f93_trazer_ficha.py b/tests/test_f93_trazer_ficha.py
 new file mode 100644
-index 00000000..5fa40f8d
+index 00000000..d8488712
 --- /dev/null
 +++ b/tests/test_f93_trazer_ficha.py
-@@ -0,0 +1,773 @@
+@@ -0,0 +1,814 @@
 +#!/usr/bin/env python3
 +"""F93 s3 — os revisores NBC e RTC levam a ficha do ato e as fontes de apoio para a base do aluno.
 +
@@ -2132,7 +2134,8 @@ index 00000000..5fa40f8d
 +    # ── AT-009 e AT-014 ───────────────────────────────────────────────────────────────────────────────────────
 +
 +    def test_f93s3_at009_a_queda_no_meio_se_completa(self):
-+        for trecho in ("rules/R-1.md", "CATALOGO.md", "fichas/SC-1.md", "fichas/SC-2.md", "index.md", self.REGISTRO):
++        for trecho in ("rules/R-1.md", "CATALOGO.md", "fichas/SC-1.md", "fichas/SC-2.md", "RULE_MAP.md", "index.md",
++                       self.REGISTRO):
 +            with self.subTest(trecho):
 +                self.tearDown()
 +                self.setUp()
@@ -2150,6 +2153,46 @@ index 00000000..5fa40f8d
 +                    self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
 +                self.valida()
 +                self.assertIn("SEM NOVIDADES", self.novidades())
++
++    def test_f93s3_at009_o_ato_sozinho_tambem_se_completa(self):
++        for trecho in ("fichas/DEC-1.md", "CATALOGO.md", "index.md", self.REGISTRO):
++            with self.subTest(trecho):
++                self.tearDown()
++                self.setUp()
++                self.com_ato_instalado()
++                self.ato_muda()
++                self.publica()
++                iid = self.iid("DEC-1")
++                rc, out = self.decidir(iid, "trazer", script=self.cai_ao_gravar(trecho))
++                self.assertEqual(rc, 1, out)
++                self.assertIn("DECISÃO INTERROMPIDA", out)
++                self.traz(iid, quando="2027-02-04T10:00Z")
++                self.assertEqual(self.le("fontes/fichas/DEC-1.md"), self.fichas["DEC-1"])
++                self.assertEqual(self.catalogo()["DEC-1"], self.fontes["DEC-1"])
++                self.entrada_do_log(iid)
++                self.assertEqual(len(self.linhas_do_registro(iid)), 1)
++                indice = self.le("index.md")
++                for rel in ("fontes/fichas/DEC-1.md", "fontes/CATALOGO.md"):
++                    self.assertEqual(len(re.findall(rf"(?m)^- {re.escape(rel)} — ", indice)), 1, (trecho, rel))
++                self.valida()
++                self.assertIn("SEM NOVIDADES", self.novidades())
++
++    def test_f93s3_at009_o_mapa_de_regras_tambem_se_completa(self):
++        """O ato é a fonte da regra e muda de nome: a queda no RULE_MAP deixa o catálogo novo com o mapa antigo."""
++        vinculo = {"vincula": "administracao", "base_do_vinculo": "norma fictícia, art. 1"}
++        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta")
++        self.fichas["SC-1"] = ficha("SC-1", **vinculo)
++        self.regras["R-1"] = regra("R-1", fonte="SC-1")
++        self.instala()
++        self.fontes["SC-1"] = linha("SC-1", "solucao-de-consulta", "Documento com outro nome")
++        self.publica()
++        rc, out = self.decidir(self.iid("SC-1"), "trazer", script=self.cai_ao_gravar("RULE_MAP.md"))
++        self.assertEqual(rc, 1, out)
++        self.assertIn("DECISÃO INTERROMPIDA", out)
++        self.assertNotIn("Documento com outro nome", self.le("RULE_MAP.md"))
++        self.traz(self.iid("SC-1"), quando="2027-02-04T10:00Z")
++        self.assertIn("Documento com outro nome", self.le("RULE_MAP.md"))
++        self.valida()
 +
 +    def edita_o_ato(self) -> tuple:
 +        f, c = self.kb / "fontes/fichas/DEC-1.md", self.kb / "fontes/CATALOGO.md"

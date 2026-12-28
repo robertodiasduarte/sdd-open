@@ -3272,6 +3272,7 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
         escritas.update(v["fichas"])
         arquivos = list(v["arquivos"])
         cat_cam = os.path.join(pasta, "fontes", "CATALOGO.md")
+        novos = {}
         if cat is not None and (v["novas"] or v["trocas"]):
             novo_cat = trocar_linhas(cat, v["trocas"])
             if v["novas"]:
@@ -3279,9 +3280,10 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
             if novo_cat is None:
                 sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não achei a tabela de fontes/CATALOGO.md de {base}",
                                                              "→ corrija-o com a sdd-kb e rode de novo; nada foi gravado"])
-            escritas[cat_cam] = novo_cat
+            escritas[cat_cam] = novos["fontes/CATALOGO.md"] = novo_cat
             arquivos.append("fontes/CATALOGO.md")
-            rm, av_rm = mapa_regerado(carregar_kb_normativo(), pasta, base, {"fontes/CATALOGO.md": novo_cat})
+        if novos or item["retomada"]:   # a 1ª tentativa pode ter gravado o catálogo e caído antes do mapa
+            rm, av_rm = mapa_regerado(carregar_kb_normativo(), pasta, base, novos)
             avisos += [av_rm] if av_rm else []
             if rm is not None:
                 escritas[os.path.join(pasta, "RULE_MAP.md")] = rm
