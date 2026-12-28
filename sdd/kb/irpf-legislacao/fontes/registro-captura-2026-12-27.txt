@@ -26,4 +26,9 @@ Conferência: as leis, o regulamento, as instruções, as soluções de consulta
 sobre altas rendas foram baixados duas vezes em 2026-12-27, e o SHA-256 se repetiu.
 O PDF do Perguntas e Respostas IRPF, os anexos da instrução, a IN RFB 2.302/2025 e o aviso do Ministério da Fazenda foram
 baixados uma vez.
-O inteiro teor dos Pareceres Normativos Cosit 1/2002 e 6/2014 e o da IN RFB 1.888/2019, citados em regras, não foi lido.
+O inteiro teor da IN RFB 1.888/2019, citada em regra, não foi lido.
+
+Segunda captura do dia (revisão das 11 regras apoiadas só em orientação ou em solução regional)
+  Onze documentos, com o mesmo método, baixados uma vez. O SHA-256 é o do TEXTO da resposta do portal de normas (ou da
+  página do Planalto). Das soluções 93, 116 e 213/2019, 125/2025 e de divergência 9/2012 leu-se também a conclusão ou os
+  fundamentos, no PDF do inteiro teor que o portal anexa; a 262/2018 foi lida só pela ementa.

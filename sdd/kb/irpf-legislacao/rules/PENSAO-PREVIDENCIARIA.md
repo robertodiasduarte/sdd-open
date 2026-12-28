@@ -5,8 +5,9 @@ vigencia:
   de: 2025-01-01
   ate: null
 fonte:
-  id: RFB-PR-IRPF-2026
-  localizador: perguntas 134, 173 e 189
+  id: IN1500-2014
+  localizador: arts. 3º, caput, 53, II, e 54
+apoio: [LEI7713-1988, RFB-PR-IRPF-2026]
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -19,8 +20,8 @@ codigo: null
 
 ## O que a regra diz
 
-A pensão previdenciária é tributável: pela retenção da tabela mensal quando paga no Brasil, e pelo carnê-leão quando vem do exterior, observado o acordo internacional, se houver.
+As pensões são rendimento tributável. A paga no Brasil sofre a retenção da tabela mensal; a que vem do exterior vai ao carnê-leão e ao ajuste, observado o acordo internacional, se houver.
 
 ## Como esta base aplica
 
-Não é pensão alimentícia, apesar do nome. Tem a isenção dos 65 anos ([ISEN-65-ANOS](ISEN-65-ANOS.md)) e a de doença grave ([ISEN-DOENCA-GRAVE](ISEN-DOENCA-GRAVE.md)). O sistema separa os dois tipos em campos diferentes.
+Não é pensão alimentícia, apesar do nome: a exclusão do art. 11, XVI, só alcança a do direito de família. Tem a isenção dos 65 anos ([ISEN-65-ANOS](ISEN-65-ANOS.md)) e a de doença grave ([ISEN-DOENCA-GRAVE](ISEN-DOENCA-GRAVE.md)); algumas pensões especiais são isentas ([ISEN-PENSOES-ESPECIAIS](ISEN-PENSOES-ESPECIAIS.md)). O sistema separa os dois tipos em campos diferentes.

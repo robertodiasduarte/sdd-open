@@ -7,7 +7,7 @@
 > **Revisado por:** PENDENTE DE REVISÃO
 > **Curadoria:** as regras desta base são a interpretação primária de uma curadoria prévia das fontes oficiais, feita para o SDD Open; não são revisão de um contador nem aconselhamento tributário. Quem usa a base é o contador: revise cada regra, ajuste-a à sua interpretação e troque PENDENTE DE REVISÃO pelo seu nome.
 
-> **O que está escrito:** 238 regras em 21 famílias. Servem a todos: `TAB`, `DED`, `DAA`, `PAG`, `FONTE`, `CLEAO`, `ISEN`, `MINIMA`. Por residência: `RESID`, `NRES`, `SAIDA`. Por rendimento: `TRAB`, `ALUG`, `LUCRO`, `APLIC`, `GCAP`, `EXT`, `RURAL`, `PENSAO`, `RRA`, `PREMIO`. A falta de uma regra não quer dizer que não haja norma.
+> **O que está escrito:** 239 regras em 21 famílias. Servem a todos: `TAB`, `DED`, `DAA`, `PAG`, `FONTE`, `CLEAO`, `ISEN`, `MINIMA`. Por residência: `RESID`, `NRES`, `SAIDA`. Por rendimento: `TRAB`, `ALUG`, `LUCRO`, `APLIC`, `GCAP`, `EXT`, `RURAL`, `PENSAO`, `RRA`, `PREMIO`. A falta de uma regra não quer dizer que não haja norma.
 
 ## Comece por aqui
 
@@ -86,7 +86,7 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - **Redutor de 2026 nos rendimentos acumulados.** A IN manda observar a tabela de redução, sem dizer se os limites são multiplicados pelos meses. Afeta [RRA-REDUTOR-2026](rules/RRA-REDUTOR-2026.md), com status `nao-confirmado`.
 - **LCI, LCA, CRI, CRA e LIG em 2027.** A lei não diz se os 5% são definitivos para a pessoa física, e não foi achada instrução da Receita. Afeta [APLIC-LCI-LCA-2027-DEFINITIVO](rules/APLIC-LCI-LCA-2027-DEFINITIVO.md).
 - **Redutor anual de 2026 na Declaração de Saída.** A IN 208 só fala na tabela mensal multiplicada pelos meses. Afeta [SAIDA-CALCULO](rules/SAIDA-CALCULO.md).
-- **Soluções de consulta.** De 2026, foram lidas 17, só pela ementa; o inteiro teor não foi lido. As de anos anteriores não foram procuradas.
+- **Soluções de consulta.** De 2026, foram lidas 17, só pela ementa. De anos anteriores, só as seis que sustentam regras revistas em 2026-12-27; as demais não foram procuradas. As da Cosit vinculam a Receita (IN RFB 2.058/2021, art. 33); nenhuma tem ainda a ficha do ato, que diz quem ela obriga e se ainda vale.
 
 ## Alterado desde a última revisão
 
@@ -96,7 +96,7 @@ Nenhum arquivo alterado desde a última revisão.
 
 - **Regras citadas e não detalhadas:** aplicações financeiras de não residente, lista de países com tributação favorecida, multas do livro-caixa digital, aumentos e reduções da multa de ofício e previdência complementar com tabela regressiva.
 - **Declaração do exercício 2027:** a Receita não havia publicado a instrução nem o guia até a data-base. Os prazos de 2026 não valem para 2027.
-- **Decisões do STF e do STJ:** entram depois que o catálogo tiver um degrau próprio para elas.
+- **Decisões do STF e do STJ:** o catálogo já tem o tipo próprio; elas entram depois que a lista for aprovada, cada uma com a sua ficha.
 - Programa da Receita, arquivo da declaração e transmissão.
 - IRPJ, CSLL, cálculo da contribuição ao INSS e retenção entre empresas. A redução linear de incentivos da LC 224/2025 não lista o imposto da pessoa física (art. 4º, § 1º).
 - Rendimentos recebidos até 2024, acordos internacionais país a país, risco de malha fina e planejamento tributário.

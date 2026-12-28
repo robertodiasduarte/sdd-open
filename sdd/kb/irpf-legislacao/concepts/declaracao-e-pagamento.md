@@ -17,7 +17,7 @@ O imposto pago durante o ano é quase todo antecipação. A declaração refaz a
 5. **O saldo.** A pagar, em até oito quotas ([PAG-QUOTAS](../rules/PAG-QUOTAS.md)); a restituir, com Selic ([PAG-RESTITUICAO](../rules/PAG-RESTITUICAO.md)).
 6. **Os bens.** Pelo custo, e não pelo valor de mercado: [DAA-BENS](../rules/DAA-BENS.md). Aumento sem renda que o explique é tributável: [DAA-PATRIMONIO-DESCOBERTO](../rules/DAA-PATRIMONIO-DESCOBERTO.md).
 
-**Corrigir.** A retificadora substitui a anterior inteira: [DAA-RETIFICAR](../rules/DAA-RETIFICAR.md). Depois do prazo, não troca a forma de tributação: [DAA-RETIFICAR-OPCAO](../rules/DAA-RETIFICAR-OPCAO.md).
+**Corrigir.** A retificadora substitui a anterior inteira: [DAA-RETIFICAR](../rules/DAA-RETIFICAR.md). Depois do prazo, não troca a forma de tributação: [DAA-RETIFICAR-OPCAO](../rules/DAA-RETIFICAR-OPCAO.md). O direito de corrigir acaba em cinco anos: [DAA-RETIFICAR-5-ANOS](../rules/DAA-RETIFICAR-5-ANOS.md).
 
 **Atrasar.** Entregar fora do prazo e pagar fora do prazo são multas diferentes: [PAG-MULTA-DECLARACAO](../rules/PAG-MULTA-DECLARACAO.md) e [PAG-MULTA-MORA](../rules/PAG-MULTA-MORA.md). Esperar a cobrança custa mais: [PAG-MULTA-OFICIO](../rules/PAG-MULTA-OFICIO.md).
 

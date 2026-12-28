@@ -1,7 +1,7 @@
 """F103 s1 — a base do IRPF no SDD Open (sdd/kb/irpf-legislacao).
 
 Prova:
-  AT-001 a base existe, com 238 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
+  AT-001 a base existe, com 239 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
          sai 0;
   AT-002 todo link relativo aponta para arquivo que existe, e toda tabela ou caso citado entre crases também;
   AT-003 o alcance.json cobre toda regra com uma família, só com valores das listas fechadas, e a família restrita
@@ -11,7 +11,8 @@ Prova:
   AT-006 o índice e o alcance trazem a data-base e PENDENTE DE REVISÃO, e o log não tem entrada "revisar";
   AT-007 a vigência segue o ano-calendário: regra do exercício 2026 termina em 2025-12-31;
   AT-008 os exemplos numéricos da Receita dão o mesmo resultado com as tabelas da base;
-  AT-009 toda regra com conflito_com aparece em "Conflitos entre fontes" do índice.
+  AT-009 toda regra com conflito_com aparece em "Conflitos entre fontes" do índice;
+  AT-010 guia, manual e página da Receita ou da Fazenda são orientacao-oficial, e a regra apoiada só neles é premissa.
 
 Só a biblioteca padrão, sem rede.
 """
@@ -29,7 +30,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 KB = RAIZ / "sdd" / "kb"
 BASE = KB / "irpf-legislacao"
-N_REGRAS = 238
+N_REGRAS = 239
 DATA_BASE = "2026-12-27"
 PENDENTE = "PENDENTE DE REVISÃO"
 FAMILIAS = set("TAB DED DAA PAG FONTE CLEAO ISEN MINIMA RESID NRES SAIDA TRAB ALUG LUCRO APLIC GCAP EXT RURAL PENSAO "
@@ -142,6 +143,19 @@ def calcular(caso):
             reducao = min(imp, cent(r["constante"] - r["fator"] * rend))
     return {"rendimento_tributavel": rend, "desconto_usado": ded, "base": rend - ded, "imposto_tabela": imp,
             "reducao": reducao, "irrf": imp - reducao, "imposto": imp - reducao}
+
+
+class AT010Orientacao(unittest.TestCase):
+    def test_pagina_da_receita_e_orientacao_e_nao_confirma(self):
+        cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
+        tipos = {c[1].strip(): c[3].strip() for c in (ln.split("|") for ln in cat.splitlines()) if len(c) > 8}
+        paginas = {i for i in tipos if i.startswith(("RFB-", "MF-"))}
+        self.assertEqual(len(paginas), 5)
+        self.assertEqual({tipos[i] for i in paginas}, {"orientacao-oficial"})
+        for arq in (BASE / "rules").glob("*.md"):
+            t = arq.read_text(encoding="utf-8")
+            if campo(t, "id") in paginas:
+                self.assertEqual(campo(t, "status"), "premissa", arq.name)
 
 
 class AT001Base(unittest.TestCase):

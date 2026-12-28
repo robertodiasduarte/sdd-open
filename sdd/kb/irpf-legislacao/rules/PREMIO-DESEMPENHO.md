@@ -5,8 +5,9 @@ vigencia:
   de: 2025-01-01
   ate: null
 fonte:
-  id: RFB-PR-IRPF-2026
-  localizador: pergunta 317
+  id: SC-COSIT-262-2018
+  localizador: ementa, segundo assunto
+apoio: [SD-COSIT-9-2012, RFB-PR-IRPF-2026]
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -19,8 +20,8 @@ codigo: null
 
 ## O que a regra diz
 
-O prêmio de concurso artístico, científico, literário ou desportivo que depende da avaliação de quem participa é remuneração do trabalho: retenção pela tabela mensal e ajuste na declaração.
+O prêmio de concurso artístico, científico, literário ou desportivo pago por empresa a pessoa física, em razão da avaliação do desempenho, é remuneração do trabalho: retenção pela tabela mensal e ajuste na declaração. Vale para prêmio em dinheiro, em bens ou em serviços. Se quem recebe mora no exterior, a retenção é definitiva, de 25%.
 
 ## Como esta base aplica
 
-O que separa este caso do sorteio é o julgamento do desempenho. A instrução isenta prêmios olímpicos e paralímpicos pagos por comitê, em condições que esta base não detalha.
+O que separa este caso do sorteio é o julgamento do desempenho, e não a forma do prêmio: o bem ganho por desempenho não segue [PREMIO-BENS](PREMIO-BENS.md). A instrução isenta prêmios olímpicos e paralímpicos pagos por comitê, em condições que esta base não detalha.

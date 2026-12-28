@@ -50,3 +50,11 @@
 > `ingerir`, `arquivar`, `revisar`, `lint`; abaixo, de 1 a 5 linhas: arquivos tocados, fonte, conflitos abertos,
 > decisões. O título fica numa linha só, sem quebra de linha e sem `## [` dentro dele, mesmo quando vem do título de uma
 > fonte. O `validate_kb.py` confere o formato e que as datas nunca descem.
+
+## [2026-12-27] ingerir | Onze regras deixam de se apoiar só em orientação ou em solução regional
+
+- arquivos: 11 regras revistas e 1 nova (DAA-RETIFICAR-SEM-ANTECIPACAO); index.md, 1 conceito, RULE_MAP.md, catálogo e registro de captura
+- fonte: Pareceres Normativos Cosit 1/2002 e 6/2014, IN RFB 2.043 e 2.058, Lei 10.426, Soluções de Consulta Cosit 262/2018, 93, 116 e 213/2019 e 125/2025, Solução de Divergência Cosit 9/2012
+- tipo da fonte: o Perguntas e Respostas, o manual de altas rendas, as páginas de tabelas e de exemplos e o aviso da Fazenda passam de ato-tecnico a orientacao-oficial
+- status: PENSAO-BENS passa de confirmado a premissa; DAA-RETIFICAR-SEM-ANTECIPACAO nasce premissa; as outras dez seguem confirmado, agora com norma ou ato da Cosit como fonte
+- conteúdo que mudou: IPTU de anos anteriores pago em atraso (ALUG-IPTU); multa e juros que a fonte ainda deve (PAG-NAO-RETIDO); início do prazo de retificar (DAA-RETIFICAR-5-ANOS); prazo da EFD-Reinf (LUCRO-REINF); prêmio em bens e residente no exterior (PREMIO-DESEMPENHO); fim da vigência em 2025-12-31 (ISEN-DECLARAR)
