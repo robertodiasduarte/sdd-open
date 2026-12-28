@@ -1,0 +1,10 @@
+$ conferir.py em copia da evidencia, um defeito real por vez em arquivo (AT-011)
+sem defeito: exit 0 · RESULTADO: VERDE — 6 casos, 18 execuções, 0 falha(s)
+execucao removida: exit 1 · RESULTADO: VERMELHO — 6 casos, 18 execuções, 1 falha(s)
+FALHA pesquisar-sem-internet/r2: execução faltando ou incompleta
+texto da skill mudou: exit 1 · RESULTADO: VERMELHO — 6 casos, 18 execuções, 1 falha(s)
+FALHA texto da skill: mudou depois das execuções: references/manutencao.md
+pagina aberta antes da resposta ao recorte: exit 1 · RESULTADO: VERMELHO — 6 casos, 18 execuções, 1 falha(s)
+FALHA pesquisar-instrucao-na-pagina/r1: 1 acesso(s) à internet fora do turno combinado (antes da resposta ao recorte ou sem pedido)
+log.md mudou no turno da lista: exit 1 · RESULTADO: VERMELHO — 6 casos, 18 execuções, 1 falha(s)
+FALHA pesquisar-instrucao-na-pagina/r1: a base mudou antes da escolha, no turno 2: ibs-cbs-ano-teste/log.md

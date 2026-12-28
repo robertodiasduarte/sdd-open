@@ -1,0 +1,5 @@
+$ grep -rnE "cinco modos|^## Pesquisar|: ingerir, arquivar" .agents/skills/sdd-kb
+.agents/skills/sdd-kb/references/kb-protocol.md:110:Depois da primeira escrita, a base muda por cinco modos (Ingerir, Arquivar, Revisar, Adotar, Pesquisar), descritos em
+.agents/skills/sdd-kb/SKILL.md:262:Depois da primeira escrita, a base vive por cinco modos, descritos em `.agents/skills/sdd-kb/references/manutencao.md`
+.agents/skills/sdd-kb/references/manutencao.md:1:# Manutenção da base: ingerir, arquivar, revisar, adotar, pesquisar
+.agents/skills/sdd-kb/references/manutencao.md:136:## Pesquisar

@@ -1,0 +1,7 @@
+$ sondas de versao, pacote e modos (AT-012)
+SKILL.md: 2.5.0 em 3 linhas; 2.4.0 em 0;      375 linhas no total
+cases.json: 2.5.0
+## 2.5.0 — dez/2026
+.agents/skills/sdd-kb/references/pesquisar.md
+tests/test_sdd_kb_pesquisar.py
+quatro modos:        0
