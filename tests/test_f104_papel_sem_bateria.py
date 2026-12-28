@@ -304,6 +304,14 @@ class Programa(ComEntrada):
         sha = self.comita({"sdd/anexos/DEFINE_X/nota.md": COMUM, "sdd/frentes/F9_DEFINE_X.md": COMUM})
         self.assertEqual(self.entrada(self.r, self.base, sha)[0], "sim")   # só o nome do arquivo conta
 
+    def test_at007_excecao_com_outra_caixa_e_codigo(self):
+        """No macOS e no Windows, um nome que só muda a caixa cai em cima do arquivo que o teste lê."""
+        for caminho in ("sdd/anexos/f87/gabarito-positivos-s2.md", "sdd/anexos/F87/Gabarito-Positivos-S2.md",
+                        "sdd/anexos/F9/define_x.md"):
+            with self.subTest(caminho):
+                self.volta(self.base)
+                self.assertRodaTudo(self.base, self.comita({caminho: COMUM}))
+
     def test_at007_papel_lido_por_teste_e_codigo(self):
         lidos = programa().LIDO_POR_TESTE
         self.assertIn(b"sdd/anexos/F87/gabarito-positivos-s2.md", lidos)
@@ -333,19 +341,30 @@ class Varredura(ComEntrada):
 
 
 # ── AT-007: a lista só tem papel que ninguém lê e que não vai no pacote ──────────────────────────────────────────────
+def texto_fixo(n) -> bool:
+    return isinstance(n, ast.Constant) and isinstance(n.value, str)
+
+
 class Leituras(ast.NodeVisitor):
-    """Os caminhos que um teste monta a partir da raiz do repositório: RAIZ / "a" / "b", joinpath, glob, constante do
-    módulo e copia("a/b"). Perguntar se existe não é ler: apagar papel já conta como código. Não vê o caminho que chega por
-    variável nem a varredura de pasta acima da lista (DESIGN, decisão 3)."""
+    """Os caminhos que um teste monta a partir da raiz do repositório: RAIZ / "a" / "b", joinpath, glob, os.path.join,
+    constante do módulo, copia("a/b"), ler("a/b") e a função do módulo que junta a raiz com o que recebe. Perguntar se
+    existe não é ler: apagar papel já conta como código. Não vê o caminho que chega por variável nem a varredura de pasta
+    acima da lista (DESIGN, decisão 3)."""
 
     def __init__(self, codigo: str):
-        self.nomes, self.achados = {"RAIZ": "", "ROOT": ""}, set()
+        self.nomes, self.achados, self.leitoras = {"RAIZ": "", "ROOT": ""}, set(), {"copia", "ler"}
         arvore = ast.parse(codigo)
         for n in arvore.body:
             if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
                 p = self.caminho(n.value)
                 if p is not None:
                     self.nomes[n.targets[0].id] = p
+        for f in ast.walk(arvore):
+            if isinstance(f, ast.FunctionDef):
+                recebe = {a.arg for a in f.args.args}
+                if any(isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div) and self.caminho(n.left) == ""
+                       and isinstance(n.right, ast.Name) and n.right.id in recebe for n in ast.walk(f)):
+                    self.leitoras.add(f.name)
         self.visit(arvore)
 
     def caminho(self, n):
@@ -353,13 +372,16 @@ class Leituras(ast.NodeVisitor):
             return self.nomes.get(n.id)
         if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div):
             base, partes = self.caminho(n.left), [n.right]
+        elif isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "str" and len(n.args) == 1:
+            return self.caminho(n.args[0])
         elif isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("joinpath", "glob", "rglob"):
             base, partes = self.caminho(n.func.value), n.args
+        elif isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "join" and n.args:
+            base, partes = self.caminho(n.args[0]), n.args[1:]
         else:
             return None
-        if base is None or not all(isinstance(p, ast.Constant) and isinstance(p.value, str) for p in partes):
-            return None
-        return "/".join(x for x in [base] + [p.value for p in partes] if x)
+        fixas = [p.value for p in itertools.takewhile(texto_fixo, partes)]
+        return "/".join(x for x in [base] + fixas if x) if base is not None and fixas else None
 
     def visit(self, n):
         p = self.caminho(n)
@@ -368,9 +390,8 @@ class Leituras(ast.NodeVisitor):
             return
         if isinstance(n, ast.Attribute) and n.attr in ("exists", "is_file") and self.caminho(n.value) is not None:
             return
-        if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "copia" and n.args
-                and isinstance(n.args[0], ast.Constant)):
-            self.achados.add(str(n.args[0].value))
+        if isinstance(n, ast.Call) and getattr(n.func, "attr", getattr(n.func, "id", "")) in self.leitoras:
+            self.achados |= {a.value for a in n.args if texto_fixo(a)}
         self.generic_visit(n)
 
 
@@ -410,7 +431,11 @@ class Lista(Base):
                                  ('list(RAIZ.glob("sdd/contas/*.md"))', {"sdd/contas/*.md"}),
                                  ('RAIZ.joinpath("sdd", "TESE.md")', {"sdd/TESE.md"}),
                                  ('self.copia("sdd/frentes", r)', {"sdd/frentes"}),
+                                 ('def ler(rel):\n    return (RAIZ / rel).read_text()\nler("sdd/TESE.md")', {"sdd/TESE.md"}),
+                                 ('from test_f17_textos import ler\nler("sdd/TESE.md")', {"sdd/TESE.md"}),
+                                 ('open(os.path.join(str(RAIZ), "sdd", "contas", nome))', {"sdd/contas"}),
                                  ('(RAIZ / "sdd/ROADMAP.md").exists()', set()),
+                                 ('def escreve(r, rel):\n    return r / rel\nescreve(tmp, "sdd/TESE.md")', set()),
                                  ('(self.r / "sdd/ROADMAP.md").read_text()', set()),
                                  ('RAIZ / "sdd/templates/TESE.md"', set())):
             with self.subTest(codigo):
