@@ -113,6 +113,8 @@ Decididas por Roberto Dias Duarte antes deste Define (DEC-1 a DEC-6 da F93 e o p
 - [x] (escopo) Quando a pesquisa roda? → só com o sim da pessoa; oferta única ao criar a base; AT-001
 - [x] (dados) Onde a pesquisa fica registrada? → na linha "Última pesquisa" do `index.md`; o `log.md` não muda; AT-010
 - [x] (integrações) Site que recusa acesso automático? → a pessoa baixa; AT-007
+- [x] (escopo) As bases NBC, RTC e IRPF usam a versão nova? → sim, têm de ser atualizadas depois dela; não nesta fatia (ver Out
+  of Scope)
 - [x] (escopo) Quais atos? → normas, decisões judiciais, CARF, soluções de consulta e orientação oficial
 
 Decididas pelo agente, com como desfazer:
@@ -200,6 +202,9 @@ suíte inteira roda à parte, antes da publicação, e de novo no CI da tag (Lin
 ## Out of Scope
 
 - levar ficha e apoio para a base do aluno pelo motor dos revisores (s3) e mudar qualquer base de `sdd/kb/` (s4)
+- **atualizar as bases NBC, RTC e IRPF com a `sdd-kb` nova:** é trabalho obrigatório depois desta fatia, decidido por Roberto
+  Dias Duarte em 2026-12-27. Vem depois da s3, que leva a ficha e o apoio para a base do aluno: a RTC na s4, a IRPF na frente
+  dela (F103), e a NBC, que nenhuma fatia previa, entra na fila
 - guardar inteiro teor de decisão, prever julgamento, vigiar tribunal por agendamento
 - conferir a linha "Última pesquisa" no validador: base com a linha errada ou sem ela não reprova nem avisa
 - script próprio de busca ou de download: a skill usa o acesso à internet que o agente da pessoa já tem
@@ -273,6 +278,7 @@ None - ready for Design.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-27 | define-agent | Initial version (fatia s2 da F93) |
 | 1.1 | 2026-12-27 | define-agent | Segurança: S18 e S20; governança: G04, aplicada por Roberto Dias Duarte (AT-013). Clarity 14/15 antes e depois. NBC e RTC dispensadas por ele, com motivo |
+| 1.2 | 2026-12-27 | define-agent | Atualização das bases NBC, RTC e IRPF registrada como trabalho seguinte, por decisão de Roberto Dias Duarte; dispensa das revisões NBC e RTC confirmada por ele |
 
 ---
 
