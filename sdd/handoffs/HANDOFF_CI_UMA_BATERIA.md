@@ -27,7 +27,7 @@
 2. ✅ ~~Consertar o teste `test_f75_chave_e_data.Volta`~~ — consertado em 2026-12-24 (branch `f75-volta-sinal`): o `roda_pty` ganhou `repete`, e a interrupção do AT-003 manda o sinal (ou o Ctrl-C) de novo se o script não terminar em 1 s. Sob carga (10 processos ocupando a CPU, 90 interrupções), as falhas foram de 28 para 0; sem o `trap`, o AT-003 continua reprovando.
 3. ✨ Fazer o `deploy-do-sha.sh` reconhecer a main que parou: com `--branch main` ele a lê como "no ar". Até lá, numa versão com tag, use `--branch vX.Y.Z`.
 4. ✨ Fazer o `deploy-espera-testes.py` ler `needs.<job>.result`: hoje ele responde NAO para `!cancelled()` no job que publica.
-5. ✨ O `publish-gate.yml` continua rodando a suíte em todo push na main; ficou fora do escopo.
+5. ✅ ~~O `publish-gate.yml` roda a suíte em todo push na main~~ — resolvido em 2026-12-28 pela F104 (commit bd92aabd): push só de papel da fila roda a entrada e a varredura dos documentos; com código, a bateria inteira.
 6. 🐛 Modelos sem preço na tabela de custo: `claude-haiku-5-5` e `claude-opus-5-6`.
 7. Lint, landmines, drift, testes do diff e smokes pulados: o repositório do pacote não tem `sdd/config.yaml`.
 8. ℹ️ Conferência do app publicado não rodou nesta publicação (sem APP_PUBLICADO.md).

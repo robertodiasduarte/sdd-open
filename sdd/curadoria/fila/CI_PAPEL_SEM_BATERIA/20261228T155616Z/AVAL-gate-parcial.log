@@ -1,0 +1,31 @@
+$ bash gate.sh   # o cmd do Verify Gate; interrompido por mim na suíte inteira (77 de ~1280 unidades)
+PASS: check-versions — 30 skills com versão coerente, comparadas a v2.74.0.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+publish-gate — tree: <temporario> — mode: ci
+──────────────────────────────────────────────────────────────────
+G1 secrets (gitleaks)
+  ✅ no secrets detected
+G2 forbidden patterns
+  ✅ no forbidden pattern matched
+G3 allowlist (MANIFEST.txt)
+  ✅ tree and manifest match in both directions
+G4 verify-gate exit contract
+  ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+  ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+  ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+G5 documentation
+  ✅ docs present, cross-linked, attribution in place
+──────────────────────────────────────────────────────────────────
+✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+✅ documentos do repositório: 7638 arquivo(s), nada achado.
+RESULTADO: VERDE
+→ siga.
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 27.292s
+
+OK
+fatia 1/1: 1280 unidade(s), 5111 teste(s); teto por unidade 900s; paralelo 4
+test_agnostico.Agnostico                     OK     testes=7    falhas=0   erros=0   pulados=0       0.8s
+test_alarme.TestDeteccao[2de3]               OK     testes=7    falhas=0   erros=0   pulados=0       3.7s

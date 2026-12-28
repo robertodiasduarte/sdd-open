@@ -1,0 +1,13 @@
+$ bash sabotagens-do-avaliador.sh   # cada linha: trecho trocado no clone, exit do test_f104 e testes que acusaram
+8174735f docs(F104): segunda revisão do DESIGN e o par de não regressão do AT-008
+sem --no-renames e -M: exit=1 :: test_at006_codigo_renomeado_para_papel 
+sem -m: exit=1 :: test_at003_codigo_que_chega_por_merge 
+aceita T: exit=0 :: 
+aceita 100755: exit=1 :: test_at006_apagado_renomeado_link_executavel_e_submodulo 
+sem !cancelled(): exit=1 :: test_at004_so_pula_com_push_entrada_verde_e_sim test_at005_pull_request_e_disparo_manual_rodam_tudo test_at008_execucao_cancelada_nao_abre_job 
+sem result: exit=1 :: test_at004_so_pula_com_push_entrada_verde_e_sim 
+fetch-depth 1: exit=1 :: test_at001_a_entrada_le_o_push_inteiro_e_expoe_a_decisao 
+documentos depende da entrada: exit=1 :: test_at002_a_varredura_roda_em_toda_execucao 
+DEFINE_ livre: exit=1 :: test_at007_define_guardado_como_papel_e_codigo test_at007_excecao_com_outra_caixa_e_codigo 
+sem --ignore-submodules: exit=0 :: 
+
