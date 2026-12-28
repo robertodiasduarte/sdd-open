@@ -377,6 +377,7 @@ opções, com o efeito de cada uma:
 A recomendada é a que a ficha diz em `Recomendada:`: **trazer**, ou **adiar** quando `Editada por você: sim`. Nesse
 caso, antes da pergunta, a ficha traz
 `⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em sdd/NBC_SEMENTE.md.`
+
 **A ficha do ato.** Uma regra pode se apoiar numa decisão, numa solução de consulta ou em outro ato que interpreta a
 norma. A base guarda dele uma linha no catálogo de fontes e uma ficha em `fontes/fichas/<código do ato>.md`, com a
 situação (vigente, ainda cabe recurso, provisória, superada) e a quem ele obriga. Os dois andam juntos:
