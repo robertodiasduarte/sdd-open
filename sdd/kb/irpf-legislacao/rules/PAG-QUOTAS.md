@@ -23,4 +23,4 @@ O saldo pode ser pago em até oito quotas iguais e mensais, de no mínimo R$ 50,
 
 ## Como esta base aplica
 
-A segunda quota paga no prazo tem só o 1%; a Selic começa na terceira (Perguntas e Respostas 2026, pergunta 64). O número máximo de quotas é o menor entre 8 e a parte inteira do imposto dividido por 50.
+A segunda quota paga no prazo tem só o 1%; a Selic começa na terceira (Perguntas e Respostas 2026, pergunta 64). O número máximo de quotas é o menor entre 8 e a parte inteira do imposto dividido por 50. O centavo que sobra da divisão entra na primeira quota: R$ 1.000,00 em três são R$ 333,34, R$ 333,33 e R$ 333,33. É critério desta base; nenhuma norma lida trata da sobra (ver "Centavos" no [índice](../index.md)).

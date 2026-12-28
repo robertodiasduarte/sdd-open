@@ -92,8 +92,20 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - **LCI, LCA, CRI, CRA e LIG em 2027.** A lei não diz se os 5% são definitivos para a pessoa física, e não foi achada instrução da Receita. Afeta [APLIC-LCI-LCA-2027-DEFINITIVO](rules/APLIC-LCI-LCA-2027-DEFINITIVO.md).
 - **Redutor anual de 2026 na Declaração de Saída.** A IN 208 só fala na tabela mensal multiplicada pelos meses. Afeta [SAIDA-CALCULO](rules/SAIDA-CALCULO.md).
 - **Preço condicionado e preço inicial fixo.** As soluções lidas mandam somar a antecipação e as parcelas do mesmo cumprimento, mas não dizem se um preço inicial fixo, já recebido com as faixas em vigor, também se soma. Afeta [GCAP-PRECO-CONDICIONAL](rules/GCAP-PRECO-CONDICIONAL.md).
+- **Centavos.** Nenhuma norma lida diz como levar o imposto da pessoa física ao centavo, e as fontes divergem. O guia da Receita arredonda (Perguntas e Respostas 2026, pergunta 639: nas seis contas em que os dois jeitos diferem, o imposto está arredondado). A Lei 9.069/1995, art. 1º, § 5º, e art. 12, § 1º, no capítulo da conversão para o Real, manda desprezar a fração menor que um centavo, e o eSocial corta os centavos nos cálculos dos próprios totalizadores, inclusive o do imposto retido (manual S-1.3, evento S-5012, item 1.5). Esta base adota o guia: arredonda o valor final do imposto, com meio centavo para cima, e põe na primeira quota o centavo que sobra da divisão. Na folha, o total do eSocial pode ficar um centavo abaixo. Afeta toda regra que calcula imposto e [PAG-QUOTAS](rules/PAG-QUOTAS.md).
 - **Soluções de consulta.** O catálogo tem 26: 17 de 2026 e 9 anteriores, só as que sustentam regras; as demais não foram procuradas. Vinte e cinco têm ficha em `fontes/fichas/`, que diz quem o ato obriga e se ainda vale: todas obrigam a Receita e estavam vigentes em 27/12/2026. As Soluções Disit/SRRF03 3033/2026 e Disit/SRRF01 1006/2026 foram lidas só pela ementa. A Solução de Divergência Cosit 9/2012 fica sem ficha, só como apoio de [PREMIO-DESEMPENHO](rules/PREMIO-DESEMPENHO.md): é anterior a 17/09/2013, data desde a qual a IN RFB 2.058/2021, art. 34, § 2º, aceita vinculação.
 - **Decisões judiciais e atos da PGFN.** São 18, cada um com ficha: 16 obrigam a Receita, 1 é liminar que ainda pode cair e 1 ([GCAP-OPCAO-ACOES](rules/GCAP-OPCAO-ACOES.md)) obriga só os tribunais. Saíram das listas da Receita (10/11/2026) e da PGFN (06/11/2026). Dos acórdãos foram lidos a ementa, a tese e trechos do voto, não o texto inteiro.
+
+## O que ainda pode mudar
+
+Cada linha é uma conferência na fonte. Antes de publicar a base, todas são refeitas: nenhuma pode ter mais de 7 dias. As anteriores ficam no [log.md](log.md).
+
+| Assunto | Conferido em | Quem conferiu | Fonte consultada | Resultado |
+|---|---|---|---|---|
+| Liminar dos lucros de 2025 | 2026-12-28 | PENDENTE | https://portal.stf.jus.br/processos/detalhe.asp?incidente=7466925 e https://portal.stf.jus.br/processos/detalhe.asp?incidente=7471784 | sem mudança: sem julgamento final; com o relator desde 21/10/2026 (ADI 7912) e 25/11/2026 (ADI 7914) |
+| Medida provisória das apostas | 2026-12-28 | PENDENTE | https://legis.senado.leg.br/dadosabertos/processo/9110686.json | sem mudança: em tramitação, aguardando a instalação da comissão |
+| Instrução da tributação mínima | 2026-12-28 | PENDENTE | https://normas.receita.fazenda.gov.br/ | sem mudança: nenhuma instrução sobre o assunto entre os atos publicados até 28/12/2026 |
+| Instrução da declaração do exercício 2027 | 2026-12-28 | PENDENTE | https://normas.receita.fazenda.gov.br/ | sem mudança: nenhuma instrução sobre o assunto entre os atos publicados até 28/12/2026 |
 
 ## Alterado desde a última revisão
 

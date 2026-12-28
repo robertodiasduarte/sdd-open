@@ -1,0 +1,27 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_kb_frescor.py -v
+test_os_quatro_assuntos_estao_na_tabela (test_f103_kb_frescor.BaseDoIrpf.test_os_quatro_assuntos_estao_na_tabela) ... ok
+test_assunto_repetido_reprova (test_f103_kb_frescor.Frescor.test_assunto_repetido_reprova) ... ok
+test_conferencia_fora_do_log_reprova (test_f103_kb_frescor.Frescor.test_conferencia_fora_do_log_reprova) ... ok
+test_data_futura_reprova (test_f103_kb_frescor.Frescor.test_data_futura_reprova) ... ok
+test_data_impossivel_ou_fora_da_forma_reprova (test_f103_kb_frescor.Frescor.test_data_impossivel_ou_fora_da_forma_reprova) ... ok
+test_ficha_com_data_ilegivel_reprova (test_f103_kb_frescor.Frescor.test_ficha_com_data_ilegivel_reprova) ... ok
+test_ficha_no_dia_passa_e_sem_data_passa (test_f103_kb_frescor.Frescor.test_ficha_no_dia_passa_e_sem_data_passa) ... ok
+test_ficha_vencida_reprova (test_f103_kb_frescor.Frescor.test_ficha_vencida_reprova) ... ok
+test_fonte_sem_endereco_reprova (test_f103_kb_frescor.Frescor.test_fonte_sem_endereco_reprova) ... ok
+test_linha_com_coluna_a_menos_reprova (test_f103_kb_frescor.Frescor.test_linha_com_coluna_a_menos_reprova) ... ok
+test_linha_de_comando (test_f103_kb_frescor.Frescor.test_linha_de_comando) ... ok
+test_no_limite_dos_dias_passa (test_f103_kb_frescor.Frescor.test_no_limite_dos_dias_passa) ... ok
+test_nome_de_pessoa_parecido_com_marca_passa (test_f103_kb_frescor.Frescor.test_nome_de_pessoa_parecido_com_marca_passa) ... ok
+test_registro_completo_passa (test_f103_kb_frescor.Frescor.test_registro_completo_passa) ... ok
+test_resultado_com_mudanca_passa (test_f103_kb_frescor.Frescor.test_resultado_com_mudanca_passa) ... ok
+test_resultado_fora_da_forma_reprova (test_f103_kb_frescor.Frescor.test_resultado_fora_da_forma_reprova) ... ok
+test_sem_pessoa_reprova (test_f103_kb_frescor.Frescor.test_sem_pessoa_reprova) ... ok
+test_sem_secao_ou_sem_linha_reprova (test_f103_kb_frescor.Frescor.test_sem_secao_ou_sem_linha_reprova) ... ok
+test_um_assunto_esquecido_reprova_so_ele (test_f103_kb_frescor.Frescor.test_um_assunto_esquecido_reprova_so_ele) ... ok
+test_um_dia_alem_do_limite_reprova (test_f103_kb_frescor.Frescor.test_um_dia_alem_do_limite_reprova) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.857s
+
+OK
+[exit=0]

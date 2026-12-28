@@ -1,0 +1,17 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -k AT002
+# cópia da origin/main, sem a base, com o teste desta fatia
+F
+======================================================================
+FAIL: test_links_e_arquivos_citados (test_f103_irpf_base.AT002Links.test_links_e_arquivos_citados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 211, in test_links_e_arquivos_citados
+    self.assertGreater(n, 300, "poucos links lidos: o leitor não está vendo a base")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than 300 : poucos links lidos: o leitor não está vendo a base
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+[exit=1]

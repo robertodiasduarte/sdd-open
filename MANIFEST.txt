@@ -1034,6 +1034,7 @@ tests/test_windows.py
 scripts/montar-pacote.sh
 scripts/avancar-publicada.sh
 scripts/docs-migracao.py
+scripts/kb-frescor.py
 sdd/bin/decisoes.py
 sdd/bin/fatias.py
 sdd/bin/apontamentos.py
@@ -1169,4 +1170,6 @@ tests/test_f97_uma_bateria.py
 .agents/skills/sdd-compartilhar/scripts/limpeza.py
 .agents/skills/sdd-compartilhar/scripts/recorte.py
 tests/biblioteca_falsa.py
+tests/test_f103_irpf_base.py
+tests/test_f103_kb_frescor.py
 tests/test_f80_compartilhar.py

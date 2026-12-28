@@ -1,0 +1,17 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -k AT004
+# cópia da origin/main, sem a base, com o teste desta fatia
+.F
+======================================================================
+FAIL: test_sem_rastro (test_f103_irpf_base.AT004Rastros.test_sem_rastro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 260, in test_sem_rastro
+    self.assertTrue((BASE / "rules").is_dir())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.067s
+
+FAILED (failures=1)
+[exit=1]

@@ -75,3 +75,17 @@
 - regras novas: TRAB-ALIMENTACAO e TRAB-REINTEGRACAO (confirmado); GCAP-OPCAO-ACOES (premissa)
 - conteúdo que mudou: a desapropriação sai de GCAP-FATO; as multas de 50% e 75% não se somam (PAG-MULTA-OFICIO); a contribuição extraordinária entra nos 12% (DED-PREVIDENCIA-COMPLEMENTAR); limite da estabilidade provisória (ISEN-RESCISAO); aviso da liminar em LUCRO-ATE-2025-SEM-RETENCAO, MINIMA-LUCRO-ATE-2025 e LUCRO-NRES-2026
 - status: ISEN-DOENCA-LAUDO passa de premissa a confirmado, com o Ato Declaratório PGFN 5/2016 como fonte
+
+## [2026-12-28] ingerir | Critério dos centavos
+
+- arquivos: index.md, rules/PAG-QUOTAS.md, patterns/calcular-irrf-mensal.md, catálogo e registro de captura de 2026-12-28
+- fonte: Perguntas e Respostas 2026, pergunta 639; Lei 9.069/1995, arts. 1º e 12; manual do eSocial S-1.3
+- decisão: arredondar o valor final do imposto, meio centavo para cima, com a sobra na primeira quota (Roberto Dias Duarte, 2026-12-28, antes de lidas a Lei 9.069 e o manual do eSocial, que apontam para o corte); a divergência está em "Pontos que as normas lidas não resolvem", e a confirmação do critério diante dela está pendente
+
+## [2026-12-28] lint | Conferência do que ainda pode mudar
+
+- Liminar dos lucros de 2025: sem mudança
+- Medida provisória das apostas: sem mudança
+- Instrução da tributação mínima: sem mudança
+- Instrução da declaração do exercício 2027: sem mudança
+- fontes abertas pelo agente de IA; a pessoa que confirma cada resultado está na tabela do index.md

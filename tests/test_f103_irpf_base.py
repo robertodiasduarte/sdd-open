@@ -1,23 +1,19 @@
 """F103 s1 — a base do IRPF no SDD Open (sdd/kb/irpf-legislacao).
 
-Prova:
+Prova, com a numeração do DEFINE_SDD_IRPF (o AT-010 está em test_f103_kb_frescor.py; o AT-011, nos testes da F87 e F79):
   AT-001 a base existe, com 242 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
          sai 0;
   AT-002 todo link relativo aponta para arquivo que existe, e toda tabela ou caso citado entre crases também;
-  AT-003 o alcance.json cobre toda regra com uma família, só com valores das listas fechadas, e a família restrita
-         cita um trecho de título que nomeia o valor;
-  AT-004 a conferência do alcance reprova regra sem família, prefixo repetido, valor fora da lista e motivo sem trecho;
-  AT-005 a base não traz caminho de máquina, nome do repositório privado nem CPF/CNPJ válido;
-  AT-006 o índice e o alcance trazem a data-base e PENDENTE DE REVISÃO, e o log não tem entrada "revisar";
-  AT-007 a vigência segue o ano-calendário: regra do exercício 2026 termina em 2025-12-31;
-  AT-008 os exemplos numéricos da Receita dão o mesmo resultado com as tabelas da base;
-  AT-009 toda regra com conflito_com aparece em "Conflitos entre fontes" do índice;
-  AT-010 guia, manual e página da Receita ou da Fazenda são orientacao-oficial, e a regra apoiada só neles é premissa;
-  AT-011 toda solução de consulta do catálogo tem ficha, menos a de divergência 9/2012; quem classificou é pessoa, a
-         regional aponta a da Cosit que repete, e as regras citadas existem;
-  AT-012 o preço condicionado manda somar as parcelas, e a conta do exemplo bate com as faixas da base;
-  AT-013 toda decisão judicial e ato da PGFN do catálogo tem ficha; a liminar tem data para reconferir e aparece nas três
-         regras de lucros; a regra apoiada só em decisão que não obriga a Receita é premissa.
+  AT-003 o alcance.json cobre toda regra com uma família, só com valores das listas fechadas, e a conferência reprova
+         regra sem família, prefixo repetido, valor fora da lista e motivo sem trecho do título;
+  AT-004 a base não traz caminho de máquina, nome do repositório privado nem CPF/CNPJ válido, e a conferência os acusa;
+  AT-005 o índice e o alcance trazem a data-base e PENDENTE DE REVISÃO, e o log não tem entrada "revisar";
+  AT-006 a vigência segue o ano-calendário, e o exercício 2027 está no índice como não coberto;
+  AT-007 os exemplos numéricos da Receita e o do preço condicionado dão o mesmo resultado com as tabelas da base;
+  AT-008 toda regra com conflito_com aparece em "Conflitos entre fontes" do índice;
+  AT-009 o status da regra segue a força da fonte: guia da Receita não confirma, e solução, decisão e ato da PGFN têm
+         ficha classificada por pessoa;
+  AT-012 a base diz como o valor vai ao centavo e onde entra a sobra das quotas, e as contas seguem o critério.
 
 Só a biblioteca padrão, sem rede.
 """
@@ -29,7 +25,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from decimal import ROUND_HALF_UP, Decimal as D
+from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal as D
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -105,7 +101,26 @@ def ler(rel):
 
 
 def cent(x):
-    return x.quantize(D("0.01"), ROUND_HALF_UP)
+    return x.quantize(D("0.01"), ROUND_HALF_UP)  # o critério da base
+
+
+def quotas(imposto_a_pagar, n):
+    """O saldo em n quotas: iguais ao centavo, com a sobra da divisão na primeira."""
+    igual = (imposto_a_pagar / n).quantize(D("0.01"), ROUND_DOWN)
+    return [imposto_a_pagar - igual * (n - 1)] + [igual] * (n - 1)
+
+
+def conferir_centavos(base_dir):
+    """O que falta para a base dizer como trata os centavos (vazia quando está certo)."""
+    idx = (base_dir / "index.md").read_text(encoding="utf-8")
+    pontos = idx.split("**Pontos que as normas lidas não resolvem**", 1)[-1].split("\n## ", 1)[0]
+    ponto = next((ln for ln in pontos.splitlines() if ln.startswith("- **Centavos")), "")
+    quota = (base_dir / "rules" / "PAG-QUOTAS.md").read_text(encoding="utf-8")
+    exigido = {"index.md: o critério (arredonda, meio centavo para cima)": "meio centavo para cima" in ponto,
+               "index.md: a sobra na primeira quota": "primeira quota" in ponto,
+               "index.md: a leitura contrária (Lei 9.069)": "9.069" in ponto,
+               "PAG-QUOTAS: a sobra na primeira quota": "sobra" in quota and "R$ 333,34" in quota}
+    return [falta for falta, tem in exigido.items() if not tem]
 
 
 def tabela(nome, data):
@@ -150,7 +165,7 @@ def calcular(caso):
             "reducao": reducao, "irrf": imp - reducao, "imposto": imp - reducao}
 
 
-class AT010Orientacao(unittest.TestCase):
+class AT009Orientacao(unittest.TestCase):
     def test_pagina_da_receita_e_orientacao_e_nao_confirma(self):
         cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
         tipos = {c[1].strip(): c[3].strip() for c in (ln.split("|") for ln in cat.splitlines()) if len(c) > 8}
@@ -202,7 +217,7 @@ class AT003Alcance(unittest.TestCase):
         self.assertEqual(conferir_alcance(BASE), [])
 
 
-class AT004AlcanceReprova(unittest.TestCase):
+class AT003AlcanceReprova(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.base = self.tmp / "irpf-legislacao"
@@ -240,13 +255,22 @@ class AT004AlcanceReprova(unittest.TestCase):
         self.assertIn("família NRES: nenhum trecho citado nomeia residencia", self._conferir())
 
 
-class AT005Rastros(unittest.TestCase):
+class AT004Rastros(unittest.TestCase):
     def test_sem_rastro(self):
         self.assertTrue((BASE / "rules").is_dir())
         self.assertEqual(RTC.conferir_rastros(BASE), [])
 
+    def test_fixtures_reprovam(self):
+        rastros = {"caminho": "/" + "Users/fulano/base", "cpf": "111.444.777" + "-35"}  # montados aqui, fora do texto
+        for nome, rastro in rastros.items():
+            with self.subTest(rastro=nome), tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "nota.md").write_text(f"exemplo: {rastro}\n", encoding="utf-8")
+                achados = RTC.conferir_rastros(Path(tmp))
+                self.assertTrue(achados)
+                self.assertIn("nota.md", str(achados[0]))
 
-class AT006DataBase(unittest.TestCase):
+
+class AT005DataBase(unittest.TestCase):
     def test_pendente_e_data_base(self):
         idx = (BASE / "index.md").read_text(encoding="utf-8")
         self.assertRegex(idx, rf"\*\*Data-base:\*\*\s*{DATA_BASE}")
@@ -259,7 +283,7 @@ class AT006DataBase(unittest.TestCase):
         self.assertNotRegex(log, r"(?m)^## \[\d{4}-\d{2}-\d{2}\] revisar")
 
 
-class AT007AnoCalendario(unittest.TestCase):
+class AT006AnoCalendario(unittest.TestCase):
     def test_exercicio_2026_e_renda_de_2025(self):
         vistas = 0
         for f in sorted((BASE / "rules").glob("*.md")):
@@ -270,8 +294,15 @@ class AT007AnoCalendario(unittest.TestCase):
                     self.assertEqual((campo(t, "de"), campo(t, "ate")), ("2025-01-01", "2025-12-31"))
         self.assertGreaterEqual(vistas, 8)
 
+    def test_exercicio_2027_fora_ate_haver_regra(self):
+        titulos = [campo(f.read_text(encoding="utf-8"), "titulo") for f in (BASE / "rules").glob("DAA-*.md")]
+        fora = (BASE / "index.md").read_text(encoding="utf-8").split("## O que este domínio NÃO cobre", 1)[1]
+        listada = "**Declaração do exercício 2027:**" in fora.split("\n---", 1)[0]
+        self.assertNotEqual(listada, any("exercício 2027" in ti for ti in titulos),
+                            "a declaração de 2027 está numa regra ou na lista do que falta, nunca nas duas nem em nenhuma")
 
-class AT008ExemplosDaReceita(unittest.TestCase):
+
+class AT007ExemplosDaReceita(unittest.TestCase):
     def test_casos(self):
         casos = sorted((BASE / "casos").glob("*.json"))
         self.assertEqual(len(casos), 13)
@@ -289,7 +320,7 @@ class AT008ExemplosDaReceita(unittest.TestCase):
                 self.assertLessEqual(abs(D(a["deduzir"]) - D(m["deduzir"])), D("0.01"))
 
 
-class AT009Conflitos(unittest.TestCase):
+class AT008Conflitos(unittest.TestCase):
     def test_todo_conflito_esta_no_indice(self):
         idx = (BASE / "index.md").read_text(encoding="utf-8")
         secao = idx.split("## Conflitos entre fontes", 1)[1].split("\n## ", 1)[0]
@@ -299,7 +330,7 @@ class AT009Conflitos(unittest.TestCase):
         self.assertEqual([r for r in com if f"[{r}]" not in secao], [])
 
 
-class AT011Fichas(unittest.TestCase):
+class AT009Fichas(unittest.TestCase):
     SEM_FICHA = {"SD-COSIT-9-2012"}  # decisão do curador em 2026-12-28: só apoio
 
     def test_toda_solucao_tem_ficha(self):
@@ -322,7 +353,7 @@ class AT011Fichas(unittest.TestCase):
                     self.assertTrue((BASE / "rules" / f"{r}.md").is_file(), r)
 
 
-class AT013Decisoes(unittest.TestCase):
+class AT009Decisoes(unittest.TestCase):
     def _fichas(self):
         cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
         ids = re.findall(r"(?m)^\| ([A-Z0-9-]+) \|[^|]*\| decisao-(?:judicial|administrativa) \|", cat)
@@ -357,7 +388,7 @@ class AT013Decisoes(unittest.TestCase):
             self.assertIn("31/01/2026", t)
 
 
-class AT012PrecoCondicional(unittest.TestCase):
+class AT007PrecoCondicional(unittest.TestCase):
     def test_exemplo(self):
         def imposto(ganho):
             total, piso = D(0), D(0)
@@ -370,6 +401,48 @@ class AT012PrecoCondicional(unittest.TestCase):
         self.assertIn("somam-se", t)
         for valor in (imposto(D(8000000)), 2 * imposto(D(4000000))):
             self.assertIn("R$ " + f"{valor:,.2f}".translate(str.maketrans(",.", ".,")), t)
+
+
+class AT012Centavos(unittest.TestCase):
+    # Perguntas e Respostas IRPF 2026, pergunta 639: base do imposto e imposto a 15% publicado pela Receita. São as contas
+    # do guia em que arredondar e cortar dão resultados diferentes.
+    GUIA = (("48651.30", "7297.70"), ("166606.50", "24990.98"), ("14174.10", "2126.12"), ("49707.30", "7456.10"),
+            ("168882.50", "25332.38"), ("3596.32", "539.45"))
+
+    def test_a_base_diz_o_criterio(self):
+        self.assertEqual(conferir_centavos(BASE), [])
+
+    def test_base_sem_o_criterio_reprova(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copia = Path(tmp) / "base"
+            (copia / "rules").mkdir(parents=True)
+            idx = (BASE / "index.md").read_text(encoding="utf-8")
+            (copia / "index.md").write_text(re.sub(r"(?m)^- \*\*Centavos.*\n", "", idx), encoding="utf-8")
+            (copia / "rules" / "PAG-QUOTAS.md").write_text("O saldo pode ser pago em até oito quotas.", encoding="utf-8")
+            self.assertEqual(len(conferir_centavos(copia)), 4)
+
+    def test_imposto_do_mes_arredonda(self):
+        faixas = tabela("tabela-mensal", "2025-05-01")["faixas"]
+        self.assertEqual(imposto(faixas, D("5350.50")), D("562.66"))
+
+    def test_contas_do_guia_da_receita(self):
+        for base, publicado in self.GUIA:
+            with self.subTest(base=base):
+                exato = D(base) * D("0.15")
+                self.assertEqual(cent(exato), D(publicado))
+                self.assertNotEqual(exato.quantize(D("0.01"), ROUND_DOWN), D(publicado))
+
+    def test_sobra_na_primeira_quota(self):
+        self.assertEqual(quotas(D("1000.00"), 3), [D("333.34"), D("333.33"), D("333.33")])
+        for valor in ("100.01", "999.99", "12345.67"):
+            for n in range(1, 9):
+                q = quotas(D(valor), n)
+                self.assertEqual((sum(q), len(set(q[1:])) <= 1), (D(valor), True), (valor, n))
+
+    def test_nenhuma_conta_em_ponto_flutuante(self):
+        for arq in sorted((BASE / "casos").glob("*.json")):
+            for chave, valor in calcular(ler(arq.relative_to(BASE))).items():
+                self.assertIsInstance(valor, D, f"{arq.name}: {chave}")
 
 
 if __name__ == "__main__":

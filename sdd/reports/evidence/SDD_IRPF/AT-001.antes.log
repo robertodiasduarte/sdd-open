@@ -1,0 +1,41 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -k AT001
+# cópia da origin/main, sem a base, com o teste desta fatia
+EFF
+======================================================================
+ERROR: test_registrada_no_indice (test_f103_irpf_base.AT001Base.test_registrada_no_indice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 188, in test_registrada_no_indice
+    idx = (KB / "_index.yaml").read_text(encoding="utf-8")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/_index.yaml'
+
+======================================================================
+FAIL: test_regras_e_familias (test_f103_irpf_base.AT001Base.test_regras_e_familias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 184, in test_regras_e_familias
+    self.assertEqual(len(ids), N_REGRAS)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 242
+
+======================================================================
+FAIL: test_validate_kb (test_f103_irpf_base.AT001Base.test_validate_kb)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 197, in test_validate_kb
+    self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 64 != 0 : FAIL: not a directory: ./sdd/kb/irpf-legislacao
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.154s
+
+FAILED (failures=2, errors=1)
+[exit=1]

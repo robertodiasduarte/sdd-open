@@ -1,0 +1,10 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT007
+test_acumulados_iguais_a_tabela_mensal (test_f103_irpf_base.AT007ExemplosDaReceita.test_acumulados_iguais_a_tabela_mensal) ... ok
+test_casos (test_f103_irpf_base.AT007ExemplosDaReceita.test_casos) ... ok
+test_exemplo (test_f103_irpf_base.AT007PrecoCondicional.test_exemplo) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK
+[exit=0]

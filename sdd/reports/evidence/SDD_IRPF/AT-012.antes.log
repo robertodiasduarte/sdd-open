@@ -1,0 +1,26 @@
+$ cd tests && python3 -B -m unittest test_f103_irpf_base.AT012Centavos
+F.....
+======================================================================
+FAIL: test_a_base_diz_o_criterio (test_f103_irpf_base.AT012Centavos.test_a_base_diz_o_criterio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 413, in test_a_base_diz_o_criterio
+    self.assertEqual(conferir_centavos(BASE), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['index.md: o critério (arredonda, meio ce[138 chars]ota'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'index.md: o critério (arredonda, meio centavo para cima)'
+
++ []
+- ['index.md: o critério (arredonda, meio centavo para cima)',
+-  'index.md: a sobra na primeira quota',
+-  'index.md: a leitura contrária (Lei 9.069)',
+-  'PAG-QUOTAS: a sobra na primeira quota']
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+FAILED (failures=1)
+[exit=1]

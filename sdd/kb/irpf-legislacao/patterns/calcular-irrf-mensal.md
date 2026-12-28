@@ -24,6 +24,7 @@
 6. **Mínimo e prazo.** Trata a dispensa de até R$ 10,00 ([FONTE-MINIMO-10](../rules/FONTE-MINIMO-10.md)) e o vencimento ([FONTE-PRAZO](../rules/FONTE-PRAZO.md); doméstico em [FONTE-PRAZO-DOMESTICO](../rules/FONTE-PRAZO-DOMESTICO.md))?
 7. **Quem paga o imposto.** Se a fonte assume o ônus, o bruto é reajustado: [FONTE-REAJUSTE](../rules/FONTE-REAJUSTE.md).
 8. **Tabela com vigência.** Os números estão em parâmetro com data de início, e não fixos no código?
+9. **Centavos.** Diz se arredonda ou corta, e só no valor final? Esta base arredonda, com meio centavo para cima: base de R$ 5.350,50 dá R$ 562,66. As fontes divergem; ver "Centavos" no [índice](../index.md).
 
 ## Como saber que deu certo
 
@@ -37,3 +38,4 @@ Os seis casos `irrf-*` de `casos/` dão o imposto esperado, ao centavo.
 | Redutor em salário acima de R$ 7.350,00 | mediu pela base, e não pelo bruto | passo 5 |
 | Aluguel de R$ 6.000,00 com retenção de R$ 741,27 | falta o desconto simplificado | passo 3; o certo em 2025 é R$ 574,29 |
 | Imposto muda ao dividir o pagamento em dois | não soma o mês | passo 2 |
+| Um centavo a menos que o esperado | corta os centavos, como o totalizador do eSocial | passo 9 |

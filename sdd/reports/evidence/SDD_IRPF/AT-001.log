@@ -1,0 +1,13 @@
+$ python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/irpf-legislacao && python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT001
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+WARN: fontes/CATALOGO.md: SD-COSIT-9-2012: solucao-de-consulta without fontes/fichas/SD-COSIT-9-2012.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 242 rule(s), 105 source(s), 19 table(s), 13 case(s))
+test_registrada_no_indice (test_f103_irpf_base.AT001Base.test_registrada_no_indice) ... ok
+test_regras_e_familias (test_f103_irpf_base.AT001Base.test_regras_e_familias) ... ok
+test_validate_kb (test_f103_irpf_base.AT001Base.test_validate_kb) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.780s
+
+OK
+[exit=0]

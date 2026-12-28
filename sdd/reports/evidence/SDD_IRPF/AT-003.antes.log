@@ -1,0 +1,86 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -k AT003
+# cópia da origin/main, sem a base, com o teste desta fatia
+EEEEEE
+======================================================================
+ERROR: test_toda_regra_com_uma_familia (test_f103_irpf_base.AT003Alcance.test_toda_regra_com_uma_familia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 217, in test_toda_regra_com_uma_familia
+    self.assertEqual(conferir_alcance(BASE), [])
+                     ~~~~~~~~~~~~~~~~^^^^^^
+  File "./tests/test_f103_irpf_base.py", line 71, in conferir_alcance
+    prob, familias = [], json.loads((base_dir / "alcance.json").read_text(encoding="utf-8")).get("familias") or []
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao/alcance.json'
+
+======================================================================
+ERROR: test_motivo_sem_trecho (test_f103_irpf_base.AT003AlcanceReprova.test_motivo_sem_trecho)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 224, in setUp
+    shutil.copytree(BASE, self.base)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 652, in copytree
+    with os.scandir(src) as itr:
+         ~~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao'
+
+======================================================================
+ERROR: test_prefixo_repetido (test_f103_irpf_base.AT003AlcanceReprova.test_prefixo_repetido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 224, in setUp
+    shutil.copytree(BASE, self.base)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 652, in copytree
+    with os.scandir(src) as itr:
+         ~~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao'
+
+======================================================================
+ERROR: test_regra_sem_familia (test_f103_irpf_base.AT003AlcanceReprova.test_regra_sem_familia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 224, in setUp
+    shutil.copytree(BASE, self.base)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 652, in copytree
+    with os.scandir(src) as itr:
+         ~~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao'
+
+======================================================================
+ERROR: test_trecho_que_nao_nomeia_o_valor (test_f103_irpf_base.AT003AlcanceReprova.test_trecho_que_nao_nomeia_o_valor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 224, in setUp
+    shutil.copytree(BASE, self.base)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 652, in copytree
+    with os.scandir(src) as itr:
+         ~~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao'
+
+======================================================================
+ERROR: test_valor_fora_da_lista (test_f103_irpf_base.AT003AlcanceReprova.test_valor_fora_da_lista)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_f103_irpf_base.py", line 224, in setUp
+    shutil.copytree(BASE, self.base)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 652, in copytree
+    with os.scandir(src) as itr:
+         ~~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './sdd/kb/irpf-legislacao'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+FAILED (errors=6)
+[exit=1]
