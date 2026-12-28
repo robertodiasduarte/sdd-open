@@ -1,0 +1,41 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at003_ test_f104_papel_sem_bateria
+# sabotagem: scripts/papel-sem-bateria.py: «"%s..%s" % (antes, sha)» → «"%s~1..%s" % (sha, sha)» (cópia de HEAD 0cc9b11f)
+# sem a sabotagem: exit 0
+..
+======================================================================
+FAIL: test_at003_codigo_em_qualquer_posicao_do_push (test_f104_papel_sem_bateria.Programa) (posicao=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 198, in test_at003_codigo_em_qualquer_posicao_do_push
+    self.assertIn("scripts/a.py", self.assertRodaTudo(self.base, sha))
+  File "<temporario>", line 176, in assertRodaTudo
+    self.assertEqual(pular, "nao", out)
+AssertionError: 'sim' != 'nao'
+- sim
++ nao
+ : ::notice::só papel da fila: 1 arquivo(s) em 1 commit(s); a bateria não roda, a varredura dos documentos roda
+RESULTADO: PULAR
+→ confira o job da varredura dos documentos.
+
+
+======================================================================
+FAIL: test_at003_codigo_em_qualquer_posicao_do_push (test_f104_papel_sem_bateria.Programa) (posicao=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 198, in test_at003_codigo_em_qualquer_posicao_do_push
+    self.assertIn("scripts/a.py", self.assertRodaTudo(self.base, sha))
+  File "<temporario>", line 176, in assertRodaTudo
+    self.assertEqual(pular, "nao", out)
+AssertionError: 'sim' != 'nao'
+- sim
++ nao
+ : ::notice::só papel da fila: 1 arquivo(s) em 1 commit(s); a bateria não roda, a varredura dos documentos roda
+RESULTADO: PULAR
+→ confira o job da varredura dos documentos.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.171s
+
+FAILED (failures=2)
+[exit=1]

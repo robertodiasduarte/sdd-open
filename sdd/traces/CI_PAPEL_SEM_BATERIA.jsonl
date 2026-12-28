@@ -1,0 +1,12 @@
+{"ts":"2026-12-28T13:38:42Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-28T13:40:10Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-28T13:42:03Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-28T13:42:03Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-28T13:42:33Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-28T13:42:42Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-28T13:42:42Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-28T14:18:54Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"inicio","fase":"papel-avaliador"}
+{"ts":"2026-12-28T15:21:30Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"fim","fase":"papel-avaliador"}
+{"ts":"2026-12-28T15:47:55Z","feature":"CI_PAPEL_SEM_BATERIA","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CI_PAPEL_SEM_BATERIA.md"}
+{"ts":"2026-12-28T15:48:47Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2026-12-28T15:48:47Z","feature":"CI_PAPEL_SEM_BATERIA","src":"fase","evento":"inicio","fase":"release"}

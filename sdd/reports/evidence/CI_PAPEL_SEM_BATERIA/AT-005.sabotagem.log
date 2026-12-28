@@ -1,0 +1,22 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at005_ test_f104_papel_sem_bateria
+# sabotagem: .github/workflows/publish-gate.yml: «  gate:
+    needs: entrada
+    if: ${{ !cancelled() && (github.event_name != 'push' || » → «  gate:
+    needs: entrada
+    if: ${{ !cancelled() && (» (cópia de HEAD 0cc9b11f)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_at005_pull_request_e_disparo_manual_rodam_tudo (test_f104_papel_sem_bateria.Cadeia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 87, in test_at005_pull_request_e_disparo_manual_rodam_tudo
+    self.assertEqual(jobs_que_rodam(evento, entrada, pular), TESTES, (evento, entrada, pular))
+AssertionError: Items in the second set but not the first:
+'gate' : ('pull_request', 'success', 'sim')
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.832s
+
+FAILED (failures=1)
+[exit=1]

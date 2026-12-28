@@ -1,0 +1,24 @@
+$ python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900
+# num clone do commit a4b101ed com os 142 arquivos da lista trocados por texto sem relação com a fila, e cada abertura de arquivo da lista registrada
+test_f17_textos.Consertos                    FALHOU testes=3    falhas=1   erros=0   pulados=0       0.6s
+    FAIL Consertos.test_nenhum_arquivo_do_pacote_cita_skill_rdd_audita
+test_f87_rtc_review.Gabarito                 FALHOU testes=7    falhas=0   erros=1   pulados=0       3.0s
+    ERROR Gabarito.test_at012_gabarito_json_e_o_do_anexo_conferido
+test_python_resolver.Limpeza                 FALHOU testes=1    falhas=1   erros=0   pulados=0       4.4s
+    FAIL Limpeza.test_calco_velho_sai_e_o_novo_fica
+unidades com problema: test_f17_textos.Consertos (FALHOU), test_f87_rtc_review.Gabarito (FALHOU), test_python_resolver.Limpeza (FALHOU)
+total: 1273 unidade(s), 5079 teste(s): 2 falha(s), 1 erro(s), 12 pulado(s) em 2471.8s
+unidades com problema: test_f17_textos.Consertos (FALHOU), test_f87_rtc_review.Gabarito (FALHOU), test_python_resolver.Limpeza (FALHOU)
+RESULTADO: VERMELHO
+# quem abriu papel da lista (aberturas · teste):
+5680 test_f22_versao.py:copia_pacote
+1562 apoio.py:copia
+ 284 test_seguranca_catalogo.py:test_nenhum_arquivo_cita_o_material_de_origem
+ 284 test_f30_agents_qualidade.py:pacote
+ 280 test_f17_textos.py:test_nenhum_arquivo_do_pacote_cita_skill_rdd_audita
+ 142 test_sdd_open.py:test_sem_o_catalogo_fica_o_ponteiro_e_o_aviso
+   2 test_f87_rtc_review.py:anexo
+# copia_pacote, copia, pacote e o teste do test_sdd_open só copiam a pasta; os que leem o texto são os outros 3:
+# test_f17_textos e test_seguranca_catalogo passaram a ler só o MANIFEST.txt; o gabarito da F87 está em LIDO_POR_TESTE
+# test_python_resolver.Limpeza não lê papel: reprova pela proteção do rm da sessão
+[exit=1]

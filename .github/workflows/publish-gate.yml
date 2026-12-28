@@ -5,6 +5,15 @@ name: publish-gate
 # Mode is `ci`: the generic pattern layer only. The private layer lives outside this
 # repository by design — a gate that shipped its own blocklist would publish exactly what it
 # exists to hide. Full coverage runs on the authoring side before anything is pushed here.
+#
+# A push that only touches queue paper does not run the battery (F104): each write of the queue
+# (sdd/ROADMAP.md and the .md files around it) is a push, and no test reads that text. The job
+# `entrada` reads every commit of the push, and the three test jobs are skipped only when it ends
+# green and says exactly `sim`. A pull request and a manual run never skip. In doubt, everything
+# runs: the worst case is testing for nothing, never code on main without a test.
+# ⛔ Not `paths-ignore`: the documents scan would not run, and it is the only check on that text.
+# ⛔ Not `cancel-in-progress`: a paper push would cancel the battery of a code commit.
+# ⛔ A green run therefore does not prove that the tests ran: look at the job `gate`.
 
 on:
   push:
@@ -16,7 +25,51 @@ permissions:
   contents: read
 
 jobs:
+  # F26: a varredura própria dos documentos (o publish-gate não os vê): segredo, e-mail de pessoa, certificado,
+  # CPF/CNPJ válido, evidência acima do teto. Nunca imprime o trecho achado.
+  # F104: num job só dela, sem `needs` e sem `if`: roda em toda execução, e um documento reprovado não muda a decisão
+  # da entrada.
+  documentos:
+    name: Varredura dos documentos (só leitura)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Install gitleaks
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            | tar -xz -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: Documents scan (sdd/bin/docs-varredura.sh)
+        run: bash sdd/bin/docs-varredura.sh .
+
+  # A step over its time limit fails the job, and a failed `entrada` makes the battery run.
+  entrada:
+    name: O push é só papel da fila (só leitura)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      pular: ${{ steps.papel.outputs.pular }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        timeout-minutes: 5
+        with:
+          fetch-depth: 0   # every commit of the push is read, not only the last one
+
+      - name: Does this push only touch queue paper?
+        id: papel
+        timeout-minutes: 4
+        env:
+          ANTES: ${{ github.event.before }}
+        run: python3 -B scripts/papel-sem-bateria.py
+
+  # Every test job starts unless a green `entrada` of a push said exactly `sim`: without `!cancelled()`, GitHub
+  # would skip the three when `entrada` fails.
   gate:
+    needs: entrada
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.entrada.result != 'success' || needs.entrada.outputs.pular != 'sim') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -37,11 +90,6 @@ jobs:
         run: |
           P="$(bash scripts/montar-pacote.sh)" || exit 1
           bash scripts/publish-gate.sh "$P"
-
-      # F26: a varredura própria dos documentos (o publish-gate acima não os vê): segredo, e-mail de pessoa, certificado,
-      # CPF/CNPJ válido, evidência acima do teto. Nunca imprime o trecho achado.
-      - name: Documents scan (sdd/bin/docs-varredura.sh)
-        run: bash sdd/bin/docs-varredura.sh .
 
       # A published skill is code the agent obeys: a change that hides text (invisible, bidi, tag or
       # variation-selector Unicode) or fetches and runs remote code must not reach a Release.
@@ -166,6 +214,8 @@ jobs:
   # ubuntu-latest has neither, so without this job the floor was proved only on the author's machine.
   testes-macos:
     name: Testes no piso (macOS, só leitura)
+    needs: entrada
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.entrada.result != 'success' || needs.entrada.outputs.pular != 'sim') }}
     runs-on: macos-latest
     # F12: mesma suíte, mesmo commit: 1ª tentativa cancelada nos 30 min, 2ª em 27m06s (F11: 17m31s): o runner varia
     # muito. Um corte aqui impede a publicação, e não há teste a menos que justifique arriscar: 45.
@@ -217,6 +267,8 @@ jobs:
   # o job está no `needs:` do job `release` (release.yml): um vermelho aqui segura a Release.
   testes-windows:
     name: Testes no Windows, fatia ${{ matrix.fatia }}/16 (Git Bash + Python nativo, só leitura)
+    needs: entrada
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.entrada.result != 'success' || needs.entrada.outputs.pular != 'sim') }}
     runs-on: windows-latest
     # F16W: a suíte inteira, módulo a módulo, em 16 fatias paralelas (scripts/testes-por-modulo.py). Cada unidade (a
     # classe de teste) roda num processo próprio com teto de 600 s: uma classe pendurada diz o próprio nome e não come
