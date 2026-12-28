@@ -121,7 +121,9 @@ class Frescor(unittest.TestCase):
         for log, falta in (("## [2027-03-05] ingerir | x\n\n- Liminar, por Fulana de Tal\n", "não está no log.md"),
                            ("## [2027-03-05] lint | x\n\n- Liminar\n", "não diz que Fulana"),
                            ("## [2027-03-05] lint | x\n\n- Liminar\n\n## [2027-03-05] lint | y\n\n- Bets, por Fulana de Tal\n",
-                            "não diz que Fulana")):
+                            "não diz que Fulana"),
+                           ("## [2027-03-05] lint | x\n\n- Liminar\n- Bets, por Fulana de Tal\n", "não diz que Fulana"),
+                           ("## [2027-03-05] lint | x\n\n- Liminar, por Defulana de Tal\n", "não diz que Fulana")):
             with self.subTest(log=log):
                 self.reprova(falta, log=log)
 
@@ -134,7 +136,8 @@ class Frescor(unittest.TestCase):
 
     def test_ficha_sem_o_campo_ou_fora_do_utf8_reprova(self):
         ficha = self.base / "fontes" / "fichas" / "STF-X.md"
-        for conteudo, falta in ((b"---\nreconferir-em: 2027-01-05\n---\n", "falta o campo reconferir_em"),
+        for conteudo, falta in ((b"---\nreconferir-em: 2027-01-05\n---\n", "falta o valor de reconferir_em"),
+                                (b"---\nreconferir_em:\n---\n", "falta o valor de reconferir_em"),
                                 ("reconferir_em: null\nsituação\n".encode("latin-1"), "ficha ilegível")):
             with self.subTest(falta=falta):
                 self.gravar(linha())

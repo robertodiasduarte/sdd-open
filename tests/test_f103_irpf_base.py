@@ -344,6 +344,24 @@ class AT008Conflitos(unittest.TestCase):
         self.assertEqual([r for r in com if f"[{r}]" not in secao], [])
 
 
+class AT009ForcaDaFonte(unittest.TestCase):
+    def test_so_fonte_que_obriga_confirma(self):
+        """Toda regra confirmada tem fonte que não é orientação e, se a fonte tem ficha, ato vigente que obriga a Receita."""
+        cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
+        tipos = {c[1].strip(): c[3].strip() for c in (ln.split("|") for ln in cat.splitlines()) if len(c) > 8}
+        for arq in sorted((BASE / "rules").glob("*.md")):
+            t = arq.read_text(encoding="utf-8")
+            fonte, ficha = campo(t, "id"), BASE / "fontes" / "fichas" / f"{campo(t, 'id')}.md"
+            if campo(t, "status") != "confirmado":
+                continue
+            with self.subTest(regra=arq.stem, fonte=fonte):
+                self.assertIn(fonte, tipos)
+                self.assertNotEqual(tipos[fonte], "orientacao-oficial")
+                if ficha.is_file():
+                    f = ficha.read_text(encoding="utf-8")
+                    self.assertEqual((campo(f, "vincula"), campo(f, "situacao")), ("administracao", "vigente"))
+
+
 class AT009Fichas(unittest.TestCase):
     SEM_FICHA = {"SD-COSIT-9-2012"}  # decisão do curador em 2026-12-28: só apoio
 

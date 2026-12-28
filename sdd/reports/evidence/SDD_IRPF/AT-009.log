@@ -5,10 +5,12 @@ test_regra_segue_a_forca_da_ficha (test_f103_irpf_base.AT009Decisoes.test_regra_
 test_ficha_lista_toda_regra_que_a_cita (test_f103_irpf_base.AT009Fichas.test_ficha_lista_toda_regra_que_a_cita) ... ok
 test_marcador_ou_vazio_nao_e_pessoa (test_f103_irpf_base.AT009Fichas.test_marcador_ou_vazio_nao_e_pessoa) ... ok
 test_toda_solucao_tem_ficha (test_f103_irpf_base.AT009Fichas.test_toda_solucao_tem_ficha) ... ok
+test_so_fonte_que_obriga_confirma (test_f103_irpf_base.AT009ForcaDaFonte.test_so_fonte_que_obriga_confirma)
+Toda regra confirmada tem fonte que não é orientação e, se a fonte tem ficha, ato vigente que obriga a Receita. ... ok
 test_pagina_da_receita_e_orientacao_e_nao_confirma (test_f103_irpf_base.AT009Orientacao.test_pagina_da_receita_e_orientacao_e_nao_confirma) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.056s
+Ran 8 tests in 0.076s
 
 OK
 [exit=0]

@@ -111,7 +111,7 @@ Cada linha é uma conferência na fonte. Antes de publicar a base, todas são re
 
 ## Alterado desde a última revisão
 
-Nenhum arquivo alterado desde a última revisão.
+A base ainda não teve a primeira revisão de um profissional: tudo nela está por revisar. O que mudou depois de escrita, com a data e o motivo, está no [log.md](log.md).
 
 ## O que este domínio NÃO cobre
 

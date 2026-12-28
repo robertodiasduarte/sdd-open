@@ -8,8 +8,8 @@ Uso:
       Lê a tabela da seção "O que ainda pode mudar" do index.md (Assunto | Conferido em | Quem conferiu | Fonte
       consultada | Resultado) e reprova o registro com campo vazio, data impossível, futura ou com mais de N dias, sem
       nome e sobrenome de pessoa, sem endereço da fonte, com resultado fora da forma ("sem mudança…" ou "mudou: o quê"),
-      sem a entrada `lint` da mesma data no log.md com o assunto, ou sem uma entrada `lint` dessa data em diante com o
-      assunto e a pessoa. Reprova também a ficha com `reconferir_em` vencido, ausente ou ilegível.
+      sem a entrada `lint` da mesma data no log.md com o assunto, ou sem uma linha, em entrada `lint` dessa data em
+      diante, com o assunto e a pessoa. Reprova também a ficha com `reconferir_em` vencido, ausente ou ilegível.
       Exit 0 = pode publicar · 1 = reprovado, uma linha por problema · 64 = uso.
 
 O script prova que o registro está completo, não que a pessoa abriu a fonte. Python >= 3.9, só a biblioteca padrão.
@@ -68,11 +68,16 @@ def registros(index: str) -> tuple[list[dict[str, str]], list[str]]:
     return regs, problemas
 
 
+def cita(texto: str, nome: str) -> bool:
+    """Se o texto traz o nome inteiro: "Ana Silva" não é citada em "Mariana Silva"."""
+    return re.search(rf"(?<!\w){re.escape(nome)}(?!\w)", texto, re.I) is not None
+
+
 def conferencias_no_log(log: str, assunto: str, de: str, ate: str) -> list[tuple[str, str]]:
-    """(data, texto em minúsculas) de cada entrada `lint` do log que cita o assunto, entre as duas datas."""
+    """(data, linha) de cada linha que cita o assunto, nas entradas `lint` do log entre as duas datas."""
     partes = RE_ENTRADA.split(log)
-    return [(data, corpo.lower()) for data, operacao, corpo in zip(partes[1::3], partes[2::3], partes[3::3])
-            if operacao == "lint" and de <= data <= ate and assunto.lower() in corpo.lower()]
+    return [(data, ln) for data, operacao, corpo in zip(partes[1::3], partes[2::3], partes[3::3])
+            if operacao == "lint" and de <= data <= ate for ln in corpo.splitlines() if cita(ln, assunto)]
 
 
 def conferir_registro(reg: dict[str, str], log: str, dias: int, hoje: dt.date) -> list[str]:
@@ -87,10 +92,10 @@ def conferir_registro(reg: dict[str, str], log: str, dias: int, hoje: dt.date) -
         if idade > dias:
             problemas.append(f"{nome}: conferido há {idade} dias; o limite é {dias}")
         # o log só cresce: a pessoa pode confirmar num dia posterior, em entrada nova, sem mexer na da conferência
-        entradas = conferencias_no_log(log, nome, reg["quando"], max(hoje, quando).isoformat())
-        if not any(data == reg["quando"] for data, _ in entradas):
+        linhas = conferencias_no_log(log, nome, reg["quando"], max(hoje, quando).isoformat())
+        if not any(data == reg["quando"] for data, _ in linhas):
             problemas.append(f"{nome}: a conferência de {quando} não está no log.md")
-        elif e_pessoa(reg["quem"]) and not any(reg["quem"].lower() in texto for _, texto in entradas):
+        elif e_pessoa(reg["quem"]) and not any(cita(ln, reg["quem"]) for _, ln in linhas):
             problemas.append(f"{nome}: o log.md não diz que {reg['quem']} conferiu, de {quando} em diante")
     if not e_pessoa(reg["quem"]):
         problemas.append(f"{nome}: falta a pessoa que conferiu (está {reg['quem']!r})")
@@ -109,11 +114,11 @@ def conferir_fichas(base: Path, hoje: dt.date) -> list[str]:
         except UnicodeDecodeError:
             problemas.append(f"{arq.stem}: ficha ilegível, não está em UTF-8")
             continue
-        if m is None:
-            problemas.append(f"{arq.stem}: falta o campo reconferir_em (use null quando não há data)")
+        valor = m.group(1) if m else ""
+        if not valor:
+            problemas.append(f"{arq.stem}: falta o valor de reconferir_em (use null quando não há data)")
             continue
-        valor = m.group(1)
-        if valor in ("", "null"):
+        if valor == "null":
             continue
         ate = data_real(valor)
         if ate is None:

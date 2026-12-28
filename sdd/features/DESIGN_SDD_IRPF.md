@@ -344,6 +344,7 @@ N.A. — a saída do script é lida por quem publica.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-28 | design-agent | Initial version |
 | 1.1 | 2026-12-28 | build-agent | Sabotagens rodam só os testes que não leem a base: a cópia do pacote não leva `sdd/kb` |
+| 1.2 | 2026-12-28 | build-agent | Da revisão do código: a pessoa tem nome e sobrenome, na linha do assunto, em entrada `lint` do dia da conferência em diante; ficha sem valor em `reconferir_em` reprova; o alcance não esconde regra cujo título nomeia o rendimento |
 
 ---
 

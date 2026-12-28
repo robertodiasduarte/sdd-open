@@ -26,3 +26,15 @@ Revisão do código da s1 (a base `irpf-legislacao` e a conferência de frescor)
 | R3@claude | LOW | APLICADA | rodada=2 | `tests/test_f103_irpf_base.py`, `AT004Rastros.test_fixtures_reprovam` com CNPJ; o nome do repositório privado tem prova em `test_f87_rtc_bases.py`, `test_nome_privado_reprova_pelo_hash`, sobre a mesma função. Sem defeito no código antigo | nao | EXTERNAL_REVIEW_20261228-122845 | — |
 | R4@claude | LOW | APLICADA | rodada=2 | `sdd/kb/irpf-legislacao/rules/CLEAO-EXTERIOR.md`: aponta para EXT-APLICACOES e EXT-CONTROLADAS; só texto | nao | EXTERNAL_REVIEW_20261228-122845 | — |
 | N1 | MED | APLICADA | rodada=2 | `sdd/kb/irpf-legislacao/index.md`, "Redutor de 2026 na participação nos lucros": a leitura já estava na regra TRAB-PLR e faltava no índice | nao | EXTERNAL_REVIEW_20261228-122845 | — |
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1@openrouter-openai-gpt-6.1-sol | MED | APLICADA | rodada=3 | teste: `Frescor.test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova` (caso Bets); o nome tem de estar na linha do próprio assunto | sim | EXTERNAL_REVIEW_20261228-123817 | — |
+| R2@openrouter-openai-gpt-6.1-sol | MED | APLICADA | rodada=3 | teste: `Frescor.test_ficha_sem_o_campo_ou_fora_do_utf8_reprova`; apagar o valor de `reconferir_em` escondia o prazo vencido; sem data, só `null` escrito | sim | EXTERNAL_REVIEW_20261228-123817 | — |
+| R1@claude | MED | REBATIDA_EVIDENCIA | rodada=3 | `scripts/publish-gate.sh` não roda `unittest` no pacote: verde na cópia do pacote em 2026-12-28. `tests/test_f87_rtc_bases.py` lê `sdd/kb` do mesmo jeito e está no `MANIFEST.txt` publicado | nao | EXTERNAL_REVIEW_20261228-123817 | — |
+| R2@claude | LOW | APLICADA | rodada=3 | teste: `Frescor.test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova` (caso Defulana); o nome é comparado inteiro, não como pedaço de outro | sim | EXTERNAL_REVIEW_20261228-123817 | — |
+| R3@claude | LOW | APLICADA | rodada=3 | `AT009ForcaDaFonte.test_so_fonte_que_obriga_confirma` olha as 242 regras; nenhuma estava errada, então nada falha no código antigo | nao | EXTERNAL_REVIEW_20261228-123817 | — |
+| R4@claude | LOW | APLICADA | rodada=3 | `sdd/kb/irpf-legislacao/index.md`: a seção diz que a base ainda não teve a primeira revisão e aponta o log | nao | EXTERNAL_REVIEW_20261228-123817 | — |
+
+Os achados da rodada 3 foram aplicados depois dela. A versão final do código, com o nome de quem conferiu na tabela, passa por uma revisão nova na
+release, como o método exige.

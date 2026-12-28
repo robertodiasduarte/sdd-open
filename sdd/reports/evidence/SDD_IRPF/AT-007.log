@@ -5,7 +5,7 @@ test_exemplo_da_regra (test_f103_irpf_base.AT007Isencao65Anos.test_exemplo_da_re
 test_exemplo (test_f103_irpf_base.AT007PrecoCondicional.test_exemplo) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.005s
+Ran 4 tests in 0.011s
 
 OK
 [exit=0]
