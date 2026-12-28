@@ -3,11 +3,12 @@ test_toda_regra_com_uma_familia (test_f103_irpf_base.AT003Alcance.test_toda_regr
 test_motivo_sem_trecho (test_f103_irpf_base.AT003AlcanceReprova.test_motivo_sem_trecho) ... ok
 test_prefixo_repetido (test_f103_irpf_base.AT003AlcanceReprova.test_prefixo_repetido) ... ok
 test_regra_sem_familia (test_f103_irpf_base.AT003AlcanceReprova.test_regra_sem_familia) ... ok
+test_titulo_nomeia_rendimento_fora_do_alcance (test_f103_irpf_base.AT003AlcanceReprova.test_titulo_nomeia_rendimento_fora_do_alcance) ... ok
 test_trecho_que_nao_nomeia_o_valor (test_f103_irpf_base.AT003AlcanceReprova.test_trecho_que_nao_nomeia_o_valor) ... ok
 test_valor_fora_da_lista (test_f103_irpf_base.AT003AlcanceReprova.test_valor_fora_da_lista) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 2.820s
+Ran 7 tests in 1.161s
 
 OK
 [exit=0]

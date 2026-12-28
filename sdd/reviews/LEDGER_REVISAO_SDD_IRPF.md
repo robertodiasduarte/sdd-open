@@ -1,0 +1,18 @@
+# Ledger da revisão — SDD_IRPF
+
+Revisão do código da s1 (a base `irpf-legislacao` e a conferência de frescor). Revisor `openrouter:openai/gpt-6.1-sol`, auditor
+`openrouter:deepseek/deepseek-v4-flash`; 2º revisor e desempate pelo `claude`, por superfície de risco. A revisão do DESIGN foi dispensável
+(2 arquivos novos, sem superfície de segurança).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1@openrouter-openai-gpt-6.1-sol | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `tests/test_f103_kb_frescor.py`, `BaseDoIrpf.test_os_quatro_assuntos_estao_na_tabela`: o Verify Gate roda esse teste antes do script, e linha removida o reprova; o script é genérico (Decision 2 do DESIGN). O desempate confirmou | nao | EXTERNAL_REVIEW_20261228-121628 | — |
+| R2@openrouter-openai-gpt-6.1-sol | HIGH | APLICADA | rodada=1 | teste: `AT012Centavos.test_arredonda_so_no_valor_final`; o cálculo dos testes arredondava o imposto da tabela e a redução antes de subtrair. Era só a referência dos testes: nenhuma regra nem valor da base estava errado | nao | EXTERNAL_REVIEW_20261228-121628 | — |
+| R1@claude | MED | APLICADA | rodada=1 | teste: `AT012Centavos.test_arredonda_so_no_valor_final`; o mesmo defeito do R2 do outro revisor | nao | EXTERNAL_REVIEW_20261228-121628 | — |
+| R2@claude | MED | APLICADA | rodada=1 | teste: `AT012Centavos.test_meio_centavo_sobe_com_digito_par`, que o arredondamento bancário reprova; o teste de ponto flutuante passou a olhar os números lidos dos arquivos | nao | EXTERNAL_REVIEW_20261228-121628 | — |
+| R3@claude | MED | APLICADA | rodada=1 | teste: `AT003Alcance.test_toda_regra_com_uma_familia` e `AT003AlcanceReprova.test_titulo_nomeia_rendimento_fora_do_alcance`; a busca na base inteira achou 9 regras cujo título nomeia um rendimento fora do alcance, e não 2: 9 famílias novas | nao | EXTERNAL_REVIEW_20261228-121628 | — |
+| R4@claude | LOW | APLICADA | rodada=1 | teste: `Frescor.test_sem_pessoa_reprova`; "PENDENTE DE REVISÃO", "a confirmar" e "N/A" passavam como nome de pessoa e liberariam a publicação | sim | EXTERNAL_REVIEW_20261228-121628 | — |
+| R5@claude | LOW | APLICADA | rodada=1 | teste: `Frescor.test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova`; qualquer entrada da data com o assunto servia de prova; agora só a `lint`, com o nome de quem conferiu | sim | EXTERNAL_REVIEW_20261228-121628 | — |
+| R6@claude | LOW | APLICADA | rodada=1 | teste: `AT009Fichas.test_marcador_ou_vazio_nao_e_pessoa`; ficha com o campo vazio ou `PENDENTE` passava na conferência | sim | EXTERNAL_REVIEW_20261228-121628 | — |
+| R7@claude | LOW | REBATIDA_EVIDENCIA | rodada=1 | a ficha tem `efeito: afasta` e lista só a regra que contraria; com ISEN-INDENIZACOES, o `validate_kb.py` sai FAIL pedindo `conflito_com` numa regra que a ficha confirma. `AT009Fichas.test_ficha_lista_toda_regra_que_a_cita` cobre as demais | nao | EXTERNAL_REVIEW_20261228-121628 | — |
+| R8@claude | LOW | APLICADA | rodada=1 | `sdd/kb/irpf-legislacao/log.md`, entrada das dezoito fichas: 6 linhas viraram 5; o validador não confere essa contagem | nao | EXTERNAL_REVIEW_20261228-121628 | — |

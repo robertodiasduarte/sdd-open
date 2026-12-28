@@ -1,13 +1,15 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT012
 test_a_base_diz_o_criterio (test_f103_irpf_base.AT012Centavos.test_a_base_diz_o_criterio) ... ok
+test_arredonda_so_no_valor_final (test_f103_irpf_base.AT012Centavos.test_arredonda_so_no_valor_final) ... ok
 test_base_sem_o_criterio_reprova (test_f103_irpf_base.AT012Centavos.test_base_sem_o_criterio_reprova) ... ok
 test_contas_do_guia_da_receita (test_f103_irpf_base.AT012Centavos.test_contas_do_guia_da_receita) ... ok
 test_imposto_do_mes_arredonda (test_f103_irpf_base.AT012Centavos.test_imposto_do_mes_arredonda) ... ok
-test_nenhuma_conta_em_ponto_flutuante (test_f103_irpf_base.AT012Centavos.test_nenhuma_conta_em_ponto_flutuante) ... ok
+test_meio_centavo_sobe_com_digito_par (test_f103_irpf_base.AT012Centavos.test_meio_centavo_sobe_com_digito_par) ... ok
+test_nenhum_numero_lido_em_ponto_flutuante (test_f103_irpf_base.AT012Centavos.test_nenhum_numero_lido_em_ponto_flutuante) ... ok
 test_sobra_na_primeira_quota (test_f103_irpf_base.AT012Centavos.test_sobra_na_primeira_quota) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.007s
+Ran 8 tests in 0.009s
 
 OK
 [exit=0]

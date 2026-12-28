@@ -72,9 +72,8 @@
 - arquivos: 18 fichas em fontes/fichas/, 3 regras novas, 19 regras alteradas, alcance.json, 3 conceitos, index.md, RULE_MAP.md, catálogo e registro de captura de 2026-12-28
 - fonte: STF (ADI 4.927, 5.422, 5.583 e liminar nas ADIs 7912 e 7914; Temas 808 e 1174), STJ (Temas 250, 360, 361, 397, 1037, 1224 e 1226) e PGFN (Pareceres SEI 2634/2024, 3260/2024, 212/2025 e 1535/2026, Nota SEI 48/2018 e Ato Declaratório 5/2016)
 - classificação: Roberto Dias Duarte, como curador, em 2026-12-28; 16 obrigam a Receita e estão vigentes, 1 é liminar provisória e 1 obriga só os tribunais
-- regras novas: TRAB-ALIMENTACAO e TRAB-REINTEGRACAO (confirmado); GCAP-OPCAO-ACOES (premissa)
+- regras novas: TRAB-ALIMENTACAO e TRAB-REINTEGRACAO (confirmado); GCAP-OPCAO-ACOES (premissa); ISEN-DOENCA-LAUDO passa de premissa a confirmado, com o Ato Declaratório PGFN 5/2016 como fonte
 - conteúdo que mudou: a desapropriação sai de GCAP-FATO; as multas de 50% e 75% não se somam (PAG-MULTA-OFICIO); a contribuição extraordinária entra nos 12% (DED-PREVIDENCIA-COMPLEMENTAR); limite da estabilidade provisória (ISEN-RESCISAO); aviso da liminar em LUCRO-ATE-2025-SEM-RETENCAO, MINIMA-LUCRO-ATE-2025 e LUCRO-NRES-2026
-- status: ISEN-DOENCA-LAUDO passa de premissa a confirmado, com o Ato Declaratório PGFN 5/2016 como fonte
 
 ## [2026-12-28] ingerir | Critério dos centavos
 
@@ -89,3 +88,8 @@
 - Instrução da tributação mínima: sem mudança
 - Instrução da declaração do exercício 2027: sem mudança
 - fontes abertas pelo agente de IA; a pessoa que confirma cada resultado está na tabela do index.md
+
+## [2026-12-28] ingerir | Alcance de dez regras, depois da revisão externa
+
+- arquivos: alcance.json (9 famílias novas)
+- conteúdo que mudou: regra cujo título nomeia dois rendimentos aparece para quem marca qualquer um deles; antes, a de criptoativos no País, por exemplo, ficava escondida de quem marcava só ganho de capital

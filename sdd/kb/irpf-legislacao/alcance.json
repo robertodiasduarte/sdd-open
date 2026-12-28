@@ -41,12 +41,30 @@
       "motivo": "o título diz 'Aluguel recebido por não residente'"
     },
     {
+      "prefixo": "ALUG-PF",
+      "residencia": "todos",
+      "rendimentos": [
+        "aluguel",
+        "exterior"
+      ],
+      "motivo": "o título diz 'Aluguel pago por pessoa física ou do exterior'"
+    },
+    {
       "prefixo": "APLIC",
       "residencia": "todos",
       "rendimentos": [
         "aplicacoes"
       ],
       "motivo": "os títulos da família nomeiam as 'Aplicações'"
+    },
+    {
+      "prefixo": "APLIC-CRIPTO",
+      "residencia": "todos",
+      "rendimentos": [
+        "aplicacoes",
+        "ganho-de-capital"
+      ],
+      "motivo": "os títulos dizem 'Aplicações em criptoativos'; no País, a venda é 'ganho de capital'"
     },
     {
       "prefixo": "CLEAO",
@@ -73,6 +91,51 @@
         "exterior"
       ],
       "motivo": "os títulos da família nomeiam o 'exterior' ou a 'Moeda estrangeira'"
+    },
+    {
+      "prefixo": "EXT-APLICACOES",
+      "residencia": "todos",
+      "rendimentos": [
+        "exterior",
+        "aplicacoes"
+      ],
+      "motivo": "o título diz 'Aplicações no exterior'"
+    },
+    {
+      "prefixo": "EXT-CRIPTO",
+      "residencia": "todos",
+      "rendimentos": [
+        "exterior",
+        "aplicacoes"
+      ],
+      "motivo": "o título diz 'seguem a regra das aplicações no exterior'"
+    },
+    {
+      "prefixo": "EXT-DEMAIS-BENS",
+      "residencia": "todos",
+      "rendimentos": [
+        "exterior",
+        "ganho-de-capital"
+      ],
+      "motivo": "o título diz 'bens no exterior: a venda é ganho de capital'"
+    },
+    {
+      "prefixo": "EXT-IMPOSTO-PAGO",
+      "residencia": "todos",
+      "rendimentos": [
+        "exterior",
+        "aplicacoes"
+      ],
+      "motivo": "o título diz 'Aplicações no exterior'"
+    },
+    {
+      "prefixo": "EXT-PERDAS",
+      "residencia": "todos",
+      "rendimentos": [
+        "exterior",
+        "aplicacoes"
+      ],
+      "motivo": "o título diz 'Aplicações no exterior'"
     },
     {
       "prefixo": "FONTE",
@@ -170,12 +233,30 @@
       "motivo": "os títulos da família nomeiam a 'Pensão', que está em outros rendimentos"
     },
     {
+      "prefixo": "PENSAO-BENS",
+      "residencia": "todos",
+      "rendimentos": [
+        "outros",
+        "ganho-de-capital"
+      ],
+      "motivo": "o título diz 'Pensão alimentícia paga com bem' e 'apura ganho de capital'"
+    },
+    {
       "prefixo": "PREMIO",
       "residencia": "todos",
       "rendimentos": [
         "outros"
       ],
       "motivo": "os títulos da família nomeiam o 'Prêmio', que está em outros rendimentos"
+    },
+    {
+      "prefixo": "PREMIO-DESEMPENHO",
+      "residencia": "todos",
+      "rendimentos": [
+        "outros",
+        "trabalho"
+      ],
+      "motivo": "o título diz 'Prêmio por desempenho em concurso: tributado como trabalho'"
     },
     {
       "prefixo": "RESID",

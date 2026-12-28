@@ -4,7 +4,7 @@ test_casos (test_f103_irpf_base.AT007ExemplosDaReceita.test_casos) ... ok
 test_exemplo (test_f103_irpf_base.AT007PrecoCondicional.test_exemplo) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.005s
+Ran 3 tests in 0.007s
 
 OK
 [exit=0]

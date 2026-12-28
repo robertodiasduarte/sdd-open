@@ -59,10 +59,11 @@ def _carregar(nome, caminho):
 
 sys.dont_write_bytecode = True  # carregar o validador não pode deixar __pycache__ dentro da skill (o auditor da F66 acusa)
 RTC = _carregar("bases_rtc", RAIZ / "tests" / "test_f87_rtc_bases.py")
+e_pessoa = _carregar("kb_frescor", RAIZ / "scripts" / "kb-frescor.py").e_pessoa
 
 
 def campo(texto, nome):
-    m = re.search(rf"^\s*{nome}:\s*(.+?)\s*$", texto, re.M)
+    m = re.search(rf"^[ \t]*{nome}:[ \t]*(.+?)[ \t]*$", texto, re.M)  # campo vazio não lê a linha de baixo
     return m.group(1) if m else ""
 
 
@@ -93,6 +94,11 @@ def conferir_alcance(base_dir):
     usados = {rid: RTC.familia_de(rid, prefixos) for rid in titulos}
     prob += [f"regra {rid} sem família" for rid, fam in usados.items() if fam is None]
     prob += [f"família {p} não casa com nenhuma regra" for p in prefixos if p not in usados.values()]
+    for rid, titulo in titulos.items():  # título que nomeia um rendimento fora do alcance: a regra ficaria escondida
+        alcance = next((f.get("rendimentos") for f in familias if f.get("prefixo") == usados[rid]), "todos")
+        if isinstance(alcance, list):
+            prob += [f"regra {rid}: o título nomeia {v}, fora do alcance" for v in sorted(VALORES["rendimentos"])
+                     if v not in alcance and any(n in titulo.lower() for n in NOMES_DOS_VALORES[v])]
     return prob
 
 
@@ -133,9 +139,10 @@ def tabela(nome, data):
 
 
 def imposto(faixas, base):
+    """O imposto exato da tabela, sem arredondar: só o valor final da conta vai ao centavo."""
     for f in faixas:
         if f["ate"] is None or base <= f["ate"]:
-            return max(cent(base * D(f["aliquota"]) - D(f["deduzir"])), D(0))
+            return max(base * D(f["aliquota"]) - D(f["deduzir"]), D(0))
 
 
 def calcular(caso):
@@ -160,9 +167,10 @@ def calcular(caso):
         if rend <= r["zera_ate"]:
             reducao = min(imp, r["reducao_maxima"])
         elif rend <= r["some_acima_de"]:
-            reducao = min(imp, cent(r["constante"] - r["fator"] * rend))
-    return {"rendimento_tributavel": rend, "desconto_usado": ded, "base": rend - ded, "imposto_tabela": imp,
-            "reducao": reducao, "irrf": imp - reducao, "imposto": imp - reducao}
+            reducao = min(imp, r["constante"] - r["fator"] * rend)
+    final = cent(imp - reducao)
+    return {"rendimento_tributavel": rend, "desconto_usado": ded, "base": rend - ded, "imposto_tabela": cent(imp),
+            "reducao": cent(reducao), "irrf": final, "imposto": final}
 
 
 class AT009Orientacao(unittest.TestCase):
@@ -245,6 +253,10 @@ class AT003AlcanceReprova(unittest.TestCase):
     def test_valor_fora_da_lista(self):
         self._familia("RURAL")["rendimentos"] = ["rural", "pesca"]
         self.assertIn("família RURAL: rendimentos fora da lista", self._conferir())
+
+    def test_titulo_nomeia_rendimento_fora_do_alcance(self):
+        self.alc["familias"].remove(self._familia("APLIC-CRIPTO"))
+        self.assertEqual(self._conferir(), ["regra APLIC-CRIPTO-PAIS: o título nomeia ganho-de-capital, fora do alcance"])
 
     def test_motivo_sem_trecho(self):
         self._familia("APLIC")["motivo"] = "só para quem investe"
@@ -341,7 +353,7 @@ class AT009Fichas(unittest.TestCase):
         self.assertEqual(sol - set(fichas), self.SEM_FICHA)
         for nome, t in fichas.items():
             with self.subTest(ficha=nome):
-                self.assertNotRegex(campo(t, "classificada_por").lower(), r"claude|codex|gpt|\bia\b")
+                self.assertTrue(e_pessoa(campo(t, "classificada_por")), campo(t, "classificada_por"))
                 mae = campo(t, "vinculada_a")
                 if nome.startswith("SC-SRRF"):
                     self.assertTrue(mae.startswith("SC-COSIT-") and mae in fichas, mae)
@@ -351,6 +363,23 @@ class AT009Fichas(unittest.TestCase):
                 self.assertTrue(regras)
                 for r in regras:
                     self.assertTrue((BASE / "rules" / f"{r}.md").is_file(), r)
+
+
+    def test_marcador_ou_vazio_nao_e_pessoa(self):
+        for valor in ("", " PENDENTE", " a confirmar", " Claude"):
+            with self.subTest(valor=valor):
+                self.assertFalse(e_pessoa(campo(f"classificada_por:{valor}\nclassificada_em: 2026-12-28\n",
+                                                "classificada_por")))
+
+    def test_ficha_lista_toda_regra_que_a_cita(self):
+        # a ficha que afasta uma regra lista só as que contraria: o validador exige conflito_com em cada uma
+        textos = {f.stem: f.read_text(encoding="utf-8") for f in (BASE / "fontes" / "fichas").glob("*.md")}
+        fichas = {nome: campo(t, "regras_afetadas") for nome, t in textos.items() if campo(t, "efeito") != "afasta"}
+        for arq in sorted((BASE / "rules").glob("*.md")):
+            cabeca = arq.read_text(encoding="utf-8").split("\n---\n", 1)[0]
+            for nome in set(re.findall(r"[A-Z][A-Z0-9-]+", cabeca)) & set(fichas):
+                with self.subTest(regra=arq.stem, ficha=nome):
+                    self.assertIn(arq.stem, re.findall(r"[A-Z0-9-]+", fichas[nome]))
 
 
 class AT009Decisoes(unittest.TestCase):
@@ -423,7 +452,7 @@ class AT012Centavos(unittest.TestCase):
 
     def test_imposto_do_mes_arredonda(self):
         faixas = tabela("tabela-mensal", "2025-05-01")["faixas"]
-        self.assertEqual(imposto(faixas, D("5350.50")), D("562.66"))
+        self.assertEqual(cent(imposto(faixas, D("5350.50"))), D("562.66"))
 
     def test_contas_do_guia_da_receita(self):
         for base, publicado in self.GUIA:
@@ -439,10 +468,24 @@ class AT012Centavos(unittest.TestCase):
                 q = quotas(D(valor), n)
                 self.assertEqual((sum(q), len(set(q[1:])) <= 1), (D(valor), True), (valor, n))
 
-    def test_nenhuma_conta_em_ponto_flutuante(self):
-        for arq in sorted((BASE / "casos").glob("*.json")):
-            for chave, valor in calcular(ler(arq.relative_to(BASE))).items():
-                self.assertIsInstance(valor, D, f"{arq.name}: {chave}")
+    def test_meio_centavo_sobe_com_digito_par(self):
+        # o arredondamento bancário (ROUND_HALF_EVEN, o do round() do Python) daria 562,68 e 0,12
+        self.assertEqual((cent(D("562.685")), cent(D("0.125"))), (D("562.69"), D("0.13")))
+
+    def test_arredonda_so_no_valor_final(self):
+        # arredondar o imposto da tabela e a redução antes de subtrair daria um centavo a mais nos dois
+        for rendimento, deducoes, irrf in (("6000.06", "649.60", "382.90"), ("6800.00", "1449.40", "489.45")):
+            caso = {"regra": "TAB-REDUTOR-MENSAL", "data_fato": "2026-01-20",
+                    "entrada": {"rendimento": D(rendimento), "deducoes_legais": D(deducoes)}}
+            with self.subTest(rendimento=rendimento):
+                self.assertEqual(calcular(caso)["irrf"], D(irrf))
+
+    def test_nenhum_numero_lido_em_ponto_flutuante(self):
+        def numeros(v):
+            filhos = v.values() if isinstance(v, dict) else v if isinstance(v, list) else ()
+            return [v] if not filhos else [n for f in filhos for n in numeros(f)]
+        for arq in sorted([*(BASE / "casos").glob("*.json"), *(BASE / "tabelas").glob("*/*.json")]):
+            self.assertFalse([n for n in numeros(ler(arq.relative_to(BASE))) if isinstance(n, float)], arq.name)
 
 
 if __name__ == "__main__":

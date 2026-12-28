@@ -48,7 +48,7 @@ class Frescor(unittest.TestCase):
             "# Base\n\n## O que ainda pode mudar\n\nTexto.\n\n" + CABECA + linhas + "\n## Outra seção\n\n| a | b |\n",
             encoding="utf-8")
         (self.base / "log.md").write_text(
-            log if log is not None else "# Log\n\n## [2027-03-05] lint | Conferência\n\n- Liminar: sem mudança\n",
+            log if log is not None else "# Log\n\n## [2027-03-05] lint | Conferência\n\n- Liminar: sem mudança; conferido por Fulana de Tal\n",
             encoding="utf-8")
         (self.base / "fontes" / "fichas" / "STF-X.md").write_text(FICHA.format(reconferir), encoding="utf-8")
 
@@ -65,14 +65,14 @@ class Frescor(unittest.TestCase):
         self.assertEqual(self.problemas(), [])
 
     def test_no_limite_dos_dias_passa(self):
-        self.assertEqual(self.problemas(linha(quando="2027-03-03"), log="## [2027-03-03] lint | x\n\n- Liminar\n"), [])
+        self.assertEqual(self.problemas(linha(quando="2027-03-03"), log="## [2027-03-03] lint | x\n\n- Liminar, por Fulana de Tal\n"), [])
 
     def test_um_dia_alem_do_limite_reprova(self):
         self.reprova("Liminar: conferido há 8 dias", linha(quando="2027-03-02"),
-                     log="## [2027-03-02] lint | x\n\n- Liminar\n")
+                     log="## [2027-03-02] lint | x\n\n- Liminar, por Fulana de Tal\n")
 
     def test_data_futura_reprova(self):
-        self.reprova("Liminar: data futura", linha(quando="2027-03-11"), log="## [2027-03-11] lint | x\n\n- Liminar\n")
+        self.reprova("Liminar: data futura", linha(quando="2027-03-11"), log="## [2027-03-11] lint | x\n\n- Liminar, por Fulana de Tal\n")
 
     def test_data_impossivel_ou_fora_da_forma_reprova(self):
         for quando in ("2027-02-30", "05/03/2027", "20270305", "—", ""):
@@ -80,14 +80,15 @@ class Frescor(unittest.TestCase):
                 self.reprova("Liminar: data", linha(quando=quando))
 
     def test_sem_pessoa_reprova(self):
-        for quem in ("", "—", "PENDENTE", "Claude", "agente de IA", "GPT-6", "Codex", "Gemini"):
+        for quem in ("", "—", "PENDENTE", "PENDENTE DE REVISÃO", "a confirmar", "N/A", "Claude", "agente de IA", "GPT-6",
+                     "Codex", "Gemini"):
             with self.subTest(quem=quem):
                 self.reprova("Liminar: falta a pessoa", linha(quem=quem))
 
     def test_nome_de_pessoa_parecido_com_marca_passa(self):
         for quem in ("Maria Pia", "Claudete Dias", "Cláudia Iara"):
             with self.subTest(quem=quem):
-                self.assertEqual(self.problemas(linha(quem=quem)), [])
+                self.assertEqual(self.problemas(linha(quem=quem), log=f"## [2027-03-05] lint | x\n\n- Liminar, por {quem}\n"), [])
 
     def test_fonte_sem_endereco_reprova(self):
         for fonte in ("", "site da Receita", "http://", "https://"):
@@ -104,7 +105,8 @@ class Frescor(unittest.TestCase):
 
     def test_um_assunto_esquecido_reprova_so_ele(self):
         self.reprova("Bets: conferido há 37 dias", linha() + linha("Bets", quando="2027-02-01"),
-                     log="## [2027-02-01] lint | x\n\n- Bets\n\n## [2027-03-05] lint | x\n\n- Liminar\n")
+                     log="## [2027-02-01] lint | x\n\n- Bets, por Fulana de Tal\n\n"
+                         "## [2027-03-05] lint | x\n\n- Liminar, por Fulana de Tal\n")
 
     def test_assunto_repetido_reprova(self):
         self.reprova("Liminar: aparece em mais de uma linha", linha() + linha())
@@ -114,6 +116,14 @@ class Frescor(unittest.TestCase):
                     "## [2027-03-05] ingerir | x\n\n- outra\n\n## [2027-03-06] lint | x\n\n- Liminar\n"):
             with self.subTest(log=log):
                 self.reprova("Liminar: a conferência de 2027-03-05 não está no log.md", log=log)
+
+    def test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova(self):
+        for log, falta in (("## [2027-03-05] ingerir | x\n\n- Liminar, por Fulana de Tal\n", "não está no log.md"),
+                           ("## [2027-03-05] lint | x\n\n- Liminar\n", "não diz quem conferiu"),
+                           ("## [2027-03-05] lint | x\n\n- Liminar\n\n## [2027-03-05] lint | y\n\n- Bets, por Fulana de Tal\n",
+                            "não diz quem conferiu")):
+            with self.subTest(log=log):
+                self.reprova(falta, log=log)
 
     def test_linha_com_coluna_a_menos_reprova(self):
         self.reprova("5 colunas", linha() + "| Bets | 2027-03-05 | Fulana de Tal |\n")

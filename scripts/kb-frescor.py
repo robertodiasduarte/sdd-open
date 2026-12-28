@@ -8,7 +8,7 @@ Uso:
       Lê a tabela da seção "O que ainda pode mudar" do index.md (Assunto | Conferido em | Quem conferiu | Fonte
       consultada | Resultado) e reprova o registro com campo vazio, data impossível, futura ou com mais de N dias, sem
       nome de pessoa, sem endereço da fonte, com resultado fora da forma ("sem mudança…" ou "mudou: o quê") ou sem a
-      entrada da mesma data no log.md citando o assunto. Reprova também a ficha com `reconferir_em` vencido.
+      entrada `lint` da mesma data no log.md com o assunto e a pessoa. Reprova também a ficha com `reconferir_em` vencido.
       Exit 0 = pode publicar · 1 = reprovado, uma linha por problema · 64 = uso.
 
 O script prova que o registro está completo, não que a pessoa abriu a fonte. Python >= 3.9, só a biblioteca padrão.
@@ -25,11 +25,12 @@ EXIT_OK, EXIT_REPROVADO, EXIT_USO = 0, 1, 64
 SECAO = "O que ainda pode mudar"
 COLUNAS = ("assunto", "quando", "quem", "fonte", "resultado")
 VAZIOS = ("", "-", "–", "—", "pendente")
+RE_MARCADOR = re.compile(r"\b(pendente|confirmar|definir|preencher|n/a)\b", re.I)
 RE_DATA = re.compile(r"\d{4}-\d{2}-\d{2}")
 RE_IA = re.compile(r"\b(ia|ai|agente|claude|codex|chatgpt|gpt|gemini|copilot|llm)\b", re.I)
 RE_URL = re.compile(r"https://[^\s/|)]+\.[^\s|)]+")
 RE_RESULTADO = re.compile(r"sem mudança(?![\w])|mudou:\s*\S", re.I)
-RE_ENTRADA = re.compile(r"(?m)^## \[(\d{4}-\d{2}-\d{2})\]")
+RE_ENTRADA = re.compile(r"(?m)^## \[(\d{4}-\d{2}-\d{2})\][ \t]*(\w+)")
 RE_RECONFERIR = re.compile(r"(?m)^reconferir_em:[ \t]*(.*?)[ \t]*$")
 
 
@@ -40,6 +41,11 @@ def data_real(texto: str) -> dt.date | None:
         return dt.date.fromisoformat(texto)
     except ValueError:
         return None
+
+
+def e_pessoa(quem: str) -> bool:
+    """Se o texto pode ser o nome de uma pessoa: nem vazio, nem marcador de pendência, nem agente de IA."""
+    return quem.lower() not in VAZIOS and not RE_MARCADOR.search(quem) and not RE_IA.search(quem)
 
 
 def registros(index: str) -> tuple[list[dict[str, str]], list[str]]:
@@ -60,10 +66,11 @@ def registros(index: str) -> tuple[list[dict[str, str]], list[str]]:
     return regs, problemas
 
 
-def assuntos_no_log(log: str, quando: str) -> str:
-    """O texto de todas as entradas do log naquela data."""
+def conferencias_no_log(log: str, quando: str) -> list[str]:
+    """O texto, em minúsculas, de cada entrada `lint` do log naquela data."""
     partes = RE_ENTRADA.split(log)
-    return "\n".join(corpo for data, corpo in zip(partes[1::2], partes[2::2]) if data == quando)
+    return [corpo.lower() for data, operacao, corpo in zip(partes[1::3], partes[2::3], partes[3::3])
+            if (data, operacao) == (quando, "lint")]
 
 
 def conferir_registro(reg: dict[str, str], log: str, dias: int, hoje: dt.date) -> list[str]:
@@ -77,9 +84,12 @@ def conferir_registro(reg: dict[str, str], log: str, dias: int, hoje: dt.date) -
             problemas.append(f"{nome}: data futura ({quando})")
         if idade > dias:
             problemas.append(f"{nome}: conferido há {idade} dias; o limite é {dias}")
-        if nome.lower() not in assuntos_no_log(log, reg["quando"]).lower():
+        entradas = [e for e in conferencias_no_log(log, reg["quando"]) if nome.lower() in e]
+        if not entradas:
             problemas.append(f"{nome}: a conferência de {quando} não está no log.md")
-    if reg["quem"].lower() in VAZIOS or RE_IA.search(reg["quem"]):
+        elif e_pessoa(reg["quem"]) and not any(reg["quem"].lower() in e for e in entradas):
+            problemas.append(f"{nome}: a entrada de {quando} no log.md não diz quem conferiu ({reg['quem']})")
+    if not e_pessoa(reg["quem"]):
         problemas.append(f"{nome}: falta a pessoa que conferiu (está {reg['quem']!r})")
     if not RE_URL.search(reg["fonte"]):
         problemas.append(f"{nome}: falta o endereço https:// da fonte consultada")

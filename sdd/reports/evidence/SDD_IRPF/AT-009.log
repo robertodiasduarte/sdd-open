@@ -2,11 +2,13 @@ $ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT009
 test_liminar (test_f103_irpf_base.AT009Decisoes.test_liminar) ... ok
 test_regra_da_ficha_cita_o_ato (test_f103_irpf_base.AT009Decisoes.test_regra_da_ficha_cita_o_ato) ... ok
 test_regra_segue_a_forca_da_ficha (test_f103_irpf_base.AT009Decisoes.test_regra_segue_a_forca_da_ficha) ... ok
+test_ficha_lista_toda_regra_que_a_cita (test_f103_irpf_base.AT009Fichas.test_ficha_lista_toda_regra_que_a_cita) ... ok
+test_marcador_ou_vazio_nao_e_pessoa (test_f103_irpf_base.AT009Fichas.test_marcador_ou_vazio_nao_e_pessoa) ... ok
 test_toda_solucao_tem_ficha (test_f103_irpf_base.AT009Fichas.test_toda_solucao_tem_ficha) ... ok
 test_pagina_da_receita_e_orientacao_e_nao_confirma (test_f103_irpf_base.AT009Orientacao.test_pagina_da_receita_e_orientacao_e_nao_confirma) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.111s
+Ran 7 tests in 0.047s
 
 OK
 [exit=0]
