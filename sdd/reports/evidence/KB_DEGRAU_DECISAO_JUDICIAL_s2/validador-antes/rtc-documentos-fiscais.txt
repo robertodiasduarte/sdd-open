@@ -1,0 +1,4 @@
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+WARN: index.md: 7 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 40 source(s), 3 table(s), 0 case(s))
+rc=0

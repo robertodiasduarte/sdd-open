@@ -1,0 +1,3 @@
+WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 64 rule(s), 18 source(s), 0 table(s), 0 case(s))
+rc=0
