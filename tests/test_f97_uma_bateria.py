@@ -186,7 +186,8 @@ class Workflow(unittest.TestCase):
 
     def test_at007_fila_e_passos_dos_jobs_seguem_iguais(self):
         self.assertIn("  group: release-${{ github.ref }}\n  cancel-in-progress: false\n", RELEASE)
-        self.assertEqual(sem_entrada(job(RELEASE, "testes-windows")).rstrip(), job(GATE, "testes-windows").rstrip())
+        self.assertEqual(sem_entrada(job(RELEASE, "testes-windows")).rstrip(),
+                         sem_entrada(job(GATE, "testes-windows"), GATE).rstrip())
         self.assertEqual(re.findall(r"(?m)^      - (?:name: (.*)|uses: .*)$", job(RELEASE, "release")),
                          ["", "Compute version", "Build package and checksums", "Attest the package (before the Release)",
                           "Attestation file and release notes", "Publish release", "Advance the publicada branch"])
