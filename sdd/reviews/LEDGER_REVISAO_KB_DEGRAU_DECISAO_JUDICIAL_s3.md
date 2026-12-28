@@ -36,3 +36,12 @@ Rodada 3 sobre os consertos da rodada 2, com os mesmos modelos. O auditor concor
 | R2 | LOW | APLICADA | rodada=3 | teste: `test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao`, vermelho antes · só o fim de linha fica fora da comparação | nao | EXTERNAL_REVIEW_20261228-140213 | — |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | repete o N1 da rodada 2 · `base` e `pasta` são definidas no começo de `decidir_extra`; `test_f93s3_at007_ato_que_mudou_sozinho_e_item` passa nos dois revisores | nao | EXTERNAL_REVIEW_20261228-140213 | — |
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+
+Rodada 4, além do teto de 3, liberada pelo Roberto em 2026-12-28 (até 2 rodadas, parando na primeira sem conserto grave).
+Nenhum achado grave. Custo: US$ 0,3978. Total da fatia: US$ 1,7756.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | MED | REBATIDA_EVIDENCIA | rodada=4 | a ordem das gravações é log, fichas, catálogo (`escritas` em `decidir_extra` e a ordenação estável de `gravar_decisao`): não há queda com o catálogo novo e a ficha faltando · queda simulada em 6 pontos nos dois revisores, e a repetição completou a ficha, o catálogo e o mapa | nao | EXTERNAL_REVIEW_20261228-140816 | — |
+| R2 | LOW | REBATIDA_ESCOPO | rodada=4 | procede, só para espaços e linhas em branco no fim da seção de conflitos; nenhum texto do aluno se perde · fica como candidata para a s4 | nao | EXTERNAL_REVIEW_20261228-140816 | — |
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))

@@ -1,0 +1,62 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at006_
+# copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
+FFFFFF
+======================================================================
+FAIL: test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao (test_f93_trazer_ficha.Nbc.test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 410, in test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao
+    self.assertIn("DEC-1: você mudou a linha dele", self.traz("R-1"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-1: você mudou a linha dele' not found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at006_o_que_o_aluno_editou_fica (test_f93_trazer_ficha.Nbc.test_f93s3_at006_o_que_o_aluno_editou_fica) [ficha]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 390, in test_f93s3_at006_o_que_o_aluno_editou_fica
+    self.assertIn("você mudou este ato", self.novidades())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'você mudou este ato' not found in 'ℹ️ a semente da sdd-nbc-review 1.2.2 traz 1 regra(s) para decidir (0 nova(s) · 1 mudada(s)); a sua base não foi alterada.\n\nregra 1 de 1 · nbc-ativos · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da R-1 com a decisão.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\n  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|
+
+======================================================================
+FAIL: test_f93s3_at006_o_que_o_aluno_editou_fica (test_f93_trazer_ficha.Nbc.test_f93s3_at006_o_que_o_aluno_editou_fica) [linha]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 390, in test_f93s3_at006_o_que_o_aluno_editou_fica
+    self.assertIn("você mudou este ato", self.novidades())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'você mudou este ato' not found in 'ℹ️ a semente da sdd-nbc-review 1.2.2 traz 1 regra(s) para decidir (0 nova(s) · 1 mudada(s)); a sua base não foi alterada.\n\nregra 1 de 1 · nbc-ativos · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da R-1 com a decisão.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\n  → decida uma por vez: nbc_review.py decidir <raiz> <regra> trazer|recusar|
+
+======================================================================
+FAIL: test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao (test_f93_trazer_ficha.Rtc.test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 410, in test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao
+    self.assertIn("DEC-1: você mudou a linha dele", self.traz("R-1"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-1: você mudou a linha dele' not found in '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at006_o_que_o_aluno_editou_fica (test_f93_trazer_ficha.Rtc.test_f93s3_at006_o_que_o_aluno_editou_fica) [ficha]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 390, in test_f93s3_at006_o_que_o_aluno_editou_fica
+    self.assertIn("você mudou este ato", self.novidades())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'você mudou este ato' not found in 'ℹ️ a semente da sdd-rtc-review 1.2.2 traz 1 item(ns) para decidir (1 regra(s) · 0 família(s) · 0 tabela(s)); a sua base não foi alterada.\n\nregra 1 de 1 · rtc-legislacao · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da R-1 com a decisão.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\nℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base 
+
+======================================================================
+FAIL: test_f93s3_at006_o_que_o_aluno_editou_fica (test_f93_trazer_ficha.Rtc.test_f93s3_at006_o_que_o_aluno_editou_fica) [linha]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 390, in test_f93s3_at006_o_que_o_aluno_editou_fica
+    self.assertIn("você mudou este ato", self.novidades())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'você mudou este ato' not found in 'ℹ️ a semente da sdd-rtc-review 1.2.2 traz 1 item(ns) para decidir (1 regra(s) · 0 família(s) · 0 tabela(s)); a sua base não foi alterada.\n\nregra 1 de 1 · rtc-legislacao · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da R-1 com a decisão.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\nℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base 
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.845s
+
+FAILED (failures=6)
+[exit=1]

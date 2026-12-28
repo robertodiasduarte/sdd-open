@@ -1,0 +1,55 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at005_
+# sabotagem: scripts/motor_revisao.py: «if sha_linha(dele) in publicadas or fid in mandou:» → «if fid in mandou:» (cópia de HEAD fa2af4e0)
+# sem a sabotagem: exit 0
+FFFF
+======================================================================
+FAIL: test_f93s3_at005_ato_mudado_vem_com_a_regra (test_f93_trazer_ficha.Nbc.test_f93s3_at005_ato_mudado_vem_com_a_regra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.cYCeAG/copia/tests/test_f93_trazer_ficha.py", line 359, in test_f93s3_at005_ato_mudado_vem_com_a_regra
+    self.assertEqual(self.catalogo()["DEC-1"], self.fontes["DEC-1"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| DEC-1 | Documento fictício DEC-1 | decisao-judicial | 2026 [50 chars] — |' != '| DEC-1 | Documento com o trânsito em julgado | decisao-judic[61 chars] — |'
+- | DEC-1 | Documento fictício DEC-1 | decisao-judicial | 2026 | https://exemplo.invalid/DEC-1 | 2026-12-20 | — | — |
+?                     ^ - ---  ^^^^^
++ | DEC-1 | Documento com o trânsito em julgado | decisao-judicial | 2026 | https://exemplo.invalid/DEC-1 | 2026-12-20 | — | — |
+?                     ^^^^^^^^^^^    ^^^^^^^^^^
+
+
+======================================================================
+FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Nbc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.cYCeAG/copia/tests/test_f93_trazer_ficha.py", line 372, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
+    self.assertNotIn("você mudou", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'você mudou' unexpectedly found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\n  → ⚠️ DEC-1: você mudou a linha dele em fontes/CATALOGO.md de nbc-ativos; ela ficou como está → decida o ato em `nbc_review.py novidades <raiz>`\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at005_ato_mudado_vem_com_a_regra (test_f93_trazer_ficha.Rtc.test_f93s3_at005_ato_mudado_vem_com_a_regra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.cYCeAG/copia/tests/test_f93_trazer_ficha.py", line 359, in test_f93s3_at005_ato_mudado_vem_com_a_regra
+    self.assertEqual(self.catalogo()["DEC-1"], self.fontes["DEC-1"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| DEC-1 | Documento fictício DEC-1 | decisao-judicial | 2026 [50 chars] — |' != '| DEC-1 | Documento com o trânsito em julgado | decisao-judic[61 chars] — |'
+- | DEC-1 | Documento fictício DEC-1 | decisao-judicial | 2026 | https://exemplo.invalid/DEC-1 | 2026-12-20 | — | — |
+?                     ^ - ---  ^^^^^
++ | DEC-1 | Documento com o trânsito em julgado | decisao-judicial | 2026 | https://exemplo.invalid/DEC-1 | 2026-12-20 | — | — |
+?                     ^^^^^^^^^^^    ^^^^^^^^^^
+
+
+======================================================================
+FAIL: test_f93s3_at005_crlf_do_windows_nao_e_edicao (test_f93_trazer_ficha.Rtc.test_f93s3_at005_crlf_do_windows_nao_e_edicao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.cYCeAG/copia/tests/test_f93_trazer_ficha.py", line 372, in test_f93s3_at005_crlf_do_windows_nao_e_edicao
+    self.assertNotIn("você mudou", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'você mudou' unexpectedly found in '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\n  → ⚠️ DEC-1: você mudou a linha dele em fontes/CATALOGO.md de rtc-legislacao; ela ficou como está → decida o ato em `rtc_review.py novidades <raiz>`\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.885s
+
+FAILED (failures=4)
+[exit=1]

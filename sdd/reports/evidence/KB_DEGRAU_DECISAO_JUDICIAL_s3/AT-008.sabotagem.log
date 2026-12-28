@@ -1,0 +1,33 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at008_
+# sabotagem: scripts/motor_revisao.py: «dono.setdefault(f"{x['base']}/fontes/fichas/{fid}.md", item["id"])» → «pass» (cópia de HEAD fa2af4e0)
+# sem a sabotagem: exit 0
+..F..F
+======================================================================
+FAIL: test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha (test_f93_trazer_ficha.Nbc.test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.1FVj6u/copia/tests/test_f93_trazer_ficha.py", line 500, in test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ✅ nbc-ativos/fontes/fichas/DEC-1.md trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: FICHA DO ATO TRAZIDA — nbc-ativos/fontes/fichas/DEC-1.md
+
+
+======================================================================
+FAIL: test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha (test_f93_trazer_ficha.Rtc.test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.1FVj6u/copia/tests/test_f93_trazer_ficha.py", line 500, in test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ✅ rtc-legislacao/fontes/fichas/DEC-1.md trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: FICHA DO ATO TRAZIDA — rtc-legislacao/fontes/fichas/DEC-1.md
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.994s
+
+FAILED (failures=2)
+[exit=1]

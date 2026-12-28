@@ -1,0 +1,27 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at007_
+# sabotagem: scripts/motor_revisao.py: «"igual" if ficha_igual and linha_igual else» → «"igual" if ficha_igual else» (cópia de HEAD fa2af4e0)
+# sem a sabotagem: exit 0
+.....F.....F
+======================================================================
+FAIL: test_f93s3_at007_so_a_linha_do_catalogo_mudou (test_f93_trazer_ficha.Nbc.test_f93s3_at007_so_a_linha_do_catalogo_mudou)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.pW6jAJ/copia/tests/test_f93_trazer_ficha.py", line 434, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
+    self.assertIn("muda só a linha do catálogo", self.novidades())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'muda só a linha do catálogo' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
+FAIL: test_f93s3_at007_so_a_linha_do_catalogo_mudou (test_f93_trazer_ficha.Rtc.test_f93s3_at007_so_a_linha_do_catalogo_mudou)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.pW6jAJ/copia/tests/test_f93_trazer_ficha.py", line 434, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
+    self.assertIn("muda só a linha do catálogo", self.novidades())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'muda só a linha do catálogo' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
+
+----------------------------------------------------------------------
+Ran 12 tests in 6.782s
+
+FAILED (failures=2)
+[exit=1]

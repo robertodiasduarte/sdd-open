@@ -1,0 +1,33 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at003_
+# sabotagem: scripts/motor_revisao.py: «fila.append(uma_linha(sem_controle(mae)))» → «pass» (cópia de HEAD fa2af4e0)
+# sem a sabotagem: exit 0
+...F...F
+======================================================================
+FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Nbc.test_f93s3_at003_solucao_vinculada_como_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.drTd7D/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<tmp>/sdd-sabotagem.drTd7D/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats
+
+======================================================================
+FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Rtc.test_f93s3_at003_solucao_vinculada_como_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.drTd7D/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<tmp>/sdd-sabotagem.drTd7D/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.493s
+
+FAILED (failures=2)
+[exit=1]

@@ -2,3 +2,8 @@
 {"ts":"2026-12-28T15:55:00Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-28T15:55:00Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-28T16:12:52Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-28T16:13:09Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2026-12-28T16:49:30Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md"}
+{"ts":"2026-12-28T16:58:34Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md"}
+{"ts":"2026-12-28T17:03:47Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md"}
+{"ts":"2026-12-28T17:07:44Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md"}

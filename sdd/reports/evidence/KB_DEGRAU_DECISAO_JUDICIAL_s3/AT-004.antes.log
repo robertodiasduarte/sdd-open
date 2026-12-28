@@ -1,0 +1,50 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at004_
+# copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
+F.FF.F
+======================================================================
+FAIL: test_f93s3_at004_conflito_entra_no_indice (test_f93_trazer_ficha.Nbc.test_f93s3_at004_conflito_entra_no_indice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 312, in test_f93s3_at004_conflito_entra_no_indice
+    self.assertEqual(len(novas), 1, secao)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 
+
+- R-2 e R-3: explicação que já estava aqui.
+
+
+======================================================================
+FAIL: test_f93s3_at004_sem_a_secao_ela_e_criada (test_f93_trazer_ficha.Nbc.test_f93s3_at004_sem_a_secao_ela_e_criada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 336, in test_f93s3_at004_sem_a_secao_ela_e_criada
+    self.assertEqual(indice.count("## Conflitos entre fontes"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_f93s3_at004_conflito_entra_no_indice (test_f93_trazer_ficha.Rtc.test_f93s3_at004_conflito_entra_no_indice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 312, in test_f93s3_at004_conflito_entra_no_indice
+    self.assertEqual(len(novas), 1, secao)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 
+
+- R-2 e R-3: explicação que já estava aqui.
+
+
+======================================================================
+FAIL: test_f93s3_at004_sem_a_secao_ela_e_criada (test_f93_trazer_ficha.Rtc.test_f93s3_at004_sem_a_secao_ela_e_criada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 336, in test_f93s3_at004_sem_a_secao_ela_e_criada
+    self.assertEqual(indice.count("## Conflitos entre fontes"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.819s
+
+FAILED (failures=4)
+[exit=1]

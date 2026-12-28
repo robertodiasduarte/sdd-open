@@ -1,0 +1,26 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at013_
+# copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
+FF
+======================================================================
+FAIL: test_f93s3_at013_os_textos_explicam_a_ficha (test_f93_trazer_ficha.Nbc.test_f93s3_at013_os_textos_explicam_a_ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 826, in test_f93s3_at013_os_textos_explicam_a_ficha
+    self.assertIn("fontes/fichas/", proc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fontes/fichas/' not found in '# Procedimento da revisão NBC\n\n> Nove passos, sempre nesta ordem, mais a aplicação no DEFINE e, quando a versão da skill traz regras novas ou\n> mudadas, o passo 10 (Novidades da semente), no fim. O script é `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` (só\n> Python 3 da biblioteca padrão, sem rede); o relatório segue `assets/NBC_REVIEW_TEMPLATE.md`; o escopo segue\n> `assets/NBC_ESCOPO_TEMPLATE.md`; o registro das decisões sobre as novidades segue\n> `assets/NBC_SEMENTE_TEMPLATE.md`; o revisor fresco segue `references/revisor.md`; o to
+
+======================================================================
+FAIL: test_f93s3_at013_os_textos_explicam_a_ficha (test_f93_trazer_ficha.Rtc.test_f93s3_at013_os_textos_explicam_a_ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 826, in test_f93s3_at013_os_textos_explicam_a_ficha
+    self.assertIn("fontes/fichas/", proc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fontes/fichas/' not found in '# Procedimento da revisão RTC\n\n> Nove passos, sempre nesta ordem, mais a aplicação no DEFINE e, quando a versão da skill traz novidades, o passo 10. O script é\n> `.agents/skills/sdd-rtc-review/scripts/rtc_review.py` (só Python 3 da biblioteca padrão, sem rede); o relatório segue\n> `assets/RTC_REVIEW_TEMPLATE.md`; o escopo segue `assets/RTC_ESCOPO_TEMPLATE.md`; a base própria do escritório nasce\n> de `assets/RTC_PROPRIO_TEMPLATE.md`; o registro das decisões sobre as novidades segue `assets/RTC_SEMENTE_TEMPLATE.md`; o revisor fresco segue `refe
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=2)
+[exit=1]

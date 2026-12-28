@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at012_
+# copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.828s
+
+OK
+[exit=0]

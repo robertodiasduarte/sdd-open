@@ -1,0 +1,104 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at003_
+# copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
+FFFFFFFF
+======================================================================
+FAIL: test_f93s3_at003_decisao_provisoria_que_suspende (test_f93_trazer_ficha.Nbc.test_f93s3_at003_decisao_provisoria_que_suspende)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 271, in test_f93s3_at003_decisao_provisoria_que_suspende
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: rules/R-1.md: conflito_com 'DEC-1' is neither a rule nor a catalogued source
+FAIL: index.md: rule R-1 has conflito_com but is not explained under `## Conflitos entre fontes`
+
+======================================================================
+FAIL: test_f93s3_at003_fonte_que_troca_de_tipo_e_ganha_ficha (test_f93_trazer_ficha.Nbc.test_f93s3_at003_fonte_que_troca_de_tipo_e_ganha_ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 298, in test_f93s3_at003_fonte_que_troca_de_tipo_e_ganha_ficha
+    self.assertEqual(self.catalogo()["ADI-1"], self.fontes["ADI-1"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| AD[28 chars]-1 | constituicao | 2026 | https://exemplo.inv[29 chars] — |' != '| AD[28 chars]-1 | decisao-judicial | 2026 | https://exemplo[33 chars] — |'
+- | ADI-1 | Documento fictício ADI-1 | constituicao | 2026 | https://exemplo.invalid/ADI-1 | 2026-12-20 | — | — |
+?                                        ^^^^^    ^
++ | ADI-1 | Documento fictício ADI-1 | decisao-judicial | 2026 | https://exemplo.invalid/ADI-1 | 2026-12-20 | — | — |
+?                                      ++ +++ ^^ +  + ^
+
+
+======================================================================
+FAIL: test_f93s3_at003_orientacao_oficial_como_apoio (test_f93_trazer_ficha.Nbc.test_f93s3_at003_orientacao_oficial_como_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 286, in test_f93s3_at003_orientacao_oficial_como_apoio
+    self.assertIn("PR-1", self.catalogo())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PR-1' not found in {'LEI-1': '| LEI-1 | Documento fictício LEI-1 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-1 | 2026-12-20 | — | — |', 'LEI-2': '| LEI-2 | Documento fictício LEI-2 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-2 | 2026-12-20 | — | — |'}
+
+======================================================================
+FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Nbc.test_f93s3_at003_solucao_vinculada_como_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: rules/R-1.md: apoio 'SC-2' not in fontes/CATALOGO.md — catalog the source first
+
+======================================================================
+FAIL: test_f93s3_at003_decisao_provisoria_que_suspende (test_f93_trazer_ficha.Rtc.test_f93s3_at003_decisao_provisoria_que_suspende)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 271, in test_f93s3_at003_decisao_provisoria_que_suspende
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: rules/R-1.md: conflito_com 'DEC-1' is neither a rule nor a catalogued source
+FAIL: index.md: rule R-1 has conflito_com but is not explained under `## Conflitos entre fontes`
+
+======================================================================
+FAIL: test_f93s3_at003_fonte_que_troca_de_tipo_e_ganha_ficha (test_f93_trazer_ficha.Rtc.test_f93s3_at003_fonte_que_troca_de_tipo_e_ganha_ficha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 298, in test_f93s3_at003_fonte_que_troca_de_tipo_e_ganha_ficha
+    self.assertEqual(self.catalogo()["ADI-1"], self.fontes["ADI-1"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| AD[28 chars]-1 | constituicao | 2026 | https://exemplo.inv[29 chars] — |' != '| AD[28 chars]-1 | decisao-judicial | 2026 | https://exemplo[33 chars] — |'
+- | ADI-1 | Documento fictício ADI-1 | constituicao | 2026 | https://exemplo.invalid/ADI-1 | 2026-12-20 | — | — |
+?                                        ^^^^^    ^
++ | ADI-1 | Documento fictício ADI-1 | decisao-judicial | 2026 | https://exemplo.invalid/ADI-1 | 2026-12-20 | — | — |
+?                                      ++ +++ ^^ +  + ^
+
+
+======================================================================
+FAIL: test_f93s3_at003_orientacao_oficial_como_apoio (test_f93_trazer_ficha.Rtc.test_f93s3_at003_orientacao_oficial_como_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 286, in test_f93s3_at003_orientacao_oficial_como_apoio
+    self.assertIn("PR-1", self.catalogo())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PR-1' not found in {'LEI-1': '| LEI-1 | Documento fictício LEI-1 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-1 | 2026-12-20 | — | — |', 'LEI-2': '| LEI-2 | Documento fictício LEI-2 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-2 | 2026-12-20 | — | — |'}
+
+======================================================================
+FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Rtc.test_f93s3_at003_solucao_vinculada_como_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: rules/R-1.md: apoio 'SC-2' not in fontes/CATALOGO.md — catalog the source first
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.146s
+
+FAILED (failures=8)
+[exit=1]
