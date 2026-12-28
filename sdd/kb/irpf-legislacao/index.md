@@ -47,6 +47,7 @@ Leia primeiro [concepts/ano-calendario-e-exercicio.md](concepts/ano-calendario-e
 
 - [RULE_MAP.md](RULE_MAP.md) — cada regra com vigência, fonte, status, implementação e teste (gerado; não editar à mão)
 - [fontes/CATALOGO.md](fontes/CATALOGO.md) — cada documento citado, com degrau normativo, versão, data de captura e SHA-256
+- `fontes/fichas/` — uma ficha por solução de consulta: o que decidiu, quem obriga e se ainda vale
 - `tabelas/` — valores por vigência (uma pasta por data de início) · `casos/` — exemplos numéricos da Receita, com entrada e resultado
 - `log.md` — o histórico da base, só de acréscimo (o que mudou, quando e por qual fonte)
 
@@ -86,7 +87,8 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - **Redutor de 2026 nos rendimentos acumulados.** A IN manda observar a tabela de redução, sem dizer se os limites são multiplicados pelos meses. Afeta [RRA-REDUTOR-2026](rules/RRA-REDUTOR-2026.md), com status `nao-confirmado`.
 - **LCI, LCA, CRI, CRA e LIG em 2027.** A lei não diz se os 5% são definitivos para a pessoa física, e não foi achada instrução da Receita. Afeta [APLIC-LCI-LCA-2027-DEFINITIVO](rules/APLIC-LCI-LCA-2027-DEFINITIVO.md).
 - **Redutor anual de 2026 na Declaração de Saída.** A IN 208 só fala na tabela mensal multiplicada pelos meses. Afeta [SAIDA-CALCULO](rules/SAIDA-CALCULO.md).
-- **Soluções de consulta.** De 2026, foram lidas 17, só pela ementa. De anos anteriores, só as seis que sustentam regras revistas em 2026-12-27; as demais não foram procuradas. As da Cosit vinculam a Receita (IN RFB 2.058/2021, art. 33); nenhuma tem ainda a ficha do ato, que diz quem ela obriga e se ainda vale.
+- **Preço condicionado e preço inicial fixo.** As soluções lidas mandam somar a antecipação e as parcelas do mesmo cumprimento, mas não dizem se um preço inicial fixo, já recebido com as faixas em vigor, também se soma. Afeta [GCAP-PRECO-CONDICIONAL](rules/GCAP-PRECO-CONDICIONAL.md).
+- **Soluções de consulta.** O catálogo tem 26: 17 de 2026 e 9 anteriores, só as que sustentam regras; as demais não foram procuradas. Vinte e cinco têm ficha em `fontes/fichas/`, que diz quem o ato obriga e se ainda vale: todas obrigam a Receita e estavam vigentes em 27/12/2026. As Soluções Disit/SRRF03 3033/2026 e Disit/SRRF01 1006/2026 foram lidas só pela ementa. A Solução de Divergência Cosit 9/2012 fica sem ficha, só como apoio de [PREMIO-DESEMPENHO](rules/PREMIO-DESEMPENHO.md): é anterior a 17/09/2013, data desde a qual a IN RFB 2.058/2021, art. 34, § 2º, aceita vinculação.
 
 ## Alterado desde a última revisão
 

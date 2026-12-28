@@ -12,7 +12,10 @@ Prova:
   AT-007 a vigência segue o ano-calendário: regra do exercício 2026 termina em 2025-12-31;
   AT-008 os exemplos numéricos da Receita dão o mesmo resultado com as tabelas da base;
   AT-009 toda regra com conflito_com aparece em "Conflitos entre fontes" do índice;
-  AT-010 guia, manual e página da Receita ou da Fazenda são orientacao-oficial, e a regra apoiada só neles é premissa.
+  AT-010 guia, manual e página da Receita ou da Fazenda são orientacao-oficial, e a regra apoiada só neles é premissa;
+  AT-011 toda solução de consulta do catálogo tem ficha, menos a de divergência 9/2012; quem classificou é pessoa, a
+         regional aponta a da Cosit que repete, e as regras citadas existem;
+  AT-012 o preço condicionado manda somar as parcelas, e a conta do exemplo bate com as faixas da base.
 
 Só a biblioteca padrão, sem rede.
 """
@@ -292,6 +295,44 @@ class AT009Conflitos(unittest.TestCase):
                if campo(f.read_text(encoding="utf-8"), "conflito_com") not in ("", "[]")]
         self.assertGreater(len(com), 10)
         self.assertEqual([r for r in com if f"[{r}]" not in secao], [])
+
+
+class AT011Fichas(unittest.TestCase):
+    SEM_FICHA = {"SD-COSIT-9-2012"}  # decisão do curador em 2026-12-28: só apoio
+
+    def test_toda_solucao_tem_ficha(self):
+        cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
+        sol = set(re.findall(r"(?m)^\| ([A-Z0-9-]+) \|[^|]*\| solucao-de-consulta \|", cat))
+        fichas = {f.stem: f.read_text(encoding="utf-8") for f in (BASE / "fontes" / "fichas").glob("*.md")}
+        self.assertEqual(len(sol), 26)
+        self.assertEqual(sol - set(fichas), self.SEM_FICHA)
+        for nome, t in fichas.items():
+            with self.subTest(ficha=nome):
+                self.assertNotRegex(campo(t, "classificada_por").lower(), r"claude|codex|gpt|\bia\b")
+                mae = campo(t, "vinculada_a")
+                if nome.startswith("SC-SRRF"):
+                    self.assertTrue(mae.startswith("SC-COSIT-") and mae in fichas, mae)
+                else:
+                    self.assertEqual(mae, "null")
+                regras = re.findall(r"[A-Z0-9-]+", campo(t, "regras_afetadas"))
+                self.assertTrue(regras)
+                for r in regras:
+                    self.assertTrue((BASE / "rules" / f"{r}.md").is_file(), r)
+
+
+class AT012PrecoCondicional(unittest.TestCase):
+    def test_exemplo(self):
+        def imposto(ganho):
+            total, piso = D(0), D(0)
+            for f in tabela("ganho-de-capital", "2025-01-01")["faixas"]:
+                teto = D(f["ate"]) if f["ate"] is not None else ganho
+                total += max(D(0), min(ganho, teto) - piso) * D(f["aliquota"])
+                piso = teto
+            return total
+        t = (BASE / "rules" / "GCAP-PRECO-CONDICIONAL.md").read_text(encoding="utf-8")
+        self.assertIn("somam-se", t)
+        for valor in (imposto(D(8000000)), 2 * imposto(D(4000000))):
+            self.assertIn("R$ " + f"{valor:,.2f}".translate(str.maketrans(",.", ".,")), t)
 
 
 if __name__ == "__main__":

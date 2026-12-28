@@ -58,3 +58,11 @@
 - tipo da fonte: o Perguntas e Respostas, o manual de altas rendas, as páginas de tabelas e de exemplos e o aviso da Fazenda passam de ato-tecnico a orientacao-oficial
 - status: PENSAO-BENS passa de confirmado a premissa; DAA-RETIFICAR-SEM-ANTECIPACAO nasce premissa; as outras dez seguem confirmado, agora com norma ou ato da Cosit como fonte
 - conteúdo que mudou: IPTU de anos anteriores pago em atraso (ALUG-IPTU); multa e juros que a fonte ainda deve (PAG-NAO-RETIDO); início do prazo de retificar (DAA-RETIFICAR-5-ANOS); prazo da EFD-Reinf (LUCRO-REINF); prêmio em bens e residente no exterior (PREMIO-DESEMPENHO); fim da vigência em 2025-12-31 (ISEN-DECLARAR)
+
+## [2026-12-28] ingerir | Vinte e cinco fichas de soluções de consulta e correção do preço condicionado
+
+- arquivos: 25 fichas em fontes/fichas/, rules/GCAP-PRECO-CONDICIONAL.md, index.md, RULE_MAP.md, catálogo e registro de captura
+- fonte: conclusões das soluções já catalogadas e três novas da Cosit (350/2014, 82/2023 e 130/2024)
+- classificação: Roberto Dias Duarte, como curador, em 2026-12-28; todas obrigam a Receita (IN RFB 2.058/2021, arts. 33 e 34), estão vigentes e interpretam a lei
+- conteúdo que mudou: em GCAP-PRECO-CONDICIONAL, as parcelas do mesmo cumprimento se somam para achar a faixa, com abatimento do imposto pago; antes, a regra só falava em novo fato gerador
+- sem ficha: Solução de Divergência Cosit 9/2012, só como apoio de PREMIO-DESEMPENHO
