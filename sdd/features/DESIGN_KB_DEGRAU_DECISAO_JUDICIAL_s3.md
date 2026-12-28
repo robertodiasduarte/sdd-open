@@ -43,7 +43,7 @@
 | `scripts/motor_revisao.py` | fonte única: fontes da regra, estado do ato, troca com antes e depois, item de ficha, conflito no índice, histórico na semente | Python 3.9+, stdlib |
 | cópias do motor e `MOTOR_SHA256` | geradas por `scripts/gerar-motor-revisao.py` nas 2 skills | gerador já existente |
 | `procedimento.md`, `como-falar.md`, `SKILL.md`, molde do registro | explicam o ato, as falas e a conferência no fim | Markdown |
-| `tests/test_f93_trazer_ficha.py` | 34 testes, cada um nos 2 revisores (68 execuções) | unittest |
+| `tests/test_f93_trazer_ficha.py` | 37 testes, cada um nos 2 revisores (74 execuções) | unittest |
 | `comparar-motor.py`, na pasta de evidências | roda a v2.74.0 e esta versão lado a lado e compara saída e arquivos | Python 3.9+, stdlib |
 
 ---
@@ -89,7 +89,8 @@ leva o caminho da ficha como id e, como versão, um sha256 do par; assim, uma de
 
 **Choice:** a ficha da regra lista os atos (situação, a quem obriga, novo, atualizado ou mudado por ele), e trazer a regra os leva. O
 `decidir` de um ato com regra pendente, mesmo adiada, recusa e diz qual regra decidir. Recusada a regra, o ato vira item se a base do
-aluno já o cita. Ato que a base dele não cita só entra com uma regra.
+aluno já o cita. Ato que a base dele não cita só entra com uma regra. O ato
+trazido sozinho leva a solução que ele repete (`vinculada_a`) só se ela falta na base; a que já está lá espera a própria decisão.
 
 **Rationale:** a decisão fica com o texto que a explica.
 
@@ -221,7 +222,7 @@ motor saem do gerador, nunca do anexo. Defeito achado na construção: pare e re
 
 | # | File | Action | Purpose | Agent | Dependencies |
 |---|------|--------|---------|-------|--------------|
-| 1 | `tests/test_f93_trazer_ficha.py` | Create | 34 testes, AT-001 a AT-014. **Vermelho esperado**, ver "Verificação por tarefa" | (general) | None |
+| 1 | `tests/test_f93_trazer_ficha.py` | Create | 37 testes, AT-001 a AT-014. **Vermelho esperado**, ver "Verificação por tarefa" | (general) | None |
 | 2 | `sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/comparar-motor.py` | Create | a comparação com a v2.74.0 | (general) | None |
 | 3 | `scripts/motor_revisao.py` | Modify | o motor: Decisions 1 a 6 | (general) | 1, 2 |
 | 4 | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | Modify | ajuda do script e `MOTOR_SHA256` | (general) | 3 |
@@ -250,7 +251,7 @@ Comando: `python3 -B -m unittest discover -s tests -p 'test_f93_trazer_ficha.py'
 
 | Tarefa | Está pronta quando |
 |---|---|
-| 1 | 34 testes por revisor; no código atual, 7 passam (não regressão e recusas) e 27 falham. O vermelho é o esperado: marque e escreva a contagem no commit |
+| 1 | 37 testes por revisor; no código atual, 7 passam (não regressão e recusas) e 30 falham. O vermelho é o esperado: marque e escreva a contagem no commit |
 | 2 | `comparar-motor.py v2.74.0` diz `RESULTADO: IGUAL` (o motor ainda é o antigo) |
 | 3 | o arquivo compila; os testes rodam as cópias, então só mudam na 7 |
 | 4, 5 | o trecho do anexo aplicado; o `MOTOR_SHA256` quem grava é o gerador, na 6 |
@@ -373,7 +374,7 @@ N.A. — sem banco de dados.
 |---|---|---|---|
 | `AT-001` | `fila + [x for x in regra.get("conflito_com") or [] if x in cat]` | `fila` | fonte do conflito fora do catálogo |
 | `AT-002` | `escritas.update(v["fichas"])`, no trazer da regra | nada | ficha anunciada e não gravada |
-| `AT-003` | `fila.append(mae)` | `pass` | solução vinculada fora do catálogo |
+| `AT-003` | `fila.append(uma_linha(sem_controle(mae)))` | `pass` | solução vinculada fora do catálogo |
 | `AT-004` | `anotar_conflitos(ler(idx_cam), xs)` | `ler(idx_cam)` | conflito fora do índice |
 | `AT-005` | `if sha_linha(dele) in publicadas or fid in mandou:` | `if fid in mandou:` | linha publicada tratada como edição |
 | `AT-006` | `elif x["ficha_editada"] and fid not in mandou:` | `elif False:` | ficha do aluno trocada sem ordem |
@@ -392,7 +393,7 @@ N.A. — sem banco de dados.
 
 | Error Type | Handling Strategy | Retry? |
 |------------|-------------------|--------|
-| fonte citada que nem a semente tem | traz o resto e avisa para acrescentar com a `sdd-kb` | N.A. |
+| fonte, apoio ou solução vinculada que nem a semente tem | traz o resto e avisa para acrescentar com a `sdd-kb` | N.A. |
 | ficha do aluno que não abre como texto | fica como está, com aviso; o item não é oferecido até ele corrigir | Depois de corrigir |
 | destino que é link para fora da base | `DECISÃO NÃO GRAVADA`, 0 arquivos | Depois de trocar o link |
 | log, registro ou outro destino sem permissão | `DECISÃO NÃO GRAVADA`, 0 arquivos | Depois de liberar |
@@ -425,6 +426,7 @@ N.A. — a trilha é o `log.md` da base e o registro `sdd/*_SEMENTE.md`, que o g
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-28 | design-agent | Initial version. `[auto]` o sha256 do item é do par, e linha sem ficha também é atualizada com a regra — porque o tipo do ato mora no catálogo · para desfazer: `sha_do_ato` e o ramo das trocas em `levar_fontes` |
+| 1.1 | 2026-12-28 | design-agent | Revisão externa D1: o ato trazido sozinho não atualiza a solução vinculada que pertence a outra regra (R1); a vinculada que nem a semente tem é avisada (R2) |
 
 ---
 
