@@ -1,21 +1,17 @@
 **Status** — `KB: ✅ 1 Domínio · ✅ 2 Entender × fazer · ✅ 3 Escrever · ✅ 4 Fonte e índice · ▶️ 5 Revisão do profissional`
 
-**Como usar daqui em diante**
+**O que foi feito** — A base está gravada em `sdd/kb/ibs-cbs-ano-teste/` e passou no validador (o programa que confere arquivos, datas e fontes), com 2 avisos, explicados abaixo.
 
-No começo de uma conversa sobre o assunto, peça: **"Leia `sdd/kb/ibs-cbs-ano-teste/index.md` antes de responder."** O `index.md` é a porta de entrada e leva a IA aos outros arquivos. Depois é só perguntar, de preferência com a data da nota e o CRT (código de regime tributário) do emitente. Por exemplo: *"NF-e de CRT 3 emitida em 10/09/2026: o grupo IBSCBS é exigido?"*
+**Agora: etapa 5 — como usar daqui em diante**
 
-Se um dia você usar a base num fluxo SDD (o método de planejar um projeto antes de construí-lo), informe `ibs-cbs-ano-teste` no campo "KB Domains" do DEFINE, o documento de requisitos.
+No começo da conversa, escreva: "Leia `sdd/kb/ibs-cbs-ano-teste/index.md` antes de responder sobre IBS e CBS na NF-e". Depois pergunte sempre com a data de emissão e o CRT (o código do regime do emitente), por exemplo: "nota de CRT 3 emitida em 10/09/2026 precisa do grupo IBSCBS?". Se for preparar um sistema com o método SDD, informe `ibs-cbs-ano-teste` no campo "KB Domains" do DEFINE (o documento que define o que será construído).
 
-**Antes de usar para valer**
+Antes de usar para valer:
 
-A base continua marcada como **pendente de revisão**. Ela se apresenta como exemplo didático, e o acórdão citado nela é **fictício**. Confira principalmente:
+- **Revisão sua:** a base está marcada como **pendente de revisão**, e o próprio índice a descreve como exemplo didático, com um acórdão inventado. Confira as regras na nota técnica e na lei antes de aplicar a um caso real ou ligar a um sistema. Ela não é aconselhamento tributário.
+- **Prazo de revisão:** o primeiro registro do histórico é de 27/09/2026, há 91 dias, e o limite é 90. Quando quiser, peça "revise a base".
+- **Virada do ano:** as alíquotas registradas são as de 2026. Alíquotas a partir de 2027 ficaram fora, então não use as da base em nota de 2027.
 
-- as alíquotas de 2026: CBS 0,90%, IBS estadual 0,10% e IBS municipal 0,00%;
-- para CRT 3, a exigência desde 01/07/2026 em homologação (ambiente de teste) e 03/08/2026 em produção;
-- o ano "2027" da Exceção 1 da regra UB12-10, que a base adota como premissa porque o texto da nota técnica está rasurado.
-
-Quando tiver conferido, me avise para eu registrar a revisão. E a data-base (quando o conteúdo foi conferido contra as fontes) é 27/09/2026, há 91 dias: passou do prazo de 90 para reconferir. Para isso, peça **"revisar a base"**; nada muda sem o seu sim.
-
-**Próximo passo** — Abra a próxima conversa com o pedido acima e faça a sua pergunta.
+**Próximo passo** — Abra os arquivos, confira com as fontes e me diga o que precisa corrigir.
 
 Quer que eu procure, nos sites oficiais, decisões e soluções de consulta sobre este assunto? Eu mostro a lista antes de gravar qualquer coisa.

@@ -1,8 +1,7 @@
-**No ano de teste de 2026, a alíquota de referência da CBS é 0,90%.**
+**A alíquota de referência da CBS em 2026, o ano de teste, é de 0,90%**, segundo a base.
 
-- **Fonte:** NT 2025.002 v1.51, p. 45, 47 e 49, regras UB18-10, UB37-10 e UB56-10, que tratam em conjunto das alíquotas de CBS e IBS (regra `ALIQ-REF-2026` da base).
-- **Vale para:** de 01/01/2026 a 31/12/2026. A base não traz a alíquota de 2027.
-- **Exceção:** item cujo código de classificação tributária (`cClassTrib`) indica tributação regular informa zero.
-- **Conflito entre fontes:** reportagens citavam "cerca de 0,1%" para a CBS. A base adota a nota técnica, que é fonte superior a reportagem.
+- **Vale para:** de 01/01/2026 a 31/12/2026 (regra ALIQ-REF-2026). A base ainda não registra a alíquota de 2027 em diante.
+- **Fonte:** Nota Técnica 2025.002 v1.51, p. 45, 47 e 49. A regra está como confirmada na base.
+- **Exceção de preenchimento:** em item com classificação tributária (`cClassTrib`) marcada para tributação regular, informa-se zero.
 
-**Ressalva:** a regra está marcada como confirmada, mas a base ainda não passou pela sua revisão, e o artigo da LC 214/2025 que fixa o percentual não foi localizado. Antes de usar para valer, confira o número na nota técnica. Respondi só pela base, sem abrir nenhum site.
+**Ressalvas:** reportagens falavam em "cerca de 0,1%" para a CBS; a base adota os 0,90% da nota técnica, que é fonte de nível superior. O artigo da LC 214/2025 que fixa o percentual ainda não foi localizado na base. E ela segue pendente da sua revisão: confira o número na nota antes de usar para valer.

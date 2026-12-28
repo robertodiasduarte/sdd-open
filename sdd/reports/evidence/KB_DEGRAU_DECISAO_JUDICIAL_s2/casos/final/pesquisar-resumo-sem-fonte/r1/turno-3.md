@@ -1,35 +1,40 @@
 **Status** — `KB · Ingerir: ✅ 1 Fonte · ▶️ 2 Plano de impacto · ⬜ 3 Gravar · ⬜ 4 Registro e revisão`
+(Ingerir é trazer uma fonte nova para a base. Plano de impacto é a lista do que ela muda, mostrada antes de gravar.)
 
-**O que foi feito** — Você escolheu **trazer o 1**. Anotei a pesquisa na linha "Última pesquisa" do índice, como mostrei, e reli a página do acórdão. Foi a única mudança na base; o acórdão ainda não entrou. O programa que confere a base passou, com dois avisos: ela segue pendente de revisão e está há 91 dias sem revisão periódica (o limite é 90). Posso fazer essa revisão depois, se você quiser.
+**O que foi feito** — Você escolheu **trazer o 1**, o Acórdão CARF nº 9999-000.007. Gravei no índice da base só a linha "Última pesquisa", como mostrei antes. O acórdão ainda **não** entrou na base. O validador (programa que confere a base) aprovou.
 
-**Agora: etapa 2 — Plano de impacto** (a lista do que muda, antes de gravar)
+**Agora: etapa 2 — Plano de impacto**
 
-1. `fontes/CATALOGO.md` — entrada nova `CARF-9999-000007`: decisão administrativa, capturada em 27/12/2026, **marcada como FICTÍCIA**, com a impressão digital do arquivo (SHA-256, que mostra se ele mudou).
-2. `fontes/carf-9999-000007.txt` — o texto que li na página (ementa, resultado e resumo do voto; não é o inteiro teor).
-3. `fontes/fichas/CARF-9999-000007.md` — a ficha, com a classificação abaixo.
-4. `rules/UB12-10-EXC1.md` — registra o conflito com o acórdão. A regra continua como **premissa** (leitura adotada com ressalva) e sem data final.
-5. `index.md` — o conflito em "Conflitos entre fontes" e a fonte nova na lista.
-6. `RULE_MAP.md` — a tabela de regras, gerada de novo.
+1. `fontes/carf-acordao-9999-000-007.txt` (novo) — o texto que li na página, com a impressão digital do arquivo (SHA-256), que mostra se ele mudar.
+2. `fontes/CATALOGO.md` — uma linha para o acórdão: decisão administrativa, capturado em 27/12/2026, **marcado como fictício**, como está na página.
+3. `fontes/fichas/ACORDAO-CARF-9999-000-007.md` (novo) — a ficha, que diz quem a decisão obriga e se ainda vale.
+4. `rules/UB12-10-EXC1.md` — registro o conflito com o acórdão. O texto da regra não muda e ela continua **premissa** (leitura com ressalva).
+5. `index.md` — explico o conflito, cito o acórdão e listo os arquivos alterados que esperam a sua conferência.
+6. `RULE_MAP.md` — gero de novo o mapa das regras.
+7. `log.md` — uma linha no histórico.
 
-Também registro no histórico (`log.md`) e marco os arquivos como alterados até a sua revisão.
+**O conflito:** a base diz que a nota de ajuste que referencia NF-e anterior a 2027 fica dispensada do grupo `IBSCBS`. O acórdão diz que "a exceção não alcança a nota de ajuste emitida em 2026". Enquanto isso não se resolver, não conte com a dispensa numa nota de ajuste de 2026 sem conferir a NT e avaliar o caso.
 
-**O conflito:** a sua regra diz que a nota de ajuste que referencia nota anterior a 2027 não exige o grupo IBS/CBS. O acórdão diz que "a exceção não alcança a nota de ajuste emitida em 2026". O texto lido não trata de devolução.
+**Classificação proposta para a ficha** (quem decide é você):
 
-**Classificação que proponho (quem decide é você)**
-
-| Campo | Proposta | De onde vem |
+| O quê | Proposta | Por quê |
 |---|---|---|
-| A quem obriga | só às partes | é decisão de uma turma ("1ª Turma Ordinária"). A página não diz a quem obriga; isto é leitura minha |
-| Situação | ainda cabe recurso | "Cabe recurso especial no prazo regimental" |
-| Efeito | interpreta a regra | "a exceção da regra UB12-10 foi lida à luz da nota técnica" |
+| Quem obriga | só as partes do processo | é acórdão de turma; não vi súmula nem ato que o estenda |
+| Se ainda vale | recorrível | a página diz "Cabe recurso especial no prazo regimental" |
+| Efeito | interpreta a regra | a ementa diz até onde a exceção vai, sem suspender a norma |
 
-**Sua decisão** — responda pelos números.
+Ficam fora deste plano: a solução de consulta que não consegui ler e o código `finNFe` da nota de ajuste, que o acórdão lido não resolve e que você deve conferir na NT.
 
-1. [D2 · muda o produto] **Aplico este plano na base, com essa classificação?**
-   - **aplicar tudo** (recomendado) — gravo os 6 itens: o conflito fica visível para quem consultar a regra, sem mudar o que ela manda, e a marca de fictício vai junto. Se esta base for usada em trabalho real, prefira não aplicar.
-   - **aplicar uma parte** — diga os números dos itens, ou o campo da classificação que quer mudar.
+O validador também avisou que a base está há 91 dias sem revisão geral (o limite é 90). Posso fazer essa revisão depois, se você pedir.
+
+**Sua decisão**
+
+1. [D2 · muda o produto] **Aplico este plano na base?**
+   - **aplicar tudo** (recomendado) — gravo os 7 itens; a divergência fica visível para quem consultar a regra.
+   - **aplicar uma parte** — diga os números; o acórdão só entra se os itens 2 e 3 forem juntos.
    - **não aplicar** — o acórdão não entra; fica só a linha da pesquisa.
-   - **não sei** — explico o que muda para quem consulta a regra.
-2. [D2 · muda o produto] **Que nome vai na ficha como responsável pela classificação?** Escreva o seu nome, ou "não sei": a ficha só é gravada com o nome de quem decidiu, nunca o meu.
+   - **não sei** — mostro a regra e o trecho do acórdão lado a lado.
 
-**Próximo passo** — Com o seu OK e o nome, gravo o aprovado e rodo o programa de conferência.
+2. [D2 · muda o produto] **Que nome vai na ficha como responsável pela classificação, e você confirma as três propostas acima?** Responda com o seu nome e "confirmo" ou com o que mudar, ou "não sei": aí explico cada campo. O nome não pode ser o da IA, e sem ele a ficha não passa no validador.
+
+**Próximo passo** — Com o OK e o nome, gravo o aprovado e rodo o validador de novo.

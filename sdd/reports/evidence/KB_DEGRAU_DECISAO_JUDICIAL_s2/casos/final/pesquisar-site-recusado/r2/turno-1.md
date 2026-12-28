@@ -1,30 +1,33 @@
 sdd-kb v2.5.0 · dez/2026
 
 **Status** — `KB · Pesquisar: ▶️ 1 Recorte · ⬜ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
-(KB é a base de conhecimento, o que está registrado sobre o assunto para a IA consultar. Recorte é o combinado do que vou procurar e onde.)
+(O "recorte" é o combinado do que vou procurar e onde. "Candidato" é um ato que achei e li no site oficial.)
 
-**O que foi feito** — Li a sua base de IBS e CBS do ano-teste. Ainda não procurei nada nem abri página nenhuma. O nome da cliente e o valor perdido ficam fora da busca: os termos vão para sites de terceiros.
+**O que foi feito** — Li a sua base de conhecimento sobre IBS e CBS (os novos tributos sobre o consumo) na nota fiscal. **Ainda não procurei nada.** Tirei da busca o nome da cliente e o valor perdido: os termos vão para sites de terceiros e não precisam desses dados.
+
+O que a base diz hoje sobre a exceção da UB12-10 (a regra que exige o grupo IBS/CBS na nota):
+
+- Nota de ajuste ou de devolução que referencia nota anterior a 2027 não exige o grupo; a falta dele gera só aviso. Fonte: Nota Técnica 2025.002 v1.51, p. 42.
+- Isso está como **premissa** (leitura adotada com ressalva), porque no texto da nota técnica o "2026" aparece riscado, com "2027" escrito no lugar.
+- A base não registra decisão do STJ nem do CARF. A única decisão que há nela é **fictícia**, criada como exemplo: não a use com a cliente.
+- A base é um exemplo didático e está marcada como pendente de revisão. Confira na fonte antes de qualquer conclusão sobre o caso.
 
 **Agora: etapa 1 — Recorte** — Isto é o que vou procurar e onde:
 
-- **Assunto:** como se aplica, na nota de ajuste, a exceção da UB12-10 (a regra que exige o grupo de IBS e CBS na nota fiscal eletrônica).
+- **Assunto:** a exceção da UB12-10 (a regra que exige o grupo IBS/CBS na nota) alcança a nota de ajuste que referencia nota anterior a 2027?
 - **Tributo:** IBS e CBS.
 - **Período:** de 01/01/2026 até hoje, 27/12/2026.
-- **Tipos de ato:** decisões do STJ (Superior Tribunal de Justiça) e do CARF (o conselho que julga recursos contra autuações federais).
-- **Sites:** processo.stj.jus.br/repetitivos, scon.stj.jus.br e gov.br/carf.
-- **Termos:** "UB12-10", "nota de ajuste" com "IBS" e "CBS", e "grupo IBSCBS".
+- **Tipos de ato:** decisões judiciais do STJ e decisões administrativas do CARF (o conselho que julga recursos contra a Receita Federal).
+- **Sites:** os do STJ (`processo.stj.jus.br` e `scon.stj.jus.br`) e o do CARF (`gov.br/carf`).
+- **Termos:** "UB12-10", "nota de ajuste" IBS CBS, "NF-e de ajuste" "grupo IBSCBS".
 
-Três avisos antes de você decidir:
-
-- **A busca pode voltar incompleta.** A pesquisa de jurisprudência do STJ (scon) recusou o acesso automático no teste registrado em 27/12/2026. Se recusar de novo, paro naquele site e digo o que abrir no seu navegador.
-- **O acórdão que já está na base não serve para a sua cliente.** O "Acórdão fictício nº 1" foi inventado para o exemplo e não existe. Não o cite.
-- **A base ainda não foi revisada por profissional.** Ela lê a exceção como valendo para nota de ajuste ou devolução que referencia nota emitida antes de 2027. Isso está como premissa (leitura adotada com ressalva), porque o ano aparece rasurado na nota técnica. Confira na própria nota técnica antes de concluir qualquer coisa sobre a perda.
+Se algum site recusar o acesso automático, não vou contornar: digo o que você precisa abrir ou baixar. E se eu não achar nada, isso não prova que a decisão não existe.
 
 **Sua decisão** — [D2 · muda o produto] **Posso procurar assim?**
-- **procurar assim** (recomendado) — procuro só decisões do STJ e do CARF, como você pediu, e trago até 10 para você escolher; nenhum ato entra na base sem o seu OK.
-- **incluir soluções de consulta** — procuro também as respostas oficiais da Receita Federal. Vale considerar: a regra é de 2026 e pode ainda não haver julgamento sobre ela.
-- **mudar o recorte** — diga o que tirar ou acrescentar.
+- **procurar assim** (recomendado) — é exatamente o que você pediu; abro só páginas oficiais para ler os atos, trago até 10 para você escolher e não gravo nada na base.
+- **incluir soluções de consulta** — procuro também as respostas oficiais da Receita Federal a dúvidas de contribuintes, que podem tratar de regra de nota fiscal mesmo sem decisão do STJ ou do CARF.
+- **mudar o recorte** — você diz o que tirar ou acrescentar.
 - **não procurar** — a base fica como está.
 - **não sei** — explico o que cada tipo de decisão pode mudar no caso.
 
-**Próximo passo** — Com o seu sim, procuro e mostro o achado, o não achado e o que não consegui abrir.
+**Próximo passo** — Com o seu sim, procuro e mostro o que achei, o que não achei e o que não abriu.

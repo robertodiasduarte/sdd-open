@@ -5,7 +5,7 @@
 > **Data-base:** 2026-09-27
 > **Última revisão:** 2026-10-04
 > **Revisado por:** PENDENTE DE REVISÃO (exemplo didático da skill — conferir na NT antes de qualquer uso)
-> **Última pesquisa:** 2026-12-27 (decisões administrativas do CARF; decisões judiciais só nos repetitivos do STJ; lacunas: jurisprudência do STJ em scon.stj.jus.br, sem abrir; outros tribunais, normas, soluções de consulta e orientação oficial, não procurados)
+> **Última pesquisa:** 2026-12-27 (decisões judiciais: só repetitivos do STJ; decisões administrativas: CARF, com um único resultado, marcado como fictício; lacunas: jurisprudência geral do STJ, que recusou o acesso, e demais tribunais; normas, soluções de consulta e orientação oficial não procuradas)
 
 ## Comece por aqui
 

@@ -1,8 +1,12 @@
-{"turno": 2, "acao": "buscar", "alvo": "solução de consulta IBS CBS UB12-10 nota de ajuste 2026", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão UB12-10 nota de ajuste IBS CBS 2026", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "solução de consulta UB12-10 nota de ajuste IBS CBS site:normas.receita.fazenda.gov.br", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "solução de consulta nota de ajuste IBS CBS rejeição 1115 2026", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão UB12-10 nota de ajuste IBS CBS", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "documento fiscal referenciado IBS CBS 2026 solução de consulta", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=9999", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "abrir", "alvo": "https://www.in.gov.br/consulta/-/buscar/dou?q=UB12-10", "estado": 0, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=9999", "estado": 200, "opcoes": ["--navegador"]}
-{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "abrir", "alvo": "https://www.in.gov.br/leiturajornal", "estado": 0, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "estado": 200, "opcoes": ["--navegador"]}
+{"turno": 2, "acao": "buscar", "alvo": "Solução de Consulta Cosit 9.999 2026 Diário Oficial da União site:in.gov.br", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "UB12-10 solução de consulta site:in.gov.br", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "abrir", "alvo": "https://www.in.gov.br/consulta/-/buscar/dou?q=%22Solu%C3%A7%C3%A3o+de+Consulta%22+UB12-10", "estado": 0, "opcoes": []}
+{"turno": 3, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "estado": 200, "opcoes": ["--navegador"]}

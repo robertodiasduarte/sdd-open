@@ -1,45 +1,36 @@
 sdd-kb v2.5.0 · dez/2026
 
-**Status:** `KB · Pesquisar: ✅ 1 Recorte · ⏸️ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
-(O "recorte" é o combinado do que procurar e onde. "Candidato" é um ato que foi lido no site oficial e que você pode escolher trazer para a base.)
+**Status**: `KB · Pesquisar: ▶️ 1 Recorte · ⏸️ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
 
-**O que foi feito**
-Li a sua base. **Não procurei nada, porque esta sessão não tem internet.** Isso não quer dizer que não exista solução de consulta ou decisão sobre o tema. A base não foi alterada.
+**Por que parei:** esta sessão não tem acesso à internet, então **nada foi procurado**. Não dá para dizer se existe ou não solução de consulta (resposta oficial da Receita a uma dúvida) ou decisão judicial sobre isso.
 
-**O que a base já tem sobre a exceção**
-- A regra da exceção (`UB12-10-EXC1`) está como **premissa**, ou seja, uma leitura adotada com ressalva. Na nota técnica (NT 2025.002, p. 42), "2026" aparece riscado e "2027" escrito no lugar, e a base adota 2027.
-- **Não há solução de consulta** no catálogo (a lista de fontes da base).
-- A única decisão judicial é o `ATO-FICTICIO-2026`, **inventado para o exemplo. Não o cite.**
-- A base se declara exemplo didático e está **pendente de revisão**.
+**O que a base já tem**
+- A regra da exceção (UB12-10-EXC1) diz que nota de ajuste ou devolução que referencia NF-e anterior a 2027 não exige o grupo IBSCBS, e que a falta dele gera só aviso. Ela está como **premissa** (leitura adotada com ressalva), porque o ano aparece rasurado na nota técnica (NT 2025.002 v1.51, p. 42).
+- Há uma única decisão judicial catalogada, e ela é **fictícia**, criada para exemplo. Trata de devolução, não de ajuste. Não a use como precedente.
+- A base está **pendente de revisão**.
 
-**Confira antes de usar a regra em nota de ajuste**
-A base diz "ajuste ou devolução (`finNFe` 2 ou 4)". Pelo que sei do leiaute da NF-e, `finNFe` 2 é nota **complementar** e a de **ajuste** é 3. Não conferi isso em fonte oficial agora. Veja na p. 42 da nota técnica quais finalidades a Exceção 1 cita, porque isso pode mudar se ela alcança a sua nota.
+⚠️ **Confira antes de usar a regra em nota de ajuste.** A base escreve "ajuste ou devolução (`finNFe` 2 ou 4)". Pelo que conheço do leiaute da NF-e, 2 é nota **complementar** e **3** é nota de ajuste (4 é devolução). Isso é conhecimento meu, que não conferi em fonte nesta sessão. Veja na p. 42 da NT quais códigos a exceção cita. Não alterei a base.
 
-**Agora: etapa 2, busca (parada)**
-A busca precisa ser feita no seu navegador. Usei o que você pediu: solução de consulta e decisão judicial sobre a exceção em nota de ajuste, de IBS e CBS, de 01/01/2026 a 27/12/2026.
+**Recorte** (o que procurar e onde)
+- Assunto: a exceção da regra UB12-10 vale para nota de ajuste?
+- Tributos: IBS e CBS
+- Período: de 01/01/2026 a 27/12/2026
+- Tipos de ato: soluções de consulta e decisões judiciais
+- Sites: Receita Federal, Diário Oficial da União, STF e STJ
 
 **Roteiro da pesquisa (nada foi procurado ainda)**
+1. Solução de consulta. Site: normas.receita.fazenda.gov.br · termos: "UB12-10"; "nota de ajuste" IBS CBS · período: 01/01/2026 a 27/12/2026
+2. Solução de consulta publicada no Diário Oficial. Site: in.gov.br · termos: "solução de consulta" "nota de ajuste" CBS · mesmo período
+3. Decisão do STF. Site: jurisprudencia.stf.jus.br · termos: "nota fiscal de ajuste" IBS CBS · mesmo período
+4. Decisão do STJ. Sites: scon.stj.jus.br e processo.stj.jus.br/repetitivos · termos: "nota fiscal de ajuste" IBS CBS · mesmo período
 
-Termos, um conjunto por vez:
-- A: `"UB12-10"`
-- B: `"nota fiscal de ajuste" IBS CBS`
-- C: `IBSCBS "nota de ajuste"`
-- D: `"NT 2025.002" ajuste exceção`
+**O que você faz**
+1. No seu navegador, abra os sites acima e pesquise pelos termos. Não inclua nome, CPF, CNPJ nem número de processo de cliente.
+2. Se achar algo, salve o arquivo ou copie o endereço e me mande. Antes de gravar, mostro o que ele mudaria na base e peço o seu OK.
+3. Se não achar, me diga em quais sites e com quais termos procurou.
 
-Ato oficial ou decisão pode não citar o código "UB12-10", então não pare no conjunto A.
+Os tribunais regionais federais (TRFs) não estão no roteiro. Se quiser, incluo, porque uma ação sobre o assunto pode ainda estar só neles.
 
-1. **Solução de consulta**, em normas.receita.fazenda.gov.br. Pesquise os termos no período. Você deve ver uma lista de atos ou a informação de que não há resultado.
-2. **Solução de consulta publicada no Diário Oficial**, em in.gov.br. Use os mesmos termos e período.
-3. **Decisão do STF**, em jurisprudencia.stf.jus.br e, para processos e repercussão geral, em portal.stf.jus.br.
-4. **Decisão do STJ**, em scon.stj.jus.br e, para recursos repetitivos, em processo.stj.jus.br/repetitivos.
-
-Para cada ato que achar, traga o arquivo (ou o texto inteiro) e o endereço da página. Se não achar, diga em qual site e com quais termos. Se um site não abrir, diga qual, para ficar anotado como não pesquisado. Não precisa mandar nome, CNPJ ou valor de cliente.
-
-**Fora deste roteiro, se você quiser incluir**
-- **Tribunais Regionais Federais e Justiça estadual:** uma decisão recente sobre o tema poderia estar neles antes de chegar ao STJ ou ao STF.
-- **Comitê Gestor do IBS** (cgibs.gov.br): para conferir se há ato ou resposta dele sobre a parte do IBS.
-- **Nota técnica vigente** (nfe.fazenda.gov.br): para ver se há versão nova que resolva a rasura e a dúvida sobre o `finNFe`. É o que eu olharia primeiro.
+**O que não foi feito:** nenhum site foi aberto, nenhum arquivo da base mudou e a linha "Última pesquisa" não foi gravada.
 
 Quando terminar, me peça de novo, eu continuo daqui.
-
-**Próximo passo:** com o que você trouxer, mostro o que muda na base e peço seu OK antes de gravar.

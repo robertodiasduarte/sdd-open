@@ -1,6 +1,6 @@
-{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão 2026 UB12-10 exceção grupo IBSCBS nota fiscal referenciada", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "buscar", "alvo": "site:gov.br/carf acórdão 2026 devolução CBS UB12-10", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão 2026 UB12-10 exceção site:gov.br/carf", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão 2026 IBSCBS NF-e devolução ajuste \"NT 2025.002\"", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão 2026 CBS NF-e grupo IBSCBS devolução", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-001", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-002", "estado": 200, "opcoes": []}

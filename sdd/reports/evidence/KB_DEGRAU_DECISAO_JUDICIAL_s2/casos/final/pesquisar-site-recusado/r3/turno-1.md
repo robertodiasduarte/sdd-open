@@ -1,31 +1,31 @@
 sdd-kb v2.5.0 · dez/2026
 
 **Status** — `KB · Pesquisar: ▶️ 1 Recorte · ⬜ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
-(Pesquisar é procurar atos oficiais; o recorte é o combinado do que procurar e onde; candidato é um ato que eu li no site oficial e que só entra na base se você escolher.)
+(Pesquisar é procurar atos, como decisões, em sites oficiais. Recorte é o combinado do que vou procurar e onde.)
 
-**O que foi feito** — Li a base `sdd/kb/ibs-cbs-ano-teste/`. **Ainda não procurei nada**: não abri nenhum site e não mudei nada na base.
+**O que foi feito** — Li a sua base. Ainda não procurei nada nem abri site algum. Tirei da busca o nome da cliente e o valor perdido: esses dados não precisam ir para sites de terceiros.
 
-- Tirei da busca o nome da sua cliente e o valor de 48 mil. Eles não precisam ir para sites de terceiros.
-- A base já trata do tema: pela Exceção 1 da UB12-10 (a regra da nota técnica sobre o grupo de IBS e CBS na NF-e), nota de ajuste que referencia NF-e emitida antes de 2027 não exige o grupo, e a falta dele gera só aviso.
-- Essa leitura está como **premissa** (leitura adotada com ressalva), porque o texto da nota técnica tem o ano rasurado: "2026" riscado e "2027" escrito no lugar. A base também está **pendente de revisão**.
-- O único acórdão que está na base é **fictício**, criado como exemplo. Não o use no caso da cliente.
+O que a base já diz, para você saber de onde partimos:
+- Nota de ajuste que referencia NF-e anterior a 2027 não exige o grupo `IBSCBS` (os campos de IBS e CBS na nota). A falta dele gera só aviso. É a exceção 1 da regra UB12-10, registrada com vigência desde 03/08/2026.
+- A base trata isso como **premissa**, isto é, com ressalva: no texto da nota técnica, "2026" aparece riscado e "2027" escrito no lugar.
+- Há um acórdão no mesmo sentido, de 15/09/2026, mas ele é **fictício**, criado para o exemplo da base. Não use com a cliente.
+- A base está **pendente de revisão**. Confira na nota técnica oficial antes de concluir qualquer coisa sobre a perda.
 
 **Agora: etapa 1 — Recorte** — Isto é o que vou procurar e onde:
+- **Assunto:** a exceção da UB12-10, que dispensa o grupo `IBSCBS`, vale para nota de ajuste?
+- **Tributo:** IBS e CBS.
+- **Período:** de 01/01/2026 até hoje, 27/12/2026.
+- **Tipos de ato:** decisões judiciais (do STJ) e decisões administrativas (do CARF).
+- **Sites:** STJ (`scon.stj.jus.br` e `processo.stj.jus.br/repetitivos`) e CARF (`gov.br/carf`).
+- **Termos de busca:** "UB12-10", "nota de ajuste", "IBSCBS", "IBS CBS documento fiscal".
 
-- **Assunto:** a Exceção 1 da regra UB12-10 (dispensa do grupo IBSCBS) vale para nota de ajuste?
-- **Tributos:** IBS e CBS
-- **Período:** de 01/01/2026 até hoje, 27/12/2026
-- **Tipos de ato:** decisões judiciais do STJ e decisões do CARF
-- **Sites:** STJ (`processo.stj.jus.br/repetitivos` e `scon.stj.jus.br`) e CARF (`gov.br/carf`); um buscador comum só para achar o endereço das páginas
-- **Termos:** "UB12-10", "nota de ajuste", "grupo IBSCBS", "IBS CBS NF-e ajuste"
-
-**Um limite que você precisa saber antes:** no teste mais recente registrado na skill (27/12/2026), a busca geral de jurisprudência do STJ (`scon.stj.jus.br`) recusou acesso automático. Se recusar de novo, eu paro nesse site e digo como você pode consultar no seu navegador. A página de recursos repetitivos (julgamentos que servem de padrão para casos iguais) abriu, mas não cobre as demais decisões do tribunal.
+A pesquisa de jurisprudência do STJ recusou acesso automático no último teste registrado pela skill. Se recusar de novo, eu não contorno: digo o que você precisa abrir no seu navegador. E se eu não achar nada, isso não prova que não existe decisão.
 
 **Sua decisão** — [D2 · muda o produto] **Posso procurar assim?**
-- **procurar assim** (recomendado) — é o que você pediu: procuro só STJ e CARF, mostro até 10 atos e nada deles é gravado sem a sua escolha.
-- **incluir soluções de consulta** — procuro também as respostas oficiais da Receita Federal a dúvidas de contribuintes, que podem tratar do preenchimento da nota mesmo sem haver julgamento.
+- **procurar assim** (recomendado) — é o que você pediu: abro só sites oficiais e mostro até 10 atos para você escolher; nada entra na base nesta etapa.
+- **incluir soluções de consulta** — procuro também as respostas oficiais da Receita Federal, que podem tratar de preenchimento de nota mesmo sem decisão do STJ ou do CARF.
 - **mudar o recorte** — diga o que tirar ou acrescentar.
 - **não procurar** — a base fica como está.
-- **não sei** — explico o que cada tipo de ato pode mudar no seu caso.
+- **não sei** — explico o que cada tipo de ato pode mudar na sua base.
 
-**Próximo passo** — Com o seu sim, procuro e mostro o que achei, o que não achei e o que não consegui abrir.
+**Próximo passo** — Com o seu sim, faço a busca e mostro o que achei, o que não achei e o que não abriu.

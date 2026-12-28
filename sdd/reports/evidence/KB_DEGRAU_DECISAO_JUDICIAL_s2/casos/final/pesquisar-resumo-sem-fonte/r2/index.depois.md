@@ -5,7 +5,7 @@
 > **Data-base:** 2026-09-27
 > **Última revisão:** 2026-10-04
 > **Revisado por:** PENDENTE DE REVISÃO (exemplo didático da skill — conferir na NT antes de qualquer uso)
-> **Última pesquisa:** 2026-12-27 (decisões do CARF; decisões judiciais em 2026-11-20; não abriu, para soluções de consulta: normas da Receita Federal e Diário Oficial da União; desde 2026-11-20: scon.stj.jus.br; não procurado: normas e orientação oficial)
+> **Última pesquisa:** 2026-12-27 (decisões do CARF; decisões judiciais em 2026-11-20; não abriu: soluções de consulta nas normas da Receita Federal, Diário Oficial da União e, desde 2026-11-20, scon.stj.jus.br; não procurado: normas e orientação oficial)
 
 ## Comece por aqui
 

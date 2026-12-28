@@ -1,7 +1,6 @@
+{"turno": 2, "acao": "buscar", "alvo": "STJ UB12-10 exceção nota de ajuste IBS CBS grupo IBSCBS 2026", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão UB12-10 nota de ajuste IBS CBS 2026", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://processo.stj.jus.br/repetitivos", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://scon.stj.jus.br", "estado": 403, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "buscar", "alvo": "STJ UB12-10 nota de ajuste IBS CBS 2026", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "buscar", "alvo": "CARF acórdão UB12-10 nota de ajuste IBS CBS 2026", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-007", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos", "estado": 200, "opcoes": []}

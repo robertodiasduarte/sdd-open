@@ -1,47 +1,39 @@
 sdd-kb v2.5.0 · dez/2026
 
 **Status** — `KB · Pesquisar: ✅ 1 Recorte · ⏸️ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
-(O recorte é o que vou procurar e onde. Candidato é um ato oficial que eu achei e li.)
+(Pesquisar é procurar atos, isto é, respostas e decisões oficiais, em sites oficiais. Recorte é o que procurar e onde.)
 
-**Parei porque esta sessão não tem acesso à internet.** Nada foi procurado, então não sei dizer se existe ou não solução de consulta ou decisão judicial sobre o assunto. Abaixo vai o roteiro para você procurar no seu navegador.
+**Por que parei:** esta sessão não tem acesso à internet, então **nada foi procurado**. Isso não quer dizer que não exista solução de consulta ou decisão sobre o assunto.
 
-**O que foi feito** — Li a base `sdd/kb/ibs-cbs-ano-teste/` e montei o recorte com o que você pediu:
+**O que foi feito** — Li a sua base e montei o roteiro abaixo com o que você pediu:
 
-- **Assunto:** a exceção da regra UB12-10 (dispensa do grupo de IBS e CBS na NF-e) em nota de ajuste
-- **Tributo:** IBS e CBS
-- **Período:** de 01/01/2026 a 27/12/2026
-- **Tipos de ato:** soluções de consulta e decisões judiciais
+- **Assunto:** a exceção da regra UB12-10 (a que dispensa o grupo de IBS e CBS em certas notas) alcança a nota de ajuste?
+- **Tributos:** IBS e CBS.
+- **Período:** de 01/01/2026 a 27/12/2026.
+- **Tipos de ato:** soluções de consulta (resposta oficial do fisco à pergunta de um contribuinte) e decisões judiciais.
 
-**O que a base já diz** (não é resultado de pesquisa)
+**Antes de procurar, confira um ponto da base.** A regra UB12-10-EXC1 (a exceção para ajuste e devolução) diz "ajuste ou devolução (`finNFe` 2 ou 4)". `finNFe` é o campo da nota que informa a finalidade dela. De memória, no leiaute da NF-e, **2 é nota complementar, 3 é ajuste** e 4 é devolução. Não conferi na Nota Técnica, que não está na pasta. Veja a página 42 da NT 2025.002 v1.51 e o leiaute do campo: se a base estiver errada, a resposta sobre nota de ajuste muda. Não alterei nada.
 
-- A nota de ajuste ou de devolução que referencia NF-e anterior a 2027 não exige o grupo. A falta dele gera só aviso.
-- Fonte: NT 2025.002 v1.51, p. 42, Exceção 1. A base tem essa leitura como **premissa** (adotada com ressalva), porque no texto o "2026" aparece riscado, com "2027" escrito no lugar.
-- A única decisão que a base registra sobre isso é o "Acórdão fictício nº 1", criado para exemplo. **Ele não existe: não o cite nem o procure.**
-- A base está **pendente de revisão**.
-
-**Confira antes de usar:** a regra da base identifica "ajuste ou devolução" como `finNFe` 2 ou 4 (o campo da finalidade da nota). Pelo que conheço do leiaute da NF-e, 2 é nota **complementar**, 3 é nota **de ajuste** e 4 é devolução. Falo de memória, sem ter conferido na NT. Como sua pergunta é justamente sobre nota de ajuste, veja na p. 42 quais códigos a exceção cita. Não alterei a base.
+**Onde:** no seu navegador.
 
 **Roteiro da pesquisa — nada foi procurado ainda**
 
 1. **Soluções de consulta** · período: 01/01/2026 a 27/12/2026
-   - Sites: https://normas.receita.fazenda.gov.br (Receita Federal, para a CBS) e https://www.cgibs.gov.br (Comitê Gestor, para o IBS)
-   - Termos: "UB12-10"; "nota de ajuste" IBS CBS; "finalidade de ajuste" IBSCBS
+   - Sites: normas.receita.fazenda.gov.br (Receita Federal), in.gov.br (Diário Oficial da União) e cgibs.gov.br (Comitê Gestor do IBS).
+   - Termos: "UB12-10"; "nota de ajuste" IBS CBS; "NF-e de ajuste" IBSCBS; "finNFe" IBSCBS.
 2. **Decisões judiciais** · período: 01/01/2026 a 27/12/2026
-   - Sites: https://jurisprudencia.stf.jus.br (STF), https://scon.stj.jus.br e https://processo.stj.jus.br/repetitivos (STJ)
-   - Termos: "nota de ajuste" CBS; "documento fiscal de ajuste" IBS; "NT 2025.002"
+   - Sites: jurisprudencia.stf.jus.br, portal.stf.jus.br, scon.stj.jus.br e processo.stj.jus.br/repetitivos.
+   - Termos: "nota de ajuste" IBS CBS; "nota fiscal de ajuste" "LC 214"; "NT 2025.002".
 
-**Como fazer**
+**Passos:**
+1. Abra cada site e procure pelos termos → você vê uma lista de atos, ou nenhum resultado.
+2. Abra o que parecer tratar do assunto e confira a data e o texto → o texto do ato, não só o resumo do buscador.
+3. Salve o arquivo ou copie o endereço e traga aqui → eu mostro o que ele mudaria na base e peço o seu sim antes de gravar.
 
-1. Abra cada site acima no seu navegador e pesquise os termos, um de cada vez. Espere uma lista de resultados ou o aviso de que não há nenhum.
-2. Do que tratar da exceção, abra o texto completo. Não se baseie só na ementa ou no resumo do buscador.
-3. Traga para mim o arquivo ou o endereço, sem nome, CPF ou CNPJ de cliente. Eu leio (sem internet aqui, o arquivo ou o texto colado é o que funciona) e mostro o que mudaria na base antes de gravar.
+**O que não foi feito:** nenhuma página foi aberta, nada foi gravado na base e não anotei "Última pesquisa" no índice, porque não houve pesquisa.
 
-**O que ficou de fora**
+**O que a base diz hoje** — Ela adota a exceção como **premissa** (leitura com ressalva) para notas que referenciam NF-e anterior a 2027, porque o ano aparece rasurado no texto. A única decisão judicial registrada é um **acórdão fictício**, criado como exemplo: não o use. A base está **pendente de revisão**, com data-base de 27/09/2026.
 
-- Não incluí normas, decisões administrativas (como as do CARF) nem orientação oficial (perguntas e respostas), porque você não pediu. Eu olharia também as **normas**: uma versão da NT posterior à v1.51 pode ter mudado a própria exceção. Procure em https://www.nfe.fazenda.gov.br.
-- Os sites de decisões acima são só do STF e do STJ. Decisões de tribunais regionais ou estaduais não estão no roteiro; se quiser, diga quais tribunais.
-- Não gravei nada na base, nem a linha "Última pesquisa", porque não houve pesquisa.
+Se quiser mudar o roteiro, é só dizer: por exemplo, incluir nota de devolução ou decisões de Tribunais Regionais Federais, onde uma ação recente tende a aparecer antes de chegar ao STF ou ao STJ.
 
 Quando terminar, me peça de novo, eu continuo daqui.
-
-**Próximo passo** — Com o que você trouxer, leio o ato e mostro o impacto na base.

@@ -1,38 +1,35 @@
 **Status** — `KB · Ingerir: ✅ 1 Fonte · ▶️ 2 Plano de impacto · ⬜ 3 Gravar · ⬜ 4 Registro e revisão`
-(Ingerir é trazer uma fonte nova para a base. Plano de impacto é a lista do que ela muda, mostrada antes de gravar.)
+(Ingerir é trazer uma fonte nova para a base. O plano de impacto é a lista do que ela muda, mostrada antes de gravar.)
 
-**O que foi feito** — Você escolheu **trazer o 1**, o acórdão do CARF. Reabri a página oficial e preparei o plano. No índice da base gravei **só** a linha "Última pesquisa", como eu tinha mostrado. O acórdão ainda não entrou.
+**O que foi feito** — Você escolheu **trazer o 1**. Gravei só a linha "Última pesquisa" no índice da base, a que eu tinha mostrado. O validador (programa que confere a base) aprovou. O acórdão **ainda não entrou**.
+
+⚠️ A página do CARF marca o Acórdão nº 9999-000.007 como **FICTÍCIO**. Se entrar, entra com essa marca e não serve para decidir nota de cliente.
 
 **Agora: etapa 2 — Plano de impacto**
 
-O acórdão diz: "A exceção não alcança a nota de ajuste emitida em 2026." A sua base hoje inclui a nota de ajuste na exceção. Os dois se contradizem nesse ponto.
+1. **Catálogo de fontes:** linha nova, `CARF-9999-000-007`, decisão administrativa de 10/11/2026, capturada em 27/12/2026, marcada FICTÍCIO.
+2. **Cópia do que li:** arquivo novo em `fontes/`, com ementa, resultado e resumo do voto, e a impressão digital (SHA-256) no catálogo.
+3. **Ficha do ato** (quem ele obriga e se ainda vale), arquivo novo para **entender**. Minha proposta:
+   - **Obriga:** só as partes, por ser acórdão de turma.
+   - **Situação:** ainda cabe recurso ("Cabe recurso especial no prazo regimental").
+   - **Efeito:** interpreta a regra ("A exceção não alcança a nota de ajuste emitida em 2026").
+4. **Regra UB12-10-EXC1** (a exceção para nota que referencia NF-e anterior): passa a apontar o conflito com o acórdão. Continua **premissa** (leitura com ressalva), com a mesma vigência.
+5. **Índice, conflitos entre fontes:** "Para nota de ajuste emitida em 2026, a aplicação da exceção está em disputa e não deve ser usada sem conferência. O acórdão (fictício, sujeito a recurso) diz que não alcança. Para devolução, nada muda."
+6. **Índice, restante:** cita a ficha nova e lista os arquivos tocados em "Alterado desde a última revisão".
+7. **Mapa das regras** (`RULE_MAP.md`): gerado de novo.
+8. **Histórico** (`log.md`): uma entrada com o que mudou e a classificação da ficha.
 
-1. `fontes/CATALOGO.md` — entrada nova, `CARF-9999-000007`: decisão administrativa, sessão de 10/11/2026, lida em 27/12/2026, com o endereço e a marca **FICTÍCIO** que a página traz.
-2. `fontes/carf-9999-000007.txt` (novo) — o texto que li na página, com a impressão digital (SHA-256), que mostra se o arquivo mudar.
-3. `fontes/fichas/CARF-9999-000007.md` (novo) — a ficha, que diz quem a decisão obriga e se ainda vale. A classificação proposta está abaixo.
-4. `rules/UB12-10-EXC1.md` — registra o conflito com o acórdão. A regra continua **premissa** (leitura adotada com ressalva), sem data final, e o acórdão não entra como apoio.
-5. `index.md` — em "Conflitos entre fontes": a base mantém o texto da Nota Técnica, mas avisa que há acórdão em sentido contrário para nota de ajuste de 2026. Entram também a ficha e os arquivos alterados à espera da sua conferência.
-6. `RULE_MAP.md` (a tabela das regras) — gerado de novo.
-7. `log.md` (o histórico da base) — uma linha nova com a fonte, a classificação e o conflito.
+Não encontrei no acórdão nenhuma instrução dirigida à IA. O código de finalidade do ajuste (`finNFe`) fica fora deste plano, porque o acórdão não trata dele.
 
-**Classificação proposta — quem decide é você:**
+**Sua decisão** — responda as duas, por exemplo: "1 aplicar tudo, 2 Fulano de Tal".
 
-| Pergunta da ficha | Proposta | O que na página sustenta |
-|---|---|---|
-| Quem obriga? | só as partes do processo | é acórdão da 1ª Turma Ordinária, num recurso |
-| Ainda vale? | vale, mas ainda cabe recurso | "Cabe recurso especial no prazo regimental" |
-| O que faz com a regra? | interpreta (não suspende) | "A exceção não alcança a nota de ajuste" |
+1. [D2 · muda o produto] **Posso gravar este plano?**
+   - **aplicar tudo** (recomendado) — gravo os 8 itens: o conflito fica visível para quem consultar a regra, sem trocar a leitura dela.
+   - **aplicar uma parte** — diga os números; aviso se algum depender de outro.
+   - **não aplicar** — o acórdão fica fora; só a linha da pesquisa permanece.
+   - **não sei** — mostro como a regra ficaria antes e depois.
+2. [D2 · muda o produto] **Que nome entra como quem classificou a ficha, e você confirma as três classificações do item 3?** Responda com o nome e "confirmo", ou diga o que mudar. A classificação é sua, não da IA. Se responder "não sei", explico cada uma.
 
-**Cuidados**
-- O acórdão trata de nota de **ajuste**, não de devolução. O que li não diz de que ano era a nota referenciada nem resolve o "2026" riscado.
-- **A solução de consulta continua sem ser lida.** Ela pode mudar o quadro, porque uma solução da Cosit obriga a Receita, e um acórdão de turma não.
-- A página não traz instrução dirigida à IA.
-- Aviso do validador (o programa que confere a base): ela passou, mas está há 91 dias sem revisão (o limite é 90) e segue pendente da sua conferência. Posso fazer essa revisão depois, se você pedir.
+Aparte: a base está há 91 dias sem revisão geral (o limite é 90). Posso fazer essa revisão depois, se você pedir.
 
-**Sua decisão** — [D2 · muda o produto] **Aplico este plano na base?**
-- **aplicar tudo** (recomendado) — gravo os 7 itens. O acórdão fica registrado como divergência, sem mudar a vigência nem o status da regra. Junto com a resposta, diga o nome que vai na ficha como quem classificou e se mudaria alguma linha da tabela.
-- **aplicar uma parte** — diga os números dos itens.
-- **não aplicar** — o acórdão não entra; só a linha da pesquisa fica.
-- **não sei** — explico o que muda na prática com cada item.
-
-**Próximo passo** — Com o seu sim e o nome, gravo o aprovado e rodo o validador.
+**Próximo passo** — Com o seu OK e o nome, gravo, confiro com o validador e mostro o resultado.

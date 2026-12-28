@@ -1,23 +1,23 @@
 **Status** — `KB: ✅ 1 Domínio · ✅ 2 Entender × fazer · ✅ 3 Escrever · ✅ 4 Fonte e índice · ▶️ 5 Revisão do profissional`
 
-**O que foi feito** — Rodei de novo o validador (o programa que confere a base). Ela passou, com 2 avisos: ainda está **pendente da sua revisão**, e faz 91 dias desde a primeira entrada do histórico (o limite é 90).
+**Como usar daqui em diante**
 
-## Como usar daqui em diante
+No começo da conversa, peça: **"Leia `sdd/kb/ibs-cbs-ano-teste/index.md` e responda pela base, com a fonte e a ressalva."** Depois pergunte com a data de emissão e o CRT (regime tributário do emitente), por exemplo: "NF-e de CRT 3 emitida em 15/09/2026, sem o grupo IBSCBS: o que acontece?". Se for criar um sistema pelo fluxo SDD, escreva `ibs-cbs-ano-teste` no campo "KB Domains" do DEFINE (o documento de requisitos).
 
-No começo de uma conversa nova, com a IA aberta nesta pasta do projeto, diga:
+**Antes de usar para valer**
 
-> Leia `sdd/kb/ibs-cbs-ano-teste/index.md` e responda pela base, citando a regra, a vigência e a fonte. Nota emitida em 10/09/2026, emitente de regime normal (CRT 3), em produção, sem o grupo IBSCBS: o que acontece?
+A base continua marcada como **pendente de revisão**. Ela se apresenta como exemplo didático e traz um acórdão fictício, que não pode ser citado como decisão real. Confira principalmente:
 
-Troque a pergunta pela sua, sempre com a **data de emissão** da nota. Se for usar num fluxo SDD (as fases de construção de um sistema), escreva `ibs-cbs-ano-teste` no campo "KB Domains" do DEFINE, o documento de requisitos.
+- as alíquotas de 2026: CBS 0,90%, IBS da UF 0,10% e IBS do município 0,00% (a base ainda não localizou o artigo da LC 214/2025 que as fixa);
+- as datas do CRT 3: 01/07/2026 em homologação (ambiente de teste) e 03/08/2026 em produção;
+- a data de 04/01/2027 para CRT 1, 2 e 4: está na consulta rápida, mas não tem regra própria com fonte na base, então trate como não verificada;
+- a exceção para ajuste e devolução: o ano de corte 2027 é uma premissa, porque o texto da nota técnica está rasurado.
 
-## Antes de usar para valer
+**Atenção aos prazos**
 
-- **É um exemplo:** o próprio índice diz isso, e o "Acórdão fictício nº 1" não existe. Não o cite em trabalho real.
-- **A revisão é sua:** confira na fonte oficial as datas por CRT, as alíquotas, os códigos de rejeição e o ano 2027 da exceção para ajuste e devolução. Esse ano está como premissa, porque o texto da nota técnica aparece rasurado.
-- **As alíquotas vencem em 31/12/2026**, daqui a 4 dias. Para notas de 2027 em diante, a base não tem alíquota.
-- **Simples e MEI:** a consulta rápida traz a exigência a partir de 04/01/2027, mas não há regra com fonte para essa data. Trate como não verificada.
-- **Data-base 27/09/2026** (até quando o conteúdo foi conferido contra as fontes): para notas emitidas depois, confira a fonte antes de aplicar. Para reconferir a base, peça "revise a base"; nada muda sem o seu sim.
+- A regra das alíquotas termina em **31/12/2026**, daqui a 4 dias. Para nota de 2027, a base não tem alíquota.
+- As fontes foram conferidas até 27/09/2026 (data-base). O validador (o programa que confere a base) a aprovou, mas avisou que passaram 91 dias, acima do limite de 90 para revisar. Para reconferir, peça "revise a base".
 
-**Próximo passo** — Revise os arquivos, começando pelo `index.md`, e me diga o que não bate com a fonte.
+**Próximo passo** — Você confere os pontos acima na nota técnica e na lei, e me diz o que precisa ser corrigido.
 
-Quer que eu procure, nos sites oficiais, decisões e soluções de consulta (respostas da Receita a dúvidas de contribuintes) sobre este assunto? Eu mostro a lista antes de gravar qualquer coisa.
+Quer que eu procure, nos sites oficiais, decisões e soluções de consulta sobre este assunto? Eu mostro a lista antes de gravar qualquer coisa.
