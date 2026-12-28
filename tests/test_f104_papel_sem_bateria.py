@@ -19,6 +19,7 @@ from apoio import BASH, RAIZ, SEM_NOME_ESPECIAL
 from test_f26_docs_na_main import SEM_GITLEAKS, Base, chave_github, cpf
 from test_f97_uma_bateria import FUNCOES, RESULTADOS, avalia, condicao, precisa
 from test_release_workflow import GATE, RELEASE, job, sem_comentarios
+from test_seguranca_catalogo import SemMaterialDeOrigem
 
 PROGRAMA = RAIZ / "scripts/papel-sem-bateria.py"
 TESTES = {"gate", "testes-macos", "testes-windows"}
@@ -293,6 +294,16 @@ class Programa(ComEntrada):
         sha = self.comita({"sdd/frentes/a\n::error::forjado\npular=sim\n.md": COMUM})
         self.assertRodaTudo(self.base, sha)   # o entrada() confere que só há um comando do Actions na saída
 
+    def test_at007_define_guardado_como_papel_e_codigo(self):
+        """test_f87_revisoes_automaticas.py mede todo DEFINE_*.md debaixo de sdd/, em qualquer pasta."""
+        for caminho in ("sdd/anexos/DEFINE_X.md", "sdd/anexos/F9/DEFINE_X.md", "sdd/frentes/a/b/DEFINE_X.md"):
+            with self.subTest(caminho):
+                self.volta(self.base)
+                self.assertRodaTudo(self.base, self.comita({caminho: COMUM, "sdd/ROADMAP.md": COMUM}))
+        self.volta(self.base)
+        sha = self.comita({"sdd/anexos/DEFINE_X/nota.md": COMUM, "sdd/frentes/F9_DEFINE_X.md": COMUM})
+        self.assertEqual(self.entrada(self.r, self.base, sha)[0], "sim")   # só o nome do arquivo conta
+
     def test_at007_papel_lido_por_teste_e_codigo(self):
         lidos = programa().LIDO_POR_TESTE
         self.assertIn(b"sdd/anexos/F87/gabarito-positivos-s2.md", lidos)
@@ -385,6 +396,13 @@ class Lista(Base):
             lidos |= papel_lido(f.read_text(encoding="utf-8"))
         self.assertEqual(lidos, {p.decode("utf-8") for p in programa().LIDO_POR_TESTE},
                          "papel lido por teste entra em LIDO_POR_TESTE (scripts/papel-sem-bateria.py), e só ele")
+
+    def test_at007_a_busca_de_termos_do_repositorio_nao_le_papel(self):
+        """O teste que lia o repositório inteiro: um termo citado na fila passaria aqui e reprovaria o próximo push de código."""
+        m = programa()
+        lidos = set(SemMaterialDeOrigem().arquivos())
+        self.assertIn("docs/security.md", lidos)
+        self.assertEqual(sorted(p for p in lidos if m.papel_neutro("M", COMUM, p.encode("utf-8"))), [])
 
     def test_at007_a_busca_acha_cada_forma_de_ler(self):
         for codigo, esperado in (('x = (RAIZ / "sdd/ROADMAP.md").read_text()', {"sdd/ROADMAP.md"}),

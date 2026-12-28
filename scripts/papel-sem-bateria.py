@@ -23,7 +23,8 @@ import sys
 
 # Lista de permissão: o que não está aqui é código. Em bytes, porque nome de arquivo no git não tem codificação.
 PAPEL = re.compile(rb"sdd/(ROADMAP|TESE)\.md"
-                   rb"|sdd/(frentes|contas|fatias|decisoes|apontamentos|investigacoes|anexos)/.+\.md")
+                   rb"|sdd/(frentes|contas|fatias|decisoes|apontamentos|investigacoes|anexos)/(.+/)?"
+                   rb"(?!DEFINE_)[^/\n]+\.md")   # a bateria mede todo DEFINE_*.md debaixo de sdd/
 LIDO_POR_TESTE = {b"sdd/anexos/F87/gabarito-positivos-s2.md"}   # um teste lê: mudar um destes muda o resultado da bateria
 COMMIT = re.compile(r"[0-9a-f]{40}")
 REGISTRO = re.compile(rb":[0-7]{6} ([0-7]{6}) [0-9a-f]+ [0-9a-f]+ ([A-Z])[0-9]*")
