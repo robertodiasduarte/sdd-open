@@ -298,6 +298,35 @@ class Cenario:
         self.assertEqual(self.catalogo()["ADI-1"], self.fontes["ADI-1"])
         self.valida()
 
+    def test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso(self):
+        self.instala()
+        self.com_apoio()
+        self.regras["R-1"] += "\nVeja [a outra base](../../outra/index.md).\n"
+        self.escreve(self.p, "sdd/kb/outra/index.md", "# Outra\n")
+        self.publica()
+        self.assertNotIn("recusaria", self.traz("R-1"))
+        self.valida()
+
+    def test_f93s3_at003_link_que_nao_existe_e_avisado(self):
+        self.instala()
+        self.com_apoio()
+        self.regras["R-1"] += "\nVeja [a outra base](../../sumiu/index.md).\n"
+        self.publica()
+        self.assertIn("a sdd-kb recusaria", self.traz("R-1"))
+
+    def test_f93s3_at003_conferencia_que_nao_roda_e_dita(self):
+        self.instala()
+        self.com_apoio()
+        self.publica()
+        pasta = self.tmp / "skills-sem-validador"
+        shutil.copytree(SKILLS / self.SKILL, pasta / self.SKILL)
+        shutil.copytree(SKILLS / "sdd-kb", pasta / "sdd-kb")
+        (pasta / "sdd-kb" / "scripts" / "validate_kb.py").write_text("raise RuntimeError('quebrado')\n", encoding="utf-8")
+        saida = self.traz("R-1", script=pasta / self.SKILL / "scripts" / self.SCRIPT)
+        self.assertIn("não consegui conferir a base", saida)
+        self.assertNotIn("Traceback", saida)
+        self.valida()
+
     # ── AT-004 ────────────────────────────────────────────────────────────────────────────────────────────────
 
     def test_f93s3_at004_conflito_entra_no_indice(self):
@@ -349,6 +378,20 @@ class Cenario:
         self.traz("R-1")
         depois = idx.read_bytes()
         self.assertIn(b"- Nota minha.  \r\n- **R-1**", depois)
+        self.valida()
+
+    def test_f93s3_at004_regra_ja_citada_depois_do_separador(self):
+        self.instala()
+        idx = self.le("index.md")
+        self.assertIn("## Conflitos entre fontes\n", idx)
+        titulo = "## Conflitos entre fontes\n"
+        (self.kb / "index.md").write_bytes(idx.replace(
+            titulo, titulo + "\nNota do aluno.\n\n---\n\n- **R-1** e a LEI-2 divergem.\n").encode("utf-8"))
+        self.regras["R-1"] = regra("R-1", conflito="[R-2]", status="premissa", corpo="Outro.")
+        self.conflitos = ["R-1 e R-2 divergem."]
+        self.publica()
+        self.traz("R-1")
+        self.assertNotIn("Linha escrita ao trazer", self.le("index.md"))
         self.valida()
 
     # ── AT-005 e AT-006 ───────────────────────────────────────────────────────────────────────────────────────
@@ -744,6 +787,110 @@ class Cenario:
         self.traz(self.iid("SC-9"))
         self.traz(self.iid("SC-2"))
         self.valida()
+
+    def com_repetida_de_tipo_novo(self) -> None:
+        """A versão nova muda o tipo da SC-9, que a SC-2 da base do aluno repete: trazer só a SC-9 reprovaria a base."""
+        sc = {"vincula": "administracao", "base_do_vinculo": "norma fictícia, art. 1"}
+        self.fontes.update({f: linha(f, "solucao-de-consulta") for f in ("SC-9", "SC-2")})
+        self.fichas = {"SC-9": ficha("SC-9", **sc), "SC-2": ficha("SC-2", vinculada_a="SC-9", **sc)}
+        self.regras["R-1"] = regra("R-1", apoio="[SC-2]")
+        self.instala()
+        self.fontes["SC-9"] = linha("SC-9", "decisao-administrativa")
+        self.fichas = {"SC-9": ficha("SC-9"), "SC-2": ficha("SC-2", **sc)}
+        self.publica()
+
+    def test_f93s3_at007_link_quebrado_nao_desliga_a_conferencia(self):
+        self.com_repetida_de_tipo_novo()
+        try:
+            os.symlink(str(self.tmp / "sumiu.pdf"), self.kb / "fontes" / "original.pdf")
+        except (OSError, NotImplementedError):
+            self.skipTest("sem permissão para criar link")
+        self.valida()
+        rc, saida = self.decidir(self.iid("SC-9"), "trazer")
+        self.assertEqual(rc, 1, saida)
+        self.assertIn("a sdd-kb recusaria", saida)
+        self.valida()
+
+    def test_f93s3_at007_link_que_volta_para_a_base_nao_trava_a_conferencia(self):
+        self.com_repetida_de_tipo_novo()
+        try:
+            os.symlink(str(self.kb), self.kb / "fontes" / "volta", target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("sem permissão para criar link")
+        rc, saida = self.decidir(self.iid("SC-9"), "trazer")
+        self.assertEqual(rc, 1, saida)
+        self.assertIn("a sdd-kb recusaria", saida)
+
+    def test_f93s3_at007_data_que_volta_no_log_recusa_o_ato(self):
+        self.com_ato_instalado()
+        self.ato_muda()
+        self.publica()
+        with open(self.kb / "log.md", "a", encoding="utf-8", newline="\n") as f:
+            f.write("\n## [2027-12-31] ingerir | Nota\n\n- arquivos: index.md\n")
+        self.valida()
+        antes = arvore(self.p)
+        rc, saida = self.decidir(self.iid("DEC-1"), "trazer")
+        self.assertEqual(rc, 1, saida)
+        self.assertIn("a sdd-kb recusaria", saida)
+        self.assertIn("log.md", saida)
+        self.assertEqual(arvore(self.p), antes)
+
+    def test_f93s3_at007_ato_que_volta_ao_texto_ja_trazido_e_item(self):
+        self.com_ato_instalado()
+        v1 = dict(self.fichas), dict(self.fontes)
+        self.ato_muda()
+        v2 = dict(self.fichas), dict(self.fontes)
+        self.publica()
+        self.traz(self.iid("DEC-1"))
+        self.fichas["DEC-1"] += "\nMais um parágrafo.\n"
+        self.publica()
+        self.traz(self.iid("DEC-1"))
+        self.fichas, self.fontes = dict(v2[0]), dict(v2[1])
+        self.publica()
+        self.assertIn(self.iid("DEC-1"), self.novidades())
+        self.traz(self.iid("DEC-1"))
+        self.assertEqual(self.le("fontes/fichas/DEC-1.md"), v2[0]["DEC-1"])
+        self.valida()
+        self.assertIn("SEM NOVIDADES", self.novidades())
+        self.assertNotEqual(v1[0], v2[0])
+
+    def test_f93s3_at007_ato_trocado_por_regra_depois_da_decisao_volta_a_ser_item(self):
+        self.com_ato_instalado()
+        self.ato_muda()
+        v2 = self.fichas["DEC-1"]
+        self.publica()
+        self.traz(self.iid("DEC-1"))
+        self.fichas["DEC-1"] += "\nMais um parágrafo.\n"
+        self.regras["R-1"] = regra("R-1", conflito="[DEC-1]", status="premissa", corpo="Outro texto.")
+        self.publica()
+        self.traz("R-1")
+        self.fichas["DEC-1"] = v2
+        self.publica()
+        self.assertIn(self.iid("DEC-1"), self.novidades())
+
+    def test_f93s3_at007_recusado_ou_editado_depois_nao_volta(self):
+        self.com_ato_instalado()
+        self.ato_muda()
+        self.publica()
+        rc, saida = self.decidir(self.iid("DEC-1"), "recusar", "--motivo", "Já vi.")
+        self.assertEqual(rc, 0, saida)
+        self.assertIn("SEM NOVIDADES", self.novidades())
+        with open(self.kb / "fontes" / "fichas" / "DEC-1.md", "a", encoding="utf-8", newline="\n") as f:
+            f.write("\nNota do aluno.\n")
+        self.assertIn("SEM NOVIDADES", self.novidades())
+
+    def test_f93s3_at007_ato_sem_linha_na_semente_nao_diz_que_trouxe(self):
+        self.fontes["SC-1"], self.fichas["SC-1"] = linha("SC-1", "solucao-de-consulta"), ficha("SC-1")
+        self.regras["R-1"] = regra("R-1", apoio="[SC-1]")
+        self.instala()
+        del self.fontes["SC-1"]
+        self.fichas["SC-1"] += "\nTexto novo.\n"
+        self.publica()
+        antes = arvore(self.p)
+        rc, saida = self.decidir(self.iid("SC-1"), "trazer")
+        self.assertEqual(rc, 1, saida)
+        self.assertIn("não traz a linha deste ato", saida)
+        self.assertEqual(arvore(self.p), antes)
 
     # ── AT-008 ────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -1171,6 +1318,16 @@ class Cenario:
         entrada = self.entrada_do_log("R-1")
         self.assertNotIn("atos trocados", entrada)
         self.assertFalse((self.kb / "fontes" / "fichas").exists())
+
+    def test_f93s3_at012_conflito_nulo_nao_e_conflito(self):
+        for nulo in ("null", "~"):
+            with self.subTest(nulo):
+                self.instala() if nulo == "null" else None
+                self.regras["R-1"] = regra("R-1", conflito=nulo, corpo=f"Novo {nulo}.")
+                self.publica()
+                self.traz("R-1")
+                self.assertNotIn("em conflito com", self.le("index.md"))
+                self.valida()
 
     def test_f93s3_at012_a_linha_da_lei_nao_e_trocada(self):
         for editou in (False, True):

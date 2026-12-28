@@ -248,7 +248,7 @@ def ler_regra(texto):
         "apoio": ler_lista_yaml(nulo(campos.get("apoio"))),
         "status": campos.get("status", ""),
         "substitui": nulo(campos.get("substitui")),
-        "conflito_com": ler_lista_yaml(campos.get("conflito_com")),
+        "conflito_com": ler_lista_yaml(nulo(campos.get("conflito_com"))),
     }
 
 
@@ -2337,6 +2337,17 @@ def ultima_decisao(registro, rid, sha_semente, decisoes):
     return achadas[-1] if achadas else None
 
 
+def ato_decidido(registro, x):
+    """A última decisão deste ato, se foi sobre a versão que a semente traz e a base do aluno ainda é a que ele deixou:
+    trazido e depois trocado por outra versão publicada, ou recusado quando a base tinha outro texto, volta a ser item."""
+    achadas = [l for l in registro if l["id"] == x["id"] and l["decisao"] in ("trazer", "recusar")]
+    if not achadas or achadas[-1]["semente"] != x["sha"]:
+        return None
+    ja = achadas[-1]
+    ficou = x["estado"] == "igual" or x["editada"] or (ja["decisao"] == "recusar" and ja["antes"] == (x["aluno_sha"] or "—"))
+    return ja if ficou else None
+
+
 def calcular_novidades(raiz, semente, registro):
     """([item], {id: regra da semente}). Item: regra nova ou mudada em relação à base do aluno, com a substituída
     no mesmo item quando ela também mudou (o par); a recusada ou trazida com o mesmo texto fica de fora."""
@@ -2646,17 +2657,38 @@ def reprovacoes(mod, pasta):
     return [re.sub(r":\d+(?=\W)", "", l[6:]) for l in saida.getvalue().splitlines() if l.startswith("FAIL: ")]
 
 
+def copiar_base(origem, copia):
+    """A base numa pasta temporária, com o conteúdo dos links no lugar deles: gravar na cópia nunca alcança o original. O
+    que não se copia (link quebrado, arquivo sem leitura, link que volta para uma pasta de cima) fica de fora."""
+    def voltam(pasta, nomes):
+        aqui = os.path.realpath(pasta) + os.sep
+        links = [n for n in nomes if os.path.islink(os.path.join(pasta, n))]
+        return [n for n in links if aqui.startswith(os.path.realpath(os.path.join(pasta, n)) + os.sep)]
+    try:
+        shutil.copytree(origem, copia, ignore=voltam, copy_function=shutil.copyfile, ignore_dangling_symlinks=True)
+    except shutil.Error:
+        pass
+    for pasta, _, _ in os.walk(copia):
+        os.chmod(pasta, 0o700)
+
+
+def link_que_existe(pasta, recusa):
+    """A recusa é de um link para fora da base, que a cópia não tem, e o arquivo existe no projeto do aluno."""
+    m = re.match(r"(.+?): broken link to (['\"])(.+?)\2 ", recusa)
+    return bool(m) and os.path.exists(os.path.join(pasta, os.path.dirname(m.group(1)), m.group(3)))
+
+
 def recusas_novas(raiz, base, escritas):
     """O que o validador da sdd-kb passaria a reprovar na base do aluno com as `escritas` {caminho: texto}. Confere numa
-    cópia temporária, antes e depois; a base dele não é tocada. Sem a sdd-kb ao lado, ou se a cópia não dá certo, []."""
+    cópia temporária, antes e depois; a base dele não é tocada. Se a conferência não roda, None."""
     mod = conferidor_da_kb()
     if mod is None:
-        return []
+        return None
     kb = os.path.join(raiz, "sdd", "kb")
     tmp = tempfile.mkdtemp(prefix=f"{T.tmp}conferir-")
     try:
         copia = os.path.join(tmp, "sdd", "kb", base)
-        shutil.copytree(os.path.join(kb, base), copia)
+        copiar_base(os.path.join(kb, base), copia)
         if os.path.isfile(os.path.join(kb, "_index.yaml")):
             shutil.copy(os.path.join(kb, "_index.yaml"), os.path.dirname(copia))
         antes = reprovacoes(mod, copia)
@@ -2664,17 +2696,32 @@ def recusas_novas(raiz, base, escritas):
             rel = os.path.relpath(caminho, os.path.join(kb, base))
             if not rel.startswith(os.pardir):
                 gravar(os.path.join(copia, rel), texto)
-        return [uma_linha(sem_controle(l)) for l in reprovacoes(mod, copia) if l not in antes]
-    except (Exception, SystemExit):   # noqa: BLE001 — a conferência só ajuda: ela nunca derruba a decisão
-        return []
+        return [uma_linha(sem_controle(l)) for l in reprovacoes(mod, copia)
+                if l not in antes and not link_que_existe(os.path.join(kb, base), l)]
+    except (Exception, SystemExit):   # noqa: BLE001 — a conferência não derruba a decisão; quem chama diz que ela não rodou
+        return None
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+CONSERTO_DA_RECUSA = "→ decida o que ainda está nas novidades e tem a ver com isso, ou acerte a base com a sdd-kb"
 
 
 def linhas_das_recusas(base, recusas):
     """O que a sdd-kb diria, com o que fazer. O texto é o do validador: quem conduz a conversa o diz em palavras."""
     mais = [f"e mais {len(recusas) - 5}"] if len(recusas) > 5 else []
+    mais += [CONSERTO_DA_RECUSA] if recusas else []
     return [f"a sdd-kb recusaria a base {base}: {l}" for l in recusas[:5]] + mais
+
+
+def aviso_sem_conferir(base):
+    return f"⚠️ não consegui conferir a base {base} antes de gravar → confira-a agora com a sdd-kb"
+
+
+def recusa_do_ato(base, linhas):
+    sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
+        f"trazer só este ato não é aceito por enquanto: a base {base} ficaria fora do que a sdd-kb aceita"]
+        + linhas + ["ou adie este ato; nada foi gravado"])
 
 
 def plano_do_ato(raiz, semente, item):
@@ -2693,9 +2740,9 @@ def plano_do_ato(raiz, semente, item):
     return v, escritas, novos, do_aluno
 
 
-def travas_do_ato(raiz, semente, item, itens_regra):
+def travas_do_ato(raiz, semente, item, itens_regra, com_validador=True):
     """As linhas do que impede trazer só este ato: a regra que ele atinge, o que ficaria como está ou o que o validador
-    da sdd-kb recusaria. A retomada só completa: nunca trava."""
+    da sdd-kb recusaria (o `decidir` o roda depois, com o log e o índice). A retomada só completa: nunca trava."""
     if item["retomada"]:
         return []
     v, escritas, novos, do_aluno = plano_do_ato(raiz, semente, item)
@@ -2703,15 +2750,13 @@ def travas_do_ato(raiz, semente, item, itens_regra):
     if choques:
         return [linha_do_choque(rid, frase, itens_regra) for rid, frase in choques]
     if not escritas:
-        return v["avisos"]
-    if None in escritas.values():   # catálogo sem tabela: quem diz é o decidir
+        return v["avisos"] or ["a versão nova não traz a linha deste ato no catálogo → atualize a skill ou avise o autor dela"]
+    if not com_validador or None in escritas.values():   # catálogo sem tabela: quem diz é o decidir
         return []
     rm = mapa_regerado(carregar_kb_normativo(), os.path.join(raiz, "sdd", "kb", item["base"]), item["base"], novos)[0]
     if rm is not None:
         escritas[os.path.join(raiz, "sdd", "kb", item["base"], "RULE_MAP.md")] = rm
-    recusas = recusas_novas(raiz, item["base"], escritas)
-    return linhas_das_recusas(item["base"], recusas) + (["→ decida antes o outro ato, se ele está na lista, ou acerte a "
-                                                         "base com a sdd-kb"] if recusas else [])
+    return linhas_das_recusas(item["base"], recusas_novas(raiz, item["base"], escritas) or [])
 
 
 def fids_do_ato(semente, item, do_aluno):
@@ -2796,10 +2841,11 @@ def anotar_conflitos(indice, xs):
     fim = re.search(r"(?m)^(## |---[ \t]*\r?$)", indice[m.end():])
     corte = m.end() + (fim.start() if fim else len(indice) - m.end())
     secao, resto = indice[m.end():corte], indice[corte:]
+    ate_o_titulo = re.split(r"(?m)^## ", indice[m.end():])[0]   # para o validador, a seção passa do separador
     novas = []
     for x in xs:
         com = x["regra"].get("conflito_com") or []
-        if not com or re.search(rf"(?<![\w-]){re.escape(x['id'])}(?![\w-])", secao):
+        if not com or re.search(rf"(?<![\w-]){re.escape(x['id'])}(?![\w-])", ate_o_titulo):
             continue
         novas.append(f"- **{x['id']}** — em conflito com {', '.join(com)}. Linha escrita ao trazer a regra da "
                      f"{T.skill_nome} {versao_skill()}: o que cada fonte diz está em `rules/{x['id']}.md` e, quando a "
@@ -2881,7 +2927,7 @@ def fichas_de(raiz, semente, registro, itens_regra):
             continue
         if fid not in catalogos[base] and not x["retomada"]:   # ato que a base dele não cita: só entra com uma regra
             continue
-        if ultima_decisao(registro, rel, x["sha"], ("trazer", "recusar")) and not x["retomada"]:
+        if ato_decidido(registro, x) and not x["retomada"]:
             continue
         x["adiada"] = ultima_decisao(registro, rel, x["sha"], ("adiar",))
         itens.append(x)
@@ -3448,8 +3494,9 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
     itens, todos, avisos_x = extras_de(raiz, semente, registro, itens_regra)
     x = todos.get(rid)
     rotulo = ROTULO[x["classe"]] if x else None
-    if x is not None and ultima_decisao(registro, rid, x["sha"], ("trazer", "recusar")) and not x["retomada"]:
-        ja = ultima_decisao(registro, rid, x["sha"], ("trazer", "recusar"))
+    ja = None if x is None else (ato_decidido(registro, x) if x["classe"] == "ficha"
+                                 else ultima_decisao(registro, rid, x["sha"], ("trazer", "recusar")))
+    if ja and not x["retomada"]:
         sair(EXIT_OK, "JÁ DECIDIDA", [f"ℹ️ esta versão de {rid} já foi decidida em {data_br(ja['quando'][:10])} "
                                       f"({ja['decisao']}); nada foi gravado."])
     item = next((y for y in itens if y["id"] == rid), None)
@@ -3480,11 +3527,9 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
     arquivos = [arquivo]
     trocados = []
     if decisao == "trazer" and item["classe"] == "ficha":   # o ato é o par: a ficha e a linha do catálogo
-        travas = travas_do_ato(raiz, semente, item, itens_regra)
+        travas = travas_do_ato(raiz, semente, item, itens_regra, com_validador=False)
         if travas:
-            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
-                f"trazer só este ato não é aceito por enquanto: a base {base} ficaria fora do que a sdd-kb aceita"]
-                + travas + ["ou adie este ato; nada foi gravado"])
+            recusa_do_ato(base, travas)
         v, do_ato, novos, _ = plano_do_ato(raiz, semente, item)
         avisos += v["avisos"]
         if v["sem_linha"]:
@@ -3556,6 +3601,11 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
                 escritas[idx_cam] = anotar_indice(idx, [f"- {a} — {dia} (ingerir)" for a in faltam])
         else:
             avisos.append(f"{base} não tem index.md: anote a mudança à mão")
+        if item["classe"] == "ficha" and not item["retomada"]:   # com tudo o que vai ser gravado, inclusive a data no log
+            recusas = recusas_novas(raiz, base, escritas)
+            if recusas:
+                recusa_do_ato(base, linhas_das_recusas(base, recusas))
+            avisos += [aviso_sem_conferir(base)] if recusas is None else []
     depois = item["sha"] if decisao == "trazer" else "—"
     if decisao != "trazer":   # a base não muda: antes e depois são o que ela tem (— se não tem o item)
         antes = depois = item["aluno_sha"] or "—"
@@ -3818,11 +3868,12 @@ def cmd_decidir(args):
                 avisos.append(f"{base} não tem index.md: anote a mudança à mão")
 
     for base, ditas in conferir:   # o que as regras acima não previram: quem diz é o validador, sobre uma cópia
-        recusas = [l for l in recusas_novas(raiz, base, escritas)
-                   if not any(re.search(rf"(?<![\w-]){re.escape(d)}(?![\w-])", l) for d in ditas)]
-        avisos += [f"⚠️ {l}" for l in linhas_das_recusas(base, recusas)]
-        if recusas:
-            avisos.append(f"→ decida em seguida o que ainda está em `{T.script} novidades <raiz>`, ou acerte a base com a sdd-kb")
+        recusas = recusas_novas(raiz, base, escritas)
+        if recusas is None:
+            avisos.append(aviso_sem_conferir(base))
+            continue
+        recusas = [l for l in recusas if not any(re.search(rf"(?<![\w-]){re.escape(d)}(?![\w-])", l) for d in ditas)]
+        avisos += [l if l.startswith("→") else f"⚠️ {l}" for l in linhas_das_recusas(base, recusas)]
     gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid)
 
     if retomada:

@@ -103,11 +103,15 @@ trazido sozinho leva a solução que ele repete (`vinculada_a`) só se ela falta
   suspende regra que não o cita em conflito, foi superado com a regra aberta, não sustenta mais `confirmado` ou só repete outro.
 - além dessa conferência, que diz qual regra decidir, o `validate_kb.py` da `sdd-kb` roda numa cópia temporária da base, antes e
   depois do que seria gravado (`recusas_novas`): o que ele passaria a reprovar recusa o ato sozinho e vira aviso no trazer de regra
-  com ato, apoio ou conflito. Só conta o que é novo. Sem a `sdd-kb` ao lado, ou se a cópia falha, a decisão segue, e vale a
-  conferência que o procedimento manda fazer no fim. Regra sem ato, apoio nem conflito não passa por ela (AT-012).
+  com ato, apoio ou conflito. Só conta o que é novo, e link para fora da base
+  que existe no projeto não conta. O `decidir` confere com tudo o que vai gravar, inclusive o log. Link quebrado ou arquivo que não
+  se lê fica fora da cópia, sem parar a conferência. Sem a `sdd-kb` ao lado, ou se ela não roda, a decisão segue e a saída diz que
+  a base não foi conferida. Regra sem ato, apoio nem conflito não passa por ela (AT-012).
 - o ato que vem com uma regra e alcança outra entra, com aviso de qual decidir ou acertar em seguida: recusar travaria duas
   regras pendentes do mesmo ato.
 - regra adiada segura o ato dela até ser decidida.
+- a decisão sobre um ato só o tira da lista enquanto a base é a que ela deixou (`ato_decidido`): se uma decisão posterior trocou o
+  ato e a semente volta ao texto antigo, ele é item de novo. Regra, família e tabela seguem como na v2.74.0.
 
 ---
 
@@ -443,6 +447,7 @@ N.A. — a trilha é o `log.md` da base e o registro `sdd/*_SEMENTE.md`, que o g
 | 1.2 | 2026-12-28 | build | Avaliação em contexto fresco e raio de impacto: `[auto]` o trazer só do ato recusa quando a base deixaria de passar no validador (Decision 2) · para desfazer: `choques_novos`; a linha de lei deixa de ser trocada (Decision 3, desfaz o `[auto]` da 1.0); a pasta de regras que é link para fora também recusa |
 | 1.3 | 2026-12-28 | build | Rodada 5 da revisão: ato sem ficha vira item (`ato_sem_ficha`), e a troca de tipo da linha entra na conferência (`choques_novos`) |
 | 1.4 | 2026-12-28 | build | Avaliação do 2º ciclo: ficha que só o aluno tem deixa de esconder a mudança da linha (`ficha_dele`, `presa`); o validador da `sdd-kb` roda numa cópia antes de gravar (`recusas_novas`), proteção que o Roberto escolheu |
+| 1.5 | 2026-12-28 | build | Avaliação do 3º ciclo: a conferência roda com o log e apesar de link quebrado, não acusa link que existe e diz quando não rodou; ato que volta a um texto já trazido é item (`ato_decidido`); `conflito_com` nulo não é conflito; ato sem linha na semente não diz que trouxe |
 
 ---
 
