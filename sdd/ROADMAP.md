@@ -541,7 +541,7 @@ corte: v2.31.1
 ## F103 Revisor do IRPF no DEFINE (sdd-irpf-review)
 - features: SDD_IRPF
 - branch: kb-irpf
-- proxima: na worktree kb-irpf, catalogar com ficha as decisões do STF e do STJ (ADI 5.422, 7912 e 7914, entre outras); depois, Define, Design e Build da s1; a base só publica depois da s3 da F93
+- proxima: na worktree kb-irpf, fazer Define, Design e Build da s1; a base só publica depois da s3 da F93
 - por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
 - esforco: elefante
 - depois de: F93
