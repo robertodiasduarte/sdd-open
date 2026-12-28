@@ -371,6 +371,7 @@ N.A. — o registro da pesquisa é a linha do `index.md`, que o git versiona.
 | 1.0 | 2026-12-27 | design-agent | Initial version. `[auto]` a oferta fica no fim da resposta e o que vem da pesquisa anterior leva a data dela — porque a 1ª rodada de execuções mostrou a oferta repetida e a lacuna sem origem · para desfazer: os dois trechos em `pesquisar.md` |
 | 1.1 | 2026-12-27 | design-agent | Revisão externa D1: `write_bytes` no lugar de `write_text(newline=)`, que o Python 3.9 não tem (R1); execução sem o registro de acessos reprova (R2); evidência incompleta sai com mensagem, não com erro de arquivo (N2) |
 | 1.2 | 2026-12-27 | design-agent | Revisão externa D2: a regra geral do `SKILL.md` ganha a exceção da linha da pesquisa (R1); o conferidor olha cada candidato, conta só as páginas da rodada, confere o recorte e pede o juízo "nada como confirmado" (R2, R3, N2, N3) |
+| 1.3 | 2026-12-27 | design-agent | Revisão externa D3, sem achado grave no texto: o conferidor exige site oficial em cada candidato, os cinco tipos de ato na linha e os atos que ficaram para a próxima rodada (R1, R2, N2) |
 
 ---
 

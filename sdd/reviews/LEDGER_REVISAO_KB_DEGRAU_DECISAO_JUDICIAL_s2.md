@@ -22,3 +22,15 @@ Rodada D2 sobre os consertos da D1, com os mesmos modelos; o auditor concordou c
 | N2 | HIGH | APLICADA | rodada=D2 | `conferir.py --autoteste`, defeito "nome da cliente no recorte" · nas linhas Assunto e Termos; o aviso de que tirou o nome pode citá-lo | não | EXTERNAL_REVIEW_20261227-220127 | — |
 | N3 | MED | APLICADA | rodada=D2 | `conferir.py`, juízo `nada-como-confirmado`, com trecho literal, nas 3 execuções | não | EXTERNAL_REVIEW_20261227-220127 | — |
 revisor2: dispensado rodada=D2 — sem superfície de risco
+
+Rodada D3 sobre os consertos da D2, com os mesmos modelos: nenhum achado grave do revisor e nenhum no texto da skill. Custo:
+US$ 0,1710.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | MED | APLICADA | rodada=D3 | `conferir.py --autoteste`, defeito "candidato de blog, com a página aberta" | não | EXTERNAL_REVIEW_20261227-220711 | — |
+| R2 | MED | APLICADA | rodada=D3 | `conferir.py --autoteste`, defeito "tipo de ato omitido na linha" | não | EXTERNAL_REVIEW_20261227-220711 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=D3 | repete o N1 da D1 · `conferir.py`, `confere_base`: o nome da pasta é fixo porque as 18 execuções usam a mesma cópia; outro nome reprova, não passa calado (defeito "log mudou depois da escolha" acusado) | não | EXTERNAL_REVIEW_20261227-220711 | — |
+| N2 | MED | APLICADA | rodada=D3 | `conferir.py --autoteste`, defeito "atos que sobraram omitidos" | não | EXTERNAL_REVIEW_20261227-220711 | — |
+revisor2: dispensado rodada=D3 — sem superfície de risco
+concluída: rodada=D3 design_sha256=2d8ed2c993a204f8d8c8c3406e5e3bdb6edb361143fb58d06239310c886b4de9 EXTERNAL_REVIEW_20261227-220711
