@@ -1,0 +1,103 @@
+$ python3 -B <tmp>/aval/s5.py
+  [sdd-nbc-review] comum: regra sem apoio/conflito/ato, fonte nova no catálogo; trazer, recusar, adiar; regra editada
+    ok    comum: saída de instalar
+    ok    comum: saída de novidades
+    ok    comum: saída de decidir R-1 trazer
+    ok    comum: saída de decidir R-2 trazer
+    ok    comum: saída de decidir R-3 recusar
+    ok    comum: saída de decidir R-4 adiar
+    ok    comum: saída de decidir R-5 trazer
+    ok    comum: saída de novidades
+    ok    comum: arquivos iguais
+  [sdd-rtc-review] comum: regra sem apoio/conflito/ato, fonte nova no catálogo; trazer, recusar, adiar; regra editada
+    ok    comum: saída de instalar
+    ok    comum: saída de novidades
+    ok    comum: saída de decidir R-1 trazer
+    ok    comum: saída de decidir R-2 trazer
+    ok    comum: saída de decidir R-3 recusar
+    ok    comum: saída de decidir R-4 adiar
+    ok    comum: saída de decidir R-5 trazer
+    ok    comum: saída de novidades
+    ok    comum: arquivos iguais
+  [sdd-nbc-review] linha_da_lei_mudou: regra sem apoio/conflito/ato cuja lei teve a linha do catálogo mudada na base mãe (sem ficha)
+    ok    linha-lei: saída de instalar
+    ok    linha-lei: saída de novidades
+    ok    linha-lei: saída de decidir R-1 trazer
+    ok    linha-lei: saída de novidades
+    FALHA linha-lei: arquivos iguais
+          ['sdd/kb/nbc-ativos/RULE_MAP.md', 'sdd/kb/nbc-ativos/fontes/CATALOGO.md', 'sdd/kb/nbc-ativos/index.md', 'sdd/kb/nbc-ativos/log.md']
+          --- v2.74.0/sdd/kb/nbc-ativos/RULE_MAP.md
+          +++ agora/sdd/kb/nbc-ativos/RULE_MAP.md
+          @@ -7 +7 @@
+          -| R-1 | 2026-01-01 → sem termo final | Documento fictício LEI-1 · art. 1 · lei-ordinaria | confirmado | — | — | — | — | — |
+          +| R-1 | 2026-01-01 → sem termo final | Lei com o nome corrigido · art. 1 · lei-ordinaria | confirmado | — | — | — | — | — |
+          @@ -9 +9 @@
+          -| R-3 | 2026-01-01 → sem termo final | Documento fictício LEI-1 · art. 1 · lei-ordinaria | confirmado | — | — | — | — | — |
+          +| R-3 | 2026-01-01 → sem termo final | Lei com o nome corrigido · art. 1 · lei-ordinaria | confirmado | — | — | — | — | — |
+          --- v2.74.0/sdd/kb/nbc-ativos/fontes/CATALOGO.md
+          +++ agora/sdd/kb/nbc-ativos/fontes/CATALOGO.md
+          @@ -5 +5 @@
+          -| LEI-1 | Documento fictício LEI-1 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-1 | 2026-12-20 | — | — |
+          +| LEI-1 | Lei com o nome corrigido | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-1 | 2026-12-20 | — | — |
+          --- v2.74.0/sdd/kb/nbc-ativos/index.md
+          +++ agora/sdd/kb/nbc-ativos/index.md
+          @@ -20,0 +21 @@
+          +- fontes/CATALOGO.md — 2027-02-03 (ingerir)
+          --- v2.74.0/sdd/kb/nbc-ativos/log.md
+          +++ agora/sdd/kb/nbc-ativos/log.md
+          @@ -9 +9 @@
+          -- arquivos: rules/R-1.md, index.md
+          +- arquivos: rules/R-1.md, fontes/CATALOGO.md, RULE_MAP.md, index.md
+          @@ -10,0 +11 @@
+          +- atos trocados: LEI-1 (linha do catálogo 546c838df3956493c7b15d877252b07dab09c000acca88462611e236cb7d04d3 → 15990a054f8120c2b792ec0f4ba1effae52bc3b3a0c7a95260f809924a7739be)
+  [sdd-rtc-review] linha_da_lei_mudou: regra sem apoio/conflito/ato cuja lei teve a linha do catálogo mudada na base mãe (sem ficha)
+    ok    linha-lei: saída de instalar
+    ok    linha-lei: saída de novidades
+    ok    linha-lei: saída de decidir R-1 trazer
+    FALHA linha-lei: saída de novidades
+          ANTES (0, '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 3 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n')
+          AGORA (0, '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n')
+    FALHA linha-lei: arquivos iguais
+          ['sdd/kb/rtc-legislacao/RULE_MAP.md', 'sdd/kb/rtc-legislacao/fontes/CATALOGO.md', 'sdd/kb/rtc-legislacao/index.md', 'sdd/kb/rtc-legislacao/log.md']
+          --- v2.74.0/sdd/kb/rtc-legislacao/RULE_MAP.md
+          +++ agora/sdd/kb/rtc-legislacao/RULE_MAP.md
+          @@ -7 +7 @@
+          -| R-1 | 2026-01-01 → sem termo final | Documento fictício LEI-1 · art. 1 · lei-ordinaria | confirmado | — | — | — | — | — |
+          +| R-1 | 2026-01-01 → sem termo final | Lei com o nome corrigido · art. 1 · lei-ordinaria | confirmado | — | — | — | — | — |
+          @@ -9 +9 @@
+          -| R-3 | 2026-01-01 → sem termo final | Documento fictício LEI-1 · art. 1 · lei-ordinaria | confirmado | — | — | — | — | — |
+          +| R-3 | 2026-01-01 → sem termo final | Lei com o nome corrigido · art. 1 · lei-ordinaria | confirmado | — | — | — | — | — |
+          --- v2.74.0/sdd/kb/rtc-legislacao/fontes/CATALOGO.md
+          +++ agora/sdd/kb/rtc-legislacao/fontes/CATALOGO.md
+          @@ -5 +5 @@
+          -| LEI-1 | Documento fictício LEI-1 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-1 | 2026-12-20 | — | — |
+          +| LEI-1 | Lei com o nome corrigido | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-1 | 2026-12-20 | — | — |
+          --- v2.74.0/sdd/kb/rtc-legislacao/index.md
+          +++ agora/sdd/kb/rtc-legislacao/index.md
+          @@ -20,0 +21 @@
+          +- fontes/CATALOGO.md — 2027-02-03 (ingerir)
+          --- v2.74.0/sdd/kb/rtc-legislacao/log.md
+          +++ agora/sdd/kb/rtc-legislacao/log.md
+          @@ -9 +9 @@
+          -- arquivos: rules/R-1.md, index.md
+          +- arquivos: rules/R-1.md, fontes/CATALOGO.md, RULE_MAP.md, index.md
+          @@ -10,0 +11 @@
+          +- atos trocados: LEI-1 (linha do catálogo 546c838df3956493c7b15d877252b07dab09c000acca88462611e236cb7d04d3 → 15990a054f8120c2b792ec0f4ba1effae52bc3b3a0c7a95260f809924a7739be)
+  [sdd-nbc-review] linha_da_lei_editada: igual, e o aluno tinha editado a linha da lei
+    ok    linha-lei-editada: saída de instalar
+    ok    linha-lei-editada: saída de novidades
+    FALHA linha-lei-editada: saída de decidir R-1 trazer
+          ANTES (0, '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n')
+          AGORA (0, '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\n  → ⚠️ LEI-1: você mudou a linha dele em fontes/CATALOGO.md de nbc-ativos; ela ficou como está → compare com a versão da skill pela sdd-kb\nRESULTADO: REGRA TRAZIDA — R-1\n')
+    ok    linha-lei-editada: saída de novidades
+    ok    linha-lei-editada: arquivos iguais
+  [sdd-rtc-review] linha_da_lei_editada: igual, e o aluno tinha editado a linha da lei
+    ok    linha-lei-editada: saída de instalar
+    ok    linha-lei-editada: saída de novidades
+    FALHA linha-lei-editada: saída de decidir R-1 trazer
+          ANTES (0, '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n')
+          AGORA (0, '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\n  → ⚠️ LEI-1: você mudou a linha dele em fontes/CATALOGO.md de rtc-legislacao; ela ficou como está → compare com a versão da skill pela sdd-kb\nRESULTADO: REGRA TRAZIDA — R-1\n')
+    ok    linha-lei-editada: saída de novidades
+    ok    linha-lei-editada: arquivos iguais
+RESULTADO: 5 conferência(s) com falha
+exit=1

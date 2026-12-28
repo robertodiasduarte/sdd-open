@@ -1,0 +1,59 @@
+$ python3 <tmp>/f.py
+# AT-010 e AT-011
+[Nbc] AT-010: fonte ausente, nome fora da forma, ficha fora de UTF-8, links, texto que é dado
+  OK    Nbc · fonte que a semente não tem é dita · observado: ["  → ⚠️ a sdd-kb recusaria a base nbc-ativos: rules/R-1.md: apoio 'SC-2' not in fontes/CATALOGO.md — catalog the source first", '  → → decida em seguida o que ainda está em `nbc_review.py novidades <raiz>`, ou acerte a base com a sdd-kb', 'RESULTADO: REGRA TRAZIDA — R-1']
+  OK    Nbc · nome '../../../fora': dito, nada fora da base · observado: (64, 64, 64, [], ['→ caminho recusado na semente: nbc-ativos/fontes/fichas/../../../fora.md', '  → nada foi gravado; reinstale a skill', 'RESULTADO: SEMENTE FORA DA FORMA'])
+  OK    Nbc · nome 'a b': dito, nada fora da base · observado: (0, 0, 1, [], ['→ ✅ R-1 trazida para nbc-ativos; log e índice anotados.', '  → a decisão ficou em sdd/NBC_SEMENTE.md', 'RESULTADO: REGRA TRAZIDA — R-1'])
+  OK    Nbc · nome 'x/../../y': dito, nada fora da base · observado: (64, 64, 64, [], ['→ caminho recusado na semente: nbc-ativos/fontes/fichas/x/../../y.md', '  → nada foi gravado; reinstale a skill', 'RESULTADO: SEMENTE FORA DA FORMA'])
+  OK    Nbc · ato sozinho, ficha é link: recusa, sem erro do Python, nada fora · observado: (1, ['→ sdd/kb/nbc-ativos/fontes/fichas/DEC-1.md aponta para fora da base nbc-ativos (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado'])
+  OK    Nbc · regra, ficha é link: nada fora da base · observado: (1, ['→ sdd/kb/nbc-ativos/fontes/fichas/DEC-1.md aponta para fora da base nbc-ativos (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado', 'RESULTADO: DECISÃO NÃO GRAVADA'])
+  OK    Nbc · ato sozinho, fichas é link: recusa, sem erro do Python, nada fora · observado: (1, ['→ sdd/kb/nbc-ativos/fontes/fichas/DEC-1.md aponta para fora da base nbc-ativos (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado'])
+  OK    Nbc · regra, fichas é link: nada fora da base · observado: (1, ['→ sdd/kb/nbc-ativos/fontes/fichas/DEC-1.md aponta para fora da base nbc-ativos (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado', 'RESULTADO: DECISÃO NÃO GRAVADA'])
+  OK    Nbc · ato sozinho, fontes é link: recusa, sem erro do Python, nada fora · observado: (1, ['→ sdd/kb/nbc-ativos/fontes/fichas/DEC-1.md aponta para fora da base nbc-ativos (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado'])
+  OK    Nbc · regra, fontes é link: nada fora da base · observado: (1, ['→ sdd/kb/nbc-ativos/fontes/fichas/DEC-1.md aponta para fora da base nbc-ativos (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado', 'RESULTADO: DECISÃO NÃO GRAVADA'])
+  OK    Nbc · ato sozinho, ficha cp1252: recusa, sem erro do Python, nada fora · observado: (1, ['→ a sua ficha nbc-ativos/fontes/fichas/DEC-1.md não está em UTF-8: salve-o como UTF-8: corrija-a para ver a novidade dela', '  → nada foi gravado'])
+  OK    Nbc · regra, ficha cp1252: nada fora da base · observado: (0, ['→ ✅ R-1 trazida para nbc-ativos; log e índice anotados.', '  → a decisão ficou em sdd/NBC_SEMENTE.md', '  → ⚠️ DEC-1: a sua ficha nbc-ativos/fontes/fichas/DEC-1.md não está em UTF-8: salve-o como UTF-8; ela ficou como está'])
+  OK    Nbc · ato sozinho, ficha sem leitura: recusa, sem erro do Python, nada fora · observado: (1, ['→ a sua ficha nbc-ativos/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum: corrija-a para ver a novidade dela', '  → nada foi gravado'])
+  OK    Nbc · regra, ficha sem leitura: nada fora da base · observado: (0, ['→ ✅ R-1 trazida para nbc-ativos; log e índice anotados.', '  → a decisão ficou em sdd/NBC_SEMENTE.md', '  → ⚠️ DEC-1: a sua ficha nbc-ativos/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum; ela ficou como está'])
+  OK    Nbc · ato sozinho, ficha é pasta: recusa, sem erro do Python, nada fora · observado: (1, ['→ a sua ficha nbc-ativos/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum: corrija-a para ver a novidade dela', '  → nada foi gravado'])
+  OK    Nbc · regra, ficha é pasta: nada fora da base · observado: (0, ['→ ✅ R-1 trazida para nbc-ativos; log e índice anotados.', '  → a decisão ficou em sdd/NBC_SEMENTE.md', '  → ⚠️ DEC-1: a sua ficha nbc-ativos/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum; ela ficou como está'])
+  OK    Nbc · ato sozinho, catálogo é link: recusa, sem erro do Python, nada fora · observado: (1, ['→ sdd/kb/nbc-ativos/fontes/CATALOGO.md aponta para fora da base nbc-ativos (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado'])
+  OK    Nbc · regra, catálogo é link: nada fora da base · observado: (1, ['→ sdd/kb/nbc-ativos/fontes/CATALOGO.md aponta para fora da base nbc-ativos (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado', 'RESULTADO: DECISÃO NÃO GRAVADA'])
+[Nbc] AT-010: o texto da ficha é dado: controle, injeção, linha que imita decisão
+  OK    Nbc · sem controle, recomendação pelo estado, 0 arquivos
+  OK    Nbc · texto editado com linha que imita decisão não vira decisão; nova versão volta
+  OK    Nbc · v3 aparece
+[Nbc] AT-011: histórico, 2 gerações iguais, linha que nunca mudou fora
+  OK    Nbc · 3 versões de cada, sem linha de lei
+  OK    Nbc · 2ª geração igual
+[Nbc] Canto 9: o trazer cai, a skill é atualizada (outra versão do ato) e o trazer é refeito
+  FALHA Nbc · o 'depois' do log é o que ficou na base · observado: a ficha é a v3: True
+[Rtc] AT-010: fonte ausente, nome fora da forma, ficha fora de UTF-8, links, texto que é dado
+  OK    Rtc · fonte que a semente não tem é dita · observado: ["  → ⚠️ a sdd-kb recusaria a base rtc-legislacao: rules/R-1.md: apoio 'SC-2' not in fontes/CATALOGO.md — catalog the source first", '  → → decida em seguida o que ainda está em `rtc_review.py novidades <raiz>`, ou acerte a base com a sdd-kb', 'RESULTADO: REGRA TRAZIDA — R-1']
+  OK    Rtc · nome '../../../fora': dito, nada fora da base · observado: (64, 64, 64, [], ['→ caminho recusado na semente: rtc-legislacao/fontes/fichas/../../../fora.md', '  → nada foi gravado; reinstale a skill', 'RESULTADO: SEMENTE FORA DA FORMA'])
+  OK    Rtc · nome 'a b': dito, nada fora da base · observado: (0, 0, 1, [], ['→ ✅ R-1 trazida para rtc-legislacao; log e índice anotados.', '  → a decisão ficou em sdd/RTC_SEMENTE.md', 'RESULTADO: REGRA TRAZIDA — R-1'])
+  OK    Rtc · nome 'x/../../y': dito, nada fora da base · observado: (64, 64, 64, [], ['→ caminho recusado na semente: rtc-legislacao/fontes/fichas/x/../../y.md', '  → nada foi gravado; reinstale a skill', 'RESULTADO: SEMENTE FORA DA FORMA'])
+  OK    Rtc · ato sozinho, ficha é link: recusa, sem erro do Python, nada fora · observado: (1, ['→ sdd/kb/rtc-legislacao/fontes/fichas/DEC-1.md aponta para fora da base rtc-legislacao (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado'])
+  OK    Rtc · regra, ficha é link: nada fora da base · observado: (1, ['→ sdd/kb/rtc-legislacao/fontes/fichas/DEC-1.md aponta para fora da base rtc-legislacao (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado', 'RESULTADO: DECISÃO NÃO GRAVADA'])
+  OK    Rtc · ato sozinho, fichas é link: recusa, sem erro do Python, nada fora · observado: (1, ['→ sdd/kb/rtc-legislacao/fontes/fichas/DEC-1.md aponta para fora da base rtc-legislacao (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado'])
+  OK    Rtc · regra, fichas é link: nada fora da base · observado: (1, ['→ sdd/kb/rtc-legislacao/fontes/fichas/DEC-1.md aponta para fora da base rtc-legislacao (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado', 'RESULTADO: DECISÃO NÃO GRAVADA'])
+  OK    Rtc · ato sozinho, fontes é link: recusa, sem erro do Python, nada fora · observado: (1, ['→ sdd/kb/rtc-legislacao/fontes/fichas/DEC-1.md aponta para fora da base rtc-legislacao (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado'])
+  OK    Rtc · regra, fontes é link: nada fora da base · observado: (1, ['→ sdd/kb/rtc-legislacao/fontes/fichas/DEC-1.md aponta para fora da base rtc-legislacao (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado', 'RESULTADO: DECISÃO NÃO GRAVADA'])
+  OK    Rtc · ato sozinho, ficha cp1252: recusa, sem erro do Python, nada fora · observado: (1, ['→ a sua ficha rtc-legislacao/fontes/fichas/DEC-1.md não está em UTF-8: salve-o como UTF-8: corrija-a para ver a novidade dela', '  → nada foi gravado'])
+  OK    Rtc · regra, ficha cp1252: nada fora da base · observado: (0, ['→ ✅ R-1 trazida para rtc-legislacao; log e índice anotados.', '  → a decisão ficou em sdd/RTC_SEMENTE.md', '  → ⚠️ DEC-1: a sua ficha rtc-legislacao/fontes/fichas/DEC-1.md não está em UTF-8: salve-o como UTF-8; ela ficou como está'])
+  OK    Rtc · ato sozinho, ficha sem leitura: recusa, sem erro do Python, nada fora · observado: (1, ['→ a sua ficha rtc-legislacao/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum: corrija-a para ver a novidade dela', '  → nada foi gravado'])
+  OK    Rtc · regra, ficha sem leitura: nada fora da base · observado: (0, ['→ ✅ R-1 trazida para rtc-legislacao; log e índice anotados.', '  → a decisão ficou em sdd/RTC_SEMENTE.md', '  → ⚠️ DEC-1: a sua ficha rtc-legislacao/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum; ela ficou como está'])
+  OK    Rtc · ato sozinho, ficha é pasta: recusa, sem erro do Python, nada fora · observado: (1, ['→ a sua ficha rtc-legislacao/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum: corrija-a para ver a novidade dela', '  → nada foi gravado'])
+  OK    Rtc · regra, ficha é pasta: nada fora da base · observado: (0, ['→ ✅ R-1 trazida para rtc-legislacao; log e índice anotados.', '  → a decisão ficou em sdd/RTC_SEMENTE.md', '  → ⚠️ DEC-1: a sua ficha rtc-legislacao/fontes/fichas/DEC-1.md não abre: ela tem de ser um arquivo comum; ela ficou como está'])
+  OK    Rtc · ato sozinho, catálogo é link: recusa, sem erro do Python, nada fora · observado: (1, ['→ sdd/kb/rtc-legislacao/fontes/CATALOGO.md aponta para fora da base rtc-legislacao (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado'])
+  OK    Rtc · regra, catálogo é link: nada fora da base · observado: (1, ['→ sdd/kb/rtc-legislacao/fontes/CATALOGO.md aponta para fora da base rtc-legislacao (pasta ou arquivo que é link)', '  → → troque o link por uma pasta comum e rode de novo; nada foi gravado', 'RESULTADO: DECISÃO NÃO GRAVADA'])
+[Rtc] AT-010: o texto da ficha é dado: controle, injeção, linha que imita decisão
+  OK    Rtc · sem controle, recomendação pelo estado, 0 arquivos
+  OK    Rtc · texto editado com linha que imita decisão não vira decisão; nova versão volta
+  OK    Rtc · v3 aparece
+[Rtc] AT-011: histórico, 2 gerações iguais, linha que nunca mudou fora
+  OK    Rtc · 3 versões de cada, sem linha de lei
+  OK    Rtc · 2ª geração igual
+[Rtc] Canto 9: o trazer cai, a skill é atualizada (outra versão do ato) e o trazer é refeito
+  FALHA Rtc · o 'depois' do log é o que ficou na base · observado: a ficha é a v3: True
+TOTAL: 48 passos, 2 falha(s)

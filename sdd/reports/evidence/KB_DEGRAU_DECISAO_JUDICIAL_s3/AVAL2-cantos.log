@@ -1,0 +1,240 @@
+$ REPO=<projeto> python3 -B p6.py; REPO=<projeto> python3 -B p7.py   # cantos: S1 a S10
+
+===== nbc =====
+-- S1 nome de ficha fora da forma: o decidir diz?
+   [decidir exit 0]
+     | → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
+     |   → a decisão ficou em sdd/NBC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   [validador exit 2]
+     | FAIL: fontes/CATALOGO.md: a b: decisao-judicial without fontes/fichas/a b.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+-- S2 solução com ficha vira orientação sem ficha, sozinha: aluno avisado?
+   [novidades]
+     | → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada
+     | RESULTADO: SEM NOVIDADES
+   [decidir exit 1]
+     | → nbc-ativos/fontes/fichas/SC-1.md não está na lista das novidades desta semente
+     |   → → rode nbc_review.py novidades <raiz> e use um id da lista
+     |   → nada foi gravado
+     | RESULTADO: DECISÃO NÃO GRAVADA
+-- S3 a vinculada muda de tipo e a que a repete muda, ambas sozinhas
+   [novidades]
+     | ficha 1 de 2 · nbc-ativos · nbc-ativos/fontes/fichas/SC-1.md — Documento SC-1
+     |   Recomendada: trazer
+     | ficha 2 de 2 · nbc-ativos · nbc-ativos/fontes/fichas/SC-2.md — Documento SC-2
+     |   Recomendada: trazer
+   [decidir SC-2 exit 0]
+     | → ✅ nbc-ativos/fontes/fichas/SC-2.md trazida para nbc-ativos; log e índice anotados.
+     |   → a decisão ficou em sdd/NBC_SEMENTE.md
+     | RESULTADO: FICHA DO ATO TRAZIDA — nbc-ativos/fontes/fichas/SC-2.md
+   validador: 2 ["FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats"]
+   depois da SC-1: decidir 0 validador 0
+-- S4 fonte doutrina que vira lei, regra passa a confirmado
+   [doutrina: decidir exit 0]
+     | → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
+     |   → a decisão ficou em sdd/NBC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   validador: 2 ['FAIL: rules/R-1.md: status confirmado rests on a doutrina source (F-1) — confirm it in a normative source or mark it nao-confirmado']
+   [orientacao-oficial: decidir exit 0]
+     | → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
+     |   → a decisão ficou em sdd/NBC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   validador: 0 []
+-- S5 conflito cita regra que o aluno não tem
+   [decidir exit 0]
+     | → ✅ R-7 trazida para nbc-ativos; log e índice anotados.
+     |   → a decisão ficou em sdd/NBC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-7
+   validador: 2 ["FAIL: rules/R-7.md: conflito_com 'R-8' is neither a rule nor a catalogued source"]
+   depois da R-8: 0
+-- S6 regra passa a confirmado apoiada em ficha que o aluno editou
+   [decidir exit 0]
+     | → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
+     |   → a decisão ficou em sdd/NBC_SEMENTE.md
+     |   → ⚠️ SC-1: você mudou a ficha deste ato; ela ficou como está → decida o ato em `nbc_review.py novidades <raiz>`
+     | RESULTADO: REGRA TRAZIDA — R-1
+   validador: 2 ['FAIL: rules/R-1.md: status confirmado rests on SC-1 (vincula partes, situacao vigente) — mark it premissa']
+   depois do ato: 0 0
+-- S7 par (substitui) com ato e orientação de duas regras pendentes
+  OK    a ficha do par lista os atos das duas regras
+  OK    par traz os dois atos
+  OK    par: validate_kb.py sai 0
+  OK    R-2: PR-1 já está na base
+  OK    R-2 não troca de novo
+  OK    R-2: validate_kb.py sai 0
+-- S8 Windows: base inteira em CRLF, id entre crases, orientação sozinha
+  OK    CRLF não é novidade
+  OK    CRLF não é edição
+  OK    só a linha troca, com CRLF
+  OK    CRLF: validate_kb.py sai 0
+-- S9 orientação editada pelo aluno; retirada da semente; nunca citada; decidir a que não mudou
+   aluno editou e a semente não mudou → item: True ['  Recomendada: adiar (você mudou: compare com calma)']
+  OK    orientação do catálogo sem regra que a cite também é item
+  OK    a que o catálogo dele não tem não é item
+  OK    editada: recomenda adiar
+  OK    linha do aluno guardada
+   [decidir PR-3 (não está na base) exit 1]
+     | → nbc-ativos/fontes/fichas/PR-3.md não está na lista das novidades desta semente
+     |   → → rode nbc_review.py novidades <raiz> e use um id da lista
+     |   → nada foi gravado
+     | RESULTADO: DECISÃO NÃO GRAVADA
+
+===== rtc =====
+-- S1 nome de ficha fora da forma: o decidir diz?
+   [decidir exit 0]
+     | → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.
+     |   → a decisão ficou em sdd/RTC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   [validador exit 2]
+     | FAIL: fontes/CATALOGO.md: a b: decisao-judicial without fontes/fichas/a b.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+-- S2 solução com ficha vira orientação sem ficha, sozinha: aluno avisado?
+   [novidades]
+     | → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada
+     |   → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.
+     | RESULTADO: SEM NOVIDADES
+   [decidir exit 1]
+     | → rtc-legislacao/fontes/fichas/SC-1.md não está na lista das novidades desta semente
+     |   → → rode rtc_review.py novidades <raiz> e use um id da lista
+     |   → nada foi gravado
+     | RESULTADO: DECISÃO NÃO GRAVADA
+-- S3 a vinculada muda de tipo e a que a repete muda, ambas sozinhas
+   [novidades]
+     | ficha 1 de 2 · rtc-legislacao · rtc-legislacao/fontes/fichas/SC-1.md — Documento SC-1
+     |   Recomendada: trazer
+     | ficha 2 de 2 · rtc-legislacao · rtc-legislacao/fontes/fichas/SC-2.md — Documento SC-2
+     |   Recomendada: trazer
+   [decidir SC-2 exit 0]
+     | → ✅ rtc-legislacao/fontes/fichas/SC-2.md trazida para rtc-legislacao; log e índice anotados.
+     |   → a decisão ficou em sdd/RTC_SEMENTE.md
+     | RESULTADO: FICHA DO ATO TRAZIDA — rtc-legislacao/fontes/fichas/SC-2.md
+   validador: 2 ["FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats"]
+   depois da SC-1: decidir 0 validador 0
+-- S4 fonte doutrina que vira lei, regra passa a confirmado
+   [doutrina: decidir exit 0]
+     | → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.
+     |   → a decisão ficou em sdd/RTC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   validador: 2 ['FAIL: rules/R-1.md: status confirmado rests on a doutrina source (F-1) — confirm it in a normative source or mark it nao-confirmado']
+   [orientacao-oficial: decidir exit 0]
+     | → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.
+     |   → a decisão ficou em sdd/RTC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   validador: 0 []
+-- S5 conflito cita regra que o aluno não tem
+   [decidir exit 0]
+     | → ✅ R-7 trazida para rtc-legislacao; log e índice anotados.
+     |   → a decisão ficou em sdd/RTC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-7
+   validador: 2 ["FAIL: rules/R-7.md: conflito_com 'R-8' is neither a rule nor a catalogued source"]
+   depois da R-8: 0
+-- S6 regra passa a confirmado apoiada em ficha que o aluno editou
+   [decidir exit 0]
+     | → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.
+     |   → a decisão ficou em sdd/RTC_SEMENTE.md
+     |   → ⚠️ SC-1: você mudou a ficha deste ato; ela ficou como está → decida o ato em `rtc_review.py novidades <raiz>`
+     | RESULTADO: REGRA TRAZIDA — R-1
+   validador: 2 ['FAIL: rules/R-1.md: status confirmado rests on SC-1 (vincula partes, situacao vigente) — mark it premissa']
+   depois do ato: 0 0
+-- S7 par (substitui) com ato e orientação de duas regras pendentes
+  OK    a ficha do par lista os atos das duas regras
+  OK    par traz os dois atos
+  OK    par: validate_kb.py sai 0
+  OK    R-2: PR-1 já está na base
+  OK    R-2 não troca de novo
+  OK    R-2: validate_kb.py sai 0
+-- S8 Windows: base inteira em CRLF, id entre crases, orientação sozinha
+  OK    CRLF não é novidade
+  OK    CRLF não é edição
+  OK    só a linha troca, com CRLF
+  OK    CRLF: validate_kb.py sai 0
+-- S9 orientação editada pelo aluno; retirada da semente; nunca citada; decidir a que não mudou
+   aluno editou e a semente não mudou → item: True ['  Recomendada: adiar (você mudou: compare com calma)']
+  OK    orientação do catálogo sem regra que a cite também é item
+  OK    a que o catálogo dele não tem não é item
+  OK    editada: recomenda adiar
+  OK    linha do aluno guardada
+   [decidir PR-3 (não está na base) exit 1]
+     | → rtc-legislacao/fontes/fichas/PR-3.md não está na lista das novidades desta semente
+     |   → → rode rtc_review.py novidades <raiz> e use um id da lista
+     |   → nada foi gravado
+     | RESULTADO: DECISÃO NÃO GRAVADA
+TOTAL: 28 verificações, 0 falha(s)
+
+===== nbc =====
+-- S10 solução de consulta sem ficha na semente (o validador só avisa); o aluno escreveu a ficha, como o aviso pede; a semente muda só o nome e o link da linha
+   [validador, antes]
+     | WARN: fontes/CATALOGO.md: SC-1: solucao-de-consulta without fontes/fichas/SC-1.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+  OK    ficha do aluno=False: base passa antes
+   [novidades]
+     | ficha 1 de 1 · nbc-ativos · nbc-ativos/fontes/fichas/SC-1.md — Nome corrigido
+     |   Linha no seu catálogo: SC-1 Documento SC-1 solucao-de-consulta 2026 https://ex.invalid/SC-1 2026-12-20 — —
+     |   Linha na versão nova: SC-1 Nome corrigido solucao-de-consulta 2026 https://ex.invalid/novo 2026-12-20 — —
+     | RESULTADO: NOVIDADES — 1 item(ns) para decidir
+  OK    AT-007, ficha do aluno=False: a linha difere da semente, sem regra pendente ⇒ item próprio
+  OK    AT-008, ficha do aluno=False: a regra lista o ato
+   [decidir R-1]
+     | → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
+     |   → a decisão ficou em sdd/NBC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   linha trocada: True · validador 0
+  OK    ficha do aluno=True: base passa antes
+   [novidades]
+     | RESULTADO: SEM NOVIDADES
+  FALHA AT-007, ficha do aluno=True: a linha difere da semente, sem regra pendente ⇒ item próprio — 
+  FALHA AT-008, ficha do aluno=True: a regra lista o ato — 
+   [decidir R-1]
+     | → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
+     |   → a decisão ficou em sdd/NBC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   linha trocada: True · validador 0
+-- S2b solução com ficha publicada vira orientação oficial; nenhuma regra pendente
+  FALHA AT-007: o ato mudou de tipo e de nome ⇒ item próprio, ou ao menos aviso — RESULTADO: SEM NOVIDADES
+-- S3b a vinculada vem depois na ordem da lista: seguir a lista, trazendo o recomendado
+   SC-2 trazer: 0 · aviso: False · SC-9 recusada · validador: 2
+
+===== rtc =====
+-- S10 solução de consulta sem ficha na semente (o validador só avisa); o aluno escreveu a ficha, como o aviso pede; a semente muda só o nome e o link da linha
+   [validador, antes]
+     | WARN: fontes/CATALOGO.md: SC-1: solucao-de-consulta without fontes/fichas/SC-1.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+  OK    ficha do aluno=False: base passa antes
+   [novidades]
+     | ficha 1 de 1 · rtc-legislacao · rtc-legislacao/fontes/fichas/SC-1.md — Nome corrigido
+     |   Linha no seu catálogo: SC-1 Documento SC-1 solucao-de-consulta 2026 https://ex.invalid/SC-1 2026-12-20 — —
+     |   Linha na versão nova: SC-1 Nome corrigido solucao-de-consulta 2026 https://ex.invalid/novo 2026-12-20 — —
+     | RESULTADO: NOVIDADES — 1 item(ns) para decidir
+  OK    AT-007, ficha do aluno=False: a linha difere da semente, sem regra pendente ⇒ item próprio
+  OK    AT-008, ficha do aluno=False: a regra lista o ato
+   [decidir R-1]
+     | → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.
+     |   → a decisão ficou em sdd/RTC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   linha trocada: True · validador 0
+  OK    ficha do aluno=True: base passa antes
+   [novidades]
+     | RESULTADO: SEM NOVIDADES
+  FALHA AT-007, ficha do aluno=True: a linha difere da semente, sem regra pendente ⇒ item próprio — 
+  FALHA AT-008, ficha do aluno=True: a regra lista o ato — 
+   [decidir R-1]
+     | → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.
+     |   → a decisão ficou em sdd/RTC_SEMENTE.md
+     | RESULTADO: REGRA TRAZIDA — R-1
+   linha trocada: True · validador 0
+-- S2b solução com ficha publicada vira orientação oficial; nenhuma regra pendente
+  FALHA AT-007: o ato mudou de tipo e de nome ⇒ item próprio, ou ao menos aviso — RESULTADO: SEM NOVIDADES
+-- S3b a vinculada vem depois na ordem da lista: seguir a lista, trazendo o recomendado
+   SC-2 trazer: 0 · aviso: False · SC-9 recusada · validador: 2
+
+===== nbc, v2.74.0: o mesmo já acontecia? =====
+   S4 doutrina → lei: decidir 0 validador 2
+   S5 conflito com regra ausente: decidir 0 validador 2
+
+===== rtc, v2.74.0: o mesmo já acontecia? =====
+   S4 doutrina → lei: decidir 0 validador 2
+   S5 conflito com regra ausente: decidir 0 validador 2
+TOTAL: 14 verificações, 6 falha(s)
+  ✗ AT-007, ficha do aluno=True: a linha difere da semente, sem regra pendente ⇒ item próprio
+  ✗ AT-008, ficha do aluno=True: a regra lista o ato
+  ✗ AT-007: o ato mudou de tipo e de nome ⇒ item próprio, ou ao menos aviso
+  ✗ AT-007, ficha do aluno=True: a linha difere da semente, sem regra pendente ⇒ item próprio
+  ✗ AT-008, ficha do aluno=True: a regra lista o ato
+  ✗ AT-007: o ato mudou de tipo e de nome ⇒ item próprio, ou ao menos aviso

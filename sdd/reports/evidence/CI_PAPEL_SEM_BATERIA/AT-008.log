@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_release_workflow.py
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 15.230s
+
+OK
+[exit=0]

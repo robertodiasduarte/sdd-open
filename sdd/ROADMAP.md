@@ -490,7 +490,7 @@ corte: v2.31.1
 
 ## F93 Jurisprudência, CARF, soluções de consulta e FAQ oficial nas bases normativas
 - features: KB_DEGRAU_DECISAO_JUDICIAL
-- proxima: conferir a Release da v2.74.0 (s2, modo Pesquisar, já na main com a tag); depois, /sdd-define da s3 (motor dos revisores NBC e RTC), pelo plano em sdd/anexos/F93/plano-atos-interpretativos.md
+- proxima: /sdd-define da s4 (correção das bases RTC e atualização da base NBC), só até o DEFINE com a lista item por item para o Roberto decidir, pelo prompt de retomada da ficha HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL; a s3 saiu na v2.75.0. A base IRPF é atualizada na F103
 - por que: a sdd-kb só cataloga norma: decisão judicial, CARF e FAQ não têm tipo, solução de consulta superada passa por certa, decisão provisória fica como confirmado (caso real: STF, ADI 8.053 e 8.071, catalogada como constituicao) e nenhum passo da skill pesquisa os atos
 - prioridade: alta
 - esforco: girafa
@@ -541,7 +541,7 @@ corte: v2.31.1
 ## F103 Revisor do IRPF no DEFINE (sdd-irpf-review)
 - features: SDD_IRPF
 - branch: kb-irpf
-- proxima: na worktree kb-irpf, fazer Define, Design e Build da s1; a base só publica depois da s3 da F93
+- proxima: esperar a s3 da F93; depois, passar a base pelo modo Pesquisar, refazer as 4 conferências, publicar a s1 e fazer o Design da s2 (DEFINE pronto na branch kb-irpf)
 - por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
 - esforco: elefante
 - depois de: F93
@@ -549,8 +549,16 @@ corte: v2.31.1
 ## F104 Conferência do main não roda em commit só de roadmap
 - features: CI_PAPEL_SEM_BATERIA
 - branch: ci-papel-sem-bateria
-- proxima: /sdd-new-session e /sdd-define; escolher entre pular o publish-gate em commit só de papel (sdd/ROADMAP.md, sdd/fatias, sdd/decisoes, sdd/anexos, sdd/frentes) e cancelar a execução antiga do main quando chega uma nova; conferir antes a F99 e o release.yml, que usam o mesmo workflow
 - por que: em 27/12 14 pushes de roadmap (F93 e F103) dispararam 14 publish-gate de cerca de 18 tarefas cada, ocuparam a cota de jobs da conta e seguraram o deploy do site da RDD por mais de 20 minutos; 13 foram canceladas à mão
 - apetite: 4 h
+- prioridade: alta
+- esforco: formiga
+- decisao: encerrada 2026-12-28, Push só de papel da fila passou de 18 tarefas para 2 no GitHub; código continua com a bateria inteira. Publicada na main em bd92aabd, sem tag.
+
+## F105 Grupo lento de testes do Windows longe do teto de tempo
+- features: TETO_TESTES_WINDOWS
+- proxima: /sdd-new-session e /sdd-define: medir os grupos acima de 400 s no Windows e dividir os lentos pelo GRUPO_DA_CLASSE
+- por que: um grupo de testes leva até 569 s de um teto de 600 s no Windows; estourou em 28/12 sem teste reprovado e pode segurar a publicação de uma versão
+- apetite: 2 h
 - prioridade: alta
 - esforco: formiga

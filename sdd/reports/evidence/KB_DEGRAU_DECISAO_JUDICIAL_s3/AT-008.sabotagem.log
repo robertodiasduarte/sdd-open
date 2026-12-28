@@ -1,0 +1,51 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at008_
+# sabotagem: scripts/motor_revisao.py: «dono.setdefault(f"{x['base']}/fontes/fichas/{fid}.md", item["id"])» → «pass» (cópia de HEAD 536b4e4f)
+# sem a sabotagem: exit 0
+...FF...FF
+======================================================================
+FAIL: test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha (test_f93_trazer_ficha.Nbc.test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.RnN7cn/copia/tests/test_f93_trazer_ficha.py", line 942, in test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ✅ nbc-ativos/fontes/fichas/DEC-1.md trazida para nbc-ativos; log e índice anotados.
+  → a decisão ficou em sdd/NBC_SEMENTE.md
+RESULTADO: FICHA DO ATO TRAZIDA — nbc-ativos/fontes/fichas/DEC-1.md
+
+
+======================================================================
+FAIL: test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra (test_f93_trazer_ficha.Nbc.test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.RnN7cn/copia/tests/test_f93_trazer_ficha.py", line 919, in test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra
+    self.assertNotIn(self.iid("PR-1"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'nbc-ativos/fontes/fichas/PR-1.md' unexpectedly found in 'ℹ️ a semente da sdd-nbc-review 1.3.0 traz 2 item(ns) para decidir (1 regra(s) · 1 ficha(s) de ato); a sua base não foi alterada.\n\nregra 1 de 2 · nbc-ativos · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Ato: PR-1 — Perguntas com o nome novo · orientação oficial, sem ficha · atualizado, vem junto\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da regra R-1.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\nficha 2 de 2 · nbc-ativos · nbc-ativos/fontes/fichas/PR-1.md — Perguntas com o nome novo\n  Tipo: mudada\n  Editada por você: não\n  Este ato não tem ficha; muda só a linha do catálogo.\n  Linha no seu catálogo: PR-1 Documento fictício PR-1 orientacao-oficial 2026 https://exemplo.invalid/PR-1 2026-12-20 — —\n  Linha na versão nova: PR-1 Perguntas com o nome novo orientacao-oficial 2026 https://exemplo.invalid/PR-1 2026-12-20 — —\n  Regras da sua base que citam este ato: R-1\n  Recomendada: trazer\n  Decida: nbc_review.py decidir <raiz> nbc-ativos/fontes/fichas/PR-1.md trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>\n  A skill recomenda; o contador decide e responde.\n\n  → decida um por vez: nbc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]\nRESULTADO: NOVIDADES — 2 item(ns) para decidir\n'
+
+======================================================================
+FAIL: test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha (test_f93_trazer_ficha.Rtc.test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.RnN7cn/copia/tests/test_f93_trazer_ficha.py", line 942, in test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ✅ rtc-legislacao/fontes/fichas/DEC-1.md trazida para rtc-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/RTC_SEMENTE.md
+RESULTADO: FICHA DO ATO TRAZIDA — rtc-legislacao/fontes/fichas/DEC-1.md
+
+
+======================================================================
+FAIL: test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra (test_f93_trazer_ficha.Rtc.test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.RnN7cn/copia/tests/test_f93_trazer_ficha.py", line 919, in test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra
+    self.assertNotIn(self.iid("PR-1"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'rtc-legislacao/fontes/fichas/PR-1.md' unexpectedly found in 'ℹ️ a semente da sdd-rtc-review 1.3.0 traz 2 item(ns) para decidir (1 regra(s) · 0 família(s) · 0 tabela(s) · 1 ficha(s) de ato); a sua base não foi alterada.\n\nregra 1 de 2 · rtc-legislacao · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Ato: PR-1 — Perguntas com o nome novo · orientação oficial, sem ficha · atualizado, vem junto\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da regra R-1.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\nficha 2 de 2 · rtc-legislacao · rtc-legislacao/fontes/fichas/PR-1.md — Perguntas com o nome novo\n  Tipo: mudada\n  Editada por você: não\n  Este ato não tem ficha; muda só a linha do catálogo.\n  Linha no seu catálogo: PR-1 Documento fictício PR-1 orientacao-oficial 2026 https://exemplo.invalid/PR-1 2026-12-20 — —\n  Linha na versão nova: PR-1 Perguntas com o nome novo orientacao-oficial 2026 https://exemplo.invalid/PR-1 2026-12-20 — —\n  Regras da sua base que citam este ato: R-1\n  Recomendada: trazer\n  Decida: rtc_review.py decidir <raiz> rtc-legislacao/fontes/fichas/PR-1.md trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>\n  A skill recomenda; o contador decide e responde.\n\nℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\n  → decida um por vez: rtc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]\nRESULTADO: NOVIDADES — 2 item(ns) para decidir\n'
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.319s
+
+FAILED (failures=4)
+[exit=1]

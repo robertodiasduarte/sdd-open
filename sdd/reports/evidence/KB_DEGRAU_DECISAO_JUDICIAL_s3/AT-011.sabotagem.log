@@ -1,0 +1,45 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at011_
+# sabotagem: scripts/motor_revisao.py: «if len(shas) > 1:» → «if True:» (cópia de HEAD 536b4e4f)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_f93s3_at011_historico_das_fichas_e_das_linhas (test_f93_trazer_ficha.Nbc.test_f93s3_at011_historico_das_fichas_e_das_linhas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.v4Yodm/copia/tests/test_f93_trazer_ficha.py", line 1287, in test_f93s3_at011_historico_das_fichas_e_das_linhas
+    self.assertEqual([k for k in hist() if k.startswith(cat)], [])   # linha que nunca mudou não ganha entrada
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-ativos/fontes/CATALOGO.md:DEC-1', 'n[70 chars]I-2'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'nbc-ativos/fontes/CATALOGO.md:DEC-1'
+
++ []
+- ['nbc-ativos/fontes/CATALOGO.md:DEC-1',
+-  'nbc-ativos/fontes/CATALOGO.md:LEI-1',
+-  'nbc-ativos/fontes/CATALOGO.md:LEI-2']
+
+======================================================================
+FAIL: test_f93s3_at011_historico_das_fichas_e_das_linhas (test_f93_trazer_ficha.Rtc.test_f93s3_at011_historico_das_fichas_e_das_linhas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.v4Yodm/copia/tests/test_f93_trazer_ficha.py", line 1287, in test_f93s3_at011_historico_das_fichas_e_das_linhas
+    self.assertEqual([k for k in hist() if k.startswith(cat)], [])   # linha que nunca mudou não ganha entrada
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['rtc-legislacao/fontes/CATALOGO.md:DEC-1'[82 chars]I-2'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'rtc-legislacao/fontes/CATALOGO.md:DEC-1'
+
++ []
+- ['rtc-legislacao/fontes/CATALOGO.md:DEC-1',
+-  'rtc-legislacao/fontes/CATALOGO.md:LEI-1',
+-  'rtc-legislacao/fontes/CATALOGO.md:LEI-2']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.570s
+
+FAILED (failures=2)
+[exit=1]

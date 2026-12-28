@@ -1,0 +1,39 @@
+$ cd tests && SDD_TEST_BASH=/bin/bash /usr/bin/python3 -B -m unittest -k test_at002_ test_f104_papel_sem_bateria
+# sabotagem: .github/workflows/publish-gate.yml: «run: bash sdd/bin/docs-varredura.sh .» → «run: bash sdd/bin/docs-varredura.sh --help» (cópia de HEAD 0cc9b11f)
+# sem a sabotagem: exit 0
+.
+======================================================================
+FAIL: test_at002_segredo_ou_cpf_em_papel_deixa_a_varredura_vermelha (test_f104_papel_sem_bateria.Varredura) [CPF]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 340, in test_at002_segredo_ou_cpf_em_papel_deixa_a_varredura_vermelha
+    self.assertEqual(rc, esperado, out + err)
+AssertionError: 0 != 1 :   docs-varredura.sh [RAIZ]                documentos do repositório (sob sdd/, fora do pacote pelo export-ignore)
+  docs-varredura.sh --ref REF [RAIZ]      os documentos de um commit ou tag
+  docs-varredura.sh --pasta DIR           todo arquivo da pasta
+  ... --padrao REGEX                      só esta regra, em todos os arquivos: reprova enquanto achar REGEX
+  ... --texto TEXTO                       igual, com o TEXTO letra a letra (o dado pedido como veio, sem regex)
+      0 VERDE · 1 VERMELHO · 2 NÃO CONFERIDO (sem gitleaks) · 64 uso
+  Dispensa de um CPF/CNPJ: "docs-varredura: aceito — <motivo>" na linha dele ou na de cima.
+
+
+======================================================================
+FAIL: test_at002_segredo_ou_cpf_em_papel_deixa_a_varredura_vermelha (test_f104_papel_sem_bateria.Varredura) [segredo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 340, in test_at002_segredo_ou_cpf_em_papel_deixa_a_varredura_vermelha
+    self.assertEqual(rc, esperado, out + err)
+AssertionError: 0 != 1 :   docs-varredura.sh [RAIZ]                documentos do repositório (sob sdd/, fora do pacote pelo export-ignore)
+  docs-varredura.sh --ref REF [RAIZ]      os documentos de um commit ou tag
+  docs-varredura.sh --pasta DIR           todo arquivo da pasta
+  ... --padrao REGEX                      só esta regra, em todos os arquivos: reprova enquanto achar REGEX
+  ... --texto TEXTO                       igual, com o TEXTO letra a letra (o dado pedido como veio, sem regex)
+      0 VERDE · 1 VERMELHO · 2 NÃO CONFERIDO (sem gitleaks) · 64 uso
+  Dispensa de um CPF/CNPJ: "docs-varredura: aceito — <motivo>" na linha dele ou na de cima.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.324s
+
+FAILED (failures=2)
+[exit=1]

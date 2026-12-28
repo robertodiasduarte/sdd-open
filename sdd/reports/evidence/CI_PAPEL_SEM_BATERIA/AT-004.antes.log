@@ -1,0 +1,94 @@
+$ python3 -B -m unittest discover -s tests -p test_f104_papel_sem_bateria.py -k test_at004_
+FFFFFFE
+======================================================================
+ERROR: test_at004_resposta_ilegivel_do_git (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 245, in test_at004_resposta_ilegivel_do_git
+    m = programa()
+  File "<temporario>", line 36, in programa
+    spec.loader.exec_module(m)
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 982, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1039, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<temporario>'
+
+======================================================================
+FAIL: test_at004_entrada_pendurada_vira_vermelha (test_f104_papel_sem_bateria.Cadeia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 57, in setUp
+    self.assertEqual({n: precisa(GATE, n) for n in TESTES}, {n: ["entrada"] for n in TESTES})
+AssertionError: {'testes-macos': [], 'gate': [], 'testes-windows': []} != {'testes-macos': ['entrada'], 'gate': ['entrada'], 'testes-[17 chars]da']}
+- {'gate': [], 'testes-macos': [], 'testes-windows': []}
++ {'gate': ['entrada'],
++  'testes-macos': ['entrada'],
++  'testes-windows': ['entrada']}
+
+======================================================================
+FAIL: test_at004_so_pula_com_push_entrada_verde_e_sim (test_f104_papel_sem_bateria.Cadeia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 57, in setUp
+    self.assertEqual({n: precisa(GATE, n) for n in TESTES}, {n: ["entrada"] for n in TESTES})
+AssertionError: {'testes-macos': [], 'gate': [], 'testes-windows': []} != {'testes-macos': ['entrada'], 'gate': ['entrada'], 'testes-[17 chars]da']}
+- {'gate': [], 'testes-macos': [], 'testes-windows': []}
++ {'gate': ['entrada'],
++  'testes-macos': ['entrada'],
++  'testes-windows': ['entrada']}
+
+======================================================================
+FAIL: test_at004_before_que_nao_serve (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 217, in test_at004_before_que_nao_serve
+    self.assertEqual(self.entrada(self.r, self.base, sha)[0], "sim")   # o mesmo push, com o before certo
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_git_que_falha (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 237, in test_at004_git_que_falha
+    self.assertIn("na dúvida", self.assertRodaTudo(self.base, sha, "--limite", "0"))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_push_forcado (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 230, in test_at004_push_forcado
+    self.assertIn("ancestral", self.assertRodaTudo(antiga, nova))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_push_sem_arquivo (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 233, in test_at004_push_sem_arquivo
+    self.assertIn("na dúvida", self.assertRodaTudo(self.base, self.comita({})))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.978s
+
+FAILED (failures=6, errors=1)
+[exit=1]

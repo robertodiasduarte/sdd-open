@@ -1,0 +1,6 @@
+$ python3 scripts/testes-por-modulo.py --paralelo 4   # cópia limpa do commit 02044995; o código é o mesmo do commit da release
+test_python_resolver.Limpeza                 FALHOU testes=1    falhas=1   erros=0   pulados=0       5.6s
+total: 1300 unidade(s), 5271 teste(s): 1 falha(s), 0 erro(s), 12 pulado(s) em 1990.9s
+unidades com problema: test_python_resolver.Limpeza (FALHOU)
+RESULTADO: VERMELHO
+[exit=1]

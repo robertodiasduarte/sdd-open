@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_f104_papel_sem_bateria.py -k test_at003_
+...
+----------------------------------------------------------------------
+Ran 3 tests in 7.140s
+
+OK
+[exit=0]

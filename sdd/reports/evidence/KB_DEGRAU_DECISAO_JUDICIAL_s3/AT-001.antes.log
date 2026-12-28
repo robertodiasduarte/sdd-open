@@ -1,0 +1,32 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at001_
+# copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
+FF
+======================================================================
+FAIL: test_f93s3_at001_linhas_que_faltam_entram_uma_vez (test_f93_trazer_ficha.Nbc.test_f93s3_at001_linhas_que_faltam_entram_uma_vez)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 228, in test_f93s3_at001_linhas_que_faltam_entram_uma_vez
+    self.assertEqual(set(depois) - set(antes), {"SC-1", "SC-2", "DEC-1"})   # a R-2 é regra, não fonte
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'SC-1'
+'DEC-1'
+'SC-2'
+
+======================================================================
+FAIL: test_f93s3_at001_linhas_que_faltam_entram_uma_vez (test_f93_trazer_ficha.Rtc.test_f93s3_at001_linhas_que_faltam_entram_uma_vez)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 228, in test_f93s3_at001_linhas_que_faltam_entram_uma_vez
+    self.assertEqual(set(depois) - set(antes), {"SC-1", "SC-2", "DEC-1"})   # a R-2 é regra, não fonte
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'SC-1'
+'DEC-1'
+'SC-2'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.980s
+
+FAILED (failures=2)
+[exit=1]

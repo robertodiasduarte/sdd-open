@@ -1,0 +1,147 @@
+$ python3 -B <tmp>/aval/s1.py
+  [sdd-nbc-review] at001: linhas que faltam (fonte, apoio, conflito, vinculada), o resto byte a byte; CRLF também
+    ok    crlf=False trazer rc=0
+    ok    crlf=False linha LEI-9 1 vez
+    ok    crlf=False linha SC-1 1 vez
+    ok    crlf=False linha SC-2 1 vez
+    ok    crlf=False linha DEC-1 1 vez
+    ok    crlf=False tirando as 4 linhas novas, o catálogo é o de antes byte a byte
+    ok    ato que a regra não cita (SC-X) não entrou
+    ok    regra do conflito não virou fonte
+    ok    validador 0
+    ok    crlf=True trazer rc=0
+    ok    crlf=True linha LEI-9 1 vez
+    ok    crlf=True linha SC-1 1 vez
+    ok    crlf=True linha SC-2 1 vez
+    ok    crlf=True linha DEC-1 1 vez
+    ok    crlf=True tirando as 4 linhas novas, o catálogo é o de antes byte a byte
+    ok    ato que a regra não cita (SC-X) não entrou
+    ok    regra do conflito não virou fonte
+    ok    validador 0
+  [sdd-rtc-review] at001: linhas que faltam (fonte, apoio, conflito, vinculada), o resto byte a byte; CRLF também
+    ok    crlf=False trazer rc=0
+    ok    crlf=False linha LEI-9 1 vez
+    ok    crlf=False linha SC-1 1 vez
+    ok    crlf=False linha SC-2 1 vez
+    ok    crlf=False linha DEC-1 1 vez
+    ok    crlf=False tirando as 4 linhas novas, o catálogo é o de antes byte a byte
+    ok    ato que a regra não cita (SC-X) não entrou
+    ok    regra do conflito não virou fonte
+    ok    validador 0
+    ok    crlf=True trazer rc=0
+    ok    crlf=True linha LEI-9 1 vez
+    ok    crlf=True linha SC-1 1 vez
+    ok    crlf=True linha SC-2 1 vez
+    ok    crlf=True linha DEC-1 1 vez
+    ok    crlf=True tirando as 4 linhas novas, o catálogo é o de antes byte a byte
+    ok    ato que a regra não cita (SC-X) não entrou
+    ok    regra do conflito não virou fonte
+    ok    validador 0
+  [sdd-nbc-review] at002: fichas iguais às da semente; log, índice; recusar/adiar 0 arquivos na base
+    ok    adiar
+    ok    adiar: 0 arquivos tocados na base
+    ok    recusar
+    ok    recusar: 0 arquivos tocados na base
+    ok    arquivos gravados == arquivos no log
+    ok    fontes/fichas/SC-1.md em Alterado desde
+    ok    rules/R-1.md em Alterado desde
+    ok    fontes/fichas/SC-2.md em Alterado desde
+    ok    fontes/CATALOGO.md em Alterado desde
+      RULE_MAP mudou? True · citado no índice? False
+    ok    ficha SC-1 igual à semente
+    ok    ficha SC-2 igual à semente
+  [sdd-rtc-review] at002: fichas iguais às da semente; log, índice; recusar/adiar 0 arquivos na base
+    ok    adiar
+    ok    adiar: 0 arquivos tocados na base
+    ok    recusar
+    ok    recusar: 0 arquivos tocados na base
+    ok    arquivos gravados == arquivos no log
+    ok    fontes/fichas/SC-1.md em Alterado desde
+    ok    rules/R-1.md em Alterado desde
+    ok    fontes/fichas/SC-2.md em Alterado desde
+    ok    fontes/CATALOGO.md em Alterado desde
+      RULE_MAP mudou? True · citado no índice? False
+    ok    ficha SC-1 igual à semente
+    ok    ficha SC-2 igual à semente
+  [sdd-nbc-review] at003: 4 cenários, base que passava → validate_kb 0; e os 4 juntos numa regra só
+    ok    prov: base passa antes
+    ok    prov: validador 0 depois
+    ok    apoio: base passa antes
+    ok    apoio: validador 0 depois
+    ok    orient: base passa antes
+    ok    orient: validador 0 depois
+    ok    troca: base passa antes
+    ok    troca: validador 0 depois
+    ok    todos: base passa antes
+    ok    todos: validador 0 depois
+    ok    prov CRLF: validador antes=0 depois=0
+    ok    apoio CRLF: validador antes=0 depois=0
+    ok    troca CRLF: validador antes=0 depois=0
+  [sdd-rtc-review] at003: 4 cenários, base que passava → validate_kb 0; e os 4 juntos numa regra só
+    ok    prov: base passa antes
+    ok    prov: validador 0 depois
+    ok    apoio: base passa antes
+    ok    apoio: validador 0 depois
+    ok    orient: base passa antes
+    ok    orient: validador 0 depois
+    ok    troca: base passa antes
+    ok    troca: validador 0 depois
+    ok    todos: base passa antes
+    ok    todos: validador 0 depois
+    ok    prov CRLF: validador antes=0 depois=0
+    ok    apoio CRLF: validador antes=0 depois=0
+    ok    troca CRLF: validador antes=0 depois=0
+  [sdd-nbc-review] at004: conflito no índice; linhas de lá não mudam; não repete; seção apagada; índice CRLF; R-10 não vale como R-1
+    ok    normal: 1 linha cita R-1
+    ok    normal: ids e onde ler
+    ok    normal: linhas que já estavam no índice byte a byte iguais
+    ok    normal: validador 0
+    ok    crlf: 1 linha cita R-1
+    ok    crlf: ids e onde ler
+    FALHA crlf: linhas que já estavam no índice byte a byte iguais
+          [b'- R-2 e R-3: explica\xc3\xa7\xc3\xa3o antiga.\r']
+    ok    crlf: validador 0
+    ok    espacos: 1 linha cita R-1
+    ok    espacos: ids e onde ler
+    FALHA espacos: linhas que já estavam no índice byte a byte iguais
+          [b'- R-2 e R-3: explica\xc3\xa7\xc3\xa3o antiga.  ']
+    ok    espacos: validador 0
+    ok    citada: 1 linha cita R-1
+    ok    citada: linhas que já estavam no índice byte a byte iguais
+    ok    citada: validador 0
+    ok    R-10: 1 linha cita R-1
+    ok    R-10: ids e onde ler
+    ok    R-10: linhas que já estavam no índice byte a byte iguais
+    ok    R-10: validador 0
+    ok    apagada: 1 linha cita R-1
+    ok    apagada: ids e onde ler
+    ok    apagada: linhas que já estavam no índice byte a byte iguais
+    ok    apagada: validador 0
+  [sdd-rtc-review] at004: conflito no índice; linhas de lá não mudam; não repete; seção apagada; índice CRLF; R-10 não vale como R-1
+    ok    normal: 1 linha cita R-1
+    ok    normal: ids e onde ler
+    ok    normal: linhas que já estavam no índice byte a byte iguais
+    ok    normal: validador 0
+    ok    crlf: 1 linha cita R-1
+    ok    crlf: ids e onde ler
+    FALHA crlf: linhas que já estavam no índice byte a byte iguais
+          [b'- R-2 e R-3: explica\xc3\xa7\xc3\xa3o antiga.\r']
+    ok    crlf: validador 0
+    ok    espacos: 1 linha cita R-1
+    ok    espacos: ids e onde ler
+    FALHA espacos: linhas que já estavam no índice byte a byte iguais
+          [b'- R-2 e R-3: explica\xc3\xa7\xc3\xa3o antiga.  ']
+    ok    espacos: validador 0
+    ok    citada: 1 linha cita R-1
+    ok    citada: linhas que já estavam no índice byte a byte iguais
+    ok    citada: validador 0
+    ok    R-10: 1 linha cita R-1
+    ok    R-10: ids e onde ler
+    ok    R-10: linhas que já estavam no índice byte a byte iguais
+    ok    R-10: validador 0
+    ok    apagada: 1 linha cita R-1
+    ok    apagada: ids e onde ler
+    ok    apagada: linhas que já estavam no índice byte a byte iguais
+    ok    apagada: validador 0
+RESULTADO: 4 conferência(s) com falha
+exit=1

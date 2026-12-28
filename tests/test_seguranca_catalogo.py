@@ -6,7 +6,6 @@ padrão por um caso que acusa e um que não acusa, e a regra de não citar o mat
 """
 from __future__ import annotations
 
-import os
 import re
 import unittest
 
@@ -86,19 +85,12 @@ class SemMaterialDeOrigem(unittest.TestCase):
     """Decisão do brainstorm: o pacote não cita o material de origem (termos montados aqui, para este arquivo não citar)."""
 
     PROIBIDOS = re.compile("|".join(["porta " + "aberta", "e-" + "book", "e" + "book", "construir " + "com ia"]), re.I)
-    # F26: as pastas de documento (fora do pacote pela trava 1) moram no checkout; o CI roda a suíte nele (avaliador, A2)
-    FORA = ("sdd/features/", "sdd/reports/", "sdd/reviews/", "sdd/traces/", "sdd/releases/", "sdd/contexto/",
-            "sdd/handoffs/", "sdd/archive/", "sdd/curadoria/", ".git/")
     DESTA_FRENTE = (".agents/skills/sdd-seguranca/", "sdd/bin/seguranca-varredura.sh", "docs/security.md",
                     "docs/pt-BR/security.md")
 
     def arquivos(self):
-        for raiz, pastas, nomes in os.walk(RAIZ):
-            rel_raiz = os.path.relpath(raiz, RAIZ).replace(os.sep, "/")
-            rel_raiz = "" if rel_raiz == "." else rel_raiz + "/"
-            pastas[:] = [p for p in pastas if not (rel_raiz + p + "/").startswith(self.FORA) and p != "__pycache__"]
-            for n in nomes:
-                yield rel_raiz + n
+        """F104: só o que está no MANIFEST.txt é pacote; papel da fila e documento de frente podem citar o termo."""
+        return (RAIZ / "MANIFEST.txt").read_text(encoding="utf-8").splitlines()
 
     def test_nenhum_arquivo_cita_o_material_de_origem(self):
         achados = []

@@ -44,6 +44,8 @@ Por isso a força de cada achado vem na 1ª linha, toda regra traz a data-base, 
 - jurisdição — "o país cujas leis valem para o sistema; as bases são da reforma brasileira";
 - novidades da skill — "as regras, as famílias e as tabelas novas ou mudadas que uma versão nova da skill traz; a sua
   base não muda sozinha: você decide uma por vez";
+- ficha do ato — "o resumo de uma decisão ou solução de consulta que sustenta a regra: o que decidiu, a quem obriga e
+  se ainda pode mudar; vem junto com a regra que a cita";
 - família — "a linha do `alcance.json` que diz para quais regimes e documentos valem as regras de um prefixo";
 - tabela — "um arquivo de códigos (CST, cClassTrib e afins) que vale a partir de uma data, guardado numa pasta com
   essa data".
@@ -60,7 +62,7 @@ símbolos ✅ ⚠️ 🛑 ℹ️ ⏸️ ⚖️ 📋 ↻ vêm sempre com a palavr
 
 No Status: "Foto de antes" e "Foto de depois" são a impressão digital de cada arquivo do projeto, tirada antes e
 depois do revisor, que prova que ele só gravou o relatório; "Conferência" é o programa que confere as citações, os
-tipos e as datas do relatório; "Novidades" são as regras, as famílias e as tabelas novas ou mudadas que esta versão
+tipos e as datas do relatório; "Novidades" são as regras, as famílias, as tabelas e as fichas de ato novas ou mudadas que esta versão
 da skill traz, e fica `➖` quando não há nenhuma ou quando o aluno escolhe ver na próxima revisão.
 
 ## Mensagens fixas
@@ -86,8 +88,11 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est�
 | Escrita fora do relatório | `🛑 a revisão gravou fora do relatório: <arquivos>. Nada foi apagado; a revisão foi descartada.` |
 | Programa alterado | `🛑 o programa de conferência da skill foi alterado; reinstale a skill antes de revisar.` |
 | Fim | `<a> aplicados · <r> recusados · <d> adiados; o DEFINE mudou em <testes>.` |
-| Oferta das novidades | `ℹ️ esta versão da skill traz <n> item(ns) novos ou mudados para as suas bases (<r> regras · <f> famílias · <t> tabelas); a sua base não mudou.` |
+| Oferta das novidades | `ℹ️ esta versão da skill traz <n> item(ns) novos ou mudados para as suas bases (<r> regras · <f> famílias · <t> tabelas · <a> fichas de ato); a sua base não mudou.` |
 | Item trazido | `✅ <item> trazido para <base>; log e índice anotados, e a decisão ficou em sdd/RTC_SEMENTE.md.` |
+| Atos que vêm com a regra | `Com ela vêm <n> atos: <código> (<situação>; obriga <quem>), <…>.` |
+| Ato que você mudou | `⚠️ você mudou o ato <código> na sua base; ele ficou como está. Quer comparar com o da skill?` |
+| Ficha do ato trazida | `✅ ficha do ato <código> trazida para <base>; o antes e o depois ficaram no log.` |
 | Trazer vence a sua leitura | `⚠️ você adotou a leitura <id> para esta regra na sua base própria; trazer a deixa vencida, e o conflito volta a ser perguntado na próxima revisão.` |
 | Regra própria em conflito | `⚠️ a sua regra <id> (base própria) declara conflito com esta; a sua base própria não muda.` |
 | Retomada das novidades | `↻ <k> de <n> itens já decididos; faltam <m>.` |

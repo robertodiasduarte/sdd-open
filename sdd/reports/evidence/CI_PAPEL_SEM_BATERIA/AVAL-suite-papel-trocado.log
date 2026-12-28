@@ -1,0 +1,41 @@
+$ python3 -B scripts/testes-por-modulo.py --paralelo 4 --teto-unidade 900
+# clone do 8174735f com os 139 papéis da lista trocados e 7 novos; só problemas e total; carga da máquina entre 36 e 65
+test_checar.TestRemoto[1de2]                 FALHOU testes=7    falhas=1   erros=0   pulados=0      43.5s
+    FAIL TestRemoto.test_login_do_editor_esperando
+test_deploy_do_sha.Redisparo[1de2]           FALHOU testes=7    falhas=1   erros=0   pulados=0      15.2s
+    FAIL Redisparo.test_duas_chamadas_juntas_repetem_uma_vez
+test_deploy_do_sha.Redisparo[2de2]           FALHOU testes=7    falhas=1   erros=0   pulados=0      19.8s
+    FAIL Redisparo.test_slots_preenchem_workflow_passos_e_branch
+test_python_resolver.Limpeza                 FALHOU testes=1    falhas=1   erros=0   pulados=0       7.6s
+    FAIL Limpeza.test_calco_velho_sai_e_o_novo_fica
+total: 1280 unidade(s), 5111 teste(s): 4 falha(s), 0 erro(s), 12 pulado(s) em 3120.0s
+unidades com problema: test_checar.TestRemoto[1de2] (FALHOU), test_deploy_do_sha.Redisparo[1de2] (FALHOU), test_deploy_do_sha.Redisparo[2de2] (FALHOU), test_python_resolver.Limpeza (FALHOU)
+RESULTADO: VERMELHO
+exit=1
+# aberturas de papel da lista, por função:
+6840 test_f22_versao.py:copia_pacote
+1881 apoio.py:copia
+ 342 test_f30_agents_qualidade.py:pacote
+ 171 test_sdd_open.py:test_sem_o_catalogo_fica_o_ponteiro_e_o_aviso
+  44 test_f87_revisoes_automaticas.py:<dictcomp>
+   2 test_f87_rtc_review.py:anexo
+# as classes que falharam, refeitas sozinhas (clone = papel trocado, sab = sem trocar); parei na 2ª rodada
+$ testes-por-modulo.py --so test_checar.TestRemoto,test_deploy_do_sha.Redisparo,test_python_resolver.Limpeza   (3x em cada clone)
+== clone b3ab7fb3 papel trocado rodada 1 · carga 41.43 48.60 40.33
+test_checar.TestRemoto[1de2]                 OK     testes=7    falhas=0   erros=0   pulados=0      37.4s
+test_checar.TestRemoto[2de2]                 OK     testes=7    falhas=0   erros=0   pulados=0      42.1s
+test_deploy_do_sha.Redisparo[1de2]           OK     testes=7    falhas=0   erros=0   pulados=0       7.8s
+test_deploy_do_sha.Redisparo[2de2]           OK     testes=7    falhas=0   erros=0   pulados=0       7.8s
+test_python_resolver.Limpeza                 FALHOU testes=1    falhas=1   erros=0   pulados=0       5.9s
+    FAIL Limpeza.test_calco_velho_sai_e_o_novo_fica
+total: 5 unidade(s), 29 teste(s): 1 falha(s), 0 erro(s), 0 pulado(s) em 101.0s
+== sab 8174735f docs(F104): segunda revisão do DESIGN e o par de nã rodada 1 · carga 42.23 45.68 40.09
+test_checar.TestRemoto[1de2]                 OK     testes=7    falhas=0   erros=0   pulados=0      41.0s
+test_checar.TestRemoto[2de2]                 OK     testes=7    falhas=0   erros=0   pulados=0      40.7s
+test_deploy_do_sha.Redisparo[1de2]           OK     testes=7    falhas=0   erros=0   pulados=0       9.1s
+test_deploy_do_sha.Redisparo[2de2]           OK     testes=7    falhas=0   erros=0   pulados=0       7.1s
+test_python_resolver.Limpeza                 FALHOU testes=1    falhas=1   erros=0   pulados=0       4.8s
+    FAIL Limpeza.test_calco_velho_sai_e_o_novo_fica
+total: 5 unidade(s), 29 teste(s): 1 falha(s), 0 erro(s), 0 pulado(s) em 102.7s
+== clone b3ab7fb3 papel trocado rodada 2 · carga 56.11 49.46 42.19
+test_checar.TestRemoto[1de2]                 OK     testes=7    falhas=0   erros=0   pulados=0      39.4s

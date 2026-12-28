@@ -1,0 +1,124 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at003_
+# copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
+FFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_f93s3_at003_a_conferencia_da_sdd_kb_avisa_o_que_sobrou (test_f93_trazer_ficha.Nbc.test_f93s3_at003_a_conferencia_da_sdd_kb_avisa_o_que_sobrou)
+O que nenhuma regra do motor prevê: quem diz é o validador, sobre uma cópia da base.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 692, in test_f93s3_at003_a_conferencia_da_sdd_kb_avisa_o_que_sobrou
+    self.assertIn("⚠️ a sdd-kb recusaria a base", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '⚠️ a sdd-kb recusaria a base' not found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at003_a_conferencia_nao_repete_o_que_ja_reprovava (test_f93_trazer_ficha.Nbc.test_f93s3_at003_a_conferencia_nao_repete_o_que_ja_reprovava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 705, in test_f93s3_at003_a_conferencia_nao_repete_o_que_ja_reprovava
+    self.assertNotIn("a sdd-kb recusaria", self.traz(self.iid("DEC-1")))
+                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → nbc-ativos/fontes/fichas/DEC-1.md não está na lista das novidades desta semente
+  → → rode nbc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+
+
+======================================================================
+FAIL: test_f93s3_at003_ato_que_alcanca_duas_regras_avisa_da_outra (test_f93_trazer_ficha.Nbc.test_f93s3_at003_ato_que_alcanca_duas_regras_avisa_da_outra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 628, in test_f93s3_at003_ato_que_alcanca_duas_regras_avisa_da_outra
+    self.assertIn("decida R-2 em seguida", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'decida R-2 em seguida' not found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at003_conferencia_que_nao_roda_e_dita (test_f93_trazer_ficha.Nbc.test_f93s3_at003_conferencia_que_nao_roda_e_dita)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 326, in test_f93s3_at003_conferencia_que_nao_roda_e_dita
+    self.assertIn("não consegui conferir a base", saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'não consegui conferir a base' not found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at003_decisao_provisoria_que_suspende (test_f93_trazer_ficha.Nbc.test_f93s3_at003_decisao_provisoria_que_suspende)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 271, in test_f93s3_at003_decisao_provisoria_que_suspende
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: rules/R-1.md: conflito_com 'DEC-1' is neither a rule nor a catalogued source
+FAIL: index.md: rule R-1 has conflito_com but is not explained under `## Conflitos entre fontes`
+
+======================================================================
+FAIL: test_f93s3_at003_fonte_que_troca_de_tipo_e_ganha_ficha (test_f93_trazer_ficha.Nbc.test_f93s3_at003_fonte_que_troca_de_tipo_e_ganha_ficha)
+[… corte …]
+?                                        ^^^^^    ^
++ | ADI-1 | Documento fictício ADI-1 | decisao-judicial | 2026 | https://exemplo.invalid/ADI-1 | 2026-12-20 | — | — |
+?                                      ++ +++ ^^ +  + ^
+
+
+======================================================================
+FAIL: test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso (test_f93_trazer_ficha.Rtc.test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 308, in test_f93s3_at003_link_para_outra_base_nao_da_alarme_falso
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: rules/R-1.md: apoio 'SC-2' not in fontes/CATALOGO.md — catalog the source first
+
+======================================================================
+FAIL: test_f93s3_at003_link_que_nao_existe_e_avisado (test_f93_trazer_ficha.Rtc.test_f93s3_at003_link_que_nao_existe_e_avisado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 315, in test_f93s3_at003_link_que_nao_existe_e_avisado
+    self.assertIn("a sdd-kb recusaria", self.traz("R-1"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a sdd-kb recusaria' not found in '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra (test_f93_trazer_ficha.Rtc.test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 714, in test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra
+    self.assertIn("decida R-2 em seguida", self.traz("R-1"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'decida R-2 em seguida' not found in '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at003_orientacao_oficial_como_apoio (test_f93_trazer_ficha.Rtc.test_f93s3_at003_orientacao_oficial_como_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 286, in test_f93s3_at003_orientacao_oficial_como_apoio
+    self.assertIn("PR-1", self.catalogo())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PR-1' not found in {'LEI-1': '| LEI-1 | Documento fictício LEI-1 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-1 | 2026-12-20 | — | — |', 'LEI-2': '| LEI-2 | Documento fictício LEI-2 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-2 | 2026-12-20 | — | — |'}
+
+======================================================================
+FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Rtc.test_f93s3_at003_solucao_vinculada_como_apoio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 144, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: rules/R-1.md: apoio 'SC-2' not in fontes/CATALOGO.md — catalog the source first
+
+----------------------------------------------------------------------
+Ran 22 tests in 13.456s
+
+FAILED (failures=22)
+[exit=1]

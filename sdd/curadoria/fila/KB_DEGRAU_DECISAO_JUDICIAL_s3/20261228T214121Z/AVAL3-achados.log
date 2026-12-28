@@ -1,0 +1,39 @@
+$ python3 - <<'E'   # da raiz do repositório; o programa vai no fim deste log
+Nbc A1 ['- **R-1** — em conflito com null. Linha escrita ao trazer a regra da sdd-nbc-review 1.3.0: o que cada fonte diz está em `rules/R-1.md` e, quando a fonte é um ato, na ficha dele em `fontes/fichas/`.']
+Nbc A2 decidir: 0 · validador: ["FAIL: log.md:11: date 2027-02-03 goes back from log.md:7 (2027-02-04) — the log only grows: add new entries at the end, with today's date"]
+Nbc A3 sem o link: 1 · com o link: 0 · validador: ["FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-9' — use the catalog id of the Cosit ruling this one repeats"]
+Nbc A4 SEM NOVIDADES · JÁ DECIDIDA · ficha igual à semente: False
+Nbc A5 ["→ ⚠️ a sdd-kb recusaria a base nbc-ativos: rules/R-1.md: broken link to '../../outra/index.md' — fix the path or remove the link"] · validador passa: True
+Rtc A1 ['- **R-1** — em conflito com null. Linha escrita ao trazer a regra da sdd-rtc-review 1.3.0: o que cada fonte diz está em `rules/R-1.md` e, quando a fonte é um ato, na ficha dele em `fontes/fichas/`.']
+Rtc A2 decidir: 0 · validador: ["FAIL: log.md:11: date 2027-02-03 goes back from log.md:7 (2027-02-04) — the log only grows: add new entries at the end, with today's date"]
+Rtc A3 sem o link: 1 · com o link: 0 · validador: ["FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-9' — use the catalog id of the Cosit ruling this one repeats"]
+Rtc A4 SEM NOVIDADES · JÁ DECIDIDA · ficha igual à semente: False
+Rtc A5 ["→ ⚠️ a sdd-kb recusaria a base rtc-legislacao: rules/R-1.md: broken link to '../../outra/index.md' — fix the path or remove the link"] · validador passa: True
+
+--- programa ---
+import sys, os; sys.path.insert(0, "tests"); sys.dont_write_bytecode = True
+from test_f93_trazer_ficha import Nbc, Rtc, linha, ficha, regra
+SC = {"vincula": "administracao", "base_do_vinculo": "norma fictícia, art. 1"}
+def a1(s):   # AT-012: regra sem conflito, escrita com null
+    s.instala(); s.regras["R-1"] = regra("R-1", conflito="null", corpo="Novo."); s.publica(); s.valida(); s.traz("R-1")
+    print("A1", [l for l in s.le("index.md").splitlines() if "em conflito com" in l])
+def a2(s):   # AT-007: a entrada do log fica com data anterior à última
+    s.com_ato_instalado(); s.ato_muda(); s.publica()
+    with open(s.kb / "log.md", "a") as f: f.write("\n## [2027-02-04] ingerir | Nota\n\n- arquivos: index.md\n")
+    s.valida(); print("A2 decidir:", s.decidir(s.iid("DEC-1"), "trazer")[0], "· validador:", [l for l in s.valida(2).splitlines() if "FAIL" in l])
+def a3(s):   # AT-007: link quebrado em fontes/ desliga a conferência
+    s.fontes.update({f: linha(f, "solucao-de-consulta") for f in ("SC-9", "SC-2")})
+    s.fichas = {"SC-9": ficha("SC-9", **SC), "SC-2": ficha("SC-2", vinculada_a="SC-9", **SC)}; s.regras["R-1"] = regra("R-1", apoio="[SC-2]"); s.instala()
+    s.fontes["SC-9"] = linha("SC-9", "decisao-administrativa"); s.fichas = {"SC-9": ficha("SC-9"), "SC-2": ficha("SC-2", **SC)}; s.publica()
+    print("A3 sem o link:", s.decidir(s.iid("SC-9"), "trazer")[0], end=" · "); os.symlink("/nao/existe.pdf", s.kb / "fontes" / "original.pdf"); s.valida()
+    print("com o link:", s.decidir(s.iid("SC-9"), "trazer")[0], "· validador:", [l for l in s.valida(2).splitlines() if "FAIL" in l])
+def a4(s):   # AT-007: v2 trazida, v3 trazida, v4 igual à v2
+    s.com_ato_instalado(); s.ato_muda(); v2 = s.fichas["DEC-1"]; s.publica(); s.traz(s.iid("DEC-1"))
+    s.fichas["DEC-1"] = v2.replace("definitiva", "suspensa"); s.publica(); s.traz(s.iid("DEC-1")); s.fichas["DEC-1"] = v2; s.publica()
+    print("A4", s.novidades().split("RESULTADO: ")[1].strip(), "·", s.traz(s.iid("DEC-1")).split("RESULTADO: ")[1].strip(), "· ficha igual à semente:", s.le("fontes/fichas/DEC-1.md") == v2)
+def a5(s):   # aviso falso: a regra tem link para outra base, que existe no projeto
+    s.instala(); s.com_apoio(); s.regras["R-1"] += "\nVeja [a outra](../../outra/index.md).\n"; s.escreve(s.p, "sdd/kb/outra/index.md", "# Outra\n"); s.publica()
+    print("A5", [l.strip() for l in s.traz("R-1").splitlines() if "recusaria" in l], "· validador passa:", bool(s.valida()))
+for C in (Nbc, Rtc):
+    for f in (a1, a2, a3, a4, a5):
+        s = type(C.__name__, (C,), {"runTest": lambda self: None})(); s.setUp(); print(C.__name__, end=" "); f(s); s.tearDown()

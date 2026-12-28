@@ -27,9 +27,11 @@ Uso:
       gera semente/nbc-kb.json a partir de <raiz-open>/sdd/kb/nbc-*; com --conferir, só compara (diferença sai 1).
       A chave `historico` guarda o sha256 de cada versão publicada de cada regra (lido da semente anterior).
   nbc_review.py novidades <raiz>
-      lista, uma ficha por regra, o que a semente traz de novo ou de mudado em relação à base do aluno; não grava nada.
-  nbc_review.py decidir <raiz> <regra> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
-      grava uma decisão: trazer copia a regra (e a substituída, num par), anota catálogo, RULE_MAP, log e índice da
+      lista, uma ficha por item (regra, ou ficha de ato que mudou sozinha), o que a semente traz de novo ou de mudado
+      em relação à base do aluno; não grava nada.
+  nbc_review.py decidir <raiz> <item> trazer|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> [--motivo <t>]
+      grava uma decisão: trazer copia a regra (e a substituída, num par), as fontes que ela cita, com a
+      ficha de cada ato, e anota catálogo, RULE_MAP, log e índice da
       base; recusar (com motivo) e adiar só registram. Tudo fica em sdd/NBC_SEMENTE.md.
   nbc_review.py registrar <relatorio> <achado> aplicar|recusar|adiar --quem <nome> --quando <AAAA-MM-DDTHH:MMZ>
                 [--motivo <t>] [--raiz <raiz>]
@@ -48,7 +50,7 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-MOTOR_SHA256 = "261f334d-f08a2a64-cd2fae9a-73ad53fc-1c4a1a07-6677d6ba-ab9f2044-ec525fbc"
+MOTOR_SHA256 = "bdd41faa-45368b3e-4037fd5b-f29b7044-87c20c7d-7a2c98a7-8aa2adba-dd526bec"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
     AQUI = os.path.dirname(os.path.realpath(__file__))

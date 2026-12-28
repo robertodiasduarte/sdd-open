@@ -1,0 +1,29 @@
+$ python3 -B -m unittest discover -s tests -p test_f104_papel_sem_bateria.py -k test_at002_
+FF
+======================================================================
+FAIL: test_at002_a_varredura_roda_em_toda_execucao (test_f104_papel_sem_bateria.Cadeia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 57, in setUp
+    self.assertEqual({n: precisa(GATE, n) for n in TESTES}, {n: ["entrada"] for n in TESTES})
+AssertionError: {'testes-macos': [], 'testes-windows': [], 'gate': []} != {'testes-macos': ['entrada'], 'testes-windows': ['entrada'][17 chars]da']}
+- {'gate': [], 'testes-macos': [], 'testes-windows': []}
++ {'gate': ['entrada'],
++  'testes-macos': ['entrada'],
++  'testes-windows': ['entrada']}
+
+======================================================================
+FAIL: test_at002_segredo_ou_cpf_em_papel_deixa_a_varredura_vermelha (test_f104_papel_sem_bateria.Varredura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 329, in test_at002_segredo_ou_cpf_em_papel_deixa_a_varredura_vermelha
+    comandos = re.findall(r"(?m)^        run: (.*docs-varredura.*)$", job(GATE, "documentos"))
+  File "<temporario>", line 32, in job
+    assert m, "job ausente: " + nome
+AssertionError: job ausente: documentos
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=2)
+[exit=1]

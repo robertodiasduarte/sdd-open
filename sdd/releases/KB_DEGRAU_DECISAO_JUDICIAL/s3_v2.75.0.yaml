@@ -1,0 +1,28 @@
+feature_id: KB_DEGRAU_DECISAO_JUDICIAL
+feature_codigo: F93.1
+slice_id: s3
+versao: 2.75.0
+data: 2026-12-28
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-014 com teste nos 2 revisores (167 testes em test_f93_trazer_ficha, 7 deles com as 86 formas que a INV-005 pede), cada um com o antes gravado contra a v2.74.0 (13 vermelhos; o AT-012 é de não regressão e já nascia verde) e 14 sabotagens, todas pegas; com as sementes publicadas, os 2 revisores dão a mesma saída e os mesmos arquivos da v2.74.0; Verify Gate exit 0 no código final já com a main (570 testes, 0 falhas); revisão externa em 1 rodada do DESIGN e 8 do código, sem achado pendente; 4 ciclos de avaliação em contexto fresco, o último NEEDS_WORK pela letra, com todos os cenários descritos aprovados e só casos raros abertos, aceitos como limites conhecidos pelo Roberto em 2026-12-28; raio de impacto por 4 leitores, sem consumidor quebrado depois dos consertos; sdd-nbc-review 1.3.0 e sdd-rtc-review 1.3.0"
+descricao: "os revisores NBC e RTC 1.3.0 passam a levar, junto com a regra que o aluno traz, as fontes de apoio, as linhas do catálogo que faltam e a ficha de cada decisão, solução de consulta ou orientação oficial em que ela se apoia; a ficha da regra diz antes quais atos vêm junto e em que situação estão; ato que muda sozinho vira item próprio das novidades, para trazer, recusar ou adiar; o que o aluno editou não é trocado sem ele mandar, e o texto que sai fica guardado; cada troca deixa no log o antes e o depois, quem decidiu e quando; antes de gravar algo ligado a um ato, o programa confere uma cópia da base com o validador da sdd-kb: trazer só o ato é recusado quando a base reprovaria, e a regra é trazida com o aviso do que falta acertar; regra sem ato, apoio nem conflito segue igual à v2.74.0. Esta tag leva também a F104: envio só de documento na main roda uma conferência curta, em vez da bateria inteira"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.75.0 no mesmo commit)
+trilha: completa
+review_externo: "dispensado — só para os 7 testes de formas da INV-005, escritos depois da rodada 8; o programa e os outros testes foram revisados sem achado pendente (sdd/reports/reviews/EXTERNAL_REVIEW_20261228-153204); escolha do Roberto em 2026-12-28"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "a lista e os testes de formas da INV-005, que entrou na main em 2026-12-28, foram escritos depois da última rodada da revisão externa e saem sem leitura externa, por escolha do Roberto; o programa é o mesmo que foi revisado"
+  - "7 limites conhecidos, na seção de mesmo nome do DEFINE: raros, sem perda de texto do aluno e fora das bases e sementes publicadas, que não têm ficha nem linha de ato; o Roberto mandou publicar com eles em 2026-12-28, e a s4 os corrige ou evita antes de publicar ato"
+  - "o avaliador do 4º ciclo deu NEEDS_WORK pela letra dos AT-001 e AT-007; os ciclos 3 e 4 da avaliação e as rodadas 4 a 8 da revisão passaram do limite do método com a liberação do Roberto em 2026-12-28"
+  - "nenhuma base publicada usa ficha de ato ainda: o caminho novo só foi exercido com bases fictícias; as bases RTC e NBC mudam na s4, e a do IRPF, na F103"
+  - "regra, família ou tabela que volta a um texto já trazido não aparece de novo nas novidades: já era assim na v2.74.0"
+  - "quem trouxe regra da RTC com a versão anterior pode ter ficado com a base reprovada na sdd-kb (falta uma fonte no catálogo e as linhas de conflito no índice): a versão nova não repete o defeito, mas também não conserta a base; rodar o validate_kb.py e acertar com a sdd-kb"
+  - "o log do ato trocado guarda as impressões de antes e de depois, não o valor de vincula, situacao e efeito; o texto só fica guardado quando o aluno tinha editado"
+  - "revisões NBC e RTC da spec: não se aplicam, sem termo do alarme; sdd/kb e as sementes não mudaram"
+  - "o sdd-starter publicado não foi alterado, e a publicação dele fica pendente"
+  - "modelos sem preço em sdd/precos: claude-opus-5-6 e claude-sonnet-5-6; o custo da sessão sai n/d"
+  - "suíte inteira no commit 02044995, com o mesmo código: 5271 testes, 1 falha, que não é do código: o test_python_resolver.Limpeza falha dentro do Claude Code pela proteção do rm e passou sozinho, sem ela só nesse comando, com autorização do Roberto em 2026-12-28"
+  - "sem Windows neste computador: ele roda na CI da tag, antes de a Release sair"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o sdd/config.yaml desta pasta é local e só liga o encadeamento)"

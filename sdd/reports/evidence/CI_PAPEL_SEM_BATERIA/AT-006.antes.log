@@ -1,0 +1,202 @@
+$ python3 -B -m unittest discover -s tests -p test_f104_papel_sem_bateria.py -k test_at006_
+
+======================================================================
+FAIL: test_at006_codigo_renomeado_para_papel (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 290, in test_at006_codigo_renomeado_para_papel
+    self.assertIn("scripts/b.py", self.assertRodaTudo(antes, sha))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_com_quebra_de_linha_nao_forja_comando (test_f104_papel_sem_bateria.Programa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 295, in test_at006_nome_com_quebra_de_linha_nao_forja_comando
+    self.assertRodaTudo(self.base, sha)   # o entrada() confere que só há um comando do Actions na saída
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/ROADMAP.md.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/ROADMAP.mdx]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/ROADMAPxmd]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/roadmap.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [x/sdd/ROADMAP.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/ROADMAP.md/a.py]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/frentes.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/frentes2/F1.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/frentes/F1.md.py]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/frentes/F1.MD]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/anexos/F9/dados.json]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [sdd/features/DEFINE_X.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_nome_so_parecido (test_f104_papel_sem_bateria.Programa) [README.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 274, in test_at006_nome_so_parecido
+    self.assertRodaTudo(self.base, self.comita(mudancas))
+  File "<temporario>", line 175, in assertRodaTudo
+    pular, out = self.entrada(self.r, antes, sha, *args, **env)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.464s
+
+FAILED (failures=21)
+[exit=1]

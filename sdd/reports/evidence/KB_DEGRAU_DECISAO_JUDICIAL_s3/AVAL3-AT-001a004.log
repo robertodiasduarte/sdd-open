@@ -1,0 +1,43 @@
+$ python3 <tmp>/a.py
+# AT-001 a AT-004
+[Nbc] AT-001..004: regra com apoio, vinculada em cadeia de 2, conflito, repetidos; catálogo e índice CRLF
+  OK    Nbc · base mãe aprovada
+  OK    Nbc · AT-001 entram só as citadas, 1 vez · observado: ['DA-1', 'DEC-1', 'PR-1', 'SC-1', 'SC-2', 'SC-3']
+  OK    Nbc · AT-001 outras linhas byte a byte iguais
+  OK    Nbc · AT-002 fichas iguais às da semente · observado: ['DA-1.md', 'DEC-1.md', 'SC-1.md', 'SC-2.md', 'SC-3.md']
+  OK    Nbc · AT-002 log e índice citam cada arquivo
+  OK    Nbc · AT-004 1 linha com regra, ids e onde ler · observado: ['- **R-1** — em conflito com DEC-1, R-2. Linha escrita ao trazer a regra da sdd-nbc-review 1.3.0: o que cada fonte diz está em `rules/R-1.md` e, quando a fonte é um ato, na ficha dele em `fontes/fichas/`.']
+  OK    Nbc · AT-004 linhas do índice mantidas na ordem (fora o aviso de lista vazia) · observado: []
+  OK    Nbc · AT-003 validador · observado: (0, [])
+  OK    Nbc · nada mais nas novidades
+[Nbc] AT-002: recusar e adiar não gravam na base
+  OK    Nbc · 0 arquivos na base · observado: (0, 1, 0)
+[Nbc] AT-003: os 4 cenários
+  OK    Nbc · provisória que suspende · observado: (0, 0, (0, []))
+  OK    Nbc · solução vinculada como apoio · observado: (0, 0, (0, []))
+  OK    Nbc · orientação como apoio · observado: (0, 0, (0, []))
+  OK    Nbc · fonte troca de tipo e ganha ficha · observado: (0, 0, (0, []))
+[Nbc] AT-001/002/004/008: regra que substitui outra, cada uma com o seu ato
+  OK    Nbc · atos das duas nas novidades
+  OK    Nbc · traz tudo e passa · observado: (0, 0, (0, []), '')
+[Rtc] AT-001..004: regra com apoio, vinculada em cadeia de 2, conflito, repetidos; catálogo e índice CRLF
+  OK    Rtc · base mãe aprovada
+  OK    Rtc · AT-001 entram só as citadas, 1 vez · observado: ['DA-1', 'DEC-1', 'PR-1', 'SC-1', 'SC-2', 'SC-3']
+  OK    Rtc · AT-001 outras linhas byte a byte iguais
+  OK    Rtc · AT-002 fichas iguais às da semente · observado: ['DA-1.md', 'DEC-1.md', 'SC-1.md', 'SC-2.md', 'SC-3.md']
+  OK    Rtc · AT-002 log e índice citam cada arquivo
+  OK    Rtc · AT-004 1 linha com regra, ids e onde ler · observado: ['- **R-1** — em conflito com DEC-1, R-2. Linha escrita ao trazer a regra da sdd-rtc-review 1.3.0: o que cada fonte diz está em `rules/R-1.md` e, quando a fonte é um ato, na ficha dele em `fontes/fichas/`.']
+  OK    Rtc · AT-004 linhas do índice mantidas na ordem (fora o aviso de lista vazia) · observado: []
+  OK    Rtc · AT-003 validador · observado: (0, [])
+  OK    Rtc · nada mais nas novidades
+[Rtc] AT-002: recusar e adiar não gravam na base
+  OK    Rtc · 0 arquivos na base · observado: (0, 1, 0)
+[Rtc] AT-003: os 4 cenários
+  OK    Rtc · provisória que suspende · observado: (0, 0, (0, []))
+  OK    Rtc · solução vinculada como apoio · observado: (0, 0, (0, []))
+  OK    Rtc · orientação como apoio · observado: (0, 0, (0, []))
+  OK    Rtc · fonte troca de tipo e ganha ficha · observado: (0, 0, (0, []))
+[Rtc] AT-001/002/004/008: regra que substitui outra, cada uma com o seu ato
+  OK    Rtc · atos das duas nas novidades
+  OK    Rtc · traz tudo e passa · observado: (0, 0, (0, []), '')
+TOTAL: 32 passos, 0 falha(s)

@@ -1,0 +1,64 @@
+$ python3 -B -m unittest discover -s tests -p test_f104_papel_sem_bateria.py -k test_at001_
+FF
+======================================================================
+FAIL: test_at001_a_entrada_le_o_push_inteiro_e_expoe_a_decisao (test_f104_papel_sem_bateria.Cadeia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 57, in setUp
+    self.assertEqual({n: precisa(GATE, n) for n in TESTES}, {n: ["entrada"] for n in TESTES})
+AssertionError: {'testes-macos': [], 'gate': [], 'testes-windows': []} != {'testes-macos': ['entrada'], 'gate': ['entrada'], 'testes-[17 chars]da']}
+- {'gate': [], 'testes-macos': [], 'testes-windows': []}
++ {'gate': ['entrada'],
++  'testes-macos': ['entrada'],
++  'testes-windows': ['entrada']}
+
+======================================================================
+FAIL: test_at001_push_com_entrada_verde_e_sim_pula_os_tres (test_f104_papel_sem_bateria.Cadeia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 57, in setUp
+    self.assertEqual({n: precisa(GATE, n) for n in TESTES}, {n: ["entrada"] for n in TESTES})
+AssertionError: {'testes-macos': [], 'gate': [], 'testes-windows': []} != {'testes-macos': ['entrada'], 'gate': ['entrada'], 'testes-[17 chars]da']}
+- {'gate': [], 'testes-macos': [], 'testes-windows': []}
++ {'gate': ['entrada'],
++  'testes-macos': ['entrada'],
++  'testes-windows': ['entrada']}
+
+======================================================================
+FAIL: test_at001_papel_da_lista_em_um_ou_mais_commits (test_f104_papel_sem_bateria.Programa) [16 arquivo(s) em 1 commit(s)]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 187, in test_at001_papel_da_lista_em_um_ou_mais_commits
+    pular, out = self.entrada(self.r, antes, sha)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at001_papel_da_lista_em_um_ou_mais_commits (test_f104_papel_sem_bateria.Programa) [2 arquivo(s) em 2 commit(s)]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 187, in test_at001_papel_da_lista_em_um_ou_mais_commits
+    pular, out = self.entrada(self.r, antes, sha)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at001_papel_da_lista_em_um_ou_mais_commits (test_f104_papel_sem_bateria.Programa) [2 arquivo(s) em 1 commit(s)]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>", line 187, in test_at001_papel_da_lista_em_um_ou_mais_commits
+    pular, out = self.entrada(self.r, antes, sha)
+  File "<temporario>", line 133, in entrada
+    self.assertEqual(rc, 0, out + err)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<temporario>': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.129s
+
+FAILED (failures=5)
+[exit=1]

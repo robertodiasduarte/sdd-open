@@ -1,0 +1,22 @@
+# PROGRESS: KB_DEGRAU_DECISAO_JUDICIAL_s3
+
+- [x] tests/test_f93_trazer_ficha.py
+- [x] sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/comparar-motor.py
+- [x] scripts/motor_revisao.py
+- [x] .agents/skills/sdd-nbc-review/scripts/nbc_review.py
+- [x] .agents/skills/sdd-rtc-review/scripts/rtc_review.py
+- [x] .agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+- [x] .agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+- [x] .agents/skills/sdd-nbc-review/references/procedimento.md
+- [x] .agents/skills/sdd-rtc-review/references/procedimento.md
+- [x] .agents/skills/sdd-nbc-review/references/como-falar.md
+- [x] .agents/skills/sdd-rtc-review/references/como-falar.md
+- [x] .agents/skills/sdd-nbc-review/assets/NBC_SEMENTE_TEMPLATE.md
+- [x] .agents/skills/sdd-rtc-review/assets/RTC_SEMENTE_TEMPLATE.md
+- [x] .agents/skills/sdd-nbc-review/SKILL.md
+- [x] .agents/skills/sdd-rtc-review/SKILL.md
+- [x] .agents/skills/sdd-nbc-review/evals/cases.json
+- [x] .agents/skills/sdd-rtc-review/evals/cases.json
+- [x] .agents/skills/sdd-nbc-review/manifest.json
+- [x] .agents/skills/sdd-rtc-review/manifest.json
+- [x] MANIFEST.txt

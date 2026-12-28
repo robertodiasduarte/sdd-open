@@ -1,0 +1,49 @@
+$ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at012_a_linha
+# sabotagem: scripts/motor_revisao.py: «            elif x is None:» → «            elif False:» (cópia de HEAD 536b4e4f)
+# sem a sabotagem: exit 0
+FFFF
+======================================================================
+FAIL: test_f93s3_at012_a_linha_da_lei_nao_e_trocada (test_f93_trazer_ficha.Nbc.test_f93s3_at012_a_linha_da_lei_nao_e_trocada) (editou=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wnhnqh/copia/tests/test_f93_trazer_ficha.py", line 1347, in test_f93s3_at012_a_linha_da_lei_nao_e_trocada
+    self.assertEqual(mudados(antes, arvore(self.kb)), {"rules/R-1.md", "index.md", "log.md"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'fontes/CATALOGO.md'
+'RULE_MAP.md'
+
+======================================================================
+FAIL: test_f93s3_at012_a_linha_da_lei_nao_e_trocada (test_f93_trazer_ficha.Nbc.test_f93s3_at012_a_linha_da_lei_nao_e_trocada) (editou=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wnhnqh/copia/tests/test_f93_trazer_ficha.py", line 1349, in test_f93s3_at012_a_linha_da_lei_nao_e_trocada
+    self.assertNotIn("⚠️", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: '⚠️' unexpectedly found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\n  → ⚠️ LEI-1: você mudou a linha dele em fontes/CATALOGO.md de nbc-ativos; ela ficou como está → compare com a versão da skill pela sdd-kb\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at012_a_linha_da_lei_nao_e_trocada (test_f93_trazer_ficha.Rtc.test_f93s3_at012_a_linha_da_lei_nao_e_trocada) (editou=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wnhnqh/copia/tests/test_f93_trazer_ficha.py", line 1347, in test_f93s3_at012_a_linha_da_lei_nao_e_trocada
+    self.assertEqual(mudados(antes, arvore(self.kb)), {"rules/R-1.md", "index.md", "log.md"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'fontes/CATALOGO.md'
+'RULE_MAP.md'
+
+======================================================================
+FAIL: test_f93s3_at012_a_linha_da_lei_nao_e_trocada (test_f93_trazer_ficha.Rtc.test_f93s3_at012_a_linha_da_lei_nao_e_trocada) (editou=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wnhnqh/copia/tests/test_f93_trazer_ficha.py", line 1349, in test_f93s3_at012_a_linha_da_lei_nao_e_trocada
+    self.assertNotIn("⚠️", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: '⚠️' unexpectedly found in '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\n  → ⚠️ LEI-1: você mudou a linha dele em fontes/CATALOGO.md de rtc-legislacao; ela ficou como está → compare com a versão da skill pela sdd-kb\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.414s
+
+FAILED (failures=4)
+[exit=1]

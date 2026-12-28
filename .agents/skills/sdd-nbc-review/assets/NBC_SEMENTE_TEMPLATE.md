@@ -10,7 +10,8 @@
 Como ler a tabela:
 
 - **Quando (UTC)** — a data e a hora da decisão, em UTC (`AAAA-MM-DDTHH:MMZ`).
-- **Regra** e **Base** — o código da regra e a base onde ela fica.
+- **Regra** e **Base** — o código da regra, ou o caminho da ficha do ato (`<base>/fontes/fichas/<código>.md`), e a base
+  onde fica. No ato, a impressão digital é uma só para a ficha e a linha dele no catálogo; a de cada um está no `log.md`.
 - **Decisão** — `trazer` (a regra da skill entrou na sua base), `recusar` (não entrou e não volta enquanto o texto
   da skill for o mesmo) ou `adiar` (não entrou e volta na próxima revisão).
 - **Quem** — quem decidiu.
@@ -25,5 +26,5 @@ Como ler a tabela:
 
 ## Texto que saiu
 
-Quando trazer troca uma regra que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco
+Quando trazer troca uma regra, a ficha de um ato ou a linha dele no catálogo que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco
 com o código da regra e a data e a hora da troca.
