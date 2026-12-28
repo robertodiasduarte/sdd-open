@@ -142,7 +142,7 @@ cada tipo de ato e o formato da lista estão lá.
 1. **Recorte:** mostre assunto, tributo, período, tipos de ato e sites, e espere a resposta. Nenhuma busca antes dela.
 2. **Busca** só em site oficial, sem dado de cliente nos termos. Buscador só localiza; site que recusa não é contornado.
 3. **Candidatos,** sem gravar nada: "Encontrado", "Procurado e não encontrado" e "Não consegui acessar", sempre as três.
-4. **Escolha:** depois da resposta, a linha "Última pesquisa" entra no `index.md`, com todas as lacunas, inclusive as de antes
+4. **Escolha:** feita a escolha, a linha "Última pesquisa" entra no `index.md`, com todas as lacunas, inclusive as de antes
    ainda abertas; cada ato aceito segue para o Ingerir, com plano de impacto e aprovação próprios.
 
 Sem internet, a entrega é o roteiro do que procurar e onde.

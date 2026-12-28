@@ -212,9 +212,10 @@ Não consegui acessar
 - **não trazer nenhum** — nenhuma regra muda.
 - **não sei** — mostro o trecho do ato que me fez incluí-lo.
 
-Em qualquer resposta, troco esta linha no índice da base, para quem consultar saber o que já foi procurado:
+Trazendo ou não, troco esta linha no índice da base, para quem consultar saber o que já foi procurado:
 - antes: Última pesquisa: 2026-11-20 (orientação oficial; não abriu: Diário Oficial da União)
 - depois: Última pesquisa: 2026-12-27 (decisões do CARF e repetitivos do STJ; orientação oficial em 2026-11-20; não abriu:
-  STF, normas da Receita Federal e, desde 2026-11-20, Diário Oficial da União; não procurado: normas)
+  STF, soluções de consulta nas normas da Receita Federal e, desde 2026-11-20, Diário Oficial da União; não procurado:
+  normas)
 
 **Próximo passo** — Com a sua escolha, anoto a pesquisa e monto o plano do que você aceitou.

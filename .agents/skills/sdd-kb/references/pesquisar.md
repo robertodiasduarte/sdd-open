@@ -72,8 +72,9 @@ Responda no formato da seção seguinte. Ato que já está no catálogo não é 
 
 ### 4. Escolha
 
-Pergunte quais candidatos seguem. Com a resposta, qualquer que seja, grave **só** a linha da pesquisa no cabeçalho do
-`index.md`, trocando a anterior:
+Pergunte quais candidatos seguem. Com a escolha feita, que é trazer um ou mais ou não trazer nenhum, grave **só** a linha da
+pesquisa no cabeçalho do `index.md`, trocando a anterior. **"Não sei" não é escolha:** explique, pergunte de novo e não grave
+nada.
 
 `> **Última pesquisa:** AAAA-MM-DD (tipos cobertos; lacunas)`
 

@@ -294,7 +294,8 @@ Antes de declarar concluído, verificar:
 - [ ] O usuário foi avisado de que a revisão do conteúdo é dele, com os trechos críticos apontados.
 - [ ] Base não revisada está marcada como pendente de revisão no `index.md`.
 - [ ] O usuário sabe como consultar o KB nas próximas conversas.
-- [ ] O `log.md` existe e a operação desta sessão tem a entrada dela, no fim, com a data do dia.
+- [ ] O `log.md` existe e a operação desta sessão tem a entrada dela, no fim, com a data do dia (a linha "Última pesquisa" não
+  pede entrada).
 - [ ] Nenhum arquivo de `concepts/`, `patterns/` ou `reference/` está fora do alcance dos links do `index.md`.
 - [ ] Arquivo alterado numa manutenção está em "Alterado desde a última revisão" até o profissional conferir.
 
