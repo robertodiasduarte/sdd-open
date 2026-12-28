@@ -36,7 +36,7 @@
 6. ~~Roberto confirmar as 4 conferências e o critério dos centavos~~: feito em 2026-12-28.
 7. **Passar a base pelo modo Pesquisar da `sdd-kb` 2.5.0, depois da s3 da F93** (DEC-7 da F93, 2026-12-28): a lista de candidatos vai ao Roberto antes de gravar.
 8. **Publicar pela `sdd-release`, depois da s3 da F93.** No dia, refazer as 4 conferências, trazer a main e revisar a versão final.
-9. **Seguir para a s2** (a skill): o motor comum precisa aprender os filtros de residência e rendimentos e a conferir CPF antes de chamar o revisor.
+9. **Design da s2** (a skill), sobre `sdd/features/DEFINE_SDD_IRPF_s2.md`, já pronto (14 ATs), só depois da s3 da F93 e da s1 na main. Antes do Build, o Roberto confere os casos de `sdd/anexos/F103/gabarito-s2.md`.
 
 ## Definition of Done
 
@@ -83,6 +83,7 @@
 - 2026-12-28 — Main trazida para a branch (sdd-kb 2.5.0) e Define da s1 fechado. Decisões do Roberto: conferência de até 7 dias na publicação, com um registro por assunto; centavos arredondados, com a sobra na primeira quota; revisão NBC dispensada.
 - 2026-12-28 — Pipeline autônomo do Design até a publicação (OK do Roberto). Build concluído e branch enviada, sem PR; parou na confirmação das 4 conferências e na s3 da F93.
 - 2026-12-28 — Roberto confirmou as 4 conferências e manteve o arredondamento dos centavos. Verify Gate verde.
+- 2026-12-28 — Define da s2 fechado. Decisões do Roberto: folha, pró-labore, dividendos e parecidos disparam o alarme; registro de cada decisão e do CPF mantido; revisões NBC e RTC dispensadas.
 
 ## Recomendações
 
