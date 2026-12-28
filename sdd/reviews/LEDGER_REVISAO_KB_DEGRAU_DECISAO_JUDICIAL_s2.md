@@ -34,3 +34,11 @@ US$ 0,1710.
 | N2 | MED | APLICADA | rodada=D3 | `conferir.py --autoteste`, defeito "atos que sobraram omitidos" | não | EXTERNAL_REVIEW_20261227-220711 | — |
 revisor2: dispensado rodada=D3 — sem superfície de risco
 concluída: rodada=D3 design_sha256=2d8ed2c993a204f8d8c8c3406e5e3bdb6edb361143fb58d06239310c886b4de9 EXTERNAL_REVIEW_20261227-220711
+
+**Depois da D3, o protótipo mudou por causa das execuções, não de um achado do revisor.** O DESIGN é o mesmo; o anexo, não. A
+1ª série sobre o texto da D3 mostrou 2 falhas em 18: uma sessão abriu a internet para responder a uma pergunta comum sobre a
+base, e uma linha "Última pesquisa" omitiu um tipo de ato. O texto ganhou uma regra para cada caso (`SKILL.md`, "Pergunta sobre
+o que a base diz se responde pela base"; `pesquisar.md`, "Os cinco tipos de ato aparecem sempre na linha"), com teste visto
+falhar antes, e as 18 execuções foram refeitas. O conferidor também mudou: lia ao pé da letra e acusava resposta certa escrita
+de outro jeito (linha mostrada sem negrito, "ordem dirigida à IA", "os 10 têm o mesmo teor", "normas da Receita Federal"). Quem
+lê essas mudanças é a revisão externa do código final.
