@@ -23,4 +23,4 @@ Para a Receita, a retenção de 10% acima de R$ 50.000,00 no mês vale também p
 
 ## Como esta base aplica
 
-A LC 123/2006, art. 14, continua a dizer que esses valores são isentos na fonte e na declaração, e a Lei 15.270 não a alterou. Esta base adota a leitura da Receita, porque é a cobrada de quem paga. O contador decide se segue ou discute.
+A LC 123/2006, art. 14, continua a dizer que esses valores são isentos na fonte e na declaração, e a Lei 15.270 não a alterou. Esta base adota a leitura da Receita, porque é a cobrada de quem paga. O contador decide se segue ou discute. No STF, a ADI 7917 discute o tema: a liminar foi negada em 26/12/2025, e há novo pedido de 23/11/2026, sem decisão na consulta de 28/12/2026.

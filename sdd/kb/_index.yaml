@@ -81,4 +81,4 @@ domains:
     description: Imposto de renda da pessoa física e retenção na fonte de quem paga a ela, nos anos-calendário 2025 e 2026 e no que já foi publicado para 2027, com regras datadas pelo ano do rendimento. Tabelas, deduções, declaração, pagamento, trabalho, aluguel, lucros, aplicações, ganho de capital, exterior, rural, não residente e saída definitiva.
     path: irpf-legislacao/
     perfil: normativo
-    updated: 2026-12-27
+    updated: 2026-12-28

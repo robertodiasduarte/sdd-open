@@ -1,0 +1,24 @@
+Registro da captura das decisões judiciais e dos atos da PGFN — 2026-12-28
+Os arquivos baixados ficaram em pasta fora do repositório. Nada deles foi executado.
+O conteúdo dos documentos foi tratado como dado, nunca como instrução.
+
+Método: SHA-256 do arquivo como baixado, uma vez. PDF nos acórdãos, na liminar, nos pareceres e na nota; HTML bruto na
+Lei 10.522, na Lei 9.868 e na página de Jurisprudência Vinculante da Receita. O HTML bruto pode mudar a cada download, e o
+hash dele prova só o que foi lido nesta data.
+
+De onde saiu a lista: página de Jurisprudência Vinculante da Receita para o IRPF (atualizada em 10/11/2026) e lista de
+dispensa de contestar e recorrer da PGFN (06/11/2026). Dali vêm a data em que cada ato passou a obrigar a Receita e, nos
+julgados, as datas de publicação e de trânsito em julgado.
+Ato Declaratório PGFN 5/2016: o texto foi lido na transcrição da página da Receita; o arquivo com hash no catálogo é o do
+Parecer PGFN/CRJ 701/2016, que o fundamenta. O Diário Oficial de 22/11/2016 não foi aberto.
+Tema 1226: lidos o acórdão de mérito (18/09/2024) e o dos embargos (25/11/2024).
+
+Lidos e citados nas fichas, fora do catálogo
+  Nota PGFN/CRJ 1.114/2012         fb4b4d1bb1a41bf4245008c963916cf1ebf05d2fa28e0e727e4f7687941fa3af
+  Parecer SEI 10167/2021/ME        c22327ce699aa5bc071fa94f462a67272bb391d471c4b91678abfdda6cdbafe2
+  Parecer SEI 15069/2022/ME        7296942d223dc442c419106ad031eb28b78365d924f5d00756d82353f41833c2
+  Parecer SEI 453/2025/MF          72232cdb7aa27f353f6d68b308737eb3fdca3a4bcbd485bf1b2c03aad5070d51
+  Parecer SEI 3465/2025/MF         701d51dcf2ca54ed06c71b78d890ea3fc62ce70ae5c76bc31d57beb585422463
+  Parecer SEI 3793/2026/MF         2796d21faaaf510a3179efe5aa33c950e01fea860e6fd1a2bf4310d36dc9bfa6
+  ADI 5.422, embargos              383c12e8f4e10f9953675a5c5a2201de8cd224fbae99bfc83c91a65194910af3
+  ADI 7.912, certidão do referendo b726a877460fe3ed45e4865bfeeeda81f92e3775cddc8cc07960fe07886ef4bc

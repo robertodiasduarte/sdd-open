@@ -7,6 +7,7 @@ vigencia:
 fonte:
   id: IN1500-2014
   localizador: art. 90, caput e §§ 1º e 8º; Lei 9.250, art. 35
+apoio: [STF-ADI-5583]
 status: confirmado
 conflito_com: [LEI9250-1995-COMPILADA]
 implementacao: null
@@ -23,4 +24,4 @@ Podem ser dependentes: cônjuge; companheiro com mais de 5 anos de vida em comum
 
 ## Como esta base aplica
 
-A IN aceita também a pessoa com deficiência de qualquer idade **capacitada** para o trabalho, se a remuneração não passar da soma das deduções (art. 90, § 1º, II). A lei fala só em incapacitado e traz uma remissão à ADI 5583. Esta base adota a IN; a decisão do STF ainda não foi lida. Ver Conflitos no index.
+A IN aceita também a pessoa com deficiência de qualquer idade **capacitada** para o trabalho, se a remuneração não passar da soma das deduções (art. 90, § 1º, II). A lei fala só em incapacitado, mas o STF, na ADI 5583, mandou lê-la dessa mesma forma. Esta base adota a IN e a decisão. Ver Conflitos no index.

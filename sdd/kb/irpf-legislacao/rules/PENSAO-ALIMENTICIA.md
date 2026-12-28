@@ -7,6 +7,7 @@ vigencia:
 fonte:
   id: IN1500-2014
   localizador: art. 11, XVI; Perguntas e Respostas 2026, pergunta 223
+apoio: [STF-ADI-5422]
 status: confirmado
 conflito_com: [RIR2018]
 implementacao: null
@@ -23,4 +24,4 @@ Não paga imposto a pensão alimentícia do Direito de Família recebida por dec
 
 ## Como esta base aplica
 
-O Regulamento, art. 118, II, ainda lista alimentos no carnê-leão. A Receita afastou a cobrança por decisão do STF na ADI 5.422 e revogou o inciso correspondente da IN. Esta base adota a IN. A decisão ainda não está catalogada aqui.
+O Regulamento, art. 118, II, ainda lista alimentos no carnê-leão. A Receita afastou a cobrança por decisão do STF na ADI 5.422 e revogou o inciso correspondente da IN. Esta base adota a IN e a decisão. A pensão por ato ilícito não é de Direito de Família e fica fora.

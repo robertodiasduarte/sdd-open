@@ -8,7 +8,7 @@ fonte:
   id: IN84-2001
   localizador: arts. 2º e 3º; Lei 7.713, art. 3º
 status: confirmado
-conflito_com: []
+conflito_com: [STJ-RESP-1116460]
 implementacao: null
 teste: null
 severidade: null
@@ -19,8 +19,8 @@ codigo: null
 
 ## O que a regra diz
 
-Há ganho na venda, permuta, dação em pagamento, desapropriação, cessão de direitos e em outras formas de alienação. O prejuízo de uma venda não reduz o ganho de outra.
+Há ganho na venda, permuta, dação em pagamento, cessão de direitos e em outras formas de alienação. O prejuízo de uma venda não reduz o ganho de outra.
 
 ## Como esta base aplica
 
-O imposto é separado e definitivo: não entra no ajuste anual. A desapropriação para reforma agrária fica fora. A cessão com deságio de honorários de advogado a receber em precatório também é ganho de capital (Solução de Consulta Cosit 113/2026).
+O imposto é separado e definitivo: não entra no ajuste anual. A desapropriação fica fora: a Lei 7.713, art. 3º, § 3º, e a IN SRF 84, art. 3º, ainda a listam, mas o STJ decidiu que a indenização não é ganho de capital (Tema 397), e a Receita está vinculada a isso. O sistema só dá baixa do bem; ver [ISEN-INDENIZACOES](ISEN-INDENIZACOES.md). A cessão com deságio de honorários de advogado a receber em precatório também é ganho de capital (Solução de Consulta Cosit 113/2026).

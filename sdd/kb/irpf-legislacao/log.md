@@ -66,3 +66,12 @@
 - classificação: Roberto Dias Duarte, como curador, em 2026-12-28; todas obrigam a Receita (IN RFB 2.058/2021, arts. 33 e 34), estão vigentes e interpretam a lei
 - conteúdo que mudou: em GCAP-PRECO-CONDICIONAL, as parcelas do mesmo cumprimento se somam para achar a faixa, com abatimento do imposto pago; antes, a regra só falava em novo fato gerador
 - sem ficha: Solução de Divergência Cosit 9/2012, só como apoio de PREMIO-DESEMPENHO
+
+## [2026-12-28] ingerir | Dezoito fichas de decisões judiciais e atos da PGFN, e três regras novas
+
+- arquivos: 18 fichas em fontes/fichas/, 3 regras novas, 19 regras alteradas, alcance.json, 3 conceitos, index.md, RULE_MAP.md, catálogo e registro de captura de 2026-12-28
+- fonte: STF (ADI 4.927, 5.422, 5.583 e liminar nas ADIs 7912 e 7914; Temas 808 e 1174), STJ (Temas 250, 360, 361, 397, 1037, 1224 e 1226) e PGFN (Pareceres SEI 2634/2024, 3260/2024, 212/2025 e 1535/2026, Nota SEI 48/2018 e Ato Declaratório 5/2016)
+- classificação: Roberto Dias Duarte, como curador, em 2026-12-28; 16 obrigam a Receita e estão vigentes, 1 é liminar provisória e 1 obriga só os tribunais
+- regras novas: TRAB-ALIMENTACAO e TRAB-REINTEGRACAO (confirmado); GCAP-OPCAO-ACOES (premissa)
+- conteúdo que mudou: a desapropriação sai de GCAP-FATO; as multas de 50% e 75% não se somam (PAG-MULTA-OFICIO); a contribuição extraordinária entra nos 12% (DED-PREVIDENCIA-COMPLEMENTAR); limite da estabilidade provisória (ISEN-RESCISAO); aviso da liminar em LUCRO-ATE-2025-SEM-RETENCAO, MINIMA-LUCRO-ATE-2025 e LUCRO-NRES-2026
+- status: ISEN-DOENCA-LAUDO passa de premissa a confirmado, com o Ato Declaratório PGFN 5/2016 como fonte

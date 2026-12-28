@@ -10,14 +10,14 @@ O ganho é apurado venda a venda, vence no mês seguinte e não volta na declara
 
 ## Como funciona
 
-1. **Houve alienação?** Venda, permuta, dação, cessão e outras formas: [GCAP-FATO](../rules/GCAP-FATO.md).
+1. **Houve alienação?** Venda, permuta, dação, cessão e outras formas: [GCAP-FATO](../rules/GCAP-FATO.md). Desapropriação não: a indenização é isenta ([ISEN-INDENIZACOES](../rules/ISEN-INDENIZACOES.md)).
 2. **Preço menos custo.** A corretagem do vendedor sai do preço ([GCAP-VALOR-VENDA](../rules/GCAP-VALOR-VENDA.md)); reforma e ITBI entram no custo, com prova ([GCAP-CUSTO](../rules/GCAP-CUSTO.md)).
 3. **Há isenção?** Bem de pequeno valor ([GCAP-PEQUENO-VALOR](../rules/GCAP-PEQUENO-VALOR.md)), único imóvel ([GCAP-UNICO-IMOVEL](../rules/GCAP-UNICO-IMOVEL.md)) ou recompra em 180 dias ([GCAP-IMOVEL-180-DIAS](../rules/GCAP-IMOVEL-180-DIAS.md)).
 4. **É imóvel?** O ganho é reduzido pelo tempo de posse: [GCAP-REDUCAO-IMOVEL](../rules/GCAP-REDUCAO-IMOVEL.md).
 5. **Alíquota por parcela do ganho:** 15% a 22,5%, somando vendas em partes do mesmo bem: [GCAP-ALIQUOTAS](../rules/GCAP-ALIQUOTAS.md).
 6. **Prazo:** último dia útil do mês seguinte ao recebimento, parcela a parcela: [GCAP-PRAZO](../rules/GCAP-PRAZO.md), [GCAP-A-PRAZO](../rules/GCAP-A-PRAZO.md).
 
-**Casos próprios.** Permuta: [GCAP-PERMUTA](../rules/GCAP-PERMUTA.md). Herança, doação e divórcio: [GCAP-HERANCA-DOACAO](../rules/GCAP-HERANCA-DOACAO.md). Terra nua: [GCAP-RURAL-TERRA-NUA](../rules/GCAP-RURAL-TERRA-NUA.md). Cotas de empresa: [GCAP-PARTICIPACAO](../rules/GCAP-PARTICIPACAO.md). Quem aderiu ao Rearp: [GCAP-REARP](../rules/GCAP-REARP.md).
+**Casos próprios.** Permuta: [GCAP-PERMUTA](../rules/GCAP-PERMUTA.md). Herança, doação e divórcio: [GCAP-HERANCA-DOACAO](../rules/GCAP-HERANCA-DOACAO.md). Terra nua: [GCAP-RURAL-TERRA-NUA](../rules/GCAP-RURAL-TERRA-NUA.md). Cotas de empresa: [GCAP-PARTICIPACAO](../rules/GCAP-PARTICIPACAO.md). Opção de compra de ações da empresa: [GCAP-OPCAO-ACOES](../rules/GCAP-OPCAO-ACOES.md). Quem aderiu ao Rearp: [GCAP-REARP](../rules/GCAP-REARP.md).
 
 ## O que costuma ser confundido
 

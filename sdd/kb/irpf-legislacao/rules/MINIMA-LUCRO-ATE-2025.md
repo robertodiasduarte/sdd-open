@@ -8,7 +8,7 @@ fonte:
   id: LEI9250-1995-COMPILADA
   localizador: art. 16-A, § 1º, XII (Lei 15.270/2025)
 status: confirmado
-conflito_com: []
+conflito_com: [STF-ADI-7912-MC]
 implementacao: null
 teste: null
 severidade: null
@@ -23,4 +23,4 @@ Saem da base os lucros e dividendos de resultado apurado até o ano-calendário 
 
 ## Como esta base aplica
 
-Pagamento depois de 2028, ou fora do cronograma aprovado, volta para a base. A data de aprovação é discutida no STF: ver Conflitos no index.
+Pagamento depois de 2028, ou fora do cronograma aprovado, volta para a base. O STF, em liminar nas ADIs 7912 e 7914, prorrogou essa data para 31/01/2026, ainda sem julgamento final. Esta base mantém a data da lei; se a aprovação foi em janeiro de 2026, o sistema avisa e o contador decide. Ver Conflitos no index.

@@ -7,6 +7,7 @@ vigencia:
 fonte:
   id: IN1500-2014
   localizador: art. 36, § 4º
+apoio: [STF-RE-855091]
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -23,4 +24,4 @@ Os juros de mora devidos pelo atraso no pagamento de remuneração por emprego, 
 
 ## Como esta base aplica
 
-O sistema separa os juros do principal. O § 2º do mesmo artigo cita juros decorrentes dos rendimentos: para outros rendimentos, o contador confere.
+O sistema separa os juros do principal. É o que decidiu o STF no Tema 808. O § 2º do mesmo artigo cita juros decorrentes dos rendimentos: para outros rendimentos, o contador confere.

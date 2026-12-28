@@ -7,6 +7,7 @@ vigencia:
 fonte:
   id: IN1500-2014
   localizador: art. 19, parágrafo único, II (IN 2.299/2025)
+apoio: [STF-ARE-1327491]
 status: confirmado
 conflito_com: [LEI9779-1999, RIR2018]
 implementacao: null
@@ -23,4 +24,4 @@ A aposentadoria e a pensão pagas a não residente são tributadas só na fonte,
 
 ## Como esta base aplica
 
-A Lei 9.779 e o regulamento ainda dizem 25%. A instrução mudou em 17/12/2025, com base em pareceres vinculados a decisão judicial, e esta base a segue. Para pagamento anterior, o contador confere a restituição. A isenção dos 65 anos não vale para não residente (Perguntas e Respostas 2026, pergunta 174).
+A Lei 9.779 e o regulamento ainda dizem 25%. A instrução mudou em 17/12/2025, porque o STF derrubou os 25% (Tema 1174), e esta base a segue. Não há deduções nem ajuste anual. Para pagamento anterior, o contador confere a restituição. A isenção dos 65 anos não vale para não residente (Perguntas e Respostas 2026, pergunta 174).

@@ -89,6 +89,15 @@
       "motivo": "os títulos da família nomeiam o 'Ganho de capital'"
     },
     {
+      "prefixo": "GCAP-OPCAO",
+      "residencia": "todos",
+      "rendimentos": [
+        "ganho-de-capital",
+        "trabalho"
+      ],
+      "motivo": "o título diz 'ganho de capital na revenda'; a opção vem do trabalho"
+    },
+    {
       "prefixo": "GCAP-RURAL",
       "residencia": "todos",
       "rendimentos": [

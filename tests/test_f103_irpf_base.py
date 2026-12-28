@@ -1,7 +1,7 @@
 """F103 s1 — a base do IRPF no SDD Open (sdd/kb/irpf-legislacao).
 
 Prova:
-  AT-001 a base existe, com 239 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
+  AT-001 a base existe, com 242 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
          sai 0;
   AT-002 todo link relativo aponta para arquivo que existe, e toda tabela ou caso citado entre crases também;
   AT-003 o alcance.json cobre toda regra com uma família, só com valores das listas fechadas, e a família restrita
@@ -15,7 +15,9 @@ Prova:
   AT-010 guia, manual e página da Receita ou da Fazenda são orientacao-oficial, e a regra apoiada só neles é premissa;
   AT-011 toda solução de consulta do catálogo tem ficha, menos a de divergência 9/2012; quem classificou é pessoa, a
          regional aponta a da Cosit que repete, e as regras citadas existem;
-  AT-012 o preço condicionado manda somar as parcelas, e a conta do exemplo bate com as faixas da base.
+  AT-012 o preço condicionado manda somar as parcelas, e a conta do exemplo bate com as faixas da base;
+  AT-013 toda decisão judicial e ato da PGFN do catálogo tem ficha; a liminar tem data para reconferir e aparece nas três
+         regras de lucros; a regra apoiada só em decisão que não obriga a Receita é premissa.
 
 Só a biblioteca padrão, sem rede.
 """
@@ -33,7 +35,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 KB = RAIZ / "sdd" / "kb"
 BASE = KB / "irpf-legislacao"
-N_REGRAS = 239
+N_REGRAS = 242
 DATA_BASE = "2026-12-27"
 PENDENTE = "PENDENTE DE REVISÃO"
 FAMILIAS = set("TAB DED DAA PAG FONTE CLEAO ISEN MINIMA RESID NRES SAIDA TRAB ALUG LUCRO APLIC GCAP EXT RURAL PENSAO "
@@ -153,7 +155,7 @@ class AT010Orientacao(unittest.TestCase):
         cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
         tipos = {c[1].strip(): c[3].strip() for c in (ln.split("|") for ln in cat.splitlines()) if len(c) > 8}
         paginas = {i for i in tipos if i.startswith(("RFB-", "MF-"))}
-        self.assertEqual(len(paginas), 5)
+        self.assertEqual(len(paginas), 6)
         self.assertEqual({tipos[i] for i in paginas}, {"orientacao-oficial"})
         for arq in (BASE / "rules").glob("*.md"):
             t = arq.read_text(encoding="utf-8")
@@ -318,6 +320,41 @@ class AT011Fichas(unittest.TestCase):
                 self.assertTrue(regras)
                 for r in regras:
                     self.assertTrue((BASE / "rules" / f"{r}.md").is_file(), r)
+
+
+class AT013Decisoes(unittest.TestCase):
+    def _fichas(self):
+        cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
+        ids = re.findall(r"(?m)^\| ([A-Z0-9-]+) \|[^|]*\| decisao-(?:judicial|administrativa) \|", cat)
+        self.assertEqual(len(ids), 18)
+        return {i: (BASE / "fontes" / "fichas" / f"{i}.md").read_text(encoding="utf-8") for i in ids}
+
+    def test_regra_segue_a_forca_da_ficha(self):
+        fichas, vistas = self._fichas(), 0
+        for arq in (BASE / "rules").glob("*.md"):
+            t = arq.read_text(encoding="utf-8")
+            f = fichas.get(campo(t, "id"))
+            if f:
+                vistas += 1
+                obriga = (campo(f, "vincula"), campo(f, "situacao")) == ("administracao", "vigente")
+                self.assertEqual(campo(t, "status"), "confirmado" if obriga else "premissa", arq.name)
+        self.assertEqual(vistas, 4)
+
+    def test_regra_da_ficha_cita_o_ato(self):
+        for nome, f in self._fichas().items():
+            for r in re.findall(r"[A-Z0-9-]+", campo(f, "regras_afetadas")):
+                with self.subTest(ficha=nome, regra=r):
+                    cabeca = (BASE / "rules" / f"{r}.md").read_text(encoding="utf-8").split("\n---\n", 1)[0]
+                    self.assertIn(nome, cabeca)
+
+    def test_liminar(self):
+        f = self._fichas()["STF-ADI-7912-MC"]
+        self.assertEqual((campo(f, "situacao"), campo(f, "efeito")), ("provisoria", "suspende"))
+        self.assertRegex(campo(f, "reconferir_em"), r"^2027-")
+        for r in ("LUCRO-ATE-2025-SEM-RETENCAO", "MINIMA-LUCRO-ATE-2025", "LUCRO-NRES-2026"):
+            t = (BASE / "rules" / f"{r}.md").read_text(encoding="utf-8")
+            self.assertIn("STF-ADI-7912-MC", campo(t, "conflito_com"))
+            self.assertIn("31/01/2026", t)
 
 
 class AT012PrecoCondicional(unittest.TestCase):

@@ -9,7 +9,7 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | ▶ em andamento: a base da s1 está escrita na branch `kb-irpf`, fora da main, já ajustada à s1 da F93 (v2.73.0) e com as fichas das soluções de consulta; faltam as decisões de tribunal. A publicação espera a s3 da F93 |
+| **Status** | ▶ em andamento: a base da s1 está escrita na branch `kb-irpf`, fora da main, já ajustada à s1 da F93 (v2.73.0), com as fichas das soluções de consulta e das decisões de tribunal. Falta o Define; a publicação espera a s3 da F93 |
 | **Última sessão** | 2026-12-28 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (nasceu de origin/main e53fb4a5; base em 53329391) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py`. DEFINE e DESIGN ainda não existem |
@@ -21,6 +21,7 @@
 - **Base da s1 escrita (2026-12-27, commit 228aa10d, na branch `kb-irpf` do GitHub, fora da main):** 238 regras em 21 famílias (228 `confirmado`, 9 `premissa`, 1 `nao-confirmado`), 68 fontes, 19 tabelas, 13 casos de cálculo, 13 conceitos e 7 receitas. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito.
 - **As 11 regras revistas (2026-12-27, com a `sdd-kb` 2.4.0):** a base passa a 239 regras (227 `confirmado`, 11 `premissa`, 1 `nao-confirmado`) e 79 fontes. Dez das 11 seguem `confirmado`, com norma, parecer normativo ou solução da Cosit como fonte; `PENSAO-BENS` baixou para `premissa`; nasceu `DAA-RETIFICAR-SEM-ANTECIPACAO`, `premissa`. As cinco linhas de guia, página e aviso passaram a `orientacao-oficial`. O detalhe está no `log.md` da base.
 - **Fichas das soluções de consulta (2026-12-28):** 25 fichas em `sdd/kb/irpf-legislacao/fontes/fichas/`, classificadas pelo Roberto: todas obrigam a Receita e estão vigentes. Entraram três da Cosit (350/2014, 82/2023 e 130/2024), e o catálogo vai a 82 fontes. A Solução de Divergência 9/2012 fica sem ficha, só como apoio. A leitura do inteiro teor corrigiu `GCAP-PRECO-CONDICIONAL`: as parcelas da mesma condição se somam para achar a faixa.
+- **Decisões de tribunal e atos da PGFN (2026-12-28):** 18 fichas aprovadas pelo Roberto (6 do STF, 6 do STJ, 6 da PGFN). A base vai a 242 regras (230 `confirmado`, 11 `premissa`, 1 `nao-confirmado`) e 103 fontes. Nasceram `TRAB-ALIMENTACAO`, `TRAB-REINTEGRACAO` e `GCAP-OPCAO-ACOES` (`premissa`). A desapropriação saiu de `GCAP-FATO`, e as multas de 50% e 75% deixaram de se somar. A liminar dos lucros de 2025 está como `provisoria`, com aviso em três regras.
 - **Conferência da primeira escrita:** `validate_kb.py` PASS; `test_f103_irpf_base.py` com 17 testes OK; `docs-varredura.sh` VERDE. Suíte completa: 168 de 171 arquivos verdes; 2 falharam por `__pycache__` criado pela própria rodada e passaram depois da limpeza; `test_python_resolver` falhou em `Limpeza` (a guarda de `rm` da sessão do Claude Code) e não foi repetido.
 - **Fila (2026-12-27):** as 4 fatias e a próxima ação da F103 estão na main. Conferir: `bash sdd/bin/roadmap.sh fatias F103`.
 
@@ -29,7 +30,7 @@
 1. ~~Esperar a s1 da F93~~: saiu na v2.73.0.
 2. ~~Rever as 11 regras~~: feito em 2026-12-27.
 3. ~~Dar ficha às soluções de consulta~~: feito em 2026-12-28.
-4. **Catalogar as decisões do STF e do STJ**, com ficha: pensão alimentícia (ADI 5.422) e a data-limite de aprovação dos lucros de 2025 (ADI 7912 e ADI 7914), entre outras.
+4. ~~Catalogar as decisões do STF e do STJ~~: feito em 2026-12-28.
 5. **Fazer o Define, o Design e o Build da s1** e publicar pela `sdd-release`. Pelo plano da F93, base mãe com ficha ou `apoio` só publica depois da s3 dela.
 6. **Seguir para a s2** (a skill): o motor comum precisa aprender os filtros de residência e rendimentos e a conferir CPF antes de chamar o revisor.
 
@@ -38,7 +39,7 @@
 - [x] Base escrita, registrada no `_index.yaml`, `RULE_MAP.md` gerado e `validate_kb.py` PASS
 - [x] As 11 regras revistas
 - [x] Fichas das soluções de consulta
-- [ ] Decisões de tribunal catalogadas, com ficha
+- [x] Decisões de tribunal catalogadas, com ficha
 - [ ] s1 publicada
 - [ ] s2, s3 e s4 publicadas
 
@@ -48,6 +49,8 @@
 - LCI, LCA, CRI, CRA e LIG passam a pagar 5% desde 2027-01-01 (Lei 15.588/2026). O título emitido e integralizado até 2026-12-31 continua isento.
 - Apostas de 2026 (MP 1.394/2026) e denúncia espontânea (LC 236/2026) estão como `premissa`. Conferir se o Congresso votou a MP e se a Receita ajustou a IN 1.500 antes de publicar.
 - A ementa engana: a da SC Cosit 213/2019 parece negar o IPTU de anos anteriores, e a da 96/2026 não diz que as parcelas se somam. Leia o PDF do inteiro teor antes de apoiar regra nela. Só a 3033/2026 e a 1006/2026 seguem lidas pela ementa, porque o portal não traz o PDF.
+- A liminar das ADIs 7912 e 7914 (lucros de 2025 aprovados até 31/01/2026) pode cair ou ser mantida: reconferir até 2027-03-01 e antes de publicar. O mesmo vale para o novo pedido na ADI 7917 (Simples).
+- Ficha com `efeito: afasta` ou `suspende` só lista em `regras_afetadas` a regra que perde força; a que a decisão confirma leva o ato em `apoio`.
 - Edite a base à mão. Ela nasceu de geradores temporários, que não foram guardados.
 - Depois de editar, rode o `rule-map` e ajuste `N_REGRAS` no teste, se o número de regras mudar.
 - Rode os testes com `python3 -B`, como o CI. Sem o `-B`, um `__pycache__` dentro da skill reprova o `test_f66_abertura.py`.
@@ -55,7 +58,7 @@
 
 ## Casos e testes em aberto
 
-- 15 conflitos entre fontes e 12 pontos sem resposta, todos no `index.md` da base.
+- 17 conflitos entre fontes, 3 assuntos em discussão no STF e 12 pontos sem resposta, todos no `index.md` da base.
 - `publish-gate` não rodado nesta branch.
 
 ## Eventos
@@ -66,10 +69,11 @@
 - 2026-12-27 — Main trazida para a branch e 11 regras revistas (OK do Roberto; commit d12d9ce3, enviado ao GitHub no mesmo dia, sem PR).
 - 2026-12-27 — Branch `kb-irpf` enviada ao GitHub, sem PR (OK do Roberto).
 - 2026-12-28 — Classificação de 25 soluções de consulta decidida pelo Roberto; a de divergência 9/2012 fica sem ficha.
+- 2026-12-28 — Lista de 18 decisões e atos da PGFN aprovada pelo Roberto, com a base mantendo a data da lei para os lucros de 2025.
 
 ## Recomendações
 
-- Nas decisões de tribunal, leia o inteiro teor e confira se há manifestação da PGFN antes de propor quem cada uma obriga.
+- Para decisão nova de tribunal, comece pela lista de Jurisprudência Vinculante da Receita e pela de dispensa da PGFN: elas dizem desde quando a Receita está obrigada.
 
 ---
 
@@ -78,7 +82,7 @@
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open.
 
-Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao, já escrita (239 regras) na branch kb-irpf, fora da main, e ajustada à s1 da F93 (sdd-kb 2.4.0). As 11 regras apoiadas só em orientação ou solução regional já foram revistas, e 25 soluções de consulta já têm ficha.
+Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao, já escrita (242 regras) na branch kb-irpf, fora da main, e ajustada à s1 da F93 (sdd-kb 2.4.0). As 11 regras apoiadas só em orientação ou solução regional já foram revistas, e 25 soluções de consulta e 18 decisões de tribunal e atos da PGFN já têm ficha.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/features/BRAINSTORM_SDD_IRPF.md, .agents/skills/sdd-kb/SKILL.md e .agents/skills/sdd-kb/references/normativo.md.
 
@@ -88,8 +92,8 @@ Setup:
 3. git merge origin/main
 
 Tarefas:
-1. Mostrar ao Roberto a lista de decisões do STF e do STJ, com quem cada uma obriga e se ainda vale, antes de catalogar.
-2. Gravar as fichas delas com o OK dele e ajustar as regras afetadas.
+1. Conferir o andamento das ADIs 7912, 7914 e 7917 no STF.
+2. Conferir se mudou algo desde 2026-12-28 nas listas da Receita e da PGFN.
 3. Conferir se mudou algo desde 2026-12-27: MP 1.394, instrução da tributação mínima, IN da declaração de 2027.
 4. Conferir: python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/irpf-legislacao; python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/irpf-legislacao; python3 -B -m unittest discover -s tests -p 'test_f103*'; bash sdd/bin/docs-varredura.sh .
 5. Seguir com sdd-define, sdd-design e sdd-build da s1; publicar pela sdd-release.

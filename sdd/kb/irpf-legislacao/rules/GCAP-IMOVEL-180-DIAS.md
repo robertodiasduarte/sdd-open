@@ -7,6 +7,7 @@ vigencia:
 fonte:
   id: LEI11196-2005
   localizador: art. 39; IN SRF 599, art. 2º
+apoio: [PGFN-NOTA-48-2018]
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -23,4 +24,4 @@ O residente que vende imóvel residencial e aplica o dinheiro em outro imóvel r
 
 ## Como esta base aplica
 
-Na venda de mais de um imóvel, o prazo conta do primeiro contrato. Imóvel na planta e quitação do financiamento da compra de imóvel já possuído servem. Não servem reforma, construção nem quitação de financiamento tomado para construir (Solução de Consulta Cosit 108/2026). A corretagem sai do valor a aplicar.
+Na venda de mais de um imóvel, o prazo conta do primeiro contrato. Imóvel na planta e quitação do financiamento da compra de imóvel já possuído servem (Nota SEI PGFN 48/2018). Não servem terreno, reforma, construção nem quitação de financiamento tomado para construir (Solução de Consulta Cosit 108/2026). A corretagem sai do valor a aplicar.

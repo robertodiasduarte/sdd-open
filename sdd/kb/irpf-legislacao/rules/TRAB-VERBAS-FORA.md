@@ -7,6 +7,7 @@ vigencia:
 fonte:
   id: IN1500-2014
   localizador: art. 62, I a III, VI, VII e XII a XVI e §§ 9º e 10
+apoio: [STF-RE-855091]
 status: confirmado
 conflito_com: []
 implementacao: null
