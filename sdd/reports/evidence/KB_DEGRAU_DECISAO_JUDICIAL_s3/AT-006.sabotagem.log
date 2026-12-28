@@ -1,12 +1,12 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at006_
-# sabotagem: scripts/motor_revisao.py: «elif x["ficha_editada"] and fid not in mandou:» → «elif False:» (cópia de HEAD 83fc9e7a)
+# sabotagem: scripts/motor_revisao.py: «elif x["ficha_editada"] and fid not in mandou:» → «elif False:» (cópia de HEAD cdc21e8d)
 # sem a sabotagem: exit 0
 .F.F
 ======================================================================
 FAIL: test_f93s3_at006_o_que_o_aluno_editou_fica (test_f93_trazer_ficha.Nbc.test_f93s3_at006_o_que_o_aluno_editou_fica) [ficha]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.v8JFuB/copia/tests/test_f93_trazer_ficha.py", line 405, in test_f93s3_at006_o_que_o_aluno_editou_fica
+  File "<tmp>/sdd-sabotagem.n3bMJH/copia/tests/test_f93_trazer_ficha.py", line 405, in test_f93s3_at006_o_que_o_aluno_editou_fica
     self.assertIn("DEC-1: você mudou", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DEC-1: você mudou' not found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
@@ -15,13 +15,13 @@ AssertionError: 'DEC-1: você mudou' not found in '  → ✅ R-1 trazida para nb
 FAIL: test_f93s3_at006_o_que_o_aluno_editou_fica (test_f93_trazer_ficha.Rtc.test_f93s3_at006_o_que_o_aluno_editou_fica) [ficha]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.v8JFuB/copia/tests/test_f93_trazer_ficha.py", line 405, in test_f93s3_at006_o_que_o_aluno_editou_fica
+  File "<tmp>/sdd-sabotagem.n3bMJH/copia/tests/test_f93_trazer_ficha.py", line 405, in test_f93s3_at006_o_que_o_aluno_editou_fica
     self.assertIn("DEC-1: você mudou", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'DEC-1: você mudou' not found in '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
 
 ----------------------------------------------------------------------
-Ran 4 tests in 2.856s
+Ran 4 tests in 3.623s
 
 FAILED (failures=2)
 [exit=1]

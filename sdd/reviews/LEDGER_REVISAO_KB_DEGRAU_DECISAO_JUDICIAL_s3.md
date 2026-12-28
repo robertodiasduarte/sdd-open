@@ -62,3 +62,12 @@ Custo: US$ 0,4463. Total da fatia: US$ 2,6510.
 | R1 | MED | REBATIDA_ESCOPO | rodada=6 | reproduzido: o id de uma fonte com caractere de controle sai cru na linha `Ato:` do `novidades`; nada é gravado errado · o AT-010 trata do texto da ficha, e o id só teria esse caractere se a semente publicada pelo projeto o trouxesse · fica como candidata para a s4 | nao | EXTERNAL_REVIEW_20261228-144026 | — |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=6 | `catalogo_por_id` lê linha por linha e aceita uma linha só: `test_f93s3_at007_orientacao_que_nao_sustenta_confirmado` e `test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra` dependem dessa leitura e passam nos dois revisores | nao | EXTERNAL_REVIEW_20261228-144026 | — |
 revisor2: dispensado rodada=6 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+
+Rodada 7, liberada pelo Roberto em 2026-12-28 junto com a proteção geral, depois da segunda avaliação em contexto fresco. O código mudou, e o
+R1 da rodada 6 foi corrigido de passagem (`test_f93s3_at010_id_do_ato_com_controle_sai_limpo_nas_novidades`, vermelho antes). Nenhum achado
+grave. Custo: US$ 0,4750. Total da fatia: US$ 3,1260.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | MED | REBATIDA_ESCOPO | rodada=7 | reproduzido: com a ficha na semente e sem a linha dela no catálogo da semente, trazer só o ato registra a decisão e não muda a ficha · o `validate_kb.py` reprova base mãe assim (`check_ficha`: "is not in fontes/CATALOGO.md"), e nenhuma base publicada tem ficha · nada do aluno se perde · fica como candidata para a s4 | nao | EXTERNAL_REVIEW_20261228-150527 | — |
+revisor2: dispensado rodada=7 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))

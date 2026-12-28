@@ -56,7 +56,7 @@ Traceback (most recent call last):
 AssertionError: 'você mudou este ato' not found in 'ℹ️ a semente da sdd-rtc-review 1.2.2 traz 1 item(ns) para decidir (1 regra(s) · 0 família(s) · 0 tabela(s)); a sua base não foi alterada.\n\nregra 1 de 1 · rtc-legislacao · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da R-1 com a decisão.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\nℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 2.905s
+Ran 4 tests in 3.188s
 
 FAILED (failures=6)
 [exit=1]

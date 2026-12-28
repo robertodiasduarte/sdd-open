@@ -5,7 +5,7 @@ EE
 ERROR: test_f93s3_at011_historico_das_fichas_e_das_linhas (test_f93_trazer_ficha.Nbc.test_f93s3_at011_historico_das_fichas_e_das_linhas)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 1036, in test_f93s3_at011_historico_das_fichas_e_das_linhas
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1144, in test_f93s3_at011_historico_das_fichas_e_das_linhas
     self.assertEqual(set(hist()[self.iid("DEC-1")]), {sha(v1), sha(self.fichas["DEC-1"])})
                          ~~~~~~^^^^^^^^^^^^^^^^^^^
 KeyError: 'nbc-ativos/fontes/fichas/DEC-1.md'
@@ -14,13 +14,13 @@ KeyError: 'nbc-ativos/fontes/fichas/DEC-1.md'
 ERROR: test_f93s3_at011_historico_das_fichas_e_das_linhas (test_f93_trazer_ficha.Rtc.test_f93s3_at011_historico_das_fichas_e_das_linhas)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 1036, in test_f93s3_at011_historico_das_fichas_e_das_linhas
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1144, in test_f93s3_at011_historico_das_fichas_e_das_linhas
     self.assertEqual(set(hist()[self.iid("DEC-1")]), {sha(v1), sha(self.fichas["DEC-1"])})
                          ~~~~~~^^^^^^^^^^^^^^^^^^^
 KeyError: 'rtc-legislacao/fontes/fichas/DEC-1.md'
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.651s
+Ran 2 tests in 0.659s
 
 FAILED (errors=2)
 [exit=1]

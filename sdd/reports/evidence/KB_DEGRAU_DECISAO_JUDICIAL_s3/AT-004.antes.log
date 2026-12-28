@@ -62,7 +62,7 @@ Traceback (most recent call last):
 AssertionError: 0 != 1
 
 ----------------------------------------------------------------------
-Ran 8 tests in 4.505s
+Ran 8 tests in 4.364s
 
 FAILED (failures=6)
 [exit=1]

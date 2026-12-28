@@ -1,12 +1,12 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at014_
-# sabotagem: scripts/motor_revisao.py: «v["sairam"].append((fid, "linha do catálogo que saiu", dele))» → «pass» (cópia de HEAD 83fc9e7a)
+# sabotagem: scripts/motor_revisao.py: «v["sairam"].append((fid, "linha do catálogo que saiu", dele))» → «pass» (cópia de HEAD cdc21e8d)
 # sem a sabotagem: exit 0
 FFFFF...FFFFF...
 ======================================================================
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Nbc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [fichas/DEC-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 899, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 986, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.assertEqual(self.registro().count(linha_dele), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -15,7 +15,7 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Nbc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [CATALOGO.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 899, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 986, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.assertEqual(self.registro().count(linha_dele), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -24,7 +24,7 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Nbc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [index.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 899, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 986, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.assertEqual(self.registro().count(linha_dele), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -33,7 +33,7 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Nbc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [NBC_SEMENTE.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 899, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 986, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.assertEqual(self.registro().count(linha_dele), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -42,7 +42,7 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at014_o_texto_editado_que_sai_fica_guardado (test_f93_trazer_ficha.Nbc.test_f93s3_at014_o_texto_editado_que_sai_fica_guardado)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 842, in test_f93s3_at014_o_texto_editado_que_sai_fica_guardado
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 929, in test_f93s3_at014_o_texto_editado_que_sai_fica_guardado
     self.assertIn(linha_dele, self.registro())
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '| DEC-1 | Nome do escritório | decisao-judicial | 2026 | https://exemplo.invalid/DEC-1 | 2026-12-20 | — | — |' not found in '# NBC_SEMENTE — as suas decisões sobre as regras novas da skill\n\n> Este arquivo é a trilha das suas decisões sobre as regras novas ou mudadas que uma versão nova da\n> `sdd-nbc-review` traz para as bases NBC do projeto (`sdd/kb/nbc-*`). Quem grava é o programa de conferência da\n> skill (`nbc_review.py decidir`), na hora de cada decisão: uma linha por arquivo de regra decidido. Não apague nem\n> edite linhas: é por elas que a skill sabe o que você já trouxe, recusou ou adiou.\n>\n> A skill recomenda; o contador decide e responde.\n\nComo ler a tabela:\n\n- **Quando (UTC)** — a data e a hora da decisão, em UTC (`AAAA-MM-DDTHH:MMZ`).\n- **Regra** e **Base** — o código da regra, ou o caminho da ficha do ato (`<base>/fontes/fichas/<código>.md`), e a base\n  onde fica. No ato, a impressão digital é uma só para a ficha e a linha dele no catálogo; a de cada um está no `log.md`.\n- **Decisão** — `trazer` (a regra da skill entrou na sua base), `recusar` (não entrou e não volta enquanto o texto\n  da skill for o mesmo) ou `adiar` (não entrou e volta na próxima revisão).\n- **Quem** — quem decidiu.\n- **Semente**, **Antes** e **Depois** — a impressão digital (SHA-256) do texto da regra: o da versão da skill, o da\n  sua base antes da decisão e o dela depois; `—` quando a regra não existia na sua base ou a decisão não a gravou.\n- **Motivo** — obrigatório na recusa; nas outras decisões, `—`.\n\n## Decisões\n\n| Quando (UTC) | Regra | Base | Decisão | Quem | Semente | Antes | Depois | Motivo |\n|---|---|---|---|---|---|---|---|---|\n| 2027-02-03T14:05Z | nbc-ativos/fontes/fichas/DEC-1.md | nbc-ativos | trazer | Contadora Exemplo | 29434b27f67f3e2edeb2a4b8a7e10da207a169622c6467f94479ebad8465151b | 13726e5ddbe6ae9b5cef4df82772c45646ba34045bdd31d4141f6fd2e3df60f6 | 29434b27f67f3e2edeb2a4b8a7e10da207a169622c6467f94479ebad8465151b | — |\n\n## Texto que saiu\n\nQuando trazer troca uma regra, a ficha de um ato ou a linha dele no catálogo que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco\ncom o código da regra e a data e a hora da troca.\n\n### nbc-ativos/fontes/fichas/DEC-1.md — texto que saiu em 2027-02-03T14:05Z\n\n````markdown\n---\nficha: DEC-1\norgao: Tribunal Fictício\nambito: federal\nato: Acórdão fictício DEC-1\ndata_ato: 2026-05-04\nvincula: partes\nsituacao: provisoria\nefeito: suspende\nclassificada_por: Revisora Fictícia\nclassificada_em: 2026-12-20\nreconferir_em: 2027-12-20\nregras_afetadas: [R-1]\n---\n\n# Ato fictício DEC-1\n\n## O que decidiu\n\nAnotação do escritório.\n````\n'
@@ -51,7 +51,7 @@ AssertionError: '| DEC-1 | Nome do escritório | decisao-judicial | 2026 | https
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Rtc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [fichas/DEC-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 899, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 986, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.assertEqual(self.registro().count(linha_dele), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -60,7 +60,7 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Rtc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [CATALOGO.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 899, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 986, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.assertEqual(self.registro().count(linha_dele), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -69,7 +69,7 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Rtc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [index.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 899, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 986, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.assertEqual(self.registro().count(linha_dele), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -78,7 +78,7 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at014_depois_da_queda_o_antes_e_o_original (test_f93_trazer_ficha.Rtc.test_f93s3_at014_depois_da_queda_o_antes_e_o_original) [RTC_SEMENTE.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 899, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 986, in test_f93s3_at014_depois_da_queda_o_antes_e_o_original
     self.assertEqual(self.registro().count(linha_dele), 1)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -87,13 +87,13 @@ AssertionError: 0 != 1
 FAIL: test_f93s3_at014_o_texto_editado_que_sai_fica_guardado (test_f93_trazer_ficha.Rtc.test_f93s3_at014_o_texto_editado_que_sai_fica_guardado)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.Da3ISb/copia/tests/test_f93_trazer_ficha.py", line 842, in test_f93s3_at014_o_texto_editado_que_sai_fica_guardado
+  File "<tmp>/sdd-sabotagem.L1n235/copia/tests/test_f93_trazer_ficha.py", line 929, in test_f93s3_at014_o_texto_editado_que_sai_fica_guardado
     self.assertIn(linha_dele, self.registro())
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '| DEC-1 | Nome do escritório | decisao-judicial | 2026 | https://exemplo.invalid/DEC-1 | 2026-12-20 | — | — |' not found in '# RTC_SEMENTE — as suas decisões sobre as novidades da semente RTC\n\n> Este arquivo é a trilha das suas decisões sobre o que uma versão nova da `sdd-rtc-review` traz para as bases RTC\n> do projeto (`sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais`): regras, famílias do `alcance.json`,\n> tabelas e fichas de ato. Quem grava é o programa de conferência da skill (`rtc_review.py decidir`), na hora de cada decisão: uma\n> linha por item decidido, inclusive quando você traz. Não apague nem edite linhas: é por elas que a skill sabe o que\n> você já trouxe, recusou ou adiou.\n>\n> A sua base própria (`sdd/kb/rtc-proprio`) nunca é gravada por aqui. A sua interpretação fica nela, e não na regra\n> padrão: assim a atualização não pisa no que você fez.\n>\n> A skill recomenda; o contador decide e responde.\n\nComo ler a tabela:\n\n- **Quando (UTC)** — a data e a hora da decisão, em UTC (`AAAA-MM-DDTHH:MMZ`).\n- **Item** e **Base** — o código da regra, a família (`<base>/alcance.json:<prefixo>`), a tabela\n  (`<base>/tabelas/<data>/<arquivo>`) ou a ficha do ato (`<base>/fontes/fichas/<código>.md`), e a base onde o item fica.\n  No ato, a impressão digital é uma só para a ficha e a linha dele no catálogo; a de cada um está no `log.md`.\n- **Decisão** — `trazer` (o item da skill entrou na sua base), `recusar` (não entrou e não volta enquanto a skill\n  trouxer a mesma versão) ou `adiar` (não entrou e volta na próxima revisão).\n- **Quem** — quem decidiu.\n- **Semente**, **Antes** e **Depois** — a impressão digital (SHA-256) do item: o da versão da skill, o da sua base\n  antes da decisão e o dela depois. Na recusa e no adiamento, a base não muda, e Antes e Depois são iguais; `—`\n  quando o item não existe na sua base.\n- **Motivo** — obrigatório na recusa. Quando trazer uma regra vence uma interpretação que você adotou na\n  `rtc-proprio`, o motivo diz isso ("vence a interpretação adotada B"). Nas outras decisões, `—`.\n\n## Decisões\n\n| Quando (UTC) | Item | Base | Decisão | Quem | Semente | Antes | Depois | Motivo |\n|---|---|---|---|---|---|---|---|---|\n| 2027-02-03T14:05Z | rtc-legislacao/fontes/fichas/DEC-1.md | rtc-legislacao | trazer | Contadora Exemplo | 29434b27f67f3e2edeb2a4b8a7e10da207a169622c6467f94479ebad8465151b | 13726e5ddbe6ae9b5cef4df82772c45646ba34045bdd31d4141f6fd2e3df60f6 | 29434b27f67f3e2edeb2a4b8a7e10da207a169622c6467f94479ebad8465151b | — |\n\n## Texto que saiu\n\nQuando trazer troca um item que você tinha mudado na sua base, o seu texto fica guardado aqui, inteiro, num bloco com\no código do item e a data e a hora da troca.\n\n### rtc-legislacao/fontes/fichas/DEC-1.md — texto que saiu em 2027-02-03T14:05Z\n\n````markdown\n---\nficha: DEC-1\norgao: Tribunal Fictício\nambito: federal\nato: Acórdão fictício DEC-1\ndata_ato: 2026-05-04\nvincula: partes\nsituacao: provisoria\nefeito: suspende\nclassificada_por: Revisora Fictícia\nclassificada_em: 2026-12-20\nreconferir_em: 2027-12-20\nregras_afetadas: [R-1]\n---\n\n# Ato fictício DEC-1\n\n## O que decidiu\n\nAnotação do escritório.\n````\n'
 
 ----------------------------------------------------------------------
-Ran 10 tests in 7.641s
+Ran 10 tests in 8.584s
 
 FAILED (failures=10)
 [exit=1]

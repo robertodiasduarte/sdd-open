@@ -1,12 +1,33 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at007_
-# sabotagem: scripts/motor_revisao.py: «"igual" if ficha_igual and linha_igual else» → «"igual" if ficha_igual else» (cópia de HEAD 83fc9e7a)
+# sabotagem: scripts/motor_revisao.py: «"igual" if ficha_igual and linha_igual else» → «"igual" if ficha_igual else» (cópia de HEAD cdc21e8d)
 # sem a sabotagem: exit 0
-........FFF..F........FFF..F
+F..F.......FFF..FF..F.......FFF..F
+======================================================================
+FAIL: test_f93s3_at007_a_linha_muda_e_a_ficha_e_so_do_aluno (test_f93_trazer_ficha.Nbc.test_f93s3_at007_a_linha_muda_e_a_ficha_e_so_do_aluno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 708, in test_f93s3_at007_a_linha_muda_e_a_ficha_e_so_do_aluno
+    self.assertIn(self.iid("SC-1"), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'nbc-ativos/fontes/fichas/SC-1.md' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
+FAIL: test_f93s3_at007_ato_que_perde_a_ficha_e_muda_de_tipo_sozinho (test_f93_trazer_ficha.Nbc.test_f93s3_at007_ato_que_perde_a_ficha_e_muda_de_tipo_sozinho)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 724, in test_f93s3_at007_ato_que_perde_a_ficha_e_muda_de_tipo_sozinho
+    self.so_o_ato("SC-1", "o tipo deste ato mudou na versão nova")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+    self.assertIn("Recomendada: adiar", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
+
 ======================================================================
 FAIL: test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai (test_f93_trazer_ficha.Nbc.test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 623, in test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 623, in test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai
     self.assertIn("Editada por você: sim", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Editada por você: sim' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
@@ -15,10 +36,10 @@ AssertionError: 'Editada por você: sim' not found in '  → a semente desta ver
 FAIL: test_f93s3_at007_orientacao_que_nao_sustenta_confirmado (test_f93_trazer_ficha.Nbc.test_f93s3_at007_orientacao_que_nao_sustenta_confirmado)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 636, in test_f93s3_at007_orientacao_que_nao_sustenta_confirmado
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 636, in test_f93s3_at007_orientacao_que_nao_sustenta_confirmado
     self.so_o_ato("PR-1", "R-1", "confirmado")
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
     self.assertIn("Recomendada: adiar", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
@@ -27,7 +48,7 @@ AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão
 FAIL: test_f93s3_at007_orientacao_sem_ficha_tambem_e_item (test_f93_trazer_ficha.Nbc.test_f93s3_at007_orientacao_sem_ficha_tambem_e_item)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 601, in test_f93s3_at007_orientacao_sem_ficha_tambem_e_item
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 601, in test_f93s3_at007_orientacao_sem_ficha_tambem_e_item
     self.assertIn(f"ficha 1 de 1 · {self.BASE} · {iid} — Perguntas com o nome novo", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'ficha 1 de 1 · nbc-ativos · nbc-ativos/fontes/fichas/PR-1.md — Perguntas com o nome novo' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
@@ -36,16 +57,37 @@ AssertionError: 'ficha 1 de 1 · nbc-ativos · nbc-ativos/fontes/fichas/PR-1.md 
 FAIL: test_f93s3_at007_so_a_linha_do_catalogo_mudou (test_f93_trazer_ficha.Nbc.test_f93s3_at007_so_a_linha_do_catalogo_mudou)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 447, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 447, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
     self.assertIn("muda só a linha do catálogo", self.novidades())
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'muda só a linha do catálogo' not found in '  → a semente desta versão não traz regra nova nem mudada para decidir; a sua base não foi alterada\nRESULTADO: SEM NOVIDADES\n'
 
 ======================================================================
+FAIL: test_f93s3_at007_a_linha_muda_e_a_ficha_e_so_do_aluno (test_f93_trazer_ficha.Rtc.test_f93s3_at007_a_linha_muda_e_a_ficha_e_so_do_aluno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 708, in test_f93s3_at007_a_linha_muda_e_a_ficha_e_so_do_aluno
+    self.assertIn(self.iid("SC-1"), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'rtc-legislacao/fontes/fichas/SC-1.md' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
+FAIL: test_f93s3_at007_ato_que_perde_a_ficha_e_muda_de_tipo_sozinho (test_f93_trazer_ficha.Rtc.test_f93s3_at007_ato_que_perde_a_ficha_e_muda_de_tipo_sozinho)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 724, in test_f93s3_at007_ato_que_perde_a_ficha_e_muda_de_tipo_sozinho
+    self.so_o_ato("SC-1", "o tipo deste ato mudou na versão nova")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+    self.assertIn("Recomendada: adiar", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
+
+======================================================================
 FAIL: test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai (test_f93_trazer_ficha.Rtc.test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 623, in test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 623, in test_f93s3_at007_orientacao_editada_guarda_a_linha_que_sai
     self.assertIn("Editada por você: sim", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Editada por você: sim' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
@@ -54,10 +96,10 @@ AssertionError: 'Editada por você: sim' not found in '  → a semente desta ver
 FAIL: test_f93s3_at007_orientacao_que_nao_sustenta_confirmado (test_f93_trazer_ficha.Rtc.test_f93s3_at007_orientacao_que_nao_sustenta_confirmado)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 636, in test_f93s3_at007_orientacao_que_nao_sustenta_confirmado
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 636, in test_f93s3_at007_orientacao_que_nao_sustenta_confirmado
     self.so_o_ato("PR-1", "R-1", "confirmado")
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 491, in so_o_ato
     self.assertIn("Recomendada: adiar", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 2 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
@@ -66,7 +108,7 @@ AssertionError: 'Recomendada: adiar' not found in '  → a semente desta versão
 FAIL: test_f93s3_at007_orientacao_sem_ficha_tambem_e_item (test_f93_trazer_ficha.Rtc.test_f93s3_at007_orientacao_sem_ficha_tambem_e_item)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 601, in test_f93s3_at007_orientacao_sem_ficha_tambem_e_item
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 601, in test_f93s3_at007_orientacao_sem_ficha_tambem_e_item
     self.assertIn(f"ficha 1 de 1 · {self.BASE} · {iid} — Perguntas com o nome novo", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'ficha 1 de 1 · rtc-legislacao · rtc-legislacao/fontes/fichas/PR-1.md — Perguntas com o nome novo' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
@@ -75,13 +117,13 @@ AssertionError: 'ficha 1 de 1 · rtc-legislacao · rtc-legislacao/fontes/fichas/
 FAIL: test_f93s3_at007_so_a_linha_do_catalogo_mudou (test_f93_trazer_ficha.Rtc.test_f93s3_at007_so_a_linha_do_catalogo_mudou)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.kChmeV/copia/tests/test_f93_trazer_ficha.py", line 447, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
+  File "<tmp>/sdd-sabotagem.1uxwRN/copia/tests/test_f93_trazer_ficha.py", line 447, in test_f93s3_at007_so_a_linha_do_catalogo_mudou
     self.assertIn("muda só a linha do catálogo", self.novidades())
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'muda só a linha do catálogo' not found in '  → a semente desta versão não traz regra, família nem tabela nova ou mudada para decidir; a sua base não foi alterada\n  → ℹ️ 1 outro(s) arquivo(s) da semente diferem da sua base (conceitos, padrões, índices): eles não têm decisão por item; compare com a /sdd-kb.\nRESULTADO: SEM NOVIDADES\n'
 
 ----------------------------------------------------------------------
-Ran 28 tests in 15.357s
+Ran 34 tests in 19.963s
 
-FAILED (failures=8)
+FAILED (failures=12)
 [exit=1]

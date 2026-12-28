@@ -1,12 +1,12 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at010_
-# sabotagem: scripts/motor_revisao.py: «if not dentro(d, pasta):» → «if False:» (cópia de HEAD 83fc9e7a)
+# sabotagem: scripts/motor_revisao.py: «if not dentro(d, pasta):» → «if False:» (cópia de HEAD cdc21e8d)
 # sem a sabotagem: exit 0
-.....FF........FF...
+.......FF..........FF...
 ======================================================================
 FAIL: test_f93s3_at010_link_para_fora_da_base_recusa (test_f93_trazer_ficha.Nbc.test_f93s3_at010_link_para_fora_da_base_recusa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.VvlSKY/copia/tests/test_f93_trazer_ficha.py", line 983, in test_f93s3_at010_link_para_fora_da_base_recusa
+  File "<tmp>/sdd-sabotagem.gnHTXq/copia/tests/test_f93_trazer_ficha.py", line 1080, in test_f93s3_at010_link_para_fora_da_base_recusa
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
@@ -18,7 +18,7 @@ RESULTADO: REGRA TRAZIDA — R-1
 FAIL: test_f93s3_at010_pasta_de_regras_que_e_link_recusa (test_f93_trazer_ficha.Nbc.test_f93s3_at010_pasta_de_regras_que_e_link_recusa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.VvlSKY/copia/tests/test_f93_trazer_ficha.py", line 998, in test_f93s3_at010_pasta_de_regras_que_e_link_recusa
+  File "<tmp>/sdd-sabotagem.gnHTXq/copia/tests/test_f93_trazer_ficha.py", line 1095, in test_f93s3_at010_pasta_de_regras_que_e_link_recusa
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → ✅ R-1 trazida para nbc-ativos; log e índice anotados.
@@ -30,7 +30,7 @@ RESULTADO: REGRA TRAZIDA — R-1
 FAIL: test_f93s3_at010_link_para_fora_da_base_recusa (test_f93_trazer_ficha.Rtc.test_f93s3_at010_link_para_fora_da_base_recusa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.VvlSKY/copia/tests/test_f93_trazer_ficha.py", line 983, in test_f93s3_at010_link_para_fora_da_base_recusa
+  File "<tmp>/sdd-sabotagem.gnHTXq/copia/tests/test_f93_trazer_ficha.py", line 1080, in test_f93s3_at010_link_para_fora_da_base_recusa
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.
@@ -42,7 +42,7 @@ RESULTADO: REGRA TRAZIDA — R-1
 FAIL: test_f93s3_at010_pasta_de_regras_que_e_link_recusa (test_f93_trazer_ficha.Rtc.test_f93s3_at010_pasta_de_regras_que_e_link_recusa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.VvlSKY/copia/tests/test_f93_trazer_ficha.py", line 998, in test_f93s3_at010_pasta_de_regras_que_e_link_recusa
+  File "<tmp>/sdd-sabotagem.gnHTXq/copia/tests/test_f93_trazer_ficha.py", line 1095, in test_f93s3_at010_pasta_de_regras_que_e_link_recusa
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.
@@ -51,7 +51,7 @@ RESULTADO: REGRA TRAZIDA — R-1
 
 
 ----------------------------------------------------------------------
-Ran 20 tests in 8.747s
+Ran 24 tests in 11.382s
 
 FAILED (failures=4)
 [exit=1]

@@ -1,6 +1,32 @@
 $ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at003_
 # copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
-FFFFFFFFFFFF
+FFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_f93s3_at003_a_conferencia_da_sdd_kb_avisa_o_que_sobrou (test_f93_trazer_ficha.Nbc.test_f93s3_at003_a_conferencia_da_sdd_kb_avisa_o_que_sobrou)
+O que nenhuma regra do motor prevê: quem diz é o validador, sobre uma cópia da base.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 649, in test_f93s3_at003_a_conferencia_da_sdd_kb_avisa_o_que_sobrou
+    self.assertIn("⚠️ a sdd-kb recusaria a base", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '⚠️ a sdd-kb recusaria a base' not found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
+
+======================================================================
+FAIL: test_f93s3_at003_a_conferencia_nao_repete_o_que_ja_reprovava (test_f93_trazer_ficha.Nbc.test_f93s3_at003_a_conferencia_nao_repete_o_que_ja_reprovava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 662, in test_f93s3_at003_a_conferencia_nao_repete_o_que_ja_reprovava
+    self.assertNotIn("a sdd-kb recusaria", self.traz(self.iid("DEC-1")))
+                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → nbc-ativos/fontes/fichas/DEC-1.md não está na lista das novidades desta semente
+  → → rode nbc_review.py novidades <raiz> e use um id da lista
+  → nada foi gravado
+RESULTADO: DECISÃO NÃO GRAVADA
+
+
 ======================================================================
 FAIL: test_f93s3_at003_ato_que_alcanca_duas_regras_avisa_da_outra (test_f93_trazer_ficha.Nbc.test_f93s3_at003_ato_que_alcanca_duas_regras_avisa_da_outra)
 ----------------------------------------------------------------------
@@ -34,32 +60,6 @@ AssertionError: '| AD[28 chars]-1 | constituicao | 2026 | https://exemplo.inv[29
 - | ADI-1 | Documento fictício ADI-1 | constituicao | 2026 | https://exemplo.invalid/ADI-1 | 2026-12-20 | — | — |
 ?                                        ^^^^^    ^
 + | ADI-1 | Documento fictício ADI-1 | decisao-judicial | 2026 | https://exemplo.invalid/ADI-1 | 2026-12-20 | — | — |
-?                                      ++ +++ ^^ +  + ^
-
-
-======================================================================
-FAIL: test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra (test_f93_trazer_ficha.Nbc.test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 648, in test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra
-    self.assertIn("decida R-2 em seguida", self.traz("R-1"))
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'decida R-2 em seguida' not found in '  → ✅ R-1 trazida para nbc-ativos; log e índice anotados.\n  → a decisão ficou em sdd/NBC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
-
-======================================================================
-FAIL: test_f93s3_at003_orientacao_oficial_como_apoio (test_f93_trazer_ficha.Nbc.test_f93s3_at003_orientacao_oficial_como_apoio)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 286, in test_f93s3_at003_orientacao_oficial_como_apoio
-    self.assertIn("PR-1", self.catalogo())
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'PR-1' not found in {'LEI-1': '| LEI-1 | Documento fictício LEI-1 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-1 | 2026-12-20 | — | — |', 'LEI-2': '| LEI-2 | Documento fictício LEI-2 | lei-ordinaria | 2026 | https://exemplo.invalid/LEI-2 | 2026-12-20 | — | — |'}
-
-======================================================================
-FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Nbc.test_f93s3_at003_solucao_vinculada_como_apoio)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
 [… corte …]
 FAIL: test_f93s3_at003_decisao_provisoria_que_suspende (test_f93_trazer_ficha.Rtc.test_f93s3_at003_decisao_provisoria_que_suspende)
 ----------------------------------------------------------------------
@@ -91,7 +91,7 @@ AssertionError: '| AD[28 chars]-1 | constituicao | 2026 | https://exemplo.inv[29
 FAIL: test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra (test_f93_trazer_ficha.Rtc.test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 648, in test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 671, in test_f93s3_at003_orientacao_de_duas_regras_avisa_da_outra
     self.assertIn("decida R-2 em seguida", self.traz("R-1"))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'decida R-2 em seguida' not found in '  → ✅ R-1 trazida para rtc-legislacao; log e índice anotados.\n  → a decisão ficou em sdd/RTC_SEMENTE.md\nRESULTADO: REGRA TRAZIDA — R-1\n'
@@ -118,7 +118,7 @@ Traceback (most recent call last):
 AssertionError: 2 != 0 : FAIL: rules/R-1.md: apoio 'SC-2' not in fontes/CATALOGO.md — catalog the source first
 
 ----------------------------------------------------------------------
-Ran 12 tests in 6.305s
+Ran 16 tests in 8.435s
 
-FAILED (failures=12)
+FAILED (failures=16)
 [exit=1]

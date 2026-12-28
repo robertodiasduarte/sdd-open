@@ -13,9 +13,9 @@ Traceback (most recent call last):
         "index.md", "log.md"} - ({"RULE_MAP.md"} if antes["RULE_MAP.md"] == arvore(self.kb)["RULE_MAP.md"] else set()))
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Items in the second set but not the first:
-'fontes/CATALOGO.md'
-'fontes/fichas/SC-1.md'
 'fontes/fichas/SC-2.md'
+'fontes/fichas/SC-1.md'
+'fontes/CATALOGO.md'
 
 ======================================================================
 FAIL: test_f93s3_at002_fichas_entram_com_log_e_indice (test_f93_trazer_ficha.Rtc.test_f93s3_at002_fichas_entram_com_log_e_indice)
@@ -29,12 +29,12 @@ Traceback (most recent call last):
         "index.md", "log.md"} - ({"RULE_MAP.md"} if antes["RULE_MAP.md"] == arvore(self.kb)["RULE_MAP.md"] else set()))
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Items in the second set but not the first:
-'fontes/CATALOGO.md'
-'fontes/fichas/SC-1.md'
 'fontes/fichas/SC-2.md'
+'fontes/fichas/SC-1.md'
+'fontes/CATALOGO.md'
 
 ----------------------------------------------------------------------
-Ran 4 tests in 3.004s
+Ran 4 tests in 2.270s
 
 FAILED (failures=2)
 [exit=1]

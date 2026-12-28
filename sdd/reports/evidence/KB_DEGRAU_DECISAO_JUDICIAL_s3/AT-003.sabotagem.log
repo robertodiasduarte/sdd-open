@@ -1,15 +1,15 @@
 $ python3 -B scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at003_
-# sabotagem: scripts/motor_revisao.py: «fila.append(uma_linha(sem_controle(mae)))» → «pass» (cópia de HEAD 83fc9e7a)
+# sabotagem: scripts/motor_revisao.py: «fila.append(uma_linha(sem_controle(mae)))» → «pass» (cópia de HEAD cdc21e8d)
 # sem a sabotagem: exit 0
-.....F.....F
+.......F.......F
 ======================================================================
 FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Nbc.test_f93s3_at003_solucao_vinculada_como_apoio)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.dY5bYH/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+  File "<tmp>/sdd-sabotagem.PaR55j/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
     self.valida()
     ~~~~~~~~~~~^^
-  File "<tmp>/sdd-sabotagem.dY5bYH/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
+  File "<tmp>/sdd-sabotagem.PaR55j/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
     self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats
@@ -18,16 +18,16 @@ AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use
 FAIL: test_f93s3_at003_solucao_vinculada_como_apoio (test_f93_trazer_ficha.Rtc.test_f93s3_at003_solucao_vinculada_como_apoio)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.dY5bYH/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
+  File "<tmp>/sdd-sabotagem.PaR55j/copia/tests/test_f93_trazer_ficha.py", line 278, in test_f93s3_at003_solucao_vinculada_como_apoio
     self.valida()
     ~~~~~~~~~~~^^
-  File "<tmp>/sdd-sabotagem.dY5bYH/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
+  File "<tmp>/sdd-sabotagem.PaR55j/copia/tests/test_f93_trazer_ficha.py", line 144, in valida
     self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 2 != 0 : FAIL: fontes/fichas/SC-2.md: vinculada_a 'SC-1' — use the catalog id of the Cosit ruling this one repeats
 
 ----------------------------------------------------------------------
-Ran 12 tests in 5.837s
+Ran 16 tests in 9.433s
 
 FAILED (failures=2)
 [exit=1]

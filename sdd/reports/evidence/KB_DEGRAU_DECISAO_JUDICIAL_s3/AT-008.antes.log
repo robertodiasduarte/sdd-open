@@ -1,20 +1,29 @@
 $ python3 -B -m unittest discover -s tests -p test_f93_trazer_ficha.py -k test_f93s3_at008_
 # copia do commit final com os revisores e o motor da v2.74.0 (1.2.2)
-FFFFFFFF
+FFFFFFFFFF
 ======================================================================
 FAIL: test_f93s3_at008_a_regra_diz_quais_atos_vem_junto (test_f93_trazer_ficha.Nbc.test_f93s3_at008_a_regra_diz_quais_atos_vem_junto)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 680, in test_f93s3_at008_a_regra_diz_quais_atos_vem_junto
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 757, in test_f93s3_at008_a_regra_diz_quais_atos_vem_junto
     self.assertEqual(len(atos), 3, atos)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 3 : []
 
 ======================================================================
+FAIL: test_f93s3_at008_ato_com_ficha_so_do_aluno_e_dito (test_f93_trazer_ficha.Nbc.test_f93s3_at008_ato_com_ficha_so_do_aluno_e_dito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 782, in test_f93s3_at008_ato_com_ficha_so_do_aluno_e_dito
+    self.assertIn("Ato: SC-1 — Nome corrigido · solucao-de-consulta, sem ficha · atualizado, vem junto", self.novidades())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Ato: SC-1 — Nome corrigido · solucao-de-consulta, sem ficha · atualizado, vem junto' not found in 'ℹ️ a semente da sdd-nbc-review 1.2.2 traz 1 regra(s) para decidir (0 nova(s) · 1 mudada(s)); a sua base não foi alterada.\n\nregra 1 de 1 · nbc-ativos · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da regra R-1.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\n  → decida uma por v
+
+======================================================================
 FAIL: test_f93s3_at008_ato_sozinho_nao_atualiza_o_vinculado_de_outra_regra (test_f93_trazer_ficha.Nbc.test_f93s3_at008_ato_sozinho_nao_atualiza_o_vinculado_de_outra_regra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 725, in test_f93s3_at008_ato_sozinho_nao_atualiza_o_vinculado_de_outra_regra
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 812, in test_f93s3_at008_ato_sozinho_nao_atualiza_o_vinculado_de_outra_regra
     self.traz(self.iid("SC-2"))
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^
   File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
@@ -30,7 +39,7 @@ RESULTADO: DECISÃO NÃO GRAVADA
 FAIL: test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha (test_f93_trazer_ficha.Nbc.test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 709, in test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 796, in test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha
     self.assertIn("decida R-1", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 'decida R-1' not found in '  → nbc-ativos/fontes/fichas/DEC-1.md não está na lista das novidades desta semente\n  → → rode nbc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -39,7 +48,7 @@ AssertionError: 'decida R-1' not found in '  → nbc-ativos/fontes/fichas/DEC-1.
 FAIL: test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra (test_f93_trazer_ficha.Nbc.test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 694, in test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 771, in test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra
     self.assertIn("Ato: PR-1 — Perguntas com o nome novo · orientação oficial, sem ficha · atualizado, vem junto", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Ato: PR-1 — Perguntas com o nome novo · orientação oficial, sem ficha · atualizado, vem junto' not found in 'ℹ️ a semente da sdd-nbc-review 1.2.2 traz 1 regra(s) para decidir (0 nova(s) · 1 mudada(s)); a sua base não foi alterada.\n\nregra 1 de 1 · nbc-ativos · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da regra R-1.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\n  → decida
@@ -48,16 +57,25 @@ AssertionError: 'Ato: PR-1 — Perguntas com o nome novo · orientação oficial
 FAIL: test_f93s3_at008_a_regra_diz_quais_atos_vem_junto (test_f93_trazer_ficha.Rtc.test_f93s3_at008_a_regra_diz_quais_atos_vem_junto)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 680, in test_f93s3_at008_a_regra_diz_quais_atos_vem_junto
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 757, in test_f93s3_at008_a_regra_diz_quais_atos_vem_junto
     self.assertEqual(len(atos), 3, atos)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 3 : []
 
 ======================================================================
+FAIL: test_f93s3_at008_ato_com_ficha_so_do_aluno_e_dito (test_f93_trazer_ficha.Rtc.test_f93s3_at008_ato_com_ficha_so_do_aluno_e_dito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 782, in test_f93s3_at008_ato_com_ficha_so_do_aluno_e_dito
+    self.assertIn("Ato: SC-1 — Nome corrigido · solucao-de-consulta, sem ficha · atualizado, vem junto", self.novidades())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Ato: SC-1 — Nome corrigido · solucao-de-consulta, sem ficha · atualizado, vem junto' not found in 'ℹ️ a semente da sdd-rtc-review 1.2.2 traz 1 item(ns) para decidir (1 regra(s) · 0 família(s) · 0 tabela(s)); a sua base não foi alterada.\n\nregra 1 de 1 · rtc-legislacao · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da regra R-1.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e responde.\n\n
+
+======================================================================
 FAIL: test_f93s3_at008_ato_sozinho_nao_atualiza_o_vinculado_de_outra_regra (test_f93_trazer_ficha.Rtc.test_f93s3_at008_ato_sozinho_nao_atualiza_o_vinculado_de_outra_regra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 725, in test_f93s3_at008_ato_sozinho_nao_atualiza_o_vinculado_de_outra_regra
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 812, in test_f93s3_at008_ato_sozinho_nao_atualiza_o_vinculado_de_outra_regra
     self.traz(self.iid("SC-2"))
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^
   File "<copia>/tests/test_f93_trazer_ficha.py", line 152, in traz
@@ -73,7 +91,7 @@ RESULTADO: DECISÃO NÃO GRAVADA
 FAIL: test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha (test_f93_trazer_ficha.Rtc.test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 709, in test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 796, in test_f93s3_at008_ficha_de_regra_pendente_nao_se_decide_sozinha
     self.assertIn("decida R-1", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
 AssertionError: 'decida R-1' not found in '  → rtc-legislacao/fontes/fichas/DEC-1.md não está na lista das novidades desta semente\n  → → rode rtc_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -82,13 +100,13 @@ AssertionError: 'decida R-1' not found in '  → rtc-legislacao/fontes/fichas/DE
 FAIL: test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra (test_f93_trazer_ficha.Rtc.test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 694, in test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 771, in test_f93s3_at008_orientacao_sem_ficha_vem_com_a_regra
     self.assertIn("Ato: PR-1 — Perguntas com o nome novo · orientação oficial, sem ficha · atualizado, vem junto", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'Ato: PR-1 — Perguntas com o nome novo · orientação oficial, sem ficha · atualizado, vem junto' not found in 'ℹ️ a semente da sdd-rtc-review 1.2.2 traz 1 item(ns) para decidir (1 regra(s) · 0 família(s) · 0 tabela(s)); a sua base não foi alterada.\n\nregra 1 de 1 · rtc-legislacao · R-1 — Regra R-1\n  Norma: Documento fictício LEI-1 · art. 1\n  Vale: de 01/01/2026, sem data final\n  Tipo: mudada\n  Editada por você: não\n  Hoje a sua base diz:\n      Texto da regra R-1.\n  A versão nova diz:\n      Outro texto.\n  Recomendada: trazer\n  A skill recomenda; o contador decide e res
 
 ----------------------------------------------------------------------
-Ran 8 tests in 3.282s
+Ran 10 tests in 4.939s
 
-FAILED (failures=8)
+FAILED (failures=10)
 [exit=1]

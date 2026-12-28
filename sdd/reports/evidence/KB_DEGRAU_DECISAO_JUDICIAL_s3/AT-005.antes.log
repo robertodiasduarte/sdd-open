@@ -107,7 +107,7 @@ AssertionError: '---\[131 chars]cao: provisoria\nefeito: suspende\nclassificad[1
 FAIL: test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato (test_f93_trazer_ficha.Rtc.test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f93_trazer_ficha.py", line 1094, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
+  File "<copia>/tests/test_f93_trazer_ficha.py", line 1202, in test_f93s3_at005_orientacao_sem_ficha_tambem_e_ato
     self.assertEqual(self.catalogo()["PR-1"], self.fontes["PR-1"])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27 chars] — |' != '| PR[26 chars]-1 | orientacao-oficial | 2026 | https://exemp[34 chars] — |'
@@ -118,7 +118,7 @@ AssertionError: '| PR[26 chars]-1 | ato-tecnico | 2026 | https://exemplo.inva[27
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 3.715s
+Ran 6 tests in 3.188s
 
 FAILED (failures=6)
 [exit=1]
