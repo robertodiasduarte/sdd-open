@@ -10,7 +10,7 @@
 | **Feature** | KB_DEGRAU_DECISAO_JUDICIAL_s3 |
 | **Date** | 2026-12-28 |
 | **Author** | build-agent (piloto `sdd-drive`, um agente novo por tarefa) |
-| **DEFINE** | [DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md](../features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md) (1.7, 14 ATs) |
+| **DEFINE** | [DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md](../features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md) (1.8, 14 ATs) |
 | **DESIGN** | [DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s3.md](../features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s3.md) (1.5) |
 | **Status** | Complete |
 
@@ -24,7 +24,7 @@
 | **Files Created** | 2 novos e 18 alterados, sem contar documentos e evidência |
 | **Lines of Code** | 20 files changed, 4221 insertions(+), 325 deletions(-), com as 2 cópias do motor e sem o `comparar-motor.py` |
 | **Build Time** | 1 dia (2026-12-28) |
-| **Tests Passing** | Verify Gate exit 0, 563 testes; `test_f93_trazer_ficha` com 160, 80 por revisor |
+| **Tests Passing** | Verify Gate exit 0, 570 testes; `test_f93_trazer_ficha` com 167: 80 por revisor e 7 de formas, que conferem os 2 |
 | **Agents Used** | 20 executores, 4 leitores do raio de impacto e 4 avaliadores de contexto fresco |
 
 ---
@@ -156,6 +156,7 @@ Tipos, landmines, drift e smoke também saíram como pulados: o `sdd/config.yaml
 - Suíte inteira em cópia limpa do commit 02044995, com o mesmo código do commit final: 5271 testes, 1 falha, 12 pulados (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/SUITE.log`).
 - A falha é o `test_python_resolver.Limpeza`, que a proteção do `rm` do Claude Code faz reprovar. Sozinho e sem ela, com autorização do Roberto em 2026-12-28, passou (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/LIMPEZA-sem-guarda.log`).
 - Com as sementes publicadas, os 2 revisores dão a mesma saída e os mesmos arquivos da v2.74.0 (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/comparar-motor.py`). `sdd/kb/`, as 2 sementes e a `sdd-kb` não mudaram.
+- INV-005: 86 formas dos dados que o motor lê, com teste nos 2 revisores; 22 quebras das expressões, todas acusadas (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/FORMAS-sabotagem.log`). Escritos depois da rodada 8 da revisão, sem leitura externa, por escolha do Roberto (2026-12-28); o motor não mudou.
 - 14 sabotagens, uma por critério, todas acusadas (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/AT-nnn.sabotagem.log`).
 - Raio de impacto por 2 leitores independentes: nenhum consumidor de fora quebra. Eles acharam a base reprovada do item 5 do drift e duas frases desatualizadas nos procedimentos, tudo consertado.
 
@@ -164,7 +165,7 @@ Tipos, landmines, drift e smoke também saíram como pulados: o `sdd/config.yaml
 | Observação | Decisão |
 |---|---|
 | repetir o comando com outro horário, depois de uma queda, pode guardar 2 vezes o texto que saiu | candidata para a s4: nenhum texto se perde |
-| 6 limites conhecidos, na seção de mesmo nome do DEFINE | o Roberto mandou publicar com eles (2026-12-28): são raros, não perdem texto do aluno e não ocorrem com as bases publicadas; candidatos para a s4 |
+| 7 limites conhecidos, na seção de mesmo nome do DEFINE | o Roberto mandou publicar com eles (2026-12-28): são raros, não perdem texto do aluno e não ocorrem com as bases publicadas; candidatos para a s4 |
 | regra, família ou tabela que volta a um texto já trazido não aparece de novo | candidata: já era assim na v2.74.0, e o AT-012 pede a mesma saída |
 | a ficha do aluno que é link para fora da base é lida e mostrada; a gravação é recusada | candidata para a s4: igual ao que já valia para as regras |
 

@@ -7,10 +7,12 @@ muda, a semente é gerada de novo e o aluno decide. Quem diz se a base ficou boa
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
 import re
 import shutil
+import types
 import unittest
 from pathlib import Path
 
@@ -1382,6 +1384,135 @@ class Cenario:
         self.assertNotIn("Sem regra nova nem mudada, não diga nada", passo1)
         rc, out, err = self.roda([PYTHON, "-B", RAIZ / "scripts" / "gerar-motor-revisao.py", "--conferir"], RAIZ)
         self.assertEqual(rc, 0, out + err)
+
+
+class Formas(Sandbox):
+    """INV-005: cada expressão regular que a s3 pôs no motor, com as formas que o dado pode ter. A lista está em "Formas
+    dos dados que o motor lê", no DEFINE da s3: forma nova entra lá e aqui antes do conserto."""
+
+    BASES = {"nbc": "nbc-ativos", "rtc": "rtc-legislacao"}
+
+    def motores(self):
+        for tema, base in self.BASES.items():
+            spec = importlib.util.spec_from_file_location(f"motor_formas_{tema}", RAIZ / "scripts" / "motor_revisao.py")
+            m = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m)
+            pasta = SKILLS / f"sdd-{tema}-review"
+            m.configurar(json.loads((pasta / "scripts" / "tema.json").read_text(encoding="utf-8")), str(pasta),
+                         str(pasta / "scripts" / f"{tema}_review.py"))
+            yield m, base
+
+    def confere(self, casos, funcao) -> None:
+        """`casos`: (forma, entrada, o que se espera). Precisa ter uma forma que passa e uma que é recusada."""
+        self.assertGreater(len({repr(c[2]) for c in casos}), 1, "faltou a forma que passa ou a que é recusada")
+        for forma, entrada, espera in casos:
+            with self.subTest(forma):
+                self.assertEqual(funcao(entrada), espera)
+
+    def test_f93s3_at010_formas_do_nome_da_ficha(self):
+        casos = [("letras e número", "ADI-1", True), ("ponto e sublinhado", "SC_1.2-A", True), ("um caractere", "A", True),
+                 ("começa com número", "1-A", True), ("acento", "DECISÃO-1", False), ("espaço", "DEC 1", False),
+                 ("começa com ponto", ".DEC", False), ("começa com hífen", "-DEC", False), ("vazio", "", False),
+                 ("subpasta", "a/b", False), ("sobe de pasta", "../x", False), ("barra do Windows", "a\\b", False),
+                 ("quebra de linha", "A\n", False), ("comando", "$(rm)", False)]
+        for m, base in self.motores():
+            self.confere(casos, lambda n: bool(m.T.re_ficha.fullmatch(f"{base}/fontes/fichas/{n}.md")))
+            self.assertFalse(m.T.re_ficha.fullmatch("outra/fontes/fichas/A.md"))
+            self.assertFalse(m.T.re_ficha.fullmatch(f"{base}/fontes/fichas/A.md.bak"))
+
+    def test_f93s3_at004_formas_do_id_citado_nos_conflitos(self):
+        casos = [("solto", ("R-1", "- R-1 e X."), True), ("negrito", ("R-1", "- **R-1** e X."), True),
+                 ("link", ("R-1", "- [R-1](rules/R-1.md)"), True), ("fim de frase", ("R-1", "- Ver R-1."), True),
+                 ("entre parênteses", ("R-1", "- X (R-1)"), True), ("id com ponto", ("T-3.1", "- T-3.1 e X."), True),
+                 ("id maior com número", ("R-1", "- R-10 e X."), False), ("id maior com hífen", ("R-1", "- R-1-A e X."), False),
+                 ("id maior antes", ("R-1", "- NBC-R-1 e X."), False), ("ponto não é curinga", ("T-3.1", "- T-3x1."), False),
+                 ("minúscula", ("R-1", "- r-1 e X."), False), ("seção vazia", ("R-1", ""), False),
+                 # limite conhecido 7 do DEFINE: o validador da sdd-kb lê igual; a s4 muda os dois e este caso
+                 ("id maior com ponto", ("T-3.1", "- T-3.1.1 e X."), True)]
+        for m, _ in self.motores():
+            def citado(par):
+                idx = f"# B\n\n## Conflitos entre fontes\n\n{par[1]}\n\n## Alterado desde a última revisão\n\nx\n"
+                return m.anotar_conflitos(idx, [{"id": par[0], "regra": {"conflito_com": ["Z-1"]}}]) == idx
+            self.confere(casos, citado)
+
+    def test_f93s3_at004_formas_da_secao_de_conflitos(self):
+        novo = "- **R-1** — em conflito com Z-1."
+        for m, _ in self.motores():
+            def anota(indice):
+                return m.anotar_conflitos(indice, [{"id": "R-1", "regra": {"conflito_com": ["Z-1"]}}])
+            self.confere([("normal", "## Conflitos entre fontes", 1), ("espaços", "##  Conflitos entre fontes  ", 1),
+                          ("tabulação", "##\tConflitos entre fontes\t", 1), ("CRLF", "## Conflitos entre fontes\r", 1),
+                          ("nível 3", "### Conflitos entre fontes", 2), ("título maior", "## Conflitos entre fontes e atos", 2),
+                          ("dentro da frase", "Veja ## Conflitos entre fontes", 2)],
+                         lambda tit: anota(f"# B\n\n{tit}\n\nnada\n").count("Conflitos entre fontes"))
+            # onde a seção acaba: a linha nova fica antes do que vem depois dela
+            self.confere([("outro título", "## Fim", True), ("separador", "---", True), ("separador com espaço", "---  ", True),
+                          ("separador CRLF", "---\r", True), ("subtítulo", "### Dentro", False), ("traço no texto", "--- x", False)],
+                         lambda f: (lambda s: s.index(novo) < s.index("\n" + f))(
+                             anota(f"# B\n\n## Conflitos entre fontes\n\n- Nota.\n\n{f}\n\nresto\n")))
+            # onde a seção nasce, quando falta: antes das alterações ou do que a base não cobre; senão, no fim
+            self.confere([("alterações", "## Alterado desde a última revisão", True), ("domínio", "## O que este domínio NÃO cobre", True),
+                          ("base", "## O que esta base NÃO cobre", True), ("outro título", "## Outra", False)],
+                         lambda t: (lambda s: s.index(novo) < s.index(t))(anota(f"# B\n\n{t}\n\nx\n")))
+
+    def test_f93s3_at011_formas_do_historico(self):
+        a, b = "a" * 64, "0123456789abcdef" * 4
+        for m, base in self.motores():
+            rel, cat = f"{base}/fontes/fichas/A.md", f"{base}/fontes/CATALOGO.md"
+
+            def fica(valor):
+                hist = {}
+                m.historico_dos_atos({rel: "x"}, {rel: valor}, {}, hist)
+                return sorted(set(hist[rel]) - {m.sha_texto("x")})
+            self.confere([("dois válidos", [a, b], sorted([a, b])), ("63 caracteres", ["a" * 63], []), ("65 caracteres", ["a" * 65], []),
+                          ("maiúsculas", ["A" * 64], []), ("fora do hexadecimal", ["g" * 64], []), ("quebra de linha", [a + "\n"], []),
+                          ("número", [1], []), ("nulo", None, []), ("texto no lugar da lista", a, [])], fica)
+
+            def entra(nome):
+                hist = {}
+                m.historico_dos_atos({nome: CAB + linha("A", "lei") + "\n"}, {}, {nome: CAB + linha("A", "lei", "Outro") + "\n"}, hist)
+                return bool(hist)
+            self.confere([("catálogo da base", cat, True), ("outra base", "outra/fontes/CATALOGO.md", False), ("cópia", cat + ".bak", False),
+                          ("pasta a mais", f"x/{cat}", False), ("minúsculas", cat.lower(), False)], entra)
+
+    def test_f93s3_at003_formas_do_que_o_validador_diz(self):
+        for m, _ in self.motores():
+            def lidas(texto):
+                return m.reprovacoes(types.SimpleNamespace(__file__="v.py", main=lambda: print(texto)), "p")
+            self.confere([("com linha", "FAIL: index.md:12: x", ["index.md: x"]), ("sem linha", "FAIL: index.md: x", ["index.md: x"]),
+                          ("número que não é linha", "FAIL: a:b 12 x", ["a:b 12 x"]), ("aviso", "WARN: index.md:12: x", []),
+                          ("no meio da frase", "disse FAIL: x", []), ("vazia", "", [])], lidas)
+            base = self.tmp / f"kb-{m.T.skill_nome}" / "b"
+            (base / "rules").mkdir(parents=True)
+            fora = base.parent / "o"
+            fora.mkdir()
+            for nome in ("i.md", "com espaço.md", "d'agua.md", "a(b).md", "ç.md"):
+                (fora / nome).write_text("x\n", encoding="utf-8")
+            recusa = "rules/R-1.md: broken link to {!r} — fix the path or remove the link"
+            self.confere([("simples", recusa.format("../../o/i.md"), True), ("espaço", recusa.format("../../o/com espaço.md"), True),
+                          ("apóstrofo", recusa.format("../../o/d'agua.md"), True), ("parênteses", recusa.format("../../o/a(b).md"), True),
+                          ("acento", recusa.format("../../o/ç.md"), True), ("pasta", recusa.format("../../o"), True),
+                          ("não existe", recusa.format("../../o/sumiu.md"), False), ("outra recusa", "index.md: rule R-1 has conflito_com", False),
+                          ("sem aspas", "rules/R-1.md: broken link to ../../o/i.md — fix", False)],
+                         lambda l: m.link_que_existe(str(base), l))
+
+    def test_f93s3_at009_formas_da_entrada_do_log(self):
+        for m, base in self.motores():
+            def anunciados(arquivos):
+                self.escreve(self.tmp, f"p/sdd/kb/{base}/log.md", f"# Log\n\n## [2027-02-03] ingerir | Regra da semente {m.T.skill_nome} 1.3.0: R-1\n\n"
+                             f"{arquivos}\n- decisão do aluno: trazer (Alguém, {QUANDO})\n")
+                return m.tentativa_no_log(str(self.tmp / "p"), base, "R-1", "2027-02-09")
+            dia, f = "2027-02-03", "fontes/fichas/A.md"
+            self.confere([("um arquivo", f"- arquivos: {f}, index.md", (dia, [f])), ("dois", f"- arquivos: {f}, fontes/CATALOGO.md", (dia, [f, "fontes/CATALOGO.md"])),
+                          ("CRLF", f"- arquivos: {f}, index.md\r", (dia, [f])), ("sem fonte", "- arquivos: rules/R-1.md, index.md", (dia, [])),
+                          ("sem a linha", "- nota: nada", (dia, [])), ("recuada", f"  - arquivos: {f}", (dia, []))], anunciados)
+
+    def test_f93s3_at008_formas_do_corpo_da_ficha(self):
+        for m, _ in self.motores():
+            self.confere([("normal", "---\nficha: A\n---\n\n# T\n", "# T"), ("CRLF", "---\r\nficha: A\r\n---\r\n\r\n# T\r\n", "# T"),
+                          ("traço no corpo", "---\nficha: A\n---\n# T\n\n---\n\nfim\n", "# T\n\n---\n\nfim"), ("sem cabeçalho", "# T\n", "# T"),
+                          ("cabeçalho que não fecha", "---\nficha: A\n# T\n", "---\nficha: A\n# T"), ("só o cabeçalho", "---\nficha: A\n---\n", "(vazia)"),
+                          ("vazia", "", "(vazia)")], m.corpo_da_ficha)
 
 
 class Nbc(Cenario, Sandbox):

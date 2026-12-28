@@ -221,6 +221,31 @@ publicadas, que não têm ficha nem linha de ato. A s4, a primeira a publicar at
 | 4 | caractere de controle no id de um ato sai cru no aviso de linha editada | AT-010 | limpar o id no aviso |
 | 5 | regra da semente que cita ato fora do catálogo dela, e que o aluno tem, para as novidades com erro do Python; o `validate_kb.py` reprova base mãe assim | AT-010 | tratar a falta da linha |
 | 6 | queda, atualização da skill e o mesmo comando de novo: a linha `atos trocados` do log guarda a impressão da versão anterior; o registro fica certo | AT-014 | refazer a linha na retomada |
+| 7 | regra com id igual ao começo de outro até um ponto (`T-3.1` e `T-3.1.1`): se a seção de conflitos só cita a maior, a linha da menor não é escrita, sem aviso; o `validate_kb.py` lê igual e aprova. Nenhum par assim nas 475 regras publicadas | AT-004 | mudar a leitura do id no motor e na `sdd-kb` |
+
+---
+
+## Formas dos dados que o motor lê
+
+A INV-005 pede a lista escrita das formas e um teste por forma. São 86 formas, conferidas nos 2 revisores pela classe `Formas` de
+`tests/test_f93_trazer_ficha.py`. Forma nova achada depois entra aqui e no teste antes do conserto.
+
+| Dado lido | Passa | Recusada | Teste |
+|---|---|---|---|
+| nome da ficha do ato | letras sem acento e números, com `.`, `_` e `-`; um caractere; começo com número | acento, espaço, começo com ponto ou hífen, vazio, subpasta, `..`, barra do Windows, quebra de linha, comando, outra base, sobra depois do `.md` | `formas_do_nome_da_ficha` |
+| id da regra citado na seção de conflitos | solto, em negrito, em link, no fim da frase, entre parênteses, com ponto | id maior por número, por hífen ou com prefixo; ponto como curinga; minúsculas; seção vazia. O id maior por ponto é o limite 7 | `formas_do_id_citado_nos_conflitos` |
+| título da seção de conflitos | espaços, tabulação e CRLF | nível 3, título maior, título dentro de frase | `formas_da_secao_de_conflitos` |
+| fim da seção de conflitos | outro título; `---`, com espaço ou CRLF | subtítulo, `---` seguido de texto | `formas_da_secao_de_conflitos` |
+| lugar da seção que falta | antes das alterações; antes do que o domínio ou a base não cobre | outro título: vai para o fim | `formas_da_secao_de_conflitos` |
+| impressão (SHA-256) no histórico da semente | 64 caracteres de `0` a `9` e de `a` a `f` | 63, 65, maiúsculas, fora do hexadecimal, quebra de linha, número, nulo, texto no lugar da lista | `formas_do_historico` |
+| caminho do catálogo | `<base>/fontes/CATALOGO.md` | outra base, cópia `.bak`, pasta a mais, minúsculas | `formas_do_historico` |
+| recusa do validador | com e sem número de linha; número que não é de linha | aviso, `FAIL` no meio da frase, saída vazia | `formas_do_que_o_validador_diz` |
+| link quebrado na recusa | simples, com espaço, apóstrofo, parênteses, acento, pasta | arquivo que não existe, outra recusa, alvo sem aspas | `formas_do_que_o_validador_diz` |
+| linha `- arquivos:` do log | um ou mais arquivos de `fontes/`; CRLF | sem arquivo de `fontes/`, sem a linha, linha recuada | `formas_da_entrada_do_log` |
+| cabeçalho da ficha do ato | LF, CRLF, `---` no corpo, só o cabeçalho | sem cabeçalho, cabeçalho que não fecha, ficha vazia | `formas_do_corpo_da_ficha` |
+
+A lista não repete duas leituras cobertas por cenário inteiro: a entrada que já está em "Alterado desde a última revisão" depois de uma queda
+(AT-009) e o ato já citado noutro aviso, que usa a mesma expressão do id (`ato_que_alcanca_duas_regras`, AT-003).
 
 ---
 
@@ -236,6 +261,7 @@ publicadas, que não têm ficha nem linha de ato. A s4, a primeira a publicar at
 | 1.5 | 2026-12-28 | build | AT-007: a recusa vale para a base inteira, medida pelo próprio `validate_kb.py` numa cópia, e não só para a regra atingida — avaliação do 2º ciclo; o Roberto escolheu a proteção geral |
 | 1.6 | 2026-12-28 | build | AT-012: o aviso da conferência entra nas exceções da regra que declara conflito — 3º ciclo da avaliação; o Roberto mandou corrigir os achados e autorizou publicar com o que sobrar de raro, sem perda de texto e fora das bases publicadas, como limite conhecido |
 | 1.7 | 2026-12-28 | build | Seção "Limites conhecidos": o que sobrou da rodada 8 da revisão e do 3º e do 4º ciclos da avaliação, pela regra de parada do Roberto |
+| 1.8 | 2026-12-28 | release | Seção "Formas dos dados que o motor lê" (INV-005, que entrou na main neste dia) e limite 7; o Roberto escolheu escrever a lista e os testes sem mudar o motor |
 
 ---
 
