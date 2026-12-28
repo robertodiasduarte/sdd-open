@@ -172,7 +172,7 @@ arquivo e sem a mudança, AT-001 a AT-007 falham. A parte do AT-008 que já vale
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
 | A-001 | `github.event.before` traz a ponta anterior da main em todo push | dúvida: bateria inteira | [ ] prova real no encerramento |
-| A-002 | Nenhum teste lê os papéis da lista, fora a exceção e o `test_f17_textos.py` | papel mudaria o resultado sem ser testado | [ ] suíte inteira num clone com o papel trocado |
+| A-002 | Nenhum teste lê os papéis da lista, fora a exceção, o `test_f17_textos.py` e o `test_seguranca_catalogo.py` (os dois mudados aqui) | papel mudaria o resultado sem ser testado | [x] suíte inteira num clone com o papel trocado: `MEDIDA-A002.log` |
 | A-003 | A main não tem check obrigatório | um job pulado não segura merge | [x] informado no prompt da frente |
 
 ---

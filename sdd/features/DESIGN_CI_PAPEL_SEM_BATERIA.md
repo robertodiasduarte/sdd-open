@@ -96,10 +96,10 @@ gravador faz commit linear sobre a main e não cai nisso.
 
 **Context:** Papel só é neutro se nenhum teste o lê e se ele não vai no pacote.
 
-**Premissas:** - fora as exceções, o `test_f17_textos.py` e o `test_seguranca_catalogo.py`, nenhum teste depende do texto da lista — origem: dados: suíte inteira num clone com os papéis trocados e as leituras registradas · estado: pendente (medida em andamento)
+**Premissas:** - fora as exceções, o `test_f17_textos.py` e o `test_seguranca_catalogo.py`, nenhum teste depende do texto da lista — origem: dados: suíte inteira num clone com os papéis trocados e as leituras registradas, `sdd/reports/evidence/CI_PAPEL_SEM_BATERIA/MEDIDA-A002.log` · estado: conferida
 
 **Choice:** `sdd/ROADMAP.md`, `sdd/TESE.md` e `sdd/(frentes|contas|fatias|decisoes|apontamentos|investigacoes|anexos)/**.md`,
-menos `sdd/anexos/F87/gabarito-positivos-s2.md` e todo `DEFINE_*.md`, que o `test_f87_revisoes_automaticas.py` mede em
+menos, em qualquer caixa, `sdd/anexos/F87/gabarito-positivos-s2.md` e todo `DEFINE_*.md`, que o `test_f87_revisoes_automaticas.py` mede em
 qualquer pasta de `sdd/`. O `test_f17_textos.py` e o `test_seguranca_catalogo.py` liam o repositório inteiro e passam a ler
 só o que está no `MANIFEST.txt`, que é o que eles prometem (o pacote).
 
@@ -299,6 +299,7 @@ A revisão externa fica em `sdd/reviews/LEDGER_REVISAO_CI_PAPEL_SEM_BATERIA.md`.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-28 | design-agent | Versão inicial |
 | 1.1 | 2026-12-28 | build-agent | Decision 3: `DEFINE_*.md` é código e o `test_seguranca_catalogo.py` lê só o pacote; Decision 2: `--ignore-submodules=none` |
+| 1.2 | 2026-12-28 | build-agent | Decision 3: premissa conferida pela medida; a exceção não olha a caixa das letras |
 
 ---
 
