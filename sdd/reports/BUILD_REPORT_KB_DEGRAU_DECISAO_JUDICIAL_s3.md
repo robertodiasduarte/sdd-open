@@ -152,7 +152,7 @@ Tipos, landmines, drift e smoke também saíram como pulados: o `sdd/config.yaml
 
 ### Testes
 
-- Verify Gate do piloto sobre o código final: exit 0, 563 testes, em `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r9.log`. As 8 execuções anteriores, uma a cada leva de consertos, também saíram 0.
+- Verify Gate do piloto sobre o código final: exit 0, 563 testes, em `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r9.log`. Repetido com os testes de formas e a main do dia: exit 0, 570 testes, em `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/GATE-final.log`. As 8 execuções anteriores, uma a cada leva de consertos, também saíram 0.
 - Suíte inteira em cópia limpa do commit 02044995, com o mesmo código do commit final: 5271 testes, 1 falha, 12 pulados (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/SUITE.log`).
 - A falha é o `test_python_resolver.Limpeza`, que a proteção do `rm` do Claude Code faz reprovar. Sozinho e sem ela, com autorização do Roberto em 2026-12-28, passou (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/LIMPEZA-sem-guarda.log`).
 - Com as sementes publicadas, os 2 revisores dão a mesma saída e os mesmos arquivos da v2.74.0 (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/comparar-motor.py`). `sdd/kb/`, as 2 sementes e a `sdd-kb` não mudaram.
@@ -242,7 +242,7 @@ têm, cada um, um caso raro fora disso, listado em "Limites conhecidos" no DEFIN
 | AT-013 | Os textos das 2 skills **shall** explicar a ficha do ato nas novidades, mandar conferir a base com a `sdd-kb` depois da última decisão e dizer que o texto da ficha é dado; as 2 cópias do motor **shall** ser iguais à fonte, com a versão nova nos lugares que o `check-versions.py` confere | `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/AT-013.antes.log` | true | `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/AT-013.log` · `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/AT-013.sabotagem.log` |
 | AT-014 | **When** o `trazer` troca uma ficha ou uma linha do catálogo que já existe na base, o motor **shall** registrar o id do ato, o SHA-256 de antes e o de depois do que mudou, quem decidiu e quando, e o texto que saiu quando o aluno o tinha editado, da ficha e da linha; **If** não puder registrar, **then** **shall** recusar a troca, dizer o motivo e gravar 0 arquivos na base; depois de uma queda, o antes registrado **shall** ser o da base original | `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/AT-014.antes.log` | true | `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/AT-014.log` · `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/AT-014.sabotagem.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/DRIVE-gate-r9.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s3/GATE-final.log`
 
 ---
 

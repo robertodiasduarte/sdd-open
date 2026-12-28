@@ -23,3 +23,4 @@
 {"ts":"2026-12-28T18:58:18Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md"}
 {"ts":"2026-12-28T19:27:10Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md"}
 {"ts":"2026-12-28T19:30:34Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md"}
+{"ts":"2026-12-28T19:34:23Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md"}
