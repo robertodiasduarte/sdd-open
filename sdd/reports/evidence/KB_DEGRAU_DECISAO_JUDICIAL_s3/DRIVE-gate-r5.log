@@ -33,7 +33,7 @@ $ verify-gate.sh sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md
    │ PASS: check-versions — 30 skills com versão coerente, comparadas a v2.74.0.
    │ RESULTADO: VERDE
    │ → siga para o próximo passo.
-   │ publish-gate — tree: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.sGQyLUBjVL — mode: ci
+   │ publish-gate — tree: <tmp>/tmp.sGQyLUBjVL — mode: ci
    │ ──────────────────────────────────────────────────────────────────
    │ G1 secrets (gitleaks)
    │   ✅ no secrets detected
