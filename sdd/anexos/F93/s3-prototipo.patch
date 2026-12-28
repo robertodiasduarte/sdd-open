@@ -269,7 +269,7 @@ index f5bcc85e..07f35a65 100644
  responde.** e o próximo passo do fluxo.
  
 diff --git a/.agents/skills/sdd-nbc-review/scripts/nbc_review.py b/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
-index 18ce1264..f8e0bfce 100755
+index 18ce1264..7148fc65 100755
 --- a/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
 +++ b/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
 @@ -27,9 +27,11 @@ Uso:
@@ -292,7 +292,7 @@ index 18ce1264..f8e0bfce 100755
  
  sys.dont_write_bytecode = True
 -MOTOR_SHA256 = "261f334d-f08a2a64-cd2fae9a-73ad53fc-1c4a1a07-6677d6ba-ab9f2044-ec525fbc"
-+MOTOR_SHA256 = "9aa2777c-caf7e9b7-0476b06b-7bd63dfa-80201b8b-a6bd0dab-5c4a8599-2bed89fd"
++MOTOR_SHA256 = "bf00d32d-23328a3a-a8a08100-582117cf-621ffc9f-88bd7454-7b88d52f-cf01e510"
  AQUI = os.path.dirname(os.path.abspath(__file__))
  if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
      AQUI = os.path.dirname(os.path.realpath(__file__))
@@ -560,7 +560,7 @@ index b3df4028..49ff4493 100644
  responde.** e o próximo passo do fluxo.
  
 diff --git a/.agents/skills/sdd-rtc-review/scripts/rtc_review.py b/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
-index 37cf1b15..cb87dc61 100644
+index 37cf1b15..8036bcaa 100644
 --- a/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
 +++ b/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
 @@ -31,11 +31,11 @@ Uso:
@@ -582,7 +582,7 @@ index 37cf1b15..cb87dc61 100644
  
  sys.dont_write_bytecode = True
 -MOTOR_SHA256 = "261f334d-f08a2a64-cd2fae9a-73ad53fc-1c4a1a07-6677d6ba-ab9f2044-ec525fbc"
-+MOTOR_SHA256 = "9aa2777c-caf7e9b7-0476b06b-7bd63dfa-80201b8b-a6bd0dab-5c4a8599-2bed89fd"
++MOTOR_SHA256 = "bf00d32d-23328a3a-a8a08100-582117cf-621ffc9f-88bd7454-7b88d52f-cf01e510"
  AQUI = os.path.dirname(os.path.abspath(__file__))
  if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
      AQUI = os.path.dirname(os.path.realpath(__file__))
@@ -599,7 +599,7 @@ index a508814e..cd5c299a 100644
  tests/test_seguranca_catalogo.py
  tests/test_seguranca_motor.py
 diff --git a/scripts/motor_revisao.py b/scripts/motor_revisao.py
-index 9aa67eb7..cb0da488 100644
+index 9aa67eb7..4461cd44 100644
 --- a/scripts/motor_revisao.py
 +++ b/scripts/motor_revisao.py
 @@ -132,6 +132,8 @@ def configurar(tema, skill, entrada):
@@ -727,7 +727,7 @@ index 9aa67eb7..cb0da488 100644
 +
 +
 +def sha_linha(linha):
-+    return hashlib.sha256(linha.strip().encode("utf-8")).hexdigest()
++    return hashlib.sha256(linha.rstrip("\r\n").encode("utf-8")).hexdigest()
 +
 +
 +def historico_dos_atos(arquivos, hist_ant, arq_ant, hist):
@@ -776,7 +776,7 @@ index 9aa67eb7..cb0da488 100644
      if T.ext_tabelas:
          for rel in sorted(arquivos):
              if not T.re_tabela.fullmatch(rel):
-@@ -2325,12 +2396,296 @@ def calcular_novidades(raiz, semente, registro):
+@@ -2325,12 +2396,302 @@ def calcular_novidades(raiz, semente, registro):
                        "retomada": rid in pendentes,
                        "ja_gravadas": ([r] if r["estado"] == "igual" else []) + iguais,
                        "adiada": ultima_decisao(registro, rid, r["sha"], ("adiar",))})
@@ -903,7 +903,7 @@ index 9aa67eb7..cb0da488 100644
 +                v["trocas"][fid] = linha
 +                trocou.append(f"linha do catálogo {sha_linha(dele)} → {sha_linha(linha)}")
 +                if sha_linha(dele) not in publicadas:
-+                    v["sairam"].append((fid, "linha do catálogo que saiu", dele.strip()))
++                    v["sairam"].append((fid, "linha do catálogo que saiu", dele))
 +            else:
 +                final = do_aluno[fid][1]
 +                if publicadas or x:
@@ -955,7 +955,7 @@ index 9aa67eb7..cb0da488 100644
 +        if fid in trocas and fid not in vistas:
 +            vistas.add(fid)
 +            fim = linhas[i][len(linhas[i].rstrip("\r\n")):]
-+            linhas[i] = trocas[fid].strip() + fim
++            linhas[i] = trocas[fid].rstrip("\r\n") + fim
 +    return "".join(linhas)
 +
 +
@@ -986,10 +986,16 @@ index 9aa67eb7..cb0da488 100644
 +
 +def anotar_conflitos(indice, xs):
 +    """Uma linha em `## Conflitos entre fontes` para cada regra trazida que declara conflito e que a seção não cita: o
-+    validador da sdd-kb pede. As linhas que já estão lá não mudam; sem a seção, nada."""
-+    m = re.search(r"(?m)^##[ \t]+Conflitos entre fontes[ \t]*\r?$", indice)
-+    if not m:
++    validador da sdd-kb pede. As linhas que já estão lá não mudam; a seção que falta é criada."""
++    titulo = r"(?m)^##[ \t]+Conflitos entre fontes[ \t]*\r?$"
++    if not any(x["regra"].get("conflito_com") for x in xs):
 +        return indice
++    if not re.search(titulo, indice):   # antes das alterações, como no molde da sdd-kb; senão, no fim
++        depois = re.search(r"(?m)^## (Alterado desde a última revisão|O que (este domínio|esta base) NÃO cobre)", indice)
++        corte = depois.start() if depois else len(indice)
++        antes = indice[:corte].rstrip("\n")
++        indice = f"{antes}\n\n## Conflitos entre fontes\n" + ("\n" + indice[corte:] if depois else "")
++    m = re.search(titulo, indice)
 +    fim = re.search(r"(?m)^(## |---[ \t]*\r?$)", indice[m.end():])
 +    corte = m.end() + (fim.start() if fim else len(indice) - m.end())
 +    secao, resto = indice[m.end():corte], indice[corte:]
@@ -1076,7 +1082,7 @@ index 9aa67eb7..cb0da488 100644
  
  
  def pendente_extra(raiz, registro, base, iid, classe):
-@@ -2342,9 +2697,9 @@ def pendente_extra(raiz, registro, base, iid, classe):
+@@ -2342,9 +2703,9 @@ def pendente_extra(raiz, registro, base, iid, classe):
      return len(entradas_de_trazer(log_da_base(raiz, base), iid, rotulo)) > trazidas
  
  
@@ -1089,7 +1095,7 @@ index 9aa67eb7..cb0da488 100644
      kb = os.path.join(raiz, "sdd", "kb")
      hist = semente.get("historico") or {}
      instaladas = set(bases_instaladas(raiz))
-@@ -2401,17 +2756,20 @@ def extras_de(raiz, semente, registro):
+@@ -2401,17 +2762,20 @@ def extras_de(raiz, semente, registro):
              continue
          x["adiada"] = ultima_decisao(registro, iid, x["sha"], ("adiar",))
          itens.append(x)
@@ -1113,7 +1119,7 @@ index 9aa67eb7..cb0da488 100644
              continue
          if (T.ext_familias and rel == f"{base}/{T.ext_familias}") or (T.re_tabela and T.re_tabela.fullmatch(rel)):
              continue
-@@ -2467,6 +2825,7 @@ def ficha(i, n, item, semente):
+@@ -2467,6 +2831,7 @@ def ficha(i, n, item, semente):
          for ant, dep in zip(cadeia[1:], cadeia):
              linhas.append(f"  Cadeia: {dep['id']} substitui {ant['id']}; trazer traz também {ant['id']} "
                            f"(data final em {data_br(ant['regra'].get('ate'))})")
@@ -1121,7 +1127,7 @@ index 9aa67eb7..cb0da488 100644
      linhas.append(f"  Editada por você: {'sim (' + ', '.join(editadas) + ')' if editadas else 'não'}")
      if editadas:
          linhas.append("  ⚠️ você mudou esta regra na sua base. Trazer troca o seu texto; ele fica guardado em "
-@@ -2493,6 +2852,55 @@ def ficha(i, n, item, semente):
+@@ -2493,6 +2858,55 @@ def ficha(i, n, item, semente):
      return linhas
  
  
@@ -1177,7 +1183,7 @@ index 9aa67eb7..cb0da488 100644
  def ficha_extra(i, n, item):
      nome = "família" if item["classe"] == "familia" else "tabela"
      if item["classe"] == "familia":
-@@ -2544,7 +2952,10 @@ def cmd_novidades(args):
+@@ -2544,7 +2958,10 @@ def cmd_novidades(args):
      exigir_semente_na_forma(semente)
      registro = ler_registro(raiz)[1]
      itens, _ = calcular_novidades(raiz, semente, registro)
@@ -1189,7 +1195,7 @@ index 9aa67eb7..cb0da488 100644
          return novidades_com_extras(raiz, semente, registro, itens)
      if not itens:
          sair(EXIT_OK, "SEM NOVIDADES", ["a semente desta versão não traz regra nova nem mudada para decidir; "
-@@ -2561,26 +2972,40 @@ def cmd_novidades(args):
+@@ -2561,26 +2978,40 @@ def cmd_novidades(args):
          "--quando <AAAA-MM-DDTHH:MMZ> [--motivo <texto>]"])
  
  
@@ -1238,7 +1244,7 @@ index 9aa67eb7..cb0da488 100644
          if item.get("classe") in ("familia", "tabela"):
              print("\n".join(ficha_extra(i, len(itens), item)))
              continue
-@@ -2806,10 +3231,11 @@ def exigir_alcance_do_aluno(raiz, base):
+@@ -2806,10 +3237,11 @@ def exigir_alcance_do_aluno(raiz, base):
                                                       "→ corrija-o e rode de novo; nada foi gravado"])
  
  
@@ -1254,7 +1260,7 @@ index 9aa67eb7..cb0da488 100644
      x = todos.get(rid)
      rotulo = ROTULO[x["classe"]] if x else None
      if x is not None and ultima_decisao(registro, rid, x["sha"], ("trazer", "recusar")) and not x["retomada"]:
-@@ -2817,6 +3243,9 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2817,6 +3249,9 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
          sair(EXIT_OK, "JÁ DECIDIDA", [f"ℹ️ esta versão de {rid} já foi decidida em {data_br(ja['quando'][:10])} "
                                        f"({ja['decisao']}); nada foi gravado."])
      item = next((y for y in itens if y["id"] == rid), None)
@@ -1264,7 +1270,7 @@ index 9aa67eb7..cb0da488 100644
      if item is None:
          sobre = [a for a in avisos_x if f" {rid} " in f" {a} "]
          if sobre:
-@@ -2836,8 +3265,44 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2836,8 +3271,44 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
      if item["retomada"]:
          antes = antes_no_log(raiz, item, rotulo)
      arquivo = (T.ext_familias if item["classe"] == "familia"
@@ -1310,7 +1316,7 @@ index 9aa67eb7..cb0da488 100644
          if item["classe"] == "familia":
              cam = item["destino"]
              if os.path.isfile(cam):
-@@ -2863,22 +3328,24 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2863,22 +3334,24 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
                  saiu = saiu[:-1]   # o bloco devolve esta quebra; as linhas em branco do fim ficam
          if saiu is not None:
              cerca = cerca_para(saiu)
@@ -1340,7 +1346,7 @@ index 9aa67eb7..cb0da488 100644
          else:
              avisos.append(f"{base} não tem index.md: anote a mudança à mão")
      depois = item["sha"] if decisao == "trazer" else "—"
-@@ -2888,7 +3355,7 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2888,7 +3361,7 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
      gravar_decisao(raiz, reg_txt, [linha], blocos, escritas, rid)
      nome = rotulo.upper()
      if decisao == "trazer":
@@ -1349,7 +1355,7 @@ index 9aa67eb7..cb0da488 100644
              f"✅ {rid} trazida para {base}; log e índice anotados.", f"a decisão ficou em {T.registro}"] + avisos)
      if decisao == "recusar":
          sair(EXIT_OK, f"RECUSA REGISTRADA — {rid}", [
-@@ -2898,6 +3365,12 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
+@@ -2898,6 +3371,12 @@ def decidir_extra(raiz, rid, decisao, quem, quando, motivo, semente, reg_txt, re
                                        "alterada"])
  
  
@@ -1362,7 +1368,7 @@ index 9aa67eb7..cb0da488 100644
  def gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid):
      """Grava a decisão: o texto que saiu e a base primeiro, o registro com as linhas por último. Nada é gravado se
      um destino não aceita escrita, ou se um caminho cai na base própria do aluno, que nunca é gravada."""
-@@ -2999,8 +3472,8 @@ def cmd_decidir(args):
+@@ -2999,8 +3478,8 @@ def cmd_decidir(args):
      if T.ext_familias:   # AT-006: com o arquivo de famílias da base do item fora da forma, nada é gravado
          base_item = rid.split("/", 1)[0] if "/" in rid else (regras.get(rid) or {}).get("base")
          exigir_alcance_do_aluno(raiz, base_item)
@@ -1373,7 +1379,7 @@ index 9aa67eb7..cb0da488 100644
      vencidas = avisos_da_propria(raiz)[0] if decisao == "trazer" else {}
  
      # (2) a mesma versão já decidida (trazer ou recusar) não repete efeito
-@@ -3069,44 +3542,39 @@ def cmd_decidir(args):
+@@ -3069,44 +3548,39 @@ def cmd_decidir(args):
              pasta = os.path.join(raiz, "sdd", "kb", base)
              arquivos = [f"rules/{x['id']}.md" for x in xs]
              novos = {f"rules/{x['id']}.md": x["texto"] for x in xs}
@@ -1445,7 +1451,7 @@ index 9aa67eb7..cb0da488 100644
              # log.md e índice
              arquivos.append("index.md")
              subst = [c["id"] for c in item["cadeia"] + ja if c in xs and c is not item["regra"]]
-@@ -3120,11 +3588,16 @@ def cmd_decidir(args):
+@@ -3120,11 +3594,16 @@ def cmd_decidir(args):
                  escritas[log_cam] = (log + f"\n## [{dia}] ingerir | Regra da semente {T.skill_nome} {versao_skill()}: "
                                       f"{titulo}\n\n- arquivos: {', '.join(arquivos)}\n"
                                       f"- antes: {', '.join(x['id'] + ' ' + antes_de(x) for x in xs)}\n"
@@ -1628,10 +1634,10 @@ index 00000000..6b526384
 +    sys.exit(main())
 diff --git a/tests/test_f93_trazer_ficha.py b/tests/test_f93_trazer_ficha.py
 new file mode 100644
-index 00000000..38d832c1
+index 00000000..1d864b31
 --- /dev/null
 +++ b/tests/test_f93_trazer_ficha.py
-@@ -0,0 +1,830 @@
+@@ -0,0 +1,857 @@
 +#!/usr/bin/env python3
 +"""F93 s3 — os revisores NBC e RTC levam a ficha do ato e as fontes de apoio para a base do aluno.
 +
@@ -1957,6 +1963,21 @@ index 00000000..38d832c1
 +        secao = self.le("index.md").split("## Conflitos entre fontes")[1].split("\n## ")[0]
 +        self.assertEqual([l for l in secao.splitlines() if l.strip()], ["- R-1 e outra leitura, escritas pelo aluno."])
 +
++    def test_f93s3_at004_sem_a_secao_ela_e_criada(self):
++        self.instala()
++        idx = self.kb / "index.md"
++        texto = idx.read_text(encoding="utf-8")
++        i = texto.index("## Conflitos entre fontes")
++        idx.write_text(texto[:i] + texto[texto.index("\n## ", i) + 1:], encoding="utf-8")
++        self.com_decisao()
++        self.publica()
++        self.traz("R-1")
++        indice = self.le("index.md")
++        self.assertEqual(indice.count("## Conflitos entre fontes"), 1)
++        secao = indice.split("## Conflitos entre fontes")[1].split("\n## ")[0]
++        self.assertRegex(secao, r"\*\*R-1\*\*.*DEC-1")
++        self.valida()
++
 +    # ── AT-005 e AT-006 ───────────────────────────────────────────────────────────────────────────────────────
 +
 +    def com_ato_instalado(self) -> None:
@@ -2016,6 +2037,18 @@ index 00000000..38d832c1
 +                self.assertIn(self.iid("DEC-1"), self.novidades())   # o que ficou para comparar aparece como item
 +
 +    # ── AT-007 ────────────────────────────────────────────────────────────────────────────────────────────────
++
++    def test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao(self):
++        self.com_ato_instalado()
++        cat = self.kb / "fontes/CATALOGO.md"
++        cat.write_text(cat.read_text(encoding="utf-8").replace(self.fontes["DEC-1"], self.fontes["DEC-1"] + "  "),
++                       encoding="utf-8")
++        dela = self.fontes["DEC-1"] + "  \n"
++        self.fontes["DEC-1"] = linha("DEC-1", "decisao-judicial", "Documento com outro nome")
++        self.regras["R-1"] = regra("R-1", conflito="[DEC-1]", status="premissa", corpo="Outro texto.")
++        self.publica()
++        self.assertIn("DEC-1: você mudou a linha dele", self.traz("R-1"))
++        self.assertIn(dela, self.le("fontes/CATALOGO.md"))
 +
 +    def test_f93s3_at007_ato_que_mudou_sozinho_e_item(self):
 +        self.com_ato_instalado()

@@ -27,3 +27,12 @@ Rodada 2 sobre o conserto da rodada 1, com os mesmos modelos. O auditor concordo
 | R2 | MED | APLICADA | rodada=2 | teste: `test_f93s3_at010_ficha_com_nome_fora_da_forma_e_avisada`, vermelho antes · o `novidades` diz qual ficha ficou de fora e o que fazer | nao | EXTERNAL_REVIEW_20261228-135727 | — |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | `base` é definida no começo de `decidir_extra`, fora do trecho que mudou; `test_f93s3_at007_ato_que_mudou_sozinho_e_item` traz um ato sozinho nos dois revisores e passa | nao | EXTERNAL_REVIEW_20261228-135727 | — |
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))
+
+Rodada 3 sobre os consertos da rodada 2, com os mesmos modelos. O auditor concordou com os dois achados e repetiu o N1. Custo: US$ 0,3867.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=3 | teste: `test_f93s3_at004_sem_a_secao_ela_e_criada`, vermelho antes · índice sem a seção "Conflitos entre fontes" ganha a seção e a linha | nao | EXTERNAL_REVIEW_20261228-140213 | — |
+| R2 | LOW | APLICADA | rodada=3 | teste: `test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao`, vermelho antes · só o fim de linha fica fora da comparação | nao | EXTERNAL_REVIEW_20261228-140213 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | repete o N1 da rodada 2 · `base` e `pasta` são definidas no começo de `decidir_extra`; `test_f93s3_at007_ato_que_mudou_sozinho_e_item` passa nos dois revisores | nao | EXTERNAL_REVIEW_20261228-140213 | — |
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 20 arquivos (limiar 8))

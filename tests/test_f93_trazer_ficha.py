@@ -323,6 +323,21 @@ class Cenario:
         secao = self.le("index.md").split("## Conflitos entre fontes")[1].split("\n## ")[0]
         self.assertEqual([l for l in secao.splitlines() if l.strip()], ["- R-1 e outra leitura, escritas pelo aluno."])
 
+    def test_f93s3_at004_sem_a_secao_ela_e_criada(self):
+        self.instala()
+        idx = self.kb / "index.md"
+        texto = idx.read_text(encoding="utf-8")
+        i = texto.index("## Conflitos entre fontes")
+        idx.write_text(texto[:i] + texto[texto.index("\n## ", i) + 1:], encoding="utf-8")
+        self.com_decisao()
+        self.publica()
+        self.traz("R-1")
+        indice = self.le("index.md")
+        self.assertEqual(indice.count("## Conflitos entre fontes"), 1)
+        secao = indice.split("## Conflitos entre fontes")[1].split("\n## ")[0]
+        self.assertRegex(secao, r"\*\*R-1\*\*.*DEC-1")
+        self.valida()
+
     # ── AT-005 e AT-006 ───────────────────────────────────────────────────────────────────────────────────────
 
     def com_ato_instalado(self) -> None:
@@ -382,6 +397,18 @@ class Cenario:
                 self.assertIn(self.iid("DEC-1"), self.novidades())   # o que ficou para comparar aparece como item
 
     # ── AT-007 ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    def test_f93s3_at006_espaco_na_ponta_da_linha_tambem_e_edicao(self):
+        self.com_ato_instalado()
+        cat = self.kb / "fontes/CATALOGO.md"
+        cat.write_text(cat.read_text(encoding="utf-8").replace(self.fontes["DEC-1"], self.fontes["DEC-1"] + "  "),
+                       encoding="utf-8")
+        dela = self.fontes["DEC-1"] + "  \n"
+        self.fontes["DEC-1"] = linha("DEC-1", "decisao-judicial", "Documento com outro nome")
+        self.regras["R-1"] = regra("R-1", conflito="[DEC-1]", status="premissa", corpo="Outro texto.")
+        self.publica()
+        self.assertIn("DEC-1: você mudou a linha dele", self.traz("R-1"))
+        self.assertIn(dela, self.le("fontes/CATALOGO.md"))
 
     def test_f93s3_at007_ato_que_mudou_sozinho_e_item(self):
         self.com_ato_instalado()

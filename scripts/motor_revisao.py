@@ -2090,7 +2090,7 @@ def chave_linha(base, fid):
 
 
 def sha_linha(linha):
-    return hashlib.sha256(linha.strip().encode("utf-8")).hexdigest()
+    return hashlib.sha256(linha.rstrip("\r\n").encode("utf-8")).hexdigest()
 
 
 def historico_dos_atos(arquivos, hist_ant, arq_ant, hist):
@@ -2516,7 +2516,7 @@ def levar_fontes(raiz, semente, base, fids, do_aluno, mandou=()):
                 v["trocas"][fid] = linha
                 trocou.append(f"linha do catálogo {sha_linha(dele)} → {sha_linha(linha)}")
                 if sha_linha(dele) not in publicadas:
-                    v["sairam"].append((fid, "linha do catálogo que saiu", dele.strip()))
+                    v["sairam"].append((fid, "linha do catálogo que saiu", dele))
             else:
                 final = do_aluno[fid][1]
                 if publicadas or x:
@@ -2568,7 +2568,7 @@ def trocar_linhas(texto, trocas):
         if fid in trocas and fid not in vistas:
             vistas.add(fid)
             fim = linhas[i][len(linhas[i].rstrip("\r\n")):]
-            linhas[i] = trocas[fid].strip() + fim
+            linhas[i] = trocas[fid].rstrip("\r\n") + fim
     return "".join(linhas)
 
 
@@ -2599,10 +2599,16 @@ def mapa_regerado(km, pasta, base, novos):
 
 def anotar_conflitos(indice, xs):
     """Uma linha em `## Conflitos entre fontes` para cada regra trazida que declara conflito e que a seção não cita: o
-    validador da sdd-kb pede. As linhas que já estão lá não mudam; sem a seção, nada."""
-    m = re.search(r"(?m)^##[ \t]+Conflitos entre fontes[ \t]*\r?$", indice)
-    if not m:
+    validador da sdd-kb pede. As linhas que já estão lá não mudam; a seção que falta é criada."""
+    titulo = r"(?m)^##[ \t]+Conflitos entre fontes[ \t]*\r?$"
+    if not any(x["regra"].get("conflito_com") for x in xs):
         return indice
+    if not re.search(titulo, indice):   # antes das alterações, como no molde da sdd-kb; senão, no fim
+        depois = re.search(r"(?m)^## (Alterado desde a última revisão|O que (este domínio|esta base) NÃO cobre)", indice)
+        corte = depois.start() if depois else len(indice)
+        antes = indice[:corte].rstrip("\n")
+        indice = f"{antes}\n\n## Conflitos entre fontes\n" + ("\n" + indice[corte:] if depois else "")
+    m = re.search(titulo, indice)
     fim = re.search(r"(?m)^(## |---[ \t]*\r?$)", indice[m.end():])
     corte = m.end() + (fim.start() if fim else len(indice) - m.end())
     secao, resto = indice[m.end():corte], indice[corte:]
