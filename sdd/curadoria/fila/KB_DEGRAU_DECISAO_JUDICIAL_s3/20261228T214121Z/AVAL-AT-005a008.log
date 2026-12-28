@@ -1,0 +1,105 @@
+$ python3 -B <tmp>/aval/s2.py
+  [sdd-nbc-review] at005: ato mudado e não editado: ficha e linha atualizam com a regra (LF e CRLF); 2 versões atrás também
+    ok    salto 1: ficha e linha novas
+    ok    sem aviso de edição
+    ok    validador 0
+    ok    salto 2: ficha e linha novas
+    ok    sem aviso de edição
+    ok    validador 0
+  [sdd-rtc-review] at005: ato mudado e não editado: ficha e linha atualizam com a regra (LF e CRLF); 2 versões atrás também
+    ok    salto 1: ficha e linha novas
+    ok    sem aviso de edição
+    ok    validador 0
+    ok    salto 2: ficha e linha novas
+    ok    sem aviso de edição
+    ok    validador 0
+  [sdd-nbc-review] at006: editado: ficha, linha ou os dois ficam byte a byte; o resto vem; aviso com o id
+    ok    ('ficha',): novidades avisa
+    ok    ('ficha',): aviso cita DEC-1
+    ok    ('ficha',): ficha fica
+    ok    ('ficha',): linha atualiza
+    ok    ('ficha',): o resto veio
+    ok    ('ficha',): vira item
+    ok    ('ficha',): validador
+    ok    ('linha',): novidades avisa
+    ok    ('linha',): aviso cita DEC-1
+    ok    ('linha',): ficha atualiza
+    ok    ('linha',): linha fica
+    ok    ('linha',): o resto veio
+    ok    ('linha',): vira item
+    ok    ('linha',): validador
+    ok    ('ficha', 'linha'): novidades avisa
+    ok    ('ficha', 'linha'): aviso cita DEC-1
+    ok    ('ficha', 'linha'): ficha fica
+    ok    ('ficha', 'linha'): linha fica
+    ok    ('ficha', 'linha'): o resto veio
+    ok    ('ficha', 'linha'): vira item
+    ok    ('ficha', 'linha'): validador
+  [sdd-rtc-review] at006: editado: ficha, linha ou os dois ficam byte a byte; o resto vem; aviso com o id
+    ok    ('ficha',): novidades avisa
+    ok    ('ficha',): aviso cita DEC-1
+    ok    ('ficha',): ficha fica
+    ok    ('ficha',): linha atualiza
+    ok    ('ficha',): o resto veio
+    ok    ('ficha',): vira item
+    ok    ('ficha',): validador
+    ok    ('linha',): novidades avisa
+    ok    ('linha',): aviso cita DEC-1
+    ok    ('linha',): ficha atualiza
+    ok    ('linha',): linha fica
+    ok    ('linha',): o resto veio
+    ok    ('linha',): vira item
+    ok    ('linha',): validador
+    ok    ('ficha', 'linha'): novidades avisa
+    ok    ('ficha', 'linha'): aviso cita DEC-1
+    ok    ('ficha', 'linha'): ficha fica
+    ok    ('ficha', 'linha'): linha fica
+    ok    ('ficha', 'linha'): o resto veio
+    ok    ('ficha', 'linha'): vira item
+    ok    ('ficha', 'linha'): validador
+  [sdd-nbc-review] at007: item próprio: ficha, linha, sem ficha, e só o aluno mudou; trazer/recusar/adiar; 1 linha no registro
+    ok    mostra o que muda
+    ok    recusar sem motivo recusa
+    ok    adiar: 1 linha, continua na lista
+    ok    recusar: +1 linha, sai da lista, base igual
+    ok    ficha que falta aparece
+    ok    trazer
+    ok    só o aluno mudou a linha: item
+    ok    instalar conta a ficha
+  [sdd-rtc-review] at007: item próprio: ficha, linha, sem ficha, e só o aluno mudou; trazer/recusar/adiar; 1 linha no registro
+    ok    mostra o que muda
+    ok    recusar sem motivo recusa
+    ok    adiar: 1 linha, continua na lista
+    ok    recusar: +1 linha, sai da lista, base igual
+    ok    ficha que falta aparece
+    ok    trazer
+    ok    só o aluno mudou a linha: item
+    ok    instalar conta a ficha
+  [sdd-nbc-review] at008: Ato: situação, a quem vincula, novo/atualizado/editado; ficha com regra pendente recusa em trazer, recusar e adiar
+      Ato: SC-2 — Documento fictício SC-2 · vigente · obriga a administração tributária · ficha nova, vem junto
+      Ato: DEC-1 — Documento com o trânsito em julgado · vigente · obriga só as partes · você mudou este ato: o seu texto não é trocado
+      Ato: SC-1 — Documento fictício SC-1 · vigente · obriga a administração tributária · ficha nova, vem junto
+    ok    3 atos
+    ok    DEC-1 editado
+    ok    SC novas
+    ok    DEC-1 trazer: recusa, cita R-1, nada gravado
+    ok    DEC-1 adiar: recusa, cita R-1, nada gravado
+    ok    DEC-1 recusar: recusa, cita R-1, nada gravado
+    ok    SC-1 trazer: recusa, cita R-1, nada gravado
+    ok    SC-1 adiar: recusa, cita R-1, nada gravado
+    ok    SC-1 recusar: recusa, cita R-1, nada gravado
+  [sdd-rtc-review] at008: Ato: situação, a quem vincula, novo/atualizado/editado; ficha com regra pendente recusa em trazer, recusar e adiar
+      Ato: SC-2 — Documento fictício SC-2 · vigente · obriga a administração tributária · ficha nova, vem junto
+      Ato: DEC-1 — Documento com o trânsito em julgado · vigente · obriga só as partes · você mudou este ato: o seu texto não é trocado
+      Ato: SC-1 — Documento fictício SC-1 · vigente · obriga a administração tributária · ficha nova, vem junto
+    ok    3 atos
+    ok    DEC-1 editado
+    ok    SC novas
+    ok    DEC-1 trazer: recusa, cita R-1, nada gravado
+    ok    DEC-1 adiar: recusa, cita R-1, nada gravado
+    ok    DEC-1 recusar: recusa, cita R-1, nada gravado
+    ok    SC-1 trazer: recusa, cita R-1, nada gravado
+    ok    SC-1 adiar: recusa, cita R-1, nada gravado
+    ok    SC-1 recusar: recusa, cita R-1, nada gravado
+RESULTADO: 0 conferência(s) com falha
+exit=0

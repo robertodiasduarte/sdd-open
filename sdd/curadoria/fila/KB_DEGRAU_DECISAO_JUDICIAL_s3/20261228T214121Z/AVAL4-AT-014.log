@@ -1,0 +1,29 @@
+$ RAIZ_PROJ=<copia> python3 -B <tmp>/p/at.py; RAIZ_PROJ=<copia> python3 -B <tmp>/p/ext.py … ext4.py   # linhas do AT-014
+[PASS] AT-014 nbc | sonda: depois, trazer o ato editado (ficha) | esperado: troca e guarda no registro o texto do aluno | observado: RESULTADO: FICHA DO ATO TRAZIDA — nbc-ativos/fontes/fichas/DEC-1.md
+[PASS] AT-014 nbc | sonda: sha de antes no log (ficha) | esperado: sha256 da ficha/linha de antes e de depois | observado: - atos trocados: DEC-1 (ficha 3b57f6b3f2505022598b22b89a8e58a94627e6abe46a143d010526bd09876211 → 515875daaa10f391633eeed
+[PASS] AT-014 nbc | sonda: depois, trazer o ato editado (linha) | esperado: troca e guarda no registro o texto do aluno | observado: RESULTADO: FICHA DO ATO TRAZIDA — nbc-ativos/fontes/fichas/DEC-1.md
+[PASS] AT-014 nbc | sonda: sha de antes no log (linha) | esperado: sha256 da ficha/linha de antes e de depois | observado: - atos trocados: DEC-1 (linha do catálogo cbcebb03818b2726a65c54f5eb7a10d2d1ddaa2ca3a0dfecec0933904b2c492e → 48e968c4072
+[PASS] AT-014 nbc | sonda: depois, trazer o ato editado (ambos) | esperado: troca e guarda no registro o texto do aluno | observado: RESULTADO: FICHA DO ATO TRAZIDA — nbc-ativos/fontes/fichas/DEC-1.md
+[PASS] AT-014 nbc | sonda: sha de antes no log (ambos) | esperado: sha256 da ficha/linha de antes e de depois | observado: - atos trocados: DEC-1 (ficha 3b57f6b3f2505022598b22b89a8e58a94627e6abe46a143d010526bd09876211 → 515875daaa10f391633eeed
+[PASS] AT-014 rtc | sonda: depois, trazer o ato editado (ficha) | esperado: troca e guarda no registro o texto do aluno | observado: RESULTADO: FICHA DO ATO TRAZIDA — rtc-legislacao/fontes/fichas/DEC-1.md
+[PASS] AT-014 rtc | sonda: sha de antes no log (ficha) | esperado: sha256 da ficha/linha de antes e de depois | observado: - atos trocados: DEC-1 (ficha 3b57f6b3f2505022598b22b89a8e58a94627e6abe46a143d010526bd09876211 → 515875daaa10f391633eeed
+[PASS] AT-014 rtc | sonda: depois, trazer o ato editado (linha) | esperado: troca e guarda no registro o texto do aluno | observado: RESULTADO: FICHA DO ATO TRAZIDA — rtc-legislacao/fontes/fichas/DEC-1.md
+[PASS] AT-014 rtc | sonda: sha de antes no log (linha) | esperado: sha256 da ficha/linha de antes e de depois | observado: - atos trocados: DEC-1 (linha do catálogo cbcebb03818b2726a65c54f5eb7a10d2d1ddaa2ca3a0dfecec0933904b2c492e → 48e968c4072
+[PASS] AT-014 rtc | sonda: depois, trazer o ato editado (ambos) | esperado: troca e guarda no registro o texto do aluno | observado: RESULTADO: FICHA DO ATO TRAZIDA — rtc-legislacao/fontes/fichas/DEC-1.md
+[PASS] AT-014 rtc | sonda: sha de antes no log (ambos) | esperado: sha256 da ficha/linha de antes e de depois | observado: - atos trocados: DEC-1 (ficha 3b57f6b3f2505022598b22b89a8e58a94627e6abe46a143d010526bd09876211 → 515875daaa10f391633eeed
+[PASS] AT-014 nbc | sonda: NBC_SEMENTE.md só leitura | esperado: exit 1, motivo, 0 arquivos | observado: (1, '  → sem permissão de escrita: sdd/NBC_SEMENTE.md')
+[PASS] AT-014 nbc | sonda: log.md só leitura | esperado: exit 1, motivo, 0 arquivos | observado: (1, '  → sem permissão de escrita: sdd/kb/nbc-ativos/log.md')
+[PASS] AT-014 nbc | sonda: CATALOGO.md só leitura | esperado: exit 1, motivo, 0 arquivos | observado: (1, '  → sem permissão de escrita: sdd/kb/nbc-ativos/fontes/CATALOGO.md')
+[PASS] AT-014 rtc | sonda: RTC_SEMENTE.md só leitura | esperado: exit 1, motivo, 0 arquivos | observado: (1, '  → sem permissão de escrita: sdd/RTC_SEMENTE.md')
+[PASS] AT-014 rtc | sonda: log.md só leitura | esperado: exit 1, motivo, 0 arquivos | observado: (1, '  → sem permissão de escrita: sdd/kb/rtc-legislacao/log.md')
+[PASS] AT-014 rtc | sonda: CATALOGO.md só leitura | esperado: exit 1, motivo, 0 arquivos | observado: (1, '  → sem permissão de escrita: sdd/kb/rtc-legislacao/fontes/CATALOGO.md')
+[PASS] AT-014 nbc | sonda: ficha editada, queda em log.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 2, True, 0)
+[PASS] AT-014 nbc | sonda: ficha editada, queda em fontes/fichas/DEC-1.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 2, True, 0)
+[PASS] AT-014 nbc | sonda: ficha editada, queda em fontes/CATALOGO.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 1, True, 0)
+[PASS] AT-014 nbc | sonda: ficha editada, queda em index.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 1, True, 0)
+[PASS] AT-014 nbc | sonda: ficha editada, queda em NBC_SEMENTE.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 1, True, 0)
+[PASS] AT-014 rtc | sonda: ficha editada, queda em log.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 2, True, 0)
+[PASS] AT-014 rtc | sonda: ficha editada, queda em fontes/fichas/DEC-1.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 2, True, 0)
+[PASS] AT-014 rtc | sonda: ficha editada, queda em fontes/CATALOGO.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 1, True, 0)
+[PASS] AT-014 rtc | sonda: ficha editada, queda em index.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 1, True, 0)
+[PASS] AT-014 rtc | sonda: ficha editada, queda em RTC_SEMENTE.md | esperado: texto do aluno no registro 1 vez (ou mais, nunca 0); antes do log = original | observado: (1, 0, 1, True, 0)
