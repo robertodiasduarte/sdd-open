@@ -1,0 +1,42 @@
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_RTC_s4/20261223T142622Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-9c8eaace48d0/LOTE_SDD_RTC_s4_20261223T142622Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_DESIGN_CONFERIDO_s2/20261223T153640Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-9c8eaace48d0/LOTE_SDD_DESIGN_CONFERIDO_s2_20261223T153640Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/CI_UMA_BATERIA/20261223T234930Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-9c8eaace48d0/LOTE_CI_UMA_BATERIA_20261223T234930Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_DESIGN_CONFERIDO_s3/20261224T164845Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-9c8eaace48d0/LOTE_SDD_DESIGN_CONFERIDO_s3_20261224T164845Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL/20261227T213519Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-9c8eaace48d0/LOTE_KB_DEGRAU_DECISAO_JUDICIAL_20261227T213519Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s2/20261228T131745Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-9c8eaace48d0/LOTE_KB_DEGRAU_DECISAO_JUDICIAL_s2_20261228T131745Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/CI_PAPEL_SEM_BATERIA/20261228T155616Z sdd/playbook.md --inv sdd/invariants.md
+staging: /var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-curadoria-9c8eaace48d0/LOTE_CI_PAPEL_SEM_BATERIA_20261228T155616Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+

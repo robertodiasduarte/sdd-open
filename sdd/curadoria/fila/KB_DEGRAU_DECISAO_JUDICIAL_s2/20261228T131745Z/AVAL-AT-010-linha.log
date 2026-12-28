@@ -1,9 +1,0 @@
-$ validate_kb (v2.73.0 e atual) no exemplo: sem a linha, com a linha, com operacao pesquisar no log
-v2.73.0 sem linha: exit 0
-v2.73.0 com linha: exit 0 saida igual
-v2.73.0 log com pesquisar: exit 2
-FAIL: log.md:23: entry '## [2026-12-27] pesquisar | teste' — expected `## [AAAA-MM-DD] <criar|adotar|ingerir|arquivar|revisar|lint> | <title>`
-atual sem linha: exit 0
-atual com linha: exit 0 saida igual
-atual log com pesquisar: exit 2
-FAIL: log.md:23: entry '## [2026-12-27] pesquisar | teste' — expected `## [AAAA-MM-DD] <criar|adotar|ingerir|arquivar|revisar|lint> | <title>`
