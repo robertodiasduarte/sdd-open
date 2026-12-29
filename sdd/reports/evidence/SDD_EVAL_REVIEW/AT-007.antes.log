@@ -1,0 +1,46 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at007_
+FFF
+======================================================================
+FAIL: test_at007_marcas_e_folha (test_f106_prova_revisor.Corrigir.test_at007_marcas_e_folha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+    self.grava_casos()
+    ~~~~~~~~~~~~~~~~^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_nao_apaga_folha_respondida (test_f106_prova_revisor.Corrigir.test_at007_nao_apaga_folha_respondida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+    self.grava_casos()
+    ~~~~~~~~~~~~~~~~^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at007_so_provaveis_completam_a_amostra (test_f106_prova_revisor.Corrigir.test_at007_so_provaveis_completam_a_amostra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+    self.grava_casos()
+    ~~~~~~~~~~~~~~~~^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.510s
+
+FAILED (failures=3)
+[exit=1]

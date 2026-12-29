@@ -6,3 +6,5 @@ __pycache__/
 sdd/reports/reviews/
 # F26: a evidência bruta de uma frente vai como anexo da Release (sdd-release, references/bruto.md), nunca no git.
 sdd/reports/evidence/*/bruto/
+# F106: as respostas dos modelos e a folha de leitura da prova de revisores ficam só no computador de quem mediu.
+sdd/evals/*/runs/

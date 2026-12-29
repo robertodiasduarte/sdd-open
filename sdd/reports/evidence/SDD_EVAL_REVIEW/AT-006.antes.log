@@ -1,0 +1,33 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at006_
+FF
+======================================================================
+FAIL: test_at006_passar_do_tempo_e_falha_pelo_custo_maximo (test_f106_prova_revisor.Rodar.test_at006_passar_do_tempo_e_falha_pelo_custo_maximo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+    self.grava_casos()
+    ~~~~~~~~~~~~~~~~^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at006_resposta_ruim_e_falha_sem_nova_chamada (test_f106_prova_revisor.Rodar.test_at006_resposta_ruim_e_falha_sem_nova_chamada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+    self.grava_casos()
+    ~~~~~~~~~~~~~~~~^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.099s
+
+FAILED (failures=2)
+[exit=1]

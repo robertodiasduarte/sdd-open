@@ -5,6 +5,8 @@ openrouter:deepseek/deepseek-v4-flash. Rodada D1 sobre o DEFINE e o DESIGN. O au
 Rodada D2 sobre a versão 1.1: 2 achados, os 2 com o acordo do auditor, que trouxe 4.
 Rodada D3 sobre a versão 1.2: 2 achados; o auditor concordou com 1, refutou 1 com evidência e trouxe 1.
 Rodada D4 (além do teto de 3, com o OK do mantenedor em 2026-12-29) sobre a versão 1.3: 1 achado, com o acordo do auditor, que trouxe 1.
+Pergunta D4, resposta do mantenedor em 2026-12-29: seguir para o código. A versão 1.4 do DESIGN não foi relida; a revisão do código lê o
+programa já com as correções da D4 (R1 e N1).
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
