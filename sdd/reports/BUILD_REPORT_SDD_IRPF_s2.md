@@ -24,7 +24,7 @@
 | **Files Created** | 20 itens novos e 24 alterados no manifest, mais 4 alterados fora dele |
 | **Lines of Code** | `scripts/motor_revisao.py`: 1 file changed, 524 insertions(+), 84 deletions(-); `tests/test_f103_irpf_review.py`: 1204 linhas |
 | **Build Time** | 1 dia (2026-12-29) |
-| **Tests Passing** | Verify Gate exit 0, com 781 testes em 171 unidades; os 14 critérios verdes um a um |
+| **Tests Passing** | Verify Gate exit 0, com 785 testes em 171 unidades; os 14 critérios verdes um a um |
 | **Agents Used** | 11 revisores novos, só para os casos do gabarito |
 
 ---

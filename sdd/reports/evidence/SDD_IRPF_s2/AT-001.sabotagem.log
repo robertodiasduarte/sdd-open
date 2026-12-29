@@ -1,19 +1,19 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at001
-# sabotagem: scripts/gerar-motor-revisao.py: «("sdd-irpf-review", "irpf_review.py")» → «("sdd-rtc-review", "rtc_review.py")» (cópia de HEAD 0e3132cc)
+# sabotagem: scripts/gerar-motor-revisao.py: «("sdd-irpf-review", "irpf_review.py")» → «("sdd-rtc-review", "rtc_review.py")» (cópia de HEAD 350439be)
 # sem a sabotagem: exit 0
-F..
+F...
 ======================================================================
 FAIL: test_at001_as_tres_copias_sao_a_fonte_e_a_nova_e_vigiada (test_f103_irpf_review.MotorComum.test_at001_as_tres_copias_sao_a_fonte_e_a_nova_e_vigiada)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.DRWciF/copia/tests/test_f103_irpf_review.py", line 248, in test_at001_as_tres_copias_sao_a_fonte_e_a_nova_e_vigiada
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.iZFp90/copia/tests/test_f103_irpf_review.py", line 263, in test_at001_as_tres_copias_sao_a_fonte_e_a_nova_e_vigiada
     self.assertEqual(rc, 1, out + err)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1 : RESULTADO: MOTOR IGUAL — 3 skills
 
 
 ----------------------------------------------------------------------
-Ran 3 tests in 1.025s
+Ran 4 tests in 1.284s
 
 FAILED (failures=1)
 [exit=1]
