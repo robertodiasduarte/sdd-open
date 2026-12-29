@@ -142,6 +142,14 @@ saída × preço de saída (um token tem pelo menos 1 byte). Antes de chamar, o 
 reservas + próxima ≤ teto. Terminada a chamada, a reserva vira o custo informado ou, sem custo válido, fica pelo máximo. Tudo em
 `Decimal`, gravado como texto. Modelo pago sem linha na tabela não roda. O preço usado vai para `medida.json`.
 
+O gasto sai de um livro, `chamadas.jsonl`, que só cresce: uma linha `inicio`, com o custo máximo, gravada em disco **antes** de cada
+envio, e uma linha `fim`, com a situação e o custo, depois de gravada a resposta. Chamada com `inicio` e sem `fim` (o programa caiu)
+conta pelo máximo para sempre.
+
+No modelo por assinatura não há dólares: o limite é `--chamadas` (padrão 120) por modelo e medida, contado pelas linhas `inicio` do
+livro. Tentativa repetida e retomada também gastam desse limite. O custo aparece como `assinatura` na estimativa, na resposta gravada,
+no fim da rodada e no placar.
+
 **Rationale:** com reserva, várias chamadas ao mesmo tempo também não passam do teto.
 
 **Alternatives Rejected:**
@@ -185,6 +193,9 @@ falhou, como na revisão real.
 
 **Consequences:**
 - 3 pendências seguidas param o modelo, com a contagem do que falta
+- se o programa cair depois do envio e antes de gravar a resposta, a resposta se perdeu: a retomada repete essa chamada, porque o
+  provedor não deixa buscá-la de novo, e o livro conta as duas, a perdida pelo máximo. O teto continua valendo
+- a resposta é gravada antes da linha `fim`: se cair entre as duas, a chamada não se repete e conta pelo máximo
 
 ### Decision 6: A folha é agrupada por defeito e não diz de onde veio o achado
 
@@ -198,9 +209,10 @@ falhou, como na revisão real.
 **Premissas:** nenhuma
 
 **Choice:** cada grupo mostra o defeito esperado uma vez e, abaixo, os achados a julgar com `Resposta:` para `sim`, `não` ou `não sei`.
-Entram os duvidosos das passadas sem provável e uma amostra de 10 dos decididos pelo programa nos casos com defeito (até 5
-prováveis, o resto dos outros). A ordem é sorteada com `secrets`. A ligação com modelo, passada e marca fica em `chave.json`. O
-programa avisa quantos duvidosos ficaram de fora.
+Entram os duvidosos das passadas sem provável e uma amostra de 10 dos decididos pelo programa nos casos com defeito: 5 prováveis e 5
+dos outros (conhecidos e fora); se um dos dois lados tem menos de 5, o outro completa os 10. Com menos de 10 decididos ao todo, entram
+todos, e o placar mostra a concordância sobre esse número. A ordem é sorteada com `secrets`. A ligação com modelo, passada e marca fica em `chave.json`. O
+programa avisa quantos duvidosos ficaram de fora. O `placar` recusa a folha que não tem os mesmos itens da chave.
 
 **Rationale:** ler o defeito uma vez por grupo encurta a leitura; amostra só de casos com defeito, porque num caso limpo não há o que
 comparar e o item denunciaria a origem.
@@ -283,7 +295,11 @@ medida com conjunto ou prompt diferente. A prova dos casos vale enquanto o sha25
 
 ## Recuperação
 
-N.A. — sem banco, função publicada, agendamento nem escrita em dado de produção.
+Sem banco, função publicada, agendamento nem escrita em dado de produção. O efeito que não se desfaz é a chamada paga:
+
+| # | Efeito | Como desfazer | Reversível? |
+|---|--------|---------------|-------------|
+| 8 | chamada cobrada pelo provedor | não se desfaz: só com `--ok-gasto`, até o teto; o livro gravado antes do envio (Decision 4) impede perder a conta, e a retomada (Decision 5) refaz só o que não tem resposta | não |
 
 ---
 
@@ -418,6 +434,7 @@ N.A. — uma camada: ferramenta de linha de comando.
 |------------|------|---------|-------------|
 | `--modelo` | string | — | engine do registry, com o modelo (`openrouter:z-ai/glm-5.3-flash`); repetível |
 | `--teto` | decimal | `10` | US$ por modelo nesta medida |
+| `--chamadas` | int | `120` | chamadas por modelo nesta medida, só no modelo por assinatura (Decision 4) |
 | `--paralelo` | int | `1` | chamadas ao mesmo tempo |
 | `--id` | string | data e hora | medida nova ou a retomar |
 | `SDD_PROVA_BASH` | caminho | o bash do `PATH` | bash que lê os adaptadores |
@@ -460,6 +477,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-29 | design-agent | Initial version |
+| 1.1 | 2026-12-29 | design-agent | revisão D1: livro de chamadas e queda no meio (R1), limite por chamadas (R2), amostra que completa 10 (R3) |
 
 ---
 
