@@ -9,10 +9,10 @@
 | **Feature** | KB_DEGRAU_DECISAO_JUDICIAL |
 | **Código** | F93 |
 | **Objetivo** | quem mantém uma base normativa cataloga decisão judicial, decisão do CARF e solução de consulta, sabe quem cada ato obriga, pesquisa atos novos em site oficial e não consegue tratar como confirmado o que só tem apoio de decisão provisória ou sem efeito geral |
-| **Status** | 🚢 s3 publicada na v2.75.0 (`sdd-nbc-review` e `sdd-rtc-review` 1.3.0): os revisores levam a ficha do ato e as fontes de apoio para a base do aluno. Falta a s4: corrigir as bases RTC e atualizar a NBC. As bases NBC, RTC e IRPF ainda não foram atualizadas com a `sdd-kb` nova |
-| **Última sessão** | 2026-12-28 |
+| **Status** | 🚢 s3 publicada na v2.75.0 (`sdd-nbc-review` e `sdd-rtc-review` 1.3.0): os revisores levam a ficha do ato e as fontes de apoio para a base do aluno. s4 com o DEFINE pronto e cada mudança decidida pelo Roberto; falta o Design, o Build e a publicação. As bases NBC, RTC e IRPF ainda não foram atualizadas com a `sdd-kb` nova |
+| **Última sessão** | 2026-12-29 |
 | **Branch / pasta** | `kb-atos-interpretativos` · a worktree dessa branch (`git worktree list`) |
-| **Artefatos** | `sdd/anexos/F93/plano-atos-interpretativos.md` (o plano das 4 fatias) · da s3: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s3.md` · da s2: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s2.md` · da s1: os mesmos nomes, sem `_s2` |
+| **Artefatos** | `sdd/anexos/F93/plano-atos-interpretativos.md` (o plano das 4 fatias) · da s4: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/reviews/GOVERNANCA_REVIEW_KB_DEGRAU_DECISAO_JUDICIAL_s4.md` · da s3: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s3.md` · da s2: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s2.md` · da s1: os mesmos nomes, sem `_s2` |
 | **Verify Gate** | 🟢 0 — `bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, 570 testes, 2026-12-28 |
 
 ## Publicado
@@ -41,7 +41,7 @@ revisor e confira com `semente --conferir`; sem isso, `test_f79_nbc_review`, `te
 
 Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F93`.
 
-1. **Levar a s4, correção das bases RTC e atualização da base NBC, só até o DEFINE**, com a lista de mudanças item por item: ela muda conteúdo que o Roberto decide.
+1. **Levar a s4 do Design ao Build.** O DEFINE está pronto, com 8 regras, 11 linhas de catálogo e as fontes, tudo decidido pelo Roberto em 2026-12-28 e 29. A publicação pede o OK dele.
 2. **Antes de publicar o primeiro ato numa base mãe, corrigir ou evitar os 7 limites conhecidos** do motor: a tabela do `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, seção "Limites conhecidos", diz o que fazer com cada um.
 3. **Atualizar a base IRPF** com a `sdd-kb` nova, na F103.
 
@@ -94,6 +94,7 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s3/20261228T2
 - 2026-12-28 — o Roberto liberou 5 rodadas de revisão externa e 2 ciclos de avaliação além do limite do método e mandou pôr a proteção geral: conferir uma cópia da base com o validador antes de gravar algo ligado a um ato.
 - 2026-12-28 — o Roberto decidiu que cada troca de ficha ou de linha do catálogo registra o antes, o depois, quem decidiu e quando.
 - 2026-12-28 — Release da v2.74.0 no ar: testes da tag verdes em Linux, macOS e Windows; soma do pacote conferida e `sdd-kb` 2.5.0 dentro dele, igual à da tag.
+- 2026-12-29 — DEFINE da s4 pronto, 14 critérios. Condição para o futuro: antes de uma versão mudar de novo um ato já publicado, corrigir o limite 6 do motor.
 - 2026-12-28 — mudança de escopo: o Roberto incluiu na s4 a atualização da base NBC com a `sdd-kb` nova.
 - 2026-12-28 — o Roberto autorizou uma execução do `test_python_resolver.Limpeza` sem a proteção do `rm`; passou.
 - 2026-12-27 — o Roberto decidiu que as bases NBC, RTC e IRPF serão atualizadas com a `sdd-kb` nova, depois dela publicada.
@@ -109,24 +110,24 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s3/20261228T2
 ## Prompt de retomada
 
 ```text
-Conduza a s4 da F93 no SDD Open (correção das bases RTC e atualização da base NBC), só até o DEFINE pronto, com a lista de mudanças item por item para o Roberto decidir. Responda em português.
+Conduza a s4 da F93 no SDD Open (correção das bases RTC e atualização da base NBC), do Design até o Verify Gate verde. Não publique: a publicação pede o OK do Roberto. Responda em português.
 
-Contexto: a F93 faz a sdd-kb catalogar e pesquisar decisão judicial, decisão do CARF e solução de consulta. A s1 saiu na v2.73.0 (ficha do ato, campo apoio e teto de status), a s2 na v2.74.0 (modo Pesquisar, sdd-kb 2.5.0) e a s3 na v2.75.0 (os revisores NBC e RTC levam a ficha e as fontes de apoio para a base do aluno). A s4 é a primeira que muda conteúdo publicado em sdd/kb/.
+Contexto: a F93 faz a sdd-kb catalogar e pesquisar decisão judicial, decisão do CARF e solução de consulta. s1, s2 e s3 estão publicadas (v2.73.0 a v2.75.0). O DEFINE da s4 está pronto, com cada mudança de conteúdo decidida pelo Roberto. É a primeira fatia que muda conteúdo publicado em sdd/kb/.
 Pasta: a worktree da branch kb-atos-interpretativos (ache com git worktree list). Confira com pwd e git status -sb; se a sessão nasceu em outra pasta, pare e avise.
-Leia primeiro: sdd/handoffs/HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL.md; sdd/anexos/F93/plano-atos-interpretativos.md, seções 4 (fatia 4), 5, 7 e 8; sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md, seção "Limites conhecidos"; .agents/skills/sdd-kb/references/pesquisar.md e manutencao.md.
-Estado do gate da s3: bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md saiu 0 em 2026-12-28.
+Leia primeiro: sdd/handoffs/HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL.md; sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s4.md; .agents/skills/sdd-kb/references/manutencao.md e normativo.md; .agents/skills/sdd-rtc-review/references/procedimento.md, seção "Atualização da base mãe".
+Estado do gate da s4: vermelho de propósito, sem tests/test_f93_bases_s4.py. bash sdd/bin/verify-gate.sh --checar aceita a spec.
 
 Tarefas:
-1. git fetch origin && git merge origin/main. Confira a s3: gh release view v2.75.0, e bash sdd/bin/roadmap.sh fatias F93.
-2. Levante, sem gravar em sdd/kb/, cada linha de rtc-legislacao e rtc-documentos-fiscais apoiada na decisão do STF ou só em notícia. Para cada uma: o que está escrito, o ato que a sustenta e a mudança proposta. Pronto quando toda regra citada tiver uma linha na lista.
-3. Peça o sim do Roberto para o recorte e use o modo Pesquisar da sdd-kb nas bases NBC e RTC. Pronto com a lista de candidatos separada em encontrado, procurado e não encontrado, e não consegui acessar.
-4. Diga, para cada um dos 7 limites conhecidos do motor, se a s4 o corrige ou o evita.
-5. Siga .agents/skills/sdd-define/SKILL.md com a feature KB_DEGRAU_DECISAO_JUDICIAL_s4. Pronto quando bash sdd/bin/verify-gate.sh --checar aceitar a spec. Pare e leve a lista ao Roberto, uma linha por vez, com prós, contras e recomendação.
+1. git fetch origin && git merge origin/main. Se sdd/kb/ mudou na main, confira se a lista da spec continua valendo.
+2. Siga .agents/skills/sdd-design/SKILL.md com o DEFINE da s4. Pronto com o DESIGN aceito e a revisão externa sem achado pendente.
+3. Siga .agents/skills/sdd-drive/SKILL.md: teste antes, vermelho visto, depois o conteúdo. Baixe de novo cada fonte e anote data, método e SHA-256.
+4. Rode a conferência das 8 regras contra o texto oficial com um agente em contexto fresco (AT-014).
+5. Gravou numa base nbc-* ou rtc-*: regere a semente do revisor e confira com semente --conferir.
+Pronto quando bash sdd/bin/verify-gate.sh sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s4.md sair 0. Pare e peça ao Roberto o OK para publicar.
 
-Depois das decisões: gravou numa base nbc-* ou rtc-*, regere a semente do revisor e confira com semente --conferir.
-Decidido pelo Roberto, não pergunte de novo: bash sdd/bin/roadmap.sh decisoes F93.
-Não faça: gravar em sdd/kb/ antes das decisões; trocar tipo de fonte em lote; mudar os textos da sdd-kb sem refazer as 18 execuções da s2; mexer na base do IRPF, que é da F103; publicar o sdd-starter; encerrar a F93.
-Landmines: número de 11 dígitos e CPF ou CNPJ fictício são barrados na publicação; push de sdd/kb/ na main pode disparar workflow, confira antes; test_python_resolver.Limpeza falha dentro do Claude Code, peça autorização ao Roberto; git add só por nome, sem git stash.
+Decidido pelo Roberto, não pergunte de novo: bash sdd/bin/roadmap.sh decisoes F93 e a seção "Mudanças decididas" do DEFINE.
+Não faça: mudar conteúdo fora da lista; mexer no motor dos revisores ou nos textos da sdd-kb; mexer na base do IRPF, que é da F103; trazer as normas novas da reforma, que são da F87 s6; publicar o sdd-starter; encerrar a F93.
+Landmines: git archive deixa sdd/ de fora, use git checkout-index para copiar o repositório; no decidir, regra se pede pelo código e ficha pelo caminho; número de 11 dígitos e CPF ou CNPJ fictício são barrados na publicação; test_python_resolver.Limpeza falha dentro do Claude Code, peça autorização ao Roberto; git add só por nome, sem git stash.
 ```
 
 ---
