@@ -152,7 +152,8 @@ No modelo por assinatura não há dólares: o limite é `--chamadas` (padrão 12
 livro. Tentativa repetida e retomada também gastam desse limite. O custo aparece como `assinatura` na estimativa, na resposta gravada,
 no fim da rodada e no placar.
 
-**Rationale:** com reserva, várias chamadas ao mesmo tempo também não passam do teto.
+**Rationale:** com reserva, várias chamadas ao mesmo tempo também não passam do teto: conferir o saldo e gravar a reserva acontecem
+dentro da mesma trava.
 
 **Alternatives Rejected:**
 1. Somar só depois da resposta - rejeitada porque a última chamada pode passar do teto.
@@ -171,7 +172,8 @@ no fim da rodada e no placar.
 
 **Context:** o AT-005 separa a culpa do modelo da culpa da rede e da conta.
 
-**Premissas:** nenhuma
+**Premissas:**
+- o OpenRouter não cobra a resposta que termina em erro — origem: documentado `https://openrouter.ai/docs/guides/features/zero-completion-insurance` em 2026-12-29 · estado: conferida
 
 **Choice:**
 
@@ -180,8 +182,8 @@ no fim da rodada e no placar.
 | resposta com o bloco válido | `ok` | não | o informado, ou o máximo |
 | vazia, sem o bloco, linha inválida | `falha` | não | o informado, ou o máximo |
 | passou do tempo do registry | `falha` | não | o máximo |
-| 429, erro 5xx, conexão que nem abriu | `pendente` | até 3 vezes na rodada, depois na retomada | zero |
-| conexão que caiu depois do envio | `pendente` | na retomada | o máximo |
+| 408, 429, 500, 502, 503 (erros que o OpenRouter documenta e não cobra), conexão que nem abriu | `pendente` | até 3 vezes na rodada, depois na retomada | zero |
+| outro 5xx (como o 504 de um intermediário), conexão que caiu depois do envio | `pendente` | na retomada | o máximo |
 | 401, 402, 403, outro 4xx, CLI ausente | para o modelo | na retomada | zero |
 
 A resposta do OpenRouter com o campo `error` é classificada pelo código dele. Os sinais do registry só são lidos quando a chamada
@@ -484,6 +486,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 | 1.1 | 2026-12-29 | design-agent | revisão D1: livro de chamadas e queda no meio (R1), limite por chamadas (R2), amostra que completa 10 (R3) |
 | 1.2 | 2026-12-29 | design-agent | revisão D2: a explicação do gabarito também não pode estar no material (R1); duvidosos junto do provável que está na amostra (R2); `MANIFEST.txt` no manifest |
 | 1.3 | 2026-12-29 | design-agent | revisão D3: a explicação só existe no defeito pontuado (R1); a procura usa o gabarito de todos os casos (N1) |
+| 1.4 | 2026-12-29 | design-agent | revisão D4: 5xx fora dos documentados conta pelo máximo (R1); conferir e reservar na mesma trava (N1) |
 
 ---
 

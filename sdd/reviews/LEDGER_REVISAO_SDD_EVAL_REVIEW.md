@@ -4,6 +4,7 @@ Revisão do DESIGN (F106 s1): revisor openrouter:openai/gpt-6.1-sol (a conta do 
 openrouter:deepseek/deepseek-v4-flash. Rodada D1 sobre o DEFINE e o DESIGN. O auditor concordou com os 3 achados e trouxe 3.
 Rodada D2 sobre a versão 1.1: 2 achados, os 2 com o acordo do auditor, que trouxe 4.
 Rodada D3 sobre a versão 1.2: 2 achados; o auditor concordou com 1, refutou 1 com evidência e trouxe 1.
+Rodada D4 (além do teto de 3, com o OK do mantenedor em 2026-12-29) sobre a versão 1.3: 1 achado, com o acordo do auditor, que trouxe 1.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -22,6 +23,9 @@ Rodada D3 sobre a versão 1.2: 2 achados; o auditor concordou com 1, refutou 1 c
 | R1 | HIGH | APLICADA | rodada=D3 | DESIGN Decision 3: a explicação procurada é a do defeito pontuado; o conhecido só tem título, arquivo e regiões — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261229-165715 | contradiz-contexto |
 | R2 | MED | REBATIDA_EVIDENCIA | rodada=D3 | `sdd/features/DEFINE_SDD_EVAL_REVIEW.md:65`: os 12 são do conjunto deste repositório, conferidos pelo teste do AT-001; o programa não fixa o tamanho, e o auditor refutou o achado | nao | EXTERNAL_REVIEW_20261229-165715 | — |
 | N1 | MED | APLICADA | rodada=D3 | DESIGN Decision 3: a procura usa o gabarito de todos os casos do conjunto — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261229-165715 | — |
+| R1 | HIGH | APLICADA | rodada=D4 | DESIGN Decision 5: só os erros documentados sem cobrança contam zero; outro 5xx conta pelo máximo — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261229-170544 | premissa-sem-prova |
+| N1 | HIGH | APLICADA | rodada=D4 | DESIGN Decision 4, Rationale: conferir o saldo e gravar a reserva na mesma trava — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261229-170544 | — |
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
+revisor2: dispensado rodada=D4 — sem superfície de risco
