@@ -4,6 +4,7 @@
 > **Para quem:** contador ou consultor que precisa saber qual regra vale em uma data, com o artigo, antes de orientar um cliente ou especificar um sistema.
 > **Data-base:** 2026-12-27
 > **Última revisão:** 2026-12-27
+> **Última pesquisa:** 2026-12-28 (soluções de consulta e decisões administrativas; lacunas: normas, Planalto sem responder; decisões judiciais, STF recusou e STJ sem os temas 1423 a 1445; orientação oficial, só pelo buscador)
 > **Revisado por:** PENDENTE DE REVISÃO
 > **Curadoria:** as regras desta base são a interpretação primária de uma curadoria prévia das fontes oficiais, feita para o SDD Open; não são revisão de um contador nem aconselhamento tributário. Quem usa a base é o contador: revise cada regra, ajuste-a à sua interpretação e troque PENDENTE DE REVISÃO pelo seu nome.
 
