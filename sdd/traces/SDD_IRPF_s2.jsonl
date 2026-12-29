@@ -2,3 +2,4 @@
 {"ts":"2026-12-28T17:06:33Z","feature":"SDD_IRPF_s2","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-29T17:16:03Z","feature":"SDD_IRPF_s2","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-29T17:25:52Z","feature":"SDD_IRPF_s2","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-29T19:11:32Z","feature":"SDD_IRPF_s2","src":"fase","evento":"inicio","fase":"build"}

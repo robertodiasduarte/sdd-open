@@ -1,6 +1,6 @@
-# Gabarito da `sdd-irpf-review` (F103 s2): proposta
+# Gabarito da `sdd-irpf-review` (F103 s2)
 
-> **Conferido por:** PENDENTE · **Quando:** — · O Roberto confere cada linha, como curador, antes do Build. Base:
+> **Conferido por:** Roberto Dias Duarte (curador) · **Quando:** 2026-12-29 · Os 10 casos, antes do Build. Base:
 > `sdd/kb/irpf-legislacao`, data-base 2026-12-27. Todos os sistemas, nomes e valores são fictícios.
 >
 > O esperado não fixa o texto do achado: fixa o AT do caso, o veredito, o tipo e a regra. Achado a mais não reprova,
