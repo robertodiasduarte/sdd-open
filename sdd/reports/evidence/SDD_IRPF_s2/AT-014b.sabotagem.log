@@ -1,12 +1,12 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
-# sabotagem: scripts/motor_revisao.py: «for b in blocos for _, m in cpfs(b)] if T.cpf else []» → «for b in blocos for _, m in cpfs(b)] if False else []» (cópia de HEAD ae153225)
+# sabotagem: scripts/motor_revisao.py: «for b in blocos for _, m in cpfs(b)] if T.cpf else []» → «for b in blocos for _, m in cpfs(b)] if False else []» (cópia de HEAD 80635fab)
 # sem a sabotagem: exit 0
-FF........
+FF...........
 ======================================================================
 FAIL: test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro (test_f103_irpf_review.Novidades.test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro) [R-2]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 914, in test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro
+  File "<tmp>", line 948, in test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → ✅ R-2 trazida para irpf-legislacao; log e índice anotados.
@@ -18,7 +18,7 @@ RESULTADO: REGRA TRAZIDA — R-2
 FAIL: test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro (test_f103_irpf_review.Novidades.test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro) [irpf-legislacao/fontes/fichas/DEC-1.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 914, in test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro
+  File "<tmp>", line 948, in test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → ✅ irpf-legislacao/fontes/fichas/DEC-1.md trazida para irpf-legislacao; log e índice anotados.
@@ -27,7 +27,7 @@ RESULTADO: FICHA DO ATO TRAZIDA — irpf-legislacao/fontes/fichas/DEC-1.md
 
 
 ----------------------------------------------------------------------
-Ran 9 tests in 5.092s
+Ran 12 tests in 5.814s
 
 FAILED (failures=2)
 [exit=1]

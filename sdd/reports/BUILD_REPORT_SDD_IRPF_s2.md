@@ -24,7 +24,7 @@
 | **Files Created** | 20 itens novos e 24 alterados no manifest, mais 4 alterados fora dele |
 | **Lines of Code** | `scripts/motor_revisao.py`: 1 file changed, 549 insertions(+), 84 deletions(-); `tests/test_f103_irpf_review.py`: 1343 linhas |
 | **Build Time** | 1 dia (2026-12-29) |
-| **Tests Passing** | Verify Gate exit 0, com 789 testes em 171 unidades; os 14 critérios verdes um a um |
+| **Tests Passing** | Verify Gate exit 0, com 794 testes em 172 unidades; os 14 critérios verdes um a um |
 | **Agents Used** | 11 revisores novos, só para os casos do gabarito |
 
 ---
@@ -33,7 +33,7 @@
 
 | Superfície | LM-nnn | Veredito | Como / onde |
 |------------|--------|----------|-------------|
-| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 15 sabotagens abaixo |
+| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 19 sabotagens abaixo |
 | asserção que não avalia nada sai verde | LM-002 | ✔ tratado | cada teste novo roda antes contra o motor da main e precisa falhar |
 | revisão sobre diff vazio | LM-003 | ✔ tratado | commit antes de qualquer revisão externa |
 | 11 dígitos seguidos barrados no pacote | LM-012 | ✔ tratado | sha em grupos de 8; nenhum CPF em arquivo; o teste monta o número |
@@ -149,6 +149,9 @@ mordeu_antes: —
 | 11 | `scripts/motor_revisao.py`, `contexto_de` | no Windows, com o DEFINE noutra unidade, o `conferir` caía, também na NBC e na RTC | defeito do Build, achado da revisão externa do código | só o tema com CPF calcula o caminho, e ele explica o problema; provado por simulação, não num Windows |
 | 12 | `scripts/motor_revisao.py`, `decidir` | o texto do aluno que sai da base ia ao registro com o CPF que ele tivesse anotado | achado da revisão do diff inteiro; o AT-005 e o AT-014 já proibiam o número em arquivo gravado pela skill | no tema com CPF, nada é gravado até ele escrever `[CPF]` no lugar do número |
 | 13 | `scripts/motor_revisao.py`, `decidir`, `conferir` e `registrar` | `—` valia como nome e motivo, e dois achados podiam ter o mesmo número | achado da revisão do diff inteiro, contra o AT-013 | recurso `trilha_rigida` no `tema.json`, ligado só no IRPF para não mudar a NBC e a RTC (AT-001) |
+| 14 | `scripts/motor_revisao.py`, `fronteira --comparar` e `manter-cpf` | um relatório, ou o registro, com CPF inteiro era regravado antes de a conferência o reprovar | achado da rodada 3, contra o AT-005 e o AT-014 | nada é escrito no arquivo que traz o número |
+| 15 | `scripts/motor_revisao.py`, `situacao_da_ficha` | ficha sem permissão de leitura parava o `conferir` com erro bruto | achado da rodada 3, contra a tabela de erros do DESIGN | tratada como ilegível |
+| 16 | `scripts/motor_revisao.py`, `conferir` | um relatório N.A. ou fora da jurisdição podia trazer achado | achado da rodada 3 | recusado com `trilha_rigida`, só no IRPF (AT-001) |
 
 A premissa da Decision 9 (os 10 casos conferidos antes do Build) foi atendida pelo Roberto em 2026-12-29.
 
@@ -217,10 +220,10 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 
 ### Testes
 
-- Verify Gate sobre o código final: exit 0, 789 testes, com as correções das duas revisões externas, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
-- Suíte inteira: 5519 testes, com 9 das 1352 unidades vermelhas (`evidence/SDD_IRPF_s2/SUITE.log`). Rodou durante o Build, antes dos últimos consertos, e não foi repetida inteira. Das 9, 7 foram consertadas (o `sintetico-aluguel` e os itens 3, 4, 7 e 8 do drift) e passaram ao repetir. O `test_f55_assinatura_instalacao` passou do teto de 120 s com a máquina carregada e passou depois, sem mudança de código ligada a ele. O `test_python_resolver.Limpeza` reprova só na sessão do agente, pela proteção contra apagar arquivos, e não foi repetido.
+- Verify Gate sobre o código final: exit 0, 794 testes, com as correções das três rodadas da revisão externa, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
+- Suíte inteira: 5527 testes, 1351 das 1352 unidades verdes, com o código da rodada 2 (`evidence/SDD_IRPF_s2/SUITE.log`). A única vermelha é o `test_python_resolver.Limpeza`, que reprova só na sessão do agente, pela proteção contra apagar arquivos. Será repetida sobre a versão final antes da publicação.
 - NBC e RTC: 62 comandos com o motor da main e com o novo, com a mesma saída, o mesmo código e os mesmos arquivos (`evidence/SDD_IRPF_s2/caracterizacao.txt`). O número da versão, que aparece só na tela de novidades, foi igualado dos dois lados.
-- 15 sabotagens em 10 critérios, todas acusadas (`evidence/SDD_IRPF_s2/AT-nnn.sabotagem.log`). Os AT-002, AT-003, AT-009 e AT-011 não têm sabotagem.
+- 19 sabotagens em 10 critérios, todas acusadas (`evidence/SDD_IRPF_s2/AT-nnn.sabotagem.log`). Os AT-002, AT-003, AT-009 e AT-011 não têm sabotagem.
 - Gabarito: 10 de 10 casos. Cada relatório veio de um revisor novo, num projeto isolado sem o gabarito, e a conferência de fronteira mostrou que ele só gravou o próprio relatório. No `sintetico-aluguel` houve um segundo revisor, com o mesmo veredito; ficou o relatório do primeiro.
 - `prompt-drift-scan.sh` em cada arquivo novo da skill e no teste: nada achado.
 
@@ -239,7 +242,7 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 | disparo automático no fim da `sdd-define` | fatia s3 |
 | regras da declaração do exercício 2027 | fatia s4 |
 | a `sdd-rtc-review` tem os mesmos dois defeitos de texto: o limite de revisores sem somar as repetições e o Status sem a etapa 10 | já existiam antes desta fatia; correção à parte |
-| a `sdd-rtc-review` também aceita `—` como nome e motivo no `decidir`, e achado com número repetido | já existia; basta ligar `trilha_rigida` no `tema.json` dela, numa correção à parte |
+| a `sdd-rtc-review` também aceita `—` como nome e motivo no `decidir`, e achado com número repetido | já existia; basta ligar `trilha_rigida` no `tema.json` dela, numa correção à parte; o mesmo vale para achado em relatório N.A. |
 | 13 das 58 fichas da base não são citadas por nenhuma regra. Se uma ficha nova assim entrar numa versão futura, o `novidades` não a mostra a quem já instalou | escolha da F93 s3 (AT-007 dela); não afeta quem instala agora |
 
 ---
@@ -320,7 +323,8 @@ O `Antes` roda os testes contra o motor da main. O AT-001 já estava verde nele:
 - [x] Avaliador de contexto fresco: N.A. (1 camada)
 - [x] Revisão externa do código, rodada 1: 5 achados, 4 aplicados e 1 rebatido (`reviews/LEDGER_REVISAO_SDD_IRPF_s2.md`)
 - [x] Revisão externa do diff inteiro, rodada 2: 8 linhas no ledger, que são 4 problemas; 3 aplicados e 1 rebatido
-- [ ] Revisão externa do diff inteiro sobre as correções da rodada 2: antes da publicação
+- [x] Revisão externa do diff inteiro, rodada 3: 8 achados, 6 aplicados e 2 rebatidos
+- [ ] Revisão externa do diff inteiro sobre as correções da rodada 3: antes da publicação
 
 ---
 

@@ -1,0 +1,23 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
+# sabotagem: scripts/motor_revisao.py: «        if cpfs(texto):
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{T.registro_cpf} traz» → «        if False:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{T.registro_cpf} traz» (cópia de HEAD 80635fab)
+# sem a sabotagem: exit 0
+.......F....
+======================================================================
+FAIL: test_at014_registro_com_cpf_escrito_a_mao_nao_e_regravado (test_f103_irpf_review.RegistroDoCpf.test_at014_registro_com_cpf_escrito_a_mao_nao_e_regravado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1366, in test_at014_registro_com_cpf_escrito_a_mao_nao_e_regravado
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → a decisão ficou em sdd/IRPF_CPF_MANTIDO.md
+RESULTADO: CPF MANTIDO — 1
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 6.590s
+
+FAILED (failures=1)
+[exit=1]

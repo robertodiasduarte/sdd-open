@@ -32,7 +32,7 @@
 
 ## Falta
 
-1. ✨ **Revisão externa do diff inteiro da s2**, pela OpenRouter: tem custo (cerca de US$ 2,60) e pede o OK do Roberto se passar do total autorizado. A rodada 2, de 2026-12-29, leu o diff inteiro e custou US$ 2,55 dos US$ 5 autorizados; as correções dela mudaram o código, e a trava só aceita a revisão da versão final.
+1. ✨ **Revisão externa do diff inteiro da s2, rodada 4**, pela OpenRouter: cerca de US$ 2,55. O Roberto subiu o limite total para US$ 8 em 2026-12-29; as rodadas 2 e 3 somam US$ 5,08. As correções da rodada 3 mudaram o código, e a trava só aceita a revisão da versão final. Se a rodada 4 pedir mudança no código, parar e perguntar.
 2. ✨ **Publicar a s2** pela `sdd-release`, com o OK dele. A skill muda o pacote: sai versão nova. Não edite o DESIGN da s2 sem necessidade: a revisão dele vale para o texto atual.
 3. ✨ **Reconferir a liminar dos lucros de 2025 até 2027-03-01**, mesmo sem publicação nova. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto.
 4. ✨ **Antes de publicar mudança na base:** refazer as 4 conferências de "O que ainda pode mudar", no `index.md`. As atuais, de 2026-12-29, valem até 2027-01-05.
@@ -96,6 +96,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`).
 - 2026-12-29 — Rodada 1 da revisão externa do código. O Roberto mandou corrigir os 4 achados que procedem.
 - 2026-12-29 — O Roberto autorizou o caminho até a publicação da s2: revisão externa do diff inteiro até US$ 5 e Release só com as quatro travas verdes ao mesmo tempo. A `SD-COSIT-9-2012` continua sem ficha, como ele decidiu em 2026-12-28; nessa parte, a DEC-10 deixa de valer.
 - 2026-12-29 — DEC-10 tratada: nenhum dos 7 limites do motor aparece na base, e o trazer funcionou com as 58 fichas reais. Rodada 2 da revisão do código, no diff inteiro: 3 problemas corrigidos.
+- 2026-12-29 — Rodada 3 da revisão do código, no diff inteiro: 8 achados, 6 corrigidos e 2 que não procedem. O Roberto subiu o limite da revisão para US$ 8.
 
 ## Recomendações
 

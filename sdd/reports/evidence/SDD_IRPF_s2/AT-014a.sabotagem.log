@@ -1,15 +1,15 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
-# sabotagem: scripts/motor_revisao.py: «and r["completo"] and not agora - Counter(r["mascaras"]):» → «:» (cópia de HEAD ae153225)
+# sabotagem: scripts/motor_revisao.py: «and r["completo"] and not agora - Counter(r["mascaras"]):» → «:» (cópia de HEAD 80635fab)
 # sem a sabotagem: exit 0
-..FFFF.....
+....FFFF......
 ======================================================================
 FAIL: test_at014_linha_sem_quem_quando_ou_motivo_nao_vale (test_f103_irpf_review.RegistroDoCpf.test_at014_linha_sem_quem_quando_ou_motivo_nao_vale) [quem]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 1265, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
+  File "<tmp>", line 1300, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
     self.reprova(d, self.dividendos(extra=self.LINHA), f"não vale: falta {campo}")
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>", line 215, in reprova
+  File "<tmp>", line 216, in reprova
     self.assertIn(t, out)
     ~~~~~~~~~~~~~^^^^^^^^
 AssertionError: 'não vale: falta quem' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · — · 2026-12-29T14:05Z · massa de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
@@ -18,10 +18,10 @@ AssertionError: 'não vale: falta quem' not found in "  → linha CPF mantido: e
 FAIL: test_at014_linha_sem_quem_quando_ou_motivo_nao_vale (test_f103_irpf_review.RegistroDoCpf.test_at014_linha_sem_quem_quando_ou_motivo_nao_vale) [quando]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 1265, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
+  File "<tmp>", line 1300, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
     self.reprova(d, self.dividendos(extra=self.LINHA), f"não vale: falta {campo}")
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>", line 215, in reprova
+  File "<tmp>", line 216, in reprova
     self.assertIn(t, out)
     ~~~~~~~~~~~~~^^^^^^^^
 AssertionError: 'não vale: falta quando' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Contadora Exemplo · — · massa de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
@@ -30,10 +30,10 @@ AssertionError: 'não vale: falta quando' not found in "  → linha CPF mantido:
 FAIL: test_at014_linha_sem_quem_quando_ou_motivo_nao_vale (test_f103_irpf_review.RegistroDoCpf.test_at014_linha_sem_quem_quando_ou_motivo_nao_vale) [motivo]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 1265, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
+  File "<tmp>", line 1300, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
     self.reprova(d, self.dividendos(extra=self.LINHA), f"não vale: falta {campo}")
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>", line 215, in reprova
+  File "<tmp>", line 216, in reprova
     self.assertIn(t, out)
     ~~~~~~~~~~~~~^^^^^^^^
 AssertionError: 'não vale: falta motivo' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Contadora Exemplo · 2026-12-29T14:05Z · —' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
@@ -42,10 +42,10 @@ AssertionError: 'não vale: falta motivo' not found in "  → linha CPF mantido:
 FAIL: test_at014_o_registro_de_um_cpf_nao_vale_para_outro (test_f103_irpf_review.RegistroDoCpf.test_at014_o_registro_de_um_cpf_nao_vale_para_outro)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 1272, in test_at014_o_registro_de_um_cpf_nao_vale_para_outro
+  File "<tmp>", line 1307, in test_at014_o_registro_de_um_cpf_nao_vale_para_outro
     self.reprova(d, self.dividendos(extra=self.LINHA), mascara(N2))
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>", line 212, in reprova
+  File "<tmp>", line 213, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 1 AT(s) com veredito
@@ -53,7 +53,7 @@ RESULTADO: APROVADO — fase revisor
 
 
 ----------------------------------------------------------------------
-Ran 9 tests in 6.075s
+Ran 12 tests in 5.945s
 
 FAILED (failures=4)
 [exit=1]

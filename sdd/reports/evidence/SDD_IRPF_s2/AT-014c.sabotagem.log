@@ -1,0 +1,18 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
+# sabotagem: scripts/motor_revisao.py: «inteiros = cpfs_do_arquivo(perm_abs) if T.cpf and mudou else []» → «inteiros = []» (cópia de HEAD 80635fab)
+# sem a sabotagem: exit 0
+.F..........
+======================================================================
+FAIL: test_at014_a_comparacao_nao_regrava_relatorio_com_cpf_inteiro (test_f103_irpf_review.RegistroDoCpf.test_at014_a_comparacao_nao_regrava_relatorio_com_cpf_inteiro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1352, in test_at014_a_comparacao_nao_regrava_relatorio_com_cpf_inteiro
+    self.assertIn("traz um CPF inteiro", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'traz um CPF inteiro' not found in '  → permitido: sdd/reviews/IRPF_REVIEW_X.md\nRESULTADO: SÓ O RELATÓRIO MUDOU\n'
+
+----------------------------------------------------------------------
+Ran 12 tests in 9.413s
+
+FAILED (failures=1)
+[exit=1]

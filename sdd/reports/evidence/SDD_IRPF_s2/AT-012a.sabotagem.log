@@ -1,18 +1,18 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at012
-# sabotagem: scripts/motor_revisao.py: «            if a.get(rel) == d.get(rel):» → «            if a.get(rel) == d.get(rel) or rel.startswith("sdd/kb/"):» (cópia de HEAD ae153225)
+# sabotagem: scripts/motor_revisao.py: «            if a.get(rel) == d.get(rel):» → «            if a.get(rel) == d.get(rel) or rel.startswith("sdd/kb/"):» (cópia de HEAD 80635fab)
 # sem a sabotagem: exit 0
 .F......
 ======================================================================
 FAIL: test_at012_criar_alterar_e_apagar_descarta_e_nada_e_apagado (test_f103_irpf_review.Fronteira.test_at012_criar_alterar_e_apagar_descarta_e_nada_e_apagado)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 1020, in test_at012_criar_alterar_e_apagar_descarta_e_nada_e_apagado
+  File "<tmp>", line 1054, in test_at012_criar_alterar_e_apagar_descarta_e_nada_e_apagado
     self.assertIn("ESCRITA FORA DO PERMITIDO — 3", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'ESCRITA FORA DO PERMITIDO — 3' not found in '  → apagado: notas.txt\n  → alterado: sdd/features/DEFINE_X.md\n  → nada foi apagado: confira cada arquivo, descarte a revisão e avise o aluno\nRESULTADO: ESCRITA FORA DO PERMITIDO — 2 arquivo(s)\n'
 
 ----------------------------------------------------------------------
-Ran 8 tests in 4.682s
+Ran 8 tests in 6.508s
 
 FAILED (failures=1)
 [exit=1]

@@ -1,0 +1,27 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at006
+# sabotagem: scripts/motor_revisao.py: «except OSError:   # sem permissão de leitura» → «except KeyError:» (cópia de HEAD 80635fab)
+# sem a sabotagem: exit 0
+..F..
+======================================================================
+FAIL: test_at006_ficha_ilegivel_nao_derruba_a_conferencia (test_f103_irpf_review.Relatorio.test_at006_ficha_ilegivel_nao_derruba_a_conferencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 644, in test_at006_ficha_ilegivel_nao_derruba_a_conferencia
+    self.aprova(d, sem_frase)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<tmp>", line 207, in aprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<tmp>", line 203, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>", line 148, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<tmp>", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<tmp>", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<tmp>", line 4704, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<tmp>", line 1678, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<tmp>", line 1469, in conferir\n    prob += conferir_conflitos(d, regras, funil_ids, interps, sits, contexto.get("raiz_kb"))\n            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<tmp>", line 1578, in conferir_conflitos\n    if situacao_da_ficha(raiz, r["base"], lid) == "provisoria" and FRASE_PROVISORIA not in sem_acento(texto):\n       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File "<tmp>", line 1537, in situacao_da_ficha\n    texto, _ = ler_do_aluno(cam)\n               ~~~~~~~~~~~~^^^^^\n  File "<tmp>", line 2453, in ler_do_aluno\n    return ler(caminho), None\n           ~~~^^^^^^^^^\n  File "<tmp>", line 269, in ler\n    with open(caminho, "r", encoding="utf-8", newline="") as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: \'<tmp>'\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.365s
+
+FAILED (failures=1)
+[exit=1]
